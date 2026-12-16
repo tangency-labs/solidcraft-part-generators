@@ -1,0 +1,208 @@
+# Deterministic selection: all 120 block configuration rows, existing option/count examples,
+# every rail size, and 100/4000 mm endpoints for RGR, RGH and RGW. Sorted and deduplicated.
+# Refusals retain at most two examples per exact checker message. No material/finish variants are offered.
+
+RGH15CA
+RGH15CA+DD
+RGH15CA+KK
+RGH15CA+ZZ
+RGH15CA1R340ZAP
+RGH20CA
+RGH20CA+DD
+RGH20CA+KK
+RGH20CA+ZZ
+RGH20CA1R340ZAP+ZZ
+RGH20HA
+RGH20HA+DD
+RGH20HA+KK
+RGH20HA+ZZ
+RGH20HA2R1000ZAH
+RGH25CA
+RGH25CA+DD
+RGH25CA+DD/E2
+RGH25CA+E2
+RGH25CA+KK
+RGH25CA+ZZ
+RGH25CA1R100
+RGH25CA1R4000
+RGH25CA1R640Z0H
+RGH25CAE100R1063.5Z0UPIV+ZZ/E2+RC
+RGH25CAE100R1133.5EZBUPIV+KK/E2+RC
+RGH25CAE1R1035.5EZ0+ZZ/E2+RC
+RGH25CAE1R1105.5ZB+KK/E2+RC
+RGH25CAE2R1007.5EZ0HI+ZZ/E2+RC
+RGH25CAE2R1077.5EZBHI+KK/E2+RC
+RGH25CAE3R1049.5EZBPII+KK/E2+RC
+RGH25CAE3R1119.5EZ0PII+ZZ/E2+RC
+RGH25CAE7R1021.5ZBSPIII+KK/E2+RC
+RGH25CAE7R1091.5EZ0SPIII+ZZ/E2+RC
+RGH25CAZ0H+DD/E2
+RGH25CAZ0H+E2
+RGH25CAZAP+DD/E2
+RGH25CAZAP+E2
+RGH25HA
+RGH25HA+DD
+RGH25HA+KK
+RGH25HA+ZZ
+RGH30CA
+RGH30CA+DD
+RGH30CA+KK
+RGH30CA+ZZ
+RGH30HA
+RGH30HA+DD
+RGH30HA+KK
+RGH30HA+ZZ
+RGH30HA1R1000ZBP
+RGH35CA
+RGH35CA+DD
+RGH35CA+KK
+RGH35CA+ZZ
+RGH35CA2R840ZAUP
+RGH35HA
+RGH35HA+DD
+RGH35HA+KK
+RGH35HA+ZZ
+RGH45CA
+RGH45CA+DD
+RGH45CA+KK
+RGH45CA+ZZ
+RGH45CA1R570ZAP+KK/E2+RC
+RGH45HA
+RGH45HA+DD
+RGH45HA+KK
+RGH45HA+ZZ
+RGH45HA1R885ZBSP
+RGH55CA
+RGH55CA+DD
+RGH55CA+KK
+RGH55CA+ZZ
+RGH55CA1R780ZAP
+RGH55HA
+RGH55HA+DD
+RGH55HA+KK
+RGH55HA+ZZ
+RGH65CA
+RGH65CA+DD
+RGH65CA+KK
+RGH65CA+ZZ
+RGH65HA
+RGH65HA+DD
+RGH65HA+KK
+RGH65HA+ZZ
+RGH65HA1R1270ZAP
+RGR15R1000
+RGR15R160
+RGR20R1000
+RGR20R640EH+RC
+RGR25R100
+RGR25R1000
+RGR25R1010
+RGR25R4000
+RGR25R990
+RGR25R995
+RGR30R1000
+RGR30R1020
+RGR35R1000
+RGR35R1000H
+RGR45R1000
+RGR45R570P
+RGR55R1000
+RGR55R780
+RGR65R1000
+RGR65R1270P
+RGW15CC
+RGW15CC+DD
+RGW15CC+KK
+RGW15CC+ZZ
+RGW15CC1R160ZAP
+RGW20CC
+RGW20CC+DD
+RGW20CC+KK
+RGW20CC+ZZ
+RGW20HC
+RGW20HC+DD
+RGW20HC+KK
+RGW20HC+ZZ
+RGW20HC2R820ZBP
+RGW25CC
+RGW25CC+DD
+RGW25CC+KK
+RGW25CC+ZZ
+RGW25CC1R100
+RGW25CC1R4000
+RGW25CC1R640ZAP+DD
+RGW25CC2R640ZAH
+RGW25CCEZAP+ZZ
+RGW25HC
+RGW25HC+DD
+RGW25HC+KK
+RGW25HC+ZZ
+RGW30CC
+RGW30CC+DD
+RGW30CC+KK
+RGW30CC+ZZ
+RGW30HC
+RGW30HC+DD
+RGW30HC+KK
+RGW30HC+ZZ
+RGW30HC1R760ZAP
+RGW35CC
+RGW35CC+DD
+RGW35CC+KK
+RGW35CC+ZZ
+RGW35CC1R840ZAP
+RGW35CC2R240
+RGW35HC
+RGW35HC+DD
+RGW35HC+KK
+RGW35HC+ZZ
+RGW45CC
+RGW45CC+DD
+RGW45CC+KK
+RGW45CC+ZZ
+RGW45HC
+RGW45HC+DD
+RGW45HC+KK
+RGW45HC+ZZ
+RGW45HC1R1200ZAP
+RGW55CC
+RGW55CC+DD
+RGW55CC+KK
+RGW55CC+ZZ
+RGW55CC1R780ZAP
+RGW55HC
+RGW55HC+DD
+RGW55HC+KK
+RGW55HC+ZZ
+RGW65CC
+RGW65CC+DD
+RGW65CC+KK
+RGW65CC+ZZ
+RGW65HC
+RGW65HC+DD
+RGW65HC+KK
+RGW65HC+ZZ
+RGW65HC1R1270ZAP
+
+!RGH20CC  # RGH is mounted from the top only: RGH20CA (p.166 lists RGH-CA / RGH-HA)
+!RGW20CA  # RGW has mounting code C (top or bottom): RGW20CC (p.168 lists RGW-CC / RGW-HC)
+!RGH15HA  # RGH15HA is not in the catalog table (no row for it: the RG15 tables list the heavy load C block only; pp.166,168)
+!RGW15HC1R160  # RGW15HC is not in the catalog table (no row for it: the RG15 tables list the heavy load C block only; pp.166,168)
+!RGR20T640  # RGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalog prints no tapped-hole dimensions for it (the rail columns on p.166-170 are the top-mounted R rail), so it is not drawn
+!RGR25R4500  # rail length 4500 mm above the maximum 4000 mm (Table 2-9-29, p.165)
+!RGR25R60  # rail length 60 mm below the catalog minimum 100 mm (Table 2-9-2, p.153)
+!RGW25CCZB  # the interchangeable block form has preload Z0 or ZA only (model number, p.152); ZB belongs to a set (non-interchangeable)
+!RGR25R640SP  # accuracy class SP is not offered for a rail ordered alone (interchangeable rail): the RG series has H, P there (model number, p.152-153)
+!RGH25CA1R640ZAC  # accuracy class C is not offered for a rail with blocks (non-interchangeable set): the RG series has H, P, SP, UP there (model number, p.152-153)
+!RGL25CA1R640  # RGL (square, low) is valid HIWIN grammar; its dimension table is not modeled here (pp.167,169-170; RGH and RGW only)
+!RGH20CAM  # preload, accuracy, count, rail mounting or suffix violates model number field order (p.152)
+!RGS25CA  # RGS (square, ultra low) is valid HIWIN grammar; its dimension table is not modeled here (pp.167,169-170; RGH and RGW only)
+!RGF25CC  # RGF (flange, ultra low) is valid HIWIN grammar; its dimension table is not modeled here (pp.167,169-170; RGH and RGW only)
+!RGS25CA+E2  # E2 does not apply to RGS/RGF (p.152 note 4)
+!RGF25CC+E2  # E2 does not apply to RGS/RGF (p.152 note 4)
+!RGH25CA0R640  # a set has at least one block (the digit before R is the number of blocks per rail; p.152)
+!RGW25CCUP  # accuracy class UP is not offered for an interchangeable block: the RG series has H, P there (model number, p.152-153)
+!RGH25CA1R640HIIII  # matched rails require canonical Roman numerals (p.152)
+!RGH25CA+ZZ/KK  # choose one dust-protection code, without repeated accessories (p.152)
+!RGH25CA+E2/E2  # choose one dust-protection code, without repeated accessories (p.152)
+!RGH25CA1R640+UNKNOWN  # accessories must be ZZ, DD, KK, E2 or RC (model number p.152-153)

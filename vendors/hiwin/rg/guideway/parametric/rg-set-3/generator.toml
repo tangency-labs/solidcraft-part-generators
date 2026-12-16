@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "rg-set-3"
+name = "HIWIN RG set"
+license = "CC0-1.0"
+model = "rg-set-3.sc"
+
+[parameters]
+series = { type = "choice", values = ["RGH", "RGW"] }
+ordering_code = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9+/.]" }
+
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."RGH25CAE3R1049.5EZBPII+KK/E2+RC"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Explicit named blocks; declared geometry and proof gaps"

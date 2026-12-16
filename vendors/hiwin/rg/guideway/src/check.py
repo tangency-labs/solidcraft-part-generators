@@ -1,0 +1,338 @@
+"""Independent catalog checks; unresolved requirements remain explicit GAPs."""
+from runtime.check import GAP, Rows, run_measure, hole_cylinders
+from runtime.table import read_csv, num
+from .catalogue import DATA
+
+
+def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(), channel_margins=()):
+    """Only body bounds and measured cylinder axes supply actual dimensions."""
+    measured = measurement['bodies']
+    bodies = {b['name']: b for b in measured}
+    rows = Rows()
+    block_source = ('S17 p.166 table (1) RGH-CA/HA' if part.series == 'RGH'
+                    else 'S17 p.168 table (3) RGW-CC/HC')
+    rail_source = ('S17 p.166 table (1)' if part.kind == 'rail' else block_source)+'; rail dimensions'
+    expected_names = ({'Rail'} if part.kind != 'block' else set())
+    for i in range(part.n_blocks):
+        expected_names.update(f'Block {i+1}'+suffix for suffix in (
+            '', ' front end envelope (appearance, approximate)',
+            ' rear end envelope (appearance, approximate)',
+            ' grease fitting (appearance, approximate)'))
+    source = 'S17 p.152-153 ordering configuration; p.166/168 body envelopes'
+    # Check the raw list before indexing it: duplicate names would otherwise
+    # overwrite evidence and let an additional solid escape the dimension rows.
+    rows.eq('unique measured body names', len(measured), len(bodies), source)
+    rows.true('expected body inventory', set(bodies) == expected_names, source,
+              'Includes separately named approximate end components and fittings.')
+    for name in sorted(expected_names):
+        rows.true(name+' closed solid', bodies.get(name, {}).get('closed') is True,
+                  source, 'Missing closure evidence is not a closed solid.')
+    if part.kind != 'block':
+        box = bodies.get('Rail', {}).get('bbox', {})
+        for axis, label, expected in [(0, 'rail length', part.rail_length), (1, 'WR', part.rail['WR']), (2, 'HR', part.rail['HR'])]:
+            actual = box['max'][axis]-box['min'][axis] if box else None
+            rows.num(label, expected, actual, .005, 'S17 p.165 Table 2-9-29 rail length' if label == 'rail length' else rail_source)
+    for i in range(part.n_blocks):
+        box = bodies.get(f'Block {i+1}', {}).get('bbox', {})
+        for axis, label in [(0, 'L1'), (1, 'W')]:
+            rows.num(f'Block {i+1} {label}', part.block[label], box['max'][axis]-box['min'][axis] if box else None, .005, block_source)
+        for label, bound in [('H', 'max'), ('H1', 'min')]:
+            rows.num(f'Block {i+1} {label}', part.block[label], box[bound][2] if box else None, .005, block_source)
+    for i in range(part.n_blocks):
+        name = f'Block {i+1}'
+        boxes = [bodies.get(name+suffix, {}).get('bbox') for suffix in (
+            '', ' front end envelope (appearance, approximate)',
+            ' rear end envelope (appearance, approximate)')]
+        actual = max(b['max'][0] for b in boxes)-min(b['min'][0] for b in boxes) if all(boxes) else None
+        rows.num(name+' L overall end envelope', part.block['L'], actual, .005, 'S17 p.161 Table 2-9-22 dust length' if part.dust else block_source)
+        box = boxes[0]
+        rail_box = bodies.get('Rail', {}).get('bbox', {})
+        if part.kind == 'block':
+            for index, side in enumerate(('left', 'right')):
+                actual = channel_margins[index] if index < len(channel_margins) else None
+                rows.num(name+' N '+side+' channel-side overhang', part.block['N'],
+                         actual, .005, block_source)
+        else:
+            # N is each overhang, not half the difference of nominal widths.
+            # Separate sides also detect a displaced block or rail.
+            for side, actual in (
+                    ('left', rail_box['min'][1]-box['min'][1] if box and rail_box else None),
+                    ('right', box['max'][1]-rail_box['max'][1] if box and rail_box else None)):
+                rows.num(name+' N '+side+' rail-side overhang', part.block['N'],
+                         actual, .005, block_source)
+    def omission(label, expected, body, source, reason):
+        # Like HNT: volume is evidence of a built body, not a dimension proxy.
+        volume = bodies.get(body, {}).get('volume_mm3')
+        # An unmodeled dimension remains a declaration even when no body was
+        # measured. Required bounds and holes above/below still fail separately.
+        rows.rows.append((GAP, label+' (body volume mm3 shown)', f'{expected:.4g}',
+                          '-' if volume is None else f'{volume:.4f}', '', source,
+                          'DECLARED GAP: '+reason+
+                          ' Shown value is body volume, not this dimension.'))
+
+    # No catalog field silently disappears from the proof requirements.
+    names = ([] if part.kind == 'block' else ['rails']) + ([part.series.lower()] if part.block else [])
+    for name in names:
+        for row in read_csv(DATA/(name+'.csv')):
+            if row['size'] != part.size: continue
+            for key, value in row.items():
+                if key in ('size', 'source', 'page', 'status'): continue
+                try: expected = float(value)
+                except (ValueError, TypeError): continue
+                if name == 'rails' and key in ('WR', 'HR', 'D', 'd', 'h', 'P', 'Es') and part.kind != 'block': continue
+                if name != 'rails' and key in ('W', 'H', 'H1', 'N'): continue
+                if name != 'rails':
+                    active = ('ca' if part.series == 'RGH' else 'cc') if part.load == 'C' else ('ha' if part.series == 'RGH' else 'hc')
+                    if '_' in key and not key.endswith('_'+active): continue
+                    if key == 'l' and part.series == 'RGH': continue
+                    if key in ('B', 'B1', 'C1', 'T', 'T1') or key == 'C' or key == 'C_'+active or key == 'L1_'+active or key == 'L_'+active: continue
+                if expected is not None:
+                    omission(name+' '+key, expected, 'Rail' if name == 'rails' and part.kind != 'block' else 'Block 1', row['source']+' '+row['page'], 'Feature not modeled independently; envelope checks do not prove this field.')
+    # The mounting-bolt column is text, so the numeric inventory above cannot
+    # discover its two printed dimensions. Hardware is not inserted: declare
+    # both requirements without treating the rail's bore as bolt evidence.
+    if part.kind != 'block':
+        rail_row = next(r for r in read_csv(DATA/'rails.csv') if r['size'] == part.size)
+        diameter, length = rail_row['bolt'].removeprefix('M').split('x')
+        for label, expected in (('nominal diameter', diameter), ('length', length)):
+            rows.rows.append((GAP, 'rail mounting bolt '+label, expected, '-', '',
+                              rail_source+'; mounting bolt for rail column',
+                              'DECLARED GAP: mounting bolts are not modeled; '
+                              'rail holes do not establish hardware dimensions.'))
+    source = rail_source
+    if part.kind != 'block':
+        holes = [h for h in hole_cylinders(faces.get('Rail', [])) if abs(h['axis'][2]) > .999]
+        rows.eq('rail cylindrical walls', 2*part.holes, len(holes), source)
+        for key, diameter in [('d', part.rail['d']), ('D', part.rail['D'])]:
+            candidates = sorted([h for h in holes if abs(2*h['radius']-diameter) < .005], key=lambda h: h['origin'][0])
+            rows.eq('rail '+key+' count', part.holes, len(candidates), source)
+            for i in range(part.holes):
+                hole = candidates[i] if i < len(candidates) else None
+                rows.num(f'rail {key} {i+1} diameter', diameter, 2*hole['radius'] if hole else None, .005, source)
+                rows.num(f'rail {key} {i+1} center X', part.end_distance+i*part.rail['P'], hole['origin'][0] if hole else None, .005, 'S17 p.165 Table 2-9-29 hole pitch and end distance')
+                rows.num(f'rail {key} {i+1} center Y', 0, hole['origin'][1] if hole else None, .005, source)
+        # Measure P and both end distances directly, rather than claiming that
+        # checking centers against parameters also proves the length rule.
+        through = sorted([h for h in holes if abs(2*h['radius']-part.rail['d']) < .005],
+                         key=lambda h: h['origin'][0])
+        complete = len(through) == part.holes and part.holes >= 2
+        box = bodies.get('Rail', {}).get('bbox', {})
+        for i in range(part.holes-1):
+            actual = through[i+1]['origin'][0]-through[i]['origin'][0] if complete else None
+            rows.num(f'rail P interval {i+1}', part.rail['P'], actual, .005,
+                     'S17 p.165 Table 2-9-29')
+        for label, expected, actual in [
+                ('E first', part.end_distance,
+                 through[0]['origin'][0]-box['min'][0] if complete and box else None),
+                ('E last', part.end_distance,
+                 box['max'][0]-through[-1]['origin'][0] if complete and box else None)]:
+            rows.num('rail '+label, expected, actual, .005,
+                     'S17 p.165 Table 2-9-29; L = (n-1)P + 2E')
+        rows.num('rail h counterbore depth', part.rail['h'], counterbore_depth, .005, source)
+    source = block_source
+    for i in range(part.n_blocks):
+        name = f'Block {i+1}'
+        holes = [h for h in hole_cylinders(faces.get(name, [])) if abs(h['axis'][2]) > .999]
+        rows.eq(name+' mounting hole count', 6, len(holes), source)
+        box = bodies.get(name, {}).get('bbox', {})
+        center = (box['min'][0]+box['max'][0])/2 if box else 0
+        b = part.block
+        expected = [(center+sign*b['C']/2, y*b['B']/2) for sign in (-1, 1) for y in (-1, 1)]
+        expected += [(center+sign*(b['C1'] or b['C'])/2, 0) for sign in (-1, 1)]
+        # Pair positions independently of the expected pattern: do not echo parameters.
+        outer = [h for h in holes if abs(h['origin'][1]) > .005]
+        inner = [h for h in holes if abs(h['origin'][1]) <= .005]
+        def span(group, axis, count):
+            return max(h['origin'][axis] for h in group)-min(h['origin'][axis] for h in group) if len(group) == count else None
+        width = box['max'][1]-box['min'][1] if box else None
+        pitch_b = span(outer, 1, 4)
+        for label, spec, actual in [
+                ('B', b['B'], pitch_b),
+                ('B1', b['B1'], (width-pitch_b)/2 if width is not None and pitch_b is not None else None),
+                ('C', b['C'], span(outer, 0, 4)),
+                ('C1' if b['C1'] else 'C center row', b['C1'] or b['C'], span(inner, 0, 2))]:
+            rows.num(name+' '+label, spec, actual, .005, source)
+        # B1 labels both edge margins. An averaged margin cannot detect a
+        # translated hole pattern with the correct B pitch.
+        complete_outer = len(outer) == 4 and bool(box)
+        for side, actual in (
+                ('left', min(h['origin'][1] for h in outer)-box['min'][1]
+                 if complete_outer else None),
+                ('right', box['max'][1]-max(h['origin'][1] for h in outer)
+                 if complete_outer else None)):
+            rows.num(name+' B1 '+side+' edge margin', b['B1'], actual,
+                     .005, source)
+        for j in range(6):
+            index = i*6+j
+            actual = mounting_depths[index] if index < len(mounting_depths) else None
+            label = f'{name} hole {j+1} nominal bore depth'
+            citation = block_source+('; l (nominal bore depth)' if part.series == 'RGH'
+                                     else '; T1 (nominal bore depth)')
+            if channel_breakthrough(part, j):
+                rows.gap(label, b['M_depth'], actual, citation,
+                         'The simplified rectangular rail channel interrupts the center bore. '
+                         'The printed depth requires the unfinished channel profile; '
+                         'no blind floor exists at the nominal depth.')
+            else:
+                rows.num(label, b['M_depth'], actual, .005, citation)
+        remaining = list(holes)
+        for j, (x, y) in enumerate(expected):
+            hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2+(h['origin'][1]-y)**2) if remaining else None
+            if hole: remaining.remove(hole)
+            for label, value, actual in [('M nominal diameter', float(b['M'][1:]), 2*hole['radius'] if hole else None), ('center X', x, hole['origin'][0] if hole else None), ('center Y', y, hole['origin'][1] if hole else None)]:
+                rows.num(f'{name} hole {j+1} {label}', value, actual, .005, source)
+    supplement = read_csv(DATA/'supplement.csv')
+    if part.kind != 'block':
+        # Rail mass is shared across both block series and load classes.
+        rail_row = next(r for r in supplement if r['size'] == part.size)
+        omission('RGR rail_kg_m', num(rail_row['rail_kg_m']), 'Rail',
+                 rail_row['source']+' '+rail_row['page'],
+                 'Mass not represented: roller tracks and internal reliefs are omitted. '
+                 'No cited density or mass match is claimed.')
+    if part.block:
+        block_row = next(r for r in supplement if r['size'] == part.size
+                         and r['series'] == part.series and r['load'] == part.load)
+        for i in range(part.n_blocks):
+            body = f'Block {i+1}'
+            for key in ('T', 'block_kg'):
+                omission(body+' '+key, num(block_row[key]), body,
+                         block_row['source']+' '+block_row['page'],
+                         'Mass not represented: roller tracks and internal reliefs are omitted; '
+                         'block end components are approximate envelopes with no material split. '
+                         'No cited density or mass match is claimed.' if key == 'block_kg'
+                         else 'Printed T feature is not modeled; nominal bore depth is checked separately '+
+                         ('against T1, not T.' if part.series == 'RGW' else 'against l, not T.'))
+    if part.block:
+        detail = next(r for r in supplement if r['size'] == part.size
+                      and r['series'] == part.series and r['load'] == part.load)
+        source = detail['source']+' '+detail['page']
+        for i in range(part.n_blocks):
+            name = f'Block {i+1}'
+            box = bodies.get(name, {}).get('bbox')
+            center = (box['min'][0]+box['max'][0])/2 if box else None
+            mounting = [h for h in hole_cylinders(faces.get(name, []))
+                        if abs(h['axis'][2]) > .999 and abs(h['origin'][1]) > .005]
+            for side, end in ((-1, 'front'), (1, 'rear')):
+                cylinders = hole_cylinders(faces.get(name+f' {end} end envelope (appearance, approximate)', []))
+                # K1 starts at the outer mounting-hole row; K2 starts at
+                # the steel body's end face. Use measured datums, not the
+                # nominal C/L1 values already checked elsewhere.
+                mounting_x = [h['origin'][0] for h in mounting]
+                hole_datum = (min(mounting_x) if side < 0 else max(mounting_x)) if len(mounting_x) == 4 else None
+                body_datum = box['min' if side < 0 else 'max'][0] if box else None
+                for axis, label, datum in ((2, 'K1', hole_datum),
+                                           (1, 'K2', body_datum)):
+                    group = [h for h in cylinders if abs(h['axis'][axis]) > .999]
+                    rows.eq(f'{name} {label} {end} axis count', 1, len(group), source)
+                    origin = group[0]['origin'] if len(group) == 1 else None
+                    actual = side*(origin[0]-datum) if origin and datum is not None else None
+                    rows.num(f'{name} {label} {end}', num(detail[label]), actual, .005, source)
+                    if axis == 1:
+                        rows.num(f'{name} H3 {end}', num(detail['H3']),
+                                 box['max'][2]-origin[2] if origin and box else None, .005, source)
+            grease = bodies.get(name+' grease fitting (appearance, approximate)', {}).get('bbox')
+            rows.num(name+' G', num(detail['G']),
+                     grease['max'][0]-grease['min'][0] if grease else None, .005, source)
+            # G is dimensioned from the front end face, not just the fitting's
+            # own bounds. Measure the end envelope datum too: a displaced
+            # end face must fail even when the fitting has not moved.
+            front = bodies.get(name+' front end envelope (appearance, approximate)', {}).get('bbox')
+            rows.num(name+' G front projection', num(detail['G']),
+                     front['min'][0]-grease['min'][0]
+                     if front and grease else None, .005, source)
+            rows.num(name+' H2', num(detail['H2']),
+                     box['max'][2]-(grease['max'][2]+grease['min'][2])/2 if box and grease else None,
+                     .005, source)
+    return rows
+
+
+def channel_breakthrough(part, hole_index):
+    """Declare center bores interrupted by the unfinished rectangular channel."""
+    return hole_index >= 4 and part.block['H']-part.block['M_depth'] <= part.rail['HR']
+
+
+def patterned_names(measurement, count):
+    """Identify pattern instances by seed family and measured longitudinal order.
+
+    Pattern-generated body names are opaque. The checker uses the names returned
+    by SolidCraft, never an assumed instance suffix or recipe coordinates.
+    Geometry checks still measure every instance independently.
+    """
+    suffixes = ('', ' front end envelope (appearance, approximate)',
+                ' rear end envelope (appearance, approximate)',
+                ' grease fitting (appearance, approximate)')
+    groups = {suffix: [] for suffix in suffixes}
+    for body in measurement['bodies']:
+        name = body['name']
+        if name == 'Rail':
+            continue
+        family = next((s for s in suffixes[1:] if s.strip() in name), '')
+        groups[family].append(body)
+    aliases = {'Rail': 'Rail'}
+    for suffix, bodies in groups.items():
+        if len(bodies) != count:
+            raise ValueError(f'Expected {count} patterned bodies for Block{suffix}; got {len(bodies)}')
+        bodies.sort(key=lambda b: (b['bbox']['min'][0]+b['bbox']['max'][0])/2)
+        for i, body in enumerate(bodies):
+            aliases[f'Block {i+1}'+suffix] = body['name']
+    if len(set(aliases.values())) != len(aliases):
+        raise ValueError('Patterned body names are not unique')
+    return aliases
+
+
+def check(part, design, out):
+    names = (['Rail'] if part.kind != 'block' else []) + [f'Block {i+1}'+suffix for i in range(part.n_blocks) for suffix in ('', ' front end envelope (appearance, approximate)', ' rear end envelope (appearance, approximate)', ' grease fitting (appearance, approximate)')]
+    aliases = {}
+    if part.n_blocks == 100:
+        discovery = run_measure(design, [{'command': 'inspect.measure', 'params': {}}],
+                                out, 'rg-instances')
+        aliases = patterned_names(discovery[0], part.n_blocks)
+    commands = [{'command': 'inspect.measure', 'params': {}}]
+    commands += [{'command': 'model.faces', 'params': {'body': name}} for name in names]
+    if part.kind != 'block':
+        r = part.rail
+        floor = [part.end_distance+(r['d']+r['D'])/4, 0, r['HR']-r['h']]
+        top = [part.end_distance+r['D']/2+1, 0, r['HR']]
+        commands.append({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': 'Rail', 'point': q} for q in (floor, top)]}})
+    # Each floor is selected at the bore axis. The neighbouring top face lies
+    # outside its nominal radius, so the measured separation is independent
+    # of the cylinder's unbounded surface origin.
+    for i in range(part.n_blocks):
+        b = part.block
+        center = 0 if part.kind == 'block' else (part.rail_length/2 + (i-(part.n_blocks-1)/2)*(b['L']+10))
+        positions = [(center+x*b['C']/2, y*b['B']/2) for x in (-1, 1) for y in (-1, 1)]
+        positions += [(center+x*(b['C1'] or b['C'])/2, 0) for x in (-1, 1)]
+        for x, y in positions:
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': f'Block {i+1}', 'point': point} for point in (
+                    [x, y, b['H']-b['M_depth']],
+                    [x, y+float(b['M'][1:])/2+1, b['H']])]}})
+    if part.kind == 'block':
+        b = part.block
+        # At the longitudinal center neither the end holes nor end envelopes
+        # interrupt the channel side wall. Both points lie on existing faces.
+        height = (b['H1']+part.rail['HR'])/2
+        for side in (-1, 1):
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': 'Block 1', 'point': [0, side*width/2, height]}
+                for width in (part.rail['WR'], b['W'])]}})
+    for command in commands:
+        params = command['params']
+        if 'body' in params:
+            params['body'] = aliases.get(params['body'], params['body'])
+        for item in params.get('items', []):
+            item['body'] = aliases.get(item['body'], item['body'])
+    result = run_measure(design, commands, out, 'rg')
+    reverse = {actual: canonical for canonical, actual in aliases.items()}
+    result[0]['bodies'] = [dict(body, name=reverse.get(body['name'], body['name']))
+                           for body in result[0]['bodies']]
+    faces = {}
+    for name, reply in zip(names, result[1:]):
+        faces[name] = reply['faces'] if isinstance(reply, dict) else reply[0]['faces']
+    offset = 1+len(names)
+    rail_depth = result[offset].get('distance_mm') if part.kind != 'block' else None
+    offset += int(part.kind != 'block')
+    return evaluate(part, result[0], faces, rail_depth,
+                    [reply.get('distance_mm') for reply in result[offset:offset+6*part.n_blocks]],
+                    [reply.get('distance_mm') for reply in result[offset+6*part.n_blocks:]])

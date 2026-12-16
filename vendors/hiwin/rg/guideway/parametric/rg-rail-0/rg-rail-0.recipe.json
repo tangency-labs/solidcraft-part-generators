@@ -1,0 +1,292 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_length",
+        "expression": "160.0",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_width",
+        "expression": "15",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_height",
+        "expression": "16.5",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_pitch",
+        "expression": "30",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_end",
+        "expression": "20.0",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_holes",
+        "expression": "5",
+        "unit": "",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_d",
+        "expression": "4.5",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_cb",
+        "expression": "7.5",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_cb_depth",
+        "expression": "5.7",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Guideway"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rail_length",
+        "width": "rail_width",
+        "height": "rail_height",
+        "corner": [
+          0,
+          "-rail_width/2",
+          0
+        ],
+        "operation": "new",
+        "body_name": "Rail",
+        "name": "Rail envelope"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "rail_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "RailHole"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "rail_end",
+          0
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "RailHole",
+        "diameter": "rail_d",
+        "type": "counterbore",
+        "cb_diameter": "rail_cb",
+        "cb_depth": "rail_cb_depth",
+        "targets": [
+          "Rail"
+        ],
+        "name": "RailHoleSeed"
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "features": [
+          "RailHoleSeed"
+        ],
+        "dir1": [
+          1,
+          0,
+          0
+        ],
+        "count1": "rail_holes",
+        "spacing1": "rail_pitch",
+        "name": "Rail mounting pattern"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "rail_length",
+          "rail_width",
+          "rail_height",
+          "rail_pitch",
+          "rail_end",
+          "rail_holes",
+          "rail_d",
+          "rail_cb",
+          "rail_cb_depth"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGR15R160",
+        "values": {
+          "param:rail_length": "160.0",
+          "param:rail_width": "15",
+          "param:rail_height": "16.5",
+          "param:rail_pitch": "30",
+          "param:rail_end": "20.0",
+          "param:rail_holes": "5",
+          "param:rail_d": "4.5",
+          "param:rail_cb": "7.5",
+          "param:rail_cb_depth": "5.7"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGR25R990",
+        "values": {
+          "param:rail_length": "990.0",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "15.0",
+          "param:rail_holes": "33",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGR35R1000H",
+        "values": {
+          "param:rail_length": "1000.0",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "20.0",
+          "param:rail_holes": "25",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGR45R570P",
+        "values": {
+          "param:rail_length": "570.0",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "22.5",
+          "param:rail_holes": "11",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGR55R780",
+        "values": {
+          "param:rail_length": "780.0",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "30.0",
+          "param:rail_holes": "13",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGR65R1270P",
+        "values": {
+          "param:rail_length": "1270.0",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "35.0",
+          "param:rail_holes": "17",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22"
+        }
+      }
+    }
+  ]
+}

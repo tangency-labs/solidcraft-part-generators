@@ -1,0 +1,46 @@
+# HIWIN RG roller type linear guideway
+
+`hiwin.rg.guideway` 0.1.0 builds catalog envelope models of RGR rails,
+RGH-CA/HA square blocks and RGW-CC/HC flange blocks, alone or on a rail.
+Source: HIWIN Linear Guideway G99TE24-2410 (2024), pp.152-168.
+Status: needs review. Not made, endorsed or checked by HIWIN.
+
+## Coverage
+
+All 30 printed block rows and SS (default), ZZ, DD and KK lengths are
+represented by 120 configuration rows. Rail lengths span 100-4000 mm;
+nonstandard end distances follow p.165. Assemblies support explicit counts
+1, 2, 3, 7 and 100. E, E2, RC, preload, precision and matched-rail suffixes
+carry metadata; only dust options change the block envelope.
+
+`codes.txt` selects configuration rows, every rail size, length endpoints and
+option examples. Python tests exercise the full suffix grammar and computed
+lengths without building geometry.
+
+## Checks
+
+The independent checker reads catalog data and measures envelopes, nominal
+mounting bores, hole patterns, rail pitch, end distances and counterbores,
+plus printed port locations. Tests cover missing evidence and displaced or
+incorrect dimensions. Geometry validation and public proofs require CI and
+maintainer review; no check records or preview are supplied here.
+
+## Gaps
+
+Drawn-only profiles, flange thickness T, rail mounting bolts, mass and drawing
+overlays remain declared GAPs. No density is assumed. Center mounting bores
+intersected by the rectangular rail channel are GAPs: on RGW20HC the printed
+T1 is 10 mm and the interrupted bore measures 9 mm. The checker preserves
+both values and fails missing evidence or incorrect outer bores.
+
+End-component transverse envelopes, grease fitting shapes, port diameters and
+depths and 10 mm block spacing are appearance, approximate. Seals, roller
+tracks, chamfers and thread helices are not modeled.
+
+## Out of scope
+
+RGL, RGS and RGF body types and bottom-mounted T rails are refused. Stainless
+codes, unsupported precision/preload combinations, unknown accessories and
+counts outside the explicit recipes are refused with catalog-specific rules.
+E, E2 and RC special geometry is not modeled. No additional part types are
+claimed by the design templates.

@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "rg-rail-0"
+name = "HIWIN RG rail"
+license = "CC0-1.0"
+model = "rg-rail-0.sc"
+
+[parameters]
+series = { type = "choice", values = ["RGR"] }
+ordering_code = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9+/.]" }
+
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."RGR15R160"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGR25R990"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGR35R1000H"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGR45R570P"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGR55R780"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGR65R1270P"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
