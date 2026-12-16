@@ -375,6 +375,23 @@ def planes(faces, axis):
         normal, centroid = face.get('plane_normal'), face.get('centroid')
         if face.get('surface_type') != 'plane' or not normal or not centroid:
             continue
+        # Blind side-port end disks are not rail-clearance walls.
+        # Identify them from measured geometry, without catalog dimensions.
+        disk = False
+        for wall in faces:
+            cylinder = wall.get('cylinder')
+            if axis != 0 or not cylinder or 'area' not in face:
+                continue
+            direction = cylinder['axis']
+            if abs(direction[axis]) < 1-1e-7:
+                continue
+            if (all(abs(centroid[i]-cylinder['origin'][i]) < 1e-7
+                    for i in range(3) if i != axis)
+                    and abs(face['area']-math.pi*cylinder['radius']**2) < 1e-7):
+                disk = True
+                break
+        if disk:
+            continue
         length = math.sqrt(sum(v*v for v in normal))
         if length and abs(normal[axis])/length > 1-1e-7:
             out.append((1 if normal[axis] > 0 else -1, centroid[axis], centroid))

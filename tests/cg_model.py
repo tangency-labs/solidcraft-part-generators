@@ -11,6 +11,7 @@ import importlib.util
 import itertools
 import json
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -188,6 +189,16 @@ def solidify(ops):
                 beyond[axis] += sign
                 if tuple(beyond) not in solid:
                     boundary.setdefault(cell[axis] + (sign > 0), set()).add((cell[u], cell[v]))
+                    # Every exposed box cell contributes its boundary edges.
+                    corners = []
+                    for du, dv in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                        point = [0, 0, 0]
+                        point[axis] = grid[axis][cell[axis] + (sign > 0)]
+                        point[u], point[v] = grid[u][cell[u]+du], grid[v][cell[v]+dv]
+                        corners.append(point)
+                    for a, b in zip(corners, corners[1:] + corners[:1]):
+                        edges.append(dict(start=a, mid=[(x+y)/2 for x, y in zip(a,b)],
+                                          end=b, length=math.dist(a,b)))
             for plane, todo in boundary.items():
                 while todo:
                     stack, area, moment = [todo.pop()], 0, [0, 0]
@@ -207,7 +218,7 @@ def solidify(ops):
                     centroid[u], centroid[v] = moment[0] / area, moment[1] / area
                     normal = [0, 0, 0]
                     normal[axis] = sign
-                    faces.append(dict(surface_type='plane', plane_normal=normal, centroid=centroid))
+                    faces.append(dict(surface_type='plane', plane_normal=normal, centroid=centroid, area=area))
 
     def material(point):
         cell = []
@@ -229,9 +240,25 @@ def solidify(ops):
             lo[axis], hi[axis] = min(lo[axis], start), max(hi[axis], end)
             centroid = list(base)
             faces.append(dict(surface_type='plane', plane_normal=[-d for d in direction],
-                              centroid=centroid))
+                              centroid=centroid, area=math.pi*radius**2))
             continue
         if axis != 2:
+            # Side ports end in material at one end and open at the other.
+            for level, sign in ((start, 1), (end, -1)):
+                point = list(base)
+                point[axis] = level
+                probe = list(point)
+                probe[axis] -= sign * 1e-5
+                if material(probe):
+                    normal = [0, 0, 0]
+                    normal[axis] = sign
+                    faces.append(dict(surface_type='plane', plane_normal=normal,
+                                      centroid=point, area=math.pi*radius**2))
+                for edge in circle(0, 0, level, radius):
+                    for key in ('start', 'mid', 'end'):
+                        x, y, z = edge[key]
+                        edge[key] = [z, base[1]+x, base[2]+y]
+                    edges.append(edge)
             continue
         # The part of this hole in material, less any larger coaxial hole.
         marks = sorted({start, end, *[z for z in grid[2] if start < z < end]})
@@ -248,6 +275,22 @@ def solidify(ops):
                 high = min(high, other[2])
         for z in (low, high):
             edges.extend(circle(base[0], base[1], z, radius))
+        # A blind floor or a counterbore's annular floor faces the opening.
+        if low > lo[2] + 1e-7:
+            smaller = [r for _, (b, a, r, h) in cylinders
+                       if a == axis and r < radius and b[:2] == base[:2]
+                       and b[2] <= low < b[2]+h]
+            area = math.pi*(radius**2 - (max(smaller)**2 if smaller else 0))
+            faces.append(dict(surface_type='plane', plane_normal=[0,0,1],
+                              centroid=[base[0],base[1],low], area=area))
+    # Split cylindrical walls and mix kernel enumeration order deterministically.
+    split = []
+    for face in faces:
+        if 'cylinder' in face:
+            split.append(dict(face, cylinder=dict(face['cylinder'])))
+    faces.extend(split)
+    random.Random(71).shuffle(faces)
+    random.Random(93).shuffle(edges)
     return (lo, hi), faces, edges
 
 

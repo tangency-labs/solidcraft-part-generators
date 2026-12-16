@@ -204,6 +204,36 @@ class CGModels(unittest.TestCase):
         rows = check.evaluate_block(part, measurement, faces, components[0][2]).rows
         self.assertEqual([r[1] for r in rows if not r[0]], ['block.H3'])
 
+    def test_blind_port_floors_do_not_become_tunnel_walls(self):
+        for model in BLOCKS:
+            part, measurement, components = cg_model.model(model + 'Z0C')
+            body, faces, edges = components[0]
+            floors = [f for f in faces if f.get('surface_type') == 'plane'
+                      and abs(f['plane_normal'][0]) == 1
+                      and any(c.get('cylinder') and c['cylinder']['axis'] == [1, 0, 0]
+                              and abs(f.get('area', 0)-3.141592653589793*c['cylinder']['radius']**2) < 1e-7
+                              for c in faces)]
+            self.assertTrue(floors, model)
+            self.assert_no_failure(model + 'Z0C')
+            # Additional blind-port floors at nearby X stations must not
+            # replace the rail-clearance walls, even when listed first.
+            from copy import deepcopy
+            decoys = deepcopy(floors)
+            for face in decoys:
+                face['centroid'][0] += .17
+            rows = check.evaluate_block(part, body, decoys + faces, edges).rows
+            self.assertEqual([r[1] for r in rows if not r[0]], [], model)
+            # Removing a real tunnel wall cannot borrow a port end disk.
+            tunnel = check.planes(faces, 0)
+            left = [coordinate for sign, coordinate, _ in tunnel
+                    if sign > 0 and coordinate < 0]
+            self.assertTrue(left)
+            missing = [f for f in faces if not
+                       (f.get('plane_normal') == [1, 0, 0]
+                        and abs(f['centroid'][0]-left[0]) < 1e-7)]
+            values, _ = check.block_measurements(body, missing, edges)
+            self.assertNotIn('block.N', values)
+
     def test_missing_block_geometry_fails(self):
         part, measurement, _ = cg_model.model('CGH25CAZ0C')
         rows = check.evaluate_block(part, measurement, [], []).rows
