@@ -2,12 +2,104 @@
 import importlib
 import unittest
 
+from runtime import fieldtemplate
+from runtime.table import read_csv
+
 n = importlib.import_module('vendors.misumi.hnt.nut.src.nut')
 c = importlib.import_module('vendors.misumi.hnt.nut.src.check')
 t = importlib.import_module('vendors.misumi.hnt.nut.src.tables')
 
 
 class HNT(unittest.TestCase):
+    def test_fieldtemplate_reader_matches_checker(self):
+        """Mirror each generator.rhai after matching, using only its own tables.
+
+        Exhaust all printed type/thread products (including cross-size threads),
+        defaults and refusal probes. These small products need no sampling cap.
+        Template misses never enter Rhai, so compare exact messages only after
+        a match; codes outside every template must still be checker refusals.
+        """
+        root = n.DATA.parent
+        readers = []
+        samples = {}
+        for line in (root / 'codes.txt').read_text().splitlines():
+            code = line.partition('#')[0].strip()
+            if code:
+                samples[code.lstrip('!')] = not code.startswith('!')
+
+        for design in sorted((root / 'parametric').iterdir()):
+            templates = fieldtemplate.load(design)
+            types = {r['key']: r for r in read_csv(design / 'tables/types.csv')}
+            sizes = {r['key']: r for r in read_csv(design / 'tables/sizes.csv')}
+            readers.append((design.name, templates, types, sizes))
+            threads = {m for row in list(types.values()) + list(sizes.values())
+                       for m in row.get('threads', '').split('|') if m}
+            for typ in types:
+                for suffix in [''] + ['-' + m for m in sorted(threads | {'0', '03', '999'})]:
+                    samples.setdefault(typ + suffix, None)
+
+        def reader(name, fields, types, sizes):
+            # Branches follow the corresponding Rhai resolve(), not src readers.
+            typ = fields['part_type'].upper()
+            row = types.get(typ)
+            if row is None:
+                raise ValueError(n.REFUSAL)
+            size = row['size']
+            m = fields.get('m')
+            if name == 'hnst-stopper':
+                if m is not None:
+                    raise ValueError(n.REFUSAL)
+                return typ, size, typ, 0
+            explicit = m is not None
+            if m is None:
+                if name not in ('hnt-nut', 'hnta-nut'):
+                    raise ValueError(n.REFUSAL)
+                m = row['default_m']
+                if m == 'NONE':
+                    raise ValueError(n.REFUSAL)
+            m = str(m)
+            if name in ('hntu-nut', 'shntu8-nut'):
+                sold = row['threads'].split('|')
+            else:
+                sold = sizes[size]['threads'].split('|')
+            if name == 'hnt-nut':
+                if typ in ('HNTTSS6', 'HNTTZ6'):
+                    sold = ['6']
+                if typ in ('HNTTSS8', 'HNTTZ8'):
+                    sold = ['8']
+            if name == 'hnta-nut':
+                if typ in ('HNTASS6', 'HNTAZ6', 'HNTAV6'):
+                    sold = ['6']
+                if typ in ('HNTASS8', 'HNTAZ8', 'HNTAV8'):
+                    sold = ['8']
+            if m not in sold or (name == 'shnte-nut' and typ == 'HNTE8' and m == '3'):
+                raise ValueError(n.REFUSAL)
+            return typ + ('-' + m if explicit else ''), size, typ, int(m)
+
+        for code, expected in samples.items():
+            for spelling in (code, code.lower()):
+                with self.subTest(code=spelling):
+                    matches = [(name, match[1], types, sizes)
+                               for name, templates, types, sizes in readers
+                               if (match := templates.match(spelling)) is not None]
+                    self.assertLessEqual(len(matches), 1, 'ambiguous design ownership')
+                    try:
+                        part = n.parse(spelling)
+                    except ValueError as checker:
+                        self.assertIsNot(expected, True)
+                        for name, fields, types, sizes in matches:
+                            with self.assertRaises(ValueError) as routed:
+                                reader(name, fields, types, sizes)
+                            self.assertEqual(str(routed.exception), str(checker))
+                    else:
+                        self.assertIsNot(expected, False)
+                        self.assertEqual(len(matches), 1)
+                        name, fields, types, sizes = matches[0]
+                        self.assertEqual(reader(name, fields, types, sizes),
+                                         (part.code, part.size, part.part_type, part.m))
+                        if hasattr(part, 'design_name'):
+                            self.assertEqual(name, part.design_name)
+
     def test_every_printed_code_and_default(self):
         for s, threads in [('6', (3, 4, 5, 6)), ('8', (4, 5, 6, 8))]:
             for prefix in ('', 'PACK-'):

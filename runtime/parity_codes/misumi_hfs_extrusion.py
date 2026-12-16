@@ -91,7 +91,7 @@ def codes(gen, n, seed=20261208):
                 add(f"{t}-{prof}-500", "invalid: type not sold in this profile")
                 add(f"K{t}-{prof}-4000", "invalid: K type not sold in this profile")
         for t in OTHER_TYPES:
-            add(f"{t}-{prof}-500", "invalid: valid catalogue type, not drawn")
+            add(f"{t}-{prof}-500", "invalid: valid catalog type, not drawn")
         for L in (lmin - step, lmin - 1, 0.0, lmax + step, lmax + 1, 99999.0, 100.25, 100.3, 123.4, 500.75, 1000.1):
             add(f"{t0}-{prof}-{_fmt(L)}", "invalid: length out of range or off the step")
         add(f"{t0}-{prof}", "invalid: no length")
@@ -112,7 +112,7 @@ def codes(gen, n, seed=20261208):
         add(f"{t0}-{prof}-500-LCQ", "invalid: unknown alteration")
         add(f"{t0}-{prof}-500-L", "invalid: unknown alteration")
         add(f"{t0}-{prof}-500-LCHH", "invalid: unknown alteration")
-        add(f"{t0}-{prof}-500-ltp", "valid" if p["tap_thread"] else "invalid: end tapping not modelled on this profile")
+        add(f"{t0}-{prof}-500-ltp", "valid" if p["tap_thread"] else "invalid: end tapping not modeled on this profile")
         add(f"{t0.lower()}-{prof}-500", "valid")
         add(f"  {t0}-{prof}-500 ", "valid")
         for t in sold:
@@ -180,8 +180,8 @@ def codes(gen, n, seed=20261208):
             add(f"{t}-20-500", "invalid: malformed profile")
         add(f"{t}-202020-500", "invalid: malformed profile")
     for t in ("NFS6", "HFS6"):
-        for q in ("30300",):         # the valid 6 series size that is not modelled yet
-            add(f"{t}-{q}-500", "invalid: valid size, not modelled yet")
+        for q in ("30300",):         # the valid 6 series size that is not modeled yet
+            add(f"{t}-{q}-500", "invalid: valid size, not modeled yet")
     for c in ("ABC5-2020-500", "HFS7-2020-500", "HFS-2020-500", "5-2020-500", "KK" + alltypes[0] + "-2020-500", "HFS5_2020_500",
               "", "HFS5", "HFS5-2020-abc", "HFS5-2020--500", "HFS5-2020-500-LTP-"):
         add(c, "invalid: malformed code")

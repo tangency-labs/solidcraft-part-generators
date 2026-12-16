@@ -263,6 +263,9 @@ Most parts after the first are a new row in a design that already exists. The de
 - **Proof hooks** (`src/proof.py`, the MISUMI extrusion's is the example):
   - `drawing(code)`: the PDF URL, the page index, a clip rectangle in page points, the outline's line width, the printed overall
     size the scale comes from, and the section plane (`plane`, `at`).
+    For artwork explicitly borrowed from another size, return `borrowed_drawing` with
+    `vendor`, `drawn`, `requested`, and printed `page` (see `docs/designs.md`).
+    The overlay becomes informational; dimension and spec checks still apply.
   - `dimensions(code, section, drawing)`: one row per dimension, with its tier, the printed value, the value measured on the
     drawing, ours, and the tolerance.
   - `independent(code, section, build)`: values the source publishes that the design was **not built from**. Examples:

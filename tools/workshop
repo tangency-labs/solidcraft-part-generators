@@ -2,24 +2,20 @@
 """Build reproducible version-2 folder archives and proposed Workshop listings."""
 import argparse
 import csv
-import datetime
 import hashlib
 import io
 import json
 import math
-import os
 from pathlib import Path
 import re
-import subprocess
-import tempfile
 import sys
 import tomllib
-import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from runtime import provenance, registry, model
-from runtime.fieldtemplate import load
+from runtime.fieldtemplate import load, prefixes
+from runtime.archive import source_epoch, write_zip
 
 # Set this to the first release carrying the generator engine when that release is known.
 ENGINE_MIN_SOLIDCRAFT = "0.55.0"
@@ -35,6 +31,7 @@ def keys(obj, allowed):
 
 
 PACKAGE_EXTS = {'.toml', '.rhai', '.csv', '.sc', '.md'}
+BUILD_STAMP = '.model-stamp'   # runtime/model.py leaves it beside a built model; it is never packed
 
 
 def check_file(folder, path):
@@ -80,7 +77,7 @@ def validate(folder, source=False):
         check_file(folder, path)
         if path.is_file():
             name = path.relative_to(folder).as_posix()
-            require(name == recipe or path.suffix.lower() in PACKAGE_EXTS,
+            require(name in (recipe, BUILD_STAMP) or path.suffix.lower() in PACKAGE_EXTS,
                     'invalid package extension: ' + name)
     files = {'generator.toml': raw}
     if model is not None:
@@ -116,7 +113,12 @@ def validate(folder, source=False):
     for t in templates:
         keys(t, {'pattern','description','fields'})
         require(len(t['pattern']) <= 256, 'template length')
-    load(folder)  # Existing pure-Python field-template parser; no Rhai or CLI.
+    parsed = load(folder)  # Existing pure-Python field-template parser; no Rhai or CLI.
+    for index, template in enumerate(parsed.templates, 1):
+        found = prefixes(template)
+        require(found and all(found),
+                f"package {m['id']} template {index} {templates[index - 1]['pattern']!r}: "
+                "must yield non-empty ordering-code prefixes")
     require(len(m.get('rows', {})) <= 5000, 'row count')
     for r in m.get('rows', {}).values():
         keys(r, {'source','page','status','note','description'})
@@ -160,15 +162,8 @@ def build(g, folder, out, lib, epoch):
     m, files = package_files(g, folder)
     version = g.manifest['version']
     asset = f"{m['id']}-{version}.zip"
-    when = datetime.datetime.fromtimestamp(max(epoch, 315532800), datetime.timezone.utc).timetuple()[:6]
     buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for name, data in sorted(files.items()):
-            info = zipfile.ZipInfo(m['id'] + '/' + name, when)
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            info.compress_type = zipfile.ZIP_DEFLATED
-            z.writestr(info, data, compresslevel=9)
+    write_zip(buffer, {m['id'] + '/' + name: data for name, data in files.items()}, epoch)
     data = buffer.getvalue()
     digest = hashlib.sha256(data).hexdigest()
     listing = dict(id=m['id'], kind='generator', label=m['name'], name=m['name'], version=version,
@@ -196,7 +191,7 @@ def main():
     a = ap.parse_args()
     lib = tomllib.loads((ROOT/'library.toml').read_text())
     require(not a.tag or a.tag == 'v'+lib['version'], 'tag does not match library version')
-    epoch = int(os.environ.get('SOURCE_DATE_EPOCH') or subprocess.check_output(['git','log','-1','--format=%ct'], cwd=ROOT))
+    epoch = source_epoch()
     listings, seen, pending = [], set(), 0
     for g in registry.generators():
         if provenance.badge(g)[0] is None:

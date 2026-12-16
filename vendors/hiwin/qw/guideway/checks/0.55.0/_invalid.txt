@@ -1,0 +1,14 @@
+QWH15CAZAC	p.120: the model size must be 17, 21, 27 or 35
+QWH17CCZAC	pp.129-130: the square block is QWH-CA and the flange block is QWW-CC
+QWW21CAZAC	pp.129-130: the square block is QWH-CA and the flange block is QWW-CC
+QWW27CCZBC	p.120: an interchangeable block is preload Z0 or ZA
+QWH35CAZASP	p.120: an interchangeable block is precision C, H or P
+QWH27CAEZAC	p.120: E is a special block; its dimensions come from the manufacturer
+QWH27CAZAC+RC	p.120: RC is a rail or matched-set option, not a block option
+QWH17CAZAC+DD+KK	`QWH17CAZAC+DD+KK` is not a HIWIN QW rails with blocks ordering code
+QWW27CCE2R1600EZAPII+KK+RC	p.120: E is a special block; its dimensions come from the manufacturer
+QWH35CA9R600ZAC	p.120: that many blocks with their grease fittings do not fit on this rail length
+QWH17CA0R310ZAC	p.120: the number of blocks per rail is at least 1
+WER21R130P	`WER21R130P` is not a HIWIN QW rails with blocks ordering code
+QWR27R220H	`QWR27R220H` is not a HIWIN QW rails with blocks ordering code
+QWH35CA1R171ZAC	p.128: this length leaves the end hole breaking out of the rail; a custom E is needed
