@@ -127,6 +127,22 @@ class ShoulderTests(unittest.TestCase):
                     for key in ('length', 'width', 'height', 'distance', 'diameter'):
                         if key in p:
                             self.assertGreater(ev(p[key]), 0, (name, p.get('name'), key))
+            # Every resolved configuration and the unconfigured recipe:
+            # side cuts end at H-T; the upper bevel changes only the top.
+            for side in ('Left', 'Right'):
+                cut = next(c['params'] for c in commands
+                           if c['params'].get('name') == 'SideStep'+side)
+                bottom = ev(cut['corner'][2]) + ev(cut['height'])
+                self.assertAlmostEqual(bottom, values['block_h']-values['side_t'])
+                top = values['block_h']
+                if not row.get('suppress:UpperCorner'+side, False):
+                    top -= .5
+                centroid = (bottom+top)/2
+                area = (top-bottom)*values['steel_l']
+                self.assertAlmostEqual(values['block_h']-centroid+area/(2*values['steel_l']),
+                                       values['side_t'])
+                if name != 'defaults':
+                    self.assertEqual(values['side_t'], float(BLOCKS[name.split('_')[0]]['T']))
             if name.startswith('WEW') or name == 'defaults':
                 # Core separation still obeys steel_w. Added shoulder steel is
                 # bored completely below the printed threaded flange thickness.

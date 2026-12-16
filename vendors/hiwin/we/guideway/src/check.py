@@ -352,9 +352,12 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
         outer = [f for f in block_faces if f.get('plane_normal')
                  and abs(f['plane_normal'][0]) > .999999
                  and edge is not None and abs(f['centroid'][0] - edge) < TOL]
-        # Outer side faces are rectangular over the steel length: their
-        # centroids bisect the top-to-step height (QH side-face datum).
-        depths = [2 * (z1 - f['centroid'][2]) for f in outer]
+        # S1 p.73 dimensions T from the top mounting land to the side
+        # step, not from the beveled edge. The rectangular side's area/L1
+        # gives its actual height even when the upper bevel truncates it.
+        length = difference(y1, y0)
+        depths = [z1 - (f['centroid'][2] - f['area'] / (2 * length))
+                  for f in outer if f.get('area') is not None and length and length > 0]
         num('T ' + side, spec['T'], depths[0] if len(depths) == 1 else None)
 
     # Mounting holes, located by their own cylindrical walls.

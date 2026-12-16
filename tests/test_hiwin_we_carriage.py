@@ -111,6 +111,15 @@ def run(part):
             else:
                 for target in p['targets']:
                     body = bodies[target]
+                    if p['name'].startswith('UpperCorner'):
+                        for f in body['faces']:
+                            if f.get('area') and abs(f['plane_normal'][0]) == 1:
+                                edge = f['centroid'][0]
+                                levels = [z for x, z in polygon if abs(x-edge) < 1e-9]
+                                if levels:
+                                    removed = body['high'][2] - min(levels)
+                                    f['centroid'][2] -= removed / 2
+                                    f['area'] -= removed * (body['high'][1]-body['low'][1])
                     y = (body['low'][1]+body['high'][1])/2
                     for a,b in zip(polygon, polygon[1:]+polygon[:1]):
                         if max(a[1], b[1]) <= body['low'][2]:
@@ -130,7 +139,9 @@ def run(part):
                 body = bodies[target]
                 if p['name'].startswith('SideStep'):
                     edge = body['low'][0] if p['name'].endswith('Left') else body['high'][0]
-                    face(target, plane(0, [edge, (low[1]+high[1])/2, (high[2]+body['high'][2])/2]))
+                    level = plane(0, [edge, (low[1]+high[1])/2, (high[2]+body['high'][2])/2])
+                    level['area'] = (body['high'][2]-high[2]) * (body['high'][1]-body['low'][1])
+                    face(target, level)
                 elif p['name'] == 'RailChannel':
                     y = (body['low'][1] + body['high'][1]) / 2
                     face(target, plane(0, [low[0], y, (body['low'][2] + high[2]) / 2]))
@@ -207,6 +218,21 @@ class Recipe(unittest.TestCase):
             for option in ('', '+ZZ', '+KK', '+DD'):
                 with self.subTest(code=model + option):
                     self.assertEqual(failures(rows(model + 'Z0C' + option)), [])
+
+    def test_beveled_side_face_measures_land_to_step_and_rejects_displacement(self):
+        # Real model.faces fields: the upper bevel ends at 26.5, while
+        # the top land is 27 and the step is 17 (S1 p.73, S2 corners).
+        for sign in (-1, 1):
+            for shift in (0, .1):
+                def edit(bodies, faces):
+                    for f in faces['Block']:
+                        if f.get('plane_normal') and abs(f['centroid'][0]-sign*31) < .005:
+                            f.update(area=492.1-shift*51.8,
+                                     centroid=[sign*31, 0, 21.75+shift/2])
+                result = rows('WEH27CAZAP', edit)
+                label = 'T left' if sign < 0 else 'T right'
+                row = next(r for r in result if r[1] == label)
+                self.assertEqual(row[0], shift == 0)
 
     def test_side_step_and_thread_depth_are_independent(self):
         for model in MODELS:
