@@ -5,6 +5,71 @@ from math import isfinite
 # Absolute measurement allowance in mm; does not change printed H7 limits.
 BORE_MEASUREMENT_EPSILON = 1e-6
 
+def set_screw_rows(part, faces):
+    """Read radial cylinder walls, including their signed physical half rays.
+
+    Axis origins alone cannot distinguish a tap on the opposite side of the
+    shaft. Face centroids establish the side; projected axis lines establish
+    station and intersection with the shaft axis. Split walls are deduplicated.
+    """
+    from math import sqrt, degrees, acos
+    rows = Rows()
+    source = part.spec['source']+' p.'+part.spec['page']
+    long = part.type_spec['long_sleeve'] == 'true'
+    at = float(part.spec['long_screw_at' if long else 'screw_at'])
+    stations = 2 if long and int(part.size.rstrip('M')) >= 16 else 1
+    holes = hole_cylinders([f for f in faces if f.get('cylinder') and
+                            abs(f['cylinder']['axis'][0]) < .9])
+    rows.eq('set-screw tap count', 2*stations, len(holes), source)
+    measured = []
+    for station in range(stations):
+        pair = sorted(holes, key=lambda h: abs(h['origin'][0]-(station+1)*at))[:2]
+        # Choose by angular family, not diameter or expected station.
+        pair = sorted(pair, key=lambda h: h['axis'][1]*h['axis'][2])
+        measured.append(pair)
+        for side in range(2):
+            h = pair[side] if len(pair) == 2 else None
+            label = f'set-screw {station+1}.{side+1}'
+            rows.num(label+' diameter M', float(part.spec['thread_d']),
+                     2*h['radius'] if h else None, .005, source)
+            rows.num(label+' station', (station+1)*at,
+                     h['origin'][0] if h else None, .005, source)
+            expected = [0, -1/sqrt(2), (1 if side == 0 else -1)/sqrt(2)]
+            direction = None
+            if h:
+                matching = [f for f in faces if f.get('cylinder') and
+                            len(hole_cylinders([f, {'cylinder':h}])) == 1]
+                centroids = [f['centroid'] for f in matching if 'centroid' in f]
+                if centroids:
+                    sign = 1 if sum(sum(c[i]*h['axis'][i] for i in (1,2)) for c in centroids) > 0 else -1
+                    direction = [sign*v for v in h['axis']]
+            for i, coordinate in enumerate('XYZ'):
+                rows.num(label+' direction '+coordinate, expected[i],
+                         direction[i] if direction else None, 1e-6, source)
+            rows.num(label+' radial axis offset', 0,
+                     sqrt(sum(h['origin'][i]**2 for i in (1,2))) if h else None,
+                     .005, source)
+        angle = None
+        if len(pair) == 2:
+            dot = abs(sum(a*b for a,b in zip(pair[0]['axis'],pair[1]['axis'])))
+            angle = degrees(acos(min(1, dot))) if isfinite(dot) else None
+        rows.num('set-screw angular separation' if station == 0 else 'second set-screw angular separation',
+                 90, angle, .0001, source)
+    first = measured[0][0] if len(measured[0]) == 2 else None
+    rows.num('set-screw axial station '+('l1' if long else 'l'), at,
+             first['origin'][0] if first else None, .005, source)
+    rows.num('set-screw thread M', float(part.spec['thread_d']),
+             2*first['radius'] if first else None, .005, source)
+    if stations == 2:
+        second = measured[1][0] if len(measured[1]) == 2 else None
+        rows.num('second set-screw axial station', 2*at,
+                 second['origin'][0] if second else None, .005, source,
+                 'Two successive l1 intervals end on the tap axes in the side view.')
+        rows.num('set-screw axial station spacing l1', at,
+                 second['origin'][0]-first['origin'][0] if first and second else None,
+                 .005, source)
+    return rows
+
 def evaluate(part, measurement, faces, flange_thickness=None, square_width=None):
     r = Rows()
     s = part.spec
@@ -86,32 +151,13 @@ def evaluate(part, measurement, faces, flange_thickness=None, square_width=None)
                        'DECLARED GAP: nominal mounting cylinders only; thread helices not modeled.'))
     if part.square:
         r.num('square flange width K', float(s['square_width']), square_width, .005, source)
-    screw_key = 'long_screw_at' if long else 'screw_at'
-    station_label = 'set-screw axial station '+('l1' if long else 'l')
-    for key, label in ((screw_key, station_label), ('thread_d', 'set-screw thread M')):
-        r.rows.append(('GAP', label, s[key], '-', '', source,
-                       'DECLARED GAP: printed catalog '+('l1' if long else 'l')+
-                       ' station and M coarse thread; taps omitted. '
-                       'No measured pass claimed.'))
-    if long and int(part.size.rstrip('M')) >= 16:
-        # The long-sleeve side view repeats l1 between the two tap stations.
-        # Keep the spacing and second station visible even while taps are omitted.
-        spacing = float(s['long_screw_at'])
-        for label, expected in (('set-screw axial station spacing l1', spacing),
-                                ('second set-screw axial station', 2*spacing)):
-            r.rows.append(('GAP', label, f'{expected:g}', '-', '', source,
-                           'DECLARED GAP: taps omitted. Second station is 2*l1 from the mounting face; '
-                           'both l1 intervals are printed in the long-sleeve side view.'))
+    r.rows.extend(set_screw_rows(part, faces).rows)
     # These manufacturing requirements cannot be inferred from ideal CAD faces.
     for label, expected, reason in (
         ('bore surface roughness', '1.6', 'Surface texture is not represented by the solid.'),
         ('mounting face surface roughness', '1.6', 'Surface texture is not represented by the solid.'),
         ('general surface roughness', '6.3', 'Surface texture is not represented by the solid.'),
         ('bore perpendicularity diameter', '0.02', 'Manufacturing tolerance zone is not measured by the nominal model.'),
-        ('set-screw tap count', str(4 if long and int(part.size.rstrip('M')) >= 16 else 2),
-         'Set-screw taps are omitted; count is printed in the active side view.'),
-        ('set-screw angular separation', '90 degrees',
-         'Set-screw taps are omitted; angular separation is printed in the front view.'),
     ):
         r.rows.append(('GAP', label, expected, '-', '', source,
                        'DECLARED GAP: '+reason))

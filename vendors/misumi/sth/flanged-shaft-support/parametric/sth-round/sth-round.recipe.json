@@ -11,6 +11,22 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "tap_d",
+        "expression": "4",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tap_at",
+        "expression": "8",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "bore_d",
         "expression": "12",
         "unit": "mm"
@@ -161,6 +177,82 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "tap_d",
+        "height": "sleeve_d/2",
+        "base": [
+          "1*tap_at",
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "operation": "cut",
+        "name": "SetScrew1_Upper"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "tap_d",
+        "height": "sleeve_d/2",
+        "base": [
+          "1*tap_at",
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          -0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "operation": "cut",
+        "name": "SetScrew1_Lower"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "tap_d",
+        "height": "sleeve_d/2",
+        "base": [
+          "2*tap_at",
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "operation": "cut",
+        "name": "SetScrew2_Upper"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "tap_d",
+        "height": "sleeve_d/2",
+        "base": [
+          "2*tap_at",
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          -0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "operation": "cut",
+        "name": "SetScrew2_Lower"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -170,9 +262,14 @@
           "flange_t",
           "length",
           "pitch",
-          "hole_d"
+          "hole_d",
+          "tap_d",
+          "tap_at"
         ],
-        "features": []
+        "features": [
+          "SetScrew2_Upper",
+          "SetScrew2_Lower"
+        ]
       }
     },
     {
@@ -186,7 +283,11 @@
           "param:pitch": "15",
           "param:hole_d": "3.5",
           "param:bore_d": "3",
-          "param:length": "10"
+          "param:length": "10",
+          "param:tap_d": "3",
+          "param:tap_at": "7",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -201,7 +302,11 @@
           "param:pitch": "17",
           "param:hole_d": "3.5",
           "param:bore_d": "4",
-          "param:length": "10"
+          "param:length": "10",
+          "param:tap_d": "3",
+          "param:tap_at": "7",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -216,7 +321,11 @@
           "param:pitch": "18",
           "param:hole_d": "3.5",
           "param:bore_d": "5",
-          "param:length": "12"
+          "param:length": "12",
+          "param:tap_d": "3",
+          "param:tap_at": "7",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -231,7 +340,11 @@
           "param:pitch": "20",
           "param:hole_d": "3.5",
           "param:bore_d": "6",
-          "param:length": "15"
+          "param:length": "15",
+          "param:tap_d": "3",
+          "param:tap_at": "7",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -246,7 +359,11 @@
           "param:pitch": "20",
           "param:hole_d": "3.5",
           "param:bore_d": "8",
-          "param:length": "16"
+          "param:length": "16",
+          "param:tap_d": "3",
+          "param:tap_at": "10",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -261,7 +378,11 @@
           "param:pitch": "20",
           "param:hole_d": "4.5",
           "param:bore_d": "8",
-          "param:length": "16"
+          "param:length": "16",
+          "param:tap_d": "4",
+          "param:tap_at": "10",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -276,7 +397,11 @@
           "param:pitch": "22",
           "param:hole_d": "3.5",
           "param:bore_d": "10",
-          "param:length": "20"
+          "param:length": "20",
+          "param:tap_d": "3",
+          "param:tap_at": "12",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -291,7 +416,11 @@
           "param:pitch": "22",
           "param:hole_d": "4.5",
           "param:bore_d": "10",
-          "param:length": "20"
+          "param:length": "20",
+          "param:tap_d": "4",
+          "param:tap_at": "12",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -306,7 +435,11 @@
           "param:pitch": "26",
           "param:hole_d": "4.5",
           "param:bore_d": "12",
-          "param:length": "24"
+          "param:length": "24",
+          "param:tap_d": "4",
+          "param:tap_at": "15",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -321,7 +454,11 @@
           "param:pitch": "26",
           "param:hole_d": "4.5",
           "param:bore_d": "12",
-          "param:length": "30"
+          "param:length": "30",
+          "param:tap_d": "4",
+          "param:tap_at": "15",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -336,7 +473,11 @@
           "param:pitch": "28",
           "param:hole_d": "4.5",
           "param:bore_d": "13",
-          "param:length": "24"
+          "param:length": "24",
+          "param:tap_d": "4",
+          "param:tap_at": "15",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -351,7 +492,11 @@
           "param:pitch": "30",
           "param:hole_d": "4.5",
           "param:bore_d": "15",
-          "param:length": "30"
+          "param:length": "30",
+          "param:tap_d": "4",
+          "param:tap_at": "18",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -366,7 +511,11 @@
           "param:pitch": "32",
           "param:hole_d": "4.5",
           "param:bore_d": "16",
-          "param:length": "32"
+          "param:length": "32",
+          "param:tap_d": "4",
+          "param:tap_at": "19",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -381,7 +530,11 @@
           "param:pitch": "32",
           "param:hole_d": "4.5",
           "param:bore_d": "16",
-          "param:length": "48"
+          "param:length": "48",
+          "param:tap_d": "4",
+          "param:tap_at": "16",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
         }
       }
     },
@@ -396,7 +549,11 @@
           "param:pitch": "39",
           "param:hole_d": "5.5",
           "param:bore_d": "18",
-          "param:length": "32"
+          "param:length": "32",
+          "param:tap_d": "5",
+          "param:tap_at": "20",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -411,7 +568,11 @@
           "param:pitch": "39",
           "param:hole_d": "5.5",
           "param:bore_d": "20",
-          "param:length": "32"
+          "param:length": "32",
+          "param:tap_d": "5",
+          "param:tap_at": "20",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -426,7 +587,11 @@
           "param:pitch": "39",
           "param:hole_d": "5.5",
           "param:bore_d": "20",
-          "param:length": "48"
+          "param:length": "48",
+          "param:tap_d": "5",
+          "param:tap_at": "16",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
         }
       }
     },
@@ -441,7 +606,11 @@
           "param:pitch": "44",
           "param:hole_d": "5.5",
           "param:bore_d": "25",
-          "param:length": "38"
+          "param:length": "38",
+          "param:tap_d": "5",
+          "param:tap_at": "23",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -456,7 +625,11 @@
           "param:pitch": "44",
           "param:hole_d": "5.5",
           "param:bore_d": "25",
-          "param:length": "57"
+          "param:length": "57",
+          "param:tap_d": "5",
+          "param:tap_at": "19",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
         }
       }
     },
@@ -471,7 +644,11 @@
           "param:pitch": "52",
           "param:hole_d": "6.6",
           "param:bore_d": "30",
-          "param:length": "38"
+          "param:length": "38",
+          "param:tap_d": "6",
+          "param:tap_at": "24",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -486,7 +663,11 @@
           "param:pitch": "52",
           "param:hole_d": "6.6",
           "param:bore_d": "30",
-          "param:length": "66"
+          "param:length": "66",
+          "param:tap_d": "6",
+          "param:tap_at": "19",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
         }
       }
     },
@@ -501,7 +682,11 @@
           "param:pitch": "65",
           "param:hole_d": "9",
           "param:bore_d": "35",
-          "param:length": "50"
+          "param:length": "50",
+          "param:tap_d": "6",
+          "param:tap_at": "30",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -516,7 +701,11 @@
           "param:pitch": "75",
           "param:hole_d": "9",
           "param:bore_d": "40",
-          "param:length": "50"
+          "param:length": "50",
+          "param:tap_d": "6",
+          "param:tap_at": "30",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -531,7 +720,11 @@
           "param:pitch": "85",
           "param:hole_d": "9",
           "param:bore_d": "50",
-          "param:length": "50"
+          "param:length": "50",
+          "param:tap_d": "6",
+          "param:tap_at": "30",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -546,7 +739,11 @@
           "param:pitch": "20",
           "param:hole_d": "4",
           "param:bore_d": "8",
-          "param:length": "16"
+          "param:length": "16",
+          "param:tap_d": "4",
+          "param:tap_at": "10",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -561,7 +758,11 @@
           "param:pitch": "22",
           "param:hole_d": "4",
           "param:bore_d": "10",
-          "param:length": "20"
+          "param:length": "20",
+          "param:tap_d": "4",
+          "param:tap_at": "12",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -576,7 +777,11 @@
           "param:pitch": "26",
           "param:hole_d": "4",
           "param:bore_d": "12",
-          "param:length": "24"
+          "param:length": "24",
+          "param:tap_d": "4",
+          "param:tap_at": "15",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -591,7 +796,11 @@
           "param:pitch": "30",
           "param:hole_d": "4",
           "param:bore_d": "15",
-          "param:length": "30"
+          "param:length": "30",
+          "param:tap_d": "4",
+          "param:tap_at": "18",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -606,7 +815,11 @@
           "param:pitch": "32",
           "param:hole_d": "4",
           "param:bore_d": "16",
-          "param:length": "32"
+          "param:length": "32",
+          "param:tap_d": "4",
+          "param:tap_at": "19",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -621,7 +834,11 @@
           "param:pitch": "39",
           "param:hole_d": "5",
           "param:bore_d": "20",
-          "param:length": "32"
+          "param:length": "32",
+          "param:tap_d": "5",
+          "param:tap_at": "20",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -636,7 +853,11 @@
           "param:pitch": "44",
           "param:hole_d": "5",
           "param:bore_d": "25",
-          "param:length": "38"
+          "param:length": "38",
+          "param:tap_d": "5",
+          "param:tap_at": "23",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     },
@@ -651,7 +872,11 @@
           "param:pitch": "52",
           "param:hole_d": "6",
           "param:bore_d": "30",
-          "param:length": "38"
+          "param:length": "38",
+          "param:tap_d": "6",
+          "param:tap_at": "24",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
         }
       }
     }

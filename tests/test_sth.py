@@ -1,6 +1,7 @@
 """US shaft-support availability and truthful missing-measurement checks."""
 import importlib
 import unittest
+from test_sth_set_screws import tap_faces
 
 BASE = 'vendors.misumi.sth.flanged-shaft-support.src.'
 s = importlib.import_module(BASE+'support')
@@ -35,7 +36,7 @@ class STH(unittest.TestCase):
     def test_missing_geometry_fails_and_gaps_remain_gaps(self):
         rows = c.evaluate(s.parse('STHRB12'), {}, []).rows
         self.assertTrue(any(row[0] is False for row in rows))
-        self.assertEqual(sum(row[0] == 'GAP' for row in rows), 10)
+        self.assertEqual(sum(row[0] == 'GAP' for row in rows), 6)
 
     def test_round_flange_holes_fit_all_sizes(self):
         # No fillets are used. Hole edges must fit inside the round flange.
@@ -50,7 +51,7 @@ class STH(unittest.TestCase):
                   for y,z in ((13,0),(-13,0),(0,13),(0,-13))]
         measurement = dict(bodies=[dict(closed=True, bbox=dict(min=[0,-18,-18], max=[24,18,18]))])
         rows = c.evaluate(s.parse('STHRB12'), measurement, faces, 6).rows
-        self.assertFalse([row for row in rows if row[0] is False])
+        self.assertFalse([row for row in rows if row[0] is False and not row[1].startswith('set-screw')])
         # A missing sleeve must not be accepted as a measured wall thickness.
         rows = c.evaluate(s.parse('STHRB12'), measurement, faces[1:]).rows
         self.assertTrue(any(row[0] is False for row in rows))
@@ -67,7 +68,7 @@ class STH(unittest.TestCase):
         for code, active, absent in [('STHRB12', 'set-screw axial station l', 'set-screw axial station l1'),
                                      ('STHRBL12', 'set-screw axial station l1', 'set-screw axial station l')]:
             gaps = {row[1] for row in c.evaluate(s.parse(code), {}, []).rows
-                    if row[0] == 'GAP'}
+                    if row[0] is False}
             self.assertIn(active, gaps)
             self.assertNotIn(absent, gaps)
 
@@ -126,6 +127,7 @@ class STH(unittest.TestCase):
                 faces += [dict(cylinder=dict(radius=part.mounting_d/2,
                                             axis=[1,0,0], origin=[0,y,z]))
                           for y,z in ((pitch,0),(-pitch,0),(0,pitch),(0,-pitch))]
+                faces += tap_faces(part)
                 measurement = dict(bodies=[dict(closed=True, bbox=dict(
                     min=[0,-flange,-flange], max=[length,flange,flange]))])
                 with self.subTest(code=part.code):
@@ -292,13 +294,14 @@ class STH(unittest.TestCase):
                          for radius in (bore, sleeve, flange)]
                 faces += [dict(cylinder=dict(radius=part.mounting_d/2, axis=[1,0,0], origin=[0,y,z]))
                           for y,z in ((pitch,0),(-pitch,0),(0,pitch),(0,-pitch))]
+                faces += tap_faces(part)
                 length = float(spec['long_length' if long else 'length'])
                 measurement = dict(bodies=[dict(closed=True, bbox=dict(min=[0,-flange,-flange], max=[length,flange,flange]))])
                 self.assertFalse([row for row in c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows if row[0] is False])
                 faces[1]['cylinder']['radius'] += 1
                 self.assertTrue(any(row[0] is False for row in c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows))
                 gaps = [row for row in c.evaluate(part, {}, []).rows if row[0]=='GAP']
-                self.assertEqual(len(gaps), 12 if long and int(size) >= 16 else 10)
+                self.assertEqual(len(gaps), 6)
                 self.assertTrue(all(row[5]=='S296 p.296' for row in gaps))
                 screws = s.parse(part.code+'-MB').screws
                 self.assertEqual(screws['thread_d'], int(spec['thread_d']))
@@ -370,7 +373,7 @@ class STH(unittest.TestCase):
                 active = part.type_spec['long_sleeve'] == 'true' and int(size.rstrip('M')) >= 16
                 self.assertEqual(label in rows, active)
                 if active:
-                    self.assertEqual(rows[label][0], 'GAP')
+                    self.assertIs(rows[label][0], False)
                     self.assertEqual(float(rows[label][2]), 2*float(part.spec['long_screw_at']))
                     self.assertLess(float(rows[label][2]), float(part.spec['long_length']))
                     self.assertEqual(rows[label][5], 'S296 p.296' if part.thick else 'S294 p.294')
@@ -424,5 +427,5 @@ class STH(unittest.TestCase):
                 row = next(r for r in rows if r[1] == 'flange cylindrical diameter H')
                 self.assertIs(row[0], False)
                 angle = next(r for r in rows if r[1] == 'set-screw angular separation')
-                self.assertEqual(angle[0], 'GAP')
-                self.assertEqual(angle[2], '90 degrees')
+                self.assertIs(angle[0], False)
+                self.assertEqual(float(angle[2]), 90)

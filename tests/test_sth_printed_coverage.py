@@ -54,11 +54,7 @@ class PrintedCoverage(unittest.TestCase):
             row = by_name[name]
             self.assertEqual(float(row[2]), float(part.spec[field]), name)
             self.assertEqual(row[5], part.spec['source']+' p.'+part.spec['page'])
-            if name.startswith('set-screw'):
-                self.assertEqual(row[0], 'GAP')
-                self.assertIn('DECLARED GAP', row[6])
-            else:
-                self.assertIs(row[0], False, 'absent measurements must fail: '+name)
+            self.assertIs(row[0], False, 'absent measurements must fail: '+name)
         for index in range(1, 5):
             row = by_name['mounting hole '+str(index)]
             self.assertEqual(float(row[2]), part.mounting_d)

@@ -476,7 +476,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Material composition and surface treatment are catalog ordering metadata only; support and MB accessory requirements remain runtime GAP rows.
 - Compact, end mounting and slit/clamp geometries are out of scope.
-- Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread, axial positions and 90 degree angular separation are runtime GAP rows.
+- Supplied MB screws are metadata only, not modeled. Set-screw taps use nominal M cylinders; thread helices and unprinted entry chamfers are not guaranteed.
 - Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.
 - No chamfers, surface finish thickness or supplied screws modeled. Front overlays are diagnostic only; side overlays are absent.
 - No mass or density published on p.294; no mass check claimed.

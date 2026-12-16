@@ -25,8 +25,13 @@ extents and thickness, length from the mounting face, mounting pitches and
 hole diameters. Square flanges also check both widths K. Tapped mounting
 holes use nominal cylinders; thread helices remain a GAP.
 
-Set-screw taps, their thread diameters, axial stations and angular placement
-remain declared GAPs. Material, finish, roughness, perpendicularity and MB
+Set-screw taps are nominal M cylinders through the sleeve wall into the bore.
+The checker measures every diameter, axial station, radial axis offset and signed
+direction from inserted cylinder faces. The front views place the two taps on
+the negative-Y diagonals, 90 degrees apart. Standard axes are at l; long size 12
+axes are at l1. For larger long sleeves, the side-view dimension lines on
+p.294 and p.296 repeat l1 between axes: the second station is 2*l1,
+not L1-l1. Thread helices and unprinted entry chamfers are not guaranteed. Material, finish, roughness, perpendicularity and MB
 screw requirements are metadata with GAP rows, not verified manufacturing
 claims. No mass or density is assumed or checked. Chamfers and surface
 finish thickness are not modeled.

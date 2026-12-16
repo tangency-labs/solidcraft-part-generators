@@ -33,7 +33,7 @@ fn resolve(fields) {
     }
     let material = table("thick_types", typ, "material");
     let surface = table("thick_types", typ, "surface");
-    let desc = "MISUMI 2019 US p.296; H7 bore. Set-screw taps not modeled. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI 2019 US p.296; H7 bore. Set-screw taps are nominal M cylinders through the sleeve wall; thread helices not modeled. Not made, endorsed or checked by MISUMI.";
     if typ.ends_with("T") { desc += " Mounting threads are nominal cylinders; helices not modeled (M1, US p.296)."; }
     if ordering.len() == 2 {
         let screw_d = table("thick_sizes", size, "thread_d").to_string();
