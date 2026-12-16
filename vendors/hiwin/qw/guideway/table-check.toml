@@ -1,0 +1,97 @@
+
+[[table]]
+csv = "data/dimensions.csv"
+source = "S129"
+page = 129
+pdf_page = 132
+row_page = "129"
+key_template = "{model}"
+row_pattern = "QW[HW]\\d+[A-Z]+"
+key_header = "Model No."
+label_column = "label"
+value_column = "value"
+header_y = [98, 100]
+body_y = [0, 97]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "WB", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+"Block" = [106, 108]
+"Rail" = [106, 108]
+"MR" = [106, 108]
+"MP" = [106, 108]
+"MY" = [106, 108]
+[table.columns]
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"D" = "D"
+"E" = "E"
+"G" = "G"
+"H" = "H"
+"H1" = "H1"
+"H2" = "H2"
+"H3" = "H3"
+"HR" = "HR"
+"K1" = "K1"
+"K2" = "K2"
+"L" = "L"
+"L1" = "L1"
+"M" = "Mxl"
+"N" = "N"
+"P" = "P"
+"T" = "T"
+"W" = "W"
+"WB" = "WB"
+"WR" = "WR"
+"d" = "d"
+"h" = "h"
+"block_kg" = "Block"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/dimensions.csv"
+source = "S130"
+page = 130
+pdf_page = 133
+row_page = "130"
+key_template = "{model}"
+row_pattern = "QW[HW]\\d+[A-Z]+"
+key_header = "Model No."
+label_column = "label"
+value_column = "value"
+header_y = [97, 99]
+body_y = [0, 96]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "WB", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+"Block" = [105, 107]
+"Rail" = [105, 107]
+"MR" = [105, 107]
+"MP" = [105, 107]
+"MY" = [105, 107]
+[table.columns]
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"D" = "D"
+"E" = "E"
+"G" = "G"
+"H" = "H"
+"H1" = "H1"
+"H2" = "H2"
+"H3" = "H3"
+"HR" = "HR"
+"K1" = "K1"
+"K2" = "K2"
+"L" = "L"
+"L1" = "L1"
+"M" = "M"
+"N" = "N"
+"P" = "P"
+"T" = "T"
+"T1" = "T1"
+"W" = "W"
+"WB" = "WB"
+"WR" = "WR"
+"d" = "d"
+"h" = "h"
+"block_kg" = "Block"
+"rail_kg_m" = "Rail"

@@ -161,3 +161,27 @@ then groups failed checks across versions with an example and affected codes. Ou
 limited to 150 lines; `--full` shows everything. Preserve the artifact directory structure
 (`vendor/series/family/checks/version/*.txt`). Build errors are only in job stdout, so
 include saved `.log` files under `spec-checks-sc-<version>/` to group those errors too.
+
+## Compare printed catalog table cells
+
+`tools/table-check [GENERATOR ...]` compares data CSV cells with the cited PDF's
+text layer using BSD-licensed `pypdf`. Install `pypdf` separately. The catalog
+cell workflow runs this check for changed mapped generators and caches downloads
+by source URL. No PDF, page image, or catalog prose belongs in the repository.
+The default local cache is outside the repository; `--cache` selects another
+external cache. `--pdf` reads an existing local catalog without network access.
+
+Each generator's `table-check.toml` lists `[[table]]` entries with a CSV path,
+source id, printed `page`, one-based `pdf_page`, `key_template`, `row_pattern`,
+and CSV-to-printed-header `columns`. `header_y` and `body_y` bound the table in
+PDF page coordinates when labels repeat elsewhere on a page. Column boundaries
+are midpoints between header origins. `shared_distance` limits assignment of
+cells printed between paired model rows. Long-form CSVs can specify
+`label_column` and `value_column`; `row_page` selects rows from a single page.
+Missing or ambiguous headers and cells fail, as do unequal numeric or literal
+values. Each mismatch reports generator, CSV, row, column, ours, printed, and
+page. Only an exact, cited pair in `data/conflicts.csv` exempts a conflict.
+
+The license guard in `runtime/license_guard.py` rejects GPL/AGPL PDF imports
+and workflow pip installs; keep its dependency list centralized. Use `pypdf`
+for text extraction. Offline parser tests do not require the PDF dependency.

@@ -1,0 +1,190 @@
+"""Compare CSV cells with positioned PDF text, without reading design tables."""
+import argparse
+import csv
+from decimal import Decimal, InvalidOperation
+import hashlib
+import os
+from pathlib import Path
+import re
+import sys
+import tomllib
+from urllib.request import urlopen
+
+
+def normalize(value):
+    value = re.sub(r'\s+', '', str(value)).replace('×', 'x').replace('–', '-')
+    try:
+        return Decimal(value)
+    except InvalidOperation:
+        return value
+
+
+def extract(page):
+    """Return text origins in page space, including the current transformation."""
+    # Flush each positioned text run separately; pypdf otherwise combines an
+    # entire row at its first origin. This changes only an in-memory page copy.
+    from copy import copy
+    from pypdf.generic import ContentStream, NameObject
+    page = copy(page)
+    content = ContentStream(page.get_contents(), page.pdf)
+    operations = []
+    for operands, operator in content.operations:
+        if operator in {b'Tm', b'Td', b'TD'}:
+            operations.append(([], b'ET'))
+        operations.append((operands, operator))
+        if operator in {b'Tm', b'Td', b'TD', b'Tj', b'TJ'}:
+            operations.append(([], b'ET'))
+    content.operations = operations
+    page[NameObject('/Contents')] = content
+    cells = []
+    def visit(text, cm, tm, font, size):
+        if text.strip():
+            x, y = tm[4], tm[5]
+            cells.append((cm[0]*x + cm[2]*y + cm[4],
+                          cm[1]*x + cm[3]*y + cm[5], text.strip()))
+    page.extract_text(visitor_text=visit)
+    merged = []
+    for x, y, text in cells:
+        if merged:
+            px, py, previous = merged[-1]
+            if 0 < py-y < 2 and 0 < x-px < 8 and re.fullmatch(r'[0-9RBPYn]|Max', text) and re.fullmatch(r'[A-Za-z]', previous):
+                merged[-1] = (px, py, previous+text)
+                continue
+        merged.append((x, y, text))
+    return merged
+
+
+def table_rows(cells, spec):
+    """Find headers, split columns at midpoints, and assign shared cells by proximity.
+
+    A map can bound the header and body bands to disambiguate drawing labels.
+    Shared values are bounded by the midpoint between neighboring model rows.
+    """
+    headers = spec['columns']
+    low, high = spec.get('header_y', [-1e9, 1e9])
+    centers = {}
+    header_ys = []
+    for header in set(headers.values()) | set(spec.get('anchors', [])) | {spec.get('key_header', 'Model No.')}:
+        hits = [(x, y) for x, y, text in cells
+                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or header == spec.get('key_header', 'Model No.')) and normalize(text) == normalize(header)]
+        if len(hits) != 1:
+            raise ValueError(f'header {header!r}: expected one origin, found {len(hits)}; set header_y')
+        centers[header] = hits[0][0]
+        header_ys.append(hits[0][1])
+    ordered = sorted(centers, key=centers.get)
+    spans = {}
+    for i, name in enumerate(ordered):
+        spans[name] = ((centers[ordered[i-1]] + centers[name])/2 if i else -1e9,
+                       (centers[name] + centers[ordered[i+1]])/2 if i+1 < len(ordered) else 1e9)
+    body_low, body_high = spec.get('body_y', [-1e9, min(header_ys)])
+    body = [(x, y, t) for x, y, t in cells if body_low <= y < body_high]
+    key_left, key_right = spans[spec.get('key_header', 'Model No.')]
+    keys = [(y, t) for x, y, t in body if key_left <= x < key_right
+            and re.fullmatch(spec['row_pattern'], re.sub(r'\s+', '', t))]
+    keys = [(y, re.sub(r'\s+', '', key)) for y, key in keys]
+    if not keys:
+        raise ValueError('no model rows found')
+    result = {}
+    for y, key in keys:
+        if key in result:
+            raise ValueError(f'duplicate model row {key}')
+        result[key] = {}
+        for column, header in headers.items():
+            left, right = spans[header]
+            candidates = [(abs(cy-y), cy, x, text) for x, cy, text in body if left <= x < right]
+            if not candidates:
+                raise ValueError(f'{key}: missing printed column {header}')
+            distance = min(d for d, cy, x, t in candidates)
+            if distance > spec.get('shared_distance', 12):
+                raise ValueError(f'{key}: no nearby cell for {header}')
+            near = [(cy, x, t) for d, cy, x, t in candidates if abs(d-distance) < 0.1]
+            lines = {}
+            for cy, x, text in near:
+                lines.setdefault(round(cy, 1), []).append((x, text))
+            values = {''.join(t for x, t in sorted(parts)) for parts in lines.values()}
+            if len(values) != 1:
+                raise ValueError(f'{key}: ambiguous cell for {header}: {values}')
+            result[key][column] = values.pop()
+    return result
+
+
+def compare(rows, printed, spec, generator, conflicts=()):
+    failures = []
+    for row in rows:
+        key = spec.get('key_template', '{model}').format_map(row)
+        if str(spec.get('row_page', row.get('page', ''))) != str(row.get('page', '')):
+            continue
+        columns = spec['columns']
+        if spec.get('label_column'):
+            columns = [row[spec['label_column']]]
+            if columns[0] not in spec['columns']:
+                continue
+        for column in columns:
+            ours = spec.get('value_templates', {}).get(column, '{'+spec.get('value_column', column)+'}').format_map(row)
+            if ours == '':
+                continue
+            actual = printed.get(key, {}).get(column, '<missing>')
+            if normalize(ours) == normalize(actual):
+                continue
+            # Only a matching, cited conflict can exempt this exact pair of values.
+            if any(c.get('model') == key and c.get('item') == column
+                   and c.get('source') and c.get('page')
+                   and {normalize(c.get('printed')), normalize(c.get('other'))}
+                   == {normalize(ours), normalize(actual)} for c in conflicts):
+                continue
+            failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
+    return failures
+
+
+def cached_pdf(url, cache):
+    cache.mkdir(parents=True, exist_ok=True)
+    path = cache / (hashlib.sha256(url.encode()).hexdigest() + '.pdf')
+    if not path.exists():
+        temporary = path.with_suffix('.part')
+        with urlopen(url, timeout=90) as response, temporary.open('wb') as output:
+            while chunk := response.read(1024*1024):
+                output.write(chunk)
+        temporary.replace(path)
+    return path
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('generators', nargs='*')
+    parser.add_argument('--cache', type=Path, default=Path(os.environ.get('TABLE_CHECK_CACHE', Path.home()/'.cache'/'solidcraft-table-check')))
+    parser.add_argument('--pdf', type=Path, help='use an existing catalog PDF without downloading')
+    args = parser.parse_args(argv)
+    root = Path(__file__).resolve().parents[1]
+    if root == args.cache.resolve() or root in args.cache.resolve().parents:
+        parser.error('the PDF cache must be outside the repository')
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        parser.exit(2, 'table-check requires pypdf (BSD-3-Clause)\n')
+    generators = [root / g for g in args.generators] if args.generators else [p.parent for p in root.glob('vendors/*/*/*/table-check.toml')]
+    errors = []
+    readers = {}
+    for gen in generators:
+        map_path = gen / 'table-check.toml'
+        if not map_path.exists():
+            print(f'{gen.relative_to(root)}: no table-check map; skipped')
+            continue
+        sources = {s['id']: s for s in tomllib.loads((gen/'sources.toml').read_text())['source']}
+        config = tomllib.loads(map_path.read_text())
+        conflicts_path = gen/'data/conflicts.csv'
+        conflicts = list(csv.DictReader(conflicts_path.open())) if conflicts_path.exists() else []
+        for spec in config['table']:
+            try:
+                source = sources[spec['source']]
+                path = args.pdf or cached_pdf(source['url'], args.cache)
+                if path not in readers:
+                    readers[path] = PdfReader(path)
+                printed = table_rows(extract(readers[path].pages[spec['pdf_page']-1]), spec)
+                with (gen/spec['csv']).open(newline='') as stream:
+                    rows = list(csv.DictReader(stream))
+                errors.extend(compare(rows, printed, spec, str(gen.relative_to(root)), conflicts))
+            except (ValueError, KeyError, OSError, IndexError) as error:
+                errors.append(f'{gen.relative_to(root)}, {spec["csv"]}, page {spec["page"]}: {error}')
+    for error in errors:
+        print(error, file=sys.stderr)
+    return bool(errors)
