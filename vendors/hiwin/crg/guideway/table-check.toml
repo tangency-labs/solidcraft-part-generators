@@ -1,0 +1,280 @@
+# Regions separate the paired seal and scraper tables; row filters select each half.
+# Positioned text bands use PDF page coordinates (points).
+# The HC heading is split into H, C and a footnote; its unique footnote
+# origin anchors that column. H uses its distinct text baseline.
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S183"
+page = 183
+row_page = 183
+pdf_page = 186
+key_template = "{model}"
+row_pattern = "CRGH\\d+(?:CA|HA|CC|HC)"
+key_header = "Model No."
+header_y = [274, 276]
+body_y = [0, 270]
+anchors = ["WR", "HR", "3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+[table.header_bands]
+"H" = [275.0395, 275.0405]
+"Block" = [288, 290]
+"Rail" = [288, 290]
+"MR" = [288, 290]
+"MP" = [288, 290]
+"MY" = [288, 290]
+"3" = [276, 278]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"K1" = "K1"
+"nominal_M" = "Mxl"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}x{tap_depth}"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S183"
+page = 183
+row_page = 183
+pdf_page = 186
+key_template = "CRGH{size}CA"
+row_pattern = "CRGH\\d+(?:CA|HA)"
+key_header = "Model No."
+header_y = [274, 276]
+body_y = [0, 270]
+anchors = ["H", "H1", "N", "W", "B", "B1", "K2", "G", "T", "H2", "H3", "C", "L1", "L", "K1", "Mxl", "Block", "C(kN)", "C0", "MR", "MP", "MY", "(mm)"]
+[table.header_bands]
+"H" = [275.0395, 275.0405]
+"Block" = [288, 290]
+"Rail" = [288, 290]
+"MR" = [288, 290]
+"MP" = [288, 290]
+"MY" = [288, 290]
+"3" = [276, 278]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"HC" = "3"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S184"
+page = 184
+row_page = 184
+pdf_page = 187
+key_template = "{model}"
+row_pattern = "CRGL\\d+(?:CA|HA|CC|HC)"
+key_header = "Model No."
+header_y = [274, 276]
+body_y = [0, 270]
+anchors = ["WR", "HR", "3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+[table.header_bands]
+"H" = [274.8587, 274.8589]
+"Block" = [288, 290]
+"Rail" = [288, 290]
+"MR" = [288, 290]
+"MP" = [288, 290]
+"MY" = [288, 290]
+"3" = [276, 278]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"K1" = "K1"
+"nominal_M" = "M"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}x{tap_depth}"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S185"
+page = 185
+row_page = 185
+pdf_page = 188
+key_template = "{model}"
+row_pattern = "CRGW\\d+(?:CA|HA|CC|HC)"
+key_header = "Model No."
+header_y = [274, 276]
+body_y = [0, 270]
+anchors = ["WR", "HR", "3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+[table.header_bands]
+"H" = [274.8587, 274.8589]
+"Block" = [288, 290]
+"Rail" = [288, 290]
+"MR" = [288, 290]
+"MP" = [288, 290]
+"MY" = [288, 290]
+"3" = [276, 278]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"K1" = "K1"
+"nominal_M" = "M"
+"C1" = "C1"
+"T1" = "T1"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}"
+
+[[table]]
+csv = "data/installation.csv"
+source = "S182"
+page = 182
+row_page = 182
+pdf_page = 185
+key_template = "CRG{size}"
+row_pattern = "CRG\\d+"
+key_header = "Size"
+header_y = [582, 583]
+body_y = [460, 580]
+anchors = ["r1", "r2", "E1", "E2"]
+[table.header_bands]
+"Size" = [595, 596]
+[table.columns]
+"H1" = "H1"
+
+[[table]]
+csv = "data/protection-lengths.csv"
+label_column = "protection"
+source = "S179"
+page = 179
+row_page = 179
+pdf_page = 182
+key_template = "{model}"
+row_pattern = "CRG\\d+[CH]"
+key_header = "Size"
+header_y = [335, 336]
+body_y = [110, 330]
+anchors = []
+[table.header_bands]
+"Size" = [342, 343]
+[table.columns]
+"SS" = "SS"
+"ZZ" = "ZZ"
+"DD" = "DD"
+"KK" = "KK"
+[table.value_templates]
+"SS" = "{L}({maximum_L})"
+"ZZ" = "{L}({maximum_L})"
+"DD" = "{L}({maximum_L})"
+"KK" = "{L}({maximum_L})"
+
+
+[[table]]
+csv = "data/protection-thickness.csv"
+source = "S179"
+page = 179
+row_page = 179
+pdf_page = 182
+key_template = "CRG{size}ES"
+row_pattern = "CRG\\d+ES"
+key_header = "Size"
+region = [80, 595, 280, 669]
+header_y = [667, 669]
+body_y = [595, 650]
+[table.row_filter]
+size = ["15", "20", "25", "30"]
+[table.header_bands]
+"Size" = [663, 664]
+[table.columns]
+"t1" = "Thickness (t1)"
+
+[[table]]
+csv = "data/protection-thickness.csv"
+source = "S179"
+page = 179
+row_page = 179
+pdf_page = 182
+key_template = "CRG{size}ES"
+row_pattern = "CRG\\d+ES"
+key_header = "Size"
+region = [300, 595, 510, 669]
+header_y = [667, 669]
+body_y = [595, 650]
+[table.row_filter]
+size = ["35", "45", "55", "65"]
+[table.header_bands]
+"Size" = [663, 664]
+[table.columns]
+"t1" = "Thickness (t1)"
+
+[[table]]
+csv = "data/protection-thickness.csv"
+source = "S179"
+page = 179
+row_page = 179
+pdf_page = 182
+key_template = "CRG{size}SC"
+row_pattern = "CRG\\d+SC"
+key_header = "Size"
+region = [80, 450, 280, 527]
+header_y = [526, 527]
+body_y = [450, 510]
+[table.row_filter]
+size = ["15", "20", "25", "30"]
+[table.header_bands]
+"Size" = [521, 523]
+[table.columns]
+"t2" = "Thickness (t2)"
+
+[[table]]
+csv = "data/protection-thickness.csv"
+source = "S179"
+page = 179
+row_page = 179
+pdf_page = 182
+key_template = "CRG{size}SC"
+row_pattern = "CRG\\d+SC"
+key_header = "Size"
+region = [300, 450, 510, 527]
+header_y = [526, 527]
+body_y = [450, 510]
+[table.row_filter]
+size = ["35", "45", "55", "65"]
+[table.header_bands]
+"Size" = [521, 523]
+[table.columns]
+"t2" = "Thickness (t2)"

@@ -2,42 +2,49 @@
 id = "S183"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (1)"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "183; PDF page index 185"
 
 [[source]]
 id = "S184"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (2)"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "184; PDF page index 186"
 
 [[source]]
 id = "S185"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (3)"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "185; PDF page index 187"
 
 [[source]]
 id = "S173"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-3 model numbers"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "173; PDF page index 175"
 
 [[source]]
 id = "S182"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-21, installation shoulders and fillets"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "182; PDF page index 184; r1 and r2 are maximum mating-surface fillet radii, not block rounds"
 
 [[source]]
 id = "S179"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), tables 2-10-15 through 2-10-17, dust protection"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "179; PDF page index 181; parenthesized lengths include screws and seal lips"
 
 [[source]]
 id = "S174"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-4, table 2-10-1"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "174; PDF page index 176; rail length range 100–4000 mm"
 
 [[dimension]]
