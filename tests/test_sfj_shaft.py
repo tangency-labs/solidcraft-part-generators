@@ -18,6 +18,13 @@ from sfj_test.shaft import TAP, STEP, STEP_TYPES
 
 
 class ShaftTests(unittest.TestCase):
+    def test_pilot_depth_is_an_appearance_assumption(self):
+        import tomllib
+        sources = tomllib.loads((SRC.parent / 'sources.toml').read_text())
+        depth = next(row for row in sources['dimension'] if row['id'] == 485)
+        self.assertEqual(depth['status'], 'approximate')
+        self.assertIn('threshold does not specify', depth['page'])
+
     def test_parity_codes_and_independent_parameters(self):
         from runtime.parity_codes import misumi_sfj_shaft as maker
         from types import SimpleNamespace

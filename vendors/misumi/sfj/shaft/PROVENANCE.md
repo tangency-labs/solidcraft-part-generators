@@ -24,7 +24,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S1202 | MISUMI FA 2019 US shafts type table (availability only) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf | 202 |
 | S261 | ISO 261 metric coarse pitch series; tap drill = nominal diameter minus pitch | https://www.iso.org/standard/4165.html | coarse pitch series |
 
-749 cited rows (40 derived, 709 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+749 cited rows (1 approximate, 39 derived, 709 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -512,7 +512,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 482 | M30 pitch | 3.5 | S261 | ISO 261 coarse series | published |
 | 483 | M30 tap drill | 26.5 | S261 | nominal diameter minus pitch; 2.1 for M2.6 | derived |
 | 484 | tapped end effective thread length | M x 2 | S1204 | 204, drawing label Mx2 | published |
-| 485 | tapped end pilot bore depth | min(M x 2.5, L) | S1204 | 204, note: when M x 2.5 >= L the pilot hole goes through | derived |
+| 485 | tapped end pilot bore depth | min(M x 2.5, L) | S1204 | 204, through-hole note; a threshold does not specify a blind pilot depth | approximate |
 | 486 | PG8 l_min | 25 | S1248 | 248, standard type table | published |
 | 487 | PG8 l_max | 1098 | S1248 | 248, standard type table, (Y) maximum less the minimum step length | derived |
 | 488 | PG8 y_max | 1100 | S1248 | 248, standard type table | published |
@@ -793,7 +793,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 10 rows
 - `data/unmodelled.csv`: 58 rows
 
-Sources hash: `sha256:65c060459df6e10f89d585146037d29cf110c2069a289391c79adbbc9e399d75` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b9f0aa1769781e9e5b27c7c18e7af7f03b0d53c6986137565f6fbafd249c801b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -802,7 +802,7 @@ Sources hash: `sha256:65c060459df6e10f89d585146037d29cf110c2069a289391c79adbbc9e
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 60.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-15 (722 rows agree, 1 corrected). NOT counted: rows not signed off: 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -824,7 +824,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfj.shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:65c060459df6e10f89d585146037d29cf110c2069a289391c79adbbc9e399d75"
+  "sources_hash": "sha256:b9f0aa1769781e9e5b27c7c18e7af7f03b0d53c6986137565f6fbafd249c801b"
 }
 ```
 

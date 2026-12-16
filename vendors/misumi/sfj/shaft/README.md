@@ -19,7 +19,7 @@ Tapped and stepped shafts accept LKC. Economy E-/C- codes are refused, naming th
 - Geometry is along +X; the D portion starts at x = 0. Stepped ends stick out at negative x (F) and past L (T).
 - Threads are cosmetic on a tap drill bore (ISO 261 coarse pitch: nominal diameter minus pitch). The thread depth is the printed M x 2.
 - Pilot depth is a declared GAP even when its measurement is unavailable; no printed wall area is claimed.
-- Pilot bore depth is derived as min(2.5 x M, total length), from the printed through-hole note. The drill point is flat. Both are appearance only.
+- Pilot bore depth is assumed as min(2.5 x M, total length). The printed through-hole threshold does not specify a blind pilot depth. The drill point is flat. Both are appearance only.
 - M2.6 has a pilot bore and no thread feature.
 - End chamfers C and the step relief R are printed as upper bounds only and are not modeled.
 - General tolerances are on p.198, outside the supplied pages. D and stepped P g6 diameter tolerances are declared GAP rows; geometry is nominal.

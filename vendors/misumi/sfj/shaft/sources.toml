@@ -3946,8 +3946,8 @@ id = 485
 item = "tapped end pilot bore depth"
 value = "min(M x 2.5, L)"
 source = ["S1204"]
-page = "204, note: when M x 2.5 >= L the pilot hole goes through"
-status = "derived"
+page = "204, through-hole note; a threshold does not specify a blind pilot depth"
+status = "approximate"
 
 [[dimension]]
 id = 486
