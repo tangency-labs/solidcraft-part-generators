@@ -34,6 +34,23 @@ def segment_area(radius, chord):
     return radius**2 * acos(chord/radius) - chord*sqrt(radius**2-chord**2)
 
 
+def along_shaft(threads):
+    """Threads with start and end as X positions on the shaft.
+
+    SolidCraft gives both along the thread's axis, counted from its axis point,
+    which lies where the pilot's cylinder starts, outside the shaft. A thread
+    that is not parallel to the shaft has no such position and is left out.
+    """
+    placed = []
+    for thread in threads:
+        axis, at = thread['axis'], thread['axis_point']
+        if abs(abs(axis[0])-1) > 1e-9:
+            continue
+        ends = sorted(at[0] + axis[0]*thread[key] for key in ('start', 'end'))
+        placed.append(dict(thread, start=ends[0], end=ends[1]))
+    return placed
+
+
 def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_width=None, sc_distance=None, flat_area=None,
                     steps=None, opposite_flat_area=None):
     """Rows of a tapped shaft. `walls` are the measured wall areas of the pilot bores, left end first."""
@@ -99,6 +116,7 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
              'Chamfer geometry is not modeled; only an upper bound is printed.')
     volume = pi * diameter**2 * part.length / 4 + volume_steps
     ends = ('left M', 'right N')
+    count, threads = len(threads), along_shaft(threads)
     cylinders = [2*f['cylinder']['radius'] for f in faces if f.get('cylinder')]
     for index, thread in enumerate(part.threads):
         end = ends[index]
@@ -129,7 +147,7 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
                  found[0][endpoint] if found else None, .01, src,
                  'The effective thread starts at the tapped end face shown in the drawing.')
     expected_threads = sum(1 for t in part.threads if t != '2.6')
-    rows.eq('thread feature count', expected_threads, len(threads), src)
+    rows.eq('thread feature count', expected_threads, count, src)
     if part.wrench:
         flat = FLATS[part.size]
         width, axial = float(flat['width']), float(flat['flat_length'])

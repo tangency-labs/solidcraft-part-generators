@@ -824,7 +824,7 @@ class TappedTests(unittest.TestCase):
     def measured(self, part):
         from math import sqrt
         faces = [{'cylinder': {'radius': part.pilot(t)[0]/2}} for t in part.threads]
-        threads = [{'designation': 'M'+t, 'start': 0 if i == 0 else part.length-part.pilot(t)[2],
+        threads = [{'designation': 'M'+t, 'axis': [1, 0, 0], 'axis_point': [0, 0, 0], 'start': 0 if i == 0 else part.length-part.pilot(t)[2],
                     'end': part.pilot(t)[2] if i == 0 else part.length}
                    for i, t in enumerate(part.threads) if t != '2.6']
         walls = [pi*part.pilot(t)[0]*part.pilot(t)[1] for t in part.threads]
