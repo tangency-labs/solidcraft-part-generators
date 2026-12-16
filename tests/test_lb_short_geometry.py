@@ -45,7 +45,7 @@ class ShortGeometry(unittest.TestCase):
         for key, spec in self.reader.SHORT_SIZES.items():
             part = self.reader.parse('LMUT'+spec['shaft_d'])
             drawing = proof.drawing(part.code)
-            self.assertEqual(drawing['at'], float(spec['length'])/4)
+            self.assertEqual(drawing['at'], float(spec['end_r']))
             self.assertEqual(drawing['plane'], 'x')
             self.assertIn('374', drawing['source_html'])
 

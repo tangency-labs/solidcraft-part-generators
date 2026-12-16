@@ -389,7 +389,7 @@ class LinearBushingMaterials(unittest.TestCase):
 
 
 class LinearBushingProof(unittest.TestCase):
-    def test_every_size_has_center_land_overlay(self):
+    def test_every_size_has_tangent_rim_overlay(self):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         proof = gen.module('proof')
         reader = gen.module('bushing')
@@ -397,7 +397,7 @@ class LinearBushingProof(unittest.TestCase):
         for key, row in reader.SIZES.items():
             code = ('LMUW' if key.startswith('double') else 'LMU') + row['shaft_d']
             drawing = proof.drawing(code)
-            self.assertEqual((drawing['plane'], drawing['at']), ('x', float(row['length'])/2))
+            self.assertEqual((drawing['plane'], drawing['at']), ('x', float(row['end_r'])))
             self.assertEqual(drawing['size_mm'], (float(row['outer_d']),)*2)
             self.assertEqual(proof.independent(code, {}, {}), [])
             notes = ' '.join(proof.notes(code, {}, {}))
