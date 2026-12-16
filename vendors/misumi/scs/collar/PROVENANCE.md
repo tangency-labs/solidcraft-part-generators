@@ -25,10 +25,371 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S347 | MISUMI FA catalog 2019 US: Bearing fixing slit | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0346.pdf | 347; PDF page index 0 |
 | S900 | Supplied MISUMI US ordering-code resolution audit, checked 2026-12-11 | https://us.misumi-ec.com/ | Not a dimensional source; exact-code lookup only |
 
-0 cited rows (). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+361 cited rows (361 labelled). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
+| 1 | data/counterbored-common.csv:2 |  | S337 | 2019 US p.337 | labelled |
+| 2 | data/counterbored-common.csv:3 |  | S337 | 2019 US p.337 | labelled |
+| 3 | data/counterbored-common.csv:4 |  | S337 | 2019 US p.337 | labelled |
+| 4 | data/counterbored-common.csv:5 |  | S337 | 2019 US p.337 | labelled |
+| 5 | data/counterbored-common.csv:6 |  | S337 | 2019 US p.337 | labelled |
+| 6 | data/counterbored-common.csv:7 |  | S337 | 2019 US p.337 | labelled |
+| 7 | data/counterbored-common.csv:8 |  | S337 | 2019 US p.337 | labelled |
+| 8 | data/counterbored-common.csv:9 |  | S337 | 2019 US p.337 | labelled |
+| 9 | data/counterbored-common.csv:10 |  | S337 | 2019 US p.337 | labelled |
+| 10 | data/counterbored-common.csv:11 |  | S337 | 2019 US p.337 | labelled |
+| 11 | data/counterbored-common.csv:12 |  | S337 | 2019 US p.337 | labelled |
+| 12 | data/counterbored-common.csv:13 |  | S337 | 2019 US p.337 | labelled |
+| 13 | data/counterbored-types.csv:2 |  | S337 | 2019 US p.337 | labelled |
+| 14 | data/counterbored-types.csv:3 |  | S337 | 2019 US p.337 | labelled |
+| 15 | data/counterbored-types.csv:4 |  | S337 | 2019 US p.337 | labelled |
+| 16 | data/counterbored-types.csv:5 |  | S337 | 2019 US p.337 | labelled |
+| 17 | data/counterbored-types.csv:6 |  | S337 | 2019 US p.337 | labelled |
+| 18 | data/counterbored-types.csv:7 |  | S337 | 2019 US p.337 | labelled |
+| 19 | data/counterbored.csv:2 |  | S337 | 2019 US p.337 | labelled |
+| 20 | data/counterbored.csv:3 |  | S337 | 2019 US p.337 | labelled |
+| 21 | data/counterbored.csv:4 |  | S337 | 2019 US p.337 | labelled |
+| 22 | data/counterbored.csv:5 |  | S337 | 2019 US p.337 | labelled |
+| 23 | data/counterbored.csv:6 |  | S337 | 2019 US p.337 | labelled |
+| 24 | data/counterbored.csv:7 |  | S337 | 2019 US p.337 | labelled |
+| 25 | data/counterbored.csv:8 |  | S337 | 2019 US p.337 | labelled |
+| 26 | data/counterbored.csv:9 |  | S337 | 2019 US p.337 | labelled |
+| 27 | data/counterbored.csv:10 |  | S337 | 2019 US p.337 | labelled |
+| 28 | data/counterbored.csv:11 |  | S337 | 2019 US p.337 | labelled |
+| 29 | data/counterbored.csv:12 |  | S337 | 2019 US p.337 | labelled |
+| 30 | data/counterbored.csv:13 |  | S337 | 2019 US p.337 | labelled |
+| 31 | data/counterbored.csv:14 |  | S337 | 2019 US p.337 | labelled |
+| 32 | data/counterbored.csv:15 |  | S337 | 2019 US p.337 | labelled |
+| 33 | data/counterbored.csv:16 |  | S337 | 2019 US p.337 | labelled |
+| 34 | data/counterbored.csv:17 |  | S337 | 2019 US p.337 | labelled |
+| 35 | data/counterbored.csv:18 |  | S337 | 2019 US p.337 | labelled |
+| 36 | data/counterbored.csv:19 |  | S337 | 2019 US p.337 | labelled |
+| 37 | data/counterbored.csv:20 |  | S337 | 2019 US p.337 | labelled |
+| 38 | data/counterbored.csv:21 |  | S337 | 2019 US p.337 | labelled |
+| 39 | data/counterbored.csv:22 |  | S337 | 2019 US p.337 | labelled |
+| 40 | data/counterbored.csv:23 |  | S337 | 2019 US p.337 | labelled |
+| 41 | data/counterbored.csv:24 |  | S337 | 2019 US p.337 | labelled |
+| 42 | data/counterbored.csv:25 |  | S337 | 2019 US p.337 | labelled |
+| 43 | data/counterbored.csv:26 |  | S337 | 2019 US p.337 | labelled |
+| 44 | data/counterbored.csv:27 |  | S337 | 2019 US p.337 | labelled |
+| 45 | data/counterbored.csv:28 |  | S337 | 2019 US p.337 | labelled |
+| 46 | data/migration.csv:2 |  | S900 | Ordering-code resolution audit | labelled |
+| 47 | data/migration.csv:3 |  | S900 | Ordering-code resolution audit | labelled |
+| 48 | data/migration.csv:4 |  | S900 | Ordering-code resolution audit | labelled |
+| 49 | data/migration.csv:5 |  | S900 | Ordering-code resolution audit | labelled |
+| 50 | data/migration.csv:6 |  | S900 | Ordering-code resolution audit | labelled |
+| 51 | data/migration.csv:7 |  | S900 | Ordering-code resolution audit | labelled |
+| 52 | data/migration.csv:8 |  | S900 | Ordering-code resolution audit | labelled |
+| 53 | data/migration.csv:9 |  | S900 | Ordering-code resolution audit | labelled |
+| 54 | data/migration.csv:10 |  | S900 | Ordering-code resolution audit | labelled |
+| 55 | data/migration.csv:11 |  | S900 | Ordering-code resolution audit | labelled |
+| 56 | data/migration.csv:12 |  | S900 | Ordering-code resolution audit | labelled |
+| 57 | data/migration.csv:13 |  | S900 | Ordering-code resolution audit | labelled |
+| 58 | data/migration.csv:14 |  | S900 | Ordering-code resolution audit | labelled |
+| 59 | data/migration.csv:15 |  | S900 | Ordering-code resolution audit | labelled |
+| 60 | data/migration.csv:16 |  | S900 | Ordering-code resolution audit | labelled |
+| 61 | data/migration.csv:17 |  | S900 | Ordering-code resolution audit | labelled |
+| 62 | data/migration.csv:18 |  | S900 | Ordering-code resolution audit | labelled |
+| 63 | data/migration.csv:19 |  | S900 | Ordering-code resolution audit | labelled |
+| 64 | data/migration.csv:20 |  | S900 | Ordering-code resolution audit | labelled |
+| 65 | data/migration.csv:21 |  | S900 | Ordering-code resolution audit | labelled |
+| 66 | data/migration.csv:22 |  | S900 | Ordering-code resolution audit | labelled |
+| 67 | data/migration.csv:23 |  | S900 | Ordering-code resolution audit | labelled |
+| 68 | data/migration.csv:24 |  | S900 | Ordering-code resolution audit | labelled |
+| 69 | data/migration.csv:25 |  | S900 | Ordering-code resolution audit | labelled |
+| 70 | data/migration.csv:26 |  | S900 | Ordering-code resolution audit | labelled |
+| 71 | data/migration.csv:27 |  | S900 | Ordering-code resolution audit | labelled |
+| 72 | data/migration.csv:28 |  | S900 | Ordering-code resolution audit | labelled |
+| 73 | data/migration.csv:29 |  | S900 | Ordering-code resolution audit | labelled |
+| 74 | data/migration.csv:30 |  | S900 | Ordering-code resolution audit | labelled |
+| 75 | data/migration.csv:31 |  | S900 | Ordering-code resolution audit | labelled |
+| 76 | data/shoulder-common.csv:2 |  | S347 | 2019 US p.347 | labelled |
+| 77 | data/shoulder-common.csv:3 |  | S347 | 2019 US p.347 | labelled |
+| 78 | data/shoulder-common.csv:4 |  | S347 | 2019 US p.347 | labelled |
+| 79 | data/shoulder-common.csv:5 |  | S347 | 2019 US p.347 | labelled |
+| 80 | data/shoulder-common.csv:6 |  | S347 | 2019 US p.347 | labelled |
+| 81 | data/shoulder-common.csv:7 |  | S347 | 2019 US p.347 | labelled |
+| 82 | data/shoulder-common.csv:8 |  | S347 | 2019 US p.347 | labelled |
+| 83 | data/shoulder-common.csv:9 |  | S347 | 2019 US p.347 | labelled |
+| 84 | data/shoulder-common.csv:10 |  | S347 | 2019 US p.347 | labelled |
+| 85 | data/shoulder-common.csv:11 |  | S347 | 2019 US p.347 | labelled |
+| 86 | data/shoulder-common.csv:12 |  | S347 | 2019 US p.347 | labelled |
+| 87 | data/shoulder-common.csv:13 |  | S347 | 2019 US p.347 | labelled |
+| 88 | data/shoulder-common.csv:14 |  | S347 | 2019 US p.347 | labelled |
+| 89 | data/shoulder-common.csv:15 |  | S347 | 2019 US p.347 | labelled |
+| 90 | data/shoulder-types.csv:2 |  | S347 | 2019 US p.347 | labelled |
+| 91 | data/shoulder-types.csv:3 |  | S347 | 2019 US p.347 | labelled |
+| 92 | data/shoulder-types.csv:4 |  | S347 | 2019 US p.347 | labelled |
+| 93 | data/shoulder-types.csv:5 |  | S347 | 2019 US p.347 | labelled |
+| 94 | data/shoulder-types.csv:6 |  | S347 | 2019 US p.347 | labelled |
+| 95 | data/shoulder-types.csv:7 |  | S347 | 2019 US p.347 | labelled |
+| 96 | data/shoulder-types.csv:8 |  | S347 | 2019 US p.347 | labelled |
+| 97 | data/shoulder-types.csv:9 |  | S347 | 2019 US p.347 | labelled |
+| 98 | data/shoulder-types.csv:10 |  | S347 | 2019 US p.347 | labelled |
+| 99 | data/shoulder-types.csv:11 |  | S347 | 2019 US p.347 | labelled |
+| 100 | data/shoulder.csv:2 |  | S347 | 2019 US p.347 | labelled |
+| 101 | data/shoulder.csv:3 |  | S347 | 2019 US p.347 | labelled |
+| 102 | data/shoulder.csv:4 |  | S347 | 2019 US p.347 | labelled |
+| 103 | data/shoulder.csv:5 |  | S347 | 2019 US p.347 | labelled |
+| 104 | data/shoulder.csv:6 |  | S347 | 2019 US p.347 | labelled |
+| 105 | data/shoulder.csv:7 |  | S347 | 2019 US p.347 | labelled |
+| 106 | data/shoulder.csv:8 |  | S347 | 2019 US p.347 | labelled |
+| 107 | data/shoulder.csv:9 |  | S347 | 2019 US p.347 | labelled |
+| 108 | data/shoulder.csv:10 |  | S347 | 2019 US p.347 | labelled |
+| 109 | data/shoulder.csv:11 |  | S347 | 2019 US p.347 | labelled |
+| 110 | data/shoulder.csv:12 |  | S347 | 2019 US p.347 | labelled |
+| 111 | data/shoulder.csv:13 |  | S347 | 2019 US p.347 | labelled |
+| 112 | data/shoulder.csv:14 |  | S347 | 2019 US p.347 | labelled |
+| 113 | data/shoulder.csv:15 |  | S347 | 2019 US p.347 | labelled |
+| 114 | data/shoulder.csv:16 |  | S347 | 2019 US p.347 | labelled |
+| 115 | data/shoulder.csv:17 |  | S347 | 2019 US p.347 | labelled |
+| 116 | data/shoulder.csv:18 |  | S347 | 2019 US p.347 | labelled |
+| 117 | data/shoulder.csv:19 |  | S347 | 2019 US p.347 | labelled |
+| 118 | data/shoulder.csv:20 |  | S347 | 2019 US p.347 | labelled |
+| 119 | data/shoulder.csv:21 |  | S347 | 2019 US p.347 | labelled |
+| 120 | data/shoulder.csv:22 |  | S347 | 2019 US p.347 | labelled |
+| 121 | data/shoulder.csv:23 |  | S347 | 2019 US p.347 | labelled |
+| 122 | data/shoulder.csv:24 |  | S347 | 2019 US p.347 | labelled |
+| 123 | data/shoulder.csv:25 |  | S347 | 2019 US p.347 | labelled |
+| 124 | data/shoulder.csv:26 |  | S347 | 2019 US p.347 | labelled |
+| 125 | data/shoulder.csv:27 |  | S347 | 2019 US p.347 | labelled |
+| 126 | data/shoulder.csv:28 |  | S347 | 2019 US p.347 | labelled |
+| 127 | data/shoulder.csv:29 |  | S347 | 2019 US p.347 | labelled |
+| 128 | data/shoulder.csv:30 |  | S347 | 2019 US p.347 | labelled |
+| 129 | data/shoulder.csv:31 |  | S347 | 2019 US p.347 | labelled |
+| 130 | data/shoulder.csv:32 |  | S347 | 2019 US p.347 | labelled |
+| 131 | data/shoulder.csv:33 |  | S347 | 2019 US p.347 | labelled |
+| 132 | data/shoulder.csv:34 |  | S347 | 2019 US p.347 | labelled |
+| 133 | data/shoulder.csv:35 |  | S347 | 2019 US p.347 | labelled |
+| 134 | data/shoulder.csv:36 |  | S347 | 2019 US p.347 | labelled |
+| 135 | data/shoulder.csv:37 |  | S347 | 2019 US p.347 | labelled |
+| 136 | data/shoulder.csv:38 |  | S347 | 2019 US p.347 | labelled |
+| 137 | data/shoulder.csv:39 |  | S347 | 2019 US p.347 | labelled |
+| 138 | data/shoulder.csv:40 |  | S347 | 2019 US p.347 | labelled |
+| 139 | data/shoulder.csv:41 |  | S347 | 2019 US p.347 | labelled |
+| 140 | data/shoulder.csv:42 |  | S347 | 2019 US p.347 | labelled |
+| 141 | data/shoulder.csv:43 |  | S347 | 2019 US p.347 | labelled |
+| 142 | data/shoulder.csv:44 |  | S347 | 2019 US p.347 | labelled |
+| 143 | data/shoulder.csv:45 |  | S347 | 2019 US p.347 | labelled |
+| 144 | data/shoulder.csv:46 |  | S347 | 2019 US p.347 | labelled |
+| 145 | data/shoulder.csv:47 |  | S347 | 2019 US p.347 | labelled |
+| 146 | data/shoulder.csv:48 |  | S347 | 2019 US p.347 | labelled |
+| 147 | data/shoulder.csv:49 |  | S347 | 2019 US p.347 | labelled |
+| 148 | data/shoulder.csv:50 |  | S347 | 2019 US p.347 | labelled |
+| 149 | data/shoulder.csv:51 |  | S347 | 2019 US p.347 | labelled |
+| 150 | data/slit-not-modeled.csv:2 |  | S332 | 2019 US p.332 | labelled |
+| 151 | data/slit-not-modeled.csv:3 |  | S332 | 2019 US p.332 | labelled |
+| 152 | data/slit-not-modeled.csv:4 |  | S332 | 2019 US p.332 | labelled |
+| 153 | data/slit-not-modeled.csv:5 |  | S332 | 2019 US p.332 | labelled |
+| 154 | data/slit-not-modeled.csv:6 |  | S332 | 2019 US p.332 | labelled |
+| 155 | data/slit-not-modeled.csv:7 |  | S332 | 2019 US p.332 | labelled |
+| 156 | data/slit-not-modeled.csv:8 |  | S332 | 2019 US p.332 | labelled |
+| 157 | data/slit-not-modeled.csv:9 |  | S332 | 2019 US p.332 | labelled |
+| 158 | data/slit-not-modeled.csv:10 |  | S332 | 2019 US p.332 | labelled |
+| 159 | data/slit-not-modeled.csv:11 |  | S332 | 2019 US p.332 | labelled |
+| 160 | data/slit-not-modeled.csv:12 |  | S332 | 2019 US p.332 | labelled |
+| 161 | data/slit-not-modeled.csv:13 |  | S332 | 2019 US p.332 | labelled |
+| 162 | data/slit-not-modeled.csv:14 |  | S332 | 2019 US p.332 | labelled |
+| 163 | data/slit-not-modeled.csv:15 |  | S332 | 2019 US p.332 | labelled |
+| 164 | data/slit-not-modeled.csv:16 |  | S332 | 2019 US p.332 | labelled |
+| 165 | data/slit-not-modeled.csv:17 |  | S332 | 2019 US p.332 | labelled |
+| 166 | data/slit-not-modeled.csv:18 |  | S332 | 2019 US p.332 | labelled |
+| 167 | data/slit-not-modeled.csv:19 |  | S332 | 2019 US p.332 | labelled |
+| 168 | data/slit-not-modeled.csv:20 |  | S332 | 2019 US p.332 | labelled |
+| 169 | data/slit-not-modeled.csv:21 |  | S332 | 2019 US p.332 | labelled |
+| 170 | data/slit-not-modeled.csv:22 |  | S332 | 2019 US p.332 | labelled |
+| 171 | data/slit-not-modeled.csv:23 |  | S332 | 2019 US p.332 | labelled |
+| 172 | data/slit-not-modeled.csv:24 |  | S332 | 2019 US p.332 | labelled |
+| 173 | data/slit-not-modeled.csv:25 |  | S332 | 2019 US p.332 | labelled |
+| 174 | data/slit-standard-common.csv:2 |  | S332 | 2019 US p.332 | labelled |
+| 175 | data/slit-standard-common.csv:3 |  | S332 | 2019 US p.332 | labelled |
+| 176 | data/slit-standard-common.csv:4 |  | S332 | 2019 US p.332 | labelled |
+| 177 | data/slit-standard-common.csv:5 |  | S332 | 2019 US p.332 | labelled |
+| 178 | data/slit-standard-common.csv:6 |  | S332 | 2019 US p.332 | labelled |
+| 179 | data/slit-standard-common.csv:7 |  | S332 | 2019 US p.332 | labelled |
+| 180 | data/slit-standard-common.csv:8 |  | S332 | 2019 US p.332 | labelled |
+| 181 | data/slit-standard-common.csv:9 |  | S332 | 2019 US p.332 | labelled |
+| 182 | data/slit-standard-common.csv:10 |  | S332 | 2019 US p.332 | labelled |
+| 183 | data/slit-standard-common.csv:11 |  | S332 | 2019 US p.332 | labelled |
+| 184 | data/slit-standard-common.csv:12 |  | S332 | 2019 US p.332 | labelled |
+| 185 | data/slit-standard-common.csv:13 |  | S332 | 2019 US p.332 | labelled |
+| 186 | data/slit-standard-common.csv:14 |  | S332 | 2019 US p.332 | labelled |
+| 187 | data/slit-standard.csv:2 |  | S332 | 2019 US p.332 | labelled |
+| 188 | data/slit-standard.csv:3 |  | S332 | 2019 US p.332 | labelled |
+| 189 | data/slit-standard.csv:4 |  | S332 | 2019 US p.332 | labelled |
+| 190 | data/slit-standard.csv:5 |  | S332 | 2019 US p.332 | labelled |
+| 191 | data/slit-standard.csv:6 |  | S332 | 2019 US p.332 | labelled |
+| 192 | data/slit-standard.csv:7 |  | S332 | 2019 US p.332 | labelled |
+| 193 | data/slit-standard.csv:8 |  | S332 | 2019 US p.332 | labelled |
+| 194 | data/slit-standard.csv:9 |  | S332 | 2019 US p.332 | labelled |
+| 195 | data/slit-standard.csv:10 |  | S332 | 2019 US p.332 | labelled |
+| 196 | data/slit-standard.csv:11 |  | S332 | 2019 US p.332 | labelled |
+| 197 | data/slit-standard.csv:12 |  | S332 | 2019 US p.332 | labelled |
+| 198 | data/slit-standard.csv:13 |  | S332 | 2019 US p.332 | labelled |
+| 199 | data/slit-standard.csv:14 |  | S332 | 2019 US p.332 | labelled |
+| 200 | data/slit-standard.csv:15 |  | S332 | 2019 US p.332 | labelled |
+| 201 | data/slit-standard.csv:16 |  | S332 | 2019 US p.332 | labelled |
+| 202 | data/slit-standard.csv:17 |  | S332 | 2019 US p.332 | labelled |
+| 203 | data/slit-standard.csv:18 |  | S332 | 2019 US p.332 | labelled |
+| 204 | data/slit-standard.csv:19 |  | S332 | 2019 US p.332 | labelled |
+| 205 | data/slit-standard.csv:20 |  | S332 | 2019 US p.332 | labelled |
+| 206 | data/slit-standard.csv:21 |  | S332 | 2019 US p.332 | labelled |
+| 207 | data/slit-standard.csv:22 |  | S332 | 2019 US p.332 | labelled |
+| 208 | data/slit-standard.csv:23 |  | S332 | 2019 US p.332 | labelled |
+| 209 | data/slit-standard.csv:24 |  | S332 | 2019 US p.332 | labelled |
+| 210 | data/slit-standard.csv:25 |  | S332 | 2019 US p.332 | labelled |
+| 211 | data/slit-standard.csv:26 |  | S332 | 2019 US p.332 | labelled |
+| 212 | data/slit-standard.csv:27 |  | S332 | 2019 US p.332 | labelled |
+| 213 | data/slit-standard.csv:28 |  | S332 | 2019 US p.332 | labelled |
+| 214 | data/slit-standard.csv:29 |  | S332 | 2019 US p.332 | labelled |
+| 215 | data/slit-standard.csv:30 |  | S332 | 2019 US p.332 | labelled |
+| 216 | data/slit-standard.csv:31 |  | S332 | 2019 US p.332 | labelled |
+| 217 | data/slit-standard.csv:32 |  | S332 | 2019 US p.332 | labelled |
+| 218 | data/slit-standard.csv:33 |  | S332 | 2019 US p.332 | labelled |
+| 219 | data/slit-standard.csv:34 |  | S332 | 2019 US p.332 | labelled |
+| 220 | data/slit-standard.csv:35 |  | S332 | 2019 US p.332 | labelled |
+| 221 | data/slit-standard.csv:36 |  | S332 | 2019 US p.332 | labelled |
+| 222 | data/slit-standard.csv:37 |  | S332 | 2019 US p.332 | labelled |
+| 223 | data/slit-standard.csv:38 |  | S332 | 2019 US p.332 | labelled |
+| 224 | data/slit-standard.csv:39 |  | S332 | 2019 US p.332 | labelled |
+| 225 | data/slit-standard.csv:40 |  | S332 | 2019 US p.332 | labelled |
+| 226 | data/slit-standard.csv:41 |  | S332 | 2019 US p.332 | labelled |
+| 227 | data/slit-standard.csv:42 |  | S332 | 2019 US p.332 | labelled |
+| 228 | data/slit-standard.csv:43 |  | S332 | 2019 US p.332 | labelled |
+| 229 | data/slit-standard.csv:44 |  | S332 | 2019 US p.332 | labelled |
+| 230 | data/slit-standard.csv:45 |  | S332 | 2019 US p.332 | labelled |
+| 231 | data/slit-standard.csv:46 |  | S332 | 2019 US p.332 | labelled |
+| 232 | data/split-standard-common.csv:2 |  | S334 | 2019 US p.334 | labelled |
+| 233 | data/split-standard-common.csv:3 |  | S334 | 2019 US p.334 | labelled |
+| 234 | data/split-standard-common.csv:4 |  | S334 | 2019 US p.334 | labelled |
+| 235 | data/split-standard-common.csv:5 |  | S334 | 2019 US p.334 | labelled |
+| 236 | data/split-standard-common.csv:6 |  | S334 | 2019 US p.334 | labelled |
+| 237 | data/split-standard-common.csv:7 |  | S334 | 2019 US p.334 | labelled |
+| 238 | data/split-standard-common.csv:8 |  | S334 | 2019 US p.334 | labelled |
+| 239 | data/split-standard-common.csv:9 |  | S334 | 2019 US p.334 | labelled |
+| 240 | data/split-standard-common.csv:10 |  | S334 | 2019 US p.334 | labelled |
+| 241 | data/split-standard-common.csv:11 |  | S334 | 2019 US p.334 | labelled |
+| 242 | data/split-standard-common.csv:12 |  | S334 | 2019 US p.334 | labelled |
+| 243 | data/split-standard-common.csv:13 |  | S334 | 2019 US p.334 | labelled |
+| 244 | data/split-standard-types.csv:2 |  | S334 | 2019 US p.334 | labelled |
+| 245 | data/split-standard-types.csv:3 |  | S334 | 2019 US p.334 | labelled |
+| 246 | data/split-standard-types.csv:4 |  | S334 | 2019 US p.334 | labelled |
+| 247 | data/split-standard-types.csv:5 |  | S334 | 2019 US p.334 | labelled |
+| 248 | data/split-standard-types.csv:6 |  | S334 | 2019 US p.334 | labelled |
+| 249 | data/split-standard.csv:2 |  | S334 | 2019 US p.334 | labelled |
+| 250 | data/split-standard.csv:3 |  | S334 | 2019 US p.334 | labelled |
+| 251 | data/split-standard.csv:4 |  | S334 | 2019 US p.334 | labelled |
+| 252 | data/split-standard.csv:5 |  | S334 | 2019 US p.334 | labelled |
+| 253 | data/split-standard.csv:6 |  | S334 | 2019 US p.334 | labelled |
+| 254 | data/split-standard.csv:7 |  | S334 | 2019 US p.334 | labelled |
+| 255 | data/split-standard.csv:8 |  | S334 | 2019 US p.334 | labelled |
+| 256 | data/split-standard.csv:9 |  | S334 | 2019 US p.334 | labelled |
+| 257 | data/split-standard.csv:10 |  | S334 | 2019 US p.334 | labelled |
+| 258 | data/split-standard.csv:11 |  | S334 | 2019 US p.334 | labelled |
+| 259 | data/split-standard.csv:12 |  | S334 | 2019 US p.334 | labelled |
+| 260 | data/split-standard.csv:13 |  | S334 | 2019 US p.334 | labelled |
+| 261 | data/split-standard.csv:14 |  | S334 | 2019 US p.334 | labelled |
+| 262 | data/split-standard.csv:15 |  | S334 | 2019 US p.334 | labelled |
+| 263 | data/split-standard.csv:16 |  | S334 | 2019 US p.334 | labelled |
+| 264 | data/split-standard.csv:17 |  | S334 | 2019 US p.334 | labelled |
+| 265 | data/split-standard.csv:18 |  | S334 | 2019 US p.334 | labelled |
+| 266 | data/split-standard.csv:19 |  | S334 | 2019 US p.334 | labelled |
+| 267 | data/split-standard.csv:20 |  | S334 | 2019 US p.334 | labelled |
+| 268 | data/split-standard.csv:21 |  | S334 | 2019 US p.334 | labelled |
+| 269 | data/split-standard.csv:22 |  | S334 | 2019 US p.334 | labelled |
+| 270 | data/split-standard.csv:23 |  | S334 | 2019 US p.334 | labelled |
+| 271 | data/split-standard.csv:24 |  | S334 | 2019 US p.334 | labelled |
+| 272 | data/split-standard.csv:25 |  | S334 | 2019 US p.334 | labelled |
+| 273 | data/split-standard.csv:26 |  | S334 | 2019 US p.334 | labelled |
+| 274 | data/split-standard.csv:27 |  | S334 | 2019 US p.334 | labelled |
+| 275 | data/split-standard.csv:28 |  | S334 | 2019 US p.334 | labelled |
+| 276 | data/split-standard.csv:29 |  | S334 | 2019 US p.334 | labelled |
+| 277 | data/split-standard.csv:30 |  | S334 | 2019 US p.334 | labelled |
+| 278 | data/split-standard.csv:31 |  | S334 | 2019 US p.334 | labelled |
+| 279 | data/split-standard.csv:32 |  | S334 | 2019 US p.334 | labelled |
+| 280 | data/split-standard.csv:33 |  | S334 | 2019 US p.334 | labelled |
+| 281 | data/split-standard.csv:34 |  | S334 | 2019 US p.334 | labelled |
+| 282 | data/split-standard.csv:35 |  | S334 | 2019 US p.334 | labelled |
+| 283 | data/split-standard.csv:36 |  | S334 | 2019 US p.334 | labelled |
+| 284 | data/split-standard.csv:37 |  | S334 | 2019 US p.334 | labelled |
+| 285 | data/split-standard.csv:38 |  | S334 | 2019 US p.334 | labelled |
+| 286 | data/split-standard.csv:39 |  | S334 | 2019 US p.334 | labelled |
+| 287 | data/split-standard.csv:40 |  | S334 | 2019 US p.334 | labelled |
+| 288 | data/split-standard.csv:41 |  | S334 | 2019 US p.334 | labelled |
+| 289 | data/split-standard.csv:42 |  | S334 | 2019 US p.334 | labelled |
+| 290 | data/split-standard.csv:43 |  | S334 | 2019 US p.334 | labelled |
+| 291 | data/split-standard.csv:44 |  | S334 | 2019 US p.334 | labelled |
+| 292 | data/split-standard.csv:45 |  | S334 | 2019 US p.334 | labelled |
+| 293 | data/through-holes-common.csv:2 |  | S338 | 2019 US p.338 | labelled |
+| 294 | data/through-holes-common.csv:3 |  | S338 | 2019 US p.338 | labelled |
+| 295 | data/through-holes-common.csv:4 |  | S338 | 2019 US p.338 | labelled |
+| 296 | data/through-holes-common.csv:5 |  | S338 | 2019 US p.338 | labelled |
+| 297 | data/through-holes-common.csv:6 |  | S338 | 2019 US p.338 | labelled |
+| 298 | data/through-holes-common.csv:7 |  | S338 | 2019 US p.338 | labelled |
+| 299 | data/through-holes-common.csv:8 |  | S338 | 2019 US p.338 | labelled |
+| 300 | data/through-holes-common.csv:9 |  | S338 | 2019 US p.338 | labelled |
+| 301 | data/through-holes-common.csv:10 |  | S338 | 2019 US p.338 | labelled |
+| 302 | data/through-holes-common.csv:11 |  | S338 | 2019 US p.338 | labelled |
+| 303 | data/through-holes-common.csv:12 |  | S338 | 2019 US p.338 | labelled |
+| 304 | data/through-holes-types.csv:2 |  | S338 | 2019 US p.338 | labelled |
+| 305 | data/through-holes-types.csv:3 |  | S338 | 2019 US p.338 | labelled |
+| 306 | data/through-holes-types.csv:4 |  | S338 | 2019 US p.338 | labelled |
+| 307 | data/through-holes-types.csv:5 |  | S338 | 2019 US p.338 | labelled |
+| 308 | data/through-holes-types.csv:6 |  | S338 | 2019 US p.338 | labelled |
+| 309 | data/through-holes-types.csv:7 |  | S338 | 2019 US p.338 | labelled |
+| 310 | data/through-holes.csv:2 |  | S338 | 2019 US p.338 | labelled |
+| 311 | data/through-holes.csv:3 |  | S338 | 2019 US p.338 | labelled |
+| 312 | data/through-holes.csv:4 |  | S338 | 2019 US p.338 | labelled |
+| 313 | data/through-holes.csv:5 |  | S338 | 2019 US p.338 | labelled |
+| 314 | data/through-holes.csv:6 |  | S338 | 2019 US p.338 | labelled |
+| 315 | data/through-holes.csv:7 |  | S338 | 2019 US p.338 | labelled |
+| 316 | data/through-holes.csv:8 |  | S338 | 2019 US p.338 | labelled |
+| 317 | data/through-holes.csv:9 |  | S338 | 2019 US p.338 | labelled |
+| 318 | data/through-holes.csv:10 |  | S338 | 2019 US p.338 | labelled |
+| 319 | data/through-holes.csv:11 |  | S338 | 2019 US p.338 | labelled |
+| 320 | data/through-holes.csv:12 |  | S338 | 2019 US p.338 | labelled |
+| 321 | data/through-holes.csv:13 |  | S338 | 2019 US p.338 | labelled |
+| 322 | data/through-holes.csv:14 |  | S338 | 2019 US p.338 | labelled |
+| 323 | data/through-holes.csv:15 |  | S338 | 2019 US p.338 | labelled |
+| 324 | data/through-holes.csv:16 |  | S338 | 2019 US p.338 | labelled |
+| 325 | data/through-holes.csv:17 |  | S338 | 2019 US p.338 | labelled |
+| 326 | data/through-holes.csv:18 |  | S338 | 2019 US p.338 | labelled |
+| 327 | data/through-holes.csv:19 |  | S338 | 2019 US p.338 | labelled |
+| 328 | data/through-holes.csv:20 |  | S338 | 2019 US p.338 | labelled |
+| 329 | data/through-holes.csv:21 |  | S338 | 2019 US p.338 | labelled |
+| 330 | data/through-holes.csv:22 |  | S338 | 2019 US p.338 | labelled |
+| 331 | data/through-holes.csv:23 |  | S338 | 2019 US p.338 | labelled |
+| 332 | data/through-holes.csv:24 |  | S338 | 2019 US p.338 | labelled |
+| 333 | data/through-holes.csv:25 |  | S338 | 2019 US p.338 | labelled |
+| 334 | data/through-holes.csv:26 |  | S338 | 2019 US p.338 | labelled |
+| 335 | data/through-holes.csv:27 |  | S338 | 2019 US p.338 | labelled |
+| 336 | data/through-holes.csv:28 |  | S338 | 2019 US p.338 | labelled |
+| 337 | data/through-holes.csv:29 |  | S338 | 2019 US p.338 | labelled |
+| 338 | data/through-holes.csv:30 |  | S338 | 2019 US p.338 | labelled |
+| 339 | data/through-holes.csv:31 |  | S338 | 2019 US p.338 | labelled |
+| 340 | data/through-holes.csv:32 |  | S338 | 2019 US p.338 | labelled |
+| 341 | data/through-holes.csv:33 |  | S338 | 2019 US p.338 | labelled |
+| 342 | data/through-holes.csv:34 |  | S338 | 2019 US p.338 | labelled |
+| 343 | data/through-holes.csv:35 |  | S338 | 2019 US p.338 | labelled |
+| 344 | data/through-holes.csv:36 |  | S338 | 2019 US p.338 | labelled |
+| 345 | data/through-holes.csv:37 |  | S338 | 2019 US p.338 | labelled |
+| 346 | data/through-holes.csv:38 |  | S338 | 2019 US p.338 | labelled |
+| 347 | data/through-holes.csv:39 |  | S338 | 2019 US p.338 | labelled |
+| 348 | data/through-holes.csv:40 |  | S338 | 2019 US p.338 | labelled |
+| 349 | data/through-holes.csv:41 |  | S338 | 2019 US p.338 | labelled |
+| 350 | data/through-holes.csv:42 |  | S338 | 2019 US p.338 | labelled |
+| 351 | data/through-holes.csv:43 |  | S338 | 2019 US p.338 | labelled |
+| 352 | data/through-holes.csv:44 |  | S338 | 2019 US p.338 | labelled |
+| 353 | data/through-holes.csv:45 |  | S338 | 2019 US p.338 | labelled |
+| 354 | data/through-holes.csv:46 |  | S338 | 2019 US p.338 | labelled |
+| 355 | data/through-holes.csv:47 |  | S338 | 2019 US p.338 | labelled |
+| 356 | data/through-holes.csv:48 |  | S338 | 2019 US p.338 | labelled |
+| 357 | data/through-holes.csv:49 |  | S338 | 2019 US p.338 | labelled |
+| 358 | data/through-holes.csv:50 |  | S338 | 2019 US p.338 | labelled |
+| 359 | data/through-holes.csv:51 |  | S338 | 2019 US p.338 | labelled |
+| 360 | data/through-holes.csv:52 |  | S338 | 2019 US p.338 | labelled |
+| 361 | data/through-holes.csv:53 |  | S338 | 2019 US p.338 | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -49,7 +410,7 @@ Data tables (every row cites a source id and page):
 - `data/through-holes-types.csv`: 6 rows
 - `data/through-holes.csv`: 52 rows
 
-Sources hash: `sha256:5195485aad7524da909333a3aad692ae7dc9a91e4e4026a36d453aa9498a72b0` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:12d209984225437ad1880b6749855e3ee1a97c4864aef748ba35707af031de4c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -58,14 +419,14 @@ Sources hash: `sha256:5195485aad7524da909333a3aad692ae7dc9a91e4e4026a36d453aa949
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 26.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (277 rows agree, 0 corrected). NOT counted: rows not signed off: 28, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 108, 111, 114, 115, 119, 120, 122, 123, 124, 126, 127, 129, 130, 133, 134, 135, 139, 142, 146, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 193, 194, 219, 222, 356, 357, 358, 359, 360, 361.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Clamp threads and printed edge chamfers are absent. Datum perpendicularity, material properties and finish are not verified.
+- Clamp threads and printed edge chamfers are absent. Datum perpendicularity, surface roughness, material properties and finish are not verified. Bore diameters use tolerance midpoints; shoulder diameters use deviation midpoints; slit endpoints use the printed lower bound.
 - Only slit, split, two- and three-hole counterbored, two-hole through-mounting and bearing-fixing shoulder collars are modeled. Tapped-mounting and urethane collars are not.
 - Through-mounting and shoulder shapes have no drawing overlay. Drawing match is not claimed.
 - Dimensions that are not measured are declared GAP rows. Accessories are not modeled.
@@ -77,7 +438,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.scs.collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5195485aad7524da909333a3aad692ae7dc9a91e4e4026a36d453aa9498a72b0"
+  "sources_hash": "sha256:12d209984225437ad1880b6749855e3ee1a97c4864aef748ba35707af031de4c"
 }
 ```
 

@@ -1,0 +1,1812 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog reviewer"
+author = "Generator contributor"
+date = "2026-12-15"
+commit = "b1b46c748d7f5d9603fd5e71c26bb85d6bb4d1c1"
+sources_hash = "sha256:12d209984225437ad1880b6749855e3ee1a97c4864aef748ba35707af031de4c"
+method = "Read the five supplied catalog PNGs; checked PDF extraction against supplied text; compared CSV fields and ordering tables. No geometry build. Unresolved evidence is not signed off."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "data/counterbored-common.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "data/counterbored-common.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "data/counterbored-common.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "data/counterbored-common.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "data/counterbored-common.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "data/counterbored-common.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "data/counterbored-common.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "data/counterbored-common.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "data/counterbored-common.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "data/counterbored-common.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "data/counterbored-common.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "data/counterbored-common.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "data/counterbored-types.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "data/counterbored-types.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "data/counterbored-types.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "data/counterbored-types.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "data/counterbored-types.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "data/counterbored-types.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "data/counterbored.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "data/counterbored.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "data/counterbored.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "data/counterbored.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "data/counterbored.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "data/counterbored.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "data/counterbored.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "data/counterbored.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "data/counterbored.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 28
+verdict = "disagree"
+note = "data/counterbored.csv:11: SSCSG12-15 availability prints a percent sign; CSV records SSCSG as uncertain, not available. Refusal retained."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "data/counterbored.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "data/counterbored.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "data/counterbored.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "data/counterbored.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "data/counterbored.csv:16: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "data/counterbored.csv:17: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "data/counterbored.csv:18: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "data/counterbored.csv:19: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 37
+verdict = "agree"
+note = "data/counterbored.csv:20: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 38
+verdict = "agree"
+note = "data/counterbored.csv:21: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 39
+verdict = "agree"
+note = "data/counterbored.csv:22: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "data/counterbored.csv:23: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "data/counterbored.csv:24: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "data/counterbored.csv:25: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "data/counterbored.csv:26: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "data/counterbored.csv:27: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "data/counterbored.csv:28: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 46
+verdict = "unreadable"
+note = "data/migration.csv:2: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 47
+verdict = "unreadable"
+note = "data/migration.csv:3: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 48
+verdict = "unreadable"
+note = "data/migration.csv:4: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 49
+verdict = "unreadable"
+note = "data/migration.csv:5: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 50
+verdict = "unreadable"
+note = "data/migration.csv:6: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 51
+verdict = "unreadable"
+note = "data/migration.csv:7: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 52
+verdict = "unreadable"
+note = "data/migration.csv:8: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 53
+verdict = "unreadable"
+note = "data/migration.csv:9: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 54
+verdict = "unreadable"
+note = "data/migration.csv:10: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 55
+verdict = "unreadable"
+note = "data/migration.csv:11: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 56
+verdict = "unreadable"
+note = "data/migration.csv:12: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 57
+verdict = "unreadable"
+note = "data/migration.csv:13: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 58
+verdict = "unreadable"
+note = "data/migration.csv:14: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 59
+verdict = "unreadable"
+note = "data/migration.csv:15: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 60
+verdict = "unreadable"
+note = "data/migration.csv:16: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 61
+verdict = "unreadable"
+note = "data/migration.csv:17: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 62
+verdict = "unreadable"
+note = "data/migration.csv:18: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 63
+verdict = "unreadable"
+note = "data/migration.csv:19: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 64
+verdict = "unreadable"
+note = "data/migration.csv:20: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 65
+verdict = "unreadable"
+note = "data/migration.csv:21: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 66
+verdict = "unreadable"
+note = "data/migration.csv:22: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 67
+verdict = "unreadable"
+note = "data/migration.csv:23: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 68
+verdict = "unreadable"
+note = "data/migration.csv:24: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 69
+verdict = "unreadable"
+note = "data/migration.csv:25: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 70
+verdict = "unreadable"
+note = "data/migration.csv:26: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 71
+verdict = "unreadable"
+note = "data/migration.csv:27: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 72
+verdict = "unreadable"
+note = "data/migration.csv:28: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 73
+verdict = "unreadable"
+note = "data/migration.csv:29: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 74
+verdict = "unreadable"
+note = "data/migration.csv:30: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 75
+verdict = "unreadable"
+note = "data/migration.csv:31: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+
+[[row]]
+id = 76
+verdict = "agree"
+note = "data/shoulder-common.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 77
+verdict = "agree"
+note = "data/shoulder-common.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 78
+verdict = "agree"
+note = "data/shoulder-common.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "data/shoulder-common.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 80
+verdict = "agree"
+note = "data/shoulder-common.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "data/shoulder-common.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "data/shoulder-common.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "data/shoulder-common.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 84
+verdict = "agree"
+note = "data/shoulder-common.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "data/shoulder-common.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 86
+verdict = "agree"
+note = "data/shoulder-common.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 87
+verdict = "agree"
+note = "data/shoulder-common.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 88
+verdict = "agree"
+note = "data/shoulder-common.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 89
+verdict = "agree"
+note = "data/shoulder-common.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 90
+verdict = "agree"
+note = "data/shoulder-types.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 91
+verdict = "agree"
+note = "data/shoulder-types.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 92
+verdict = "agree"
+note = "data/shoulder-types.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 93
+verdict = "agree"
+note = "data/shoulder-types.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 94
+verdict = "agree"
+note = "data/shoulder-types.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 95
+verdict = "agree"
+note = "data/shoulder-types.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 96
+verdict = "agree"
+note = "data/shoulder-types.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 97
+verdict = "agree"
+note = "data/shoulder-types.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 98
+verdict = "agree"
+note = "data/shoulder-types.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 99
+verdict = "agree"
+note = "data/shoulder-types.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 100
+verdict = "agree"
+note = "data/shoulder.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 101
+verdict = "agree"
+note = "data/shoulder.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 102
+verdict = "agree"
+note = "data/shoulder.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 103
+verdict = "agree"
+note = "data/shoulder.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 104
+verdict = "agree"
+note = "data/shoulder.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 105
+verdict = "agree"
+note = "data/shoulder.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 106
+verdict = "agree"
+note = "data/shoulder.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 107
+verdict = "agree"
+note = "data/shoulder.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 108
+verdict = "disagree"
+note = "data/shoulder.csv:10: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 109
+verdict = "agree"
+note = "data/shoulder.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 110
+verdict = "agree"
+note = "data/shoulder.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 111
+verdict = "disagree"
+note = "data/shoulder.csv:13: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 112
+verdict = "agree"
+note = "data/shoulder.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 113
+verdict = "agree"
+note = "data/shoulder.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 114
+verdict = "disagree"
+note = "data/shoulder.csv:16: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 115
+verdict = "disagree"
+note = "data/shoulder.csv:17: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 116
+verdict = "agree"
+note = "data/shoulder.csv:18: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 117
+verdict = "agree"
+note = "data/shoulder.csv:19: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 118
+verdict = "agree"
+note = "data/shoulder.csv:20: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 119
+verdict = "disagree"
+note = "data/shoulder.csv:21: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 120
+verdict = "disagree"
+note = "data/shoulder.csv:22: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 121
+verdict = "agree"
+note = "data/shoulder.csv:23: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 122
+verdict = "disagree"
+note = "data/shoulder.csv:24: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 123
+verdict = "disagree"
+note = "data/shoulder.csv:25: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 124
+verdict = "disagree"
+note = "data/shoulder.csv:26: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 125
+verdict = "agree"
+note = "data/shoulder.csv:27: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 126
+verdict = "disagree"
+note = "data/shoulder.csv:28: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 127
+verdict = "disagree"
+note = "data/shoulder.csv:29: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 128
+verdict = "agree"
+note = "data/shoulder.csv:30: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 129
+verdict = "disagree"
+note = "data/shoulder.csv:31: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 130
+verdict = "disagree"
+note = "data/shoulder.csv:32: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 131
+verdict = "agree"
+note = "data/shoulder.csv:33: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 132
+verdict = "agree"
+note = "data/shoulder.csv:34: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 133
+verdict = "disagree"
+note = "data/shoulder.csv:35: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 134
+verdict = "disagree"
+note = "data/shoulder.csv:36: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 135
+verdict = "disagree"
+note = "data/shoulder.csv:37: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 136
+verdict = "agree"
+note = "data/shoulder.csv:38: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 137
+verdict = "agree"
+note = "data/shoulder.csv:39: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 138
+verdict = "agree"
+note = "data/shoulder.csv:40: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 139
+verdict = "disagree"
+note = "data/shoulder.csv:41: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 140
+verdict = "agree"
+note = "data/shoulder.csv:42: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 141
+verdict = "agree"
+note = "data/shoulder.csv:43: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 142
+verdict = "disagree"
+note = "data/shoulder.csv:44: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 143
+verdict = "agree"
+note = "data/shoulder.csv:45: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 144
+verdict = "agree"
+note = "data/shoulder.csv:46: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 145
+verdict = "agree"
+note = "data/shoulder.csv:47: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 146
+verdict = "disagree"
+note = "data/shoulder.csv:48: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+
+[[row]]
+id = 147
+verdict = "agree"
+note = "data/shoulder.csv:49: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 148
+verdict = "agree"
+note = "data/shoulder.csv:50: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 149
+verdict = "agree"
+note = "data/shoulder.csv:51: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 150
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:2: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 151
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:3: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 152
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:4: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 153
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:5: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 154
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:6: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 155
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:7: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 156
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:8: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 157
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:9: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 158
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:10: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 159
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:11: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 160
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:12: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 161
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:13: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 162
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:14: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 163
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:15: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 164
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:16: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 165
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:17: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 166
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:18: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 167
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:19: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 168
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:20: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 169
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:21: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 170
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:22: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 171
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:23: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 172
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:24: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 173
+verdict = "disagree"
+note = "data/slit-not-modeled.csv:25: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+
+[[row]]
+id = 174
+verdict = "agree"
+note = "data/slit-standard-common.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 175
+verdict = "agree"
+note = "data/slit-standard-common.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 176
+verdict = "agree"
+note = "data/slit-standard-common.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 177
+verdict = "agree"
+note = "data/slit-standard-common.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 178
+verdict = "agree"
+note = "data/slit-standard-common.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 179
+verdict = "agree"
+note = "data/slit-standard-common.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 180
+verdict = "agree"
+note = "data/slit-standard-common.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 181
+verdict = "agree"
+note = "data/slit-standard-common.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 182
+verdict = "agree"
+note = "data/slit-standard-common.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 183
+verdict = "agree"
+note = "data/slit-standard-common.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 184
+verdict = "agree"
+note = "data/slit-standard-common.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 185
+verdict = "agree"
+note = "data/slit-standard-common.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 186
+verdict = "agree"
+note = "data/slit-standard-common.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 187
+verdict = "agree"
+note = "data/slit-standard.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 188
+verdict = "agree"
+note = "data/slit-standard.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 189
+verdict = "agree"
+note = "data/slit-standard.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 190
+verdict = "agree"
+note = "data/slit-standard.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 191
+verdict = "agree"
+note = "data/slit-standard.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 192
+verdict = "agree"
+note = "data/slit-standard.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 193
+verdict = "disagree"
+note = "data/slit-standard.csv:8: Printed alternatives retained accurately, but material applicability is unresolved; affected codes remain refused."
+
+[[row]]
+id = 194
+verdict = "disagree"
+note = "data/slit-standard.csv:9: Printed alternatives retained accurately, but material applicability is unresolved; affected codes remain refused."
+
+[[row]]
+id = 195
+verdict = "agree"
+note = "data/slit-standard.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 196
+verdict = "agree"
+note = "data/slit-standard.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 197
+verdict = "agree"
+note = "data/slit-standard.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 198
+verdict = "agree"
+note = "data/slit-standard.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 199
+verdict = "agree"
+note = "data/slit-standard.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 200
+verdict = "agree"
+note = "data/slit-standard.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 201
+verdict = "agree"
+note = "data/slit-standard.csv:16: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 202
+verdict = "agree"
+note = "data/slit-standard.csv:17: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 203
+verdict = "agree"
+note = "data/slit-standard.csv:18: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 204
+verdict = "agree"
+note = "data/slit-standard.csv:19: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 205
+verdict = "agree"
+note = "data/slit-standard.csv:20: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 206
+verdict = "agree"
+note = "data/slit-standard.csv:21: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 207
+verdict = "agree"
+note = "data/slit-standard.csv:22: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 208
+verdict = "agree"
+note = "data/slit-standard.csv:23: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 209
+verdict = "agree"
+note = "data/slit-standard.csv:24: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 210
+verdict = "agree"
+note = "data/slit-standard.csv:25: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 211
+verdict = "agree"
+note = "data/slit-standard.csv:26: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 212
+verdict = "agree"
+note = "data/slit-standard.csv:27: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 213
+verdict = "agree"
+note = "data/slit-standard.csv:28: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 214
+verdict = "agree"
+note = "data/slit-standard.csv:29: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 215
+verdict = "agree"
+note = "data/slit-standard.csv:30: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 216
+verdict = "agree"
+note = "data/slit-standard.csv:31: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 217
+verdict = "agree"
+note = "data/slit-standard.csv:32: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 218
+verdict = "agree"
+note = "data/slit-standard.csv:33: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 219
+verdict = "disagree"
+note = "data/slit-standard.csv:34: Printed alternatives retained accurately, but material applicability is unresolved; affected codes remain refused."
+
+[[row]]
+id = 220
+verdict = "agree"
+note = "data/slit-standard.csv:35: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 221
+verdict = "agree"
+note = "data/slit-standard.csv:36: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 222
+verdict = "disagree"
+note = "data/slit-standard.csv:37: Printed alternatives retained accurately, but material applicability is unresolved; affected codes remain refused."
+
+[[row]]
+id = 223
+verdict = "agree"
+note = "data/slit-standard.csv:38: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 224
+verdict = "agree"
+note = "data/slit-standard.csv:39: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 225
+verdict = "agree"
+note = "data/slit-standard.csv:40: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 226
+verdict = "agree"
+note = "data/slit-standard.csv:41: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 227
+verdict = "agree"
+note = "data/slit-standard.csv:42: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 228
+verdict = "agree"
+note = "data/slit-standard.csv:43: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 229
+verdict = "agree"
+note = "data/slit-standard.csv:44: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 230
+verdict = "agree"
+note = "data/slit-standard.csv:45: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 231
+verdict = "agree"
+note = "data/slit-standard.csv:46: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 232
+verdict = "agree"
+note = "data/split-standard-common.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 233
+verdict = "agree"
+note = "data/split-standard-common.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 234
+verdict = "agree"
+note = "data/split-standard-common.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 235
+verdict = "agree"
+note = "data/split-standard-common.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 236
+verdict = "agree"
+note = "data/split-standard-common.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 237
+verdict = "agree"
+note = "data/split-standard-common.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 238
+verdict = "agree"
+note = "data/split-standard-common.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 239
+verdict = "agree"
+note = "data/split-standard-common.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 240
+verdict = "agree"
+note = "data/split-standard-common.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 241
+verdict = "agree"
+note = "data/split-standard-common.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 242
+verdict = "agree"
+note = "data/split-standard-common.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 243
+verdict = "agree"
+note = "data/split-standard-common.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 244
+verdict = "agree"
+note = "data/split-standard-types.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 245
+verdict = "agree"
+note = "data/split-standard-types.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 246
+verdict = "agree"
+note = "data/split-standard-types.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 247
+verdict = "agree"
+note = "data/split-standard-types.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 248
+verdict = "agree"
+note = "data/split-standard-types.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 249
+verdict = "agree"
+note = "data/split-standard.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 250
+verdict = "agree"
+note = "data/split-standard.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 251
+verdict = "agree"
+note = "data/split-standard.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 252
+verdict = "agree"
+note = "data/split-standard.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 253
+verdict = "agree"
+note = "data/split-standard.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 254
+verdict = "agree"
+note = "data/split-standard.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 255
+verdict = "agree"
+note = "data/split-standard.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 256
+verdict = "agree"
+note = "data/split-standard.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 257
+verdict = "agree"
+note = "data/split-standard.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 258
+verdict = "agree"
+note = "data/split-standard.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 259
+verdict = "agree"
+note = "data/split-standard.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 260
+verdict = "agree"
+note = "data/split-standard.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 261
+verdict = "agree"
+note = "data/split-standard.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 262
+verdict = "agree"
+note = "data/split-standard.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 263
+verdict = "agree"
+note = "data/split-standard.csv:16: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 264
+verdict = "agree"
+note = "data/split-standard.csv:17: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 265
+verdict = "agree"
+note = "data/split-standard.csv:18: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 266
+verdict = "agree"
+note = "data/split-standard.csv:19: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 267
+verdict = "agree"
+note = "data/split-standard.csv:20: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 268
+verdict = "agree"
+note = "data/split-standard.csv:21: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 269
+verdict = "agree"
+note = "data/split-standard.csv:22: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 270
+verdict = "agree"
+note = "data/split-standard.csv:23: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 271
+verdict = "agree"
+note = "data/split-standard.csv:24: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 272
+verdict = "agree"
+note = "data/split-standard.csv:25: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 273
+verdict = "agree"
+note = "data/split-standard.csv:26: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 274
+verdict = "agree"
+note = "data/split-standard.csv:27: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 275
+verdict = "agree"
+note = "data/split-standard.csv:28: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 276
+verdict = "agree"
+note = "data/split-standard.csv:29: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 277
+verdict = "agree"
+note = "data/split-standard.csv:30: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 278
+verdict = "agree"
+note = "data/split-standard.csv:31: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 279
+verdict = "agree"
+note = "data/split-standard.csv:32: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 280
+verdict = "agree"
+note = "data/split-standard.csv:33: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 281
+verdict = "agree"
+note = "data/split-standard.csv:34: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 282
+verdict = "agree"
+note = "data/split-standard.csv:35: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 283
+verdict = "agree"
+note = "data/split-standard.csv:36: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 284
+verdict = "agree"
+note = "data/split-standard.csv:37: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 285
+verdict = "agree"
+note = "data/split-standard.csv:38: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 286
+verdict = "agree"
+note = "data/split-standard.csv:39: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 287
+verdict = "agree"
+note = "data/split-standard.csv:40: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 288
+verdict = "agree"
+note = "data/split-standard.csv:41: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 289
+verdict = "agree"
+note = "data/split-standard.csv:42: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 290
+verdict = "agree"
+note = "data/split-standard.csv:43: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 291
+verdict = "agree"
+note = "data/split-standard.csv:44: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 292
+verdict = "agree"
+note = "data/split-standard.csv:45: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 293
+verdict = "agree"
+note = "data/through-holes-common.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 294
+verdict = "agree"
+note = "data/through-holes-common.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 295
+verdict = "agree"
+note = "data/through-holes-common.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 296
+verdict = "agree"
+note = "data/through-holes-common.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 297
+verdict = "agree"
+note = "data/through-holes-common.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 298
+verdict = "agree"
+note = "data/through-holes-common.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 299
+verdict = "agree"
+note = "data/through-holes-common.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 300
+verdict = "agree"
+note = "data/through-holes-common.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 301
+verdict = "agree"
+note = "data/through-holes-common.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 302
+verdict = "agree"
+note = "data/through-holes-common.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 303
+verdict = "agree"
+note = "data/through-holes-common.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 304
+verdict = "agree"
+note = "data/through-holes-types.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 305
+verdict = "agree"
+note = "data/through-holes-types.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 306
+verdict = "agree"
+note = "data/through-holes-types.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 307
+verdict = "agree"
+note = "data/through-holes-types.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 308
+verdict = "agree"
+note = "data/through-holes-types.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 309
+verdict = "agree"
+note = "data/through-holes-types.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 310
+verdict = "agree"
+note = "data/through-holes.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 311
+verdict = "agree"
+note = "data/through-holes.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 312
+verdict = "agree"
+note = "data/through-holes.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 313
+verdict = "agree"
+note = "data/through-holes.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 314
+verdict = "agree"
+note = "data/through-holes.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 315
+verdict = "agree"
+note = "data/through-holes.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 316
+verdict = "agree"
+note = "data/through-holes.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 317
+verdict = "agree"
+note = "data/through-holes.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 318
+verdict = "agree"
+note = "data/through-holes.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 319
+verdict = "agree"
+note = "data/through-holes.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 320
+verdict = "agree"
+note = "data/through-holes.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 321
+verdict = "agree"
+note = "data/through-holes.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 322
+verdict = "agree"
+note = "data/through-holes.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 323
+verdict = "agree"
+note = "data/through-holes.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 324
+verdict = "agree"
+note = "data/through-holes.csv:16: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 325
+verdict = "agree"
+note = "data/through-holes.csv:17: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 326
+verdict = "agree"
+note = "data/through-holes.csv:18: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 327
+verdict = "agree"
+note = "data/through-holes.csv:19: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 328
+verdict = "agree"
+note = "data/through-holes.csv:20: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 329
+verdict = "agree"
+note = "data/through-holes.csv:21: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 330
+verdict = "agree"
+note = "data/through-holes.csv:22: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 331
+verdict = "agree"
+note = "data/through-holes.csv:23: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 332
+verdict = "agree"
+note = "data/through-holes.csv:24: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 333
+verdict = "agree"
+note = "data/through-holes.csv:25: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 334
+verdict = "agree"
+note = "data/through-holes.csv:26: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 335
+verdict = "agree"
+note = "data/through-holes.csv:27: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 336
+verdict = "agree"
+note = "data/through-holes.csv:28: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 337
+verdict = "agree"
+note = "data/through-holes.csv:29: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 338
+verdict = "agree"
+note = "data/through-holes.csv:30: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 339
+verdict = "agree"
+note = "data/through-holes.csv:31: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 340
+verdict = "agree"
+note = "data/through-holes.csv:32: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 341
+verdict = "agree"
+note = "data/through-holes.csv:33: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 342
+verdict = "agree"
+note = "data/through-holes.csv:34: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 343
+verdict = "agree"
+note = "data/through-holes.csv:35: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 344
+verdict = "agree"
+note = "data/through-holes.csv:36: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 345
+verdict = "agree"
+note = "data/through-holes.csv:37: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 346
+verdict = "agree"
+note = "data/through-holes.csv:38: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 347
+verdict = "agree"
+note = "data/through-holes.csv:39: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 348
+verdict = "agree"
+note = "data/through-holes.csv:40: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 349
+verdict = "agree"
+note = "data/through-holes.csv:41: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 350
+verdict = "agree"
+note = "data/through-holes.csv:42: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 351
+verdict = "agree"
+note = "data/through-holes.csv:43: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 352
+verdict = "agree"
+note = "data/through-holes.csv:44: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 353
+verdict = "agree"
+note = "data/through-holes.csv:45: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 354
+verdict = "agree"
+note = "data/through-holes.csv:46: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 355
+verdict = "agree"
+note = "data/through-holes.csv:47: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+
+[[row]]
+id = 356
+verdict = "disagree"
+note = "data/through-holes.csv:48: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+
+[[row]]
+id = 357
+verdict = "disagree"
+note = "data/through-holes.csv:49: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+
+[[row]]
+id = 358
+verdict = "disagree"
+note = "data/through-holes.csv:50: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+
+[[row]]
+id = 359
+verdict = "disagree"
+note = "data/through-holes.csv:51: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+
+[[row]]
+id = 360
+verdict = "disagree"
+note = "data/through-holes.csv:52: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+
+[[row]]
+id = 361
+verdict = "disagree"
+note = "data/through-holes.csv:53: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."

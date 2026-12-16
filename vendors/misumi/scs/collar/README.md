@@ -30,8 +30,9 @@ material properties and finishes are not verified. Bore deviations use their
 midpoints and slit endpoints use the printed lower bound. Drawing overlays do
 not establish every size's undimensioned geometry.
 
-Economy E-/C- codes are refused as not sold in the US; an exact lookup can name
-a standard code but never establishes dimensional interchangeability. Tapped
+Economy E-/C- codes are refused by this library. The supplied catalog pages
+do not establish their US availability; the separate lookup audit was unavailable
+for independent review and cannot establish dimensional interchangeability. Tapped
 mounting and urethane collars are not modeled. Parenthesized slit alternatives,
 p.337 ambiguous availability, p.338 D18 ordering conflicts and p.347 aluminum
 availability conflicts remain refused with their catalog reasons.
