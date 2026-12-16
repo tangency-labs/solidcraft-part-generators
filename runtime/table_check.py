@@ -112,7 +112,7 @@ def check_edition(path, expected):
         raise ValueError('edition mismatch')
 
 
-def extract(page):
+def _legacy_extract(page):
     """Return text origins in page space, including the current transformation."""
     # Flush each positioned text run separately; pypdf otherwise combines an
     # entire row at its first origin. This changes only an in-memory page copy.
@@ -145,6 +145,136 @@ def extract(page):
                 continue
         merged.append((x, y, text))
     return merged
+
+
+def extract(page):
+    """Preserve run origins, splitting only runs with geometric cell gaps.
+
+    Glyph advances are in text space; matrices then place them in page space.
+    Superscripts are represented explicitly as ^digits, never silently discarded.
+    """
+    from pypdf._cmap import get_encoding
+    legacy = _legacy_extract(page)
+    fonts = page['/Resources'].get('/Font', {})
+    fonts = fonts.get_object() if hasattr(fonts, 'get_object') else fonts
+    resources = page['/Resources']
+    resource_stack = []
+    state = dict(font=None, size=12., tc=0., tw=0., scale=1., rise=0.)
+    stack, runs = [], []
+    offset = 0.
+
+    def width(font, code):
+        if '/DescendantFonts' in font:
+            cid = font['/DescendantFonts'][0].get_object()
+            widths = cid.get('/W', [])
+            i = 0
+            while i < len(widths):
+                first, entry = int(widths[i]), widths[i+1]
+                if isinstance(entry, list):
+                    if first <= code < first + len(entry):
+                        return float(entry[code-first])
+                    i += 2
+                else:
+                    if first <= code <= int(entry):
+                        return float(widths[i+2])
+                    i += 3
+            return float(cid.get('/DW', 1000))
+        widths = font.get('/Widths', [])
+        index = code - int(font.get('/FirstChar', 0))
+        if 0 <= index < len(widths):
+            return float(widths[index])
+        return float(font.get('/FontDescriptor', {}).get('/MissingWidth', 500))
+
+    def visit(op, args, cm, tm):
+        nonlocal offset, state, resources, fonts
+        if op == b'Do':
+            resource_stack.append((resources, fonts, state.copy(), offset))
+            obj = resources.get('/XObject', {}).get(args[0])
+            if obj is not None:
+                resources = obj.get_object().get('/Resources', resources)
+                fonts = resources.get('/Font', {})
+                if hasattr(fonts, 'get_object'):
+                    fonts = fonts.get_object()
+        if op == b'q':
+            stack.append(state.copy())
+        elif op == b'Q' and stack:
+            state = stack.pop()
+        elif op == b'Tf':
+            state.update(font=fonts[args[0]].get_object(), size=float(args[1]))
+        elif op in (b'Tc', b'Tw', b'Tz', b'Ts'):
+            key = {b'Tc':'tc', b'Tw':'tw', b'Tz':'scale', b'Ts':'rise'}[op]
+            state[key] = float(args[0]) / (100 if op == b'Tz' else 1)
+        if op in (b'BT', b'Tm', b'Td', b'TD', b'T*', b"'", b'"'):
+            offset = 0.
+        if op not in (b'Tj', b'TJ') or state['font'] is None:
+            return
+        font, size = state['font'], state['size']
+        encoding, mapping = get_encoding(font)
+        glyphs = []
+        items = args[0] if op == b'TJ' else [args[0]]
+        for item in items:
+            if isinstance(item, (int, float)):
+                offset -= float(item) * size * state['scale'] / 1000
+                continue
+            raw = item.original_bytes if hasattr(item, 'original_bytes') else bytes(item)
+            step = 2 if '/DescendantFonts' in font and isinstance(encoding, str) and 'utf-16' in encoding else 1
+            for i in range(0, len(raw), step):
+                part = raw[i:i+step]
+                code = int.from_bytes(part, 'big')
+                char = (encoding.get(code, chr(code)) if isinstance(encoding, dict)
+                        else part.decode(encoding, errors='replace'))
+                char = mapping.get(char, char)
+                x = tm[0]*offset + tm[2]*state['rise'] + tm[4]
+                y = tm[1]*offset + tm[3]*state['rise'] + tm[5]
+                advance = width(font, code) * size / 1000 * state['scale']
+                glyphs.append((cm[0]*x+cm[2]*y+cm[4], cm[1]*x+cm[3]*y+cm[5], char, offset, advance, cm[0]*tm[0]*advance+cm[2]*tm[1]*advance))
+                offset += advance + (state['tc'] + (state['tw'] if code == 32 else 0)) * state['scale']
+        parts = []
+        for glyph in glyphs:
+            if parts and glyph[3] - parts[-1][-1][3] - parts[-1][-1][4] > size * abs(state['scale']) * .6:
+                parts.append([])
+            if not parts:
+                parts.append([])
+            parts[-1].append(glyph)
+        if glyphs:
+            runs.append((parts, size * (abs(tm[0]*cm[0]+tm[1]*cm[2]) or 1)))
+    def after(op, args, cm, tm):
+        nonlocal resources, fonts, state, offset
+        if op == b'Do':
+            resources, fonts, state, offset = resource_stack.pop()
+    page.extract_text(visitor_operand_before=visit, visitor_operand_after=after)
+    for parts, size in runs:
+        if len(parts)<2:
+            continue
+        x,y = parts[0][0][:2]
+        hits = [i for i,(cx,cy,t) in enumerate(legacy) if abs(cx-x)<.2 and abs(cy-y)<.2]
+        if len(hits)!=1:
+            raise ValueError('cannot locate joined text run at its origin')
+        legacy[hits[0]:hits[0]+1] = [(p[0][0],p[0][1],''.join(g[2] for g in p).strip()) for p in parts
+                                    if ''.join(g[2] for g in p).strip()]
+    # Attach a raised, smaller numeric run at the preceding cell's right edge.
+    for parts, size in runs:
+        if len(parts) != 1:
+            continue
+        part = parts[0]
+        text = ''.join(g[2] for g in part).strip()
+        if not re.fullmatch(r'[0-9]+', text):
+            continue
+        x, y = part[0][:2]
+        for base_parts, base_size in runs:
+            for base in base_parts:
+                end = base[-1]
+                if (size < base_size * .9 and 0 < y-base[0][1] < base_size
+                        and abs(x-(end[0]+end[5])) < base_size*.6):
+                    targets = [i for i, (cx, cy, t) in enumerate(legacy)
+                               if abs(cx-base[0][0])<.2 and abs(cy-base[0][1])<.2]
+                    supers = [i for i, (cx, cy, t) in enumerate(legacy)
+                              if abs(cx-x)<.2 and abs(cy-y)<.2 and t == text]
+                    if len(targets) == len(supers) == 1:
+                        i = targets[0]
+                        legacy[i] = (*legacy[i][:2], legacy[i][2]+'^'+text)
+                        legacy.pop(supers[0])
+    return legacy
 
 
 def table_rows(cells, spec):
