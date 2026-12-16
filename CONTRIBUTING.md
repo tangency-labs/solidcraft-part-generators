@@ -168,8 +168,8 @@ include saved `.log` files under `spec-checks-sc-<version>/` to group those erro
 text layer using BSD-licensed `pypdf`. Install `pypdf` separately. The catalog
 cell workflow runs this check for changed mapped generators and caches downloads
 by source URL. No PDF, page image, or catalog prose belongs in the repository.
-The default local cache is outside the repository; `--cache` selects another
-external cache. `--pdf` reads an existing local catalog without network access.
+The default local cache is outside the repository; `--cache` selects a cache
+directory. `--pdf URL=PATH` reads an existing local catalog without network access.
 
 Each generator's `table-check.toml` lists `[[table]]` entries with a CSV path,
 source id, printed `page`, one-based `pdf_page`, `key_template`, `row_pattern`,
@@ -185,3 +185,21 @@ page. Only an exact, cited pair in `data/conflicts.csv` exempts a conflict.
 The license guard in `runtime/license_guard.py` rejects GPL/AGPL PDF imports
 and workflow pip installs; keep its dependency list centralized. Use `pypdf`
 for text extraction. Offline parser tests do not require the PDF dependency.
+
+Before pushing a mapped generator's data change, maintainers run
+`tools/table-check --cache DIR` against their local catalog cache and commit the
+resulting `table-check.pass`. Cache files are named `sha256(url).pdf` (the
+lowercase hexadecimal SHA-256 of the UTF-8 URL). Alternatively use
+`tools/table-check --pdf URL=PATH`; repeat this option for multiple sources.
+The source's `sha256` pins the PDF edition; a different edition is refused.
+`tools/table-check --verify` checks the committed data and edition fingerprints
+without a PDF. Missing or stale records fail CI and prevent release packing.
+A release requires a clean local table-check, including MG.
+
+Column rules live under `[table.rules.COLUMN]`: `strip_prefix = ["Ø"]`
+requires diameter notation, while `thread = "M"` requires a thread size.
+Only one notation is allowed per rule. A `by_key.MODEL` subtable replaces the
+rule for that model, for columns whose interface type varies by model.
+Undeclared columns keep exact numeric or literal comparison.
+HTTP 403 reports catalog unavailability with exit code 3; CI skips the PDF
+comparison and records the message in its summary. Mismatches still exit 1.

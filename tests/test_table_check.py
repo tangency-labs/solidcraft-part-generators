@@ -54,3 +54,85 @@ class TableCheckTests(unittest.TestCase):
         self.assertEqual(printed['EGW15SA']['H2'], '5.5')
         self.assertEqual(printed['EGW15CA']['H2'], '5.5')
         self.assertTrue(compare([{'model':'EGW15SA','H2':'7.5'}], printed, spec, 'hiwin.eg.guideway'))
+
+class GateTests(unittest.TestCase):
+    def test_notation(self):
+        from runtime.table_check import printed_value
+        for rule, printed in [({'strip_prefix':['Ø']}, 'Ø2'), ({'thread':'M'}, 'M2')]:
+            self.assertEqual(normalize('2.0'), printed_value(printed, rule))
+            self.assertNotEqual(normalize('3'), printed_value(printed, rule))
+        self.assertNotEqual(normalize('2'), printed_value('M2', {'strip_prefix':['Ø']}))
+        self.assertNotEqual(normalize('2'), printed_value('Ø2', {'thread':'M'}))
+        self.assertNotEqual(normalize('2'), printed_value('2', {'thread':'M'}))
+        with self.assertRaises(ValueError):
+            printed_value('M2', {'strip_prefix':['Ø','M']})
+
+    def test_pass_record(self):
+        import tempfile
+        from pathlib import Path
+        from runtime.table_check import data_hash, write_pass, verify, check_edition
+        import hashlib
+        scratch = Path(__file__).resolve().parents[1]/'.lane'
+        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+            gen = Path(directory)
+            (gen/'data').mkdir()
+            (gen/'data/a.csv').write_text('a\n2\n')
+            (gen/'table-check.toml').write_text('[[table]]\nsource="S1"\n')
+            (gen/'sources.toml').write_text('[[source]]\nid="S1"\nsha256="'+'a'*64+'"\n')
+            self.assertFalse(verify(gen))
+            first = data_hash(gen)
+            (gen/'data/a.csv').touch()
+            self.assertEqual(first, data_hash(gen))
+            write_pass(gen)
+            self.assertTrue(verify(gen))
+            record = (gen/'table-check.pass').read_text()
+            self.assertNotIn(str(gen), record)
+            self.assertNotIn('date', record)
+            (gen/'data/a.csv').write_text('a\n3\n')
+            self.assertFalse(verify(gen))
+            from runtime.table_check import main
+            import contextlib, io
+            message = io.StringIO()
+            with contextlib.redirect_stderr(message):
+                self.assertEqual(main(['--verify', str(gen)]), 1)
+            self.assertIn('run tools/table-check with the catalog', message.getvalue())
+            pdf = gen/'sample.pdf'
+            pdf.write_bytes(b'catalog')
+            check_edition(pdf, hashlib.sha256(b'catalog').hexdigest())
+            with self.assertRaisesRegex(ValueError, 'edition mismatch'):
+                check_edition(pdf, 'a'*64)
+
+    def test_http_403_and_mismatch_exit_codes(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        import sys
+        from types import SimpleNamespace
+        from runtime.table_check import main
+        from pathlib import Path
+        import contextlib, io
+        gen = 'vendors/hiwin/mg/rail-set'
+        url = 'https://example.invalid/catalog.pdf'
+        unavailable = HTTPError(url, 403, 'Forbidden', {}, None)
+        with patch.dict(sys.modules, {'pypdf': SimpleNamespace(PdfReader=lambda p: None)}):
+            with patch('runtime.table_check.cached_pdf', side_effect=unavailable):
+                output = io.StringIO()
+                with contextlib.redirect_stderr(output):
+                    self.assertEqual(main([gen]), 3)
+                self.assertIn('catalog not available:', output.getvalue())
+                self.assertIn('(HTTP 403)', output.getvalue())
+            with patch('runtime.table_check.cached_pdf', return_value=Path('unused')):
+                with patch('runtime.table_check.check_edition', side_effect=ValueError('edition mismatch')):
+                    with contextlib.redirect_stderr(io.StringIO()):
+                        self.assertEqual(main([gen]), 1)
+
+    def test_rules_are_column_and_model_scoped(self):
+        spec = dict(csv='data/example.csv', page=1, key_template='{model}',
+                    columns={'Gn':'Gn', 'D':'D'},
+                    rules={'Gn': {'strip_prefix':['Ø'], 'by_key': {'B': {'thread':'M'}}}})
+        rows = [{'model':'A','Gn':'2','D':'2'}, {'model':'B','Gn':'2','D':'2'}]
+        printed = {'A': {'Gn':'Ø2','D':'2'}, 'B': {'Gn':'M2','D':'2'}}
+        self.assertFalse(compare(rows, printed, spec, 'example'))
+        printed['B']['Gn'] = 'Ø2'
+        self.assertEqual(len(compare(rows, printed, spec, 'example')), 1)
+        printed['A']['D'] = 'Ø2'
+        self.assertEqual(len(compare(rows, printed, spec, 'example')), 2)

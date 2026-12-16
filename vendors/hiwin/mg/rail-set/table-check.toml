@@ -10,6 +10,12 @@ key_header = "Model"
 header_y = [217, 223]
 body_y = [0, 216]
 anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "Mxl", "H2", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "G", "Gn", "LMax", "Block", "Rail", "MR", "MP", "MY"]
+[table.rules.Gn]
+strip_prefix = ["Ø"]
+[table.rules.Gn.by_key.MGN15C]
+thread = "M"
+[table.rules.Gn.by_key.MGN15H]
+thread = "M"
 [table.value_templates]
 "M" = "{M}x{M_depth}"
 [table.header_bands]

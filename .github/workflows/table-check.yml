@@ -6,6 +6,8 @@ permissions:
   contents: read
 jobs:
   tables:
+    outputs:
+      unavailable: ${{ steps.compare.outputs.unavailable }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,6 +17,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pypdf==6.4.1
+      - name: Verify catalog pass records
+        run: tools/table-check --verify
       - name: Catalog cache identity
         id: sources
         run: |
@@ -29,11 +33,12 @@ jobs:
           path: ~/.cache/solidcraft-table-check
           key: catalog-pdf-${{ steps.sources.outputs.key }}
       - name: Compare changed generators
+        id: compare
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           python - <<'PY'
-          import os, pathlib, subprocess
+          import os, pathlib, subprocess, sys
           maps = sorted(pathlib.Path('vendors').glob('*/*/*/table-check.toml'))
           base = os.environ.get('BASE')
           if base:
@@ -41,7 +46,24 @@ jobs:
               shared = any(p.startswith(('runtime/', 'tools/', '.github/workflows/table-check')) for p in changed)
               maps = [p for p in maps if shared or any(c.startswith(str(p.parent) + '/') for c in changed)]
           if maps:
-              subprocess.run(['tools/table-check', *[str(p.parent) for p in maps]], check=True)
+              result = subprocess.run(['tools/table-check', *[str(p.parent) for p in maps]], text=True, capture_output=True)
+              print(result.stdout)
+              print(result.stderr, file=sys.stderr)
+              if result.returncode == 3:
+                  with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+                      summary.write('Catalog comparison skipped (unavailable):\n\n' + result.stderr)
+                  print('::notice::Catalog comparison skipped: catalog unavailable (HTTP 403)')
+                  with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                      output.write('unavailable=true\n')
+              elif result.returncode:
+                  sys.exit(result.returncode)
           else:
               print('No mapped generators changed.')
           PY
+  comparison:
+    name: Catalog comparison
+    needs: tables
+    if: needs.tables.outputs.unavailable != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Catalog comparison completed."

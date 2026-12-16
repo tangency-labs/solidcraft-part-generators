@@ -9,6 +9,10 @@ import re
 import sys
 import tomllib
 from urllib.request import urlopen
+from urllib.error import HTTPError
+
+TOOL_VERSION = "2"
+UNAVAILABLE = 3
 
 
 def normalize(value):
@@ -17,6 +21,60 @@ def normalize(value):
         return Decimal(value)
     except InvalidOperation:
         return value
+
+
+def printed_value(value, rule):
+    """Accept exactly one declared notation, preserving feature distinctions."""
+    value = re.sub(r'\s+', '', str(value))
+    prefixes = rule.get('strip_prefix', [])
+    if rule.get('thread'):
+        prefixes = [rule['thread']]
+    if len(prefixes) > 1 or (rule.get('thread') and rule.get('strip_prefix')):
+        raise ValueError('a column rule must accept exactly one notation')
+    if prefixes:
+        prefix = prefixes[0]
+        if not prefix or not value.startswith(prefix):
+            return ('unexpected notation', value)
+        return normalize(value[len(prefix):])
+    return normalize(value)
+
+
+def data_hash(gen):
+    digest = hashlib.sha256()
+    for path in sorted([gen/'table-check.toml', *gen.glob('data/*.csv')]):
+        name = path.relative_to(gen).as_posix().encode()
+        data = path.read_bytes()
+        digest.update(len(name).to_bytes(8, 'big') + name)
+        digest.update(len(data).to_bytes(8, 'big') + data)
+    return digest.hexdigest()
+
+
+def source_hashes(gen):
+    sources = {s['id']: s for s in tomllib.loads((gen/'sources.toml').read_text())['source']}
+    config = tomllib.loads((gen/'table-check.toml').read_text())
+    return {sid: sources[sid]['sha256'] for sid in sorted({t['source'] for t in config['table']})}
+
+
+def write_pass(gen):
+    import json
+    lines = [f'tool_version = "{TOOL_VERSION}"', f'data_sha256 = "{data_hash(gen)}"', '', '[catalogs]']
+    lines += [f'{json.dumps(k)} = {json.dumps(v)}' for k, v in source_hashes(gen).items()]
+    (gen/'table-check.pass').write_text('\n'.join(lines) + '\n')
+
+
+def verify(gen):
+    try:
+        record = tomllib.loads((gen/'table-check.pass').read_text())
+        return (record['data_sha256'] == data_hash(gen)
+                and record['catalogs'] == source_hashes(gen)
+                and record['tool_version'] == TOOL_VERSION)
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def check_edition(path, expected):
+    if not re.fullmatch('[0-9a-f]{64}', expected) or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError('edition mismatch')
 
 
 def extract(page):
@@ -124,7 +182,9 @@ def compare(rows, printed, spec, generator, conflicts=()):
             if ours == '':
                 continue
             actual = printed.get(key, {}).get(column, '<missing>')
-            if normalize(ours) == normalize(actual):
+            rule = spec.get('rules', {}).get(column, {})
+            rule = rule.get('by_key', {}).get(key, rule)
+            if normalize(ours) == printed_value(actual, rule):
                 continue
             # Only a matching, cited conflict can exempt this exact pair of values.
             if any(c.get('model') == key and c.get('item') == column
@@ -152,18 +212,29 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('generators', nargs='*')
     parser.add_argument('--cache', type=Path, default=Path(os.environ.get('TABLE_CHECK_CACHE', Path.home()/'.cache'/'solidcraft-table-check')))
-    parser.add_argument('--pdf', type=Path, help='use an existing catalog PDF without downloading')
+    parser.add_argument('--pdf', action='append', default=[], metavar='URL=PATH', help='use a local copy of a source URL (repeatable)')
+    parser.add_argument('--verify', action='store_true', help='verify committed pass records without PDFs')
     args = parser.parse_args(argv)
     root = Path(__file__).resolve().parents[1]
-    if root == args.cache.resolve() or root in args.cache.resolve().parents:
-        parser.error('the PDF cache must be outside the repository')
+    generators = [root / g for g in args.generators] if args.generators else [p.parent for p in root.glob('vendors/*/*/*/table-check.toml')]
+    if args.verify:
+        stale = [g for g in generators if (g/'table-check.toml').exists() and not verify(g)]
+        for gen in stale:
+            print(f'{gen.relative_to(root)}: run tools/table-check with the catalog', file=sys.stderr)
+        return bool(stale)
+    pdfs = {}
+    for entry in args.pdf:
+        url, separator, path = entry.rpartition('=')
+        if not separator:
+            parser.error('--pdf requires URL=PATH')
+        pdfs[url] = Path(path)
     try:
         from pypdf import PdfReader
     except ImportError:
         parser.exit(2, 'table-check requires pypdf (BSD-3-Clause)\n')
-    generators = [root / g for g in args.generators] if args.generators else [p.parent for p in root.glob('vendors/*/*/*/table-check.toml')]
     errors = []
     readers = {}
+    unavailable = set()
     for gen in generators:
         map_path = gen / 'table-check.toml'
         if not map_path.exists():
@@ -173,18 +244,34 @@ def main(argv=None):
         config = tomllib.loads(map_path.read_text())
         conflicts_path = gen/'data/conflicts.csv'
         conflicts = list(csv.DictReader(conflicts_path.open())) if conflicts_path.exists() else []
+        before = len(errors)
+        missing = False
         for spec in config['table']:
             try:
                 source = sources[spec['source']]
-                path = args.pdf or cached_pdf(source['url'], args.cache)
+                if source['url'] in unavailable:
+                    missing = True
+                    continue
+                path = pdfs.get(source['url']) or cached_pdf(source['url'], args.cache)
+                check_edition(path, source.get('sha256', ''))
                 if path not in readers:
                     readers[path] = PdfReader(path)
                 printed = table_rows(extract(readers[path].pages[spec['pdf_page']-1]), spec)
                 with (gen/spec['csv']).open(newline='') as stream:
                     rows = list(csv.DictReader(stream))
                 errors.extend(compare(rows, printed, spec, str(gen.relative_to(root)), conflicts))
+            except HTTPError as error:
+                if error.code != 403:
+                    errors.append(str(error))
+                else:
+                    message = f"catalog not available: {source['url']} (HTTP 403)"
+                    print(message, file=sys.stderr)
+                    unavailable.add(source['url'])
+                    missing = True
             except (ValueError, KeyError, OSError, IndexError) as error:
                 errors.append(f'{gen.relative_to(root)}, {spec["csv"]}, page {spec["page"]}: {error}')
+        if len(errors) == before and not missing:
+            write_pass(gen)
     for error in errors:
         print(error, file=sys.stderr)
-    return bool(errors)
+    return 1 if errors else UNAVAILABLE if unavailable else 0
