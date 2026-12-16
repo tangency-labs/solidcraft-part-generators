@@ -148,7 +148,7 @@ def rail_measurements(measurement, faces, mounting):
     No design parameters or catalog dimensions are used for extraction.
     A single rail body is required. Cylinder groups use measured radii, so a
     wrong diameter cannot be silently replaced by its expected value.
-    Axial depths are extracted separately from circular boundary edges.
+    Axial depths are extracted separately from measured rim edges.
     """
     bounds = single_body_bounds(measurement)
     if bounds is None:
@@ -233,10 +233,44 @@ def circular_boundaries(edges):
     return circles
 
 
+def rim_levels(edges, cylinder):
+    """Measured circular rim heights, including profile intersections.
+
+    Project each rim to XY and validate its radius, center and arc length.
+    A sloped profile can split a rim or give it varying Z. Keep its highest
+    measured point, rather than requiring a full horizontal circle.
+    """
+    from runtime.proof.section import Edge
+    x, y, _ = cylinder['origin']
+    found = []
+    for edge in edges:
+        if not isinstance(edge, dict):
+            continue
+        points = [edge.get(k) for k in ('start', 'mid', 'end')]
+        if any(not isinstance(p, (list, tuple)) or len(p) != 3
+               or not all(type(v) in (int, float) and math.isfinite(v) for v in p)
+               for p in points):
+            continue
+        length = edge.get('length')
+        if type(length) not in (int, float) or not math.isfinite(length) or length <= 0:
+            continue
+        a, m, b = points
+        try:
+            arc = Edge(a[:2], b[:2], m[:2])
+        except (ZeroDivisionError, ValueError):
+            continue
+        if (math.dist(arc.c, (x, y)) > 1e-7
+                or abs(arc.r-cylinder['radius']) > 1e-7
+                or abs(arc.length()-edge['length']) > 1e-7):
+            continue
+        found.append(max(a[2], m[2], b[2]))
+    return levels(found)
+
+
 def rail_depths(measurement, faces, edges, mounting):
     """Return (station from first end, depth or None) from boundary levels.
 
-    A depth needs precisely two measured levels at its measured cylinder.
+    A depth needs precisely two measured rim levels at its measured cylinder.
     Top counterbores must open at the top; bottom blind holes at the bottom.
     No expected dimension selects or repairs a measured depth.
     """
@@ -247,14 +281,10 @@ def rail_depths(measurement, faces, edges, mounting):
     groups = rail_cylinder_groups(faces)
     if len(groups) != (1 if mounting == 'T' else 2):
         return []
-    circles = circular_boundaries(edges)
     result = []
     for cylinder in groups[-1]:
-        radius = cylinder['radius']
-        x, y, _ = cylinder['origin']
-        levels = sorted({round(z, 7) for cx, cy, r, z in circles
-                         if abs(cx-x) < 1e-7 and abs(cy-y) < 1e-7
-                         and abs(r-radius) < 1e-7})
+        _, y, _ = cylinder['origin']
+        levels = rim_levels(edges, cylinder)
         depth = None
         if len(levels) == 2:
             bottom, top = levels
@@ -411,12 +441,14 @@ def axis_cylinders(faces, axis):
     return [c for c in hole_cylinders(faces, tol=1e-7) if abs(c['axis'][axis]) > 1-1e-9]
 
 
-def hole_depth(circles, cylinder, top):
+def hole_depth(circles, cylinder, top, edges=()):
     """Axial span between the two full circular edges of a vertical hole."""
     x, y, _ = cylinder['origin']
     found = sorted({round(z, 7) for cx, cy, r, z in circles
                     if abs(cx-x) < 1e-7 and abs(cy-y) < 1e-7
                     and abs(r-cylinder['radius']) < 1e-7})
+    if len(found) != 2:
+        found = rim_levels(edges, cylinder)
     if len(found) == 2 and abs(found[1]-top) < 1e-7:
         return found[1]-found[0]
     return None
@@ -492,7 +524,7 @@ def block_measurements(measurement, faces, edges=(), datum=0.0):
 
     def station(c):
         return (c['origin'][0]-lo[0], c['origin'][1]-end, 2*c['radius'],
-                hole_depth(circles, c, top))
+                hole_depth(circles, c, top, edges))
 
     # Mounting columns lie on opposite sides of the measured center. Group
     # by side so coordinate noise cannot split a column across rounding bins.

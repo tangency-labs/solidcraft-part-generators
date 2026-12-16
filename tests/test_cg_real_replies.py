@@ -82,3 +82,15 @@ class CGRealReplies(unittest.TestCase):
         sessions[0]['requests'][0]['params']['new_request'] = True
         with self.assertRaisesRegex(AssertionError, 're-record the fixture'):
             replay(code, sessions)
+
+    def test_profile_intersections_preserve_exact_depth_rows(self):
+        # These saved rims are partial (CGW underside) or nonhorizontal
+        # (rail top). They must prove the printed depths without relaxation.
+        for code, label, expected in (
+                ('CGW25CAZ0C', 'block hole 1 depth', '9.3'),
+                ('CGR25R280P', 'rail depth 1', '9')):
+            with self.subTest(code=code):
+                row = next(r for r in replay(code, self.fixtures[code]) if r[1] == label)
+                self.assertIs(row[0], True)
+                self.assertEqual(row[2], expected)
+                self.assertEqual(row[4], '+-1e-06')
