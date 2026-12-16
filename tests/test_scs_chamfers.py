@@ -69,3 +69,30 @@ class ChamferMeasurements(unittest.TestCase):
             failures = [r[1] for r in evaluate_mounting('SCSP3-8','split-standard',obs).rows
                         if r[0] is False]
             self.assertEqual(failures,['M clamp thread '+station])
+
+    def test_shoulder_adjacent_radius_excludes_shoulder_rim(self):
+        # Synthetic reproduction of the SCSBN15-18 station layout.
+        faces = [{'cylinder': {'radius': r, 'axis': [0, 0, 1],
+                               'origin': [0, 0, 0]}} for r in (7.515, 8.95, 17)]
+        faces += [{'centroid': [0, 0, z], 'plane_normal': [0, 0, 1]}
+                  for z in (0, 10, 11.5)]
+        edges = [ring(r, z) for r, z in
+                 [(16.5, 0), (17, .5), (16.5, 10), (17, 9.5),
+                  (8.015, 0), (7.515, .5), (8.015, 11.5), (7.515, 11),
+                  (8.95, 10), (8.95, 11.5)]]
+        label = 'chamfer bore top radial'
+        self.assertAlmostEqual(chamfer_observations(edges, faces, 'shoulder')[label], .5)
+        self.assertNotIn(label, chamfer_observations(edges[:6] + edges[7:], faces, 'shoulder'))
+        self.assertNotIn(label, chamfer_observations(edges + [ring(8.115, 11.5)], faces, 'shoulder'))
+
+    def test_collapsed_edge_is_not_a_ring_but_full_circle_is(self):
+        faces = [{'cylinder': {'radius': r, 'axis': [0, 0, 1],
+                               'origin': [0, 0, 0]}} for r in (25.015, 44)]
+        faces += [{'centroid': [0, 0, z], 'plane_normal': [0, 0, 1]}
+                  for z in (0, 10.8, 22)]
+        full = {'start': [44, 0, 1], 'mid': [-44, 0, 1], 'end': [44, 0, 1]}
+        collapsed = {k: [44, 0, 10.8] for k in ('start', 'mid', 'end')}
+        label = 'chamfer outer bottom axial'
+        self.assertEqual(chamfer_observations([full, collapsed], faces, 'counterbored')[label], 1)
+        self.assertNotIn(label, chamfer_observations([collapsed], faces, 'counterbored'))
+        self.assertNotIn(label, chamfer_observations([full, ring(44, 2)], faces, 'counterbored'))

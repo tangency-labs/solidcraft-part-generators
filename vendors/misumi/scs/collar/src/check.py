@@ -514,6 +514,11 @@ def chamfer_observations(edges, faces, family):
         points = [edge.get(k) for k in ('start', 'mid', 'end')]
         if not all(isinstance(p, (list, tuple)) and len(p) == 3 for p in points):
             continue
+        # A collapsed seam/vertex is not a circular boundary. Full circles
+        # have coincident endpoints but a distinct, opposite midpoint.
+        if max(math.dist(points[i], points[j]) for i in range(3)
+               for j in range(i)) < 1e-7:
+            continue
         radii = [math.hypot(p[0], p[1]) for p in points]
         if max(radii)-min(radii) < 1e-7 and max(p[2] for p in points)-min(p[2] for p in points) < 1e-7:
             rings.append((radii[0], points[0][2], sum(p[1] for p in points)))
@@ -528,7 +533,7 @@ def chamfer_observations(edges, faces, family):
         z = planes[0] if end == 'bottom' else planes[1] if wall == 'outer' and family == 'shoulder' else planes[-1]
         selected = rings if family != 'split-standard' else [r for r in rings if r[2] * (-1 if name[-1]=='negative' else 1) > 0]
         # Isolate this wall using adjacent measured cylinder radii, not expected C.
-        walls = sorted(obs[k]/2 for k in ('D','D1') if k in obs)
+        walls = sorted(obs[k]/2 for k in ('D','Ds','D1') if k in obs)
         neighbors = [r for r in walls if abs(r-radius)>1e-7]
         limit = min(abs(r-radius) for r in neighbors)/2
         radial = uniq([abs(r-radius) for r, h, _ in selected
