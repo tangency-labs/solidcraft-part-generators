@@ -2,6 +2,7 @@
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
 from runtime.table import read_csv, num
 from .catalogue import DATA
+from .picks import bore_rim_height
 
 
 def side_depths(box, faces, side):
@@ -373,10 +374,9 @@ def check(part, design, out):
         for j, (x, y) in enumerate(positions):
             depth = b['M_depth']
             if part.series == 'RGW':
-                detail = next(r for r in read_csv(DATA/'supplement.csv')
-                              if r['size'] == part.size and r['series'] == part.series and r['load'] == part.load)
-                depth = (b['H']-part.rail['HR']-.3 if j >= 4 else
-                         b['H']-b['H1']-b['W']*.125+(b['W']-b['B'])/2-float(b['M'][1:])/2)
+                depth = b['H']-bore_rim_height(
+                    part, f'Block {i+1}',
+                    y+(1 if y >= 0 else -1)*float(b['M'][1:])/2, center=j >= 4)
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'edge' if part.series == 'RGW' else 'face',
                  'body': f'Block {i+1}', 'point': point} for point in (
