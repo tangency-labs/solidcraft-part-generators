@@ -1,0 +1,15 @@
+type,dimension,unit,lower,upper,printed,view,source,page,status
+MPGZ,bore inlet radius,mm,1,1.5,R1.0 to R1.5 mm,section view,S446,446,published
+MPGZ,shoulder root radius,mm,.4,.4,R0.4 mm,section view,S446,446,published
+MPGZ,detail A radius,mm,1,2,R1.0 to R2.0 mm,detail A,S446,446,published
+MPGZ,inlet guide angle,deg,15,15,15 deg,section view,S446,446,published
+MPGZ,inlet guide axial length,mm,2,2,2 mm,section view,S446,446,published
+MPGZ,detail A angle,deg,10,10,10 deg,detail A,S446,446,published
+MPGZ,detail A extent,mm,0,6,0 to 6 mm,detail A,S446,446,published
+MPKZ,bore inlet radius,mm,1,1.5,R1.0 to R1.5 mm,section view,S446,446,published
+MPKZ,shoulder root radius,mm,.4,.4,R0.4 mm,section view,S446,446,published
+MPKZ,detail A radius,mm,1,2,R1.0 to R2.0 mm,detail A,S446,446,published
+MPKZ,inlet guide angle,deg,15,15,15 deg,section view,S446,446,published
+MPKZ,inlet guide axial length,mm,2,2,2 mm,section view,S446,446,published
+MPKZ,detail A angle,deg,10,10,10 deg,detail A,S446,446,published
+MPKZ,detail A extent,mm,0,6,0 to 6 mm,detail A,S446,446,published

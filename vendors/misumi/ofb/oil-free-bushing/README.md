@@ -1,0 +1,36 @@
+# MISUMI US oil-free bushings
+
+Generator `misumi.ofb.oil-free-bushing`, version `0.1.0`, uses the cited
+2019 MISUMI US catalog tables, without manufacturer CAD.
+
+## Coverage
+
+Straight MPBZ/MPBZU, bronze SHBZ/SHBR, shoulder SHFZ/MPGZ, round flange
+MPKZ/MPTZ/MPTP/SHTZ, compact flange MPTNZ/MPTNP/SHTNZ, and square MPTSZ
+use eight SolidCraft designs. Every printed size and discrete length is
+validated in Python; codes.txt selects representative geometry checks.
+Fits use the midpoint of printed limits. No unlisted alterations are accepted.
+
+## Checks
+
+Independent Python checks read catalog data separately from design tables.
+They measure bore, barrel, length, flange thickness, flats, and mounting
+holes and recesses where applicable. Missing measurements fail. Geometry
+insertion and spec checks run in CI; no Checked or Reviewed status is claimed.
+
+## Gaps
+
+Printed end treatments and guides remain sourced GAP rows. Graphite
+patterns and surface texture are omitted. No mass or density is assumed.
+Front drawing hooks use catalog artwork with disclosed schematic proportions;
+they do not establish a drawing match or verify axial end details.
+Bronze types on pages 449–450 require lubrication.
+
+## Out of scope
+
+All other known US types, including MPSZ countersunk bushings, washers and
+housings, are refused as valid types not modeled. Sizes and options for
+those types are not validated. E-/C- codes are refused as unavailable in
+the US catalog. Refusals name standard counterparts only where the cited
+availability lookup provides them. The complete refused-type list is in
+LANE-NOTES.md. Public proofs and preview require maintainer review.

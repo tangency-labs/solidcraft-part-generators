@@ -1,0 +1,32 @@
+id = "misumi.ofb.oil-free-bushing"
+name = "MISUMI US oil-free bushings"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SHBZ10-12"
+
+[entry]
+parse = "part:parse"
+check = "part:check"
+shots = "shots"
+
+[declares]
+labels = ["Oil-free bushing", "Straight bushing", "Flanged bushing"]
+keywords = ["bushing", "bronze", "graphite", "shoulder"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "ofb-us"
+generator = "part"
+pattern = '^(?:MPBZ|MPBZU|SHBZ|SHBR|SHFZ|MPTZ|MPTSZ|MPTNZ|SHTZ|SHTNZ|MPGZ|MPKZ|MPTP|MPTNP)[0-9].*$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SHBZ10-12", "SHFZ30-50", "MPBZ6-10", "MPTZ10-20"]
+negative_examples = ["HBLFS6", "HNTT8-6"]
+
+[inputs]
+type = { choices = ["MPBZ", "MPBZU", "SHBZ", "SHBR", "SHFZ", "MPTZ", "MPTSZ", "MPTNZ", "SHTZ", "SHTNZ", "MPGZ", "MPKZ", "MPTP", "MPTNP"] }
+
+[guarantee]
+not_guaranteed = ["Printed end treatments, guides, and lubrication features are not modeled.", "Printed end treatments and guides are not modeled; independent checks declare GAP rows.", "Graphite distribution and surface texture are not modeled.", "Other US types are valid types, not modeled.", "No mass or density is assumed."]

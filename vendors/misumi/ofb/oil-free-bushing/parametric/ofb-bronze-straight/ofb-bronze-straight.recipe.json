@@ -1,0 +1,315 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "SHBZ",
+        "unit": "text",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_code",
+        "expression": "5",
+        "unit": "text",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "5.0160",
+        "unit": "mm",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "9.0105",
+        "unit": "mm",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Bronze oil-free bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "outer_d",
+        "height": "length-0.2",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "X",
+        "name": "Barrel",
+        "body_name": "Bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "length+2",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ThroughBore"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "bore_d",
+          "outer_d"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ5",
+        "values": {
+          "param:bore_d": "5.0160",
+          "param:outer_d": "9.0105"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ6",
+        "values": {
+          "param:bore_d": "6.0160",
+          "param:outer_d": "10.0105"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ8",
+        "values": {
+          "param:bore_d": "8.0205",
+          "param:outer_d": "12.0125"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ10",
+        "values": {
+          "param:bore_d": "10.0205",
+          "param:outer_d": "14.0125"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ12",
+        "values": {
+          "param:bore_d": "12.0250",
+          "param:outer_d": "18.0125"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ13",
+        "values": {
+          "param:bore_d": "13.0250",
+          "param:outer_d": "19.0145"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ15",
+        "values": {
+          "param:bore_d": "15.0250",
+          "param:outer_d": "21.0145"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ16",
+        "values": {
+          "param:bore_d": "16.0250",
+          "param:outer_d": "22.0145"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ20",
+        "values": {
+          "param:bore_d": "20.0305",
+          "param:outer_d": "28.0145"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ25",
+        "values": {
+          "param:bore_d": "25.0305",
+          "param:outer_d": "33.0170"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBZ30",
+        "values": {
+          "param:bore_d": "30.0305",
+          "param:outer_d": "38.0170"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR5",
+        "values": {
+          "param:bore_d": "5.0260",
+          "param:outer_d": "9.0235"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR6",
+        "values": {
+          "param:bore_d": "6.0260",
+          "param:outer_d": "10.0235"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR8",
+        "values": {
+          "param:bore_d": "8.0325",
+          "param:outer_d": "12.0285"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR10",
+        "values": {
+          "param:bore_d": "10.0325",
+          "param:outer_d": "14.0285"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR12",
+        "values": {
+          "param:bore_d": "12.0410",
+          "param:outer_d": "18.0285"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR13",
+        "values": {
+          "param:bore_d": "13.0410",
+          "param:outer_d": "19.0345"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR15",
+        "values": {
+          "param:bore_d": "15.0410",
+          "param:outer_d": "21.0345"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR16",
+        "values": {
+          "param:bore_d": "16.0410",
+          "param:outer_d": "22.0345"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR20",
+        "values": {
+          "param:bore_d": "20.0505",
+          "param:outer_d": "28.0345"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR25",
+        "values": {
+          "param:bore_d": "25.0505",
+          "param:outer_d": "33.0420"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHBR30",
+        "values": {
+          "param:bore_d": "30.0505",
+          "param:outer_d": "38.0420"
+        }
+      }
+    }
+  ]
+}
