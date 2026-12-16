@@ -77,7 +77,7 @@ Sources hash: `sha256:4348dd56a2fc02a5f509441f4826d531ddcbc0f8cb7cb289005cba42ba
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Rail and block dimensions are computed from catalog rows; assemblies support explicit counts 1, 2, 3, 7 and 100
-- Rail waist, raceway flanks, crown chamfers and base relief are approximate measured profiles from S17 p.166, scaled to every size's printed WR and HR; no drawing size is established. Block channel and flange profiles remain incomplete; side setback and lower flange width are approximate
+- Rail waist, raceway flanks, crown chamfers and base relief are approximate measured profiles from S17 p.166, scaled to every size's printed WR and HR; no drawing size is established. Block channel uses a 0.3 mm outward rail offset through the end envelopes (drawn, not printed); the outside seal-line envelope and flange profiles remain incomplete; side setback and lower flange width are approximate
 - End components have appearance, approximate transverse envelopes to printed length L; seals, roller tracks and chamfers are not modeled; port diameters/depths and grease fitting shape are appearance, approximate
 - K1/K2/G/H2/H3 locations are modeled; T side steps and RGW T1 flange undersides are modeled and checked on both sides
 - Rail mounting bolts are not modeled; their printed nominal diameters and lengths are declared GAPs
