@@ -283,6 +283,7 @@ fn square_params(params, key) {
     params.notch_in = inset.to_string();
     params.cap_half = cap.to_string();
     params.cap_top = (height - drop).to_string();
+    params.relief_extension = "1";
     params.flange_t = (step + 1.0).to_string();
     params.body_top = (width / 2.0 - inset - 0.5).to_string();
     params.body_bot = (width / 2.0 - inset - 1.0).to_string();
@@ -319,6 +320,7 @@ fn flange_params(params, key) {
     params.notch_in = inset.to_string();
     params.cap_half = cap.to_string();
     params.cap_top = (height - drop).to_string();
+    params.relief_extension = "1";
     params.flange_t = flange.to_string();
     params.body_top = top.to_string();
     params.body_bot = bottom.to_string();
