@@ -166,6 +166,17 @@ class RecipeTests(unittest.TestCase):
                                     cross(c, d, a) * cross(c, d, b) < -1e-9)
                         self.assertFalse(crossing, (i, j, a, b, c, d))
 
+    def test_printed_side_step_is_inside_every_block(self):
+        for design, model in itertools.product(DESIGNS, MODELS):
+            v = values_for(model, design)
+            self.assertGreater(v['side_depth'], 0)
+            self.assertGreater(v['block_width']/2-v['s_e2x'], 0)
+            self.assertLess(v['side_depth'], v['assembly_height']-v['block_base'])
+            points = profile(design, 'BlockSection', v)
+            self.assertTrue(any(abs(abs(x)-v['block_width']/2)<1e-6
+                                and abs(z-(v['assembly_height']-v['side_depth']))<1e-6
+                                for x,z in points))
+
     def test_holes_stay_inside_the_block_and_clear_of_the_rail(self):
         for model in MODELS:
             v = values_for(model, 'qw-block')

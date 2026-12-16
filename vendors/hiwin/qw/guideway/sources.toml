@@ -4616,3 +4616,39 @@ status = "measured"
 source = ["S130"]
 page = "130: vector coordinates of the end view, scaled by the printed width and height"
 note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 517
+item = "QWH17CA block hole_depth"
+value = "6"
+status = "derived"
+source = ["S129"]
+page = "129: blind drill termination estimated from the end view scaled by printed height; shared view for sizes 27 and 35"
+note = "Appearance, approximate; not T and not dimension-checked."
+
+[[dimension]]
+id = 518
+item = "QWH21CA block hole_depth"
+value = "8"
+status = "derived"
+source = ["S129"]
+page = "129: blind drill termination estimated from the end view scaled by printed height; shared view for sizes 27 and 35"
+note = "Appearance, approximate; not T and not dimension-checked."
+
+[[dimension]]
+id = 519
+item = "QWH27CA block hole_depth"
+value = "9"
+status = "derived"
+source = ["S129"]
+page = "129: blind drill termination estimated from the end view scaled by printed height; shared view for sizes 27 and 35"
+note = "Appearance, approximate; not T and not dimension-checked."
+
+[[dimension]]
+id = 520
+item = "QWH35CA block hole_depth"
+value = "12"
+status = "derived"
+source = ["S129"]
+page = "129: blind drill termination estimated from the end view scaled by printed height; shared view for sizes 27 and 35"
+note = "Appearance, approximate; not T and not dimension-checked."

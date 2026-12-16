@@ -44,8 +44,8 @@ fn option_of(fields) {
 fn block_params(size, model_code, option) {
     let params = #{};
     for column in ["block_width", "assembly_height", "block_base", "body_length", "mount_span_x", "mount_span_y", "mount_d",
-        "thread_depth", "hole_depth", "ear", "pocket_d", "cols", "end_offset_k2", "height_h2", "height_h3", "grease_g",
-        "s_zc", "s_a", "s_b", "s_zr", "s_c", "s_d", "s_e1z", "s_e2x", "s_e2z", "s_ux", "s_uz", "s_p1x", "s_p1z",
+        "side_depth", "thread_depth", "hole_depth", "ear", "pocket_d", "cols", "end_offset_k2", "height_h2", "height_h3", "grease_g",
+        "s_zc", "s_a", "s_b", "s_zr", "s_c", "s_d", "s_e2x", "s_e2z", "s_ux", "s_uz", "s_p1x", "s_p1z",
         "s_p2x", "s_p2z", "s_p3x", "drill_d", "nipple_d", "side_d"] {
         params[column] = table("blocks", model_code, column).to_string();
     }

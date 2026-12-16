@@ -22,7 +22,7 @@ the rail.
 
 - Rail: the drawn end section (bottom relief, chamfers, ball grooves) and the printed counterbored holes at pitch P,
   two rows WB apart, with equal end distances (p.128, Eq. 2.3).
-- Block: the drawn end outline, the mounting holes (thread diameter and depth, drawn hole depth; flange thickness T1
+- Block: the drawn end outline, the mounting holes (nominal diameter and square thread depth l; side height T and flange underside T1
   and a clearance for bolts from below on flange blocks), end-cap joints L1 apart, top ports (K1, except size 17), side screw holes (K2, H3) and the
   grease fitting stub (G, H2).
 - Rail with blocks: the same two, with the blocks spaced by equal gaps. The spacing is a display choice.
@@ -40,7 +40,9 @@ The installation limits on p.127 describe the mating support, not this part.
 
 ## Declared gaps
 
-- T1 flange thickness (S130 p.130) remains a GAP when the reported faces do not establish the access ceiling.
+- T is the top-to-side-step distance on both sides. T1 is top to flange underside. Neither is a blind hole depth.
+- Outer flange holes pass through to T1; middle holes are blind. Flange thread termination and plain drill extensions are appearance, approximate; the table prints no flange hole depth.
+- Square plain drill extension is approximate (6, 8, 9, and 12 mm total depth for sizes 17, 21, 27, and 35), separate from T and above the rail channel. Setback widths follow the drawing section coordinates, remain positive, and are not dimension-checked.
   Cylinder origins and split-face centroids alone do not establish the pocket height.
 - No material density is printed, so block and rail masses are GAP rows.
 - N is checked only on rail-with-blocks codes. L is not measurable under ZZ, DD or KK protection.

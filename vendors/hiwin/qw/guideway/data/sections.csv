@@ -231,3 +231,7 @@ block,QWW27CC,side_d,3,S130,130,measured
 block,QWW35CC,drill_d,6.8,S130,130,derived
 block,QWW35CC,nipple_d,8,S130,130,measured
 block,QWW35CC,side_d,3,S130,130,measured
+block,QWH17CA,hole_depth,6,S129,129,derived
+block,QWH21CA,hole_depth,8,S129,129,derived
+block,QWH27CA,hole_depth,9,S129,129,derived
+block,QWH35CA,hole_depth,12,S129,129,derived

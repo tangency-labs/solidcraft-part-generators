@@ -252,6 +252,15 @@ def fake_block(part, start=0.0):
             faces.append(bore(2, 0, middle + sign * (v['C'] / 2 + float(spec['K1']))))
         for x in (-v['W'] / 2, v['W'] / 2):
             faces.append(bore(3, x, middle + sign * (v['L1'] / 2 + v['K2']), v['H'] - v['H3'], (1, 0, 0)))
+    for sign in (-1, 1):
+        x = sign * v['W'] / 2
+        f = plane(x, middle, v['H'] - v['T']/2, [sign, 0, 0])
+        f['bbox'] = dict(min=[x, middle-v['L1']/2, v['H']-v['T']],
+                         max=[x, middle+v['L1']/2, v['H']-.5])
+        faces.append(f)
+        if flange:
+            faces.append(plane(sign*(v['W']/2-.5), middle,
+                               v['H']-float(spec['T1']), [0, 0, -1]))
     block = body(-v['W'] / 2, v['W'] / 2, start, start + length, v['H1'], v['H'])
     nipple = body(-4, 4, start - v['G'], start, v['H'] - v['H2'] - 4, v['H'] - v['H2'] + 4)
     return {'bodies': [block]}, faces, nipple
@@ -341,44 +350,6 @@ class QWMeasurementTests(unittest.TestCase):
                     item['faces'], item['point'], diameter,
                     float(spec['H']), float(spec['H1'])))
 
-    def test_captured_pockets_produce_cited_gaps_for_every_size(self):
-        # Replay the observed trimmed faces at each outer mounting location.
-        # This tests the complete row policy, not only the depth helper.
-        from copy import deepcopy
-        observations = json.loads((ROOT / 'tests/fixtures/hiwin_qw_ci_pockets.json').read_text())
-        for size, observation in zip(qw.RAILS, observations):
-            part = qw.parse(f'QWW{size}CCZAC')
-            measurement, faces, nipple = fake_block(part)
-            diameter = float(part.spec['M'][1:].split('x')[0])
-            locations = [f['cylinder']['origin'] for f in faces
-                         if f.get('cylinder')
-                         and abs(2 * f['cylinder']['radius'] - 1.5 * diameter) < .001]
-            for point in locations:
-                def at_location(face):
-                    center = (face.get('cylinder') or {}).get('origin', face.get('centroid'))
-                    return (center and abs(center[0] - point[0]) < .001
-                            and abs(center[1] - point[1]) < .001)
-                faces = [f for f in faces if not at_location(f)]
-                for observed in observation['faces']:
-                    face = deepcopy(observed)
-                    face['plane_normal'] = face.pop('normal', None)
-                    for coordinate in (face.get('centroid'),
-                                       (face.get('cylinder') or {}).get('origin')):
-                        if coordinate:
-                            for axis in (0, 1):
-                                coordinate[axis] += point[axis] - observation['point'][axis]
-                    faces.append(face)
-            with self.subTest(size=size):
-                rows = self.check.evaluate_block(part, measurement, faces, nipple)
-                thickness = [r for r in rows.rows if r[1].startswith('T1 ')]
-                self.assertEqual(len(thickness), 4)
-                for row in thickness:
-                    self.assertEqual(row[0], 'GAP')
-                    self.assertEqual(row[2], float(part.spec['T1']))
-                    self.assertEqual(row[3], '-')
-                    self.assertIn('S130 p.130', row[5])
-                self.assertFalse(any(name.startswith('T thread') for name in self.failures(rows)))
-
     def test_ci_observed_planes_do_not_bound_printed_flange(self):
         observations = json.loads((ROOT / 'tests/fixtures/hiwin_qw_ci_flange.json').read_text())
         checked = set()
@@ -394,103 +365,46 @@ class QWMeasurementTests(unittest.TestCase):
             checked.add(part.size)
         self.assertEqual(checked, set(qw.RAILS))
 
-    def test_flange_ceiling_uses_measured_pocket_radius(self):
+    def test_T_requires_each_side_step_independently_of_hole_depth(self):
         for code in all_block_codes():
-            if not code.startswith('QWW'):
-                continue
             part = qw.parse(code)
             measurement, faces, nipple = fake_block(part)
-            diameter = float(part.spec['M'].split('x')[0][1:])
-            ceilings = [f for f in faces if f.get('plane_normal', [0, 0, 0])[2] < -.999]
-            for face in ceilings:
-                # A clipped pocket ceiling has its centroid outside the thread bore.
-                face['centroid'][0] += .6 * diameter
-            with self.subTest(code=code):
-                rows = self.check.evaluate_block(part, measurement, faces, nipple)
-                self.assertFalse(self.failures(rows))
-                missing = [f for f in faces if f not in ceilings]
-                rows = self.check.evaluate_block(part, measurement, missing, nipple)
-                self.assertFalse(any(name.startswith('T1 ') for name in self.failures(rows)))
-                self.assertTrue(any(r[0] == 'GAP' and r[1].startswith('T1 ')
-                                    and r[2] == float(part.spec['T1'])
-                                    and r[5] == 'S130 p.130' for r in rows.rows))
-                unresolved = [r for r in rows.rows if r[1].startswith('T1 ')]
-                self.assertTrue(all(r[0] == 'GAP' and r[3] == '-' for r in unresolved))
-                self.assertTrue(all('nearby horizontal faces' in r[6] for r in unresolved))
-                for face in ceilings:
-                    face['centroid'][2] -= .1
-                rows = self.check.evaluate_block(part, measurement, faces, nipple)
-                self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
+            for sign, side in [(-1, 'left'), (1, 'right')]:
+                changed = copy.deepcopy(faces)
+                for face in changed:
+                    if face.get('bbox') and face['plane_normal'][0] == sign:
+                        face['bbox']['min'][2] -= 1
+                failures = self.failures(self.check.evaluate_block(part, measurement, changed, nipple))
+                self.assertIn('T side '+side, failures)
+                self.assertFalse(any(n.startswith('l thread') for n in failures))
+            changed = [f for f in faces if not f.get('bbox')]
+            failures = self.failures(self.check.evaluate_block(part, measurement, changed, nipple))
+            self.assertIn('T side left', failures)
+            self.assertIn('T side right', failures)
+            if code.startswith('QWH'):
+                changed = copy.deepcopy(faces)
+                thread_z = float(part.spec['H'])-float(part.spec['M'].split('x')[1])
+                for face in changed:
+                    if abs((face.get('centroid') or [0,0,-999])[2]-thread_z)<.001:
+                        face['centroid'][2] += .1
+                failures = self.failures(self.check.evaluate_block(part, measurement, changed, nipple))
+                self.assertTrue(any(n.startswith('l thread') for n in failures))
+                self.assertNotIn('T side left', failures)
+                self.assertNotIn('T side right', failures)
 
-    def test_missing_flange_ceiling_reports_measured_face_schema(self):
-        part = qw.parse('QWW17CCZAC')
-        measurement, faces, nipple = fake_block(part)
-        faces = [f for f in faces if (f.get('plane_normal') or [0, 0, 0])[2] >= 0]
-        rows = self.check.evaluate_block(part, measurement, faces, nipple)
-        unresolved = [r for r in rows.rows if r[1].startswith('T1 ')]
-        self.assertTrue(unresolved)
-        for row in unresolved:
-            self.assertEqual(row[0], 'GAP')
-            self.assertEqual(row[3], '-')
-            for field in ('keys', 'centroid', 'normal', 'cylinder', 'radius',
-                          'measured depth candidates', 'printed T1 requires ceiling Z=',
-                          'below measured top Z='):
-                self.assertIn(field, row[6])
-
-    def test_unresolved_probe_reports_remote_shared_planes_without_pass_credit(self):
-        part = qw.parse('QWW17CCZAC')
-        measurement, faces, nipple = fake_block(part)
-        faces = [f for f in faces if (f.get('plane_normal') or [0, 0, 0])[2] >= 0]
-        # A shared underside can have a centroid between mounting rows, outside
-        # every local search. Its centroid alone does not prove containment.
-        faces.append(plane(0, part.block_length / 2, 11, [0, 0, -1]))
-        rows = self.check.evaluate_block(part, measurement, faces, nipple)
-        unresolved = [r for r in rows.rows if r[1].startswith('T1 ')]
-        self.assertTrue(unresolved)
-        for row in unresolved:
-            self.assertEqual(row[0], 'GAP')
-            self.assertIn('all horizontal faces', row[6])
-            self.assertIn(str(faces[-1]['centroid']), row[6])
-
-    def test_flange_ceiling_does_not_depend_on_surface_normal_sign(self):
-        for code in all_block_codes():
-            if not code.startswith('QWW'):
-                continue
-            part = qw.parse(code)
+    def test_T1_requires_both_flange_undersides(self):
+        for size in qw.RAILS:
+            part = qw.parse(f'QWW{size}CCZAC')
             measurement, faces, nipple = fake_block(part)
-            ceilings = [f for f in faces
-                        if (f.get('plane_normal') or [0, 0, 0])[2] < -.999]
-            for face in ceilings:
-                face['plane_normal'] = [0, 0, 1]
-            with self.subTest(code=code):
-                rows = self.check.evaluate_block(part, measurement, faces, nipple)
-                self.assertFalse(self.failures(rows))
-                for face in ceilings:
-                    face['centroid'][2] -= .1
-                rows = self.check.evaluate_block(part, measurement, faces, nipple)
-                self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
-
-    def test_flange_ceiling_ignores_null_normals_on_cylindrical_faces(self):
-        for code in all_block_codes():
-            if not code.startswith('QWW'):
-                continue
-            part = qw.parse(code)
-            measurement, faces, nipple = fake_block(part)
-            for face in faces:
-                if 'cylinder' in face:
-                    face['plane_normal'] = None
-                    face['centroid'] = None
-            with self.subTest(code=code):
-                rows = self.check.evaluate_block(part, measurement, faces, nipple)
-                self.assertFalse(self.failures(rows))
-                ceilings = [f for f in faces
-                            if (f.get('plane_normal') or [0, 0, 0])[2] < -.999]
-                missing = [f for f in faces if f not in ceilings]
-                rows = self.check.evaluate_block(part, measurement, missing, nipple)
-                self.assertFalse(any(name.startswith('T1 ') for name in self.failures(rows)))
-                self.assertTrue(any(r[0] == 'GAP' and r[1].startswith('T1 ')
-                                    and r[2] == float(part.spec['T1'])
-                                    and r[5] == 'S130 p.130' for r in rows.rows))
+            for side, sign in [('left', -1), ('right', 1)]:
+                changed = copy.deepcopy(faces)
+                for face in changed:
+                    n, c = face.get('plane_normal'), face.get('centroid')
+                    if n and c and n[2] == -1 and sign*c[0] > .4*float(part.spec['W']):
+                        c[2] -= .2
+                failures = self.failures(self.check.evaluate_block(part, measurement, changed, nipple))
+                self.assertIn('T1 underside '+side, failures)
+                self.assertNotIn('T side '+side, failures)
 
     def test_every_rail_length_passes_and_missing_holes_fail(self):
         for size, record in qw.RAILS.items():

@@ -20,7 +20,7 @@ BLOCK_LABELS = {
     'W': 'block_width', 'B': 'mount_span_x', 'B1': 'mount_edge_x',
     'C': 'mount_span_y', 'L1': 'body_length', 'L': 'block_length',
     'K1': 'end_offset_k1', 'K2': 'end_offset_k2', 'G': 'grease_g',
-    'M': 'mount_spec', 'T': 'flange_thickness', 'H2': 'height_h2',
+    'M': 'mount_spec', 'T': 'side_depth', 'H2': 'height_h2',
     'H3': 'height_h3', 'T1': 'flange_step_t1', 'block_kg': 'block_kg',
 }
 
@@ -124,17 +124,17 @@ def with_columns(table, extra):
     return [header + names] + [row + [extra[row[0]][n] for n in names] for row in body]
 
 
-def recipe_values(block):
+def recipe_values(block, section):
     """Recipe parameters that follow from the printed row (same names as the recipe)."""
     model = block['key']
     flange = model.startswith('QWW')
     depth = block['mount_depth']
     return {
-        # Square: thread depth l of Mxl and drawn hole depth T.  Flange: thread
-        # depth T, then drill through the ear T1 into the bolt clearance below.
-        'thread_depth': block['flange_thickness'] if flange else depth,
-        'hole_depth': '%g' % (float(block['flange_step_t1']) + 1) if flange else block['flange_thickness'],
-        'ear': block['flange_step_t1'] if flange else block['flange_thickness'],
+        # T locates the side step; it is never a hole depth. Flange outer
+        # bores open at T1; the center bores are blind (drawn-only depth).
+        'thread_depth': block['flange_step_t1'] if flange else depth,
+        'hole_depth': '%g' % (float(block['flange_step_t1']) + 1 if flange else float(section['hole_depth'])),
+        'ear': block['flange_step_t1'] if flange else block['side_depth'],
         'pocket_d': '%g' % (1.5 * float(block['mount_d'])),
         'cols': '%d' % (int(block['hole_count']) // 2),
     }
@@ -148,7 +148,7 @@ def tables(design):
     blocks = result['blocks.csv']
     records = [dict(zip(blocks[0], row)) for row in blocks[1:]]
     result['blocks.csv'] = with_columns(blocks, {
-        r['key']: {**recipe_values(r), **drawn['block', r['key']]} for r in records})
+        r['key']: {**recipe_values(r, drawn['block', r['key']]), **drawn['block', r['key']]} for r in records})
     result['rails.csv'] = with_columns(result['rails.csv'], {
         row[0]: drawn['rail', row[0]] for row in result['rails.csv'][1:]})
     records = []

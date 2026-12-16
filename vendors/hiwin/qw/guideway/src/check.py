@@ -97,6 +97,40 @@ def flange_depth(faces, point, diameter, top, bottom):
     return None
 
 
+def side_depth(faces, lo, hi, sign):
+    """Lower extent of the full-width X-normal side, within the steel body.
+
+    Explicit bounds are necessary: a trimmed face centroid is not its extent.
+    A bore floor or a chamfer cannot establish the side step.
+    """
+    middle = (lo[1] + hi[1]) / 2
+    edge = hi[0] if sign > 0 else lo[0]
+    zs = []
+    for face in faces:
+        normal, center = face.get('plane_normal'), face.get('centroid')
+        low, high = bounds(face)
+        if (normal and center and low and high and abs(normal[0]) > .999
+                and abs(center[0] - edge) < TOL
+                and low[1] <= middle <= high[1]
+                and lo[2] + TOL < low[2] < hi[2] - TOL):
+            zs.append(low[2])
+    return hi[2] - min(zs) if zs else None
+
+
+def side_underside(faces, lo, hi, sign):
+    """Horizontal underside near the outer edge, excluding mounting axes."""
+    width = hi[0] - lo[0]
+    zs = []
+    for face in faces:
+        normal, center = face.get('plane_normal'), face.get('centroid')
+        if (normal and center and abs(normal[2]) > .999
+                and sign * center[0] > width * .4
+                and abs(center[1] - (lo[1]+hi[1])/2) < .1*(hi[1]-lo[1])
+                and lo[2] + TOL < center[2] < hi[2] - TOL):
+            zs.append(center[2])
+    return hi[2] - max(zs) if zs else None
+
+
 def evaluate_rail(part, measurement, faces):
     require_supported(part)
     if part.kind != 'rail':
@@ -209,52 +243,16 @@ def evaluate_block(part, measurement, faces, nipple=None):
         rows.num(f'M nominal diameter {i+1}', diameter, 2 * holes[i]['radius'] if valid else None, TOL, source)
         point = centres[i]
         depths = floor_depths(faces, point[0], point[1], diameter / 2, top, lo[2]) if point else []
-        if flange:
-            rows.num(f'T thread depth {i+1}', float(spec['T']), depths[0] if depths else None, TOL, source)
-            if i % per_row in (0, per_row - 1):
-                thickness = flange_depth(faces, point, diameter, top, lo[2]) if point else None
-                diagnostic = ''
-                if thickness is None and point:
-                    # Include measured cylinders as well as planes: an absent pocket
-                    # and an unsuitable plane probe require different recipe fixes.
-                    nearby = []
-                    for index, face in enumerate(faces):
-                        center = face.get('centroid')
-                        cylinder = face.get('cylinder')
-                        origin = cylinder.get('origin') if cylinder else None
-                        if any(p and abs(p[0] - point[0]) < diameter
-                               and abs(p[1] - point[1]) < diameter
-                               for p in (center, origin)):
-                            nearby.append(dict(index=index, keys=sorted(face),
-                                               centroid=center, normal=face.get('plane_normal'),
-                                               cylinder=cylinder))
-                    # A flange underside may be one shared face whose centroid is
-                    # far from every bore. Preserve those observations for CI
-                    # diagnosis without treating proximity as containment.
-                    horizontal = [dict(index=j, centroid=f.get('centroid'),
-                                       normal=f.get('plane_normal'))
-                                  for j, f in enumerate(faces)
-                                  if f.get('plane_normal')
-                                  and abs(f['plane_normal'][2]) > .999]
-                    diagnostic = (f'Unresolved access ceiling at {point}: nearby horizontal faces '
-                                  f'and cylinders {nearby}; all horizontal faces {horizontal}; '
-                                  f'measured depth candidates '
-                                  f'{floor_depths(faces, point[0], point[1], diameter, top, lo[2])}; '
-                                  f'printed T1 requires ceiling Z={top - float(spec["T1"]):g} '
-                                  f'below measured top Z={top:g}; '
-                                  'a lone thread shoulder does not establish T1')
-                if thickness is None:
-                    gap(rows, f'T1 flange thickness {i+1}', float(spec['T1']), source,
-                        'Access ceiling is not independently measurable from the reported faces. '
-                        + diagnostic)
-                else:
-                    rows.num(f'T1 flange thickness {i+1}', float(spec['T1']),
-                             thickness, TOL, source)
-        else:
+        if not flange:
             rows.num(f'l thread depth {i+1}', float(spec['M'].split('x')[1]),
                      depths[0] if depths else None, TOL, source)
-            rows.num(f'T hole depth {i+1}', float(spec['T']), depths[1] if len(depths) > 1 else None, TOL, source,
-                     'End view: depth of the drawn hole from the top face')
+    for side, sign in [('left', -1), ('right', 1)]:
+        depth = side_depth(faces, lo, hi, sign) if ok else None
+        rows.num('T side ' + side, float(spec['T']), depth, TOL, source,
+                 'Top face to lower edge of full-width side face, away from bores')
+        if flange:
+            underside = side_underside(faces, lo, hi, sign) if ok else None
+            rows.num('T1 underside ' + side, float(spec['T1']), underside, TOL, source)
     for line in range(2):
         left, right = centres[line * per_row], centres[(line + 1) * per_row - 1]
         rows.num(f'B row {line+1}', float(spec['B']), right[0] - left[0] if valid else None, TOL, source)

@@ -3,7 +3,7 @@ reviewer = "Independent catalog reviewer (AI)"
 author = "Original generator contributor"
 date = "2026-12-15"
 commit = "c8ea9ea9184cabde31846275093ae843d2a80bb0"
-sources_hash = "sha256:a52d590c5ed796cbc3d6c721eef34b21adbab01c2b288133a2ba37e794f2ab08"
+sources_hash = "sha256:cef6551c20e388ca4142ae21fee6576ec6a8345283d33a2e14c7274f04e2933b"
 method = "Read supplied catalog pages for printed cells. K1 locates the top port from the mounting row; K2 locates the side screw from L1. No builds performed; appearance coordinates remain unverified."
 
 [[row]]
@@ -69,7 +69,7 @@ note = "Compared QWH17CA M = M4x5 with printed cell on p.129 (mm, except mass co
 [[row]]
 id = 14
 verdict = "agree"
-note = "Compared QWH17CA T = 6 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "Compared QWH17CA T = 6 with printed cell on p.129 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
 
 [[row]]
 id = 15
@@ -199,7 +199,7 @@ note = "Compared QWH21CA M = M5x6 with printed cell on p.129 (mm, except mass co
 [[row]]
 id = 40
 verdict = "agree"
-note = "Compared QWH21CA T = 8 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "Compared QWH21CA T = 8 with printed cell on p.129 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
 
 [[row]]
 id = 41
@@ -329,7 +329,7 @@ note = "Compared QWH27CA M = M6x6 with printed cell on p.129 (mm, except mass co
 [[row]]
 id = 66
 verdict = "agree"
-note = "Compared QWH27CA T = 10 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "Compared QWH27CA T = 10 with printed cell on p.129 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
 
 [[row]]
 id = 67
@@ -459,7 +459,7 @@ note = "Compared QWH35CA M = M8x8 with printed cell on p.129 (mm, except mass co
 [[row]]
 id = 92
 verdict = "agree"
-note = "Compared QWH35CA T = 13 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "Compared QWH35CA T = 13 with printed cell on p.129 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
 
 [[row]]
 id = 93
@@ -584,12 +584,12 @@ note = "Compared QWW17CC M = M4 with printed cell on p.130 (mm, except mass colu
 [[row]]
 id = 118
 verdict = "agree"
-note = "Compared QWW17CC T = 5.1 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "Compared QWW17CC T = 5.1 with printed cell on p.130 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
 
 [[row]]
 id = 119
 verdict = "agree"
-note = "Compared QWW17CC T1 = 6 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "Compared QWW17CC T1 = 6 with printed cell on p.130 (mm, except mass columns kg and kg/m). T1 runs from the top face to the flange underside."
 
 [[row]]
 id = 120
@@ -719,12 +719,12 @@ note = "Compared QWW21CC M = M5 with printed cell on p.130 (mm, except mass colu
 [[row]]
 id = 145
 verdict = "agree"
-note = "Compared QWW21CC T = 7.3 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "Compared QWW21CC T = 7.3 with printed cell on p.130 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
 
 [[row]]
 id = 146
 verdict = "agree"
-note = "Compared QWW21CC T1 = 8 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "Compared QWW21CC T1 = 8 with printed cell on p.130 (mm, except mass columns kg and kg/m). T1 runs from the top face to the flange underside."
 
 [[row]]
 id = 147
@@ -854,12 +854,12 @@ note = "Compared QWW27CC M = M6 with printed cell on p.130 (mm, except mass colu
 [[row]]
 id = 172
 verdict = "agree"
-note = "Compared QWW27CC T = 8 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "Compared QWW27CC T = 8 with printed cell on p.130 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
 
 [[row]]
 id = 173
 verdict = "agree"
-note = "Compared QWW27CC T1 = 10 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "Compared QWW27CC T1 = 10 with printed cell on p.130 (mm, except mass columns kg and kg/m). T1 runs from the top face to the flange underside."
 
 [[row]]
 id = 174
@@ -989,12 +989,12 @@ note = "Compared QWW35CC M = M8 with printed cell on p.130 (mm, except mass colu
 [[row]]
 id = 199
 verdict = "agree"
-note = "Compared QWW35CC T = 11.2 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "Compared QWW35CC T = 11.2 with printed cell on p.130 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
 
 [[row]]
 id = 200
 verdict = "agree"
-note = "Compared QWW35CC T1 = 14 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "Compared QWW35CC T1 = 14 with printed cell on p.130 (mm, except mass columns kg and kg/m). T1 runs from the top face to the flange underside."
 
 [[row]]
 id = 201
