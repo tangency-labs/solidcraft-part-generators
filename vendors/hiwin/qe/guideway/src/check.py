@@ -643,6 +643,13 @@ def assembly_check(part, design, out):
         check(component, design, out, measurement={'bodies': [body]+[b for b in measurement['bodies'] if (b.get('name') or '').startswith(selector+' ')]}, measured=observed)
         components.append(observed)
     actual.update(components[0])
+    # N spans the actual rail side and block side, not the offset channel.
+    # Both envelopes have already passed assembly engagement validation.
+    rail_lo, rail_hi = selected[0][1]['bbox']['min'], selected[0][1]['bbox']['max']
+    for probe, (_, body) in zip(components[1:], selected[1:]):
+        lo, hi = body['bbox']['min'], body['bbox']['max']
+        probe['N'] = max((rail_lo[0]-lo[0], hi[0]-rail_hi[0]),
+                         key=lambda value: abs(value-expected['N']))
     block_labels = {r['dimension'] for r in spec_rows(replace(part, kind='block'))}
     for label in block_labels:
         if all(probe.get(label) is not None for probe in components[1:]):

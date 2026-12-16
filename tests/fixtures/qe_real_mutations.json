@@ -36,77 +36,17 @@
       ],
       -141.7
     ],
-    "rail_length": [
-      "qe-assembly",
-      [
-        0,
-        "bodies",
-        12,
-        "bbox",
-        "max",
-        1
-      ],
-      200.1
-    ],
-    "H": [
+    "N": [
       "qe-assembly",
       [
         0,
         "bodies",
         10,
-        "bbox",
-        "max",
-        2
-      ],
-      33.1
-    ],
-    "H1": [
-      "qe-assembly",
-      [
-        0,
-        "bodies",
-        10,
-        "bbox",
-        "min",
-        2
-      ],
-      6.3
-    ],
-    "WR": [
-      "qe-assembly",
-      [
-        0,
-        "bodies",
-        12,
         "bbox",
         "max",
         0
       ],
-      11.6
-    ],
-    "HR": [
-      "qe-assembly",
-      [
-        0,
-        "bodies",
-        12,
-        "bbox",
-        "max",
-        2
-      ],
-      18.1
-    ],
-    "L1": [
-      "qe-assembly",
-      [
-        0,
-        "bodies",
-        10,
-        "bbox",
-        "max",
-        1
-      ],
-      -70.4
+      24.1
     ],
     "W": [
       "qe-assembly",
@@ -120,59 +60,184 @@
       ],
       24.1
     ],
-    "N": [
-      "qe-block-Block1",
+    "B1": [
+      "qe-assembly",
       [
-        1,
-        "faces",
+        0,
+        "bodies",
+        10,
+        "bbox",
+        "max",
+        0
+      ],
+      24.1
+    ],
+    "K2": [
+      "qe-assembly",
+      [
+        0,
+        "bodies",
+        10,
+        "bbox",
+        "max",
         1
       ],
-      {}
+      -70.4
     ],
-    "T": [
-      "qe-block-Block1",
+    "L1": [
+      "qe-assembly",
       [
-        1,
-        "faces",
-        7
+        0,
+        "bodies",
+        10,
+        "bbox",
+        "max",
+        1
       ],
-      {}
+      -70.4
+    ],
+    "K1": [
+      "qe-assembly",
+      [
+        0,
+        "bodies",
+        10,
+        "bbox",
+        "max",
+        1
+      ],
+      -70.4
     ],
     "C": [
-      "qe-block-Block1",
+      "qe-assembly",
       [
-        1,
-        "faces",
-        15
+        0,
+        "bodies",
+        10,
+        "bbox",
+        "max",
+        1
       ],
-      {}
+      -70.4
+    ],
+    "T": [
+      "qe-assembly",
+      [
+        0,
+        "bodies",
+        10,
+        "bbox",
+        "max",
+        1
+      ],
+      -70.4
+    ],
+    "H": [
+      "qe-assembly",
+      [
+        0,
+        "bodies",
+        10,
+        "bbox",
+        "max",
+        2
+      ],
+      33.1
+    ],
+    "H2": [
+      "qe-assembly",
+      [
+        0,
+        "bodies",
+        10,
+        "bbox",
+        "max",
+        2
+      ],
+      33.1
+    ],
+    "H3": [
+      "qe-assembly",
+      [
+        0,
+        "bodies",
+        10,
+        "bbox",
+        "max",
+        2
+      ],
+      33.1
+    ],
+    "WR": [
+      "qe-assembly",
+      [
+        0,
+        "bodies",
+        12,
+        "bbox",
+        "max",
+        0
+      ],
+      11.6
+    ],
+    "rail_length": [
+      "qe-assembly",
+      [
+        0,
+        "bodies",
+        12,
+        "bbox",
+        "max",
+        1
+      ],
+      200.1
+    ],
+    "E": [
+      "qe-assembly",
+      [
+        0,
+        "bodies",
+        12,
+        "bbox",
+        "max",
+        1
+      ],
+      200.1
+    ],
+    "HR": [
+      "qe-assembly",
+      [
+        0,
+        "bodies",
+        12,
+        "bbox",
+        "max",
+        2
+      ],
+      18.1
     ],
     "B": [
       "qe-block-Block1",
       [
         1,
         "faces",
-        15
+        81,
+        "cylinder",
+        "origin",
+        0
       ],
-      {}
-    ],
-    "B1": [
-      "qe-block-Block1",
-      [
-        1,
-        "faces",
-        15
-      ],
-      {}
+      -17.4
     ],
     "hole_d": [
       "qe-block-Block1",
       [
         1,
         "faces",
-        15
+        81,
+        "cylinder",
+        "radius"
       ],
-      {}
+      3.1
     ],
     "hole_depth": [
       "qe-block-depth-Block1",
@@ -180,96 +245,55 @@
         0,
         "distance_mm"
       ],
-      9.05
-    ],
-    "K1": [
-      "qe-cap-A-Block1",
-      [
-        0,
-        "faces",
-        16
-      ],
-      {}
-    ],
-    "K2": [
-      "qe-cap-A-Block1",
-      [
-        0,
-        "faces",
-        18,
-        "cylinder",
-        "origin",
-        1
-      ],
-      -134.4
-    ],
-    "H3": [
-      "qe-cap-A-Block1",
-      [
-        0,
-        "faces",
-        18,
-        "cylinder",
-        "origin",
-        1
-      ],
-      -134.4
-    ],
-    "H2": [
-      "qe-cap-A-Block1",
-      [
-        0,
-        "faces",
-        22,
-        "cylinder",
-        "origin",
-        2
-      ],
-      25.1
+      9.1
     ],
     "D": [
       "qe-rail-Rail",
       [
         1,
         "faces",
-        6
+        94,
+        "cylinder",
+        "origin",
+        0
       ],
-      {}
+      0.1
+    ],
+    "h": [
+      "qe-rail-Rail",
+      [
+        1,
+        "faces",
+        94,
+        "cylinder",
+        "origin",
+        0
+      ],
+      0.1
     ],
     "d": [
       "qe-rail-Rail",
       [
         1,
         "faces",
-        6
+        94,
+        "cylinder",
+        "origin",
+        0
       ],
-      {}
+      0.1
     ],
     "P": [
       "qe-rail-Rail",
       [
         1,
         "faces",
-        6
+        94,
+        "cylinder",
+        "origin",
+        0
       ],
-      {}
-    ],
-    "E": [
-      "qe-rail-Rail",
-      [
-        1,
-        "faces",
-        6
-      ],
-      {}
-    ],
-    "h": [
-      "qe-rail-depth-Rail",
-      [
-        0,
-        "distance_mm"
-      ],
-      9.05
+      0.1
     ]
   },
   "QEH25CAZAC": {
@@ -279,7 +303,39 @@
         0,
         "distance_mm"
       ],
-      9.05
+      9.1
+    ],
+    "K2": [
+      "qe-block-ports",
+      [
+        0,
+        "distance_mm"
+      ],
+      0.9
+    ],
+    "H2": [
+      "qe-block-ports",
+      [
+        0,
+        "distance_mm"
+      ],
+      0.9
+    ],
+    "H3": [
+      "qe-block-ports",
+      [
+        0,
+        "distance_mm"
+      ],
+      0.9
+    ],
+    "K1": [
+      "qe-block-ports",
+      [
+        0,
+        "distance_mm"
+      ],
+      0.9
     ],
     "L_max": [
       "qe-block",
@@ -329,7 +385,43 @@
       ],
       24.1
     ],
+    "B1": [
+      "qe-block",
+      [
+        0,
+        "bodies",
+        5,
+        "bbox",
+        "max",
+        0
+      ],
+      24.1
+    ],
     "L1": [
+      "qe-block",
+      [
+        0,
+        "bodies",
+        5,
+        "bbox",
+        "max",
+        1
+      ],
+      29.6
+    ],
+    "C": [
+      "qe-block",
+      [
+        0,
+        "bodies",
+        5,
+        "bbox",
+        "max",
+        1
+      ],
+      29.6
+    ],
+    "T": [
       "qe-block",
       [
         0,
@@ -353,119 +445,63 @@
       ],
       33.1
     ],
-    "H1": [
-      "qe-block",
-      [
-        0,
-        "bodies",
-        5,
-        "bbox",
-        "min",
-        2
-      ],
-      6.3
-    ],
-    "N": [
-      "qe-block",
-      [
-        1,
-        "faces",
-        1
-      ],
-      {}
-    ],
-    "T": [
-      "qe-block",
-      [
-        1,
-        "faces",
-        7
-      ],
-      {}
-    ],
-    "C": [
-      "qe-block",
-      [
-        1,
-        "faces",
-        15
-      ],
-      {}
-    ],
     "B": [
       "qe-block",
       [
         1,
         "faces",
-        15
+        81,
+        "cylinder",
+        "origin",
+        0
       ],
-      {}
-    ],
-    "B1": [
-      "qe-block",
-      [
-        1,
-        "faces",
-        15
-      ],
-      {}
+      -17.4
     ],
     "hole_d": [
       "qe-block",
       [
         1,
         "faces",
-        15
-      ],
-      {}
-    ],
-    "K1": [
-      "qe-cap-A",
-      [
-        0,
-        "faces",
-        16
-      ],
-      {}
-    ],
-    "K2": [
-      "qe-cap-A",
-      [
-        0,
-        "faces",
-        18,
+        81,
         "cylinder",
-        "origin",
-        1
+        "radius"
       ],
-      -34.4
-    ],
-    "H3": [
-      "qe-cap-A",
-      [
-        0,
-        "faces",
-        18,
-        "cylinder",
-        "origin",
-        1
-      ],
-      -34.4
-    ],
-    "H2": [
-      "qe-cap-A",
-      [
-        0,
-        "faces",
-        22,
-        "cylinder",
-        "origin",
-        2
-      ],
-      25.1
+      3.1
     ]
   },
   "QEW25CAZAC": {
+    "K2": [
+      "qe-block-ports",
+      [
+        0,
+        "distance_mm"
+      ],
+      0.9
+    ],
+    "H2": [
+      "qe-block-ports",
+      [
+        0,
+        "distance_mm"
+      ],
+      0.9
+    ],
+    "H3": [
+      "qe-block-ports",
+      [
+        0,
+        "distance_mm"
+      ],
+      0.9
+    ],
+    "K1": [
+      "qe-block-ports",
+      [
+        0,
+        "distance_mm"
+      ],
+      0.9
+    ],
     "L_max": [
       "qe-block",
       [
@@ -514,7 +550,55 @@
       ],
       36.6
     ],
+    "B1": [
+      "qe-block",
+      [
+        0,
+        "bodies",
+        5,
+        "bbox",
+        "max",
+        0
+      ],
+      36.6
+    ],
     "L1": [
+      "qe-block",
+      [
+        0,
+        "bodies",
+        5,
+        "bbox",
+        "max",
+        1
+      ],
+      29.6
+    ],
+    "C": [
+      "qe-block",
+      [
+        0,
+        "bodies",
+        5,
+        "bbox",
+        "max",
+        1
+      ],
+      29.6
+    ],
+    "T": [
+      "qe-block",
+      [
+        0,
+        "bodies",
+        5,
+        "bbox",
+        "max",
+        1
+      ],
+      29.6
+    ],
+    "T1": [
       "qe-block",
       [
         0,
@@ -550,113 +634,28 @@
       ],
       6.3
     ],
-    "N": [
-      "qe-block",
-      [
-        1,
-        "faces",
-        1
-      ],
-      {}
-    ],
-    "T": [
-      "qe-block",
-      [
-        1,
-        "faces",
-        5
-      ],
-      {}
-    ],
-    "T1": [
-      "qe-block",
-      [
-        1,
-        "faces",
-        9
-      ],
-      {}
-    ],
-    "C": [
-      "qe-block",
-      [
-        1,
-        "faces",
-        18
-      ],
-      {}
-    ],
     "B": [
       "qe-block",
       [
         1,
         "faces",
-        18
+        90,
+        "cylinder",
+        "origin",
+        0
       ],
-      {}
-    ],
-    "B1": [
-      "qe-block",
-      [
-        1,
-        "faces",
-        18
-      ],
-      {}
+      -29.9
     ],
     "hole_d": [
       "qe-block",
       [
         1,
         "faces",
-        18
-      ],
-      {}
-    ],
-    "K1": [
-      "qe-cap-A",
-      [
-        0,
-        "faces",
-        16
-      ],
-      {}
-    ],
-    "K2": [
-      "qe-cap-A",
-      [
-        0,
-        "faces",
-        18,
+        90,
         "cylinder",
-        "origin",
-        1
+        "radius"
       ],
-      -34.4
-    ],
-    "H3": [
-      "qe-cap-A",
-      [
-        0,
-        "faces",
-        18,
-        "cylinder",
-        "origin",
-        1
-      ],
-      -34.4
-    ],
-    "H2": [
-      "qe-cap-A",
-      [
-        0,
-        "faces",
-        22,
-        "cylinder",
-        "origin",
-        2
-      ],
-      25.1
+      4.1
     ]
   }
 }

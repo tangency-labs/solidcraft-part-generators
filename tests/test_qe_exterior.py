@@ -27,6 +27,13 @@ class Exterior(unittest.TestCase):
                 self.assertEqual(float(v['param:block_width']), float(row['W']))
                 self.assertEqual(float(v['param:assembly_height']), h)
                 self.assertEqual(float(v['param:bottom_height']), h1)
+                if row['key'].startswith('QEH'):
+                    # QEH has no flange: the placeholder cut depth must not
+                    # narrow its caps or steel into the clearance channel.
+                    self.assertAlmostEqual(float(v['param:flange_under']), h-h1)
+                    self.assertGreater(float(row['W'])/2-.2-2.5/32*(h-h1),
+                                       float(row['WR'])/2+.3)
+
                 if row['hole_depth'] == 'NONE':
                     # A continuous cylinder spans the entire original blank,
                     # hence also every remaining steel face after profiling.
