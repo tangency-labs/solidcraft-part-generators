@@ -14,7 +14,7 @@ SIDE_D = 3          # approximate: end cap side screw recess, not printed
 PORT_D = 4          # approximate: top lubrication port on the end cap, not printed
 OPTIONS = ('SS', 'ZZ', 'DD', 'KK')
 
-BLOCK_COLUMNS = ('block_w', 'body_w', 'block_h', 'under_h', 'flange_t', 'steel_l', 'rail_w', 'rail_h',
+BLOCK_COLUMNS = ('block_w', 'body_w', 'side_t', 'side_setback', 'block_h', 'under_h', 'flange_t', 'steel_l', 'rail_w', 'rail_h',
                  'row_b', 'row_c', 'thread_d', 'thread_len', 'lower_d', 'lower_len', 'nipple_g',
                  'nipple_drop', 'nipple_d', 'side_off', 'side_drop', 'side_d', 'port_off', 'port_d', 'seal_t')
 RAIL_COLUMNS = ('rail_row', 'hole_d', 'hole_h', 'cb_d', 'cb_h', 'hole_pitch')
@@ -33,15 +33,16 @@ def block_values(model):
     square = BLOCKS[f'WEH{size}CA']
     if flange:
         thread_d = float(spec['M'][1:])
-        thread_len = float(spec['T'])
-        lower_d = thread_d + .5                      # approximate clearance below the thread
-        lower_len = float(spec['T1']) - thread_len
+        thread_len = float(spec['T1'])
+        lower_d = .8 * thread_d                      # approximate clearance below the thread
+        lower_len = min(.15 * thread_d, (float(spec['H']) - float(spec['HR']) - thread_len) / 2)
     else:
         diameter, length = spec['Mxl'][1:].split('x')
         thread_d, thread_len = float(diameter), float(length)
         lower_d = .8 * thread_d                      # approximate tap drill
-        lower_len = float(spec['T']) - thread_len
+        lower_len = min(.3 * thread_d, (float(spec['H']) - float(spec['HR']) - thread_len) / 2)
     values = dict(
+        side_t=spec['T'], side_setback=float(spec['W']) * .006,
         block_w=spec['W'], body_w=square['W'], block_h=spec['H'], under_h=spec['H1'],
         flange_t=spec['T1'] if flange else spec['T'], steel_l=spec['L1'],
         rail_w=spec['WR'], rail_h=spec['HR'], row_b=spec['B'], row_c=spec['C'],

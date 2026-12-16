@@ -347,6 +347,16 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
                and abs(f['centroid'][1] - center) < TOL and f['centroid'][2] < z1 - TOL]
     num('channel ceiling (HR)', spec['HR'], ceiling[0] if len(ceiling) == 1 else None)
 
+    # T belongs to the full-width side face, independently on both sides.
+    for side, edge in (('left', x0), ('right', x1)):
+        outer = [f for f in block_faces if f.get('plane_normal')
+                 and abs(f['plane_normal'][0]) > .999999
+                 and edge is not None and abs(f['centroid'][0] - edge) < TOL]
+        # Outer side faces are rectangular over the steel length: their
+        # centroids bisect the top-to-step height (QH side-face datum).
+        depths = [2 * (z1 - f['centroid'][2]) for f in outer]
+        num('T ' + side, spec['T'], depths[0] if len(depths) == 1 else None)
+
     # Mounting holes, located by their own cylindrical walls.
     holes = cylinders_along(block_faces, 2)
     from runtime.check import hole_cylinders
@@ -386,21 +396,24 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
             rows.num(prefix + name + 'longitudinal position', expected_y,
                      grid[row_index][column][1] - center if complete and center is not None else None, TOL, source,
                      'Symmetric mounting grid about the measured steel body center')
-            # The thread bore is narrower than the clearance below it (flange
-            # type) or wider than the tap drill below it (square type).
-            radius = (radii[0] if flange else radii[-1]) if len(radii) == 2 else None
+            # Outer flange holes are nominal through threads; blind holes
+            # have a smaller approximate tap drill below the thread.
+            radius = radii[-1] if len(radii) == (1 if flange and column_name != 'center' else 2) else None
             num(name + thread_label, thread, None if radius is None else 2 * radius)
             # The outer flange holes pass through; the middle holes and
             # square-block holes are blind, leaving an additional floor.
             # Extra coaxial floors must not disappear behind max(depths).
-            expected_floors = 1 if flange and column_name != 'center' else 2
+            expected_floors = 0 if flange and column_name != 'center' else 2
             rows.eq(prefix + name + 'internal floor count', expected_floors, len(depths), source)
             if flange:
-                num(name + 'T', spec['T'], z1 - max(depths) if len(depths) == expected_floors else None)
+                if column_name != 'center':
+                    walls = [f for f in block_faces if complete and f.get('cylinder')
+                             and math.hypot(f['cylinder']['origin'][0] - key[0],
+                                            f['cylinder']['origin'][1] - key[1]) < .02]
+                    num(name + 'through thread T1', spec['T1'], 2 * (z1 - walls[0]['centroid'][2]) if len(walls) == 1 else None)
             else:
                 length = spec['Mxl'].split('x')[1]
                 num(name + 'Mxl length', length, z1 - max(depths) if len(depths) == 2 else None)
-                num(name + 'T', spec['T'], z1 - min(depths) if len(depths) == 2 else None)
     front_y = grid[0][0][1] if complete else None
     back_y = grid[1][0][1] if complete else None
     left_x = grid[0][0][0] if complete else None
@@ -419,7 +432,7 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
         # outermost face of either side lets the opposite thickness go unchecked.
         shoulders = []
         for side, sign in (('left', -1), ('right', 1)):
-            outer = max(((sign * x, z) for x, z in under if sign * x > 0), default=None)
+            outer = min(((sign * x, z) for x, z in under if sign * x > 0), default=None)
             thickness = None if outer is None else z1 - outer[1]
             num('T1 ' + side, spec['T1'], thickness)
             shoulders.append(thickness)

@@ -61,7 +61,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.3 | Checked | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
 | [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.1.4 | Checked | 10 | MGN7, MGN9, MGN12, MGN15 |
 | [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.1.3 | Checked | 112 | QH, HGR |
-| [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.1.0 | Reviewed | 44 | WER, WEH, WEW |
+| [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.1.1 | Reviewed | 44 | WER, WEH, WEW |
 | [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.1.3 | Checked | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
 | [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.17.6 | Checked | 540 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
 | [MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.4.2 | Checked | 112 | HNST6, HNST8, HNTT6, HNTT8, PACK-HNTT6, … |
