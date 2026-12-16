@@ -16,7 +16,7 @@ fn resolve(fields) {
 
 fn fields(configuration, parameters) {
     // Geometry does not retain precision, preload or material ordering fields.
-    refuse("not_modeled", "Formatting an EG ordering code from geometry alone cannot recover precision, preload or material; retain the original part_number property")
+    refuse("not_modelled", "Formatting an EG ordering code from geometry alone cannot recover precision, preload or material; retain the original part_number property")
 }
 
 // Printed ordering grammar pp.45-46 and length rule p.56, Eq.2.2.
@@ -25,7 +25,7 @@ fn rail(code) {
     let pitch = table("rails", size, "P");
     if pitch == () { refuse("invalid", "EG rail sizes are 15, 20, 25, 30, 35 (p.45)"); }
     let mounting = code.sub_string(5, 1);
-    if mounting == "T" { refuse("not_modeled", "Bottom rail mounting T has no printed tapped-hole dimensions (pp.57-59)"); }
+    if mounting == "T" { refuse("not_modelled", "Bottom rail mounting T has no printed tapped-hole dimensions (pp.57-59)"); }
     if mounting != "R" && mounting != "U" { refuse("invalid", "Rail mounting must be R/U (top) or T (bottom), p.45"); }
     let pos = 6;
     let dots = 0;
@@ -43,7 +43,7 @@ fn rail(code) {
     }
     let length = parse_float(number);
     let suffix = code.sub_string(pos);
-    if suffix.starts_with("E") { refuse("not_modeled", "Special rail E requires a separately specified drawing (p.45)"); }
+    if suffix.starts_with("E") { refuse("not_modelled", "Special rail E requires a separately specified drawing (p.45)"); }
     // Interchangeable rails permit C, H or P, unlike matched assemblies.
     if suffix.starts_with("C") || suffix.starts_with("H") || suffix.starts_with("P") {
         suffix = suffix.sub_string(1);
@@ -51,7 +51,7 @@ fn rail(code) {
     let stainless = false;
     if suffix.starts_with("M") { stainless = true; suffix = suffix.sub_string(1); }
     if stainless && size != "15" { refuse("invalid", "Stainless M is available only for EG15C (p.45 note 4)"); }
-    if suffix.starts_with("+") { refuse("not_modeled", "Optional rail accessories require separate geometry (p.45)"); }
+    if suffix.starts_with("+") { refuse("not_modelled", "Optional rail accessories require separate geometry (p.45)"); }
     if suffix != "" { refuse("invalid", "Interchangeable rail precision must be C, H or P, followed only by material M (p.45)"); }
     let maximum = tnum("params", "max_len", "value");
     if stainless { maximum = tnum("params", "max_len_stainless", "value"); }
@@ -62,7 +62,7 @@ fn rail(code) {
     let end_distance = (length-(count-1).to_float()*step)/2.0;
     let counterbore = tnum("rails", size, "D");
     if end_distance <= counterbore/2.0 {
-        refuse("not_modeled", "End distance cannot contain the printed counterbore (pp.56-59); an end-breaking mounting hole is not modeled");
+        refuse("not_modelled", "End distance cannot contain the printed counterbore (pp.56-59); an end-breaking mounting hole is not modeled");
     }
     let base = "EGR"+size+"R";
     if size == "15" { base += "160"; }
@@ -87,7 +87,7 @@ fn block_or_set(code) {
     if mounting != "A" && mounting != "B" { refuse("invalid", "Block mounting must be A or B (p.45)"); }
     if series == "EGH" && mounting != "A" { refuse("invalid", "EGH supports top mounting A only (p.57)"); }
     let tail = code.sub_string(7);
-    if tail.starts_with("E") { refuse("not_modeled", "Special block E requires its specified drawing (p.45)"); }
+    if tail.starts_with("E") { refuse("not_modelled", "Special block E requires its specified drawing (p.45)"); }
     let pos = 0;
     while pos < tail.len() && "0123456789".contains(tail.sub_string(pos, 1)) { pos += 1; }
     let assembled = pos > 0;
@@ -99,7 +99,7 @@ fn block_or_set(code) {
         if count < 1 { refuse("invalid", "An assembly requires at least one block (p.45)"); }
         tail = tail.sub_string(pos);
         let rm = tail.sub_string(0, 1);
-        if rm == "T" { refuse("not_modeled", "Bottom rail T has no printed tapped-hole dimensions (pp.57-59)"); }
+        if rm == "T" { refuse("not_modelled", "Bottom rail T has no printed tapped-hole dimensions (pp.57-59)"); }
         if rm != "R" && rm != "U" { refuse("invalid", "Rail mounting must be R/U or T (p.45)"); }
         pos = 1;
         while pos < tail.len() && "0123456789.".contains(tail.sub_string(pos, 1)) { pos += 1; }
@@ -108,7 +108,7 @@ fn block_or_set(code) {
         rail_result = rail("EGR"+size+rm+length_text);
         length = parse_float(length_text);
         tail = tail.sub_string(pos);
-        if tail.starts_with("E") { refuse("not_modeled", "Special rail E requires its specified drawing (p.45)"); }
+        if tail.starts_with("E") { refuse("not_modelled", "Special rail E requires its specified drawing (p.45)"); }
     }
     if tail.starts_with("Z0") || tail.starts_with("ZA") { tail = tail.sub_string(2); }
     else if tail.starts_with("ZB") {
@@ -126,9 +126,9 @@ fn block_or_set(code) {
     }
     if assembled {
         // The symbol counts matched rails; this design inserts one rail.
-        if tail.starts_with("I") { refuse("not_modeled", "Matched multi-rail axis sets require multiple rails (p.45 note 1)"); }
+        if tail.starts_with("I") { refuse("not_modelled", "Matched multi-rail axis sets require multiple rails (p.45 note 1)"); }
     }
-    if tail.starts_with("+") { refuse("not_modeled", "Optional dust protection and accessories require separate geometry (p.45 note 2)"); }
+    if tail.starts_with("+") { refuse("not_modelled", "Optional dust protection and accessories require separate geometry (p.45 note 2)"); }
     if tail != "" { refuse("invalid", "Unrecognized or out-of-order model-number fields (p.45)"); }
     let tbl = "egh";
     if series == "EGW" { tbl = "egw"; }
@@ -136,7 +136,7 @@ fn block_or_set(code) {
     if load == "C" { variant = "ca"; }
     let block_length = tnum(tbl, size, "L_"+variant);
     if assembled && count.to_float()*block_length+(count-1).to_float()*10.0 > length { refuse("invalid", "Blocks with the approximate 10 mm spacing do not fit on this rail"); }
-    if count > 2 { refuse("not_modeled", "Recipe supports at most two blocks per rail; p.45 count is otherwise valid"); }
+    if count > 2 { refuse("not_modelled", "Recipe supports at most two blocks per rail; p.45 count is otherwise valid"); }
     let base = "EGW35SA";
     if load == "C" { base = "EGH20CA"; }
     if assembled {
