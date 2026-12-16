@@ -116,3 +116,27 @@ def dimensions(code, props, drw):
 
 def independent(code, props, build):
     return []  # No published cap section properties or density.
+
+
+def measured_cap_segments(model):
+    """Read measured size-30 cap paths, calibrated to the requested W and H.
+
+    Cubic rows are Bezier control points, not polygon vertices. These paths
+    include connected lip details and require boundary selection before use
+    as a closed modeling sketch.
+    """
+    shape = 'QEH30CA' if model.startswith('QEH') else 'QEW30CA'
+    drawn, target = BLOCKS[shape], BLOCKS[model]
+    factors = (float(target['W']) / float(drawn['W']),
+               float(target['H']) / float(drawn['H']))
+    groups = {}
+    with (DATA / 'profile.csv').open(newline='') as stream:
+        for row in csv.DictReader(stream):
+            if not row['outline'].startswith(shape + '-cap-'):
+                continue
+            kind = row['outline'].rsplit('-', 1)[1]
+            key = (int(row['segment']), kind)
+            groups.setdefault(key, []).append((int(row['point']),
+                (float(row['u']) * factors[0], float(row['w']) * factors[1])))
+    return [[kind, [point for _, point in sorted(points)]]
+            for (_, kind), points in sorted(groups.items())]
