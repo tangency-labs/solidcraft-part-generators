@@ -70,6 +70,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       # Report every check even if another finds stale files; preserve each failure's status.
+      - name: Catalog pass records
+        if: ${{ !cancelled() }}
+        run: tools/table-check --verify
       - name: Committed provenance
         if: ${{ !cancelled() }}
         run: tools/provenance --check

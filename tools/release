@@ -67,6 +67,9 @@ if (a.open_index_pr and not a.check_index and os.environ.get("GITHUB_ACTIONS")
 if a.check_index or a.open_index_pr:
     from runtime import index_listing
     sys.exit(index_listing.check(lib) if a.check_index else index_listing.open_pr(lib, Path(a.open_index_pr)))
+from runtime.table_check import main as table_check
+if table_check(["--verify"]):
+    raise SystemExit("release requires a clean local table-check")
 ver = lib["version"]
 tag = f"v{ver}"
 if a.tag and a.tag != tag:
