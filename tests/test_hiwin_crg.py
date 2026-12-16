@@ -585,6 +585,18 @@ class Fit(unittest.TestCase):
         for design in DESIGNS.values():
             self.assertFalse(any(c['command'] == 'sketch.fillet' for c in recipe(design)))
 
+    def test_drawn_flange_side_walls(self):
+        for model, spec in reader.BLOCKS.items():
+            if model.startswith('CRGW'):
+                n = layout.block(model)
+                self.assertAlmostEqual(n['inset'], .005*float(spec['W']))
+                self.assertEqual(n['inset_r'], 0)
+                _, _, polys = interpret(reader.parse(model + 'ZAP+CS'))
+                points = polys['Body1'][1]
+                self.assertTrue(any(abs(y - n['blk_w']/2) < 1e-8 and
+                                    abs(z - n['blk_bot'] - n['wing_z']) < 1e-8
+                                    for y, z in points))
+
     def test_channel_clears_the_rail(self):
         for size in reader.RAILS:
             pitch, end = (float(reader.RAILS[size][k]) for k in ('P', 'E'))

@@ -224,6 +224,20 @@ def notes(code, props, drw):
     part = parse(code)
     lines = ['The end view is one schematic shared by every size of its table: it shows the '
              'front face, with screws, grease fitting and hidden lines that the body end face does not have.']
+    if part.model and part.model.startswith('CRGW'):
+        lines.append('Below T, the size-35 drawing shows a 0.500 mm left side inset and a flush right wall. '
+                     'The model uses the drawn left inset (0.005 W) and a flush right wall. '
+                     'Printed W and T remain exact.')
+    if part.size == '35':
+        if part.kind != 'block':
+            lines.append('The drawn rail base has local 0.497 mm steps above Z=0; printed HR remains exact. '
+                         'These unmodeled steps remain in the outline distance.')
+        elif part.model.startswith('CRGH'):
+            lines.append('The central top vector is Z=54.500 mm while shoulders reach printed H=55 mm. '
+                         'The local top step is not modeled and remains in the outline distance.')
+        elif part.model.startswith('CRGL'):
+            lines.append('The left side vector is Y=-34.499 mm inside the printed 70 mm width. '
+                         'The local side step is not modeled and remains in the outline distance.')
     ratio = drw.get('scale_x_vs_y')
     if ratio is not None:
         lines.append(f'Drawing x/y scale ratio {ratio:.4f} (1 is to scale). Each axis is scaled by its '

@@ -686,3 +686,12 @@ source = ["S183", "S184", "S185"]
 page = "183-185, end views"
 status = "measured"
 note = "Drawn-only axis ratios, not printed dimensions. CRGH15: 0.7286 mm horizontal, 0.7637 mm vertical; CRGL30: 1.2861 mm horizontal, 1.3120 mm vertical; CRGW15: 0.8458 mm horizontal, 0.8998 mm vertical. Scaled per family by printed W and H. Flange underside: 5.8569 mm horizontal, 6.2308 mm vertical at W=47/H=24; bottom remains printed H1=4 despite schematic 3.2499."
+
+[[dimension]]
+id = 81
+item = "CRGW lower outer side inset ratio"
+value = "0.005 W"
+source = ["S185"]
+page = "185, end view"
+status = "measured"
+note = "Left wall reads Y=-49.500222 mm below T against W/2=50 mm in the size-35 drawing. The right wall is drawn flush and uses zero inset. Printed W and T remain exact."

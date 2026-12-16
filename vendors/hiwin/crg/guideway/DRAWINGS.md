@@ -98,3 +98,12 @@ to CRGW15 W/H, versus printed H1 = 4 mm; printed H1 wins. The chamfer
 therefore starts at H1 and does not lower the printed bottom to the schematic.
 New real-model overlays and replies are required before claiming an improved
 outline distance or replacing the prior measurement fixtures.
+
+## Size-35 lower flange sides
+
+The p.185 vector end view shows the lower left wall at Y=-49.500222 mm
+and the right at Y=49.999701 mm with W=100. The former approximate symmetric
+0.007 W inset is replaced by a drawn left inset of 0.005 W and zero right
+inset in data/corners.csv. These are drawn-only readings scaled by W, not
+printed dimensions. Printed W and T stay exact. The channel clearance is
+unchanged. See the proof notes for this asymmetry.

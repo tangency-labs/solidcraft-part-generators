@@ -42,6 +42,7 @@ def block(model, protection='SS'):
     cap = float(BLOCKS[f'CRGH{size}CA']['W'])
     depth = float(row['T1'] if flange else row['tap_depth'])
     return {
+        'inset_r': float(CORNERS[model[:4]]['right_inset_ratio'])*n['W'],
         'corner_y': float(CORNERS[model[:4]]['y_ratio'])*n['W'],
         'corner_z': float(CORNERS[model[:4]]['z_ratio'])*n['H'],
         'blk_len': float(PROTECTION_LENGTHS['CRG' + size + model[-2], protection]['L']),
@@ -50,7 +51,7 @@ def block(model, protection='SS'):
         'stack_t': float(PROTECTION_THICKNESS[size]['t1'])*(2 if protection in ('DD', 'KK') else 1) + (float(PROTECTION_THICKNESS[size]['t2']) if protection in ('ZZ', 'KK') else 0),
         'body_len': n['L1'], 'blk_w': n['W'], 'cap_w': cap, 'blk_top': n['H'], 'blk_bot': n['H1'],
         'cap_top': float(BLOCKS[f'CRGW{size}CC']['H']), 'side_t': n['T'],
-        'flange_t': depth if flange else n['T'], 'inset': INSET*n['W'],
+        'flange_t': depth if flange else n['T'], 'inset': float(CORNERS[model[:4]]['side_inset_ratio'])*n['W'],
         'wing_z': float(CORNERS[model[:4]]['wing_z_ratio'])*n['H'] if flange else INSET*n['W'],
         'wing': (WING if flange else INSET)*n['W'], 'tap_dia': n['nominal_M'], # A flange hole runs on into the relief, so no faces coincide.
         'outer_depth': depth + .5 if flange else depth,

@@ -220,7 +220,7 @@ fn block_values(values, item) {
     let overall = num(table("lengths", key, "L"));
     values = put(values, "corner_y", num(table("corners", model.sub_string(0, 4), "y_ratio")) * width);
     values = put(values, "corner_z", num(table("corners", model.sub_string(0, 4), "z_ratio")) * num(table("blocks", model, "H")));
-    let inset = 0.007 * width;
+    let inset = num(table("corners", model.sub_string(0, 4), "side_inset_ratio")) * width;
     let wing = inset;
     let wing_z = inset;
     let outer_depth = 0.0;
@@ -256,6 +256,7 @@ fn block_values(values, item) {
     values = put(values, "side_t", side);
     values = put(values, "flange_t", flange_t);
     values = put(values, "inset", inset);
+    values = put(values, "inset_r", num(table("corners", model.sub_string(0, 4), "right_inset_ratio")) * width);
     values = put(values, "wing", wing);
     values = put(values, "wing_z", wing_z);
     values = put(values, "tap_dia", tap);
