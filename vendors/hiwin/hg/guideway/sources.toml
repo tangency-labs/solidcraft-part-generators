@@ -130,7 +130,7 @@ source = []
 source_text = "-"
 page = "-"
 status = "approximate"
-note = "The block envelope retains printed W, H and H1. The drawn rail profile is offset outward by 0.3 mm for clearance; the flange underside uses the drawn slope. Chamfers and end-cap detail remain simplified."
+note = "The block envelope retains printed W, H and H1. The drawn rail profile is offset outward by 0.3 mm for clearance; the flange underside uses the drawn slope. Steel outer corners use the measured size-25 chamfers, scaled by W; end-cap detail remains simplified."
 
 [[dimension]]
 id = 88
@@ -211,3 +211,6 @@ source_text = "S7 p.40 table (3), end view"
 page = "p.40 table (3)"
 status = "measured"
 note = "Drawn, not printed: slope rises 14.917 page points for 3.997 page points outward, from (166.8063,323.1528) to (170.8033,308.2358). Both endpoints are normalized by the front-view spans 96.1332 by 41.8862 pt and scaled by W and H-H1. The lower chamfer continues to (163.4733,325.7098) pt, with its foot at printed H1; the upper cut meets printed H-T1. The 0.3 mm rail/channel clearance is an appearance choice, not a printed dimension."
+
+[[note]]
+text = "Steel corner readings: data/profile.csv block-HGH25A, block-HGL25A and block-HGW25A/B/C rows record the short outer diagonal vectors from printed pp.38-42 end views, scaled with printed size-25 W and H-H1. Reading accuracy is half the 0.5 pt stroke. These are drawn-only, not printed dimensions. The recipe scales the p.38 corner leg by W for square blocks and the p.40 corner leg by W for flange blocks; other sizes borrow those size-25 details. Existing flange underside cuts retain their own drawn transitions."

@@ -49,11 +49,11 @@ Data tables (every row cites a source id and page):
 - `data/hgl.csv`: 6 rows
 - `data/hgw.csv`: 8 rows
 - `data/params.csv`: 3 rows
-- `data/profile.csv`: 40 rows
+- `data/profile.csv`: 126 rows
 - `data/rail-masses.csv`: 16 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:bfc277db55510b0e8b39a2b42711467ad0428bdd458107f944fe3438e6b1df0b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:232a4f5633f5f04403819652b9492e506bfe0277979af4cea36c99474814c85a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -69,10 +69,10 @@ Sources hash: `sha256:bfc277db55510b0e8b39a2b42711467ad0428bdd458107f944fe3438e6
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Rail raceways, waist, corners and base relief are measured from the p.43 size-25 view (half-stroke accuracy 0.1174 mm); other rail sizes scale that outline to their printed WR and HR. The block channel offsets the rail profile by 0.3 mm (drawn, not printed); the flange underside follows the p.40 drawn slope. Block chamfers and end-cap detail remain simplified; no full block drawing-match claim.
+- Rail raceways, waist, corners and base relief are measured from the p.43 size-25 view (half-stroke accuracy 0.1174 mm); other rail sizes scale that outline to their printed WR and HR. The block channel offsets the rail profile by 0.3 mm (drawn, not printed); the flange underside follows the p.40 drawn slope. Steel outer-corner chamfers are measured from the p.38 size-25 vectors (half-stroke accuracy 0.1813 mm), scaled by W for other sizes and HGW; flange underside and end-cap detail remain simplified.
 - Side step depth, flange block body width, end-cap width and screw clearance diameter are appearance, approximate (drawn only on the size 25 views and scaled for other sizes).
 - Standard block and assembly fields drive nominal envelope parameters; special E geometry, matched multi-rail axes and RC accessories remain unsupported.
-- Seals, chamfers, preload and accuracy effects are not modeled. End-cap envelopes, screw-port diameters/depths and grease-fitting shape/diameter are appearance, approximate; printed accessory positions and projection are parameterized.
+- Seals, end-cap chamfers, preload and accuracy effects are not modeled. End-cap envelopes, screw-port diameters/depths and grease-fitting shape/diameter are appearance, approximate; printed accessory positions and projection are parameterized.
 - Mass is a GAP: balls, seals, end caps and block raceways are omitted; simplified volumes do not represent complete catalog parts.
 - Block placement and 10 mm spacing are illustration choices.
 
@@ -83,7 +83,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.hg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:bfc277db55510b0e8b39a2b42711467ad0428bdd458107f944fe3438e6b1df0b"
+  "sources_hash": "sha256:232a4f5633f5f04403819652b9492e506bfe0277979af4cea36c99474814c85a"
 }
 ```
 
