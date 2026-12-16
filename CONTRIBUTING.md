@@ -28,7 +28,7 @@ Pull requests only: nothing is pushed to `main` directly. Coding agents read `AG
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
 - US English everywhere: code, comments, commit messages, docs (center, aluminum, color, catalog, -ize, license as noun and verb). Keep file names and identifiers unchanged; quote published document titles as published.
-  `tools/lint` reports spelling warnings in user-visible fields while vendor text is migrated. Published `source.catalogue` titles and code identifiers are excluded.
+  `tools/lint` rejects UK spelling in user-visible fields. Published `source.catalogue` titles and code identifiers are excluded.
 
 ## What counts as correct
 
@@ -140,6 +140,11 @@ tools/commit-scope origin/main..HEAD
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
 The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+Its spec-check matrix fails only for failed codes or tool errors, and uploads the check records as
+`spec-checks-sc-<version>`. A separate **generated files (committed tree)** job runs provenance, lint, tables, catalog-index,
+and Workshop checks on a fresh checkout, without the matrix's newly written records. It reports stale file paths in the
+check logs and runs all checks even if one fails. A red generated-files job therefore describes the committed tree;
+it does not mean that a code failed the spec check.
 Pull requests run the light checks and build changed designs in `quick.yml`; they do not run the full spec matrix.
 
 Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook runs `tools/lint` (files) and `tools/privacy`
@@ -147,3 +152,12 @@ Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook ru
 images; use your GitHub noreply address as the commit email. The `privacy` workflow runs the same checks on every pull request.
 To keep your own words out too (machine names, say), list them, one regular expression per line, in
 `~/.config/sc-parts/private-words` (or the file `$SC_PARTS_PRIVATE_WORDS` names); that file stays on your machine.
+
+Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
+The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.
+To summarize an unpacked `generator.yml` artifact download, run `tools/check-summary <folder>`
+(no network or git access). It reports code counts by generator and SolidCraft version,
+then groups failed checks across versions with an example and affected codes. Output is
+limited to 150 lines; `--full` shows everything. Preserve the artifact directory structure
+(`vendor/series/family/checks/version/*.txt`). Build errors are only in job stdout, so
+include saved `.log` files under `spec-checks-sc-<version>/` to group those errors too.

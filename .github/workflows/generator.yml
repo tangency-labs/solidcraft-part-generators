@@ -1,5 +1,8 @@
 name: generator
-# Nightly on main, or by hand on any branch: every generator on every supported SolidCraft release (pull requests run quick.yml).
+# Nightly on main, or by hand on any branch (pull requests run quick.yml).
+# The spec-check matrix reports code failures and tool errors, and uploads its check records.
+# The independent generated-files job checks a fresh committed tree, names stale files,
+# and never reads the matrix's rewritten records: stale metadata cannot fail a spec check.
 on:
   # The whole matrix runs nightly on main and by hand; pull requests get quick.yml (their checks/ results come committed).
   schedule:
@@ -58,9 +61,30 @@ jobs:
           name: spec-checks-sc-${{ matrix.sc_ver }}
           path: vendors/*/*/*/checks/${{ matrix.sc_ver }}/
           if-no-files-found: warn   # none while the repository has no generators
-      - run: tools/provenance --check
-      - run: tools/lint
-      - run: tools/tables --check
-      - run: tools/build-index --check
-      - run: tools/workshop --check
-      - run: tools/test-workshop
+  generated-files:
+    name: generated files (committed tree)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # Report every check even if another finds stale files; preserve each failure's status.
+      - name: Committed provenance
+        if: ${{ !cancelled() }}
+        run: tools/provenance --check
+      - name: Repository lint
+        if: ${{ !cancelled() }}
+        run: tools/lint
+      - name: Committed design tables
+        if: ${{ !cancelled() }}
+        run: tools/tables --check
+      - name: Committed catalog index
+        if: ${{ !cancelled() }}
+        run: tools/build-index --check
+      - name: Workshop packages
+        if: ${{ !cancelled() }}
+        run: tools/workshop --check
+      - name: Workshop tests
+        if: ${{ !cancelled() }}
+        run: tools/test-workshop

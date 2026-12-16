@@ -47,6 +47,7 @@ class BuildIndex(unittest.TestCase):
         self.addCleanup(t.cleanup)
         self.root = Path(t.name)
         toolrepo.copy_tools(self.root, ["build-index"], runtime=True, schema=True)
+        write(self.root, "README.md", "Before\n<!-- generators:start -->\nold table\n<!-- generators:end -->\nAfter\n")
 
     def gen(self, name="g", checked=True, codes="AB-1\n", **kw):
         gid = kw.get("gid", f"t.s.{name}")
@@ -77,6 +78,38 @@ class BuildIndex(unittest.TestCase):
         self.assertEqual((e["id"], e["level"], e["path"]), ("t.s.g", "Checked", "vendors/t/s/g"))
         self.assertEqual(e["prefixes"], ["AB"])
         self.assertEqual(self.run_("--check").returncode, 0)
+
+    def test_readme_table_written_and_stale_check_is_read_only(self):
+        self.gen(codes="AB-1\n!ZZ-9\n")
+        self.assertEqual(self.run_().returncode, 0)
+        p = self.root / "README.md"
+        text = p.read_text()
+        self.assertTrue(text.startswith("Before\n<!-- generators:start -->"))
+        self.assertTrue(text.endswith("<!-- generators:end -->\nAfter\n"))
+        self.assertIn("[Test generator](vendors/t/s/g/) | t.s.g | 0.1.0 | Checked | 1 | AB |", text)
+        self.assertNotIn("old table", text)
+        stale = text.replace("Checked | 1", "Checked | 99")
+        p.write_text(stale)
+        result = self.run_("--check")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("STALE  README.md generator table", result.stdout)
+        self.assertEqual(p.read_text(), stale)
+        self.assertEqual(self.run_().returncode, 0)
+        self.assertEqual(p.read_text(), text)
+
+    def test_bad_readme_markers_refuse_without_writing(self):
+        self.gen()
+        for text in ("none", "<!-- generators:start -->", "<!-- generators:end -->",
+                     "<!-- generators:end --><!-- generators:start -->",
+                     "<!-- generators:start --><!-- generators:start --><!-- generators:end -->"):
+            for args in ((), ("--check",)):
+                with self.subTest(text=text, args=args):
+                    write(self.root, "README.md", text)
+                    result = self.run_(*args)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn("REFUSED  README.md", result.stdout)
+                    self.assertEqual((self.root / "README.md").read_text(), text)
+                    self.assertFalse((self.root / "index/catalog.json").exists())
 
     def test_prefixes_union_designs_and_templates_in_order(self):
         d = self.gen()
@@ -208,7 +241,7 @@ class BuildIndex(unittest.TestCase):
                     write(self.root, "index/catalog.json", contents)
                 r = self.run_("--check")
                 self.assertEqual((r.returncode, r.stdout, r.stderr),
-                                 (1, "STALE  index/catalog.json\n", ""))
+                                 (1, "STALE  index/catalog.json\nSTALE  README.md generator table\n", ""))
                 self.assertEqual(p.read_text() if p.exists() else None, contents)
 
     def test_newest_incomplete_checks_refuse_both_modes_without_overwriting(self):
@@ -242,7 +275,7 @@ class BuildIndex(unittest.TestCase):
         self.assertEqual((r.returncode, r.stdout), (0, "wrote index/catalog.json: 0 generators\n"))
         self.assertEqual(json.loads((self.root / "index/catalog.json").read_text()),
                          {"schema": 1, "generators": []})
-        self.assertEqual(self.run_("--check").stdout, "index/catalog.json is up to date\n")
+        self.assertEqual(self.run_("--check").stdout, "index/catalog.json and README.md generator table are up to date\n")
 
 
 if __name__ == "__main__":
