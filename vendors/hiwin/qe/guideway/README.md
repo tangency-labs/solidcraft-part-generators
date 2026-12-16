@@ -34,7 +34,9 @@ Exhaustive grammar tests run without building geometry.
 
 ## Gaps
 
-Printed G, L, L1, T and T1 retain explicit GAP rows where
+T is measured on the side step and T1 on the flange underside, independently
+of mounting-hole depth. The side setback is appearance, approximate.
+Printed G, L and L1 retain explicit GAP rows where
 geometry does not represent them. Printed masses remain GAPs: no density is
 assumed. Cut lengths follow the shared EG rail rule (p.108; p.56 Eq.2.2):
 ceil(length/P) holes, equal ends with 0 < E <= P/2. Standard lengths keep

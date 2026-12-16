@@ -904,7 +904,7 @@ Sources hash: `sha256:1f5b8e3027b95a93140259c63e34179dfc529604e70f0642fb0cf026a4
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Block envelope and rectangular rail clearance are appearance, approximate; flange and raceway profiles are simplified.
+- Block envelope and rectangular rail clearance are appearance, approximate; raceway profiles are simplified; the side setback and flange width below T1 are appearance, approximate.
 - Mass is a GAP: no cited density in the chapter.
 - Seals, nipples, retainers, balls and raceways are not modeled; cap shapes and port diameter and depth are appearance, approximate.
 - Bottom-mount rails and special E variants require additional drawings.

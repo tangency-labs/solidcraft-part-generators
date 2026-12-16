@@ -24,8 +24,6 @@ UNMODELED_BLOCK_DIMENSIONS = {
     'G': 'Grease-port geometry is not modeled.',
     'L': 'The shorter protection envelope is not modeled separately from L_max.',
     'L1': 'The separate steel-body length is not modeled.',
-    'T': 'The dimensioned flange thickness is not modeled.',
-    'T1': 'The dimensioned flange shoulder is not modeled.',
 }
 
 
@@ -283,6 +281,50 @@ def block_measurements(measurement):
     return dict(W=hi[0]-lo[0], L_max=hi[1]-lo[1], H=hi[2], H1=lo[2])
 
 
+def block_step_measurements(part, measurement, faces):
+    """Find downward side lands in all four steel-body quadrants.
+
+    Hole floors face upward and cannot establish T. Missing lands on either
+    side or either end leave the dimension unavailable, never a GAP.
+    """
+    bounds = closed_bounds(measurement)
+    if bounds is None or not isinstance(faces, list):
+        return {}
+    lo, hi = bounds
+    cx, cy = (lo[0]+hi[0])/2, (lo[1]+hi[1])/2
+    width = hi[0]-lo[0]
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)}
+    result = {}
+    for label in ('T', 'T1'):
+        if label not in spec:
+            continue
+        groups = {(side, end): [] for side in (-1, 1) for end in (-1, 1)}
+        for face in faces:
+            normal = face.get('plane_normal')
+            point = face.get('point') or face.get('centroid')
+            if not normal or not point or abs(normal[2]+1) > 1e-4:
+                continue
+            x, y, z = point
+            distance = abs(x-cx)
+            if not lo[2]+.005 < z < hi[2]-.005:
+                continue
+            if abs(y-cy) > spec['L1']/2+.005:
+                continue
+            # The narrow outer land is T; the broad flange underside is T1.
+            outer = distance > width/2-.3
+            if (label == 'T') != outer:
+                continue
+            sides = (-1, 1) if abs(x-cx) < .005 else ((-1,) if x < cx else (1,))
+            ends = (-1, 1) if abs(y-cy) < .005 else ((-1,) if y < cy else (1,))
+            for side in sides:
+                for end in ends:
+                    groups[side, end].append(hi[2]-z)
+        if all(groups.values()):
+            values = [v for group in groups.values() for v in group]
+            result[label] = max(values, key=lambda v: abs(v-spec[label]))
+    return result
+
+
 def block_hole_measurements(part, measurement, faces):
     """Measure the nominal mounting pattern, independently of design tables.
 
@@ -417,7 +459,7 @@ def block_clearance_commands(part, measurement):
     if closed_bounds(measurement) is None:
         return []
     spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
-            if r['dimension'] in ('W', 'H1')}
+            if r['dimension'] in ('W', 'H1', 'H', 'T')}
     # WR and HR select the rail-facing surfaces; neither is a block check.
     rail = {r['dimension']: float(r['value']) for r in SPEC
             if r['model'] == part.block and r['dimension'] in ('WR', 'HR')}
@@ -427,7 +469,7 @@ def block_clearance_commands(part, measurement):
     center_y = (lo[1]+hi[1])/2
     return [{'command': 'inspect.measure', 'params': {'items': [
         {'type': 'face', 'body': part.code,
-         'point': [center_x+side*spec['W']/2, center_y, height]},
+         'point': [center_x+side*spec['W']/2, center_y, spec['H']-spec['T']/2]},
         {'type': 'face', 'body': part.code,
          'point': [center_x+side*rail['WR']/2, center_y, height]}]}}
         for side in (-1, 1)]
@@ -613,6 +655,7 @@ def check(part, design, out, measurement=None, measured=None):
         actual = block_measurements(observed)
         faces = inspected_faces(result[1])
         actual.update(block_hole_measurements(part, observed, faces))
+        actual.update(block_step_measurements(part, observed, faces))
         ports = block_port_measurements(part, observed, faces)
         port_commands = block_port_commands(part, observed)
         if port_commands and ports:

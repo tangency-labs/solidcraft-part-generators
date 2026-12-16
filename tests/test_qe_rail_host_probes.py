@@ -184,7 +184,7 @@ class RailFailureMessages(unittest.TestCase):
             self.assertIs(rows[label][0], False)
             self.assertEqual(rows[label][-1], reason)
         self.assertEqual(rows['rail_kg_m'][0], 'GAP')
-        self.assertEqual(rows['T'][0], 'GAP')
+        self.assertIs(rows['T'][0], False)
         self.assertEqual(rows['W'][-1], 'Independent model measurement unavailable.')
 
     def test_incompatible_cut_end_remains_gap_despite_rejected_inspection(self):

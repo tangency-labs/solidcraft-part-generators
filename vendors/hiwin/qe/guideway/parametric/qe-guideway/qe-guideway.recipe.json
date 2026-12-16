@@ -3,6 +3,24 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "side_step",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "Printed T / T1, pp.116-118; side setback is appearance, approximate."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_under",
+        "expression": "1",
+        "unit": "mm",
+        "comment": "Printed T / T1, pp.116-118; side setback is appearance, approximate."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "code",
         "expression": "QEH15CAZAC",
         "unit": "text",
@@ -178,6 +196,92 @@
         ],
         "operation": "cut",
         "name": "Rail clearance (appearance, approximate)"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "SideStep-1",
+        "length": "0.2",
+        "width": "steel_length",
+        "height": "assembly_height-side_step-bottom_height",
+        "corner": [
+          "-block_width/2",
+          "-steel_length/2",
+          "bottom_height"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "FlangeUnder-1",
+        "length": "(block_width-rail_width)/4",
+        "width": "steel_length",
+        "height": "assembly_height-flange_under-bottom_height",
+        "corner": [
+          "-block_width/2",
+          "-steel_length/2",
+          "bottom_height"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block"
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "FlangeUnder-1",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "SideStep1",
+        "length": "0.2",
+        "width": "steel_length",
+        "height": "assembly_height-side_step-bottom_height",
+        "corner": [
+          "block_width/2-0.2",
+          "-steel_length/2",
+          "bottom_height"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "FlangeUnder1",
+        "length": "(block_width-rail_width)/4",
+        "width": "steel_length",
+        "height": "assembly_height-flange_under-bottom_height",
+        "corner": [
+          "(block_width+rail_width)/4",
+          "-steel_length/2",
+          "bottom_height"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block"
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "FlangeUnder1",
+        "suppressed": true
       }
     },
     {
@@ -392,11 +496,15 @@
           "top_offset",
           "side_offset",
           "end_height",
-          "side_height"
+          "side_height",
+          "side_step",
+          "flange_under"
         ],
         "features": [
           "Mount13",
-          "Mount33"
+          "Mount33",
+          "FlangeUnder-1",
+          "FlangeUnder1"
         ]
       }
     },
@@ -421,7 +529,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "6",
+          "param:flange_under": "1"
         }
       }
     },
@@ -446,7 +556,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "6",
+          "param:flange_under": "1"
         }
       }
     },
@@ -471,7 +583,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "6",
+          "param:flange_under": "1"
         }
       }
     },
@@ -496,7 +610,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "6",
+          "param:flange_under": "1"
         }
       }
     },
@@ -521,7 +637,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "6",
+          "param:flange_under": "1"
         }
       }
     },
@@ -546,7 +664,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "6",
+          "param:flange_under": "1"
         }
       }
     },
@@ -571,7 +691,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "6",
+          "param:flange_under": "1"
         }
       }
     },
@@ -596,7 +718,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "6",
+          "param:flange_under": "1"
         }
       }
     },
@@ -621,7 +745,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -646,7 +772,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -671,7 +799,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -696,7 +826,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -721,7 +853,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -746,7 +880,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -771,7 +907,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -796,7 +934,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -821,7 +961,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -846,7 +988,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -871,7 +1015,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -896,7 +1042,9 @@
           "param:top_offset": "14.8",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -921,7 +1069,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -946,7 +1096,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -971,7 +1123,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -996,7 +1150,9 @@
           "param:top_offset": "10.15",
           "param:side_offset": "3.5",
           "param:end_height": "5.5",
-          "param:side_height": "6"
+          "param:side_height": "6",
+          "param:side_step": "5",
+          "param:flange_under": "7"
         }
       }
     },
@@ -1021,7 +1177,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7.5",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1046,7 +1204,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7.5",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1071,7 +1231,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7.5",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1096,7 +1258,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7.5",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1121,7 +1285,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7.5",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1146,7 +1312,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7.5",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1171,7 +1339,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7.5",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1196,7 +1366,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7.5",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1221,7 +1393,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1246,7 +1420,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1271,7 +1447,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1296,7 +1474,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1321,7 +1501,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1346,7 +1528,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1371,7 +1555,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1396,7 +1582,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1421,7 +1609,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1446,7 +1636,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1471,7 +1663,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1496,7 +1690,9 @@
           "param:top_offset": "18.75",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1521,7 +1717,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1546,7 +1744,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1571,7 +1771,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1596,7 +1798,9 @@
           "param:top_offset": "12.3",
           "param:side_offset": "4.15",
           "param:end_height": "6",
-          "param:side_height": "6.5"
+          "param:side_height": "6.5",
+          "param:side_step": "7",
+          "param:flange_under": "9"
         }
       }
     },
@@ -1621,7 +1825,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "8",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1646,7 +1852,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "8",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1671,7 +1879,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "8",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1696,7 +1906,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "8",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1721,7 +1933,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "8",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1746,7 +1960,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "8",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1771,7 +1987,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "8",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1796,7 +2014,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "8",
+          "param:flange_under": "1"
         }
       }
     },
@@ -1821,7 +2041,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -1846,7 +2068,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -1871,7 +2095,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -1896,7 +2122,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -1921,7 +2149,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -1946,7 +2176,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -1971,7 +2203,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -1996,7 +2230,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2021,7 +2257,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2046,7 +2284,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2071,7 +2311,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2096,7 +2338,9 @@
           "param:top_offset": "21.9",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2121,7 +2365,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2146,7 +2392,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2171,7 +2419,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2196,7 +2446,9 @@
           "param:top_offset": "16.15",
           "param:side_offset": "5",
           "param:end_height": "8",
-          "param:side_height": "8"
+          "param:side_height": "8",
+          "param:side_step": "7.5",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2221,7 +2473,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "9",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2246,7 +2500,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "9",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2271,7 +2527,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "9",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2296,7 +2554,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "9",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2321,7 +2581,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "9",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2346,7 +2608,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "9",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2371,7 +2635,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "9",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2396,7 +2662,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "9",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2421,7 +2689,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2446,7 +2716,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2471,7 +2743,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2496,7 +2770,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2521,7 +2797,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2546,7 +2824,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2571,7 +2851,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2596,7 +2878,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2621,7 +2905,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2646,7 +2932,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2671,7 +2959,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2696,7 +2986,9 @@
           "param:top_offset": "25.75",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2721,7 +3013,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2746,7 +3040,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2771,7 +3067,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2796,7 +3094,9 @@
           "param:top_offset": "20.05",
           "param:side_offset": "6",
           "param:end_height": "8",
-          "param:side_height": "9"
+          "param:side_height": "9",
+          "param:side_step": "7",
+          "param:flange_under": "10"
         }
       }
     },
@@ -2821,7 +3121,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2846,7 +3148,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2871,7 +3175,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2896,7 +3202,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2921,7 +3229,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2946,7 +3256,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2971,7 +3283,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "1"
         }
       }
     },
@@ -2996,7 +3310,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "1"
         }
       }
     },
@@ -3021,7 +3337,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3046,7 +3364,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3071,7 +3391,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3096,7 +3418,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3121,7 +3445,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3146,7 +3472,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3171,7 +3499,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3196,7 +3526,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3221,7 +3553,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3246,7 +3580,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3271,7 +3607,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3296,7 +3634,9 @@
           "param:top_offset": "30.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3321,7 +3661,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3346,7 +3688,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3371,7 +3715,9 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
       }
     },
@@ -3396,8 +3742,47 @@
           "param:top_offset": "21.3",
           "param:side_offset": "6.25",
           "param:end_height": "8.5",
-          "param:side_height": "8.5"
+          "param:side_height": "8.5",
+          "param:side_step": "10",
+          "param:flange_under": "13"
         }
+      }
+    },
+    {
+      "command": "config.rule",
+      "params": {
+        "rules": [
+          {
+            "id": "enable-FlangeUnder-1",
+            "name": "Enable flange underside",
+            "condition": {
+              "type": "parameter",
+              "parameter": "flange_under",
+              "operator": "gt",
+              "expression": "side_step"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "FlangeUnder-1",
+              "value": false
+            }
+          },
+          {
+            "id": "enable-FlangeUnder1",
+            "name": "Enable flange underside",
+            "condition": {
+              "type": "parameter",
+              "parameter": "flange_under",
+              "operator": "gt",
+              "expression": "side_step"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "FlangeUnder1",
+              "value": false
+            }
+          }
+        ]
       }
     }
   ]
