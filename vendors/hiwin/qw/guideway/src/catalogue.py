@@ -62,7 +62,7 @@ class Part:
             raise ValueError('p.128 Eq.2.3 requires positive E <= P/2')
         counterbore = float(next(r['value'] for r in DIMENSIONS
                                  if r['model'] == 'QWH' + self.size + 'CA' and r['label'] == 'D'))
-        if 2 * end < counterbore:
+        if 2 * end <= counterbore:
             raise ValueError('p.128: this length leaves the end hole breaking out of the rail; a custom E is needed')
         return tuple(end + pitch * i for i in range(count))
 
@@ -85,6 +85,8 @@ class Part:
 def recognize(code):
     """Read the p.120 grammar, including requests this generator does not model."""
     code = re.sub(r'\s+', '', code.upper())
+    if code.startswith('QWR'):
+        raise ValueError("p.120: the rail's ordering code is WER; a WER rail is made by hiwin.we.guideway")
     if code.startswith('WER'):
         raise ValueError('p.120: a WER rail is made by hiwin.we.guideway')
     segments = code.split('+')
@@ -95,16 +97,9 @@ def recognize(code):
         raise ValueError('p.120 options: one of ZZ/DD/KK, optionally followed by RC')
     if 'RC' in options and options[-1] != 'RC':
         raise ValueError('p.120 reinforced cap RC follows dust protection')
-    rail = re.fullmatch(r'QWR(17|21|27|35)(R|T)([1-9]\d*)(E?)(C|H|P)', base)
-    if rail:
-        size, mounting, length, special, accuracy = rail.groups()
-        if any(o != 'RC' for o in options):
-            raise ValueError('p.120: ZZ, KK and DD are block dust protection, not rail options')
-        return Part(code, 'rail', size, length=int(length), accuracy=accuracy,
-                    mounting=mounting, special_rail=bool(special), options=options)
     block = re.fullmatch(r'QW(H|W)(17|21|27|35)C(A|C)(E?)(.*)', base)
     if not block:
-        raise ValueError('p.120 requires QWH/QWW block size 17/21/27/35 or QWR rail')
+        raise ValueError('p.120 requires QWH/QWW block size 17/21/27/35')
     typ, size, flange, special, tail = block.groups()
     if (typ, flange) not in (('H', 'A'), ('W', 'C')):
         raise ValueError('pp.129\u2013130: square QWH-CA; flange QWW-CC')

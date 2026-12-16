@@ -4,7 +4,7 @@ author = "Original generator contributor"
 date = "2026-12-15"
 commit = "c8ea9ea9184cabde31846275093ae843d2a80bb0"
 sources_hash = "sha256:059312021722196cf15d87451b73086af50290b211711df80c92ccc2ec732fd1"
-method = "Read supplied page images and text for printed cells; recomputed K1 closure. Printed-dimension conflicts prevent sign-off. No builds performed; appearance coordinates remain unverified."
+method = "Read supplied page images and text for printed cells; recomputed K1 closure. Printed-dimension conflicts prevent sign-off. No builds performed; appearance coordinates remain unverified. Scope refreshed after removing standalone rail support: all cited data rows remain required by blocks or sets; no removed data rows. Sources hash recomputed and unchanged."
 
 [[row]]
 id = 1

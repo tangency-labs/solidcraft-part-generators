@@ -33,7 +33,7 @@ fn holes(size, length_value) {
         count = (length_value - 1) / pitch_value + 1;
         end_value = (length_value - (count - 1) * pitch_value) / 2.0;
     }
-    if end_value * 2.0 < table("rails", size, "counterbore_d") {
+    if end_value * 2.0 <= table("rails", size, "counterbore_d") {
         refuse("invalid", "p.128: this length leaves the end hole breaking out of the rail; a custom E is needed");
     }
     #{count: count.to_string(), end_value: end_value.to_string()}

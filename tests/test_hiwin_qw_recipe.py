@@ -18,7 +18,7 @@ ROOT = REPO / 'vendors/hiwin/qw/guideway/parametric'
 sys.path.insert(0, str(REPO))
 from runtime import fieldtemplate  # noqa: E402
 from runtime import rhai_depth  # noqa: E402
-DESIGNS = ('qw-guideway', 'qw-block', 'qw-assembly')
+DESIGNS = ('qw-block', 'qw-assembly')
 MODELS = [f'QWH{s}CA' for s in ('17', '21', '27', '35')] + [f'QWW{s}CC' for s in ('17', '21', '27', '35')]
 
 
@@ -150,14 +150,10 @@ class RecipeTests(unittest.TestCase):
                         self.assertIn(params['name'], rows)
 
     def test_every_section_is_a_simple_polygon_for_every_size(self):
-        sketches = {'qw-guideway': ['RailSection'], 'qw-block': ['BlockSection', 'RailClearance'],
+        sketches = {'qw-block': ['BlockSection', 'RailClearance'],
                     'qw-assembly': ['RailSection', 'BlockSection', 'RailClearance']}
         for design, model in itertools.product(DESIGNS, MODELS):
-            if design == 'qw-guideway' and model.startswith('QWW'):
-                continue
-            values = (values_for(model, design) if design != 'qw-guideway' else
-                      {k: float(v) for k, v in table(design, 'rails')[model[3:5]].items()
-                       if k in parameters(design)})
+            values = values_for(model, design)
             for sketch in sketches[design]:
                 points = profile(design, sketch, values)
                 edges = list(zip(points, points[1:] + points[:1]))
@@ -192,7 +188,7 @@ class RecipeTests(unittest.TestCase):
                 self.assertGreater(nipple_bottom, v['rail_height'])
 
     def test_rail_holes_are_one_counterbored_hole_patterned(self):
-        for design in ('qw-guideway', 'qw-assembly'):
+        for design in ('qw-assembly',):
             by_name = {c['params'].get('name'): c['params'] for c in commands(design)}
             self.assertEqual(by_name['RailHole']['type'], 'counterbore')
             self.assertEqual((by_name['RailHoles']['count1'], by_name['RailHoles']['count2']), ('hole_count', 2))
@@ -229,17 +225,9 @@ class RecipeTests(unittest.TestCase):
                 self.assertLessEqual(len(assigned), 64)
                 self.assertEqual(assigned - declared, set())
 
-    def test_rows_and_size_values_match_the_tables(self):
-        rails = table('qw-guideway', 'rails')
-        rows = [c['params'] for c in commands('qw-guideway') if c['command'] == 'config.row']
-        self.assertEqual([r['name'] for r in rows], list(rails))
-        for row in rows:
-            for name, value in row['values'].items():
-                self.assertEqual(value, rails[row['name']][name.removeprefix('param:')], (row['name'], name))
-
     def test_every_valid_code_fits_exactly_one_design_template(self):
         templates = {design: fieldtemplate.load(ROOT / design) for design in DESIGNS}
-        kinds = {'qw-guideway': 'mounting', 'qw-block': 'preload', 'qw-assembly': 'count'}
+        kinds = {'qw-block': 'preload', 'qw-assembly': 'count'}
         for line in (ROOT.parent / 'codes.txt').read_text().splitlines():
             if not line or line.startswith(('#', '!')):
                 continue

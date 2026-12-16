@@ -13,15 +13,6 @@ labels = ["QW", "Linear guideway"]
 keywords = ["rail", "SynchMotion", "wide rail"]
 vendor = "HIWIN"
 [[declares.matches]]
-id = "qw-rail"
-generator = "catalogue"
-pattern = '^QWR(?:17|21|27|35)R[0-9]+[CHP](?:\+RC)?$'
-flags = "i"
-confidence = "exact"
-params = {}
-examples = ["QWR17R110C", "QWR21R130P", "QWR27R220H", "QWR35R280P+RC"]
-negative_examples = ["QWR15R110C", "QWR17T110C"]
-[[declares.matches]]
 id = "qw-block"
 generator = "catalogue"
 pattern = '^QW(?:H(?:17|21|27|35)CA|W(?:17|21|27|35)CC)(?:Z0|ZA)[CHP](?:\+(?:ZZ|DD|KK))?$'

@@ -47,9 +47,9 @@ class QWCatalogueTests(unittest.TestCase):
         self.assertEqual((p.count, p.length, p.axis_rails), (2, 1600, 'II'))
         self.assertTrue(p.special_block and p.special_rail)
         self.assertEqual(qw.parse('QWW27CC2R1600ZAPII+KK+RC').axis_rails, 'II')
-        for code, rule in [('QWH17CAEZ0C', 'special block'), ('QWR17T110C', 'bottom-mounted'),
-                           ('QWR27R220EH', 'special rail'), ('QWH35CA9R600ZAC', 'do not fit'),
-                           ('QWR17R121C', 'breaking out'), ('QWH27CAZAC+RC', 'RC is a rail')]:
+        for code, rule in [('QWH17CAEZ0C', 'special block'), ('QWH17CA1T310ZAC', 'bottom-mounted'),
+                           ('QWH27CA1R460EZAC', 'special rail'), ('QWH35CA9R600ZAC', 'do not fit'),
+                           ('QWH17CA1R121ZAC', 'breaking out'), ('QWH27CAZAC+RC', 'RC is a rail')]:
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, rule):
                 qw.parse(code)
 
@@ -66,7 +66,6 @@ class QWCatalogueTests(unittest.TestCase):
                     models.add((part.kind, part.model or part.size))
         self.assertEqual(len([m for m in models if m[0] == 'block']), 8)
         self.assertEqual(len([m for m in models if m[0] == 'assembly']), 8)
-        self.assertEqual(len([m for m in models if m[0] == 'rail']), 4)
 
     def test_catalog_grammar_field_capture_matrix(self):
         """Check field boundaries, not just whether a sample matches a template.
@@ -79,7 +78,7 @@ class QWCatalogueTests(unittest.TestCase):
         from runtime import fieldtemplate
         base = ROOT / 'vendors/hiwin/qw/guideway/parametric'
         templates = {kind: fieldtemplate.load(base / design) for kind, design in
-                     [('rail', 'qw-guideway'), ('block', 'qw-block'), ('assembly', 'qw-assembly')]}
+                     [('block', 'qw-block'), ('assembly', 'qw-assembly')]}
 
         def check(code):
             part = qw.parse(code)
@@ -102,10 +101,6 @@ class QWCatalogueTests(unittest.TestCase):
                 self.assertEqual(fields.get('axis', ''), part.axis_rails, code)
             self.assertEqual(bool(fields.get('rc')), 'RC' in part.options, code)
 
-        for size, prefix, accuracy in itertools.product(qw.RAILS, ('QW',), ('C', 'H', 'P')):
-            length = qw.RAILS[size]['max_standard']
-            for option in ('', '+RC'):
-                check(f'{prefix}R{size}R{length}{accuracy}{option}')
         models = sorted({r['model'] for r in qw.DIMENSIONS})
         for model, preload, accuracy, option in itertools.product(
                 models, ('Z0', 'ZA'), ('C', 'H', 'P'), ('', '+ZZ', '+DD', '+KK')):
@@ -120,7 +115,7 @@ class QWCatalogueTests(unittest.TestCase):
     def test_standard_rail_equation(self):
         for size, r in qw.RAILS.items():
             for length in r['standard_lengths'].split('|') + [r['max_standard']]:
-                p = qw.parse(f'QWR{size}R{length}P')
+                p = qw.parse(f'QWH{size}CA1R{length}ZAP')
                 holes = p.rail_holes()
                 self.assertEqual(holes[0], int(r['end']))
                 self.assertEqual(p.length - holes[-1], int(r['end']))
@@ -134,15 +129,21 @@ class QWCatalogueTests(unittest.TestCase):
                 end = int(r['end'])
                 if (length - 2*end) % pitch:
                     end = (length - (length-1)//pitch * pitch) / 2
-                if 2*end < counterbore:
+                if 2*end <= counterbore:
                     with self.assertRaisesRegex(ValueError, 'breaking out'):
-                        qw.parse(f'QWR{size}R{length}C')
+                        qw.parse(f'QWH{size}CA1R{length}ZAC')
                     continue
-                p = qw.parse(f'QWR{size}R{length}C')
+                p = qw.recognize(f'QWH{size}CA1R{length}ZAC')
                 holes = p.rail_holes()
                 self.assertGreater(holes[0], 0)
                 self.assertLessEqual(holes[0], int(r['pitch'])/2)
                 self.assertEqual(holes[0], length-holes[-1])
+
+    def test_end_hole_touching_rail_end_is_refused(self):
+        # Size 35: P=80, D=11; length 171 gives E=5.5=D/2.
+        with self.assertRaisesRegex(ValueError, 'breaking out'):
+            qw.parse('QWH35CA1R171ZAC')
+        self.assertGreater(qw.parse('QWH35CA1R172ZAC').rail_holes()[0], 5.5)
 
     def test_refusals_name_rules(self):
         for code in ['QWH15CAZAC', 'QWH17CCZAC', 'QWW21CAZAC', 'QWW27CCZBC',
@@ -181,8 +182,6 @@ class QWAuxiliaryTests(unittest.TestCase):
                 self.assertGreaterEqual(float(r['max_length']), float(r['length']))
                 if option == 'SS':
                     self.assertEqual(float(r['length']), float(part.spec['L']))
-        with self.assertRaisesRegex(ValueError, 'blocks only'):
-            qw.parse('QWR17R110C').protection
 
     def test_mounting_clearance_matches_dimension_tables(self):
         for size, mounting in qw.MOUNTING.items():
@@ -494,7 +493,7 @@ class QWMeasurementTests(unittest.TestCase):
     def test_every_rail_length_passes_and_missing_holes_fail(self):
         for size, record in qw.RAILS.items():
             for length in record['standard_lengths'].split('|') + ['777', '4000']:
-                part = qw.parse(f'QWR{size}R{length}C')
+                part = dataclasses.replace(qw.parse(f'QWH{size}CA1R{length}ZAC'), kind='rail')
                 measurement, faces = fake_rail(part)
                 with self.subTest(size=size, length=length):
                     rows = self.check.evaluate_rail(part, measurement, faces)
@@ -600,8 +599,7 @@ class QWMeasurementTests(unittest.TestCase):
 
     def test_installation_limits_are_cited_gaps_for_every_size(self):
         for size, spec in qw.MOUNTING.items():
-            for code, labels in [(f'QWR{size}R1000C', ('r1_max', 'E1')),
-                                 (f'QWH{size}CAZAC', ('r2_max', 'E2')),
+            for code, labels in [(f'QWH{size}CAZAC', ('r2_max', 'E2')),
                                  (f'QWW{size}CCZAC', ('r2_max', 'E2'))]:
                 part = qw.parse(code)
                 rows = (self.check.evaluate_rail(part, *fake_rail(part)) if part.kind == 'rail'
@@ -706,7 +704,7 @@ class QWMeasurementTests(unittest.TestCase):
             self.check.run_measure = original
 
     def test_unsupported_requests_refuse_before_measurement(self):
-        for code in ('QWH17CAEZAC', 'QWR17T110C', 'QWR17R110EC'):
+        for code in ('QWH17CAEZAC', 'QWH17CA1T310ZAC', 'QWH17CA1R310EZAC'):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'p.120'):
                 self.check.check(qw.recognize(code), 'design', 'out')
 
@@ -812,8 +810,7 @@ class QWProofTests(unittest.TestCase):
     def test_component_sections_select_every_body_at_measured_end(self):
         from unittest.mock import patch
         for model in self.proof.DRAWINGS:
-            for code, names in [('QWR' + qw.parse(model + 'Z0H').size + 'R1000C', ['Rail']),
-                                (model + 'Z0H', ['Block']),
+            for code, names in [(model + 'Z0H', ['Block']),
                                 (model + '3R1000ZAC', ['Rail', 'Block', 'Block (2)', 'Block (3)'])]:
                 bodies = [dict(name=name, closed=True,
                                bbox=dict(min=[-10, 7+i*100, 0], max=[10, 40+i*100, 17]))
@@ -836,7 +833,7 @@ class QWProofTests(unittest.TestCase):
                                        bbox=dict(min=[0, 0, 0], max=[1, float('nan'), 1]))]), {}]]:
             with patch('runtime.check.run_measure', return_value=reply):
                 with self.assertRaises(ValueError):
-                    self.proof.component_sections('QWR17R1000C', 'host.sc', 'out')
+                    self.proof.component_sections('QWH17CA1R1000ZAC', 'host.sc', 'out')
 
     @patch.dict(sys.modules, {
         "pypdf": types.SimpleNamespace(PdfReader=None),
@@ -920,7 +917,7 @@ class QWDesignTableTests(unittest.TestCase):
                 self.assertTrue(all(len(str(cell)) <= 512 for row in rows for cell in row))
 
     def test_all_printed_values_and_citations_survive_pivot(self):
-        result = self.compiler.tables('qw-guideway')
+        result = self.compiler.tables('qw-assembly')
         blocks = {r[0]: dict(zip(result['blocks.csv'][0], r)) for r in result['blocks.csv'][1:]}
         rails = {r[0]: dict(zip(result['rails.csv'][0], r)) for r in result['rails.csv'][1:]}
         self.assertEqual(len(blocks), 8)

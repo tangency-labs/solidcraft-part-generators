@@ -21,4 +21,7 @@ class RailOwnership(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, 'p.120: a WER rail is made by hiwin.we.guideway'):
                             QW.parse(code)
                         self.assertFalse(any(t.match(code) is not None for t in templates))
-                        self.assertEqual(QW.parse(code.replace('WER', 'QWR', 1)).kind, 'rail')
+                        qwr = code.replace('WER', 'QWR', 1)
+                        with self.assertRaisesRegex(ValueError, "p.120: the rail's ordering code is WER; a WER rail is made by hiwin.we.guideway"):
+                            QW.parse(qwr)
+                        self.assertFalse(any(t.match(qwr) is not None for t in templates))

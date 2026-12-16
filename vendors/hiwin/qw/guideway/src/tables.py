@@ -9,7 +9,7 @@ import csv
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
-DESIGNS = ('qw-guideway', 'qw-block', 'qw-assembly')
+DESIGNS = ('qw-block', 'qw-assembly')
 RAIL_LABELS = {
     'WR': 'rail_width', 'WB': 'rail_rows', 'HR': 'rail_height',
     'D': 'counterbore_d', 'h': 'counterbore_depth', 'd': 'rail_hole_d',

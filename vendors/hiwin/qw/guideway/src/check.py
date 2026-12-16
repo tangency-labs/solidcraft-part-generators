@@ -403,9 +403,7 @@ def body_names(part):
 
 def check(part, design, out):
     require_supported(part)
-    if part.kind == 'rail':
-        names = ['Rail']
-    elif part.kind == 'block':
+    if part.kind == 'block':
         names = ['Block']
     else:
         names = ['Rail'] + [block for block, _ in body_names(part)]
@@ -418,8 +416,6 @@ def check(part, design, out):
     def only(name):
         return {'bodies': [bodies[name]] if name in bodies else []}
 
-    if part.kind == 'rail':
-        return evaluate_rail(part, only('Rail'), faces['Rail'])
     if part.kind == 'block':
         return evaluate_block(part, only('Block'), faces['Block'], bodies.get('Nipple'))
     blocks = [(only(block), faces[block], bodies.get(nipple)) for block, nipple in body_names(part)]
