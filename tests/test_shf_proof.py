@@ -37,19 +37,26 @@ class ProofTests(unittest.TestCase):
                 self.assertIn('1.250000', notes)
                 self.assertIn('0.250000', notes)
 
-    def test_outline_delegation_without_pypdf(self):
+    def test_printed_datums_register_base_bore_and_width(self):
         proof = load()
-        stub = types.ModuleType('runtime.proof.drawing')
-        calls = []
-        stub.outline = lambda *args: calls.append(args) or {'segments': []}
-        # Keep the stub installed for the entire invocation, including imports.
-        import runtime.proof as package
-        with patch.object(package, 'drawing', stub, create=True), patch.dict(sys.modules, {'pypdf': None,
-                                      'runtime.proof.drawing': stub}):
-            spec = proof.drawing('SHSTM8-25')
-            self.assertEqual(proof.outline('SHSTM8-25', 'local.pdf', spec),
-                             {'segments': []})
-        self.assertEqual(calls[0][1:], (0, spec['clip'], .539, (42., 41.), (0, 20.5)))
+        spec = dict(clip=[0, 0, 100, 100], stroke_pt=.5,
+                    datums=(10, 90, 90, 50, 50), size_mm=(40, 30), bore_mm=10)
+        paths = [dict(op='stroke', width=.5, items=[
+            ('l', (10, 90), (90, 90)),
+            ('c', (40, 50), (40, 40), (60, 40), (60, 50))])]
+        result = proof.register(paths, spec, 10)
+        self.assertEqual(result['segments'][0][1], [(-20, 0), (20, 0)])
+        self.assertEqual(result['segments'][1][1][0], (-5, 10))
+        self.assertEqual(result['axis_pt_per_mm'], [2, 4])
+        self.assertTrue(result['not_to_scale'])
+        self.assertEqual(result['raster_transform'], [1, 0, 0, .5, 0, 0])
+
+    def test_filter_excludes_dimensions_leaders_fills_and_hidden_lines(self):
+        proof = load()
+        visible = dict(op='stroke', width=.539, items=[('l', (900, 150), (910, 150))])
+        paths = [visible, dict(visible, width=.269), dict(visible, op='fill'),
+                 dict(visible, items=[('l', (0, 0), (1, 1))])]
+        self.assertEqual(proof.outline_paths(paths, proof.drawing('SHSTA10-10')), [visible])
 
     def test_every_wide_size_and_height_uses_wide_drawing(self):
         proof = load()
