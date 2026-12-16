@@ -116,6 +116,9 @@ def outline(code, pdf, spec):
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         spec['size_mm'], spec['origin_mm'])
     if parse(code).kind == 'block':
+        # The runtime reads this same spec after outline() to label the verdict.
+        # Evaluate the actual PDF scales, never the padded clip rectangle.
+        spec['schematic'] = bool(proportion_disagreements(code, result))
         result['segments'] = block_outline(result['segments'], .01 / result['pt_per_mm'], result['stroke_mm'])
     # runtime.proof.section uses (Z, X) for a Y-normal section. The PDF
     # end view uses (X, Z); swap both vector and raster coordinates.
@@ -130,6 +133,20 @@ def outline(code, pdf, spec):
     result['raster_transform'] = [0, -1, -1, 0, 0, 0]
     result['clip_mm'] = [swap(point) for point in result['clip_mm']]
     return result
+
+
+def proportion_disagreements(code, drw):
+    """Printed envelope values missed by more than one isotropic line width."""
+    part = parse(code)
+    if part.kind != 'block':
+        return []
+    row = BLOCKS[part.model]
+    ratio = drw['scale_x_vs_y']
+    # sx/s = 2r/(r+1), sy/s = 2/(r+1), where s = (sx+sy)/2.
+    factors = (2 * ratio / (ratio + 1), 2 / (ratio + 1))
+    return [(label, float(row[label]), float(row[label]) * factor)
+            for label, factor in zip(('W', 'H'), factors)
+            if abs(float(row[label]) * (factor - 1)) > drw['stroke_mm']]
 
 
 def dimensions(code, props, drw):
@@ -170,7 +187,16 @@ def notes(code, props, drw):
         first = (f'End section X/Z at the first rail end compared with the p.{page} end view. Hidden '
                  'mounting-hole lines use a thinner stroke and are excluded.')
         second = 'Two-axis calibration uses printed WR and HR.'
-    return [
+    scale_notes = []
+    disagreements = proportion_disagreements(code, drw)
+    if disagreements:
+        from runtime.proof.compare import overlay_note
+        scale_notes = [overlay_note({'schematic': True}),
+                       'The overlay is not to scale for this size. ' +
+                       '; '.join(f"printed {label}={printed:g} mm versus isotropic drawing {drawn:.3f} mm"
+                                 for label, printed, drawn in disagreements) +
+                       f" (p.{row['page']}; line width {drw['stroke_mm']:.3f} mm)."]
+    return scale_notes + [
         first,
         f'{second} Horizontal/vertical scale ratio = {ratio:.6f}. The overlay preserves the mean isotropic scale; it does not stretch the outline to fit.',
         f'Half-stroke uncertainty at that scale = {uncertainty:.6f} mm. No drawn-only value has been back-solved.',

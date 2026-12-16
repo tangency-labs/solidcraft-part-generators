@@ -75,6 +75,49 @@ class CGProof(unittest.TestCase):
                 self.assertAlmostEqual((right-left-2)/(bottom-top-2)/(spec['size_mm'][0]/spec['size_mm'][1]),
                                        1, delta=.2)
 
+    def test_schematic_flag_uses_each_sizes_printed_values(self):
+        from runtime.proof.compare import overlay_note
+        for model in self.hooks.BLOCK_DRAWINGS:
+            code = model + 'Z0C'
+            with self.subTest(model=model):
+                spec = self.hooks.drawing(code)
+                result = dict(segments=[], all_paths_mm=[], clip_mm=[],
+                              pt_per_mm=2, scale_x_vs_y=1.09, stroke_mm=.25)
+                with patch('runtime.proof.drawing.outline', return_value=result):
+                    with patch.object(self.hooks, 'block_outline', return_value=[]):
+                        self.hooks.outline(code, None, spec)
+                self.assertTrue(spec['schematic'])
+                self.assertIn('schematic', overlay_note(spec))
+                text = ' '.join(self.hooks.notes(code, {}, result))
+                self.assertIn('not to scale for this size', text)
+                row = self.hooks.BLOCKS[model]
+                for label in ('W', 'H'):
+                    self.assertIn(f"printed {label}={float(row[label]):g} mm", text)
+                self.assertNotIn('borrowed_drawing', spec)
+
+    def test_audited_size_25_block_views_are_not_to_scale(self):
+        for model, ratio, stroke in (('CGH25CA', 1.060596182, .269286),
+                                    ('CGL25CA', 1.093744049, .272860),
+                                    ('CGW25CA', 1.071412849, .282109)):
+            with self.subTest(model=model):
+                disagreements = self.hooks.proportion_disagreements(
+                    model + 'Z0C', dict(scale_x_vs_y=ratio, stroke_mm=stroke))
+                self.assertEqual([r[0] for r in disagreements], ['W', 'H'])
+
+    def test_scale_threshold_and_rail_are_not_blanket_exemptions(self):
+        for ratio, expected in ((1, False), (1.001, False), (1.09, True)):
+            spec = self.hooks.drawing('CGH25CAZ0C')
+            result = dict(segments=[], all_paths_mm=[], clip_mm=[],
+                          pt_per_mm=2, scale_x_vs_y=ratio, stroke_mm=.25)
+            with patch('runtime.proof.drawing.outline', return_value=result):
+                with patch.object(self.hooks, 'block_outline', return_value=[]):
+                    self.hooks.outline('CGH25CAZ0C', None, spec)
+            self.assertEqual(spec['schematic'], expected)
+        rail = self.hooks.drawing('CGR25R280P')
+        self.assertNotIn('schematic', rail)
+        self.assertEqual(self.hooks.proportion_disagreements(
+            'CGR25R280P', dict(scale_x_vs_y=1.026151257, stroke_mm=.253204)), [])
+
     def test_block_filter_keeps_bottom_and_drops_disconnected_details(self):
         contour = [['l', [(-5, 2), (-5, 10)]],
                    ['l', [(-5, 10), (5, 10)]],

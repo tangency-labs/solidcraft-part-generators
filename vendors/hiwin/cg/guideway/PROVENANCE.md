@@ -8,6 +8,14 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `cg-assembly`: `{series}{ordering_code}`; prefixes: `CGH`, `CGW`, `CGL`.
+- `cg-block`: `{series}{ordering_code}`; prefixes: `CGH`, `CGW`, `CGL`.
+- `cg-guideway`: `CGR{ordering_code}`; prefixes: `CGR`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |
