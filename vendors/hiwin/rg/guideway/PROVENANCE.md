@@ -8,6 +8,18 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `rg-block-1`: `{series}{ordering_code}`; prefixes: `RGH`, `RGW`.
+- `rg-rail-0`: `{series}{ordering_code}`; prefixes: `RGR`.
+- `rg-set-1`: `{series}{ordering_code}`; prefixes: `RGH`, `RGW`.
+- `rg-set-100`: `{series}{ordering_code}`; prefixes: `RGH`, `RGW`.
+- `rg-set-2`: `{series}{ordering_code}`; prefixes: `RGH`, `RGW`.
+- `rg-set-3`: `{series}{ordering_code}`; prefixes: `RGH`, `RGW`.
+- `rg-set-7`: `{series}{ordering_code}`; prefixes: `RGH`, `RGW`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |
@@ -46,7 +58,7 @@ Data tables (every row cites a source id and page):
 - `data/rgw.csv`: 8 rows
 - `data/supplement.csv`: 30 rows
 
-Sources hash: `sha256:7392df87ce531647d8c2f2af66a3062d39414a698ee61cbdcb03fcdb025f9c95` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6dddeb78c1658e84407ef2a43dca3cdcfef8ba71133299edee85294e4b4087c8` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -79,7 +91,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.rg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:7392df87ce531647d8c2f2af66a3062d39414a698ee61cbdcb03fcdb025f9c95"
+  "sources_hash": "sha256:6dddeb78c1658e84407ef2a43dca3cdcfef8ba71133299edee85294e4b4087c8"
 }
 ```
 
