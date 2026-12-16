@@ -149,7 +149,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
         holes = [h for h in hole_cylinders(faces.get('Rail', [])) if abs(h['axis'][2]) > .999]
         rows.eq('rail cylindrical walls', 2*part.holes, len(holes), source)
         for key, diameter in [('d', part.rail['d']), ('D', part.rail['D'])]:
-            ordered = sorted(holes, key=lambda h: (h['origin'][0], h['radius']))
+            ordered = sorted(holes, key=lambda h: (round(h['origin'][0], 3), h['radius']))
             candidates = ordered[(0 if key == 'd' else 1)::2] if len(ordered) == 2*part.holes else []
             rows.eq('rail '+key+' count', part.holes, len(candidates), source)
             for i in range(part.holes):
