@@ -23,7 +23,7 @@ class RailProfileTests(unittest.TestCase):
 
     def test_recipe_points_follow_measurements_for_every_size(self):
         recipe = BASE / 'parametric/hg-guideway/hg-guideway.recipe.json'
-        self.assertLess(recipe.stat().st_size, 200 * 1024)
+        self.assertLess(recipe.stat().st_size, 190_000)
         commands = json.loads(recipe.read_text())['commands']
         sections = [c['params'] for c in commands if c['command'] == 'sketch.line' and 'rail_width' in str(c)]
         self.assertEqual(len(sections), 1)
@@ -68,8 +68,12 @@ class RailProfileTests(unittest.TestCase):
                 self.assertGreater(b['H']-b['H1']-r['HR']-.3, 0)
                 self.assertAlmostEqual(max(z for y, z in channel), r['HR']+.3, places=5)
                 # Conservative whole-bore lateral separation, covering its depth.
-                radius = b.get('thread_size', 0)/2
-                self.assertGreater(b['B']/2-radius, max(y for y, z in channel))
+                radius = (b['hole_d'] if b['hole'] == 'through' else float(b['M'][1:]))/2
+                # A blind bore can overlap laterally while ending above the roof.
+                bore_bottom = b['H']-b['M_depth']
+                self.assertTrue(bore_bottom > max(z for y, z in channel) or
+                                b['B']/2-radius > max(y for y, z in channel),
+                                f'{part.code}: mounting bore intersects channel')
 
     def test_channel_recipe_evaluates_to_independent_offset(self):
         import math

@@ -49,9 +49,16 @@ BLOCK_DRAWINGS = _block_specs()
 def drawing(code):
     part = parse(code)
     if part.kind == 'block':
+        borrowed = (dict(vendor='HIWIN', drawn=part.series+'25',
+                         requested=part.series+part.size,
+                         page=VIEWS[part.series+part.mount][0]-2)
+                    if part.size != '25' else None)
         return dict(BLOCK_DRAWINGS[part.series+part.size+part.mount], plane='x',
-                    at=-part.block['L1']/2, pad=.1)
-    return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1, schematic=True,
+                    at=-part.block['L1']/2, pad=.1, borrowed_drawing=borrowed)
+    return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1,
+                borrowed_drawing=(dict(vendor='HIWIN', drawn='HGR25',
+                                       requested='HGR'+part.size, page=43)
+                                  if part.size != '25' else None),
                 source_html='HIWIN G99TE24-2410 printed p.43, table (6)')
 
 
@@ -144,7 +151,7 @@ def notes(code, props, drw):
             calibration_note(drw),
             'Drawn-only values from the size 25 views, scaled for other sizes as appearance, approximate: '
             'side step depth into the face, flange block body width, end-cap width and screw clearance diameter.',
-            'GAP: diagnostic outline only; the simplified block cannot match the complete outline or establish mass.'
+            'GAP: square steel corners omit the drawn chamfers (HGH25 top corners differ by 1.061 mm); this remains an ours-to-source failure. Seal, grease nipple and end-cap lines are catalog lines not modeled (source to ours). No mass agreement is established.'
         ]
     return [
         'Diagnostic rail end-face comparison at x=0, before the first mounting hole. The rail includes measured raceways, waist, corners and base relief.',

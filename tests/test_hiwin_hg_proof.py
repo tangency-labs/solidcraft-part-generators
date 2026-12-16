@@ -20,6 +20,25 @@ class HGProofTests(unittest.TestCase):
                 self.assertEqual(d['size_mm'], (p.block['W'], p.block['H']-p.block['H1']))
         self.assertEqual(proof.drawing('HGW20CA2R1000')['at'], 0)
 
+    def test_borrowed_views_name_the_actual_size(self):
+        for code in ('HGH20CA2R1000ZAH', 'HGR20R1000', 'HGW20CA'):
+            view = proof.drawing(code)['borrowed_drawing']
+            self.assertEqual(view['vendor'], 'HIWIN')
+            self.assertTrue(view['drawn'].endswith('25'))
+            self.assertTrue(view['requested'].endswith('20'))
+        for code in ('HGH25CA', 'HGR25R1000', 'HGW25CA'):
+            spec = proof.drawing(code)
+            self.assertIsNone(spec['borrowed_drawing'])
+            self.assertFalse(spec.get('schematic', False))
+
+    def test_actual_size_chamfer_gap_still_fails(self):
+        from runtime.proof.compare import outline_failure, distance_text
+        cmp = dict(reverse_max=1.061, stroke_mm=.363, max_kept=8.882,
+                   samples=100, fill=False)
+        self.assertTrue(outline_failure(cmp, proof.drawing('HGH25CA')))
+        self.assertIn('Catalog lines not modeled', distance_text(cmp))
+        self.assertEqual(outline_failure(cmp, proof.drawing('HGW20CA')), '')
+
     def test_rail_plane_matches_real_end_face(self):
         from runtime.proof.section import properties
         # model.edges reply fields for the measured 20 x 17.5 rail end.
