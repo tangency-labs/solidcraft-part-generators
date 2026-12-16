@@ -16,7 +16,6 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 - `qe-4-assembly`: `{series}{ordering_code}`; prefixes: `QEH`, `QEW`.
 - `qe-assembly`: `{series}{ordering_code}`; prefixes: `QEH`, `QEW`.
 - `qe-guideway`: `{series}{ordering_code}`; prefixes: `QEH`, `QEW`.
-- `qe-rail`: `{series}{ordering_code}`; prefixes: `EGR`, `QER`.
 - `qe-single-assembly`: `{series}{ordering_code}`; prefixes: `QEH`, `QEW`.
 
 ## Based on
@@ -888,14 +887,14 @@ Data tables (every row cites a source id and page):
 - `data/protection.csv`: 40 rows
 - `data/protection_specs.csv`: 80 rows
 
-Sources hash: `sha256:cc27ee863f9f013848516b0424c875bd4fa25caa3eab2174b21315803bf0a268` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:52ecbd6855bb35297d9c650d164640bf3fddd4be2aa93eb04f89280245f84798` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
 2. **Independent review:** `review.toml`, by independent catalog reviewer on 2026-12-15 (845 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -917,7 +916,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qe.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:cc27ee863f9f013848516b0424c875bd4fa25caa3eab2174b21315803bf0a268"
+  "sources_hash": "sha256:52ecbd6855bb35297d9c650d164640bf3fddd4be2aa93eb04f89280245f84798"
 }
 ```
 

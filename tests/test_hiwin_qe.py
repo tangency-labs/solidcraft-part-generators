@@ -26,7 +26,7 @@ class QE(unittest.TestCase):
 
     def test_rules(self):
         for code in ['QEH15CAZBC','QEW25CAZACM','QEW25CAZAC+DD+KK',
-                     'EGR15R1000SP','EGR15T1000C','QEW15CAEZAC']:
+                     'QEW15CAEZAC']:
             with self.assertRaises(ValueError): qe.parse(code)
 
     def test_printed_relations(self):
@@ -50,7 +50,7 @@ class QE(unittest.TestCase):
         import importlib
         check = importlib.import_module('vendors.hiwin.qe.guideway.src.check')
         for code in ('EGR15R1000C', 'QEH15CAZAC', 'QEH15CA2R1000ZAP'):
-            part = qe.parse(code)
+            part = rail_component(code) if code.startswith(('EGR', 'QER')) else qe.parse(code)
             selected = list(check.spec_rows(part))
             names = {r['dimension'] for r in selected}
             if part.kind == 'rail':
@@ -111,7 +111,7 @@ class QE(unittest.TestCase):
         part = qe.parse('QEH15CAZAC+KK')
         self.assertEqual(part.protection_spec['L'], '62.8')
         self.assertEqual(part.protection_spec['L_max'], '67.2')
-        rail = qe.parse('EGR15R1000C')
+        rail = rail_component('EGR15R1000C')
         self.assertIsNone(rail.protection_spec)
         self.assertNotIn('L_max', {r['dimension'] for r in check.spec_rows(rail)})
 
@@ -141,29 +141,22 @@ class GrammarCoverage(unittest.TestCase):
                             self.assertEqual(part.rail_mounting, 'U')
                             self.assertEqual(part.count, 2)
 
-    def test_length_boundaries_and_aliases(self):
+    def test_standalone_rail_ownership(self):
         for prefix in ('EGR', 'QER'):
-            for mount in ('R', 'U'):
-                for length in (100, 4000):
-                    code = prefix + '15' + mount + str(length) + 'PM+RC'
-                    self.assertEqual(qe.parse(code).length, length)
-                for length in (0, 99, 4001):
-                    with self.assertRaisesRegex(ValueError, 'p.109: rail length'):
-                        qe.parse(prefix + '15' + mount + str(length) + 'C')
+            for size in ('15', '20', '25', '30', '35'):
+                with self.assertRaises(ValueError):
+                    qe.parse(f'{prefix}{size}R1000C')
+        with self.assertRaisesRegex(ValueError, 'p.108: an EGR rail is made by hiwin.eg.guideway'):
+            qe.parse('EGR15R1000C')
 
     def test_named_refusals(self):
         cases = {
             'QEH15CBZAC': 'square blocks',
             'QEW15CAZAC+RC': 'RC requires a rail',
-            'EGR15R1000C+ZZ': 'dust protection applies to blocks',
             'QEW15CAZAC+ZZ+ZZ': 'options must be distinct',
             'QEW15CAZAC+DD+KK': 'choose one dust protection',
             'QEW15CAZAC+UNKNOWN': 'options must be distinct',
             'QEW15CAEZAC': 'special E geometry',
-            'EGR15R1000EC': 'special E geometry',
-            'EGR20R1000CM': 'stainless steel',
-            'EGR15T1000C': 'bottom mounting rail',
-            'EGR15R1000SP': 'interchangeable rail accuracy',
             'QEW15CAZBC': 'block requires Z0/ZA',
             'QEW15CAZASP': 'block requires Z0/ZA',
             'QEW15CA0R1000ZAC': 'assembly requires count',
@@ -179,7 +172,7 @@ class GrammarCoverage(unittest.TestCase):
         check = importlib.import_module('vendors.hiwin.qe.guideway.src.check')
         for length in (100, 1000, 4000):
             for code in (f'EGR15R{length}C', f'QEW35CB2U{length}ZAP'):
-                part = qe.parse(code)
+                part = rail_component(code) if code.startswith(('EGR', 'QER')) else qe.parse(code)
                 spec = next(r for r in check.spec_rows(part)
                             if r['dimension'] == 'rail_length')
                 self.assertEqual((float(spec['value']), spec['source'], spec['page']),
@@ -199,7 +192,7 @@ class RailMeasurements(unittest.TestCase):
 
     def fixture(self, size='15'):
         from vendors.hiwin.qe.guideway.src import check
-        part = qe.parse(f'EGR{size}R1000C')
+        part = rail_component(f'EGR{size}R1000C')
         s = {k: float(v) for k, v in part.spec.items()
              if k in ('WR', 'HR', 'd', 'D', 'P', 'E')}
         measurement = {'bodies': [{'closed': True, 'bbox': {
@@ -227,7 +220,7 @@ class RailMeasurements(unittest.TestCase):
 
     def test_single_station_pitch_gap_requires_valid_short_rail(self):
         check, _, measurement, faces = self.fixture('30')
-        part = qe.parse('EGR30R100C')
+        part = rail_component('EGR30R100C')
         measurement['bodies'][0]['bbox']['max'][1] = 100
         faces = faces[:2]
         for face in faces:
@@ -244,7 +237,7 @@ class RailMeasurements(unittest.TestCase):
             bad = check.rail_measurements(part, measurement, defective_faces)
             row = next(r for r in check.evaluate(part, bad).rows if r[1] == 'P')
             self.assertIs(row[0], False)
-        long_part = qe.parse('EGR30R1000C')
+        long_part = rail_component('EGR30R1000C')
         row = next(r for r in check.evaluate(long_part, actual).rows if r[1] == 'P')
         self.assertIs(row[0], False)
 
@@ -255,7 +248,7 @@ class RailMeasurements(unittest.TestCase):
             end, pitch = int(spec['E']), int(spec['P'])
             length = 2*end+2*pitch
             for delta in (0, 1):
-                part = qe.parse(f'EGR{size}R{length+delta}C')
+                part = rail_component(f'EGR{size}R{length+delta}C')
                 for actual in ({}, {'E': end}, {'E': end+1}):
                     row = next(r for r in check.evaluate(part, actual).rows
                                if r[1] == 'E')
@@ -588,7 +581,7 @@ class EndViewReferences(unittest.TestCase):
 
     def test_references_do_not_claim_a_model_overlay(self):
         from vendors.hiwin.qe.guideway.src import proof
-        for code in ('QEH15CAZAC', 'EGR35R1000C', 'QEW25CB2R1000ZAP'):
+        for code in ('QEH15CAZAC', 'QEW25CB2R1000ZAP'):
             with self.assertRaisesRegex(ValueError, 'GAP:.*matching model'):
                 proof.drawing(code)
 
@@ -722,3 +715,12 @@ class BlockClearanceMeasurements(unittest.TestCase):
                         [{'distance_mm': v} for v in distances]]):
                 rows = check.check(part, 'unused.sc', ROOT/'.lane').rows
             self.assertIs(next(r[0] for r in rows if r[1] == 'N'), passed)
+
+def rail_component(code):
+    """Synthetic rail component for probe tests; never an accepted ordering code."""
+    from dataclasses import replace
+    import re
+    from vendors.hiwin.qe.guideway.src.guideway import parse
+    size, mount, length, suffix = re.fullmatch(r'(?:EG|QE)R(\d{2})([RU])(\d+)(.*)', code).groups()
+    assembly = parse(f'QEH{size}CA1{mount}{length}ZA{suffix}')
+    return replace(assembly, kind='rail', block=None, count=0, preload='NONE')

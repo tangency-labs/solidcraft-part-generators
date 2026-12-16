@@ -43,6 +43,8 @@ class Guideway:
 
 def parse(code, **opts):
     code = code.strip().upper().replace(' ', '')
+    if code.startswith('EGR'):
+        raise ValueError('p.108: an EGR rail is made by hiwin.eg.guideway')
     fields = code.split('+')
     core, options = fields[0], tuple(fields[1:])
     if len(set(options)) != len(options) or any(x not in ('ZZ','DD','KK','RC') for x in options):
@@ -50,37 +52,28 @@ def parse(code, **opts):
     if sum(x in options for x in ('ZZ','DD','KK')) > 1:
         raise ValueError('p.113: choose one dust protection option')
     axes = None
-    rail = re.fullmatch(r'(?:EG|QE)R(15|20|25|30|35)(R|U|T)([0-9]+)(E?)(SP|UP|C|H|P)(M?)', core)
-    if rail:
-        size, mounting, length, special, accuracy, material = rail.groups()
-        kind, block, count, preload = 'rail', None, 0, 'NONE'
-        if accuracy in ('SP','UP'):
-            raise ValueError('p.108: interchangeable rail accuracy is C, H or P')
-        if any(x in options for x in ('ZZ','DD','KK')):
-            raise ValueError('p.108: dust protection applies to blocks')
+    prefix = re.match(r'QE([HW])(15|20|25|30|35)([SC])([AB])(E?)', core)
+    if not prefix:
+        raise ValueError('p.108: expected QE block, size 15, 20, 25, 30 or 35')
+    typ,size,load,mounting,special = prefix.groups()
+    block = f'QE{typ}{size}{load}{mounting}'
+    if block not in BLOCKS:
+        raise ValueError('pp.116–118: square blocks have top mounting A only')
+    tail = core[prefix.end():]
+    assembly = re.fullmatch(r'([1-9][0-9]*)(R|U|T)([0-9]+)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)(II|III|IV)?', tail)
+    if assembly:
+        count,mounting,length,rs,preload,accuracy,material,axes = assembly.groups()
+        special += rs
+        count = int(count)
+        kind = 'assembly'
     else:
-        prefix = re.match(r'QE([HW])(15|20|25|30|35)([SC])([AB])(E?)', core)
-        if not prefix:
-            raise ValueError('p.108: expected QE block or EG/QE rail, size 15, 20, 25, 30 or 35')
-        typ,size,load,mounting,special = prefix.groups()
-        block = f'QE{typ}{size}{load}{mounting}'
-        if block not in BLOCKS:
-            raise ValueError('pp.116–118: square blocks have top mounting A only')
-        tail = core[prefix.end():]
-        assembly = re.fullmatch(r'([1-9][0-9]*)(R|U|T)([0-9]+)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)(II|III|IV)?', tail)
-        if assembly:
-            count,mounting,length,rs,preload,accuracy,material,axes = assembly.groups()
-            special += rs
-            count = int(count)
-            kind = 'assembly'
-        else:
-            single = re.fullmatch(r'(Z0|ZA)(C|H|P)(M?)',tail)
-            if not single:
-                raise ValueError('p.108: block requires Z0/ZA and C/H/P; assembly requires count, rail and length')
-            preload,accuracy,material = single.groups()
-            kind,count,length = 'block',1,0
-        if kind == 'block' and 'RC' in options:
-            raise ValueError('p.108: RC requires a rail')
+        single = re.fullmatch(r'(Z0|ZA)(C|H|P)(M?)',tail)
+        if not single:
+            raise ValueError('p.108: block requires Z0/ZA and C/H/P; assembly requires count, rail and length')
+        preload,accuracy,material = single.groups()
+        kind,count,length = 'block',1,0
+    if kind == 'block' and 'RC' in options:
+        raise ValueError('p.108: RC requires a rail')
     if kind == 'assembly' and count > 4:
         raise ValueError('p.108: more than four blocks per rail are not modeled')
     if special:

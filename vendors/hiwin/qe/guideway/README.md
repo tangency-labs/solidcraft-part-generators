@@ -1,19 +1,20 @@
 # HIWIN QE quiet low-profile guideway
 
-`hiwin.qe.guideway` 0.1.0 models blocks, rails and assemblies of one through
+`hiwin.qe.guideway` 0.1.0 models blocks and assemblies of one through
 four blocks. Source: HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6,
 printed pages 108-118. Status: needs review. Not made, endorsed or checked by HIWIN.
 
 ## Coverage
 
 Thirty block rows cover QEH square top mounting A and QEW flange mounting
-A/B, short S and standard C loads, sizes 15/20/25/30/35. Rail prefixes are
-EGR and QER, with R/U mounting and lengths 100-4000 mm. Stainless M applies
+A/B, short S and standard C loads, sizes 15/20/25/30/35. Assemblies use
+R/U mounting and lengths 100-4000 mm. Standalone EGR rails belong to
+`hiwin.eg.guideway`; p.108 prints EGR, with no QER ordering code. Stainless M applies
 only to size 15. Block preload is Z0/ZA and assembly preload also permits ZB;
 accuracy is C/H/P, with SP/UP for assemblies. Rail set suffixes II/III/IV
 are metadata. ZZ/DD/KK protection selects the printed envelope; RC is metadata.
 
-The six recipes retain their existing geometry. Blocks use approximate
+The five recipes retain their existing geometry. Blocks use approximate
 rectangular envelopes and rail clearances, with nominal mounting bores.
 Rails have nominal through holes and counterbores. Assemblies place blocks
 in equal length cells for display. These arrangements are not installation guidance.
@@ -28,7 +29,7 @@ reported assembly rail failures, malformed inspection replies and dimension defe
 Host geometry verification runs in CI; no Checked or Reviewed claim is made.
 
 `codes.txt` samples all 120 shared block/protection configurations and every
-rail size, topology, material and suffix, plus endpoint lengths for each type.
+assembly size, topology, material and suffix, plus endpoint lengths for each type.
 Exhaustive grammar tests run without building geometry.
 
 ## Gaps

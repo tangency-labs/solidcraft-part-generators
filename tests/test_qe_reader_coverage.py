@@ -63,19 +63,14 @@ class PrintedGrammar(unittest.TestCase):
                 actual = (part.kind, part.size, part.block, part.count, part.length,
                           part.preload, part.accuracy, part.material, part.rails_per_axis, part.options)
                 self.assertEqual(mirror(code), actual, code)
-        for prefix, size, mounting, length, accuracy in product(
-                ('EGR', 'QER'), ('15', '20', '25', '30', '35'),
-                ('R', 'U'), (100, 1000, 4000), ('C', 'H', 'P')):
-            code = f'{prefix}{size}{mounting}{length}{accuracy}'
-            part = qe.parse(code)
-            self.assertEqual(mirror(code)[:5], (part.kind, part.size, None, 0, length))
-
     def test_prefixes_and_shared_catalog_reader(self):
         catalogs = set()
         for folder in (ROOT/'parametric').iterdir():
             templates = fieldtemplate.load(folder)
             self.assertTrue(fieldtemplate.prefixes(templates.templates[0]))
             self.assertIsNone(templates.match('HFS5-2020-500'))
+            self.assertIsNone(templates.match('EGR15R1000C'))
+            self.assertIsNone(templates.match('QER15R1000C'))
             source = (folder/'generator.rhai').read_text()
             catalogs.add(source[source.index('fn catalog('):source.index('fn resolve(')])
             self.assertIn('let code = fields.series + fields.ordering_code;', source)

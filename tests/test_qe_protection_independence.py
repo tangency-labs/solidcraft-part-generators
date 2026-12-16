@@ -34,5 +34,14 @@ class IndependentProtection(unittest.TestCase):
                         self.assertEqual(rows['L_max'][5], 'S114 p.114')
 
     def test_rail_does_not_acquire_block_protection_dimensions(self):
-        labels = {r['dimension'] for r in check.spec_rows(parse('QER15R1000P'))}
+        labels = {r['dimension'] for r in check.spec_rows(rail_component('QER15R1000P'))}
         self.assertTrue(labels.isdisjoint(('L', 'L_max')))
+
+def rail_component(code):
+    """Synthetic rail component for probe tests; never an accepted ordering code."""
+    from dataclasses import replace
+    import re
+    from vendors.hiwin.qe.guideway.src.guideway import parse
+    size, mount, length, suffix = re.fullmatch(r'(?:EG|QE)R(\d{2})([RU])(\d+)(.*)', code).groups()
+    assembly = parse(f'QEH{size}CA1{mount}{length}ZA{suffix}')
+    return replace(assembly, kind='rail', block=None, count=0, preload='NONE')

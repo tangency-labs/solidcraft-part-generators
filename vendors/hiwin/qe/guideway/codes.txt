@@ -1,5 +1,5 @@
 # Deterministic sorted block/protection cross product, rotating topology;
-# every type at 100/4000 mm, every rail size, plus suffix and material witnesses.
+# every type at 100/4000 mm, every assembly rail size, plus suffix and material witnesses.
 QEH15CAZAC
 QEH15CA1R1000ZAP+ZZ
 QEH15CA2R1000ZAP+DD
@@ -180,29 +180,16 @@ QEW35SA1R100Z0H
 QEW35SA1R4000Z0H
 QEW35SB1R100Z0H
 QEW35SB1R4000Z0H
-EGR15R100C
-EGR15R4000C
-EGR20R100C
-EGR20R4000C
-EGR25R100C
-EGR25R4000C
-EGR30R100C
-EGR30R4000C
-EGR35R100C
-EGR35R4000C
 QEW15CA2U1000ZBUPMIV+KK+RC
-QER15U100PM+RC
 QEH15CAZAPM
 QEH15CA3R1000ZBSPMII
 QEH15CA4R1000ZBPMIII
 !QEH25CBZAC  # pp.116–118: square blocks have top mounting A only
 !QEH40CAZAC  # p.108: expected QE block or EG/QE rail, size 15, 20, 25, 30 or 35
 !QEH25CAZBC  # p.108: block requires Z0/ZA and C/H/P; assembly requires count, rail and length
-!EGR25R99C  # p.109: rail length must be 100–4000 mm
 !QEH25CAZACM  # p.108 note 4: stainless steel is available for QE15 only
 !QEW15CAZAC+RC  # p.108: RC requires a rail
-!EGR15R1000C+ZZ  # p.108: dust protection applies to blocks
 !QEW15CAZAC+ZZ+DD  # p.113: choose one dust protection option
 !QEW15CAEZAC  # p.108: special E geometry requires a customer drawing
-!EGR15T1000C  # p.109: bottom mounting rail is offered but no dimension table is supplied in this chapter
-!EGR15R1000SP  # p.108: interchangeable rail accuracy is C, H or P
+!EGR15R1000C # p.108: an EGR rail is made by hiwin.eg.guideway
+!QER15R1000C # p.108 prints EGR, not QER

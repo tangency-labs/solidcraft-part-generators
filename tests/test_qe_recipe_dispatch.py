@@ -19,9 +19,10 @@ class RecipeDispatch(unittest.TestCase):
         self.assertTrue(all(r['status'] == 'needs_review' for r in manifest['rows'].values()))
 
     def test_rail_capacity_and_counterbore_fit(self):
-        folder = ROOT/'parametric/qe-rail'
-        commands = json.loads((folder/'qe-rail.recipe.json').read_text())['commands']
-        cylinders = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
+        folder = ROOT/'parametric/qe-single-assembly'
+        commands = json.loads((folder/'qe-single-assembly.recipe.json').read_text())['commands']
+        cylinders = [c['params'] for c in commands if c['command'] == 'solid.cylinder'
+                     and c['params']['name'].startswith(('Bore', 'Counterbore'))]
         self.assertEqual(len(cylinders), 134)
         with (ROOT/'data/blocks.csv').open() as stream:
             data = list(csv.DictReader(stream))

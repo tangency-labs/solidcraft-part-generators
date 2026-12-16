@@ -113,7 +113,7 @@ class IndependentRailRulings(unittest.TestCase):
         from vendors.hiwin.qe.guideway.src.guideway import BLOCKS
         for kind, code in (("rail", "QER15R1000P"),
                            ("assembly", "QEW15CA2R1000ZAP")):
-            part = parse(code)
+            part = rail_component(code) if kind == "rail" else parse(code)
             key = part.block or "QEH15CA"
             with self.subTest(kind=kind), patch.dict(BLOCKS[key], P="71", E="999"):
                 rows = {r[1]: r for r in check.evaluate(part, {"E": 20}).rows}
@@ -121,7 +121,7 @@ class IndependentRailRulings(unittest.TestCase):
 
     def test_reader_end_distance_cannot_hide_missing_pitch(self):
         from vendors.hiwin.qe.guideway.src.guideway import BLOCKS
-        part = parse("QER15R160P")
+        part = rail_component("QER15R160P")
         with patch.dict(BLOCKS["QEH15CA"], P="999", E="999"):
             rows = {r[1]: r for r in check.evaluate(
                 part, {"mounting_station_count": 1}).rows}
@@ -131,7 +131,7 @@ class IndependentRailRulings(unittest.TestCase):
 
     def test_short_rail_pitch_gap_uses_independent_end_distance(self):
         from vendors.hiwin.qe.guideway.src.guideway import BLOCKS
-        part = parse("QER30R100P")
+        part = rail_component("QER30R100P")
         with patch.dict(BLOCKS["QEH30CA"], P="1", E="0"):
             rows = {r[1]: r for r in check.evaluate(
                 part, {"mounting_station_count": 1}).rows}
@@ -140,7 +140,7 @@ class IndependentRailRulings(unittest.TestCase):
 
 class RailRejectionEvidence(unittest.TestCase):
     def test_each_rejected_inspection_records_its_reason(self):
-        part = parse('QER15R1000P')
+        part = rail_component('QER15R1000P')
         observed = {'bodies': [dict(closed=True, bbox=dict(
             min=[-7.5, -500, 0], max=[7.5, 500, 12.5]))]}
         def wall(x=0, axis=None):
@@ -160,7 +160,7 @@ class RailRejectionEvidence(unittest.TestCase):
                 self.assertNotIn('P', actual)
 
     def test_complete_pattern_clears_rejection_and_retains_measurements(self):
-        part = parse('QER15R1000P')
+        part = rail_component('QER15R1000P')
         observed = {'bodies': [dict(closed=True, bbox=dict(
             min=[-7.5, -500, 0], max=[7.5, 500, 12.5]))]}
         faces = [dict(cylinder=dict(radius=diameter/2, origin=[0, y, 0],
@@ -188,7 +188,16 @@ class RailFailureMessages(unittest.TestCase):
 
     def test_incompatible_cut_end_remains_gap_despite_rejected_inspection(self):
         rows = {row[1]: row for row in check.evaluate(
-            parse('QER30R999P'), {'rail_inspection_error': 'No cylindrical walls.'}).rows}
+            rail_component('QER30R999P'), {'rail_inspection_error': 'No cylindrical walls.'}).rows}
         self.assertEqual(rows['E'][0], 'GAP')
         self.assertIs(rows['d'][0], False)
         self.assertEqual(rows['d'][-1], 'No cylindrical walls.')
+
+def rail_component(code):
+    """Synthetic rail component for probe tests; never an accepted ordering code."""
+    from dataclasses import replace
+    import re
+    from vendors.hiwin.qe.guideway.src.guideway import parse
+    size, mount, length, suffix = re.fullmatch(r'(?:EG|QE)R(\d{2})([RU])(\d+)(.*)', code).groups()
+    assembly = parse(f'QEH{size}CA1{mount}{length}ZA{suffix}')
+    return replace(assembly, kind='rail', block=None, count=0, preload='NONE')

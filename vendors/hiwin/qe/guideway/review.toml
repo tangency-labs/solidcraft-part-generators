@@ -3,8 +3,8 @@ reviewer = "independent catalog reviewer"
 author = "generator implementation author"
 date = "2026-12-15"
 commit = "8e973cc0851aebb13b19aae9e11456c5a2ac0104"
-sources_hash = "sha256:cc27ee863f9f013848516b0424c875bd4fa25caa3eab2174b21315803bf0a268"
-method = "Read printed page images 108, 109, 114, 116-118 and extracted text; compared dimension cells and duplicate ledgers. Re-derived end-view scale arithmetic; no host builds or outline sign-off."
+sources_hash = "sha256:52ecbd6855bb35297d9c650d164640bf3fddd4be2aa93eb04f89280245f84798"
+method = "Read printed page images 108, 109, 114, 116-118 and extracted text; compared dimension cells and duplicate ledgers. Re-derived end-view scale arithmetic; no host builds or outline sign-off. Ownership correction: p.108 prints EGR only. Standalone rail package rows removed; all cited block and assembly rail dimensions retained, so no dimension review rows removed."
 
 [[row]]
 id = 1

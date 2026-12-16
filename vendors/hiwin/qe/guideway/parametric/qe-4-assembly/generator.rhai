@@ -55,46 +55,39 @@ fn catalog(code) {
             protection = option;
         }
     }
-    let prefix = take_prefix(core, ["EGR", "QER", "QEH", "QEW"],
-        "p.108: expected QE block or EG/QE rail");
+    let prefix = take_prefix(core, ["QEH", "QEW"],
+        "p.108: expected QE block");
     let prefix_name = prefix[0];
-    let rail_prefixes = ["EGR", "QER"];
-    let rail_only = rail_prefixes.contains(prefix_name);
     let square = prefix_name == "QEH";
     let size_field = take_prefix(prefix[1], ["15", "20", "25", "30", "35"],
         "p.108: size must be 15, 20, 25, 30 or 35");
     let size = size_field[0];
     let tail = size_field[1];
-    let kind = "rail";
+    let kind = "block";
     let block_key = "NONE";
     let special = false;
-    if !rail_only {
-        let load_field = take_prefix(tail, ["S", "C"], "p.108: load type must be S or C");
-        let mount_field = take_prefix(load_field[1], ["A", "B"], "p.108: block mounting must be A or B");
-        if square && mount_field[0] == "B" {
-            refuse("invalid", "pp.116–118: square blocks have top mounting A only");
-        }
-        block_key = prefix_name;
-        block_key += size;
-        block_key += load_field[0];
-        block_key += mount_field[0];
-        tail = mount_field[1];
-        if tail.starts_with("E") { special = true; tail = tail.sub_string(1); }
-        kind = "block";
+    let load_field = take_prefix(tail, ["S", "C"], "p.108: load type must be S or C");
+    let mount_field = take_prefix(load_field[1], ["A", "B"], "p.108: block mounting must be A or B");
+    if square && mount_field[0] == "B" {
+        refuse("invalid", "pp.116–118: square blocks have top mounting A only");
     }
+    block_key = prefix_name;
+    block_key += size;
+    block_key += load_field[0];
+    block_key += mount_field[0];
+    tail = mount_field[1];
+    if tail.starts_with("E") { special = true; tail = tail.sub_string(1); }
     let count = "1";
     let length = "0";
     let mounting = "NONE";
-    if !rail_only {
-        let number = digits(tail);
-        if number[0] != "" {
-            let count_text = number[0];
-            let leading_zero = count_text.starts_with("0");
-            if leading_zero { refuse("invalid", "p.108: block count must be positive with no leading zero"); }
-            count = number[0];
-            tail = number[1];
-            kind = "assembly";
-        }
+    let number = digits(tail);
+    if number[0] != "" {
+        let count_text = number[0];
+        let leading_zero = count_text.starts_with("0");
+        if leading_zero { refuse("invalid", "p.108: block count must be positive with no leading zero"); }
+        count = number[0];
+        tail = number[1];
+        kind = "assembly";
     }
     if kind != "block" {
         let mount_field = take_prefix(tail, ["R", "U", "T"], "p.108: rail mounting must be R, U or T");
@@ -106,13 +99,11 @@ fn catalog(code) {
         if tail.starts_with("E") { special = true; tail = tail.sub_string(1); }
     }
     let preload = "NONE";
-    if !rail_only {
-        let choices = ["Z0", "ZA"];
-        if kind == "assembly" { choices.push("ZB"); }
-        let preload_field = take_prefix(tail, choices, "p.108: block preload is Z0/ZA; assembly also permits ZB");
-        preload = preload_field[0];
-        tail = preload_field[1];
-    }
+    let choices = ["Z0", "ZA"];
+    if kind == "assembly" { choices.push("ZB"); }
+    let preload_field = take_prefix(tail, choices, "p.108: block preload is Z0/ZA; assembly also permits ZB");
+    preload = preload_field[0];
+    tail = preload_field[1];
     let accuracies = ["C", "H", "P"];
     if kind == "assembly" { accuracies = ["SP", "UP", "C", "H", "P"]; }
     let accuracy_field = take_prefix(tail, accuracies, "p.108: interchangeable accuracy is C/H/P; assembly also permits SP/UP");
@@ -131,7 +122,6 @@ fn catalog(code) {
         tail = axis_field[1];
     }
     if tail != "" { refuse("invalid", "p.108: unexpected ordering-code suffix"); }
-    if rail_only && protection != "SS" { refuse("invalid", "p.108: dust protection applies to blocks"); }
     if kind == "block" && cap { refuse("invalid", "p.108: RC requires a rail"); }
     if special { refuse("invalid", "p.108: special E geometry requires a customer drawing"); }
     if kind != "block" {

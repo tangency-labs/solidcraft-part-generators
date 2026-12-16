@@ -18,11 +18,11 @@ vendor = "HIWIN"
 [[declares.matches]]
 id = "qe-guideway"
 generator = "qe-guideway"
-pattern = '^(?:QE[HW](?:15|20|25|30|35)[SC][AB]|(?:EG|QE)R(?:15|20|25|30|35)[RUT])[A-Z0-9+]*$'
+pattern = '^QE[HW](?:15|20|25|30|35)[SC][AB][A-Z0-9+]*$'
 flags = "i"
 confidence = "possible"
 params = {}
-examples = ["QEH15CAZAC", "QEW15CA2R1000ZAP", "EGR15R1000C"]
+examples = ["QEH15CAZAC", "QEW15CA2R1000ZAP"]
 negative_examples = ["QHH25CAZAC", "MGN15C", "QEH40CAZAC"]
 
 [inputs]
