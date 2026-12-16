@@ -31,7 +31,7 @@ class ThreeHole(unittest.TestCase):
     def test_distinct_slit_and_named_third_cuts(self):
         commands = json.loads((ROOT / 'parametric/scs-three/scs-three.recipe.json').read_text())['commands']
         features = {c['params'].get('name'): c['params'] for c in commands}
-        self.assertEqual(features['ClampingSlit']['corner'], ['-slit_w/2', 0, -1])
+        self.assertEqual(features['ClampingSlit']['corner'], ['-slit_w/2', '-outer_d/2-1', -1])
         for name in ('MountTopThrough', 'MountTopSeat'):
             self.assertEqual(features[name]['base'], [0, 'mount_pitch/2', -1])
         with (ROOT / 'parametric/scs-three/tables/sizes.csv').open() as stream:

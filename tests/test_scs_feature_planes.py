@@ -37,6 +37,7 @@ class FeaturePlanes(unittest.TestCase):
         for side, x in [('left', -7.5), ('right', 7.5)]:
             faces = [plane(2, 3.3, x=-7.5), plane(2, 3.3, x=7.5)]
             faces[0 if side == 'left' else 1] = plane(2, 3.6, x=x)
+            faces += [plane(2, 0), plane(2, 8)]
             obs = planar_observations(faces, 'counterbored')
             rows = evaluate_mounting('SCSG6-8', 'counterbored', dict({k: sum(v)/2 for k,v in mounting_requirements('SCSG6-8', 'counterbored')[1].items()}, **obs)).rows
             self.assertEqual([r[1] for r in rows if r[0] is False], ['t ' + side])

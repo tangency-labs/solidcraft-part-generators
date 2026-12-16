@@ -109,7 +109,7 @@ def mounting_requirements(code, family):
     common = {r['key']: float(r['value']) for r in _rows(family + '-common')}
     labels = ['D', 'B', 'D1', 'd', 'R', 'W', 'X', 'Y']
     if family == 'counterbored':
-        labels += ['Z', 'P', 'd1', 'd2', 't']
+        labels += (['Z'] if spec['holes'] == '2' else []) + ['P', 'd1', 'd2', 't']
     bounds = {}
     for label in labels:
         values = [float(v) for v in spec[label].split(':')]
@@ -158,6 +158,9 @@ def evaluate_mounting(code, family, observations):
     rows = Rows()
     for label, (low, high) in bounds.items():
         _length_row(rows, label, low, high, observations, source)
+    if family == 'counterbored' and spec['holes'] == '3':
+        rows.rows.append((GAP, 'Z', '-', '-', '', source,
+                          'DECLARED GAP: The drawing dimensions Z only on the 2-Hole Type.'))
     evidence = {r['key']: r for r in _rows(family + '-common')}
     for key, label, reason in (
         ('screw_count', 'included clamp screw count', 'Included screws are not modeled.'),
@@ -411,13 +414,16 @@ def planar_observations(faces, family):
         # The shoulder projects beyond the body; b ends at the step plane.
         observations['b'] = zs[1] - zs[0]
     if family == 'counterbored':
+        levels = coordinates(2)
         for side, sign in (('left', -1), ('right', 1)):
             seats = coordinates(2, lambda f: sign * f['centroid'][0] > 1e-7
-                                and abs(f['centroid'][1]) < 1e-7)
+                                and abs(f['centroid'][1]) < abs(f['centroid'][0]))
+            seats = [z for z in seats if levels[0]+1e-7 < z < levels[-1]-1e-7]
             if len(seats) == 1:
                 observations['t ' + side] = seats[0]
-        top = coordinates(2, lambda f: abs(f['centroid'][0]) < 1e-7
+        top = coordinates(2, lambda f: abs(f['centroid'][0]) < f['centroid'][1]
                           and f['centroid'][1] > 1e-7)
+        top = [z for z in top if levels[0]+1e-7 < z < levels[-1]-1e-7]
         if len(top) == 1:
             observations['t top'] = top[0]
     return observations
@@ -427,10 +433,13 @@ def check(part, design, out):
     """Measure the inserted envelope; retain explicit gaps for pending probes."""
     result = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
-        {'command': 'model.faces', 'params': {'body': part.code}},
-        {'command': 'model.edges', 'params': {'body': part.code}},
     ], out, 'scs-collar')
     bodies = result[0].get('bodies', [])
+    commands = [ {'command': command, 'params': {'body': body['name']}}
+                 for body in bodies for command in ('model.faces', 'model.edges') ]
+    geometry = run_measure(design, commands, out, 'scs-collar-geometry') if commands else []
+    faces = [face for reply in geometry for face in reply.get('faces', [])]
+    edges = [edge for reply in geometry for edge in reply.get('edges', [])]
     observations = {}
     if bodies:
         boxes = [b.get('bbox', {}) for b in bodies]
@@ -438,21 +447,34 @@ def check(part, design, out):
             low = [min(b['min'][i] for b in boxes) for i in range(3)]
             high = [max(b['max'][i] for b in boxes) for i in range(3)]
             observations['B'] = high[2] - low[2]
-            # A split removes material at the Y extrema; its bounding box
-            # cannot honestly measure the original outer diameter.
-            if part.family != 'split-standard':
-                observations['D1'] = high[0] - low[0]
-    reply = result[1]
-    faces = reply.get('faces', []) if isinstance(reply, dict) else reply[0]['faces']
     observations.update(cylinder_observations(faces, part.family))
     observations.update(planar_observations(faces, part.family))
-    observations.update(chamfer_observations(result[2].get('edges', []), faces, part.family))
+    observations.update(chamfer_observations(edges, faces, part.family))
     rows = (evaluate_remaining(part.code, part.family, observations)
             if part.family in ('through-holes', 'shoulder') else evaluate(part.code, observations) if part.family == 'slit' else
             evaluate_mounting(part.code, part.family, observations))
-    rows.at_least('inserted closed bodies', 1,
+    rows.eq('inserted closed bodies', 2 if part.family == 'split-standard' else 1,
                   len(bodies) if all(b.get('closed') for b in bodies) else 0,
                   part.spec['source'] + ' ' + part.spec['page'])
+    # Slit wall centroids distinguish the clamp side from the third-hole side.
+    xs = [f for f in faces if f.get('plane_normal') and f.get('centroid')
+          and abs(abs(f['plane_normal'][0]) - 1) < 1e-9]
+    w = observations.get('W')
+    three = part.family == 'counterbored' and part.spec['holes'] == '3'
+    for side, sign in [('clamp', -1)] + ([] if three else [('relief', 1)]):
+        walls = {round(f['centroid'][0], 7) for f in xs
+                 if sign * f['centroid'][1] > 1e-7 and w is not None
+                 and abs(abs(f['centroid'][0]) - w/2) < 1e-7}
+        if part.family == 'split-standard' and w is not None:
+            walls = {round(p[0], 7) for e in edges for p in (e.get('start'), e.get('mid'), e.get('end'))
+                     if p and sign*p[1] > 1e-7 and abs(abs(p[0])-w/2) < 1e-7}
+        rows.true('slit walls ' + side + ' side', len(walls) == 2,
+                  part.spec['source'] + ' ' + part.spec['page'])
+    if three:
+        rows.true('no slit walls third-hole side', not any(
+            f['centroid'][1] > 1e-7 and w is not None
+            and abs(abs(f['centroid'][0])-w/2) < 1e-7 for f in xs),
+            part.spec['source'] + ' ' + part.spec['page'])
     return rows
 
 
@@ -468,8 +490,19 @@ def chamfer_observations(edges, faces, family):
     planes = sorted(set(f['centroid'][2] for f in faces
                         if f.get('plane_normal') and f.get('centroid')
                         and abs(abs(f['plane_normal'][2])-1) < 1e-9))
-    if len(planes) != (3 if family == 'shoulder' else 2):
+    if len(planes) < 2:
         return {}
+    if family == 'shoulder':
+        # The body's cylinder terminates at the step, unlike a counterbore floor.
+        outer = obs.get('D1')
+        samples = [p[2] for e in edges for p in [e.get('start'), e.get('mid'), e.get('end')]
+                   if p and outer is not None and abs(math.hypot(*p[:2])-outer/2) < 1e-7]
+        candidates = [z for z in planes[1:-1] if samples and z > max(samples)]
+        if len(candidates) != 1:
+            return {}
+        planes = [planes[0], candidates[0], planes[-1]]
+    else:
+        planes = [planes[0], planes[-1]]
     rings = []
     for edge in edges:
         points = [edge.get(k) for k in ('start', 'mid', 'end')]

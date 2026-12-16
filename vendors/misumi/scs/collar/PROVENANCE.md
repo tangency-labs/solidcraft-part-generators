@@ -437,6 +437,7 @@ Sources hash: `sha256:12d209984225437ad1880b6749855e3ee1a97c4864aef748ba35707af0
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
+- The three-hole drawing dimensions Z only on the 2-Hole Type; three-hole Z is a declared gap.
 - The shoulder collars' drawing shows a small bevel on the outer edge of the shoulder tip without a size (2019 US p.347); it is not modeled.
 - Clamp threads use printed nominal major-diameter cylinders without helices. Printed edge chamfers are modeled and checked by both legs. Thread engagement depths are appearance, approximate; the catalog does not print them. Datum perpendicularity, surface roughness, material properties and finish are not verified. Bore diameters use tolerance midpoints; shoulder diameters use deviation midpoints; slit endpoints use the printed lower bound.
 - Only slit, split, two- and three-hole counterbored, two-hole through-mounting and bearing-fixing shoulder collars are modeled. Tapped-mounting and urethane collars are not.

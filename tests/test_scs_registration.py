@@ -24,10 +24,10 @@ class Registration(unittest.TestCase):
 
     def test_probe_mismatch_fails_and_absent_probes_are_gaps(self):
         part = parse('SCS10-10')
-        measurement = {'bodies': [{'closed': True,
+        measurement = {'bodies': [{'name': 'Collar', 'closed': True,
                         'bbox': {'min': [-15, -15, 0], 'max': [15, 15, 99]}}]}
         with patch('vendors.misumi.scs.collar.src.check.run_measure',
-                   return_value=[measurement, {'faces': []}, {'edges': []}]):
+                   side_effect=[[measurement], [{'faces': []}, {'edges': []}]]):
             rows = check(part, 'unused', 'unused').rows
         width = next(r for r in rows if r[1] == 'B')
         self.assertIs(width[0], False)

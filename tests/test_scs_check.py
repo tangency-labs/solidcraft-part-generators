@@ -80,7 +80,8 @@ class MountingRequirements(unittest.TestCase):
                         self.assertTrue(all(r[5] == spec['source'] + ' ' + spec['page'] for r in rows))
                         self.assertEqual({r[1] for r in rows if r[0] == GAP},
                             {'included clamp screw count', 'surface roughness, marked faces',
-                             'surface roughness, unmarked faces'})
+                             'surface roughness, unmarked faces'} |
+                            ({'Z'} if family == 'counterbored' and spec['holes'] == '3' else set()))
             self.assertGreater(len(seen), 20)
 
     def test_accessory_counts_and_each_split_thread_remain_cited_gaps(self):

@@ -45,3 +45,5 @@ mounting collars SCSW, PSCSW and SSCSW are refused because their M1 mounting
 threads are not modeled (2019 US p.338); urethane collars are not modeled. Parenthesized slit alternatives,
 p.337 ambiguous availability, p.338 D18 ordering conflicts and p.347 aluminum
 availability conflicts remain refused with their catalog reasons.
+
+The three-hole drawing dimensions Z only on the 2-Hole Type; three-hole Z is a declared gap.
