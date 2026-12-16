@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
 
 ## Ordering codes
 
@@ -493,7 +493,7 @@ Sources hash: `sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7e
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog review on 2026-12-15 (448 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -504,7 +504,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size (appearance, approximate).
 - Rails are rectangular envelopes with nominal holes; raceways and thread helices are not modeled.
 - The tap drill and clearance bore below a mounting thread, the grease nipple diameter, the side screw recesses and the top lubrication port diameters are appearance, approximate. Positions and depths that are printed are checked.
-- End seal profiles are appearance, approximate; only their printed thickness is checked. Double-seal detail is omitted.
+- End seal profiles are appearance, approximate; only their printed thickness is checked. Bottom seals and double-seal detail are omitted.
 - Rail mounting-hole bolt caps retain their printed undeformed diameter and thickness; top-flush placement and a cylindrical profile are appearance, approximate. The nominal cap is slightly wider than its counterbore; press-fit deformation is not modeled. Reinforced caps (RC), rolling elements and mounting bolts are not modeled. Scraper profiles are appearance, approximate; only printed thickness and seating are checked. Preload and accuracy do not change the geometry.
 - Block positions along the rail are a display choice; one rail of a matched set is drawn.
 - Block and rail masses are declared gaps: the catalog states no material density.

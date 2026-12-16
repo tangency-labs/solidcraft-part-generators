@@ -456,7 +456,8 @@ def block_gaps(part, rows):
     declared_gap(rows, 'block kg', spec['block_kg'], source, 'no cited material density; mass not checked')
     declared_gap(rows, 'L maximum', spec.get('L_max', '-'), 'S1 G99TE24-2410 printed p.69',
                  'screw head projection not modeled')
-    protection = next(r for r in read('protection') if int(r['size']) == size)
+    declared_gap(rows, 'bottom seals', '-', 'S1 G99TE24-2410 printed p.68',
+                 'standard protection includes bottom seals; bottom seals are not modeled')
     declared_gap(rows, 'sculpted outline and lower body width', '-', source,
                  'drawn-only; simplified to printed envelope')
 

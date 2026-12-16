@@ -3,8 +3,8 @@
 Rails, blocks and rails with blocks of the four-row wide HIWIN WE series, sizes 17, 21, 27, 35 and 50, from the HIWIN
 Linear Guideway catalog G99TE24-2410 (2024), chapter 2-3. Page numbers here are the printed ones.
 
-No design has been accepted yet: there is no `checks/` result and no proof page, so the generator has no
-guarantee level. CI builds the designs and runs the checks.
+The guarantee level, the checked SolidCraft versions and every source are in [PROVENANCE.md](PROVENANCE.md). CI builds the
+designs and runs the checks.
 
 ## Ordering codes (p.62)
 
@@ -72,7 +72,9 @@ views for some sizes only; other sizes are compared with the shared artwork, and
 End seals are separate bodies at both ends of each block. Their thickness t1
 is printed in S1 p.68 Table 2-3-11 and checked from body bounds. Their profile
 follows the simplified end cap (appearance, approximate). The seals lie inside
-the printed L envelope; double-seal detail remains omitted.
+the printed L envelope; bottom seals and double-seal detail remain omitted.
+Bottom seals are included in standard protection in the catalog (p.68), but
+are not modeled; the checker reports this as a GAP.
 
 ZZ and KK include separate front and back scraper bodies. The p.69 Table
 2-3-12 thickness t2 is measured independently for every scraper, together with

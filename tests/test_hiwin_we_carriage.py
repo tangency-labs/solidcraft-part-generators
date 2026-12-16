@@ -503,6 +503,9 @@ class PrintedGapCoverage(unittest.TestCase):
                     result = Rows()
                     check.block_gaps(part, result)
                     gaps = {r[1]: r for r in result.rows}
+                    self.assertEqual(gaps['bottom seals'][0], 'GAP')
+                    self.assertIn('printed p.68', gaps['bottom seals'][5])
+                    self.assertIn('not modeled', gaps['bottom seals'][6])
                     printed = catalogue.PROTECTION[part.size]
                     for label, value, page in (
                             ('L maximum', printed[option + '_max'], '69'),
