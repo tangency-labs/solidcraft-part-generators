@@ -1,0 +1,273 @@
+format = "solidcraft-generator/2"
+id = "eg-guideway"
+name = "HIWIN EG guideway"
+license = "CC0-1.0"
+model = "eg-guideway.sc"
+[parameters]
+flange_thickness = { type = "decimal", min = 0, max = 200, unit = "mm" }
+wall_lower_width = { type = "decimal", min = 0, max = 200, unit = "mm" }
+wall_upper_width = { type = "decimal", min = 0, max = 200, unit = "mm" }
+wall_lower_height = { type = "decimal", min = 0, max = 200, unit = "mm" }
+wall_upper_height = { type = "decimal", min = 0, max = 200, unit = "mm" }
+bottom_corner_run = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
+bottom_corner_drop = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
+corner_run = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
+corner_drop = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
+series = { type = "choice", values = ["EGH", "EGW", "EGR"] }
+ordering_code = { type = "text", min = 1, max = 125, escape = "[A-Za-z0-9.+]" }
+rail_length = { type = "decimal", min = 100, max = 4000, unit = "mm" }
+rail_end = { type = "decimal", min = 0, max = 40, unit = "mm" }
+rail_count = { type = "int", min = 1, max = 67 }
+rail_w = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_cb = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_pitch = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_w = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_bottom = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+steel_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_b = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_c = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+centre1 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+centre2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+grease_length = { type = "decimal", min = 0, max = 20, unit = "mm" }
+grease_drop = { type = "decimal", min = 0, max = 20, unit = "mm" }
+grease_width = { type = "decimal", min = 0, max = 20, unit = "mm" }
+fastener_offset = { type = "decimal", min = 0, max = 20, unit = "mm" }
+fastener_drop = { type = "decimal", min = 0, max = 20, unit = "mm" }
+top_fastener_offset = { type = "decimal", min = 0, max = 50, unit = "mm" }
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."EGH15SA1R280ZAC"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGH15CA1R280ZBP"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGH20CA2R1000ZAH"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGH25SA2R460ZBP"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGH30CA1R640Z0C"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGH35CA1R840ZAP"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGW15CB1R160"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGW20SA1R220ZAC"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGW25CA2R640ZAP"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGW25SB1R340"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGW30CA1R760ZAH"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGW35CB2R1000ZBH"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGW35SA"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGW15CBZAP"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGH20CA"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGR15R160"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGR20R1000"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGR25R640"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGR30R1000"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGR35R840"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGR15R160M"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalog outline proof pending"
+
+[rows."EGW20SA1R500"]
+source = "S15"
+page = "p.56,58"
+status = "needs_review"
+note = "Nonstandard symmetric ends from Eq.2.2; CI and catalog outline proof pending"
+
+[rows."EGH15SA1R280ZAC_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH15CA1R280ZBP_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH20CA2R1000ZAH_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH25SA2R460ZBP_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH30CA1R640Z0C_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH35CA1R840ZAP_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW15CB1R160_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW20SA1R220ZAC_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW25CA2R640ZAP_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW25SB1R340_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW30CA1R760ZAH_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW35CB2R1000ZBH_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW35SA_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW15CBZAP_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH20CA_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW20SA1R500_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"

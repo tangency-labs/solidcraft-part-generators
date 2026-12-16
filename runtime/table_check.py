@@ -1,0 +1,357 @@
+"""Compare CSV cells with positioned PDF text, without reading design tables."""
+import argparse
+import csv
+from decimal import Decimal, InvalidOperation
+import hashlib
+import os
+from pathlib import Path
+import re
+import sys
+import tomllib
+from urllib.request import urlopen
+from urllib.error import HTTPError
+
+TOOL_VERSION = "2"
+UNAVAILABLE = 3
+
+
+def normalize(value):
+    value = re.sub(r'\s+', '', str(value)).replace('×', 'x').replace('–', '-')
+    try:
+        return Decimal(value)
+    except InvalidOperation:
+        return value
+
+
+# ISO 261 coarse pitches (mm) for the metric sizes catalogs print with a pitch.
+ISO_COARSE = {'1': '0.25', '1.2': '0.25', '1.4': '0.3', '1.6': '0.35', '2': '0.4', '2.5': '0.45',
+              '3': '0.5', '4': '0.7', '5': '0.8', '6': '1', '8': '1.25', '10': '1.5', '12': '1.75',
+              '14': '2', '16': '2', '18': '2.5', '20': '2.5', '22': '2.5', '24': '3', '27': '3',
+              '30': '3.5', '33': '3.5', '36': '4'}
+THOUSANDS = re.compile(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?')
+COARSE = re.compile(r'M(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)P?')
+
+
+def _shown(path, root):
+    """The path as printed: relative to the repository when inside it."""
+    try:
+        return path.relative_to(root)
+    except ValueError:
+        return path
+
+
+def printed_value(value, rule):
+    """Accept exactly one declared notation, preserving feature distinctions."""
+    value = re.sub(r'\s+', '', str(value)).replace('×', 'x')
+    if rule.get('thousands') and THOUSANDS.fullmatch(value):
+        value = value.replace(',', '')
+    if rule.get('coarse_pitch'):
+        # "M5 x 0.8P" is the size M5 only when 0.8 is M5's ISO coarse pitch; a fine
+        # pitch stays a different value.
+        m = COARSE.fullmatch(value)
+        if not m:
+            return ('unexpected notation', value)
+        size = format(normalize(m.group(1)).normalize(), 'f')
+        if ISO_COARSE.get(size) is None or normalize(m.group(2)) != normalize(ISO_COARSE[size]):
+            return ('not the coarse pitch', value)
+        return normalize('M' + size)
+    if rule.get('parenthetical_maximum'):
+        # The leading dimension excludes the separately printed maximum with seals.
+        match = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)\([0-9]+(?:\.[0-9]+)?\)', value)
+        if not match:
+            return ('unexpected notation', value)
+        return normalize(match[1])
+    prefixes = rule.get('strip_prefix', [])
+    if rule.get('thread'):
+        prefixes = [rule['thread']]
+    if len(prefixes) > 1 or (rule.get('thread') and rule.get('strip_prefix')):
+        raise ValueError('a column rule must accept exactly one notation')
+    if prefixes:
+        prefix = prefixes[0]
+        if not prefix or not value.startswith(prefix):
+            return ('unexpected notation', value)
+        return normalize(value[len(prefix):])
+    return normalize(value)
+
+
+def data_hash(gen):
+    digest = hashlib.sha256()
+    for path in sorted([gen/'table-check.toml', *gen.glob('data/*.csv')]):
+        name = path.relative_to(gen).as_posix().encode()
+        data = path.read_bytes()
+        digest.update(len(name).to_bytes(8, 'big') + name)
+        digest.update(len(data).to_bytes(8, 'big') + data)
+    return digest.hexdigest()
+
+
+def source_hashes(gen):
+    sources = {s['id']: s for s in tomllib.loads((gen/'sources.toml').read_text())['source']}
+    config = tomllib.loads((gen/'table-check.toml').read_text())
+    return {sid: sources[sid]['sha256'] for sid in sorted({t['source'] for t in config['table']})}
+
+
+def write_pass(gen):
+    import json
+    lines = [f'tool_version = "{TOOL_VERSION}"', f'data_sha256 = "{data_hash(gen)}"', '', '[catalogs]']
+    lines += [f'{json.dumps(k)} = {json.dumps(v)}' for k, v in source_hashes(gen).items()]
+    (gen/'table-check.pass').write_text('\n'.join(lines) + '\n')
+
+
+def verify(gen):
+    try:
+        record = tomllib.loads((gen/'table-check.pass').read_text())
+        return (record['data_sha256'] == data_hash(gen)
+                and record['catalogs'] == source_hashes(gen)
+                and record['tool_version'] == TOOL_VERSION)
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def check_edition(path, expected):
+    if not re.fullmatch('[0-9a-f]{64}', expected) or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError('edition mismatch')
+
+
+def extract(page):
+    """Return text origins in page space, including the current transformation."""
+    # Flush each positioned text run separately; pypdf otherwise combines an
+    # entire row at its first origin. This changes only an in-memory page copy.
+    from copy import copy
+    from pypdf.generic import ContentStream, NameObject
+    page = copy(page)
+    content = ContentStream(page.get_contents(), page.pdf)
+    operations = []
+    for operands, operator in content.operations:
+        if operator in {b'Tm', b'Td', b'TD'}:
+            operations.append(([], b'ET'))
+        operations.append((operands, operator))
+        if operator in {b'Tm', b'Td', b'TD', b'Tj', b'TJ'}:
+            operations.append(([], b'ET'))
+    content.operations = operations
+    page[NameObject('/Contents')] = content
+    cells = []
+    def visit(text, cm, tm, font, size):
+        if text.strip():
+            x, y = tm[4], tm[5]
+            cells.append((cm[0]*x + cm[2]*y + cm[4],
+                          cm[1]*x + cm[3]*y + cm[5], text.strip()))
+    page.extract_text(visitor_text=visit)
+    merged = []
+    for x, y, text in cells:
+        if merged:
+            px, py, previous = merged[-1]
+            if 0 < py-y < 2 and 0 < x-px < 8 and re.fullmatch(r'[0-9RBPYn]|Max', text) and re.fullmatch(r'[A-Za-z]', previous):
+                merged[-1] = (px, py, previous+text)
+                continue
+        merged.append((x, y, text))
+    return merged
+
+
+def table_rows(cells, spec):
+    """Find headers, split columns at midpoints, and assign shared cells by proximity.
+
+    Regions bound a table before optional transposition (x, y) -> (y, -x).
+    Header/body bands then use those coordinates; body_x bounds value origins
+    without excluding model keys. Row filters partition repeated CSV tables.
+    A map can bound the header and body bands to disambiguate drawing labels.
+    Shared values are bounded by the midpoint between neighboring model rows.
+    """
+    if 'region' in spec:
+        x0, y0, x1, y1 = spec['region']
+        cells = [(x, y, t) for x, y, t in cells if x0 <= x <= x1 and y0 <= y <= y1]
+    if spec.get('transpose'):
+        cells = [(y, -x, t) for x, y, t in cells]
+    headers = spec['columns']
+    low, high = spec.get('header_y', [-1e9, 1e9])
+    centers = {}
+    header_ys = []
+    for header in set(headers.values()) | set(spec.get('anchors', [])) | {spec.get('key_header', 'Model No.')}:
+        hits = [(x, y) for x, y, text in cells
+                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or (header == spec.get('key_header', 'Model No.') and header not in spec.get('header_bands', {}))) and normalize(text) == normalize(header)]
+        if len(hits) != 1:
+            raise ValueError(f'header {header!r}: expected one origin, found {len(hits)}; set header_y')
+        centers[header] = hits[0][0]
+        header_ys.append(hits[0][1])
+    ordered = sorted(centers, key=centers.get)
+    spans = {}
+    for i, name in enumerate(ordered):
+        spans[name] = ((centers[ordered[i-1]] + centers[name])/2 if i else -1e9,
+                       (centers[name] + centers[ordered[i+1]])/2 if i+1 < len(ordered) else 1e9)
+    body_low, body_high = spec.get('body_y', [-1e9, min(header_ys)])
+    body = [(x, y, t) for x, y, t in cells if body_low <= y < body_high]
+    key_left, key_right = spans[spec.get('key_header', 'Model No.')]
+    keys = [(y, t) for x, y, t in body if key_left <= x < key_right
+            and re.fullmatch(spec['row_pattern'], re.sub(r'\s+', '', t))]
+    keys = [(y, re.sub(r'\s+', '', key)) for y, key in keys]
+    if not keys:
+        raise ValueError('no model rows found')
+    result = {}
+    for y, key in keys:
+        if key in result:
+            raise ValueError(f'duplicate model row {key}')
+        result[key] = {}
+        for column, header in headers.items():
+            left, right = spans[header]
+            candidates = [(abs(cy-y), cy, x, text) for x, cy, text in body if left <= x < right
+                          and spec.get("body_x", [-1e9, 1e9])[0] <= x <= spec.get("body_x", [-1e9, 1e9])[1]]
+            if not candidates:
+                raise ValueError(f'{key}: missing printed column {header}')
+            distance = min(d for d, cy, x, t in candidates)
+            if distance > spec.get('shared_distance', 12):
+                raise ValueError(f'{key}: no nearby cell for {header}')
+            near = [(cy, x, t) for d, cy, x, t in candidates if abs(d-distance) < 0.1]
+            lines = {}
+            for cy, x, text in near:
+                lines.setdefault(round(cy, 1), []).append((x, text))
+            values = {''.join(t for x, t in sorted(parts)) for parts in lines.values()}
+            if len(values) != 1:
+                raise ValueError(f'{key}: ambiguous cell for {header}: {values}')
+            result[key][column] = values.pop()
+    return result
+
+
+def compare(rows, printed, spec, generator, conflicts=()):
+    failures = []
+    for row in rows:
+        if any(row.get(k) not in (v if isinstance(v, list) else [v]) for k, v in spec.get('row_filter', {}).items()):
+            continue
+        key = spec.get('key_template', '{model}').format_map(row)
+        if str(spec.get('row_page', row.get('page', ''))) != str(row.get('page', '')):
+            continue
+        columns = spec['columns']
+        if spec.get('label_column'):
+            columns = [row[spec['label_column']]]
+            if columns[0] not in spec['columns']:
+                continue
+        for column in columns:
+            ours = spec.get('value_templates', {}).get(column, '{'+spec.get('value_column', column)+'}').format_map(row)
+            if ours == '':
+                continue
+            actual = printed.get(key, {}).get(column, '<missing>')
+            rule = spec.get('rules', {}).get(column, {})
+            rule = rule.get('by_key', {}).get(key, rule)
+            if normalize(ours) == printed_value(actual, rule):
+                continue
+            # Only a matching, cited conflict can exempt this exact pair of values.
+            if any(c.get('model') == key and c.get('item') == column
+                   and c.get('source') and c.get('page')
+                   and {normalize(c.get('printed')), normalize(c.get('other'))}
+                   == {normalize(ours), normalize(actual)} for c in conflicts):
+                continue
+            failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
+    return failures
+
+
+def cached_pdf(url, cache):
+    cache.mkdir(parents=True, exist_ok=True)
+    path = cache / (hashlib.sha256(url.encode()).hexdigest() + '.pdf')
+    if not path.exists():
+        temporary = path.with_suffix('.part')
+        with urlopen(url, timeout=90) as response, temporary.open('wb') as output:
+            while chunk := response.read(1024*1024):
+                output.write(chunk)
+        temporary.replace(path)
+    return path
+
+
+def coverage(gen, root):
+    """Return an explicit exemption or a missing-map error for HIWIN only."""
+    if not gen.is_relative_to(root/'vendors/hiwin'):
+        return None
+    identity = '.'.join(gen.relative_to(root/'vendors').parts)
+    exemptions = tomllib.loads((root/'tools/table-check-exempt.toml').read_text()).get('exempt', [])
+    for entry in exemptions:
+        if entry['generator'] == identity:
+            sources = tomllib.loads((gen/'sources.toml').read_text())['source']
+            if not entry['reason'].strip() or entry['source'] not in {s['id'] for s in sources}:
+                raise ValueError(f'{identity}: invalid table-check exemption')
+            return f"{identity}: exempt ({entry['source']}): {entry['reason']}"
+    if not (gen/'table-check.toml').exists():
+        return f'{identity} has no table-check map: add one and run tools/table-check with the catalog'
+    return None
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('generators', nargs='*')
+    parser.add_argument('--cache', type=Path, default=Path(os.environ.get('TABLE_CHECK_CACHE', Path.home()/'.cache'/'solidcraft-table-check')))
+    parser.add_argument('--pdf', action='append', default=[], metavar='URL=PATH', help='use a local copy of a source URL (repeatable)')
+    parser.add_argument('--verify', action='store_true', help='verify committed pass records without PDFs')
+    args = parser.parse_args(argv)
+    root = Path(__file__).resolve().parents[1]
+    generators = [root / g for g in args.generators] if args.generators else [p.parent for p in root.glob('vendors/*/*/*/generator.toml')]
+    errors = []
+    active = []
+    for gen in generators:
+        try:
+            message = coverage(gen, root)
+        except (ValueError, KeyError, OSError) as error:
+            errors.append(str(error))
+            continue
+        if message:
+            if ': exempt (' in message:
+                print(message)
+            else:
+                errors.append(message)
+        else:
+            active.append(gen)
+    generators = active
+    if args.verify:
+        stale = [g for g in generators if (g/'table-check.toml').exists() and not verify(g)]
+        for gen in stale:
+            print(f'{_shown(gen, root)}: run tools/table-check with the catalog', file=sys.stderr)
+        for error in errors:
+            print(error, file=sys.stderr)
+        return bool(stale or errors)
+    pdfs = {}
+    for entry in args.pdf:
+        url, separator, path = entry.rpartition('=')
+        if not separator:
+            parser.error('--pdf requires URL=PATH')
+        pdfs[url] = Path(path)
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        parser.exit(2, 'table-check requires pypdf (BSD-3-Clause)\n')
+    readers = {}
+    unavailable = set()
+    for gen in generators:
+        map_path = gen / 'table-check.toml'
+        if not map_path.exists():
+            print(f'{_shown(gen, root)}: no table-check map; skipped')
+            continue
+        sources = {s['id']: s for s in tomllib.loads((gen/'sources.toml').read_text())['source']}
+        config = tomllib.loads(map_path.read_text())
+        conflicts_path = gen/'data/conflicts.csv'
+        conflicts = list(csv.DictReader(conflicts_path.open())) if conflicts_path.exists() else []
+        before = len(errors)
+        missing = False
+        for spec in config['table']:
+            try:
+                source = sources[spec['source']]
+                if source['url'] in unavailable:
+                    missing = True
+                    continue
+                path = pdfs.get(source['url']) or cached_pdf(source['url'], args.cache)
+                check_edition(path, source.get('sha256', ''))
+                if path not in readers:
+                    readers[path] = PdfReader(path)
+                printed = table_rows(extract(readers[path].pages[spec['pdf_page']-1]), spec)
+                with (gen/spec['csv']).open(newline='') as stream:
+                    rows = list(csv.DictReader(stream))
+                errors.extend(compare(rows, printed, spec, str(_shown(gen, root)), conflicts))
+            except HTTPError as error:
+                if error.code != 403:
+                    errors.append(str(error))
+                else:
+                    message = f"catalog not available: {source['url']} (HTTP 403)"
+                    print(message, file=sys.stderr)
+                    unavailable.add(source['url'])
+                    missing = True
+            except (ValueError, KeyError, OSError, IndexError) as error:
+                errors.append(f'{_shown(gen, root)}, {spec["csv"]}, page {spec["page"]}: {error}')
+        if len(errors) == before and not missing:
+            write_pass(gen)
+    for error in errors:
+        print(error, file=sys.stderr)
+    return 1 if errors else UNAVAILABLE if unavailable else 0

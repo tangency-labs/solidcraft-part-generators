@@ -263,6 +263,9 @@ Most parts after the first are a new row in a design that already exists. The de
 - **Proof hooks** (`src/proof.py`, the MISUMI extrusion's is the example):
   - `drawing(code)`: the PDF URL, the page index, a clip rectangle in page points, the outline's line width, the printed overall
     size the scale comes from, and the section plane (`plane`, `at`).
+    For artwork explicitly borrowed from another size, return `borrowed_drawing` with
+    `vendor`, `drawn`, `requested`, and printed `page` (see `docs/designs.md`).
+    The overlay becomes informational; dimension and spec checks still apply.
   - `dimensions(code, section, drawing)`: one row per dimension, with its tier, the printed value, the value measured on the
     drawing, ours, and the tolerance.
   - `independent(code, section, build)`: values the source publishes that the design was **not built from**. Examples:
@@ -314,7 +317,7 @@ size; dimension and centre lines are thinner. Start with a generous rectangle ar
 SC_CLI=<solidcraft-cli> tools/proof <CODE>
 ```
 
-Use a real ordering code, such as `HFS5-2020-500`. It needs `pip install pypdf pypdfium2 pillow` (BSD, Apache-2.0, HPND: never
+Use a real ordering code, such as `HFS5-2020-500`. It needs `pip install -r requirements-proof.txt` (BSD, Apache-2.0, HPND: never
 PyMuPDF, which is AGPL) and a Chromium or Chrome (`CHROME=<path>`, else one on PATH or Playwright's cached browser). The command:
 
 1. Inserts the code in SolidCraft through the generator's design (`generator.insert`), the way a user gets it.

@@ -1,6 +1,8 @@
 """Read the data/*.csv dimension tables: strings stay strings, numbers become int or float (as written), empty is None."""
 from __future__ import annotations
 import csv
+from functools import lru_cache
+from runtime.filecache import signature
 
 def num(v):
     if v is None or v == "":
@@ -11,6 +13,11 @@ def num(v):
         return v
     return f if ("." in v or "e" in v.lower() or "inf" in v.lower() or "nan" in v.lower()) else int(f)
 
-def read_csv(path) -> list[dict]:
-    with open(path, newline="") as f:
+@lru_cache(maxsize=256)
+def _read_csv(key):
+    with open(key[0], newline="") as f:
         return list(csv.DictReader(f))
+
+
+def read_csv(path) -> list[dict]:
+    return [row.copy() for row in _read_csv(signature(path))]

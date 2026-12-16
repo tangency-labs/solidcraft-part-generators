@@ -243,11 +243,21 @@ def carriage_rows(rows, part, spec, name, axis, box, rail, base, holes, face_at,
     port = ports[0] if len(ports) == 1 else None
     z = port['at'][2] if port else None
     rows.num(name + ' H2 end port', f('H2'), height(z), TOL, DIM)
+    # H3 uses the other rail's base; the two carriages are turned over.
     other = base[across]
-    far_height = None if z is None or other is None else -sign * (z - other)
-    rows.conflict(name + ' H3 end port from the other rail base', f('H3'), far_height, TOL, DIM,
-                  'H2 and H3 locate the same end port from the two rail bases, so H2 + H3 must equal H, '
-                  'and the printed values do not')
+    screws = [w for w in lines_along(faces, edges, across) if beyond(w['at'])]
+    for i, screw in enumerate(sorted(screws, key=lambda w: w['at'][axis]), 1):
+        measured = None if other is None else -sign * (screw['at'][2] - other)
+        label = f'{name} H3 side screw {i} from the other rail base'
+        if part.model == 'AG20H':
+            rows.num(label, f('H3'), measured, TOL, DIM)
+        else:
+            reason = ('printed 31, drawn 39 from the same base; it fits when measured from the other rail base'
+                      if part.model.startswith('AG25') else
+                      'printed 31.2, inferred 50.8 from the same base from AG25; it fits when measured from the other rail base; no AG30 drawing has these proportions')
+            rows.conflict(label, f('H3'), measured, TOL, DIM, reason)
+    if not screws:
+        rows.num(name + ' H3 side screw axis', f('H3'), None, TOL, DIM)
 
     nbox = nipple.get('bbox')
     rows.num(name + ' G', f('G'), extent(nbox, axis), TOL, DIM)

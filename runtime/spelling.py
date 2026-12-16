@@ -1,4 +1,4 @@
-"""Advisory US spelling checks for authored, user-visible text.
+"""US spelling checks for authored, user-visible text.
 
 Published source.catalogue document titles, schema keys, code identifiers and
 Markdown code/URL targets are intentionally excluded. Do not exempt prose just

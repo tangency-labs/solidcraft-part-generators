@@ -1,0 +1,9 @@
+model,hole_count,source,page,status
+QWH17CA,4,S129,129,needs_review
+QWH21CA,4,S129,129,needs_review
+QWH27CA,6,S129,129,needs_review
+QWH35CA,6,S129,129,needs_review
+QWW17CC,4,S130,130,needs_review
+QWW21CC,6,S130,130,needs_review
+QWW27CC,6,S130,130,needs_review
+QWW35CC,6,S130,130,needs_review

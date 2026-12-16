@@ -1,0 +1,4656 @@
+[meta]
+clean_room = "Supplied public catalogue pages only; no CAD, web access or vendor images."
+edition_note = "HIWIN G99TE24-2410 (2024); printed pages; full PDF index is printed page + 2."
+
+[[source]]
+id = "S120"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "120"
+
+[[source]]
+id = "S121"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "121"
+
+[[source]]
+id = "S123"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "123"
+
+[[source]]
+id = "S125"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "125"
+
+[[source]]
+id = "S126"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "126"
+
+[[source]]
+id = "S127"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "127"
+
+[[source]]
+id = "S128"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "128"
+
+[[source]]
+id = "S129"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "129"
+
+[[source]]
+id = "S130"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "130"
+
+[[dimension]]
+id = 1
+item = "QWH17CA H"
+value = "17"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 2
+item = "QWH17CA H1"
+value = "2.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 3
+item = "QWH17CA N"
+value = "8.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 4
+item = "QWH17CA W"
+value = "50"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 5
+item = "QWH17CA B"
+value = "29"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 6
+item = "QWH17CA B1"
+value = "10.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 7
+item = "QWH17CA C"
+value = "15"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 8
+item = "QWH17CA L1"
+value = "38"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 9
+item = "QWH17CA L"
+value = "51"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 11
+item = "QWH17CA K2"
+value = "2.45"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 12
+item = "QWH17CA G"
+value = "4.9"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 13
+item = "QWH17CA M"
+value = "M4x5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 14
+item = "QWH17CA T"
+value = "6"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 15
+item = "QWH17CA H2"
+value = "4"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 16
+item = "QWH17CA H3"
+value = "3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 17
+item = "QWH17CA WR"
+value = "33"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 18
+item = "QWH17CA WB"
+value = "18"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 19
+item = "QWH17CA HR"
+value = "9.3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 20
+item = "QWH17CA D"
+value = "7.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 21
+item = "QWH17CA h"
+value = "5.3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 22
+item = "QWH17CA d"
+value = "4.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 23
+item = "QWH17CA P"
+value = "40"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 24
+item = "QWH17CA E"
+value = "15"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 25
+item = "QWH17CA block_kg"
+value = ".12"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 26
+item = "QWH17CA rail_kg_m"
+value = "2.2"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 27
+item = "QWH21CA H"
+value = "21"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 28
+item = "QWH21CA H1"
+value = "3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 29
+item = "QWH21CA N"
+value = "8.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 30
+item = "QWH21CA W"
+value = "54"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 31
+item = "QWH21CA B"
+value = "31"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 32
+item = "QWH21CA B1"
+value = "11.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 33
+item = "QWH21CA C"
+value = "19"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 34
+item = "QWH21CA L1"
+value = "41.7"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 35
+item = "QWH21CA L"
+value = "59"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 36
+item = "QWH21CA K1"
+value = "14.68"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 37
+item = "QWH21CA K2"
+value = "3.65"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 38
+item = "QWH21CA G"
+value = "12"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 39
+item = "QWH21CA M"
+value = "M5x6"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 40
+item = "QWH21CA T"
+value = "8"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 41
+item = "QWH21CA H2"
+value = "4.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 42
+item = "QWH21CA H3"
+value = "4.2"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 43
+item = "QWH21CA WR"
+value = "37"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 44
+item = "QWH21CA WB"
+value = "22"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 45
+item = "QWH21CA HR"
+value = "11"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 46
+item = "QWH21CA D"
+value = "7.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 47
+item = "QWH21CA h"
+value = "5.3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 48
+item = "QWH21CA d"
+value = "4.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 49
+item = "QWH21CA P"
+value = "50"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 50
+item = "QWH21CA E"
+value = "15"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 51
+item = "QWH21CA block_kg"
+value = ".2"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 52
+item = "QWH21CA rail_kg_m"
+value = "3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 53
+item = "QWH27CA H"
+value = "27"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 54
+item = "QWH27CA H1"
+value = "4"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 55
+item = "QWH27CA N"
+value = "10"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 56
+item = "QWH27CA W"
+value = "62"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 57
+item = "QWH27CA B"
+value = "46"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 58
+item = "QWH27CA B1"
+value = "8"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 59
+item = "QWH27CA C"
+value = "32"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 60
+item = "QWH27CA L1"
+value = "56.6"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 61
+item = "QWH27CA L"
+value = "73.2"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 62
+item = "QWH27CA K1"
+value = "15.45"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 63
+item = "QWH27CA K2"
+value = "3.15"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 64
+item = "QWH27CA G"
+value = "12"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 65
+item = "QWH27CA M"
+value = "M6x6"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 66
+item = "QWH27CA T"
+value = "10"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 67
+item = "QWH27CA H2"
+value = "6"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 68
+item = "QWH27CA H3"
+value = "5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 69
+item = "QWH27CA WR"
+value = "42"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 70
+item = "QWH27CA WB"
+value = "24"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 71
+item = "QWH27CA HR"
+value = "15"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 72
+item = "QWH27CA D"
+value = "7.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 73
+item = "QWH27CA h"
+value = "5.3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 74
+item = "QWH27CA d"
+value = "4.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 75
+item = "QWH27CA P"
+value = "60"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 76
+item = "QWH27CA E"
+value = "20"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 77
+item = "QWH27CA block_kg"
+value = ".35"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 78
+item = "QWH27CA rail_kg_m"
+value = "4.7"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 79
+item = "QWH35CA H"
+value = "35"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 80
+item = "QWH35CA H1"
+value = "4"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 81
+item = "QWH35CA N"
+value = "15.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 82
+item = "QWH35CA W"
+value = "100"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 83
+item = "QWH35CA B"
+value = "76"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 84
+item = "QWH35CA B1"
+value = "12"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 85
+item = "QWH35CA C"
+value = "50"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 86
+item = "QWH35CA L1"
+value = "83"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 87
+item = "QWH35CA L"
+value = "107"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 88
+item = "QWH35CA K1"
+value = "21.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 89
+item = "QWH35CA K2"
+value = "5.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 90
+item = "QWH35CA G"
+value = "12"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 91
+item = "QWH35CA M"
+value = "M8x8"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 92
+item = "QWH35CA T"
+value = "13"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 93
+item = "QWH35CA H2"
+value = "8"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 94
+item = "QWH35CA H3"
+value = "6.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 95
+item = "QWH35CA WR"
+value = "69"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 96
+item = "QWH35CA WB"
+value = "40"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 97
+item = "QWH35CA HR"
+value = "19"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 98
+item = "QWH35CA D"
+value = "11"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 99
+item = "QWH35CA h"
+value = "9"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 100
+item = "QWH35CA d"
+value = "7"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 101
+item = "QWH35CA P"
+value = "80"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 102
+item = "QWH35CA E"
+value = "20"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 103
+item = "QWH35CA block_kg"
+value = "1.1"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 104
+item = "QWH35CA rail_kg_m"
+value = "9.7"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 105
+item = "QWW17CC H"
+value = "17"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 106
+item = "QWW17CC H1"
+value = "2.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 107
+item = "QWW17CC N"
+value = "13.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 108
+item = "QWW17CC W"
+value = "60"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 109
+item = "QWW17CC B"
+value = "53"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 110
+item = "QWW17CC B1"
+value = "3.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 111
+item = "QWW17CC C"
+value = "26"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 112
+item = "QWW17CC L1"
+value = "38"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 113
+item = "QWW17CC L"
+value = "51"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 115
+item = "QWW17CC K2"
+value = "2.45"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 116
+item = "QWW17CC G"
+value = "4.9"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 117
+item = "QWW17CC M"
+value = "M4"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 118
+item = "QWW17CC T"
+value = "5.1"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 119
+item = "QWW17CC T1"
+value = "6"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 120
+item = "QWW17CC H2"
+value = "4"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 121
+item = "QWW17CC H3"
+value = "3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 122
+item = "QWW17CC WR"
+value = "33"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 123
+item = "QWW17CC WB"
+value = "18"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 124
+item = "QWW17CC HR"
+value = "9.3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 125
+item = "QWW17CC D"
+value = "7.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 126
+item = "QWW17CC h"
+value = "5.3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 127
+item = "QWW17CC d"
+value = "4.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 128
+item = "QWW17CC P"
+value = "40"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 129
+item = "QWW17CC E"
+value = "15"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 130
+item = "QWW17CC block_kg"
+value = ".13"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 131
+item = "QWW17CC rail_kg_m"
+value = "2.2"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 132
+item = "QWW21CC H"
+value = "21"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 133
+item = "QWW21CC H1"
+value = "3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 134
+item = "QWW21CC N"
+value = "15.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 135
+item = "QWW21CC W"
+value = "68"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 136
+item = "QWW21CC B"
+value = "60"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 137
+item = "QWW21CC B1"
+value = "4"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 138
+item = "QWW21CC C"
+value = "29"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 139
+item = "QWW21CC L1"
+value = "41.7"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 140
+item = "QWW21CC L"
+value = "59"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 141
+item = "QWW21CC K1"
+value = "9.68"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 142
+item = "QWW21CC K2"
+value = "3.65"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 143
+item = "QWW21CC G"
+value = "12"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 144
+item = "QWW21CC M"
+value = "M5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 145
+item = "QWW21CC T"
+value = "7.3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 146
+item = "QWW21CC T1"
+value = "8"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 147
+item = "QWW21CC H2"
+value = "4.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 148
+item = "QWW21CC H3"
+value = "4.2"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 149
+item = "QWW21CC WR"
+value = "37"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 150
+item = "QWW21CC WB"
+value = "22"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 151
+item = "QWW21CC HR"
+value = "11"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 152
+item = "QWW21CC D"
+value = "7.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 153
+item = "QWW21CC h"
+value = "5.3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 154
+item = "QWW21CC d"
+value = "4.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 155
+item = "QWW21CC P"
+value = "50"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 156
+item = "QWW21CC E"
+value = "15"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 157
+item = "QWW21CC block_kg"
+value = ".23"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 158
+item = "QWW21CC rail_kg_m"
+value = "3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 159
+item = "QWW27CC H"
+value = "27"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 160
+item = "QWW27CC H1"
+value = "4"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 161
+item = "QWW27CC N"
+value = "19"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 162
+item = "QWW27CC W"
+value = "80"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 163
+item = "QWW27CC B"
+value = "70"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 164
+item = "QWW27CC B1"
+value = "5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 165
+item = "QWW27CC C"
+value = "40"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 166
+item = "QWW27CC L1"
+value = "56.6"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 167
+item = "QWW27CC L"
+value = "73.2"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 168
+item = "QWW27CC K1"
+value = "11.45"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 169
+item = "QWW27CC K2"
+value = "3.15"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 170
+item = "QWW27CC G"
+value = "12"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 171
+item = "QWW27CC M"
+value = "M6"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 172
+item = "QWW27CC T"
+value = "8"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 173
+item = "QWW27CC T1"
+value = "10"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 174
+item = "QWW27CC H2"
+value = "6"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 175
+item = "QWW27CC H3"
+value = "5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 176
+item = "QWW27CC WR"
+value = "42"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 177
+item = "QWW27CC WB"
+value = "24"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 178
+item = "QWW27CC HR"
+value = "15"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 179
+item = "QWW27CC D"
+value = "7.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 180
+item = "QWW27CC h"
+value = "5.3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 181
+item = "QWW27CC d"
+value = "4.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 182
+item = "QWW27CC P"
+value = "60"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 183
+item = "QWW27CC E"
+value = "20"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 184
+item = "QWW27CC block_kg"
+value = ".43"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 185
+item = "QWW27CC rail_kg_m"
+value = "4.7"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 186
+item = "QWW35CC H"
+value = "35"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 187
+item = "QWW35CC H1"
+value = "4"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 188
+item = "QWW35CC N"
+value = "25.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 189
+item = "QWW35CC W"
+value = "120"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 190
+item = "QWW35CC B"
+value = "107"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 191
+item = "QWW35CC B1"
+value = "6.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 192
+item = "QWW35CC C"
+value = "60"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 193
+item = "QWW35CC L1"
+value = "83"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 194
+item = "QWW35CC L"
+value = "107"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 195
+item = "QWW35CC K1"
+value = "16.50"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "K1 locates the top port from the mounting row; earlier HIWIN editions print 21.5."
+
+[[dimension]]
+id = 196
+item = "QWW35CC K2"
+value = "5.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 197
+item = "QWW35CC G"
+value = "12"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 198
+item = "QWW35CC M"
+value = "M8"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 199
+item = "QWW35CC T"
+value = "11.2"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 200
+item = "QWW35CC T1"
+value = "14"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 201
+item = "QWW35CC H2"
+value = "8"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 202
+item = "QWW35CC H3"
+value = "6.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 203
+item = "QWW35CC WR"
+value = "69"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 204
+item = "QWW35CC WB"
+value = "40"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 205
+item = "QWW35CC HR"
+value = "19"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 206
+item = "QWW35CC D"
+value = "11"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 207
+item = "QWW35CC h"
+value = "9"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 208
+item = "QWW35CC d"
+value = "7"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 209
+item = "QWW35CC P"
+value = "80"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 210
+item = "QWW35CC E"
+value = "20"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 211
+item = "QWW35CC block_kg"
+value = "1.26"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 212
+item = "QWW35CC rail_kg_m"
+value = "9.7"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[source]]
+id = "S124"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "124"
+
+[[dimension]]
+id = 213
+item = "QW17 SS length"
+value = "51"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 214
+item = "QW17 SS max_length"
+value = "53"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 215
+item = "QW17 ZZ length"
+value = "53"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 216
+item = "QW17 ZZ max_length"
+value = "56"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 217
+item = "QW17 DD length"
+value = "54.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 218
+item = "QW17 DD max_length"
+value = "56.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 219
+item = "QW17 KK length"
+value = "56.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 220
+item = "QW17 KK max_length"
+value = "59.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 221
+item = "QW21 SS length"
+value = "59"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 222
+item = "QW21 SS max_length"
+value = "63"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 223
+item = "QW21 ZZ length"
+value = "61"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 224
+item = "QW21 ZZ max_length"
+value = "67"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 225
+item = "QW21 DD length"
+value = "63"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 226
+item = "QW21 DD max_length"
+value = "67"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 227
+item = "QW21 KK length"
+value = "65"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 228
+item = "QW21 KK max_length"
+value = "71"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 229
+item = "QW27 SS length"
+value = "73.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 230
+item = "QW27 SS max_length"
+value = "77.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 231
+item = "QW27 ZZ length"
+value = "75.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 232
+item = "QW27 ZZ max_length"
+value = "81.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 233
+item = "QW27 DD length"
+value = "77.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 234
+item = "QW27 DD max_length"
+value = "81.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 235
+item = "QW27 KK length"
+value = "79.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 236
+item = "QW27 KK max_length"
+value = "85.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 237
+item = "QW35 SS length"
+value = "107"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 238
+item = "QW35 SS max_length"
+value = "111"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 239
+item = "QW35 ZZ length"
+value = "110"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 240
+item = "QW35 ZZ max_length"
+value = "116"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 241
+item = "QW35 DD length"
+value = "111"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 242
+item = "QW35 DD max_length"
+value = "115"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 243
+item = "QW35 KK length"
+value = "114"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 244
+item = "QW35 KK max_length"
+value = "120"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 245
+item = "QW17 t1"
+value = "1.6"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 246
+item = "QW17 t2"
+value = "1"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 247
+item = "QW21 t1"
+value = "2"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 248
+item = "QW21 t2"
+value = "1"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 249
+item = "QW27 t1"
+value = "2"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 250
+item = "QW27 t2"
+value = "1"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 251
+item = "QW35 t1"
+value = "2"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 252
+item = "QW35 t2"
+value = "1.5"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 253
+item = "QW17 r1_max"
+value = "0.4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 254
+item = "QW17 r2_max"
+value = "0.4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 255
+item = "QW17 E1"
+value = "2"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 256
+item = "QW17 E2"
+value = "4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 257
+item = "QW17 H1"
+value = "2.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 258
+item = "QW21 r1_max"
+value = "0.4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 259
+item = "QW21 r2_max"
+value = "0.4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 260
+item = "QW21 E1"
+value = "2.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 261
+item = "QW21 E2"
+value = "5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 262
+item = "QW21 H1"
+value = "3"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 263
+item = "QW27 r1_max"
+value = "0.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 264
+item = "QW27 r2_max"
+value = "0.4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 265
+item = "QW27 E1"
+value = "2.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 266
+item = "QW27 E2"
+value = "7"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 267
+item = "QW27 H1"
+value = "4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 268
+item = "QW35 r1_max"
+value = "0.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 269
+item = "QW35 r2_max"
+value = "0.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 270
+item = "QW35 E1"
+value = "2.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 271
+item = "QW35 E2"
+value = "10"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 272
+item = "QW35 H1"
+value = "4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 273
+item = "QW21 oring_do"
+value = "2.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 274
+item = "QW21 oring_width"
+value = "1.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 275
+item = "QW21 oring_tolerance"
+value = "0.15"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 276
+item = "QW21 Tmax"
+value = "4.2"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 277
+item = "QW27 oring_do"
+value = "2.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 278
+item = "QW27 oring_width"
+value = "1.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 279
+item = "QW27 oring_tolerance"
+value = "0.15"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 280
+item = "QW27 Tmax"
+value = "5.7"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 281
+item = "QW35 oring_do"
+value = "4.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 282
+item = "QW35 oring_width"
+value = "1.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 283
+item = "QW35 oring_tolerance"
+value = "0.15"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 284
+item = "QW35 Tmax"
+value = "7.6"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+# Drawn section values (data/sections.csv)
+[[dimension]]
+id = 285
+item = "17 rail r_a"
+value = "3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 286
+item = "17 rail r_b"
+value = "3.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 287
+item = "17 rail r_d"
+value = "0.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 288
+item = "17 rail r_c"
+value = "0.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 289
+item = "17 rail r_s"
+value = "1.64"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 290
+item = "17 rail r_t"
+value = "15.49"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 291
+item = "17 rail r_x0"
+value = "16.36"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 292
+item = "17 rail r_z0"
+value = "1.94"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 293
+item = "17 rail r_x1"
+value = "14.78"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 294
+item = "17 rail r_z1"
+value = "3.38"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 295
+item = "17 rail r_x2"
+value = "14.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 296
+item = "17 rail r_z2"
+value = "4.04"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 297
+item = "17 rail r_x3"
+value = "14.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 298
+item = "17 rail r_z3"
+value = "4.61"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 299
+item = "17 rail r_x4"
+value = "14.76"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 300
+item = "17 rail r_z4"
+value = "5.24"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 301
+item = "17 rail r_x5"
+value = "16.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 302
+item = "17 rail r_z5"
+value = "7.13"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 303
+item = "17 rail r_x6"
+value = "16.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 304
+item = "17 rail r_z6"
+value = "8.06"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 305
+item = "21 rail r_a"
+value = "5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 306
+item = "21 rail r_b"
+value = "5.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 307
+item = "21 rail r_d"
+value = "0.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 308
+item = "21 rail r_c"
+value = "0.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 309
+item = "21 rail r_s"
+value = "2.51"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 310
+item = "21 rail r_t"
+value = "17.08"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 311
+item = "21 rail r_x0"
+value = "18.33"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 312
+item = "21 rail r_z0"
+value = "2.87"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 313
+item = "21 rail r_x1"
+value = "16.48"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 314
+item = "21 rail r_z1"
+value = "4.67"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 315
+item = "21 rail r_x2"
+value = "16.17"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 316
+item = "21 rail r_z2"
+value = "5.41"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 317
+item = "21 rail r_x3"
+value = "16.17"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 318
+item = "21 rail r_z3"
+value = "5.72"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 319
+item = "21 rail r_x4"
+value = "16.46"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 320
+item = "21 rail r_z4"
+value = "6.44"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 321
+item = "21 rail r_x5"
+value = "18.47"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 322
+item = "21 rail r_z5"
+value = "8.66"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 323
+item = "21 rail r_x6"
+value = "18.45"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 324
+item = "21 rail r_z6"
+value = "9.38"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 325
+item = "27 rail r_a"
+value = "5.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 326
+item = "27 rail r_b"
+value = "6"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 327
+item = "27 rail r_d"
+value = "0.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 328
+item = "27 rail r_c"
+value = "1"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 329
+item = "27 rail r_s"
+value = "3.38"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 330
+item = "27 rail r_t"
+value = "18.8"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 331
+item = "27 rail r_x0"
+value = "20.87"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 332
+item = "27 rail r_z0"
+value = "3.98"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 333
+item = "27 rail r_x1"
+value = "18.72"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 334
+item = "27 rail r_z1"
+value = "6.14"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 335
+item = "27 rail r_x2"
+value = "18.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 336
+item = "27 rail r_z2"
+value = "6.92"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 337
+item = "27 rail r_x3"
+value = "18.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 338
+item = "27 rail r_z3"
+value = "7.85"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 339
+item = "27 rail r_x4"
+value = "18.72"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 340
+item = "27 rail r_z4"
+value = "8.63"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 341
+item = "27 rail r_x5"
+value = "20.89"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 342
+item = "27 rail r_z5"
+value = "10.94"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 343
+item = "27 rail r_x6"
+value = "20.9"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 344
+item = "27 rail r_z6"
+value = "12.62"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 345
+item = "35 rail r_a"
+value = "10"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 346
+item = "35 rail r_b"
+value = "10.7"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 347
+item = "35 rail r_d"
+value = "0.7"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 348
+item = "35 rail r_c"
+value = "0.8"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 349
+item = "35 rail r_s"
+value = "2.39"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 350
+item = "35 rail r_t"
+value = "31.78"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 351
+item = "35 rail r_x0"
+value = "34.06"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 352
+item = "35 rail r_z0"
+value = "3.44"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 353
+item = "35 rail r_x1"
+value = "31.37"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 354
+item = "35 rail r_z1"
+value = "5.99"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 355
+item = "35 rail r_x2"
+value = "30.9"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 356
+item = "35 rail r_z2"
+value = "7.13"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 357
+item = "35 rail r_x3"
+value = "30.9"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 358
+item = "35 rail r_z3"
+value = "9.56"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 359
+item = "35 rail r_x4"
+value = "31.39"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 360
+item = "35 rail r_z4"
+value = "10.73"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 361
+item = "35 rail r_x5"
+value = "34.4"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 362
+item = "35 rail r_z5"
+value = "13.85"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 363
+item = "35 rail r_x6"
+value = "34.4"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 364
+item = "35 rail r_z6"
+value = "16.13"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 365
+item = "QWH17CA block s_zc"
+value = "16.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 366
+item = "QWH17CA block s_a"
+value = "1"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 367
+item = "QWH17CA block s_b"
+value = "2"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 368
+item = "QWH17CA block s_zr"
+value = "16.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 369
+item = "QWH17CA block s_c"
+value = "7.58"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 370
+item = "QWH17CA block s_d"
+value = "8.53"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 371
+item = "QWH17CA block s_e1z"
+value = "11"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 372
+item = "QWH17CA block s_e2x"
+value = "24.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 373
+item = "QWH17CA block s_e2z"
+value = "10.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 374
+item = "QWH17CA block s_ux"
+value = "24.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 375
+item = "QWH17CA block s_uz"
+value = "10.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 376
+item = "QWH17CA block s_p1x"
+value = "24.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 377
+item = "QWH17CA block s_p1z"
+value = "6.75"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 378
+item = "QWH17CA block s_p2x"
+value = "24.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 379
+item = "QWH17CA block s_p2z"
+value = "3.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 380
+item = "QWH17CA block s_p3x"
+value = "23.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 381
+item = "QWH21CA block s_zc"
+value = "20.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 382
+item = "QWH21CA block s_a"
+value = "3.28"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 383
+item = "QWH21CA block s_b"
+value = "3.53"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 384
+item = "QWH21CA block s_zr"
+value = "20.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 385
+item = "QWH21CA block s_c"
+value = "9.58"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 386
+item = "QWH21CA block s_d"
+value = "10.53"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 387
+item = "QWH21CA block s_e1z"
+value = "13"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 388
+item = "QWH21CA block s_e2x"
+value = "26.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 389
+item = "QWH21CA block s_e2z"
+value = "12.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 390
+item = "QWH21CA block s_ux"
+value = "26.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 391
+item = "QWH21CA block s_uz"
+value = "12.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 392
+item = "QWH21CA block s_p1x"
+value = "26.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 393
+item = "QWH21CA block s_p1z"
+value = "8"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 394
+item = "QWH21CA block s_p2x"
+value = "26.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 395
+item = "QWH21CA block s_p2z"
+value = "4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 396
+item = "QWH21CA block s_p3x"
+value = "25.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 397
+item = "QWH27CA block s_zc"
+value = "27"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 398
+item = "QWH27CA block s_a"
+value = "6.23"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 399
+item = "QWH27CA block s_b"
+value = "7.18"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 400
+item = "QWH27CA block s_zr"
+value = "26.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 401
+item = "QWH27CA block s_c"
+value = "16.08"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 402
+item = "QWH27CA block s_d"
+value = "17.03"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 403
+item = "QWH27CA block s_e1z"
+value = "17"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 404
+item = "QWH27CA block s_e2x"
+value = "30.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 405
+item = "QWH27CA block s_e2z"
+value = "16.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 406
+item = "QWH27CA block s_ux"
+value = "30.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 407
+item = "QWH27CA block s_uz"
+value = "16.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 408
+item = "QWH27CA block s_p1x"
+value = "30.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 409
+item = "QWH27CA block s_p1z"
+value = "10.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 410
+item = "QWH27CA block s_p2x"
+value = "30.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 411
+item = "QWH27CA block s_p2z"
+value = "5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 412
+item = "QWH27CA block s_p3x"
+value = "29.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 413
+item = "QWH35CA block s_zc"
+value = "35"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 414
+item = "QWH35CA block s_a"
+value = "10.23"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 415
+item = "QWH35CA block s_b"
+value = "11.8"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 416
+item = "QWH35CA block s_zr"
+value = "34.33"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 417
+item = "QWH35CA block s_c"
+value = "26.42"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 418
+item = "QWH35CA block s_d"
+value = "27.98"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 419
+item = "QWH35CA block s_e1z"
+value = "21.67"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 420
+item = "QWH35CA block s_e2x"
+value = "49.55"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 421
+item = "QWH35CA block s_e2z"
+value = "21.27"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 422
+item = "QWH35CA block s_ux"
+value = "49.55"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 423
+item = "QWH35CA block s_uz"
+value = "20.87"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 424
+item = "QWH35CA block s_p1x"
+value = "49.55"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 425
+item = "QWH35CA block s_p1z"
+value = "12.86"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 426
+item = "QWH35CA block s_p2x"
+value = "49.55"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 427
+item = "QWH35CA block s_p2z"
+value = "5.36"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 428
+item = "QWH35CA block s_p3x"
+value = "48.05"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 429
+item = "QWW17CC block s_zc"
+value = "17"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 430
+item = "QWW17CC block s_a"
+value = "6.48"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 431
+item = "QWW17CC block s_b"
+value = "7.43"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 432
+item = "QWW17CC block s_zr"
+value = "16.5"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 433
+item = "QWW17CC block s_c"
+value = "17.08"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 434
+item = "QWW17CC block s_d"
+value = "18.03"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 435
+item = "QWW17CC block s_e1z"
+value = "11.9"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 436
+item = "QWW17CC block s_e2x"
+value = "29.38"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 437
+item = "QWW17CC block s_ux"
+value = "27.75"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 438
+item = "QWW17CC block s_p1x"
+value = "25.82"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 439
+item = "QWW17CC block s_p1z"
+value = "9.34"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 440
+item = "QWW17CC block s_p2x"
+value = "24.76"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 441
+item = "QWW17CC block s_p2z"
+value = "3.38"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 442
+item = "QWW17CC block s_p3x"
+value = "23.71"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 443
+item = "QWW17CC block s_e2z"
+value = "11"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 444
+item = "QWW17CC block s_uz"
+value = "11"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 445
+item = "QWW21CC block s_zc"
+value = "21"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 446
+item = "QWW21CC block s_a"
+value = "6.58"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 447
+item = "QWW21CC block s_b"
+value = "7.09"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 448
+item = "QWW21CC block s_zr"
+value = "20.71"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 449
+item = "QWW21CC block s_c"
+value = "16.51"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 450
+item = "QWW21CC block s_d"
+value = "17.01"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 451
+item = "QWW21CC block s_e1z"
+value = "14.6"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 452
+item = "QWW21CC block s_e2x"
+value = "32.6"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 453
+item = "QWW21CC block s_ux"
+value = "32.42"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 454
+item = "QWW21CC block s_p1x"
+value = "30.06"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 455
+item = "QWW21CC block s_p1z"
+value = "10.48"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 456
+item = "QWW21CC block s_p2x"
+value = "28.62"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 457
+item = "QWW21CC block s_p2z"
+value = "4.35"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 458
+item = "QWW21CC block s_p3x"
+value = "27.11"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 459
+item = "QWW21CC block s_e2z"
+value = "13"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 460
+item = "QWW21CC block s_uz"
+value = "13"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 461
+item = "QWW27CC block s_zc"
+value = "27"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 462
+item = "QWW27CC block s_a"
+value = "7.47"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 463
+item = "QWW27CC block s_b"
+value = "8.05"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 464
+item = "QWW27CC block s_zr"
+value = "26.64"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 465
+item = "QWW27CC block s_c"
+value = "18.74"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 466
+item = "QWW27CC block s_d"
+value = "19.31"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 467
+item = "QWW27CC block s_e1z"
+value = "19"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 468
+item = "QWW27CC block s_e2x"
+value = "38.25"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 469
+item = "QWW27CC block s_ux"
+value = "38.02"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 470
+item = "QWW27CC block s_p1x"
+value = "35.07"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 471
+item = "QWW27CC block s_p1z"
+value = "14.28"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 472
+item = "QWW27CC block s_p2x"
+value = "33.32"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 473
+item = "QWW27CC block s_p2z"
+value = "5.86"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 474
+item = "QWW27CC block s_p3x"
+value = "31.48"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 475
+item = "QWW27CC block s_e2z"
+value = "17"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 476
+item = "QWW27CC block s_uz"
+value = "17"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 477
+item = "QWW35CC block s_zc"
+value = "35"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 478
+item = "QWW35CC block s_a"
+value = "12.28"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 479
+item = "QWW35CC block s_b"
+value = "13.23"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 480
+item = "QWW35CC block s_zr"
+value = "34.5"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 481
+item = "QWW35CC block s_c"
+value = "30.78"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 482
+item = "QWW35CC block s_d"
+value = "31.73"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 483
+item = "QWW35CC block s_e1z"
+value = "23.8"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 484
+item = "QWW35CC block s_e2x"
+value = "57.72"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 485
+item = "QWW35CC block s_ux"
+value = "57.43"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 486
+item = "QWW35CC block s_p1x"
+value = "53.59"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 487
+item = "QWW35CC block s_p1z"
+value = "18.02"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 488
+item = "QWW35CC block s_p2x"
+value = "51.22"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 489
+item = "QWW35CC block s_p2z"
+value = "6.54"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 490
+item = "QWW35CC block s_p3x"
+value = "48.72"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 491
+item = "QWW35CC block s_e2z"
+value = "21"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 492
+item = "QWW35CC block s_uz"
+value = "21"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 493
+item = "QWH17CA block drill_d"
+value = "3.3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 494
+item = "QWH17CA block nipple_d"
+value = "4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 495
+item = "QWH17CA block side_d"
+value = "3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 496
+item = "QWH21CA block drill_d"
+value = "4.2"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 497
+item = "QWH21CA block nipple_d"
+value = "8"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 498
+item = "QWH21CA block side_d"
+value = "3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 499
+item = "QWH27CA block drill_d"
+value = "5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 500
+item = "QWH27CA block nipple_d"
+value = "8"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 501
+item = "QWH27CA block side_d"
+value = "3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 502
+item = "QWH35CA block drill_d"
+value = "6.8"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 503
+item = "QWH35CA block nipple_d"
+value = "8"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 504
+item = "QWH35CA block side_d"
+value = "3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 505
+item = "QWW17CC block drill_d"
+value = "3.3"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 506
+item = "QWW17CC block nipple_d"
+value = "4"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 507
+item = "QWW17CC block side_d"
+value = "3"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 508
+item = "QWW21CC block drill_d"
+value = "4.2"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 509
+item = "QWW21CC block nipple_d"
+value = "8"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 510
+item = "QWW21CC block side_d"
+value = "3"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 511
+item = "QWW27CC block drill_d"
+value = "5"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 512
+item = "QWW27CC block nipple_d"
+value = "8"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 513
+item = "QWW27CC block side_d"
+value = "3"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 514
+item = "QWW35CC block drill_d"
+value = "6.8"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 515
+item = "QWW35CC block nipple_d"
+value = "8"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 516
+item = "QWW35CC block side_d"
+value = "3"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 517
+item = "QWH17CA block hole_depth"
+value = "6"
+status = "derived"
+source = ["S129"]
+page = "129: blind drill termination estimated from the end view scaled by printed height; shared view for sizes 27 and 35"
+note = "Appearance, approximate; not T and not dimension-checked."
+
+[[dimension]]
+id = 518
+item = "QWH21CA block hole_depth"
+value = "8"
+status = "derived"
+source = ["S129"]
+page = "129: blind drill termination estimated from the end view scaled by printed height; shared view for sizes 27 and 35"
+note = "Appearance, approximate; not T and not dimension-checked."
+
+[[dimension]]
+id = 519
+item = "QWH27CA block hole_depth"
+value = "9"
+status = "derived"
+source = ["S129"]
+page = "129: blind drill termination estimated from the end view scaled by printed height; shared view for sizes 27 and 35"
+note = "Appearance, approximate; not T and not dimension-checked."
+
+[[dimension]]
+id = 520
+item = "QWH35CA block hole_depth"
+value = "12"
+status = "derived"
+source = ["S129"]
+page = "129: blind drill termination estimated from the end view scaled by printed height; shared view for sizes 27 and 35"
+note = "Appearance, approximate; not T and not dimension-checked."
