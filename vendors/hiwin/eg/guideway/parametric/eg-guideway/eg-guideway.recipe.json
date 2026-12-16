@@ -349,6 +349,10 @@
    "params": {
     "points": [
      [
+      "rail_w*2.50022/23",
+      "rail_h*0.502797/18"
+     ],
+     [
       "rail_w*3.000094/23",
       "rail_h*0.0/18"
      ],
@@ -627,6 +631,10 @@
      [
       "-(rail_w*3.000094/23)",
       "rail_h*0.0/18"
+     ],
+     [
+      "-(rail_w*2.50022/23)",
+      "rail_h*0.502797/18"
      ]
     ],
     "closed": true
@@ -738,7 +746,7 @@
    "params": {
     "points": [
      [
-      "wall_lower_width/2",
+      "wall_lower_width/2-block_w*2.309/94.0226",
       "block_bottom"
      ],
      [
@@ -814,7 +822,7 @@
       "block_bottom+wall_lower_height"
      ],
      [
-      "-wall_lower_width/2",
+      "-wall_lower_width/2+block_w*2.309/94.0226",
       "block_bottom"
      ]
     ],
@@ -2158,7 +2166,7 @@
    "params": {
     "points": [
      [
-      "wall_lower_width/2",
+      "wall_lower_width/2-block_w*2.309/94.0226",
       "block_bottom"
      ],
      [
@@ -2234,7 +2242,7 @@
       "block_bottom+wall_lower_height"
      ],
      [
-      "-wall_lower_width/2",
+      "-wall_lower_width/2+block_w*2.309/94.0226",
       "block_bottom"
      ]
     ],

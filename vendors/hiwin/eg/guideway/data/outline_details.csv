@@ -3,3 +3,5 @@ h_step,0.4028,10.737,64.4233,34.8291,S15,p.57 front section vector points,measur
 w_top_corner,1.2771,1.2771,93.2313,33.1419,S15,p.58 front section vector points,measured
 h_top_relief,0.8383,0.6709,64.4233,34.8291,S15,p.57 front section top relief vector endpoints,measured
 w_shoulder,3.1100,2.3870,94.0226,33.4875,S15,p.59 front section shoulder cubic endpoints,measured
+w_bottom_corner,2.309,1.772,94.0226,33.4875,S15,p.59 front section lower corner endpoints,measured
+w_b_top_corner,1.288,1.2881,94.0226,33.4875,S15,p.59 front section top corner endpoints,measured

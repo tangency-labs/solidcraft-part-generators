@@ -20,7 +20,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S15 | HIWIN "Linear Guideway" catalog, form G99TE24-2410 (2024), EG Series, Low Profile Ball Type (section 2-2); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.44-45 (2-2-3 model number), p.46 (2-2-4 Tables 2-2-1 and 2-2-2), p.49 (2-2-6 preload), p.54 (Tables 2-2-18, 2-2-19), p.56 (2-2-12, Table 2-2-22, Eq. 2.2), p.57-59 (2-2-13 dimension tables (1) EGH-SA/CA, (2) EGW-SA/CA, (3) EGW-SB/CB) |
 
-25 cited rows (4 approximate, 1 labelled, 7 measured, 13 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+26 cited rows (4 approximate, 1 labelled, 8 measured, 13 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -49,6 +49,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1222 | EGW corner connectors and flange outer corners (appearance, approximate) | Lower straight connectors and four-chord upper shoulders; no radius is claimed |  |  | approximate |
 | 1223 | Rail and seal-lip end profiles (appearance, approximate) | data/profile.csv; millimeters at the size-25 end-view scale | S15 | p.58 table (2) and end view | measured |
 | 1224 | EGH central top relief and EGW shoulder | data/outline_details.csv h_top_relief and w_shoulder | S15 | pp.57,59 front sections | measured |
+| 1225 | Rail bottom relief and EGW lower and upper corners | data/profile.csv rail_relief; data/outline_details.csv w_bottom_corner and w_b_top_corner | S15 | pp.58,59 front sections | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -59,13 +60,13 @@ Data tables (every row cites a source id and page):
 - `data/egw.csv`: 5 rows
 - `data/egw_walls.csv`: 10 rows
 - `data/masses.csv`: 10 rows
-- `data/outline_details.csv`: 4 rows
+- `data/outline_details.csv`: 6 rows
 - `data/params.csv`: 5 rows
-- `data/profile.csv`: 71 rows
+- `data/profile.csv`: 72 rows
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:2c1eb897ecc1ec6ca4c056394bfb5bf0e13dc2e2722938b020ed4c701a7d0fbb` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:fe741bcb67d5b39dffb9c60177c5c5522bcf49e7c11173dc1357a46467f6ce7b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -74,7 +75,7 @@ Sources hash: `sha256:2c1eb897ecc1ec6ca4c056394bfb5bf0e13dc2e2722938b020ed4c701a
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (19 rows agree, 4 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 1223, 1224.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (19 rows agree, 4 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 1223, 1224, 1225.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -97,7 +98,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:2c1eb897ecc1ec6ca4c056394bfb5bf0e13dc2e2722938b020ed4c701a7d0fbb"
+  "sources_hash": "sha256:fe741bcb67d5b39dffb9c60177c5c5522bcf49e7c11173dc1357a46467f6ce7b"
 }
 ```
 

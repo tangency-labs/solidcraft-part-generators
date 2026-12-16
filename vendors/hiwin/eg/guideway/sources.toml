@@ -272,3 +272,13 @@ source_text = "S15 printed p.57 EGH front and p.59 EGW-B front vectors"
 page = "pp.57,59 front sections"
 status = "measured"
 note = "EGH relief endpoints 105.129/105.967 and 128.450/129.288, top 352.208 and floor 352.879 pt. EGW shoulder cubic runs from (175.0393,365.1928) to (178.1493,362.8058), controls (175.4163,363.7848) and (176.6923,362.8058). Four chords retain its normalized curvature between measured slope and printed T1 underside; printed dimensions remain exact. Appearance only."
+
+[[dimension]]
+id = 1225
+item = "Rail bottom relief and EGW lower and upper corners"
+value = "data/profile.csv rail_relief; data/outline_details.csv w_bottom_corner and w_b_top_corner"
+source = ["S15"]
+source_text = "S15 printed p.58 rail end and p.59 EGW-B front section"
+page = "pp.58,59 front sections"
+status = "measured"
+note = "Rail relief endpoints (106.4175,401.4385), (107.0565,400.7995), (113.4422,400.7995), (114.0812,401.4385) pt; normalize to WR=23 and HR=18 using envelope 95.5622..124.9365 and 378.5772..401.4381. EGW lower chamfer (103.9705,381.5512) to (106.2795,383.3232); right top chamfer (183.0364,349.926) to (184.3244,351.2141). Drawn-only appearance; printed W, H, H1 and T1 remain exact."
