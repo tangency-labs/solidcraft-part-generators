@@ -1,0 +1,264 @@
+format = "solidcraft-generator/2"
+id = "cg-block"
+name = "HIWIN CG block"
+license = "Apache-2.0"
+model = "cg-block.sc"
+
+[parameters]
+series = { type = "choice", values = ["CGH", "CGW", "CGL"] }
+ordering_code = { type = "text", min = 5, max = 97, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = '{series}{ordering_code}'
+
+[rows."CGH15CA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGH20CA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGH20HA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGH25CA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGH25HA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGH30CA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGH30HA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGH35CA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGH35HA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGH45CA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGH45HA"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGL15CA"]
+source = "S146"
+page = "146"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGL25CA"]
+source = "S146"
+page = "146"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGL25HA"]
+source = "S146"
+page = "146"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGL30CA"]
+source = "S146"
+page = "146"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGL30HA"]
+source = "S146"
+page = "146"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGL35CA"]
+source = "S146"
+page = "146"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGL35HA"]
+source = "S146"
+page = "146"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGL45CA"]
+source = "S146"
+page = "146"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGL45HA"]
+source = "S146"
+page = "146"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW15CA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW20CA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW20HA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW25CA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW25HA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW30CA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW30HA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW35CA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW35HA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW45CA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW45HA"]
+source = "S147"
+page = "147"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW15CC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW20CC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW20HC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW25CC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW25HC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW30CC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW30HC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW35CC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW35HC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW45CC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"
+
+[rows."CGW45HC"]
+source = "S148"
+page = "148"
+status = "needs_review"
+note = "Printed block features; raceways not modeled"

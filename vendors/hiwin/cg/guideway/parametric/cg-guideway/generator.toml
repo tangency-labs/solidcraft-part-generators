@@ -1,0 +1,47 @@
+format = "solidcraft-generator/2"
+id = "cg-guideway"
+name = "HIWIN CG rail"
+license = "Apache-2.0"
+model = "cg-guideway.sc"
+
+[parameters]
+ordering_code = { type = "text", min = 5, max = 97, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = 'CGR{ordering_code}'
+
+[rows."CGR15"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways not modeled"
+
+[rows."CGR20"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways not modeled"
+
+[rows."CGR25"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways not modeled"
+
+[rows."CGR30"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways not modeled"
+
+[rows."CGR35"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways not modeled"
+
+[rows."CGR45"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways not modeled"

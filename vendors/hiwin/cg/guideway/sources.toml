@@ -1,0 +1,103 @@
+[[source]]
+id = "S133"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "133 (printed); PDF page 136"
+
+[[source]]
+id = "S144"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "144 (printed); PDF page 147"
+
+[[source]]
+id = "S145"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "145 (printed); PDF page 148"
+
+[[source]]
+id = "S146"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "146 (printed); PDF page 149"
+
+[[source]]
+id = "S147"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "147 (printed); PDF page 150"
+
+[[source]]
+id = "S148"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "148 (printed); PDF page 151"
+
+[[source]]
+id = "S149"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "149 (printed); PDF page 152"
+
+[[dimension]]
+id = "cg-dimensions-1"
+item = "Block, rail and assembly dimensions and published masses"
+source = ["S145", "S146", "S147", "S148"]
+status = "labelled"
+note = "Transcription of dimension tables. The labels of the block and end drawings define what each value measures: G is the grease nipple beyond the end face, H2 its axis below the top, H3 and K2 the side lubrication port, K1 the top port from the nearest mounting hole, T the ground side face, T1 the flange underside, L1 the body between the end caps."
+
+[[source]]
+id = "S141"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "141 (printed); PDF page 144"
+
+[[dimension]]
+id = "cg-dimensions-2"
+item = "Overall block length with standard and double seals"
+source = ["S141"]
+status = "labelled"
+note = "Table 2-8-18. DD+CS differs from DD for sizes 30 and 35. Total length does not establish seal extension at each end."
+
+[[dimension]]
+id = "cg-dimensions-3"
+item = "Cover strip and end jig dimensions"
+source = ["S149"]
+status = "labelled"
+note = "Section (6): H3, HC, H2, N, N1, N2, B and B1 for all six sizes, separately for standard plastic and optional metal end jigs. HC is the rail height with cover strip. No metal jig ordering selector is printed on page 133."
+
+[[dimension]]
+id = "cg-dimensions-4"
+item = "Bottom-rail end-view scale audit"
+source = ["S149"]
+status = "measured"
+note = "Section (5), clip [201,108,250,157] page points, top-left origin. Outline stroke 0.5 pt; bounds 46.0041 by 47.2682 pt. data/end-view-scales.csv records WR/HR two-axis calibration for each size and half-stroke uncertainty at the mean isotropic scale. These are drawing measurements, not printed dimensions. No back-solve, shape reconstruction or drawing match claimed."
+
+[[dimension]]
+id = "cg-bolt-caps"
+item = "Rail mounting-hole bolt-cap diameter D and thickness H, table 2-8-17"
+source = ["S141"]
+status = "labelled"
+note = "Caps are included with top-mounted rails. CS replaces caps; RC uses a separate reinforced cap. Standard cap dimensions are listed for plain R rails and assemblies. Caps are accessories and are not modeled: the checker reports them as declared gaps."
+
+[[dimension]]
+id = "cg-appearance"
+item = "Lubrication ports, grease nipple diameter, end cap step, side face recess, bolt pockets and flange end cap width"
+source = ["S145", "S146", "S147", "S148"]
+status = "approximate"
+note = "Not printed. Port diameter 3 mm and depth 1 mm, nipple diameter 4 mm, end caps 0.5 mm below the top, side faces recessed 0.5 mm below T, pocket width 1.6 M kept inside L1, and flange-type end caps as wide as the square block of the same size. They only carry the printed positions; their own sizes are not guaranteed."
+
+[[dimension]]
+id = "cg-double-seal-placement"
+item = "Where the extra length of double seals sits on the block"
+source = ["S141"]
+status = "approximate"
+note = "Table 2-8-18 prints the overall length with double seals only. The model lengthens both ends equally, so mounting holes stay centered."
+
+[[dimension]]
+id = "cg-block-end-views"
+item = "Block end-view overlay regions on pages 145-148"
+source = ["S145", "S146", "S147", "S148"]
+status = "measured"
+note = "Bounds of each page's end view in page points, top-left origin, from 0.5 pt strokes: p.145 [121.02, 347.28, 212.77, 419.37], p.146 [87.81, 350.12, 179.71, 413.14], p.147 [115.22, 340.51, 243.56, 402.11], p.148 [84.69, 344.52, 213.63, 406.41]. One schematic view serves all sizes on its page; calibrated by W and H, its horizontal to vertical scale ratio runs from 0.87 to 1.09. No printed value is taken from it."
