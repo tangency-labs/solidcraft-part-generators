@@ -5,6 +5,7 @@ SolidCraft is not run here. `params` mirrors the Rhai reader's formulas so that
 the recipe's expressions can be evaluated; CI proves the reader itself.
 """
 import ast
+from functools import lru_cache
 import csv
 import importlib.util
 import json
@@ -93,6 +94,11 @@ def params(part):
     return p
 
 
+@lru_cache(maxsize=1024)
+def expression(expr):
+    return ast.parse(expr, mode='eval').body
+
+
 def value(expr, p):
     """Evaluate a recipe expression: numbers, parameter names and + - * /."""
     if isinstance(expr, (int, float)):
@@ -109,7 +115,7 @@ def value(expr, p):
                ast.Mult: lambda a, b: a*b, ast.Div: lambda a, b: a/b}
         return ops[type(node.op)](walk(node.left), walk(node.right))
 
-    return walk(ast.parse(expr, mode='eval').body)
+    return walk(expression(expr))
 
 
 def rows():
@@ -123,7 +129,13 @@ def features(configuration):
 
 
 def loops(p):
+    return _loops(tuple(sorted(p.items())))
+
+
+@lru_cache(maxsize=512)
+def _loops(items):
     """sketch name -> closed point loops in sketch coordinates (arcs through their mid point)."""
+    p = dict(items)
     result, ends, points, name = {}, {}, [], None
     counts = {}
 

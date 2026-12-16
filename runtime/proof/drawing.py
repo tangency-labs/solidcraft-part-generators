@@ -1,9 +1,9 @@
 """The source drawing: fetch the vendor's public PDF into the local proof folder, read one drawing's outline from its vector paths
-and put it in millimetres at the drawing's own scale.
+and put it in millimeters at the drawing's own scale.
 
 A generator's src/proof.py says where the drawing is (`drawing(code)`): the source PDF URL, the page index, a clip rectangle in
 page points (top-left origin, as `tools/proof strokes` prints them), the line width of the part outline (vendor drawings draw the
-outline thicker than dimension lines) and the printed overall size the scale is taken from. The outline's bounding box centre is
+outline thicker than dimension lines) and the printed overall size the scale is taken from. The outline's bounding box center is
 the origin, y up; `origin_mm` moves it where the part's own origin is.
 """
 from __future__ import annotations
@@ -25,7 +25,7 @@ def fetch(url: str, folder: Path) -> Path:
 
 def strokes(pdf: Path, page: int, clip) -> list[dict]:
     """Stroke groups inside the clip: width, count of paths and segments, bounding box. The part outline is usually the group
-    whose box is the part's size; dimension and centre lines are thinner."""
+    whose box is the part's size; dimension and center lines are thinner."""
     g = collections.defaultdict(list)
     for p in page_paths(str(pdf), page):
         if p["op"] in ("stroke", "fillstroke") and in_clip(p, clip):

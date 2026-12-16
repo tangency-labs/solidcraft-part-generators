@@ -1,10 +1,14 @@
-MGN12H2R3000	p.85 maximum single rail length exceeded
-MGN7C1R700	p.85 maximum single rail length exceeded
+MGN12H2R3000	MGNR12 max single length is 2000 mm
+MGN7C1R700	MGNR7 max single length is 600 mm
 MGN12HE2R300Z0C	`MGN12HE2R300Z0C` is not a HIWIN MGN miniature rail sets ordering code
-MGN12H2R300EZ0C	script failed: line 49, column 27: refuse() takes "invalid" or "not_modelled", not "unsupported"
-MGN12H2R300Z0CII	script failed: line 49, column 27: refuse() takes "invalid" or "not_modelled", not "unsupported"
-MGN12H2R300Z0CI	script failed: line 49, column 27: refuse() takes "invalid" or "not_modelled", not "unsupported"
+MGN12H2R300EZ0C	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol
+MGN12H2R300Z0CII	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol
+MGN12H2R300Z0CI	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol
 MGN12H2R300Z0C+EL	`MGN12H2R300Z0C+EL` is not a HIWIN MGN miniature rail sets ordering code
-MGN12H4R100	blocks do not fit on rail
-MGN12H5R600	one to four blocks supported
-MGN12H2R300NONE	script failed: line 49, column 27: refuse() takes "invalid" or "not_modelled", not "unsupported"
+MGN12H4R100	blocks do not fit on rail (10 mm illustration spacing)
+MGN12H5R600	supported block count is one to four
+MGN12H2R300NONE	p.78 MGN set model-number grammar: unsupported suffix
+MGN12C0R300	supported block count is one to four
+MGN12C1R1	p.85 rail must accommodate mounting holes
+MGN7C1R100	p.82 table 2-4-9 lists bolt caps for MGN12 and MGN15 only
+MGN12C1R300Q	p.78 MGN set model-number grammar: unsupported suffix
