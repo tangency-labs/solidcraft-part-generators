@@ -24,3 +24,5 @@ QHH45HA4R465ZAC	p.94: the ordered blocks with their grease nipples do not fit on
 QHW25CAE2R1600EZAPMII+KK/E2+RC	p.94: special block or rail E has no printed dimensions; not modeled
 QHH25CA0R640ZAC	p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
 QHH25CA2R640C	p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
+QHH20HBZAC	pp.103-106: this block/load/mounting combination is not listed
+QHR20R99C	p.95 table 2-5-3: rail length must be 100-4000 mm
