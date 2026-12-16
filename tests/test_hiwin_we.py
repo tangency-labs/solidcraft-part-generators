@@ -540,6 +540,24 @@ class BottomRailProof(unittest.TestCase):
                              'X/Y scale ratio 1.010000', 'Half-stroke uncertainty'):
                     self.assertIn(text, notes)
 
+    def test_square_underside_survives_schematic_drift(self):
+        from unittest.mock import patch
+        from hiwin_we_test import proof
+        # p.73 underside is at 3.659 mm, below H1 minus one stroke.
+        underside = ['l', [(-29.978, 3.659), (-23.124, 3.659)]]
+        rail_base = ['l', [(-20, 0), (-6, 0)]]
+        result = dict(segments=[underside, rail_base], stroke_mm=.2942,
+                      all_paths_mm=[], clip_mm=[(-31, 0), (31, 27)])
+        with patch('runtime.proof.drawing.outline', return_value=result):
+            actual = proof.outline('WEH27CAZAP', None, proof.drawing('WEH27CAZAP'))
+        self.assertEqual(actual['segments'], [['l', [(3.659, -29.978), (3.659, -23.124)]]])
+
+    def test_rail_clip_contains_drawn_base(self):
+        from hiwin_we_test import proof
+        view = proof.drawing('WER27R1000P')
+        self.assertLess(view['clip'][1], 590.3973)
+        self.assertGreater(view['clip'][3], 590.3981)
+
     def test_outline_swaps_both_vectors_and_raster_axes(self):
         from unittest.mock import patch
         from types import ModuleType

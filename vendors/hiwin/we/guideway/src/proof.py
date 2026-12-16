@@ -53,7 +53,7 @@ DRAWINGS.update({
 R_RAIL_VIEWS = {
     17: [221, 164.9, 268.5, 178.6],
     21: [224, 353.3, 270.6, 367.4],
-    27: [208.3, 568.7, 269.5, 590.3],
+    27: [208.3, 568.7, 269.5, 590.5],
 }
 
 
@@ -100,7 +100,9 @@ def outline(code, pdf, spec):
     part = parse(code)
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         spec['size_mm'], spec['origin_mm'])
-    floor = None if part.kind == 'rail' else float(drawn_block_spec(model_of(part))['H1']) - result.get('stroke_mm', 0)
+    # Keep the underside despite schematic drift below printed H1. One stroke
+    # was too narrow for the p.73 line and silently removed the whole edge.
+    floor = None if part.kind == 'rail' else float(drawn_block_spec(model_of(part))['H1']) - 2 * result.get('stroke_mm', 0)
 
     def swap(point):
         return (point[1], point[0])
