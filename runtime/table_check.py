@@ -26,6 +26,12 @@ def normalize(value):
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
     value = re.sub(r'\s+', '', str(value))
+    if rule.get('parenthetical_maximum'):
+        # The leading dimension excludes the separately printed maximum with seals.
+        match = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)\([0-9]+(?:\.[0-9]+)?\)', value)
+        if not match:
+            return ('unexpected notation', value)
+        return normalize(match[1])
     prefixes = rule.get('strip_prefix', [])
     if rule.get('thread'):
         prefixes = [rule['thread']]
@@ -124,7 +130,7 @@ def table_rows(cells, spec):
     header_ys = []
     for header in set(headers.values()) | set(spec.get('anchors', [])) | {spec.get('key_header', 'Model No.')}:
         hits = [(x, y) for x, y, text in cells
-                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or header == spec.get('key_header', 'Model No.')) and normalize(text) == normalize(header)]
+                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or (header == spec.get('key_header', 'Model No.') and header not in spec.get('header_bands', {}))) and normalize(text) == normalize(header)]
         if len(hits) != 1:
             raise ValueError(f'header {header!r}: expected one origin, found {len(hits)}; set header_y')
         centers[header] = hits[0][0]

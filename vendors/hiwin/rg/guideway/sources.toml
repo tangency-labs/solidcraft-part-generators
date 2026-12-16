@@ -10,6 +10,7 @@ clean_room = "Clean-room: only public catalogue pages and PDFs from the manufact
 id = "S17"
 catalogue = "HIWIN \"Linear Guideway\" catalogue, form G99TE24-2410 (2024), RG Series, High Rigidity Roller Type (section 2-9); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "p.152-153 (2-9-3 model number), p.153-154 (2-9-4 Tables 2-9-2 and 2-9-3), p.154-156 (2-9-5 accuracy Tables 2-9-4 to 2-9-11), p.156-157 (2-9-6 preload, Tables 2-9-13, 2-9-14), p.160-161 (2-9-8 dust-proof accessories, Tables 2-9-18, 2-9-22), p.165 (2-9-12, Table 2-9-29), p.166 (2-9-13 table (1) RGH-CA/HA), p.168 (table (3) RGW-CC/HC); p.167, 169, 170 (RGL, RGS, RGF) read but not drawn"
 
 [[dimension]]

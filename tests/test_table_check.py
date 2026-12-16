@@ -25,6 +25,21 @@ class TableCheckTests(unittest.TestCase):
                          table_rows(self.cells(),spec),spec,'hiwin.eg.guideway')
         self.assertEqual(errors, ['hiwin.eg.guideway, data/blocks.csv, EGW15SA, H2, 7.5, 5.5, page 58'])
 
+    def test_explicit_key_band_excludes_drawing_label(self):
+        spec = self.spec()
+        spec['header_bands'] = {'Model No.': [99, 101]}
+        cells = self.cells() + [(10, 150, 'Model No.')]
+        self.assertEqual(table_rows(cells, spec)['EGW15CA']['H2'], '5.5')
+
+    def test_parenthetical_maximum_keeps_base_dimension(self):
+        from runtime.table_check import printed_value
+        rule = {'parenthetical_maximum': True}
+        self.assertEqual(printed_value('68.0 (70.4)', rule), normalize('68'))
+        self.assertNotEqual(printed_value('69.0 (70.4)', rule), normalize('68'))
+        self.assertNotEqual(printed_value('68.0 (70.4)', rule), normalize('70.4'))
+        for malformed in ['68', '68 (unknown)', '68 (70) extra']:
+            self.assertIsInstance(printed_value(malformed, rule), tuple)
+
     def test_missing_header_fails(self):
         with self.assertRaises(ValueError):
             table_rows(self.cells()[1:],self.spec())

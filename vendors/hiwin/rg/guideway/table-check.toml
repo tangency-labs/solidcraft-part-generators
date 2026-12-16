@@ -1,0 +1,348 @@
+# Printed L1 and K1 values uniquely identify block rows, including split model names.
+# Shared cells are at most 7.1 PDF points from their two load-class rows.
+
+[[table]]
+csv = "data/rgh.csv"
+source = "S17"
+page = 166
+pdf_page = 169
+key_template = "{L1_ca}"
+row_pattern = "[0-9]+(?:\\.[0-9]+)?"
+key_header = "L1"
+header_y = [275, 276]
+body_y = [50, 260]
+shared_distance = 8
+anchors = ["Model No.", "H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Model No." = [296, 297]
+L1 = [275, 276]
+K1 = [275, 276]
+WR = [275, 276]
+Block = [288, 290]
+Rail = [288, 290]
+MR = [288, 290]
+MP = [288, 290]
+MY = [288, 290]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C_ca" = "C"
+"L1_ca" = "L1"
+"L_ca" = "L"
+"M" = "Mxl"
+[table.value_templates]
+M = "{M}x{l}"
+
+[[table]]
+csv = "data/rgh.csv"
+source = "S17"
+page = 166
+pdf_page = 169
+key_template = "{L1_ha}"
+row_pattern = "[0-9]+(?:\\.[0-9]+)?"
+key_header = "L1"
+header_y = [275, 276]
+body_y = [50, 260]
+shared_distance = 8
+anchors = ["Model No.", "H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Model No." = [296, 297]
+L1 = [275, 276]
+K1 = [275, 276]
+WR = [275, 276]
+Block = [288, 290]
+Rail = [288, 290]
+MR = [288, 290]
+MP = [288, 290]
+MY = [288, 290]
+[table.columns]
+"C_ha" = "C"
+"L1_ha" = "L1"
+"L_ha" = "L"
+
+[[table]]
+csv = "data/supplement.csv"
+source = "S17"
+page = 166
+pdf_page = 169
+key_template = "{K1}"
+row_pattern = "[0-9]+(?:\\.[0-9]+)?"
+key_header = "K1"
+header_y = [275, 276]
+body_y = [50, 260]
+shared_distance = 8
+row_page = "p.166 table (1)"
+anchors = ["Model No.", "H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Model No." = [296, 297]
+L1 = [275, 276]
+K1 = [275, 276]
+WR = [275, 276]
+Block = [288, 290]
+Rail = [288, 290]
+MR = [288, 290]
+MP = [288, 290]
+MY = [288, 290]
+[table.columns]
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"block_kg" = "Block"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S17"
+page = 166
+pdf_page = 169
+key_template = "{WR}"
+row_pattern = "[0-9]+"
+key_header = "WR"
+header_y = [275, 276]
+body_y = [50, 260]
+shared_distance = 8
+anchors = ["Model No.", "H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Model No." = [296, 297]
+L1 = [275, 276]
+K1 = [275, 276]
+WR = [275, 276]
+Block = [288, 290]
+Rail = [288, 290]
+MR = [288, 290]
+MP = [288, 290]
+MY = [288, 290]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"Es" = "E"
+"bolt" = "(mm)"
+
+[[table]]
+csv = "data/rgw.csv"
+source = "S17"
+page = 168
+pdf_page = 171
+key_template = "{L1_cc}"
+row_pattern = "[0-9]+(?:\\.[0-9]+)?"
+key_header = "L1"
+header_y = [275, 276]
+body_y = [50, 260]
+shared_distance = 8
+anchors = ["Model No.", "H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail", "C1", "T1"]
+[table.header_bands]
+"Model No." = [296, 297]
+L1 = [275, 276]
+K1 = [275, 276]
+WR = [275, 276]
+Block = [288, 290]
+Rail = [288, 290]
+MR = [288, 290]
+MP = [288, 290]
+MY = [288, 290]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"C1" = "C1"
+"M" = "M"
+"T" = "T"
+"T1" = "T1"
+"L1_cc" = "L1"
+"L_cc" = "L"
+
+[[table]]
+csv = "data/rgw.csv"
+source = "S17"
+page = 168
+pdf_page = 171
+key_template = "{L1_hc}"
+row_pattern = "[0-9]+(?:\\.[0-9]+)?"
+key_header = "L1"
+header_y = [275, 276]
+body_y = [50, 260]
+shared_distance = 8
+anchors = ["Model No.", "H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail", "C1", "T1"]
+[table.header_bands]
+"Model No." = [296, 297]
+L1 = [275, 276]
+K1 = [275, 276]
+WR = [275, 276]
+Block = [288, 290]
+Rail = [288, 290]
+MR = [288, 290]
+MP = [288, 290]
+MY = [288, 290]
+[table.columns]
+"L1_hc" = "L1"
+"L_hc" = "L"
+
+[[table]]
+csv = "data/supplement.csv"
+source = "S17"
+page = 168
+pdf_page = 171
+key_template = "{K1}"
+row_pattern = "[0-9]+(?:\\.[0-9]+)?"
+key_header = "K1"
+header_y = [275, 276]
+body_y = [50, 260]
+shared_distance = 8
+row_page = "p.168 table (3)"
+anchors = ["Model No.", "H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail", "C1", "T1"]
+[table.header_bands]
+"Model No." = [296, 297]
+L1 = [275, 276]
+K1 = [275, 276]
+WR = [275, 276]
+Block = [288, 290]
+Rail = [288, 290]
+MR = [288, 290]
+MP = [288, 290]
+MY = [288, 290]
+[table.columns]
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"block_kg" = "Block"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/dust.csv"
+source = "S17"
+page = 161
+pdf_page = 164
+key_template = "RG{size_load}"
+row_pattern = "RG[0-9]+[CH]"
+key_header = "Size"
+header_y = [259, 260]
+body_y = [40, 250]
+shared_distance = 8
+[table.header_bands]
+"Model No." = [296, 297]
+Size = [266, 267]
+L1 = [275, 276]
+K1 = [275, 276]
+WR = [275, 276]
+Block = [288, 290]
+Rail = [288, 290]
+MR = [288, 290]
+MP = [288, 290]
+MY = [288, 290]
+[table.columns]
+"SS" = "SS"
+"ZZ" = "ZZ"
+"DD" = "DD"
+"KK" = "KK"
+
+[table.rules.SS]
+parenthetical_maximum = true
+[table.rules.ZZ]
+parenthetical_maximum = true
+[table.rules.DD]
+parenthetical_maximum = true
+[table.rules.KK]
+parenthetical_maximum = true
+
+# Read the corresponding end of the printed range, shared by all block types.
+[[table]]
+csv = "data/params.csv"
+source = "S17"
+page = 153
+pdf_page = 156
+row_page = "p.153 Table 2-9-2 (rail length 100 ~ 4000)"
+key_template = "28"
+row_pattern = "28"
+key_header = "Height"
+header_y = [498, 510]
+body_y = [459, 462]
+anchors = ["Main Applications"]
+[table.header_bands]
+Height = [504, 505]
+[table.columns]
+value = "Length"
+
+# Read the corresponding end of the printed range, shared by all block types.
+[[table]]
+csv = "data/params.csv"
+source = "S17"
+page = 153
+pdf_page = 156
+row_page = "p.165 Table 2-9-29 (Max. Length); p.153 Table 2-9-2"
+key_template = "90"
+row_pattern = "90"
+key_header = "Height"
+header_y = [498, 510]
+body_y = [417, 420]
+anchors = ["Main Applications"]
+[table.header_bands]
+Height = [504, 505]
+[table.columns]
+value = "Length"
+
+# Transposed rail-length table: each CSV size selects its printed model column.
+[[table]]
+csv = "data/rails.csv"
+source = "S17"
+page = 165
+pdf_page = 168
+key_template = "Pitch(P)"
+row_pattern = "Pitch\\(P\\)"
+key_header = "Item"
+header_y = [270, 272]
+body_y = [127, 130]
+label_column = "size"
+value_column = "P"
+[table.columns]
+"15" = "RGR15"
+"20" = "RGR20"
+"25" = "RGR25"
+"30" = "RGR30"
+"35" = "RGR35"
+"45" = "RGR45"
+"55" = "RGR55"
+"65" = "RGR65"
+
+# Transposed rail-length table: each CSV size selects its printed model column.
+[[table]]
+csv = "data/rails.csv"
+source = "S17"
+page = 165
+pdf_page = 168
+key_template = "DistancetoEnd(E"
+row_pattern = "DistancetoEnd\\(E"
+key_header = "Item"
+header_y = [270, 272]
+body_y = [113, 116]
+label_column = "size"
+value_column = "Es"
+[table.columns]
+"15" = "RGR15"
+"20" = "RGR20"
+"25" = "RGR25"
+"30" = "RGR30"
+"35" = "RGR35"
+"45" = "RGR45"
+"55" = "RGR55"
+"65" = "RGR65"
+# The final parenthesis of the split Es row label falls inside the first value span.
+[table.rules."15"]
+strip_prefix = [")"]
