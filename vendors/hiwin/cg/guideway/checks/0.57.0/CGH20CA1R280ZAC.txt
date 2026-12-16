@@ -1,0 +1,109 @@
+== CGH20CA1R280ZAC
+PASS      rail.WR                                       spec        20  got    20.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      rail.HR                                       spec     20.55  got    20.5500  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      rail.D                                        spec       9.5  got     9.5000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      rail.h                                        spec       8.5  got     8.5000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      rail.d                                        spec         6  got     6.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      rail.P                                        spec        60  got    60.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      rail.E                                        spec        20  got    20.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      rail.L                                        spec       280  got   280.0000  +-1e-06  [S144 p.144 equation 2.1] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+GAP       bolt_cap.D                                    spec      9.65  got          -           [S141 p.141] DECLARED GAP: rail hole caps are an accessory and are not modeled.
+GAP       bolt_cap.H                                    spec       2.5  got          -           [S141 p.141] DECLARED GAP: rail hole caps are an accessory and are not modeled.
+GAP       rail_kg_m (kg/m)                              spec      2.48  got          -           [S145 p.145] DECLARED GAP: no stated material density source; no mass match claimed.
+PASS      rail vertical cylinder radius group count     spec         2  got          2           [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail vertical cylinder axis count             spec        10  got         10           [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail mounting station count                   spec         5  got          5           [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail depth station count                      spec         5  got          5           [S145 p.145]
+PASS      rail depth 1 station                          spec        20  got    20.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail depth 1                                  spec       8.5  got     8.5000  +-1e-06  [S145 p.145]
+PASS      rail depth 2 station                          spec        80  got    80.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail depth 2                                  spec       8.5  got     8.5000  +-1e-06  [S145 p.145]
+PASS      rail depth 3 station                          spec       140  got   140.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail depth 3                                  spec       8.5  got     8.5000  +-1e-06  [S145 p.145]
+PASS      rail depth 4 station                          spec       200  got   200.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail depth 4                                  spec       8.5  got     8.5000  +-1e-06  [S145 p.145]
+PASS      rail depth 5 station                          spec       260  got   260.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail depth 5                                  spec       8.5  got     8.5000  +-1e-06  [S145 p.145]
+PASS      rail hole 1 from first end                    spec        20  got    20.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail hole 1 on centerline                     spec         0  got    -0.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail hole 2 from first end                    spec        80  got    80.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail hole 2 on centerline                     spec         0  got    -0.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail hole 3 from first end                    spec       140  got   140.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail hole 3 on centerline                     spec         0  got    -0.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail hole 4 from first end                    spec       200  got   200.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail hole 4 on centerline                     spec         0  got    -0.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail hole 5 from first end                    spec       260  got   260.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail hole 5 on centerline                     spec         0  got     0.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail d cylinder count                         spec         5  got          5           [S145 p.145]
+PASS      rail hole 1 d                                 spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      rail hole 2 d                                 spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      rail hole 3 d                                 spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      rail hole 4 d                                 spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      rail hole 5 d                                 spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      rail D cylinder count                         spec         5  got          5           [S145 p.145]
+PASS      rail hole 1 D                                 spec       9.5  got     9.5000  +-1e-06  [S145 p.145]
+PASS      rail hole 2 D                                 spec       9.5  got     9.5000  +-1e-06  [S145 p.145]
+PASS      rail hole 3 D                                 spec       9.5  got     9.5000  +-1e-06  [S145 p.145]
+PASS      rail hole 4 D                                 spec       9.5  got     9.5000  +-1e-06  [S145 p.145]
+PASS      rail hole 5 D                                 spec       9.5  got     9.5000  +-1e-06  [S145 p.145]
+PASS      rail last end distance                        spec        20  got    20.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail bore 1 opens from bottom to counterbore  spec      True  got       True           [S145 p.145]
+PASS      rail bore 2 opens from bottom to counterbore  spec      True  got       True           [S145 p.145]
+PASS      rail bore 3 opens from bottom to counterbore  spec      True  got       True           [S145 p.145]
+PASS      rail bore 4 opens from bottom to counterbore  spec      True  got       True           [S145 p.145]
+PASS      rail bore 5 opens from bottom to counterbore  spec      True  got       True           [S145 p.145]
+PASS      rail counterbore count                        spec         5  got          5           [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail counterbore 1 from first end             spec        20  got    20.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail counterbore 1 on centerline              spec         0  got     0.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail counterbore 2 from first end             spec        80  got    80.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail counterbore 2 on centerline              spec         0  got     0.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail counterbore 3 from first end             spec       140  got   140.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail counterbore 3 on centerline              spec         0  got     0.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail counterbore 4 from first end             spec       200  got   200.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail counterbore 4 on centerline              spec         0  got     0.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail counterbore 5 from first end             spec       260  got   260.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      rail counterbore 5 on centerline              spec         0  got     0.0000  +-1e-06  [S144 p.144 table 2-8-25 and equation 2.1]
+PASS      block 1 block.H                               spec        30  got    30.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.H1                              spec      4.65  got     4.6500  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.N                               spec        12  got    12.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.W                               spec        44  got    44.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.B                               spec        32  got    32.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.B1                              spec         6  got     6.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.C                               spec        36  got    36.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.L1                              spec      52.5  got    52.5000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.L                               spec      74.9  got    74.9000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.G                               spec         6  got     6.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.K1                              spec     12.45  got    12.4500  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.K2                              spec       5.5  got     5.5000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.T                               spec         8  got     8.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.H2                              spec       3.7  got     3.7000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.H3                              spec         4  got     4.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.M                               spec         5  got     5.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block 1 block.l                               spec         6  got     6.0000  +-1e-06  [S145 p.145] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+GAP       block 1 block_kg (kg)                         spec      0.25  got          -           [S145 p.145] DECLARED GAP: no stated material density source; no mass match claimed.
+PASS      block 1 block.N right                         spec        12  got    12.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block.K1 far end                      spec     12.45  got    12.4500  +-1e-06  [S145 p.145]
+PASS      block 1 block.K2 far end                      spec       5.5  got     5.5000  +-1e-06  [S145 p.145]
+PASS      block 1 block mounting hole count             spec         4  got          4           [S145 p.145]
+PASS      block 1 block hole 1 X                        spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 1 Y                        spec     19.45  got    19.4500  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 1 diameter                 spec         5  got     5.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 1 depth                    spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 2 X                        spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 2 Y                        spec     55.45  got    55.4500  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 2 diameter                 spec         5  got     5.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 2 depth                    spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 3 X                        spec        38  got    38.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 3 Y                        spec     19.45  got    19.4500  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 3 diameter                 spec         5  got     5.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 3 depth                    spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 4 X                        spec        38  got    38.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 4 Y                        spec     55.45  got    55.4500  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 4 diameter                 spec         5  got     5.0000  +-1e-06  [S145 p.145]
+PASS      block 1 block hole 4 depth                    spec         6  got     6.0000  +-1e-06  [S145 p.145]
+PASS      block 1 N from rail left                      spec        12  got    12.0000  +-1e-06  [S145 p.145]
+PASS      block 1 N from rail right                     spec        12  got    12.0000  +-1e-06  [S145 p.145]
+PASS      block 1 within rail ends                      spec      True  got       True           [S144 p.144]
+PASS      assembly closed body count                    spec         2  got          2           [S145 p.145]
+PASS      assembly block count                          spec         1  got          1           [S145 p.145]
+103/103 passed, 4 declared gaps (GAP rows: shown, not counted)

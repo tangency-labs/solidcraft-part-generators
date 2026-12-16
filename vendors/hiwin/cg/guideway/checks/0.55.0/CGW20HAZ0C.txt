@@ -1,0 +1,40 @@
+== CGW20HAZ0C
+PASS      block.H                    spec        30  got    30.0000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.H1                   spec      4.65  got     4.6500  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.N                    spec      21.5  got    21.5000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.W                    spec        63  got    63.0000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.B                    spec        53  got    53.0000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.B1                   spec         5  got     5.0000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.C                    spec        40  got    40.0000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.L1                   spec      68.5  got    68.5000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.L                    spec      90.9  got    90.9000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.G                    spec         6  got     6.0000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.K1                   spec     18.45  got    18.4500  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.K2                   spec       5.5  got     5.5000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.T                    spec       6.5  got     6.5000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.T1                   spec       7.7  got     7.7000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.H2                   spec       3.7  got     3.7000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.H3                   spec         4  got     4.0000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+PASS      block.M                    spec         6  got     6.0000  +-1e-06  [S147 p.147] Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.
+GAP       block_kg (kg)              spec      0.47  got          -           [S147 p.147] DECLARED GAP: no stated material density source; no mass match claimed.
+PASS      block.N right              spec      21.5  got    21.5000  +-1e-06  [S147 p.147]
+PASS      block.K1 far end           spec     18.45  got    18.4500  +-1e-06  [S147 p.147]
+PASS      block.K2 far end           spec       5.5  got     5.5000  +-1e-06  [S147 p.147]
+PASS      block mounting hole count  spec         4  got          4           [S147 p.147]
+PASS      block hole 1 X             spec         5  got     5.0000  +-1e-06  [S147 p.147]
+PASS      block hole 1 Y             spec     25.45  got    25.4500  +-1e-06  [S147 p.147]
+PASS      block hole 1 diameter      spec         6  got     6.0000  +-1e-06  [S147 p.147]
+PASS      block hole 1 depth         spec       7.7  got     7.7000  +-1e-06  [S147 p.147]
+PASS      block hole 2 X             spec         5  got     5.0000  +-1e-06  [S147 p.147]
+PASS      block hole 2 Y             spec     65.45  got    65.4500  +-1e-06  [S147 p.147]
+PASS      block hole 2 diameter      spec         6  got     6.0000  +-1e-06  [S147 p.147]
+PASS      block hole 2 depth         spec       7.7  got     7.7000  +-1e-06  [S147 p.147]
+PASS      block hole 3 X             spec        58  got    58.0000  +-1e-06  [S147 p.147]
+PASS      block hole 3 Y             spec     25.45  got    25.4500  +-1e-06  [S147 p.147]
+PASS      block hole 3 diameter      spec         6  got     6.0000  +-1e-06  [S147 p.147]
+PASS      block hole 3 depth         spec       7.7  got     7.7000  +-1e-06  [S147 p.147]
+PASS      block hole 4 X             spec        58  got    58.0000  +-1e-06  [S147 p.147]
+PASS      block hole 4 Y             spec     65.45  got    65.4500  +-1e-06  [S147 p.147]
+PASS      block hole 4 diameter      spec         6  got     6.0000  +-1e-06  [S147 p.147]
+PASS      block hole 4 depth         spec       7.7  got     7.7000  +-1e-06  [S147 p.147]
+37/37 passed, 1 declared gap (GAP rows: shown, not counted)

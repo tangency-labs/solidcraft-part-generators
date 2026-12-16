@@ -51,6 +51,51 @@
    "sources_hash": "sha256:5caea40d849942123e79d5196ccb7f6420bc987dc61ed3383654818cbb39e2ff"
   },
   {
+   "id": "hiwin.cg.guideway",
+   "name": "HIWIN CG heavy-load ball linear guideway",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "CG linear guideway",
+    "Rail",
+    "Block"
+   ],
+   "keywords": [
+    "linear motion",
+    "ball guide",
+    "heavy load"
+   ],
+   "prefixes": [
+    "CGH",
+    "CGW",
+    "CGL",
+    "CGR"
+   ],
+   "valid_codes": 66,
+   "matches": [
+    {
+     "id": "cg-guideway",
+     "generator": "guideway",
+     "pattern": "^CG(?:R|[HWL])(?:15|20|25|30|35|45)",
+     "flags": "i",
+     "confidence": "prefix",
+     "examples": [
+      "CGH15CAZ0C",
+      "CGR45R570P"
+     ],
+     "negative_examples": [
+      "HGR25R280P",
+      "CGR55R280P"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/cg/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:7e3ab38523f543cc9e0b947a2e194dda63d3baa5ec6c564851855ef312336b4c"
+  },
+  {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
    "version": "0.1.5",

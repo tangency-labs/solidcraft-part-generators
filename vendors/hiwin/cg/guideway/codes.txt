@@ -58,18 +58,18 @@ CGH35CA1R280ZAC
 CGR45R570P
 CGR45T570C
 CGH45CA1R570ZAC
-!CGL20CAZ0C
-!CGH15HAZ0C
-!CGH25CAZBC
-!CGR25R281P
+!CGL20CAZ0C  # pp.145–148: block combination has no dimension row
+!CGH15HAZ0C  # pp.145–148: block combination has no dimension row
+!CGH25CAZBC  # p.133: interchangeable block needs Z0/ZA and C/H/P
+!CGR25R281P  # p.144: standard rail requires L=(n-1)P+2E, L<=4000; custom E requires a drawing
 CGH25CAZ0C+DD
 CGW25CCZAH+DD
 CGL35HA2T600ZAC+DD+CS
 CGW30CC3R600ZAP
 CGH20HA1T280ZBUP
 CGR25T580H+RC
-!CGH45CA9R570ZAC
-!CGH15CAZ0C+CS
-!CGH25CAE2R1600ZAC
-!CGR25R280P+DD
-!CGH15CAE1R280ZAC
+!CGH45CA9R570ZAC  # pp.144–148: blocks and grease nipples cannot fit on the specified rail length
+!CGH15CAZ0C+CS  # p.133: CS and RC apply to rails or assemblies
+!CGH25CAE2R1600ZAC  # p.133: special E block requires its own manufacturer drawing
+!CGR25R280P+DD  # p.133: DD is a block seal option
+!CGH15CAE1R280ZAC  # p.133: special E block requires its own manufacturer drawing

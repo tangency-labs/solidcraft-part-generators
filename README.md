@@ -59,6 +59,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | Name | ID | Version | Level | Valid codes | Ordering-code prefixes |
 |------|----|---------|-------|-------------|------------------------|
 | [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.6 | Checked | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
+| [HIWIN CG heavy-load ball linear guideway](vendors/hiwin/cg/guideway/) | hiwin.cg.guideway | 0.1.0 | Checked | 66 | CGH, CGW, CGL, CGR |
 | [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.1.5 | Checked | 10 | MGN7, MGN9, MGN12, MGN15 |
 | [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.1.5 | Checked | 112 | QH, HGR |
 | [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.1.2 | Checked | 21 | QWH, QWW |
