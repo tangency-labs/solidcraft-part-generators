@@ -110,7 +110,7 @@ source = ["S15"]
 source_text = "S15 p.56 Table 2-2-22, Eq. 2.2"
 page = "p.56 Table 2-2-22, Eq. 2.2"
 status = "published"
-note = "published; Es is used as the smallest E, as in the HG generator"
+note = "published; Es is the standard-length end distance, not a minimum for nonstandard lengths. Nonstandard lengths use Eq. 2.2 with E no greater than P/2; end-breaking counterbores are refused."
 
 [[dimension]]
 id = 1210
@@ -144,13 +144,13 @@ note = "published; corrected in independent review: ZB is accepted for EG15 (it 
 
 [[dimension]]
 id = 1213
-item = "Block envelope W x L1 x (H - H1) with the rail channel cut to the rail envelope WR x (HR - H1); rail drawn as a WR x HR box"
+item = "Simplified block profile within W x L1 x (H - H1), with measured EGH corners or EGW walls and printed T1; rail channel cut to WR x (HR - H1); rail drawn as a WR x HR box"
 value = ""
 source = []
 source_text = "-"
 page = "-"
 status = "approximate"
-note = "approximate (no ball-groove, flange or end-cap outline is dimensioned)"
+note = "approximate: omitted ball grooves and end-cap contours; EGH corners and EGW walls are separately measured, EGW T1 is printed, and corner connectors remain approximate"
 
 [[dimension]]
 id = 1214
@@ -169,7 +169,7 @@ text = "\"Published\" = printed in a catalog table or text. All dimensions are p
 text = "modelling choices where the catalog gives no dimension."
 
 [[note]]
-text = "Source count for family EG: 19 rows (1200-1218): 13 published, 3 approximate, 3 measured (rows 1206 and 1213 carry an approximate part too); one document (S15, the same catalog as S7)."
+text = "Source count for family EG: 23 rows (1200-1222): 13 published, 1 labelled, 4 approximate, 5 measured (row 1206 carries an approximate part too); one document (S15, the same catalog as S7)."
 
 [[note]]
 text = "Not drawn: the bottom-mounted T rail (no tapped-hole dimensions are printed), the dust-protection block lengths ZZ / DD / KK (p.53), end seals / scrapers / bolt caps, accuracy and preload effects (recorded in the code only)."

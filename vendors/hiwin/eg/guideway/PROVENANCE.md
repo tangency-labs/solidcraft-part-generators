@@ -31,7 +31,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1210 | Maximum rail length 4000; stainless EGR15 2000; minimum rail length 100 (rail length column of Table 2-2-1) |  | S15 | p.56 Table 2-2-22 and note 4; p.46 Table 2-2-1 | published |
 | 1211 | Stainless steel only for EG15C |  | S15 | p.45 note 4 | published |
 | 1212 | Preload classes: interchangeable Z0, ZA; non-interchangeable Z0, ZA, ZB, for all sizes 15-35 (Table 2-2-9 prints ZB stiffness for EG15S and EG15C; the "-" in the EG15 ZB column of the tolerance tables only means no tolerance value) |  | S15 | p.49; p.54 Tables 2-2-18, 2-2-19 | published |
-| 1213 | Block envelope W x L1 x (H - H1) with the rail channel cut to the rail envelope WR x (HR - H1); rail drawn as a WR x HR box |  |  | - | approximate |
+| 1213 | Simplified block profile within W x L1 x (H - H1), with measured EGH corners or EGW walls and printed T1; rail channel cut to WR x (HR - H1); rail drawn as a WR x HR box |  |  | - | approximate |
 | 1214 | Gap of 10 mm between two blocks on one rail |  |  | - | approximate |
 | 1215 | Lubrication fitting transverse envelope width and height | 1 mm |  | - | approximate |
 | 1216 | EGW-A drawn-only straight outer wall endpoint widths, all five sizes | See FRONT-WALLS.md and data/egw_walls.csv; consumed by the recipe | S15 | p.58 table (2) and front section | measured |
@@ -55,7 +55,7 @@ Data tables (every row cites a source id and page):
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:1404ba879b5f563a7d3bfc57af0ad5c3a7900116b8c103908ef2888653ab00df` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:4166f8327f700bf59a113efa99028aa8750ed447a2f6ba9a18d7d10a20110cca` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -64,7 +64,7 @@ Sources hash: `sha256:1404ba879b5f563a7d3bfc57af0ad5c3a7900116b8c103908ef2888653
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (19 rows agree, 2 corrected). NOT counted: rows not signed off: 1200, 1208.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -87,7 +87,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1404ba879b5f563a7d3bfc57af0ad5c3a7900116b8c103908ef2888653ab00df"
+  "sources_hash": "sha256:4166f8327f700bf59a113efa99028aa8750ed447a2f6ba9a18d7d10a20110cca"
 }
 ```
 
