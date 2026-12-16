@@ -228,12 +228,12 @@ note = "Independently selected bottom vector lines, not assumed equal to top cor
 [[dimension]]
 id = 1220
 item = "EGW15 H2 lubrication fitting axis drop"
-value = "7.5 mm, both SA/CA and SB/CB"
+value = "5.5 mm, both SA/CA and SB/CB"
 source = ["S15"]
 source_text = "S15 printed p.58 table (2) and p.59 table (3), EGW15 rows"
 page = "pp.58-59 tables (2)-(3)"
 status = "labelled"
-note = "Corrects the workbench transcription of 5.5 mm. Both printed EGW15 tables give 7.5 mm; EGH15 on p.57 gives 5.5 mm and remains unchanged. The printed H2 datum is guaranteed; fitting shape remains appearance, approximate. No drawn-only value was adjusted."
+note = "Both printed EGW15 tables give 5.5 mm, as does EGH15 on p.57 (an earlier reading of 7.5 mm was wrong; tools/table-check confirms the printed cells). The printed H2 datum is guaranteed; fitting shape remains appearance, approximate. No drawn-only value was adjusted."
 
 [[dimension]]
 id = 1221

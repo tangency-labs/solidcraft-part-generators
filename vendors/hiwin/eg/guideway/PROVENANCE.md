@@ -44,7 +44,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1217 | EGW-B drawn-only straight outer wall endpoint widths, all five sizes | See FRONT-WALLS-B.md and data/egw_walls.csv; consumed by the recipe | S15 | p.59 table (3) and front section | measured |
 | 1218 | EGH drawn-only straight top corner run and drop, all five sizes | See data/egh_corners.csv and FRONT-CORNERS-H.md; consumed by the EGH steel profile | S15 | p.57 table (1) and front section | measured |
 | 1219 | EGH drawn-only straight bottom corner run and rise, all five sizes | See data/egh_bottom_corners.csv and BOTTOM-CORNERS-H.md; consumed by the EGH steel profile | S15 | p.57 table (1) and front section | measured |
-| 1220 | EGW15 H2 lubrication fitting axis drop | 7.5 mm, both SA/CA and SB/CB | S15 | pp.58-59 tables (2)-(3) | labelled |
+| 1220 | EGW15 H2 lubrication fitting axis drop | 5.5 mm, both SA/CA and SB/CB | S15 | pp.58-59 tables (2)-(3) | labelled |
 | 1221 | EGW straight wall endpoint widths and heights, all sizes and both mounting styles | data/egw_walls.csv; heights above printed H1 | S15 | pp.58-59 tables (2)-(3) and front sections | measured |
 | 1222 | EGW corner connectors and flange outer corners (appearance, approximate) | Lower straight connectors and four-chord upper shoulders; no radius is claimed |  |  | approximate |
 | 1223 | Rail and seal-lip end profiles (appearance, approximate) | data/profile.csv; millimeters at the size-25 end-view scale | S15 | p.58 table (2) and end view | measured |
@@ -66,7 +66,7 @@ Data tables (every row cites a source id and page):
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:4eaf7642a6ff9019d19c056494404ce7430a79caad73ebb77ea80da9739f929b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:303e97f2780c7a390778e67ca8873bbe43a5d68b232a23e2ea78407734defad8` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -124,7 +124,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:4eaf7642a6ff9019d19c056494404ce7430a79caad73ebb77ea80da9739f929b"
+  "sources_hash": "sha256:303e97f2780c7a390778e67ca8873bbe43a5d68b232a23e2ea78407734defad8"
 }
 ```
 

@@ -68,9 +68,9 @@ measurements agree with the top measurements, but were selected separately;
 they are not inferred from symmetry. Positive drop in this table means rise
 from the bottom face. The recipe retains independent top/bottom parameters.
 
-EGW15 H2 is 7.5 mm in both p.58 table (2) and p.59 table (3), not
-5.5 mm as transcribed in the workbench data. Source dimension 1220 records
-this correction; EGH15 H2 remains 5.5 mm on p.57. The independent H2 row
+EGW15 H2 is 5.5 mm in both p.58 table (2) and p.59 table (3), the same
+as EGH15 H2 on p.57 (source dimension 1220; an earlier reading of 7.5 mm
+was wrong, and tools/table-check now compares these cells). The independent H2 row
 checks the fitting axis against the measured steel top face.
 
 EGW T1 now has an independent kernel face-distance row for every inserted

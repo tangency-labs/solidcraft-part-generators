@@ -109,7 +109,7 @@ note = "Read p.57 bottom corner lines and remeasured run/rise and both uncertain
 [[row]]
 id = 1220
 verdict = "agree"
-note = "Read both EGW15 H2 cells on pp.58-59: 7.5 mm; EGH15 p.57 is 5.5 mm."
+note = "Re-read with tools/table-check (pypdf text layer): both EGW15 H2 cells on pp.58-59 print 5.5 mm, as does EGH15 p.57."
 
 [[row]]
 id = 1221
