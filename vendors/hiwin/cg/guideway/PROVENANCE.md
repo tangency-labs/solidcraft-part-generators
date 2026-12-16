@@ -59,7 +59,7 @@ Data tables (every row cites a source id and page):
 - `data/seal-lengths.csv`: 11 rows
 - `data/underside.csv`: 1 rows
 
-Sources hash: `sha256:6aa2a05bf3fa891940399813601ade1201833312107bafa57e69aba483909413` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:7e3ab38523f543cc9e0b947a2e194dda63d3baa5ec6c564851855ef312336b4c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -91,7 +91,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.cg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6aa2a05bf3fa891940399813601ade1201833312107bafa57e69aba483909413"
+  "sources_hash": "sha256:7e3ab38523f543cc9e0b947a2e194dda63d3baa5ec6c564851855ef312336b4c"
 }
 ```
 

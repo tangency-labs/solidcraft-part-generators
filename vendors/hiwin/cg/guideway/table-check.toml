@@ -1,0 +1,372 @@
+# Regions use PDF page points. Transposed tables swap (x, y) to (y, -x).
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S145"
+page = 145
+pdf_page = 148
+key_template = "{model}"
+row_pattern = "CGH[0-9]+[CH]A"
+key_header = "Model"
+header_y = [252.8, 253.2]
+body_y = [50, 245]
+row_page = "145"
+shared_distance = 13
+anchors = ["(mm)"]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"MR" = "MR"
+"MP" = "MP"
+"MY" = "MY"
+"M" = "Mxl"
+"dynamic" = "C(kN)"
+"static" = "C0"
+"block_kg" = "Block"
+"rail_kg_m" = "Rail"
+[table.header_bands]
+"MR" = [263, 267]
+"MP" = [263, 267]
+"MY" = [263, 267]
+"Block" = [263, 267]
+"Rail" = [263, 267]
+[table.value_templates]
+"M" = "M{M}x{l}"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S146"
+page = 146
+pdf_page = 149
+key_template = "{model}"
+row_pattern = "CGL[0-9]+[CH]A"
+key_header = "Model"
+header_y = [252.8, 253.2]
+body_y = [50, 245]
+row_page = "146"
+shared_distance = 13
+anchors = ["(mm)"]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"MR" = "MR"
+"MP" = "MP"
+"MY" = "MY"
+"M" = "Mxl"
+"dynamic" = "C(kN)"
+"static" = "C0"
+"block_kg" = "Block"
+"rail_kg_m" = "Rail"
+[table.header_bands]
+"MR" = [263, 267]
+"MP" = [263, 267]
+"MY" = [263, 267]
+"Block" = [263, 267]
+"Rail" = [263, 267]
+[table.value_templates]
+"M" = "M{M}x{l}"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S147"
+page = 147
+pdf_page = 150
+key_template = "{model}"
+row_pattern = "CGW[0-9]+[CH]A"
+key_header = "Model"
+header_y = [249.86, 250.26]
+body_y = [50, 245]
+row_page = "147"
+shared_distance = 13
+anchors = ["(mm)"]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"MR" = "MR"
+"MP" = "MP"
+"MY" = "MY"
+"T1" = "T1"
+"M" = "M"
+"dynamic" = "C(kN)"
+"static" = "C0"
+"block_kg" = "Block"
+"rail_kg_m" = "Rail"
+[table.header_bands]
+"MR" = [263, 267]
+"MP" = [263, 267]
+"MY" = [263, 267]
+"Block" = [263, 267]
+"Rail" = [263, 267]
+[table.rules]
+"M" = {"thread" = "M"}
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S148"
+page = 148
+pdf_page = 151
+key_template = "{model}"
+row_pattern = "CGW[0-9]+[CH]C"
+key_header = "Model"
+header_y = [249.69, 250.08999999999997]
+body_y = [50, 245]
+row_page = "148"
+shared_distance = 13
+anchors = ["(mm)"]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"MR" = "MR"
+"MP" = "MP"
+"MY" = "MY"
+"T1" = "T1"
+"M" = "M"
+"C1" = "C1"
+"dynamic" = "C(kN)"
+"static" = "C0"
+"block_kg" = "Block"
+"rail_kg_m" = "Rail"
+[table.header_bands]
+"MR" = [263, 267]
+"MP" = [263, 267]
+"MY" = [263, 267]
+"Block" = [263, 267]
+"Rail" = [263, 267]
+[table.rules]
+"M" = {"thread" = "M"}
+
+[[table]]
+csv = "data/bolt-caps.csv"
+source = "S141"
+page = 141
+pdf_page = 144
+key_template = "CGR{size}"
+row_pattern = "CGR(?:15|20|25)"
+row_filter = {size = ["15", "20", "25"]}
+region = [80, 320, 280, 380]
+key_header = "Rail size"
+header_y = [373, 379]
+body_y = [320, 360]
+[table.columns]
+"bolt" = "Bolt size"
+"D" = "Diameter(D)"
+"H" = "Thickness(H)"
+
+[[table]]
+csv = "data/bolt-caps.csv"
+source = "S141"
+page = 141
+pdf_page = 144
+key_template = "CGR{size}"
+row_pattern = "CGR(?:30|35|45)"
+row_filter = {size = ["30", "35", "45"]}
+region = [310, 320, 520, 380]
+key_header = "Rail size"
+header_y = [373, 379]
+body_y = [320, 360]
+[table.columns]
+"bolt" = "Bolt size"
+"D" = "Diameter(D)"
+"H" = "Thickness(H)"
+
+[[table]]
+csv = "data/bottom-rails.csv"
+source = "S149"
+page = 149
+pdf_page = 152
+key_template = "CGR{size}T"
+row_pattern = "CGR[0-9]+T"
+region = [80, 520, 520, 630]
+key_header = "Size"
+header_y = [610, 611]
+body_y = [520, 605]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"thread_d" = "S"
+"depth" = "h"
+"P" = "P"
+"E" = "E"
+[table.value_templates]
+"thread_d" = "M{thread_d}X{thread_pitch}P"
+
+[[table]]
+csv = "data/cover-end-jigs.csv"
+source = "S149"
+page = 149
+pdf_page = 152
+key_template = "CG{size}"
+row_pattern = "CG[0-9]+"
+region = [80, 270, 520, 365]
+key_header = "Size"
+header_y = [360.27, 360.47]
+body_y = [270, 359.37]
+row_filter = {"material" = "plastic"}
+[table.columns]
+"H3" = "H3"
+"HC" = "H"
+"H2" = "H2"
+"N" = "N"
+"N1" = "N1"
+"N2" = "N2"
+"B" = "B"
+"B1" = "B1"
+
+[[table]]
+csv = "data/cover-end-jigs.csv"
+source = "S149"
+page = 149
+pdf_page = 152
+key_template = "CG{size}"
+row_pattern = "CG[0-9]+"
+region = [80, 45, 520, 137]
+key_header = "Size"
+header_y = [132.09, 132.29]
+body_y = [45, 131.19]
+row_filter = {"material" = "metal"}
+[table.columns]
+"H3" = "H3"
+"HC" = "H"
+"H2" = "H2"
+"N" = "N"
+"N1" = "N1"
+"N2" = "N2"
+"B" = "B"
+"B1" = "B1"
+
+[[table]]
+csv = "data/seal-lengths.csv"
+source = "S141"
+page = 141
+pdf_page = 144
+key_template = "{family}"
+row_pattern = "CG[0-9]+C"
+row_filter = {family = ["CG15C", "CG20C", "CG25C", "CG30C", "CG35C", "CG45C"]}
+region = [80, 55, 290, 160]
+key_header = "Size"
+header_y = [142, 143]
+body_y = [55, 140]
+[table.columns]
+"SS" = "SS"
+"DD" = "DD"
+"DD_CS" = "DD+CS"
+
+[[table]]
+csv = "data/seal-lengths.csv"
+source = "S141"
+page = 141
+pdf_page = 144
+key_template = "{family}"
+row_pattern = "CG[0-9]+H"
+row_filter = {family = ["CG20H", "CG25H", "CG30H", "CG35H", "CG45H"]}
+region = [310, 55, 520, 160]
+key_header = "Size"
+header_y = [142, 143]
+body_y = [55, 140]
+[table.columns]
+"SS" = "SS"
+"DD" = "DD"
+"DD_CS" = "DD+CS"
+
+[[table]]
+csv = "data/lengths.csv"
+source = "S144"
+page = 144
+pdf_page = 147
+key_template = "CG{size}"
+row_pattern = "CG[0-9]+"
+region = [55, 190, 490, 382]
+transpose = true
+body_x = [190, 240]
+key_header = "Item"
+header_y = [-61, -58]
+body_y = [-490, -140]
+shared_distance = 3
+anchors = ["Max. Standard Length"]
+[table.columns]
+"P" = "Pitch (P)"
+"E" = "Distance to End (E"
+"max_length" = "Max. Length"
+
+[table.rules]
+max_length = {thousands = true}

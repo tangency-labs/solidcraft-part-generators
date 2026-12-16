@@ -2,42 +2,49 @@
 id = "S133"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "133 (printed); PDF page 136"
 
 [[source]]
 id = "S144"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "144 (printed); PDF page 147"
 
 [[source]]
 id = "S145"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "145 (printed); PDF page 148"
 
 [[source]]
 id = "S146"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "146 (printed); PDF page 149"
 
 [[source]]
 id = "S147"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "147 (printed); PDF page 150"
 
 [[source]]
 id = "S148"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "148 (printed); PDF page 151"
 
 [[source]]
 id = "S149"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "149 (printed); PDF page 152"
 
 [[dimension]]
@@ -51,6 +58,7 @@ note = "Transcription of dimension tables. The labels of the block and end drawi
 id = "S141"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "141 (printed); PDF page 144"
 
 [[dimension]]
@@ -113,6 +121,7 @@ note = "Page 144, equation 2.1 and table 2-8-25: L=(n-1)P+2E, maximum length 400
 id = "PROFILE"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), measured end-view profiles"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "145 and 149 (printed), end views; 0.5 pt strokes; profile.csv cites the page-specific source IDs"
 
 [[dimension]]

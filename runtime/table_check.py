@@ -26,6 +26,10 @@ def normalize(value):
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
     value = re.sub(r'\s+', '', str(value))
+    if rule.get('thousands'):
+        if not re.fullmatch(r'[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?', value):
+            return ('unexpected notation', value)
+        value = value.replace(',', '')
     prefixes = rule.get('strip_prefix', [])
     if rule.get('thread'):
         prefixes = [rule['thread']]
@@ -115,9 +119,17 @@ def extract(page):
 def table_rows(cells, spec):
     """Find headers, split columns at midpoints, and assign shared cells by proximity.
 
+    Regions bound a table before optional transposition (x, y) -> (y, -x).
+    Header/body bands then use those coordinates; body_x bounds value origins
+    without excluding model keys. Row filters partition repeated CSV tables.
     A map can bound the header and body bands to disambiguate drawing labels.
     Shared values are bounded by the midpoint between neighboring model rows.
     """
+    if 'region' in spec:
+        x0, y0, x1, y1 = spec['region']
+        cells = [(x, y, t) for x, y, t in cells if x0 <= x <= x1 and y0 <= y <= y1]
+    if spec.get('transpose'):
+        cells = [(y, -x, t) for x, y, t in cells]
     headers = spec['columns']
     low, high = spec.get('header_y', [-1e9, 1e9])
     centers = {}
@@ -149,7 +161,8 @@ def table_rows(cells, spec):
         result[key] = {}
         for column, header in headers.items():
             left, right = spans[header]
-            candidates = [(abs(cy-y), cy, x, text) for x, cy, text in body if left <= x < right]
+            candidates = [(abs(cy-y), cy, x, text) for x, cy, text in body if left <= x < right
+                          and spec.get("body_x", [-1e9, 1e9])[0] <= x <= spec.get("body_x", [-1e9, 1e9])[1]]
             if not candidates:
                 raise ValueError(f'{key}: missing printed column {header}')
             distance = min(d for d, cy, x, t in candidates)
@@ -169,6 +182,8 @@ def table_rows(cells, spec):
 def compare(rows, printed, spec, generator, conflicts=()):
     failures = []
     for row in rows:
+        if any(row.get(k) not in (v if isinstance(v, list) else [v]) for k, v in spec.get('row_filter', {}).items()):
+            continue
         key = spec.get('key_template', '{model}').format_map(row)
         if str(spec.get('row_page', row.get('page', ''))) != str(row.get('page', '')):
             continue
