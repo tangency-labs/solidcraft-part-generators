@@ -114,7 +114,7 @@ def notes(code, props, drw):
             f"Drawing x/y scale ratio: {drw['scale_x_vs_y']:.5f}; "
             f"conservative half-stroke uncertainty: {drw['stroke_mm']/2:.4f} mm. "
             'The schematic is not to scale when this ratio differs from 1. No back-solving.',
-            'Section at the steel front face X=-L1/2. End hardware, corner curves and raceways '
+            'Section at the steel front face X=-L1/2. End hardware and the smallest corner curves '
             'are omitted; this overlay does not establish a catalog match.',
             'Mass is a declared GAP; no density or passing mass comparison is claimed.',
         ]
@@ -122,9 +122,56 @@ def notes(code, props, drw):
         'Diagnostic rail end section only; this does not prove block or assembly dimensions.',
         'Printed WR and HR set independent axes; the outline uses the two scales independently. '
         f"Drawing x/y scale ratio: {drw['scale_x_vs_y']:.5f} (1 means one scale).",
-        'The rail raceways are not modeled. Outline mismatch is expected; no drawing match claimed.',
+        'Rail raceways and the channel seal lip use approximate measured profile points; no drawing match claimed.',
         f"Half-stroke uncertainty at this size: {drw['stroke_mm']/2:.4f} mm. "
         'The catalog schematic is not to scale when its x/y ratio differs from 1; '
         'no back-solving was performed.',
         'Mass GAP: raceway and recirculation voids are not modeled; block plastic caps and seals are excluded.',
     ]
+
+
+def recipe_profile(name, width, height):
+    """Read the actual sketch expressions for a build-free appearance audit."""
+    import json
+    from pathlib import Path
+    recipe = Path(__file__).resolve().parents[1] / 'parametric/eg-guideway/eg-guideway.recipe.json'
+    commands = json.loads(recipe.read_text())['commands']
+    active = False
+    for command in commands:
+        if command['command'] == 'sketch.create':
+            active = command['params']['name'] == name
+        if active and command['command'] == 'sketch.line':
+            env = dict(rail_w=width, rail_h=height, block_bottom=0)
+            return [tuple(eval(str(x), {'__builtins__': {}}, env) for x in point)
+                    for point in command['params']['points']]
+    raise ValueError(name)
+
+
+def profile_source_distance(pdf):
+    """Maximum sampled recipe-to-vector distance at the calibration size."""
+    from math import hypot
+    from runtime.proof.pdfvec import page_paths
+    from runtime.proof.drawing import sample
+    # Use the complete end view, including all drawn rail and seal-lip paths.
+    paths = page_paths(str(pdf), 0)
+    sx = 15 / (124.9365-95.5622)
+    sy = 12.5 / (401.4381-378.5772)
+    segments = []
+    for path in paths:
+        if abs(path['width']-.5) > .01:
+            continue
+        for item in path['items']:
+            if all(90 < q[0] < 130 and 375 < q[1] < 403 for q in item[1:]):
+                segments.append([item[0], [((q[0]-110.24935)*sx,
+                                           (401.4381-q[1])*sy) for q in item[1:]]])
+    source = sample(segments, 100)
+    result = {}
+    for name in ('RailEnvelopeSketch', 'block1RailChannelSketch'):
+        points = recipe_profile(name, 15, 12.5)
+        if 'Channel' in name:
+            points = points[1:-1]  # Exclude the cutter's closure below H1.
+        samples = [(a[0]+(b[0]-a[0])*t/20, a[1]+(b[1]-a[1])*t/20)
+                   for a, b in zip(points, points[1:]) for t in range(21)]
+        result[name] = max(min(hypot(x-u, y-v) for u, v in source)
+                           for x, y in samples)
+    return result

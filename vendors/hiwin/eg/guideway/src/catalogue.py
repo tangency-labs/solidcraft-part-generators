@@ -7,9 +7,8 @@ https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf
   - rail standard/maximum lengths, pitch P, end distance Es, L = (n-1)*P + 2*E: section 2-2-12, Table 2-2-22, p.56
   - block and rail dimensions: section 2-2-13 "Dimensions for HIWIN EG Series" tables (1) EGH-SA/CA, (2) EGW-SA/CA,
     (3) EGW-SB/CB, p.57-59
-Public catalog facts only; no vendor CAD used. The ball-groove profile of rail and block and the flange outline of the
-EGW block are not given as dimensions, so the generated parts are the catalog envelopes (WR x HR rail; W x L1 x (H - H1)
-block with the rail channel cut out, end caps and seals to the length L) with exact mounting holes.
+Public catalog facts only; no vendor CAD used. Rail and channel profiles are approximate vector measurements,
+scaled from the size-25 end view to each printed rail width and height. Mounting dimensions remain printed values.
 
 Block naming: the second letter of a catalog block name is the load class (S medium load = short block, C heavy load = long
 block), the third is the mounting (A from the top, B from the bottom, i.e. through holes). The short S blocks have two mounting

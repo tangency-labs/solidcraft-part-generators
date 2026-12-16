@@ -52,3 +52,5 @@ U rail mounting is refused as `not_modelled`, including in assemblies.
 The supplied catalog p.53 Table 2-2-15 distinguishes EGR15U and EGR30U
 bolt and cap sizes, but pp.56-59 do not print U counterbore diameter, depth
 or through-hole diameter. Cap dimensions cannot establish the hole geometry.
+
+Rail and seal-lip profiles are approximate measurements of the S15 p.58 size-25 schematic, scaled to each size’s printed WR and HR; existing block outlines retain their printed W and H datums.

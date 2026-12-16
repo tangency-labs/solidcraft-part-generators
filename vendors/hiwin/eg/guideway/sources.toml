@@ -14,7 +14,7 @@ pages = "p.44-45 (2-2-3 model number), p.46 (2-2-4 Tables 2-2-1 and 2-2-2), p.49
 
 [[dimension]]
 id = 1200
-item = "Model number grammar \"EG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC\": block type W (flange) / H (square), size 15-35, load C (heavy) / S (medium), mounting A (top) / B (bottom), E special block, number of blocks per rail (the digit before R), rail mounting R/U (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, I-IV rails per axis. Also the interchangeable block (\"EGW25CAEZAPM+DD/E2\", preload Z0/ZA, accuracy C/H/P) and rail (\"EGR25R1600EPM+RC\") forms"
+item = "Model number grammar \"EG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC\": block type W (flange) / H (square), size 25-35, load C (heavy) / S (medium), mounting A (top) / B (bottom), E special block, number of blocks per rail (the digit before R), rail mounting R/U (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, I-IV rails per axis. Also the interchangeable block (\"EGW25CAEZAPM+DD/E2\", preload Z0/ZA, accuracy C/H/P) and rail (\"EGR25R1600EPM+RC\") forms"
 value = ""
 source = ["S15"]
 source_text = "S15 2-2-3 p.44-45"
@@ -252,3 +252,13 @@ source = []
 source_text = "Appearance only"
 status = "approximate"
 note = "Slope endpoints are retained without adjustment. Printed T1 locates the flange underside; the connectors between it and the measured slopes, and from the lower endpoints to H1, are not dimension guarantees. No tuning or back-solving."
+
+[[dimension]]
+id = 1223
+item = "Rail and seal-lip end profiles (appearance, approximate)"
+value = "data/profile.csv; millimeters at the size-25 end-view scale"
+source = ["S15"]
+source_text = "S15 printed p.58 end view, WR and HR calibration"
+page = "p.58 table (2) and end view"
+status = "measured"
+note = "Vector vertices and four chords per cubic; independent printed WR=23 and HR=18 axes. Reading uncertainty is half the 0.5 pt stroke at the larger axis scale. Other sizes scale to their printed WR and HR. Profile geometry is appearance only and never a dimension check. Drawing-size identification and full outline overlay audit remain pending."

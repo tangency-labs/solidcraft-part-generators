@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
+**Verified by:** no automatic check yet.
 
 ## Ordering codes
 
@@ -20,11 +20,11 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S15 | HIWIN "Linear Guideway" catalog, form G99TE24-2410 (2024), EG Series, Low Profile Ball Type (section 2-2); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.44-45 (2-2-3 model number), p.46 (2-2-4 Tables 2-2-1 and 2-2-2), p.49 (2-2-6 preload), p.54 (Tables 2-2-18, 2-2-19), p.56 (2-2-12, Table 2-2-22, Eq. 2.2), p.57-59 (2-2-13 dimension tables (1) EGH-SA/CA, (2) EGW-SA/CA, (3) EGW-SB/CB) |
 
-23 cited rows (4 approximate, 1 labelled, 5 measured, 13 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+24 cited rows (4 approximate, 1 labelled, 6 measured, 13 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
-| 1200 | Model number grammar "EG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC": block type W (flange) / H (square), size 15-35, load C (heavy) / S (medium), mounting A (top) / B (bottom), E special block, number of blocks per rail (the digit before R), rail mounting R/U (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, I-IV rails per axis. Also the interchangeable block ("EGW25CAEZAPM+DD/E2", preload Z0/ZA, accuracy C/H/P) and rail ("EGR25R1600EPM+RC") forms |  | S15 | 2-2-3 p.44-45 | published |
+| 1200 | Model number grammar "EG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC": block type W (flange) / H (square), size 25-35, load C (heavy) / S (medium), mounting A (top) / B (bottom), E special block, number of blocks per rail (the digit before R), rail mounting R/U (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, I-IV rails per axis. Also the interchangeable block ("EGW25CAEZAPM+DD/E2", preload Z0/ZA, accuracy C/H/P) and rail ("EGR25R1600EPM+RC") forms |  | S15 | 2-2-3 p.44-45 | published |
 | 1201 | Block types EGH-SA, EGH-CA, EGW-SA, EGW-CA, EGW-SB, EGW-CB (heights 24-48); rail types R/U (top) and T (bottom) |  | S15 | p.46 Tables 2-2-1, 2-2-2 | published |
 | 1202 | Block H, H1, N, W, B, B1, L1, L, K1, K2, G, H2, H3 for EGH 15-35 (table (1), EGH-SA short block and EGH-CA long block; C is printed "-" for SA) |  | S15 | p.57 | published |
 | 1203 | EGH block thread M x depth l (M4x6 ... M8x12) and T |  | S15 | p.57 "Mxl", "T" | published |
@@ -47,6 +47,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1220 | EGW15 H2 lubrication fitting axis drop | 7.5 mm, both SA/CA and SB/CB | S15 | pp.58-59 tables (2)-(3) | labelled |
 | 1221 | EGW straight wall endpoint widths and heights, all sizes and both mounting styles | data/egw_walls.csv; heights above printed H1 | S15 | pp.58-59 tables (2)-(3) and front sections | measured |
 | 1222 | EGW corner connectors and flange outer corners (appearance, approximate) | Vertical straight connectors replace undimensioned curves; no radius is claimed |  |  | approximate |
+| 1223 | Rail and seal-lip end profiles (appearance, approximate) | data/profile.csv; millimeters at the size-25 end-view scale | S15 | p.58 table (2) and end view | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -58,10 +59,11 @@ Data tables (every row cites a source id and page):
 - `data/egw_walls.csv`: 10 rows
 - `data/masses.csv`: 10 rows
 - `data/params.csv`: 5 rows
+- `data/profile.csv`: 71 rows
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:4166f8327f700bf59a113efa99028aa8750ed447a2f6ba9a18d7d10a20110cca` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:2713a57909d7e82791bc95ce9f7f25779d17604fe38587878ec483d6d7cc18ae` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -70,7 +72,7 @@ Sources hash: `sha256:4166f8327f700bf59a113efa99028aa8750ed447a2f6ba9a18d7d10a20
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (19 rows agree, 4 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (19 rows agree, 4 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 1223.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -78,7 +80,7 @@ Sources hash: `sha256:4166f8327f700bf59a113efa99028aa8750ed447a2f6ba9a18d7d10a20
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - EGH steel top and bottom corners are drawn-only measurements from S15 p.57, with two-axis endpoint uncertainty; the schematic is not to scale (see FRONT-CORNERS-H.md and BOTTOM-CORNERS-H.md)
-- EGW flange thickness is printed T1; straight walls are drawn-only (data/egw_walls.csv); corner connectors are appearance, approximate. Ball raceways, seals and end-cap shape not modeled; lubrication fitting shape is appearance, approximate
+- EGW flange thickness is printed T1; straight walls are drawn-only (data/egw_walls.csv); corner connectors are appearance, approximate. Rail and channel profiles are approximate S15 p.58 vector measurements scaled from size 25 to each printed WR and HR; seal hardware and end-cap detail not modeled; lubrication fitting shape is appearance, approximate
 - End extensions are appearance, approximate; no split into caps and seals
 - Nominal mounting bores only; thread helices not modeled
 - Rail, block and one/two-block assembly ordering fields exposed; special parts, accessories and multi-rail sets are refused
@@ -93,7 +95,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:4166f8327f700bf59a113efa99028aa8750ed447a2f6ba9a18d7d10a20110cca"
+  "sources_hash": "sha256:2713a57909d7e82791bc95ce9f7f25779d17604fe38587878ec483d6d7cc18ae"
 }
 ```
 
