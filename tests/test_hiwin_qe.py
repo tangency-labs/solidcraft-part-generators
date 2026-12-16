@@ -548,11 +548,31 @@ class EndViewReferences(unittest.TestCase):
             self.assertEqual(row['source'], block['source'])
             self.assertIn('x/y scale ratio', ' '.join(proof.notes(key+'ZAC', {}, {})))
 
-    def test_references_do_not_claim_a_model_overlay(self):
+    def test_plane_uses_measured_selected_cap(self):
         from vendors.hiwin.qe.guideway.src import proof
-        for code in ('QEH15CAZAC', 'QEW25CB2R1000ZAP'):
-            with self.assertRaisesRegex(ValueError, 'GAP:.*matching model'):
-                proof.drawing(code)
+        from unittest.mock import patch
+        build = {'edges': {'body': 'Block1 capA'}, 'measure': {'bodies': [
+            {'name': 'Block1 capA', 'bbox': {'min': [-24, -143.5, 6.2],
+                                           'max': [24, -129.5, 33]}}]}}
+        points = [(-24, -129.5, 6.2), (24, -129.5, 6.2),
+                  (24, -129.5, 33), (-24, -129.5, 33)]
+        build['edges']['edges'] = [dict(index=i, start=list(a), end=list(b),
+            mid=[(x+y)/2 for x, y in zip(a, b)], length=sum((x-y)**2 for x,y in zip(a,b))**.5)
+            for i, (a, b) in enumerate(zip(points, points[1:]+points[:1]))]
+        self.assertEqual(proof.end_plane(build), -129.5)
+        with patch('runtime.proof.section.properties', side_effect=ValueError('no edges')):
+            with self.assertRaisesRegex(ValueError, 'no edges'):
+                proof.end_plane(build)
+
+    def test_cap_filter_keeps_closed_boundary_and_rejects_annotations(self):
+        from vendors.hiwin.qe.guideway.src import proof
+        def line(a, b, width=.5):
+            return dict(op='stroke', width=width, items=[('l', a, b)])
+        boundary = [line((0, 0), (2, 0)), line((2, 0), (2, 1)),
+                    line((2, 1), (0, 1)), line((0, 1), (0, 0))]
+        paths = boundary + [line((0, 0), (4, 0), .2),
+                            line((5, 5), (6, 6)), line((.5, .5), (1, .5))]
+        self.assertCountEqual(proof.cap_paths(paths, (0, 0)), boundary)
 
 
 class PackageTableKeys(unittest.TestCase):

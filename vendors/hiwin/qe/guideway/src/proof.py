@@ -1,9 +1,4 @@
-"""Validated end-view references; model comparisons remain unavailable.
-
-The three family drawings are schematic end projections including the rail,
-end caps and grease fitting. They are not a bare block center section.
-Importing these references requires only the standard library.
-"""
+"""Diagnostic cap end-face overlays against reused catalog artwork."""
 import csv
 from .guideway import BLOCKS, DATA, parse
 
@@ -22,14 +17,24 @@ DRAWINGS = {
 
 
 def drawing(code):
-    parse(code)
-    raise ValueError('GAP: end-view references are validated, but no matching model end projection is available')
+    import json
+    from pathlib import Path
+    part = parse(code)
+    if not part.block:
+        raise ValueError('The catalog end view requires a block')
+    root = Path(__file__).resolve().parents[5]
+    build = json.loads((root / '.proof' / code / 'build.json').read_text())
+    return dict(DRAWINGS[part.block], plane='y', at=end_plane(build),
+                schematic=True, pad=.15,
+                source_html='HIWIN G99TE24-2410, printed p.' + ENDVIEWS[part.block]['page'])
 
 
 def notes(code, props, drw):
     part = parse(code)
     result = [
-        'GAP: no outline proof. No drawn-only geometry measured or back-solved.',
+        'Diagnostic end-cap face only; no combined assembly outline or match claim. No model coordinates are moved or scaled.',
+        'The catalog reuses size-30 artwork for size 25. The artwork is scaled from printed W and H, retaining its distortion.',
+        'Only the connected cap boundary is compared; rail, steel outline, fittings, holes and dimension lines are excluded.',
         'GAP: the supplied chapter gives masses but no material density. No density fitted to model volume.',
     ]
     if part.block:
@@ -42,3 +47,72 @@ def notes(code, props, drw):
             'Reused schematic artwork; printed labels win. The view includes the rail and end hardware; '
             'a bare block center section is not a like-for-like comparison.')
     return result
+
+
+def end_plane(build):
+    """Back end of the selected cap, from inspect.measure, verified by edges."""
+    from runtime.proof.section import properties
+    body = build['edges']['body']
+    matches = [b for b in build['measure']['bodies'] if b['name'] == body]
+    if len(matches) != 1 or not body.endswith('capA'):
+        raise ValueError('Expected the measured first end cap')
+    at = matches[0]['bbox']['max'][1]
+    properties(build['edges'], 'y', at)  # Reject a plane without a closed face.
+    return at
+
+
+def cap_paths(paths, seed, stroke=.5):
+    """Connected printed cap boundary, excluding detached hardware and annotations."""
+    candidates = [p for p in paths if p['op'] in ('stroke', 'fillstroke')
+                  and abs(p['width'] - stroke) <= .01]
+    points = [seed]
+    selected = []
+    def near(a, b):
+        return max(abs(a[i] - b[i]) for i in (0, 1)) < .003
+    while True:
+        found = [p for p in candidates if any(near(q, v) for q in points
+                 for item in p['items'] for v in (item[1], item[-1]))]
+        if not found:
+            return selected
+        for p in found:
+            candidates.remove(p)
+            selected.append(p)
+            points.extend(v for item in p['items'] for v in (item[1], item[-1]))
+
+
+def outline(code, pdf, spec):
+    from runtime.proof import drawing as dr
+    from runtime.proof.pdfvec import page_paths, in_clip
+    paths = [p for p in page_paths(str(pdf), spec['page']) if in_clip(p, spec['clip'])]
+    # Calibrate from the entire printed W/H view before selecting cap lines.
+    result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
+                        spec['size_mm'], spec['origin_mm'], paths=paths)
+    seed = (86.6478, 344.2187) if parse(code).block.startswith('QEH') else (139.1996, 357.8323)
+    selected = cap_paths(paths, seed)
+    if not selected:
+        raise ValueError('No connected catalog cap boundary')
+    cx, cy = result['centre_pt']
+    scale = result['pt_per_mm']
+    ox, oy = spec['origin_mm']
+    def tr(q):
+        return ((q[0]-cx)/scale+ox, -(q[1]-cy)/scale+oy)
+    result['segments'] = [[it[0], [tr(q) for q in it[1:]]] for p in selected for it in p['items']]
+    # Y sections use (Z, X), whereas the catalog uses (X, Z).
+    def swap(q):
+        return (q[1], q[0])
+    def segments(items):
+        return [[k, [swap(q) for q in pts]] for k, pts in items]
+    result['segments'] = segments(result['segments'])
+    result['all_paths_mm'] = [[op, w, segments(items)] for op, w, items in result['all_paths_mm']]
+    result['raster_clip_mm'] = result['clip_mm']
+    result['raster_transform'] = [0, -1, -1, 0, 0, 0]
+    result['clip_mm'] = [swap(q) for q in result['clip_mm']]
+    return result
+
+
+def dimensions(code, props, drw):
+    return []  # A cap face cannot establish the printed assembly envelope.
+
+
+def independent(code, props, build):
+    return []  # No published cap section properties or density.
