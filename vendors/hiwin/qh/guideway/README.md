@@ -9,7 +9,7 @@ review. Not made, endorsed or checked by HIWIN.
 
 | Part | Model number (p.94) | Example |
 | --- | --- | --- |
-| Rail | `HGR` or `QHR`, size, `R`, length, accuracy `C/H/P`, `M` | `HGR25R640C` |
+| Rail | `QHR`, size, `R`, length, accuracy `C/H/P`, `M` | `QHR25R640C` |
 | Block | `QHH`/`QHW`, size, `C/H` load, `A/B/C` mounting, `Z0/ZA`, accuracy, `M` | `QHW25CCZAH` |
 | Rail with blocks | block, count, `R`, length, `Z0/ZA/ZB`, accuracy `C/H/P/SP/UP`, `M` | `QHH25CA2R640ZAC` |
 

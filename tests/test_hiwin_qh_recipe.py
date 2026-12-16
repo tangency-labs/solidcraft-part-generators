@@ -330,9 +330,9 @@ class ConfigurationTests(unittest.TestCase):
         source = (DESIGN/'generator.rhai').read_text()
         declared = tomllib.loads((DESIGN/'generator.toml').read_text())['parameters']
         recipe = {c['params']['name'] for c in COMMANDS if c['command'] == 'parameters.add'}
-        # `series` (QH or HGR) is a template field only: it gives the code dialog its prefixes; the design keeps the whole code
+        # `series` (QH) is a template field only: it gives the code dialog its prefixes; the design keeps the whole code
         self.assertEqual(set(declared) - {'series'}, recipe)
-        self.assertEqual(declared['series']['values'], ['QH', 'HGR'])
+        self.assertEqual(declared['series']['values'], ['QH'])
         used = set(re.findall(r'params\.(\w+)', source)) | {'ordering_code'}
         used |= {f'xc{i}' for i in range(1, 5)}
         self.assertEqual(used, recipe)
@@ -603,7 +603,8 @@ class ReaderTests(unittest.TestCase):
         parts = [guideway.parse(c) for c in VALID]
         for kind in ('block', 'assembly'):
             self.assertEqual({p.block for p in parts if p.kind == kind}, set(catalogue.BLOCKS))
-        self.assertEqual({p.size for p in parts if p.kind == 'rail'}, set(catalogue.RAILS))
+        self.assertEqual({p.size for p in parts if p.kind == 'rail'}, {'20'})
+        self.assertEqual({p.size for p in parts if p.kind == 'assembly'}, set(catalogue.RAILS))
 
     def test_dust_protection_sets_the_length(self):
         self.assertEqual(guideway.parse('QHH25CAZAC').overall, 83.4)
