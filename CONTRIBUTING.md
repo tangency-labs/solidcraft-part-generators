@@ -200,6 +200,8 @@ Joined text-show runs are split when the gap after a glyph exceeds 0.6 times
 its font size (in horizontally scaled text space). Positions include font
 widths, character and word spacing, horizontal scaling, text and page matrices,
 and TJ adjustments. Ordinary single-cell runs retain their existing origins.
+When several runs share an origin, a joined run must uniquely match the full
+decoded text there (ignoring whitespace only); indistinguishable overprints fail.
 A smaller raised numeric exponent attached to a value is recorded as
 `0.742x10^4`, for example; use that exact literal in a column's
 `value_templates` when the CSV stores another notation. No numeric rounding or
