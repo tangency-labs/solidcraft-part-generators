@@ -487,12 +487,12 @@ class EgIndependentPositions(unittest.TestCase):
                 ys = [r for r in positions if r[1].endswith(' Y')]
                 self.assertTrue(all(r[0] is (shift == 0) for r in ys))
 
-    def test_egw15_h2_uses_printed_value_not_workbench_transcription(self):
+    def test_egw15_h2_uses_printed_value(self):
         from unittest.mock import patch
-        # Both p.58 table (2) and p.59 table (3) print 7.5 for EGW15.
-        # EGH15 on p.57 prints 5.5: these are different block geometries.
+        # Both EGW15 tables (PDF pp.61-62, tables (2) EGW-SA/CA and EGW-SB/CB)
+        # print H2 5.5, as does EGH15 (PDF p.60). 7.5 was a misreading.
         self.assertEqual(float(eg._EGH['15']['H2']), 5.5)
-        self.assertEqual(float(eg._EGW['15']['H2']), 7.5)
+        self.assertEqual(float(eg._EGW['15']['H2']), 5.5)
         for load in ('S', 'C'):
             for mount in ('A', 'B'):
                 part = eg.parse(f'EGW15{load}{mount}')
@@ -507,7 +507,7 @@ class EgIndependentPositions(unittest.TestCase):
                                           return_value=[{'bodies': bodies}]):
                             rows = self.checker.check(part, None, None).rows
                         row = next(r for r in rows if r[1] == 'Block 1 H2')
-                        self.assertIs(row[0], measured_drop == 7.5)
+                        self.assertIs(row[0], measured_drop == 5.5)
 
     def test_grease_datums_use_measured_bounds_for_every_size(self):
         from unittest.mock import patch
