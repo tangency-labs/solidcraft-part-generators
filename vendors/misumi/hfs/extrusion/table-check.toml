@@ -45,16 +45,29 @@ region = [0, 217.58965, 550, 330.3551]
 header_y = [303.3551, 327.3551]
 body_y = [282.6772342, 302.6772342]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [315.25509999999997, 315.4551]
+"@published_ix" = [312.61684, 312.63684]
+"@published_iy" = [312.61684, 312.63684]
 [table.row_filter]
 "key" = ["2020"]
 [table.columns]
 "published_area" = "Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [260.8029234, 260.8229234]
+"published_iy" = [289.19243720000003, 289.2124372]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -68,15 +81,28 @@ region = [0, 174.8269, 550, 220.58965]
 header_y = [193.58965, 217.58965]
 body_y = [181.872, 201.872]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [202.655, 202.855]
+"@published_ix" = [199.3078939, 199.3278939]
+"@published_iy" = [199.3078939, 199.3278939]
 [table.row_filter]
 "key" = ["2020"]
 [table.columns]
 "published_area" = "Sectional Area"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [283.4857764, 283.5057764]
+"published_iy" = [334.52648430000005, 334.54648430000003]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -90,15 +116,28 @@ region = [0, 30, 550, 177.8269]
 header_y = [150.8269, 174.8269]
 body_y = [135.4640342, 155.4640342]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [165.2072, 165.4072]
+"@published_ix" = [162.5687938, 162.5887938]
+"@published_iy" = [162.5687938, 162.5887938]
 [table.row_filter]
 "key" = ["2020"]
 [table.columns]
 "published_area" = "Area mm^2"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [240.9622088, 240.9822088]
+"published_iy" = [275.0216884, 275.0416884]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -112,16 +151,29 @@ region = [550, 210.7965, 1100, 320.2921]
 header_y = [293.2921, 317.2921]
 body_y = [276.7968458, 296.7968458]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [307.6724, 307.8724]
+"@published_ix" = [305.24659379999997, 305.26659379999995]
+"@published_iy" = [305.24659379999997, 305.26659379999995]
 [table.row_filter]
 "key" = ["2040"]
 [table.columns]
 "published_area" = "Area mm^2"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [776.7102088, 776.7302088]
+"published_iy" = [805.0997226000001, 805.1197226]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -135,16 +187,29 @@ region = [550, 210.7965, 1100, 320.2921]
 header_y = [293.2921, 317.2921]
 body_y = [240.0881458, 260.0881458]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [307.6724, 307.8724]
+"@published_ix" = [305.24659379999997, 305.26659379999995]
+"@published_iy" = [305.24659379999997, 305.26659379999995]
 [table.row_filter]
 "key" = ["4040"]
 [table.columns]
 "published_area" = "Area mm^2"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [776.7102088, 776.7302088]
+"published_iy" = [805.0997226000001, 805.1197226]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -158,15 +223,28 @@ region = [550, 30, 1100, 178.5214322]
 header_y = [151.5214322, 175.5214322]
 body_y = [137.5613458, 157.5613458]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [165.815, 166.015]
+"@published_ix" = [163.4776898, 163.4976898]
+"@published_iy" = [163.4776898, 163.4976898]
 [table.row_filter]
 "key" = ["2040"]
 [table.columns]
 "published_area" = "Area mm^2"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [756.8676088000001, 756.8876088000001]
+"published_iy" = [790.9270884000001, 790.9470884000001]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -180,15 +258,28 @@ region = [550, 30, 1100, 178.5214322]
 header_y = [151.5214322, 175.5214322]
 body_y = [100.85274580000001, 120.85274580000001]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [165.815, 166.015]
+"@published_ix" = [163.4776898, 163.4976898]
+"@published_iy" = [163.4776898, 163.4976898]
 [table.row_filter]
 "key" = ["4040"]
 [table.columns]
 "published_area" = "Area mm^2"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [756.8676088000001, 756.8876088000001]
+"published_iy" = [790.9270884000001, 790.9470884000001]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -202,16 +293,27 @@ region = [0, 179.0148, 550, 328.099]
 header_y = [301.099, 325.099]
 body_y = [250.53250000000003, 270.5325]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [309.99899999999997, 310.199]
+"x" = [304.0674, 304.0874]
+"y" = [304.0674, 304.0874]
 [table.row_filter]
 "key" = ["4080"]
 [table.columns]
 "published_area" = "Sectional Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -225,15 +327,26 @@ region = [0, 30, 550, 182.0148]
 header_y = [155.0148, 179.0148]
 body_y = [111.9715, 131.9715]
 shared_distance = 10
-anchors = ["L", "of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [163.9148, 164.1148]
+"x" = [156.9111, 156.9311]
+"y" = [156.9111, 156.9311]
 [table.row_filter]
 "key" = ["4080"]
 [table.columns]
 "published_area" = "Sectional Area"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -247,16 +360,27 @@ region = [550, 283.3948, 1100, 399.9948]
 header_y = [372.9948, 396.9948]
 body_y = [318.7058, 338.7058]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [381.8948, 382.0948]
+"x" = [378.13100000000003, 378.151]
+"y" = [378.13100000000003, 378.151]
 [table.row_filter]
 "key" = ["404020"]
 [table.columns]
 "published_area" = "Sectional Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -270,15 +394,26 @@ region = [550, 30, 1100, 286.3948]
 header_y = [259.3948, 283.3948]
 body_y = [205.1058, 225.1058]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [268.29479999999995, 268.4948]
+"x" = [264.531, 264.551]
+"y" = [264.531, 264.551]
 [table.row_filter]
 "key" = ["404020"]
 [table.columns]
 "published_area" = "Sectional Area"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -314,16 +449,27 @@ region = [0, 233.5648, 550, 328.6034]
 header_y = [301.6034, 325.6034]
 body_y = [257.7267, 277.7267]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [310.5154, 310.71540000000005]
+"x" = [304.5815, 304.6015]
+"y" = [304.5815, 304.6015]
 [table.row_filter]
 "key" = ["E30300"]
 [table.columns]
 "published_area" = "Sectional Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -337,16 +483,29 @@ region = [550, 301.59029999999996, 1100, 512.920314]
 header_y = [485.92031399999996, 509.92031399999996]
 body_y = [458.3147, 478.3147]
 shared_distance = 10
-anchors = ["L 0.5mm Increment", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L 0.5mm Increment"]
 [table.header_bands]
 "Part Number" = [500.1045, 500.3045]
+"@published_ix" = [496.7573939, 496.7773939]
+"@published_iy" = [496.7573939, 496.7773939]
 [table.row_filter]
 "key" = ["3090"]
 [table.columns]
 "published_area" = "Area mm^2"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [955.2968764, 955.3168764]
+"published_iy" = [978.0988009999999, 978.1188009999998]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -360,16 +519,29 @@ region = [550, 301.59029999999996, 1100, 512.920314]
 header_y = [485.92031399999996, 509.92031399999996]
 body_y = [429.9682, 449.9682]
 shared_distance = 10
-anchors = ["L 0.5mm Increment", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L 0.5mm Increment"]
 [table.header_bands]
 "Part Number" = [500.1045, 500.3045]
+"@published_ix" = [496.7573939, 496.7773939]
+"@published_iy" = [496.7573939, 496.7773939]
 [table.row_filter]
 "key" = ["30120"]
 [table.columns]
 "published_area" = "Area mm^2"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [955.2968764, 955.3168764]
+"published_iy" = [978.0988009999999, 978.1188009999998]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -383,15 +555,28 @@ region = [550, 30, 1100, 304.59029999999996]
 header_y = [277.59029999999996, 301.59029999999996]
 body_y = [250.53519999999997, 270.5352]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [292.325, 292.52500000000003]
+"@published_ix" = [288.9778939, 288.9978939]
+"@published_iy" = [288.9778939, 288.9978939]
 [table.row_filter]
 "key" = ["3090"]
 [table.columns]
 "published_area" = "Area mm^2"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [948.9188763999999, 948.9388763999999]
+"published_iy" = [975.9727759999998, 975.9927759999998]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -405,15 +590,28 @@ region = [550, 30, 1100, 304.59029999999996]
 header_y = [277.59029999999996, 301.59029999999996]
 body_y = [222.1887, 242.1887]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [292.325, 292.52500000000003]
+"@published_ix" = [288.9778939, 288.9978939]
+"@published_iy" = [288.9778939, 288.9978939]
 [table.row_filter]
 "key" = ["30120"]
 [table.columns]
 "published_area" = "Area mm^2"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [948.9188763999999, 948.9388763999999]
+"published_iy" = [975.9727759999998, 975.9927759999998]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -427,16 +625,29 @@ region = [0, 221.79505, 550, 342.4328]
 header_y = [315.4328, 339.4328]
 body_y = [289.0864, 309.0864]
 shared_distance = 10
-anchors = ["L 0.5mm Increment", "Moment of Inertia mm^4"]
+anchors = ["L 0.5mm Increment"]
 [table.header_bands]
 "Part Number" = [327.33279999999996, 327.5328]
+"@published_ix" = [320.4396766, 320.45967659999997]
+"@published_iy" = [320.4396766, 320.45967659999997]
 [table.row_filter]
 "key" = ["6060"]
 [table.columns]
 "published_area" = "Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [260.808736, 260.828736]
+"published_iy" = [289.098543, 289.118543]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -450,15 +661,28 @@ region = [0, 30, 550, 224.79505]
 header_y = [197.79505, 221.79505]
 body_y = [172.1573, 192.1573]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [206.8604, 207.0604]
+"@published_ix" = [203.5132939, 203.5332939]
+"@published_iy" = [203.5132939, 203.5332939]
 [table.row_filter]
 "key" = ["6060"]
 [table.columns]
 "published_area" = "Sectional Area"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [283.4857764, 283.5057764]
+"published_iy" = [334.45278340000004, 334.4727834]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -472,16 +696,29 @@ region = [0, 243.08335000000002, 550, 373.90009999999995]
 header_y = [346.90009999999995, 370.90009999999995]
 body_y = [306.38050000000004, 326.38050000000004]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [358.8001, 359.00010000000003]
+"@published_ix" = [354.744465, 354.764465]
+"@published_iy" = [354.744465, 354.764465]
 [table.row_filter]
 "key" = ["88080"]
 [table.columns]
 "published_area" = "Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [301.9105764, 301.9305764]
+"published_iy" = [333.03503340000003, 333.0550334]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -495,15 +732,28 @@ region = [0, 30, 550, 246.08335000000002]
 header_y = [219.08335000000002, 243.08335000000002]
 body_y = [185.6503, 205.6503]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [233.818, 234.018]
+"@published_ix" = [229.76236500000002, 229.782365]
+"@published_iy" = [229.76236500000002, 229.782365]
 [table.row_filter]
 "key" = ["88080"]
 [table.columns]
 "published_area" = "Area mm^2"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [297.6585764, 297.6785764]
+"published_iy" = [331.69138430000004, 331.7113843]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -517,16 +767,29 @@ region = [550, 234.73665000000003, 1100, 349.5707]
 header_y = [322.5707, 346.5707]
 body_y = [270.995945, 290.995945]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [334.47069999999997, 334.6707]
+"@published_ix" = [330.840265, 330.86026499999997]
+"@published_iy" = [330.840265, 330.86026499999997]
 [table.row_filter]
 "key" = ["840160"]
 [table.columns]
 "published_area" = "Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [817.9577764, 817.9777763999999]
+"published_iy" = [849.0822333999998, 849.1022333999998]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -540,16 +803,29 @@ region = [550, 234.73665000000003, 1100, 349.5707]
 header_y = [322.5707, 346.5707]
 body_y = [255.68880000000001, 275.6888]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [334.47069999999997, 334.6707]
+"@published_ix" = [330.840265, 330.86026499999997]
+"@published_iy" = [330.840265, 330.86026499999997]
 [table.row_filter]
 "key" = ["880160"]
 [table.columns]
 "published_area" = "Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [817.9577764, 817.9777763999999]
+"published_iy" = [849.0822333999998, 849.1022333999998]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -563,15 +839,28 @@ region = [550, 30, 1100, 237.73665000000003]
 header_y = [210.73665000000003, 234.73665000000003]
 body_y = [165.823245, 185.823245]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [225.4713, 225.6713]
+"@published_ix" = [221.840865, 221.860865]
+"@published_iy" = [221.840865, 221.860865]
 [table.row_filter]
 "key" = ["840160"]
 [table.columns]
 "published_area" = "Area mm^2"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [813.7058764, 813.7258764]
+"published_iy" = [847.7386842999999, 847.7586842999999]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -585,15 +874,28 @@ region = [550, 30, 1100, 237.73665000000003]
 header_y = [210.73665000000003, 234.73665000000003]
 body_y = [150.5162, 170.5162]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [225.4713, 225.6713]
+"@published_ix" = [221.840865, 221.860865]
+"@published_iy" = [221.840865, 221.860865]
 [table.row_filter]
 "key" = ["880160"]
 [table.columns]
 "published_area" = "Area mm^2"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [813.7058764, 813.7258764]
+"published_iy" = [847.7386842999999, 847.7586842999999]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -607,16 +909,29 @@ region = [0, 251.3826, 550, 351.5145]
 header_y = [324.5145, 348.5145]
 body_y = [270.53027499999996, 290.53027499999996]
 shared_distance = 10
-anchors = ["L", "Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [336.4145, 336.6145]
+"@published_ix" = [330.232865, 330.252865]
+"@published_iy" = [330.232865, 330.252865]
 [table.row_filter]
 "key" = ["8808040"]
 [table.columns]
 "published_area" = "Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [297.6585764, 297.6785764]
+"published_iy" = [331.7254001, 331.7454001]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -630,15 +945,28 @@ region = [0, 30, 550, 254.3826]
 header_y = [227.3826, 251.3826]
 body_y = [173.39837500000002, 193.39837500000002]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [236.448, 236.648]
+"@published_ix" = [233.100965, 233.12096499999998]
+"@published_iy" = [233.100965, 233.12096499999998]
 [table.row_filter]
 "key" = ["8808040"]
 [table.columns]
 "published_area" = "Sectional Area"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+"published_ix" = [284.9027764, 284.9227764]
+"published_iy" = [321.8042501, 321.8242501]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -652,16 +980,27 @@ region = [550, 283.3948, 1100, 399.9948]
 header_y = [372.9948, 396.9948]
 body_y = [312, 320]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [381.8948, 382.0948]
+"x" = [378.13100000000003, 378.151]
+"y" = [378.13100000000003, 378.151]
 [table.row_filter]
 "key" = ["R404020"]
 [table.columns]
 "published_area" = "Sectional Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/profiles.csv"
@@ -675,16 +1014,27 @@ region = [550, 283.3948, 1100, 399.9948]
 header_y = [372.9948, 396.9948]
 body_y = [300, 306]
 shared_distance = 10
-anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+anchors = ["L"]
 [table.header_bands]
 "Part Number" = [381.8948, 382.0948]
+"x" = [378.13100000000003, 378.151]
+"y" = [378.13100000000003, 378.151]
 [table.row_filter]
 "key" = ["R2020"]
 [table.columns]
 "published_area" = "Sectional Area"
 "published_mass" = "Mass"
+"published_ix" = "x"
+"published_iy" = "y"
 [table.rules]
 "published_area" = {"thousands" = true}
+[table.header_x]
+
+[table.rules.published_ix]
+power_of_ten = true
+
+[table.rules.published_iy]
+power_of_ten = true
 
 [[table]]
 csv = "data/types.csv"
