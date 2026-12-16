@@ -1,4 +1,5 @@
 """Offline catalogue groundwork; these tests make no geometry claim."""
+import re
 import importlib.util
 from pathlib import Path
 import sys
