@@ -36,6 +36,30 @@ class Lint(unittest.TestCase):
     def has(self, problems, text):
         self.assertTrue(any(text in p for p in problems), (text, problems))
 
+    def test_invalid_codes_need_inline_reasons(self):
+        write(self.root, f"{D}/codes.txt",
+              "# section reason does not replace an inline reason\n"
+              "!A-1\n  !A-2  #   \n!A-3  # size not sold\n!A#4\n")
+        code, ps = self.lint()
+        self.assertEqual(code, 1)
+        for line in (2, 3, 5):
+            self.has(ps, f"codes.txt:{line}: invalid code needs a # comment")
+        self.assertFalse([p for p in ps if "codes.txt:4:" in p], ps)
+
+    def test_valid_comments_cannot_give_refusal_reasons(self):
+        for reason in ("not sold", "unsupported size", "invalid length", "requires a longer rail",
+                       "NO dimensions", "blocks do not fit", "length exceeds maximum"):
+            with self.subTest(reason=reason):
+                write(self.root, f"{D}/codes.txt", f"A-1  # {reason}\n")
+                _, ps = self.lint()
+                self.has(ps, "codes.txt:1: valid code comment contains refusal wording")
+
+    def test_valid_codes_allow_notes_options_and_embedded_hashes(self):
+        write(self.root, f"{D}/codes.txt",
+              "# not sold: section heading\n\nA-1\nA-2 caps # aluminum, p.12\nA#4  # screw size\n")
+        _, ps = self.lint()
+        self.assertFalse([p for p in ps if "codes.txt:" in p], ps)
+
     def test_good_csv_row_raises_no_row_problem(self):
         _, ps = self.lint()
         self.assertFalse([p for p in ps if "rows.csv" in p], ps)

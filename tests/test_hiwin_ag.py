@@ -89,7 +89,7 @@ class GrammarTests(unittest.TestCase):
     def test_refusals_name_their_rule(self):
         for code, rule in (
                 ('AG20C2R1000/R1000Z0PII', 'p.210'), ('AG25HE2R1000/R1000Z0PII', 'special'),
-                ('AG25H2R1000/R1000Z0PII+E2', 'accessory'), ('AG25H2T1000/R1000Z0PII', 'HG chapter'),
+                ('AG25H2R1000/R1000Z0PII+E2', 'dust protection'), ('AG25H2T1000/R1000Z0PII', 'HG chapter'),
                 ('AG25H3R1000/R1000Z0PIII', '1 or 2 blocks'), ('AG25H2R1000/R1000Z0PI', 'rails per axis'),
                 ('AG30H2R1640/R1000Z0PII', 'maximum'), ('AG25H2R999/R1000Z0PII', 'end distance'),
                 ('AG30H2R280/R280Z0PII', 'do not fit'), ('AG25H2R1000/R1000Z0PIIV', 'Roman'),

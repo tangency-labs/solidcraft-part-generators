@@ -43,9 +43,9 @@ for g in gens:
         if a.code and c.code != a.code:
             continue
         if not c.valid:
-            _, msg = model.parse(g, c.code)
+            _, msg = model.parse(g, c.code, c.opts)     # with its options: `!CODE caps` may refuse only the option
             try:
-                g.parse(c.code); own = None
+                g.parse(c.code, **c.opts); own = None
             except ValueError as ex:
                 own = f"{type(ex).__name__}: {ex}"
             if msg is not None and SCRIPT_ERROR.search(msg):

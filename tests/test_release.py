@@ -111,9 +111,24 @@ tags = ["parts"]
     def test_generator_packages_ship_in_generators_folder(self):
         # a design folder (parametric/<id>/) ships whole under <folder>/Generators/<id>/, the files tools/workshop zips,
         # so a Parts Library install also gives Insert From Ordering Code its packages (solidcraft#32549)
+        self.package_fixture()
+        r = self.run_()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with zipfile.ZipFile(self.root / "dist/parts-2.3.4.zip") as z:
+            names = set(z.namelist())
+            for name in ("generator.toml", "ab-part.sc", "generator.rhai", "tables/sizes.csv", "PROVENANCE.md"):
+                self.assertIn("Catalog/Generators/ab-part/" + name, names)
+            self.assertNotIn("Catalog/Generators/ab-part/ab-part.recipe.json", names)
+            self.assertEqual(z.read("Catalog/Generators/ab-part/ab-part.sc"), b"model fixture")
+            self.assertIn("Generators/ holds the generator packages (ab-part)", z.read("Catalog/README.md").decode())
+
+    def package_fixture(self):
         toolrepo.copy_tools(self.root, ["workshop"])
         model = self.root / "runtime/model.py"
         model.write_text(model.read_text() + """
+def package_dirs(gen):
+    return sorted(p.parent for p in (gen.dir / "parametric").glob("*/generator.toml"))
+
 def build_design(pkg, force=False):
     import tomllib
     out = Path(pkg) / tomllib.loads((Path(pkg) / "generator.toml").read_text())["model"]
@@ -127,15 +142,21 @@ def build_design(pkg, force=False):
         write(self.root, pkg + "/generator.rhai", "fn resolve(fields) { fields }\n")
         write(self.root, pkg + "/tables/sizes.csv", "key,a\n1,2\n")
         write(self.root, self.d + "/sources.toml", "[[source]]\nid = \"S1\"\ncatalogue = \"Catalog\"\nurl = \"https://example.org/c.pdf\"\n")
-        r = self.run_()
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        with zipfile.ZipFile(self.root / "dist/parts-2.3.4.zip") as z:
-            names = set(z.namelist())
-            for name in ("generator.toml", "ab-part.sc", "generator.rhai", "tables/sizes.csv", "PROVENANCE.md"):
-                self.assertIn("Catalog/Generators/ab-part/" + name, names)
-            self.assertNotIn("Catalog/Generators/ab-part/ab-part.recipe.json", names)
-            self.assertEqual(z.read("Catalog/Generators/ab-part/ab-part.sc"), b"model fixture")
-            self.assertIn("Generators/ holds the generator packages (ab-part)", z.read("Catalog/README.md").decode())
+        return self.root / pkg
+
+    def test_package_without_ordering_code_prefix_is_refused(self):
+        pkg = self.package_fixture()
+        manifest = pkg / "generator.toml"
+        valid = manifest.read_text()
+        for pattern in ("{n: int 1..9}", "[-AB]{n: int 1..9}"):
+            with self.subTest(pattern=pattern):
+                manifest.write_text(valid + '\n[[template]]\npattern = "' + pattern + '"\n')
+                r = self.run_()
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn(f"REFUSED  v.s.g package ab-part: package ab-part template 2 {pattern!r}: "
+                              "must yield non-empty ordering-code prefixes", r.stdout)
+                self.assertFalse((self.root / "dist/parts-2.3.4.zip").exists())
+                self.assertFalse((self.root / "dist/example/parts.json").exists())
 
     def _card(self, width, height, pad=0):
         import struct, zlib
