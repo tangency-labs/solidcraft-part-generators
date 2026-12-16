@@ -168,13 +168,17 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             label = f'{name} hole {j+1} nominal bore depth'
             citation = block_source+('; l (nominal bore depth)' if part.series == 'RGH'
                                      else '; T1 (nominal bore depth)')
-            if channel_breakthrough(part, j):
-                rows.gap(label, b['M_depth'], actual, citation,
-                         'The simplified rectangular rail channel interrupts the center bore. '
-                         'The printed depth requires the unfinished channel profile; '
-                         'no blind floor exists at the nominal depth.')
+            if part.series == 'RGW' and j >= 4:
+                rows.num(f'{name} hole {j+1} opens into the rail channel',
+                         b['H']-part.rail['HR'], actual, .005,
+                         'S17 p.168 end view; nominal bore opens into channel')
             else:
                 rows.num(label, b['M_depth'], actual, .005, citation)
+        if part.series == 'RGW':
+            omission(name+' center hole thread depth', 0, name,
+                     'S17 p.168 end view', 'The catalog prints no center hole thread depth.')
+            omission(name+' center hole wider lower bore', 0, name,
+                     'S17 p.168 end view', 'Wider lower bore diameter is not printed; omitted.')
         remaining = list(holes)
         for j, (x, y) in enumerate(expected):
             hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2+(h['origin'][1]-y)**2) if remaining else None
@@ -246,11 +250,6 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
     return rows
 
 
-def channel_breakthrough(part, hole_index):
-    """Declare center bores interrupted by the unfinished rectangular channel."""
-    return hole_index >= 4 and part.block['H']-part.block['M_depth'] <= part.rail['HR']
-
-
 def patterned_names(measurement, count):
     """Identify pattern instances by seed family and measured longitudinal order.
 
@@ -295,19 +294,20 @@ def check(part, design, out):
         top = [part.end_distance+r['D']/2+1, 0, r['HR']]
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': 'Rail', 'point': q} for q in (floor, top)]}})
-    # Each floor is selected at the bore axis. The neighbouring top face lies
-    # outside its nominal radius, so the measured separation is independent
-    # of the cylinder's unbounded surface origin.
+    # Blind bores use floor/top faces. RGW center bores use the two rim
+    # edges: a blind floor cannot supply an edge at the channel opening.
     for i in range(part.n_blocks):
         b = part.block
         center = 0 if part.kind == 'block' else (part.rail_length/2 + (i-(part.n_blocks-1)/2)*(b['L']+10))
         positions = [(center+x*b['C']/2, y*b['B']/2) for x in (-1, 1) for y in (-1, 1)]
         positions += [(center+x*(b['C1'] or b['C'])/2, 0) for x in (-1, 1)]
-        for x, y in positions:
+        for j, (x, y) in enumerate(positions):
+            depth = b['H']-part.rail['HR'] if part.series == 'RGW' and j >= 4 else b['M_depth']
             commands.append({'command': 'inspect.measure', 'params': {'items': [
-                {'type': 'face', 'body': f'Block {i+1}', 'point': point} for point in (
-                    [x, y, b['H']-b['M_depth']],
-                    [x, y+float(b['M'][1:])/2+1, b['H']])]}})
+                {'type': 'edge' if part.series == 'RGW' and j >= 4 else 'face',
+                 'body': f'Block {i+1}', 'point': point} for point in (
+                    [x, y+float(b['M'][1:])/2 if part.series == 'RGW' and j >= 4 else y, b['H']-depth],
+                    [x, y+float(b['M'][1:])/2+(0 if part.series == 'RGW' and j >= 4 else 1), b['H']])]}})
     if part.kind == 'block':
         b = part.block
         # At the longitudinal center neither the end holes nor end envelopes

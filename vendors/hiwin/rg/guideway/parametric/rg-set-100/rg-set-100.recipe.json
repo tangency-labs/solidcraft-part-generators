@@ -217,6 +217,15 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "center_depth",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "Guideway"
@@ -466,6 +475,45 @@
       }
     },
     {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "Mount0",
+        "diameter": "thread_d",
+        "depth": "thread_depth",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 nominal mounting bores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "Mount0Center"
+      }
+    },
+    {
       "command": "sketch.point",
       "params": {
         "point": [
@@ -490,13 +538,13 @@
     {
       "command": "solid.hole",
       "params": {
-        "sketch": "Mount0",
+        "sketch": "Mount0Center",
         "diameter": "thread_d",
-        "depth": "thread_depth",
+        "depth": "center_depth",
         "targets": [
           "Block 1"
         ],
-        "name": "Block 1 nominal mounting bores"
+        "name": "Block 1 center mounting bores"
       }
     },
     {
@@ -678,7 +726,8 @@
           "aux_k2",
           "aux_g",
           "aux_h2",
-          "aux_h3"
+          "aux_h3",
+          "center_depth"
         ],
         "features": []
       }
@@ -711,7 +760,8 @@
           "param:aux_k2": "7.25",
           "param:aux_g": "12",
           "param:aux_h2": "10.2",
-          "param:aux_h3": "10"
+          "param:aux_h3": "10",
+          "param:center_depth": "8"
         }
       }
     }

@@ -229,6 +229,13 @@ fn resolve(fields) {
  let cell = table("rails", size, "h");
  rail_values["rail_cb_depth"] = cell.to_string();
  for name in ["rail_width","rail_height"] { values[name] = rail_values[name]; }
+ values["center_depth"] = values["thread_depth"];
+ if kind == "W" {
+ let height = tnum("dimensions",key,"block_height");
+ let rail_height = tnum("rails",size,"HR");
+ let center_depth = height-rail_height;
+ values["center_depth"] = center_depth.to_string();
+ }
  let metadata = #{ part_number: code, preload: preload, accuracy: accuracy,
  dust: dust, accessories: accessory, special_block: special_block, special_rail: special_rail,
  matched_rails: matched, block_count: count.to_string(), block_type: kind, load_class: load };

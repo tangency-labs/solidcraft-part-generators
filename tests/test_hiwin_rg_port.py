@@ -260,7 +260,7 @@ class RGMountingDepth(unittest.TestCase):
                 return [r for r in RGIndependentRows.check.evaluate(
                     part, {'bodies': []}, {}, mounting_depths=actual).rows
                     if 'nominal bore depth' in r[1]]
-            self.assertEqual(len(depths([depth]*6)), 6)
+            self.assertEqual(len(depths([depth]*6)), 6 if part.series == "RGH" else 4)
             self.assertTrue(all(r[0] is True for r in depths([depth]*6)))
             self.assertTrue(all(r[0] is False for r in depths([depth+1]*6)))
             self.assertTrue(all(r[0] is False for r in depths([])))
@@ -287,7 +287,7 @@ class RGMountingDepth(unittest.TestCase):
             depths = [r for r in rows if 'nominal bore depth' in r[1]]
             self.assertEqual(len(depths), 6*part.n_blocks)
             for index, depth in enumerate(depths):
-                expected = GAP if RGIndependentRows.check.channel_breakthrough(part, index % 6) else True
+                expected = True
                 self.assertEqual(depth[0], expected)
             if part.kind != 'block':
                 self.assertIs(next(r[0] for r in rows if r[1] == 'rail h counterbore depth'), True)
@@ -702,9 +702,9 @@ class RGFlangeDeclarations(unittest.TestCase):
                 self.assertEqual(thickness[0][0], GAP)
                 self.assertEqual(float(thickness[0][2]), float(row['T']))
             depths = [r for r in rows if 'nominal bore depth' in r[1]]
-            self.assertEqual(len(depths), 12)
+            self.assertEqual(len(depths), 8)
             for index, depth in enumerate(depths):
-                expected = GAP if RGIndependentRows.check.channel_breakthrough(part, index % 6) else True
+                expected = True
                 self.assertEqual(depth[0], expected)
             self.assertTrue(all('T1' in r[5] for r in depths))
             self.assertFalse(any(r[1].startswith('Block 1 T1 ') for r in rows))
@@ -1131,32 +1131,34 @@ class RGMapExpressionAudit(unittest.TestCase):
             (root/'parametric/design/large').write_bytes(b' '*(200*1024-1))
             self.assertEqual(package_file_errors(root), [])
 
-class RGCenterBoreGaps(unittest.TestCase):
-    def test_reported_ci_depths_remain_visible_as_geometry_gaps(self):
-        from runtime.check import GAP
+class RGCenterBoreDefects(unittest.TestCase):
+    def test_all_catalog_sizes_require_nominal_depth(self):
         RGIndependentRows.setUpClass()
-        part = rg.parse('RGW20HC2R820ZBP')
-        rows = RGIndependentRows.check.evaluate(
-            part, dict(bodies=[]), {}, mounting_depths=[10, 10, 10, 10, 9, 9]*2).rows
-        depths = [row for row in rows if 'nominal bore depth' in row[1]]
-        self.assertEqual([row[0] for row in depths], [True]*4+[GAP]*2+[True]*4+[GAP]*2)
-        for row in depths:
-            if row[0] == GAP:
-                self.assertIn('rectangular rail channel', row[6])
-                self.assertEqual(float(row[2]), 10)
-                self.assertEqual(float(row[3]), 9)
+        for kind, mount in [('H', 'A'), ('W', 'C')]:
+            for size in rg.SIZES:
+                for load in ('C', 'H'):
+                    if size == '15' and load == 'H':
+                        continue
+                    part = rg.parse(f'RG{kind}{size}{load}{mount}')
+                    with self.subTest(code=part.code):
+                        for offset, expected in [(0, True), (-1, False)]:
+                            rows = RGIndependentRows.check.evaluate(
+                                part, dict(bodies=[]), {},
+                                mounting_depths=[part.block['M_depth']+offset]*6).rows
+                            depths = [r for r in rows if 'nominal bore depth' in r[1]]
+                            self.assertEqual([r[0] for r in depths], [expected]*(6 if kind == 'H' else 4))
 
 
 class RGBoreEvidence(unittest.TestCase):
-    def test_missing_depths_fail_even_for_declared_channel_gaps(self):
+    def test_missing_depths_fail_for_every_bore(self):
         RGIndependentRows.setUpClass()
         part = rg.parse('RGW20HC2R820ZBP')
         rows = RGIndependentRows.check.evaluate(part, dict(bodies=[]), {}).rows
         depths = [r for r in rows if 'nominal bore depth' in r[1]]
-        self.assertEqual(len(depths), 12)
+        self.assertEqual(len(depths), 8)
         self.assertTrue(all(r[0] is False for r in depths))
 
-    def test_outer_bore_defect_is_not_hidden_by_center_gaps(self):
+    def test_every_bore_defect_fails(self):
         from runtime.check import GAP
         RGIndependentRows.setUpClass()
         part = rg.parse('RGW20HC2R820ZBP')
@@ -1164,7 +1166,7 @@ class RGBoreEvidence(unittest.TestCase):
             part, dict(bodies=[]), {}, mounting_depths=[9]*12).rows
         depths = [r for r in rows if 'nominal bore depth' in r[1]]
         self.assertEqual([r[0] for r in depths],
-                         [False]*4+[GAP]*2+[False]*4+[GAP]*2)
+                         [False]*8)
 
     def test_rail_checks_cite_the_active_block_table(self):
         RGIndependentRows.setUpClass()
@@ -1200,3 +1202,45 @@ class RGPublishedCodeParity(unittest.TestCase):
                                          ('body_length', 'L1'), ('block_length', 'L'),
                                          ('thread_depth', 'M_depth')):
                     self.assertEqual(float(selected[parameter]), part.block[field], code)
+
+class RGMountingTopology(unittest.TestCase):
+    def test_all_size_rows_separate_outer_and_center_depths(self):
+        import json
+        for path in (DIRECTORY/'parametric').glob('*/*.recipe.json'):
+            commands = json.loads(path.read_text())['commands']
+            for command in commands:
+                if command['command'] != 'config.row':
+                    continue
+                for values in command['params'].values():
+                    if not isinstance(values, dict) or 'param:center_depth' not in values:
+                        continue
+                    f = lambda key: float(values['param:'+key])
+                    is_flange = 'RGW' in str(command['params'])
+                    if is_flange:
+                        self.assertAlmostEqual(f('center_depth'), f('block_height')-f('rail_height'))
+                        self.assertGreater(f('hole_b')/2-f('thread_d')/2, f('rail_width')/2)
+                    else:
+                        self.assertEqual(f('center_depth'), f('thread_depth'))
+                        self.assertGreater(f('block_height')-f('center_depth'), f('rail_height'))
+                    self.assertGreater(f('block_height')-f('thread_depth'), f('block_bottom'))
+            channels = [c['params'] for c in commands if c['command']=='solid.box'
+                        and c['params'].get('name','').endswith(' rail channel')]
+            for channel in channels:
+                self.assertEqual(channel['width'], 'rail_width')
+                self.assertEqual(channel['height'], 'rail_height-block_bottom')
+                self.assertEqual(channel['corner'][1:], ['-rail_width/2', 'block_bottom'])
+            holes = [c['params'] for c in commands if c['command']=='solid.hole'
+                     and c['params'].get('sketch','').startswith('Mount')]
+            for hole in holes:
+                self.assertEqual(hole['depth'], 'center_depth' if hole['sketch'].endswith('Center') else 'thread_depth')
+
+    def test_center_breakthrough_requires_measured_rims(self):
+        RGIndependentRows.setUpClass()
+        for size in rg.SIZES:
+            part = rg.parse(f'RGW{size}CC')
+            depth = part.block['H']-part.rail['HR']
+            for actual, passes in ((depth, True), (depth-1, False), (None, False)):
+                rows = RGIndependentRows.check.evaluate(part, dict(bodies=[]), {},
+                    mounting_depths=[part.block['M_depth']]*4+[actual]*2).rows
+                opened = [r for r in rows if 'opens into the rail channel' in r[1]]
+                self.assertEqual([r[0] for r in opened], [passes]*2)

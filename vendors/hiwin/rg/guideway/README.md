@@ -28,10 +28,12 @@ maintainer review; no check records or preview are supplied here.
 ## Gaps
 
 Drawn-only profiles, flange thickness T, rail mounting bolts, mass and drawing
-overlays remain declared GAPs. No density is assumed. Center mounting bores
-intersected by the rectangular rail channel are GAPs: on RGW20HC the printed
-T1 is 10 mm and the interrupted bore measures 9 mm. The checker preserves
-both values and fails missing evidence or incorrect outer bores.
+overlays remain declared GAPs. No density is assumed. RGW outer four bores use printed T1;
+the two center nominal M bores open into the rail channel (p.168 end view).
+Center thread depth and the wider lower bore diameter are not printed and
+remain GAPs; the wider lower bore is omitted. T ends at an outer side-face
+step, not a hole. RGH p.166 instead labels all six blind holes 6-M×l;
+all six retain printed l depth.
 
 End-component transverse envelopes, grease fitting shapes, port diameters and
 depths and 10 mm block spacing are appearance, approximate. Seals, roller

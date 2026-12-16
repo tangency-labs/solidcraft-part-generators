@@ -46,7 +46,7 @@ Data tables (every row cites a source id and page):
 - `data/rgw.csv`: 8 rows
 - `data/supplement.csv`: 30 rows
 
-Sources hash: `sha256:3a98b0b10c2231a06c3ca10f09632a711520d55455a65daf7441005b6f5f6fd8` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:7392df87ce531647d8c2f2af66a3062d39414a698ee61cbdcb03fcdb025f9c95` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -67,7 +67,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - End components have appearance, approximate transverse envelopes to printed length L; seals, roller tracks and chamfers are not modeled; port diameters/depths and grease fitting shape are appearance, approximate
 - K1/K2/G/H2/H3 locations are modeled; GAP: T flange thickness remains incomplete
 - Rail mounting bolts are not modeled; their printed nominal diameters and lengths are declared GAPs
-- Mounting bores are nominal cylinders; thread helices are not modeled; RGW nominal bore depth follows printed T1; center bore depth is a GAP where the unfinished rectangular rail channel interrupts the bore
+- Mounting bores are nominal cylinders; thread helices are not modeled; RGW outer four bores follow printed T1; center nominal M bores open into the channel; center thread depth and wider lower bore diameter are GAPs
 - GAP: mass and drawing overlays are not verified; no density is assumed
 - Block spacing of 10 mm is appearance, approximate
 - Special E variants, E2 and RC options are recorded only
@@ -79,7 +79,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.rg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:3a98b0b10c2231a06c3ca10f09632a711520d55455a65daf7441005b6f5f6fd8"
+  "sources_hash": "sha256:7392df87ce531647d8c2f2af66a3062d39414a698ee61cbdcb03fcdb025f9c95"
 }
 ```
 

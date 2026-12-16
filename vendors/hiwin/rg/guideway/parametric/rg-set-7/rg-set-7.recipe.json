@@ -217,6 +217,15 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "center_depth",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "Guideway"
@@ -466,6 +475,45 @@
       }
     },
     {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "Mount0",
+        "diameter": "thread_d",
+        "depth": "thread_depth",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 nominal mounting bores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "Mount0Center"
+      }
+    },
+    {
       "command": "sketch.point",
       "params": {
         "point": [
@@ -490,13 +538,13 @@
     {
       "command": "solid.hole",
       "params": {
-        "sketch": "Mount0",
+        "sketch": "Mount0Center",
         "diameter": "thread_d",
-        "depth": "thread_depth",
+        "depth": "center_depth",
         "targets": [
           "Block 1"
         ],
-        "name": "Block 1 nominal mounting bores"
+        "name": "Block 1 center mounting bores"
       }
     },
     {
@@ -661,6 +709,45 @@
       }
     },
     {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "Mount1",
+        "diameter": "thread_d",
+        "depth": "thread_depth",
+        "targets": [
+          "Block 2"
+        ],
+        "name": "Block 2 nominal mounting bores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "Mount1Center"
+      }
+    },
+    {
       "command": "sketch.point",
       "params": {
         "point": [
@@ -685,13 +772,13 @@
     {
       "command": "solid.hole",
       "params": {
-        "sketch": "Mount1",
+        "sketch": "Mount1Center",
         "diameter": "thread_d",
-        "depth": "thread_depth",
+        "depth": "center_depth",
         "targets": [
           "Block 2"
         ],
-        "name": "Block 2 nominal mounting bores"
+        "name": "Block 2 center mounting bores"
       }
     },
     {
@@ -856,6 +943,45 @@
       }
     },
     {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "Mount2",
+        "diameter": "thread_d",
+        "depth": "thread_depth",
+        "targets": [
+          "Block 3"
+        ],
+        "name": "Block 3 nominal mounting bores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "Mount2Center"
+      }
+    },
+    {
       "command": "sketch.point",
       "params": {
         "point": [
@@ -880,13 +1006,13 @@
     {
       "command": "solid.hole",
       "params": {
-        "sketch": "Mount2",
+        "sketch": "Mount2Center",
         "diameter": "thread_d",
-        "depth": "thread_depth",
+        "depth": "center_depth",
         "targets": [
           "Block 3"
         ],
-        "name": "Block 3 nominal mounting bores"
+        "name": "Block 3 center mounting bores"
       }
     },
     {
@@ -1051,6 +1177,45 @@
       }
     },
     {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "Mount3",
+        "diameter": "thread_d",
+        "depth": "thread_depth",
+        "targets": [
+          "Block 4"
+        ],
+        "name": "Block 4 nominal mounting bores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "Mount3Center"
+      }
+    },
+    {
       "command": "sketch.point",
       "params": {
         "point": [
@@ -1075,13 +1240,13 @@
     {
       "command": "solid.hole",
       "params": {
-        "sketch": "Mount3",
+        "sketch": "Mount3Center",
         "diameter": "thread_d",
-        "depth": "thread_depth",
+        "depth": "center_depth",
         "targets": [
           "Block 4"
         ],
-        "name": "Block 4 nominal mounting bores"
+        "name": "Block 4 center mounting bores"
       }
     },
     {
@@ -1246,6 +1411,45 @@
       }
     },
     {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "Mount4",
+        "diameter": "thread_d",
+        "depth": "thread_depth",
+        "targets": [
+          "Block 5"
+        ],
+        "name": "Block 5 nominal mounting bores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "Mount4Center"
+      }
+    },
+    {
       "command": "sketch.point",
       "params": {
         "point": [
@@ -1270,13 +1474,13 @@
     {
       "command": "solid.hole",
       "params": {
-        "sketch": "Mount4",
+        "sketch": "Mount4Center",
         "diameter": "thread_d",
-        "depth": "thread_depth",
+        "depth": "center_depth",
         "targets": [
           "Block 5"
         ],
-        "name": "Block 5 nominal mounting bores"
+        "name": "Block 5 center mounting bores"
       }
     },
     {
@@ -1441,6 +1645,45 @@
       }
     },
     {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "Mount5",
+        "diameter": "thread_d",
+        "depth": "thread_depth",
+        "targets": [
+          "Block 6"
+        ],
+        "name": "Block 6 nominal mounting bores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "Mount5Center"
+      }
+    },
+    {
       "command": "sketch.point",
       "params": {
         "point": [
@@ -1465,13 +1708,13 @@
     {
       "command": "solid.hole",
       "params": {
-        "sketch": "Mount5",
+        "sketch": "Mount5Center",
         "diameter": "thread_d",
-        "depth": "thread_depth",
+        "depth": "center_depth",
         "targets": [
           "Block 6"
         ],
-        "name": "Block 6 nominal mounting bores"
+        "name": "Block 6 center mounting bores"
       }
     },
     {
@@ -1636,6 +1879,45 @@
       }
     },
     {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "Mount6",
+        "diameter": "thread_d",
+        "depth": "thread_depth",
+        "targets": [
+          "Block 7"
+        ],
+        "name": "Block 7 nominal mounting bores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "Mount6Center"
+      }
+    },
+    {
       "command": "sketch.point",
       "params": {
         "point": [
@@ -1660,13 +1942,13 @@
     {
       "command": "solid.hole",
       "params": {
-        "sketch": "Mount6",
+        "sketch": "Mount6Center",
         "diameter": "thread_d",
-        "depth": "thread_depth",
+        "depth": "center_depth",
         "targets": [
           "Block 7"
         ],
-        "name": "Block 7 nominal mounting bores"
+        "name": "Block 7 center mounting bores"
       }
     },
     {
@@ -2312,7 +2594,8 @@
           "aux_k2",
           "aux_g",
           "aux_h2",
-          "aux_h3"
+          "aux_h3",
+          "center_depth"
         ],
         "features": []
       }
@@ -2345,7 +2628,8 @@
           "param:aux_k2": "7.25",
           "param:aux_g": "12",
           "param:aux_h2": "10.2",
-          "param:aux_h3": "10"
+          "param:aux_h3": "10",
+          "param:center_depth": "8"
         }
       }
     }

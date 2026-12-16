@@ -219,6 +219,15 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "center_depth",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "block_count",
         "expression": "1",
         "unit": "",
@@ -475,6 +484,45 @@
       }
     },
     {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "Mount0",
+        "diameter": "thread_d",
+        "depth": "thread_depth",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 nominal mounting bores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "Mount0Center"
+      }
+    },
+    {
       "command": "sketch.point",
       "params": {
         "point": [
@@ -499,13 +547,13 @@
     {
       "command": "solid.hole",
       "params": {
-        "sketch": "Mount0",
+        "sketch": "Mount0Center",
         "diameter": "thread_d",
-        "depth": "thread_depth",
+        "depth": "center_depth",
         "targets": [
           "Block 1"
         ],
-        "name": "Block 1 nominal mounting bores"
+        "name": "Block 1 center mounting bores"
       }
     },
     {
@@ -672,7 +720,8 @@
           "aux_k2",
           "aux_g",
           "aux_h2",
-          "aux_h3"
+          "aux_h3",
+          "center_depth"
         ],
         "features": []
       }
@@ -705,7 +754,8 @@
           "param:aux_k2": "4.7",
           "param:aux_g": "5.3",
           "param:aux_h2": "7.6",
-          "param:aux_h3": "10.1"
+          "param:aux_h3": "10.1",
+          "param:center_depth": "8"
         }
       }
     },
@@ -737,7 +787,8 @@
           "param:aux_k2": "7.25",
           "param:aux_g": "12",
           "param:aux_h2": "10.2",
-          "param:aux_h3": "10"
+          "param:aux_h3": "10",
+          "param:center_depth": "8"
         }
       }
     },
@@ -769,7 +820,8 @@
           "param:aux_k2": "8",
           "param:aux_g": "12",
           "param:aux_h2": "9.5",
-          "param:aux_h3": "10.3"
+          "param:aux_h3": "10.3",
+          "param:center_depth": "10"
         }
       }
     },
@@ -801,7 +853,8 @@
           "param:aux_k2": "10",
           "param:aux_g": "12.9",
           "param:aux_h2": "20",
-          "param:aux_h3": "24"
+          "param:aux_h3": "24",
+          "param:center_depth": "17"
         }
       }
     },
@@ -833,7 +886,8 @@
           "param:aux_k2": "12.5",
           "param:aux_g": "12.9",
           "param:aux_h2": "22",
-          "param:aux_h3": "27.5"
+          "param:aux_h3": "27.5",
+          "param:center_depth": "18"
         }
       }
     },
@@ -865,7 +919,8 @@
           "param:aux_k2": "15.8",
           "param:aux_g": "12.9",
           "param:aux_h2": "15",
-          "param:aux_h3": "15"
+          "param:aux_h3": "15",
+          "param:center_depth": "20"
         }
       }
     },
@@ -897,7 +952,8 @@
           "param:aux_k2": "6",
           "param:aux_g": "5.3",
           "param:aux_h2": "8.3",
-          "param:aux_h3": "8.3"
+          "param:aux_h3": "8.3",
+          "param:center_depth": "8"
         }
       }
     },
@@ -929,7 +985,8 @@
           "param:aux_k2": "10",
           "param:aux_g": "12.9",
           "param:aux_h2": "20",
-          "param:aux_h3": "24"
+          "param:aux_h3": "24",
+          "param:center_depth": "17"
         }
       }
     },
@@ -961,7 +1018,8 @@
           "param:aux_k2": "4.7",
           "param:aux_g": "5.3",
           "param:aux_h2": "3.6",
-          "param:aux_h3": "6.1"
+          "param:aux_h3": "6.1",
+          "param:center_depth": "7.5"
         }
       }
     },
@@ -993,7 +1051,8 @@
           "param:aux_k2": "8",
           "param:aux_g": "12",
           "param:aux_h2": "6.5",
-          "param:aux_h3": "7.3"
+          "param:aux_h3": "7.3",
+          "param:center_depth": "14.0"
         }
       }
     },
@@ -1025,7 +1084,8 @@
           "param:aux_k2": "10",
           "param:aux_g": "12",
           "param:aux_h2": "9",
-          "param:aux_h3": "12.6"
+          "param:aux_h3": "12.6",
+          "param:center_depth": "17.8"
         }
       }
     },
@@ -1057,7 +1117,8 @@
           "param:aux_k2": "10",
           "param:aux_g": "12.9",
           "param:aux_h2": "10",
-          "param:aux_h3": "14"
+          "param:aux_h3": "14",
+          "param:center_depth": "22.0"
         }
       }
     },
@@ -1089,7 +1150,8 @@
           "param:aux_k2": "12.5",
           "param:aux_g": "12.9",
           "param:aux_h2": "12",
-          "param:aux_h3": "17.5"
+          "param:aux_h3": "17.5",
+          "param:center_depth": "26.0"
         }
       }
     },
@@ -1121,7 +1183,8 @@
           "param:aux_k2": "15.8",
           "param:aux_g": "12.9",
           "param:aux_h2": "15",
-          "param:aux_h3": "15"
+          "param:aux_h3": "15",
+          "param:center_depth": "37.0"
         }
       }
     },
@@ -1153,7 +1216,8 @@
           "param:aux_k2": "7.25",
           "param:aux_g": "12",
           "param:aux_h2": "6.2",
-          "param:aux_h3": "6"
+          "param:aux_h3": "6",
+          "param:center_depth": "12.399999999999999"
         }
       }
     }
