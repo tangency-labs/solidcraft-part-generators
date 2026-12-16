@@ -317,9 +317,9 @@ verdict = "corrected"
 note = "compact-flange-sizes.csv:9; SHTNZ:30; source S450, page 450; populated cells compared with cited table/view. Main table lengths 35|40|50|60|70 conflict with SHTNZ availability grid, which omits 70 mm. Printed data retained; reader and checker now refuse the disputed code as not_modelled because p.450 contradicts itself."
 
 [[row]]
-id = "copper-shoulder-end-details:MPGZ:bore inlet radius"
+id = "copper-shoulder-end-details:MPGZ:flange rim radius"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:2; MPGZ:bore inlet radius; source S446, page 446; populated cells compared with cited table/view."
+note = "copper-shoulder-end-details.csv:2; MPGZ:flange rim radius; source S446, page 446; populated cells compared with cited table/view. The leader ends on the front rim of the flange, not on the bore."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:shoulder root radius"
@@ -352,9 +352,9 @@ verdict = "agree"
 note = "copper-shoulder-end-details.csv:8; MPGZ:detail A extent; source S446, page 446; populated cells compared with cited table/view."
 
 [[row]]
-id = "copper-shoulder-end-details:MPKZ:bore inlet radius"
+id = "copper-shoulder-end-details:MPKZ:flange rim radius"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:9; MPKZ:bore inlet radius; source S446, page 446; populated cells compared with cited table/view."
+note = "copper-shoulder-end-details.csv:9; MPKZ:flange rim radius; source S446, page 446; populated cells compared with cited table/view. The leader ends on the front rim of the flange, not on the bore."
 
 [[row]]
 id = "copper-shoulder-end-details:MPKZ:shoulder root radius"
@@ -567,9 +567,9 @@ verdict = "agree"
 note = "flange-end-details.csv:21; SHTZ:inlet guide angle; source S450, page 450; populated cells compared with cited table/view."
 
 [[row]]
-id = "flange-end-details:SHTZ:shoulder root rounds"
+id = "flange-end-details:SHTZ:bore end rounds (2)"
 verdict = "agree"
-note = "flange-end-details.csv:22; SHTZ:shoulder root rounds; source S450, page 450; populated cells compared with cited table/view."
+note = "flange-end-details.csv:22; SHTZ:bore end rounds (2); source S450, page 450; populated cells compared with cited table/view. The leader ends on the bore edge, not on the shoulder root."
 
 [[row]]
 id = "flange-end-details:SHTNZ:inlet guide axial length"
@@ -582,9 +582,9 @@ verdict = "agree"
 note = "flange-end-details.csv:24; SHTNZ:inlet guide angle; source S450, page 450; populated cells compared with cited table/view."
 
 [[row]]
-id = "flange-end-details:SHTNZ:shoulder root rounds"
+id = "flange-end-details:SHTNZ:bore end rounds (2)"
 verdict = "agree"
-note = "flange-end-details.csv:25; SHTNZ:shoulder root rounds; source S450, page 450; populated cells compared with cited table/view."
+note = "flange-end-details.csv:25; SHTNZ:bore end rounds (2); source S450, page 450; populated cells compared with cited table/view. The leader ends on the bore edge, not on the shoulder root."
 
 [[row]]
 id = "flange-sizes:MPTZ:6"

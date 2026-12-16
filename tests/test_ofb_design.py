@@ -25,15 +25,11 @@ class StraightDesign(unittest.TestCase):
                           if c['command'] == 'config.row'}
         self.assertEqual(set(configurations), {kind+size for kind, size in SIZES})
         for (kind, size), spec in SIZES.items():
-            self.assertEqual(configurations[kind+size], {
+            self.assertEqual({k:v for k,v in configurations[kind+size].items() if k in ('param:bore_d','param:outer_d','param:guide_d')}, {
                 'param:bore_d': f"{float(spec['bore_mm'])+(float(spec['bore_lower_mm'])+float(spec['bore_upper_mm']))/2:.4f}",
                 'param:outer_d': f"{float(spec['outer_mm'])+(float(spec['outer_lower_mm'])+float(spec['outer_upper_mm']))/2:.4f}",
                 'param:guide_d': str(float(spec['outer_mm'])-.04) if kind == 'MPBZU' else f"{float(spec['outer_mm'])+(float(spec['outer_lower_mm'])+float(spec['outer_upper_mm']))/2:.4f}"})
-        envelope = next(c['params'] for c in commands
-                        if c['command'] == 'solid.cylinder' and c['params']['name'] == 'OutsideEnvelope')
-        self.assertEqual(envelope['height'], 'length-0.2-0.5')
-        # There are no rounds; no fillet pair can collide at any size/length.
-        self.assertFalse(any('fillet' in c['command'] for c in commands))
+        self.assertEqual(sum(c['command']=='solid.revolve' for c in commands), 2)
 
     def test_tables_are_generated_and_cells_fit(self):
         for name, rows in tables('ofb-straight').items():
@@ -46,16 +42,16 @@ class StraightDesign(unittest.TestCase):
         rows = evaluate('MPBZ5-8', {}, []).rows
         self.assertTrue(any(r[0] is False and r[1] == 'd bore diameter' for r in rows))
         gaps = [r for r in rows if r[0] == 'GAP']
-        self.assertEqual(len(gaps), 7)
+        self.assertEqual(len(gaps), 1)
         self.assertTrue(all(r[0] is not False for r in gaps))
 
     def test_measurements_drive_rows_including_missing_bore(self):
         measurement = {'bodies': [{'closed': True, 'bbox': {'min': [0, -4.50525, -4.50525], 'max': [7.8, 4.50525, 4.50525]}}]}
         faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}} for r in (2.508, 4.50525)]
-        rows = evaluate('MPBZ5-8', measurement, faces).rows
+        rows = evaluate('MPBZ5-8', measurement, faces, edges=__import__('test_ofb_end_straight').edge_fixture('MPBZ5-8')).rows
         self.assertFalse(any(r[0] is False for r in rows))
         faces[0]['cylinder']['radius'] = 2.7
-        rows = evaluate('MPBZ5-8', measurement, faces).rows
+        rows = evaluate('MPBZ5-8', measurement, faces, edges=__import__('test_ofb_end_straight').edge_fixture('MPBZ5-8')).rows
         self.assertTrue(any(r[0] is False and r[1] == 'd bore diameter' for r in rows))
 
     def test_nominal_dimensions_are_outside_printed_fit_bands(self):
@@ -63,7 +59,7 @@ class StraightDesign(unittest.TestCase):
             'min': [0, -4.5, -4.5], 'max': [8, 4.5, 4.5]}}]}
         faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}}
                  for r in (2.5, 4.5)]
-        rows = evaluate('MPBZ5-8', measurement, faces).rows
+        rows = evaluate('MPBZ5-8', measurement, faces, edges=__import__('test_ofb_end_straight').edge_fixture('MPBZ5-8')).rows
         failed = {r[1] for r in rows if r[0] is False}
         self.assertTrue({'L overall length', 'd bore diameter',
                          'D outside diameter axis 1', 'D outside diameter axis 2'} <= failed)
@@ -82,7 +78,7 @@ class StraightDesign(unittest.TestCase):
                 if kind == 'MPBZU':
                     faces.append({'cylinder': {'axis': [1, 0, 0], 'origin': [length-.5, 0, 0],
                                                'radius': (float(spec['outer_mm'])-.04)/2}})
-                self.assertFalse(any(r[0] is False for r in evaluate(code, measurement, faces).rows))
+                self.assertFalse(any(r[0] is False for r in evaluate(code, measurement, faces, edges=__import__('test_ofb_end_straight').edge_fixture(code)).rows))
 
     def test_fit_table_boundary_examples(self):
         # Distinct printed cells on pp.442–443, including A variants and
@@ -109,10 +105,9 @@ class StraightDesign(unittest.TestCase):
             expected = details(kind)
             self.assertEqual(len(expected), 6 if kind == 'MPBZ' else 3)
             for detail in expected:
-                matches = [r for r in rows if r[1] == detail['dimension']]
-                self.assertEqual(len(matches), 1)
-                self.assertEqual(matches[0][0], False if detail['dimension'] ==
-                                 'inlet guide diameter deviation from nominal D' else 'GAP')
+                matches = [r for r in rows if r[1].startswith(detail['dimension'])]
+                self.assertGreaterEqual(len(matches), 1)
+                self.assertEqual(matches[0][0], False)
                 self.assertIn('p.' + spec['page'], matches[0][5])
                 self.assertLessEqual(float(detail['lower']), float(detail['upper']))
 
@@ -134,7 +129,7 @@ class StraightDesign(unittest.TestCase):
             faces = [{'cylinder': {'axis': [1, 0, 0],
                       'origin': [0, 1 if r == 2.508 else 0, 0], 'radius': r}}
                      for r in radii]
-            failed = {r[1] for r in evaluate('MPBZ5-8', measurement, faces).rows
+            failed = {r[1] for r in evaluate('MPBZ5-8', measurement, faces, edges=__import__('test_ofb_end_straight').edge_fixture('MPBZ5-8')).rows
                       if r[0] is False}
             self.assertTrue({'d bore diameter', 'D cylindrical outside diameter',
                              'N radial wall'} <= failed)
@@ -144,7 +139,7 @@ class StraightDesign(unittest.TestCase):
             'min': [0, -4.50525, -4.50525], 'max': [7.8, 4.50525, 4.50525]}}]}
         faces = [{'cylinder': {'axis': [-1, 0, 0], 'origin': [3, 0, 0], 'radius': r}}
                  for r in (2.508, 4.4)]
-        failed = {r[1] for r in evaluate('MPBZ5-8', measurement, faces).rows
+        failed = {r[1] for r in evaluate('MPBZ5-8', measurement, faces, edges=__import__('test_ofb_end_straight').edge_fixture('MPBZ5-8')).rows
                   if r[0] is False}
         self.assertIn('D cylindrical outside diameter', failed)
         self.assertIn('N radial wall', failed)
@@ -194,18 +189,8 @@ class BronzeDesign(unittest.TestCase):
                         self.assertLess(thickness, float(length)-.2)
                 for length in spec['lengths_mm'].split('|'):
                     self.assertGreater(float(length)-.2, 0)
-            cylinders = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
-            self.assertEqual([c['name'] for c in cylinders],
-                             ['Barrel', 'Shoulder', 'ThroughBore'] if 'SHFZ' in kinds
-                             else [])
-            if cylinders:
-                self.assertEqual(cylinders[-1]['operation'], 'cut')
-                self.assertEqual(cylinders[-1]['height'], 'length+2')
-            else:
-                self.assertEqual(sum(c['command'] == 'solid.revolve' for c in commands), 1)
-            if 'SHFZ' in kinds:
-                self.assertEqual(cylinders[1]['operation'], 'add')
-                self.assertEqual(cylinders[1]['base'], [0, 0, 0])
+            self.assertFalse(any(c['command']=='solid.cylinder' for c in commands))
+            self.assertEqual(sum(c['command']=='solid.revolve' for c in commands), 2 if 'SHFZ' in kinds else 1)
             # End rounds are in the half-section, without separate fillet features.
             self.assertFalse(any('fillet' in c['command'] for c in commands))
         self.assertEqual(len(owners), len(bronze_sizes))

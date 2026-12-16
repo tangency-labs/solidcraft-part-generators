@@ -20,25 +20,18 @@ insertion and spec checks run in CI; no Checked or Reviewed status is claimed.
 
 ## Gaps
 
-The MPBZU outside inlet guide uses the printed nominal D minus 0.05 to
-0.03 mm diameter limits and an approximate 0.5 mm axial depth. Its diameter
-is measured from the inserted part. SHBZ/SHBR use one revolved closed
-section with both bore rounds, the left outside chamfer, and the right
-15-degree outside guide, at the midpoints of the printed ranges. Their
-end-specific tangent circles are checked independently. Other printed end treatments and guides
-remain sourced GAP rows and require implementation. Graphite
-patterns and surface texture are omitted.
-
-The requested midpoint end radii cannot both fit the smallest MPBZU wall.
-On p.443, the inner R0.5–1 and outer R0.2–0.3 ranges give midpoint
-radii totaling 1 mm. MPBZU5-8's midpoint d F7 is 5.016 mm and D m6 is
-7.0105 mm: the end-face land would be -0.00275 mm. At the printed guide
-midpoint diameter 6.96 mm it would be -0.028 mm. The tangent points cross.
-Using smaller radii within the printed bands can avoid this conflict;
-changing the bore or barrel fit cannot be used to hide it. The static
-round-clearance audit covers every MPBZU size and listed code. These
-rounds remain unimplemented; this is a conflict with the midpoint policy,
-not missing catalog dimensions.
+Straight MPBZ/MPBZU and shoulder SHFZ/MPGZ use closed revolved sections.
+Printed detail A combines its slope and radius in one tangent profile.
+Ranges use midpoints; when these overlap, the size table records a smaller
+radius inside the printed range, in 0.05 mm steps, that leaves a flat end face of at least 0.2 mm.
+MPBZU sizes 5–10 need smaller bore rounds. Bore and outside fits stay unchanged.
+End measurements use exact model edges; a missing modeled detail fails.
+SHFZ's flange is printed 2-C0.3 to 0.5 but drawn with only its front rim beveled;
+the printed count wins, so both rims are beveled.
+The MPBZU guide depth remains approximate at 0.5 mm because no size is printed.
+Surface finish remains a GAP: manufacturing finish is not measured geometry.
+MPKZ currently belongs to the round flange recipes and awaits integration there.
+Other flange end details remain GAP rows. Graphite and surface texture are omitted.
 
 No mass or density is assumed.
 Front drawing hooks use catalog artwork with disclosed schematic proportions;

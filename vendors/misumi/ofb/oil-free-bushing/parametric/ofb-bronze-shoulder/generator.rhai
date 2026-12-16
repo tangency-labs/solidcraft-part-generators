@@ -1,4 +1,4 @@
-// Mid-band bronze/copper-alloy geometry; end treatments are not modeled.
+// Mid-band bronze/copper-alloy geometry; printed end treatments use revolved profiles.
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = fields.size_code.to_upper();
@@ -16,7 +16,7 @@ fn resolve(fields) {
     if typ == "MPGZ" { material = "High Tensile Brass Alloy; embedded graphite"; }
     let props = #{ part_number: key + "-" + requested,
         material: material,
-        description: "MISUMI US bronze/copper-alloy oil-free bushing; mid-band fits; end treatments omitted. Guide, end treatments, lubrication and surface texture not modeled. Not made, endorsed or checked by MISUMI." };
+        description: "MISUMI US bronze/copper-alloy oil-free bushing; mid-band fits; printed end treatments. Lubrication and surface texture not modeled. Not made, endorsed or checked by MISUMI." };
     #{ configuration: key.to_string(), parameters: params, properties: props }
 }
 

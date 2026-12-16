@@ -1,7 +1,6 @@
 """Independent checks for the straight envelope and printed fit limits, not design tables.
 
-This is not yet a complete catalog checker: end treatments need
-independent transcription and corresponding geometry before registration.
+Printed end treatments use independent edge measurements.
 """
 import math
 
@@ -10,7 +9,7 @@ from .straight import catalogue
 from .end_details import details
 
 
-def evaluate(code, measurement, faces):
+def evaluate(code, measurement, faces, edges=()):
     spec = catalogue(code)
     source = spec['source'] + ' 2019 US p.' + spec['page']
     rows = Rows()
@@ -61,15 +60,11 @@ def evaluate(code, measurement, faces):
                  2*guide[0]-float(spec['outer_mm']) if len(guide) == 1 else None,
                  .01, 'S443 2019 US p.443',
                  'Measured coaxial guide cylinder; axial depth is appearance, approximate.')
-    # Rows.gap treats a missing measurement as FAIL. These declared omissions
-    # have no honest measurement, so emit explicit GAP tuples without inventing one.
-    for detail in details(spec['type']):
-        if detail['dimension'] == 'inlet guide diameter deviation from nominal D':
-            continue
-        limits = detail['lower'] + ' to ' + detail['upper'] + ' ' + detail['unit']
-        citation = detail['source'] + ' 2019 US p.' + detail['page']
-        rows.rows.append((GAP, detail['dimension'], limits, '-', '', citation,
-                          detail['view'] + ': printed dimension; not modeled.'))
+    from .end_measure_straight import measure_ends
+    measure_ends(rows, spec, edges, actual_bore, actual_outer, spans[0])
+    if spec['type'] == 'MPBZU':
+        rows.rows.append((GAP, 'inlet guide axial depth', 'not printed', '-', '', source,
+                          'No axial depth is printed.'))
     rows.rows.append((GAP, 'surface roughness', 'printed finish',
                       '-', '', source,
                       'Manufacturing finish is not geometry; no surface texture measurement is available.'))
@@ -82,8 +77,10 @@ def check(part, design, out, *, measure=None):
     result = (measure or run_measure)(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': code}},
+        {'command': 'model.edges', 'params': {'body': code}},
     ], out, 'ofb-straight')
     face_result = result[1]
     if isinstance(face_result, list):
         face_result = face_result[0]
-    return evaluate(code, result[0], face_result['faces'])
+    edge_result = result[2][0] if isinstance(result[2], list) else result[2]
+    return evaluate(code, result[0], face_result['faces'], edge_result.get('edges', []))

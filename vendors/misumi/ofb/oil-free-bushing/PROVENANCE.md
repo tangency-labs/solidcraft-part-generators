@@ -58,6 +58,7 @@ Data tables (every row cites a source id and page):
 - `data/compact-flange-sizes.csv`: 8 rows
 - `data/copper-shoulder-end-details.csv`: 16 rows
 - `data/copper-shoulder-sizes.csv`: 14 rows
+- `data/end-profile-values.csv`: 67 rows
 - `data/flange-end-details.csv`: 24 rows
 - `data/flange-sizes.csv`: 36 rows
 - `data/g6-flange-sizes.csv`: 18 rows
@@ -66,7 +67,7 @@ Data tables (every row cites a source id and page):
 - `data/straight-sizes.csv`: 42 rows
 - `data/thrust-flange-sizes.csv`: 13 rows
 
-Sources hash: `sha256:74a020acb79dce9b0d1537a7a5d9a987d1b7da72f62046585b02df2cdfa2a1e7` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:01507c00a162d628b2225572d8d2f42cf27e9f2451835800690cee5ddbb83afd` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -83,7 +84,7 @@ Sources hash: `sha256:74a020acb79dce9b0d1537a7a5d9a987d1b7da72f62046585b02df2cdf
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - MPBZU inlet guide axial depth is appearance, approximate (0.5 mm); no depth is printed.
-- Except for SHBZ/SHBR end treatments and the MPBZU guide diameter, printed end treatments and guides remain unmodeled GAP rows. Midpoint MPBZU end radii overlap on the smallest walls; smaller values within the printed bands are needed.
+- Straight and shoulder printed end details are modeled; MPKZ and other flange details remain GAP rows pending integration with their hole-bearing recipes.
 - Graphite distribution and surface texture are not modeled.
 - Other US types are valid types, not modeled.
 - No mass or density is assumed.
@@ -95,7 +96,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:74a020acb79dce9b0d1537a7a5d9a987d1b7da72f62046585b02df2cdfa2a1e7"
+  "sources_hash": "sha256:01507c00a162d628b2225572d8d2f42cf27e9f2451835800690cee5ddbb83afd"
 }
 ```
 

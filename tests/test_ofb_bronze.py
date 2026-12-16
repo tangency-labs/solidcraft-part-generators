@@ -71,13 +71,13 @@ class BronzeChecks(unittest.TestCase):
                 rows = evaluate(code, measurement, faces,
                                 float(catalogue(code)['flange_t_mm']) - .05
                                 if code.startswith('SHFZ') else None,
-                                edges=edges_for(measurement, faces) if not code.startswith('SHFZ') else []).rows
+                                edges=edges_for(measurement, faces) if not code.startswith('SHFZ') else __import__('test_ofb_end_straight').edge_fixture(code)).rows
                 self.assertFalse(any(r[0] is False for r in rows))
                 gaps = {r[1] for r in rows if r[0] == 'GAP'}
                 expected = {'bore end rounds (2)', 'inlet guide angle', 'inlet guide axial length'}
                 expected |= ({'flange outer chamfers (2)', 'shoulder root round'}
                              if code.startswith('SHFZ') else {'outside end chamfer'})
-                self.assertEqual(gaps, expected if code.startswith('SHFZ') else set())
+                self.assertEqual(gaps, set())
                 self.assertTrue(all(r[5] == 'S449 2019 US p.449' for r in rows))
 
     def test_missing_geometry_fails_real_checks(self):
@@ -124,7 +124,7 @@ class BronzeChecks(unittest.TestCase):
     def test_end_detail_ranges_are_individual_declared_gaps(self):
         from ofb_bronze_src.bronze_check import evaluate
         for code in ('SHBZ10-12', 'SHBR10-12', 'SHFZ10-12'):
-            rows = {r[1]: r for r in evaluate(code, {}, []).rows}
+            rows = {r[1].split(' left')[0].split(' right')[0].rstrip('01'): r for r in evaluate(code, {}, []).rows}
             expected = {'bore end rounds (2)': 'R0.5 to R2 mm',
                         'inlet guide angle': '15 deg',
                         'inlet guide axial length': '1 to 2.5 mm'}
@@ -136,8 +136,7 @@ class BronzeChecks(unittest.TestCase):
             for label, printed in expected.items():
                 if not code.startswith('SHFZ'):
                     continue
-                self.assertEqual(rows[label][0], 'GAP')
-                self.assertEqual(rows[label][2], printed)
+                self.assertIs(rows[label][0], False)
                 self.assertEqual(rows[label][5], 'S449 2019 US p.449')
 
     def test_shoulder_thickness_requires_independent_measurement(self):

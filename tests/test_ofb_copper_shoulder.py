@@ -17,10 +17,7 @@ class CopperShoulder(unittest.TestCase):
                     self.assertEqual(part.spec['source'], 'S446')
                     result = gen.module('bronze_check').evaluate(code, {}, []).rows
                     self.assertTrue(any(r[0] is False for r in result))
-                    self.assertEqual({r[1] for r in result if r[0] == 'GAP'},
-                                     {'bore inlet radius', 'bore outlet radius', 'shoulder root radius',
-                                      'detail A radius', 'inlet guide angle',
-                                      'inlet guide axial length', 'detail A angle', 'detail A extent'})
+                    self.assertFalse(any(r[0] == 'GAP' for r in result))
                     self.assertTrue(all(r[5] == 'S446 2019 US p.446' for r in result))
 
     def test_page_446_outlet_and_detail_a_are_separate_gaps(self):
@@ -61,7 +58,7 @@ class CopperShoulder(unittest.TestCase):
                 thickness = mid('flange_t_mm', 'flange_t')
                 with self.subTest(code=code):
                     self.assertFalse(any(r[0] is False for r in
-                                         evaluate(code, measurement, faces, thickness).rows))
+                                         evaluate(code, measurement, faces, thickness, edges=__import__('test_ofb_end_straight').edge_fixture(code)).rows))
                     failed = {r[1] for r in evaluate(code, measurement, faces,
                                                     thickness+.1).rows if r[0] is False}
                     self.assertIn('t flange thickness', failed)

@@ -1,7 +1,7 @@
 """Independent bronze/copper-alloy fit checks from S446/S449, without design-table access.
 
 Shoulder thickness uses a face-to-face measurement. Straight bronze end
-details use measured edge circles; shoulder end details remain declared gaps.
+details use measured edge circles; shoulder end details use exact meridian edges.
 """
 import math
 
@@ -56,10 +56,9 @@ def evaluate(code, measurement, faces, shoulder_distance=None, edges=()):
     if spec['type'] in ('SHBZ', 'SHBR'):
         from .end_measure import bronze_straight
         bronze_straight(rows, spec, edges, bore, outer, length)
-    for detail in ([] if spec['type'] in ('SHBZ', 'SHBR') else details(spec['type'])):
-        citation = detail['source'] + ' 2019 US p.' + detail['page']
-        rows.rows.append((GAP, detail['dimension'], detail['printed'], '-', '', citation,
-                          detail['view'] + ': printed dimension; end treatment not modeled.'))
+    else:
+        from .end_measure_straight import measure_ends
+        measure_ends(rows, spec, edges, bore, outer, length, shoulder_distance, flange)
     return rows
 
 
@@ -81,14 +80,13 @@ def check(part, design, out, *, measure=None):
             {'type': 'face', 'body': code, 'point': [0, radius, 0]},
             {'type': 'face', 'body': code, 'point': [thickness, radius, 0]},
         ]}})
-    if spec['type'] in ('SHBZ', 'SHBR'):
-        commands.append({'command': 'model.edges', 'params': {'body': code}})
+    commands.append({'command': 'model.edges', 'params': {'body': code}})
     result = (measure or run_measure)(design, commands, out, 'ofb-bronze')
     face_result = result[1]
     if isinstance(face_result, list):
         face_result = face_result[0]
     shoulder_distance = result[2].get('distance_mm') if spec['flange_d_mm'] else None
-    edge_result = result[2] if not spec['flange_d_mm'] else {}
+    edge_result = result[-1]
     if isinstance(edge_result, list):
         edge_result = edge_result[0]
     return evaluate(code, result[0], face_result['faces'], shoulder_distance,

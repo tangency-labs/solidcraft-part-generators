@@ -84,7 +84,7 @@ class InsertionLimits(unittest.TestCase):
                 self.assertEqual({c['command'] for c in commands if c['command'].startswith('solid.')},
                                  ({'solid.cylinder', 'solid.box'} if folder.name.startswith('ofb-compact')
                                   else {'solid.cylinder', 'solid.extrude'} if folder.name == 'ofb-square'
-                                  else {'solid.revolve'} if folder.name == 'ofb-bronze-straight'
+                                  else {'solid.revolve'} if folder.name in ('ofb-bronze-straight', 'ofb-straight', 'ofb-bronze-shoulder')
                                   else {'solid.cylinder'}))
 
     def test_reader_outputs_and_table_cells(self):

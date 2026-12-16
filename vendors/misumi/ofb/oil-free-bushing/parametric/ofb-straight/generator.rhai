@@ -1,4 +1,4 @@
-// Mid-band straight geometry only; guide and end treatments are not modeled.
+// Mid-band straight geometry only; guide and printed end treatments use revolved profiles.
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = fields.size_code.to_upper();
@@ -14,7 +14,7 @@ fn resolve(fields) {
     let params = #{ part_type: typ, size_code: size, length: fields.length };
     let props = #{ part_number: key + "-" + requested,
         material: "High Tensile Brass Alloy with graphite",
-        description: "MISUMI US straight oil-free bushing; mid-band fits; end treatments omitted. MPBZU outside guide diameter modeled; guide depth is appearance, approximate. End rounds, chamfers, graphite pattern and surface texture not modeled. Not made, endorsed or checked by MISUMI." };
+        description: "MISUMI US straight oil-free bushing; mid-band fits; printed end treatments. MPBZU outside guide diameter modeled; guide depth is appearance, approximate. End rounds, chamfers, graphite pattern and surface texture not modeled. Not made, endorsed or checked by MISUMI." };
     #{ configuration: key.to_string(), parameters: params, properties: props }
 }
 

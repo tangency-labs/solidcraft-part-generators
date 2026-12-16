@@ -72,4 +72,11 @@ def tables(design):
             diameter = float(row['outer_mm']) + (deviation if row['type'] == 'MPBZU'
                 else (float(row['outer_lower_mm']) + float(row['outer_upper_mm']))/2)
             output.append(f'{diameter:.4f}')
+    if design in ('ofb-straight', 'ofb-bronze-shoulder'):
+        with (path.parent / 'end-profile-values.csv').open(newline='') as stream:
+            choices = {r['key']: r for r in csv.DictReader(stream)}
+        fields = ['end_inner_r', 'end_outer_r', 'end_detail_r', 'note']
+        result[0] += fields
+        for output in result[1:]:
+            output += [choices[output[0]][k] for k in fields]
     return {'sizes.csv': result}

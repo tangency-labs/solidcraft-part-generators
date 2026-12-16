@@ -1,26 +1,26 @@
-key,bore,outside,lengths,source,page
-SHFZ5,5,9,10|12,S449,449
-SHFZ6,6,10,10|12|15,S449,449
-SHFZ8,8,12,10|12|15|20,S449,449
-SHFZ10,10,14,10|12|15|20,S449,449
-SHFZ12,12,18,10|12|15|20|25|30,S449,449
-SHFZ13,13,19,12|15|20,S449,449
-SHFZ15,15,21,10|12|15|20|25,S449,449
-SHFZ16,16,22,12|15|20|25|30,S449,449
-SHFZ20,20,30,15|20|25|30|40,S449,449
-SHFZ25,25,35,30|40|50,S449,449
-SHFZ30,30,40,30|40|50,S449,449
-MPGZ6,6,12,10|12,S446,446
-MPGZ8,8,14,10|12|15,S446,446
-MPGZ10,10,16,10|12|15|20,S446,446
-MPGZ12,12,18,10|12|15|20|25,S446,446
-MPGZ13,13,19,12|15|20|25,S446,446
-MPGZ15,15,21,12|15|20|25,S446,446
-MPGZ16,16,22,12|15|20|25|30,S446,446
-MPGZ18,18,24,14|20|25|30|35,S446,446
-MPGZ20,20,28,14|20|25|30|35|40,S446,446
-MPGZ25,25,33,14|20|25|30|35|40,S446,446
-MPGZ30,30,38,20|25|30|35|40,S446,446
-MPGZ35,35,44,20|25|30|35|40,S446,446
-MPGZ40,40,50,25|30|35|40|45|50,S446,446
-MPGZ50,50,62,30|35|40|45|50|60,S446,446
+key,bore,outside,lengths,source,page,end_inner_r,end_outer_r,end_detail_r,note
+SHFZ5,5,9,10|12,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+SHFZ6,6,10,10|12|15,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+SHFZ8,8,12,10|12|15|20,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+SHFZ10,10,14,10|12|15|20,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+SHFZ12,12,18,10|12|15|20|25|30,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+SHFZ13,13,19,12|15|20,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+SHFZ15,15,21,10|12|15|20|25,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+SHFZ16,16,22,12|15|20|25|30,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+SHFZ20,20,30,15|20|25|30|40,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+SHFZ25,25,35,30|40|50,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+SHFZ30,30,40,30|40|50,S449,449,1.25,0.25,1.25,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ6,6,12,10|12,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ8,8,14,10|12|15,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ10,10,16,10|12|15|20,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ12,12,18,10|12|15|20|25,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ13,13,19,12|15|20|25,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ15,15,21,12|15|20|25,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ16,16,22,12|15|20|25|30,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ18,18,24,14|20|25|30|35,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ20,20,28,14|20|25|30|35|40,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ25,25,33,14|20|25|30|35|40,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ30,30,38,20|25|30|35|40,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ35,35,44,20|25|30|35|40,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ40,40,50,25|30|35|40|45|50,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPGZ50,50,62,30|35|40|45|50|60,S446,446,1.5,0.25,1.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.

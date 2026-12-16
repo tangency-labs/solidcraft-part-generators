@@ -6,7 +6,7 @@
         "name": "part_type",
         "expression": "MPBZ",
         "unit": "text",
-        "comment": "2019 US pp.442\u2013443; mid-band fits; end treatments not modeled"
+        "comment": "Published catalog fits and printed end details; see size table."
       }
     },
     {
@@ -15,7 +15,7 @@
         "name": "size_code",
         "expression": "5",
         "unit": "text",
-        "comment": "2019 US pp.442\u2013443; mid-band fits; end treatments not modeled"
+        "comment": "Published catalog fits and printed end details; see size table."
       }
     },
     {
@@ -24,7 +24,7 @@
         "name": "bore_d",
         "expression": "5.016",
         "unit": "mm",
-        "comment": "2019 US pp.442\u2013443; mid-band fits; end treatments not modeled"
+        "comment": "Published catalog fits and printed end details; see size table."
       }
     },
     {
@@ -33,7 +33,7 @@
         "name": "outer_d",
         "expression": "9.0105",
         "unit": "mm",
-        "comment": "2019 US pp.442\u2013443; mid-band fits; end treatments not modeled"
+        "comment": "Published catalog fits and printed end details; see size table."
       }
     },
     {
@@ -42,7 +42,7 @@
         "name": "length",
         "expression": "8",
         "unit": "mm",
-        "comment": "2019 US pp.442\u2013443; mid-band fits; end treatments not modeled"
+        "comment": "Published catalog fits and printed end details; see size table."
       }
     },
     {
@@ -51,7 +51,7 @@
         "name": "guide_d",
         "expression": "9.0105",
         "unit": "mm",
-        "comment": "S443 p.443 inlet guide D -0.05 to -0.03; MPBZ retains full outside diameter"
+        "comment": "Published catalog fits and printed end details; see size table."
       }
     },
     {
@@ -61,48 +61,526 @@
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "parameters.add",
       "params": {
-        "diameter": "outer_d",
-        "height": "length-0.2-0.5",
-        "base": [
-          0,
-          0,
-          0
-        ],
-        "axis": "X",
-        "name": "OutsideEnvelope",
-        "body_name": "Bushing"
+        "name": "ri",
+        "expression": "0.75",
+        "unit": "mm",
+        "comment": "Printed range midpoint unless size-table note selects a smaller fitting value."
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "parameters.add",
       "params": {
-        "diameter": "guide_d",
-        "height": "0.5",
-        "base": [
-          "length-0.2-0.5",
-          0,
-          0
-        ],
-        "axis": "X",
-        "operation": "add",
-        "name": "InletGuide"
+        "name": "ro",
+        "expression": "0.25",
+        "unit": "mm",
+        "comment": "Printed range midpoint unless size-table note selects a smaller fitting value."
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "parameters.add",
       "params": {
-        "diameter": "bore_d",
-        "height": "length+2",
-        "base": [
-          -1,
-          0,
-          0
+        "name": "rr",
+        "expression": "0.75",
+        "unit": "mm",
+        "comment": "Printed range midpoint unless size-table note selects a smaller fitting value."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "extent",
+        "expression": "2",
+        "unit": "mm",
+        "comment": "Printed range midpoint unless size-table note selects a smaller fitting value."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "blend",
+        "expression": "2",
+        "unit": "mm",
+        "comment": "Printed range midpoint unless size-table note selects a smaller fitting value."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "guide_l",
+        "expression": "2",
+        "unit": "mm",
+        "comment": "Printed range midpoint unless size-table note selects a smaller fitting value."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "chamfer",
+        "expression": "0.4",
+        "unit": "mm",
+        "comment": "Printed range midpoint unless size-table note selects a smaller fitting value."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "root_r",
+        "expression": "0",
+        "unit": "mm",
+        "comment": "Printed range midpoint unless size-table note selects a smaller fitting value."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "a",
+        "expression": "10 deg",
+        "unit": "deg",
+        "comment": "Printed end angle; zero denotes a quarter round."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "right_a",
+        "expression": "10 deg",
+        "unit": "deg",
+        "comment": "Printed end angle; zero denotes a quarter round."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "right_extent",
+        "expression": "2",
+        "unit": "mm",
+        "comment": "Printed end extent."
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "changes": {
+          "bore_d": "5.0160",
+          "outer_d": "7.0105",
+          "guide_d": "6.96",
+          "ri": "0.75",
+          "ro": "0.25",
+          "rr": "0.5",
+          "extent": "0.5",
+          "blend": "0.5",
+          "guide_l": "0.5",
+          "chamfer": "0",
+          "root_r": "0",
+          "a": "0 deg",
+          "right_a": "0 deg",
+          "right_extent": "0.5"
+        }
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "EndSection0"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "extent",
+            "bore_d/2"
+          ],
+          [
+            "length-0.2-right_extent",
+            "bore_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "length-0.2-(rr*(1-sin((0 deg))))",
+          "bore_d/2+(right_extent-(rr*(1-sin((0 deg)))))*tan((0 deg))"
         ],
+        "through": [
+          "length-0.2-rr+rr*cos((90 deg-(0 deg))/2)",
+          "bore_d/2+(right_extent-(rr*(1-sin((0 deg)))))*tan((0 deg))+rr*cos((0 deg))-rr*sin((90 deg-(0 deg))/2)"
+        ],
+        "end": [
+          "length-0.2",
+          "bore_d/2+(right_extent-(rr*(1-sin((0 deg)))))*tan((0 deg))+rr*cos((0 deg))"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2",
+            "bore_d/2+(right_extent-(rr*(1-sin((0 deg)))))*tan((0 deg))+rr*cos((0 deg))"
+          ],
+          [
+            "length-0.2",
+            "guide_d/2-ro"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "length-0.2",
+          "guide_d/2-ro"
+        ],
+        "through": [
+          "length-0.2-ro+ro/sqrt(2)",
+          "guide_d/2-ro+ro/sqrt(2)"
+        ],
+        "end": [
+          "length-0.2-ro",
+          "guide_d/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-ro",
+            "guide_d/2"
+          ],
+          [
+            "length-0.2-guide_l",
+            "guide_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-guide_l",
+            "guide_d/2"
+          ],
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ],
+          [
+            "(0)+ro",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "ro",
+          "outer_d/2-(0)"
+        ],
+        "through": [
+          "ro-ro/sqrt(2)",
+          "outer_d/2-(0)-ro+ro/sqrt(2)"
+        ],
+        "end": [
+          0,
+          "outer_d/2-(0)-ro"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "outer_d/2-(0)-ro"
+          ],
+          [
+            0,
+            "bore_d/2+(extent-(blend*(1-sin((0 deg)))))*tan((0 deg))+blend*cos((0 deg))"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          0,
+          "bore_d/2+(extent-(blend*(1-sin((0 deg)))))*tan((0 deg))+blend*cos((0 deg))"
+        ],
+        "through": [
+          "blend-blend*cos((90 deg-(0 deg))/2)",
+          "bore_d/2+(extent-(blend*(1-sin((0 deg)))))*tan((0 deg))+blend*cos((0 deg))-blend*sin((90 deg-(0 deg))/2)"
+        ],
+        "end": [
+          "blend*(1-sin((0 deg)))",
+          "bore_d/2+(extent-(blend*(1-sin((0 deg)))))*tan((0 deg))"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": "EndSection0",
         "axis": "X",
-        "operation": "cut",
-        "name": "ThroughBore"
+        "angle": "360 deg",
+        "name": "PrintedEndSection0",
+        "body_name": "Bushing0"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PrintedEndSection0",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "EndSection0",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "changes": {
+          "bore_d": "5.0160",
+          "outer_d": "9.0105",
+          "guide_d": "9.0105",
+          "ri": "0",
+          "ro": "0",
+          "rr": "1.05",
+          "extent": "2",
+          "blend": "1.05",
+          "guide_l": "2",
+          "chamfer": "0.4",
+          "root_r": "0",
+          "a": "10 deg",
+          "right_a": "10 deg",
+          "right_extent": "2"
+        }
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "EndSection1"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "extent",
+            "bore_d/2"
+          ],
+          [
+            "length-0.2-right_extent",
+            "bore_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-right_extent",
+            "bore_d/2"
+          ],
+          [
+            "length-0.2-(rr*(1-sin(right_a)))",
+            "bore_d/2+(right_extent-(rr*(1-sin(right_a))))*tan(right_a)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "length-0.2-(rr*(1-sin(right_a)))",
+          "bore_d/2+(right_extent-(rr*(1-sin(right_a))))*tan(right_a)"
+        ],
+        "through": [
+          "length-0.2-rr+rr*cos((90 deg-right_a)/2)",
+          "bore_d/2+(right_extent-(rr*(1-sin(right_a))))*tan(right_a)+rr*cos(right_a)-rr*sin((90 deg-right_a)/2)"
+        ],
+        "end": [
+          "length-0.2",
+          "bore_d/2+(right_extent-(rr*(1-sin(right_a))))*tan(right_a)+rr*cos(right_a)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2",
+            "bore_d/2+(right_extent-(rr*(1-sin(right_a))))*tan(right_a)+rr*cos(right_a)"
+          ],
+          [
+            "length-0.2",
+            "outer_d/2-guide_l*tan(15 deg)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-(0)",
+            "outer_d/2-guide_l*tan(15 deg)"
+          ],
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ],
+          [
+            "chamfer+(0)",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "chamfer+(0)",
+            "outer_d/2"
+          ],
+          [
+            "(0)",
+            "outer_d/2-chamfer"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "outer_d/2-chamfer-(0)"
+          ],
+          [
+            0,
+            "bore_d/2+(extent-(blend*(1-sin(a))))*tan(a)+blend*cos(a)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          0,
+          "bore_d/2+(extent-(blend*(1-sin(a))))*tan(a)+blend*cos(a)"
+        ],
+        "through": [
+          "blend-blend*cos((90 deg-a)/2)",
+          "bore_d/2+(extent-(blend*(1-sin(a))))*tan(a)+blend*cos(a)-blend*sin((90 deg-a)/2)"
+        ],
+        "end": [
+          "blend*(1-sin(a))",
+          "bore_d/2+(extent-(blend*(1-sin(a))))*tan(a)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "blend*(1-sin(a))",
+            "bore_d/2+(extent-(blend*(1-sin(a))))*tan(a)"
+          ],
+          [
+            "extent",
+            "bore_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": "EndSection1",
+        "axis": "X",
+        "angle": "360 deg",
+        "name": "PrintedEndSection1",
+        "body_name": "Bushing1"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PrintedEndSection1",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "EndSection1",
+        "suppressed": true
       }
     },
     {
@@ -111,9 +589,25 @@
         "params": [
           "bore_d",
           "outer_d",
-          "guide_d"
+          "guide_d",
+          "ri",
+          "ro",
+          "rr",
+          "extent",
+          "blend",
+          "guide_l",
+          "chamfer",
+          "root_r",
+          "a",
+          "right_a",
+          "right_extent"
         ],
-        "features": []
+        "features": [
+          "PrintedEndSection0",
+          "PrintedEndSection1",
+          "EndSection0",
+          "EndSection1"
+        ]
       }
     },
     {
@@ -123,7 +617,22 @@
         "values": {
           "param:bore_d": "5.0160",
           "param:outer_d": "9.0105",
-          "param:guide_d": "9.0105"
+          "param:guide_d": "9.0105",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "1.05",
+          "param:extent": "2",
+          "param:blend": "1.05",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -134,7 +643,22 @@
         "values": {
           "param:bore_d": "6.0160",
           "param:outer_d": "10.0105",
-          "param:guide_d": "10.0105"
+          "param:guide_d": "10.0105",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "1.05",
+          "param:extent": "2",
+          "param:blend": "1.05",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -145,7 +669,22 @@
         "values": {
           "param:bore_d": "8.0205",
           "param:outer_d": "12.0125",
-          "param:guide_d": "12.0125"
+          "param:guide_d": "12.0125",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "1.05",
+          "param:extent": "2",
+          "param:blend": "1.05",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -156,7 +695,22 @@
         "values": {
           "param:bore_d": "10.0205",
           "param:outer_d": "14.0125",
-          "param:guide_d": "14.0125"
+          "param:guide_d": "14.0125",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "1.05",
+          "param:extent": "2",
+          "param:blend": "1.05",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -167,7 +721,22 @@
         "values": {
           "param:bore_d": "12.0250",
           "param:outer_d": "18.0125",
-          "param:guide_d": "18.0125"
+          "param:guide_d": "18.0125",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -178,7 +747,22 @@
         "values": {
           "param:bore_d": "13.0250",
           "param:outer_d": "19.0145",
-          "param:guide_d": "19.0145"
+          "param:guide_d": "19.0145",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -189,7 +773,22 @@
         "values": {
           "param:bore_d": "15.0250",
           "param:outer_d": "21.0145",
-          "param:guide_d": "21.0145"
+          "param:guide_d": "21.0145",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -200,7 +799,22 @@
         "values": {
           "param:bore_d": "16.0250",
           "param:outer_d": "22.0145",
-          "param:guide_d": "22.0145"
+          "param:guide_d": "22.0145",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -211,7 +825,22 @@
         "values": {
           "param:bore_d": "18.0250",
           "param:outer_d": "24.0145",
-          "param:guide_d": "24.0145"
+          "param:guide_d": "24.0145",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -222,7 +851,22 @@
         "values": {
           "param:bore_d": "20.0305",
           "param:outer_d": "28.0145",
-          "param:guide_d": "28.0145"
+          "param:guide_d": "28.0145",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -233,7 +877,22 @@
         "values": {
           "param:bore_d": "20.0305",
           "param:outer_d": "30.0145",
-          "param:guide_d": "30.0145"
+          "param:guide_d": "30.0145",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -244,7 +903,22 @@
         "values": {
           "param:bore_d": "25.0305",
           "param:outer_d": "33.0170",
-          "param:guide_d": "33.0170"
+          "param:guide_d": "33.0170",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -255,7 +929,22 @@
         "values": {
           "param:bore_d": "25.0305",
           "param:outer_d": "35.0170",
-          "param:guide_d": "35.0170"
+          "param:guide_d": "35.0170",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -266,7 +955,22 @@
         "values": {
           "param:bore_d": "30.0305",
           "param:outer_d": "38.0170",
-          "param:guide_d": "38.0170"
+          "param:guide_d": "38.0170",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -277,7 +981,22 @@
         "values": {
           "param:bore_d": "32.0375",
           "param:outer_d": "42.0170",
-          "param:guide_d": "42.0170"
+          "param:guide_d": "42.0170",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -288,7 +1007,22 @@
         "values": {
           "param:bore_d": "35.0375",
           "param:outer_d": "44.0170",
-          "param:guide_d": "44.0170"
+          "param:guide_d": "44.0170",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -299,7 +1033,22 @@
         "values": {
           "param:bore_d": "38.0375",
           "param:outer_d": "48.0170",
-          "param:guide_d": "48.0170"
+          "param:guide_d": "48.0170",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -310,7 +1059,22 @@
         "values": {
           "param:bore_d": "40.0375",
           "param:outer_d": "50.0170",
-          "param:guide_d": "50.0170"
+          "param:guide_d": "50.0170",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -321,7 +1085,22 @@
         "values": {
           "param:bore_d": "45.0375",
           "param:outer_d": "55.0205",
-          "param:guide_d": "55.0205"
+          "param:guide_d": "55.0205",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -332,7 +1111,22 @@
         "values": {
           "param:bore_d": "50.0375",
           "param:outer_d": "62.0205",
-          "param:guide_d": "62.0205"
+          "param:guide_d": "62.0205",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -343,7 +1137,22 @@
         "values": {
           "param:bore_d": "55.0450",
           "param:outer_d": "70.0205",
-          "param:guide_d": "70.0205"
+          "param:guide_d": "70.0205",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -354,7 +1163,22 @@
         "values": {
           "param:bore_d": "60.0450",
           "param:outer_d": "75.0205",
-          "param:guide_d": "75.0205"
+          "param:guide_d": "75.0205",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -365,7 +1189,22 @@
         "values": {
           "param:bore_d": "65.0450",
           "param:outer_d": "80.0205",
-          "param:guide_d": "80.0205"
+          "param:guide_d": "80.0205",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -376,7 +1215,22 @@
         "values": {
           "param:bore_d": "70.0450",
           "param:outer_d": "85.0240",
-          "param:guide_d": "85.0240"
+          "param:guide_d": "85.0240",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -387,7 +1241,22 @@
         "values": {
           "param:bore_d": "80.0450",
           "param:outer_d": "96.0240",
-          "param:guide_d": "96.0240"
+          "param:guide_d": "96.0240",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -398,7 +1267,22 @@
         "values": {
           "param:bore_d": "90.0535",
           "param:outer_d": "110.0240",
-          "param:guide_d": "110.0240"
+          "param:guide_d": "110.0240",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -409,7 +1293,22 @@
         "values": {
           "param:bore_d": "100.0535",
           "param:outer_d": "120.0240",
-          "param:guide_d": "120.0240"
+          "param:guide_d": "120.0240",
+          "param:ri": "0",
+          "param:ro": "0",
+          "param:rr": "2",
+          "param:extent": "2",
+          "param:blend": "2",
+          "param:guide_l": "2",
+          "param:chamfer": "0.4",
+          "param:root_r": "0",
+          "param:a": "10 deg",
+          "param:right_a": "10 deg",
+          "param:right_extent": "2",
+          "suppress:PrintedEndSection0": true,
+          "suppress:PrintedEndSection1": false,
+          "suppress:EndSection0": true,
+          "suppress:EndSection1": false
         }
       }
     },
@@ -420,7 +1319,22 @@
         "values": {
           "param:bore_d": "5.0160",
           "param:outer_d": "7.0105",
-          "param:guide_d": "6.96"
+          "param:guide_d": "6.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.5",
+          "param:extent": "0.5",
+          "param:blend": "0.5",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.5",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -431,7 +1345,22 @@
         "values": {
           "param:bore_d": "6.0160",
           "param:outer_d": "8.0105",
-          "param:guide_d": "7.96"
+          "param:guide_d": "7.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.5",
+          "param:extent": "0.5",
+          "param:blend": "0.5",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.5",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -442,7 +1371,22 @@
         "values": {
           "param:bore_d": "8.0205",
           "param:outer_d": "10.0105",
-          "param:guide_d": "9.96"
+          "param:guide_d": "9.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.5",
+          "param:extent": "0.5",
+          "param:blend": "0.5",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.5",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -453,7 +1397,22 @@
         "values": {
           "param:bore_d": "10.0205",
           "param:outer_d": "12.0125",
-          "param:guide_d": "11.96"
+          "param:guide_d": "11.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.5",
+          "param:extent": "0.5",
+          "param:blend": "0.5",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.5",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -464,7 +1423,22 @@
         "values": {
           "param:bore_d": "12.0250",
           "param:outer_d": "15.0125",
-          "param:guide_d": "14.96"
+          "param:guide_d": "14.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -475,7 +1449,22 @@
         "values": {
           "param:bore_d": "13.0250",
           "param:outer_d": "16.0125",
-          "param:guide_d": "15.96"
+          "param:guide_d": "15.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -486,7 +1475,22 @@
         "values": {
           "param:bore_d": "15.0250",
           "param:outer_d": "18.0125",
-          "param:guide_d": "17.96"
+          "param:guide_d": "17.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -497,7 +1501,22 @@
         "values": {
           "param:bore_d": "16.0250",
           "param:outer_d": "20.0145",
-          "param:guide_d": "19.96"
+          "param:guide_d": "19.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -508,7 +1527,22 @@
         "values": {
           "param:bore_d": "18.0250",
           "param:outer_d": "22.0145",
-          "param:guide_d": "21.96"
+          "param:guide_d": "21.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -519,7 +1553,22 @@
         "values": {
           "param:bore_d": "20.0305",
           "param:outer_d": "24.0145",
-          "param:guide_d": "23.96"
+          "param:guide_d": "23.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -530,7 +1579,22 @@
         "values": {
           "param:bore_d": "25.0305",
           "param:outer_d": "29.0145",
-          "param:guide_d": "28.96"
+          "param:guide_d": "28.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -541,7 +1605,22 @@
         "values": {
           "param:bore_d": "30.0305",
           "param:outer_d": "34.0170",
-          "param:guide_d": "33.96"
+          "param:guide_d": "33.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -552,7 +1631,22 @@
         "values": {
           "param:bore_d": "35.0375",
           "param:outer_d": "40.0170",
-          "param:guide_d": "39.96"
+          "param:guide_d": "39.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -563,7 +1657,22 @@
         "values": {
           "param:bore_d": "40.0375",
           "param:outer_d": "45.0170",
-          "param:guide_d": "44.96"
+          "param:guide_d": "44.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     },
@@ -574,7 +1683,22 @@
         "values": {
           "param:bore_d": "50.0375",
           "param:outer_d": "55.0205",
-          "param:guide_d": "54.96"
+          "param:guide_d": "54.96",
+          "param:ri": "0.75",
+          "param:ro": "0.25",
+          "param:rr": "0.75",
+          "param:extent": "0.75",
+          "param:blend": "0.75",
+          "param:guide_l": "0.5",
+          "param:chamfer": "0",
+          "param:root_r": "0",
+          "param:a": "0 deg",
+          "param:right_a": "0 deg",
+          "param:right_extent": "0.75",
+          "suppress:PrintedEndSection0": false,
+          "suppress:PrintedEndSection1": true,
+          "suppress:EndSection0": false,
+          "suppress:EndSection1": true
         }
       }
     }
