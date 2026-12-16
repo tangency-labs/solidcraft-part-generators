@@ -1,0 +1,38 @@
+# Blocks, every size and type (pp.129-130), with preload, accuracy and protection (p.120, p.126)
+QWH17CAZAC
+QWH21CAZ0H
+QWH27CAZAP
+QWH35CAZAC
+QWW17CCZAC
+QWW21CCZ0H
+QWW27CCZAP
+QWW35CCZAC
+QWH27CAZAC+ZZ
+QWW21CCZAH+DD
+QWH35CAZ0C+KK
+# Rails with blocks, every size and type (p.120)
+QWH17CA2R310ZAC
+QWH21CA2R380ZAH
+QWH27CA2R460Z0P
+QWH35CA2R760ZBSP
+QWW17CC1R190ZAC
+QWW21CC2R380ZAUP
+QWW27CC2R460ZAP
+QWW35CC2R760ZAC
+QWW27CC2R1600ZAPII+KK+RC
+QWW35CC3R1000Z0H+ZZ
+# Refused
+!QWH15CAZAC  # p.120 requires QWH/QWW block size 17/21/27/35
+!QWH17CCZAC  # pp.129–130: square QWH-CA; flange QWW-CC
+!QWW21CAZAC  # pp.129–130: square QWH-CA; flange QWW-CC
+!QWW27CCZBC  # p.120 interchangeable block: Z0/ZA and C/H/P; matched assembly: count, R/T, length, Z0/ZA/ZB, accuracy, optional axis set
+!QWH35CAZASP  # p.120 interchangeable block: Z0/ZA and C/H/P; matched assembly: count, R/T, length, Z0/ZA/ZB, accuracy, optional axis set
+!QWH27CAEZAC  # p.120: E is a special block; its dimensions come from the manufacturer
+!QWH27CAZAC+RC  # p.120: RC is a rail or matched-set option, not a block option
+!QWH17CAZAC+DD+KK  # p.120 options: one of ZZ/DD/KK, optionally followed by RC
+!QWW27CCE2R1600EZAPII+KK+RC  # p.120: E is a special block; its dimensions come from the manufacturer
+!QWH35CA9R600ZAC  # p.120: that many blocks with their grease fittings do not fit on this rail length
+!QWH17CA0R310ZAC  # p.120 number of blocks per rail must be positive
+!WER21R130P  # p.120: a WER rail is made by hiwin.we.guideway
+!QWR27R220H  # p.120: the rail's ordering code is WER; a WER rail is made by hiwin.we.guideway
+!QWH35CA1R171ZAC  # p.128: this length leaves the end hole breaking out of the rail; a custom E is needed

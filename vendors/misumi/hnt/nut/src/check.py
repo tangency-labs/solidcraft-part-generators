@@ -1,6 +1,7 @@
 """Measure printed requirements independently of the design tables."""
 from runtime.check import Rows, run_measure, hole_cylinders
 from .nut import SIZES
+from .hnta_check import plane_gap
 
 SPEC = {s: {k: float(r[k]) for k in ('length', 'width', 'neck', 'thickness', 'shoulder')}
         for s, r in SIZES.items()}
@@ -56,4 +57,4 @@ def check(part, design, out):
             {'type': 'face', 'body': part.code, 'point': b}]}})
     result = run_measure(design, commands, out, 'hnt-nut')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
-    return evaluate(part, result[0], faces, [r.get('distance_mm') for r in result[2:]])
+    return evaluate(part, result[0], faces, [plane_gap(r, axis) for r, axis in zip(result[2:], (1, 2))])

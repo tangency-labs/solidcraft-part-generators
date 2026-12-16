@@ -2,7 +2,7 @@
 into a PNG, the page printed to PDF and to one full-page PNG (a headless Chromium). The page then holds only inline PNGs and opens
 the same in any browser or PDF viewer.
 
-Needs, beside Python: `pip install pypdf pypdfium2 pillow` (BSD / Apache-2.0 / HPND licences) and a Chromium or Chrome (CHROME=<path>,
+Needs, beside Python: `pip install pypdf pypdfium2 pillow` (BSD / Apache-2.0 / HPND licenses) and a Chromium or Chrome (CHROME=<path>,
 else chromium / google-chrome on PATH, else Playwright's cached browser in ~/.cache/ms-playwright)."""
 from __future__ import annotations
 import os, shutil, subprocess, tempfile

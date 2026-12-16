@@ -27,9 +27,9 @@ class PrePush(unittest.TestCase):
         shutil.copy2(toolrepo.REPO / 'tools/hooks/pre-push', hook)
         git(self.root, 'config', 'core.hooksPath', 'tools/hooks')
         git(self.root, 'remote', 'add', 'origin', str(self.remote))
-        self.base = self.commit('Initial shared files', 'README.md', 'Catalogue\n')
+        self.base = self.commit('Initial shared files', 'README.md', 'Catalog\n')
 
-    def commit(self, subject, path='README.md', content='Updated catalogue\n', **extra):
+    def commit(self, subject, path='README.md', content='Updated catalog\n', **extra):
         write(self.root, path, content)
         git(self.root, 'add', '.')
         git(self.root, 'commit', '-q', '-m', subject, **extra)
@@ -82,7 +82,7 @@ class PrePush(unittest.TestCase):
                 self.assertNotEqual(self.remote_sha().returncode, 0)
 
     def test_generator_subject_blocked_then_accepted(self):
-        self.commit('Wrong subject', FOLDER + '/notes.txt', 'Catalogue\n')
+        self.commit('Wrong subject', FOLDER + '/notes.txt', 'Catalog\n')
         r = self.push()
         self.rejected(r, 'must start with `maker.series.part:`')
         self.assertIn("got: 'Wrong subject'", r.stdout)
@@ -100,7 +100,7 @@ class PrePush(unittest.TestCase):
 
     def test_multiple_refs_rejects_bad_second_branch(self):
         git(self.root, 'branch', 'clean')
-        self.commit('Wrong subject', FOLDER + '/notes.txt', 'Catalogue\n')
+        self.commit('Wrong subject', FOLDER + '/notes.txt', 'Catalog\n')
         self.rejected(self.push('clean', 'main'), 'pre-push: refused')
         self.assertNotEqual(self.remote_sha('clean').returncode, 0)
         self.assertNotEqual(self.remote_sha().returncode, 0)
