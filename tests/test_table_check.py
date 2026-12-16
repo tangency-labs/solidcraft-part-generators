@@ -421,3 +421,42 @@ class GlyphStreamTests(unittest.TestCase):
             self.extract_stream(
                 b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET '
                 b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET')
+
+    def test_consecutive_shows_advance_product_key(self):
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 10 90 Tm (H) Tj (F) Tj (S) Tj (6) Tj ET')
+        self.assertEqual(cells, [(10, 90, 'HFS6')])
+        spec = dict(csv='data/a.csv',page=1,columns={'area':'Area'},
+                    row_pattern='HFS6',header_y=[99,101],key_template='{model}')
+        printed = table_rows([(10,100,'Model No.'),(50,100,'Area'),(50,90,'5')]+cells, spec)
+        self.assertTrue(compare([dict(model='HFS6',area='6')],printed,spec,'example'))
+
+    def test_consecutive_length_and_negative_advances(self):
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 10 90 Tm (4) Tj (0) Tj (0) Tj (0) Tj ET')
+        self.assertEqual(cells, [(10, 90, '4000')])
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 25 90 Tm [(0) 1000 (0) 1000 (0) 1000 (4)] TJ ET')
+        self.assertEqual(cells, [(10, 90, '4000')])
+        spec = dict(csv='data/a.csv',page=1,columns={'length':'Length'},
+                    row_pattern='A',header_y=[99,101],key_template='{model}')
+        printed = table_rows([(0,100,'Model No.'),(10,100,'Length'),(0,90,'A')]+cells, spec)
+        self.assertTrue(compare([dict(model='A',length='4001')],printed,spec,'example'))
+
+    def test_split_scientific_notation_and_wrong_value(self):
+        stream = (b'BT /F1 10 Tf 1 0 0 1 50 90 Tm (27.3 x ) Tj (10) Tj '
+                  b'/F1 6 Tf 1 0 0 1 95 94 Tm (4) Tj ET')
+        cells = self.extract_stream(stream)
+        self.assertEqual(cells, [(50, 90, '27.3 x 10^4')])
+        spec = dict(csv='data/a.csv', page=1, columns={'area':'Area'},
+                    row_pattern='A', header_y=[99,101], key_template='{model}',
+                    rules={'area': {'power_of_ten':True}})
+        printed = table_rows([(10,100,'Model No.'),(50,100,'Area'),(10,90,'A')]+cells, spec)
+        self.assertFalse(compare([dict(model='A',area='273000')],printed,spec,'example'))
+        self.assertTrue(compare([dict(model='A',area='273001')],printed,spec,'example'))
+        self.assertNotIn('^', str(self.extract_stream(stream.replace(b'95 94', b'130 94'))))
+
+    def test_separate_description_retains_legacy_origin(self):
+        cells = self.extract_stream(
+            rb'BT /F1 10 Tf 1 0 0 1 10 90 Tm (HFS6) Tj ( \(Black\)) Tj ET')
+        self.assertEqual(cells, [(10,90,'HFS6'), (10,90,'(Black)')])
