@@ -24,7 +24,20 @@ The MPBZU outside inlet guide uses the printed nominal D minus 0.05 to
 0.03 mm diameter limits and an approximate 0.5 mm axial depth. Its diameter
 is measured from the inserted part. Other printed end treatments and guides
 remain sourced GAP rows and require implementation. Graphite
-patterns and surface texture are omitted. No mass or density is assumed.
+patterns and surface texture are omitted.
+
+The requested midpoint end radii cannot both fit the smallest MPBZU wall.
+On p.443, the inner R0.5–1 and outer R0.2–0.3 ranges give midpoint
+radii totaling 1 mm. MPBZU5-8's midpoint d F7 is 5.016 mm and D m6 is
+7.0105 mm: the end-face land would be -0.00275 mm. At the printed guide
+midpoint diameter 6.96 mm it would be -0.028 mm. The tangent points cross.
+Using smaller radii within the printed bands can avoid this conflict;
+changing the bore or barrel fit cannot be used to hide it. The static
+round-clearance audit covers every MPBZU size and listed code. These
+rounds remain unimplemented; this is a conflict with the midpoint policy,
+not missing catalog dimensions.
+
+No mass or density is assumed.
 Front drawing hooks use catalog artwork with disclosed schematic proportions;
 they do not establish a drawing match or verify axial end details.
 Bronze types on pages 449–450 require lubrication.
