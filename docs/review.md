@@ -38,7 +38,7 @@ reviewer checks.
 
 **The evidence it needs.** Numbers anyone can redo, shown in the `why` text before the claim is made. The worked case is HFS5-4040
 (`vendors/misumi/hfs/extrusion/data/conflicts.csv`): the printed area is 472 mm2, but all material lies at least 11.08 mm from the
-centre. Taking out the 4.83 mm2 or more that 472 needs would lower Ix + Iy by at least 4.83 x 11.08^2 = 593 mm4. The printed moments
+center. Taking out the 4.83 mm2 or more that 472 needs would lower Ix + Iy by at least 4.83 x 11.08^2 = 593 mm4. The printed moments
 (8.89 x 10^4 each) allow a drop of at most 119. So no shape fits. The model follows the drawing and the moments, and the printed mass
 agrees with the printed area, not with the section, so the mass row is declared too. Also sweep each drawn-only feature, and never
 move one to close the gap.
