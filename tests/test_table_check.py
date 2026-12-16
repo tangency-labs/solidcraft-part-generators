@@ -67,13 +67,25 @@ class GateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             printed_value('M2', {'strip_prefix':['Ø','M']})
 
+    def test_coarse_pitch_and_thousands(self):
+        from runtime.table_check import printed_value
+        coarse = {'coarse_pitch': True}
+        for ours, printed in [('M5', 'M5 x 0.8P'), ('M8', 'M8x1.25P'), ('M20', 'M20 × 2.5P'), ('M6', 'M6 x 1P')]:
+            self.assertEqual(normalize(ours), printed_value(printed, coarse))
+        self.assertNotEqual(normalize('M8'), printed_value('M8 x 1P', coarse))     # fine pitch
+        self.assertNotEqual(normalize('M8'), printed_value('M10 x 1.5P', coarse))
+        self.assertNotEqual(normalize('M8'), printed_value('M8', coarse))          # pitch required
+        self.assertEqual(normalize('4000.0'), printed_value('4,000', {'thousands': True}))
+        self.assertEqual(normalize('4000'), printed_value('4000', {'thousands': True}))
+        self.assertNotEqual(normalize('4000'), printed_value('4,00', {'thousands': True}))
+        self.assertNotEqual(normalize('4000'), printed_value('4,000', {}))
+
     def test_pass_record(self):
         import tempfile
         from pathlib import Path
         from runtime.table_check import data_hash, write_pass, verify, check_edition
         import hashlib
-        scratch = Path(__file__).resolve().parents[1]/'.lane'
-        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+        with tempfile.TemporaryDirectory() as directory:
             gen = Path(directory)
             (gen/'data').mkdir()
             (gen/'data/a.csv').write_text('a\n2\n')
@@ -145,8 +157,7 @@ class CoverageTests(unittest.TestCase):
         from pathlib import Path
         from unittest.mock import patch
         from runtime.table_check import main
-        scratch = Path(__file__).resolve().parents[1]/'.lane'
-        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root/'runtime').mkdir()
             (root/'tools').mkdir()

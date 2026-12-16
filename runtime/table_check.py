@@ -23,9 +23,30 @@ def normalize(value):
         return value
 
 
+# ISO 261 coarse pitches (mm) for the metric sizes catalogs print with a pitch.
+ISO_COARSE = {'1': '0.25', '1.2': '0.25', '1.4': '0.3', '1.6': '0.35', '2': '0.4', '2.5': '0.45',
+              '3': '0.5', '4': '0.7', '5': '0.8', '6': '1', '8': '1.25', '10': '1.5', '12': '1.75',
+              '14': '2', '16': '2', '18': '2.5', '20': '2.5', '22': '2.5', '24': '3', '27': '3',
+              '30': '3.5', '33': '3.5', '36': '4'}
+THOUSANDS = re.compile(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?')
+COARSE = re.compile(r'M(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)P?')
+
+
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
-    value = re.sub(r'\s+', '', str(value))
+    value = re.sub(r'\s+', '', str(value)).replace('×', 'x')
+    if rule.get('thousands') and THOUSANDS.fullmatch(value):
+        value = value.replace(',', '')
+    if rule.get('coarse_pitch'):
+        # "M5 x 0.8P" is the size M5 only when 0.8 is M5's ISO coarse pitch; a fine
+        # pitch stays a different value.
+        m = COARSE.fullmatch(value)
+        if not m:
+            return ('unexpected notation', value)
+        size = format(normalize(m.group(1)).normalize(), 'f')
+        if ISO_COARSE.get(size) is None or normalize(m.group(2)) != normalize(ISO_COARSE[size]):
+            return ('not the coarse pitch', value)
+        return normalize('M' + size)
     prefixes = rule.get('strip_prefix', [])
     if rule.get('thread'):
         prefixes = [rule['thread']]
