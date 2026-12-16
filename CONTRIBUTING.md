@@ -263,3 +263,20 @@ page points):
   `empty_dash = "Š"` declares an edition's exact extracted dash glyph instead.
   A printed number or missing cell fails. Without this option, empty cells
   retain their existing skip behavior.
+
+Additional cell rules are opt-in under `[table.rules.COLUMN]`:
+
+- `list_index = 0` selects the first CSV pipe-separated numeric element;
+  `list_count = 2` requires exactly two elements. Indices are zero-based and
+  order matters. Empty, duplicate, extra, missing, or nonnumeric elements fail.
+  Map separate printed columns with `value_templates` pointing to the same CSV
+  list, declaring the corresponding index and total count on each column.
+- `multiline = true` assembles all text baselines inside the horizontal drawn
+  rules enclosing the row at the column header origin, top to bottom and left
+  to right. It requires an untransposed table and enclosing `table_rules`;
+  missing rules or empty cells fail. Other columns retain proximity selection.
+- `literal_suffix = "mm"` or `literal_prefix = "Depth "` requires that exact
+  literal and compares the remaining numeric text. The literal is case-sensitive
+  and preserves internal spaces; only outer cell whitespace is ignored.
+  Undeclared labels, other units, and extra text fail. These numeric affix rules
+  are alternatives to other numeric notation rules.
