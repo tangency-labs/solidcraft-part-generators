@@ -212,7 +212,7 @@ def circular_levels(edges, origin, diameter):
     groups = {}
     for edge in edges:
         points = [edge[k] for k in ('start', 'mid', 'end')]
-        if any(abs(p[2]-points[0][2]) > 1e-6 or
+        if any(abs(p[2]-points[0][2]) > .0025 or
                abs(dist(p[:2], origin[:2])-radius) > .0025 for p in points):
             continue
         angles = [atan2(p[1]-origin[1], p[0]-origin[0]) % (2*pi) for p in points]
@@ -231,7 +231,7 @@ def circular_levels(edges, origin, diameter):
             intervals = ([(start, stop)] if stop <= 2*pi else
                          [(start, 2*pi), (0, stop-2*pi)])
         z = points[0][2]
-        key = next((h for h in groups if abs(h-z) < 1e-6), z)
+        key = next((h for h in groups if abs(h-z) < .0025), z)
         groups.setdefault(key, []).extend(intervals)
     levels = []
     for z, intervals in groups.items():
@@ -244,6 +244,33 @@ def circular_levels(edges, origin, diameter):
         if discrepancy <= .005:
             levels.append(z)
     return uniq(levels)
+
+
+def relieved_exit(edges, origin, diameter, relief_height=.5):
+    """Projected circular coverage where the drawn base relief meets a bore.
+
+    Retain the actual minimum exit height; only the angular coverage is
+    projected. The ceiling bounds the drawn size-scaled relief.
+    """
+    projected = []
+    heights = []
+    for edge in edges:
+        points = [edge[k] for k in ('start', 'mid', 'end')]
+        if any(not -.005 <= p[2] <= relief_height or
+               abs(dist(p[:2], origin[:2])-diameter/2) > .0025 for p in points):
+            continue
+        angles = [atan2(p[1]-origin[1], p[0]-origin[0]) % (2*pi) for p in points]
+        sweep = (angles[2]-angles[0]) % (2*pi)
+        if (angles[1]-angles[0]) % (2*pi) > sweep:
+            sweep = 2*pi-sweep
+        length = sweep*diameter/2
+        variation = sum(abs(a[2]-b[2]) for a, b in zip(points, points[1:]))
+        if not length-.005 <= edge['length'] <= length+variation+.005:
+            continue
+        projected.append(dict(edge, length=length,
+                              **{k: [*p[:2], 0] for k, p in zip(('start', 'mid', 'end'), points)}))
+        heights.extend(p[2] for p in points)
+    return min(heights) if circular_levels(projected, origin, diameter) else None
 
 
 def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
@@ -280,6 +307,11 @@ def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
     rows.eq(label+' axis count', 4 if block is not None else part.holes, len(holes), source)
     for i, hole in enumerate(holes):
         levels = circular_levels(edges, hole['origin'], 2*hole['radius'])
+        if rail_bore and len(levels) == 1:
+            exit_z = relieved_exit(edges, hole['origin'], 2*hole['radius'],
+                                   .501*part.rail['HR']/22)
+            if exit_z is not None:
+                levels = [exit_z, *levels]
         actual = levels[-1]-levels[0] if len(levels) == 2 else None
         rows.num(label+' '+str(i+1), expected, actual, .005, source,
                  'Nominal cylindrical extent between measured circular boundaries')

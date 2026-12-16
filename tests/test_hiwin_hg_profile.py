@@ -26,7 +26,7 @@ class RailProfileTests(unittest.TestCase):
         self.assertLess(recipe.stat().st_size, 200 * 1024)
         commands = json.loads(recipe.read_text())['commands']
         sections = [c['params'] for c in commands if c['command'] == 'sketch.line' and 'rail_width' in str(c)]
-        self.assertEqual(len(sections), 6)
+        self.assertEqual(len(sections), 1)
         with (BASE / 'data/rails.csv').open() as stream:
             for row in csv.DictReader(stream):
                 width, height = float(row['WR']), float(row['HR'])
@@ -86,3 +86,41 @@ class RailProfileTests(unittest.TestCase):
                 for a, e in zip(actual, profile.channel_points(width, height)):
                     for x, y in zip(a, e):
                         self.assertAlmostEqual(x, y, places=7)
+
+    def test_all_rail_bores_follow_the_target_profile(self):
+        commands = json.loads((BASE/'parametric/hg-guideway/hg-guideway.recipe.json').read_text())['commands']
+        bodies = {}
+        count = 0
+        for i, command in enumerate(commands):
+            p = command['params']
+            if command['command'] == 'solid.extrude' and p.get('body_name', '').endswith('_Rail'):
+                bodies[p['body_name']] = i
+                self.assertEqual(p['operation'], 'new')
+                self.assertEqual(p['sketch'], 'c3_RailProfile')
+            if command['command'] == 'solid.hole' and '_RailHole' in p['name']:
+                count += 1
+                self.assertLess(bodies[p['targets'][0]], i)
+                self.assertEqual(commands[i+1]['params']['features'], [p['name']])
+        self.assertEqual(count, 6)
+
+    def test_real_relief_exit_requires_complete_bore_boundary(self):
+        from vendors.hiwin.hg.guideway.src.check import relieved_exit, circular_levels
+        edges = json.loads((Path(__file__).parent/'fixtures/hg_relief_real_edges.json').read_text())
+        self.assertEqual(len(circular_levels(edges, [20, 0, 0], 6)), 1)
+        self.assertAlmostEqual(relieved_exit(edges, [20, 0, 0], 6), 0, places=3)
+        truncated = [e for e in edges if e['mid'][1] < 0]
+        self.assertIsNone(relieved_exit(truncated, [20, 0, 0], 6))
+
+    def test_flange_slope_endpoints_follow_catalog_vectors(self):
+        commands = json.loads((BASE/'parametric/hg-guideway/hg-guideway.recipe.json').read_text())['commands']
+        slopes = [c['params']['points'] for c in commands if c['command'] == 'sketch.line' and '0.360967' in str(c)]
+        self.assertEqual(len(slopes), 6)
+        # S7 p.40 visible vector endpoints, normalized by the front-view spans.
+        for points in slopes:
+            actual = [[eval(v, {'__builtins__': {}}, dict(block0_width=63,
+                       block0_bottom=4.6, block0_top=30, block0_flange_depth=10))
+                       for v in point] for point in points[:2]]
+            self.assertAlmostEqual(abs(actual[0][0]), (166.8063-132.1059)/96.1332*63, delta=.001)
+            self.assertAlmostEqual(actual[0][1], 4.6+(325.8056-323.1528)/41.8862*25.4, delta=.001)
+            self.assertAlmostEqual(abs(actual[1][0]), (170.8033-132.1059)/96.1332*63, delta=.001)
+            self.assertAlmostEqual(actual[1][1], 4.6+(325.8056-308.2358)/41.8862*25.4, delta=.001)
