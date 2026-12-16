@@ -3,6 +3,15 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "edge_c",
+        "expression": "0.5",
+        "unit": "mm",
+        "comment": "Printed C and C prime; cited family common chamfer table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "thread_d",
         "expression": "3",
         "unit": "mm",
@@ -217,6 +226,36 @@
       }
     },
     {
+      "command": "solid.chamfer",
+      "params": {
+        "edges": [
+          [
+            "outer_d/2",
+            0,
+            0
+          ],
+          [
+            "outer_d/2",
+            0,
+            "width"
+          ],
+          [
+            "shaft_bore_d/2",
+            0,
+            0
+          ],
+          [
+            "shaft_bore_d/2",
+            0,
+            "width"
+          ]
+        ],
+        "distance": "edge_c",
+        "body": "Collar",
+        "tangent_chain": false
+      }
+    },
+    {
       "command": "solid.box",
       "params": {
         "length": "slit_w",
@@ -353,7 +392,8 @@
           "mount_d",
           "mount_head_d",
           "mount_depth",
-          "thread_d"
+          "thread_d",
+          "edge_c"
         ],
         "features": []
       }
@@ -376,7 +416,8 @@
           "param:mount_d": "3.5",
           "param:mount_head_d": "6.5",
           "param:mount_depth": "3.3",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -398,7 +439,8 @@
           "param:mount_d": "3.5",
           "param:mount_head_d": "6.5",
           "param:mount_depth": "3.3",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -420,7 +462,8 @@
           "param:mount_d": "3.5",
           "param:mount_head_d": "6.5",
           "param:mount_depth": "3.3",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -442,7 +485,8 @@
           "param:mount_d": "4.5",
           "param:mount_head_d": "8",
           "param:mount_depth": "4.4",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -464,7 +508,8 @@
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
           "param:mount_depth": "5.4",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -486,7 +531,8 @@
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
           "param:mount_depth": "5.4",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -508,7 +554,8 @@
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
           "param:mount_depth": "6.5",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -530,7 +577,8 @@
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
           "param:mount_depth": "5.4",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -552,7 +600,8 @@
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
           "param:mount_depth": "5.4",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -574,7 +623,8 @@
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
           "param:mount_depth": "6.5",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -596,7 +646,8 @@
           "param:mount_d": "4.5",
           "param:mount_head_d": "8",
           "param:mount_depth": "4.4",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -618,7 +669,8 @@
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
           "param:mount_depth": "5.4",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -640,7 +692,8 @@
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
           "param:mount_depth": "5.4",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -662,7 +715,8 @@
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
           "param:mount_depth": "5.4",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -684,7 +738,8 @@
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
           "param:mount_depth": "6.5",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -706,7 +761,8 @@
           "param:mount_d": "4.5",
           "param:mount_head_d": "8",
           "param:mount_depth": "4.4",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -728,7 +784,8 @@
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
           "param:mount_depth": "5.4",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -750,7 +807,8 @@
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
           "param:mount_depth": "6.5",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -772,7 +830,8 @@
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
           "param:mount_depth": "5.4",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -794,7 +853,8 @@
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
           "param:mount_depth": "6.5",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -816,7 +876,8 @@
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
           "param:mount_depth": "6.5",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -838,7 +899,8 @@
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
           "param:mount_depth": "5.4",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -860,7 +922,8 @@
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
           "param:mount_depth": "6.5",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -882,7 +945,8 @@
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
           "param:mount_depth": "6.5",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -904,7 +968,8 @@
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
           "param:mount_depth": "6.5",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -926,7 +991,8 @@
           "param:mount_d": "9",
           "param:mount_head_d": "14",
           "param:mount_depth": "8.6",
-          "param:thread_d": "8"
+          "param:thread_d": "8",
+          "param:edge_c": "1"
         }
       }
     },
@@ -948,7 +1014,8 @@
           "param:mount_d": "11",
           "param:mount_head_d": "17.5",
           "param:mount_depth": "10.8",
-          "param:thread_d": "10"
+          "param:thread_d": "10",
+          "param:edge_c": "1"
         }
       }
     }

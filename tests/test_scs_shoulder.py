@@ -43,7 +43,7 @@ class Shoulder(unittest.TestCase):
         self.assertEqual(observed['Ds'], 16)
         rows = evaluate_remaining('SCSBN10-14', 'shoulder', observed).rows
         self.assertIs(next(r[0] for r in rows if r[1] == 'Ds'), False)
-        self.assertEqual(next(r[0] for r in rows if r[1] == 'b'), GAP)
+        self.assertEqual(next(r[0] for r in rows if r[1] == 'b'), False)
         self.assertNotIn('Ds', cylinder_observations(faces[:2], 'shoulder'))
 
 
@@ -81,7 +81,7 @@ class Shoulder(unittest.TestCase):
                     self.assertNotIn(label, observed)
                 rows = evaluate_remaining('SCSBN10-14', 'shoulder', observed).rows
                 for label in ('D', 'Ds', 'D1'):
-                    self.assertEqual(next(r[0] for r in rows if r[1] == label), GAP)
+                    self.assertEqual(next(r[0] for r in rows if r[1] == label), False)
 
     def test_tilted_or_off_center_shoulder_wall_is_not_identified(self):
         for field, value in (('axis', [0.01, 0, 0.99995]), ('origin', [1, 0, 0])):

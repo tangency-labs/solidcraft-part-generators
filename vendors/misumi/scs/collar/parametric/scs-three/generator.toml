@@ -16,95 +16,95 @@ pattern = '{part_type: SCSGT|PSCSGT|SSCSGT}{bore}-{width_code}'
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."12-10"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."12-12"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."13-10"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."15-12"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."16-10"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."16-12"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."20-12"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."20-15"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."25-12"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."30-15"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."35-15"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."40-18"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."6-10"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."8-10"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 
 [rows."8-8"]
 source = "US337"
 page = "2019 US p.337"
 status = "needs_review"
-note = "Clamp thread and chamfers absent; bore uses midpoint of printed deviations"
+note = "Nominal clamp thread and printed chamfers modeled; bore uses midpoint of printed deviations"
 

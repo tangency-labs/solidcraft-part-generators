@@ -27,11 +27,11 @@ class Registration(unittest.TestCase):
         measurement = {'bodies': [{'closed': True,
                         'bbox': {'min': [-15, -15, 0], 'max': [15, 15, 99]}}]}
         with patch('vendors.misumi.scs.collar.src.check.run_measure',
-                   return_value=[measurement, {'faces': []}]):
+                   return_value=[measurement, {'faces': []}, {'edges': []}]):
             rows = check(part, 'unused', 'unused').rows
         width = next(r for r in rows if r[1] == 'B')
         self.assertIs(width[0], False)
-        self.assertEqual(next(r for r in rows if r[1] == 'D')[0], GAP)
+        self.assertEqual(next(r for r in rows if r[1] == 'D')[0], False)
         self.assertTrue(next(r for r in rows if r[1] == 'inserted closed bodies')[0])
 
 
@@ -57,7 +57,7 @@ class CylinderProbes(unittest.TestCase):
         for label in ('d', 'R', 'counterbore diameter', 'X', 'screw axial position'):
             self.assertNotIn(label, observed)
         rows = evaluate('SCS10-10', observed).rows
-        self.assertEqual(next(r[0] for r in rows if r[1] == 'd'), GAP)
+        self.assertEqual(next(r[0] for r in rows if r[1] == 'd'), False)
 
     def test_tilted_axes_cannot_supply_frame_measurements(self):
         from math import sqrt

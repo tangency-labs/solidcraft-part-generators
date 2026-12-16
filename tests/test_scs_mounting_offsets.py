@@ -59,4 +59,4 @@ class MountingOffsets(unittest.TestCase):
             for incomplete in (faces[:len(radii)], faces + self.faces(20, [4])):
                 rows = self.rows(code, family, cylinder_observations(incomplete, family))
                 for side in ('left', 'right'):
-                    self.assertEqual(rows['mounting offset ' + side][0], GAP)
+                    self.assertEqual(rows['mounting offset ' + side][0], False)

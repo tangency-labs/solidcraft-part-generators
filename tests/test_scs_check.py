@@ -22,8 +22,8 @@ class SlitRequirements(unittest.TestCase):
                     result = evaluate(code, dict(good, **{label: actual}))
                     self.assertTrue(all(row[0] for row in result.rows), (code, label))
                 missing = evaluate(code, dict(good, **{label: None})).rows
-                self.assertEqual(next(r[0] for r in missing if r[1] == label), GAP)
-                self.assertFalse(any(r[0] is False for r in missing))
+                self.assertEqual(next(r[0] for r in missing if r[1] == label), False)
+                self.assertEqual([r[1] for r in missing if r[0] is False], [label])
                 for actual in (low - .001, high + .001):
                     result = evaluate(code, dict(good, **{label: actual}))
                     failures = [row[1] for row in result.rows if row[0] is False]
@@ -39,13 +39,10 @@ class SlitRequirements(unittest.TestCase):
     def test_absent_features_and_measurements_are_declared_gaps(self):
         rows = evaluate('SCS3-8', {}).rows
         gaps = [r for r in rows if r[0] == GAP]
-        self.assertEqual({r[1] for r in gaps},
-                         {'M clamp thread', 'edge chamfer', 'perpendicularity',
-                      'included clamp screw count', 'surface roughness, marked faces',
-                      'surface roughness, unmarked faces'}
-                         | set(requirements('SCS3-8')[1]))
-        self.assertTrue(all(r[3] == '-' and r[6].startswith('DECLARED GAP:') for r in gaps))
-        self.assertEqual(sum(r[0] is False for r in rows), 0)
+        self.assertEqual({r[1] for r in gaps}, {'perpendicularity',
+            'included clamp screw count', 'surface roughness, marked faces',
+            'surface roughness, unmarked faces'})
+        self.assertEqual(sum(r[0] is False for r in rows), len(requirements('SCS3-8')[1]))
 
     def test_source_and_interval_are_retained(self):
         _, bounds, _ = requirements('SCS4-8')
@@ -76,18 +73,14 @@ class MountingRequirements(unittest.TestCase):
                     for actual in (lo, hi, None, lo - .001, hi + .001):
                         rows = evaluate_mounting(code, family, dict(good, **{label: actual})).rows
                         if actual is None:
-                            self.assertEqual(next(r[0] for r in rows if r[1] == label), GAP)
+                            self.assertEqual(next(r[0] for r in rows if r[1] == label), False)
                         failures = [r[1] for r in rows if r[0] is False]
-                        self.assertEqual(failures, [] if actual is None or actual in (lo, hi) else [label],
+                        self.assertEqual(failures, [] if actual in (lo, hi) else [label],
                                          (code, label, actual))
                         self.assertTrue(all(r[5] == spec['source'] + ' ' + spec['page'] for r in rows))
                         self.assertEqual({r[1] for r in rows if r[0] == GAP},
-                                         ({'M clamp thread negative', 'M clamp thread positive',
-                                           'edge chamfer', 'included clamp screw count'}
-                                          if family == 'split-standard' else
-                                          {'M clamp thread', 'edge chamfer', 'included clamp screw count'})
-                                         | {'surface roughness, marked faces', 'surface roughness, unmarked faces'}
-                                         | ({label} if actual is None else set()))
+                            {'included clamp screw count', 'surface roughness, marked faces',
+                             'surface roughness, unmarked faces'})
             self.assertGreater(len(seen), 20)
 
     def test_accessory_counts_and_each_split_thread_remain_cited_gaps(self):
@@ -105,7 +98,7 @@ class MountingRequirements(unittest.TestCase):
                     labels = (['M clamp thread negative', 'M clamp thread positive']
                               if family == 'split-standard' else ['M clamp thread'])
                     for label in labels:
-                        self.assertEqual(rows[label][0], GAP)
+                        self.assertIs(rows[label][0], False)
                         self.assertEqual(rows[label][5], page)
                     if family == 'split-standard':
                         self.assertNotIn('M clamp thread', rows)
@@ -151,9 +144,9 @@ class RemainingRequirements(unittest.TestCase):
                     for actual in (lo, hi, None, lo - .001, hi + .001):
                         rows = evaluate_remaining(code, family, dict(good, **{label: actual})).rows
                         if actual is None:
-                            self.assertEqual(next(r[0] for r in rows if r[1] == label), GAP)
+                            self.assertEqual(next(r[0] for r in rows if r[1] == label), False)
                         self.assertEqual([r[1] for r in rows if r[0] is False],
-                                         [] if actual is None or actual in (lo, hi) else [label], (code, label, actual))
+                                         [] if actual in (lo, hi) else [label], (code, label, actual))
                         self.assertTrue(all(r[5] == spec['source'] + ' ' + spec['page'] for r in rows))
                         gaps = [r for r in rows if r[0] == GAP]
                         self.assertTrue(gaps)

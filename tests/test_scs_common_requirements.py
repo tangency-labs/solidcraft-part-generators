@@ -13,10 +13,10 @@ class CommonRequirements(unittest.TestCase):
             ('through-holes', 'SCSM25-15', 'SCSM30-15', '338'),
             ('shoulder', 'SCSBN25-28', 'SCSBN30-35', '347'),
         ):
-            for code, expected in ((small, '0.5 mm'), (large, '1 mm')):
+            for code, expected in ((small, '0.5'), (large, '1')):
                 with self.subTest(code=code):
-                    row = self.evidence(code, family)['edge chamfer']
-                    self.assertEqual(row[0], GAP)
+                    row = self.evidence(code, family)['chamfer outer bottom radial']
+                    self.assertEqual(row[0], False)
                     self.assertEqual(row[2], expected)
                     self.assertIn('p.' + page, row[5])
 
@@ -37,8 +37,8 @@ class CommonRequirements(unittest.TestCase):
             for code in samples:
                 with self.subTest(code=code):
                     rows = evaluate_remaining(code, family, {}).rows
-                    chamfers = [r for r in rows if r[1] == 'edge chamfer']
-                    self.assertEqual(len(chamfers), 1)
-                    self.assertEqual(chamfers[0][0], GAP)
-                    self.assertRegex(chamfers[0][2], r'^\d+(\.\d+)? mm$')
+                    chamfers = [r for r in rows if r[1].startswith('chamfer ')]
+                    self.assertEqual(len(chamfers), 8)
+                    self.assertEqual(chamfers[0][0], False)
+                    self.assertRegex(chamfers[0][2], r'^\d+(\.\d+)?$')
                     self.assertIn('2019 US p.', chamfers[0][5])

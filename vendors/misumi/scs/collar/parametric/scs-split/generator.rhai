@@ -11,7 +11,7 @@ fn resolve(fields) {
         refuse("invalid", "type unavailable for this D and B in 2019 US p.334");
     }
     let params = #{ part_type: typ, bore: fields.bore.to_string(), width_code: fields.width_code.to_string() };
-    let props = #{ part_number: typ + key, description: "split collar: clamp thread, chamfers not modeled. Bore uses the midpoint of printed positive deviations. Not verified by MISUMI." };
+    let props = #{ part_number: typ + key, description: "split collar: clamp thread, printed edge chamfers modeled. Bore uses the midpoint of printed positive deviations. Not verified by MISUMI." };
     #{ configuration: key.to_string(), parameters: params, properties: props }
 }
 

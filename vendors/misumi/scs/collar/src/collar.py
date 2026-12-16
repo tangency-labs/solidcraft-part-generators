@@ -17,6 +17,8 @@ def parse(code, **opts):
     message = refusal(code)
     if message:
         raise ValueError(message)
+    if re.match(r"(?:P|S)?SCSW[0-9]", code):
+        raise ValueError("valid type, not modeled: M1 tapped mounting threads are not modeled (2019 US p.338)")
     typ = re.match(r"[A-Z]+", code)
     typ = typ.group() if typ else ""
     families = {

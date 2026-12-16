@@ -82,7 +82,7 @@ def notes(code, props, drw):
         'D=' + part.spec['D'] + ', B=' + part.spec['B'] + ', D1=' + part.spec['D1'] +
         ' mm are printed table values. The common artwork does not independently '
         'verify the bore ratio of every size.',
-        'Printed chamfers and clamp threads are absent. Their spec rows remain GAPs. '
+        'Printed chamfers and nominal clamp-thread cylinders require independent spec checks. '
         'The outline comparison is diagnostic; no drawing-match claim is made.',
         'No mass or density is printed in the cited p.' + page + ' dimensional table; '
         'no mass check or assumed density is introduced.',

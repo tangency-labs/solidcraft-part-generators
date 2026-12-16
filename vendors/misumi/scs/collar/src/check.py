@@ -10,17 +10,36 @@ from .catalog import _rows, slit_selection
 
 
 def _length_row(rows, label, low, high, observations, source):
-    """An unavailable probe is a GAP; a measured mismatch remains a failure."""
+    """An unavailable or ambiguous modeled-feature probe fails."""
     basis = ('Derived from printed P and centered mounting pattern; bounds '
              if label.startswith('mounting offset ') else 'Printed bounds ')
     note = basis + str(low) + ' to ' + str(high) + ' mm'
     actual = observations.get(label)
-    if actual is None:
-        rows.rows.append((GAP, label, str(low) + ' to ' + str(high), '-', '',
-                          source, 'DECLARED GAP: No measurement available. ' + note))
+    rows.num(label, (low + high) / 2, actual,
+             (high - low) / 2 + 1e-7, source,
+             note + ('; missing or ambiguous measurement' if actual is None else ''))
+
+
+def add_modeled_bounds(spec, bounds, common, family):
+    bore = float(spec['D'])
+    if common:
+        key = 'chamfer_small' if bore <= 25 else ('chamfer_medium' if bore <= 60 and 'chamfer_medium' in common else 'chamfer_large')
+        c = common[key]
     else:
-        rows.num(label, (low + high) / 2, actual,
-                 (high - low) / 2 + 1e-7, source, note)
+        c = next(float(r['value']) for r in _rows(family + '-common')
+                 if r['key'] == 'chamfer' and _applies_to_bore(r['applies'], bore))
+    for station in chamfer_stations(family):
+        for leg in ('radial', 'axial'):
+            bounds['chamfer ' + station + ' ' + leg] = (c, c)
+    for station in ((' negative', ' positive') if family == 'split-standard' else ('',)):
+        bounds['M clamp thread' + station] = (float(spec['M'][1:]),) * 2
+
+
+def chamfer_stations(family):
+    stations = ['outer bottom', 'outer top', 'bore bottom', 'bore top']
+    if family == 'split-standard':
+        return [s + ' ' + side for s in stations for side in ('negative', 'positive')]
+    return stations
 
 
 def requirements(code):
@@ -41,36 +60,24 @@ def requirements(code):
         bounds[label] = (low, high)
     bounds['screw axial position'] = (float(spec['B']) * common['screw_axial_position'],) * 2
     bounds['counterbore diameter'] = (float(spec['R']) * common['counterbore_diameter'],) * 2
+    add_modeled_bounds(spec, bounds, common, "slit")
     return spec, bounds, common
 
 
 def evaluate(code, observations):
-    """Check independent observations; absent measurements are declared GAPs.
+    """Check printed bounds; missing or ambiguous modeled dimensions fail.
 
-    Exact printed labels use a numerical comparison allowance of 1e-7 mm,
-    not an invented catalog tolerance. Intervals and printed deviations retain
-    their limits. Omitted features use explicit GAP rows, including when there
-    is no meaningful numeric observation; no placeholder zero is measured.
+    Numerical comparison allowance is 1e-7 mm, not a catalog tolerance.
+    Manufacturing annotations and omitted accessories remain explicit GAPs.
     """
     spec, bounds, common = requirements(code)
     source = spec['source'] + ' ' + spec['page']
     rows = Rows()
     for label, (low, high) in bounds.items():
         _length_row(rows, label, low, high, observations, source)
-    bore = float(spec['D'])
-    chamfer = common['chamfer_small' if bore <= 25 else
-                     'chamfer_medium' if bore <= 60 else 'chamfer_large']
-    for label, expected, reason in (
-        ('M clamp thread', spec['M'], 'Clamp thread cylinder was not identified.'),
-        ('edge chamfer', str(chamfer), 'Printed edge chamfers are absent from the model.'),
-        ('perpendicularity', str(common['perpendicularity']),
-         'Datum-based perpendicularity measurement is not implemented.'),
-    ):
-        if label == 'M clamp thread' and label in observations:
-            rows.num(label, float(expected[1:]), observations[label], 1e-7, source,
-                     'Nominal major diameter; no helix')
-        else:
-            rows.rows.append((GAP, label, expected, '-', '', source, 'DECLARED GAP: ' + reason))
+    rows.rows.append((GAP, 'perpendicularity', str(common['perpendicularity']),
+                      '-', '', source,
+                      'DECLARED GAP: Datum-based perpendicularity measurement is not implemented.'))
     # Accessory quantities and surface finish are independent printed requirements.
     # Their absence must stay visible even when every length is measurable.
     evidence = {r['key']: r for r in _rows('slit-standard-common')}
@@ -136,13 +143,14 @@ def mounting_requirements(code, family):
             interval = bounds.pop(label)
             for station in ('negative', 'positive'):
                 bounds[label + ' ' + station] = interval
+    add_modeled_bounds(spec, bounds, common, family)
     return spec, bounds, common
 
 
 def evaluate_mounting(code, family, observations):
     """Evaluate supplied observations, never claim an inserted model passed.
 
-    Clamp threads use nominal major-diameter cylinders; chamfers remain unfinished.
+    Clamp threads use nominal major-diameter cylinders; chamfer legs are independent.
     Included screws are accessories, not assumed modeled body geometry.
     """
     spec, bounds, common = mounting_requirements(code, family)
@@ -150,23 +158,6 @@ def evaluate_mounting(code, family, observations):
     rows = Rows()
     for label, (low, high) in bounds.items():
         _length_row(rows, label, low, high, observations, source)
-    bore = float(spec['D'])
-    chamfer_key = ('chamfer_small' if bore <= 25 else
-                   'chamfer_medium' if family == 'split-standard' and bore <= 60
-                   else 'chamfer_large')
-    # The split collar has two independent clamp stations. A shared thread
-    # designation must not hide an absent or incorrect thread at either station.
-    thread_labels = (['M clamp thread negative', 'M clamp thread positive']
-                     if family == 'split-standard' else ['M clamp thread'])
-    for label in thread_labels:
-        if label in observations:
-            rows.num(label, float(spec['M'][1:]), observations[label], 1e-7, source,
-                     'Nominal major diameter; no helix')
-        else:
-            rows.rows.append((GAP, label, spec['M'], '-', '', source,
-                              'DECLARED GAP: Clamp thread cylinder was not identified.'))
-    rows.rows.append((GAP, 'edge chamfer', str(common[chamfer_key]), '-', '', source,
-                      'DECLARED GAP: Printed chamfers and their measurement adapter are absent.'))
     evidence = {r['key']: r for r in _rows(family + '-common')}
     for key, label, reason in (
         ('screw_count', 'included clamp screw count', 'Included screws are not modeled.'),
@@ -225,6 +216,7 @@ def remaining_requirements(code, family):
         bounds['mounting offset right'] = bounds['mounting offset left']
     bounds['counterbore diameter'] = (2 * float(spec['R']),) * 2
     bounds['screw axial position'] = (float(spec['b' if family == 'shoulder' else 'B']) / 2,) * 2
+    add_modeled_bounds(spec, bounds, {}, family)
     return spec, bounds
 
 
@@ -237,15 +229,15 @@ def _applies_to_bore(applies, bore):
 
 
 def evaluate_remaining(code, family, observations):
-    """Missing observations are GAPs; unmeasurable manufacturing features are GAPs."""
+    """Missing modeled observations fail; manufacturing annotations remain GAPs."""
     spec, bounds = remaining_requirements(code, family)
     source = spec['source'] + ' ' + spec['page']
     rows = Rows()
     for label, (lo, hi) in bounds.items():
         _length_row(rows, label, lo, hi, observations, source)
-    gaps = [('M clamp thread', spec['M'], source)]
+    gaps = []
     common_rows = _rows(family + '-common')
-    labels = {'chamfer': 'edge chamfer',
+    labels = {
               'perpendicularity_to_A': 'perpendicularity to A',
               'surface_roughness': 'surface roughness, marked faces',
               'general_surface_roughness': 'surface roughness, unmarked faces',
@@ -276,7 +268,7 @@ def cylinder_observations(faces, family):
 
     Axis lines identify the clamp and mounting features in the recipe frame.
     Surface origins along a cylinder axis are arbitrary, so they cannot supply
-    counterbore depth or Y. Ambiguous patterns remain unobserved GAPs.
+    counterbore depth or Y. Ambiguous patterns remain unobserved and fail.
     """
     from runtime.check import hole_cylinders
     cylinders = hole_cylinders(faces)
@@ -436,6 +428,7 @@ def check(part, design, out):
     result = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
+        {'command': 'model.edges', 'params': {'body': part.code}},
     ], out, 'scs-collar')
     bodies = result[0].get('bodies', [])
     observations = {}
@@ -453,6 +446,7 @@ def check(part, design, out):
     faces = reply.get('faces', []) if isinstance(reply, dict) else reply[0]['faces']
     observations.update(cylinder_observations(faces, part.family))
     observations.update(planar_observations(faces, part.family))
+    observations.update(chamfer_observations(result[2].get('edges', []), faces, part.family))
     rows = (evaluate_remaining(part.code, part.family, observations)
             if part.family in ('through-holes', 'shoulder') else evaluate(part.code, observations) if part.family == 'slit' else
             evaluate_mounting(part.code, part.family, observations))
@@ -460,3 +454,49 @@ def check(part, design, out):
                   len(bodies) if all(b.get('closed') for b in bodies) else 0,
                   part.spec['source'] + ' ' + part.spec['page'])
     return rows
+
+
+def chamfer_observations(edges, faces, family):
+    """Exact circular boundary samples; no face bounding boxes or recipe values.
+
+    Each ring must have one partner on the end plane and one on the cylinder.
+    Duplicated fragments are coalesced, ambiguous rings remain missing and fail.
+    """
+    import math
+    from runtime.check import uniq
+    obs = cylinder_observations(faces, family)
+    planes = sorted(set(f['centroid'][2] for f in faces
+                        if f.get('plane_normal') and f.get('centroid')
+                        and abs(abs(f['plane_normal'][2])-1) < 1e-9))
+    if len(planes) != (3 if family == 'shoulder' else 2):
+        return {}
+    rings = []
+    for edge in edges:
+        points = [edge.get(k) for k in ('start', 'mid', 'end')]
+        if not all(isinstance(p, (list, tuple)) and len(p) == 3 for p in points):
+            continue
+        radii = [math.hypot(p[0], p[1]) for p in points]
+        if max(radii)-min(radii) < 1e-7 and max(p[2] for p in points)-min(p[2] for p in points) < 1e-7:
+            rings.append((radii[0], points[0][2], sum(p[1] for p in points)))
+    result = {}
+    for station in chamfer_stations(family):
+        name = station.split()
+        wall, end = name[:2]
+        diameter = obs.get({'outer':'D1', 'bore':'D', 'shoulder':'Ds'}[wall])
+        if diameter is None:
+            continue
+        radius = diameter/2
+        z = planes[0] if end == 'bottom' else planes[1] if wall == 'outer' and family == 'shoulder' else planes[-1]
+        selected = rings if family != 'split-standard' else [r for r in rings if r[2] * (-1 if name[-1]=='negative' else 1) > 0]
+        # Isolate this wall using adjacent measured cylinder radii, not expected C.
+        walls = sorted(obs[k]/2 for k in ('D','D1') if k in obs)
+        neighbors = [r for r in walls if abs(r-radius)>1e-7]
+        limit = min(abs(r-radius) for r in neighbors)/2
+        radial = uniq([abs(r-radius) for r, h, _ in selected
+                       if abs(h-z)<1e-7 and 1e-7 < abs(r-radius) < limit], tol=1e-7)
+        axial = uniq([abs(h-z) for r,h,_ in selected
+                      if abs(r-radius)<1e-7 and 1e-7 < abs(h-z) < (planes[-1]-planes[0])/2], tol=1e-7)
+        for leg, values in (('radial',radial),('axial',axial)):
+            if len(values)==1:
+                result['chamfer '+station+' '+leg] = values[0]
+    return result

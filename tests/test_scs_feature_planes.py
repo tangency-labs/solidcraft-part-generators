@@ -2,7 +2,7 @@
 import unittest
 from vendors.misumi.scs.collar.src.check import (
     planar_observations, cylinder_observations, evaluate, evaluate_remaining,
-    evaluate_mounting,
+    evaluate_mounting, requirements, mounting_requirements,
 )
 
 
@@ -21,7 +21,7 @@ class FeaturePlanes(unittest.TestCase):
             faces = [dict(f, centroid=list(f['centroid'])) for f in good]
             axis = 1 if label == 'Z' else 0
             faces[index]['centroid'][axis] = value
-            rows = evaluate('SCS3-8', planar_observations(faces, 'slit')).rows
+            rows = evaluate('SCS3-8', dict({k: sum(v)/2 for k,v in requirements('SCS3-8')[1].items()}, **planar_observations(faces, 'slit'))).rows
             self.assertEqual([r[1] for r in rows if r[0] is False], [label])
         self.assertEqual(planar_observations(good + [good[0]], 'slit')['W'], 1)
 
@@ -38,7 +38,7 @@ class FeaturePlanes(unittest.TestCase):
             faces = [plane(2, 3.3, x=-7.5), plane(2, 3.3, x=7.5)]
             faces[0 if side == 'left' else 1] = plane(2, 3.6, x=x)
             obs = planar_observations(faces, 'counterbored')
-            rows = evaluate_mounting('SCSG6-8', 'counterbored', obs).rows
+            rows = evaluate_mounting('SCSG6-8', 'counterbored', dict({k: sum(v)/2 for k,v in mounting_requirements('SCSG6-8', 'counterbored')[1].items()}, **obs)).rows
             self.assertEqual([r[1] for r in rows if r[0] is False], ['t ' + side])
 
     def test_nominal_thread_mutation_is_measured(self):
@@ -65,5 +65,5 @@ class FeaturePlanes(unittest.TestCase):
                 if f['centroid'][0] >= 4:
                     f['centroid'][0] += expected - 4
             obs = planar_observations(faces, 'split-standard')
-            rows = evaluate_mounting('SCSP10-10', 'split-standard', obs).rows
+            rows = evaluate_mounting('SCSP10-10', 'split-standard', dict({k: sum(v)/2 for k,v in bounds.items()}, **obs)).rows
             self.assertEqual([r[1] for r in rows if r[0] is False], ['Y ' + station])

@@ -95,7 +95,7 @@ class ReaderCoverage(unittest.TestCase):
             self.assertIn(min(values), sampled[typ])
             self.assertIn(max(values), sampled[typ])
 
-    def test_discovery_prefixes_are_exactly_modeled_types(self):
+    def test_discovery_prefixes_are_modeled_or_explicitly_refused_types(self):
         from runtime.fieldtemplate import Template, prefixes
         for path in (ROOT / 'parametric').glob('*/generator.toml'):
             manifest = tomllib.loads(path.read_text())
@@ -108,3 +108,8 @@ class ReaderCoverage(unittest.TestCase):
                 self.assertTrue(prefixes(template))
                 claimed.update(prefixes(template))
             self.assertEqual(claimed, modeled)
+
+    def test_tapped_mounting_refusals_name_m1(self):
+        for typ in ('SCSW', 'PSCSW', 'SSCSW'):
+            with self.assertRaisesRegex(ValueError, 'M1 tapped mounting threads'):
+                parse(typ + '6-8')

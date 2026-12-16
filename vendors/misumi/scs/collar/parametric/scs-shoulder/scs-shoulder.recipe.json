@@ -3,6 +3,15 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "edge_c",
+        "expression": "0.5",
+        "unit": "mm",
+        "comment": "Printed C and C prime; cited family common chamfer table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "thread_d",
         "expression": "4",
         "unit": "mm",
@@ -241,6 +250,36 @@
       }
     },
     {
+      "command": "solid.chamfer",
+      "params": {
+        "edges": [
+          [
+            "outer_d/2",
+            0,
+            0
+          ],
+          [
+            "outer_d/2",
+            0,
+            "body_width"
+          ],
+          [
+            "shaft_bore_d/2",
+            0,
+            0
+          ],
+          [
+            "shaft_bore_d/2",
+            0,
+            "width"
+          ]
+        ],
+        "distance": "edge_c",
+        "body": "Collar",
+        "tangent_chain": false
+      }
+    },
+    {
       "command": "solid.box",
       "params": {
         "length": "slit_w",
@@ -315,7 +354,8 @@
           "head_r",
           "body_width",
           "shoulder_d",
-          "thread_d"
+          "thread_d",
+          "edge_c"
         ],
         "features": []
       }
@@ -336,7 +376,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "12",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -356,7 +397,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "12",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -376,7 +418,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "13",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -396,7 +439,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "13",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -416,7 +460,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "14",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -436,7 +481,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "14",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -456,7 +502,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "16",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -476,7 +523,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "16",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -496,7 +544,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "14",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -516,7 +565,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "14",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -536,7 +586,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "15",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -556,7 +607,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "15",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -576,7 +628,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "16",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -596,7 +649,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "16",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -616,7 +670,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "18",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -636,7 +691,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "18",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -656,7 +712,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "17",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -676,7 +733,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "17",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -696,7 +754,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "18",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -716,7 +775,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "18",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -736,7 +796,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "19",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -756,7 +817,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "19",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -776,7 +838,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "21",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -796,7 +859,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "21",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -816,7 +880,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "20",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -836,7 +901,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "20",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -856,7 +922,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "21",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -876,7 +943,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "21",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -896,7 +964,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "23",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -916,7 +985,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "23",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -936,7 +1006,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "23",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -956,7 +1027,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "23",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -976,7 +1048,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "24",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -996,7 +1069,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "24",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1016,7 +1090,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "27",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1036,7 +1111,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "27",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1056,7 +1132,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "28",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1076,7 +1153,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "28",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1096,7 +1174,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "28",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1116,7 +1195,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "28",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1136,7 +1216,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "29",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1156,7 +1237,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "29",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1176,7 +1258,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "31",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1196,7 +1279,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "31",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1216,7 +1300,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "32",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1236,7 +1321,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "32",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1256,7 +1342,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "33",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1276,7 +1363,8 @@
           "param:head_r": "4.5",
           "param:body_width": "12",
           "param:shoulder_d": "33",
-          "param:thread_d": "5"
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1296,7 +1384,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "5",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1316,7 +1405,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "5",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1336,7 +1426,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "6",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1356,7 +1447,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "6",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1376,7 +1468,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "8",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1396,7 +1489,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "8",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1416,7 +1510,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "33",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1436,7 +1531,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "33",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1456,7 +1552,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "35",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1476,7 +1573,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "35",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1496,7 +1594,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "38",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1516,7 +1615,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "38",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1536,7 +1636,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "38",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1556,7 +1657,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "38",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1576,7 +1678,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "41",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1596,7 +1699,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "41",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1616,7 +1720,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "43",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1636,7 +1741,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "43",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1656,7 +1762,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "45",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1676,7 +1783,8 @@
           "param:head_r": "6",
           "param:body_width": "15",
           "param:shoulder_d": "45",
-          "param:thread_d": "6"
+          "param:thread_d": "6",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1696,7 +1804,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "6",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1716,7 +1825,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "6",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1736,7 +1846,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "7",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1756,7 +1867,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "7",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1776,7 +1888,8 @@
           "param:head_r": "7",
           "param:body_width": "15",
           "param:shoulder_d": "43",
-          "param:thread_d": "8"
+          "param:thread_d": "8",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1796,7 +1909,8 @@
           "param:head_r": "7",
           "param:body_width": "15",
           "param:shoulder_d": "43",
-          "param:thread_d": "8"
+          "param:thread_d": "8",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1816,7 +1930,8 @@
           "param:head_r": "7",
           "param:body_width": "15",
           "param:shoulder_d": "45",
-          "param:thread_d": "8"
+          "param:thread_d": "8",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1836,7 +1951,8 @@
           "param:head_r": "7",
           "param:body_width": "15",
           "param:shoulder_d": "45",
-          "param:thread_d": "8"
+          "param:thread_d": "8",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1856,7 +1972,8 @@
           "param:head_r": "7",
           "param:body_width": "15",
           "param:shoulder_d": "48",
-          "param:thread_d": "8"
+          "param:thread_d": "8",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1876,7 +1993,8 @@
           "param:head_r": "7",
           "param:body_width": "15",
           "param:shoulder_d": "48",
-          "param:thread_d": "8"
+          "param:thread_d": "8",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1896,7 +2014,8 @@
           "param:head_r": "7",
           "param:body_width": "15",
           "param:shoulder_d": "50",
-          "param:thread_d": "8"
+          "param:thread_d": "8",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1916,7 +2035,8 @@
           "param:head_r": "7",
           "param:body_width": "15",
           "param:shoulder_d": "50",
-          "param:thread_d": "8"
+          "param:thread_d": "8",
+          "param:edge_c": "1"
         }
       }
     },
@@ -1936,7 +2056,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "7",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1956,7 +2077,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "7",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1976,7 +2098,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "8",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -1996,7 +2119,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "8",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2016,7 +2140,8 @@
           "param:head_r": "9",
           "param:body_width": "20",
           "param:shoulder_d": "55",
-          "param:thread_d": "10"
+          "param:thread_d": "10",
+          "param:edge_c": "1"
         }
       }
     },
@@ -2036,7 +2161,8 @@
           "param:head_r": "9",
           "param:body_width": "20",
           "param:shoulder_d": "55",
-          "param:thread_d": "10"
+          "param:thread_d": "10",
+          "param:edge_c": "1"
         }
       }
     },
@@ -2056,7 +2182,8 @@
           "param:head_r": "9",
           "param:body_width": "20",
           "param:shoulder_d": "57",
-          "param:thread_d": "10"
+          "param:thread_d": "10",
+          "param:edge_c": "1"
         }
       }
     },
@@ -2076,7 +2203,8 @@
           "param:head_r": "9",
           "param:body_width": "20",
           "param:shoulder_d": "57",
-          "param:thread_d": "10"
+          "param:thread_d": "10",
+          "param:edge_c": "1"
         }
       }
     },
@@ -2096,7 +2224,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "12",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2116,7 +2245,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "12",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2136,7 +2266,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "8",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2156,7 +2287,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "8",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2176,7 +2308,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "9",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2196,7 +2329,8 @@
           "param:head_r": "3",
           "param:body_width": "8",
           "param:shoulder_d": "9",
-          "param:thread_d": "3"
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2216,7 +2350,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "11",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2236,7 +2371,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "11",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2256,7 +2392,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "12",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2276,7 +2413,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "12",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2296,7 +2434,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "14",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     },
@@ -2316,7 +2455,8 @@
           "param:head_r": "3.75",
           "param:body_width": "10",
           "param:shoulder_d": "14",
-          "param:thread_d": "4"
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
         }
       }
     }
