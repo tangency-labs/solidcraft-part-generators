@@ -2,7 +2,69 @@
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
 from runtime.table import read_csv, num
 from .catalogue import DATA
-from .picks import bore_rim_height
+import math
+
+
+def rim_depth(edges, cylinder, top):
+    """Shortest material span from measured top and projected circular rims.
+
+    A sloped underside can split a rim into arcs with varying Z. Match their
+    XY circles to the measured cylinder and use the highest lower sample.
+    Full circles have coincident endpoints and an opposite midpoint.
+    """
+    from runtime.proof.section import Edge
+    x, y, _ = cylinder['origin']
+    radius = cylinder['radius']
+    upper, lower = False, []
+    for edge in edges:
+        points = [edge.get(k) for k in ('start', 'mid', 'end')]
+        if any(not isinstance(p, (list, tuple)) or len(p) != 3
+               or not all(type(v) in (int, float) and math.isfinite(v) for v in p)
+               for p in points):
+            continue
+        a, m, b = points
+        if math.dist(a[:2], b[:2]) < 1e-7:
+            center = [(a[i]+m[i])/2 for i in (0, 1)]
+            r = math.dist(a[:2], m[:2])/2
+        else:
+            try:
+                arc = Edge(a[:2], b[:2], m[:2])
+                center, r = arc.c, arc.r
+            except (ZeroDivisionError, ValueError):
+                continue
+        if (r <= 0 or math.dist(center, (x, y)) > 1e-7
+                or abs(r-radius) > 1e-7):
+            continue
+        heights = [p[2] for p in points]
+        if all(abs(z-top) < 1e-7 for z in heights):
+            upper = True
+        elif max(heights) < top-1e-7:
+            lower.append(max(heights))
+    return top-max(lower) if upper and lower else None
+
+
+def mounting_rim_depths(part, measurement, faces, edges):
+    """Pair measured cylinders with the same stations used by dimension rows."""
+    bodies = {b['name']: b for b in measurement.get('bodies', [])}
+    depths = []
+    b = part.block
+    for i in range(part.n_blocks):
+        name = f'Block {i+1}'
+        box = bodies.get(name, {}).get('bbox')
+        center = (box['min'][0]+box['max'][0])/2 if box else 0
+        positions = [(center+s*b['C']/2, y*b['B']/2)
+                     for s in (-1, 1) for y in (-1, 1)]
+        positions += [(center+s*(b['C1'] or b['C'])/2, 0) for s in (-1, 1)]
+        remaining = [h for h in hole_cylinders(faces.get(name, []))
+                     if abs(h['axis'][2]) > .999]
+        for x, y in positions:
+            hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2
+                       +(h['origin'][1]-y)**2) if remaining else None
+            if hole:
+                remaining.remove(hole)
+            depths.append(rim_depth(edges.get(name, []), hole, box['max'][2])
+                          if hole and box else None)
+    return depths
 
 
 def side_depths(box, faces, side):
@@ -227,12 +289,14 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             if part.series == 'RGW' and j >= 4:
                 rows.num(f'{name} hole {j+1} opens into the rail channel',
                          b['H']-part.rail['HR']-.3, actual, .005,
-                         'S17 p.168 printed H and HR; drawn clearance 0.3 mm, not printed; diagnostic opening depth')
+                         'S17 p.168 printed H and HR; drawn clearance 0.3 mm, not printed; diagnostic opening depth',
+                         'Missing matched bore rims or cylinder.' if actual is None else '')
             else:
                 if part.series == 'RGW':
                     # T1 is the required nominal thread engagement, not the
                     # entire opening through a sloped flange.
                     rows.at_least(label, b['M_depth'], actual, citation,
+                                  'Missing matched bore rims or cylinder.' if actual is None else
                                   'Full printed T1 must fit in the bore material.')
                 else:
                     rows.num(label, b['M_depth'], actual, .005, citation)
@@ -364,24 +428,21 @@ def check(part, design, out):
         top = [part.end_distance+r['D']/2+1, 0, r['HR']]
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': 'Rail', 'point': q} for q in (floor, top)]}})
-    # Blind bores use floor/top faces. RGW center bores use the two rim
-    # edges: a blind floor cannot supply an edge at the channel opening.
+    # RGH blind floors are flat faces; RGW rims come from edge listings.
     for i in range(part.n_blocks):
+        if part.series == 'RGW':
+            commands.append({'command': 'model.edges', 'params': {'body': f'Block {i+1}'}})
+            continue
         b = part.block
         center = 0 if part.kind == 'block' else (part.rail_length/2 + (i-(part.n_blocks-1)/2)*(b['L']+10))
         positions = [(center+x*b['C']/2, y*b['B']/2) for x in (-1, 1) for y in (-1, 1)]
         positions += [(center+x*(b['C1'] or b['C'])/2, 0) for x in (-1, 1)]
         for j, (x, y) in enumerate(positions):
             depth = b['M_depth']
-            if part.series == 'RGW':
-                depth = b['H']-bore_rim_height(
-                    part, f'Block {i+1}',
-                    y+(1 if y >= 0 else -1)*float(b['M'][1:])/2, center=j >= 4)
             commands.append({'command': 'inspect.measure', 'params': {'items': [
-                {'type': 'edge' if part.series == 'RGW' else 'face',
-                 'body': f'Block {i+1}', 'point': point} for point in (
-                    [x, y+(1 if y >= 0 else -1)*float(b['M'][1:])/2 if part.series == 'RGW' else y, b['H']-depth],
-                    [x, y+((1 if y >= 0 else -1) if part.series == 'RGW' else 1)*float(b['M'][1:])/2+(0 if part.series == 'RGW' else 1), b['H']])]}})
+                {'type': 'face', 'body': f'Block {i+1}', 'point': point} for point in (
+                    [x, y, b['H']-depth],
+                    [x, y+float(b['M'][1:])/2+1, b['H']])]}})
     for command in commands:
         params = command['params']
         if 'body' in params:
@@ -398,6 +459,11 @@ def check(part, design, out):
     offset = 1+len(names)
     rail_depth = result[offset].get('distance_mm') if part.kind != 'block' else None
     offset += int(part.kind != 'block')
+    depths = ([reply.get('distance_mm') for reply in result[offset:offset+6*part.n_blocks]])
+    if part.series == 'RGW':
+        edges = {f'Block {i+1}': reply.get('edges', [])
+                 for i, reply in enumerate(result[offset:offset+part.n_blocks])}
+        depths = mounting_rim_depths(part, result[0], faces, edges)
     return evaluate(part, result[0], faces, rail_depth,
-                    [reply.get('distance_mm') for reply in result[offset:offset+6*part.n_blocks]],
+                    depths,
                     channel_overhangs(result[0], rail_width=part.rail['WR']) if part.kind == 'block' else ())

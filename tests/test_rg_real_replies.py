@@ -48,6 +48,8 @@ class RGRealReplies(unittest.TestCase):
                         for face in reply['faces']:
                             self.assertLessEqual(set(face),
                                                  {'plane_normal', 'centroid', 'cylinder'})
+                    elif request['command'] == 'model.edges':
+                        self.assertEqual(reply, {'edges': []})
                     elif 'items' in request['params']:
                         self.assertEqual(set(reply), {'distance_mm'})
                     else:
