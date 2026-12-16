@@ -102,7 +102,7 @@ class QWCatalogueTests(unittest.TestCase):
                 self.assertEqual(fields.get('axis', ''), part.axis_rails, code)
             self.assertEqual(bool(fields.get('rc')), 'RC' in part.options, code)
 
-        for size, prefix, accuracy in itertools.product(qw.RAILS, ('QW', 'WE'), ('C', 'H', 'P')):
+        for size, prefix, accuracy in itertools.product(qw.RAILS, ('QW',), ('C', 'H', 'P')):
             length = qw.RAILS[size]['max_standard']
             for option in ('', '+RC'):
                 check(f'{prefix}R{size}R{length}{accuracy}{option}')
@@ -120,7 +120,7 @@ class QWCatalogueTests(unittest.TestCase):
     def test_standard_rail_equation(self):
         for size, r in qw.RAILS.items():
             for length in r['standard_lengths'].split('|') + [r['max_standard']]:
-                p = qw.parse(f'WER{size}R{length}P')
+                p = qw.parse(f'QWR{size}R{length}P')
                 holes = p.rail_holes()
                 self.assertEqual(holes[0], int(r['end']))
                 self.assertEqual(p.length - holes[-1], int(r['end']))

@@ -7,11 +7,12 @@ endorsed or checked by HIWIN. It has no SolidCraft check results yet, so it is n
 
 | Kind | Form (p.120) | Example |
 |---|---|---|
-| Rail | `QWR` or `WER`, size, `R`, length, accuracy C/H/P, optional `+RC` | `QWR27R220H` |
+| Rail | `QWR`, size, `R`, length, accuracy C/H/P, optional `+RC` | `QWR27R220H` |
 | Block | `QW`, `H`+size+`CA` or `W`+size+`CC`, preload Z0/ZA, accuracy C/H/P, optional `+ZZ`/`+DD`/`+KK` | `QWW35CCZAH+KK` |
 | Rail with blocks | block model, block count, `R`, length, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, optional axis set II-X, `+ZZ`/`+DD`/`+KK`, `+RC` | `QWW27CC2R1600ZAPII+KK+RC` |
 
-Sizes are 17, 21, 27 and 35.
+Sizes are 17, 21, 27 and 35. Standalone `WER` rails belong to `hiwin.we.guideway`;
+this generator refuses them. Shared rail geometry and citations remain for blocks and assemblies.
 
 Refused, with the rule named in the message: special blocks and rails (`E`), bottom-mounted rails (`T`, no hole
 dimensions are printed), lengths outside 100-4000 mm (pp.121,128), lengths whose end hole would break out of the rail,

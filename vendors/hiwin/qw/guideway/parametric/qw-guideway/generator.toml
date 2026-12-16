@@ -5,7 +5,7 @@ license = "CC0-1.0"
 model = "qw-guideway.sc"
 
 [parameters]
-rail_type = { type = "choice", values = ["QWR", "WER"] }
+rail_type = { type = "choice", values = ["QWR"] }
 size = { type = "int", min = 0, max = 99 }
 mounting = { type = "choice", values = ["R", "T"] }
 rail_length = { type = "int", min = 0, max = 99999 }

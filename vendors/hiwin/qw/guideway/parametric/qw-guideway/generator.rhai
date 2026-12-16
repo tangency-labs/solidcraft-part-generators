@@ -1,4 +1,4 @@
-// Top-mounted QW/WE rail (p.120). The raceway section is drawn-only appearance.
+// Top-mounted QW rail (p.120). The raceway section is drawn-only appearance.
 fn check_size(size) {
     if table("rails", size) == () {
         refuse("invalid", "p.120: the model size must be 17, 21, 27 or 35");

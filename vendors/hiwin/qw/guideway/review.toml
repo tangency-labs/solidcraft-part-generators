@@ -3,7 +3,7 @@ reviewer = "Independent catalog reviewer (AI)"
 author = "Original generator contributor"
 date = "2026-12-15"
 commit = "c8ea9ea9184cabde31846275093ae843d2a80bb0"
-sources_hash = "sha256:537b68d4788eb86505a8c0a8ff559173d959f873eb9159f207cbebcbe812208a"
+sources_hash = "sha256:059312021722196cf15d87451b73086af50290b211711df80c92ccc2ec732fd1"
 method = "Read supplied page images and text for printed cells; recomputed K1 closure. Printed-dimension conflicts prevent sign-off. No builds performed; appearance coordinates remain unverified."
 
 [[row]]

@@ -85,6 +85,8 @@ class Part:
 def recognize(code):
     """Read the p.120 grammar, including requests this generator does not model."""
     code = re.sub(r'\s+', '', code.upper())
+    if code.startswith('WER'):
+        raise ValueError('p.120: a WER rail is made by hiwin.we.guideway')
     segments = code.split('+')
     base, options = segments[0], tuple(segments[1:])
     if (len(set(options)) != len(options) or
@@ -93,7 +95,7 @@ def recognize(code):
         raise ValueError('p.120 options: one of ZZ/DD/KK, optionally followed by RC')
     if 'RC' in options and options[-1] != 'RC':
         raise ValueError('p.120 reinforced cap RC follows dust protection')
-    rail = re.fullmatch(r'(?:QW|WE)R(17|21|27|35)(R|T)([1-9]\d*)(E?)(C|H|P)', base)
+    rail = re.fullmatch(r'QWR(17|21|27|35)(R|T)([1-9]\d*)(E?)(C|H|P)', base)
     if rail:
         size, mounting, length, special, accuracy = rail.groups()
         if any(o != 'RC' for o in options):
@@ -102,7 +104,7 @@ def recognize(code):
                     mounting=mounting, special_rail=bool(special), options=options)
     block = re.fullmatch(r'QW(H|W)(17|21|27|35)C(A|C)(E?)(.*)', base)
     if not block:
-        raise ValueError('p.120 requires QWH/QWW block size 17/21/27/35 or QWR/WER rail')
+        raise ValueError('p.120 requires QWH/QWW block size 17/21/27/35 or QWR rail')
     typ, size, flange, special, tail = block.groups()
     if (typ, flange) not in (('H', 'A'), ('W', 'C')):
         raise ValueError('pp.129\u2013130: square QWH-CA; flange QWW-CC')
