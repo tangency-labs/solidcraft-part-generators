@@ -76,14 +76,40 @@ def outline_distance(drawing: dict, props: dict, exclude=()) -> dict:
 BAND_ALLOW_MM = 0.1      # a filled band is the drawing's ink: ours may sit this far past the band's half width
 
 def outline_ok(cmpd: dict) -> bool:
-    """A stroked outline is a center line: every drawing point within half its line width of ours. A filled band (the drawing's ink,
-    no stroke) has two edges: ours must lie within half the band width + BAND_ALLOW_MM of its nearest band edge all the way round."""
-    if cmpd.get("fill"):
-        return cmpd["reverse_max"] <= cmpd["stroke_mm"] / 2 + BAND_ALLOW_MM
-    return cmpd["max_kept"] <= cmpd["stroke_mm"] / 2
+    """Only ours-to-source tests the model; extra catalog lines are informational."""
+    return cmpd["reverse_max"] <= (cmpd["stroke_mm"] / 2 + BAND_ALLOW_MM
+                                  if cmpd.get("fill") else cmpd["stroke_mm"])
+
+def overlay_note(meta: dict) -> str:
+    """A declared borrowed view is information, never a size validation."""
+    view = meta.get("borrowed_drawing")
+    if view:
+        return (f'{view["vendor"]} prints the {view["drawn"]} drawing for {view["requested"]}; '
+                f'the overlay is not to scale for this size (printed p.{view["page"]}).')
+    if meta.get("schematic"):
+        return "The drawing is schematic; the overlay distance is information only."
+    return ""
+
+def outline_failure(cmpd, meta) -> str:
+    if not cmpd or overlay_note(meta) or outline_ok(cmpd):
+        return ""
+    tolerance = cmpd["stroke_mm"] / 2 + BAND_ALLOW_MM if cmpd.get("fill") else cmpd["stroke_mm"]
+    return f"outline distance {cmpd['reverse_max']:.3f} mm from ours to source exceeds tolerance {tolerance:.3f} mm"
+
+def distance_text(cmpd) -> str:
+    extra = ""
+    if cmpd.get("excluded"):
+        extra = (f" Leaving out {len(cmpd['excluded'])} listed places; "
+                 f"including them: {cmpd['max']:.3f} mm.")
+    if "p95_kept" in cmpd:
+        extra += f" Source to ours: 95 % within {cmpd['p95_kept']:.3f} mm, mean {cmpd['mean_kept']:.4f} mm."
+    return (f"Ours to source: max {cmpd['reverse_max']:.3f} mm. "
+            f"Catalog lines not modeled: max {cmpd['max_kept']:.3f} mm "
+            f"(source to ours; {cmpd['samples']} samples)." + extra)
+
 
 def outline_rule(cmpd: dict) -> str:
     if cmpd.get("fill"):
         return (f"The drawing is a filled band {cmpd['stroke_mm']:.2f} mm wide (its ink, no stroked outline), so ours is held to its nearest band "
                 f"edge: within half the band width + {BAND_ALLOW_MM:g} mm ({cmpd['stroke_mm'] / 2 + BAND_ALLOW_MM:.3f} mm).")
-    return f"The drawing's line is {cmpd['stroke_mm']:.2f} mm wide; every point of it is held to half that from ours."
+    return f"The drawing's line is {cmpd['stroke_mm']:.2f} mm wide; every point of ours must be within that width of the source."

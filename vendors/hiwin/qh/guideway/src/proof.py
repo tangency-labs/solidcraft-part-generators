@@ -120,7 +120,7 @@ def drawing(code):
         width, top, bottom = float(block['W']), float(block['H']), float(block['H1'])
         size, origin = (width, top-bottom), (0, (top+bottom)/2)
         at = -float(block['L1'])/2
-    result = dict(spec, size_mm=size, origin_mm=origin, plane='x', at=at, pad=.1,
+    result = dict(spec, borrowed_drawing=(dict(vendor='HIWIN', drawn='size 25', requested=f'size {part.size}', page=spec['printed']) if part.size != '25' else None), size_mm=size, origin_mm=origin, plane='x', at=at, pad=.1,
                   source_html=f'HIWIN G99TE24-2410 printed p.{spec["printed"]}, end view')
     result['rail_only'] = rail_only
     result['block_only'] = part.kind == 'block'

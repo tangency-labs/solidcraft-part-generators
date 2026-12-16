@@ -14,7 +14,7 @@ SC_CLI=<solidcraft-cli> tools/proof AG20H2R1000/R1000Z0PII    # writes .proof/AG
 
 ## Outline against the drawing
 
-Over 5628 points of the drawing's outline: max 0.176 mm to ours, 95 % within 0.101 mm, mean 0.0261 mm; ours to the drawing: max 0.176 mm. The drawing's line is 0.54 mm wide; every point of it is held to half that from ours.
+Ours to source: max 0.176 mm. Catalog lines not modeled: max 0.176 mm (source to ours; 5628 samples). Source to ours: 95 % within 0.101 mm, mean 0.0261 mm. The drawing's line is 0.54 mm wide; every point of ours must be within that width of the source.
 
 ## Dimension by dimension
 

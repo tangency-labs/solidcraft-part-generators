@@ -10,11 +10,11 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof QWW21CC2R380ZAUP    # writes .proof/QWW21CC2R380ZAUP/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): rail: rail mass kg/m; rail: support r1_max; rail: support E1; block 1: block_kg; block 1: support r2_max; block 1: support E2; block 1: oring_do; block 1: oring_width; block 1: Tmax; block 1: t1; block 1: t2; block 1: maximum protection projection length; block 2: block_kg; block 2: support r2_max; block 2: support E2; block 2: oring_do; block 2: oring_width; block 2: Tmax; block 2: t1; block 2: t2; block 2: maximum protection projection length. Listed differences and gaps: 7.
+**Verdict.** Everything else checked matches within its stated tolerance. HIWIN prints the W35 drawing for W21; the overlay is not to scale for this size (printed p.130). Declared gaps (shown, not counted as matching): rail: rail mass kg/m; rail: support r1_max; rail: support E1; block 1: block_kg; block 1: support r2_max; block 1: support E2; block 1: oring_do; block 1: oring_width; block 1: Tmax; block 1: t1; block 1: t2; block 1: maximum protection projection length; block 2: block_kg; block 2: support r2_max; block 2: support E2; block 2: oring_do; block 2: oring_width; block 2: Tmax; block 2: t1; block 2: t2; block 2: maximum protection projection length. Listed differences and gaps: 7.
 
 ## Outline against the drawing
 
-Over 87636 points of the drawing's outline: max 11.200 mm to ours, 95 % within 4.611 mm, mean 2.3256 mm; ours to the drawing: max 1.540 mm. The drawing's line is 0.26 mm wide; every point of it is held to half that from ours.
+Ours to source: max 1.540 mm. Catalog lines not modeled: max 11.200 mm (source to ours; 87636 samples). Source to ours: 95 % within 4.611 mm, mean 2.3256 mm. HIWIN prints the W35 drawing for W21; the overlay is not to scale for this size (printed p.130).
 
 ## Dimension by dimension
 

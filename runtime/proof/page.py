@@ -4,7 +4,7 @@ from __future__ import annotations
 import base64, html, math
 from pathlib import Path
 from . import drawing as dr, section as sec, render
-from .compare import outline_ok, outline_rule
+from .compare import outline_rule, outline_failure, overlay_note, distance_text
 
 from .status import CONFLICT, GAP, indep_status, spec_label, beyond_rounding, verdict_beyond   # pure helpers (no PDF libraries), shared with public.py and the tests
 
@@ -115,18 +115,13 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
     spec_html = "".join(f'<tr class="{"" if r[0] is True else "warn"}"><td>{spec_label(r[0])}</td>' + "".join(f"<td>{html.escape(str(c))}</td>" for c in r[1:6]) + "</tr>" for r in spec)
     dist = ""
     if cmpd:
-        ex = f' leaving out {len(cmpd["excluded"])} listed place(s) (with them: max {cmpd["max"]:.3f} mm)' if cmpd["excluded"] else ""
-        dist = (f'<p>Outline distance over {cmpd["samples"]} points of the source outline to ours: <b>max {cmpd["max_kept"]:.3f} mm, 95 % within '
-                f'{cmpd["p95_kept"]:.3f} mm, mean {cmpd["mean_kept"]:.4f} mm</b>{ex}. Ours to the source: max {cmpd["reverse_max"]:.3f} mm. '
-                f'The source line is {cmpd["stroke_mm"]:.2f} mm wide.</p>')
-        if meta.get("schematic"):      # a drawing the page does not scale (src/proof.py marks it): the distance is shown, the layout is what it is read for
-            dist += "<p>This drawing is schematic (no scale is printed; its scale is set from the printed overall size), so the distance is not held to half its line width.</p>"
-        elif not outline_ok(cmpd):
-            bad.append(f"outline distance is outside the drawing's band ({outline_rule(cmpd)})" if cmpd.get("fill") else
-                       f"outline distance {cmpd['max_kept']:.3f} mm is more than half the drawing's line width")
+        dist = "<p>" + html.escape(distance_text(cmpd) + " " + (overlay_note(meta) or outline_rule(cmpd))) + "</p>"
+        failure = outline_failure(cmpd, meta)
+        if failure: bad.insert(0, failure)
     notes_html = "".join(f"<li>{html.escape(n)}</li>" for n in notes) or "<li>None.</li>"
     verdict = ("Everything checked matches within its stated tolerance." if not bad and not sfail else
                "NOT all matching: " + "; ".join(html.escape(x) for x in bad + [r[1] for r in sfail]) + ".")
+    verdict += " " + html.escape(overlay_note(meta)) if overlay_note(meta) else ""
     if conflicts or sconf:
         verdict = verdict.replace("Everything checked", "Everything else checked", 1)
         verdict += (" Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): "

@@ -1,6 +1,6 @@
 # Proof: WEW35CCZ0H+ZZ
 
-Generator `hiwin.we.guideway` 0.1.1, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/we-carriage/, the way a user gets it.
+Generator `hiwin.we.guideway` 0.1.2, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/we-carriage/, the way a user gets it.
 
 Source: HIWIN G99TE24-2410 (2024), printed p.74; schematic end view.
 
@@ -10,11 +10,11 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof WEW35CCZ0H+ZZ    # writes .proof/WEW35CCZ0H+ZZ/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): block kg; L maximum; bottom seals; sculpted outline and lower body width. Listed differences and gaps: 7.
+**Verdict.** Everything else checked matches within its stated tolerance. HIWIN prints the WEW27 drawing for WEW35; the overlay is not to scale for this size (printed p.74). Declared gaps (shown, not counted as matching): block kg; L maximum; bottom seals; sculpted outline and lower body width. Listed differences and gaps: 7.
 
 ## Outline against the drawing
 
-Over 113967 points of the drawing's outline: max 14.249 mm to ours, 95 % within 12.085 mm, mean 5.0489 mm; ours to the drawing: max 21.733 mm. The drawing's line is 0.29 mm wide; every point of it is held to half that from ours.
+Ours to source: max 21.733 mm. Catalog lines not modeled: max 14.249 mm (source to ours; 113967 samples). Source to ours: 95 % within 12.085 mm, mean 5.0489 mm. HIWIN prints the WEW27 drawing for WEW35; the overlay is not to scale for this size (printed p.74).
 
 ## Dimension by dimension
 
