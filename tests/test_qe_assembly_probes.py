@@ -133,14 +133,6 @@ class AssemblyProbes(unittest.TestCase):
                     check.assembly_check(part, 'design', 'out')
                 self.assertEqual(selected, [('Rail', -500), ('Block1', -279.8), ('Block2', 220.2)])
 
-    def test_clearance_faces_follow_observed_block_center(self):
-        part, measurement = self.fixture()
-        body = measurement['bodies'][0]
-        commands = check.block_clearance_commands(part, {'bodies': [body]})
-        for command in commands:
-            for item in command['params']['items']:
-                self.assertEqual(item['point'][1], 250)
-
     def test_rail_selector_uses_recipe_name_even_with_ordering_code_display(self):
         codes = [f'QEW{size}CA2R1000ZAP' for size in ('15', '20', '25', '30', '35')]
         codes.extend(f'QEH{size}CA1R1000ZAP' for size in ('15', '20', '25', '30', '35'))

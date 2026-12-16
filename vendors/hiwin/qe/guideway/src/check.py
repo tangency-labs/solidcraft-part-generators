@@ -317,6 +317,8 @@ def block_step_measurements(part, measurement, faces):
     lo, hi = bounds
     cx, cy = (lo[0]+hi[0])/2, (lo[1]+hi[1])/2
     width = hi[0]-lo[0]
+    rail_width = next(float(r['value']) for r in SPEC
+                      if r['model'] == part.block and r['dimension'] == 'WR')
     spec = {r['dimension']: float(r['value']) for r in spec_rows(part)}
     result = {}
     for label in ('T', 'T1'):
@@ -325,7 +327,7 @@ def block_step_measurements(part, measurement, faces):
         groups = {(side, end): [] for side in (-1, 1) for end in (-1, 1)}
         for face in faces:
             normal = face.get('plane_normal')
-            point = face.get('point') or face.get('centroid')
+            point = face.get('centroid') or face.get('point')
             if not normal or not point or abs(normal[2]+1) > 1e-4:
                 continue
             x, y, z = point
@@ -335,7 +337,12 @@ def block_step_measurements(part, measurement, faces):
             if abs(y-cy) > spec['L1']/2+.005:
                 continue
             # The narrow outer land is T; the broad flange underside is T1.
-            outer = distance > width/2-.3
+            outer = distance > width/2-.2-.005
+            # The flange is outside the lower steel web. The tunnel roof
+            # also faces down, but lies inside the rail width. Neither its
+            # arbitrary surface point nor its height identifies a flange.
+            if label == 'T1' and not (width+rail_width)/4-.005 < distance < width/2-.2+.005:
+                continue
             if (label == 'T') != outer:
                 continue
             sides = (-1, 1) if abs(x-cx) < .005 else ((-1,) if x < cx else (1,))
@@ -481,31 +488,32 @@ def block_port_commands(part, measurement, whole=None, selector=None):
     return commands
 
 
-def block_clearance_commands(part, measurement):
-    """Measure N on both sides using the actual finite clearance walls.
+def block_clearance_measurement(part, measurement, faces):
+    """N on both sides: from the block's side to the tunnel wall, along X.
 
-    Catalog coordinates select faces only. Their separation comes from the
-    host; an off-center opening must fail even when its width is correct.
-    The section is below the rail top and above the block bottom, away from
-    the nominal mounting holes. Missing walls remain failed measurements.
+    The tunnel walls are the only X-normal faces that point to the block's
+    middle. The side lies higher than the wall, so a face-to-face distance
+    would be a diagonal; the positions along X are compared instead. Two walls
+    or none on a side leave N unmeasured. The worst side is reported.
     """
-    if closed_bounds(measurement) is None:
-        return []
-    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
-            if r['dimension'] in ('W', 'H1', 'H', 'T')}
-    # WR and HR select the rail-facing surfaces; neither is a block check.
-    rail = {r['dimension']: float(r['value']) for r in SPEC
-            if r['model'] == part.block and r['dimension'] in ('WR', 'HR')}
-    height = (spec['H1'] + rail['HR'])/2
-    lo, hi = closed_bounds(measurement)
-    center_x = (lo[0]+hi[0])/2
-    center_y = (lo[1]+hi[1])/2
-    return [{'command': 'inspect.measure', 'params': {'items': [
-        {'type': 'face', 'body': part.code,
-         'point': [center_x+side*spec['W']/2, center_y, spec['H']-spec['T']/2]},
-        {'type': 'face', 'body': part.code,
-         'point': [center_x+side*rail['WR']/2, center_y, height]}]}}
-        for side in (-1, 1)]
+    bounds = closed_bounds(measurement)
+    if bounds is None or faces is None:
+        return None
+    lo, hi = bounds
+    middle = (lo[0]+hi[0])/2
+    values = []
+    for side, edge in ((-1, lo[0]), (1, hi[0])):
+        walls = []
+        for face in faces:
+            normal, at = face.get('plane_normal'), face.get('centroid')
+            if (normal and at and normal[0]*side < -.999999 and (at[0]-middle)*side > 0
+                    and not any(abs(at[0]-x) < .0005 for x in walls)):
+                walls.append(at[0])
+        if len(walls) != 1:
+            return None
+        values.append(abs(edge-walls[0]))
+    nominal = next(float(r['value']) for r in spec_rows(part) if r['dimension'] == 'N')
+    return max(values, key=lambda v: abs(v-nominal))
 
 
 def block_depth_commands(part, measurement, faces):
@@ -724,12 +732,7 @@ def check(part, design, out, measurement=None, measured=None):
             witness = measured_depth(replies, len(port_commands), .8)
             if witness is not None and abs(witness-.8) <= .005:
                 actual.update(ports)
-        clearance = block_clearance_commands(part, observed)
-        if clearance:
-            replies = run_measure(design, clearance, out, probe_name('qe-block-clearance'))
-            expected = next(float(r['value']) for r in spec_rows(part)
-                            if r['dimension'] == 'N')
-            actual['N'] = measured_depth(replies, len(clearance), expected)
+        actual['N'] = block_clearance_measurement(part, observed, faces)
         commands = block_depth_commands(part, observed, faces)
         if commands:
             depths = run_measure(design, commands, out, probe_name('qe-block-depth'))

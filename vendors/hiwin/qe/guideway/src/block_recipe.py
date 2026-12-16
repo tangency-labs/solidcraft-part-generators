@@ -70,6 +70,8 @@ def split(commands, lengths):
                 p['base'][0] = p['base'][0].replace('-block_width/2','-block_width/2+0.1').replace('block_width/2-0.8','block_width/2-0.9')
             if 'EndPort' in name:
                 p['base'][1] = p['base'][1].replace('block_length/2','seal_length/2-0.5')
+                if end < 0:
+                    p['base'][1] = p['base'][1].replace('-seal_length/2-0.5', '-seal_length/2+0.5')
     # Repeated rail bores use a feature pattern to keep sets within package limits.
     if any(c['command'] == 'solid.cylinder' and c['params'].get('name') == 'Bore0' for c in commands):
         def rail_feature(name):

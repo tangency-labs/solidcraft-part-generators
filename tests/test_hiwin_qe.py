@@ -485,8 +485,7 @@ class BlockDepthMeasurements(unittest.TestCase):
                                ([6]*3, False), ([6, 6, 6, None], False)):
             replies = [{'distance_mm': value} for value in values]
             with patch.object(check, 'run_measure', side_effect=[
-                    [measurement, {'faces': faces}],
-                    [{'distance_mm': float(part.spec['N'])}]*2, replies]) as run:
+                    [measurement, {'faces': faces}], replies]) as run:
                 rows = check.check(part, 'design', 'output').rows
             self.assertIs(next(r[0] for r in rows if r[1] == 'hole_depth'), passed)
             self.assertEqual(run.call_args.args[3], 'qe-block-depth')
@@ -653,38 +652,32 @@ class InvalidCylinderMeasurements(unittest.TestCase):
 class BlockClearanceMeasurements(unittest.TestCase):
     fixture = BlockHoleMeasurements.fixture
 
-    def test_selects_both_walls_for_every_size_and_type(self):
+    @staticmethod
+    def walls(part, left=0, right=0):
+        """Sides, steps and tunnel walls, as a real block reports them."""
+        w, n = float(part.spec['W'])/2, float(part.spec['N'])
+        return [{'plane_normal': [s, 0, 0], 'centroid': [x, 0, z]} for s, x, z in (
+            (-1, -w, 29), (-1, -w+.2, 15), (1, -w+n+left, 12),
+            (1, w, 29), (1, w-.2, 15), (-1, w-n+right, 12))]
+
+    def test_both_walls_for_every_size_and_type(self):
         for model in qe.BLOCKS:
             check, part, measurement, _ = self.fixture(model)
-            commands = check.block_clearance_commands(part, measurement)
-            self.assertEqual(len(commands), 2)
-            for side, command in zip((-1, 1), commands):
-                outer, inner = command['params']['items']
-                self.assertEqual(outer['body'], part.code)
-                self.assertEqual(inner['body'], part.code)
-                self.assertEqual(outer['point'][0], side*float(part.spec['W'])/2)
-                self.assertEqual(inner['point'][0], side*float(part.spec['WR'])/2)
-                self.assertGreater(inner['point'][2], float(part.spec['H1']))
-                self.assertLess(inner['point'][2], float(part.spec['HR']))
+            nominal = float(part.spec['N'])
+            for left, right, passed in ((0, 0, True), (.1, 0, False), (0, -.1, False), (.1, .1, False)):
+                with self.subTest(model=model, left=left, right=right):
+                    value = check.block_clearance_measurement(part, measurement, self.walls(part, left, right))
+                    self.assertEqual(abs(value-nominal) < .005, passed)
 
-    def test_incomplete_bounds_do_not_schedule_probes(self):
-        check, part, _, _ = self.fixture('QEH15CA')
-        self.assertEqual(check.block_clearance_commands(part, {}), [])
+    def test_missing_or_ambiguous_wall_is_unmeasured(self):
+        check, part, measurement, _ = self.fixture('QEH15CA')
+        walls = self.walls(part)
+        self.assertIsNone(check.block_clearance_measurement(part, {}, walls))
+        self.assertIsNone(check.block_clearance_measurement(part, measurement, None))
+        self.assertIsNone(check.block_clearance_measurement(part, measurement, walls[:-1]))
+        extra = {'plane_normal': [1, 0, 0], 'centroid': [walls[2]['centroid'][0]+1, 0, 12]}
+        self.assertIsNone(check.block_clearance_measurement(part, measurement, walls+[extra]))
 
-    def test_missing_or_offset_wall_fails(self):
-        from unittest.mock import patch
-        check, part, measurement, faces = self.fixture('QEW25CA')
-        nominal = float(part.spec['N'])
-        cases = (([nominal, nominal], True),
-                 ([nominal-.1, nominal+.1], False),
-                 ([nominal], False), ([nominal, None], False))
-        for distances, passed in cases:
-            with self.subTest(distances=distances), patch.object(
-                    check, 'run_measure', side_effect=[
-                        [measurement, {'faces': faces}],
-                        [{'distance_mm': v} for v in distances]]):
-                rows = check.check(part, 'unused.sc', ROOT/'.lane').rows
-            self.assertIs(next(r[0] for r in rows if r[1] == 'N'), passed)
 
 def rail_component(code):
     """Synthetic rail component for probe tests; never an accepted ordering code."""

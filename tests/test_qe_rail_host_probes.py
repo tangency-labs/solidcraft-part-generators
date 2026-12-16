@@ -63,8 +63,6 @@ class RailHostProbes(unittest.TestCase):
                 for command in commands:
                     self.assertEqual({item['body'] for item in command['params']['items']}, {'Rail'})
                 return [dict(distance_mm=depth) for _ in commands]
-            if label == 'qe-block-clearance':
-                return [dict(distance_mm=float(spec['N'])) for _ in commands]
             self.fail(f'Unexpected host request {label}')
         with patch.object(check, 'run_measure', side_effect=host):
             rows = check.check(part, 'design', 'out').rows
