@@ -13,17 +13,39 @@ DRAWINGS = {
 }
 
 
+# Path ordinals in the cited full PDF, printed p.166. The rail includes
+# its complete base (771-781, 783-785), not just the exposed upper shoulders.
+RAIL_PATHS = set(range(715, 730)) | {528, 554} | set(range(771, 782)) | {783, 784, 785}
+BLOCK_PATHS = {
+    'RGH': {511, 513, 514, 515, 517, 519, 523, 525, 527, 529, 531,
+            532, 534, 535, 536, 537, 538, 543, 548, 550, 552, 553,
+            556, 557, 558, 560, 561, 563, 565, 566, 567, 569},
+    'RGW': {48, 49, 51, 52, 53, 55, 57, 60, 63, 65, 67, 70, 71,
+            72, 77, 81, 83, 84, 85, 86, 87, 91, 92, 94, 95, 96,
+            99, 100, 101, 89, 311, 312},
+}
+
+
+def selected_paths(paths, code):
+    """Only the exterior and channel; exclude nipples, hidden and dimension lines."""
+    p = parse(code)
+    ids = RAIL_PATHS if p.kind != 'block' else BLOCK_PATHS[p.series]
+    return [path for i, path in enumerate(paths) if i in ids]
+
+
 def drawing(code):
     p = parse(code)
-    if p.kind == 'rail':
-        raise ValueError('GAP: isolated rail end view is not printed; side hole section cannot prove an end section')
-    # Select the existing front end-envelope face, rather than an interior
-    # section through mounting bores. This remains a diagnostic comparison.
-    at = -p.block['L']/2
-    if p.kind == 'set':
-        at += p.rail_length/2 - (p.n_blocks-1)*(p.block['L']+10)/2
+    rail = p.kind != 'block'
+    if rail:
+        # The saved assembly edges belong to Rail, not Block 1. Compare that
+        # body explicitly; block dimensions remain in the independent spec check.
+        return dict(DRAWINGS['RGH', p.size], size_mm=(p.rail['WR'], p.rail['HR']),
+                    origin_mm=(0, p.rail['HR']/2), plane='x', at=0, pad=.1,
+                    source_html='HIWIN 2024 printed p.166; rail in schematic block end view')
+    # Steel front faces, verified against inspect.measure boxes and model.edges.
+    # L includes the separate end envelopes, whose edges are not in this reply.
     return dict(DRAWINGS[p.series, p.size], size_mm=(p.block['W'], p.block['H']),
-                origin_mm=(0, p.block['H']/2), plane='x', at=at, pad=.1,
+                origin_mm=(0, p.block['H']/2), plane='x', at=-p.block['L1']/2, pad=.1,
                 source_html='HIWIN 2024 printed p.'+('166' if p.series == 'RGH' else '168'))
 
 
@@ -31,10 +53,17 @@ def outline(code, pdf, spec):
     from runtime.proof import drawing as dr
     from runtime.proof.pdfvec import page_paths
     from .vector_measurements import scales, map_diagnostic
-    paths = page_paths(str(pdf), spec['page'])
+    paths = selected_paths(page_paths(str(pdf), spec['page']), code)
+    # Block-only envelope starts at H1, while the drawing's H uses the rail base.
+    p = parse(code)
+    size = spec['size_mm']
+    origin = spec['origin_mm']
+    if p.kind == 'block':
+        size = (p.block['W'], p.block['H']-p.block['H1'])
+        origin = (0, (p.block['H']+p.block['H1'])/2)
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
-                        spec['size_mm'], spec['origin_mm'], paths=paths)
-    return map_diagnostic(result, scales(paths, spec, *spec['size_mm']))
+                        size, origin, paths=paths)
+    return map_diagnostic(result, scales(paths, spec, *size))
 
 
 def dimensions(code, props, drw):
@@ -43,6 +72,10 @@ def dimensions(code, props, drw):
     # Section coordinates on an X plane are global Y/Z. H is measured
     # from the rail-base datum, even when the standalone block has no rail.
     # Subtracting the lower bound would incorrectly report H-H1 as H.
+    if p.kind != 'block':
+        return [dict(item=k, tier=1, printed=p.rail[k], drawing=None, ours=v,
+                     tol=.005, note='Printed rail table; section is Rail only')
+                for k, v in [('WR', u1-u0), ('HR', v1-v0)]]
     values = [('W', p.block['W'], u1-u0, 'Printed table width'),
               ('H', p.block['H'], v1, 'Printed top height from rail-base datum')]
     if p.kind == 'block':
@@ -95,7 +128,9 @@ def notes(code, props, drw):
     scale_note = ('GAP: schematic x/y scale ratio has not been measured.' if ratio is None else
                   f'Schematic x/y scale ratio: {ratio:.6f} (1 is undistorted). Separate printed W and H scales normalize vectors and raster for diagnosis; no tuning or back-solve.')
     return [
-        'Diagnostic comparison only: front end elevation contains caps, nipples and hidden lines absent from the section. It is not a proved outline match.',
+        'Diagnostic schematic shared across sizes; no designated size is printed. Requested table dimensions calibrate the source only; this is not size-specific drawing evidence. No model geometry is moved or scaled.',
+        'Steel front face for standalone blocks; rail end face for rails and assemblies. Assembly block faces are not present in the saved edges reply. Spec checks and pictures cover the full assembly.',
+        'Catalog nipple, interior, hidden and dimension lines are excluded. Complete rail base retained. Sculpted raceways and flange reliefs are simplified in the model.',
         scale_note,
         (f"Half-stroke reading uncertainty: X ±{drw['uncertainty_x']:.6f} mm; Y ±{drw['uncertainty_y']:.6f} mm. Separate printed W/H scales; diagnostic envelope only."
          if 'uncertainty_x' in drw else 'GAP: half-stroke reading uncertainty unavailable.'),

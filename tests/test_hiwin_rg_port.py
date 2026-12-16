@@ -228,9 +228,8 @@ class RGIndependentRows(unittest.TestCase):
     def test_proof_registration_covers_both_series_all_sizes(self):
         self.assertEqual(len(self.proof.DRAWINGS), 16)
         self.assertEqual(self.proof.drawing('RGW45CC')['plane'], 'x')
-        self.assertEqual(self.proof.drawing('RGW45CC')['at'], -rg.parse('RGW45CC').block['L']/2)
-        with self.assertRaisesRegex(ValueError, 'GAP'):
-            self.proof.drawing('RGR15R160')
+        self.assertEqual(self.proof.drawing('RGW45CC')['at'], -rg.parse('RGW45CC').block['L1']/2)
+        self.assertEqual(self.proof.drawing('RGR15R160')['at'], 0)
 
     def test_auxiliary_rows_and_masses_cover_all_printed_blocks(self):
         from runtime.table import read_csv
@@ -408,11 +407,10 @@ class RGOverhangMeasurements(unittest.TestCase):
             if not line or line.startswith(('#', '!')): continue
             part = rg.parse(line.split()[0])
             if not part.block: continue
-            centre = 0 if part.kind == 'block' else (
-                part.rail_length/2-(part.n_blocks-1)*(part.block['L']+10)/2)
+            front = -part.block['L1']/2 if part.kind == 'block' else 0
             with self.subTest(code=part.code):
                 self.assertAlmostEqual(RGIndependentRows.proof.drawing(part.code)['at'],
-                                       centre-part.block['L']/2)
+                                       front)
 
 
 class RGEdgeMargins(unittest.TestCase):
@@ -894,7 +892,7 @@ class RGProofDatumRows(unittest.TestCase):
         for detail in read_csv(DIRECTORY/'data/supplement.csv'):
             mount = 'A' if detail['series'] == 'RGH' else 'C'
             prefix = detail['series']+detail['size']+detail['load']+mount
-            for suffix in ('', '2R1000ZAH'):
+            for suffix in ('',):  # Assembly proof uses Rail; real reply coverage tests it separately.
                 code = prefix+suffix
                 part = rg.parse(code)
                 b = part.block
