@@ -10,16 +10,28 @@ ROOT = Path(__file__).resolve().parents[1]/'vendors/hiwin/qe/guideway'
 
 
 class Channel(unittest.TestCase):
+    def test_selectors_are_plain_numbers(self):
+        # SolidCraft refused the old interpolation weights: rail_width is a
+        # length, so their product came out in length^4.
+        for path in (ROOT/'parametric').glob('*/*.recipe.json'):
+            for c in json.loads(path.read_text())['commands']:
+                p = c['params']
+                if c['command'] == 'parameters.add' and re.fullmatch(r'cw\d+', p['name']):
+                    float(p['expression'])
+
     def test_every_size_clearance_roof_and_mounting_separation(self):
         for path in (ROOT/'parametric').glob('*/*.recipe.json'):
             self.assertLess(path.stat().st_size, 190000)
             commands = json.loads(path.read_text())['commands']
             for model, row in BLOCKS.items():
                 values = dict(rail_width=float(row['WR']), rail_height=float(row['HR']), sqrt=math.sqrt)
-                for c in commands:
-                    p = c['params']
-                    if c['command'] == 'parameters.add' and re.fullmatch(r'cw\d+', p['name']):
-                        values[p['name']] = eval(p['expression'].replace('^','**'), {'__builtins__': {}}, values)
+                # The size selectors come from the base configuration row of
+                # this rail width, as SolidCraft applies them.
+                base = next(c['params']['values'] for c in commands if c['command'] == 'config.row'
+                            and float(c['params']['values'].get('param:rail_width', 'nan')) == float(row['WR']))
+                for k in range(5):
+                    values[f'cw{k}'] = float(base[f'param:cw{k}'])
+                self.assertEqual(sum(values[f'cw{k}'] for k in range(5)), 1)
                 sketch = next(c['params']['points'] for c in commands if c['command']=='sketch.line' and 'cw0' in c['params']['points'][0][0])
                 points = [(-eval(x, {'__builtins__': {}}, values),eval(z, {'__builtins__': {}}, values)) for x,z in sketch]
                 rail = measured_rail_points(model)
