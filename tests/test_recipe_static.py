@@ -70,6 +70,21 @@ class RecipeStatic(unittest.TestCase):
             fn fields(c, p) { #{unrelated: 1} }
         '''), {'size'})
 
+    def test_reader_follows_only_the_field_taken_from_a_helper(self):
+        source = '''
+            fn rail(params) { params.length = 2; #{params: params, variant: "r"} }
+            fn resolve(f) {
+                let params = #{size: 1};
+                let made = rail(params);
+                params = made.params;
+                let other = #{};
+                other.inner = #{width: 3};
+                if f.wide { params = other.inner; }
+                #{parameters: params, configuration: made.variant}
+            }
+        '''
+        self.assertEqual(reader_keys(source), {'size', 'length', 'width'})
+
     def test_generator_entry_modules_exist(self):
         (self.design / 'generator.toml').write_text('[entry]\nparse="missing:parse"\n')
         self.assertIn('missing', ' '.join(check_entries(self.design)))
