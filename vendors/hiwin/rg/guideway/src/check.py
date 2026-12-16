@@ -24,6 +24,31 @@ def side_depths(box, faces, side):
     return sorted(ledges, key=lambda z: ledges[z], reverse=True)
 
 
+def channel_overhangs(measurement, faces):
+    """N on both sides of a single block: from its side to the channel wall, along Y.
+
+    The channel walls are the only Y-normal faces that point to the block's
+    middle. The side step moves the block's side inward at their height, so
+    positions along Y are compared, not two faces. No wall, or more than one
+    on a side, leaves that side unmeasured.
+    """
+    box = next((b.get('bbox') for b in measurement.get('bodies', []) if b.get('name') == 'Block 1'), None)
+    if not box:
+        return (None, None)
+    low, high = box['min'][1], box['max'][1]
+    middle = (low+high)/2
+    result = []
+    for side, edge in ((-1, low), (1, high)):
+        walls = []
+        for face in faces:
+            normal, at = face.get('plane_normal'), face.get('centroid')
+            if (normal and at and normal[1]*side < -.999999 and (at[1]-middle)*side > 0
+                    and not any(abs(at[1]-y) < .0005 for y in walls)):
+                walls.append(at[1])
+        result.append(abs(edge-walls[0]) if len(walls) == 1 else None)
+    return tuple(result)
+
+
 def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(), channel_margins=()):
     """Only body bounds and measured cylinder axes supply actual dimensions."""
     measured = measurement['bodies']
@@ -334,15 +359,6 @@ def check(part, design, out):
                  'body': f'Block {i+1}', 'point': point} for point in (
                     [x, y+float(b['M'][1:])/2 if part.series == 'RGW' and j >= 4 else y, b['H']-depth],
                     [x, y+float(b['M'][1:])/2+(0 if part.series == 'RGW' and j >= 4 else 1), b['H']])]}})
-    if part.kind == 'block':
-        b = part.block
-        # At the longitudinal center neither the end holes nor end envelopes
-        # interrupt the channel side wall. Both points lie on existing faces.
-        height = (b['H1']+part.rail['HR'])/2
-        for side in (-1, 1):
-            commands.append({'command': 'inspect.measure', 'params': {'items': [
-                {'type': 'face', 'body': 'Block 1', 'point': [0, side*width/2, height]}
-                for width in (part.rail['WR'], b['W'])]}})
     for command in commands:
         params = command['params']
         if 'body' in params:
@@ -361,4 +377,4 @@ def check(part, design, out):
     offset += int(part.kind != 'block')
     return evaluate(part, result[0], faces, rail_depth,
                     [reply.get('distance_mm') for reply in result[offset:offset+6*part.n_blocks]],
-                    [reply.get('distance_mm') for reply in result[offset+6*part.n_blocks:]])
+                    channel_overhangs(result[0], faces.get('Block 1', [])) if part.kind == 'block' else ())

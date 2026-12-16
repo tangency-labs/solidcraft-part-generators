@@ -384,6 +384,24 @@ class RGOverhangMeasurements(unittest.TestCase):
         self.assertIs(changed[0][0], False)
         self.assertIs(changed[1][0], True)
 
+    def test_channel_walls_are_told_from_the_side_step(self):
+        RGIndependentRows.setUpClass()
+        check = RGIndependentRows.check
+        part = rg.parse('RGW45CC')
+        half, n = part.block['W']/2, part.block['N']
+        measurement = {'bodies': [{'name': 'Block 1', 'bbox': {'min': [-50, -half, 8], 'max': [50, half, 60]}}]}
+        wall = lambda normal, y: {'plane_normal': [0, normal, 0], 'centroid': [0, y, 20]}
+        faces = [wall(-1, -half), wall(-1, -half+.8), wall(1, -half+n),
+                 wall(1, half), wall(1, half-.8), wall(-1, half-n)]
+        for value in check.channel_overhangs(measurement, faces):
+            self.assertAlmostEqual(value, n)
+        moved = check.channel_overhangs(measurement, faces[:2]+[wall(1, -half+n+.1)]+faces[3:])
+        self.assertAlmostEqual(moved[0], n+.1)
+        self.assertAlmostEqual(moved[1], n)
+        self.assertIsNone(check.channel_overhangs(measurement, faces[:-1])[1])
+        self.assertIsNone(check.channel_overhangs(measurement, faces+[wall(-1, half-n-1)])[1])
+        self.assertEqual(check.channel_overhangs({}, faces), (None, None))
+
     def test_proof_plane_is_front_face_for_every_registered_block(self):
         RGIndependentRows.setUpClass()
         for line in (DIRECTORY/'codes.txt').read_text().splitlines():
