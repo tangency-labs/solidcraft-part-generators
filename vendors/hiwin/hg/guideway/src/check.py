@@ -20,14 +20,33 @@ def omission(rows, name, expected, source, reason):
                       'DECLARED GAP: ' + reason))
 
 
+def mounting_cylinders(faces, upper=False, paired=False):
+    """Select coaxial walls by radial order, independent of nominal size.
+
+    The lower rail bore and block mounting wall are the inner cylinders;
+    the rail counterbore is the outer cylinder on each measured axis line.
+    """
+    groups = []
+    for hole in hole_cylinders(faces):
+        if abs(hole['axis'][2]) <= .999:
+            continue
+        group = next((g for g in groups
+                      if dist(g[0]['origin'][:2], hole['origin'][:2]) < .005), None)
+        if group is None:
+            groups.append([hole])
+        else:
+            group.append(hole)
+    return [sorted(g, key=lambda h: h['radius'])[-1 if upper else 0]
+            for g in groups if not paired or len(g) == 2]
+
+
 def mounting(rows, faces, part, block=None, box=None, rail_box=None):
     """Measure axes from model faces; never use design parameters as actuals."""
-    holes = [h for h in hole_cylinders(faces) if abs(h['axis'][2]) > .999]
+    holes = mounting_cylinders(faces)
     source = 'S7 p.38-43'
     if block is not None:
         d = block['hole_d'] if block['hole'] == 'through' else float(block['M'][1:])
         # The screw clearance below each hole is a wider cylinder; it is appearance.
-        holes = [h for h in holes if abs(2*h['radius']-d) < .005]
         rows.eq('block mounting hole count', 4, len(holes), source)
         for i, hole in enumerate(holes):
             rows.num(f'block mounting diameter {i+1}', d, 2*hole['radius'], .005, source, 'Nominal hole; thread helix not modeled')
@@ -66,7 +85,7 @@ def mounting(rows, faces, part, block=None, box=None, rail_box=None):
         r = part.rail
         diameters = [('d', r['d']), ('D', r['D'])] if part.rail_mount == 'R' else [('S nominal diameter', float(r['S'][1:]))]
         for label, diameter in diameters:
-            group = [h for h in holes if abs(2*h['radius']-diameter)<.005]
+            group = mounting_cylinders(faces, upper=label == 'D', paired=part.rail_mount == 'R')
             rows.eq('rail '+label+' hole count', part.holes, len(group), source)
             for i, h in enumerate(group):
                 rows.num(f'rail {label} diameter {i+1}', diameter, 2*h['radius'], .005, source)
@@ -269,11 +288,12 @@ def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
         label = 'rail h' if part.rail_mount == 'R' else 'rail hT'
         top = part.rail['HR'] if part.rail_mount == 'R' else expected
         bottom = top-expected
-    holes = [h for h in hole_cylinders(faces)
-             if abs(h['axis'][2]) > .999 and abs(2*h['radius']-diameter) < .005]
+    holes = mounting_cylinders(faces, upper=block is None and not rail_bore
+                                and part.rail_mount == 'R',
+                                paired=block is None and part.rail_mount == 'R')
     rows.eq(label+' axis count', 4 if block is not None else part.holes, len(holes), source)
     for i, hole in enumerate(holes):
-        levels = circular_levels(edges, hole['origin'], diameter)
+        levels = circular_levels(edges, hole['origin'], 2*hole['radius'])
         actual = levels[-1]-levels[0] if len(levels) == 2 else None
         rows.num(label+' '+str(i+1), expected, actual, .005, source,
                  'Nominal cylindrical extent between measured circular boundaries')
