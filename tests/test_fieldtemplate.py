@@ -22,8 +22,6 @@ class Prefixes(unittest.TestCase):
             ("{x: int 1..9}ABC", {}, []),
             ("{x: decimal 1..9}ABC", {}, []),
             ("{a: A|B}{b: C|D}", {}, ["A", "B"]),
-            ("", {}, []),
-            ("{a}", {"a": []}, []),
             ("{a}", {"a": ["-"]}, ["-"]),
             # as SolidCraft: separators drop out of the literal, a choice value is only upper-cased
             ("pack-{a}", {"a": ["hntt-6", "HNTA6"]}, ["PACKHNTT-6", "PACKHNTA6"]),
@@ -51,10 +49,64 @@ class Prefixes(unittest.TestCase):
 class Templates(unittest.TestCase):
 
     def test_empty(self):
-        template = Template.parse("")
-        self.assertEqual(template.match(""), {})
-        self.assertIsNone(template.match("A"))
-        self.assertEqual(template.print({}), "")
+        with self.assertRaises(TemplateError):
+            Template.parse("")
+
+    def test_ascii_case_only(self):
+        self.assertIsNone(Template.parse("{v: s}").match("ſ"))
+        self.assertIsNone(Template.parse("ß").match("ss"))
+
+    def test_choice_length_includes_separators(self):
+        self.assertEqual(Template.parse("{v:A-|A--}{tail:rest}").match("A--Z"),
+                         {"v": "A--", "tail": "Z"})
+        self.assertEqual(Template.parse("{v:AB|A}{tail:BZ}").match("ABZ"),
+                         {"v": "A", "tail": "BZ"})
+
+    def test_map_preserves_token_case(self):
+        t = Template.parse("{v:h=heavy,H=heavy}")
+        self.assertEqual(t.match("H"), {"v": "heavy", "v_code": "h"})
+        self.assertEqual(t.print({"v": "HEAVY", "v_code": "h"}), "h")
+
+    def test_optional_group_flag_and_defaults(self):
+        t = Template.parse("P[{n}:enabled]", parameters={"n": {"type": "int", "min": 1, "max": 9, "default": 2}})
+        self.assertEqual(t.match("P3"), {"n": 3, "enabled": True})
+        self.assertEqual(t.match("P"), {"n": 2, "enabled": False})
+        self.assertEqual(t.print({"n": 3, "enabled": False}), "P")
+        self.assertEqual(Template.parse("P[{n}]", parameters={"n": {"type": "int", "min": 1, "max": 9, "default": 2}}).print({"n": 2}), "P")
+
+    def test_set_options(self):
+        t = Template.parse("P{o:set(-A,-B:int 1..9)}Z")
+        self.assertEqual(t.match("p_b2/aZ"), {"o": {"B": 2, "A": True}})
+        self.assertEqual(t.match("PZ"), {"o": {}})
+        self.assertIsNone(t.match("P-A-AZ"))
+        self.assertIsNone(t.match("P-XZ"))
+        self.assertEqual(t.print({"o": {"B": 2, "A": True}}), "P-A-B2Z")
+
+    def test_separator_rules(self):
+        t = Template.parse("P{n:int 1..9}Q")
+        for sep in "-_ /.": self.assertEqual(t.match("P"+sep+"2"+sep+"Q"), {"n": 2})
+        for code in ("-P2Q", "P2Q/", "P--2Q", "P2__Q"): self.assertIsNone(t.match(code))
+        self.assertEqual(t.match("  P2Q  "), {"n": 2})
+
+    def test_signed_numeric_and_steps(self):
+        t = Template.parse("P{n:int -5..5 step 2}")
+        self.assertEqual(t.match("P-3"), {"n": -3})
+        self.assertEqual(t.match("P3"), {"n": 3})
+        self.assertIsNone(t.match("P02"))
+        self.assertEqual(Template.parse("D{n:decimal -2..2 digits 2 step 0.5}").match("D-0.5"), {"n": -.5})
+
+    def test_text_escape_and_literal_escapes(self):
+        t = Template.parse("P{x}", parameters={"x": {"type": "text", "min": 1, "max": 3, "escape": "[é]"}})
+        self.assertEqual(t.match("Pé"), {"x": "é"})
+        self.assertIsNone(t.match("PÉ"))
+        self.assertEqual(Template.parse(r"P\[\]").match("P[]"), {})
+        with self.assertRaises(TemplateError): Template.parse("P{x}", parameters={"x": {"type":"text", "escape":"[z-a]"}})
+
+    def test_print_round_trip_and_precision(self):
+        with self.assertRaises(ValueError): Template.parse("{a:int 1..99}{b:int 1..99}").print({"a": 1, "b": 23})
+        with self.assertRaises(ValueError): Template.parse("D{n:decimal 0..9 digits 1}").print({"n": 1.25})
+        with self.assertRaises(ValueError): Template.parse("I{n:int 1..9 step 2}").print({"n": 2})
+        self.assertEqual(Template.parse("{v:Ab|C}").print({"v":"ab"}), "Ab")
 
     def test_choices_flags_and_canonical_print(self):
         template = Template.parse("P{size: int 1..99}{kind: C|CH}[E:special]")
@@ -106,14 +158,15 @@ class Templates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "field name: text contains a character outside its escape class"):
             template.print({"name": "!"})
 
-    def test_bag_keeps_order_repeats_and_unknown_tokens(self):
-        template = Template.parse("P{opts: bag(M:num, F:int, LKC)}")
-        self.assertEqual(template.match("P"), {"opts": []})
-        self.assertEqual(template.match("P-F2-M3.5-F4-LKC-X9"),
-                         {"opts": [["F", "2"], ["M", "3.5"], ["F", "4"],
-                                   ["LKC", None], ["?", "X9"]]})
-        self.assertEqual(template.print({"opts": [["F", "2"], ["?", "X9"]]}), "P-F2-X9")
-        self.assertIsNone(template.match("P-"))
+    def test_bag_is_not_an_option_language(self):
+        self.assertIsNone(Template.parse("P{o:bag(A)}").match("P-A"))
+
+    def test_fields_lists_names_and_flags_once(self):
+        self.assertEqual(Template.parse("{n:A}[{n:A}:flag]").fields, ["n", "flag"])
+
+    def test_parser_limits(self):
+        for pattern in ("[" * 5 + "A" + "]" * 5, "[]", "A\\", "{n:int 9..1}", "{n:int 0..9 step 0}", "{n:decimal 0..9 digits 10}", "{n:text 0..9}"):
+            with self.subTest(pattern=pattern), self.assertRaises(TemplateError): Template.parse(pattern)
 
     def test_rest_keeps_raw_text(self):
         template = Template.parse("P{tail: rest}")
@@ -137,13 +190,22 @@ class Templates(unittest.TestCase):
             ("]", "unmatched ]"), ("[A", "unclosed ["),
             ("{n}", "field {n} has no spec and no choice list"),
             ("{n: int}", "a number field needs a range"),
-            ("{o: bag(M:float)}", "bag option 'M': argument must be int or num"),
             ("A" * 257, "template longer than 256 characters"),
             ("{x:A}" * 33, "more than 32 fields")]:
             with self.subTest(pattern=pattern):
                 with self.assertRaises(TemplateError) as caught:
                     Template.parse(pattern)
                 self.assertEqual(str(caught.exception), message)
+
+    def test_exact_code_limit_and_match_budget(self):
+        t = Template.parse("{a:text 64..64}{b:text 64..64}")
+        self.assertEqual(t.match("A" * 128), {"a": "A" * 64, "b": "A" * 64})
+        with self.assertRaises(Refusal): t.match("A" * 129)
+        with self.assertRaises(Refusal): t.match("A" * 128, _steps=[20000])
+
+    def test_choice_and_map_validation(self):
+        for pattern in ("{v:A||B}", "{v: =value}", "{v:A=}", "{v:A-B=value}"):
+            with self.subTest(pattern=pattern), self.assertRaises(TemplateError): Template.parse(pattern)
 
     def test_code_limit_and_refusal_attributes(self):
         with self.assertRaises(Refusal) as caught:

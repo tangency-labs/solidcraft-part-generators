@@ -33,9 +33,9 @@ fn resolve(fields) {
     let key = size + fields.block_type;
     let length = fields.rail_mm.to_float();
     let count = fields.blocks;
-    if count < 1 || count > 4 { refuse("invalid", "one to four blocks supported"); }
+    if count < 1 || count > 4 { refuse("invalid", "supported block count is one to four"); }
     let maximum = tnum("rails", size, "max_len");
-    if length > maximum { refuse("invalid", "p.85 maximum single rail length exceeded"); }
+    if length > maximum { refuse("invalid", "MGNR" + size + " max single length is " + maximum.to_int().to_string() + " mm"); }
     let pitch = tnum("rails", size, "P");
     let end_min = tnum("rails", size, "Es");
     let holes = floor((length-2*end_min)/pitch)+1;
@@ -46,9 +46,12 @@ fn resolve(fields) {
     let ordered = "";
     if suffix != () { suffix = suffix.to_upper(); ordered = suffix; }
     let standard_suffix = known_suffix(suffix);
-    if !standard_suffix { refuse("unsupported", "p.78 special rail, block, accessories or multiple rails are not modeled; a single rail has no symbol"); }
+    if !standard_suffix && (suffix.starts_with("E") || suffix.ends_with("I")) {
+        refuse("unsupported", "p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol");
+    }
+    if !standard_suffix { refuse("unsupported", "p.78 MGN set model-number grammar: unsupported suffix"); }
     let bl = tnum("blocks", key, "L");
-    if count*bl+(count-1)*10 > length { refuse("invalid", "blocks do not fit on rail"); }
+    if count*bl+(count-1)*10 > length { refuse("invalid", "blocks do not fit on rail (10 mm illustration spacing)"); }
     // Bolt caps come with the rail and have no model-number symbol: an insert option.
     let caps_fitted = 0;
     let order = fields.options;
