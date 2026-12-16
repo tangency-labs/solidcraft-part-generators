@@ -257,6 +257,40 @@ class LooseningRulesStillFail(unittest.TestCase):
                     rules={column: rule} if rule else {})
         return compare([{'model': 'A', column: ours}], {'A': {column: printed}}, spec, 'example')
 
+    def test_range_endpoints(self):
+        for separator in ('~', '-', 'Œ'):
+            printed = '100' + separator + '3000'
+            self.assertFalse(self.check('100', printed, {'range_part': 'min'}))
+            self.assertFalse(self.check('3000', printed, {'range_part': 'max'}))
+            self.assertTrue(self.check('101', printed, {'range_part': 'min'}))
+            self.assertTrue(self.check('3001', printed, {'range_part': 'max'}))
+            spec = dict(csv='data/a.csv', page=1, key_template='{model}',
+                        columns={'lo': 'L', 'hi': 'L'},
+                        rules={'lo': {'range_part': 'min'}, 'hi': {'range_part': 'max'}})
+            self.assertEqual(len(compare([dict(model='A', lo='3000', hi='100')],
+                {'A': {'lo': printed, 'hi': printed}}, spec, 'example')), 2)
+        for printed in ('100', '~3000', '100~', '100~~3000', '100–3000',
+                        '100～3000', '3000~100', '100~3000 extra'):
+            self.assertTrue(self.check('100', printed, {'range_part': 'min'}))
+            self.assertTrue(self.check('3000', printed, {'range_part': 'max'}))
+        self.assertTrue(self.check('100', '100~3000', {}))
+
+    def test_length_sets(self):
+        rule = {'list_values': True, 'list_separator': ','}
+        self.assertFalse(self.check('1000|4000', '4000, 1000', rule))
+        for ours in ('1000', '1000|4000|5000', '1001|4000', '1000||4000',
+                     '1000|4000|4000', ''):
+            self.assertTrue(self.check(ours, '1000,4000', rule))
+        for printed in ('1000', '1000,4000,5000', '1000,,4000',
+                        '1000,4000,4000', '1000|4000', '<missing>'):
+            self.assertTrue(self.check('1000|4000', printed, rule))
+        spec = dict(csv='data/a.csv', page=1, key_template='{model}', columns={'X': 'X'},
+                    rules={'X': rule})
+        self.assertTrue(compare([dict(model='A', X='1000|4000')],
+            {'A': {'X': '1000'}, 'B': {'X': '4000'}}, spec, 'example'))
+        self.assertFalse(self.check('4000|1000', '1000|4000', {'list_values': True}))
+        self.assertTrue(self.check('1000|4000', '1000,4000', {}))
+
     def test_power_of_ten(self):
         rule = {'power_of_ten': True}
         self.assertFalse(self.check('7420.0', '0.742x10^4', rule))
