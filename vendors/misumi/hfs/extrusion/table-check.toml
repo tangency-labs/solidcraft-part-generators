@@ -1,4 +1,5 @@
-# Printed-cell comparisons; see LANE-NOTES.md for unchecked coverage.
+# Printed product cells; area/mass cover all profile keys.
+# Fixed-length maps cover selected product groups, not full availability.
 
 [[table]]
 csv = "data/profiles.csv"
@@ -1053,3 +1054,669 @@ shared_distance = 12
 "type" = ["HFS8", "HFSB8"]
 [table.columns]
 "material" = "Material"
+
+
+
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S31"
+page = "S31 configurable product table"
+pdf_page = 1
+key_template = "2060"
+row_pattern = "2060"
+key_header = "Part Number"
+region = [0, 168.099, 550, 327.099]
+header_y = [301.099, 325.099]
+body_y = [282.17150000000004, 300.17150000000004]
+key_x = [136.6436, 136.84359999999998]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [309.99899999999997, 310.199]
+[table.row_filter]
+"key" = ["2060"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S31"
+page = "S31 configurable product table"
+pdf_page = 1
+key_template = "2080"
+row_pattern = "2080"
+key_header = "Part Number"
+region = [0, 168.099, 550, 327.099]
+header_y = [301.099, 325.099]
+body_y = [270.0309, 288.0309]
+key_x = [136.6415, 136.8415]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [309.99899999999997, 310.199]
+[table.row_filter]
+"key" = ["2080"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S31"
+page = "S31 configurable product table"
+pdf_page = 1
+key_template = "4060"
+row_pattern = "4060"
+key_header = "Part Number"
+region = [0, 168.099, 550, 327.099]
+header_y = [301.099, 325.099]
+body_y = [257.7751, 275.7751]
+key_x = [136.6415, 136.8415]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [309.99899999999997, 310.199]
+[table.row_filter]
+"key" = ["4060"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S31"
+page = "S31 configurable product table"
+pdf_page = 1
+key_template = "2525"
+row_pattern = "2525"
+key_header = "Part Number"
+region = [0, 168.099, 550, 327.099]
+header_y = [301.099, 325.099]
+body_y = [233.2635, 251.2635]
+key_x = [136.6415, 136.8415]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [309.99899999999997, 310.199]
+[table.row_filter]
+"key" = ["2525"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S31"
+page = "S31 configurable product table"
+pdf_page = 1
+key_template = "2550"
+row_pattern = "2550"
+key_header = "Part Number"
+region = [0, 168.099, 550, 327.099]
+header_y = [301.099, 325.099]
+body_y = [221.0077, 239.0077]
+key_x = [136.6415, 136.8415]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [309.99899999999997, 310.199]
+[table.row_filter]
+"key" = ["2550"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S33"
+page = "S33 configurable product table"
+pdf_page = 1
+key_template = "HFS60A5"
+row_pattern = "HFS60A5"
+key_header = "Part Number"
+region = [550, 239.9948, 1100, 398.9948]
+header_y = [372.9948, 396.9948]
+body_y = [332.5459, 350.5459]
+key_x = [626.5023, 626.7023]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [381.8948, 382.0948]
+[table.row_filter]
+"key" = ["60A20"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S33"
+page = "S33 configurable product table"
+pdf_page = 1
+key_template = "HFS45A5"
+row_pattern = "HFS45A5"
+key_header = "Part Number"
+region = [550, 239.9948, 1100, 398.9948]
+header_y = [372.9948, 396.9948]
+body_y = [345.386, 363.386]
+key_x = [626.5023, 626.7023]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [381.8948, 382.0948]
+[table.row_filter]
+"key" = ["45A20"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S33"
+page = "S33 configurable product table"
+pdf_page = 1
+key_template = "HFS30A5"
+row_pattern = "HFS30A5"
+key_header = "Part Number"
+region = [550, 239.9948, 1100, 398.9948]
+header_y = [372.9948, 396.9948]
+body_y = [358.1114, 376.1114]
+key_x = [626.5023, 626.7023]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment  of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [381.8948, 382.0948]
+[table.row_filter]
+"key" = ["30A20"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S34"
+page = "S34 configurable product table"
+pdf_page = 1
+key_template = "HFSB6"
+row_pattern = "HFSB6"
+key_header = "Part Number"
+region = [0, 228.64839999999998, 550, 387.6484]
+header_y = [361.6484, 385.6484]
+body_y = [320.9948, 338.9948]
+key_x = [87.7736, 87.97359999999999]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [373.54839999999996, 373.7484]
+[table.row_filter]
+"key" = ["3030"]
+[table.columns]
+"published_area" = "Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S36"
+page = "S36 configurable product table"
+pdf_page = 1
+key_template = "HFSB6"
+row_pattern = "HFSB6"
+key_header = "Part Number"
+region = [0, 207.4579, 550, 366.4579]
+header_y = [340.4579, 364.4579]
+body_y = [301.2926, 319.2926]
+key_x = [87.7736, 87.97359999999999]
+shared_distance = 12
+anchors = ["L", "Moment of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [349.8776, 350.0776]
+[table.row_filter]
+"key" = ["3060"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S41"
+page = "S41 configurable product table"
+pdf_page = 1
+key_template = "6090"
+row_pattern = "6090"
+key_header = "Part Number"
+region = [550, 162.84519999999998, 1100, 321.8452]
+header_y = [295.8452, 319.8452]
+body_y = [277.73359999999997, 295.73359999999997]
+key_x = [674.2950999999999, 674.4951]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [304.74519999999995, 304.9452]
+[table.row_filter]
+"key" = ["6090"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S41"
+page = "S41 configurable product table"
+pdf_page = 1
+key_template = "60120"
+row_pattern = "60120"
+key_header = "Part Number"
+region = [550, 162.84519999999998, 1100, 321.8452]
+header_y = [295.8452, 319.8452]
+body_y = [265.707, 283.707]
+key_x = [670.9349, 671.1349]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [304.74519999999995, 304.9452]
+[table.row_filter]
+"key" = ["60120"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S42"
+page = "S42 configurable product table"
+pdf_page = 1
+key_template = "HFS6"
+row_pattern = "HFS6"
+key_header = "Part Number"
+region = [0, 127.8347, 300, 286.8347]
+header_y = [260.8347, 284.8347]
+body_y = [213.6497, 231.6497]
+key_x = [51.699999999999996, 51.9]
+shared_distance = 12
+anchors = ["L", "of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [272.7347, 272.9347]
+[table.row_filter]
+"key" = ["606030"]
+[table.columns]
+"published_area" = "Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S42"
+page = "S42 configurable product table"
+pdf_page = 1
+key_template = "50100"
+row_pattern = "50100"
+key_header = "Part Number"
+region = [550, 53.4066, 1100, 212.4066]
+header_y = [186.4066, 210.4066]
+body_y = [115.4841, 133.4841]
+key_x = [685.038, 685.238]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [196.0833, 196.2833]
+[table.row_filter]
+"key" = ["50100"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S42"
+page = "S42 configurable product table"
+pdf_page = 1
+key_template = "100100"
+row_pattern = "100100"
+key_header = "Part Number"
+region = [550, 53.4066, 1100, 212.4066]
+header_y = [186.4066, 210.4066]
+body_y = [94.4691, 112.4691]
+key_x = [681.678, 681.878]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [196.0833, 196.2833]
+[table.row_filter]
+"key" = ["100100"]
+[table.columns]
+"published_area" = "Sectional Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "TC579"
+page = "TC579 configurable product table"
+pdf_page = 1
+key_template = "HFSB6"
+row_pattern = "HFSB6"
+key_header = "Part Number"
+region = [0, 132.4013, 550, 291.4013]
+header_y = [265.4013, 289.4013]
+body_y = [243.4565, 261.4565]
+key_x = [42.4197, 42.6197]
+shared_distance = 12
+anchors = ["L", "of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [277.3014, 277.50140000000005]
+[table.row_filter]
+"key" = ["5050"]
+[table.columns]
+"published_area" = "Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S37"
+page = "S37 configurable product table"
+pdf_page = 1
+key_template = "HFSB8"
+row_pattern = "HFSB8"
+key_header = "Part Number"
+region = [0, 250.4178, 550, 409.4178]
+header_y = [383.4178, 407.4178]
+body_y = [346.7328, 364.7328]
+key_x = [89.1907, 89.3907]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [395.3178, 395.5178]
+[table.row_filter]
+"key" = ["84040"]
+[table.columns]
+"published_area" = "Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+[[table]]
+csv = "data/profiles.csv"
+source = "TC633"
+page = "TC633 configurable product table"
+pdf_page = 1
+key_template = "HFSB8"
+row_pattern = "HFSB8"
+key_header = "Part Number"
+region = [0, 222.228, 550, 381.228]
+header_y = [355.228, 379.228]
+body_y = [318.5429, 336.5429]
+key_x = [89.1907, 89.3907]
+shared_distance = 12
+anchors = ["L", "Cross Sectional Moment of Inertia mm^4"]
+[table.header_bands]
+"Part Number" = [367.128, 367.32800000000003]
+[table.row_filter]
+"key" = ["84080"]
+[table.columns]
+"published_area" = "Area"
+"published_mass" = "Mass"
+[table.rules]
+"published_area" = {"thousands" = true}
+
+
+[[table]]
+csv = "data/fixed.csv"
+source = "S22"
+page = "S22 fixed product table"
+pdf_page = 1
+key_template = "KHFSB5"
+row_pattern = "KHFSB5"
+key_header = "Part Number"
+region = [0, 78.5475, 550, 175.3072]
+header_y = [158.3072, 172.3072]
+body_y = [78.5475, 158.3072]
+key_x = [43.8369, 44.0369]
+shared_distance = 150
+anchors = ["Area mm^2"]
+merged_columns = ["lengths"]
+[table.header_bands]
+"Part Number" = [165.2072, 165.4072]
+[table.row_filter]
+"type" = ["HFSB5"]
+"profiles" = ["2020|2040|4040"]
+[table.columns]
+"lengths" = "L"
+
+[[table]]
+csv = "data/fixed.csv"
+source = "S22"
+page = "S22 fixed product table"
+pdf_page = 1
+key_template = "KCAF5"
+row_pattern = "KCAF5"
+key_header = "Part Number"
+region = [0, 78.5475, 550, 175.3072]
+header_y = [158.3072, 172.3072]
+body_y = [78.5475, 158.3072]
+key_x = [43.8369, 44.0369]
+shared_distance = 150
+anchors = ["Area mm^2"]
+merged_columns = ["lengths"]
+[table.header_bands]
+"Part Number" = [165.2072, 165.4072]
+[table.row_filter]
+"type" = ["CAF5"]
+"profiles" = ["2020|2040|4040"]
+[table.columns]
+"lengths" = "L"
+
+[[table]]
+csv = "data/fixed.csv"
+source = "S22"
+page = "S22 fixed product table"
+pdf_page = 1
+key_template = "KNFS5"
+row_pattern = "KNFS5"
+key_header = "Part Number"
+region = [0, 78.5475, 550, 175.3072]
+header_y = [158.3072, 172.3072]
+body_y = [78.5475, 158.3072]
+key_x = [43.8371768, 44.037176800000005]
+shared_distance = 150
+anchors = ["Area mm^2"]
+merged_columns = ["lengths"]
+[table.header_bands]
+"Part Number" = [165.2072, 165.4072]
+[table.row_filter]
+"type" = ["NFS5"]
+"profiles" = ["2020|2040|4040"]
+[table.columns]
+"lengths" = "L"
+
+[[table]]
+csv = "data/fixed.csv"
+source = "S22"
+page = "S22 fixed product table"
+pdf_page = 1
+key_template = "KNFSB5"
+row_pattern = "KNFSB5"
+key_header = "Part Number"
+region = [0, 78.5475, 550, 175.3072]
+header_y = [158.3072, 172.3072]
+body_y = [78.5475, 158.3072]
+key_x = [43.8369, 44.0369]
+shared_distance = 150
+anchors = ["Area mm^2"]
+merged_columns = ["lengths"]
+[table.header_bands]
+"Part Number" = [165.2072, 165.4072]
+[table.row_filter]
+"type" = ["NFSB5"]
+"profiles" = ["2020|2040|4040"]
+[table.columns]
+"lengths" = "L"
+
+[[table]]
+csv = "data/fixed.csv"
+source = "S22"
+page = "S22 fixed product table"
+pdf_page = 1
+key_template = "KHFSY5"
+row_pattern = "KHFSY5"
+key_header = "Part Number"
+region = [0, 78.5475, 550, 175.3072]
+header_y = [158.3072, 172.3072]
+body_y = [78.5475, 158.3072]
+key_x = [43.8369, 44.0369]
+shared_distance = 150
+anchors = ["Area mm^2"]
+merged_columns = ["lengths"]
+[table.header_bands]
+"Part Number" = [165.2072, 165.4072]
+[table.row_filter]
+"type" = ["HFSY5"]
+"profiles" = ["2020"]
+[table.columns]
+"lengths" = "L"
+
+[[table]]
+csv = "data/fixed.csv"
+source = "S33"
+page = "S33 fixed product table"
+pdf_page = 1
+key_template = "KHFS30A5"
+row_pattern = "KHFS30A5"
+key_header = "Part Number"
+region = [550, 171.5004, 1100, 278.3948]
+header_y = [261.3948, 275.3948]
+body_y = [171.5004, 261.3948]
+key_x = [625.5024, 625.7024]
+shared_distance = 150
+anchors = ["Sectional Area"]
+merged_columns = ["lengths"]
+[table.header_bands]
+"Part Number" = [268.29479999999995, 268.4948]
+[table.row_filter]
+"type" = ["HFS30A5"]
+"profiles" = ["30A20"]
+[table.columns]
+"lengths" = "L"
+
+[[table]]
+csv = "data/fixed.csv"
+source = "S33"
+page = "S33 fixed product table"
+pdf_page = 1
+key_template = "KHFS45A5"
+row_pattern = "KHFS45A5"
+key_header = "Part Number"
+region = [550, 171.5004, 1100, 278.3948]
+header_y = [261.3948, 275.3948]
+body_y = [171.5004, 261.3948]
+key_x = [625.5024, 625.7024]
+shared_distance = 150
+anchors = ["Sectional Area"]
+merged_columns = ["lengths"]
+[table.header_bands]
+"Part Number" = [268.29479999999995, 268.4948]
+[table.row_filter]
+"type" = ["HFS45A5"]
+"profiles" = ["45A20"]
+[table.columns]
+"lengths" = "L"
+
+[[table]]
+csv = "data/fixed.csv"
+source = "TC575"
+page = "TC575 fixed product table"
+pdf_page = 1
+key_template = "KHFS6"
+row_pattern = "KHFS6"
+key_header = "Part Number"
+region = [0, 129.2877, 550, 216.9604]
+header_y = [199.9604, 213.9604]
+body_y = [129.2877, 199.9604]
+key_x = [42.4197, 42.6197]
+shared_distance = 150
+anchors = ["Sectional Area"]
+merged_columns = ["lengths"]
+[table.header_bands]
+"Part Number" = [206.8604, 207.0604]
+[table.row_filter]
+"type" = ["HFS6"]
+"profiles" = ["6060"]
+[table.columns]
+"lengths" = "L"
+
+[[table]]
+csv = "data/fixed.csv"
+source = "TC575"
+page = "TC575 fixed product table"
+pdf_page = 1
+key_template = "KHFSB6"
+row_pattern = "KHFSB6"
+key_header = "Part Number"
+region = [0, 129.2877, 550, 216.9604]
+header_y = [199.9604, 213.9604]
+body_y = [129.2877, 199.9604]
+key_x = [42.4197, 42.6197]
+shared_distance = 150
+anchors = ["Sectional Area"]
+merged_columns = ["lengths"]
+[table.header_bands]
+"Part Number" = [206.8604, 207.0604]
+[table.row_filter]
+"type" = ["HFSB6"]
+"profiles" = ["6060"]
+[table.columns]
+"lengths" = "L"
+
+[[table]]
+csv = "data/fixed.csv"
+source = "TC635"
+page = "TC635 fixed product table"
+pdf_page = 1
+key_template = "KHFS8"
+row_pattern = "KHFS8"
+key_header = "Part Number"
+region = [0, 139.0358, 550, 243.918]
+header_y = [226.918, 240.918]
+body_y = [139.0358, 226.918]
+key_x = [89.4743, 89.67429999999999]
+shared_distance = 150
+anchors = ["Area mm^2"]
+merged_columns = ["lengths"]
+[table.header_bands]
+"Part Number" = [233.818, 234.018]
+[table.row_filter]
+"type" = ["HFS8"]
+"profiles" = ["88080|840160|880160|8808040"]
+[table.columns]
+"lengths" = "L"
