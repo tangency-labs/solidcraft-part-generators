@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog review"
 author = "Original generator contributor"
-date = "2026-12-15"
-commit = "e20b1e8d52244947fda854dd6f8750cf91548b41"
+date = "2026-12-16"
+commit = "c7eddf395f6e80803a18a13e8d3905f3c06a8c17"
 sources_hash = "sha256:b43b18aaa27fde6324cb0a8149711f2f67e4ba5607e5dd4a1983ce4ccc1892fd"
-method = "Compared the p.307 and p.308 page images with the local PDF text and data tables, including merged cells, ordering selections and drawing callouts. Re-derived H1 minus H. No geometry builds performed."
+method = "Read the p.307 and p.308 PNG images cell by cell against sources.toml and every data table; checked local text and PDF extraction. Re-derived H1-H offsets, through-depth sentinels and dowel height exclusions. Checked ordering grammar and declared gaps. No geometry builds performed."
 
 [[row]]
 id = 1
@@ -4915,3 +4915,83 @@ note = "2019 US p.308 wide side slit table; SHWT wide D40 H 60 = 60."
 id = 1009
 verdict = "agree"
 note = "2019 US p.308 wide side slit table; SHWT wide D40 H 80 = 80."
+
+[[row]]
+id = 1010
+verdict = "unreadable"
+note = "refused.csv E-SHSTM8-25 -> SHSTM8-25; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1011
+verdict = "unreadable"
+note = "refused.csv E-SHSTB12-15 -> SHSTB12-15; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1012
+verdict = "unreadable"
+note = "refused.csv E-SHSTB15-20 -> SHSTB15-20; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1013
+verdict = "unreadable"
+note = "refused.csv E-SHSTA16-20 -> SHSTA16-20; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1014
+verdict = "unreadable"
+note = "refused.csv E-SHSTM20-60 -> SHSTM20-60; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1015
+verdict = "unreadable"
+note = "refused.csv E-SHSTB30-40 -> SHSTB30-40; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1016
+verdict = "unreadable"
+note = "refused.csv E-SHWTB8-10 -> SHWTB8-10; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1017
+verdict = "unreadable"
+note = "refused.csv E-SHWTA10-15 -> SHWTA10-15; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1018
+verdict = "unreadable"
+note = "refused.csv E-SHWTB20-30 -> SHWTB20-30; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1019
+verdict = "unreadable"
+note = "refused.csv E-SHWTB30-60 -> SHWTB30-60; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1020
+verdict = "unreadable"
+note = "refused.csv E-SHSTBN10-10 -> SHSTBN10-10; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1021
+verdict = "unreadable"
+note = "refused.csv E-SHSTMN16-30 -> SHSTMN16-30; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1022
+verdict = "unreadable"
+note = "refused.csv E-SHSTBN30-80 -> SHSTBN30-80; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1023
+verdict = "unreadable"
+note = "refused.csv E-SHSTMN50-50 -> SHSTMN50-50; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1024
+verdict = "unreadable"
+note = "refused.csv C-SHA10 -> SHA10; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1025
+verdict = "unreadable"
+note = "refused.csv C-SHA30 -> SHA30; S308 US product availability has no local cited page. Neither availability nor replacement verified."
