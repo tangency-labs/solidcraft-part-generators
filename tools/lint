@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from runtime import (registry, provenance, privacy, fieldtemplate, spelling, markdown_links,
-                     code_duplicates, record_consistency, recipe_static, rhai_static)
+                     code_duplicates, record_consistency, recipe_static, rhai_static, license_guard)
 
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}
@@ -62,6 +62,7 @@ def png_blobs(data: bytes):
 
 for p in files():
     rel = p.relative_to(ROOT); ext = p.suffix.lower(); parts = rel.parts
+    for message in license_guard.scan(p, rel): bad(message)
     for location, word, replacement in spelling.scan(p, rel):
         bad(f"spelling  {rel}:{location}: {word} -> {replacement}")
     if ext in CAD:
