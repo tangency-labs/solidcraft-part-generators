@@ -8,6 +8,7 @@ clean_room = "Clean-room: only public catalog pages and PDFs from the manufactur
 
 [[source]]
 id = "S4"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 catalogue = "HIWIN \"Linear Guideways\" catalog, form G99TE24-2410 (c) 2024, MG Series chapter 2-4 (hiwin.com, HIWIN-Linear-Guideway-Catalog-1.pdf, 245 PDF pages)"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "printed page numbers (PDF page = printed + 3): p.76 (2-4-2 construction), p.78 (2-4-10 model number), p.85 (2-4-17, Table 2-4-15), p.82 (Table 2-4-9 bolt caps), p.88 2-4-19 dimension tables MGN-C / MGN-H (incl. L Max, G, Gn, H2)"
