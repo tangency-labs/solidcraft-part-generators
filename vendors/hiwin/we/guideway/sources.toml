@@ -1,0 +1,4041 @@
+[meta]
+clean_room = "Supplied public catalog pages only. No CAD, web access, logos or manufacturer images."
+edition_note = "G99TE24-2410, 2024; printed page numbers."
+
+[[source]]
+id = "S1"
+catalogue = "HIWIN Linear Guideway catalog G99TE24-2410, chapter 2-3"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "62-75 (PDF page number = printed page + 3)"
+
+[[dimension]]
+id = 1
+item = "WER17T WR"
+value = "33"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 2
+item = "WER17T WB"
+value = "18"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 3
+item = "WER17T HR"
+value = "9.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 4
+item = "WER17T S"
+value = "M4x0.7P"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 5
+item = "WER17T h"
+value = "6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 6
+item = "WER17T P"
+value = "40"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 7
+item = "WER17T E"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 8
+item = "WER17T rail_kg_m"
+value = "2.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 9
+item = "WER21T WR"
+value = "37"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 10
+item = "WER21T WB"
+value = "22"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 11
+item = "WER21T HR"
+value = "11"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 12
+item = "WER21T S"
+value = "M4x0.7P"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 13
+item = "WER21T h"
+value = "7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 14
+item = "WER21T P"
+value = "50"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 15
+item = "WER21T E"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 16
+item = "WER21T rail_kg_m"
+value = "3.1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 17
+item = "WER27T WR"
+value = "42"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 18
+item = "WER27T WB"
+value = "24"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 19
+item = "WER27T HR"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 20
+item = "WER27T S"
+value = "M5x0.8P"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 21
+item = "WER27T h"
+value = "7.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 22
+item = "WER27T P"
+value = "60"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 23
+item = "WER27T E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 24
+item = "WER27T rail_kg_m"
+value = "4.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 25
+item = "WER35T WR"
+value = "69"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 26
+item = "WER35T WB"
+value = "40"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 27
+item = "WER35T HR"
+value = "19"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 28
+item = "WER35T S"
+value = "M6x1P"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 29
+item = "WER35T h"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 30
+item = "WER35T P"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 31
+item = "WER35T E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 32
+item = "WER35T rail_kg_m"
+value = "9.9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 33
+item = "WER50T WR"
+value = "90"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 34
+item = "WER50T WB"
+value = "60"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 35
+item = "WER50T HR"
+value = "24"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 36
+item = "WER50T S"
+value = "M8x1.25P"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 37
+item = "WER50T h"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 38
+item = "WER50T P"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 39
+item = "WER50T E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 40
+item = "WER50T rail_kg_m"
+value = "15.9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.75"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 41
+item = "WEW17CC H"
+value = "17"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 42
+item = "WEW17CC H1"
+value = "2.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 43
+item = "WEW17CC N"
+value = "13.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 44
+item = "WEW17CC W"
+value = "60"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 45
+item = "WEW17CC B"
+value = "53"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 46
+item = "WEW17CC B1"
+value = "3.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 47
+item = "WEW17CC C"
+value = "26"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 48
+item = "WEW17CC L1"
+value = "35"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 49
+item = "WEW17CC L"
+value = "50.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 50
+item = "WEW17CC K2"
+value = "3.1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 51
+item = "WEW17CC G"
+value = "4.9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 52
+item = "WEW17CC M"
+value = "M4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 53
+item = "WEW17CC T"
+value = "5.1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 54
+item = "WEW17CC T1"
+value = "6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 55
+item = "WEW17CC H2"
+value = "4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 56
+item = "WEW17CC H3"
+value = "3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 57
+item = "WEW17CC WR"
+value = "33"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 58
+item = "WEW17CC WB"
+value = "18"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 59
+item = "WEW17CC HR"
+value = "9.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 60
+item = "WEW17CC D"
+value = "7.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 61
+item = "WEW17CC h"
+value = "5.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 62
+item = "WEW17CC d"
+value = "4.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 63
+item = "WEW17CC P"
+value = "40"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 64
+item = "WEW17CC E"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 65
+item = "WEW17CC bolt"
+value = "M4x12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 66
+item = "WEW17CC load_dynamic"
+value = "5.23"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 67
+item = "WEW17CC load_static"
+value = "9.64"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 68
+item = "WEW17CC MR"
+value = "0.15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 69
+item = "WEW17CC MP"
+value = "0.062"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 70
+item = "WEW17CC MY"
+value = "0.062"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 71
+item = "WEW17CC block_kg"
+value = "0.13"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 72
+item = "WEW17CC rail_kg_m"
+value = "2.2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 73
+item = "WEW21CC H"
+value = "21"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 74
+item = "WEW21CC H1"
+value = "3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 75
+item = "WEW21CC N"
+value = "15.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 76
+item = "WEW21CC W"
+value = "68"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 77
+item = "WEW21CC B"
+value = "60"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 78
+item = "WEW21CC B1"
+value = "4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 79
+item = "WEW21CC C"
+value = "29"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 80
+item = "WEW21CC L1"
+value = "41.7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 81
+item = "WEW21CC L"
+value = "59"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 82
+item = "WEW21CC K1"
+value = "9.68"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 83
+item = "WEW21CC K2"
+value = "3.65"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 84
+item = "WEW21CC G"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 85
+item = "WEW21CC M"
+value = "M5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 86
+item = "WEW21CC T"
+value = "7.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 87
+item = "WEW21CC T1"
+value = "8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 88
+item = "WEW21CC H2"
+value = "4.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 89
+item = "WEW21CC H3"
+value = "4.2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 90
+item = "WEW21CC WR"
+value = "37"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 91
+item = "WEW21CC WB"
+value = "22"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 92
+item = "WEW21CC HR"
+value = "11"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 93
+item = "WEW21CC D"
+value = "7.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 94
+item = "WEW21CC h"
+value = "5.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 95
+item = "WEW21CC d"
+value = "4.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 96
+item = "WEW21CC P"
+value = "50"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 97
+item = "WEW21CC E"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 98
+item = "WEW21CC bolt"
+value = "M4x12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 99
+item = "WEW21CC load_dynamic"
+value = "7.21"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 100
+item = "WEW21CC load_static"
+value = "13.7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 101
+item = "WEW21CC MR"
+value = "0.23"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 102
+item = "WEW21CC MP"
+value = "0.10"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 103
+item = "WEW21CC MY"
+value = "0.10"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 104
+item = "WEW21CC block_kg"
+value = "0.23"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 105
+item = "WEW21CC rail_kg_m"
+value = "3.0"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 106
+item = "WEW27CC H"
+value = "27"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 107
+item = "WEW27CC H1"
+value = "4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 108
+item = "WEW27CC N"
+value = "19"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 109
+item = "WEW27CC W"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 110
+item = "WEW27CC B"
+value = "70"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 111
+item = "WEW27CC B1"
+value = "5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 112
+item = "WEW27CC C"
+value = "40"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 113
+item = "WEW27CC L1"
+value = "51.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 114
+item = "WEW27CC L"
+value = "72.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 115
+item = "WEW27CC K1"
+value = "10.15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 116
+item = "WEW27CC K2"
+value = "3.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 117
+item = "WEW27CC G"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 118
+item = "WEW27CC M"
+value = "M6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 119
+item = "WEW27CC T"
+value = "8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 120
+item = "WEW27CC T1"
+value = "10"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 121
+item = "WEW27CC H2"
+value = "6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 122
+item = "WEW27CC H3"
+value = "5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 123
+item = "WEW27CC WR"
+value = "42"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 124
+item = "WEW27CC WB"
+value = "24"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 125
+item = "WEW27CC HR"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 126
+item = "WEW27CC D"
+value = "7.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 127
+item = "WEW27CC h"
+value = "5.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 128
+item = "WEW27CC d"
+value = "4.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 129
+item = "WEW27CC P"
+value = "60"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 130
+item = "WEW27CC E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 131
+item = "WEW27CC bolt"
+value = "M4x16"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 132
+item = "WEW27CC load_dynamic"
+value = "12.4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 133
+item = "WEW27CC load_static"
+value = "21.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 134
+item = "WEW27CC MR"
+value = "0.42"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 135
+item = "WEW27CC MP"
+value = "0.17"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 136
+item = "WEW27CC MY"
+value = "0.17"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 137
+item = "WEW27CC block_kg"
+value = "0.43"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 138
+item = "WEW27CC rail_kg_m"
+value = "4.7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 139
+item = "WEW35CC H"
+value = "35"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 140
+item = "WEW35CC H1"
+value = "4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 141
+item = "WEW35CC N"
+value = "25.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 142
+item = "WEW35CC W"
+value = "120"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 143
+item = "WEW35CC B"
+value = "107"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 144
+item = "WEW35CC B1"
+value = "6.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 145
+item = "WEW35CC C"
+value = "60"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 146
+item = "WEW35CC L1"
+value = "77.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 147
+item = "WEW35CC L"
+value = "102.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 148
+item = "WEW35CC K1"
+value = "13.35"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 149
+item = "WEW35CC K2"
+value = "5.25"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 150
+item = "WEW35CC G"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 151
+item = "WEW35CC M"
+value = "M8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 152
+item = "WEW35CC T"
+value = "11.2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 153
+item = "WEW35CC T1"
+value = "14"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 154
+item = "WEW35CC H2"
+value = "8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 155
+item = "WEW35CC H3"
+value = "6.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 156
+item = "WEW35CC WR"
+value = "69"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 157
+item = "WEW35CC WB"
+value = "40"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 158
+item = "WEW35CC HR"
+value = "19"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 159
+item = "WEW35CC D"
+value = "11"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 160
+item = "WEW35CC h"
+value = "9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 161
+item = "WEW35CC d"
+value = "7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 162
+item = "WEW35CC P"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 163
+item = "WEW35CC E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 164
+item = "WEW35CC bolt"
+value = "M6x20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 165
+item = "WEW35CC load_dynamic"
+value = "29.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 166
+item = "WEW35CC load_static"
+value = "49.4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 167
+item = "WEW35CC MR"
+value = "1.48"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 168
+item = "WEW35CC MP"
+value = "0.67"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 169
+item = "WEW35CC MY"
+value = "0.67"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 170
+item = "WEW35CC block_kg"
+value = "1.26"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 171
+item = "WEW35CC rail_kg_m"
+value = "9.7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 172
+item = "WEW50CC H"
+value = "50"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 173
+item = "WEW50CC H1"
+value = "7.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 174
+item = "WEW50CC N"
+value = "36"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 175
+item = "WEW50CC W"
+value = "162"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 176
+item = "WEW50CC B"
+value = "144"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 177
+item = "WEW50CC B1"
+value = "9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 178
+item = "WEW50CC C"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 179
+item = "WEW50CC L1"
+value = "112"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 180
+item = "WEW50CC L"
+value = "140"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 181
+item = "WEW50CC K1"
+value = "20.55"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 182
+item = "WEW50CC K2"
+value = "6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 183
+item = "WEW50CC G"
+value = "12.9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 184
+item = "WEW50CC M"
+value = "M10"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 185
+item = "WEW50CC T"
+value = "14"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 186
+item = "WEW50CC T1"
+value = "18"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 187
+item = "WEW50CC H2"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 188
+item = "WEW50CC H3"
+value = "10.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 189
+item = "WEW50CC WR"
+value = "90"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 190
+item = "WEW50CC WB"
+value = "60"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 191
+item = "WEW50CC HR"
+value = "24"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 192
+item = "WEW50CC D"
+value = "14"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 193
+item = "WEW50CC h"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 194
+item = "WEW50CC d"
+value = "9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 195
+item = "WEW50CC P"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 196
+item = "WEW50CC E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 197
+item = "WEW50CC bolt"
+value = "M8x25"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 198
+item = "WEW50CC load_dynamic"
+value = "61.52"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 199
+item = "WEW50CC load_static"
+value = "97.1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 200
+item = "WEW50CC MR"
+value = "4.03"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 201
+item = "WEW50CC MP"
+value = "1.96"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 202
+item = "WEW50CC MY"
+value = "1.96"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 203
+item = "WEW50CC block_kg"
+value = "3.71"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 204
+item = "WEW50CC rail_kg_m"
+value = "15.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.74"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 205
+item = "17 standard_lengths"
+value = "110|190|310|390|470|550"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 206
+item = "17 P"
+value = "40"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 207
+item = "17 E"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 208
+item = "17 max_length"
+value = "4000"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 209
+item = "17 max_standard_length"
+value = "3990"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 210
+item = "21 standard_lengths"
+value = "130|230|380|480|580|780"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 211
+item = "21 P"
+value = "50"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 212
+item = "21 E"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 213
+item = "21 max_length"
+value = "4000"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 214
+item = "21 max_standard_length"
+value = "3980"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 215
+item = "27 standard_lengths"
+value = "220|280|340|460|640|820|1000|1240|1600"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 216
+item = "27 P"
+value = "60"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 217
+item = "27 E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 218
+item = "27 max_length"
+value = "4000"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 219
+item = "27 max_standard_length"
+value = "4000"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 220
+item = "35 standard_lengths"
+value = "280|440|600|760|1000|1640|2040|2520|3000"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 221
+item = "35 P"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 222
+item = "35 E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 223
+item = "35 max_length"
+value = "4000"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 224
+item = "35 max_standard_length"
+value = "3960"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 225
+item = "50 standard_lengths"
+value = "280|440|600|760|1000|1640|2040|2520|3000"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 226
+item = "50 P"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 227
+item = "50 E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 228
+item = "50 max_length"
+value = "4000"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 229
+item = "50 max_standard_length"
+value = "3960"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.72"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 230
+item = "17 SS"
+value = "50.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 231
+item = "17 SS_max"
+value = "51.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 232
+item = "17 ZZ"
+value = "52.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 233
+item = "17 ZZ_max"
+value = "55.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 234
+item = "17 DD"
+value = "53.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 235
+item = "17 DD_max"
+value = "55"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 236
+item = "17 KK"
+value = "55.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 237
+item = "17 KK_max"
+value = "58.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 238
+item = "17 scraper_t2"
+value = "1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 239
+item = "17 cap_D"
+value = "7.65"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 240
+item = "17 cap_H"
+value = "1.1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 241
+item = "21 SS"
+value = "59"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 242
+item = "21 SS_max"
+value = "63"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 243
+item = "21 ZZ"
+value = "61"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 244
+item = "21 ZZ_max"
+value = "67"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 245
+item = "21 DD"
+value = "63"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 246
+item = "21 DD_max"
+value = "67"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 247
+item = "21 KK"
+value = "65"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 248
+item = "21 KK_max"
+value = "71"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 249
+item = "21 scraper_t2"
+value = "1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 250
+item = "21 cap_D"
+value = "7.65"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 251
+item = "21 cap_H"
+value = "1.1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 252
+item = "27 SS"
+value = "72.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 253
+item = "27 SS_max"
+value = "77.2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 254
+item = "27 ZZ"
+value = "74.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 255
+item = "27 ZZ_max"
+value = "80.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 256
+item = "27 DD"
+value = "76.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 257
+item = "27 DD_max"
+value = "81.2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 258
+item = "27 KK"
+value = "78.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 259
+item = "27 KK_max"
+value = "84.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 260
+item = "27 scraper_t2"
+value = "1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 261
+item = "27 cap_D"
+value = "7.65"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 262
+item = "27 cap_H"
+value = "1.1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 263
+item = "35 SS"
+value = "102.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 264
+item = "35 SS_max"
+value = "106.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 265
+item = "35 ZZ"
+value = "105.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 266
+item = "35 ZZ_max"
+value = "111.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 267
+item = "35 DD"
+value = "106.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 268
+item = "35 DD_max"
+value = "110.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 269
+item = "35 KK"
+value = "109.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 270
+item = "35 KK_max"
+value = "115.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 271
+item = "35 scraper_t2"
+value = "1.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 272
+item = "35 cap_D"
+value = "11.15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 273
+item = "35 cap_H"
+value = "2.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 274
+item = "50 SS"
+value = "140"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 275
+item = "50 SS_max"
+value = "141.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 276
+item = "50 ZZ"
+value = "142"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 277
+item = "50 ZZ_max"
+value = "146.2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 278
+item = "50 DD"
+value = "145"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 279
+item = "50 DD_max"
+value = "146.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 280
+item = "50 KK"
+value = "147"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 281
+item = "50 KK_max"
+value = "151.2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 282
+item = "50 scraper_t2"
+value = "1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 283
+item = "50 cap_D"
+value = "14.2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 284
+item = "50 cap_H"
+value = "3.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.69"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 285
+item = "17 seal_t1"
+value = "1.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.68"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 286
+item = "21 seal_t1"
+value = "2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.68"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 287
+item = "27 seal_t1"
+value = "2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.68"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 288
+item = "35 seal_t1"
+value = "2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.68"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 289
+item = "50 seal_t1"
+value = "2.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.68"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 290
+item = "WEH17CA H"
+value = "17"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 291
+item = "WEH17CA H1"
+value = "2.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 292
+item = "WEH17CA N"
+value = "8.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 293
+item = "WEH17CA W"
+value = "50"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 294
+item = "WEH17CA B"
+value = "29"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 295
+item = "WEH17CA B1"
+value = "10.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 296
+item = "WEH17CA C"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 297
+item = "WEH17CA L1"
+value = "35"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 298
+item = "WEH17CA L"
+value = "50.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 299
+item = "WEH17CA K2"
+value = "3.1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 300
+item = "WEH17CA G"
+value = "4.9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 301
+item = "WEH17CA Mxl"
+value = "M4x5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 302
+item = "WEH17CA T"
+value = "6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 303
+item = "WEH17CA H2"
+value = "4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 304
+item = "WEH17CA H3"
+value = "3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 305
+item = "WEH17CA WR"
+value = "33"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 306
+item = "WEH17CA WB"
+value = "18"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 307
+item = "WEH17CA HR"
+value = "9.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 308
+item = "WEH17CA D"
+value = "7.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 309
+item = "WEH17CA h"
+value = "5.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 310
+item = "WEH17CA d"
+value = "4.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 311
+item = "WEH17CA P"
+value = "40"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 312
+item = "WEH17CA E"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 313
+item = "WEH17CA bolt"
+value = "M4x12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 314
+item = "WEH17CA load_dynamic"
+value = "5.23"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 315
+item = "WEH17CA load_static"
+value = "9.64"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 316
+item = "WEH17CA MR"
+value = "0.15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 317
+item = "WEH17CA MP"
+value = "0.062"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 318
+item = "WEH17CA MY"
+value = "0.062"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 319
+item = "WEH17CA block_kg"
+value = "0.12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 320
+item = "WEH17CA rail_kg_m"
+value = "2.2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 321
+item = "WEH21CA H"
+value = "21"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 322
+item = "WEH21CA H1"
+value = "3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 323
+item = "WEH21CA N"
+value = "8.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 324
+item = "WEH21CA W"
+value = "54"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 325
+item = "WEH21CA B"
+value = "31"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 326
+item = "WEH21CA B1"
+value = "11.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 327
+item = "WEH21CA C"
+value = "19"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 328
+item = "WEH21CA L1"
+value = "41.7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 329
+item = "WEH21CA L"
+value = "59"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 330
+item = "WEH21CA K1"
+value = "14.68"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 331
+item = "WEH21CA K2"
+value = "3.65"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 332
+item = "WEH21CA G"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 333
+item = "WEH21CA Mxl"
+value = "M5x6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 334
+item = "WEH21CA T"
+value = "8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 335
+item = "WEH21CA H2"
+value = "4.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 336
+item = "WEH21CA H3"
+value = "4.2"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 337
+item = "WEH21CA WR"
+value = "37"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 338
+item = "WEH21CA WB"
+value = "22"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 339
+item = "WEH21CA HR"
+value = "11"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 340
+item = "WEH21CA D"
+value = "7.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 341
+item = "WEH21CA h"
+value = "5.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 342
+item = "WEH21CA d"
+value = "4.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 343
+item = "WEH21CA P"
+value = "50"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 344
+item = "WEH21CA E"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 345
+item = "WEH21CA bolt"
+value = "M4x12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 346
+item = "WEH21CA load_dynamic"
+value = "7.21"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 347
+item = "WEH21CA load_static"
+value = "13.7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 348
+item = "WEH21CA MR"
+value = "0.23"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 349
+item = "WEH21CA MP"
+value = "0.10"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 350
+item = "WEH21CA MY"
+value = "0.10"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 351
+item = "WEH21CA block_kg"
+value = "0.20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 352
+item = "WEH21CA rail_kg_m"
+value = "3.0"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 353
+item = "WEH27CA H"
+value = "27"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 354
+item = "WEH27CA H1"
+value = "4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 355
+item = "WEH27CA N"
+value = "10"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 356
+item = "WEH27CA W"
+value = "62"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 357
+item = "WEH27CA B"
+value = "46"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 358
+item = "WEH27CA B1"
+value = "8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 359
+item = "WEH27CA C"
+value = "32"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 360
+item = "WEH27CA L1"
+value = "51.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 361
+item = "WEH27CA L"
+value = "72.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 362
+item = "WEH27CA K1"
+value = "14.15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 363
+item = "WEH27CA K2"
+value = "3.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 364
+item = "WEH27CA G"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 365
+item = "WEH27CA Mxl"
+value = "M6x6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 366
+item = "WEH27CA T"
+value = "10"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 367
+item = "WEH27CA H2"
+value = "6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 368
+item = "WEH27CA H3"
+value = "5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 369
+item = "WEH27CA WR"
+value = "42"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 370
+item = "WEH27CA WB"
+value = "24"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 371
+item = "WEH27CA HR"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 372
+item = "WEH27CA D"
+value = "7.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 373
+item = "WEH27CA h"
+value = "5.3"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 374
+item = "WEH27CA d"
+value = "4.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 375
+item = "WEH27CA P"
+value = "60"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 376
+item = "WEH27CA E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 377
+item = "WEH27CA bolt"
+value = "M4x16"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 378
+item = "WEH27CA load_dynamic"
+value = "12.4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 379
+item = "WEH27CA load_static"
+value = "21.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 380
+item = "WEH27CA MR"
+value = "0.42"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 381
+item = "WEH27CA MP"
+value = "0.17"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 382
+item = "WEH27CA MY"
+value = "0.17"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 383
+item = "WEH27CA block_kg"
+value = "0.35"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 384
+item = "WEH27CA rail_kg_m"
+value = "4.7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 385
+item = "WEH35CA H"
+value = "35"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 386
+item = "WEH35CA H1"
+value = "4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 387
+item = "WEH35CA N"
+value = "15.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 388
+item = "WEH35CA W"
+value = "100"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 389
+item = "WEH35CA B"
+value = "76"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 390
+item = "WEH35CA B1"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 391
+item = "WEH35CA C"
+value = "50"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 392
+item = "WEH35CA L1"
+value = "77.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 393
+item = "WEH35CA L"
+value = "102.6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 394
+item = "WEH35CA K1"
+value = "18.35"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 395
+item = "WEH35CA K2"
+value = "5.25"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 396
+item = "WEH35CA G"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 397
+item = "WEH35CA Mxl"
+value = "M8x8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 398
+item = "WEH35CA T"
+value = "13"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 399
+item = "WEH35CA H2"
+value = "8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 400
+item = "WEH35CA H3"
+value = "6.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 401
+item = "WEH35CA WR"
+value = "69"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 402
+item = "WEH35CA WB"
+value = "40"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 403
+item = "WEH35CA HR"
+value = "19"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 404
+item = "WEH35CA D"
+value = "11"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 405
+item = "WEH35CA h"
+value = "9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 406
+item = "WEH35CA d"
+value = "7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 407
+item = "WEH35CA P"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 408
+item = "WEH35CA E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 409
+item = "WEH35CA bolt"
+value = "M6x20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 410
+item = "WEH35CA load_dynamic"
+value = "29.8"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 411
+item = "WEH35CA load_static"
+value = "49.4"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 412
+item = "WEH35CA MR"
+value = "1.48"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 413
+item = "WEH35CA MP"
+value = "0.67"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 414
+item = "WEH35CA MY"
+value = "0.67"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 415
+item = "WEH35CA block_kg"
+value = "1.1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 416
+item = "WEH35CA rail_kg_m"
+value = "9.7"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 417
+item = "WEH50CA H"
+value = "50"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 418
+item = "WEH50CA H1"
+value = "7.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 419
+item = "WEH50CA N"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 420
+item = "WEH50CA W"
+value = "130"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 421
+item = "WEH50CA B"
+value = "100"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 422
+item = "WEH50CA B1"
+value = "15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 423
+item = "WEH50CA C"
+value = "65"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 424
+item = "WEH50CA L1"
+value = "112"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 425
+item = "WEH50CA L"
+value = "140"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 426
+item = "WEH50CA K1"
+value = "28.05"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 427
+item = "WEH50CA K2"
+value = "6"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 428
+item = "WEH50CA G"
+value = "12.9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 429
+item = "WEH50CA Mxl"
+value = "M10x15"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 430
+item = "WEH50CA T"
+value = "19.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 431
+item = "WEH50CA H2"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 432
+item = "WEH50CA H3"
+value = "10.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 433
+item = "WEH50CA WR"
+value = "90"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 434
+item = "WEH50CA WB"
+value = "60"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 435
+item = "WEH50CA HR"
+value = "24"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 436
+item = "WEH50CA D"
+value = "14"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 437
+item = "WEH50CA h"
+value = "12"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 438
+item = "WEH50CA d"
+value = "9"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 439
+item = "WEH50CA P"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 440
+item = "WEH50CA E"
+value = "20"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 441
+item = "WEH50CA bolt"
+value = "M8x25"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 442
+item = "WEH50CA load_dynamic"
+value = "61.52"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 443
+item = "WEH50CA load_static"
+value = "97.1"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 444
+item = "WEH50CA MR"
+value = "4.03"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 445
+item = "WEH50CA MP"
+value = "1.96"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 446
+item = "WEH50CA MY"
+value = "1.96"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 447
+item = "WEH50CA block_kg"
+value = "3.16"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 448
+item = "WEH50CA rail_kg_m"
+value = "15.5"
+status = "labelled"
+source = ["S1"]
+page = "Printed p.73"
+note = "Printed catalog entry; built-model validation pending."

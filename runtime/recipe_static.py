@@ -31,14 +31,17 @@ def reader_keys(source):
             if body in pairs: functions[ts[i+1]] = (body+1, pairs[body])
     seen = set(); keys = set()
 
-    def trace(pos, lo, hi):
-        tag = (pos, lo, hi)
+    def trace(pos, lo, hi, field=None):
+        # field: follow only that entry of the map found here (`params = rail.params`), not the map's own keys
+        tag = (pos, lo, hi, field)
         if tag in seen or pos >= hi: return
         seen.add(tag)
         if ts[pos:pos+2] == ['#', '{']:
             end = pairs.get(pos+1, hi); i = pos+2
             while i < end:
-                if i+1 < end and ts[i+1] == ':': keys.add(ts[i].strip('"'))
+                if i+1 < end and ts[i+1] == ':':
+                    if field is None: keys.add(ts[i].strip('"'))
+                    elif ts[i].strip('"') == field: trace(i+2, lo, hi)
                 i += 2
                 while i < end and ts[i] != ',': i = pairs.get(i, i)+1
                 i += 1
@@ -46,14 +49,19 @@ def reader_keys(source):
             a, b = functions[ts[pos]]
             # Literal maps and returned local variables in helper functions.
             for j in range(a, b):
-                if ts[j] == 'return': trace(j+1, a, b)
-            if b > a and re.fullmatch(r'[A-Za-z_]\w*', ts[b-1]): trace(b-1, a, b)
+                if ts[j] == 'return': trace(j+1, a, b, field)
+            if b > a and re.fullmatch(r'[A-Za-z_]\w*', ts[b-1]): trace(b-1, a, b, field)
             for j in range(a, b):
-                if ts[j:j+2] == ['#', '{'] and pairs.get(j+1) == b-1: trace(j, a, b)
+                if ts[j:j+2] == ['#', '{'] and pairs.get(j+1) == b-1: trace(j, a, b, field)
         elif re.fullmatch(r'[A-Za-z_]\w*', ts[pos]):
             name = ts[pos]
+            if field is None and pos+3 < hi and ts[pos+1] == '.' and ts[pos+3] != '(' and re.fullmatch(r'[A-Za-z_]\w*', ts[pos+2]):
+                field = ts[pos+2]
             for j in range(lo, hi-2):
-                if ts[j:j+2] == [name, '=']: trace(j+2, lo, hi)
+                if ts[j:j+2] == [name, '=']: trace(j+2, lo, hi, field)
+                if field is not None:
+                    if ts[j:j+3] == [name, '.', field] and j+3 < hi and ts[j+3] == '=': trace(j+4, lo, hi)
+                    continue
                 if ts[j:j+2] == [name, '.'] and j+3 < hi and ts[j+3] == '=': keys.add(ts[j+2])
                 if ts[j:j+2] == [name, '['] and j+4 < hi and ts[j+3:j+5] == [']', '='] and ts[j+2].startswith('"'): keys.add(ts[j+2].strip('"'))
     if 'resolve' in functions:

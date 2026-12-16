@@ -1,0 +1,2247 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog review"
+author = "Generator implementation author"
+date = "2026-12-15"
+commit = "7b6a52b37a26e583bdfdcb9d63a2e8bf76ed786b"
+sources_hash = "sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7edd0a6b"
+method = "Read PNG cells and checked supplied PDF text and text sidecars; compared every CSV value and citation; re-derived rail layouts and construction dimensions. No SolidCraft build in this review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column WR: 33; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column WB: 18; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column HR: 9.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column S: M4x0.7P; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column h: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column P: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column rail_kg_m: 2.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column WR: 37; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column WB: 22; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column HR: 11; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column S: M4x0.7P; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column h: 7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column P: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column rail_kg_m: 3.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column WR: 42; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column WB: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column HR: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column S: M5x0.8P; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column h: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column P: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column rail_kg_m: 4.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column WR: 69; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column WB: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column HR: 19; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 28
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column S: M6x1P; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column h: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column rail_kg_m: 9.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column WR: 90; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column WB: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column HR: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column S: M8x1.25P; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 37
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column h: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 38
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 39
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column rail_kg_m: 15.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column H: 17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column H1: 2.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column N: 13.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column W: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column B: 53; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 46
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column B1: 3.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 47
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column C: 26; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 48
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column L1: 35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 49
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column L: 50.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 50
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column K2: 3.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 51
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column G: 4.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 52
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column M: M4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 53
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column T: 5.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 54
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column T1: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 55
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column H2: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 56
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column H3: 3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 57
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column WR: 33; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 58
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column WB: 18; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 59
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column HR: 9.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 60
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 61
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 62
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 63
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column P: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 64
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 65
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column bolt: M4x12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 66
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column load_dynamic: 5.23; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 67
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column load_static: 9.64; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 68
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column MR: 0.15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 69
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column MP: 0.062; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 70
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column MY: 0.062; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 71
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column block_kg: 0.13; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 72
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column rail_kg_m: 2.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 73
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column H: 21; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 74
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column H1: 3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 75
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column N: 15.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 76
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column W: 68; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 77
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column B: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 78
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column B1: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column C: 29; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 80
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column L1: 41.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column L: 59; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column K1: 9.68; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column K2: 3.65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 84
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column M: M5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 86
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column T: 7.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 87
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column T1: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 88
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column H2: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 89
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column H3: 4.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 90
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column WR: 37; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 91
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column WB: 22; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 92
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column HR: 11; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 93
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 94
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 95
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 96
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column P: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 97
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 98
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column bolt: M4x12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 99
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column load_dynamic: 7.21; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 100
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column load_static: 13.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 101
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column MR: 0.23; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 102
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column MP: 0.10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 103
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column MY: 0.10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 104
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column block_kg: 0.23; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 105
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column rail_kg_m: 3.0; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 106
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column H: 27; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 107
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column H1: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 108
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column N: 19; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 109
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column W: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 110
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column B: 70; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 111
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column B1: 5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 112
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column C: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 113
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column L1: 51.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 114
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column L: 72.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 115
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column K1: 10.15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 116
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column K2: 3.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 117
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 118
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column M: M6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 119
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column T: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 120
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column T1: 10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 121
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column H2: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 122
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column H3: 5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 123
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column WR: 42; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 124
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column WB: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 125
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column HR: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 126
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 127
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 128
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 129
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column P: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 130
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 131
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column bolt: M4x16; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 132
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column load_dynamic: 12.4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 133
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column load_static: 21.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 134
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column MR: 0.42; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 135
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column MP: 0.17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 136
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column MY: 0.17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 137
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column block_kg: 0.43; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 138
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column rail_kg_m: 4.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 139
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column H: 35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 140
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column H1: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 141
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column N: 25.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 142
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column W: 120; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 143
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column B: 107; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 144
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column B1: 6.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 145
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column C: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 146
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column L1: 77.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 147
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column L: 102.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 148
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column K1: 13.35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 149
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column K2: 5.25; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 150
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 151
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column M: M8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 152
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column T: 11.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 153
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column T1: 14; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 154
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column H2: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 155
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column H3: 6.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 156
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column WR: 69; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 157
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column WB: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 158
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column HR: 19; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 159
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column D: 11; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 160
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column h: 9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 161
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column d: 7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 162
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 163
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 164
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column bolt: M6x20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 165
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column load_dynamic: 29.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 166
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column load_static: 49.4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 167
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column MR: 1.48; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 168
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column MP: 0.67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 169
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column MY: 0.67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 170
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column block_kg: 1.26; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 171
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column rail_kg_m: 9.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 172
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column H: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 173
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column H1: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 174
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column N: 36; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 175
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column W: 162; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 176
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column B: 144; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 177
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column B1: 9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 178
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column C: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 179
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column L1: 112; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 180
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column L: 140; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 181
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column K1: 20.55; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 182
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column K2: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 183
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column G: 12.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 184
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column M: M10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 185
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column T: 14; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 186
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column T1: 18; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 187
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column H2: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 188
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column H3: 10.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 189
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column WR: 90; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 190
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column WB: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 191
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column HR: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 192
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column D: 14; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 193
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column h: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 194
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column d: 9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 195
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 196
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 197
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column bolt: M8x25; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 198
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column load_dynamic: 61.52; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 199
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column load_static: 97.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 200
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column MR: 4.03; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 201
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column MP: 1.96; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 202
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column MY: 1.96; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 203
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column block_kg: 3.71; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 204
+verdict = "agree"
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column rail_kg_m: 15.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 205
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 17, column standard_lengths: 110|190|310|390|470|550; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 206
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 17, column P: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 207
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 17, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 208
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 17, column max_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 209
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 17, column max_standard_length: 3990; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 210
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 21, column standard_lengths: 130|230|380|480|580|780; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 211
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 21, column P: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 212
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 21, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 213
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 21, column max_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 214
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 21, column max_standard_length: 3980; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 215
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 27, column standard_lengths: 220|280|340|460|640|820|1000|1240|1600; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 216
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 27, column P: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 217
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 27, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 218
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 27, column max_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 219
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 27, column max_standard_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 220
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 35, column standard_lengths: 280|440|600|760|1000|1640|2040|2520|3000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 221
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 35, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 222
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 35, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 223
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 35, column max_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 224
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 35, column max_standard_length: 3960; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 225
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 50, column standard_lengths: 280|440|600|760|1000|1640|2040|2520|3000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 226
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 50, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 227
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 50, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 228
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 50, column max_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 229
+verdict = "agree"
+note = "S1 Printed p.72, Table 2-3-20, row 50, column max_standard_length: 3960; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 230
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 17, column SS: 50.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 231
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 17, column SS_max: 51.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 232
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 17, column ZZ: 52.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 233
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 17, column ZZ_max: 55.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 234
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 17, column DD: 53.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 235
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 17, column DD_max: 55; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 236
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 17, column KK: 55.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 237
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 17, column KK_max: 58.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 238
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-12, row 17, column scraper_t2: 1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 239
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-13, row 17, column cap_D: 7.65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 240
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-13, row 17, column cap_H: 1.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 241
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 21, column SS: 59; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 242
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 21, column SS_max: 63; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 243
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 21, column ZZ: 61; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 244
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 21, column ZZ_max: 67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 245
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 21, column DD: 63; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 246
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 21, column DD_max: 67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 247
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 21, column KK: 65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 248
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 21, column KK_max: 71; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 249
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-12, row 21, column scraper_t2: 1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 250
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-13, row 21, column cap_D: 7.65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 251
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-13, row 21, column cap_H: 1.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 252
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 27, column SS: 72.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 253
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 27, column SS_max: 77.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 254
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 27, column ZZ: 74.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 255
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 27, column ZZ_max: 80.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 256
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 27, column DD: 76.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 257
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 27, column DD_max: 81.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 258
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 27, column KK: 78.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 259
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 27, column KK_max: 84.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 260
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-12, row 27, column scraper_t2: 1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 261
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-13, row 27, column cap_D: 7.65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 262
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-13, row 27, column cap_H: 1.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 263
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 35, column SS: 102.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 264
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 35, column SS_max: 106.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 265
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 35, column ZZ: 105.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 266
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 35, column ZZ_max: 111.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 267
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 35, column DD: 106.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 268
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 35, column DD_max: 110.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 269
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 35, column KK: 109.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 270
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 35, column KK_max: 115.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 271
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-12, row 35, column scraper_t2: 1.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 272
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-13, row 35, column cap_D: 11.15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 273
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-13, row 35, column cap_H: 2.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 274
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 50, column SS: 140; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 275
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 50, column SS_max: 141.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 276
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 50, column ZZ: 142; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 277
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 50, column ZZ_max: 146.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 278
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 50, column DD: 145; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 279
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 50, column DD_max: 146.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 280
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 50, column KK: 147; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 281
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-14, row 50, column KK_max: 151.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 282
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-12, row 50, column scraper_t2: 1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 283
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-13, row 50, column cap_D: 14.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 284
+verdict = "agree"
+note = "S1 Printed p.69, Table 2-3-13, row 50, column cap_H: 3.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 285
+verdict = "agree"
+note = "S1 Printed p.68, Table 2-3-11, row 17, column seal_t1: 1.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 286
+verdict = "agree"
+note = "S1 Printed p.68, Table 2-3-11, row 21, column seal_t1: 2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 287
+verdict = "agree"
+note = "S1 Printed p.68, Table 2-3-11, row 27, column seal_t1: 2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 288
+verdict = "agree"
+note = "S1 Printed p.68, Table 2-3-11, row 35, column seal_t1: 2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 289
+verdict = "agree"
+note = "S1 Printed p.68, Table 2-3-11, row 50, column seal_t1: 2.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 290
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column H: 17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 291
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column H1: 2.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 292
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column N: 8.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 293
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column W: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 294
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column B: 29; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 295
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column B1: 10.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 296
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column C: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 297
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column L1: 35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 298
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column L: 50.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 299
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column K2: 3.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 300
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column G: 4.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 301
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column Mxl: M4x5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 302
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column T: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 303
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column H2: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 304
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column H3: 3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 305
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column WR: 33; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 306
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column WB: 18; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 307
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column HR: 9.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 308
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 309
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 310
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 311
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column P: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 312
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 313
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column bolt: M4x12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 314
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column load_dynamic: 5.23; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 315
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column load_static: 9.64; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 316
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column MR: 0.15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 317
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column MP: 0.062; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 318
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column MY: 0.062; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 319
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column block_kg: 0.12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 320
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column rail_kg_m: 2.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 321
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column H: 21; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 322
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column H1: 3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 323
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column N: 8.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 324
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column W: 54; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 325
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column B: 31; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 326
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column B1: 11.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 327
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column C: 19; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 328
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column L1: 41.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 329
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column L: 59; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 330
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column K1: 14.68; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 331
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column K2: 3.65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 332
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 333
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column Mxl: M5x6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 334
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column T: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 335
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column H2: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 336
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column H3: 4.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 337
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column WR: 37; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 338
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column WB: 22; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 339
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column HR: 11; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 340
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 341
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 342
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 343
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column P: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 344
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 345
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column bolt: M4x12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 346
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column load_dynamic: 7.21; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 347
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column load_static: 13.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 348
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column MR: 0.23; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 349
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column MP: 0.10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 350
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column MY: 0.10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 351
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column block_kg: 0.20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 352
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column rail_kg_m: 3.0; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 353
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column H: 27; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 354
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column H1: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 355
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column N: 10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 356
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column W: 62; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 357
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column B: 46; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 358
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column B1: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 359
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column C: 32; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 360
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column L1: 51.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 361
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column L: 72.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 362
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column K1: 14.15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 363
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column K2: 3.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 364
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 365
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column Mxl: M6x6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 366
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column T: 10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 367
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column H2: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 368
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column H3: 5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 369
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column WR: 42; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 370
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column WB: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 371
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column HR: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 372
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 373
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 374
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 375
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column P: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 376
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 377
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column bolt: M4x16; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 378
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column load_dynamic: 12.4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 379
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column load_static: 21.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 380
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column MR: 0.42; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 381
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column MP: 0.17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 382
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column MY: 0.17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 383
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column block_kg: 0.35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 384
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column rail_kg_m: 4.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 385
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column H: 35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 386
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column H1: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 387
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column N: 15.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 388
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column W: 100; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 389
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column B: 76; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 390
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column B1: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 391
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column C: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 392
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column L1: 77.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 393
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column L: 102.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 394
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column K1: 18.35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 395
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column K2: 5.25; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 396
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 397
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column Mxl: M8x8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 398
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column T: 13; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 399
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column H2: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 400
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column H3: 6.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 401
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column WR: 69; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 402
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column WB: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 403
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column HR: 19; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 404
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column D: 11; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 405
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column h: 9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 406
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column d: 7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 407
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 408
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 409
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column bolt: M6x20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 410
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column load_dynamic: 29.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 411
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column load_static: 49.4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 412
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column MR: 1.48; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 413
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column MP: 0.67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 414
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column MY: 0.67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 415
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column block_kg: 1.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 416
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column rail_kg_m: 9.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 417
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column H: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 418
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column H1: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 419
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column N: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 420
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column W: 130; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 421
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column B: 100; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 422
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column B1: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 423
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column C: 65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 424
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column L1: 112; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 425
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column L: 140; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 426
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column K1: 28.05; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 427
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column K2: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 428
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column G: 12.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 429
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column Mxl: M10x15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 430
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column T: 19.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 431
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column H2: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 432
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column H3: 10.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 433
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column WR: 90; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 434
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column WB: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 435
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column HR: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 436
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column D: 14; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 437
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column h: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 438
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column d: 9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 439
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 440
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 441
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column bolt: M8x25; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 442
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column load_dynamic: 61.52; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 443
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column load_static: 97.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 444
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column MR: 4.03; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 445
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column MP: 1.96; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 446
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column MY: 1.96; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 447
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column block_kg: 3.16; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+
+[[row]]
+id = 448
+verdict = "agree"
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column rail_kg_m: 15.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."

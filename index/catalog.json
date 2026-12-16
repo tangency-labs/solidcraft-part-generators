@@ -157,6 +157,98 @@
    "sources_hash": "sha256:ccf3dbeb4ba1e29bfb5fb9d02e83c9c86f39c3c706ee8be638676b92a67259ac"
   },
   {
+   "id": "hiwin.we.guideway",
+   "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "WE wide linear guideway",
+    "WE rail",
+    "WE block",
+    "WEH",
+    "WEW",
+    "WER"
+   ],
+   "keywords": [
+    "linear guide",
+    "wide rail",
+    "WE"
+   ],
+   "prefixes": [
+    "WER",
+    "WEH",
+    "WEW"
+   ],
+   "valid_codes": 44,
+   "matches": [
+    {
+     "id": "we-rail",
+     "generator": "we-rail",
+     "pattern": "^WER(?:17|21|27|35|50)R[0-9]+[CHP](?:\\+RC)?$",
+     "flags": "i",
+     "confidence": "possible",
+     "examples": [
+      "WER17R110C",
+      "WER50R3000P"
+     ],
+     "negative_examples": [
+      "WER17T110C",
+      "WEH17CAZAC"
+     ]
+    },
+    {
+     "id": "we-bottom-rail",
+     "generator": "we-bottom-rail",
+     "pattern": "^WER(?:17|21|27|35|50)T[0-9]+[CHP](?:\\+RC)?$",
+     "flags": "i",
+     "confidence": "possible",
+     "examples": [
+      "WER17T110C",
+      "WER50T3000P"
+     ],
+     "negative_examples": [
+      "WER17R110C",
+      "WEW17CCZ0C"
+     ]
+    },
+    {
+     "id": "we-block",
+     "generator": "we-carriage",
+     "pattern": "^WE(?:H(?:17|21|27|35|50)CA|W(?:17|21|27|35|50)CC)(?:Z0|ZA)[CHP](?:\\+(?:ZZ|KK|DD))?$",
+     "flags": "i",
+     "confidence": "possible",
+     "examples": [
+      "WEH17CAZAP",
+      "WEW27CCZ0H+ZZ"
+     ],
+     "negative_examples": [
+      "WEH17CCZAP",
+      "WEH17CAZBP"
+     ]
+    },
+    {
+     "id": "we-set",
+     "generator": "we-carriage",
+     "pattern": "^WE(?:H(?:17|21|27|35|50)CA|W(?:17|21|27|35|50)CC)[1-9][0-9]*[RT][0-9]+(?:Z0|ZA|ZB)(?:SP|UP|C|H|P)[IVXLCDM]*(?:\\+(?:ZZ|KK|DD|RC))*$",
+     "flags": "i",
+     "confidence": "possible",
+     "examples": [
+      "WEH35CA2R1000ZAP",
+      "WEW27CC2R1600ZAPII+KK+RC"
+     ],
+     "negative_examples": [
+      "WEH35CAZAP",
+      "WER35R1000P"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/we/guideway",
+   "level": "Reviewed",
+   "sources_hash": "sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7edd0a6b"
+  },
+  {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
    "version": "0.1.3",
