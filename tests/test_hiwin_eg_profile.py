@@ -85,3 +85,12 @@ class ProfileTests(unittest.TestCase):
         # Check the reader's through-depth assignment as well as each catalog
         # configuration; a blind hole must not masquerade as a through bore.
         self.assertIn('depth = tnum(tbl, size, "H")-tnum(tbl, size, "H1");', reader)
+
+
+class RailDrawingFilter(unittest.TestCase):
+    def test_seal_lip_does_not_set_printed_rail_extents(self):
+        from vendors.hiwin.eg.guideway.src.proof import rail_paths
+        rail = {'items': [('l', (95.5622, 396.1103), (95.5622, 399.9053))]}
+        lip = {'items': [('l', (125.6304, 382.8211), (125.6304, 384.2951))]}
+        self.assertEqual(rail_paths([rail, lip]), [rail])
+        self.assertEqual(rail_paths([lip]), [])

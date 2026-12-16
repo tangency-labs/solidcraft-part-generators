@@ -55,10 +55,26 @@ def drawing(code):
                 source_html='S15 printed p.58, rail end section only')
 
 
+def rail_paths(paths):
+    """Exclude the surrounding seal lip from WR/HR calibration (S15 p.58).
+
+    The outer lip is drawn in the same stroke as the rail. Its extrema are
+    not the printed rail width. Retain only paths within the rail envelope;
+    the 0.001 pt allowance covers rounded vector endpoints.
+    """
+    return [p for p in paths if all(
+        95.561 <= q[0] <= 124.938 and 378.576 <= q[1] <= 401.440
+        for item in p['items'] for q in item[1:])]
+
+
 def outline(code, pdf, spec):
     from runtime.proof import drawing as dr
+    paths = None
+    if parse(code).kind != 'block':
+        from runtime.proof.pdfvec import page_paths
+        paths = rail_paths(page_paths(str(pdf), spec['page']))
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
-                        spec['size_mm'], spec['origin_mm'])
+                        spec['size_mm'], spec['origin_mm'], paths=paths)
     # The shared runtime uses the mean scale. Recover the two printed-axis
     # scales without changing its measured ratio or the source artwork.
     ratio = result['scale_x_vs_y']

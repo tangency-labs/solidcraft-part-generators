@@ -722,7 +722,7 @@ class EgBlockOverlay(unittest.TestCase):
                         clip_mm=[(-4, -8), (4, 8)], scale_x_vs_y=1.2, stroke_mm=.2)
         drawing = types.ModuleType('runtime.proof.drawing')
         calls = []
-        def outline(*args):
+        def outline(*args, **kwargs):
             calls.append(args)
             return copy.deepcopy(original)
         drawing.outline = outline
@@ -752,12 +752,13 @@ class EgBlockOverlay(unittest.TestCase):
         import types
         proof = self.module('proof')
         drawing = types.ModuleType('runtime.proof.drawing')
-        drawing.outline = lambda *args: dict(
+        drawing.outline = lambda *args, **kwargs: dict(
             segments=[['l', [[-6, 0], [6, 10]]]],
             all_paths_mm=[], clip_mm=[[-6, 0], [6, 10]],
             scale_x_vs_y=2, stroke_mm=.2)
         with patch.dict(sys.modules, {'runtime.proof.drawing': drawing}):
-            with patch('runtime.proof.drawing', drawing, create=True):
+            with patch('runtime.proof.drawing', drawing, create=True), patch(
+                    'runtime.proof.pdfvec.page_paths', return_value=[]):
                 result = proof.outline('EGR15R160', None,
                                        dict(page=0, clip=[], stroke_pt=.5,
                                             size_mm=(15, 12.5), origin_mm=(0, 5)))

@@ -242,16 +242,16 @@ source = ["S15"]
 source_text = "S15 printed pp.58-59 front sections; independent W and H-H1 axes"
 page = "pp.58-59 tables (2)-(3) and front sections"
 status = "measured"
-note = "Vector straight slopes only; 0.5 pt stroke. Same clips and scale ratios as source dimensions 1216/1217. Heights average the left and right endpoints relative to the bottom extent. Uncertainties sum two half-stroke bounds in each axis. No back-solving. Recipe consumes measured straight walls and printed T1; vertical corner connectors and flange outer corners are appearance, approximate, replacing undimensioned curves. T1 is checked independently between kernel faces."
+note = "Vector straight slopes only; 0.5 pt stroke. Same clips and scale ratios as source dimensions 1216/1217. Heights average the left and right endpoints relative to the bottom extent. Uncertainties sum two half-stroke bounds in each axis. No back-solving. Recipe consumes measured straight walls and printed T1; lower vertical connectors and flange outer corners are appearance, approximate. Upper shoulder curvature uses four drawing-derived chords between the slope endpoint and printed T1. T1 is checked independently between kernel faces."
 
 [[dimension]]
 id = 1222
 item = "EGW corner connectors and flange outer corners (appearance, approximate)"
-value = "Vertical straight connectors replace undimensioned curves; no radius is claimed"
+value = "Lower straight connectors and four-chord upper shoulders; no radius is claimed"
 source = []
 source_text = "Appearance only"
 status = "approximate"
-note = "Slope endpoints are retained without adjustment. Printed T1 locates the flange underside; the connectors between it and the measured slopes, and from the lower endpoints to H1, are not dimension guarantees. No tuning or back-solving."
+note = "Slope endpoints are retained without adjustment. Printed T1 locates the flange underside; the four-chord shoulders between it and the measured slopes, and connectors from the lower endpoints to H1, are not dimension guarantees. No tuning or back-solving."
 
 [[dimension]]
 id = 1223
@@ -262,3 +262,13 @@ source_text = "S15 printed p.58 end view, WR and HR calibration"
 page = "p.58 table (2) and end view"
 status = "measured"
 note = "Vector vertices and four chords per cubic; independent printed WR=23 and HR=18 axes. Reading uncertainty is half the 0.5 pt stroke at the larger axis scale. Other sizes scale to their printed WR and HR. Profile geometry is appearance only and never a dimension check. Drawing-size identification and full outline overlay audit remain pending."
+
+[[dimension]]
+id = 1224
+item = "EGH central top relief and EGW shoulder"
+value = "data/outline_details.csv h_top_relief and w_shoulder"
+source = ["S15"]
+source_text = "S15 printed p.57 EGH front and p.59 EGW-B front vectors"
+page = "pp.57,59 front sections"
+status = "measured"
+note = "EGH relief endpoints 105.129/105.967 and 128.450/129.288, top 352.208 and floor 352.879 pt. EGW shoulder cubic runs from (175.0393,365.1928) to (178.1493,362.8058), controls (175.4163,363.7848) and (176.6923,362.8058). Four chords retain its normalized curvature between measured slope and printed T1 underside; printed dimensions remain exact. Appearance only."

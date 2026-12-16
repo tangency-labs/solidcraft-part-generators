@@ -70,7 +70,16 @@ class EGRealReplies(unittest.TestCase):
     def replay(self, code, record, replies):
         def measure(design, commands, out, name):
             self.assertEqual(name, 'eg-envelope', 're-record the fixture: measurement name changed')
-            self.assertEqual(commands, record['commands'], 're-record the fixture: requests changed')
+            def rounded(value):
+                if isinstance(value, float):
+                    return round(value, 9)
+                if isinstance(value, list):
+                    return [rounded(v) for v in value]
+                if isinstance(value, dict):
+                    return {k: rounded(v) for k, v in value.items()}
+                return value
+            self.assertEqual(rounded(commands), record['commands'],
+                             're-record the fixture: requests changed')
             self.assertEqual(len(commands), len(replies), 're-record the fixture: reply count changed')
             return replies
         with patch.object(check, 'run_measure', side_effect=measure):
@@ -80,8 +89,6 @@ class EGRealReplies(unittest.TestCase):
         self.assertEqual(set(self.records), {'EGH20CA', 'EGW15CBZAP', 'EGR25R640', 'EGH25SA2R460ZBP'})
         self.assertLessEqual(FIXTURE.stat().st_size, 200_000)
         for code, record in self.records.items():
-            if code == 'EGW15CBZAP':
-                continue  # New flange probe requires CI re-recording.
             with self.subTest(code=code):
                 rows = self.replay(code, record, record['replies'])
                 self.assertFalse([r for r in rows if r[0] is False])
@@ -109,8 +116,6 @@ class EGRealReplies(unittest.TestCase):
 
     def test_missing_reply_requires_recording(self):
         for code, record in self.records.items():
-            if code == 'EGW15CBZAP':
-                continue
             with self.subTest(code=code):
                 with self.assertRaisesRegex(AssertionError, 're-record the fixture: reply count'):
                     self.replay(code, record, record['replies'][:-1])
@@ -139,8 +144,3 @@ class EGRealReplies(unittest.TestCase):
                         self.assertLessEqual(set(face), {'cylinder'})
                         if 'cylinder' in face:
                             self.assertEqual(set(face['cylinder']), {'axis', 'origin', 'radius'})
-
-    def test_new_flange_probe_rejects_old_recording(self):
-        record = self.records['EGW15CBZAP']
-        with self.assertRaisesRegex(AssertionError, 'requests changed'):
-            self.replay('EGW15CBZAP', record, record['replies'])

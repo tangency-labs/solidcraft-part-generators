@@ -76,6 +76,6 @@ class EgCorners(unittest.TestCase):
                     if c['command'] == 'sketch.line' and 'bottom_corner_run' in str(c)]
         self.assertEqual(len(profiles), 2)
         for points in profiles:
-            self.assertEqual(len(points), 12)
+            self.assertEqual(len(points), 16)
             self.assertIn(['block_w/2-block_w*0.4028/64.4233', 'block_bottom+bottom_corner_drop'], points)
             self.assertIn(['-block_w/2+block_w*0.4028/64.4233', 'block_bottom+bottom_corner_drop'], points)
