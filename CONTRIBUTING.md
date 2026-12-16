@@ -196,6 +196,15 @@ The source's `sha256` pins the PDF edition; a different edition is refused.
 without a PDF. Missing or stale records fail CI and prevent release packing.
 A release requires a clean local table-check, including MG.
 
+Joined text-show runs are split when the gap after a glyph exceeds 0.6 times
+its font size (in horizontally scaled text space). Positions include font
+widths, character and word spacing, horizontal scaling, text and page matrices,
+and TJ adjustments. Ordinary single-cell runs retain their existing origins.
+A smaller raised numeric exponent attached to a value is recorded as
+`0.742x10^4`, for example; use that exact literal in a column's
+`value_templates` when the CSV stores another notation. No numeric rounding or
+implicit exponent conversion is performed.
+
 Column rules live under `[table.rules.COLUMN]`: `strip_prefix = ["Ø"]`
 requires diameter notation, while `thread = "M"` requires a thread size.
 `coarse_pitch = true` reads a printed `M5 x 0.8P` as `M5` only when the
