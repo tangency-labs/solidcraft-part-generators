@@ -216,6 +216,19 @@ pitch is that size's ISO coarse pitch (a fine pitch stays a mismatch), and
 Only one notation is allowed per rule. A `by_key.MODEL` subtable replaces the
 rule for that model, for columns whose interface type varies by model.
 Undeclared columns keep exact numeric or literal comparison.
+`range_part = "min"` or `"max"` selects exactly one endpoint of a printed
+numeric range. The only accepted separators are ASCII `~`, ASCII `-`, and
+`Œ` (the S35 tilde as decoded by pypdf's positioned extraction). Both endpoints
+are required, and reversed ranges fail. Other dash and tilde glyphs fail.
+
+`list_values = true` compares a CSV pipe-separated set such as `1000|4000`
+with the complete set in that row's single mapped printed cell. Printed values
+use `|` by default; `list_separator = ","`, for example, declares a different
+literal separator. Whitespace around elements is ignored; order is immaterial.
+Missing, extra, duplicate, empty, or nonnumeric elements fail. The mapped cell
+must contain the whole set: neighboring rows or products are never searched.
+These rules are opt-in; existing maps and pass record format stay unchanged.
+
 HTTP 403 reports catalog unavailability with exit code 3; CI skips the PDF
 comparison and records the message in its summary. Mismatches still exit 1.
 

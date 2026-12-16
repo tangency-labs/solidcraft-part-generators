@@ -42,8 +42,35 @@ def _shown(path, root):
         return path
 
 
+# ASCII catalog ranges and the S35 tilde glyph decoded by pypdf's positioned extraction.
+RANGE = re.compile(r'([0-9]+(?:\.[0-9]+)?)[~Œ-]([0-9]+(?:\.[0-9]+)?)')
+
+
+def length_set(value, separator):
+    """An exact nonempty set of numeric lengths; never discard bad or duplicate entries."""
+    parts = str(value).split(separator)
+    if any(not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?', p.strip()) for p in parts):
+        return ('invalid length set', str(value))
+    numbers = [Decimal(p.strip()) for p in parts]
+    if len(set(numbers)) != len(numbers):
+        return ('duplicate length', str(value))
+    return frozenset(numbers)
+
+
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
+    if rule.get('list_values'):
+        separator = rule.get('list_separator', '|')
+        if not isinstance(separator, str) or not separator:
+            raise ValueError('list_separator must be a nonempty literal separator')
+        return length_set(value, separator)
+    if 'range_part' in rule:
+        if rule['range_part'] not in ('min', 'max'):
+            raise ValueError('range_part must be min or max')
+        match = RANGE.fullmatch(re.sub(r'\s+', '', str(value)))
+        if not match or Decimal(match[1]) > Decimal(match[2]):
+            return ('invalid range', str(value))
+        return Decimal(match[1 if rule['range_part'] == 'min' else 2])
     value = re.sub(r'\s+', '', str(value)).replace('×', 'x')
     if rule.get('empty_dash') and value == ('-' if rule['empty_dash'] is True else rule['empty_dash']):
         return ''
@@ -427,9 +454,10 @@ def compare(rows, printed, spec, generator, conflicts=()):
             actual = printed.get(key, {}).get(column, '<missing>')
             rule = spec.get('rules', {}).get(column, {})
             rule = rule.get('by_key', {}).get(key, rule)
-            if ours == '' and not rule.get('empty_dash'):
+            if ours == '' and not (rule.get('empty_dash') or rule.get('list_values') or 'range_part' in rule):
                 continue
-            if normalize(ours) == printed_value(actual, rule):
+            expected = length_set(ours, "|") if rule.get("list_values") else normalize(ours)
+            if (not isinstance(expected, tuple) and expected == printed_value(actual, rule)):
                 continue
             # Only a matching, cited conflict can exempt this exact pair of values.
             if any(c.get('model') == key and c.get('item') == column
