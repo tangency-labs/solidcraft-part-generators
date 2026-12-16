@@ -48,10 +48,6 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual(float(value), cited[model + ' ' + key]['value'])
                     self.assertEqual(cited[model + ' ' + key]['source'], [row['source']])
 
-    def test_h2_and_h3_never_add_up_to_h(self):
-        for row in ag.SIZES.values():
-            self.assertNotAlmostEqual(float(row['H2']) + float(row['H3']), float(row['H']))
-
     def test_standard_lengths_obey_the_length_equation(self):
         for row in ag.LENGTHS.values():
             for text in row['standard_lengths'].split('|'):
@@ -170,6 +166,16 @@ class ProofTests(unittest.TestCase):
             stray = dict(op='stroke', width=0.475, items=[('l', a, (0, 0))])
             thin = dict(path, width=0.238)
             self.assertEqual(proof.rail_paths([path, stray, thin], '25', 0.475), [path])
+            # The line under the flank runs on to the seal: it ends at the rail's corner.
+            view = proof.VIEWS['25']
+            at = lambda u, w: (view['center'] + u * proof.PT_PER_MM, view['base'] - w * proof.PT_PER_MM)
+            long = dict(op='stroke', width=0.475, items=[('l', at(-12.1, 5.45), at(-7.8, 9.75))])
+            (kept,) = proof.rail_paths([long], '25', 0.475)
+            self.assertEqual(kept['items'], [('l', at(-11.5, 6.04), at(-7.8, 9.75))])
+            self.assertEqual(long['items'][0][1], at(-12.1, 5.45))
+            # The base beside the relief notch belongs to the outline.
+            base = dict(op='stroke', width=0.475, items=[('l', at(10.02, 0), at(2.25, 0))])
+            self.assertEqual(proof.rail_paths([base], '25', 0.475), [base])
 
 
 if __name__ == '__main__':

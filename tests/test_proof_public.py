@@ -93,9 +93,9 @@ class PublicProof(unittest.TestCase):
                     reverse_max=0.2, stroke_mm=0.2, excluded=[[0, 0, 1]])
         text = self.write(cmpd=cmpd, notes=['Listed gap'])
         self.assertIn('Everything checked matches', text)
-        self.assertIn('max 0.100 mm to ours, 95 % within 0.080 mm, mean 0.0250 mm, leaving out 1 listed place(s)', text)
+        self.assertIn('Catalog lines not modeled: max 0.100 mm', text)
         self.assertIn('1. Listed gap', text)
-        self.assertIn('NOT all matching: outline distance.', self.write(cmpd=dict(cmpd, max_kept=0.101)))
+        self.assertIn('NOT all matching: outline distance 0.201 mm from ours to source exceeds tolerance 0.200 mm.', self.write(cmpd=dict(cmpd, reverse_max=0.201)))
 
     def test_source_and_picture_replacement(self):
         self.b['shots'] = ['shot-front.png', 'missing.png']

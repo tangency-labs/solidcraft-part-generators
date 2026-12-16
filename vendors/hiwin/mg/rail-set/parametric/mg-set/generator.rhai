@@ -47,9 +47,9 @@ fn resolve(fields) {
     if suffix != () { suffix = suffix.to_upper(); ordered = suffix; }
     let standard_suffix = known_suffix(suffix);
     if !standard_suffix && (suffix.starts_with("E") || suffix.ends_with("I")) {
-        refuse("unsupported", "p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol");
+        refuse("not_modelled", "p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol");
     }
-    if !standard_suffix { refuse("unsupported", "p.78 MGN set model-number grammar: unsupported suffix"); }
+    if !standard_suffix { refuse("invalid", "p.78 MGN set model-number grammar: unsupported suffix"); }
     let bl = tnum("blocks", key, "L");
     if count*bl+(count-1)*10 > length { refuse("invalid", "blocks do not fit on rail (10 mm illustration spacing)"); }
     // Bolt caps come with the rail and have no model-number symbol: an insert option.
