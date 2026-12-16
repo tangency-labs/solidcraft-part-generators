@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
 
 ## Based on
 
@@ -21,7 +21,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S149 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 149 (printed); PDF page 152 |
 | S141 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 141 (printed); PDF page 144 |
 
-8 cited rows (2 approximate, 4 labelled, 2 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+9 cited rows (2 approximate, 5 labelled, 2 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -33,6 +33,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | cg-appearance | Lubrication ports, grease nipple diameter, end cap step, side face recess, bolt pockets and flange end cap width |  | S145;S146;S147;S148 |  | approximate |
 | cg-double-seal-placement | Where the extra length of double seals sits on the block |  | S141 |  | approximate |
 | cg-block-end-views | Block end-view overlay regions on pages 145-148 |  | S145;S146;S147;S148 |  | measured |
+| cg-rail-pattern | Standard rail pattern and bottom-mounted rail dimensions |  | S144;S149 |  | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -44,7 +45,7 @@ Data tables (every row cites a source id and page):
 - `data/lengths.csv`: 6 rows
 - `data/seal-lengths.csv`: 11 rows
 
-Sources hash: `sha256:615c8676ba2e3461632c1066413c1a5b0c6bce0b0f21f33d0fd99f79acc90779` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:1d4a345156350a00514e3e37a64ee58e1e0a3563fe710ad5f1241d64ab888e86` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -53,7 +54,7 @@ Sources hash: `sha256:615c8676ba2e3461632c1066413c1a5b0c6bce0b0f21f33d0fd99f79ac
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (8 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -76,7 +77,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.cg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:615c8676ba2e3461632c1066413c1a5b0c6bce0b0f21f33d0fd99f79acc90779"
+  "sources_hash": "sha256:1d4a345156350a00514e3e37a64ee58e1e0a3563fe710ad5f1241d64ab888e86"
 }
 ```
 

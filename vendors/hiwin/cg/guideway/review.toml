@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog reviewer"
+author = "Generator implementation author"
+date = "2026-12-15"
+commit = "c64c195e64a216e840c3868f9898ef483f630099"
+sources_hash = "sha256:1d4a345156350a00514e3e37a64ee58e1e0a3563fe710ad5f1241d64ab888e86"
+method = "Cell-by-cell image and extracted-text re-read; PDF vector bounds and scale arithmetic re-derived; ordering grammar and declared gaps inspected. No geometry execution."
+
+[[row]]
+id = "cg-dimensions-1"
+verdict = "agree"
+note = "Compared all 42 model rows on pp.145-148: dimensions in mm, ratings in kN, moments in kN-m, masses in kg and kg/m; source ids and model assignments agree."
+
+[[row]]
+id = "cg-dimensions-2"
+verdict = "agree"
+note = "Compared all 11 families and SS/DD/DD+CS columns in p.141 table 2-8-18, including shorter DD+CS values for sizes 30 and 35."
+
+[[row]]
+id = "cg-dimensions-3"
+verdict = "agree"
+note = "Compared both six-size tables on p.149 section (6), all eight dimension columns and material assignments."
+
+[[row]]
+id = "cg-dimensions-4"
+verdict = "agree"
+note = "Re-read p.149 image and PDF vectors: 0.5 pt outline bounds 46.0041 by 47.2682 pt; recomputed all six two-axis scales, ratios and half-stroke uncertainties."
+
+[[row]]
+id = "cg-bolt-caps"
+verdict = "agree"
+note = "Compared six bolt sizes and D/H pairs with p.141 table 2-8-17. Accessories remain declared gaps."
+
+[[row]]
+id = "cg-appearance"
+verdict = "agree"
+note = "Read pp.145-148 drawings: listed appearance sizes are not printed. Agreement concerns the approximation declaration, not catalog equality."
+
+[[row]]
+id = "cg-double-seal-placement"
+verdict = "agree"
+note = "Read p.141 length drawing and table: only overall length is dimensioned; symmetric placement is explicitly approximate."
+
+[[row]]
+id = "cg-block-end-views"
+verdict = "agree"
+note = "Re-read pp.145-148 images and PDF vectors; all four rounded outline bounds agree. Schematic proportions do not establish a drawing match."
+
+[[row]]
+id = "cg-rail-pattern"
+verdict = "corrected"
+note = "Corrected citation coverage: added dimension group for lengths.csv and bottom-rails.csv; compared all six rows with p.144 table 2-8-25 and p.149 section (5). No numeric correction."

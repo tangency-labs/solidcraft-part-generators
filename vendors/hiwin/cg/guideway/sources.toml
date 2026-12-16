@@ -101,3 +101,10 @@ item = "Block end-view overlay regions on pages 145-148"
 source = ["S145", "S146", "S147", "S148"]
 status = "measured"
 note = "Bounds of each page's end view in page points, top-left origin, from 0.5 pt strokes: p.145 [121.02, 347.28, 212.77, 419.37], p.146 [87.81, 350.12, 179.71, 413.14], p.147 [115.22, 340.51, 243.56, 402.11], p.148 [84.69, 344.52, 213.63, 406.41]. One schematic view serves all sizes on its page; calibrated by W and H, its horizontal to vertical scale ratio runs from 0.87 to 1.09. No printed value is taken from it."
+
+[[dimension]]
+id = "cg-rail-pattern"
+item = "Standard rail pattern and bottom-mounted rail dimensions"
+source = ["S144", "S149"]
+status = "labelled"
+note = "Page 144, equation 2.1 and table 2-8-25: L=(n-1)P+2E, maximum length 4000 mm. Page 149, section (5): WR, HR, thread diameter and pitch, blind depth h, P and E. Covers data/lengths.csv and data/bottom-rails.csv."
