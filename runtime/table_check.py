@@ -32,6 +32,14 @@ THOUSANDS = re.compile(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?')
 COARSE = re.compile(r'M(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)P?')
 
 
+def _shown(path, root):
+    """The path as printed: relative to the repository when inside it."""
+    try:
+        return path.relative_to(root)
+    except ValueError:
+        return path
+
+
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
     value = re.sub(r'\s+', '', str(value)).replace('×', 'x')
@@ -274,7 +282,7 @@ def main(argv=None):
     if args.verify:
         stale = [g for g in generators if (g/'table-check.toml').exists() and not verify(g)]
         for gen in stale:
-            print(f'{gen.relative_to(root)}: run tools/table-check with the catalog', file=sys.stderr)
+            print(f'{_shown(gen, root)}: run tools/table-check with the catalog', file=sys.stderr)
         for error in errors:
             print(error, file=sys.stderr)
         return bool(stale or errors)
@@ -293,7 +301,7 @@ def main(argv=None):
     for gen in generators:
         map_path = gen / 'table-check.toml'
         if not map_path.exists():
-            print(f'{gen.relative_to(root)}: no table-check map; skipped')
+            print(f'{_shown(gen, root)}: no table-check map; skipped')
             continue
         sources = {s['id']: s for s in tomllib.loads((gen/'sources.toml').read_text())['source']}
         config = tomllib.loads(map_path.read_text())
@@ -314,7 +322,7 @@ def main(argv=None):
                 printed = table_rows(extract(readers[path].pages[spec['pdf_page']-1]), spec)
                 with (gen/spec['csv']).open(newline='') as stream:
                     rows = list(csv.DictReader(stream))
-                errors.extend(compare(rows, printed, spec, str(gen.relative_to(root)), conflicts))
+                errors.extend(compare(rows, printed, spec, str(_shown(gen, root)), conflicts))
             except HTTPError as error:
                 if error.code != 403:
                     errors.append(str(error))
@@ -324,7 +332,7 @@ def main(argv=None):
                     unavailable.add(source['url'])
                     missing = True
             except (ValueError, KeyError, OSError, IndexError) as error:
-                errors.append(f'{gen.relative_to(root)}, {spec["csv"]}, page {spec["page"]}: {error}')
+                errors.append(f'{_shown(gen, root)}, {spec["csv"]}, page {spec["page"]}: {error}')
         if len(errors) == before and not missing:
             write_pass(gen)
     for error in errors:
