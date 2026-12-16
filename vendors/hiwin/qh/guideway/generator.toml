@@ -1,6 +1,6 @@
 id = "hiwin.qh.guideway"
 name = "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks"
-version = "0.1.6"
+version = "0.1.5"
 kind = "generator"
 min_host_version = "0.57.0"
 preview_code = "QHH25CA2R640ZAC"
