@@ -308,10 +308,10 @@
     "K2": [
       "qe-block-ports",
       [
-        0,
+        1,
         "distance_mm"
       ],
-      0.9
+      0.6
     ],
     "H2": [
       "qe-block-ports",
@@ -319,23 +319,23 @@
         0,
         "distance_mm"
       ],
-      0.9
+      0.6
     ],
     "H3": [
       "qe-block-ports",
       [
-        0,
+        1,
         "distance_mm"
       ],
-      0.9
+      0.6
     ],
     "K1": [
       "qe-block-ports",
       [
-        0,
+        3,
         "distance_mm"
       ],
-      0.9
+      0.6
     ],
     "L_max": [
       "qe-block",
@@ -485,10 +485,10 @@
     "K2": [
       "qe-block-ports",
       [
-        0,
+        1,
         "distance_mm"
       ],
-      0.9
+      0.6
     ],
     "H2": [
       "qe-block-ports",
@@ -496,23 +496,23 @@
         0,
         "distance_mm"
       ],
-      0.9
+      0.6
     ],
     "H3": [
       "qe-block-ports",
       [
-        0,
+        1,
         "distance_mm"
       ],
-      0.9
+      0.6
     ],
     "K1": [
       "qe-block-ports",
       [
-        0,
+        3,
         "distance_mm"
       ],
-      0.9
+      0.6
     ],
     "L_max": [
       "qe-block",

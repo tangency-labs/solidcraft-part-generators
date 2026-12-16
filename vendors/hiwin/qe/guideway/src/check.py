@@ -487,7 +487,7 @@ def block_port_commands(part, measurement, whole=None, selector=None):
             pairs.append(([x, sy+1, hi[2]-spec['H3']],
                           [x-side*.8, sy, hi[2]-spec['H3']]))
         ty = cy+end*(spec.get('C', 0)/2+spec['K1'])
-        pairs.append(([1, ty, hi[2]], [0, ty, hi[2]-.8]))
+        pairs.append(([1, ty, cap_hi[2]], [0, ty, cap_hi[2]-.8]))
         commands.extend({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': name if whole is not None else part.code, 'point': point} for point in pair]}}
                         for pair in pairs)
@@ -725,9 +725,13 @@ def check(part, design, out, measurement=None, measured=None):
             replies = run_measure(design, port_commands, out, probe_name('qe-block-ports'))
             # Every mouth must exist. Approximate depth is only a topology
             # witness, never a catalog dimension row.
-            witness = measured_depth(replies, len(port_commands), .8)
-            if witness is not None and abs(witness-.8) <= .005:
-                actual.update(ports)
+            for label, indices in [('H2', (0, 4)), ('H3', (1, 2, 5, 6)),
+                                   ('K2', (1, 2, 5, 6)), ('K1', (3, 7))]:
+                if len(replies) != 8:
+                    continue
+                witness = measured_depth([replies[i] for i in indices], len(indices), .8)
+                if witness is not None and abs(witness-.8) <= .005 and label in ports:
+                    actual[label] = ports[label]
         actual['N'] = block_clearance_measurement(part, observed, faces)
         commands = block_depth_commands(part, observed, faces)
         if commands:
