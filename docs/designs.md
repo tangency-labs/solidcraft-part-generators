@@ -100,3 +100,12 @@ generator needs its own code maker before it can be checked this way.
 
 0.55.0 and newer: the first release with `generator.parse`, `generator.insert`, and configuration rules that name features.
 `generator.yml` checks every generator on each supported release nightly.
+
+The proof hook's `drawing(code)` may return `borrowed_drawing`, a dictionary
+with `vendor`, `drawn`, `requested`, and `page` (the printed source page).
+Declare it only when the cited page identifies another size's reused view.
+The verdict names both sizes and treats overlay distances as information only;
+dimension and spec checks still apply. `schematic=True` likewise makes an
+unscaled overlay informational. Without these declarations, ours-to-source
+distance tests the outline against the stroke width (or the filled-band rule).
+Source-to-ours distance lists catalog lines not modeled and never fails a part.

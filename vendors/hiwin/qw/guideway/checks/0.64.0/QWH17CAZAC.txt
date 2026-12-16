@@ -1,0 +1,50 @@
+== QWH17CAZAC
+PASS      one closed block                      spec         1  got          1           [S129 p.129]
+PASS      W                                     spec        50  got    50.0000  +-0.005  [S129 p.129]
+PASS      L                                     spec        51  got    51.0000  +-0.005  [S129 p.129]
+PASS      H                                     spec        17  got    17.0000  +-0.005  [S129 p.129]
+PASS      H1                                    spec       2.5  got     2.5000  +-0.005  [S129 p.129]
+PASS      L1                                    spec        38  got    38.0000  +-0.005  [S129 p.129]
+PASS      nominal mounting hole count           spec         4  got          4           [S129 p.129]
+PASS      M nominal diameter 1                  spec         4  got     4.0000  +-0.005  [S129 p.129]
+PASS      l thread depth 1                      spec         5  got     5.0000  +-0.005  [S129 p.129]
+PASS      M nominal diameter 2                  spec         4  got     4.0000  +-0.005  [S129 p.129]
+PASS      l thread depth 2                      spec         5  got     5.0000  +-0.005  [S129 p.129]
+PASS      M nominal diameter 3                  spec         4  got     4.0000  +-0.005  [S129 p.129]
+PASS      l thread depth 3                      spec         5  got     5.0000  +-0.005  [S129 p.129]
+PASS      M nominal diameter 4                  spec         4  got     4.0000  +-0.005  [S129 p.129]
+PASS      l thread depth 4                      spec         5  got     5.0000  +-0.005  [S129 p.129]
+PASS      T side left                           spec         6  got     6.0000  +-0.005  [S129 p.129] Top face to lower edge of full-width side face, away from bores
+PASS      T side right                          spec         6  got     6.0000  +-0.005  [S129 p.129] Top face to lower edge of full-width side face, away from bores
+PASS      B row 1                               spec        29  got    29.0000  +-0.005  [S129 p.129]
+PASS      B1 left row 1                         spec      10.5  got    10.5000  +-0.005  [S129 p.129]
+PASS      B1 right row 1                        spec      10.5  got    10.5000  +-0.005  [S129 p.129]
+PASS      mounting row alignment 1.2            spec         0  got     0.0000  +-0.005  [S129 p.129]
+PASS      B row 2                               spec        29  got    29.0000  +-0.005  [S129 p.129]
+PASS      B1 left row 2                         spec      10.5  got    10.5000  +-0.005  [S129 p.129]
+PASS      B1 right row 2                        spec      10.5  got    10.5000  +-0.005  [S129 p.129]
+PASS      mounting row alignment 2.2            spec         0  got     0.0000  +-0.005  [S129 p.129]
+PASS      C column 1                            spec        15  got    15.0000  +-0.005  [S129 p.129]
+PASS      mounting column alignment 1           spec         0  got     0.0000  +-0.005  [S129 p.129]
+PASS      C column 2                            spec        15  got    15.0000  +-0.005  [S129 p.129]
+PASS      mounting column alignment 2           spec         0  got     0.0000  +-0.005  [S129 p.129]
+PASS      mounting pattern centered on block    spec         0  got    -0.0000  +-0.005  [S129 p.129] Drawn-only: the side view centers C on L
+PASS      side screw axis count                 spec         2  got          2           [S129 p.129]
+PASS      H3 end 1                              spec         3  got     3.0000  +-0.005  [S129 p.129]
+PASS      K2 end 1                              spec      2.45  got     2.4500  +-0.005  [S129 p.129]
+PASS      H3 end 2                              spec         3  got     3.0000  +-0.005  [S129 p.129]
+PASS      K2 end 2                              spec      2.45  got     2.4500  +-0.005  [S129 p.129]
+PASS      top port count                        spec         0  got          0           [S129 p.129]
+PASS      closed grease fitting                 spec       yes  got        yes           [Model integrity; grease fitting appearance is approximate]
+PASS      grease fitting center X               spec         0  got     0.0000  +-0.005  [S129 p.129] Model integrity; end fitting centered on the block
+PASS      grease fitting end contact            spec         0  got     0.0000  +-0.005  [S129 p.129] Model integrity; end fitting meets the block end face
+PASS      G                                     spec       4.9  got     4.9000  +-0.005  [S129 p.129]
+PASS      H2                                    spec         4  got     4.0000  +-0.005  [S129 p.129]
+GAP       N                                     spec       8.5  got          -           [S129 p.129] DECLARED GAP: assembly dimension: measured on rail-with-blocks codes
+GAP       block_kg                              spec       .12  got          -           [S129 p.129] DECLARED GAP: no cited material density or block material composition
+GAP       support r2_max                        spec       0.4  got          -           [S127 p.127] DECLARED GAP: mating support is not modeled; installation limit, not an inserted-part dimension
+GAP       support E2                            spec         4  got          -           [S127 p.127] DECLARED GAP: mating support is not modeled; installation limit, not an inserted-part dimension
+GAP       t1                                    spec       1.6  got          -           [S125 p.125] DECLARED GAP: accessory feature not modeled
+GAP       t2                                    spec         1  got          -           [S125 p.125] DECLARED GAP: accessory feature not modeled
+GAP       maximum protection projection length  spec        53  got          -           [S126 p.126] DECLARED GAP: screw and lip projection not modeled
+41/41 passed, 7 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,71 @@
+== WER27R101C
+PASS      one closed rail                        spec         1  got          1           [S1 G99TE24-2410 printed p.73]
+PASS      transverse minimum datum               spec       -21  got   -21.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Section datum: width center at rail underside
+PASS      transverse maximum datum               spec        21  got    21.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Section datum: width center at rail underside
+PASS      vertical minimum datum                 spec         0  got     0.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Section datum: width center at rail underside
+PASS      vertical maximum datum                 spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Section datum: width center at rail underside
+PASS      WR                                     spec        42  got    42.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      rail length                            spec       101  got   101.0000  +-0.005  [S1 G99TE24-2410 printed p.72 Table 2-3-20]
+PASS      HR                                     spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      vertical cylindrical walls             spec         8  got          8           [S1 G99TE24-2410 printed p.73]
+PASS      other cylindrical walls                spec         0  got          0           [S1 G99TE24-2410 printed p.73]
+PASS      counterbore floor measurements         spec         4  got          4           [S1 G99TE24-2410 printed p.73]
+PASS      station 1 left coaxial walls           spec         2  got          2           [S1 G99TE24-2410 printed p.73]
+PASS      station 1 left d                       spec       4.5  got     4.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 1 left D                       spec       7.5  got     7.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 1 left transverse position     spec       -12  got   -12.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 1 left longitudinal position   spec      20.5  got    20.5000  +-0.005  [S1 G99TE24-2410 printed p.72 Table 2-3-20]
+PASS      station 1 left h                       spec       5.3  got     5.3000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 1 right coaxial walls          spec         2  got          2           [S1 G99TE24-2410 printed p.73]
+PASS      station 1 right d                      spec       4.5  got     4.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 1 right D                      spec       7.5  got     7.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 1 right transverse position    spec        12  got    12.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 1 right longitudinal position  spec      20.5  got    20.5000  +-0.005  [S1 G99TE24-2410 printed p.72 Table 2-3-20]
+PASS      station 1 right h                      spec       5.3  got     5.3000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 2 left coaxial walls           spec         2  got          2           [S1 G99TE24-2410 printed p.73]
+PASS      station 2 left d                       spec       4.5  got     4.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 2 left D                       spec       7.5  got     7.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 2 left transverse position     spec       -12  got   -12.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 2 left longitudinal position   spec      80.5  got    80.5000  +-0.005  [S1 G99TE24-2410 printed p.72 Table 2-3-20]
+PASS      station 2 left h                       spec       5.3  got     5.3000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 2 right coaxial walls          spec         2  got          2           [S1 G99TE24-2410 printed p.73]
+PASS      station 2 right d                      spec       4.5  got     4.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 2 right D                      spec       7.5  got     7.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 2 right transverse position    spec        12  got    12.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 2 right longitudinal position  spec      80.5  got    80.5000  +-0.005  [S1 G99TE24-2410 printed p.72 Table 2-3-20]
+PASS      station 2 right h                      spec       5.3  got     5.3000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      unmatched cylindrical walls            spec         0  got          0           [S1 G99TE24-2410 printed p.73]
+PASS      station 1 WB                           spec        24  got    24.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 2 WB                           spec        24  got    24.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      station 2 P                            spec        60  got    60.0000  +-0.005  [S1 G99TE24-2410 printed p.72 Table 2-3-20]
+PASS      first E                                spec      20.5  got    20.5000  +-0.5    [S1 G99TE24-2410 printed p.72 Table 2-3-20] Printed standard E tolerance +/-0.5 mm; equal ends selected for non-standard lengths
+PASS      last E                                 spec      20.5  got    20.5000  +-0.5    [S1 G99TE24-2410 printed p.72 Table 2-3-20] Printed standard E tolerance +/-0.5 mm; equal ends selected for non-standard lengths
+GAP       rail kg/m                              spec       4.7  got          -           [S1 G99TE24-2410 printed p.73] DECLARED GAP: no cited material density; mass not checked
+GAP       raceway outline                        spec         -  got          -           [S1 G99TE24-2410 printed p.73] DECLARED GAP: drawn-only section features not yet modeled or measured
+PASS      bolt cap count                         spec         4  got          4           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 1 -1: located body            spec         1  got          1           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 1 -1: cap_D                   spec      7.65  got     7.6500  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 1 -1: cap_D longitudinal      spec      7.65  got     7.6500  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 1 -1: cap_H                   spec       1.1  got     1.1000  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 1 -1: top seating             spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13] Top flush with rail; cap represented before press-fit deformation
+PASS      bolt cap 1 -1: closed                  spec      True  got       True           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 1 1: located body             spec         1  got          1           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 1 1: cap_D                    spec      7.65  got     7.6500  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 1 1: cap_D longitudinal       spec      7.65  got     7.6500  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 1 1: cap_H                    spec       1.1  got     1.1000  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 1 1: top seating              spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13] Top flush with rail; cap represented before press-fit deformation
+PASS      bolt cap 1 1: closed                   spec      True  got       True           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 2 -1: located body            spec         1  got          1           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 2 -1: cap_D                   spec      7.65  got     7.6500  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 2 -1: cap_D longitudinal      spec      7.65  got     7.6500  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 2 -1: cap_H                   spec       1.1  got     1.1000  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 2 -1: top seating             spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13] Top flush with rail; cap represented before press-fit deformation
+PASS      bolt cap 2 -1: closed                  spec      True  got       True           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 2 1: located body             spec         1  got          1           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 2 1: cap_D                    spec      7.65  got     7.6500  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 2 1: cap_D longitudinal       spec      7.65  got     7.6500  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 2 1: cap_H                    spec       1.1  got     1.1000  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      bolt cap 2 1: top seating              spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13] Top flush with rail; cap represented before press-fit deformation
+PASS      bolt cap 2 1: closed                   spec      True  got       True           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+PASS      unmatched bolt caps                    spec         0  got          0           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
+67/67 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -55,7 +55,7 @@ def tables(design: str) -> dict:
     derived += [("other_pair_types", pair_types)] + [(f"other_pairs_{t}", sorted(p.split(":", 1)[1] for p in their_pairs if p.split(":")[0] == t)) for t in pair_types]
     derived += [("other_only_types", sorted(their_types - (mytypes - {"HFSR5"} if not other else mytypes)))]
     where = "p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)" if other else "p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688)"
-    params += [[n, "|".join(v), "", "S33" if other else "S1", where, "labelled"] for n, v in derived]
+    params += [[n, "|".join(v), "", "S33" if other else "S1", where, "labeled"] for n, v in derived]
     params += [["not_sold_types", "|".join(sorted({r["type"] for r in not_sold})), "",
                 "|".join(sorted({r["source"] for r in not_sold})),
                 "; ".join(sorted({r["page"] for r in not_sold})), "published"]]
@@ -64,7 +64,7 @@ def tables(design: str) -> dict:
     milled = [["key", "size", "base", "axis", "mill", "a", "t", "source", "page", "status"]] + [
         [k, p.size, p.base, p.mill_axis, repr(p.mill), repr(p.size_a), repr(p.size_t), p.page.split(" ", 1)[0], p.edition + p.page.split(" ", 1)[1], "verified"]
         for k, p in sorted(ext.P.items()) if p.mill_axis and k in mykeys]
-    params += [["milled_sizes", "|".join(sorted(p.size for p in ext.P.values() if p.mill_axis)), "", "S35", "p.2690 product table", "labelled"]]
+    params += [["milled_sizes", "|".join(sorted(p.size for p in ext.P.values() if p.mill_axis)), "", "S35", "p.2690 product table", "labeled"]]
     out = {"sections.csv": sections, "types.csv": types, "params.csv": params}
     if other:
         header = ["key", "type", "size", "message", "source", "page", "status"]

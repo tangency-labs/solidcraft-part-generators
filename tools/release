@@ -16,19 +16,20 @@ packed and the release is refused. Out come, in DIR (default dist/):
   <library>-card-<version>.png    the card picture (library.toml `card`, runtime/card.py), pinned in the manifest as release.artwork
   <publisher>/<library>.json      the manifest to add as libraries/<publisher>/<library>.json in tangency-labs/solidcraft-parts,
                                   checked against schema/parts-library.schema.json
-The zip is reproducible for the same designs: sorted entries, fixed timestamps (the commit time) and modes.
+The zip is reproducible for the same designs: sorted entries, fixed timestamps (SOURCE_DATE_EPOCH or 1980-01-01 UTC) and modes.
 --tag must be v<version> when given (CI passes the pushed tag); --commit records the commit the tag points to.
 
 The listing in the parts index (runtime/index_listing.py), instead of packing:
   --check-index           fail when the index lists an older release than the newest published one and no pull request lists it
   --open-index-pr FILE    move the listing to the manifest FILE (the release's <library>.json): a new commit on the ONE open
                           listing pull request (it keeps its number and review), or a new pull request if none is open"""
-import argparse, contextlib, datetime, hashlib, io, json, os, re, shlex, shutil, subprocess, sys, tomllib, zipfile
+import argparse, contextlib, hashlib, io, json, os, re, shlex, shutil, sys, tomllib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from runtime import registry, provenance, sc, model, card
 from runtime.schema import validate
+from runtime.archive import source_epoch, write_zip
 
 # The parts index's own rules for a "folder" asset (tangency-labs/solidcraft-parts scripts/check.py), checked before writing.
 PART_EXTS = {".sc", ".solidcraft", ".step", ".stp", ".stl", ".3mf", ".obj", ".glb", ".gltf"}
@@ -36,6 +37,7 @@ SIDE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".md", ".txt", ".pdf", ".
 SIDE_NAMES = {"license", "licence", "copying", "notice", "readme", "authors", "changelog"}
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ap.add_argument("--notes", metavar="FILE", help="write GitHub release notes from tags without building assets")
 ap.add_argument("--out", default=str(ROOT / "dist"))
 ap.add_argument("--tag")
 ap.add_argument("--commit")
@@ -43,6 +45,15 @@ ap.add_argument("--keep", action="store_true", help="keep the unpacked folder ne
 ap.add_argument("--check-index", action="store_true", help="check the parts index lists the newest release (or a PR does)")
 ap.add_argument("--open-index-pr", metavar="MANIFEST", help="update the open parts index listing pull request (or open one) for this release manifest")
 a = ap.parse_args()
+
+if a.notes:
+    from runtime.release_notes import render
+    try:
+        target = a.tag or "v" + tomllib.loads((ROOT / "library.toml").read_text())["version"]
+        Path(a.notes).write_text(render(ROOT, target), encoding="utf-8")
+    except (subprocess.CalledProcessError, ValueError, OSError) as error:
+        raise SystemExit(f"release notes failed: {error}")
+    sys.exit(0)
 
 lib = tomllib.loads((ROOT / "library.toml").read_text())
 if (a.open_index_pr and not a.check_index and os.environ.get("GITHUB_ACTIONS")
@@ -150,7 +161,7 @@ lines = [f"# {lib['name']}", "", lib["description"], "",
          f"Version {ver}, built with SolidCraft {sc.VER}. Every part here is generated from the manufacturer's published catalog",
          "dimensions by the generators in " + lib["homepage"] + ", and each one passed its generator's automatic spec check on the very",
          "file shipped. Each folder's README.md says which catalog pages its numbers come from, how they were verified, and what is",
-         "not guaranteed (appearance details such as colours and unprinted chamfers).", "",
+         "not guaranteed (appearance details such as colors and unprinted chamfers).", "",
          "| Folder | Generator | Level | Parts |", "|---|---|---|---|"]
 for v, f, g, level, n in rows:
     lines.append(f"| {v}/{f} | `{g.id}` {g.manifest['version']} | {level} | {n} |")
@@ -160,7 +171,7 @@ if packages:
               "library, or copy one package folder into SolidCraft's generators folder."]
 lines += ["", "Manufacturer names and ordering codes are used only to say what each part is. This library is not made, endorsed or",
           "checked by the manufacturers. No manufacturer CAD file was used to make it.", "",
-          f"Licence: {lib['license']} (LICENSE)."]
+          f"License: {lib['license']} (LICENSE)."]
 (top / "README.md").write_text("\n".join(lines) + "\n")
 shutil.copyfile(ROOT / "LICENSE", top / "LICENSE")
 
@@ -181,25 +192,16 @@ for p in files:
 if problems:
     raise SystemExit("\n".join(problems))
 
-# reproducible zip: the commit time, sorted entries, fixed modes
-epoch = os.environ.get("SOURCE_DATE_EPOCH") or subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%ct"],
-                                                              capture_output=True, text=True).stdout.strip() or "315532800"
-when = datetime.datetime.fromtimestamp(max(int(epoch), 315532800), datetime.timezone.utc).timetuple()[:6]
+# Preserve explicit directory entries and the existing library layout.
 zpath = out / asset
-with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-    dirs = sorted({p.relative_to(stage).parent for p in files} | {Path(lib["folder"])})
-    seen = set()
-    for d in dirs:
-        for i in range(1, len(d.parts) + 1):
-            dd = Path(*d.parts[:i]).as_posix() + "/"
-            if dd not in seen:
-                seen.add(dd)
-                zi = zipfile.ZipInfo(dd, when); zi.external_attr = (0o40755 << 16) | 0x10
-                z.writestr(zi, b"")
-    for p in files:
-        zi = zipfile.ZipInfo(p.relative_to(stage).as_posix(), when)
-        zi.external_attr = 0o100644 << 16; zi.compress_type = zipfile.ZIP_DEFLATED
-        z.writestr(zi, p.read_bytes(), compresslevel=9)
+directories = set()
+for p in files:
+    parent = p.relative_to(stage).parent
+    for i in range(1, len(parent.parts) + 1):
+        directories.add(Path(*parent.parts[:i]).as_posix() + "/")
+directories.add(lib["folder"] + "/")
+write_zip(zpath, {p.relative_to(stage).as_posix(): p.read_bytes() for p in files},
+          source_epoch(), directories)
 digest = hashlib.sha256(zpath.read_bytes()).hexdigest()
 (out / (asset + ".sha256")).write_text(f"{digest}  {asset}\n")
 
