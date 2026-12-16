@@ -3,7 +3,7 @@ name = "HIWIN QE quiet low-profile guideway"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
-preview_code = "QEH15CAZAC"
+preview_code = "QEH25CA2R400ZAC"
 
 [entry]
 parse = "guideway:parse"
