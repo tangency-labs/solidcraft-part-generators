@@ -97,6 +97,30 @@ def flange_depth(faces, point, diameter, top, bottom):
     return None
 
 
+def with_side_bounds(faces, edges, box):
+    """Give each full-width side face the extent of its own edges.
+
+    SolidCraft reports no bounding box for a face, and the centroid of a side
+    face moves with the screw holes in it. Straight edges in the side plane
+    are exact, so they bound the face from the top chamfer to the step at T.
+    """
+    if not box:
+        return faces
+    lo, hi = box['min'], box['max']
+    result = []
+    for face in faces:
+        normal, center = face.get('plane_normal'), face.get('centroid')
+        if normal and center and abs(normal[0]) > .999 and min(abs(center[0] - lo[0]), abs(center[0] - hi[0])) < TOL:
+            points = [point for edge in edges
+                      for point in (edge.get('start'), edge.get('mid'), edge.get('end'))
+                      if point and all(abs(q[0] - center[0]) < TOL for q in (edge['start'], edge['mid'], edge['end']))]
+            if points:
+                face = dict(face, bbox=dict(min=[min(q[i] for q in points) for i in range(3)],
+                                            max=[max(q[i] for q in points) for i in range(3)]))
+        result.append(face)
+    return result
+
+
 def side_depth(faces, lo, hi, sign):
     """Lower extent of the full-width X-normal side, within the steel body.
 
@@ -414,9 +438,13 @@ def check(part, design, out):
         names = ['Rail'] + [block for block, _ in body_names(part)]
     commands = [{'command': 'inspect.measure', 'params': {}}]
     commands += [{'command': 'model.faces', 'params': {'body': name}} for name in names]
+    steel = [name for name in names if name != 'Rail']
+    commands += [{'command': 'model.edges', 'params': {'body': name}} for name in steel]
     result = run_measure(design, commands, out, 'qw')
     bodies = {b.get('name'): b for b in result[0].get('bodies', [])}
     faces = {name: reply['faces'] for name, reply in zip(names, result[1:])}
+    for name, reply in zip(steel, result[1 + len(names):]):
+        faces[name] = with_side_bounds(faces[name], reply['edges'], bodies.get(name, {}).get('bbox'))
 
     def only(name):
         return {'bodies': [bodies[name]] if name in bodies else []}

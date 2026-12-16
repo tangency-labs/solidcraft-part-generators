@@ -266,6 +266,20 @@ def fake_block(part, start=0.0):
     return {'bodies': [block]}, faces, nipple
 
 
+def side_edges(faces):
+    """The four straight edges of each full-width side face, as model.edges reports them."""
+    edges = []
+    for face in faces:
+        if 'bbox' not in face:
+            continue
+        lo, hi = face['bbox']['min'], face['bbox']['max']
+        corners = [(lo[1], lo[2]), (hi[1], lo[2]), (hi[1], hi[2]), (lo[1], hi[2])]
+        for a, b in zip(corners, corners[1:] + corners[:1]):
+            edges.append(dict(start=[lo[0], *a], end=[lo[0], *b],
+                              mid=[lo[0], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2]))
+    return edges
+
+
 def all_block_codes():
     for size in qw.RAILS:
         for family, flange in [('H', 'A'), ('W', 'C')]:
@@ -625,15 +639,25 @@ class QWMeasurementTests(unittest.TestCase):
         self.assertEqual(self.check.body_names(part), [('Block', 'Nipple'), ('Block (2)', 'Nipple (2)')])
         rail_measure, rail_faces = fake_rail(dataclasses.replace(part, kind='rail'))
         bodies = [dict(rail_measure['bodies'][0], name='Rail')]
-        replies = [{'faces': rail_faces}]
+        replies, edges = [{'faces': rail_faces}], []
         for (block, nipple), y in zip(self.check.body_names(part), part.block_starts()):
             measurement, faces, fitting = fake_block(dataclasses.replace(part, kind='block', length=0, count=0), y)
             bodies += [dict(measurement['bodies'][0], name=block), dict(fitting, name=nipple)]
-            replies.append({'faces': faces})
+            # SolidCraft reports no bounding box for a face; the side step comes from the edges.
+            replies.append({'faces': [{k: v for k, v in f.items() if k != 'bbox'} for f in faces]})
+            edges.append({'edges': side_edges(faces)})
         original = self.check.run_measure
-        self.check.run_measure = lambda *args: [{'bodies': bodies}] + replies
+        self.check.run_measure = lambda *args: [{'bodies': bodies}] + replies + edges
         try:
             self.assertEqual(self.failures(self.check.check(part, 'design', 'out')), [])
+            for edge in edges[0]['edges']:
+                for key in ('start', 'mid', 'end'):
+                    edge[key] = [edge[key][0], edge[key][1], edge[key][2] + (.2 if edge[key][2] < 13 else 0)]
+            self.assertEqual(set(self.failures(self.check.check(part, 'design', 'out'))),
+                             {'block 1: T side left', 'block 1: T side right'})
+            edges[0]['edges'] = []
+            self.assertEqual(set(self.failures(self.check.check(part, 'design', 'out'))),
+                             {'block 1: T side left', 'block 1: T side right'})
         finally:
             self.check.run_measure = original
 
