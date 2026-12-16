@@ -53,6 +53,15 @@ def tables(design):
     selected = [r for r in rows if r['type'] in types]
     result += [[r['type'] + r['size'], r['bore_mm'], r['outer_mm'], r['lengths_mm'],
                 r['source'], r['page']] for r in selected]
+    if design == 'ofb-bronze-straight':
+        from .end_details import details
+        labels = {r['dimension']: r for r in details('SHBZ')}
+        values = [format((float(labels[k]['lower']) + float(labels[k]['upper']))/2, 'g')
+                  for k in ('bore end rounds (2)', 'outside end chamfer',
+                            'inlet guide axial length')]
+        result[0] += ['end_r', 'end_c', 'guide_l', 'note']
+        for output in result[1:]:
+            output += values + ['S449 section view: midpoint printed end ranges; right outside guide 15 deg']
     if design == 'ofb-straight':
         from .end_details import details
         guide = next(r for r in details('MPBZU') if r['dimension'] ==

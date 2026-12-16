@@ -29,4 +29,4 @@ negative_examples = ["HBLFS6", "HNTT8-6"]
 type = { choices = ["MPBZ", "MPBZU", "SHBZ", "SHBR", "SHFZ", "MPTZ", "MPTSZ", "MPTNZ", "SHTZ", "SHTNZ", "MPGZ", "MPKZ", "MPTP", "MPTNP"] }
 
 [guarantee]
-not_guaranteed = ["MPBZU inlet guide axial depth is appearance, approximate (0.5 mm); no depth is printed.", "Except for the MPBZU guide diameter, printed end treatments and guides remain unmodeled GAP rows. Midpoint MPBZU end radii overlap on the smallest walls; smaller values within the printed bands are needed.", "Graphite distribution and surface texture are not modeled.", "Other US types are valid types, not modeled.", "No mass or density is assumed."]
+not_guaranteed = ["MPBZU inlet guide axial depth is appearance, approximate (0.5 mm); no depth is printed.", "Except for SHBZ/SHBR end treatments and the MPBZU guide diameter, printed end treatments and guides remain unmodeled GAP rows. Midpoint MPBZU end radii overlap on the smallest walls; smaller values within the printed bands are needed.", "Graphite distribution and surface texture are not modeled.", "Other US types are valid types, not modeled.", "No mass or density is assumed."]

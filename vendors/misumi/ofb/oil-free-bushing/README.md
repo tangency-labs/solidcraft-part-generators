@@ -22,7 +22,10 @@ insertion and spec checks run in CI; no Checked or Reviewed status is claimed.
 
 The MPBZU outside inlet guide uses the printed nominal D minus 0.05 to
 0.03 mm diameter limits and an approximate 0.5 mm axial depth. Its diameter
-is measured from the inserted part. Other printed end treatments and guides
+is measured from the inserted part. SHBZ/SHBR use one revolved closed
+section with both bore rounds, the left outside chamfer, and the right
+15-degree outside guide, at the midpoints of the printed ranges. Their
+end-specific tangent circles are checked independently. Other printed end treatments and guides
 remain sourced GAP rows and require implementation. Graphite
 patterns and surface texture are omitted.
 

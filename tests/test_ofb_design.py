@@ -197,13 +197,16 @@ class BronzeDesign(unittest.TestCase):
             cylinders = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
             self.assertEqual([c['name'] for c in cylinders],
                              ['Barrel', 'Shoulder', 'ThroughBore'] if 'SHFZ' in kinds
-                             else ['Barrel', 'ThroughBore'])
-            self.assertEqual(cylinders[-1]['operation'], 'cut')
-            self.assertEqual(cylinders[-1]['height'], 'length+2')
+                             else [])
+            if cylinders:
+                self.assertEqual(cylinders[-1]['operation'], 'cut')
+                self.assertEqual(cylinders[-1]['height'], 'length+2')
+            else:
+                self.assertEqual(sum(c['command'] == 'solid.revolve' for c in commands), 1)
             if 'SHFZ' in kinds:
                 self.assertEqual(cylinders[1]['operation'], 'add')
                 self.assertEqual(cylinders[1]['base'], [0, 0, 0])
-            # No edge rounds are authored: there are no adjacent fillets to collide.
+            # End rounds are in the half-section, without separate fillet features.
             self.assertFalse(any('fillet' in c['command'] for c in commands))
         self.assertEqual(len(owners), len(bronze_sizes))
         self.assertTrue(all(len(value) == 1 for value in owners.values()))

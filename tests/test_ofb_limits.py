@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1] / 'vendors/misumi/ofb/oil-free-bushin
 UNITS = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad', 'kg', 'g', 's'}
 # Numeric arguments used by the current cylinder recipes. Text labels, body
 # names and enum values are deliberately excluded from expression scanning.
-NUMERIC = {'diameter', 'height', 'base', 'radius', 'distance', 'angle', 'length', 'width', 'corner', 'points'}
+NUMERIC = {'diameter', 'height', 'base', 'radius', 'distance', 'angle', 'length', 'width', 'corner', 'points', 'start', 'through', 'end'}
 BUILTINS = UNITS | {'pi', 'sqrt', 'sin', 'cos', 'tan', 'abs', 'min', 'max'}
 
 
@@ -84,6 +84,7 @@ class InsertionLimits(unittest.TestCase):
                 self.assertEqual({c['command'] for c in commands if c['command'].startswith('solid.')},
                                  ({'solid.cylinder', 'solid.box'} if folder.name.startswith('ofb-compact')
                                   else {'solid.cylinder', 'solid.extrude'} if folder.name == 'ofb-square'
+                                  else {'solid.revolve'} if folder.name == 'ofb-bronze-straight'
                                   else {'solid.cylinder'}))
 
     def test_reader_outputs_and_table_cells(self):

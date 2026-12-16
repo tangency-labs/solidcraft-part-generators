@@ -83,7 +83,7 @@ Sources hash: `sha256:74a020acb79dce9b0d1537a7a5d9a987d1b7da72f62046585b02df2cdf
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - MPBZU inlet guide axial depth is appearance, approximate (0.5 mm); no depth is printed.
-- Except for the MPBZU guide diameter, printed end treatments and guides remain unmodeled GAP rows. Midpoint MPBZU end radii overlap on the smallest walls; smaller values within the printed bands are needed.
+- Except for SHBZ/SHBR end treatments and the MPBZU guide diameter, printed end treatments and guides remain unmodeled GAP rows. Midpoint MPBZU end radii overlap on the smallest walls; smaller values within the printed bands are needed.
 - Graphite distribution and surface texture are not modeled.
 - Other US types are valid types, not modeled.
 - No mass or density is assumed.

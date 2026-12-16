@@ -6,7 +6,7 @@
         "name": "part_type",
         "expression": "SHBZ",
         "unit": "text",
-        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+        "comment": "S449 p.449; mid-band fits and printed end details"
       }
     },
     {
@@ -15,7 +15,7 @@
         "name": "size_code",
         "expression": "5",
         "unit": "text",
-        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+        "comment": "S449 p.449; mid-band fits and printed end details"
       }
     },
     {
@@ -24,7 +24,7 @@
         "name": "bore_d",
         "expression": "5.0160",
         "unit": "mm",
-        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+        "comment": "S449 p.449; mid-band fits and printed end details"
       }
     },
     {
@@ -33,7 +33,7 @@
         "name": "outer_d",
         "expression": "9.0105",
         "unit": "mm",
-        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+        "comment": "S449 p.449; mid-band fits and printed end details"
       }
     },
     {
@@ -42,7 +42,7 @@
         "name": "length",
         "expression": "8",
         "unit": "mm",
-        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+        "comment": "S449 p.449; mid-band fits and printed end details"
       }
     },
     {
@@ -52,33 +52,175 @@
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "parameters.add",
       "params": {
-        "diameter": "outer_d",
-        "height": "length-0.2",
-        "base": [
-          0,
-          0,
-          0
-        ],
-        "axis": "X",
-        "name": "Barrel",
-        "body_name": "Bushing"
+        "name": "end_r",
+        "expression": "1.25",
+        "unit": "mm",
+        "comment": "S449 p.449 section view; midpoint of printed range"
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "parameters.add",
       "params": {
-        "diameter": "bore_d",
-        "height": "length+2",
-        "base": [
-          -1,
-          0,
-          0
+        "name": "end_c",
+        "expression": "0.4",
+        "unit": "mm",
+        "comment": "S449 p.449 section view; midpoint of printed range"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "guide_l",
+        "expression": "1.75",
+        "unit": "mm",
+        "comment": "S449 p.449 section view; midpoint of printed range"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "EndSection"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "end_r",
+            "bore_d/2"
+          ],
+          [
+            "length-0.2-end_r",
+            "bore_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "length-0.2-end_r",
+          "bore_d/2"
         ],
+        "through": [
+          "length-0.2-end_r+end_r/sqrt(2)",
+          "bore_d/2+end_r-end_r/sqrt(2)"
+        ],
+        "end": [
+          "length-0.2",
+          "bore_d/2+end_r"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2",
+            "bore_d/2+end_r"
+          ],
+          [
+            "length-0.2",
+            "outer_d/2-guide_l*tan(15 deg)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2",
+            "outer_d/2-guide_l*tan(15 deg)"
+          ],
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ],
+          [
+            "end_c",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "end_c",
+            "outer_d/2"
+          ],
+          [
+            0,
+            "outer_d/2-end_c"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "outer_d/2-end_c"
+          ],
+          [
+            0,
+            "bore_d/2+end_r"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          0,
+          "bore_d/2+end_r"
+        ],
+        "through": [
+          "end_r-end_r/sqrt(2)",
+          "bore_d/2+end_r-end_r/sqrt(2)"
+        ],
+        "end": [
+          "end_r",
+          "bore_d/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": "EndSection",
         "axis": "X",
-        "operation": "cut",
-        "name": "ThroughBore"
+        "angle": "360 deg",
+        "name": "PrintedEndSection",
+        "body_name": "Bushing"
       }
     },
     {

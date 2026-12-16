@@ -67,15 +67,17 @@ class BronzeChecks(unittest.TestCase):
         for code in samples():
             with self.subTest(code=code):
                 measurement, faces = self.geometry(code)
+                from test_ofb_end_measure import edges_for
                 rows = evaluate(code, measurement, faces,
                                 float(catalogue(code)['flange_t_mm']) - .05
-                                if code.startswith('SHFZ') else None).rows
+                                if code.startswith('SHFZ') else None,
+                                edges=edges_for(measurement, faces) if not code.startswith('SHFZ') else []).rows
                 self.assertFalse(any(r[0] is False for r in rows))
                 gaps = {r[1] for r in rows if r[0] == 'GAP'}
                 expected = {'bore end rounds (2)', 'inlet guide angle', 'inlet guide axial length'}
                 expected |= ({'flange outer chamfers (2)', 'shoulder root round'}
                              if code.startswith('SHFZ') else {'outside end chamfer'})
-                self.assertEqual(gaps, expected)
+                self.assertEqual(gaps, expected if code.startswith('SHFZ') else set())
                 self.assertTrue(all(r[5] == 'S449 2019 US p.449' for r in rows))
 
     def test_missing_geometry_fails_real_checks(self):
@@ -132,6 +134,8 @@ class BronzeChecks(unittest.TestCase):
             else:
                 expected['outside end chamfer'] = 'C0.3 to C0.5 mm'
             for label, printed in expected.items():
+                if not code.startswith('SHFZ'):
+                    continue
                 self.assertEqual(rows[label][0], 'GAP')
                 self.assertEqual(rows[label][2], printed)
                 self.assertEqual(rows[label][5], 'S449 2019 US p.449')
