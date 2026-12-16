@@ -27,7 +27,7 @@ maintainer review; no check records or preview are supplied here.
 
 ## Gaps
 
-Drawn-only profiles, flange thickness T, rail mounting bolts, mass and drawing
+Drawn-only profiles, rail mounting bolts, mass and drawing
 overlays remain declared GAPs. No density is assumed. RGW outer four bores use printed T1;
 the two center nominal M bores open into the rail channel (p.168 end view).
 Center thread depth and the wider lower bore diameter are not printed and
@@ -46,3 +46,8 @@ codes, unsupported precision/preload combinations, unknown accessories and
 counts outside the explicit recipes are refused with catalog-specific rules.
 E, E2 and RC special geometry is not modeled. No additional part types are
 claimed by the design templates.
+
+T is checked independently on both steel side steps; RGW T1 is also checked
+at both flange undersides. Side setback (1% of W) and lower RGW body width
+(64% of W) are appearance, approximate from the catalog outline. W is the
+full width above the step.

@@ -4,6 +4,24 @@ from runtime.table import read_csv, num
 from .catalogue import DATA
 
 
+def side_depths(box, faces, side):
+    """Downward ledges on one outer side; bore floors face upward."""
+    if not box:
+        return []
+    lo, hi = box['min'], box['max']
+    middle = (lo[1]+hi[1])/2
+    width = hi[1]-lo[1]
+    depths = []
+    for face in faces:
+        normal = face.get('plane_normal')
+        point = face.get('point') or face.get('centroid')
+        if (normal and point and normal[2] < -.999
+                and side*(point[1]-middle) > .3*width
+                and lo[2]+.005 < point[2] < hi[2]-.005):
+            depths.append(hi[2]-point[2])
+    return depths
+
+
 def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(), channel_margins=()):
     """Only body bounds and measured cylinder axes supply actual dimensions."""
     measured = measurement['bodies']
@@ -198,14 +216,19 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                          and r['series'] == part.series and r['load'] == part.load)
         for i in range(part.n_blocks):
             body = f'Block {i+1}'
-            for key in ('T', 'block_kg'):
+            for side, sign in (('left', -1), ('right', 1)):
+                depths = side_depths(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign)
+                rows.num(body+' T '+side+' side step', num(block_row['T']),
+                         min(depths) if depths else None, .005, block_row['source']+' '+block_row['page'])
+                if part.series == 'RGW':
+                    rows.num(body+' T1 '+side+' flange underside', part.block['M_depth'],
+                             max(depths) if len(depths) >= 2 else None, .005, block_source)
+            for key in ('block_kg',):
                 omission(body+' '+key, num(block_row[key]), body,
                          block_row['source']+' '+block_row['page'],
                          'Mass not represented: roller tracks and internal reliefs are omitted; '
                          'block end components are approximate envelopes with no material split. '
-                         'No cited density or mass match is claimed.' if key == 'block_kg'
-                         else 'Printed T feature is not modeled; nominal bore depth is checked separately '+
-                         ('against T1, not T.' if part.series == 'RGW' else 'against l, not T.'))
+                         'No cited density or mass match is claimed.')
     if part.block:
         detail = next(r for r in supplement if r['size'] == part.size
                       and r['series'] == part.series and r['load'] == part.load)

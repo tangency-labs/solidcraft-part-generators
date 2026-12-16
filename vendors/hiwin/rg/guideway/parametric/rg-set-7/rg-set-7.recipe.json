@@ -3,6 +3,33 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "side_t",
+        "expression": "9.5",
+        "unit": "mm",
+        "comment": "S17 pp.166/168: printed T; side setback and lower flange width are appearance, approximate from drawing outlines"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "side_in",
+        "expression": "block_width*0.01",
+        "unit": "mm",
+        "comment": "S17 pp.166/168: printed T; side setback and lower flange width are appearance, approximate from drawing outlines"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_in",
+        "expression": "0",
+        "unit": "mm",
+        "comment": "S17 pp.166/168: printed T; side setback and lower flange width are appearance, approximate from drawing outlines"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "aux_h3",
         "expression": "10.1",
         "unit": "mm",
@@ -332,6 +359,78 @@
     {
       "command": "solid.box",
       "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(0-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 left side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(0-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 left flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(0-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-side_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 right side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(0-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-flange_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 right flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
         "length": "(block_length-body_length)/2",
         "width": "block_width",
         "height": "block_height-block_bottom",
@@ -561,6 +660,78 @@
         "operation": "new",
         "body_name": "Block 2",
         "name": "Block 2"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(1-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2"
+        ],
+        "name": "Block 2 left side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(1-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2"
+        ],
+        "name": "Block 2 left flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(1-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-side_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2"
+        ],
+        "name": "Block 2 right side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(1-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-flange_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2"
+        ],
+        "name": "Block 2 right flange underside"
       }
     },
     {
@@ -800,6 +971,78 @@
     {
       "command": "solid.box",
       "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(2-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 3"
+        ],
+        "name": "Block 3 left side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(2-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 3"
+        ],
+        "name": "Block 3 left flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(2-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-side_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 3"
+        ],
+        "name": "Block 3 right side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(2-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-flange_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 3"
+        ],
+        "name": "Block 3 right flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
         "length": "(block_length-body_length)/2",
         "width": "block_width",
         "height": "block_height-block_bottom",
@@ -1029,6 +1272,78 @@
         "operation": "new",
         "body_name": "Block 4",
         "name": "Block 4"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(3-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 4"
+        ],
+        "name": "Block 4 left side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(3-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 4"
+        ],
+        "name": "Block 4 left flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(3-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-side_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 4"
+        ],
+        "name": "Block 4 right side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(3-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-flange_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 4"
+        ],
+        "name": "Block 4 right flange underside"
       }
     },
     {
@@ -1268,6 +1583,78 @@
     {
       "command": "solid.box",
       "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(4-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 5"
+        ],
+        "name": "Block 5 left side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(4-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 5"
+        ],
+        "name": "Block 5 left flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(4-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-side_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 5"
+        ],
+        "name": "Block 5 right side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(4-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-flange_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 5"
+        ],
+        "name": "Block 5 right flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
         "length": "(block_length-body_length)/2",
         "width": "block_width",
         "height": "block_height-block_bottom",
@@ -1502,6 +1889,78 @@
     {
       "command": "solid.box",
       "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(5-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 6"
+        ],
+        "name": "Block 6 left side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(5-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 6"
+        ],
+        "name": "Block 6 left flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(5-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-side_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 6"
+        ],
+        "name": "Block 6 right side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(5-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-flange_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 6"
+        ],
+        "name": "Block 6 right flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
         "length": "(block_length-body_length)/2",
         "width": "block_width",
         "height": "block_height-block_bottom",
@@ -1731,6 +2190,78 @@
         "operation": "new",
         "body_name": "Block 7",
         "name": "Block 7"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(6-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 7"
+        ],
+        "name": "Block 7 left side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(6-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 7"
+        ],
+        "name": "Block 7 left flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(6-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-side_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 7"
+        ],
+        "name": "Block 7 right side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(6-(7-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-flange_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 7"
+        ],
+        "name": "Block 7 right flange underside"
       }
     },
     {
@@ -2595,7 +3126,9 @@
           "aux_g",
           "aux_h2",
           "aux_h3",
-          "center_depth"
+          "center_depth",
+          "side_t",
+          "flange_in"
         ],
         "features": []
       }
@@ -2629,7 +3162,9 @@
           "param:aux_g": "12",
           "param:aux_h2": "10.2",
           "param:aux_h3": "10",
-          "param:center_depth": "8"
+          "param:center_depth": "8",
+          "param:side_t": "9.5",
+          "param:flange_in": "0"
         }
       }
     }

@@ -75,9 +75,9 @@ Sources hash: `sha256:b828e1fee074109387b03a7fe5c0e1c6358420cb493179c68d2cc109d2
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Rail and block dimensions are computed from catalog rows; assemblies support explicit counts 1, 2, 3, 7 and 100
-- GAP: drawn-only outlines and flange geometry have not been measured
+- Side setback and lower flange width are appearance, approximate from catalog drawing outlines; detailed drawn-only outlines remain unmeasured
 - End components have appearance, approximate transverse envelopes to printed length L; seals, roller tracks and chamfers are not modeled; port diameters/depths and grease fitting shape are appearance, approximate
-- K1/K2/G/H2/H3 locations are modeled; GAP: T flange thickness remains incomplete
+- K1/K2/G/H2/H3 locations are modeled; T side steps and RGW T1 flange undersides are modeled and checked on both sides
 - Rail mounting bolts are not modeled; their printed nominal diameters and lengths are declared GAPs
 - Mounting bores are nominal cylinders; thread helices are not modeled; RGW outer four bores follow printed T1; center nominal M bores open into the channel; center thread depth and wider lower bore diameter are GAPs
 - GAP: mass and drawing overlays are not verified; no density is assumed

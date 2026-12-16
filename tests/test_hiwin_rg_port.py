@@ -438,7 +438,7 @@ class RGAuxiliaryInstances(unittest.TestCase):
         bodies = [dict(name=f'Block {i}', volume_mm3=100+i) for i in (1, 2)]
         rows = omissions(bodies)
         for i in (1, 2):
-            for key in ('T', 'block_kg'):
+            for key in ('block_kg',):
                 row = rows[f'Block {i} {key} (body volume mm3 shown)']
                 self.assertEqual(row[0], GAP)
                 self.assertEqual(float(row[3]), 100+i)
@@ -685,7 +685,7 @@ class RGAssemblyBodyNames(unittest.TestCase):
             rg.parse('RGH25CA1R640ZAC')
 
 class RGFlangeDeclarations(unittest.TestCase):
-    def test_flange_thickness_remains_a_gap_and_bore_depth_uses_t1(self):
+    def test_side_steps_require_faces_and_bore_depth_uses_t1(self):
         from runtime.check import GAP
         from runtime.table import read_csv
         RGIndependentRows.setUpClass()
@@ -698,8 +698,8 @@ class RGFlangeDeclarations(unittest.TestCase):
                 mounting_depths=[float(row['T1'])]*12).rows
             for i in (1, 2):
                 thickness = [r for r in rows if r[1].startswith(f'Block {i} T ')]
-                self.assertEqual(len(thickness), 1)
-                self.assertEqual(thickness[0][0], GAP)
+                self.assertEqual(len(thickness), 2)
+                self.assertTrue(all(r[0] == False for r in thickness))
                 self.assertEqual(float(thickness[0][2]), float(row['T']))
             depths = [r for r in rows if 'nominal bore depth' in r[1]]
             self.assertEqual(len(depths), 8)
@@ -707,7 +707,7 @@ class RGFlangeDeclarations(unittest.TestCase):
                 expected = True
                 self.assertEqual(depth[0], expected)
             self.assertTrue(all('T1' in r[5] for r in depths))
-            self.assertFalse(any(r[1].startswith('Block 1 T1 ') for r in rows))
+            self.assertEqual(sum(r[1].startswith('Block 1 T1 ') for r in rows), 2)
 
 class RGAuxiliaryAxes(unittest.TestCase):
     def test_each_printed_size_and_load_uses_distinct_datums(self):
@@ -1259,3 +1259,47 @@ class RGReviewCitations(unittest.TestCase):
         # S17 p.165 caps nonstandard E at P/2, but prints no minimum.
         part = rg.parse('RGR25R601')
         self.assertEqual((part.holes, part.end_distance), (21, 0.5))
+
+class RGSideStep(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        RGIndependentRows.setUpClass()
+        cls.check = RGIndependentRows.check
+
+    def test_side_step_evidence_is_independent_of_holes(self):
+        box = dict(min=[-30, -24, 5], max=[30, 24, 40])
+        def ledge(y, z, normal=-1):
+            return dict(point=[0, y, z], plane_normal=[0, 0, normal])
+        faces = [ledge(-23.8, 30.5), ledge(23.8, 30.5)]
+        for sign in (-1, 1):
+            self.assertEqual(self.check.side_depths(box, faces, sign), [9.5])
+            self.assertEqual(self.check.side_depths(box, [], sign), [])
+            for depth in (2, 8, 20):
+                self.assertEqual(self.check.side_depths(
+                    box, faces+[ledge(sign*17, 40-depth, 1)], sign), [9.5])
+        self.assertEqual(self.check.side_depths(box, faces[:1], 1), [])
+
+    def test_all_printed_steps_are_inside_steel_body(self):
+        from runtime.table import read_csv
+        for row in read_csv(DIRECTORY/'data/supplement.csv'):
+            part = rg.parse(row['series']+row['size']+row['load']+('A' if row['series']=='RGH' else 'C'))
+            with self.subTest(code=part.code):
+                self.assertGreater(float(row['T']), 0)
+                self.assertGreater(part.block['H']-float(row['T']), part.block['H1'])
+                if part.series == 'RGW':
+                    self.assertGreater(part.block['M_depth'], float(row['T']))
+
+    def test_missing_step_fails_dimension_rows(self):
+        part = rg.parse('RGH25CA')
+        measurement = dict(bodies=[dict(name='Block 1', closed=True,
+            bbox=dict(min=[-32.25, -24, 5.5], max=[32.25, 24, 40]))])
+        ledges = [dict(point=[0, y, 30.5], plane_normal=[0, 0, -1])
+                  for y in (-23.8, 23.8)]
+        def statuses(faces, depths=()):
+            return {row[1]: row[0] for row in self.check.evaluate(
+                part, measurement, {'Block 1': faces}, mounting_depths=depths).rows}
+        for side in ('left', 'right'):
+            key = 'Block 1 T '+side+' side step'
+            self.assertEqual(statuses(ledges)[key], True)
+            self.assertEqual(statuses([])[key], False)
+            self.assertEqual(statuses(ledges, [1]*6)[key], True)

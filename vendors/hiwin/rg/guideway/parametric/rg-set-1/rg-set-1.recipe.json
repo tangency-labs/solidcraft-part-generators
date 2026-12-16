@@ -3,6 +3,33 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "side_t",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "S17 pp.166/168: printed T; side setback and lower flange width are appearance, approximate from drawing outlines"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "side_in",
+        "expression": "block_width*0.01",
+        "unit": "mm",
+        "comment": "S17 pp.166/168: printed T; side setback and lower flange width are appearance, approximate from drawing outlines"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_in",
+        "expression": "0",
+        "unit": "mm",
+        "comment": "S17 pp.166/168: printed T; side setback and lower flange width are appearance, approximate from drawing outlines"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "aux_h3",
         "expression": "10.1",
         "unit": "mm",
@@ -336,6 +363,78 @@
         "operation": "new",
         "body_name": "Block 1",
         "name": "Block 1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 left side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))-body_length/2-1",
+          "-block_width/2-1",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 left flange underside"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "side_in+1",
+        "height": "block_height-block_bottom-side_t",
+        "corner": [
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-side_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 right side step"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "flange_in+1",
+        "height": "block_height-block_bottom-thread_depth",
+        "corner": [
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))-body_length/2-1",
+          "block_width/2-flange_in",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 right flange underside"
       }
     },
     {
@@ -721,7 +820,9 @@
           "aux_g",
           "aux_h2",
           "aux_h3",
-          "center_depth"
+          "center_depth",
+          "side_t",
+          "flange_in"
         ],
         "features": []
       }
@@ -755,7 +856,9 @@
           "param:aux_g": "5.3",
           "param:aux_h2": "7.6",
           "param:aux_h3": "10.1",
-          "param:center_depth": "8"
+          "param:center_depth": "8",
+          "param:side_t": "6",
+          "param:flange_in": "0"
         }
       }
     },
@@ -788,7 +891,9 @@
           "param:aux_g": "12",
           "param:aux_h2": "10.2",
           "param:aux_h3": "10",
-          "param:center_depth": "8"
+          "param:center_depth": "8",
+          "param:side_t": "9.5",
+          "param:flange_in": "0"
         }
       }
     },
@@ -821,7 +926,9 @@
           "param:aux_g": "12",
           "param:aux_h2": "9.5",
           "param:aux_h3": "10.3",
-          "param:center_depth": "10"
+          "param:center_depth": "10",
+          "param:side_t": "9.5",
+          "param:flange_in": "0"
         }
       }
     },
@@ -854,7 +961,9 @@
           "param:aux_g": "12.9",
           "param:aux_h2": "20",
           "param:aux_h3": "24",
-          "param:center_depth": "17"
+          "param:center_depth": "17",
+          "param:side_t": "16",
+          "param:flange_in": "0"
         }
       }
     },
@@ -887,7 +996,9 @@
           "param:aux_g": "12.9",
           "param:aux_h2": "22",
           "param:aux_h3": "27.5",
-          "param:center_depth": "18"
+          "param:center_depth": "18",
+          "param:side_t": "17.5",
+          "param:flange_in": "0"
         }
       }
     },
@@ -920,7 +1031,9 @@
           "param:aux_g": "12.9",
           "param:aux_h2": "15",
           "param:aux_h3": "15",
-          "param:center_depth": "20"
+          "param:center_depth": "20",
+          "param:side_t": "25",
+          "param:flange_in": "0"
         }
       }
     },
@@ -953,7 +1066,9 @@
           "param:aux_g": "5.3",
           "param:aux_h2": "8.3",
           "param:aux_h3": "8.3",
-          "param:center_depth": "8"
+          "param:center_depth": "8",
+          "param:side_t": "8",
+          "param:flange_in": "0"
         }
       }
     },
@@ -986,7 +1101,9 @@
           "param:aux_g": "12.9",
           "param:aux_h2": "20",
           "param:aux_h3": "24",
-          "param:center_depth": "17"
+          "param:center_depth": "17",
+          "param:side_t": "16",
+          "param:flange_in": "0"
         }
       }
     },
@@ -1019,7 +1136,9 @@
           "param:aux_g": "5.3",
           "param:aux_h2": "3.6",
           "param:aux_h3": "6.1",
-          "param:center_depth": "7.5"
+          "param:center_depth": "7.5",
+          "param:side_t": "6",
+          "param:flange_in": "block_width*0.18"
         }
       }
     },
@@ -1052,7 +1171,9 @@
           "param:aux_g": "12",
           "param:aux_h2": "6.5",
           "param:aux_h3": "7.3",
-          "param:center_depth": "14.0"
+          "param:center_depth": "14.0",
+          "param:side_t": "9.5",
+          "param:flange_in": "block_width*0.18"
         }
       }
     },
@@ -1085,7 +1206,9 @@
           "param:aux_g": "12",
           "param:aux_h2": "9",
           "param:aux_h3": "12.6",
-          "param:center_depth": "17.8"
+          "param:center_depth": "17.8",
+          "param:side_t": "12",
+          "param:flange_in": "block_width*0.18"
         }
       }
     },
@@ -1118,7 +1241,9 @@
           "param:aux_g": "12.9",
           "param:aux_h2": "10",
           "param:aux_h3": "14",
-          "param:center_depth": "22.0"
+          "param:center_depth": "22.0",
+          "param:side_t": "14",
+          "param:flange_in": "block_width*0.18"
         }
       }
     },
@@ -1151,7 +1276,9 @@
           "param:aux_g": "12.9",
           "param:aux_h2": "12",
           "param:aux_h3": "17.5",
-          "param:center_depth": "26.0"
+          "param:center_depth": "26.0",
+          "param:side_t": "16",
+          "param:flange_in": "block_width*0.18"
         }
       }
     },
@@ -1184,7 +1311,9 @@
           "param:aux_g": "12.9",
           "param:aux_h2": "15",
           "param:aux_h3": "15",
-          "param:center_depth": "37.0"
+          "param:center_depth": "37.0",
+          "param:side_t": "22",
+          "param:flange_in": "block_width*0.18"
         }
       }
     },
@@ -1217,7 +1346,9 @@
           "param:aux_g": "12",
           "param:aux_h2": "6.2",
           "param:aux_h3": "6",
-          "param:center_depth": "12.399999999999999"
+          "param:center_depth": "12.399999999999999",
+          "param:side_t": "9.5",
+          "param:flange_in": "block_width*0.18"
         }
       }
     }

@@ -70,7 +70,7 @@ def block_dims(kind: str, size: str, load: str, mount: str) -> dict:
         d.update(M=row["M"], M_depth=num(row["l"]), hole="thread")        # Mxl (e.g. M4x8): depth l
         d.update(C1=None)                                                 # three rows at the same C: B apart and one on the rail axis
     else:
-        d.update(M=row["M"], M_depth=num(row["T1"]), hole="thread", C1=num(row["C1"]))  # p.168 hidden bore bottom, distinct from flange thickness T
+        d.update(M=row["M"], M_depth=num(row["T1"]), hole="thread", C1=num(row["C1"]))  # p.168 hidden bore bottom, distinct from side-step depth T
     return d
 
 # Model number, section 2-9-3: RG W 35 C C E 2 R 1640 E ZA P II + KK/E2+RC  (spaces optional). Rail mounting R: from the top, T: from the bottom.
