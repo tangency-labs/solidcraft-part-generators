@@ -244,7 +244,10 @@ def depth_commands(part, measurement, faces):
     center = (bounds['min'][0] + bounds['max'][0])/2
     shoulder_x = center + (spec['d'] + spec['D'])/4
     top_x = center + (actual['D'] + actual['WR'])/4
-    stations = sorted({c['origin'][1] for c in measured_cylinders(faces)})
+    stations = []
+    for y in sorted(c['origin'][1] for c in measured_cylinders(faces)):
+        if not stations or abs(y-stations[-1]) > .005:
+            stations.append(y)
     return [{'command': 'inspect.measure', 'params': {'items': [
         {'type': 'face', 'body': part.code, 'point': [top_x, y, top]},
         {'type': 'face', 'body': part.code,
