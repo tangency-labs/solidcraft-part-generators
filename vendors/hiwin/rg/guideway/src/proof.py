@@ -128,12 +128,66 @@ def notes(code, props, drw):
     scale_note = ('GAP: schematic x/y scale ratio has not been measured.' if ratio is None else
                   f'Schematic x/y scale ratio: {ratio:.6f} (1 is undistorted). Separate printed W and H scales normalize vectors and raster for diagnosis; no tuning or back-solve.')
     return [
-        'Diagnostic schematic shared across sizes; no designated size is printed. Requested table dimensions calibrate the source only; this is not size-specific drawing evidence. No model geometry is moved or scaled.',
+        'Diagnostic schematic shared across sizes; no designated size is printed. Rail profile measurements are scaled to printed WR and HR as approximate appearance; this is not size-specific drawing evidence.',
         'Steel front face for standalone blocks; rail end face for rails and assemblies. Assembly block faces are not present in the saved edges reply. Spec checks and pictures cover the full assembly.',
-        'Catalog nipple, interior, hidden and dimension lines are excluded. Complete rail base retained. Sculpted raceways and flange reliefs are simplified in the model.',
+        'Catalog nipple, interior, hidden and dimension lines are excluded. Complete rail base retained. Rail waist, raceway flanks and base relief use the measured approximate outline; block channel and flange reliefs remain simplified.',
         scale_note,
         (f"Half-stroke reading uncertainty: X ±{drw['uncertainty_x']:.6f} mm; Y ±{drw['uncertainty_y']:.6f} mm. Separate printed W/H scales; diagnostic envelope only."
          if 'uncertainty_x' in drw else 'GAP: half-stroke reading uncertainty unavailable.'),
-        'GAP: roller tracks and detailed flange outlines remain incomplete. Individual drawn-only profile values have not been established; envelope reading uncertainties do not prove those features.',
+        'GAP: block channel and detailed flange outlines remain incomplete. Rail profile measurements are normalized to each printed WR and HR; the schematic does not establish a drawing size.',
         'Standalone block section has no rail. End-view overlay is diagnostic until a like-for-like exterior face and path selection are proved.',
     ] + mass_notes(code)
+
+
+def rail_recipe_distances(pdf, size):
+    """Sample the recipe's rail sketch against PDF vectors without building.
+
+    This reports approximation error in the requested WR/HR coordinate frame;
+    it does not establish which size the schematic depicts.
+    """
+    import ast
+    import json
+    import operator
+    from pathlib import Path
+    from runtime.proof.pdfvec import page_paths
+    from runtime.proof.compare import _Segs
+    from .catalogue import RAILS
+    from .vector_measurements import scales
+    rail = RAILS[str(size)]
+    env = {'rail_width': rail['WR'], 'rail_height': rail['HR']}
+    operators = {ast.Add: operator.add, ast.Sub: operator.sub,
+                 ast.Mult: operator.mul, ast.Div: operator.truediv}
+
+    def value(node):
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            return node.value
+        if isinstance(node, ast.Name):
+            return env[node.id]
+        if isinstance(node, ast.BinOp) and type(node.op) in operators:
+            return operators[type(node.op)](value(node.left), value(node.right))
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -value(node.operand)
+        raise ValueError('Unsupported rail sketch expression')
+
+    recipe = Path(__file__).resolve().parents[1]/'parametric/rg-rail-0/rg-rail-0.recipe.json'
+    commands = json.loads(recipe.read_text())['commands']
+    index = next(i for i, c in enumerate(commands)
+                 if c['command'] == 'sketch.create' and c['params']['name'] == 'Rail measured section')
+    points = [[value(ast.parse(q, mode='eval').body) for q in p]
+              for p in commands[index+1]['params']['points']]
+    points.append(points[0])
+    spec = DRAWINGS['RGH', str(size)]
+    paths = selected_paths(page_paths(str(pdf), spec['page']), f'RGR{size}R1000')
+    scale = scales(paths, spec, rail['WR'], rail['HR'])
+    x0, y0, x1, y1 = scale['bbox_pt']
+    polys = [[((p[0]-(x0+x1)/2)/scale['scale_x'], (y1-p[1])/scale['scale_y'])
+              for p in item[1:]] for path in paths for item in path['items']]
+
+    def samples(polylines):
+        return [(a[0]+(b[0]-a[0])*t/100, a[1]+(b[1]-a[1])*t/100)
+                for poly in polylines for a, b in zip(poly, poly[1:]) for t in range(101)]
+
+    source, ours = _Segs(polys), _Segs([points])
+    return dict(ours_to_source=max(source.dist(p) for p in samples([points])),
+                source_to_ours=max(ours.dist(p) for p in samples(polys)),
+                line_width=2*max(scale['uncertainty_x'], scale['uncertainty_y']))

@@ -206,3 +206,13 @@ note = "Supplement to unchanged workbench tables. Shared cells repeated for each
 
 [[note]]
 text = "Diagnostic end-view scales are measured independently from printed W and H for every size using the 0.5 pt strokes in the p.166/p.168 clips. Half-stroke uncertainties are reported separately for each axis. The reused schematics are generally not isotropic; ratios and uncertainties are listed in LANE-NOTES.md. These envelope scales do not establish drawn-only roller or flange dimensions and are never used to tune geometry."
+
+[[dimension]]
+id = 1621
+item = "Approximate rail outline"
+value = "data/profile.csv"
+source = ["S17"]
+source_text = "S17 p.166 end view, 0.5 pt vector strokes"
+page = "p.166 table (1) end view"
+status = "measured"
+note = "Right-half vertices normalized independently to WR=23 and HR=23.6; this is a size 25 coordinate frame, not an identification of the drawing size. Half-stroke reading accuracy is 0.177 mm in that frame. Every size scales the same approximate profile to its printed WR and HR. Small endpoint discrepancies are joined; base relief is retained. Appearance only, never dimension checked."

@@ -27,7 +27,7 @@ maintainer review; no check records or preview are supplied here.
 
 ## Gaps
 
-Drawn-only profiles, rail mounting bolts, mass and drawing
+Block profiles, rail mounting bolts, mass and drawing
 overlays remain declared GAPs. No density is assumed. RGW outer four bores use printed T1;
 the two center nominal M bores open into the rail channel (p.168 end view).
 Center thread depth and the wider lower bore diameter are not printed and
@@ -37,7 +37,7 @@ all six retain printed l depth.
 
 End-component transverse envelopes, grease fitting shapes, port diameters and
 depths and 10 mm block spacing are appearance, approximate. Seals, roller
-tracks, chamfers and thread helices are not modeled.
+block raceways and thread helices are not modeled.
 
 ## Out of scope
 
@@ -51,3 +51,6 @@ T is checked independently on both steel side steps; RGW T1 is also checked
 at both flange undersides. Side setback (1% of W) and lower RGW body width
 (64% of W) are appearance, approximate from the catalog outline. W is the
 full width above the step.
+
+The measured p.166 rail outline is scaled to each size's printed WR and HR because no single size consistently matches the schematic proportions.
+Rail waist, crown chamfers and base relief are appearance, approximate; profile.csv uses the size 25 envelope as a normalization frame, not a drawing-size claim.
