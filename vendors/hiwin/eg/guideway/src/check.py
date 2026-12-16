@@ -14,6 +14,39 @@ BLOCK_MASS = {series: {r['size']: (num(r['short_kg']), num(r['long_kg']))
               for series in ('EGH', 'EGW')}
 
 
+def minimum_distance(result, index):
+    """Two selected faces: SolidCraft replies with ``distance_mm`` at the top level."""
+    if index >= len(result):
+        return None
+    return result[index].get('distance_mm')
+
+
+def rail_steps(holes):
+    """Identify the two counterbore steps without consulting catalog diameters.
+
+    A counterbore has two distinct coaxial walls. An incomplete or ambiguous
+    stack supplies neither step: a lone through bore is not a counterbore.
+    Split walls have already been consolidated by hole_cylinders.
+    """
+    stacks = []
+    for hole in holes:
+        for stack in stacks:
+            if all(abs(hole['origin'][a]-stack[0]['origin'][a]) < .005
+                   for a in (0, 1)):
+                stack.append(hole)
+                break
+        else:
+            stacks.append([hole])
+    steps = {'D': [], 'd': []}
+    for stack in stacks:
+        if len(stack) == 2:
+            small, large = sorted(stack, key=lambda h: h['radius'])
+            steps['d'].append(small)
+            steps['D'].append(large)
+    return {key: sorted(value, key=lambda h: h['origin'][0])
+            for key, value in steps.items()}
+
+
 def check(part, design, out):
     block_source = ('S15 p.57 table (1) EGH-SA/CA' if part.series == 'EGH' else
                     'S15 p.59 table (3) EGW-SB/CB' if part.mount == 'B' else
@@ -106,15 +139,15 @@ def check(part, design, out):
         rail_hi = rail_bounds.get('max', [None]*3)
         rail_center_y = ((rail_lo[1]+rail_hi[1])/2
                          if rail_lo[1] is not None and rail_hi[1] is not None else None)
-        # Group by measured diameter, then check every axis location rather
-        # than taking a mean that could hide an incorrect pitch or radius.
+        # Identify coaxial counterbore steps by relative size, then check
+        # every measured diameter and axis against the catalog independently.
+        steps = rail_steps(holes)
         for label in ('D', 'd'):
             expected = part.rail[label]
-            group = sorted((h for h in holes if abs(2*h['radius']-expected) < .005),
-                           key=lambda h: h['origin'][0])
+            group = steps[label]
             rows.eq('Rail '+label+' count', part.holes, len(group), rail_source)
             for i in range(part.holes):
-                h = group[i] if i < len(group) else None
+                h = group[i] if len(group) == part.holes else None
                 rows.num(f'Rail {label} {i+1} diameter', expected,
                          2*h['radius'] if h else None, .005, rail_source)
                 rows.num(f'Rail {label} {i+1} center Y', 0,
@@ -126,8 +159,7 @@ def check(part, design, out):
                          if h and rail_lo[0] is not None else None, .005, 'S15 p.56 Eq.2.2')
         # Explicit printed pitch and both end distances, measured from the
         # small-bore axes and the rail's measured bounding faces.
-        axes = sorted((h['origin'][0] for h in holes
-                       if abs(2*h['radius']-part.rail['d']) < .005))
+        axes = [h['origin'][0] for h in steps['d']]
         for j in range(part.holes-1):
             rows.num(f'Rail P interval {j+1}', part.rail['P'],
                      axes[j+1]-axes[j] if len(axes) == part.holes else None,
@@ -144,7 +176,7 @@ def check(part, design, out):
             index = depth_index+j
             suffix = '' if j == 0 else f' bore {j+1}'
             rows.num('Rail h'+suffix, part.rail['h'],
-                     result[index].get('distance_mm') if len(result) > index else None,
+                     minimum_distance(result, index),
                      .005, rail_source)
         rows.gap('Rail mass kg/m (model volume mm3 shown)', RAIL_MASS[part.size],
                  bodies.get('Rail', {}).get('volume_mm3'), rail_source+' Weight',
@@ -277,7 +309,7 @@ def check(part, design, out):
         if part.series == 'EGW':
             for i, index in flange_indices.items():
                 rows.num(f'Block {i+1} T1', num(_EGW[part.size]['T1']),
-                         result[index].get('distance_mm') if len(result) > index else None,
+                         minimum_distance(result, index),
                          .005, block_source)
         raw = (_EGH if part.series == 'EGH' else _EGW)[part.size]
         for block_index in range(part.n_blocks):
@@ -302,7 +334,7 @@ def check(part, design, out):
                     suffix = '' if j == 0 else f' bore {j+1}'
                     rows.num(f'Block {i+1} mounting depth {depth_label}'+suffix,
                              part.block['M_depth'],
-                             result[index].get('distance_mm') if len(result) > index else None,
+                             minimum_distance(result, index),
                              .005, block_source)
         for block_index in range(part.n_blocks):
             mass_label = ('Block mass kg (model steel volume mm3 shown)' if block_index == 0

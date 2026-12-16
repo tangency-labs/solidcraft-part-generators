@@ -31,7 +31,8 @@ class EgCatalogue(unittest.TestCase):
         self.assertIn('if mounting == "U" { refuse("not_modelled",', reader)
         self.assertIn('p.53 Table 2-2-15', reader)
         self.assertIn('pp.56-59 do not print U', reader)
-        codes = (DIR / 'codes.txt').read_text().splitlines()
+        codes = [line.split('#')[0].strip() for line in
+                 (DIR / 'codes.txt').read_text().splitlines()]
         for size, length in (('15', 160), ('30', 1000)):
             for code in (f'EGR{size}U{length}', f'EGH{size}SA1U{length}',
                          f'EGW{size}CA2U1000'):
@@ -566,8 +567,8 @@ class EgIndependentPositions(unittest.TestCase):
         from unittest.mock import patch
         for middle, expected in ((80, True), (81, False)):
             faces = [{'cylinder': {'axis': [0, 0, 1],
-                       'origin': [x, 0, 0], 'radius': 1.75}}
-                     for x in (20, middle, 140)]
+                       'origin': [x, 0, 0], 'radius': radius}}
+                     for x in (20, middle, 140) for radius in (1.75, 3)]
             replies = [{'bodies': [{'name': 'Rail', 'bbox': {
                 'min': [0, -7.5, 0], 'max': [160, 7.5, 12.5]}}]},
                 {'faces': faces}, {'distance_mm': 4.5}]
