@@ -25,9 +25,32 @@ class TableCheckTests(unittest.TestCase):
                          table_rows(self.cells(),spec),spec,'hiwin.eg.guideway')
         self.assertEqual(errors, ['hiwin.eg.guideway, data/blocks.csv, EGW15SA, H2, 7.5, 5.5, page 58'])
 
+    def test_explicit_key_band_excludes_drawing_label(self):
+        spec = self.spec()
+        spec['header_bands'] = {'Model No.': [99, 101]}
+        cells = self.cells() + [(10, 150, 'Model No.')]
+        self.assertEqual(table_rows(cells, spec)['EGW15CA']['H2'], '5.5')
+
+    def test_parenthetical_maximum_keeps_base_dimension(self):
+        from runtime.table_check import printed_value
+        rule = {'parenthetical_maximum': True}
+        self.assertEqual(printed_value('68.0 (70.4)', rule), normalize('68'))
+        self.assertNotEqual(printed_value('69.0 (70.4)', rule), normalize('68'))
+        self.assertNotEqual(printed_value('68.0 (70.4)', rule), normalize('70.4'))
+        for malformed in ['68', '68 (unknown)', '68 (70) extra']:
+            self.assertIsInstance(printed_value(malformed, rule), tuple)
+
     def test_missing_header_fails(self):
         with self.assertRaises(ValueError):
             table_rows(self.cells()[1:],self.spec())
+
+    def test_key_header_explicit_band(self):
+        spec = self.spec()
+        cells = self.cells() + [(10, 200, 'Model No.')]
+        with self.assertRaises(ValueError):
+            table_rows(cells, spec)
+        spec['header_bands'] = {'Model No.': [99, 101]}
+        self.assertEqual(table_rows(cells, spec)['EGW15SA']['H2'], '5.5')
 
     def test_exact_values(self):
         self.assertEqual(normalize('5.50'),normalize('5.5'))
@@ -182,3 +205,32 @@ class CoverageTests(unittest.TestCase):
                 allow.write_text('[[exempt]]\ngenerator="hiwin.eg.guideway"\nsource="unknown"\nreason="No text layer"\n')
                 with contextlib.redirect_stderr(io.StringIO()):
                     self.assertEqual(main(['--verify']), 1)
+
+
+class RegionTests(unittest.TestCase):
+    def test_side_by_side_tables_and_row_filters(self):
+        spec = dict(columns={'H': 'H'}, key_header='Size', header_y=[99, 101],
+                    row_pattern='A', region=[0, 0, 60, 110], csv='data/a.csv',
+                    page=1, key_template='{model}', row_filter={'model': ['A']})
+        cells = [(10, 100, 'Size'), (50, 100, 'H'), (10, 90, 'A'), (50, 90, '5'),
+                 (110, 100, 'Size'), (150, 100, 'H'), (110, 90, 'A'), (150, 90, '7')]
+        printed = table_rows(cells, spec)
+        self.assertEqual(printed, {'A': {'H': '5'}})
+        self.assertFalse(compare([dict(model='A', H='5'), dict(model='B', H='7')],
+                                 printed, spec, 'example'))
+        self.assertTrue(compare([dict(model='A', H='7')], printed, spec, 'example'))
+
+    def test_transposed_table_ignores_standard_length_rows(self):
+        spec = dict(columns={'P': 'Pitch'}, key_header='Item', transpose=True,
+                    region=[0, 0, 100, 100], header_y=[-11, -9],
+                    body_y=[-100, -20], body_x=[0, 40], row_pattern='CG15')
+        cells = [(10, 90, 'Item'), (50, 90, 'CG15'), (10, 20, 'Pitch'),
+                 (50, 20, '60'), (50, 70, '220(4)')]
+        self.assertEqual(table_rows(cells, spec), {'CG15': {'P': '60'}})
+
+    def test_thousands_notation_preserves_value_and_rejects_bad_groups(self):
+        from runtime.table_check import printed_value
+        self.assertEqual(printed_value('4,000', {'thousands': True}), normalize('4000'))
+        self.assertNotEqual(printed_value('4,001', {'thousands': True}), normalize('4000'))
+        for value in ['40,00', '4,00,0', '4.000']:
+            self.assertNotEqual(printed_value(value, {'thousands': True}), normalize('4000'))

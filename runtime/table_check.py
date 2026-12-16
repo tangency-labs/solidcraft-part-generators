@@ -55,6 +55,12 @@ def printed_value(value, rule):
         if ISO_COARSE.get(size) is None or normalize(m.group(2)) != normalize(ISO_COARSE[size]):
             return ('not the coarse pitch', value)
         return normalize('M' + size)
+    if rule.get('parenthetical_maximum'):
+        # The leading dimension excludes the separately printed maximum with seals.
+        match = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)\([0-9]+(?:\.[0-9]+)?\)', value)
+        if not match:
+            return ('unexpected notation', value)
+        return normalize(match[1])
     prefixes = rule.get('strip_prefix', [])
     if rule.get('thread'):
         prefixes = [rule['thread']]
@@ -144,16 +150,24 @@ def extract(page):
 def table_rows(cells, spec):
     """Find headers, split columns at midpoints, and assign shared cells by proximity.
 
+    Regions bound a table before optional transposition (x, y) -> (y, -x).
+    Header/body bands then use those coordinates; body_x bounds value origins
+    without excluding model keys. Row filters partition repeated CSV tables.
     A map can bound the header and body bands to disambiguate drawing labels.
     Shared values are bounded by the midpoint between neighboring model rows.
     """
+    if 'region' in spec:
+        x0, y0, x1, y1 = spec['region']
+        cells = [(x, y, t) for x, y, t in cells if x0 <= x <= x1 and y0 <= y <= y1]
+    if spec.get('transpose'):
+        cells = [(y, -x, t) for x, y, t in cells]
     headers = spec['columns']
     low, high = spec.get('header_y', [-1e9, 1e9])
     centers = {}
     header_ys = []
     for header in set(headers.values()) | set(spec.get('anchors', [])) | {spec.get('key_header', 'Model No.')}:
         hits = [(x, y) for x, y, text in cells
-                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or header == spec.get('key_header', 'Model No.')) and normalize(text) == normalize(header)]
+                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or (header == spec.get('key_header', 'Model No.') and header not in spec.get('header_bands', {}))) and normalize(text) == normalize(header)]
         if len(hits) != 1:
             raise ValueError(f'header {header!r}: expected one origin, found {len(hits)}; set header_y')
         centers[header] = hits[0][0]
@@ -178,7 +192,8 @@ def table_rows(cells, spec):
         result[key] = {}
         for column, header in headers.items():
             left, right = spans[header]
-            candidates = [(abs(cy-y), cy, x, text) for x, cy, text in body if left <= x < right]
+            candidates = [(abs(cy-y), cy, x, text) for x, cy, text in body if left <= x < right
+                          and spec.get("body_x", [-1e9, 1e9])[0] <= x <= spec.get("body_x", [-1e9, 1e9])[1]]
             if not candidates:
                 raise ValueError(f'{key}: missing printed column {header}')
             distance = min(d for d, cy, x, t in candidates)
@@ -198,6 +213,8 @@ def table_rows(cells, spec):
 def compare(rows, printed, spec, generator, conflicts=()):
     failures = []
     for row in rows:
+        if any(row.get(k) not in (v if isinstance(v, list) else [v]) for k, v in spec.get('row_filter', {}).items()):
+            continue
         key = spec.get('key_template', '{model}').format_map(row)
         if str(spec.get('row_page', row.get('page', ''))) != str(row.get('page', '')):
             continue
