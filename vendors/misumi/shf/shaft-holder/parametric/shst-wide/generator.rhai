@@ -31,7 +31,7 @@ fn resolve(fields) {
         refuse("invalid", why);
     }
     for other in ["SHWT", "SHA", "SHF", "SHT", "SHPT", "SHSTBK", "SHSTMK", "SHSTSK"] {
-        if code.starts_with(other) { refuse("unsupported", code + ": valid type, not modeled"); }
+        if code.starts_with(other) { refuse("not_modelled", code + ": valid type, not modeled"); }
     }
     let chunks = code.split("-");
     if chunks.len() != 2 { refuse("invalid", "Use type+D-H; no alterations supported"); }
@@ -39,14 +39,14 @@ fn resolve(fields) {
     for candidate in ["SHSTBN","SHSTMN","SHSTSN","SHSTAN"] {
         if chunks[0].starts_with(candidate) { typ = candidate; break; }
     }
-    if typ == "" { refuse("unsupported", code + ": valid type, not modeled"); }
+    if typ == "" { refuse("not_modelled", code + ": valid type, not modeled"); }
     let size = chunks[0].sub_string(typ.len());
     if !digits(size) || !height_text(chunks[1]) {
         refuse("invalid", "Use integer D and H with at most one decimal digit; no signs or exponents");
     }
     let values = table("sizes", size, "heights");
     if values == () { refuse("invalid", "D must be a size in the 2019 US p.307 table"); }
-    if num(table("sizes", size, "D")) >= 30 { refuse("unsupported", "different wide topology"); }
+    if num(table("sizes", size, "D")) >= 30 { refuse("invalid", "different wide topology"); }
     let h = parse_float(chunks[1]);
     let hs = values.to_string().split("|");
     let mode = table("types", typ, "mode");

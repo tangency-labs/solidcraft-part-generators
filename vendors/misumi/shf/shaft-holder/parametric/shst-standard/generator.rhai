@@ -31,7 +31,7 @@ fn resolve(fields) {
         refuse("invalid", why);
     }
     for other in ["SHWT", "SHA", "SHF", "SHT", "SHPT", "SHSTBN", "SHSTMN", "SHSTSN", "SHSTAN", "SHSTBK", "SHSTMK", "SHSTSK"] {
-        if code.starts_with(other) { refuse("unsupported", code + ": valid type, not modeled"); }
+        if code.starts_with(other) { refuse("not_modelled", code + ": valid type, not modeled"); }
     }
     let chunks = code.split("-");
     if chunks.len() != 2 { refuse("invalid", "Use type+D-H; no alterations supported"); }
@@ -39,7 +39,7 @@ fn resolve(fields) {
     for candidate in ["SHSTBH","SHSTMH","SHSTSH","SHSTAH","SHSTDH","SHSTB","SHSTM","SHSTS","SHSTA","SHSTD"] {
         if chunks[0].starts_with(candidate) { typ = candidate; break; }
     }
-    if typ == "" { refuse("unsupported", code + ": valid type, not modeled"); }
+    if typ == "" { refuse("not_modelled", code + ": valid type, not modeled"); }
     let size = chunks[0].sub_string(typ.len());
     if !digits(size) || !height_text(chunks[1]) {
         refuse("invalid", "Use integer D and H with at most one decimal digit; no signs or exponents");

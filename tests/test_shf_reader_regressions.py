@@ -26,7 +26,7 @@ class ReaderRegressionTests(unittest.TestCase):
                     holder.parse(code)
         for path in GEN.glob('parametric/*/generator.rhai'):
             with self.subTest(design=path.parent.name):
-                self.assertIn('refuse("unsupported", code + ": valid type, not modeled")', path.read_text())
+                self.assertIn('refuse("not_modelled", code + ": valid type, not modeled")', path.read_text())
 
     def test_every_side_sample_uses_runtime_body_translation(self):
         import importlib
