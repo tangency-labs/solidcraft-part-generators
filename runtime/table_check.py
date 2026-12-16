@@ -234,6 +234,7 @@ def extract(page):
     state = dict(font=None, size=12., tc=0., tw=0., scale=1., rise=0.)
     stack, runs = [], []
     offset = 0.
+    epoch = 0
 
     def width(font, code):
         if '/DescendantFonts' in font:
@@ -258,7 +259,7 @@ def extract(page):
         return float(font.get('/FontDescriptor', {}).get('/MissingWidth', 500))
 
     def visit(op, args, cm, tm):
-        nonlocal offset, state, resources, fonts
+        nonlocal offset, state, resources, fonts, epoch
         if op == b'Do':
             resource_stack.append((resources, fonts, state.copy(), offset))
             obj = resources.get('/XObject', {}).get(args[0])
@@ -278,6 +279,7 @@ def extract(page):
             state[key] = float(args[0]) / (100 if op == b'Tz' else 1)
         if op in (b'BT', b'Tm', b'Td', b'TD', b'T*', b"'", b'"'):
             offset = 0.
+            epoch += 1
         if op not in (b'Tj', b'TJ') or state['font'] is None:
             return
         font, size = state['font'], state['size']
@@ -301,20 +303,50 @@ def extract(page):
                 advance = width(font, code) * size / 1000 * state['scale']
                 glyphs.append((cm[0]*x+cm[2]*y+cm[4], cm[1]*x+cm[3]*y+cm[5], char, offset, advance, cm[0]*tm[0]*advance+cm[2]*tm[1]*advance))
                 offset += advance + (state['tc'] + (state['tw'] if code == 32 else 0)) * state['scale']
-        parts = []
-        for glyph in glyphs:
-            if parts and glyph[3] - parts[-1][-1][3] - parts[-1][-1][4] > size * abs(state['scale']) * .6:
-                parts.append([])
-            if not parts:
-                parts.append([])
-            parts[-1].append(glyph)
-        if glyphs:
-            runs.append((parts, size * (abs(tm[0]*cm[0]+tm[1]*cm[2]) or 1)))
+        run_size = size * (abs(tm[0]*cm[0]+tm[1]*cm[2]) or 1)
+        origin = (cm[0]*tm[4]+cm[2]*tm[5]+cm[4], cm[1]*tm[4]+cm[3]*tm[5]+cm[5])
+        if (runs and runs[-1][2] == epoch and runs[-1][1] == run_size
+                and runs[-1][3] == origin
+                and (len(glyphs) == 1 or
+                     (''.join(g[2] for g in glyphs).strip() == '10'
+                      and ''.join(g[2] for g in runs[-1][0]).rstrip().endswith(('x', '×'))))):
+            runs[-1][0].extend(glyphs)
+        elif glyphs:
+            runs.append((glyphs, run_size, epoch, origin, abs(state["scale"])))
     def after(op, args, cm, tm):
         nonlocal resources, fonts, state, offset
         if op == b'Do':
             resources, fonts, state, offset = resource_stack.pop()
     page.extract_text(visitor_operand_before=visit, visitor_operand_after=after)
+    positioned = []
+    for glyphs, size, _, origin, scale in runs:
+        # Consecutive shows advance the text cursor even when pypdf reports
+        # the unchanged text matrix to visitors. Match their legacy fragments
+        # in stream order before replacing them with positioned text.
+        text = re.sub(r'\s+', '', ''.join(g[2] for g in glyphs))
+        hits = [i for i,(x,y,t) in enumerate(legacy)
+                if abs(x-origin[0])<.2 and abs(y-origin[1])<.2]
+        if len(hits)>1 and hits == list(range(hits[0], hits[-1]+1)):
+            joined = re.sub(r'\s+', '', ''.join(legacy[i][2] for i in hits))
+            if joined == text:
+                legacy[hits[0]:hits[-1]+1] = [(origin[0], origin[1], ''.join(g[2] for g in glyphs).strip())]
+        parts = []
+        horizontal = all(abs(g[1]-glyphs[0][1])<.2 for g in glyphs)
+        ordered = sorted(glyphs, key=lambda g:g[0]) if horizontal else glyphs
+        for glyph in ordered:
+            if parts and (glyph[0]-parts[-1][-1][0]-abs(parts[-1][-1][5]) if horizontal else glyph[3]-parts[-1][-1][3]-parts[-1][-1][4]) > size * scale * .6:
+                parts.append([])
+            if not parts:
+                parts.append([])
+            parts[-1].append(glyph)
+        positioned.append((parts, size))
+        if horizontal and ordered != glyphs:
+            hits = [i for i,(x,y,t) in enumerate(legacy)
+                    if abs(x-origin[0])<.2 and abs(y-origin[1])<.2
+                    and re.sub(r'\s+', '', t) == text]
+            if len(hits) == 1:
+                legacy[hits[0]] = (ordered[0][0], ordered[0][1], ''.join(g[2] for g in ordered).strip())
+    runs = positioned
     for parts, size in runs:
         if len(parts)<2:
             continue

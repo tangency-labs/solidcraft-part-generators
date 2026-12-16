@@ -263,3 +263,11 @@ page points):
   `empty_dash = "Š"` declares an edition's exact extracted dash glyph instead.
   A printed number or missing cell fails. Without this option, empty cells
   retain their existing skip behavior.
+
+Consecutive PDF text-show operators share a cursor until a text-positioning
+operator resets it. The extractor places those glyphs at their advanced origins
+and joins fragments within a cell. Horizontal glyphs are ordered by their actual
+x positions, including runs with negative advances. Split mantissa and `10` shows
+are assembled before a smaller raised adjacent exponent is attached; a distant
+number cannot supply an exponent. These extraction repairs require no map changes
+and retain table-check tool version 2 and existing pass record fingerprints.
