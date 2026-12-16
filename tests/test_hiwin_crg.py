@@ -95,7 +95,7 @@ def value(expression, names):
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
             return -walk(node.operand)
         return OPS[type(node.op)](walk(node.left), walk(node.right))
-    return walk(ast.parse(expression, mode='eval').body)
+    return walk(ast.parse(re.sub(r'(?<=\d)\s+mm\b', '', expression), mode='eval').body)
 
 
 def interpret(part):
@@ -492,7 +492,7 @@ class Package(unittest.TestCase):
                 if isinstance(params.get('plane'), dict):
                     used.append(params['plane']['origin'])
                 for expression in strings(used):
-                    self.assertLessEqual(set(re.findall(r'[A-Za-z_]\w*', expression)), declared,
+                    self.assertLessEqual(set(re.findall(r'[A-Za-z_]\w*', expression)) - {'mm'}, declared,
                                          (design, expression))
 
     def test_package_files_are_small(self):
