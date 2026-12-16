@@ -85,7 +85,7 @@ principal right flank vertices (Y/WR, Z/HR) are (0.5, 0.288),
 (0.3235, 0.472), (0.3235, 0.714), (0.5, 0.915), (0.5, 0.970),
 (0.473, 1). The principal flanks enclose the small raceway lips. Offset
 adjacent lines outward by 0.3 mm along their unit normals and intersect them;
-the final line is the roof Z = HR + 0.3 mm. Mirror across Y = 0.
+the shared roof is Z = HR + 0.3 mm. CRGW adds the drawn rise described below. Mirror across Y = 0.
 The lower wall extends through H1. This clearance is an allowance, not a
 printed dimension. W, H, H1, T, mounting locations, WR and HR stay fixed.
 
@@ -130,3 +130,14 @@ at Z=0.497062, with transitions to Z=0 at |Y|=3.2496 and 8.7495.
 Normalize Y by WR=34 and Z by HR=30.2. The small central curved base
 mark remains unmodeled. The existing raceway lips and channel are unchanged.
 All new values are drawn-only, not printed dimensions or tolerances.
+
+## CRGW roof and upper flats
+
+The p.185 vector roof joined to the channel flanks runs from
+(15.806802, 31.099900) to (-15.806902, 31.099900) mm at size 35.
+The separate horizontal line at Z=29.999988 is not the joined roof.
+The roof now adds 0.6/30.2 times HR to the shared offset channel.
+The top also has two local flats at Z=47.500221, between approximately
+|Y|=10.5 and 29.5 mm, with shoulders at |Y|=10 and 30 mm, Z=48.
+These drawn-only flats use data/steps.csv ratios, scaled with W and H.
+Printed envelopes and rail geometry remain unchanged.

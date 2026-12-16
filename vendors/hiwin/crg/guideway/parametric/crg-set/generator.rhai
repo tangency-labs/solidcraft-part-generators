@@ -211,6 +211,9 @@ fn block_values(values, item) {
     let width = num(table("blocks", model, "W"));
     let height = num(table("blocks", model, "H"));
     let body = num(table("blocks", model, "L1"));
+    let roof_raise = num(table("corners", model.sub_string(0, 4), "roof_raise_ratio"));
+    let rail_height = num(table("rails", size, "HR"));
+    values = put(values, "cz5", num(table("sizes", size, "cz5")) + roof_raise * rail_height);
     let pitch = num(table("blocks", model, "C"));
     let tap = num(table("blocks", model, "nominal_M"));
     let side = num(table("blocks", model, "T"));
@@ -261,7 +264,9 @@ fn block_values(values, item) {
     let step_t = num(table("blocks", model, "T"));
     values = put(values, "ls", if model.sub_string(0, 4) == "CRGL" { step_height*0.104167 } else { step_t });
     values = put(values, "ld", if model.sub_string(0, 4) == "CRGL" { step_height*0.114583 } else { step_t });
-    values = put(values, "td", if model.sub_string(0, 4) == "CRGH" { step_height*0.009091 } else if model.sub_string(0, 4) == "CRGL" { step_height*0.010411 } else { 0.0 });
+    values = put(values, "tu0", if flange_of(model) { .3 } else { .25 });
+    values = put(values, "tu3", if flange_of(model) { .1 } else { .098571 });
+    values = put(values, "td", if model.sub_string(0, 4) == "CRGH" { step_height*0.009091 } else if model.sub_string(0, 4) == "CRGL" { step_height*0.010411 } else { step_height*0.010416667 });
     values = put(values, "wing", wing);
     values = put(values, "wing_z", wing_z);
     values = put(values, "tap_dia", tap);
@@ -309,7 +314,7 @@ fn resolve(fields) {
         values = placement(values, item);
     }
     if item.kind != "block" {
-        values = rail_values(values, item);
+        if item.kind == "rail" { values = rail_values(values, item); }
         values = rail_hole_values(values, item);
     }
     let wanted = design_name();

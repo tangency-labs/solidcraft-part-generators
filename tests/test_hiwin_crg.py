@@ -597,6 +597,25 @@ class Fit(unittest.TestCase):
                                     abs(z - n['blk_bot'] - n['wing_z']) < 1e-8
                                     for y, z in points))
 
+    def test_drawn_flange_channel_roof(self):
+        for model, spec in reader.BLOCKS.items():
+            part = reader.parse(model + 'ZAP+CS')
+            names = layout.parameters(part)
+            height = float(reader.RAILS[part.size]['HR'])
+            rise = height * .6/30.2 if model.startswith('CRGW') else 0
+            self.assertAlmostEqual(names['cz5'], height + .3 + rise)
+            _, _, polygons = interpret(part)
+            roof = max(z for _, z in polygons['ChannelCut1'][1])
+            self.assertAlmostEqual(roof, names['cz5'])
+            if model.startswith('CRGW'):
+                steel = polygons['Body1'][1]
+                width, height = float(spec['W']), float(spec['H'])
+                for sign in (-1, 1):
+                    for y_flat in (.1*width + names['td'], .3*width - names['td']):
+                        self.assertTrue(any(abs(y-sign*y_flat) < 1e-8 and
+                                            abs(z-height*(1-.010416667)) < 1e-8
+                                            for y, z in steel))
+
     def test_channel_clears_the_rail(self):
         for size in reader.RAILS:
             pitch, end = (float(reader.RAILS[size][k]) for k in ('P', 'E'))
@@ -1176,7 +1195,7 @@ class DrawnSteelSteps(unittest.TestCase):
             v = layout.block(model)
             self.assertGreater(v['blk_top'] - v['td'] - v['blk_bot'], 0)
             if model.startswith('CRGW'):
-                self.assertEqual(v['td'], 0)
+                self.assertAlmostEqual(v['td'], v['blk_top']*.010416667)
             else:
                 self.assertGreater(v['td'], 0)
         self.assertAlmostEqual(layout.block('CRGH35CA')['td'], .5, places=3)

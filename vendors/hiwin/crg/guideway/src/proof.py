@@ -243,6 +243,8 @@ def notes(code, props, drw):
         lines.append(f'Drawing x/y scale ratio {ratio:.4f} (1 is to scale). Each axis is scaled by its '
                      f"own printed dimension; half-stroke reading uncertainty X ±{drw['uncertainty_x']:.3f} mm, "
                      f"Y ±{drw['uncertainty_y']:.3f} mm.")
+    if part.model and part.model.startswith('CRGW'):
+        lines.append('The channel roof includes the p.185 drawn-only rise of 0.6 mm at size 35, scaled with HR for other sizes. The two drawn top flats are 0.5 mm deep at size 35, scaled with H.')
     lines.append('The rail raceway profile and the channel around it are drawn-only, read from the p.183 '
                  'end view (data/profile.csv). No value is back-solved and none is tuned.')
     if part.kind == 'assembly':

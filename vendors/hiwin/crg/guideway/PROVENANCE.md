@@ -28,7 +28,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S179 | HIWIN Linear Guideway G99TE24-2410 (2024), tables 2-10-15 through 2-10-17, dust protection | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 179; PDF page index 181; parenthesized lengths include screws and seal lips |
 | S174 | HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-4, table 2-10-1 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 174; PDF page index 176; rail length range 100–4000 mm |
 
-82 cited rows (1 approximate, 77 labelled, 4 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+83 cited rows (1 approximate, 77 labelled, 5 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -113,7 +113,8 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 79 | end cap, seal outline, grease fitting, lube port and bolt relief diameters, side chamfers, cover strip width, flange center-row hole depth, block gap |  |  |  | approximate |
 | 80 | block upper corner chamfers and flange underside chamfer | data/corners.csv | S183;S184;S185 | 183-185, end views | measured |
 | 81 | CRGW lower outer side inset ratio | 0.005 W | S185 | 185, end view | measured |
-| 82 | Local steel reliefs in size-35 end views | data/steps.csv | S183;S184 | 183-184, end views | measured |
+| 82 | Local steel reliefs in size-35 end views | data/steps.csv | S183;S184;S185 | 183-185, end views | measured |
+| 83 | CRGW channel roof rise above the shared HR + 0.3 mm channel | data/corners.csv roof_raise_ratio: 0.6 / 30.2 of HR | S185 | 185 | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -125,9 +126,9 @@ Data tables (every row cites a source id and page):
 - `data/protection-lengths.csv`: 60 rows
 - `data/protection-thickness.csv`: 8 rows
 - `data/rails.csv`: 8 rows
-- `data/steps.csv`: 4 rows
+- `data/steps.csv`: 5 rows
 
-Sources hash: `sha256:3af7090bdd9ed35de88d98608e7b584e475b17fed8e3ab8da4d11b3df46b4945` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:de8fcbb7849215d298cbcefad780d548cc6f6dd5c3d8c62d72f6ec0f1f561809` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -136,7 +137,7 @@ Sources hash: `sha256:3af7090bdd9ed35de88d98608e7b584e475b17fed8e3ab8da4d11b3df4
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 17.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (78 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 80, 81, 82; rows not signed off: 78.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (78 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 80, 81, 82, 83; rows not signed off: 78.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -157,7 +158,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.crg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:3af7090bdd9ed35de88d98608e7b584e475b17fed8e3ab8da4d11b3df46b4945"
+  "sources_hash": "sha256:de8fcbb7849215d298cbcefad780d548cc6f6dd5c3d8c62d72f6ec0f1f561809"
 }
 ```
 

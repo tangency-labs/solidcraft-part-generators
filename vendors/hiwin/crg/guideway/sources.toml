@@ -699,8 +699,17 @@ note = "Left wall reads Y=-49.500222 mm below T against W/2=50 mm in the size-35
 [[dimension]]
 id = 82
 item = "Local steel reliefs in size-35 end views"
-source = ["S183", "S184"]
+source = ["S183", "S184", "S185"]
 value = "data/steps.csv"
-page = "183-184, end views"
+page = "183-185, end views"
 status = "measured"
-note = "data/steps.csv records normalized vector readings: CRGH two top flats, CRGL left shoulder transition, and rail twin base flats. Registered by printed W/H or WR/HR, independently on each axis. Drawn-only; scaled to other sizes. Printed envelopes are unchanged."
+note = "data/steps.csv records normalized vector readings: CRGH two top flats, CRGL left shoulder transition, rail twin base flats, and CRGW top flats (Y/W=0.30 to 0.10, depth 0.5/48 H). Registered by printed W/H or WR/HR, independently on each axis. Drawn-only; scaled to other sizes. Printed envelopes are unchanged."
+
+[[dimension]]
+id = 83
+item = "CRGW channel roof rise above the shared HR + 0.3 mm channel"
+value = "data/corners.csv roof_raise_ratio: 0.6 / 30.2 of HR"
+source = ["S185"]
+page = "185"
+status = "measured"
+note = "Drawn-only: the size-35 horizontal channel roof is Z=31.099900 mm, versus the former modeled Z=30.5. Raise the roof by 0.6 mm at HR=30.2 and scale that rise with HR for other sizes, as for the raceway profile. The flank coordinates and rail stay unchanged."

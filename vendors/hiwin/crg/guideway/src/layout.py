@@ -42,9 +42,10 @@ def block(model, protection='SS'):
     cap = float(BLOCKS[f'CRGH{size}CA']['W'])
     depth = float(row['T1'] if flange else row['tap_depth'])
     return {
+        **dict(zip(('tu0', 'tu3'), (.3, .1) if flange else (.25, .098571))),
         'ls': n['H']*.104167 if model.startswith('CRGL') else n['T'],
         'ld': n['H']*.114583 if model.startswith('CRGL') else n['T'],
-        'td': n['H']*.009091 if model.startswith('CRGH') else (n['H']*.010411 if model.startswith('CRGL') else 0.),
+        'td': n['H']*.009091 if model.startswith('CRGH') else (n['H']*.010411 if model.startswith('CRGL') else n['H']*.010416667),
         'inset_r': float(CORNERS[model[:4]]['right_inset_ratio'])*n['W'],
         'corner_y': float(CORNERS[model[:4]]['y_ratio'])*n['W'],
         'corner_z': float(CORNERS[model[:4]]['z_ratio'])*n['H'],
@@ -78,4 +79,6 @@ def parameters(part):
     if part.kind != 'block':
         standard_rail_layout(part)
         values.update(rail(part.size, part.length))
+    if part.kind != 'rail':
+        values['cz5'] += float(CORNERS[part.model[:4]]['roof_raise_ratio'])*float(RAILS[part.size]['HR'])
     return values
