@@ -13,6 +13,37 @@ def evaluate(expression, values):
 
 
 class RGLand(unittest.TestCase):
+    def test_no_zero_length_segments(self):
+        # Suppressed sketches also rebuild: check every sketch on every row.
+        for path in sorted((ROOT/'parametric').glob('*/*.recipe.json')):
+            commands = json.loads(path.read_text())['commands']
+            defaults = {}
+            for c in commands:
+                if c['command'] == 'parameters.add':
+                    p = c['params']
+                    defaults[p['name']] = evaluate(p['expression'], defaults)
+            cases = [('defaults', {})] + [(c['params']['name'], c['params']['values'])
+                         for c in commands if c['command'] == 'config.row']
+            for name, overrides in cases:
+                values = dict(defaults)
+                values.update({k[6:]: float(value) for k, value in overrides.items()
+                               if k.startswith('param:')})
+                if 'block_width' in values:
+                    values['side_in'] = values['block_width']*.01
+                for index, c in enumerate(commands):
+                    if c['command'] not in ('sketch.line', 'sketch.polyline'):
+                        continue
+                    p = c['params']
+                    points = [tuple(evaluate(x, values) for x in point)
+                              for point in p['points']]
+                    segments = list(zip(points, points[1:]))
+                    if p.get('closed'):
+                        segments.append((points[-1], points[0]))
+                    for segment, (start, end) in enumerate(segments):
+                        with self.subTest(recipe=path.name, row=name,
+                                          command=index, segment=segment):
+                            self.assertGreater(math.dist(start, end), 1e-9)
+
     def test_defaults_and_every_configuration(self):
         for path in (ROOT/'parametric').glob('*/*.recipe.json'):
             self.assertLess(path.stat().st_size, 190000, path.name)
