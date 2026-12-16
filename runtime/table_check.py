@@ -43,6 +43,13 @@ def _shown(path, root):
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
     value = re.sub(r'\s+', '', str(value)).replace('×', 'x')
+    if rule.get('empty_dash') and value == ('-' if rule['empty_dash'] is True else rule['empty_dash']):
+        return ''
+    if rule.get('negate'):
+        number = normalize(value)
+        if not isinstance(number, Decimal) or number > 0:
+            return ('expected nonpositive number', value)
+        return -number
     if rule.get('thousands') and THOUSANDS.fullmatch(value):
         value = value.replace(',', '')
     if rule.get('coarse_pitch'):
@@ -145,6 +152,34 @@ def _legacy_extract(page):
                 continue
         merged.append((x, y, text))
     return merged
+
+
+def merged_cell_candidates(candidates, row_y, boundaries):
+    """Use printed horizontal rules; refuse crossing a ruled cell boundary."""
+    levels = sorted(set(boundaries))
+    below = [v for v in levels if v <= row_y]
+    above = [v for v in levels if v > row_y]
+    if not below or not above:
+        raise ValueError('merged cell has no enclosing horizontal rules')
+    return [c for c in candidates if below[-1] <= c[1] < above[0]]
+
+
+def table_rules(path, page_index):
+    """Horizontal painted paths in the same bottom-left coordinates as text."""
+    from runtime.proof.pdfvec import page_paths
+    from pypdf import PdfReader
+    page = PdfReader(path).pages[page_index]
+    height = float(page.mediabox.height)
+    x0, y0 = float(page.mediabox.left), float(page.mediabox.bottom)
+    lines = []
+    for drawing in page_paths(path, page_index):
+        for item in drawing['items']:
+            if item[0] == 'l':
+                a, b = item[1:]
+                if abs(a[1] - b[1]) < 0.2 and abs(a[0] - b[0]) > 1:
+                    lines.append((min(a[0], b[0])+x0, max(a[0], b[0])+x0,
+                                  height-a[1]+y0))
+    return lines
 
 
 def extract(page):
@@ -277,7 +312,7 @@ def extract(page):
     return legacy
 
 
-def table_rows(cells, spec):
+def table_rows(cells, spec, rules=()):
     """Find headers, split columns at midpoints, and assign shared cells by proximity.
 
     Regions bound a table before optional transposition (x, y) -> (y, -x).
@@ -289,15 +324,22 @@ def table_rows(cells, spec):
     if 'region' in spec:
         x0, y0, x1, y1 = spec['region']
         cells = [(x, y, t) for x, y, t in cells if x0 <= x <= x1 and y0 <= y <= y1]
+    if spec.get('transpose') and spec.get('merged_columns'):
+        raise ValueError('merged_columns requires an untransposed table')
     if spec.get('transpose'):
         cells = [(y, -x, t) for x, y, t in cells]
-    headers = spec['columns']
+    headers = dict(spec['columns'])
+    # Explicit position bands use independent names even when glyphs collide.
+    positional = spec.get('header_x', {})
+    for column in positional:
+        headers[column] = '@' + column
     low, high = spec.get('header_y', [-1e9, 1e9])
     centers = {}
     header_ys = []
     for header in set(headers.values()) | set(spec.get('anchors', [])) | {spec.get('key_header', 'Model No.')}:
+        band = positional.get(header[1:]) if header.startswith('@') else None
         hits = [(x, y) for x, y, text in cells
-                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or (header == spec.get('key_header', 'Model No.') and header not in spec.get('header_bands', {}))) and normalize(text) == normalize(header)]
+                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or (header == spec.get('key_header', 'Model No.') and header not in spec.get('header_bands', {}))) and ((band[0] <= x < band[1]) if band else normalize(text) == normalize(header))]
         if len(hits) != 1:
             raise ValueError(f'header {header!r}: expected one origin, found {len(hits)}; set header_y')
         centers[header] = hits[0][0]
@@ -309,10 +351,12 @@ def table_rows(cells, spec):
                        (centers[name] + centers[ordered[i+1]])/2 if i+1 < len(ordered) else 1e9)
     body_low, body_high = spec.get('body_y', [-1e9, min(header_ys)])
     body = [(x, y, t) for x, y, t in cells if body_low <= y < body_high]
-    key_left, key_right = spans[spec.get('key_header', 'Model No.')]
+    key_left, key_right = spec.get('key_x', spans[spec.get('key_header', 'Model No.')])
     keys = [(y, t) for x, y, t in body if key_left <= x < key_right
             and re.fullmatch(spec['row_pattern'], re.sub(r'\s+', '', t))]
-    keys = [(y, re.sub(r'\s+', '', key)) for y, key in keys]
+    prefix = spec.get('key_strip_prefix', '')
+    keys = [(y, t) for y, t in keys if not prefix or re.sub(r'\s+', '', t).startswith(prefix)]
+    keys = [(y, re.sub(r'\s+', '', key)[len(prefix):]) for y, key in keys]
     if not keys:
         raise ValueError('no model rows found')
     result = {}
@@ -326,6 +370,12 @@ def table_rows(cells, spec):
                           and spec.get("body_x", [-1e9, 1e9])[0] <= x <= spec.get("body_x", [-1e9, 1e9])[1]]
             if not candidates:
                 raise ValueError(f'{key}: missing printed column {header}')
+            if column in spec.get('merged_columns', []):
+                boundaries = [ry for x0, x1, ry in rules
+                              if x0 <= centers[header] <= x1]
+                candidates = merged_cell_candidates(candidates, y, boundaries)
+                if not candidates:
+                    raise ValueError(f'{key}: empty ruled cell for {header}')
             distance = min(d for d, cy, x, t in candidates)
             if distance > spec.get('shared_distance', 12):
                 raise ValueError(f'{key}: no nearby cell for {header}')
@@ -355,11 +405,11 @@ def compare(rows, printed, spec, generator, conflicts=()):
                 continue
         for column in columns:
             ours = spec.get('value_templates', {}).get(column, '{'+spec.get('value_column', column)+'}').format_map(row)
-            if ours == '':
-                continue
             actual = printed.get(key, {}).get(column, '<missing>')
             rule = spec.get('rules', {}).get(column, {})
             rule = rule.get('by_key', {}).get(key, rule)
+            if ours == '' and not rule.get('empty_dash'):
+                continue
             if normalize(ours) == printed_value(actual, rule):
                 continue
             # Only a matching, cited conflict can exempt this exact pair of values.
@@ -466,7 +516,8 @@ def main(argv=None):
                 check_edition(path, source.get('sha256', ''))
                 if path not in readers:
                     readers[path] = PdfReader(path)
-                printed = table_rows(extract(readers[path].pages[spec['pdf_page']-1]), spec)
+                printed = table_rows(extract(readers[path].pages[spec['pdf_page']-1]), spec,
+                                     table_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') else ())
                 with (gen/spec['csv']).open(newline='') as stream:
                     rows = list(csv.DictReader(stream))
                 errors.extend(compare(rows, printed, spec, str(_shown(gen, root)), conflicts))

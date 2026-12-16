@@ -221,3 +221,29 @@ release. This requirement applies only to HIWIN for now; MISUMI generators
 without maps are not refused yet. Catalogs without a text layer may be listed
 in `tools/table-check-exempt.toml` with the generator id, source id, and reason.
 Exemptions are reported explicitly and do not count as comparison passes.
+
+
+MISUMI layouts can opt in to these table-map options (all coordinates are PDF
+page points):
+
+- `key_strip_prefix = "D"` removes exactly that literal prefix after matching
+  `row_pattern`; keys without it are rejected.
+- `key_x = [left, right]` bounds key origins when selectable heights or length
+  lists occupy the same column band.
+- `header_x = {counter_depth = [888.8, 889.6]}` selects a column header by its
+  x band rather than text, within its header y band. This is position-based,
+  edition-specific mapping; test it against recorded cells from the real page.
+  Include neighboring headers or anchors so midpoint column boundaries stay valid.
+- `region = [left, bottom, right, top]` selects side-by-side subgroups before
+  header detection; repeated headers at the same height require separate regions.
+- `merged_columns = ["L", "W"]` assigns values only within the horizontal
+  painted PDF rules enclosing each row at that column's header origin. Missing
+  enclosing rules fail. Increase `shared_distance` explicitly for tall cells.
+  This option uses pypdf vector paths, not page images. It currently requires
+  untransposed tables.
+- `[table.rules.COLUMN]` may declare `negate = true` to compare a stored
+  magnitude to a nonpositive printed number. A positive printed number fails.
+  `empty_dash = true` compares an empty CSV cell to a literal printed dash;
+  `empty_dash = "Š"` declares an edition's exact extracted dash glyph instead.
+  A printed number or missing cell fails. Without this option, empty cells
+  retain their existing skip behavior.
