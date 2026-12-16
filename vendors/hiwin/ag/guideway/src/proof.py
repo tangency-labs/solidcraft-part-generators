@@ -23,7 +23,7 @@ DRAWINGS = {
 
 def drawing(code):
     size = parse(code).model[2:4]
-    return dict(DRAWINGS[size], plane='x', at=0, pad=2.0, source_html='HIWIN G99TE24-2410 p.210')
+    return dict(DRAWINGS[size], borrowed_drawing=(dict(vendor='HIWIN', drawn='AG25', requested='AG30', page=210) if size == '30' else None), plane='x', at=0, pad=2.0, source_html='HIWIN G99TE24-2410 p.210')
 
 
 def vertices(size):

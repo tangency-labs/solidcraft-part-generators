@@ -23,6 +23,12 @@ for _spec in DRAWINGS.values():
     _spec.update(url=URL, stroke_pt=.41)
 
 
+# Source end views: S129 p.129 and S130 p.130.
+BORROWED = {'QWH35CA': ('H27', 'H35', 129),
+            'QWW21CC': ('W35', 'W21', 130),
+            'QWW27CC': ('W35', 'W27', 130)}
+
+
 def drawing(code):
     part = parse(code)
     if part.kind != 'assembly':
@@ -30,7 +36,10 @@ def drawing(code):
     if part.special_block or part.special_rail or part.options or part.mounting != 'R':
         raise ValueError('pp.129–130 end views show standard top-mounted assemblies without options')
     spec = part.spec
-    return dict(DRAWINGS[part.model], size_mm=(float(spec['W']), float(spec['H'])),
+    return dict(DRAWINGS[part.model],
+                borrowed_drawing=(dict(vendor='HIWIN', drawn=BORROWED[part.model][0],
+                                       requested=BORROWED[part.model][1], page=BORROWED[part.model][2])
+                                  if part.model in BORROWED else None), size_mm=(float(spec['W']), float(spec['H'])),
                 origin_mm=(0, float(spec['H'])/2), plane='y',
                 at=part.block_starts()[0], pad=.1,
                 source_html='HIWIN G99TE24-2410 (2024), printed p.' +
