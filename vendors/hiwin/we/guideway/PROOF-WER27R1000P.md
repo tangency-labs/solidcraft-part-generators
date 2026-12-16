@@ -10,11 +10,11 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof WER27R1000P    # writes .proof/WER27R1000P/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): rail kg/m; raceway outline. Listed differences and gaps: 6.
+**Verdict.** NOT all matching: outline distance 7.836 mm from ours to source exceeds tolerance 0.294 mm. Declared gaps (shown, not counted as matching): rail kg/m; raceway outline. Listed differences and gaps: 6.
 
 ## Outline against the drawing
 
-Over 33567 points of the drawing's outline: max 2.316 mm to ours, 95 % within 2.216 mm, mean 0.9242 mm; ours to the drawing: max 7.836 mm. The drawing's line is 0.29 mm wide; every point of it is held to half that from ours.
+Ours to source: max 7.836 mm. Catalog lines not modeled: max 2.316 mm (source to ours; 33567 samples). Source to ours: 95 % within 2.216 mm, mean 0.9242 mm. The drawing's line is 0.29 mm wide; every point of ours must be within that width of the source.
 
 ## Dimension by dimension
 

@@ -10,11 +10,11 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof WEH27CAZAP    # writes .proof/WEH27CAZAP/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): block kg; L maximum; bottom seals; sculpted outline and lower body width. Listed differences and gaps: 6.
+**Verdict.** NOT all matching: outline distance 3.442 mm from ours to source exceeds tolerance 0.294 mm. Declared gaps (shown, not counted as matching): block kg; L maximum; bottom seals; sculpted outline and lower body width. Listed differences and gaps: 6.
 
 ## Outline against the drawing
 
-Over 109746 points of the drawing's outline: max 6.000 mm to ours, 95 % within 5.734 mm, mean 2.4843 mm; ours to the drawing: max 3.442 mm. The drawing's line is 0.29 mm wide; every point of it is held to half that from ours.
+Ours to source: max 3.442 mm. Catalog lines not modeled: max 6.000 mm (source to ours; 109746 samples). Source to ours: 95 % within 5.734 mm, mean 2.4843 mm. The drawing's line is 0.29 mm wide; every point of ours must be within that width of the source.
 
 ## Dimension by dimension
 
