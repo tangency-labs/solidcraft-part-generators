@@ -8,6 +8,14 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `crg-block`: `{series}{ordering_code}`; prefixes: `CRGH`, `CRGL`, `CRGW`.
+- `crg-rail`: `{series}{ordering_code}`; prefixes: `CRGR`.
+- `crg-set`: `{series}{ordering_code}`; prefixes: `CRGH`, `CRGL`, `CRGW`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |
