@@ -59,6 +59,23 @@ def length_set(value, separator):
 
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
+    if 'literal_prefix' in rule or 'literal_suffix' in rule:
+        value = str(value).strip()
+        for name in ('literal_prefix', 'literal_suffix'):
+            if name not in rule:
+                continue
+            literal = rule[name]
+            if not isinstance(literal, str) or not literal:
+                raise ValueError(f'{name} must be a nonempty literal')
+            if name == 'literal_prefix' and value.startswith(literal):
+                value = value[len(literal):]
+            elif name == 'literal_suffix' and value.endswith(literal):
+                value = value[:-len(literal)]
+            else:
+                return ('unexpected literal', value)
+        if not re.fullmatch(r'[+-]?[0-9]+(?:\.[0-9]+)?', value.strip()):
+            return ('expected numeric literal', value)
+        return normalize(value)
     if rule.get('list_values'):
         separator = rule.get('list_separator', '|')
         if not isinstance(separator, str) or not separator:
@@ -402,7 +419,8 @@ def table_rows(cells, spec, rules=()):
     if 'region' in spec:
         x0, y0, x1, y1 = spec['region']
         cells = [(x, y, t) for x, y, t in cells if x0 <= x <= x1 and y0 <= y <= y1]
-    if spec.get('transpose') and spec.get('merged_columns'):
+    multiline = [column for column, rule in spec.get('rules', {}).items() if rule.get('multiline')]
+    if spec.get('transpose') and (spec.get('merged_columns') or multiline):
         raise ValueError('merged_columns requires an untransposed table')
     if spec.get('transpose'):
         cells = [(y, -x, t) for x, y, t in cells]
@@ -448,12 +466,19 @@ def table_rows(cells, spec, rules=()):
                           and spec.get("body_x", [-1e9, 1e9])[0] <= x <= spec.get("body_x", [-1e9, 1e9])[1]]
             if not candidates:
                 raise ValueError(f'{key}: missing printed column {header}')
-            if column in spec.get('merged_columns', []):
+            if column in spec.get('merged_columns', []) or column in multiline:
                 boundaries = [ry for x0, x1, ry in rules
                               if x0 <= centers[header] <= x1]
                 candidates = merged_cell_candidates(candidates, y, boundaries)
                 if not candidates:
                     raise ValueError(f'{key}: empty ruled cell for {header}')
+            if column in multiline:
+                lines = {}
+                for d, cy, x, text in candidates:
+                    lines.setdefault(round(cy, 1), []).append((x, text))
+                result[key][column] = ' '.join(''.join(t for x, t in sorted(lines[cy]))
+                                                    for cy in sorted(lines, reverse=True))
+                continue
             distance = min(d for d, cy, x, t in candidates)
             if distance > spec.get('shared_distance', 12):
                 raise ValueError(f'{key}: no nearby cell for {header}')
@@ -486,9 +511,18 @@ def compare(rows, printed, spec, generator, conflicts=()):
             actual = printed.get(key, {}).get(column, '<missing>')
             rule = spec.get('rules', {}).get(column, {})
             rule = rule.get('by_key', {}).get(key, rule)
-            if ours == '' and not (rule.get('empty_dash') or rule.get('list_values') or 'range_part' in rule):
+            if ours == '' and not (rule.get('empty_dash') or rule.get('list_values') or 'list_index' in rule or 'range_part' in rule):
                 continue
             expected = length_set(ours, "|") if rule.get("list_values") else normalize(ours)
+            if 'list_index' in rule:
+                index, count = rule['list_index'], rule.get('list_count')
+                if (type(index) is not int or type(count) is not int
+                        or not 0 <= index < count):
+                    raise ValueError('list_index requires a zero-based index and positive list_count')
+                parts = ours.split('|')
+                expected = (normalize(parts[index])
+                            if len(parts) == count and isinstance(length_set(ours, '|'), frozenset)
+                            else ('invalid list cardinality or elements', ours))
             if (not isinstance(expected, tuple) and expected == printed_value(actual, rule)):
                 continue
             # Only a matching, cited conflict can exempt this exact pair of values.
@@ -599,7 +633,8 @@ def main(argv=None):
                 if page_key not in page_cells:
                     page_cells[page_key] = extract(readers[path].pages[spec['pdf_page']-1])
                 printed = table_rows(list(page_cells[page_key]), spec,
-                                     table_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') else ())
+                                     table_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') or any(
+                                         r.get('multiline') for r in spec.get('rules', {}).values()) else ())
                 with (gen/spec['csv']).open(newline='') as stream:
                     rows = list(csv.DictReader(stream))
                 errors.extend(compare(rows, printed, spec, str(_shown(gen, root)), conflicts))
