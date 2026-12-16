@@ -1,5 +1,7 @@
 """Use only documented exact edge samples and cylinder face fields."""
 import unittest
+import json
+from pathlib import Path
 from vendors.misumi.scs.collar.src.check import (
     chamfer_observations, requirements, evaluate, mounting_requirements,
     evaluate_mounting, cylinder_observations,
@@ -95,4 +97,28 @@ class ChamferMeasurements(unittest.TestCase):
         label = 'chamfer outer bottom axial'
         self.assertEqual(chamfer_observations([full, collapsed], faces, 'counterbored')[label], 1)
         self.assertNotIn(label, chamfer_observations([collapsed], faces, 'counterbored'))
-        self.assertNotIn(label, chamfer_observations([full, ring(44, 2)], faces, 'counterbored'))
+        self.assertEqual(chamfer_observations([full, ring(44, 2)], faces, 'counterbored')[label], 1)
+
+
+class G50RealChamfer(unittest.TestCase):
+    def test_mounting_depth_does_not_hide_end_chamfer(self):
+        fixture = json.loads((Path(__file__).parent /
+            'fixtures/scsg50_chamfer_replies.json').read_text())
+        edges, faces = fixture['edges'], fixture['faces']
+        for code in ('SCSG50-22', 'PSCSG50-22', 'SSCSG50-22'):
+            with self.subTest(code=code):
+                label = 'chamfer outer bottom axial'
+                obs = {k: sum(v)/2 for k, v in mounting_requirements(code, 'counterbored')[1].items()}
+                obs.update(chamfer_observations(edges, faces, 'counterbored'))
+                self.assertAlmostEqual(obs[label], 1)
+                self.assertFalse(any(r[0] is False for r in evaluate_mounting(code, 'counterbored', obs).rows))
+                # Remove all fragments of the true boundary, keeping the
+                # real mounting-depth arcs that caused the ambiguity.
+                import math
+                missing = [e for e in edges if not all(
+                    abs(math.hypot(*e[k][:2])-44) < 1e-7 and
+                    abs(e[k][2]-1) < 1e-7 for k in ('start', 'mid', 'end'))]
+                obs.pop(label)
+                obs.update(chamfer_observations(missing, faces, 'counterbored'))
+                self.assertIn(label, [r[1] for r in evaluate_mounting(code, 'counterbored', obs).rows
+                                      if r[0] is False])

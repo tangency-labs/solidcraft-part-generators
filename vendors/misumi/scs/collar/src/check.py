@@ -482,7 +482,8 @@ def chamfer_observations(edges, faces, family):
     """Exact circular boundary samples; no face bounding boxes or recipe values.
 
     Each ring must have one partner on the end plane and one on the cylinder.
-    Duplicated fragments are coalesced, ambiguous rings remain missing and fail.
+    Duplicated fragments are coalesced; ambiguous radial rings remain missing.
+    The nearest axial ring is the end of the cylindrical wall at that end.
     """
     import math
     from runtime.check import uniq
@@ -540,6 +541,10 @@ def chamfer_observations(edges, faces, family):
                        if abs(h-z)<1e-7 and 1e-7 < abs(r-radius) < limit], tol=1e-7)
         axial = uniq([abs(h-z) for r,h,_ in selected
                       if abs(r-radius)<1e-7 and 1e-7 < abs(h-z) < (planes[-1]-planes[0])/2], tol=1e-7)
+        # Interior cut boundaries can share this cylinder radius (G50's
+        # mounting depth does). The end chamfer terminates the wall at its
+        # nearest ring, measured from the end plane, independently of C.
+        axial = [min(axial)] if axial else []
         for leg, values in (('radial',radial),('axial',axial)):
             if len(values)==1:
                 result['chamfer '+station+' '+leg] = values[0]
