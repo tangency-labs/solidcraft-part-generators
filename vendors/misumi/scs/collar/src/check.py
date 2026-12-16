@@ -1,0 +1,384 @@
+"""Independent p.332, p.334 and p.337 catalog requirements.
+
+Observations are measured lengths in mm, keyed by printed label. This module
+never reads recipe parameters or design tables. SolidCraft measurement
+adapters cover the envelope, bore and identifiable cylinder patterns;
+remaining probes are explicit GAPs.
+"""
+from runtime.check import GAP, Rows, run_measure
+from .catalog import _rows, slit_selection
+
+
+def _length_row(rows, label, low, high, observations, source):
+    """An unavailable probe is a GAP; a measured mismatch remains a failure."""
+    basis = ('Derived from printed P and centered mounting pattern; bounds '
+             if label.startswith('mounting offset ') else 'Printed bounds ')
+    note = basis + str(low) + ' to ' + str(high) + ' mm'
+    actual = observations.get(label)
+    if actual is None:
+        rows.rows.append((GAP, label, str(low) + ' to ' + str(high), '-', '',
+                          source, 'DECLARED GAP: No measurement available. ' + note))
+    else:
+        rows.num(label, (low + high) / 2, actual,
+                 (high - low) / 2 + 1e-7, source, note)
+
+
+def requirements(code):
+    """Return printed bounds, not an assumed nominal manufacturing tolerance."""
+    spec = slit_selection(code)
+    common = {r['key']: float(r['value']) for r in _rows('slit-standard-common')}
+    bounds = {}
+    for label in ('D', 'B', 'D1', 'd', 'R', 'W', 'X', 'Y', 'Z'):
+        values = [float(v) for v in spec[label].split(':')]
+        low, high = min(values), max(values)
+        if label == 'D':
+            low += common['bore_lower_deviation']
+            high += common['bore_upper_deviation']
+        elif label in ('B', 'D1'):
+            tolerance = common['width_tolerance' if label == 'B' else 'outer_diameter_tolerance']
+            low -= tolerance
+            high += tolerance
+        bounds[label] = (low, high)
+    bounds['screw axial position'] = (float(spec['B']) * common['screw_axial_position'],) * 2
+    bounds['counterbore diameter'] = (float(spec['R']) * common['counterbore_diameter'],) * 2
+    return spec, bounds, common
+
+
+def evaluate(code, observations):
+    """Check independent observations; absent measurements are declared GAPs.
+
+    Exact printed labels use a numerical comparison allowance of 1e-7 mm,
+    not an invented catalog tolerance. Intervals and printed deviations retain
+    their limits. Omitted features use explicit GAP rows, including when there
+    is no meaningful numeric observation; no placeholder zero is measured.
+    """
+    spec, bounds, common = requirements(code)
+    source = spec['source'] + ' ' + spec['page']
+    rows = Rows()
+    for label, (low, high) in bounds.items():
+        _length_row(rows, label, low, high, observations, source)
+    bore = float(spec['D'])
+    chamfer = common['chamfer_small' if bore <= 25 else
+                     'chamfer_medium' if bore <= 60 else 'chamfer_large']
+    for label, expected, reason in (
+        ('M clamp thread', spec['M'], 'Clamp thread geometry is absent from the model.'),
+        ('edge chamfer', str(chamfer), 'Printed edge chamfers are absent from the model.'),
+        ('perpendicularity', str(common['perpendicularity']),
+         'Datum-based perpendicularity measurement is not implemented.'),
+    ):
+        rows.rows.append((GAP, label, expected, '-', '', source, 'DECLARED GAP: ' + reason))
+    # Accessory quantities and surface finish are independent printed requirements.
+    # Their absence must stay visible even when every length is measurable.
+    evidence = {r['key']: r for r in _rows('slit-standard-common')}
+    for key, label, reason in (
+        ('screw_count', 'included clamp screw count', 'Included screws are not modeled.'),
+        ('surface_roughness', 'surface roughness, marked faces',
+         'Surface roughness measurement is not implemented.'),
+        ('general_surface_roughness', 'surface roughness, unmarked faces',
+         'Surface roughness measurement is not implemented.'),
+    ):
+        row = evidence[key]
+        rows.rows.append((GAP, label, row['value'] + ' ' + row['unit'], '-', '',
+                          row['source'] + ' ' + row['page'], 'DECLARED GAP: ' + reason))
+    return rows
+
+
+def mounting_requirements(code, family):
+    """Independent p.334/p.337 limits for cylinder and envelope measurements.
+
+    This selects source evidence independently of the family recipes.
+    A caller must explicitly choose the family; selection never falls back
+    after an availability or source-conflict refusal.
+    """
+    from .catalog import split_selection, counterbored_selection
+    selectors = {'split-standard': split_selection, 'counterbored': counterbored_selection}
+    if family not in selectors:
+        raise ValueError('requirements family must be split-standard or counterbored')
+    spec = selectors[family](code)
+    common = {r['key']: float(r['value']) for r in _rows(family + '-common')}
+    labels = ['D', 'B', 'D1', 'd', 'R', 'W', 'X', 'Y']
+    if family == 'counterbored':
+        labels += ['Z', 'P', 'd1', 'd2', 't']
+    bounds = {}
+    for label in labels:
+        values = [float(v) for v in spec[label].split(':')]
+        low, high = min(values), max(values)
+        if label == 'D':
+            low += common['bore_lower_deviation']
+            high += common['bore_upper_deviation']
+        elif label in ('B', 'D1'):
+            tolerance = common['width_tolerance' if label == 'B' else 'outer_diameter_tolerance']
+            low -= tolerance
+            high += tolerance
+        bounds[label] = (low, high)
+    if family == 'counterbored':
+        # Derived from P and the centered mounting pattern in the cited view.
+        bounds['mounting offset left'] = (float(spec['P']) / 2,) * 2
+        bounds['mounting offset right'] = bounds['mounting offset left']
+        for label in ('d1', 'd2'):
+            interval = bounds.pop(label)
+            for side in ('left', 'right'):
+                bounds[label + ' ' + side] = interval
+    bounds['screw axial position'] = (float(spec['B']) * common['screw_axial_position'],) * 2
+    factor = common['counterbore_diameter' if family == 'split-standard'
+                    else 'screw_counterbore_diameter']
+    bounds['counterbore diameter'] = (float(spec['R']) * factor,) * 2
+    if family == 'counterbored' and spec['holes'] == '3':
+        for label in ('d1', 'd2'):
+            bounds[label + ' top'] = bounds[label + ' left']
+        bounds['third hole offset'] = (float(spec['P']) * common['third_hole_offset'],) * 2
+    if family == 'split-standard':
+        for label in ('d', 'R', 'X', 'screw axial position', 'counterbore diameter'):
+            interval = bounds.pop(label)
+            for station in ('negative', 'positive'):
+                bounds[label + ' ' + station] = interval
+    return spec, bounds, common
+
+
+def evaluate_mounting(code, family, observations):
+    """Evaluate supplied observations, never claim an inserted model passed.
+
+    Clamp threads and chamfers have no measurement adapter and remain GAPs.
+    Included screws are accessories, not assumed modeled body geometry.
+    """
+    spec, bounds, common = mounting_requirements(code, family)
+    source = spec['source'] + ' ' + spec['page']
+    rows = Rows()
+    for label, (low, high) in bounds.items():
+        _length_row(rows, label, low, high, observations, source)
+    bore = float(spec['D'])
+    chamfer_key = ('chamfer_small' if bore <= 25 else
+                   'chamfer_medium' if family == 'split-standard' and bore <= 60
+                   else 'chamfer_large')
+    # The split collar has two independent clamp stations. A shared thread
+    # designation must not hide an absent or incorrect thread at either station.
+    thread_labels = (['M clamp thread negative', 'M clamp thread positive']
+                     if family == 'split-standard' else ['M clamp thread'])
+    for label in thread_labels:
+        rows.rows.append((GAP, label, spec['M'], '-', '', source,
+                          'DECLARED GAP: Clamp thread geometry and its measurement adapter are absent.'))
+    rows.rows.append((GAP, 'edge chamfer', str(common[chamfer_key]), '-', '', source,
+                      'DECLARED GAP: Printed chamfers and their measurement adapter are absent.'))
+    evidence = {r['key']: r for r in _rows(family + '-common')}
+    for key, label, reason in (
+        ('screw_count', 'included clamp screw count', 'Included screws are not modeled.'),
+        ('surface_roughness', 'surface roughness, marked faces',
+         'Surface roughness measurement is not implemented.'),
+        ('general_surface_roughness', 'surface roughness, unmarked faces',
+         'Surface roughness measurement is not implemented.'),
+    ):
+        row = evidence[key]
+        rows.rows.append((GAP, label, row['value'] + ' ' + row['unit'], '-', '',
+                          row['source'] + ' ' + row['page'], 'DECLARED GAP: ' + reason))
+    return rows
+
+
+def remaining_requirements(code, family):
+    """Independent printed lengths for p.338 and p.347.
+
+    Both shoulder lengths remain source requirements; only the selected width
+    is an overall envelope measurement. No recipe table supplies these bounds.
+    """
+    from .catalog import through_selection, shoulder_selection
+    selectors = {'through-holes': through_selection,
+                 'shoulder': shoulder_selection}
+    if family not in selectors:
+        raise ValueError('requirements family must be through-holes or shoulder')
+    spec = selectors[family](code)
+    labels = ['D', 'B', 'D1', 'd', 'R', 'W', 'X', 'Y', 'Z']
+    common = {r['key']: float(r['value']) for r in _rows(family + '-common')
+              if r['key'] in ('bore_lower_deviation', 'bore_upper_deviation',
+                              'outer_diameter_tolerance', 'width_tolerance',
+                              'shoulder_lower_deviation', 'shoulder_upper_deviation')}
+    lower, upper = common['bore_lower_deviation'], common['bore_upper_deviation']
+    labels += ['S', 'P'] if family == 'through-holes' else ['Ds', 'b']
+    if family == 'shoulder':
+        # B and B1 describe alternative types, not two faces on one part.
+        spec = dict(spec, B=spec['width'])
+    bounds = {}
+    for label in labels:
+        values = [float(v) for v in spec[label].split(':')]
+        lo, hi = min(values), max(values)
+        if label == 'D':
+            lo, hi = lo + lower, hi + upper
+        elif label == 'Ds':
+            lo += common['shoulder_lower_deviation']
+            hi += common['shoulder_upper_deviation']
+        elif label == 'D1' or label in ('B', 'b'):
+            tolerance = common['outer_diameter_tolerance' if label == 'D1' else 'width_tolerance']
+            lo, hi = lo - tolerance, hi + tolerance
+        bounds[label] = (lo, hi)
+    if family == 'through-holes' and 'through' in spec['mounting']:
+        interval = bounds.pop('S')
+        bounds['S left'] = interval
+        bounds['S right'] = interval
+        # Derived from P and the centered mounting pattern in the cited view.
+        bounds['mounting offset left'] = (float(spec['P']) / 2,) * 2
+        bounds['mounting offset right'] = bounds['mounting offset left']
+    bounds['counterbore diameter'] = (2 * float(spec['R']),) * 2
+    bounds['screw axial position'] = (float(spec['b' if family == 'shoulder' else 'B']) / 2,) * 2
+    return spec, bounds
+
+
+def _applies_to_bore(applies, bore):
+    """Select printed inclusive D ranges without substituting another size."""
+    if applies.startswith('D') and ':' in applies:
+        low, high = applies.split(':')
+        return float(low[1:]) <= bore <= float(high[1:])
+    return True
+
+
+def evaluate_remaining(code, family, observations):
+    """Missing observations are GAPs; unmeasurable manufacturing features are GAPs."""
+    spec, bounds = remaining_requirements(code, family)
+    source = spec['source'] + ' ' + spec['page']
+    rows = Rows()
+    for label, (lo, hi) in bounds.items():
+        _length_row(rows, label, lo, hi, observations, source)
+    gaps = [('M clamp thread', spec['M'], source)]
+    common_rows = _rows(family + '-common')
+    labels = {'chamfer': 'edge chamfer',
+              'perpendicularity_to_A': 'perpendicularity to A',
+              'surface_roughness': 'surface roughness, marked faces',
+              'general_surface_roughness': 'surface roughness, unmarked faces',
+              'included_screws': 'included screws',
+              'mounting_holes': 'mounting hole count'}
+    for evidence in common_rows:
+        if evidence['key'] not in labels:
+            continue
+        if not _applies_to_bore(evidence['applies'], float(spec['D'])):
+            continue
+        gaps.append((labels[evidence['key']],
+                     evidence['value'] + ' ' + evidence['unit'],
+                     evidence['source'] + ' ' + evidence['page']))
+    if family == 'through-holes' and 'tapped' in spec['mounting']:
+        gaps.append(('M1 mounting thread', spec['M1'], source))
+    for label, expected, citation in gaps:
+        rows.rows.append((GAP, label, expected, '-', '', citation,
+                          'DECLARED GAP: Feature or measurement adapter is not implemented.'))
+    return rows
+
+
+def cylinder_observations(faces, family):
+    """Measure uniquely identifiable cylinder patterns, without nominal filtering.
+
+    Axis lines identify the clamp and mounting features in the recipe frame.
+    Surface origins along a cylinder axis are arbitrary, so they cannot supply
+    counterbore depth or Y. Ambiguous patterns remain unobserved GAPs.
+    """
+    from runtime.check import hole_cylinders
+    cylinders = hole_cylinders(faces)
+    observations = {}
+    def aligned(cylinder, index):
+        # A tilted axis has no invariant frame coordinates along its length.
+        # Require numerical axis alignment before using origin coordinates.
+        axis = cylinder['axis']
+        return (abs(abs(axis[index]) - 1) < 1e-9 and
+                all(abs(axis[i]) < 1e-9 for i in range(3) if i != index))
+
+    transverse = [c for c in cylinders if aligned(c, 0)]
+    if len(transverse) == 2:
+        small, large = sorted(transverse, key=lambda c: c['radius'])
+        # Both surfaces must share an axis line; otherwise no clamp is identified.
+        if (small['radius'] < large['radius'] and
+                all(abs(small['origin'][i] - large['origin'][i]) < 1e-6
+                    for i in (1, 2))):
+            observations.update({'d': 2 * small['radius'], 'R': large['radius'],
+                                 'counterbore diameter': 2 * large['radius'],
+                                 'X': abs(small['origin'][1]),
+                                 'screw axial position': small['origin'][2]})
+    if family == 'split-standard':
+        # Each station must identify its own coaxial clearance and head seat.
+        # Never average opposite stations or select radii near the nominal.
+        for station, sign in (('negative', -1), ('positive', 1)):
+            group = [c for c in transverse if sign * c['origin'][1] > 1e-6]
+            if len(group) != 2:
+                continue
+            small, large = sorted(group, key=lambda c: c['radius'])
+            if (small['radius'] >= large['radius'] or
+                    any(abs(small['origin'][i] - large['origin'][i]) >= 1e-6
+                        for i in (1, 2))):
+                continue
+            values = {'d': 2 * small['radius'], 'R': large['radius'],
+                      'counterbore diameter': 2 * large['radius'],
+                      'X': abs(small['origin'][1]),
+                      'screw axial position': small['origin'][2]}
+            observations.update({label + ' ' + station: value
+                                 for label, value in values.items()})
+    axial = [c for c in cylinders if aligned(c, 2)]
+    centered = [c for c in axial if all(abs(c['origin'][i]) < 1e-6 for i in (0, 1))]
+    # model.faces includes the convex outside cylinder as well as the bore.
+    # Exactly two centered radii identify the inner and outer walls.
+    if (family != 'shoulder' and len(centered) == 2 and
+            centered[0]['radius'] != centered[1]['radius']):
+        observations['D'] = 2 * min(c['radius'] for c in centered)
+        observations['D1'] = 2 * max(c['radius'] for c in centered)
+    if family == 'shoulder' and len(centered) == 3:
+        radii = sorted(c['radius'] for c in centered)
+        if radii[0] < radii[1] < radii[2]:
+            observations['D'] = 2 * radii[0]
+            observations['Ds'] = 2 * radii[1]
+            observations['D1'] = 2 * radii[2]
+    if family in ('counterbored', 'through-holes'):
+        mounts = [c for c in axial if abs(c['origin'][0]) > 1e-6
+                  and abs(c['origin'][1]) < 1e-6]
+        left = sorted((c for c in mounts if c['origin'][0] < 0), key=lambda c: c['radius'])
+        right = sorted((c for c in mounts if c['origin'][0] > 0), key=lambda c: c['radius'])
+        if family == 'through-holes' and len(left) == len(right) == 1:
+            observations['S left'] = 2 * left[0]['radius']
+            observations['S right'] = 2 * right[0]['radius']
+            observations['mounting offset left'] = -left[0]['origin'][0]
+            observations['mounting offset right'] = right[0]['origin'][0]
+            observations['P'] = right[0]['origin'][0] - left[0]['origin'][0]
+        paired = lambda group: (len(group) == 2 and
+                                  group[0]['radius'] < group[1]['radius'] and
+                                  all(abs(group[0]['origin'][i] - group[1]['origin'][i]) < 1e-6
+                                      for i in (0, 1)))
+        if family == 'counterbored' and paired(left) and paired(right):
+            # Keep each side as an independent observation: never average a mismatch away.
+            for side, group in (('left', left), ('right', right)):
+                observations['d1 ' + side] = 2 * group[0]['radius']
+                observations['d2 ' + side] = 2 * group[1]['radius']
+                observations['mounting offset ' + side] = abs(group[0]['origin'][0])
+            observations['P'] = right[0]['origin'][0] - left[0]['origin'][0]
+    if family == 'counterbored':
+        top = sorted((c for c in axial if abs(c['origin'][0]) < 1e-6
+                      and c['origin'][1] > 1e-6), key=lambda c: c['radius'])
+        if len(top) == 2:
+            if (top[0]['radius'] < top[1]['radius'] and
+                    all(abs(top[0]['origin'][i] - top[1]['origin'][i]) < 1e-6
+                        for i in (0, 1))):
+                observations['d1 top'] = 2 * top[0]['radius']
+                observations['d2 top'] = 2 * top[1]['radius']
+                observations['third hole offset'] = top[0]['origin'][1]
+    return observations
+
+
+def check(part, design, out):
+    """Measure the inserted envelope; retain explicit gaps for pending probes."""
+    result = run_measure(design, [
+        {'command': 'inspect.measure', 'params': {}},
+        {'command': 'model.faces', 'params': {'body': part.code}},
+    ], out, 'scs-collar')
+    bodies = result[0].get('bodies', [])
+    observations = {}
+    if bodies:
+        boxes = [b.get('bbox', {}) for b in bodies]
+        if all(b.get('min') and b.get('max') for b in boxes):
+            low = [min(b['min'][i] for b in boxes) for i in range(3)]
+            high = [max(b['max'][i] for b in boxes) for i in range(3)]
+            observations['B'] = high[2] - low[2]
+            # A split removes material at the Y extrema; its bounding box
+            # cannot honestly measure the original outer diameter.
+            if part.family != 'split-standard':
+                observations['D1'] = high[0] - low[0]
+    reply = result[1]
+    faces = reply.get('faces', []) if isinstance(reply, dict) else reply[0]['faces']
+    observations.update(cylinder_observations(faces, part.family))
+    rows = (evaluate_remaining(part.code, part.family, observations)
+            if part.family in ('through-holes', 'shoulder') else evaluate(part.code, observations) if part.family == 'slit' else
+            evaluate_mounting(part.code, part.family, observations))
+    rows.at_least('inserted closed bodies', 1,
+                  len(bodies) if all(b.get('closed') for b in bodies) else 0,
+                  part.spec['source'] + ' ' + part.spec['page'])
+    return rows

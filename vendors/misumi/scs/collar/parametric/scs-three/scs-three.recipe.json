@@ -1,0 +1,703 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "SCSGT",
+        "unit": "text",
+        "comment": "Ordering metadata"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore",
+        "expression": "3",
+        "unit": "text",
+        "comment": "Ordering metadata"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_code",
+        "expression": "8",
+        "unit": "text",
+        "comment": "Ordering metadata"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "2019 US p.337; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "2019 US p.337; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "24",
+        "unit": "mm",
+        "comment": "2019 US p.337; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slit_w",
+        "expression": "1",
+        "unit": "mm",
+        "comment": "2019 US p.337; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slit_end",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "2019 US p.337; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screw_x",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "2019 US p.337; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_y",
+        "expression": "4",
+        "unit": "mm",
+        "comment": "2019 US p.337; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_d",
+        "expression": "3.4",
+        "unit": "mm",
+        "comment": "2019 US p.337; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_r",
+        "expression": "3",
+        "unit": "mm",
+        "comment": "2019 US p.337; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_lower_deviation",
+        "expression": "0.01",
+        "unit": "mm",
+        "comment": "US337, 2019 US p.337: printed lower bore deviation"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_upper_deviation",
+        "expression": "0.05",
+        "unit": "mm",
+        "comment": "US337, 2019 US p.337: printed upper bore deviation"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shaft_bore_d",
+        "expression": "bore_d+(bore_lower_deviation+bore_upper_deviation)/2",
+        "unit": "mm",
+        "comment": "US337, 2019 US p.337: midpoint of printed bore limits; bore_d remains ordering nominal"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_pitch",
+        "expression": "15",
+        "unit": "mm",
+        "comment": "US337, 2019 US p.337: P"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_d",
+        "expression": "3.5",
+        "unit": "mm",
+        "comment": "US337, 2019 US p.337: d1"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_head_d",
+        "expression": "6.5",
+        "unit": "mm",
+        "comment": "US337, 2019 US p.337: d2"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_depth",
+        "expression": "3.3",
+        "unit": "mm",
+        "comment": "US337, 2019 US p.337: t"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Three-hole counterbored collar"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "outer_d",
+        "height": "width",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "Z",
+        "name": "CollarBlank",
+        "body_name": "Collar"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "shaft_bore_d",
+        "height": "width+2",
+        "base": [
+          0,
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "ShaftBore"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "slit_w",
+        "width": "outer_d/2+1",
+        "height": "width+2",
+        "corner": [
+          "-slit_w/2",
+          0,
+          -1
+        ],
+        "operation": "cut",
+        "name": "ClampingSlit"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "clearance_d",
+        "height": "outer_d/2+1",
+        "base": [
+          0,
+          "-screw_x",
+          "width/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ClampClearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2*head_r",
+        "height": "outer_d/2+1",
+        "base": [
+          "counterbore_y",
+          "-screw_x",
+          "width/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ScrewHeadSeat"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "width+2",
+        "base": [
+          "-mount_pitch/2",
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "MountLeftThrough"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_head_d",
+        "height": "mount_depth+1",
+        "base": [
+          "-mount_pitch/2",
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "MountLeftSeat"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "width+2",
+        "base": [
+          "mount_pitch/2",
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "MountRightThrough"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_head_d",
+        "height": "mount_depth+1",
+        "base": [
+          "mount_pitch/2",
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "MountRightSeat"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "MountTopThrough",
+        "diameter": "mount_d",
+        "height": "width+2",
+        "base": [
+          0,
+          "mount_pitch/2",
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "MountTopSeat",
+        "diameter": "mount_head_d",
+        "height": "mount_depth+1",
+        "base": [
+          0,
+          "mount_pitch/2",
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "bore_d",
+          "width",
+          "outer_d",
+          "slit_w",
+          "slit_end",
+          "screw_x",
+          "counterbore_y",
+          "clearance_d",
+          "head_r",
+          "mount_pitch",
+          "mount_d",
+          "mount_head_d",
+          "mount_depth"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6-10",
+        "values": {
+          "param:bore_d": "6",
+          "param:width": "10",
+          "param:outer_d": "24",
+          "param:slit_w": "1",
+          "param:slit_end": "6",
+          "param:screw_x": "8",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:mount_pitch": "15",
+          "param:mount_d": "3.5",
+          "param:mount_head_d": "6.5",
+          "param:mount_depth": "3.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8-8",
+        "values": {
+          "param:bore_d": "8",
+          "param:width": "8",
+          "param:outer_d": "25",
+          "param:slit_w": "1.5",
+          "param:slit_end": "7",
+          "param:screw_x": "8",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:mount_pitch": "17",
+          "param:mount_d": "3.5",
+          "param:mount_head_d": "6.5",
+          "param:mount_depth": "3.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8-10",
+        "values": {
+          "param:bore_d": "8",
+          "param:width": "10",
+          "param:outer_d": "28",
+          "param:slit_w": "1.5",
+          "param:slit_end": "8",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:mount_pitch": "18",
+          "param:mount_d": "4.5",
+          "param:mount_head_d": "8",
+          "param:mount_depth": "4.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-10",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "10",
+          "param:outer_d": "33",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:mount_pitch": "22",
+          "param:mount_d": "5.5",
+          "param:mount_head_d": "9.5",
+          "param:mount_depth": "5.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-10",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "10",
+          "param:outer_d": "35",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "11",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:mount_pitch": "24",
+          "param:mount_d": "5.5",
+          "param:mount_head_d": "9.5",
+          "param:mount_depth": "5.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-12",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "12",
+          "param:outer_d": "35",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "11",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:mount_pitch": "24",
+          "param:mount_d": "5.5",
+          "param:mount_head_d": "9.5",
+          "param:mount_depth": "5.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "13-10",
+        "values": {
+          "param:bore_d": "13",
+          "param:width": "10",
+          "param:outer_d": "33",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "11",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:mount_pitch": "23",
+          "param:mount_d": "4.5",
+          "param:mount_head_d": "8",
+          "param:mount_depth": "4.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-12",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "12",
+          "param:outer_d": "38",
+          "param:slit_w": "1.5",
+          "param:slit_end": "11",
+          "param:screw_x": "13",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:mount_pitch": "27",
+          "param:mount_d": "5.5",
+          "param:mount_head_d": "9.5",
+          "param:mount_depth": "5.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16-10",
+        "values": {
+          "param:bore_d": "16",
+          "param:width": "10",
+          "param:outer_d": "36",
+          "param:slit_w": "1.5",
+          "param:slit_end": "11",
+          "param:screw_x": "12",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:mount_pitch": "26",
+          "param:mount_d": "4.5",
+          "param:mount_head_d": "8",
+          "param:mount_depth": "4.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16-12",
+        "values": {
+          "param:bore_d": "16",
+          "param:width": "12",
+          "param:outer_d": "38",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "13",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:mount_pitch": "28",
+          "param:mount_d": "5.5",
+          "param:mount_head_d": "9.5",
+          "param:mount_depth": "5.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-12",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "12",
+          "param:outer_d": "42",
+          "param:slit_w": "1.5",
+          "param:slit_end": "13",
+          "param:screw_x": "15",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:mount_pitch": "32",
+          "param:mount_d": "5.5",
+          "param:mount_head_d": "9.5",
+          "param:mount_depth": "5.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-15",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "15",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "14",
+          "param:screw_x": "15",
+          "param:counterbore_y": "8",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:mount_pitch": "33",
+          "param:mount_d": "6.6",
+          "param:mount_head_d": "11",
+          "param:mount_depth": "6.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-12",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "12",
+          "param:outer_d": "48",
+          "param:slit_w": "1.5",
+          "param:slit_end": "14",
+          "param:screw_x": "17",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:mount_pitch": "37",
+          "param:mount_d": "5.5",
+          "param:mount_head_d": "9.5",
+          "param:mount_depth": "5.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30-15",
+        "values": {
+          "param:bore_d": "30",
+          "param:width": "15",
+          "param:outer_d": "55",
+          "param:slit_w": "1.5",
+          "param:slit_end": "20",
+          "param:screw_x": "20",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:mount_pitch": "43",
+          "param:mount_d": "6.6",
+          "param:mount_head_d": "11",
+          "param:mount_depth": "6.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35-15",
+        "values": {
+          "param:bore_d": "35",
+          "param:width": "15",
+          "param:outer_d": "60",
+          "param:slit_w": "2",
+          "param:slit_end": "21",
+          "param:screw_x": "23",
+          "param:counterbore_y": "12",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:mount_pitch": "48",
+          "param:mount_d": "6.6",
+          "param:mount_head_d": "11",
+          "param:mount_depth": "6.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40-18",
+        "values": {
+          "param:bore_d": "40",
+          "param:width": "18",
+          "param:outer_d": "78",
+          "param:slit_w": "2",
+          "param:slit_end": "26",
+          "param:screw_x": "28",
+          "param:counterbore_y": "13",
+          "param:clearance_d": "9",
+          "param:head_r": "7",
+          "param:mount_pitch": "60",
+          "param:mount_d": "9",
+          "param:mount_head_d": "14",
+          "param:mount_depth": "8.6"
+        }
+      }
+    }
+  ]
+}

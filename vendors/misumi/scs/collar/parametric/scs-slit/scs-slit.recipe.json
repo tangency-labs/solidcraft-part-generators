@@ -1,0 +1,883 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "SCS",
+        "unit": "text",
+        "comment": "Ordering metadata"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore",
+        "expression": "3",
+        "unit": "text",
+        "comment": "Ordering metadata"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_code",
+        "expression": "8",
+        "unit": "text",
+        "comment": "Ordering metadata"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "3",
+        "unit": "mm",
+        "comment": "2019 US p.332; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "2019 US p.332; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "16",
+        "unit": "mm",
+        "comment": "2019 US p.332; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slit_w",
+        "expression": "1",
+        "unit": "mm",
+        "comment": "2019 US p.332; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slit_end",
+        "expression": "3.5",
+        "unit": "mm",
+        "comment": "2019 US p.332; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screw_x",
+        "expression": "4.5",
+        "unit": "mm",
+        "comment": "2019 US p.332; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_y",
+        "expression": "2.2",
+        "unit": "mm",
+        "comment": "2019 US p.332; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_d",
+        "expression": "3.4",
+        "unit": "mm",
+        "comment": "2019 US p.332; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_r",
+        "expression": "3",
+        "unit": "mm",
+        "comment": "2019 US p.332; slit geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_lower_deviation",
+        "expression": "0.01",
+        "unit": "mm",
+        "comment": "US332, 2019 US p.332: printed lower bore deviation"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_upper_deviation",
+        "expression": "0.05",
+        "unit": "mm",
+        "comment": "US332, 2019 US p.332: printed upper bore deviation"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shaft_bore_d",
+        "expression": "bore_d+(bore_lower_deviation+bore_upper_deviation)/2",
+        "unit": "mm",
+        "comment": "US332, 2019 US p.332: midpoint of printed bore limits; bore_d remains ordering nominal"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Slit collar"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "outer_d",
+        "height": "width",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "Z",
+        "name": "CollarBlank",
+        "body_name": "Collar"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "shaft_bore_d",
+        "height": "width+2",
+        "base": [
+          0,
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "ShaftBore"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "slit_w",
+        "width": "outer_d/2+slit_end",
+        "height": "width+2",
+        "corner": [
+          "-slit_w/2",
+          "-outer_d/2",
+          -1
+        ],
+        "operation": "cut",
+        "name": "ClampingSlit"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "clearance_d",
+        "height": "outer_d/2+1",
+        "base": [
+          0,
+          "-screw_x",
+          "width/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ClampClearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2*head_r",
+        "height": "outer_d/2+1",
+        "base": [
+          "counterbore_y",
+          "-screw_x",
+          "width/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ScrewHeadSeat"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "bore_d",
+          "width",
+          "outer_d",
+          "slit_w",
+          "slit_end",
+          "screw_x",
+          "counterbore_y",
+          "clearance_d",
+          "head_r"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "3-8",
+        "values": {
+          "param:bore_d": "3",
+          "param:width": "8",
+          "param:outer_d": "16",
+          "param:slit_w": "1",
+          "param:slit_end": "3.5",
+          "param:screw_x": "4.5",
+          "param:counterbore_y": "2.2",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "4-8",
+        "values": {
+          "param:bore_d": "4",
+          "param:width": "8",
+          "param:outer_d": "18",
+          "param:slit_w": "1",
+          "param:slit_end": "3.5",
+          "param:screw_x": "5",
+          "param:counterbore_y": "3",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "5-8",
+        "values": {
+          "param:bore_d": "5",
+          "param:width": "8",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "5",
+          "param:screw_x": "5.5",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "5-10",
+        "values": {
+          "param:bore_d": "5",
+          "param:width": "10",
+          "param:outer_d": "22",
+          "param:slit_w": "1",
+          "param:slit_end": "6",
+          "param:screw_x": "6.5",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6-8",
+        "values": {
+          "param:bore_d": "6",
+          "param:width": "8",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "6",
+          "param:screw_x": "6",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6-10",
+        "values": {
+          "param:bore_d": "6",
+          "param:width": "10",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "6",
+          "param:screw_x": "6",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8-12",
+        "values": {
+          "param:bore_d": "8",
+          "param:width": "12",
+          "param:outer_d": "30",
+          "param:slit_w": "3",
+          "param:slit_end": "7",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8-15",
+        "values": {
+          "param:bore_d": "8",
+          "param:width": "15",
+          "param:outer_d": "30",
+          "param:slit_w": "3",
+          "param:slit_end": "7",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "5.5",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-8",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "8",
+          "param:outer_d": "30",
+          "param:slit_w": "3",
+          "param:slit_end": "8",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-10",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "10",
+          "param:outer_d": "30",
+          "param:slit_w": "3",
+          "param:slit_end": "8",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-12",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "12",
+          "param:outer_d": "30",
+          "param:slit_w": "3",
+          "param:slit_end": "8",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-15",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "15",
+          "param:outer_d": "35",
+          "param:slit_w": "3",
+          "param:slit_end": "8",
+          "param:screw_x": "10",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-8",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "8",
+          "param:outer_d": "30",
+          "param:slit_w": "3",
+          "param:slit_end": "9",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-10",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "10",
+          "param:outer_d": "30",
+          "param:slit_w": "3",
+          "param:slit_end": "9",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-12",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "12",
+          "param:outer_d": "30",
+          "param:slit_w": "3",
+          "param:slit_end": "9",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-15",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "15",
+          "param:outer_d": "35",
+          "param:slit_w": "3",
+          "param:slit_end": "9",
+          "param:screw_x": "11",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "13-10",
+        "values": {
+          "param:bore_d": "13",
+          "param:width": "10",
+          "param:outer_d": "30",
+          "param:slit_w": "3",
+          "param:slit_end": "10",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "13-12",
+        "values": {
+          "param:bore_d": "13",
+          "param:width": "12",
+          "param:outer_d": "34",
+          "param:slit_w": "3",
+          "param:slit_end": "10",
+          "param:screw_x": "11",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "13-15",
+        "values": {
+          "param:bore_d": "13",
+          "param:width": "15",
+          "param:outer_d": "35",
+          "param:slit_w": "3",
+          "param:slit_end": "10",
+          "param:screw_x": "11",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-10",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "10",
+          "param:outer_d": "34",
+          "param:slit_w": "3",
+          "param:slit_end": "10",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-12",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "12",
+          "param:outer_d": "35",
+          "param:slit_w": "3",
+          "param:slit_end": "11",
+          "param:screw_x": "12",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-15",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "15",
+          "param:outer_d": "40",
+          "param:slit_w": "3",
+          "param:slit_end": "11",
+          "param:screw_x": "13",
+          "param:counterbore_y": "8",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16-10",
+        "values": {
+          "param:bore_d": "16",
+          "param:width": "10",
+          "param:outer_d": "35",
+          "param:slit_w": "3",
+          "param:slit_end": "11",
+          "param:screw_x": "12",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16-12",
+        "values": {
+          "param:bore_d": "16",
+          "param:width": "12",
+          "param:outer_d": "35",
+          "param:slit_w": "3",
+          "param:slit_end": "11",
+          "param:screw_x": "12",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16-15",
+        "values": {
+          "param:bore_d": "16",
+          "param:width": "15",
+          "param:outer_d": "40",
+          "param:slit_w": "3",
+          "param:slit_end": "11",
+          "param:screw_x": "13",
+          "param:counterbore_y": "8",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "18-10",
+        "values": {
+          "param:bore_d": "18",
+          "param:width": "10",
+          "param:outer_d": "40",
+          "param:slit_w": "3",
+          "param:slit_end": "13",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "18-12",
+        "values": {
+          "param:bore_d": "18",
+          "param:width": "12",
+          "param:outer_d": "40",
+          "param:slit_w": "3",
+          "param:slit_end": "13",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "18-15",
+        "values": {
+          "param:bore_d": "18",
+          "param:width": "15",
+          "param:outer_d": "45",
+          "param:slit_w": "3",
+          "param:slit_end": "13",
+          "param:screw_x": "15",
+          "param:counterbore_y": "8",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-10",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "10",
+          "param:outer_d": "40",
+          "param:slit_w": "3",
+          "param:slit_end": "13",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-12",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "12",
+          "param:outer_d": "40",
+          "param:slit_w": "3",
+          "param:slit_end": "13",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-20",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "20",
+          "param:outer_d": "45",
+          "param:slit_w": "3",
+          "param:slit_end": "13",
+          "param:screw_x": "16",
+          "param:counterbore_y": "8",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-12",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "12",
+          "param:outer_d": "45",
+          "param:slit_w": "3",
+          "param:slit_end": "16",
+          "param:screw_x": "17",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-20",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "20",
+          "param:outer_d": "55",
+          "param:slit_w": "3",
+          "param:slit_end": "16",
+          "param:screw_x": "20",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30-12",
+        "values": {
+          "param:bore_d": "30",
+          "param:width": "12",
+          "param:outer_d": "55",
+          "param:slit_w": "3",
+          "param:slit_end": "18",
+          "param:screw_x": "20",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30-15",
+        "values": {
+          "param:bore_d": "30",
+          "param:width": "15",
+          "param:outer_d": "60",
+          "param:slit_w": "3",
+          "param:slit_end": "18",
+          "param:screw_x": "23",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "9",
+          "param:head_r": "7"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35-15",
+        "values": {
+          "param:bore_d": "35",
+          "param:width": "15",
+          "param:outer_d": "60",
+          "param:slit_w": "2",
+          "param:slit_end": "21",
+          "param:screw_x": "23",
+          "param:counterbore_y": "12",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40-18",
+        "values": {
+          "param:bore_d": "40",
+          "param:width": "18",
+          "param:outer_d": "70",
+          "param:slit_w": "2",
+          "param:slit_end": "23",
+          "param:screw_x": "26",
+          "param:counterbore_y": "13",
+          "param:clearance_d": "9",
+          "param:head_r": "7"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50-22",
+        "values": {
+          "param:bore_d": "50",
+          "param:width": "22",
+          "param:outer_d": "85",
+          "param:slit_w": "3",
+          "param:slit_end": "28",
+          "param:screw_x": "32",
+          "param:counterbore_y": "16",
+          "param:clearance_d": "11",
+          "param:head_r": "9"
+        }
+      }
+    }
+  ]
+}
