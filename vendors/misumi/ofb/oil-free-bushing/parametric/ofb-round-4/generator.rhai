@@ -1,4 +1,4 @@
-// Mid-band round flange geometry; end treatments are not modeled.
+// Mid-band round flange geometry; inlet guide modeled; other end treatments omitted.
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = fields.size_code.to_upper();
@@ -16,7 +16,7 @@ fn resolve(fields) {
     if typ == "SHTZ" { material_name = "Special Bronze Castings; lubrication required"; }
     let props = #{ part_number: key + "-" + requested,
         material: material_name,
-        description: "MISUMI US round flange oil-free bushing; mid-band fits; end treatments omitted. End treatments, graphite distribution, accessories and surface texture not modeled. Not made, endorsed or checked by MISUMI." };
+        description: "MISUMI US round flange oil-free bushing; mid-band fits; inlet guide modeled; other end treatments omitted. Detail A, shoulder rounds, graphite distribution, accessories and surface texture not modeled. Not made, endorsed or checked by MISUMI." };
     #{ configuration: key.to_string(), parameters: params, properties: props }
 }
 

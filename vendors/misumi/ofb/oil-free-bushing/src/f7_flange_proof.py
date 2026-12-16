@@ -71,7 +71,7 @@ def notes(code, props, drw):
     return [
         'Shared square and compact artwork is not to scale for individual sizes: its x/y scaling ratio is reported below. Diagnostic front overlay only: shared schematic artwork, scaled for each size using printed H (the circular envelope retained at the square tips) vertically and H (square envelope) or nominal D+6 (compact) horizontally. Separate axis scales disclose schematic distortion; they do not establish a size-specific drawing match. Bore, mounting and graphite proportions are not guaranteed by this artwork.',
         f"Front artwork x/y scale ratio: {drw.get('scale_x_vs_y', 1):.6f}. Half-stroke uncertainty: {drw.get('stroke_mm', 0)/2:.6f} mm. No drawn-only feature value or back-solve is inferred.",
-        'Section X=0 is the existing flange front face. Printed end treatments remain GAPs in the independent checker. A front section cannot validate axial extents.',
+        'Section X=0 is the existing flange front face. Printed flange end treatments are checked from exact model edges. A front section cannot validate axial extents.',
         'No independent mass or density is published in the p.447 dimension tables; no mass check or assumed density.',
         'Native section extraction and rendered overlays require CI validation. No public proof is claimed by this hook alone.',
     ]

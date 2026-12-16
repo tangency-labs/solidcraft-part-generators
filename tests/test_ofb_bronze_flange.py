@@ -1,4 +1,5 @@
 """SHTZ ordering limits and independent geometry requirements, US p.450."""
+from test_ofb_flange import guide_edges
 import unittest
 from runtime import registry
 
@@ -45,7 +46,7 @@ class BronzeFlange(unittest.TestCase):
                 self.assertTrue(any(row[0] is False for row in rows))
                 gaps = [row for row in rows if row[0] == 'GAP']
                 self.assertEqual({row[1] for row in gaps},
-                                 {'inlet guide axial length', 'inlet guide angle', 'bore end rounds (2)'})
+                                 {'flange-back undercut'})
                 self.assertTrue(all(row[5] == 'S450 2019 US p.450' for row in rows))
 
     def test_no_invented_sizes_lengths_or_options(self):
@@ -73,7 +74,7 @@ class BronzeFlange(unittest.TestCase):
                     self.assertEqual(max(y for y, z in points)*2, float(spec['flat_spacing_mm']))
                 rows = checker.evaluate(code, {}, []).rows
                 self.assertTrue(any(row[0] is False and row[1] == 'D+6 compact flange width' for row in rows))
-                self.assertEqual(sum(row[0] == 'GAP' for row in rows), 3)
+                self.assertEqual(sum(row[0] == 'GAP' for row in rows), 1)
         for code in ('SHTNZ6-20', 'SHTNZ13-25', 'SHTNZ16-25-T'):
             with self.assertRaisesRegex(ValueError, '2019 US p.450'):
                 gen.parse(code)
@@ -105,11 +106,17 @@ class BronzeFlange(unittest.TestCase):
             depths = [float(spec['counterbore_depth_mm'])]*int(spec['hole_count'])
             with self.subTest(code=code):
                 rows = checker.evaluate(code, measurement, faces,
-                                        midpoint('flange_t_mm', 'flange_t'), depths).rows
+                                        midpoint('flange_t_mm', 'flange_t'), depths,
+                                        edges=guide_edges(midpoint('length_mm', 'length'),
+                                                          midpoint('outer_mm', 'outer')/2,
+                                                          1.75 if spec['type']=='SHTNZ' else 2, spec=spec)).rows
                 self.assertFalse(any(row[0] is False for row in rows))
                 faces[-1]['cylinder']['origin'][1] += 1
                 rows = checker.evaluate(code, measurement, faces,
-                                        midpoint('flange_t_mm', 'flange_t'), depths).rows
+                                        midpoint('flange_t_mm', 'flange_t'), depths,
+                                        edges=guide_edges(midpoint('length_mm', 'length'),
+                                                          midpoint('outer_mm', 'outer')/2,
+                                                          1.75 if spec['type']=='SHTNZ' else 2, spec=spec)).rows
                 self.assertTrue(any(row[0] is False for row in rows))
 
     def test_compact_recipes_cover_catalog_and_clear_mounts(self):

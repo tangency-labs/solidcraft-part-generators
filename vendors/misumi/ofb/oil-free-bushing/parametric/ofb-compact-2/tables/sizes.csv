@@ -1,15 +1,15 @@
-key,bore,outside,lengths,source,page
-SHTNZ6,6,10,15,S450,450
-SHTNZ8,8,12,20|25,S450,450
-SHTNZ10,10,14,25|30,S450,450
-SHTNZ12,12,18,25|30,S450,450
-MPTNZ6,6,10,15|20,S447,447
-MPTNZ8,8,12,20|25,S447,447
-MPTNZ10,10,14,20|25|30,S447,447
-MPTNZ12,12,18,20|25|30,S447,447
-MPTNZ13,13,19,20|25|30|35,S447,447
-MPTNP6,6,10,15,S447,447
-MPTNP8,8,12,20,S447,447
-MPTNP10,10,14,25,S447,447
-MPTNP12,12,18,25|30,S447,447
-MPTNP13,13,19,25|30|35,S447,447
+key,bore,outside,lengths,source,page,front_r,front_e,front_rc,back_r,back_e,back_rc,guide_l,note
+SHTNZ6,6,10,15,S450,450,1.25,1.25,4.258,1.25,1.25,4.258,1.75,front: R1.25 E1.25; flat >= 0.2 mm; midpoint; back: R1.25 E1.25; flat >= 0.2 mm; midpoint
+SHTNZ8,8,12,20|25,S450,450,1.25,1.25,5.26025,1.25,1.25,5.26025,1.75,front: R1.25 E1.25; flat >= 0.2 mm; midpoint; back: R1.25 E1.25; flat >= 0.2 mm; midpoint
+SHTNZ10,10,14,25|30,S450,450,1.25,1.25,6.26025,1.25,1.25,6.26025,1.75,front: R1.25 E1.25; flat >= 0.2 mm; midpoint; back: R1.25 E1.25; flat >= 0.2 mm; midpoint
+SHTNZ12,12,18,25|30,S450,450,1.25,1.25,7.2625,1.25,1.25,7.2625,1.75,front: R1.25 E1.25; flat >= 0.2 mm; midpoint; back: R1.25 E1.25; flat >= 0.2 mm; midpoint
+MPTNZ6,6,10,15|20,S447,447,1.65,5,5.274149295,1,2.3,4.252651687,2,front: R1.65 E5; flat >= 0.2 mm; reduced within printed range for end-face land; back: R1 E2.3; flat >= 0.2 mm; reduced within printed range for end-face land
+MPTNZ8,8,12,20|25,S447,447,1.65,5,6.276399295,1,2.3,5.254901687,2,front: R1.65 E5; flat >= 0.2 mm; reduced within printed range for end-face land; back: R1 E2.3; flat >= 0.2 mm; reduced within printed range for end-face land
+MPTNZ10,10,14,20|25|30,S447,447,1.65,5,7.276399295,1,2.3,6.254901687,2,front: R1.65 E5; flat >= 0.2 mm; reduced within printed range for end-face land; back: R1 E2.3; flat >= 0.2 mm; reduced within printed range for end-face land
+MPTNZ12,12,18,20|25|30,S447,447,2,5,8.572334166,2,3,8.219680204,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNZ13,13,19,20|25|30|35,S447,447,2,5,9.072334166,2,3,8.719680204,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNP6,6,10,15,S447,447,1.65,5,5.270149295,1,2.35,4.257468036,2,front: R1.65 E5; flat >= 0.2 mm; reduced within printed range for end-face land; back: R1 E2.35; flat >= 0.2 mm; reduced within printed range for end-face land
+MPTNP8,8,12,20,S447,447,1.65,5,6.270899295,1,2.35,5.258218036,2,front: R1.65 E5; flat >= 0.2 mm; reduced within printed range for end-face land; back: R1 E2.35; flat >= 0.2 mm; reduced within printed range for end-face land
+MPTNP10,10,14,25,S447,447,1.65,5,7.270899295,1,2.35,6.258218036,2,front: R1.65 E5; flat >= 0.2 mm; reduced within printed range for end-face land; back: R1 E2.35; flat >= 0.2 mm; reduced within printed range for end-face land
+MPTNP12,12,18,25|30,S447,447,2,5,8.565584166,2,3,8.212930204,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNP13,13,19,25|30|35,S447,447,2,5,9.065584166,2,3,8.712930204,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint

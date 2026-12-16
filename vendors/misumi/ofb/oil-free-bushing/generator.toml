@@ -29,4 +29,4 @@ negative_examples = ["HBLFS6", "HNTT8-6"]
 type = { choices = ["MPBZ", "MPBZU", "SHBZ", "SHBR", "SHFZ", "MPTZ", "MPTSZ", "MPTNZ", "SHTZ", "SHTNZ", "MPGZ", "MPKZ", "MPTP", "MPTNP"] }
 
 [guarantee]
-not_guaranteed = ["MPBZU inlet guide axial depth is appearance, approximate (0.5 mm); no depth is printed.", "Straight and shoulder printed end details are modeled; MPKZ and other flange details remain GAP rows pending integration with their hole-bearing recipes.", "Graphite distribution and surface texture are not modeled.", "Other US types are valid types, not modeled.", "No mass or density is assumed."]
+not_guaranteed = ["MPBZU inlet guide axial depth is appearance, approximate (0.5 mm); no depth is printed.", "The undercut between flange back and barrel drawn on the MPT and SHT types has no printed size and is not modeled.", "End details printed as a range are modeled at one value inside it, listed per size in the tables.", "Graphite distribution and surface texture are not modeled.", "Other US types are valid types, not modeled.", "No mass or density is assumed."]

@@ -4,8 +4,8 @@ from .flange import catalogue
 from .round_check import evaluate as round_evaluate, check as round_check
 
 
-def evaluate(code, measurement, faces, thickness=None, depths=(), widths=()):
-    rows = round_evaluate(code, measurement, faces, thickness, depths)
+def evaluate(code, measurement, faces, thickness=None, depths=(), widths=(), edges=()):
+    rows = round_evaluate(code, measurement, faces, thickness, depths, edges=edges)
     rows.rows = [r for r in rows.rows if r[1] != 'W square flange width']
     spec = catalogue(code)
     for index in range(2):

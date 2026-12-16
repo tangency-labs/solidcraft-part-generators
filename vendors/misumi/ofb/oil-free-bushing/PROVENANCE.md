@@ -84,7 +84,8 @@ Sources hash: `sha256:01507c00a162d628b2225572d8d2f42cf27e9f2451835800690cee5ddb
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - MPBZU inlet guide axial depth is appearance, approximate (0.5 mm); no depth is printed.
-- Straight and shoulder printed end details are modeled; MPKZ and other flange details remain GAP rows pending integration with their hole-bearing recipes.
+- The undercut between flange back and barrel drawn on the MPT and SHT types has no printed size and is not modeled.
+- End details printed as a range are modeled at one value inside it, listed per size in the tables.
 - Graphite distribution and surface texture are not modeled.
 - Other US types are valid types, not modeled.
 - No mass or density is assumed.

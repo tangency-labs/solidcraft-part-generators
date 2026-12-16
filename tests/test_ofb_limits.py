@@ -82,9 +82,10 @@ class InsertionLimits(unittest.TestCase):
                 # These guards scan the current cylinder geometry. A new command
                 # needs its numeric fields covered before this test may pass.
                 self.assertEqual({c['command'] for c in commands if c['command'].startswith('solid.')},
-                                 ({'solid.cylinder', 'solid.box'} if folder.name.startswith('ofb-compact')
-                                  else {'solid.cylinder', 'solid.extrude'} if folder.name == 'ofb-square'
+                                 ({'solid.revolve', 'solid.cylinder', 'solid.box'} if folder.name.startswith('ofb-compact')
+                                  else {'solid.revolve', 'solid.cylinder', 'solid.extrude'} if folder.name == 'ofb-square'
                                   else {'solid.revolve'} if folder.name in ('ofb-bronze-straight', 'ofb-straight', 'ofb-bronze-shoulder')
+                                  else {'solid.cylinder', 'solid.revolve'} if folder.name.startswith('ofb-round')
                                   else {'solid.cylinder'}))
 
     def test_reader_outputs_and_table_cells(self):

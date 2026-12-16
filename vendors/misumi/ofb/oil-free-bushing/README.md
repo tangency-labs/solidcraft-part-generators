@@ -20,18 +20,24 @@ insertion and spec checks run in CI; no Checked or Reviewed status is claimed.
 
 ## Gaps
 
-Straight MPBZ/MPBZU and shoulder SHFZ/MPGZ use closed revolved sections.
-Printed detail A combines its slope and radius in one tangent profile.
-Ranges use midpoints; when these overlap, the size table records a smaller
-radius inside the printed range, in 0.05 mm steps, that leaves a flat end face of at least 0.2 mm.
-MPBZU sizes 5–10 need smaller bore rounds. Bore and outside fits stay unchanged.
-End measurements use exact model edges; a missing modeled detail fails.
+Each recipe revolves one closed half-section that contains the printed end
+details: detail A (a 10-degree cone blended into the end face), bore and outside
+rounds, chamfers, root fillets and the 15-degree inlet guide. Flange flats and
+mounting holes are cut afterwards.
+
+Printed ranges are modeled at their middle value. Where the wall is too thin for
+that, the size table records a smaller value inside the range, in 0.05 mm steps,
+that leaves a flat end face of at least 0.2 mm. The checker accepts the whole
+printed range, measures every detail from the part's exact edges, and fails when a
+modeled detail is missing.
+
 SHFZ's flange is printed 2-C0.3 to 0.5 but drawn with only its front rim beveled;
 the printed count wins, so both rims are beveled.
-The MPBZU guide depth remains approximate at 0.5 mm because no size is printed.
-Surface finish remains a GAP: manufacturing finish is not measured geometry.
-MPKZ currently belongs to the round flange recipes and awaits integration there.
-Other flange end details remain GAP rows. Graphite and surface texture are omitted.
+The MPBZU guide diameter is printed (D - 0.05 to D - 0.03), its length is not: the
+0.5 mm depth is approximate.
+The small undercut between flange back and barrel on the MPT and SHT types has no
+printed size and is not modeled. Graphite, surface texture and surface finish are
+not modeled.
 
 No mass or density is assumed.
 Front drawing hooks use catalog artwork with disclosed schematic proportions;

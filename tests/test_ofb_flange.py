@@ -87,6 +87,25 @@ class FlangeChecks(unittest.TestCase):
         self.assertTrue({'d F7 bore diameter', 'L overall length'} <= failed)
 
 
+def guide_edges(length, outer, extent=2, spec=None):
+    import math
+    stations=[(length-extent,outer),(length,outer-extent*math.tan(math.radians(15)))]
+    if spec is not None:
+        bore=(float(spec['size'])+(float(spec['bore_lower_mm'])+float(spec['bore_upper_mm']))/2)/2
+        for side,e in [('front',3),('back',2)]:
+            plain=spec['type'].startswith('SHT') or (spec['type']=='MPKZ' and side=='back')
+            r=1
+            a=math.radians(10)
+            rc=bore+r if plain else bore+(e-r)*math.tan(a)+r/math.cos(a)
+            points=[(0,rc),(r,bore)] if plain else [(0,rc),(r*(1-math.sin(a)),rc-r*math.cos(a)),(e,bore)]
+            stations.extend((x if side=='front' else length-x,y) for x,y in points)
+        if spec['type']=='MPKZ':
+            h=float(spec['flange_d_mm'])/2
+            t=float(spec['flange_t_mm'])+(float(spec['flange_t_lower_mm'])+float(spec['flange_t_upper_mm']))/2
+            stations += [(0,h-1.25),(1.25,h),(t,outer+.4),(t+.4,outer)]
+    return [{'start':[x,r,0],'mid':[x,0,r],'end':[x,-r,0]} for x,r in stations]
+
+
 class RoundMeasurements(unittest.TestCase):
     def test_every_round_code_and_missing_measurements(self):
         from ofb_flange_src.round_check import evaluate
@@ -114,23 +133,25 @@ class RoundMeasurements(unittest.TestCase):
                 depths = [float(r['counterbore_depth_mm'])]*len(positions)
                 thickness = float(r['flange_t_mm']) + (float(r['flange_t_lower_mm'])+float(r['flange_t_upper_mm']))/2
                 self.assertFalse(any(row[0] is False for row in
-                                     evaluate(code, measurement, faces, thickness, depths).rows))
+                                     evaluate(code, measurement, faces, thickness, depths,
+                                              edges=guide_edges(measurement['bodies'][0]['bbox']['max'][0], outer/2, spec=r)).rows))
                 self.assertTrue(any(row[0] is False and row[1] == 'T flange thickness'
                                     for row in evaluate(code, measurement, faces).rows))
                 faces.pop()
                 self.assertTrue(any(row[0] is False and row[1].startswith('d2 ')
-                                    for row in evaluate(code, measurement, faces, thickness, depths).rows))
+                                    for row in evaluate(code, measurement, faces, thickness, depths,
+                                              edges=guide_edges(measurement['bodies'][0]['bbox']['max'][0], outer/2, spec=r)).rows))
 
     def test_runtime_hook_requests_face_distances(self):
         from unittest.mock import patch
         from ofb_flange_src.round_check import check
         for code, count in [('MPTZ6-15', 2), ('MPTZ50-100', 4)]:
-            payload = [{}, {'faces': []}, {'distance_mm': 1}] + [{} for _ in range(count)]
+            payload = [{}, {'faces': []}, {'distance_mm': 1}] + [{} for _ in range(count)] + [{'edges': []}]
             with patch('runtime.check.run_measure', return_value=payload) as measure:
                 rows = check(code, object(), object()).rows
             commands = measure.call_args.args[1]
-            self.assertEqual(len(commands), count+3)
-            for command in commands[2:]:
+            self.assertEqual(len(commands), count+4)
+            for command in commands[2:-1]:
                 items = command['params']['items']
                 self.assertEqual(len(items), 2)
                 self.assertTrue(all(item['type'] == 'face' and item['body'] == code for item in items))
@@ -151,8 +172,6 @@ class EndDetailInventory(unittest.TestCase):
                 self.assertEqual((detail['source'], detail['page'], detail['status']),
                                  (row['source'], row['page'], 'published'))
                 self.assertLessEqual(float(detail['lower']), float(detail['upper']))
-            if row['type'] == 'MPTZ':
-                gaps = {r[1]: r for r in evaluate(code, {}, []).rows if r[0] == 'GAP'}
-                for detail in labels:
-                    self.assertEqual(gaps[detail['dimension']][2], detail['printed'])
-                self.assertEqual(gaps['detail A opposite-side extent'][2], '2 to 4 mm')
+            checks = evaluate(code, {}, []).rows
+            self.assertFalse(any(r[0]=='GAP' and r[1].startswith('detail A') for r in checks))
+            self.assertTrue(any(r[0] is False and r[1].startswith('detail A') for r in checks))

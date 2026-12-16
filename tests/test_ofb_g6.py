@@ -1,4 +1,5 @@
 """G6 ordering, independent fits, mounting measurements and front overlays."""
+from test_ofb_flange import guide_edges
 import unittest
 from runtime import registry
 
@@ -30,12 +31,14 @@ class G6Flanges(unittest.TestCase):
                     'min': [0, -width/2, -height/2],
                     'max': [mid('length_mm', 'length'), width/2, height/2]}}]}
                 depths = [float(spec['counterbore_depth_mm'])]*int(spec['hole_count'])
-                rows = checker.evaluate(code, measurement, faces, mid('flange_t_mm', 'flange_t'), depths).rows
+                rows = checker.evaluate(code, measurement, faces, mid('flange_t_mm', 'flange_t'), depths,
+                                        edges=guide_edges(mid('length_mm', 'length'), mid('outer_mm', 'outer')/2, spec=spec)).rows
                 self.assertFalse(any(r[0] is False for r in rows))
                 self.assertTrue(any(r[1]=='d G6 bore diameter' for r in rows))
                 # F7 geometry must fail the tighter, shifted G6 bore limits.
                 faces[0]['cylinder']['radius'] = (float(spec['size'])+.025)/2
-                rows = checker.evaluate(code, measurement, faces, mid('flange_t_mm', 'flange_t'), depths).rows
+                rows = checker.evaluate(code, measurement, faces, mid('flange_t_mm', 'flange_t'), depths,
+                                        edges=guide_edges(mid('length_mm', 'length'), mid('outer_mm', 'outer')/2, spec=spec)).rows
                 self.assertTrue(any(r[0] is False and r[1]=='d G6 bore diameter' for r in rows))
                 self.assertTrue(any(r[0] is False for r in checker.evaluate(code, {}, []).rows))
                 drawing = proof.drawing(code)

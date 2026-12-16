@@ -26,7 +26,7 @@ def positions(spec):
     return result
 
 
-def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
+def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=(), edges=()):
     spec = catalogue(code)
     if spec['type'] not in ('MPKZ', 'MPTZ', 'MPTSZ', 'MPTNZ', 'SHTZ', 'SHTNZ', 'MPTP', 'MPTNP'):
         raise ValueError('round flange checker requires MPTZ or SHTZ')
@@ -80,10 +80,17 @@ def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
             rows.num('P.C.D. mounting circle ' + str(index+1), pitch, actual, 0, source)
         rows.num('t counterbore depth ' + str(index+1), float(spec['counterbore_depth_mm']),
                  recess_depths[index] if index < len(recess_depths) else None, 0, source)
-    for detail in details(spec['type']):
-        citation = detail['source'] + ' 2019 US p.' + detail['page']
-        rows.rows.append((GAP, detail['dimension'], detail['printed'], '-', '', citation,
-                          detail['view'] + ': printed dimension; end treatment not modeled.'))
+    from .end_measure_flange import inlet_guide
+    bodies = measurement.get('bodies', [])
+    bounds = bodies[0].get('bbox', {}) if len(bodies) == 1 else {}
+    low, high = bounds.get('min'), bounds.get('max')
+    inlet_guide(rows, spec, edges, faces, high[0]-low[0] if low and high else None)
+    from .end_measure_flange import flange_ends
+    flange_ends(rows, spec, edges, faces, high[0]-low[0] if low and high else None)
+
+    if spec['type'] != 'MPKZ':
+        rows.rows.append((GAP, 'flange-back undercut', 'no printed size', '-', '', source,
+                          'Not modeled: no size is printed.'))
     return rows
 
 
@@ -116,9 +123,11 @@ def check(part, design, out, *, measure=None):
     for y, z in locations:
         scale = 1-annulus/math.hypot(y, z)
         commands.append(distance([float(spec['counterbore_depth_mm']), y*scale, z*scale]))
+    commands.append({'command': 'model.edges', 'params': {'body': code}})
     result = (measure or run_measure)(design, commands, out, 'ofb-round')
     faces = result[1]
     if isinstance(faces, list):
         faces = faces[0]
     return evaluate(code, result[0], faces['faces'], result[2].get('distance_mm'),
-                    [item.get('distance_mm') for item in result[3:]])
+                    [item.get('distance_mm') for item in result[3:-1]],
+                    edges=(result[-1][0] if isinstance(result[-1], list) else result[-1]).get('edges', []))
