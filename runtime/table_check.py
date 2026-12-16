@@ -23,9 +23,44 @@ def normalize(value):
         return value
 
 
+# ISO 261 coarse pitches (mm) for the metric sizes catalogs print with a pitch.
+ISO_COARSE = {'1': '0.25', '1.2': '0.25', '1.4': '0.3', '1.6': '0.35', '2': '0.4', '2.5': '0.45',
+              '3': '0.5', '4': '0.7', '5': '0.8', '6': '1', '8': '1.25', '10': '1.5', '12': '1.75',
+              '14': '2', '16': '2', '18': '2.5', '20': '2.5', '22': '2.5', '24': '3', '27': '3',
+              '30': '3.5', '33': '3.5', '36': '4'}
+THOUSANDS = re.compile(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?')
+COARSE = re.compile(r'M(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)P?')
+
+
+def _shown(path, root):
+    """The path as printed: relative to the repository when inside it."""
+    try:
+        return path.relative_to(root)
+    except ValueError:
+        return path
+
+
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
-    value = re.sub(r'\s+', '', str(value))
+    value = re.sub(r'\s+', '', str(value)).replace('×', 'x')
+    if rule.get('thousands') and THOUSANDS.fullmatch(value):
+        value = value.replace(',', '')
+    if rule.get('coarse_pitch'):
+        # "M5 x 0.8P" is the size M5 only when 0.8 is M5's ISO coarse pitch; a fine
+        # pitch stays a different value.
+        m = COARSE.fullmatch(value)
+        if not m:
+            return ('unexpected notation', value)
+        size = format(normalize(m.group(1)).normalize(), 'f')
+        if ISO_COARSE.get(size) is None or normalize(m.group(2)) != normalize(ISO_COARSE[size]):
+            return ('not the coarse pitch', value)
+        return normalize('M' + size)
+    if rule.get('parenthetical_maximum'):
+        # The leading dimension excludes the separately printed maximum with seals.
+        match = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)\([0-9]+(?:\.[0-9]+)?\)', value)
+        if not match:
+            return ('unexpected notation', value)
+        return normalize(match[1])
     prefixes = rule.get('strip_prefix', [])
     if rule.get('thread'):
         prefixes = [rule['thread']]
@@ -115,16 +150,24 @@ def extract(page):
 def table_rows(cells, spec):
     """Find headers, split columns at midpoints, and assign shared cells by proximity.
 
+    Regions bound a table before optional transposition (x, y) -> (y, -x).
+    Header/body bands then use those coordinates; body_x bounds value origins
+    without excluding model keys. Row filters partition repeated CSV tables.
     A map can bound the header and body bands to disambiguate drawing labels.
     Shared values are bounded by the midpoint between neighboring model rows.
     """
+    if 'region' in spec:
+        x0, y0, x1, y1 = spec['region']
+        cells = [(x, y, t) for x, y, t in cells if x0 <= x <= x1 and y0 <= y <= y1]
+    if spec.get('transpose'):
+        cells = [(y, -x, t) for x, y, t in cells]
     headers = spec['columns']
     low, high = spec.get('header_y', [-1e9, 1e9])
     centers = {}
     header_ys = []
     for header in set(headers.values()) | set(spec.get('anchors', [])) | {spec.get('key_header', 'Model No.')}:
         hits = [(x, y) for x, y, text in cells
-                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or header == spec.get('key_header', 'Model No.')) and normalize(text) == normalize(header)]
+                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or (header == spec.get('key_header', 'Model No.') and header not in spec.get('header_bands', {}))) and normalize(text) == normalize(header)]
         if len(hits) != 1:
             raise ValueError(f'header {header!r}: expected one origin, found {len(hits)}; set header_y')
         centers[header] = hits[0][0]
@@ -149,7 +192,8 @@ def table_rows(cells, spec):
         result[key] = {}
         for column, header in headers.items():
             left, right = spans[header]
-            candidates = [(abs(cy-y), cy, x, text) for x, cy, text in body if left <= x < right]
+            candidates = [(abs(cy-y), cy, x, text) for x, cy, text in body if left <= x < right
+                          and spec.get("body_x", [-1e9, 1e9])[0] <= x <= spec.get("body_x", [-1e9, 1e9])[1]]
             if not candidates:
                 raise ValueError(f'{key}: missing printed column {header}')
             distance = min(d for d, cy, x, t in candidates)
@@ -169,6 +213,8 @@ def table_rows(cells, spec):
 def compare(rows, printed, spec, generator, conflicts=()):
     failures = []
     for row in rows:
+        if any(row.get(k) not in (v if isinstance(v, list) else [v]) for k, v in spec.get('row_filter', {}).items()):
+            continue
         key = spec.get('key_template', '{model}').format_map(row)
         if str(spec.get('row_page', row.get('page', ''))) != str(row.get('page', '')):
             continue
@@ -253,7 +299,7 @@ def main(argv=None):
     if args.verify:
         stale = [g for g in generators if (g/'table-check.toml').exists() and not verify(g)]
         for gen in stale:
-            print(f'{gen.relative_to(root)}: run tools/table-check with the catalog', file=sys.stderr)
+            print(f'{_shown(gen, root)}: run tools/table-check with the catalog', file=sys.stderr)
         for error in errors:
             print(error, file=sys.stderr)
         return bool(stale or errors)
@@ -272,7 +318,7 @@ def main(argv=None):
     for gen in generators:
         map_path = gen / 'table-check.toml'
         if not map_path.exists():
-            print(f'{gen.relative_to(root)}: no table-check map; skipped')
+            print(f'{_shown(gen, root)}: no table-check map; skipped')
             continue
         sources = {s['id']: s for s in tomllib.loads((gen/'sources.toml').read_text())['source']}
         config = tomllib.loads(map_path.read_text())
@@ -293,7 +339,7 @@ def main(argv=None):
                 printed = table_rows(extract(readers[path].pages[spec['pdf_page']-1]), spec)
                 with (gen/spec['csv']).open(newline='') as stream:
                     rows = list(csv.DictReader(stream))
-                errors.extend(compare(rows, printed, spec, str(gen.relative_to(root)), conflicts))
+                errors.extend(compare(rows, printed, spec, str(_shown(gen, root)), conflicts))
             except HTTPError as error:
                 if error.code != 403:
                     errors.append(str(error))
@@ -303,7 +349,7 @@ def main(argv=None):
                     unavailable.add(source['url'])
                     missing = True
             except (ValueError, KeyError, OSError, IndexError) as error:
-                errors.append(f'{gen.relative_to(root)}, {spec["csv"]}, page {spec["page"]}: {error}')
+                errors.append(f'{_shown(gen, root)}, {spec["csv"]}, page {spec["page"]}: {error}')
         if len(errors) == before and not missing:
             write_pass(gen)
     for error in errors:

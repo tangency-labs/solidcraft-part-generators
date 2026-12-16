@@ -198,6 +198,9 @@ A release requires a clean local table-check, including MG.
 
 Column rules live under `[table.rules.COLUMN]`: `strip_prefix = ["Ø"]`
 requires diameter notation, while `thread = "M"` requires a thread size.
+`coarse_pitch = true` reads a printed `M5 x 0.8P` as `M5` only when the
+pitch is that size's ISO coarse pitch (a fine pitch stays a mismatch), and
+`thousands = true` reads `4,000` as 4000 when the commas group by three.
 Only one notation is allowed per rule. A `by_key.MODEL` subtable replaces the
 rule for that model, for columns whose interface type varies by model.
 Undeclared columns keep exact numeric or literal comparison.
