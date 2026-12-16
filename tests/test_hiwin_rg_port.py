@@ -1248,7 +1248,7 @@ class RGMountingTopology(unittest.TestCase):
             holes = [c['params'] for c in commands if c['command']=='solid.hole'
                      and c['params'].get('sketch','').startswith('Mount')]
             for hole in holes:
-                self.assertEqual(hole['depth'], 'center_depth' if hole['sketch'].endswith('Center') else 'thread_depth')
+                self.assertEqual(hole['depth'], 'center_depth' if hole['sketch'].endswith('Center') else 'thread_depth+flange_in')
 
     def test_center_breakthrough_requires_measured_rims(self):
         RGIndependentRows.setUpClass()

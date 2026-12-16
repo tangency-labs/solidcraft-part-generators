@@ -70,7 +70,7 @@ source = ["S17"]
 source_text = "S17 p.168 'M', 'T', 'T1'"
 page = "p.168 \"M\", \"T\", \"T1\""
 status = "published"
-note = "RGW p.168 end view: T1 reaches only the four outer flange hole bottoms. T ends at an outer side-face step. Two center nominal M bores open into the rail channel; center thread depth and wider lower bore diameter are not printed. The wider lower bore is omitted and declared a GAP. RGH p.166 labels all six blind holes 6-Mxl; these retain l depth. Flange thickness, mass and drawn-only outlines remain GAPs."
+note = "RGW p.168 end view: T1 reaches only the four outer flange hole bottoms. T locates the start of the drawn flange underside slope at full W. Two center nominal M bores open into the rail channel; center thread depth and wider lower bore diameter are not printed. The wider lower bore is omitted and declared a GAP. RGH p.166 labels all six blind holes 6-Mxl; these retain l depth. T1 thread depth, mass and unresolved drawn-only outlines remain GAPs."
 
 [[dimension]]
 id = 1606
@@ -202,7 +202,7 @@ source = ["S17"]
 source_text = "S17 p.166 table (1), p.168 table (3), Dimensions of Block and Weight columns"
 page = "p.166 table (1); p.168 table (3)"
 status = "labelled"
-note = "Supplement to unchanged workbench tables. Shared cells repeated for each load class. Printed masses transcribed; omitted roller tracks, internal reliefs and approximate end envelopes prevent a mass-match claim. Mass GAPs display body volume explicitly, not kilograms; a cited density and mass comparison remain outstanding. K1 locates the top end port from the outer mounting row (C/2); K2 locates the side port from the steel end (L1/2). H3 drops from the top to the side-port axis; H2 drops from the top to the grease fitting axis; G projects from the front end face. Each has a separate measured check per block. Port diameters/depths and fitting shape are appearance, approximate. T flange thickness remains a declared GAP. The four outer RGW mounting bores end at printed T1 below the top face, as shown by the hidden bore-bottom line on p.168; the two center bores open into the rail channel and their thread depth is not printed. T ends at a step in the outer side face of the flange. Thread helices remain unmodeled. Diagnostic end-view clips use 0.5 pt vector strokes; no drawn-only dimension or scale-correct outline claim."
+note = "Supplement to unchanged workbench tables. Shared cells repeated for each load class. Printed masses transcribed; omitted roller tracks, internal reliefs and approximate end envelopes prevent a mass-match claim. Mass GAPs display body volume explicitly, not kilograms; a cited density and mass comparison remain outstanding. K1 locates the top end port from the outer mounting row (C/2); K2 locates the side port from the steel end (L1/2). H3 drops from the top to the side-port axis; H2 drops from the top to the grease fitting axis; G projects from the front end face. Each has a separate measured check per block. Port diameters/depths and fitting shape are appearance, approximate. T is checked at the full-width intercept of each RGW underside slope. The four outer RGW nominal mounting bores pass through the sloped underside; printed T1 thread depth remains unmodeled; the two center bores open into the rail channel and their thread depth is not printed. T locates the full-width start of the RGW underside slope. Thread helices remain unmodeled. Diagnostic end-view clips use 0.5 pt vector strokes; no drawn-only dimension or scale-correct outline claim."
 
 [[note]]
 text = "Diagnostic end-view scales are measured independently from printed W and H for every size using the 0.5 pt strokes in the p.166/p.168 clips. Half-stroke uncertainties are reported separately for each axis. The reused schematics are generally not isotropic; ratios and uncertainties are listed in LANE-NOTES.md. These envelope scales do not establish drawn-only roller or flange dimensions and are never used to tune geometry."
@@ -216,3 +216,13 @@ source_text = "S17 p.166 end view, 0.5 pt vector strokes"
 page = "p.166 table (1) end view"
 status = "measured"
 note = "Right-half vertices normalized independently to WR=23 and HR=23.6; this is a size 25 coordinate frame, not an identification of the drawing size. Half-stroke reading accuracy is 0.177 mm in that frame. Every size scales the same approximate profile to its printed WR and HR. Small endpoint discrepancies are joined; base relief is retained. Appearance only, never dimension checked."
+
+[[dimension]]
+id = 1699
+item = "RGW underside slope"
+value = "45 degrees"
+source = ["S17"]
+source_text = "S17 pp.166,168 end views"
+page = "pp.166,168"
+status = "measured"
+note = "Drawn 45 degree underside begins at full W and printed T and continues toward the approximate lower body width. Outer nominal mounting cylinders extend through the underside. T1 thread depth is not represented by a flange plane. Unresolved outward seal-line portions retain the explicit 0.3 mm clearance approximation."

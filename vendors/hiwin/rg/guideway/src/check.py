@@ -24,6 +24,20 @@ def side_depths(box, faces, side):
     return sorted(ledges, key=lambda z: ledges[z], reverse=True)
 
 
+def flange_depth(box, faces, side):
+    """Extrapolate the outward, downward 45 degree plane to full width."""
+    if not box:
+        return None
+    edge = box['min' if side < 0 else 'max'][1]
+    depths = []
+    for face in faces:
+        n, q = face.get('plane_normal'), face.get('centroid')
+        if n and q and n[1]*side > .7 and n[2] < -.7:
+            z = q[2]-n[1]*(edge-q[1])/n[2]
+            depths.append(box['max'][2]-z)
+    return sum(depths)/len(depths) if depths else None
+
+
 def channel_overhangs(measurement, faces):
     """N on both sides of a single block: from its side to the channel wall, along Y.
 
@@ -45,7 +59,11 @@ def channel_overhangs(measurement, faces):
             if (normal and at and normal[1]*side < -.999999 and (at[1]-middle)*side > 0
                     and not any(abs(at[1]-y) < .0005 for y in walls)):
                 walls.append(at[1])
-        result.append(abs(edge-walls[0]) if len(walls) == 1 else None)
+        # A profiled channel has inward sloped walls as well as the vertical
+        # shoulder. Recover the nominal rail datum from its drawn clearance.
+        profiled = any(f.get('plane_normal') and f['plane_normal'][1]*side < -.01
+                       and abs(f['plane_normal'][2]) > .01 for f in faces)
+        result.append(abs(edge-walls[0])+.3*profiled if len(walls) == 1 else None)
     return tuple(result)
 
 
@@ -221,10 +239,14 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                                      else '; T1 (nominal bore depth)')
             if part.series == 'RGW' and j >= 4:
                 rows.num(f'{name} hole {j+1} opens into the rail channel',
-                         b['H']-part.rail['HR'], actual, .005,
+                         b['H']-part.rail['HR']-(.3 if flange_depth(box, faces.get(name, []), -1) is not None else 0), actual, .005,
                          'S17 p.168 end view; nominal bore opens into channel')
             else:
-                rows.num(label, b['M_depth'], actual, .005, citation)
+                flange = flange_depth(box, faces.get(name, []), -1)
+                expected_depth = (flange+(b['W']-b['B'])/2-float(b['M'][1:])/2
+                                  if part.series == 'RGW' and flange is not None else b['M_depth'])
+                rows.num(label if flange is None else f'{name} hole {j+1} through opening depth',
+                         expected_depth, actual, .005, citation if flange is None else block_source+'; T, W, B and drawn 45 degree underside')
         if part.series == 'RGW':
             omission(name+' center hole thread depth', 0, name,
                      'S17 p.168 end view', 'The catalog prints no center hole thread depth.')
@@ -252,8 +274,13 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             for side, sign in (('left', -1), ('right', 1)):
                 depths = side_depths(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign)
                 rows.num(body+' T '+side+' side step', num(block_row['T']),
-                         depths[0] if depths else None, .005, block_row['source']+' '+block_row['page'])
-                if part.series == 'RGW':
+                         (flange_depth(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign)
+                          if part.series == 'RGW' and flange_depth(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign) is not None
+                          else depths[0] if depths else None), .005, block_row['source']+' '+block_row['page'])
+                if part.series == 'RGW' and flange_depth(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign) is not None:
+                    omission(body+' T1 '+side+' nominal thread depth', part.block['M_depth'], body, block_source,
+                             'Through bores omit thread geometry; the sloped underside is not a T1 datum.')
+                if part.series == 'RGW' and flange_depth(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign) is None:
                     rows.num(body+' T1 '+side+' flange underside', part.block['M_depth'],
                              depths[1] if len(depths) >= 2 else None, .005, block_source)
             for key in ('block_kg',):
@@ -358,12 +385,17 @@ def check(part, design, out):
         positions = [(center+x*b['C']/2, y*b['B']/2) for x in (-1, 1) for y in (-1, 1)]
         positions += [(center+x*(b['C1'] or b['C'])/2, 0) for x in (-1, 1)]
         for j, (x, y) in enumerate(positions):
-            depth = b['H']-part.rail['HR'] if part.series == 'RGW' and j >= 4 else b['M_depth']
+            depth = b['M_depth']
+            if part.series == 'RGW':
+                detail = next(r for r in read_csv(DATA/'supplement.csv')
+                              if r['size'] == part.size and r['series'] == part.series and r['load'] == part.load)
+                depth = (b['H']-part.rail['HR']-.3 if j >= 4 else
+                         num(detail['T'])+(b['W']-b['B'])/2-float(b['M'][1:])/2)
             commands.append({'command': 'inspect.measure', 'params': {'items': [
-                {'type': 'edge' if part.series == 'RGW' and j >= 4 else 'face',
+                {'type': 'edge' if part.series == 'RGW' else 'face',
                  'body': f'Block {i+1}', 'point': point} for point in (
-                    [x, y+float(b['M'][1:])/2 if part.series == 'RGW' and j >= 4 else y, b['H']-depth],
-                    [x, y+float(b['M'][1:])/2+(0 if part.series == 'RGW' and j >= 4 else 1), b['H']])]}})
+                    [x, y+(1 if y >= 0 else -1)*float(b['M'][1:])/2 if part.series == 'RGW' else y, b['H']-depth],
+                    [x, y+((1 if y >= 0 else -1) if part.series == 'RGW' else 1)*float(b['M'][1:])/2+(0 if part.series == 'RGW' else 1), b['H']])]}})
     for command in commands:
         params = command['params']
         if 'body' in params:

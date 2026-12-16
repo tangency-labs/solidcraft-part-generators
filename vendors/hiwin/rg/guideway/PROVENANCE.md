@@ -26,7 +26,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S17 | HIWIN "Linear Guideway" catalogue, form G99TE24-2410 (2024), RG Series, High Rigidity Roller Type (section 2-9); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.152-153 (2-9-3 model number), p.153-154 (2-9-4 Tables 2-9-2 and 2-9-3), p.154-156 (2-9-5 accuracy Tables 2-9-4 to 2-9-11), p.156-157 (2-9-6 preload, Tables 2-9-13, 2-9-14), p.160-161 (2-9-8 dust-proof accessories, Tables 2-9-18, 2-9-22), p.165 (2-9-12, Table 2-9-29), p.166 (2-9-13 table (1) RGH-CA/HA), p.168 (table (3) RGW-CC/HC); p.167, 169, 170 (RGL, RGS, RGF) read but not drawn |
 
-19 cited rows (2 approximate, 1 labelled, 1 measured, 15 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+20 cited rows (2 approximate, 1 labelled, 2 measured, 15 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -49,6 +49,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1616 | Gap of 10 mm between two blocks on one rail |  |  | - | approximate |
 | 1620 | Auxiliary block dimensions K1, K2, G, T, H2, H3 and printed block kg, rail kg/m | data/supplement.csv; one row per printed model | S17 | p.166 table (1); p.168 table (3) | labelled |
 | 1621 | Approximate rail outline | data/profile.csv | S17 | p.166 table (1) end view | measured |
+| 1699 | RGW underside slope | 45 degrees | S17 | pp.166,168 | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -60,7 +61,7 @@ Data tables (every row cites a source id and page):
 - `data/rgw.csv`: 8 rows
 - `data/supplement.csv`: 30 rows
 
-Sources hash: `sha256:4348dd56a2fc02a5f509441f4826d531ddcbc0f8cb7cb289005cba42ba4a5237` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:713bd79afdca0cee9e6a76e528500b40f8e4dae39e60fb5a4bcce52c843f132c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -69,7 +70,7 @@ Sources hash: `sha256:4348dd56a2fc02a5f509441f4826d531ddcbc0f8cb7cb289005cba42ba
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 22.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (16 rows agree, 2 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 1621.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (16 rows agree, 2 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 1621, 1699.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -77,11 +78,11 @@ Sources hash: `sha256:4348dd56a2fc02a5f509441f4826d531ddcbc0f8cb7cb289005cba42ba
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Rail and block dimensions are computed from catalog rows; assemblies support explicit counts 1, 2, 3, 7 and 100
-- Rail waist, raceway flanks, crown chamfers and base relief are approximate measured profiles from S17 p.166, scaled to every size's printed WR and HR; no drawing size is established. Block channel uses a 0.3 mm outward rail offset through the end envelopes (drawn, not printed); the outside seal-line envelope and flange profiles remain incomplete; side setback and lower flange width are approximate
+- Rail waist, raceway flanks, crown chamfers and base relief are approximate measured profiles from S17 p.166, scaled to every size's printed WR and HR; no drawing size is established. Block channel uses a 0.3 mm outward rail offset through the end envelopes (drawn, not printed); the outside seal-line envelope remains unresolved; RGW underside follows a drawn 45 degree slope from printed T to the approximate lower body width
 - End components have appearance, approximate transverse envelopes to printed length L; seals, roller tracks and chamfers are not modeled; port diameters/depths and grease fitting shape are appearance, approximate
-- K1/K2/G/H2/H3 locations are modeled; T side steps and RGW T1 flange undersides are modeled and checked on both sides
+- K1/K2/G/H2/H3 locations are modeled; RGH T side steps and RGW T flange slopes are checked on both sides; RGW T1 thread depth is a GAP
 - Rail mounting bolts are not modeled; their printed nominal diameters and lengths are declared GAPs
-- Mounting bores are nominal cylinders; thread helices are not modeled; RGW outer four bores follow printed T1; center nominal M bores open into the channel; center thread depth and wider lower bore diameter are GAPs
+- Mounting bores are nominal cylinders; thread helices are not modeled; RGW outer four bores pass through the sloped flange underside; T1 thread depth is unmodeled; center nominal M bores open into the channel; center thread depth and wider lower bore diameter are GAPs
 - GAP: mass and drawing overlays are not verified; no density is assumed
 - Block spacing of 10 mm is appearance, approximate
 - Special E variants, E2 and RC options are recorded only
@@ -93,7 +94,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.rg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:4348dd56a2fc02a5f509441f4826d531ddcbc0f8cb7cb289005cba42ba4a5237"
+  "sources_hash": "sha256:713bd79afdca0cee9e6a76e528500b40f8e4dae39e60fb5a4bcce52c843f132c"
 }
 ```
 

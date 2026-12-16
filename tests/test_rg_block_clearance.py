@@ -41,4 +41,46 @@ class BlockClearance(unittest.TestCase):
 
     def test_recipe_budget(self):
         for path in (ROOT/'parametric').glob('*/*.recipe.json'):
-            self.assertLess(path.stat().st_size,200*1024,path)
+            self.assertLess(path.stat().st_size,190000,path)
+
+class FlangeOutline(unittest.TestCase):
+    def test_every_rgw_bore_breaks_through_slope(self):
+        commands = json.loads((ROOT/'parametric/rg-block-1/rg-block-1.recipe.json').read_text())['commands']
+        for code in block_configurations():
+            part = parse(code)
+            if part.series != 'RGW':
+                continue
+            row = next(c['params']['values'] for c in commands if c['command']=='config.row' and c['params']['name']==code)
+            env = {k.removeprefix('param:'): float(v) for k,v in row.items() if k.startswith('param:') and k != 'param:flange_in'}
+            env.update(sqrt=math.sqrt)
+            env['flange_in'] = part.block['W']*.18
+            for side in ('left','right'):
+                i = next(i for i,c in enumerate(commands) if c['params'].get('name') == 'Block 1 '+side+' flange underside drawn slope')
+                pts = [[eval(str(q).replace("^","**"), {'__builtins__':{}}, env) for q in p] for p in commands[i+1]['params']['points']]
+                self.assertAlmostEqual(abs(pts[0][0]),part.block['W']/2)
+                self.assertAlmostEqual(pts[0][1],part.block['H']-env['side_t'])
+                self.assertAlmostEqual(abs(pts[1][0]-pts[0][0]),abs(pts[1][1]-pts[0][1]))
+            # Sample the complete circular footprint, including its inward rim.
+            radius = float(part.block['M'][1:])/2
+            for j in range(361):
+                y = part.block['B']/2+radius*math.cos(j*math.pi/180)
+                underside = max(part.block['H1'],part.block['H']-env['side_t']-(part.block['W']/2-y))
+                self.assertLessEqual(part.block['H']-(part.block['M_depth']+env['flange_in']),underside,code)
+
+    def test_new_faces_select_printed_datums(self):
+        from vendors.hiwin.rg.guideway.src.check import flange_depth, channel_overhangs
+        for size, rail in RAILS.items():
+            part = parse('RGW'+size+'CC')
+            b = part.block
+            box = dict(min=[-b['L1']/2,-b['W']/2,b['H1']],max=[b['L1']/2,b['W']/2,b['H']])
+            with (ROOT/'data/supplement.csv').open() as stream:
+                t = float(next(r for r in csv.DictReader(stream) if r['series']=='RGW' and r['size']==size)['T'])
+            faces = []
+            for side in (-1,1):
+                faces += [dict(plane_normal=[0,side/math.sqrt(2),-1/math.sqrt(2)],centroid=[0,side*(b['W']/2-1),b['H']-t-1]),
+                          dict(plane_normal=[0,-side,0],centroid=[0,side*(rail['WR']/2+.3),rail['HR']/2]),
+                          dict(plane_normal=[0,-side*.6,-.8],centroid=[0,side*rail['WR']/3,rail['HR']*.8])]
+                self.assertAlmostEqual(flange_depth(box,faces,side),t)
+            margins = channel_overhangs(dict(bodies=[dict(name='Block 1',bbox=box)]),faces)
+            for margin in margins:
+                self.assertAlmostEqual(margin,b['N'])
