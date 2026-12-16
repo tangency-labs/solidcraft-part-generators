@@ -183,7 +183,7 @@ text = "Rail diagnostic proof: printed p.43 vector clip [115,255,167,305] points
 [[note]]
 text = "HGL: H, H1, N, W, B, B1, C, L1, L, M and l transcribed in data/hgl.csv from S7 printed p.39 table (2). Sizes 15,25,30,35,45,55 only; 15 has C only. Auxiliary positions are modeled and measured; mass and omitted outline detail remain declared GAP rows."
 
-[[notes]]
+[[note]]
 text = "Auxiliary datums: p.38 plan K1 runs from a mounting-hole axis to the top end-cap port axis; side K2 runs outward from the steel end to a different side port axis. They do not locate the same feature. Removed the 71 assumption-based auxiliary-conflicts rows; no published value changed. G is the fitting projection beyond the overall end, H2 its axis drop below the top, H3 the side-port axis drop below the top. Port diameters/depths and fitting shape are appearance, approximate. T, T1 and T2 are modeled from the front views and measured independently."
 
 [[note]]
@@ -214,3 +214,6 @@ note = "Drawn, not printed: slope rises 14.917 page points for 3.997 page points
 
 [[note]]
 text = "Steel corner readings: data/profile.csv block-HGH25A, block-HGL25A and block-HGW25A/B/C rows record the short outer diagonal vectors from printed pp.38-42 end views, scaled with printed size-25 W and H-H1. Reading accuracy is half the 0.5 pt stroke. These are drawn-only, not printed dimensions. The recipe scales the p.38 corner leg by W for square blocks and the p.40 corner leg by W for flange blocks; other sizes borrow those size-25 details. Existing flange underside cuts retain their own drawn transitions."
+
+[[note]]
+text = "Top recess readings: data/profile.csv block-top-recess records printed p.38 size-25 visible strokes at Y=5..13 mm and Z=39.5 mm, 0.5 mm below printed H=40 mm. Half-stroke uncertainty is 0.181289 mm. These are drawn-only, not printed dimensions. The square steel profile scales lateral positions by B/35 to retain screw lands on every size, and recess depth by W/48. The channel retains the specified 0.3 mm offset; its residual against the seal drawing is not a printed-dimension conflict or an outline pass."

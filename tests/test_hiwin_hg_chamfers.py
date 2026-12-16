@@ -23,7 +23,7 @@ class ChamferTests(unittest.TestCase):
         with (BASE/'data/block-details.csv').open() as stream:
             for row in csv.DictReader(stream):
                 b = parse(row['key']).block
-                env = dict(block0_width=b['W'], block0_bottom=b['H1'], block0_top=b['H'])
+                env = dict(block0_width=b['W'], block0_bottom=b['H1'], block0_top=b['H'], block0_spacing_b=b['B'])
                 p = [[eval(v, {'__builtins__': {}}, env) for v in q] for q in points]
                 with self.subTest(code=row['key']):
                     self.assertAlmostEqual(max(q[0] for q in p), b['W']/2)
@@ -34,6 +34,25 @@ class ChamferTests(unittest.TestCase):
                     self.assertGreater(b['H']-b['H1']-2*chamfer, 0)
                     radius = (b['hole_d'] if b['hole'] == 'through' else float(b['M'][1:]))/2
                     self.assertGreater(b['W']/2-chamfer-b['B']/2-radius, 0)
+
+    def test_top_recess_preserves_mounting_lands(self):
+        commands = json.loads((BASE/'parametric/hg-guideway/hg-guideway.recipe.json').read_text())['commands']
+        points = next(c['params']['points'] for c in commands
+                      if c['command'] == 'sketch.line' and
+                      'block0_width*0.031' in str(c))
+        with (BASE/'data/block-details.csv').open() as stream:
+            for row in csv.DictReader(stream):
+                b = parse(row['key']).block
+                if row['key'].startswith('HGW'):
+                    continue
+                with self.subTest(code=row['key']):
+                    env = dict(block0_width=b['W'], block0_bottom=b['H1'], block0_top=b['H'], block0_spacing_b=b['B'])
+                    p = [[eval(v, {'__builtins__': {}}, env) for v in q] for q in points]
+                    self.assertEqual(len(p), 16)
+                    radius = float(b['M'][1:])/2
+                    self.assertGreater(b['B']/2-radius, p[6][0])
+                    self.assertGreater(p[7][1], b['H1']+parse(row['key']).rail['HR']+.3)
+                    self.assertAlmostEqual(p[6][1]-p[7][1], b['W']/96)
 
     def test_measured_corners_have_reading_accuracy(self):
         with (BASE/'data/profile.csv').open() as stream:

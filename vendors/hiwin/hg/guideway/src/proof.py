@@ -147,11 +147,11 @@ def notes(code, props, drw):
     if part.kind == 'block':
         return [
             'Diagnostic front view, '+BLOCK_DRAWINGS[part.series+part.size+part.mount]['source_html']
-            + ', at the first steel block face. The channel offsets the drawn rail by 0.3 mm (drawn, not printed); the flange underside follows the drawn slope. Chamfers and end-cap detail remain simplified.',
+            + ', at the first steel block face. The channel offsets the drawn rail by 0.3 mm (drawn, not printed); the flange underside follows the drawn slope. Steel corners and top recesses follow measured vectors; end-cap detail remains simplified.',
             calibration_note(drw),
             'Drawn-only values from the size 25 views, scaled for other sizes as appearance, approximate: '
             'side step depth into the face, flange block body width, end-cap width and screw clearance diameter.',
-            'GAP: square steel corners omit the drawn chamfers (HGH25 top corners differ by 1.061 mm); this remains an ours-to-source failure. Seal, grease nipple and end-cap lines are catalog lines not modeled (source to ours). No mass agreement is established.'
+            'Square steel corners and top recesses use p.38 size-25 vectors; corners and depth scale by W, recess positions by B. Printed envelopes and mounting lands remain exact; residual outline differences remain diagnostic. Seal, grease nipple and end-cap lines are catalog lines not modeled (source to ours). No mass agreement is established.'
         ]
     return [
         'Diagnostic rail end-face comparison at x=0, before the first mounting hole. The rail includes measured raceways, waist, corners and base relief.',

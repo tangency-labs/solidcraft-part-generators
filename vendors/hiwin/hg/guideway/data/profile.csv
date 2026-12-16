@@ -125,3 +125,11 @@ size,outline,index,u,w,uncertainty,source,page,status
 25,block-HGW25C,15,23.1998260,6.9997749,0.1795683,S7,42,drawn-only
 25,block-HGW25C,16,23.2001133,33.5000298,0.1795683,S7,42,drawn-only
 25,block-HGW25C,17,21.7003591,34.9997841,0.1795683,S7,42,drawn-only
+25,block-top-recess,0,13,40,0.1812889,S7,38,drawn-only
+25,block-top-recess,1,13,39.5,0.1812889,S7,38,drawn-only
+25,block-top-recess,2,5,39.5,0.1812889,S7,38,drawn-only
+25,block-top-recess,3,5,40,0.1812889,S7,38,drawn-only
+25,block-top-recess,4,-5,40,0.1812889,S7,38,drawn-only
+25,block-top-recess,5,-5,39.5,0.1812889,S7,38,drawn-only
+25,block-top-recess,6,-13,39.5,0.1812889,S7,38,drawn-only
+25,block-top-recess,7,-13,40,0.1812889,S7,38,drawn-only
