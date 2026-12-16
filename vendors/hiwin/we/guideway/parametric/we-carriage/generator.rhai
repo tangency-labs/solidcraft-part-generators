@@ -123,7 +123,7 @@ fn rail_layout(key, rail_length) {
 
 fn block_parameters(model_code) {
     let params = #{};
-    for column in ["block_w", "body_w", "side_t", "side_setback", "block_h", "under_h", "flange_t", "steel_l", "rail_w", "rail_h", "row_b",
+    for column in ["block_w", "body_w", "steel_w", "side_t", "side_setback", "block_h", "under_h", "flange_t", "steel_l", "rail_w", "rail_h", "row_b",
                    "row_c", "thread_d", "thread_len", "lower_d", "lower_len", "nipple_g", "nipple_drop",
                    "nipple_d", "side_off", "side_drop", "side_d", "port_off", "port_d", "seal_t"] {
         params[column] = table("blocks", model_code, column).to_string();

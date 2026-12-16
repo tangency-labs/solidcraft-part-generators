@@ -14,7 +14,7 @@ SIDE_D = 3          # approximate: end cap side screw recess, not printed
 PORT_D = 4          # approximate: top lubrication port on the end cap, not printed
 OPTIONS = ('SS', 'ZZ', 'DD', 'KK')
 
-BLOCK_COLUMNS = ('block_w', 'body_w', 'side_t', 'side_setback', 'block_h', 'under_h', 'flange_t', 'steel_l', 'rail_w', 'rail_h',
+BLOCK_COLUMNS = ('block_w', 'body_w', 'steel_w', 'side_t', 'side_setback', 'block_h', 'under_h', 'flange_t', 'steel_l', 'rail_w', 'rail_h',
                  'row_b', 'row_c', 'thread_d', 'thread_len', 'lower_d', 'lower_len', 'nipple_g',
                  'nipple_drop', 'nipple_d', 'side_off', 'side_drop', 'side_d', 'port_off', 'port_d', 'seal_t')
 RAIL_COLUMNS = ('rail_row', 'hole_d', 'hole_h', 'cb_d', 'cb_h', 'hole_pitch')
@@ -41,14 +41,14 @@ def block_values(model):
         thread_d, thread_len = float(diameter), float(length)
         lower_d = .8 * thread_d                      # approximate tap drill
         lower_len = min(.3 * thread_d, (float(spec['H']) - float(spec['HR']) - thread_len) / 2)
-    # Not printed for the flange type: the square block's width, kept clear of
-    # the through holes, which open below the flange.
-    body_w = float(square['W'])
+    # Not printed for the flange type: the square block's width. The steel stays
+    # .5 mm clear of the through holes, which open below the flange.
+    steel_w = float(square['W'])
     if flange:
-        body_w = min(body_w, float(spec['B']) - thread_d - 1)
+        steel_w = min(steel_w, float(spec['B']) - thread_d - 1)
     values = dict(
         side_t=spec['T'], side_setback=float(spec['W']) * .006,
-        block_w=spec['W'], body_w=body_w, block_h=spec['H'], under_h=spec['H1'],
+        block_w=spec['W'], body_w=square['W'], steel_w=steel_w, block_h=spec['H'], under_h=spec['H1'],
         flange_t=spec['T1'] if flange else spec['T'], steel_l=spec['L1'],
         rail_w=spec['WR'], rail_h=spec['HR'], row_b=spec['B'], row_c=spec['C'],
         thread_d=thread_d, thread_len=thread_len, lower_d=lower_d, lower_len=lower_len,

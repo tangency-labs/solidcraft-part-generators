@@ -550,7 +550,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Side setback and flange corner profile, drill extensions and middle flange hole depths are appearance, approximate; T is a side-face height, not a hole depth
 - No design has yet been accepted by a maintainer; no drawing-match claim.
-- Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size (appearance, approximate).
+- Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size; its steel stays 0.5 mm clear of the through holes (appearance, approximate).
 - Rails are rectangular envelopes with nominal holes; raceways and thread helices are not modeled.
 - The tap drill and clearance bore below a mounting thread, the grease nipple diameter, the side screw recesses and the top lubrication port diameters are appearance, approximate. Positions and depths that are printed are checked.
 - End seal profiles are appearance, approximate; only their printed thickness is checked. Bottom seals and double-seal detail are omitted.
