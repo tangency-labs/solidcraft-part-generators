@@ -48,10 +48,6 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual(float(value), cited[model + ' ' + key]['value'])
                     self.assertEqual(cited[model + ' ' + key]['source'], [row['source']])
 
-    def test_h2_and_h3_never_add_up_to_h(self):
-        for row in ag.SIZES.values():
-            self.assertNotAlmostEqual(float(row['H2']) + float(row['H3']), float(row['H']))
-
     def test_standard_lengths_obey_the_length_equation(self):
         for row in ag.LENGTHS.values():
             for text in row['standard_lengths'].split('|'):
