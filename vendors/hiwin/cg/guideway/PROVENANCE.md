@@ -22,7 +22,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S141 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 141 (printed); PDF page 144 |
 | PROFILE | HIWIN Linear Guideway G99TE24-2410 (2024), measured end-view profiles | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 145 and 149 (printed), end views; 0.5 pt strokes; profile.csv cites the page-specific source IDs |
 
-9 cited rows (2 approximate, 5 labelled, 2 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+11 cited rows (2 approximate, 6 labelled, 3 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -35,6 +35,8 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | cg-double-seal-placement | Where the extra length of double seals sits on the block |  | S141 |  | approximate |
 | cg-block-end-views | Block end-view overlay regions on pages 145-148 |  | S145;S146;S147;S148 |  | measured |
 | cg-rail-pattern | Standard rail pattern and bottom-mounted rail dimensions |  | S144;S149 |  | labelled |
+| cg-flange-underside | Flange underside slope |  | S147 |  | measured |
+| cg-six-hole-layout | CGW-CC and CGW-HC additional mounting pair |  | S148 |  | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -44,11 +46,12 @@ Data tables (every row cites a source id and page):
 - `data/cover-end-jigs.csv`: 12 rows
 - `data/end-view-scales.csv`: 6 rows
 - `data/lengths.csv`: 6 rows
-- `data/profile-allowance.csv`: 2 rows
+- `data/profile-allowance.csv`: 1 rows
 - `data/profile.csv`: 125 rows
 - `data/seal-lengths.csv`: 11 rows
+- `data/underside.csv`: 1 rows
 
-Sources hash: `sha256:ba7852eaac1f1b7215d789dca44fb3ce7d6c13c2ec5140802921ff06b9467d21` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6aa2a05bf3fa891940399813601ade1201833312107bafa57e69aba483909413` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -57,15 +60,15 @@ Sources hash: `sha256:ba7852eaac1f1b7215d789dca44fb3ce7d6c13c2ec5140802921ff06b9
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (8 rows agree, 1 corrected). NOT counted: sources.toml or data/ changed after the review.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (8 rows agree, 1 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: cg-flange-underside, cg-six-hole-layout.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Rail and channel profiles are measured appearance approximations from pp.149 and 145; sizes without their own drawing scale the measured points to printed WR and HR, while block envelopes retain printed W and H.
-- Channel side clearance (1.1 mm at size 35) and crown clearance (0.2 mm at size 35), lubrication port and grease nipple sizes, the end cap step, the side face recess, bolt pocket widths and the flange end cap width are appearance, approximate.
+- The rail profile is measured from p.149; the channel is its 0.3 mm chord offset with a printed N mouth datum; sizes without their own drawing scale the measured points to printed WR and HR, while block envelopes retain printed W and H.
+- The fixed 0.3 mm channel clearance, lubrication port and grease nipple sizes, the end cap step, the side face recess, bolt pocket widths and the flange end cap width are appearance, approximate.
 - Block spacing along a rail is chosen for display; the catalog does not give it.
 - With double seals the extra length is shared equally between both ends; the catalog prints only the total.
 - Seals, scrapers, end cap details, rail hole caps, cover strips and their end jigs are not modeled.
@@ -80,7 +83,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.cg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:ba7852eaac1f1b7215d789dca44fb3ce7d6c13c2ec5140802921ff06b9467d21"
+  "sources_hash": "sha256:6aa2a05bf3fa891940399813601ade1201833312107bafa57e69aba483909413"
 }
 ```
 

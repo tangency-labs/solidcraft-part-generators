@@ -1,9 +1,9 @@
 """Catalog end views, each scaled by two printed dimensions.
 
-Top-mounted rail ends come from page 145; bottom-mounted ends from page 149. Block end views come from pages
-145-148, one per block family; each draws the block on its rail, so it is
-calibrated by W and H. Only the block is sectioned: the rail lines inside the
-same view have no counterpart. Bottom-rail scaling is audited on page 149.
+Plain rail ends come from page 149. Block end views come from pages 145-148,
+one per family. The reference is the complete recipe end silhouette, including
+the steel wings, caps and bearing opening, rather than a single cap section.
+This diagnostic does not replace independent measured spec checks.
 
 PDF dependencies are lazy: the checker and grammar remain standard-library only.
 The source draws one schematic end view for six sizes. Its per-size distortion
@@ -96,7 +96,9 @@ def block_outline(segments, tolerance, stroke=0):
     # printed offset. Keep that contour too, never the rail below the base.
     openings = [g for g in groups if width(g) < .9 * outer_width
                 and width(g) > .3 * outer_width
-                and abs(min(p[1] for i in g for p in segments[i][1]) - bottom) < stroke]
+                and abs(min(p[1] for i in g for p in segments[i][1]) - bottom) < stroke
+                and max(p[1] for i in g for p in segments[i][1])
+                    < max(p[1] for i in selected for p in segments[i][1])-stroke]
     if openings:
         selected |= max(openings, key=width)
     # Some base strokes are disconnected from the cap contour in the PDF.
@@ -159,9 +161,9 @@ def notes(code, props, drw):
     uncertainty = drw['stroke_mm']/2
     if part.kind == 'block':
         row = BLOCKS[part.model]
-        first = (f"Rear end-cap face compared with the p.{row['page']} end view. Only the widest connected outer block contour is compared. The view also "
+        first = (f"Full recipe end outline compared with the p.{row['page']} end view. Caps, steel wings, underside and bearing opening are included in the recipe reference. The view also "
                  'draws the rail; rail lines have no counterpart in a block-only part.')
-        second = ('Two-axis calibration uses printed W and H. The end cap is 0.5 mm below the steel top; '
+        second = ('Recipe-to-vector diagnostic; measured spec checks remain separate. Two-axis calibration uses printed W and H. The end cap is 0.5 mm below the steel top; '
                   'the CGW cap is narrower than the steel wings. These differences remain visible.')
     else:
         page = '149'
@@ -184,3 +186,8 @@ def write_end_views(build, pdf, output):
     """
     from .end_projection import write_from_build
     return write_from_build(build, pdf, output)
+
+def reference(code, build):
+    """Full recipe outline, explicitly distinct from measured spec checks."""
+    from .outline_reference import properties
+    return properties(code)

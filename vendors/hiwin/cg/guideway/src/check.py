@@ -449,6 +449,13 @@ def block_measurements(measurement, faces, edges=(), datum=0.0):
                        'block.L1': core1-core0})
 
     walls = planes(faces, 0)
+    # N is the mouth datum, below the sculpted bearing raceways.
+    inward = [(sign, c, q) for sign, c, q in walls
+              if (sign > 0 and c < center) or (sign < 0 and c > center)]
+    if inward:
+        mouth_z = min(q[2] for _, _, q in inward)
+        walls = [(sign, c, q) for sign, c, q in inward
+                 if abs(q[2]-mouth_z) < 1e-6]
     left = [c for sign, c, q in walls if sign > 0 and c < center ]
     right = [c for sign, c, q in walls if sign < 0 and c > center ]
     left = [min(left)] if left else []
@@ -471,12 +478,14 @@ def block_measurements(measurement, faces, edges=(), datum=0.0):
         values['block.T1'] = top-single(flange)
 
     vertical = axis_cylinders(faces, 2)
-    outer = [c for c in vertical if abs(c['origin'][0]-center) > 1e-6]
+    mounting = [c for c in vertical if abs(c['origin'][0]-center) > 1e-6]
+    span = max((abs(c['origin'][0]-center) for c in mounting), default=0)
+    outer = [c for c in mounting if abs(abs(c['origin'][0]-center)-span) < 1e-6]
     radius = single(c['radius'] for c in outer)
     if radius is None or end is None:
         return values, holes
     middle = [c for c in vertical if abs(c['origin'][0]-center) <= 1e-6]
-    inner = [c for c in middle if abs(c['radius']-radius) < 1e-7]
+    inner = [c for c in mounting if c not in outer and abs(c['radius']-radius) < 1e-7]
     ports = sorted(c['origin'][1] for c in middle if abs(c['radius']-radius) >= 1e-7)
     values['block.M'] = 2*radius
     circles = circular_boundaries(edges)
@@ -489,8 +498,8 @@ def block_measurements(measurement, faces, edges=(), datum=0.0):
     # by side so coordinate noise cannot split a column across rounding bins.
     holes['outer'] = sorted((station(c) for c in outer),
                             key=lambda row: (row[0] > width/2, row[1]))
-    # Center holes share one X station; order by their longitudinal axis.
-    holes['center'] = sorted((station(c) for c in inner), key=lambda row: row[1])
+    # The additional pair spans C1 across X at the longitudinal midpoint.
+    holes['center'] = sorted((station(c) for c in inner), key=lambda row: row[0])
     xs = levels(x for x, _, _, _ in holes['outer'])
     ys = levels(y for _, y, _, _ in holes['outer'])
     if len(holes['outer']) == 4 and len(xs) == len(ys) == 2:
@@ -502,7 +511,7 @@ def block_measurements(measurement, faces, edges=(), datum=0.0):
         if all(d is not None for d in depths) and single(depths) is not None:
             values['block.l'] = single(depths)
     if len(holes['center']) == 2:
-        values['block.C1'] = holes['center'][1][1]-holes['center'][0][1]
+        values['block.C1'] = holes['center'][1][0]-holes['center'][0][0]
 
     sides = axis_cylinders(faces, 0)
     ys = levels(c['origin'][1] for c in sides)
@@ -526,7 +535,7 @@ def hole_rows(rows, spec, holes, length, source):
     groups = [('outer', outer, float(spec['T1' if flange else 'l']))]
     if spec['C1']:
         c1 = float(spec['C1'])
-        groups.append(('center', [(width/2, (length-c1)/2), (width/2, (length+c1)/2)], None))
+        groups.append(('center', [((width-c1)/2, length/2), ((width+c1)/2, length/2)], float(spec['T1'])))
     rows.eq('block mounting hole count', 6 if spec['C1'] else 4,
             len(holes.get('outer', [])) + len(holes.get('center', [])), source)
     for group, expected, depth in groups:

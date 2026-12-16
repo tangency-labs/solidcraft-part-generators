@@ -64,7 +64,9 @@ def block_values(model, table):
         'side_port_h': r['H3'], 'nipple_h': r['H2'], 'nipple_length': r['G'],
     }
     suppress = {f'Pocket{i}': not flange for i in range(1, 5)}
-    suppress.update({f'CenterHole{i}': not center for i in range(1, 3)})
+    suppress.update({f'FlangeUnderside{side}': not flange for side in ('Left', 'Right')})
+    suppress.update({f'{kind}{i}': not center
+                     for kind in ('CenterHole', 'CenterPocket') for i in range(1, 3)})
     return values, suppress
 
 
@@ -103,21 +105,47 @@ def cylinder(name, diameter, height, base, axis, operation, target):
                    axis=axis, operation=operation, targets=[target], name=name)
 
 
-def profile_points(outline):
-    """Appearance measurements; expressions retain the printed envelope."""
+def rail_side():
     with (DATA / 'profile.csv').open() as stream:
-        points = [r for r in csv.DictReader(stream) if r['outline'] == outline]
-    if outline == 'rail':
-        side = [[f"{r['u']}*rail_width/20", f"{r['w']}*rail_height/20.55"] for r in points]
-    else:
-        side = [[f"({r['u']}+profile_side_clearance)*rail_width/34", f"{r['w']}*rail_height/31.85"] for r in points]
-        # The mouth meets the printed N datum, independent of drawn lip detail.
-        side[0] = ['rail_width/2', 'bottom_height']
-        side[-1][1] = 'rail_height+profile_top_clearance*rail_width/34'
-        side.insert(len(side)-1, [side[-2][0], side[-1][1]])
-        side[-1][0] = '0'
-        side.insert(1, ['rail_width/2', 'bottom_height+0.1'])
-    return side + [[f'-({x})', z] for x, z in reversed(side[:-1])]
+        return [(float(r['u'])/20, float(r['w'])/20.55)
+                for r in csv.DictReader(stream) if r['outline'] == 'rail']
+
+
+def channel_parameters():
+    return [parameter('rail_aspect', 'rail_height/rail_width', '')]
+
+
+def profile_points(outline):
+    """Rail chords or their 0.3 mm miter offset; mouth N is a separate cut."""
+    source = rail_side()
+    side = [[f'{x:.12g}*rail_width', f'{z:.12g}*rail_height'] for x,z in source]
+    if outline == 'channel':
+        offset = []
+        for i, (x,z) in enumerate(side):
+            if i == 0:
+                dx = source[1][0]-source[0][0]
+                dz = source[1][1]-source[0][1]
+                length = f'sqrt({dx*dx:.12g}+{dz*dz:.12g}*rail_aspect*rail_aspect)'
+                offset.append([f'({x})+profile_top_clearance*({length}-{dx:.12g})/({dz:.12g}*rail_aspect)',
+                               '-profile_top_clearance'])
+            elif i == len(side)-1:
+                offset.append(['0', 'rail_height+profile_top_clearance'])
+            else:
+                (a,b),(c,d),(e,f) = source[i-1:i+2]
+                dx1,dz1,dx2,dz2 = c-a,d-b,e-c,f-d
+                l1 = f'sqrt({dx1*dx1:.12g}+{dz1*dz1:.12g}*rail_aspect*rail_aspect)'
+                l2 = f'sqrt({dx2*dx2:.12g}+{dz2*dz2:.12g}*rail_aspect*rail_aspect)'
+                det = dx1*dz2-dz1*dx2
+                if abs(det) < 1e-14:
+                    ox = f'{dz1:.12g}*rail_aspect/({l1})'
+                    oz = f'{-dx1:.12g}/({l1})'
+                else:
+                    ox = f'({dx1:.12g}*{l2}-{dx2:.12g}*{l1})/({det:.12g}*rail_aspect)'
+                    oz = f'({dz1:.12g}*{l2}-{dz2:.12g}*{l1})/({det:.12g})'
+                offset.append([f'({x})+profile_top_clearance*({ox})',
+                               f'({z})+profile_top_clearance*({oz})'])
+        side = offset
+    return side + [[f'-({x})', z] for x,z in reversed(side[:-1])]
 
 
 def profile_extrude(name, points, start, distance, operation, body):
@@ -147,14 +175,29 @@ def block_features():
         out.append(box(name, ['-cap_width/2', start, 'bottom_height'], 'cap_width',
                        f'({total}-core_length)/2', cap_h, 'join', body))
     channel = profile_points('channel')
-    channel += [['-rail_width/2', 'bottom_height-1'], ['rail_width/2', 'bottom_height-1']]
     out += profile_extrude('RailClearanceAppearanceApproximate', channel,
                            'block_gap', total, 'cut', body)
+    out.append(box('ChannelMouth', ['-rail_width/2', 'block_gap', 'bottom_height-1'],
+                   'rail_width', total, '1.1', 'cut', body))
     # The ground side face keeps the full width down to T below the top.
     for name, x in (('ReliefLeft', '-block_width/2'),
                     ('ReliefRight', f'block_width/2-{RELIEF_WIDTH}')):
         out.append(box(name, [x, core0, 'bottom_height'], str(RELIEF_WIDTH), 'core_length',
                        'assembly_height-relief_depth-bottom_height', 'cut', body))
+    # Drawn p.147 underside: 22.332 rise / 21.818 run. W, T and H1
+    # anchor the slope; bolt-head pockets below remain independent cuts.
+    rise = 'assembly_height-relief_depth-bottom_height'
+    outer = f'block_width/2-{RELIEF_WIDTH}'
+    slope = rows('underside.csv', 'feature')['flange_slope']
+    inner = f"({outer})-({rise})/({slope['rise_pt']}/{slope['run_pt']})"
+    for side, sign in (('Left', '-'), ('Right', '')):
+        points = [[f'{sign}({inner})', 'bottom_height'],
+                  [f'{sign}({outer})', 'assembly_height-relief_depth'],
+                  [f'{sign}(block_width/2+1)', 'assembly_height-relief_depth'],
+                  [f'{sign}(block_width/2+1)', 'bottom_height-1'],
+                  [f'{sign}({inner})', 'bottom_height-1']]
+        out += profile_extrude('FlangeUnderside'+side, points, core0,
+                               'core_length', 'cut', body)
     # Bolt-head pockets under a flange leave its underside T1 below the top.
     reach = 'block_width/2-hole_span_x/2+pocket_width/2'
     index = 0
@@ -173,9 +216,13 @@ def block_features():
                                 [x, f'{middle}{sign}hole_span_y/2',
                                  'assembly_height-outer_hole_depth'], 'Z', 'cut', body))
     for index, sign in enumerate('-+', 1):
-        out.append(cylinder(f'CenterHole{index}', 'tap_d', 'assembly_height-rail_height+1',
-                            [0, f'{middle}{sign}center_span/2', 'rail_height-1'],
-                            'Z', 'cut', body))
+        out.append(box(f'CenterPocket{index}',
+                       [f'{sign}center_span/2-pocket_width/2', f'{middle}-pocket_width/2',
+                        'bottom_height-1'], 'pocket_width', 'pocket_width',
+                       'assembly_height-outer_hole_depth-bottom_height+1', 'cut', body))
+        out.append(cylinder(f'CenterHole{index}', 'tap_d', 'outer_hole_depth',
+                            [f'{sign}center_span/2', middle,
+                             'assembly_height-outer_hole_depth'], 'Z', 'cut', body))
     out.append(cylinder('GreaseNippleAppearanceApproximate', str(NIPPLE_D), 'nipple_length',
                         [0, 'block_gap-nipple_length', 'assembly_height-nipple_h'],
                         'Y', 'join', body))
@@ -290,6 +337,8 @@ def recipe(design):
         allowances = rows('profile-allowance.csv', 'name')
         out += [parameter(name, row['value'], comment='Appearance clearance; not a printed dimension')
                 for name, row in allowances.items()]
+    if design != 'cg-guideway':
+        out += channel_parameters()
     out += [parameter(name, 'NONE', 'text', 'Ordering code metadata') for name in METADATA]
     if design != 'cg-block':
         out += rail_features()

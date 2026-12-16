@@ -3,7 +3,9 @@
 This is not SolidCraft and proves nothing about its kernel. It applies a
 configuration row, the reader's parameters and the suppression rules, cuts the
 axis-aligned boxes exactly on their own grid, and reports faces and circular
-edges in the shape of model.faces and model.edges. Cylinders are not
+edges in the shape of model.faces and model.edges. Sketch extrusions add
+segment walls clipped to the stock envelope; the grid uses the envelope of
+a new profile and does not resolve its curved cross section. Cylinders are not
 subtracted from planar faces.
 """
 import csv
@@ -83,7 +85,7 @@ def state(part):
     for c in cmds:
         p = c['params']
         if c['command'] == 'parameters.add' and p.get('unit') != 'text':
-            env[p['name']] = float(p['expression'])
+            env[p['name']] = float(eval(p['expression'], {'__builtins__': {}, 'sqrt': math.sqrt}, env))
     wanted = f'CGR{part.size}' if part.kind == 'rail' else part.model
     values = next(c['params']['values'] for c in cmds
                   if c['command'] == 'config.row' and c['params']['name'] == wanted)
@@ -95,6 +97,15 @@ def state(part):
         else:
             suppressed[name] = value
     env.update(reader_parameters(part))
+    # Recompute dependent parameters after the configuration changes WR/HR.
+    for c in cmds:
+        p = c['params']
+        if c['command'] == 'parameters.add' and p.get('unit') != 'text':
+            try:
+                float(p['expression'])
+            except ValueError:
+                env[p['name']] = float(eval(p['expression'],
+                    {'__builtins__': {}, 'sqrt': math.sqrt}, env))
     for c in cmds:
         if c['command'] == 'config.rule':
             for rule in c['params']['rules']:
@@ -108,7 +119,7 @@ def features(part):
     env, suppressed = state(part)
 
     def number(value):
-        return float(eval(value, {'__builtins__': {}}, env)) if isinstance(value, str) else float(value)
+        return float(eval(value, {'__builtins__': {}, 'sqrt': math.sqrt}, env)) if isinstance(value, str) else float(value)
 
     bodies, made = {}, {}
     for c in commands(design_of(part)):
@@ -116,7 +127,17 @@ def features(part):
         name = p.get('name')
         if suppressed.get(name):
             continue
-        if kind == 'solid.box':
+        if kind == 'sketch.create':
+            sketch_start = number(p['plane']['origin'][1])
+            continue
+        if kind == 'sketch.line':
+            sketch_points = [( -number(x), number(z)) for x, z in p['points']]
+            continue
+        if kind == 'solid.extrude':
+            body = p.get('body_name') or p['targets'][0]
+            item = (p.get('operation', 'new'), 'profile',
+                    (sketch_points, sketch_start, sketch_start + number(p['distance'])))
+        elif kind == 'solid.box':
             body = p.get('body_name') or p['targets'][0]
             lo = [number(v) for v in p['corner']]
             size = [number(p[k]) for k in ('length', 'width', 'height')]
@@ -147,6 +168,10 @@ def features(part):
                     for operation, shape, data in bodies[source]:
                         if shape == 'box':
                             moved = tuple([a + s for a, s in zip(corner, shift)] for corner in data)
+                        elif shape == 'profile':
+                            points, y0, y1 = data
+                            moved = ([(x+shift[0], z+shift[2]) for x, z in points],
+                                     y0+shift[1], y1+shift[1])
                         else:
                             moved = ([a + s for a, s in zip(data[0], shift)], *data[1:])
                         copy.append((operation, shape, moved))
@@ -169,6 +194,11 @@ def circle(x, y, z, radius):
 def solidify(ops):
     """(bbox, faces, edges) of one body."""
     boxes = [(op, data) for op, shape, data in ops if shape == 'box']
+    profiles = [(op, data) for op, shape, data in ops if shape == 'profile']
+    for op, (points, y0, y1) in profiles:
+        if op == 'new':
+            boxes.append((op, ([min(x for x,z in points), y0, min(z for x,z in points)],
+                               [max(x for x,z in points), y1, max(z for x,z in points)])))
     grid = [sorted({round(data[i][axis], 7) for _, data in boxes for i in (0, 1)})
             for axis in range(3)]
     solid = set()
@@ -219,6 +249,39 @@ def solidify(ops):
                     normal = [0, 0, 0]
                     normal[axis] = sign
                     faces.append(dict(surface_type='plane', plane_normal=normal, centroid=centroid, area=area))
+
+    for op, (points, y0, y1) in profiles:
+        signed_area = sum(x*zz-xx*z for (x,z),(xx,zz) in
+                          zip(points, points[1:]+points[:1]))
+        for (x,z), (xx,zz) in zip(points, points[1:]+points[:1]):
+            if op == 'cut':
+                # Clip the sketch wall to the stock envelope. Cutters extend
+                # beyond it; their outboard walls are not model faces.
+                t0, t1 = 0., 1.
+                for start, delta, low, high in ((x, xx-x, lo[0], hi[0]),
+                                               (z, zz-z, lo[2], hi[2])):
+                    if abs(delta) < 1e-12:
+                        if not low <= start <= high:
+                            t1 = -1
+                    else:
+                        a, b = sorted(((low-start)/delta, (high-start)/delta))
+                        t0, t1 = max(t0, a), min(t1, b)
+                if t1 <= t0:
+                    continue
+                x, xx, z, zz = (x+(xx-x)*t0, x+(xx-x)*t1,
+                                z+(zz-z)*t0, z+(zz-z)*t1)
+            length = math.hypot(xx-x, zz-z)
+            if length < 1e-10:
+                continue
+            sign = (1 if signed_area > 0 else -1) * (-1 if op == 'cut' else 1)
+            normal = [sign*(zz-z)/length, 0, sign*(x-xx)/length]
+            faces.append(dict(surface_type='plane', plane_normal=normal,
+                              centroid=[(x+xx)/2, (y0+y1)/2, (z+zz)/2],
+                              area=length*(y1-y0)))
+            for y in (y0, y1):
+                a, b = [x,y,z], [xx,y,zz]
+                edges.append(dict(start=a, mid=[(v+w)/2 for v,w in zip(a,b)],
+                                  end=b, length=length))
 
     def material(point):
         cell = []

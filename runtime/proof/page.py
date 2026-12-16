@@ -82,7 +82,7 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
             back_note = "the vendor's drawing redrawn from its vector paths (no lettering: pip install pypdfium2 to render the page)"
             src_fig = panel("source", back, vb, W, H, f"Source: {back_note}.")
         ours_fill = f'<path d="{_loops_d(props["loops"])}" fill="#d9dde2" fill-rule="evenodd" stroke="#c0392b" stroke-width="{drw["stroke_mm"]/2:.3f}"/>'
-        svg_side = src_fig + panel("ours", ours_fill, vb, W, H, "Ours: the section face of the inserted part from its exact edges, same scale and place.")
+        svg_side = src_fig + panel("ours", ours_fill, vb, W, H, props.get("reference_label", "Ours: the section face of the inserted part from its exact edges, same scale and place."))
         ours_line = f'<path d="{_loops_d(props["loops"])}" fill="none" stroke="#e01e1e" stroke-width="{drw["stroke_mm"]/3:.3f}"/>'
         svg_over = panel("overlay", back + ours_line, vb, W, H, "Overlay: ours in red on the source.")
         if zoom:

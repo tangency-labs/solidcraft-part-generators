@@ -114,3 +114,17 @@ id = "PROFILE"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), measured end-view profiles"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "145 and 149 (printed), end views; 0.5 pt strokes; profile.csv cites the page-specific source IDs"
+
+[[dimension]]
+id = "cg-flange-underside"
+item = "Flange underside slope"
+source = ["S147"]
+status = "measured"
+note = "Page 147 CGW end view, straight underside vector rise 22.332 pt and run 21.818 pt, recorded in data/underside.csv. Printed W, T and H1 anchor the modeled slope; this is not a printed angle."
+
+[[dimension]]
+id = "cg-six-hole-layout"
+item = "CGW-CC and CGW-HC additional mounting pair"
+source = ["S148"]
+status = "labelled"
+note = "Page 148 top view: the additional pair is spaced across X by C1 at the longitudinal midpoint, rather than on the rail centerline. All six holes have nominal M and flange depth T1. The published C1 values remain in data/blocks.csv."

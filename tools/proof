@@ -73,7 +73,8 @@ def main():
             b["shots"] = bd.shots(code, Path(b["host"]), out); (out / "build.json").write_text(json.dumps(b, indent=1, default=str))
     hook = gen.module("proof")
     d = hook.drawing(code)
-    props = sec.properties(b["edges"], d.get("plane", "x"), d.get("at", 0.0))
+    props = (hook.reference(code, b) if hasattr(hook, "reference") else
+             sec.properties(b["edges"], d.get("plane", "x"), d.get("at", 0.0)))
     pdf = dr.fetch(d["url"], ROOT / ".proof" / "sources")
     drw = (hook.outline(code, pdf, d) if hasattr(hook, "outline") else
            dr.outline(pdf, d["page"], d["clip"], d["stroke_pt"], d["size_mm"], d.get("origin_mm", (0.0, 0.0)), fill=d.get("fill", False)))

@@ -78,7 +78,7 @@ class CGModels(unittest.TestCase):
         with patch.object(check, 'axis_cylinders', side_effect=noisy):
             self.assert_no_failure('CGH45CAZ0C')
             self.assert_no_failure('CGL45CAZ0C')
-            # The center pair in six-hole flanges also shares one X station.
+            # The extra pair in six-hole flanges shares one Y station.
             for model, spec in BLOCKS.items():
                 if spec['C1']:
                     self.assert_no_failure(model + 'Z0C')
@@ -230,7 +230,7 @@ class CGModels(unittest.TestCase):
             self.assertTrue(left)
             missing = [f for f in faces if not
                        (f.get('plane_normal') == [1, 0, 0]
-                        and abs(f['centroid'][0]-left[0]) < 1e-7)]
+                        and abs(f['centroid'][0]+float(BLOCKS[model]['WR'])/2) < 1e-7)]
             values, _ = check.block_measurements(body, missing, edges)
             self.assertNotIn('block.N', values)
 
