@@ -49,7 +49,9 @@ class RGRealReplies(unittest.TestCase):
                             self.assertLessEqual(set(face),
                                                  {'plane_normal', 'centroid', 'cylinder'})
                     elif request['command'] == 'model.edges':
-                        self.assertEqual(reply, {'edges': []})
+                        self.assertEqual(set(reply), {'edges'})
+                        for edge in reply['edges']:
+                            self.assertEqual(set(edge), {'start', 'mid', 'end'})
                     elif 'items' in request['params']:
                         self.assertEqual(set(reply), {'distance_mm'})
                     else:
@@ -127,3 +129,40 @@ class RGRealReplies(unittest.TestCase):
         requests[0]['params']['unexpected'] = True
         with self.assertRaisesRegex(AssertionError, 're-record the fixture'):
             self.replay(code, record, record['replies'], requests)
+
+    def test_t1_selection_uses_printed_lateral_datums(self):
+        import sys
+        for code in self.records:
+            if not code.startswith('RGW'):
+                continue
+            generator = registry.find(code)
+            part = generator.parse(code)
+            check = sys.modules[generator.entry('check').__module__]
+            for block in range(part.n_blocks):
+                for side in (-1, 1):
+                    with self.subTest(code=code, block=block, side=side):
+                        b = part.block
+                        box = {'min': [-b['L1']/2, -b['W']/2, b['H1']],
+                               'max': [b['L1']/2, b['W']/2, b['H']]}
+                        y = side*(part.rail['WR']+b['B'])/4
+                        face = {'plane_normal': [0, 0, -1],
+                                'centroid': [0, y, b['H']-b['M_depth']]}
+                        def measured(faces):
+                            return check.flange_underside(box, faces, side,
+                                part.rail['WR'], 9.5)
+                        self.assertAlmostEqual(measured([face]), b['M_depth'])
+                        self.assertIsNone(measured([]))
+                        face['centroid'][2] += .1
+                        self.assertAlmostEqual(measured([face]), b['M_depth']-.1)
+                        other = copy.deepcopy(face)
+                        other['centroid'][2] -= .2
+                        self.assertIsNone(measured([face, other]))
+
+    def test_real_missing_t1_is_not_hidden(self):
+        for code, record in self.records.items():
+            if not code.startswith('RGW'):
+                continue
+            rows = self.replay(code, record, record['replies'])
+            t1 = [r for r in rows if ' T1 ' in r[1]]
+            self.assertEqual(len(t1), 2*registry.find(code).parse(code).n_blocks)
+            self.assertTrue(all(r[0] is False for r in t1))

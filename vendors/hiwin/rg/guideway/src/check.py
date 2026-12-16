@@ -87,6 +87,32 @@ def side_depths(box, faces, side):
     return sorted(ledges, key=lambda z: ledges[z], reverse=True)
 
 
+def flange_underside(box, faces, side, rail_width, step_depth):
+    """Find a unique flat underside between printed rail and block datums.
+
+    The centroid need not lie in an arbitrary outer fraction of W. Exclude
+    the body bottom and the T ledge; never select by the expected T1 height.
+    Missing or ambiguous evidence must remain a failing dimension.
+    """
+    if not box:
+        return None
+    middle = (box['min'][1]+box['max'][1])/2
+    levels = []
+    for face in faces:
+        n = face.get('plane_normal')
+        q = face.get('centroid') or face.get('point')
+        if not n or not q or n[2] >= -.999:
+            continue
+        y = side*(q[1]-middle)
+        depth = box['max'][2]-q[2]
+        if (rail_width/2 < y < (box['max'][1]-box['min'][1])/2
+                and box['min'][2]+.005 < q[2]
+                and depth > step_depth+.005):
+            if not any(abs(depth-other) < .005 for other in levels):
+                levels.append(depth)
+    return levels[0] if len(levels) == 1 else None
+
+
 def flange_depth(box, faces, side):
     """Extrapolate the outward, downward 45 degree plane to full width."""
     if not box:
@@ -328,12 +354,12 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                 depths = side_depths(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign)
                 rows.num(body+' T '+side+' side step', num(block_row['T']),
                          (depths[0] if depths else None), .005, block_row['source']+' '+block_row['page'])
-                if part.series == 'RGW' and flange_depth(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign) is not None:
-                    omission(body+' T1 '+side+' nominal thread depth', part.block['M_depth'], body, block_source,
-                             'Through bores omit thread geometry; the sloped underside is not a T1 datum.')
-                if part.series == 'RGW' and flange_depth(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign) is None:
+                if part.series == 'RGW':
                     rows.num(body+' T1 '+side+' flange underside', part.block['M_depth'],
-                             depths[1] if len(depths) >= 2 else None, .005, block_source)
+                             flange_underside(bodies.get(body, {}).get('bbox'),
+                                              faces.get(body, []), sign, part.rail['WR'],
+                                              num(block_row['T'])),
+                             .005, block_source)
             for key in ('block_kg',):
                 omission(body+' '+key, num(block_row[key]), body,
                          block_row['source']+' '+block_row['page'],
