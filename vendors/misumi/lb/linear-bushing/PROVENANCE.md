@@ -8,6 +8,16 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `compact`: `{part_type}{size}[{grease}]`; prefixes: `LMK`, `LMKW`.
+- `round_flange`: `{part_type}{size}[{grease}]`; prefixes: `LHFR`, `SLHFR`.
+- `short`: `{part_type}{size}[{grease}]`; prefixes: `LMUT`, `SLMUT`.
+- `square_flange`: `{part_type}{size}[{grease}]`; prefixes: `LHFS`, `SLHFS`.
+- `straight`: `{part_type}{size}[{grease}]`; prefixes: `LMU`, `LMUW`, `SLMU`, `SLMUW`, `LMU-N`, `LMUF-N`, `LMUF`, `LMUW-N`, `LMUWF`, `SLMUS`, `SLMUWS`, `LMUM`, `LMUMF`, `LMUWM`, `LMUWMF`, `LMUR`, `LMUWR`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |
