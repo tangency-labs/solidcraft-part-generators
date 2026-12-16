@@ -179,7 +179,7 @@ note = "Compared QWH21CA L = 59 with printed cell on p.129 (mm, except mass colu
 [[row]]
 id = 36
 verdict = "disagree"
-note = "Printed-dimension conflict: 14.68 vs (41.7 - 19)/2 + 3.65 = 15.00 mm. Stop under docs/review.md; transcription matches but the dimension chain cannot close."
+note = "Printed-dimension conflict: 14.68 vs (41.7 - 19)/2 + 3.65 = 15.00 mm. The transcription matches the page. Reported under docs/review.md; the maintainer accepted it as a declared source conflict (data/conflicts.csv)."
 
 [[row]]
 id = 37
@@ -439,7 +439,7 @@ note = "Compared QWH35CA L = 107 with printed cell on p.129 (mm, except mass col
 [[row]]
 id = 88
 verdict = "disagree"
-note = "Printed-dimension conflict: 21.50 vs (83 - 50)/2 + 5.5 = 22.00 mm. Stop under docs/review.md; transcription matches but the dimension chain cannot close."
+note = "Printed-dimension conflict: 21.50 vs (83 - 50)/2 + 5.5 = 22.00 mm. The transcription matches the page. Reported under docs/review.md; the maintainer accepted it as a declared source conflict (data/conflicts.csv)."
 
 [[row]]
 id = 89
@@ -699,7 +699,7 @@ note = "Compared QWW21CC L = 59 with printed cell on p.130 (mm, except mass colu
 [[row]]
 id = 141
 verdict = "disagree"
-note = "Printed-dimension conflict: 9.68 vs (41.7 - 29)/2 + 3.65 = 10.00 mm. Stop under docs/review.md; transcription matches but the dimension chain cannot close."
+note = "Printed-dimension conflict: 9.68 vs (41.7 - 29)/2 + 3.65 = 10.00 mm. The transcription matches the page. Reported under docs/review.md; the maintainer accepted it as a declared source conflict (data/conflicts.csv)."
 
 [[row]]
 id = 142
@@ -969,7 +969,7 @@ note = "Compared QWW35CC L = 107 with printed cell on p.130 (mm, except mass col
 [[row]]
 id = 195
 verdict = "disagree"
-note = "Printed-dimension conflict: 16.50 vs (83 - 60)/2 + 5.5 = 17.00 mm. Stop under docs/review.md; transcription matches but the dimension chain cannot close."
+note = "Printed-dimension conflict: 16.50 vs (83 - 60)/2 + 5.5 = 17.00 mm. The transcription matches the page. Reported under docs/review.md; the maintainer accepted it as a declared source conflict (data/conflicts.csv)."
 
 [[row]]
 id = 196

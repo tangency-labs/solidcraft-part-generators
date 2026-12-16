@@ -38,16 +38,20 @@ clearance under the flange and the joint grooves are approximate.
 Not modeled: seals and scrapers (p.125), the optional top lubrication recess (p.124), reinforced caps, drill points.
 The installation limits on p.127 describe the mating support, not this part.
 
-## Independent review status
-
-The independent catalog review is blocked by four printed K1 dimension conflicts on pp.129-130.
-`review.toml` records these as disputed and leaves appearance coordinates unsigned. These are
-printed-dimension conflicts under `docs/review.md`, requiring maintainer resolution before sign-off.
-
 ## Declared conflicts and gaps
 
-- K1 for sizes 21 and 35 does not equal (L1 - C) / 2 + K2 from the same table row: 14.68 against 15.0, 21.5 against
-  22, 9.68 against 10.0 and 16.50 against 17 (`data/conflicts.csv`). The side holes are placed from L1 and K2.
+- Four printed K1 values do not fit the other lengths in their own table row, (L1 - C) / 2 + K2. The model follows L1, C and
+  K2, and every K1 row of these blocks is shown as CONFLICT (`data/conflicts.csv`):
+
+  | Block | K1 printed (G99TE24-2410, pp.129-130) | K1 from L1, C and K2 |
+  |---|---|---|
+  | QWH21CA | 14.68 | 15.00 |
+  | QWH35CA | 21.50 | 22.00 |
+  | QWW21CC | 9.68 | 10.00 |
+  | QWW35CC | 16.50 | 17.00 |
+
+  Other HIWIN editions do not resolve it. The 2013 English edition (G99TE17-1306, size 35 compared) and the 2020 German edition
+  print the same L1, C and K2; they print the same K1 except for QWW35CC, where they print 21.5, which does not fit either.
 - T1 flange thickness (S130 p.130) remains a GAP when the reported faces do not establish the access ceiling.
   Cylinder origins and split-face centroids alone do not establish the pocket height.
 - No material density is printed, so block and rail masses are GAP rows.

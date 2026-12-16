@@ -63,5 +63,6 @@ the proof) and says to remove the declaration. A stale declaration cannot hide a
 **Reviewers.** Redo the arithmetic against the cited page. Check that the declaration covers only the rows that truly conflict and
 that nothing was moved to make a row pass.
 
-**A printed dimension stops the work.** A conflict in a printed-dimensioned feature, not just a printed total, is not declared.
-Stop and report it to the reviewer.
+**A printed dimension stops the work.** A conflict in a printed-dimensioned feature, not just a printed total, is not declared
+on your own. Stop and report it to the reviewer; it becomes a declared source conflict only when the reviewer agrees (HIWIN AG H3 and
+QW K1 are examples).
