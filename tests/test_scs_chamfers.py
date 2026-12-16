@@ -42,6 +42,22 @@ class ChamferMeasurements(unittest.TestCase):
                 failures = [r[1] for r in evaluate('SCS3-8', obs).rows if r[0] is False]
                 self.assertEqual(failures, ['chamfer '+label])
 
+    def test_shoulder_step_uses_both_measured_cylinders(self):
+        faces = [{'cylinder': {'radius': r, 'axis': [0, 0, 1],
+                               'origin': [0, 0, 0]}} for r in (5, 10, 15)]
+        faces += [{'centroid': [0, 0, z], 'plane_normal': [0, 0, 1]}
+                  for z in (0, 4, 8, 10)]
+        edges = [ring(r, z) for r, z in
+                 [(14.5, 0), (15, .5), (14.5, 8), (15, 7.5),
+                  (5.5, 0), (5, .5), (5.5, 10), (5, 9.5),
+                  (10, 8), (10, 10)]]
+        observations = chamfer_observations(edges, faces, 'shoulder')
+        self.assertEqual(len(observations), 8)
+        self.assertTrue(all(abs(v - .5) < 1e-7 for v in observations.values()))
+        # A plane above both cylinders' step samples cannot be the step.
+        faces[5]['centroid'][2] = 9
+        self.assertEqual(chamfer_observations(edges, faces, 'shoulder'), {})
+
     def test_wrong_thread_at_each_split_station(self):
         _, bounds, _ = mounting_requirements('SCSP3-8','split-standard')
         for sign, station in [(-1,'negative'),(1,'positive')]:

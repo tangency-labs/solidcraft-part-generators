@@ -495,9 +495,15 @@ def chamfer_observations(edges, faces, family):
     if family == 'shoulder':
         # The body's cylinder terminates at the step, unlike a counterbore floor.
         outer = obs.get('D1')
+        shoulder = obs.get('Ds')
+        shoulder_samples = [p[2] for e in edges
+                            for p in (e.get('start'), e.get('mid'), e.get('end'))
+                            if p and shoulder is not None
+                            and abs(math.hypot(*p[:2])-shoulder/2) < 1e-7]
         samples = [p[2] for e in edges for p in [e.get('start'), e.get('mid'), e.get('end')]
                    if p and outer is not None and abs(math.hypot(*p[:2])-outer/2) < 1e-7]
-        candidates = [z for z in planes[1:-1] if samples and z > max(samples)]
+        candidates = [z for z in planes[1:-1] if samples and shoulder_samples
+                      and max(samples) < z <= min(shoulder_samples) + 1e-7]
         if len(candidates) != 1:
             return {}
         planes = [planes[0], candidates[0], planes[-1]]
