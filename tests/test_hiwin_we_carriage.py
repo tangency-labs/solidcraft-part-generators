@@ -73,7 +73,7 @@ def run(part):
         """A hole end inside the body leaves a planar floor or step on its axis,
         except below a flange, where the hole passes through."""
         body = bodies[target]
-        through_flange = (name.endswith('HoleLower') and 'Center' not in name
+        through_flange = (name.endswith('Hole') and 'Center' not in name
                           and part.kind != 'rail' and part.fields['shape'] == 'W')
         for z in (base[2], base[2] + height):
             if body['low'][2] + 1e-9 < z < body['high'][2] - 1e-9 and not (through_flange and z == base[2]):
@@ -95,7 +95,10 @@ def run(part):
                 continue
             for target in p['targets']:
                 body = bodies[target]
-                if p['name'] == 'RailChannel':
+                if p['name'].startswith('SideStep'):
+                    edge = body['low'][0] if p['name'].endswith('Left') else body['high'][0]
+                    face(target, plane(0, [edge, (low[1]+high[1])/2, (high[2]+body['high'][2])/2]))
+                elif p['name'] == 'RailChannel':
                     y = (body['low'][1] + body['high'][1]) / 2
                     face(target, plane(0, [low[0], y, (body['low'][2] + high[2]) / 2]))
                     face(target, plane(0, [high[0], y, (body['low'][2] + high[2]) / 2]))
@@ -109,7 +112,7 @@ def run(part):
             radius, height = ev(p['diameter']) / 2, ev(p['height'])
             axis = 'XYZ'.index(p['axis'])
             direction = [int(i == axis) for i in range(3)]
-            wall = {'cylinder': {'radius': radius, 'origin': base, 'axis': direction}}
+            wall = {'centroid': [base[i] + (height / 2 if i == axis else 0) for i in range(3)], 'cylinder': {'radius': radius, 'origin': base, 'axis': direction}}
             if p['operation'] == 'new':
                 low = [v if i == axis else v - radius for i, v in enumerate(base)]
                 high = [v + height if i == axis else v + radius for i, v in enumerate(base)]
@@ -132,6 +135,7 @@ def run(part):
                             key = 'centroid' if 'centroid' in item else None
                             target = item[key] if key else item['cylinder']['origin']
                             target[1] += i * spacing
+                            if key and item.get('cylinder'): item['cylinder']['origin'][1] += i * spacing
                         bodies[f'{name} ({i + 1})'] = clone
                 else:
                     for name, target, base, height in [h for h in holes if h[0] in p['features']]:
@@ -160,12 +164,44 @@ def failures(result):
 MODELS = list(catalogue.BLOCKS)
 
 
+def plane_down(at):
+    return {'plane_normal': [0, 0, -1], 'centroid': at}
+
+
 class Recipe(unittest.TestCase):
     def test_every_block_model_and_protection_option_measures_as_printed(self):
         for model in MODELS:
             for option in ('', '+ZZ', '+KK', '+DD'):
                 with self.subTest(code=model + option):
                     self.assertEqual(failures(rows(model + 'Z0C' + option)), [])
+
+    def test_side_step_and_thread_depth_are_independent(self):
+        for model in MODELS:
+            for side, sign in (('left', -1), ('right', 1)):
+                def no_step(bodies, faces):
+                    edge = sign * float(catalogue.BLOCKS[model]['W']) / 2
+                    faces['Block'][:] = [f for f in faces['Block']
+                        if not (f.get('plane_normal') and abs(f['plane_normal'][0]) > .99
+                                and abs(f['centroid'][0] - edge) < .005)]
+                result = rows(model + 'ZAP', no_step)
+                self.assertIs(next(r for r in result if r[1] == 'T ' + side)[0], False)
+                self.assertFalse(any(r[0] is False and 'hole' in r[1] for r in result))
+            if model.startswith('WEH'):
+                def bad_thread(bodies, faces):
+                    for f in faces['Block']:
+                        if f.get('plane_normal') and abs(f['plane_normal'][2]) > .99 and abs(f['centroid'][0]) > 1:
+                            f['centroid'][2] += .2
+                result = rows(model + 'ZAP', bad_thread)
+                self.assertTrue(any(r[0] is False and 'Mxl length' in r[1] for r in result))
+                self.assertTrue(all(r[0] is True for r in result if r[1] in ('T left', 'T right')))
+
+    def test_every_step_is_inside_the_body(self):
+        for model in MODELS:
+            values = tables.block_values(model)
+            top, under, depth = (float(values[k]) for k in ('block_h', 'under_h', 'side_t'))
+            self.assertLess(under, top - depth, model)
+            self.assertLess(top - depth, top, model)
+            self.assertGreater(float(values['side_setback']), 0, model)
 
     def test_every_model_as_rail_with_blocks_in_both_mountings(self):
         for model in MODELS:
@@ -178,7 +214,7 @@ class Recipe(unittest.TestCase):
 
     def test_every_printed_cell_has_a_row(self):
         names = {'Mxl': ('front left hole Mxl diameter', 'front left hole Mxl length'), 'M': ('front left hole M',),
-                 'T': ('front left hole T',), 'WR': ('rail: WR',), 'HR': ('rail: HR',),
+                 'T': ('T left', 'T right'), 'WR': ('rail: WR',), 'HR': ('rail: HR',),
                  'WB': ('rail: station 1 WB',), 'P': ('rail: station 2 P',), 'E': ('rail: first E',),
                  'D': ('rail: station 1 left D',), 'd': ('rail: station 1 left d',),
                  'h': ('rail: station 1 left h',), 'H': ('assembly H',), 'H1': ('assembly H1',),
@@ -329,6 +365,16 @@ class Recipe(unittest.TestCase):
                             self.assertTrue(any(r[0] is False and r[1] == 'T1 ' + side
                                                 for r in result))
 
+    def test_block_bottom_faces_are_not_taken_for_the_flange(self):
+        for size in (17, 21, 27, 35, 50):
+            def bottoms(bodies, faces):
+                box = next(b for b in bodies if b['name'] == 'Block')['bbox']
+                y = (box['min'][1] + box['max'][1]) / 2
+                for sign in (-1, 1):
+                    faces['Block'].append(plane_down([sign * box['max'][0] * .5, y, box['min'][2]]))
+            with self.subTest(size=size):
+                self.assertEqual(failures(rows(f'WEW{size}CCZ0H', bottoms)), [])
+
     def test_detached_or_overlapping_caps_fail_even_with_correct_overall_length(self):
         for model in MODELS:
             for cap_name, edge, label in (('CapFront', 'max', 'front'),
@@ -391,7 +437,7 @@ class Recipe(unittest.TestCase):
             holes = check.cylinders_along(faces['Block'], 2)
             x, y, _ = holes[0]['origin']
             floors = check.on_axis_depths(faces['Block'], [(x, y)])[0]
-            faces['Block'].append(plane(2, [x, y, min(floors) - .1]))
+            faces['Block'].append(plane(2, [x, y, min(floors, default=holes[0]['origin'][2]) - .1]))
 
         for model in MODELS:
             for suffix in ('ZAP', '1R1000ZAP', '2T1000ZAP'):
@@ -580,6 +626,19 @@ class Design(unittest.TestCase):
                 lo, hi = bodies[target]
                 self.assertTrue(all(min(high[i], hi[i]) - max(low[i], lo[i]) > 1e-6 for i in range(3)),
                                 f"{p['name']} misses {target}")
+
+
+class ThroughHoles(unittest.TestCase):
+    def test_body_below_the_flange_leaves_the_through_holes_open(self):
+        models = [m for m in catalogue.BLOCKS if m.startswith('WEW')]
+        self.assertEqual(len(models), 5)
+        for model in models:
+            values = tables.block_values(model)
+            rows = [v for k, v in CONFIGS.items() if k.startswith(model + '_')]
+            self.assertTrue(rows)
+            for steel_w in {float(values['steel_w'])} | {float(v['param:steel_w']) for v in rows}:
+                with self.subTest(model=model, steel_w=steel_w):
+                    self.assertLessEqual(steel_w / 2, (float(values['row_b']) - float(values['thread_d'])) / 2 - .5 + 1e-9)
 
 
 if __name__ == '__main__':

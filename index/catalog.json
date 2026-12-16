@@ -4,7 +4,7 @@
   {
    "id": "hiwin.ag.guideway",
    "name": "HIWIN AG angle linear guideway",
-   "version": "0.1.3",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -48,7 +48,7 @@
    ],
    "path": "vendors/hiwin/ag/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:51144ef30f9392114f5ff921c96e96e8e38dfa849bf45ce7f3de320cae0bf2f2"
+   "sources_hash": "sha256:cef3d6c9d680da970d2609e4e2f1b9be4e63317f9ef3fb86e536c8b47945ad4a"
   },
   {
    "id": "hiwin.mg.rail-set",
@@ -111,7 +111,7 @@
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -157,9 +157,68 @@
    "sources_hash": "sha256:ccf3dbeb4ba1e29bfb5fb9d02e83c9c86f39c3c706ee8be638676b92a67259ac"
   },
   {
+   "id": "hiwin.qw.guideway",
+   "name": "HIWIN QW quiet wide-rail guideway",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "QW",
+    "Linear guideway"
+   ],
+   "keywords": [
+    "rail",
+    "SynchMotion",
+    "wide rail"
+   ],
+   "prefixes": [
+    "QWH",
+    "QWW"
+   ],
+   "valid_codes": 21,
+   "matches": [
+    {
+     "id": "qw-block",
+     "generator": "catalogue",
+     "pattern": "^QW(?:H(?:17|21|27|35)CA|W(?:17|21|27|35)CC)(?:Z0|ZA)[CHP](?:\\+(?:ZZ|DD|KK))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "QWH17CAZ0C",
+      "QWW35CCZAH+KK"
+     ],
+     "negative_examples": [
+      "QWH17CCZ0C",
+      "QWW17CAZ0C"
+     ]
+    },
+    {
+     "id": "qw-assembly",
+     "generator": "catalogue",
+     "pattern": "^QW(?:H(?:17|21|27|35)CA|W(?:17|21|27|35)CC)[1-9][0-9]*R[0-9]+(?:Z0|ZA|ZB)(?:SP|UP|C|H|P)(?:II|III|IV|V|VI|VII|VIII|IX|X)?(?:\\+(?:ZZ|DD|KK))?(?:\\+RC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "QWH27CA2R460Z0P",
+      "QWW27CC2R1600ZAPII+KK+RC"
+     ],
+     "negative_examples": [
+      "QWH27CA0R460Z0P",
+      "QWH27CA2T460Z0P"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/qw/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:cef6551c20e388ca4142ae21fee6576ec6a8345283d33a2e14c7274f04e2933b"
+  },
+  {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
-   "version": "0.1.0",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -301,7 +360,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.17.6",
+   "version": "0.17.7",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -779,7 +838,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.4.2",
+   "version": "0.4.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",

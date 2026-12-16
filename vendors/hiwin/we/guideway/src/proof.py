@@ -73,7 +73,7 @@ def drawing(code):
     part = parse(code)
     if part.kind == 'rail':
         if part.fields['rail_mount'] == 'R':
-            return dict(top_rail_drawing(part.size), plane='y', at=0, pad=.1,
+            return dict(top_rail_drawing(part.size), borrowed_drawing=(dict(vendor='HIWIN', drawn='size 27 rail', requested=f'size {part.size} rail', page=73) if part.size not in R_RAIL_VIEWS else None), plane='y', at=0, pad=.1,
                         source_html='HIWIN G99TE24-2410 (2024), printed p.73; '
                         'visible rail portions in block end view; bearing interface occluded')
         # The end face precedes the first mounting station and has no hole voids.
@@ -86,7 +86,7 @@ def drawing(code):
     # intersect a solid at an arbitrary plane. Use its existing front face,
     # whose position follows the printed steel body length L1.
     front = center - float(BLOCKS[model]['L1']) / 2
-    return dict(DRAWINGS[model], plane='y', at=front, pad=.1,
+    return dict(DRAWINGS[model], borrowed_drawing=(dict(vendor='HIWIN', drawn=f'WE{model[2]}{end_view(model)[2]}', requested=f'WE{model[2]}{part.size}', page=end_view(model)[0]-2) if end_view(model)[2] != part.size else None), plane='y', at=front, pad=.1,
                 source_html=f'HIWIN G99TE24-2410 (2024), printed p.{page}; schematic end view')
 
 

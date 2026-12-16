@@ -28,13 +28,13 @@ class ProofPage(unittest.TestCase):
             self.assertEqual(result, out / "index.html")
             return result.read_text()
 
-    def test_a_schematic_drawing_is_not_held_to_half_its_line_width(self):
+    def test_a_schematic_drawing_is_informational(self):
         cmpd = dict(samples=10, max=2.0, max_kept=2.0, p95_kept=1.0, mean_kept=0.5, excluded=[], reverse_max=1.0, worst=[], stroke_mm=0.3)
         drw = dict(stroke_mm=0.3, pt_per_mm=1.0, scale_x_vs_y=1.0, segments=[], all_paths_mm=[], clip_mm=[(0, 0), (1, 1)])
         b = dict(code="A", generator="example", generator_version="1", solidcraft="v1", inserted_by="reader", spec_rows=[])
         props = dict(area=12, Iu=3, Iv=4, Zu=5, Zv=6, lines=4, arcs=0, centroid=(0, 0), loops=[])
         with tempfile.TemporaryDirectory() as folder:
-            for meta, word in (({"schematic": True}, "schematic"), ({}, "more than half")):
+            for meta, word in (({"schematic": True}, "schematic"), ({}, "exceeds tolerance")):
                 with self.subTest(meta=meta):
                     out = Path(folder) / ("s" if meta else "n"); out.mkdir()
                     text = page.write(out, b, props, None, cmpd, [], [], [], meta, None, []).read_text()
@@ -124,10 +124,10 @@ class ProofPage(unittest.TestCase):
         cmpd = dict(excluded=[], samples=10, max=1, max_kept=.1, p95_kept=.09,
                     mean_kept=.05, reverse_max=.08, stroke_mm=.2)
         self.assertIn('Everything checked matches', self.write(cmpd=cmpd))
-        cmpd.update(max_kept=.101, excluded=["corner"])
+        cmpd.update(reverse_max=.201, excluded=["corner"])
         text = self.write(cmpd=cmpd)
-        self.assertIn('outline distance 0.101 mm is more than half', text)
-        self.assertIn('leaving out 1 listed place(s)', text)
+        self.assertIn('outline distance 0.201 mm from ours to source exceeds tolerance 0.200 mm', text)
+        self.assertIn('Leaving out 1 listed places', text)
 
 
 if __name__ == "__main__":
