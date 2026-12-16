@@ -1,0 +1,57 @@
+format = "solidcraft-generator/2"
+id = "crg-block"
+name = "HIWIN CRG block"
+license = "CC0-1.0"
+model = "crg-block.sc"
+
+[parameters]
+series = { type = "choice", values = ["CRGH", "CRGL", "CRGW"] }
+ordering_code = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."HSS"]
+source = "S183"
+page = "183-184"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."HZZ"]
+source = "S183"
+page = "183-184"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."HDD"]
+source = "S183"
+page = "183-184"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."HKK"]
+source = "S183"
+page = "183-184"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."WSS"]
+source = "S183"
+page = "185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+[rows."WZZ"]
+source = "S183"
+page = "185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+[rows."WDD"]
+source = "S183"
+page = "185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+[rows."WKK"]
+source = "S183"
+page = "185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"

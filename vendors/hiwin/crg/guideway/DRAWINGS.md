@@ -1,0 +1,78 @@
+# CRG vector frame audit
+
+HIWIN G99TE24-2410 (2024), dimension tables 2-10-11 (1)–(3), printed pp.183–185. Outline stroke: 0.5 pt,
+verified with `tools/proof strokes` on each supplied single-page vector PDF.
+Values below are drawing readings, not additional printed dimensions. No value
+is back-solved. X and Y scales use the printed W/H or WR/HR independently.
+Half-stroke uncertainties are 0.25 pt divided by the corresponding scale.
+
+The main proof panel reads the first body: the block end face for block
+codes, or the rail end face for rail and assembly codes. Assembly proofs
+also write local `assembly-end.svg` and `assembly-end.json` through the
+independent proof hook. These project the measured rail end at x = 0 and
+first block end at the start of L1 into their common Y/Z frame. They are an
+end projection of two existing faces, not a cut through a common X plane.
+The block position follows the reader's declared appearance spacing.
+
+The supplemental overlay includes both catalog outline chains, calibrated
+by printed W/H independently on each axis. Its JSON records the two face
+planes, X/Y ratio, half-stroke uncertainty per axis, and bidirectional outline
+distance. Distance is reported without a pass claim: the schematic contains
+front-face details absent from the measured steel faces. Caps, seals, grease
+fitting, cover strip and other blocks are excluded. These drawing-bearing
+artifacts stay local and are never copied into public proof pages. Generation
+and visual review still require CI or an authorized SolidCraft proof run.
+
+| Model | Printed page | X pt/mm | Y pt/mm | X/Y | X uncertainty mm | Y uncertainty mm |
+| --- | --- | --- | --- | --- | --- | --- |
+| CRGH15CA | 183 | 2.131397 | 2.033532 | 1.048126 | 0.117294 | 0.122939 |
+| CRGH20CA | 183 | 1.646989 | 1.674674 | 0.983468 | 0.151792 | 0.149283 |
+| CRGH20HA | 183 | 1.646989 | 1.674674 | 0.983468 | 0.151792 | 0.149283 |
+| CRGH25CA | 183 | 1.509740 | 1.423472 | 1.060603 | 0.165591 | 0.175627 |
+| CRGH25HA | 183 | 1.509740 | 1.423472 | 1.060603 | 0.165591 | 0.175627 |
+| CRGH30CA | 183 | 1.207792 | 1.265309 | 0.954543 | 0.206989 | 0.197580 |
+| CRGH30HA | 183 | 1.207792 | 1.265309 | 0.954543 | 0.206989 | 0.197580 |
+| CRGH35CA | 183 | 1.035250 | 1.035253 | 0.999997 | 0.241488 | 0.241487 |
+| CRGH35HA | 183 | 1.035250 | 1.035253 | 0.999997 | 0.241488 | 0.241487 |
+| CRGH45CA | 183 | 0.842645 | 0.813413 | 1.035938 | 0.296685 | 0.307347 |
+| CRGH45HA | 183 | 0.842645 | 0.813413 | 1.035938 | 0.296685 | 0.307347 |
+| CRGH55CA | 183 | 0.724675 | 0.711736 | 1.018179 | 0.344982 | 0.351254 |
+| CRGH55HA | 183 | 0.724675 | 0.711736 | 1.018179 | 0.344982 | 0.351254 |
+| CRGH65CA | 183 | 0.575139 | 0.632654 | 0.909089 | 0.434678 | 0.395160 |
+| CRGH65HA | 183 | 0.575139 | 0.632654 | 0.909089 | 0.434678 | 0.395160 |
+| CRGL15CA | 184 | 2.076074 | 2.016733 | 1.029424 | 0.120420 | 0.123963 |
+| CRGW15CC | 185 | 2.132862 | 2.004888 | 1.063831 | 0.117213 | 0.124695 |
+| CRGL20CA | 184 | 1.604239 | 1.613387 | 0.994330 | 0.155837 | 0.154954 |
+| CRGW20CC | 185 | 1.591183 | 1.603910 | 0.992065 | 0.157116 | 0.155869 |
+| CRGL20HA | 184 | 1.604239 | 1.613387 | 0.994330 | 0.155837 | 0.154954 |
+| CRGW20HC | 185 | 1.591183 | 1.603910 | 0.992065 | 0.157116 | 0.155869 |
+| CRGL25CA | 184 | 1.470552 | 1.344489 | 1.093763 | 0.170004 | 0.185944 |
+| CRGW25CC | 185 | 1.432064 | 1.336592 | 1.071430 | 0.174573 | 0.187043 |
+| CRGL25HA | 184 | 1.470552 | 1.344489 | 1.093763 | 0.170004 | 0.185944 |
+| CRGW25HC | 185 | 1.432064 | 1.336592 | 1.071430 | 0.174573 | 0.187043 |
+| CRGL30CA | 184 | 1.176442 | 1.152419 | 1.020845 | 0.212505 | 0.216935 |
+| CRGW30CC | 185 | 1.113828 | 1.145650 | 0.972223 | 0.224451 | 0.218217 |
+| CRGL30HA | 184 | 1.176442 | 1.152419 | 1.020845 | 0.212505 | 0.216935 |
+| CRGW30HC | 185 | 1.113828 | 1.145650 | 0.972223 | 0.224451 | 0.218217 |
+| CRGL35CA | 184 | 1.008379 | 1.008367 | 1.000012 | 0.247923 | 0.247926 |
+| CRGW35CC | 185 | 1.002445 | 1.002444 | 1.000001 | 0.249390 | 0.249391 |
+| CRGL35HA | 184 | 1.008379 | 1.008367 | 1.000012 | 0.247923 | 0.247926 |
+| CRGW35HC | 185 | 1.002445 | 1.002444 | 1.000001 | 0.249390 | 0.249391 |
+| CRGL45CA | 184 | 0.820773 | 0.806693 | 1.017454 | 0.304591 | 0.309907 |
+| CRGW45CC | 185 | 0.835371 | 0.801955 | 1.041668 | 0.299268 | 0.311738 |
+| CRGL45HA | 184 | 0.820773 | 0.806693 | 1.017454 | 0.304591 | 0.309907 |
+| CRGW45HC | 185 | 0.835371 | 0.801955 | 1.041668 | 0.299268 | 0.311738 |
+| CRGL55CA | 184 | 0.705865 | 0.691451 | 1.020845 | 0.354175 | 0.361558 |
+| CRGW55CC | 185 | 0.716032 | 0.687390 | 1.041668 | 0.349146 | 0.363695 |
+| CRGL55HA | 184 | 0.705865 | 0.691451 | 1.020845 | 0.354175 | 0.361558 |
+| CRGW55HC | 185 | 0.716032 | 0.687390 | 1.041668 | 0.349146 | 0.363695 |
+| CRGW65CC | 185 | 0.589674 | 0.534637 | 1.102943 | 0.423963 | 0.467607 |
+| CRGW65HC | 185 | 0.589674 | 0.534637 | 1.102943 | 0.423963 | 0.467607 |
+| CRGR15 | 183 | 2.346567 | 1.907400 | 1.230244 | 0.106539 | 0.131068 |
+| CRGR20 | 183 | 1.759925 | 1.498671 | 1.174323 | 0.142052 | 0.166814 |
+| CRGR25 | 183 | 1.530370 | 1.333564 | 1.147579 | 0.163359 | 0.187468 |
+| CRGR30 | 183 | 1.257089 | 1.124004 | 1.118403 | 0.198872 | 0.222419 |
+| CRGR35 | 183 | 1.035250 | 1.042123 | 0.993405 | 0.241488 | 0.239895 |
+| CRGR45 | 183 | 0.782189 | 0.828213 | 0.944429 | 0.319616 | 0.301855 |
+| CRGR55 | 183 | 0.664123 | 0.715275 | 0.928486 | 0.376436 | 0.349516 |
+| CRGR65 | 183 | 0.558706 | 0.593813 | 0.940879 | 0.447462 | 0.421008 |

@@ -1,0 +1,679 @@
+[[source]]
+id = "S183"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (1)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "183; PDF page index 185"
+
+[[source]]
+id = "S184"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (2)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "184; PDF page index 186"
+
+[[source]]
+id = "S185"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (3)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "185; PDF page index 187"
+
+[[source]]
+id = "S173"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-3 model numbers"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "173; PDF page index 175"
+
+[[source]]
+id = "S182"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-21, installation shoulders and fillets"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "182; PDF page index 184; r1 and r2 are maximum mating-surface fillet radii, not block rounds"
+
+[[source]]
+id = "S179"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), tables 2-10-15 through 2-10-17, dust protection"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "179; PDF page index 181; parenthesized lengths include screws and seal lips"
+
+[[source]]
+id = "S174"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-4, table 2-10-1"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "174; PDF page index 176; rail length range 100–4000 mm"
+
+[[dimension]]
+id = 1
+item = "Model number fields: block type H/L/W, size 15-65, load C/H, mounting A/C, block count, R rail, length, preload, accuracy, dust protection, cover strip"
+value = ""
+source = ["S173"]
+page = "173"
+status = "labelled"
+
+[[dimension]]
+id = 2
+item = "Rail length range, mm"
+value = "100-4000"
+source = ["S174"]
+page = "174"
+status = "labelled"
+
+[[dimension]]
+id = 3
+item = "CRGH H"
+value = "CRGH15CA = 28; CRGH20CA, CRGH20HA = 34; CRGH25CA, CRGH25HA = 40; CRGH30CA, CRGH30HA = 45; CRGH35CA, CRGH35HA = 55; CRGH45CA, CRGH45HA = 70; CRGH55CA, CRGH55HA = 80; CRGH65CA, CRGH65HA = 90"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 4
+item = "CRGH H1"
+value = "CRGH15CA = 4; CRGH20CA, CRGH20HA = 5; CRGH25CA, CRGH25HA = 5.5; CRGH30CA, CRGH30HA = 6; CRGH35CA, CRGH35HA = 6.5; CRGH45CA, CRGH45HA = 8; CRGH55CA, CRGH55HA = 10; CRGH65CA, CRGH65HA = 12"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 5
+item = "CRGH N"
+value = "CRGH15CA = 9.5; CRGH20CA, CRGH20HA = 12; CRGH25CA, CRGH25HA = 12.5; CRGH30CA, CRGH30HA = 16; CRGH35CA, CRGH35HA = 18; CRGH45CA, CRGH45HA = 20.5; CRGH55CA, CRGH55HA = 23.5; CRGH65CA, CRGH65HA = 31.5"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 6
+item = "CRGH W"
+value = "CRGH15CA = 34; CRGH20CA, CRGH20HA = 44; CRGH25CA, CRGH25HA = 48; CRGH30CA, CRGH30HA = 60; CRGH35CA, CRGH35HA = 70; CRGH45CA, CRGH45HA = 86; CRGH55CA, CRGH55HA = 100; CRGH65CA, CRGH65HA = 126"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 7
+item = "CRGH B"
+value = "CRGH15CA = 26; CRGH20CA, CRGH20HA = 32; CRGH25CA, CRGH25HA = 35; CRGH30CA, CRGH30HA = 40; CRGH35CA, CRGH35HA = 50; CRGH45CA, CRGH45HA = 60; CRGH55CA, CRGH55HA = 75; CRGH65CA, CRGH65HA = 76"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 8
+item = "CRGH B1"
+value = "CRGH15CA = 4; CRGH20CA, CRGH20HA = 6; CRGH25CA, CRGH25HA = 6.5; CRGH30CA, CRGH30HA, CRGH35CA, CRGH35HA = 10; CRGH45CA, CRGH45HA = 13; CRGH55CA, CRGH55HA = 12.5; CRGH65CA, CRGH65HA = 25"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 9
+item = "CRGH C"
+value = "CRGH15CA = 26; CRGH20CA = 36; CRGH20HA, CRGH25HA, CRGH35CA = 50; CRGH25CA = 35; CRGH30CA = 40; CRGH30HA, CRGH45CA = 60; CRGH35HA = 72; CRGH45HA = 80; CRGH55CA = 75; CRGH55HA = 95; CRGH65CA = 70; CRGH65HA = 120"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 10
+item = "CRGH L1"
+value = "CRGH15CA = 45; CRGH20CA = 57.5; CRGH20HA = 77.5; CRGH25CA = 64.5; CRGH25HA = 81; CRGH30CA = 71; CRGH30HA = 93; CRGH35CA = 79; CRGH35HA = 106.5; CRGH45CA = 106; CRGH45HA = 139.8; CRGH55CA = 125.5; CRGH55HA = 173.8; CRGH65CA = 160; CRGH65HA = 223"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 11
+item = "CRGH L"
+value = "CRGH15CA = 68; CRGH20CA = 86; CRGH20HA = 106; CRGH25CA = 97.9; CRGH25HA = 114.4; CRGH30CA = 109.8; CRGH30HA = 131.8; CRGH35CA = 124; CRGH35HA = 151.5; CRGH45CA = 153.2; CRGH45HA = 187; CRGH55CA = 183.7; CRGH55HA, CRGH65CA = 232; CRGH65HA = 295"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 12
+item = "CRGH K1"
+value = "CRGH15CA = 13.4; CRGH20CA = 15.8; CRGH20HA = 18.8; CRGH25CA = 20.75; CRGH25HA = 21.5; CRGH30CA = 23.5; CRGH30HA = 24.5; CRGH35CA = 22.5; CRGH35HA = 25.25; CRGH45CA = 31; CRGH45HA = 37.9; CRGH55CA = 37.75; CRGH55HA = 51.9; CRGH65CA = 60.8; CRGH65HA = 67.3"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 13
+item = "CRGH K2"
+value = "CRGH15CA = 4.7; CRGH20CA, CRGH20HA = 6; CRGH25CA, CRGH25HA = 7.25; CRGH30CA, CRGH30HA = 8; CRGH35CA, CRGH35HA, CRGH45CA, CRGH45HA = 10; CRGH55CA, CRGH55HA = 12.5; CRGH65CA, CRGH65HA = 15.8"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 14
+item = "CRGH G"
+value = "CRGH15CA, CRGH20CA, CRGH20HA = 5.3; CRGH25CA, CRGH25HA, CRGH30CA, CRGH30HA, CRGH35CA, CRGH35HA = 12; CRGH45CA, CRGH45HA, CRGH55CA, CRGH55HA, CRGH65CA, CRGH65HA = 12.9"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 15
+item = "CRGH M, nominal"
+value = "CRGH15CA = 4; CRGH20CA, CRGH20HA = 5; CRGH25CA, CRGH25HA = 6; CRGH30CA, CRGH30HA, CRGH35CA, CRGH35HA = 8; CRGH45CA, CRGH45HA = 10; CRGH55CA, CRGH55HA = 12; CRGH65CA, CRGH65HA = 16"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 16
+item = "CRGH thread depth l"
+value = "CRGH15CA, CRGH20CA, CRGH20HA, CRGH25CA, CRGH25HA = 8; CRGH30CA, CRGH30HA = 10; CRGH35CA, CRGH35HA = 12; CRGH45CA, CRGH45HA = 17; CRGH55CA, CRGH55HA = 18; CRGH65CA, CRGH65HA = 20"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 17
+item = "CRGH T"
+value = "CRGH15CA = 6; CRGH20CA, CRGH20HA = 8; CRGH25CA, CRGH25HA, CRGH30CA, CRGH30HA = 9.5; CRGH35CA, CRGH35HA = 12; CRGH45CA, CRGH45HA = 16; CRGH55CA, CRGH55HA = 17.5; CRGH65CA, CRGH65HA = 25"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 18
+item = "CRGH H2"
+value = "CRGH15CA = 7.6; CRGH20CA, CRGH20HA = 8.3; CRGH25CA, CRGH25HA = 10.2; CRGH30CA, CRGH30HA = 9.5; CRGH35CA, CRGH35HA = 16; CRGH45CA, CRGH45HA = 20; CRGH55CA, CRGH55HA = 22; CRGH65CA, CRGH65HA = 15"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 19
+item = "CRGH H3"
+value = "CRGH15CA = 10.1; CRGH20CA, CRGH20HA = 8.3; CRGH25CA, CRGH25HA = 10; CRGH30CA, CRGH30HA = 10.3; CRGH35CA, CRGH35HA = 19.6; CRGH45CA, CRGH45HA = 24; CRGH55CA, CRGH55HA = 27.5; CRGH65CA, CRGH65HA = 15"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 20
+item = "CRGH block mass, kg"
+value = "CRGH15CA = .20; CRGH20CA = .40; CRGH20HA = .53; CRGH25CA = .61; CRGH25HA = .75; CRGH30CA = .90; CRGH30HA = 1.16; CRGH35CA = 1.57; CRGH35HA = 2.06; CRGH45CA = 3.18; CRGH45HA = 4.13; CRGH55CA = 4.89; CRGH55HA = 6.68; CRGH65CA = 8.89; CRGH65HA = 12.13"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+note = "Recorded only: a declared gap, no density is stated."
+
+[[dimension]]
+id = 21
+item = "CRGL H"
+value = "CRGL15CA = 24; CRGL20CA, CRGL20HA = 30; CRGL25CA, CRGL25HA = 36; CRGL30CA, CRGL30HA = 42; CRGL35CA, CRGL35HA = 48; CRGL45CA, CRGL45HA = 60; CRGL55CA, CRGL55HA = 70"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 22
+item = "CRGL H1"
+value = "CRGL15CA = 4; CRGL20CA, CRGL20HA = 5; CRGL25CA, CRGL25HA = 5.5; CRGL30CA, CRGL30HA = 6; CRGL35CA, CRGL35HA = 6.5; CRGL45CA, CRGL45HA = 8; CRGL55CA, CRGL55HA = 10"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 23
+item = "CRGL N"
+value = "CRGL15CA = 9.5; CRGL20CA, CRGL20HA = 12; CRGL25CA, CRGL25HA = 12.5; CRGL30CA, CRGL30HA = 16; CRGL35CA, CRGL35HA = 18; CRGL45CA, CRGL45HA = 20.5; CRGL55CA, CRGL55HA = 23.5"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 24
+item = "CRGL W"
+value = "CRGL15CA = 34; CRGL20CA, CRGL20HA = 44; CRGL25CA, CRGL25HA = 48; CRGL30CA, CRGL30HA = 60; CRGL35CA, CRGL35HA = 70; CRGL45CA, CRGL45HA = 86; CRGL55CA, CRGL55HA = 100"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 25
+item = "CRGL B"
+value = "CRGL15CA = 26; CRGL20CA, CRGL20HA = 32; CRGL25CA, CRGL25HA = 35; CRGL30CA, CRGL30HA = 40; CRGL35CA, CRGL35HA = 50; CRGL45CA, CRGL45HA = 60; CRGL55CA, CRGL55HA = 75"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 26
+item = "CRGL B1"
+value = "CRGL15CA = 4; CRGL20CA, CRGL20HA = 6; CRGL25CA, CRGL25HA = 6.5; CRGL30CA, CRGL30HA, CRGL35CA, CRGL35HA = 10; CRGL45CA, CRGL45HA = 13; CRGL55CA, CRGL55HA = 12.5"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 27
+item = "CRGL C"
+value = "CRGL15CA = 26; CRGL20CA = 36; CRGL20HA, CRGL25HA, CRGL35CA = 50; CRGL25CA = 35; CRGL30CA = 40; CRGL30HA, CRGL45CA = 60; CRGL35HA = 72; CRGL45HA = 80; CRGL55CA = 75; CRGL55HA = 95"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 28
+item = "CRGL L1"
+value = "CRGL15CA = 45; CRGL20CA = 57.5; CRGL20HA = 77.5; CRGL25CA = 64.5; CRGL25HA = 81; CRGL30CA = 71; CRGL30HA = 93; CRGL35CA = 79; CRGL35HA = 106.5; CRGL45CA = 106; CRGL45HA = 139.8; CRGL55CA = 125.5; CRGL55HA = 173.8"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 29
+item = "CRGL L"
+value = "CRGL15CA = 68; CRGL20CA = 86; CRGL20HA = 106; CRGL25CA = 97.9; CRGL25HA = 114.4; CRGL30CA = 109.8; CRGL30HA = 131.8; CRGL35CA = 124; CRGL35HA = 151.5; CRGL45CA = 153.2; CRGL45HA = 187; CRGL55CA = 183.7; CRGL55HA = 232"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 30
+item = "CRGL K1"
+value = "CRGL15CA = 13.4; CRGL20CA = 15.8; CRGL20HA = 18.8; CRGL25CA = 20.75; CRGL25HA = 21.5; CRGL30CA = 23.5; CRGL30HA = 24.5; CRGL35CA = 22.5; CRGL35HA = 25.25; CRGL45CA = 31; CRGL45HA = 37.9; CRGL55CA = 37.75; CRGL55HA = 51.9"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 31
+item = "CRGL K2"
+value = "CRGL15CA = 4.7; CRGL20CA, CRGL20HA = 6; CRGL25CA, CRGL25HA = 7.25; CRGL30CA, CRGL30HA = 8; CRGL35CA, CRGL35HA, CRGL45CA, CRGL45HA = 10; CRGL55CA, CRGL55HA = 12.5"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 32
+item = "CRGL G"
+value = "CRGL15CA, CRGL20CA, CRGL20HA = 5.3; CRGL25CA, CRGL25HA, CRGL30CA, CRGL30HA, CRGL35CA, CRGL35HA = 12; CRGL45CA, CRGL45HA, CRGL55CA, CRGL55HA = 12.9"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 33
+item = "CRGL M, nominal"
+value = "CRGL15CA = 4; CRGL20CA, CRGL20HA = 5; CRGL25CA, CRGL25HA = 6; CRGL30CA, CRGL30HA, CRGL35CA, CRGL35HA = 8; CRGL45CA, CRGL45HA = 10; CRGL55CA, CRGL55HA = 12"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 34
+item = "CRGL thread depth l"
+value = "CRGL15CA = 5.5; CRGL20CA, CRGL20HA = 6; CRGL25CA, CRGL25HA = 8; CRGL30CA, CRGL30HA = 10; CRGL35CA, CRGL35HA = 12; CRGL45CA, CRGL45HA = 17; CRGL55CA, CRGL55HA = 18"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 35
+item = "CRGL T"
+value = "CRGL15CA = 6; CRGL20CA, CRGL20HA = 8; CRGL25CA, CRGL25HA, CRGL30CA, CRGL30HA = 9.5; CRGL35CA, CRGL35HA = 12; CRGL45CA, CRGL45HA = 16; CRGL55CA, CRGL55HA = 17.5"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 36
+item = "CRGL H2"
+value = "CRGL15CA = 3.6; CRGL20CA, CRGL20HA = 4.3; CRGL25CA, CRGL25HA = 6.2; CRGL30CA, CRGL30HA = 6.5; CRGL35CA, CRGL35HA = 9; CRGL45CA, CRGL45HA = 10; CRGL55CA, CRGL55HA = 12"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 37
+item = "CRGL H3"
+value = "CRGL15CA = 6.1; CRGL20CA, CRGL20HA = 4.3; CRGL25CA, CRGL25HA = 6; CRGL30CA, CRGL30HA = 7.3; CRGL35CA, CRGL35HA = 12.6; CRGL45CA, CRGL45HA = 14; CRGL55CA, CRGL55HA = 17.5"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+
+[[dimension]]
+id = 38
+item = "CRGL block mass, kg"
+value = "CRGL15CA = 0.15; CRGL20CA = 0.32; CRGL20HA = 0.42; CRGL25CA = 0.51; CRGL25HA = 0.63; CRGL30CA = 0.8; CRGL30HA = 1.03; CRGL35CA = 1.27; CRGL35HA = 1.65; CRGL45CA = 2.47; CRGL45HA = 3.2; CRGL55CA = 3.91; CRGL55HA = 5.32"
+source = ["S184"]
+page = "184, table 2-10-11 (2)"
+status = "labelled"
+note = "Recorded only: a declared gap, no density is stated."
+
+[[dimension]]
+id = 39
+item = "CRGW H"
+value = "CRGW15CC = 24; CRGW20CC, CRGW20HC = 30; CRGW25CC, CRGW25HC = 36; CRGW30CC, CRGW30HC = 42; CRGW35CC, CRGW35HC = 48; CRGW45CC, CRGW45HC = 60; CRGW55CC, CRGW55HC = 70; CRGW65CC, CRGW65HC = 90"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 40
+item = "CRGW H1"
+value = "CRGW15CC = 4; CRGW20CC, CRGW20HC = 5; CRGW25CC, CRGW25HC = 5.5; CRGW30CC, CRGW30HC = 6; CRGW35CC, CRGW35HC = 6.5; CRGW45CC, CRGW45HC = 8; CRGW55CC, CRGW55HC = 10; CRGW65CC, CRGW65HC = 12"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 41
+item = "CRGW N"
+value = "CRGW15CC = 16; CRGW20CC, CRGW20HC = 21.5; CRGW25CC, CRGW25HC = 23.5; CRGW30CC, CRGW30HC = 31; CRGW35CC, CRGW35HC = 33; CRGW45CC, CRGW45HC = 37.5; CRGW55CC, CRGW55HC = 43.5; CRGW65CC, CRGW65HC = 53.5"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 42
+item = "CRGW W"
+value = "CRGW15CC = 47; CRGW20CC, CRGW20HC = 63; CRGW25CC, CRGW25HC = 70; CRGW30CC, CRGW30HC = 90; CRGW35CC, CRGW35HC = 100; CRGW45CC, CRGW45HC = 120; CRGW55CC, CRGW55HC = 140; CRGW65CC, CRGW65HC = 170"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 43
+item = "CRGW B"
+value = "CRGW15CC = 38; CRGW20CC, CRGW20HC = 53; CRGW25CC, CRGW25HC = 57; CRGW30CC, CRGW30HC = 72; CRGW35CC, CRGW35HC = 82; CRGW45CC, CRGW45HC = 100; CRGW55CC, CRGW55HC = 116; CRGW65CC, CRGW65HC = 142"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 44
+item = "CRGW B1"
+value = "CRGW15CC = 4.5; CRGW20CC, CRGW20HC = 5; CRGW25CC, CRGW25HC = 6.5; CRGW30CC, CRGW30HC, CRGW35CC, CRGW35HC = 9; CRGW45CC, CRGW45HC = 10; CRGW55CC, CRGW55HC = 12; CRGW65CC, CRGW65HC = 14"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 45
+item = "CRGW C"
+value = "CRGW15CC = 30; CRGW20CC, CRGW20HC = 40; CRGW25CC, CRGW25HC = 45; CRGW30CC, CRGW30HC = 52; CRGW35CC, CRGW35HC = 62; CRGW45CC, CRGW45HC = 80; CRGW55CC, CRGW55HC = 95; CRGW65CC, CRGW65HC = 110"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 46
+item = "CRGW C1"
+value = "CRGW15CC = 26; CRGW20CC, CRGW20HC = 35; CRGW25CC, CRGW25HC = 40; CRGW30CC, CRGW30HC = 44; CRGW35CC, CRGW35HC = 52; CRGW45CC, CRGW45HC = 60; CRGW55CC, CRGW55HC = 70; CRGW65CC, CRGW65HC = 82"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 47
+item = "CRGW L1"
+value = "CRGW15CC = 45; CRGW20CC = 57.5; CRGW20HC = 77.5; CRGW25CC = 64.5; CRGW25HC = 81; CRGW30CC = 71; CRGW30HC = 93; CRGW35CC = 79; CRGW35HC = 106.5; CRGW45CC = 106; CRGW45HC = 139.8; CRGW55CC = 125.5; CRGW55HC = 173.8; CRGW65CC = 160; CRGW65HC = 223"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 48
+item = "CRGW L"
+value = "CRGW15CC = 68; CRGW20CC = 86; CRGW20HC = 106; CRGW25CC = 97.9; CRGW25HC = 114.4; CRGW30CC = 109.8; CRGW30HC = 131.8; CRGW35CC = 124; CRGW35HC = 151.5; CRGW45CC = 153.2; CRGW45HC = 187; CRGW55CC = 183.7; CRGW55HC, CRGW65CC = 232; CRGW65HC = 295"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 49
+item = "CRGW K1"
+value = "CRGW15CC = 11.4; CRGW20CC = 13.8; CRGW20HC = 23.8; CRGW25CC = 15.75; CRGW25HC = 24; CRGW30CC = 17.5; CRGW30HC = 28.5; CRGW35CC = 16.5; CRGW35HC = 30.25; CRGW45CC = 21; CRGW45HC = 37.9; CRGW55CC = 27.75; CRGW55HC = 51.9; CRGW65CC = 40.8; CRGW65HC = 72.3"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 50
+item = "CRGW K2"
+value = "CRGW15CC = 4.7; CRGW20CC, CRGW20HC = 6; CRGW25CC, CRGW25HC = 7.25; CRGW30CC, CRGW30HC = 8; CRGW35CC, CRGW35HC, CRGW45CC, CRGW45HC = 10; CRGW55CC, CRGW55HC = 12.5; CRGW65CC, CRGW65HC = 15.8"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 51
+item = "CRGW G"
+value = "CRGW15CC, CRGW20CC, CRGW20HC = 5.3; CRGW25CC, CRGW25HC, CRGW30CC, CRGW30HC, CRGW35CC, CRGW35HC = 12; CRGW45CC, CRGW45HC, CRGW55CC, CRGW55HC, CRGW65CC, CRGW65HC = 12.9"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 52
+item = "CRGW M, nominal"
+value = "CRGW15CC = 5; CRGW20CC, CRGW20HC = 6; CRGW25CC, CRGW25HC = 8; CRGW30CC, CRGW30HC, CRGW35CC, CRGW35HC = 10; CRGW45CC, CRGW45HC = 12; CRGW55CC, CRGW55HC = 14; CRGW65CC, CRGW65HC = 16"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 53
+item = "CRGW T"
+value = "CRGW15CC = 6; CRGW20CC, CRGW20HC = 8; CRGW25CC, CRGW25HC, CRGW30CC, CRGW30HC = 9.5; CRGW35CC, CRGW35HC = 12; CRGW45CC, CRGW45HC = 14; CRGW55CC, CRGW55HC = 16; CRGW65CC, CRGW65HC = 22"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 54
+item = "CRGW T1"
+value = "CRGW15CC = 6.95; CRGW20CC, CRGW20HC, CRGW25CC, CRGW25HC, CRGW30CC, CRGW30HC = 10; CRGW35CC, CRGW35HC = 13; CRGW45CC, CRGW45HC = 15; CRGW55CC, CRGW55HC = 17; CRGW65CC, CRGW65HC = 23"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 55
+item = "CRGW H2"
+value = "CRGW15CC = 3.6; CRGW20CC, CRGW20HC = 4.3; CRGW25CC, CRGW25HC = 6.2; CRGW30CC, CRGW30HC = 6.5; CRGW35CC, CRGW35HC = 9; CRGW45CC, CRGW45HC = 10; CRGW55CC, CRGW55HC = 12; CRGW65CC, CRGW65HC = 15"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 56
+item = "CRGW H3"
+value = "CRGW15CC = 6.1; CRGW20CC, CRGW20HC = 4.3; CRGW25CC, CRGW25HC = 6; CRGW30CC, CRGW30HC = 7.3; CRGW35CC, CRGW35HC = 12.6; CRGW45CC, CRGW45HC = 14; CRGW55CC, CRGW55HC = 17.5; CRGW65CC, CRGW65HC = 15"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+
+[[dimension]]
+id = 57
+item = "CRGW block mass, kg"
+value = "CRGW15CC = 0.22; CRGW20CC = 0.47; CRGW20HC = 0.63; CRGW25CC = 0.72; CRGW25HC = 0.91; CRGW30CC = 1.16; CRGW30HC = 1.52; CRGW35CC = 1.75; CRGW35HC = 2.4; CRGW45CC = 3.43; CRGW45HC = 4.57; CRGW55CC = 5.43; CRGW55HC = 7.61; CRGW65CC = 11.63; CRGW65HC = 16.58"
+source = ["S185"]
+page = "185, table 2-10-11 (3)"
+status = "labelled"
+note = "Recorded only: a declared gap, no density is stated."
+
+[[dimension]]
+id = 58
+item = "rail WR"
+value = "15 = 15; 20 = 20; 25 = 23; 30 = 28; 35 = 34; 45 = 45; 55 = 53; 65 = 63"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 59
+item = "rail HR"
+value = "15 = 16.5; 20 = 21; 25 = 23.6; 30 = 28; 35 = 30.2; 45 = 38; 55 = 44; 65 = 53"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 60
+item = "rail HC"
+value = "15 = 16.7; 20 = 21.2; 25 = 23.8; 30 = 28.2; 35 = 30.4; 45 = 38.2; 55 = 44.2; 65 = 53.2"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 61
+item = "rail D"
+value = "15 = 7.5; 20 = 9.5; 25 = 11; 30, 35 = 14; 45 = 20; 55 = 23; 65 = 26"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 62
+item = "rail h"
+value = "15 = 5.7; 20 = 8.5; 25 = 9; 30, 35 = 12; 45 = 17; 55 = 20; 65 = 22"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 63
+item = "rail d"
+value = "15 = 4.5; 20 = 6; 25 = 7; 30, 35 = 9; 45 = 14; 55 = 16; 65 = 18"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 64
+item = "rail P"
+value = "15, 20, 25 = 30; 30, 35 = 40; 45 = 52.5; 55 = 60; 65 = 75"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 65
+item = "rail E"
+value = "15, 20, 25, 30, 35 = 20; 45 = 22.5; 55 = 30; 65 = 35"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+
+[[dimension]]
+id = 66
+item = "rail mass, kg/m"
+value = "15 = 1.8; 20 = 2.76; 25 = 3.08; 30 = 4.41; 35 = 6.06; 45 = 9.97; 55 = 13.98; 65 = 20.22"
+source = ["S183"]
+page = "183, table 2-10-11 (1)"
+status = "labelled"
+note = "Recorded only: a declared gap, no density is stated."
+
+[[dimension]]
+id = 67
+item = "SS overall length L"
+value = "CRG15C = 68.0; CRG20C = 86.0; CRG20H = 106.0; CRG25C = 97.9; CRG25H = 114.4; CRG30C = 109.8; CRG30H = 131.8; CRG35C = 124.0; CRG35H = 151.5; CRG45C = 153.2; CRG45H = 187.0; CRG55C = 183.7; CRG55H, CRG65C = 232.0; CRG65H = 295.0"
+source = ["S179"]
+page = "179, table 2-10-17"
+status = "labelled"
+
+[[dimension]]
+id = 68
+item = "SS maximum length L"
+value = "CRG15C = 70.0; CRG20C = 88.0; CRG20H = 108.0; CRG25C = 101.5; CRG25H = 118; CRG30C = 113.4; CRG30H = 135.4; CRG35C = 129.4; CRG35H = 156.9; CRG45C = 156.4; CRG45H = 190.2; CRG55C = 186.9; CRG55H = 235.2; CRG65C = 236.0; CRG65H = 299.0"
+source = ["S179"]
+page = "179, table 2-10-17"
+status = "labelled"
+
+[[dimension]]
+id = 69
+item = "ZZ overall length L"
+value = "CRG15C = 70.0; CRG20C = 88.0; CRG20H = 108.0; CRG25C = 99.9; CRG25H = 116.4; CRG30C = 112.8; CRG30H = 134.8; CRG35C = 127.0; CRG35H = 154.5; CRG45C = 156.2; CRG45H = 190.0; CRG55C = 186.7; CRG55H, CRG65C = 235.0; CRG65H = 298.0"
+source = ["S179"]
+page = "179, table 2-10-17"
+status = "labelled"
+
+[[dimension]]
+id = 70
+item = "ZZ maximum length L"
+value = "CRG15C = 74.4; CRG20C = 92.4; CRG20H = 112.4; CRG25C = 105.9; CRG25H = 122.4; CRG30C = 118.8; CRG30H = 140.8; CRG35C = 135.0; CRG35H = 162.5; CRG45C = 164.2; CRG45H = 198.0; CRG55C = 194.7; CRG55H = 243.0; CRG65C = 245.0; CRG65H = 308.0"
+source = ["S179"]
+page = "179, table 2-10-17"
+status = "labelled"
+
+[[dimension]]
+id = 71
+item = "DD overall length L"
+value = "CRG15C = 72.4; CRG20C = 90.4; CRG20H = 110.4; CRG25C = 102.3; CRG25H = 118.8; CRG30C = 114.6; CRG30H = 136.6; CRG35C = 129.0; CRG35H = 156.5; CRG45C = 160.4; CRG45H = 194.2; CRG55C = 190.9; CRG55H = 239.2; CRG65C = 240.8; CRG65H = 303.8"
+source = ["S179"]
+page = "179, table 2-10-17"
+status = "labelled"
+
+[[dimension]]
+id = 72
+item = "DD maximum length L"
+value = "CRG15C = 74.4; CRG20C = 92.4; CRG20H = 112.4; CRG25C = 105.9; CRG25H = 122.4; CRG30C = 118.2; CRG30H = 140.2; CRG35C = 134.4; CRG35H = 161.9; CRG45C = 163.6; CRG45H = 197.4; CRG55C = 194.1; CRG55H = 242.4; CRG65C = 244.8; CRG65H = 307.8"
+source = ["S179"]
+page = "179, table 2-10-17"
+status = "labelled"
+
+[[dimension]]
+id = 73
+item = "KK overall length L"
+value = "CRG15C = 74.4; CRG20C = 92.4; CRG20H = 112.4; CRG25C = 104.3; CRG25H = 120.8; CRG30C = 117.6; CRG30H = 139.6; CRG35C = 132.0; CRG35H = 159.5; CRG45C = 163.4; CRG45H = 197.2; CRG55C = 193.9; CRG55H = 242.2; CRG65C = 243.8; CRG65H = 306.8"
+source = ["S179"]
+page = "179, table 2-10-17"
+status = "labelled"
+
+[[dimension]]
+id = 74
+item = "KK maximum length L"
+value = "CRG15C = 78.8; CRG20C = 96.8; CRG20H = 116.8; CRG25C = 110.3; CRG25H = 126.8; CRG30C = 123.6; CRG30H = 145.6; CRG35C = 140.0; CRG35H = 167.5; CRG45C = 171.4; CRG45H = 205.2; CRG55C = 201.9; CRG55H = 250.2; CRG65C = 253.8; CRG65H = 316.8"
+source = ["S179"]
+page = "179, table 2-10-17"
+status = "labelled"
+
+[[dimension]]
+id = 75
+item = "end seal thickness t1"
+value = "15, 20, 25 = 2.2; 30 = 2.4; 35 = 2.5; 45, 55 = 3.6; 65 = 4.4"
+source = ["S179"]
+page = "179, table 2-10-15"
+status = "labelled"
+
+[[dimension]]
+id = 76
+item = "scraper thickness t2"
+value = "15, 20, 25 = 1.0; 30, 35, 45, 55, 65 = 1.5"
+source = ["S179"]
+page = "179, table 2-10-16"
+status = "labelled"
+
+[[dimension]]
+id = 77
+item = "installation H1"
+value = "15 = 4; 20 = 5; 25 = 5.5; 30 = 6; 35 = 6.5; 45 = 8; 55 = 10; 65 = 12"
+source = ["S182"]
+page = "182, table 2-10-21"
+status = "labelled"
+
+[[dimension]]
+id = 78
+item = "rail raceway profile and block channel, fractions of the drawn section"
+value = "data/profile.csv"
+source = ["S183"]
+page = "183, end view"
+status = "measured"
+note = "Drawn-only, appearance."
+
+[[dimension]]
+id = 79
+item = "end cap, seal outline, grease fitting, lube port and bolt relief diameters, side chamfers, cover strip width, flange center-row hole depth, block gap"
+value = ""
+source = []
+page = ""
+status = "approximate"
+note = "Not catalog dimensions."
