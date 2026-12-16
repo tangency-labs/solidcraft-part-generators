@@ -203,9 +203,10 @@ and TJ adjustments. Ordinary single-cell runs retain their existing origins.
 When several runs share an origin, a joined run must uniquely match the full
 decoded text there (ignoring whitespace only); indistinguishable overprints fail.
 A smaller raised numeric exponent attached to a value is recorded as
-`0.742x10^4`, for example; use that exact literal in a column's
-`value_templates` when the CSV stores another notation. No numeric rounding or
-implicit exponent conversion is performed.
+`0.742x10^4`, for example. A column whose CSV stores the plain number declares
+`power_of_ten = true`, which reads that notation as exactly 7420 (the printed
+mantissa digits are kept; nothing is rounded) and fails any other notation.
+No implicit exponent conversion is performed without that rule.
 
 Column rules live under `[table.rules.COLUMN]`: `strip_prefix = ["Ø"]`
 requires diameter notation, while `thread = "M"` requires a thread size.
