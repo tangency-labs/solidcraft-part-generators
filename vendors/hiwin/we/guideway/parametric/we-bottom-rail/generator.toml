@@ -1,0 +1,41 @@
+format = "solidcraft-generator/2"
+id = "we-bottom-rail"
+name = "HIWIN WE bottom-mounted rail development design"
+license = "CC0-1.0"
+model = "we-bottom-rail.sc"
+
+[parameters]
+code_tail = { type = "text", min = 6, max = 17, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = 'WER{code_tail}'
+
+[rows."17"]
+source = "S1"
+page = "72-75"
+status = "needs_review"
+note = "Nominal holes; raceways omitted; CI pending"
+
+[rows."21"]
+source = "S1"
+page = "72-75"
+status = "needs_review"
+note = "Nominal holes; raceways omitted; CI pending"
+
+[rows."27"]
+source = "S1"
+page = "72-75"
+status = "needs_review"
+note = "Nominal holes; raceways omitted; CI pending"
+
+[rows."35"]
+source = "S1"
+page = "72-75"
+status = "needs_review"
+note = "Nominal holes; raceways omitted; CI pending"
+
+[rows."50"]
+source = "S1"
+page = "72-75"
+status = "needs_review"
+note = "Nominal holes; raceways omitted; CI pending"

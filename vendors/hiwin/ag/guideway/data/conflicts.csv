@@ -1,8 +1,7 @@
 item,model,printed,other,reason,source,page,status
-H3,AG20H,34,33,H2 and H3 locate one end port from the two rail bases so H2+H3 must equal H (24+34 is not 57),S210,210,labelled
-H3,AG25C,31,40,H2+H3 must equal H (30+31 is not 70),S210,210,labelled
-H3,AG25H,31,40,H2+H3 must equal H (30+31 is not 70),S210,210,labelled
-H3,AG30C,31.2,46.5,H2+H3 must equal H (35.5+31.2 is not 82),S210,210,labelled
-H3,AG30H,31.2,46.5,H2+H3 must equal H (35.5+31.2 is not 82),S210,210,labelled
+H3,AG25C,31,39,"printed 31, drawn 39 from the same base; it fits when measured from the other rail base",S210,210,labelled
+H3,AG25H,31,39,"printed 31, drawn 39 from the same base; it fits when measured from the other rail base",S210,210,labelled
+H3,AG30C,31.2,50.8,"printed 31.2, inferred 50.8 from the same base from AG25; it fits when measured from the other rail base; no AG30 drawing has these proportions",S210,210,labelled
+H3,AG30H,31.2,50.8,"printed 31.2, inferred 50.8 from the same base from AG25; it fits when measured from the other rail base; no AG30 drawing has these proportions",S210,210,labelled
 standard length,AG30,1640 and 2040,1200,two standard lengths exceed the printed maximum length; they are refused,S209,209,labelled
 hole count,AG30,1160 (14),15,(1160-40)/80+1 is 15 holes; the model follows the printed P and end distance,S209,209,labelled
