@@ -45,28 +45,53 @@ class BlockClearance(unittest.TestCase):
 
 class FlangeOutline(unittest.TestCase):
     def test_every_rgw_bore_breaks_through_slope(self):
-        commands = json.loads((ROOT/'parametric/rg-block-1/rg-block-1.recipe.json').read_text())['commands']
-        for code in block_configurations():
-            part = parse(code)
-            if part.series != 'RGW':
+        from test_hiwin_rg_land import evaluate
+        for path in sorted((ROOT/'parametric').glob('*/*.recipe.json')):
+            commands = json.loads(path.read_text())['commands']
+            defaults = {}
+            for c in commands:
+                if c['command'] == 'parameters.add':
+                    p = c['params']
+                    defaults[p['name']] = evaluate(p['expression'], defaults)
+            if 'flange_in' not in defaults:
                 continue
-            row = next(c['params']['values'] for c in commands if c['command']=='config.row' and c['params']['name']==code)
-            env = {k.removeprefix('param:'): float(v) for k,v in row.items() if k.startswith('param:') and k != 'param:flange_in'}
-            env.update(sqrt=math.sqrt)
-            env['flange_in'] = part.block['W']*.125
-            for side in ('left','right'):
-                i = next(i for i,c in enumerate(commands) if c['params'].get('name') == 'Block 1 '+side+' flange underside drawn slope')
-                pts = [[eval(str(q).replace("^","**"), {'__builtins__':{}}, env) for q in p] for p in commands[i+1]['params']['points']]
-                self.assertAlmostEqual(abs(pts[0][0]),part.block['W']/2)
-                self.assertAlmostEqual(pts[0][1],part.block['H1']+env['underside_run'])
-                self.assertAlmostEqual(abs(pts[1][0]-pts[0][0]),abs(pts[1][1]-pts[0][1]))
-            # Sample the complete circular footprint, including its inward rim.
-            radius = float(part.block['M'][1:])/2
-            for j in range(361):
-                y = part.block['B']/2+radius*math.cos(j*math.pi/180)
-                underside = max(part.block['H1'],part.block['H1']+env['underside_run']-(part.block['W']/2-y))
-                self.assertGreaterEqual(part.block['H']-underside, part.block['M_depth'], code)
-                self.assertLessEqual(part.block['H']-(part.block['M_depth']+3*env['flange_in']),underside,code)
+            cases = [('defaults', {})] + [(c['params']['name'], c['params']['values'])
+                     for c in commands if c['command'] == 'config.row']
+            for name, overrides in cases:
+                env = dict(defaults)
+                env.update({k[6:]: float(v) for k, v in overrides.items()
+                            if k.startswith('param:')})
+                env['side_in'] = env['block_width']*.01
+                if not env['flange_in']:
+                    continue
+                label = (path.name, name)
+                h, w = env['block_height'], env['block_width']
+                bottom = h-env['thread_depth']-3*env['flange_in']
+                for side in ('left', 'right'):
+                    i = next(i for i, c in enumerate(commands)
+                             if c['params'].get('name') ==
+                             'Block 1 '+side+' flange underside drawn slope')
+                    pts = [[evaluate(q, env) for q in p]
+                           for p in commands[i+1]['params']['points']]
+                    self.assertAlmostEqual(abs(pts[0][0]), w/2)
+                    self.assertAlmostEqual(pts[0][1], h-env['thread_depth'])
+                    self.assertAlmostEqual(abs(pts[1][0]), w/2-env['flange_in'])
+                    self.assertAlmostEqual(pts[1][1], pts[0][1])
+                    self.assertAlmostEqual(pts[2][1], env['block_bottom'])
+                    # The profile is constant along the bore pattern's X axis.
+                    # Include inward/outward extrema as well as the full rim.
+                    for j in range(361):
+                        y = env['hole_b']/2+env['thread_d']/2*math.cos(j*math.pi/180)
+                        if y >= w/2-env['side_in']:
+                            underside = h-env['side_t']
+                        elif y >= abs(pts[1][0]):
+                            underside = pts[1][1]
+                        elif y > abs(pts[2][0]):
+                            t = (y-abs(pts[2][0]))/(abs(pts[1][0])-abs(pts[2][0]))
+                            underside = pts[2][1]+t*(pts[1][1]-pts[2][1])
+                        else:
+                            underside = env['block_bottom']
+                        self.assertGreater(underside, bottom, (label, side, j))
 
     def test_new_faces_select_printed_datums(self):
         from vendors.hiwin.rg.guideway.src.check import flange_depth, channel_overhangs

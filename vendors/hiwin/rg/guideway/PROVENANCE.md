@@ -61,7 +61,7 @@ Data tables (every row cites a source id and page):
 - `data/rgw.csv`: 8 rows
 - `data/supplement.csv`: 30 rows
 
-Sources hash: `sha256:b48e9c4eeb5af78962ea9d250669dfc3f4801004f4871d72b873ec0a6f1d956f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:1d6a1d3189964e1bc266923469d4474fb376a0196cef355260a76bc7b3958b33` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -78,7 +78,7 @@ Sources hash: `sha256:b48e9c4eeb5af78962ea9d250669dfc3f4801004f4871d72b873ec0a6f
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Rail and block dimensions are computed from catalog rows; assemblies support explicit counts 1, 2, 3, 7 and 100
-- Rail waist, raceway flanks, crown chamfers and base relief are approximate measured profiles from S17 p.166, scaled to every size's printed WR and HR; no drawing size is established. Block channel uses a 0.3 mm outward rail offset through the end envelopes (drawn, not printed); the outside seal-line envelope remains unresolved; RGW underside follows a drawn 45 degree slope from printed T to the approximate lower body width
+- Rail waist, raceway flanks, crown chamfers and base relief are approximate measured profiles from S17 p.166, scaled to every size's printed WR and HR; no drawing size is established. Block channel uses a 0.3 mm outward rail offset through the end envelopes (drawn, not printed); the outside seal-line envelope remains unresolved; RGW underside has separate printed H-T outer ledges and H-T1 lands followed by inward slopes to H1; the provisional 0.125 W land span (before the 0.01 W side setback) and slope run are drawn-only approximations read from schematic S17 p.168, retained as parameters for a better reading
 - End components have appearance, approximate transverse envelopes to printed length L; seals, roller tracks and chamfers are not modeled; port diameters/depths and grease fitting shape are appearance, approximate
 - K1/K2/G/H2/H3 locations are modeled; RGH T side steps and RGW T flange slopes are checked on both sides; RGW T1 thread depth is a GAP
 - Rail mounting bolts are not modeled; their printed nominal diameters and lengths are declared GAPs
@@ -94,7 +94,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.rg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:b48e9c4eeb5af78962ea9d250669dfc3f4801004f4871d72b873ec0a6f1d956f"
+  "sources_hash": "sha256:1d6a1d3189964e1bc266923469d4474fb376a0196cef355260a76bc7b3958b33"
 }
 ```
 

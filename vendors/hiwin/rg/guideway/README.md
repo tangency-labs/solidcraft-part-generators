@@ -48,8 +48,7 @@ E, E2 and RC special geometry is not modeled. No additional part types are
 claimed by the design templates.
 
 T is checked at both RGH side steps and at the full-width intercepts of the
-RGW 45 degree underside planes. RGW T1 nominal thread depth remains a GAP. Side setback (1% of W) and lower RGW body width
-(64% of W) are appearance, approximate from the catalog outline. W is the
+RGW outer ledges. RGW T1 nominal thread depth remains a GAP. Side setback (1% of W) and RGW land span (0.125 W before the side setback) and slope run (0.125 W) are appearance, approximate from the catalog outline. W is the
 full width above the step.
 
 The measured p.166 rail outline is scaled to each size's printed WR and HR because no single size consistently matches the schematic proportions.
@@ -62,9 +61,10 @@ The saved RGW end section has lower outer corners at (-34.66, 5.5) and
 The next three separated worst samples are (-34.66, 6.52),
 (-33.641, 5.5), and (34.30, 6.52), at 5.367, 5.333, and 5.106 mm.
 All five belong to the lower flange underside. The corrected recipe anchors
-the drawn diagonal at H1, with an approximate run of 0.125 W; it keeps the
-upper printed T side step separate. T1 is required engagement material, so
-a through opening must provide at least T1. No tolerance is increased.
+a land at printed H-T1, followed inward by a slope to H1 with an approximate
+run of 0.125 W; it keeps the upper printed T side step separate. The land
+span is a provisional drawn-only reading of schematic S17 p.168, retained as a parameter so a better reading can replace it. T1 is required engagement material, so
+the RGW-CC bores pass through for mounting from top or bottom. A bore may exit through both the land and the slope; its full rim must exit without a blind floor. No tolerance is increased.
 
 Historical real-reply fixtures retain the failed RGW bore picks and missing
 T1 datum failures explicitly; they are regression evidence, not a claim that
