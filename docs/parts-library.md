@@ -15,6 +15,7 @@ them available to **Insert From Ordering Code** and the Parts Library panel hide
 ```
 tools/release                 # -> dist/part-generators-<version>.zip, .zip.sha256, -card-<version>.png, dist/tangency-labs/part-generators.json
 tools/release --keep          # also keep the unpacked folder to look at
+tools/release --tag v<version> --notes dist/release-notes.md  # notes only, from committed tags
 ```
 
 - `library.toml` holds the library's id (`tangency-labs.part-generators`), name, license, description, tags and `version`.
@@ -85,7 +86,7 @@ checks performed by `tools/release`. See [Workshop generator releases](workshop.
 
 ## List it
 
-The repository is created under `raykholo` and transferred to the `tangency-labs` organisation before anything is listed.
+The repository is created under `raykholo` and transferred to the `tangency-labs` organization before anything is listed.
 The index's CI checks that `repo` is a public repository owned by `publisher`, and a library's id (`<publisher>.<library>`)
 never changes once listed, so `library.toml` already names `tangency-labs`: the id is `tangency-labs.part-generators`.
 Once the transfer is done and at least one generator is Checked:
@@ -109,7 +110,7 @@ Once the transfer is done and at least one generator is Checked:
 
 **Who does what**
 - The repository owner starts the transfer (Settings, Transfer ownership, new owner `tangency-labs`).
-- An owner of the `tangency-labs` organisation accepts it. The organisation must allow repositories to be transferred in,
+- An owner of the `tangency-labs` organization accepts it. The organization must allow repositories to be transferred in,
   and the transferring account needs permission to create repositories there.
 
 **What changes**: nothing in the files. `library.toml` already names `tangency-labs` as publisher and
@@ -122,6 +123,14 @@ Once the transfer is done and at least one generator is Checked:
 
 **What to set up after**
 - Branch protection on `main`: require the `quick` and `privacy` checks, and turn on "Require review from Code Owners".
-- `.github/CODEOWNERS`: add the organisation's maintainers or a team.
+- `.github/CODEOWNERS`: add the organization's maintainers or a team.
 - Run the release workflow once on a test tag before the first real `v<version>` tag (it refuses while no generator is
   Checked).
+
+Release notes compare the requested tag with the nearest reachable earlier release tag
+(`vX.Y.Z`), excluding generator tags. Each changed generator lists its old and new
+versions, counts of valid code entries added and removed, and package IDs added or
+removed. Options distinguish code entries; comments, duplicates, and rejected codes
+do not affect the counts. Unchanged generators share one summary line. With no
+previous release tag, every generator is listed. Notes use committed catalog files,
+so working files and commit author information do not enter the release body.

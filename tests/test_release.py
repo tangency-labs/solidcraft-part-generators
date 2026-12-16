@@ -39,6 +39,31 @@ tags = ["parts"]
     def manifest(self):
         return json.loads((self.root / "dist/example/parts.json").read_text())
 
+    def test_archive_reproducible_across_folders_and_file_times(self):
+        import os
+        import shutil
+        other = self.root / 'other-checkout'
+        shutil.copytree(self.root, other)
+        digests = []
+        for root, timestamp in ((self.root, 946684800), (other, 1700000000)):
+            for path in root.rglob('*'):
+                if path.is_file():
+                    os.utime(path, (timestamp, timestamp))
+                    path.chmod(0o755)
+            result = run_tool(root, 'release', '--out', str(root / 'packed'),
+                              SOURCE_DATE_EPOCH='')
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            archive = root / 'packed/parts-2.3.4.zip'
+            digests.append(hashlib.sha256(archive.read_bytes()).hexdigest())
+            with zipfile.ZipFile(archive) as packed:
+                self.assertEqual(packed.namelist(), sorted(packed.namelist()))
+                for info in packed.infolist():
+                    self.assertEqual(info.create_system, 3)
+                    self.assertEqual(info.date_time, (1980, 1, 1, 0, 0, 0))
+                    self.assertEqual(info.extra, b'')
+                    self.assertEqual(info.comment, b'')
+        self.assertEqual(*digests)
+
     def test_index_pr_without_actions_token_is_a_notice(self):
         # Any index access fails, proving the skip happens before remote work.
         write(self.root, "runtime/index_listing.py", 'raise AssertionError("unexpected index access")\n')
@@ -95,7 +120,7 @@ tags = ["parts"]
             self.assertEqual(z.read("Catalog/V/S g/AB-1.sc"), b"native fixture")
             notes = z.read("Catalog/README.md").decode()
             for text in ("# Example parts\n", "Version 2.3.4, built with SolidCraft 0.57.0.",
-                         "| V/S g | `v.s.g` 1.2.3 | Checked | 1 |", "Licence: MIT (LICENSE)."):
+                         "| V/S g | `v.s.g` 1.2.3 | Checked | 1 |", "License: MIT (LICENSE)."):
                 self.assertIn(text, notes)
             for info in z.infolist():
                 self.assertEqual(info.date_time, (2000, 1, 1, 0, 0, 0))
@@ -257,10 +282,10 @@ def build_design(pkg, force=False):
         with zipfile.ZipFile(self.root / "dist/parts-2.3.4.zip") as z:
             self.assertFalse(any("unchecked" in n for n in z.namelist()))
 
-    def test_epoch_clamped_and_git_time_fallback(self):
+    def test_epoch_clamped_and_constant_fallback(self):
         import os
         for epoch, git_output, expected in [("1", "", (1980, 1, 1, 0, 0, 0)),
-                                             ("", "946684800", (2000, 1, 1, 0, 0, 0)),
+                                             ("", "946684800", (1980, 1, 1, 0, 0, 0)),
                                              ("", "", (1980, 1, 1, 0, 0, 0))]:
             with self.subTest(epoch=epoch, git_output=git_output):
                 write(self.root, "bin/git", "#!/bin/sh\necho '" + git_output + "'\n")

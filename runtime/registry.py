@@ -1,9 +1,13 @@
 """Find generators (vendors/<vendor>/<series>/<generator>/generator.toml), match ordering codes against their [declares], and
 call their entry points. The folder path is the id: vendors/hiwin/mg/rail-set is hiwin.mg.rail-set."""
 from __future__ import annotations
-import importlib, re, sys, tomllib, shlex
+import importlib, re, sys, shlex
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from runtime.filecache import read_toml, signature
+from functools import lru_cache
+from copy import deepcopy
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -24,7 +28,7 @@ class CodeLine:
 class Generator:
     def __init__(self, path: Path):
         self.dir = Path(path)
-        self.manifest = tomllib.loads((self.dir / "generator.toml").read_text())
+        self.manifest = read_toml(self.dir / "generator.toml")
         self.id = self.manifest["id"]
         self.pkg = ".".join(self.dir.relative_to(ROOT).parts) + ".src"
 
@@ -61,20 +65,25 @@ class Generator:
 
     def codes(self) -> list[CodeLine]:
         """codes.txt: `CODE [option ...]  # note` is a valid code to build and check; `!CODE  # why` must be rejected."""
-        lines = []
-        for raw in (self.dir / "codes.txt").read_text().splitlines():
-            # A hash inside a code is a numbered screw size (S2024 p.10).
-            # Comments start at the beginning of a line or after whitespace.
-            comment = re.search(r"(?:^|\s)#", raw)
-            body = raw[:comment.start()] if comment else raw
-            note = raw[comment.end():] if comment else ""
-            body = body.strip()
-            if not body:
-                continue
-            valid = not body.startswith("!")
-            parts = shlex.split(body.lstrip("!"))
-            lines.append(CodeLine(parts[0], valid, {o: True for o in parts[1:]}, note.strip()))
-        return lines
+        return deepcopy(_codes(signature(self.dir / "codes.txt")))
+
+
+@lru_cache(maxsize=256)
+def _codes(key):
+    lines = []
+    for raw in key[0].read_text().splitlines():
+        # A hash inside a code is a numbered screw size (S2024 p.10).
+        # Comments start at the beginning of a line or after whitespace.
+        comment = re.search(r"(?:^|\s)#", raw)
+        body = raw[:comment.start()] if comment else raw
+        note = raw[comment.end():] if comment else ""
+        body = body.strip()
+        if not body:
+            continue
+        valid = not body.startswith("!")
+        parts = shlex.split(body.lstrip("!"))
+        lines.append(CodeLine(parts[0], valid, {o: True for o in parts[1:]}, note.strip()))
+    return lines
 
 def generators() -> list[Generator]:
     return [Generator(p.parent) for p in sorted(ROOT.glob("vendors/*/*/*/generator.toml"))]

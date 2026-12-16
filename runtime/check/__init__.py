@@ -22,7 +22,7 @@ def label(ok) -> str:
 class Rows:
     def __init__(self): self.rows = []
     def gap(self, name, spec, got, src, why):
-        """A declared modelling omission, shown with both values and excluded from passes.
+        """A declared modeling omission, shown with both values and excluded from passes.
 
         Missing measurements still fail; a gap must not hide a broken build.
         """
@@ -84,7 +84,7 @@ def cyl_groups(faces):
     return g
 
 def hole_cylinders(faces, tol=0.005):
-    """One cylinder representative per (axis line, radius), in millimetres.
+    """One cylinder representative per (axis line, radius), in millimeters.
 
     Split walls may have opposite axis directions and origins at different
     positions along the same line. Normalize direction and project the origin
