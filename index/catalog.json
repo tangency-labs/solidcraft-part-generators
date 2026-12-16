@@ -4,7 +4,7 @@
   {
    "id": "hiwin.ag.guideway",
    "name": "HIWIN AG angle linear guideway",
-   "version": "0.1.5",
+   "version": "0.1.6",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -48,7 +48,7 @@
    ],
    "path": "vendors/hiwin/ag/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:cef3d6c9d680da970d2609e4e2f1b9be4e63317f9ef3fb86e536c8b47945ad4a"
+   "sources_hash": "sha256:5caea40d849942123e79d5196ccb7f6420bc987dc61ed3383654818cbb39e2ff"
   },
   {
    "id": "hiwin.eg.guideway",
@@ -153,12 +153,12 @@
    ],
    "path": "vendors/hiwin/eg/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:fe741bcb67d5b39dffb9c60177c5c5522bcf49e7c11173dc1357a46467f6ce7b"
+   "sources_hash": "sha256:4eaf7642a6ff9019d19c056494404ce7430a79caad73ebb77ea80da9739f929b"
   },
   {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -211,12 +211,12 @@
    ],
    "path": "vendors/hiwin/mg/rail-set",
    "level": "Checked",
-   "sources_hash": "sha256:51a5f3633384086ab1bc129b423a564e0b514d9e75993fbcca7ac32c6b02def0"
+   "sources_hash": "sha256:a626b072c75ad657bfa32adffdc7e65cf5b6d6ee76559a49c0f6a63cac8e0f45"
   },
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -259,12 +259,12 @@
    ],
    "path": "vendors/hiwin/qh/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:ccf3dbeb4ba1e29bfb5fb9d02e83c9c86f39c3c706ee8be638676b92a67259ac"
+   "sources_hash": "sha256:130b0f74524fdfa528bb9703100414a0569ec6a2baa5d531c0cc20c86ec55459"
   },
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -318,12 +318,12 @@
    ],
    "path": "vendors/hiwin/qw/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:cef6551c20e388ca4142ae21fee6576ec6a8345283d33a2e14c7274f04e2933b"
+   "sources_hash": "sha256:0a7c594f9d7abcc6625cf7fb01f9ce4bc14756ec54a85cb790419c1ff5437d1c"
   },
   {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -409,8 +409,8 @@
     }
    ],
    "path": "vendors/hiwin/we/guideway",
-   "level": "Reviewed",
-   "sources_hash": "sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7edd0a6b"
+   "level": "Checked",
+   "sources_hash": "sha256:651065d25430b9d9f4ee2d72dd090da7984419b8dddee8e56e66ae6c0e0ec619"
   },
   {
    "id": "misumi.hblfs.bracket",
