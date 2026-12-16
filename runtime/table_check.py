@@ -1,6 +1,7 @@
 """Compare CSV cells with positioned PDF text, without reading design tables."""
 import argparse
 import csv
+from functools import lru_cache
 from decimal import Decimal, InvalidOperation
 import hashlib
 import os
@@ -164,6 +165,7 @@ def merged_cell_candidates(candidates, row_y, boundaries):
     return [c for c in candidates if below[-1] <= c[1] < above[0]]
 
 
+@lru_cache(maxsize=None)
 def table_rules(path, page_index):
     """Horizontal painted paths in the same bottom-left coordinates as text."""
     from runtime.proof.pdfvec import page_paths
@@ -179,7 +181,7 @@ def table_rules(path, page_index):
                 if abs(a[1] - b[1]) < 0.2 and abs(a[0] - b[0]) > 1:
                     lines.append((min(a[0], b[0])+x0, max(a[0], b[0])+x0,
                                   height-a[1]+y0))
-    return lines
+    return tuple(lines)
 
 
 def extract(page):
@@ -502,7 +504,7 @@ def main(argv=None):
         from pypdf import PdfReader
     except ImportError:
         parser.exit(2, 'table-check requires pypdf (BSD-3-Clause)\n')
-    readers = {}
+    readers, page_cells = {}, {}
     unavailable = set()
     for gen in generators:
         map_path = gen / 'table-check.toml'
@@ -525,7 +527,10 @@ def main(argv=None):
                 check_edition(path, source.get('sha256', ''))
                 if path not in readers:
                     readers[path] = PdfReader(path)
-                printed = table_rows(extract(readers[path].pages[spec['pdf_page']-1]), spec,
+                page_key = (path, spec['pdf_page'])
+                if page_key not in page_cells:
+                    page_cells[page_key] = extract(readers[path].pages[spec['pdf_page']-1])
+                printed = table_rows(list(page_cells[page_key]), spec,
                                      table_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') else ())
                 with (gen/spec['csv']).open(newline='') as stream:
                     rows = list(csv.DictReader(stream))
