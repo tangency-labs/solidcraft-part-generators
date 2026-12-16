@@ -28,7 +28,7 @@
       "command": "parameters.add",
       "params": {
         "name": "shaft_d",
-        "expression": "12",
+        "expression": "3",
         "unit": "mm"
       }
     },
@@ -36,7 +36,7 @@
       "command": "parameters.add",
       "params": {
         "name": "outer_d",
-        "expression": "21",
+        "expression": "6.9945",
         "unit": "mm"
       }
     },
@@ -44,7 +44,7 @@
       "command": "parameters.add",
       "params": {
         "name": "length",
-        "expression": "30",
+        "expression": "10",
         "unit": "mm"
       }
     },
@@ -52,7 +52,7 @@
       "command": "parameters.add",
       "params": {
         "name": "square_w",
-        "expression": "32",
+        "expression": "15",
         "unit": "mm"
       }
     },
@@ -60,7 +60,7 @@
       "command": "parameters.add",
       "params": {
         "name": "flange_t",
-        "expression": "6",
+        "expression": "3.5",
         "unit": "mm"
       }
     },
@@ -68,7 +68,7 @@
       "command": "parameters.add",
       "params": {
         "name": "mounting_d",
-        "expression": "4.5",
+        "expression": "2.5",
         "unit": "mm"
       }
     },
@@ -76,7 +76,7 @@
       "command": "parameters.add",
       "params": {
         "name": "counterbore_d",
-        "expression": "7.5",
+        "expression": "4.5",
         "unit": "mm"
       }
     },
@@ -84,7 +84,7 @@
       "command": "parameters.add",
       "params": {
         "name": "counterbore_depth",
-        "expression": "4.1",
+        "expression": "2.1",
         "unit": "mm"
       }
     },
@@ -92,7 +92,7 @@
       "command": "parameters.add",
       "params": {
         "name": "pitch_d",
-        "expression": "32",
+        "expression": "13",
         "unit": "mm"
       }
     },
@@ -290,7 +290,7 @@
         "name": "flange_single3",
         "values": {
           "param:shaft_d": "3",
-          "param:outer_d": "7",
+          "param:outer_d": "6.9945",
           "param:length": "10",
           "param:flange_t": "3.5",
           "param:mounting_d": "2.5",
@@ -307,7 +307,7 @@
         "name": "flange_single4",
         "values": {
           "param:shaft_d": "4",
-          "param:outer_d": "8",
+          "param:outer_d": "7.9945",
           "param:length": "12",
           "param:flange_t": "3.5",
           "param:mounting_d": "2.5",
@@ -324,7 +324,7 @@
         "name": "flange_single5",
         "values": {
           "param:shaft_d": "5",
-          "param:outer_d": "10",
+          "param:outer_d": "9.9945",
           "param:length": "15",
           "param:flange_t": "5",
           "param:mounting_d": "3.5",
@@ -341,7 +341,7 @@
         "name": "flange_single6",
         "values": {
           "param:shaft_d": "6",
-          "param:outer_d": "12",
+          "param:outer_d": "11.9935",
           "param:length": "19",
           "param:flange_t": "5",
           "param:mounting_d": "3.5",
@@ -358,7 +358,7 @@
         "name": "flange_single8",
         "values": {
           "param:shaft_d": "8",
-          "param:outer_d": "15",
+          "param:outer_d": "14.9935",
           "param:length": "24",
           "param:flange_t": "5",
           "param:mounting_d": "3.5",
@@ -375,7 +375,7 @@
         "name": "flange_single10",
         "values": {
           "param:shaft_d": "10",
-          "param:outer_d": "19",
+          "param:outer_d": "18.992",
           "param:length": "29",
           "param:flange_t": "6",
           "param:mounting_d": "4.5",
@@ -392,7 +392,7 @@
         "name": "flange_single12",
         "values": {
           "param:shaft_d": "12",
-          "param:outer_d": "21",
+          "param:outer_d": "20.992",
           "param:length": "30",
           "param:flange_t": "6",
           "param:mounting_d": "4.5",
@@ -409,7 +409,7 @@
         "name": "flange_single13",
         "values": {
           "param:shaft_d": "13",
-          "param:outer_d": "23",
+          "param:outer_d": "22.992",
           "param:length": "32",
           "param:flange_t": "6",
           "param:mounting_d": "4.5",
@@ -426,7 +426,7 @@
         "name": "flange_single16",
         "values": {
           "param:shaft_d": "16",
-          "param:outer_d": "28",
+          "param:outer_d": "27.992",
           "param:length": "37",
           "param:flange_t": "6",
           "param:mounting_d": "4.5",
@@ -443,7 +443,7 @@
         "name": "flange_single20",
         "values": {
           "param:shaft_d": "20",
-          "param:outer_d": "32",
+          "param:outer_d": "31.9905",
           "param:length": "42",
           "param:flange_t": "8",
           "param:mounting_d": "5.5",
@@ -460,7 +460,7 @@
         "name": "flange_single25",
         "values": {
           "param:shaft_d": "25",
-          "param:outer_d": "40",
+          "param:outer_d": "39.9905",
           "param:length": "59",
           "param:flange_t": "8",
           "param:mounting_d": "5.5",
@@ -477,7 +477,7 @@
         "name": "flange_single30",
         "values": {
           "param:shaft_d": "30",
-          "param:outer_d": "45",
+          "param:outer_d": "44.9905",
           "param:length": "64",
           "param:flange_t": "10",
           "param:mounting_d": "6.6",
@@ -494,7 +494,7 @@
         "name": "flange_single35",
         "values": {
           "param:shaft_d": "35",
-          "param:outer_d": "52",
+          "param:outer_d": "51.989",
           "param:length": "70",
           "param:flange_t": "10",
           "param:mounting_d": "6.6",
@@ -511,7 +511,7 @@
         "name": "flange_single40",
         "values": {
           "param:shaft_d": "40",
-          "param:outer_d": "60",
+          "param:outer_d": "59.989",
           "param:length": "80",
           "param:flange_t": "13",
           "param:mounting_d": "9",
@@ -528,7 +528,7 @@
         "name": "flange_single50",
         "values": {
           "param:shaft_d": "50",
-          "param:outer_d": "80",
+          "param:outer_d": "79.989",
           "param:length": "100",
           "param:flange_t": "13",
           "param:mounting_d": "9",

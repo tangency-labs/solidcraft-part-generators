@@ -11,7 +11,7 @@ class RoundFlange(unittest.TestCase):
             for typ in ('LHFR', 'SLHFR'):
                 for suffix in ('', 'L', 'G', 'H'):
                     part = reader.parse(typ+row['shaft_d']+suffix)
-                    self.assertEqual(part.design_name, 'round_flange')
+                    self.assertEqual(part.design_name, 'round-flange')
                     s = part.spec
                     self.assertLess(float(s['counterbore_depth']), float(s['flange_t']))
                     self.assertLess(float(s['pitch_d'])+float(s['counterbore_d']), float(s['flange_h']))
@@ -45,7 +45,7 @@ class RoundFlange(unittest.TestCase):
         for row in reader.read('flange_single_sizes'):
             for typ in ('LHFS', 'SLHFS'):
                 for suffix in ('', 'L', 'G', 'H'):
-                    self.assertEqual(reader.parse(typ+row['shaft_d']+suffix).design_name, 'square_flange')
+                    self.assertEqual(reader.parse(typ+row['shaft_d']+suffix).design_name, 'square-flange')
         part = reader.parse('LHFS12')
         def face(radius,y=0,z=0):
             return {'cylinder':{'axis':[1,0,0],'origin':[0,y,z],'radius':radius}}

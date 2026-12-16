@@ -23,7 +23,7 @@ class Bushing:
     design_name: str = 'straight'
     @property
     def spec(self):
-        if self.design_name in ('round_flange', 'square_flange'):
+        if self.design_name in ('round-flange', 'square-flange'):
             return FLANGE_SIZES[self.size]
         if self.design_name == 'compact':
             return COMPACT_SIZES[self.size]
@@ -54,7 +54,7 @@ def parse(code, **opts):
         key = 'flange_single' + size
         if key not in FLANGE_SIZES:
             raise ValueError('ordering rule: shaft size must appear in the page 379 single flange table')
-        return Bushing(code, typ, key, grease or 'NONE', 'square_flange' if typ.endswith('S') else 'round_flange')
+        return Bushing(code, typ, key, grease or 'NONE', 'square-flange' if typ.endswith('S') else 'round-flange')
     if typ in UNMODELLED:
         raise ValueError('valid type, not modeled')
     if typ not in TYPES:

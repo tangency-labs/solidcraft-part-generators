@@ -25,7 +25,7 @@ class ShortGeometry(unittest.TestCase):
             self.assertLess(2*end, length)
             self.assertGreater(d/2-depth, bore/2)
             for name in ('shaft_d', 'outer_d', 'length', 'printed_r', 'printed_f', 'end_r'):
-                self.assertEqual(float(configs[key]['param:'+name]), float(spec[name]))
+                self.assertEqual(float(configs[key]['param:'+name]), float(spec[name])-float(spec.get(name+'_minus') or 0)/2 if name in ('outer_d', 'length') else float(spec[name]))
         circles = [c for c in commands if c['command'] == 'sketch.circle.center']
         self.assertEqual(circles[0]['params']['center'], ['length/2', 'outer_d/2+printed_r-printed_f'])
 

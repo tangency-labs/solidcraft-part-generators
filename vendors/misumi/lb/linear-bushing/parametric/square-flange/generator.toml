@@ -1,8 +1,8 @@
 format = "solidcraft-generator/2"
-id = "square_flange"
+id = "square-flange"
 name = "MISUMI US single square flange linear bushings"
 license = "CC0-1.0"
-model = "square_flange.sc"
+model = "square-flange.sc"
 [parameters]
 part_type = { type = "choice", values = ["LHFS", "SLHFS"] }
 size = { type = "int", min = 3, max = 50 }

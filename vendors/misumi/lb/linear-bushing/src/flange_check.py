@@ -10,7 +10,7 @@ def evaluate(part, measurement, faces, distances):
     rows = Rows()
     source = 'S10 p.379'
     spec, perf = part.spec, PERFORMANCE[part.size]
-    square = part.design_name == 'square_flange'
+    square = part.design_name == 'square-flange'
     envelope = 'square_w' if square else 'flange_h'
     def dim(name, key, actual):
         minus = float(perf.get(key+'_minus', 0))
@@ -68,7 +68,7 @@ def check(part, design, out, measure=None):
                 {'command':'model.faces','params':{'body':part.code}}]
     for a,b in (([0,shoulder,0], [s['flange_t'],shoulder,0]),
                 ([0,radial,0], [s['counterbore_depth'],s['pitch_d']/2+(s['mounting_d']+s['counterbore_d'])/4,0])):
-        if part.design_name == 'square_flange' and b[0] == s['counterbore_depth']:
+        if part.design_name == 'square-flange' and b[0] == s['counterbore_depth']:
             b = [b[0], s['pitch_d']/(2*math.sqrt(2))+(s['mounting_d']+s['counterbore_d'])/4, s['pitch_d']/(2*math.sqrt(2))]
         commands.append({'command':'inspect.measure','params':{'items':[
             {'type':'face','body':part.code,'point':point} for point in (a,b)]}})

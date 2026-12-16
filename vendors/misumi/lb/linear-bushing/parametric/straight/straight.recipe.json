@@ -28,7 +28,7 @@
       "command": "parameters.add",
       "params": {
         "name": "shaft_d",
-        "expression": "12",
+        "expression": "3",
         "unit": "mm"
       }
     },
@@ -36,7 +36,7 @@
       "command": "parameters.add",
       "params": {
         "name": "outer_d",
-        "expression": "21",
+        "expression": "6.9955",
         "unit": "mm"
       }
     },
@@ -44,7 +44,7 @@
       "command": "parameters.add",
       "params": {
         "name": "length",
-        "expression": "30",
+        "expression": "9.94",
         "unit": "mm"
       }
     },
@@ -52,7 +52,7 @@
       "command": "parameters.add",
       "params": {
         "name": "groove_d",
-        "expression": "20",
+        "expression": "6.9955",
         "unit": "mm"
       }
     },
@@ -60,7 +60,7 @@
       "command": "parameters.add",
       "params": {
         "name": "groove_span",
-        "expression": "20.4",
+        "expression": "5.0",
         "unit": "mm"
       }
     },
@@ -68,7 +68,7 @@
       "command": "parameters.add",
       "params": {
         "name": "groove_w",
-        "expression": "1.3",
+        "expression": "0",
         "unit": "mm"
       }
     },
@@ -76,7 +76,7 @@
       "command": "parameters.add",
       "params": {
         "name": "end_r",
-        "expression": "0.8",
+        "expression": "0.3",
         "unit": "mm"
       }
     },
@@ -256,9 +256,9 @@
         "name": "single3",
         "values": {
           "param:shaft_d": "3",
-          "param:outer_d": "7",
-          "param:length": "10",
-          "param:groove_d": "7",
+          "param:outer_d": "6.9955",
+          "param:length": "9.94",
+          "param:groove_d": "6.9955",
           "param:groove_span": "5.0",
           "param:groove_w": "0",
           "param:end_r": "0.3"
@@ -271,9 +271,9 @@
         "name": "single4",
         "values": {
           "param:shaft_d": "4",
-          "param:outer_d": "8",
-          "param:length": "12",
-          "param:groove_d": "8",
+          "param:outer_d": "7.9955",
+          "param:length": "11.94",
+          "param:groove_d": "7.9955",
           "param:groove_span": "6.0",
           "param:groove_w": "0",
           "param:end_r": "0.3"
@@ -286,8 +286,8 @@
         "name": "single5",
         "values": {
           "param:shaft_d": "5",
-          "param:outer_d": "10",
-          "param:length": "15",
+          "param:outer_d": "9.9955",
+          "param:length": "14.94",
           "param:groove_d": "9.6",
           "param:groove_span": "8",
           "param:groove_w": "1.1",
@@ -301,8 +301,8 @@
         "name": "single6",
         "values": {
           "param:shaft_d": "6",
-          "param:outer_d": "12",
-          "param:length": "19",
+          "param:outer_d": "11.9945",
+          "param:length": "18.9",
           "param:groove_d": "11.5",
           "param:groove_span": "11.3",
           "param:groove_w": "1.1",
@@ -316,8 +316,8 @@
         "name": "single8",
         "values": {
           "param:shaft_d": "8",
-          "param:outer_d": "15",
-          "param:length": "24",
+          "param:outer_d": "14.9945",
+          "param:length": "23.9",
           "param:groove_d": "14.3",
           "param:groove_span": "15.3",
           "param:groove_w": "1.1",
@@ -331,8 +331,8 @@
         "name": "single10",
         "values": {
           "param:shaft_d": "10",
-          "param:outer_d": "19",
-          "param:length": "29",
+          "param:outer_d": "18.9935",
+          "param:length": "28.9",
           "param:groove_d": "18",
           "param:groove_span": "19.4",
           "param:groove_w": "1.3",
@@ -346,8 +346,8 @@
         "name": "single12",
         "values": {
           "param:shaft_d": "12",
-          "param:outer_d": "21",
-          "param:length": "30",
+          "param:outer_d": "20.9935",
+          "param:length": "29.9",
           "param:groove_d": "20",
           "param:groove_span": "20.4",
           "param:groove_w": "1.3",
@@ -361,8 +361,8 @@
         "name": "single13",
         "values": {
           "param:shaft_d": "13",
-          "param:outer_d": "23",
-          "param:length": "32",
+          "param:outer_d": "22.9935",
+          "param:length": "31.9",
           "param:groove_d": "22",
           "param:groove_span": "22",
           "param:groove_w": "1.3",
@@ -376,8 +376,8 @@
         "name": "single16",
         "values": {
           "param:shaft_d": "16",
-          "param:outer_d": "28",
-          "param:length": "37",
+          "param:outer_d": "27.9935",
+          "param:length": "36.9",
           "param:groove_d": "27",
           "param:groove_span": "23.3",
           "param:groove_w": "1.6",
@@ -391,8 +391,8 @@
         "name": "single20",
         "values": {
           "param:shaft_d": "20",
-          "param:outer_d": "32",
-          "param:length": "42",
+          "param:outer_d": "31.992",
+          "param:length": "41.9",
           "param:groove_d": "30.5",
           "param:groove_span": "27.3",
           "param:groove_w": "1.6",
@@ -406,8 +406,8 @@
         "name": "single25",
         "values": {
           "param:shaft_d": "25",
-          "param:outer_d": "40",
-          "param:length": "59",
+          "param:outer_d": "39.992",
+          "param:length": "58.85",
           "param:groove_d": "38",
           "param:groove_span": "37.3",
           "param:groove_w": "1.85",
@@ -421,8 +421,8 @@
         "name": "single30",
         "values": {
           "param:shaft_d": "30",
-          "param:outer_d": "45",
-          "param:length": "64",
+          "param:outer_d": "44.992",
+          "param:length": "63.85",
           "param:groove_d": "43",
           "param:groove_span": "40.8",
           "param:groove_w": "1.85",
@@ -436,8 +436,8 @@
         "name": "single35",
         "values": {
           "param:shaft_d": "35",
-          "param:outer_d": "52",
-          "param:length": "70",
+          "param:outer_d": "51.9905",
+          "param:length": "69.85",
           "param:groove_d": "49",
           "param:groove_span": "45.3",
           "param:groove_w": "2.1",
@@ -451,8 +451,8 @@
         "name": "single40",
         "values": {
           "param:shaft_d": "40",
-          "param:outer_d": "60",
-          "param:length": "80",
+          "param:outer_d": "59.9905",
+          "param:length": "79.85",
           "param:groove_d": "57",
           "param:groove_span": "56.3",
           "param:groove_w": "2.1",
@@ -466,8 +466,8 @@
         "name": "single50",
         "values": {
           "param:shaft_d": "50",
-          "param:outer_d": "80",
-          "param:length": "100",
+          "param:outer_d": "79.9905",
+          "param:length": "99.85",
           "param:groove_d": "76.5",
           "param:groove_span": "68.8",
           "param:groove_w": "2.6",
@@ -481,9 +481,9 @@
         "name": "double3",
         "values": {
           "param:shaft_d": "3",
-          "param:outer_d": "7",
-          "param:length": "19",
-          "param:groove_d": "7",
+          "param:outer_d": "6.9945",
+          "param:length": "18.85",
+          "param:groove_d": "6.9945",
           "param:groove_span": "9.5",
           "param:groove_w": "0",
           "param:end_r": "0.3"
@@ -496,9 +496,9 @@
         "name": "double4",
         "values": {
           "param:shaft_d": "4",
-          "param:outer_d": "8",
-          "param:length": "23",
-          "param:groove_d": "8",
+          "param:outer_d": "7.9945",
+          "param:length": "22.85",
+          "param:groove_d": "7.9945",
           "param:groove_span": "11.5",
           "param:groove_w": "0",
           "param:end_r": "0.3"
@@ -511,8 +511,8 @@
         "name": "double5",
         "values": {
           "param:shaft_d": "5",
-          "param:outer_d": "10",
-          "param:length": "28",
+          "param:outer_d": "9.9945",
+          "param:length": "27.85",
           "param:groove_d": "9.6",
           "param:groove_span": "18.2",
           "param:groove_w": "1.1",
@@ -526,8 +526,8 @@
         "name": "double6",
         "values": {
           "param:shaft_d": "6",
-          "param:outer_d": "12",
-          "param:length": "35",
+          "param:outer_d": "11.9935",
+          "param:length": "34.85",
           "param:groove_d": "11.5",
           "param:groove_span": "24.8",
           "param:groove_w": "1.1",
@@ -541,8 +541,8 @@
         "name": "double8",
         "values": {
           "param:shaft_d": "8",
-          "param:outer_d": "15",
-          "param:length": "45",
+          "param:outer_d": "14.9935",
+          "param:length": "44.85",
           "param:groove_d": "14.3",
           "param:groove_span": "32.8",
           "param:groove_w": "1.1",
@@ -556,8 +556,8 @@
         "name": "double10",
         "values": {
           "param:shaft_d": "10",
-          "param:outer_d": "19",
-          "param:length": "55",
+          "param:outer_d": "18.992",
+          "param:length": "54.85",
           "param:groove_d": "18",
           "param:groove_span": "41.4",
           "param:groove_w": "1.3",
@@ -571,8 +571,8 @@
         "name": "double12",
         "values": {
           "param:shaft_d": "12",
-          "param:outer_d": "21",
-          "param:length": "57",
+          "param:outer_d": "20.992",
+          "param:length": "56.85",
           "param:groove_d": "20",
           "param:groove_span": "43.4",
           "param:groove_w": "1.3",
@@ -586,8 +586,8 @@
         "name": "double13",
         "values": {
           "param:shaft_d": "13",
-          "param:outer_d": "23",
-          "param:length": "61",
+          "param:outer_d": "22.992",
+          "param:length": "60.85",
           "param:groove_d": "22",
           "param:groove_span": "43.4",
           "param:groove_w": "1.3",
@@ -601,8 +601,8 @@
         "name": "double16",
         "values": {
           "param:shaft_d": "16",
-          "param:outer_d": "28",
-          "param:length": "70",
+          "param:outer_d": "27.992",
+          "param:length": "69.85",
           "param:groove_d": "27",
           "param:groove_span": "49.8",
           "param:groove_w": "1.6",
@@ -616,8 +616,8 @@
         "name": "double20",
         "values": {
           "param:shaft_d": "20",
-          "param:outer_d": "32",
-          "param:length": "80",
+          "param:outer_d": "31.9905",
+          "param:length": "79.85",
           "param:groove_d": "30.5",
           "param:groove_span": "57.8",
           "param:groove_w": "1.6",
@@ -631,8 +631,8 @@
         "name": "double25",
         "values": {
           "param:shaft_d": "25",
-          "param:outer_d": "40",
-          "param:length": "112",
+          "param:outer_d": "39.9905",
+          "param:length": "111.8",
           "param:groove_d": "38",
           "param:groove_span": "78.3",
           "param:groove_w": "1.85",
@@ -646,8 +646,8 @@
         "name": "double30",
         "values": {
           "param:shaft_d": "30",
-          "param:outer_d": "45",
-          "param:length": "123",
+          "param:outer_d": "44.9905",
+          "param:length": "122.8",
           "param:groove_d": "43",
           "param:groove_span": "85.3",
           "param:groove_w": "1.85",
@@ -661,8 +661,8 @@
         "name": "double35",
         "values": {
           "param:shaft_d": "35",
-          "param:outer_d": "52",
-          "param:length": "135",
+          "param:outer_d": "51.989",
+          "param:length": "134.8",
           "param:groove_d": "49",
           "param:groove_span": "94.8",
           "param:groove_w": "2.1",
@@ -676,8 +676,8 @@
         "name": "double40",
         "values": {
           "param:shaft_d": "40",
-          "param:outer_d": "60",
-          "param:length": "151",
+          "param:outer_d": "59.989",
+          "param:length": "150.8",
           "param:groove_d": "57",
           "param:groove_span": "116.8",
           "param:groove_w": "2.1",
@@ -691,8 +691,8 @@
         "name": "double50",
         "values": {
           "param:shaft_d": "50",
-          "param:outer_d": "80",
-          "param:length": "192",
+          "param:outer_d": "79.989",
+          "param:length": "191.8",
           "param:groove_d": "76.5",
           "param:groove_span": "142.8",
           "param:groove_w": "2.6",

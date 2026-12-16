@@ -51,7 +51,7 @@ class CompactInventory(unittest.TestCase):
             with self.subTest(size=row['key']):
                 values = configurations[row['key']]
                 for key in ('shaft_d', 'outer_d', 'length', 'groove_span', 'groove_w', 'groove_d', 'end_c'):
-                    self.assertEqual(float(values['param:'+key]), float(row[key]))
+                    self.assertEqual(float(values['param:'+key]), float(row[key])-float(row.get(key+'_minus') or 0)/2 if key in ('outer_d', 'length') else float(row[key]))
                 radius = float(row['outer_d'])/2
                 bore = float(row['shaft_d'])/2
                 chamfer = float(row['end_c'])

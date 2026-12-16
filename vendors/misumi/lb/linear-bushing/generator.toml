@@ -47,7 +47,7 @@ examples = ["LMK6", "LMKW16H"]
 negative_examples = ["E-LB12DUU", "LMU12-TAP"]
 
 [[declares.matches]]
-id = "round_flange"
+id = "round-flange"
 generator = "bushing"
 pattern = '^(?:SLHFR|LHFR)[0-9]+[LGH]?$'
 flags = "i"
@@ -57,7 +57,7 @@ examples = ["LHFR12", "SLHFR20H"]
 negative_examples = ["E-LB12DUU", "LMU12-TAP"]
 
 [[declares.matches]]
-id = "square_flange"
+id = "square-flange"
 generator = "bushing"
 pattern = '^(?:SLHFS|LHFS)[0-9]+[LGH]?$'
 flags = "i"

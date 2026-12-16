@@ -305,7 +305,7 @@ class LinearBushingLands(unittest.TestCase):
                     self.assertEqual(width, float(spec['groove_w']))
                     self.assertLess(float(values['param:groove_d']), float(spec['outer_d']))
                 else:
-                    self.assertEqual(float(values['param:groove_d']), float(spec['outer_d']))
+                    self.assertEqual(float(values['param:groove_d']), float(values['param:outer_d']))
 
 
 class LinearBushingToleranceBands(unittest.TestCase):

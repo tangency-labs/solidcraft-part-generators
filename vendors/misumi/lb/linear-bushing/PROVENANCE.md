@@ -13,9 +13,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 - `compact`: `{part_type}{size}[{grease}]`; prefixes: `LMK`, `LMKW`.
-- `round_flange`: `{part_type}{size}[{grease}]`; prefixes: `LHFR`, `SLHFR`.
+- `round-flange`: `{part_type}{size}[{grease}]`; prefixes: `LHFR`, `SLHFR`.
 - `short`: `{part_type}{size}[{grease}]`; prefixes: `LMUT`, `SLMUT`.
-- `square_flange`: `{part_type}{size}[{grease}]`; prefixes: `LHFS`, `SLHFS`.
+- `square-flange`: `{part_type}{size}[{grease}]`; prefixes: `LHFS`, `SLHFS`.
 - `straight`: `{part_type}{size}[{grease}]`; prefixes: `LMU`, `LMUW`, `SLMU`, `SLMUW`, `LMU-N`, `LMUF-N`, `LMUF`, `LMUW-N`, `LMUWF`, `SLMUS`, `SLMUWS`, `LMUM`, `LMUMF`, `LMUWM`, `LMUWMF`, `LMUR`, `LMUWR`.
 
 ## Based on

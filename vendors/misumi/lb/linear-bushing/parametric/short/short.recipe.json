@@ -28,7 +28,7 @@
       "command": "parameters.add",
       "params": {
         "name": "shaft_d",
-        "expression": "12",
+        "expression": "6",
         "unit": "mm"
       }
     },
@@ -36,7 +36,7 @@
       "command": "parameters.add",
       "params": {
         "name": "outer_d",
-        "expression": "21",
+        "expression": "11.9945",
         "unit": "mm"
       }
     },
@@ -44,7 +44,7 @@
       "command": "parameters.add",
       "params": {
         "name": "length",
-        "expression": "25",
+        "expression": "15.9",
         "unit": "mm"
       }
     },
@@ -52,7 +52,7 @@
       "command": "parameters.add",
       "params": {
         "name": "printed_r",
-        "expression": "1.2",
+        "expression": "1",
         "unit": "mm"
       }
     },
@@ -60,7 +60,7 @@
       "command": "parameters.add",
       "params": {
         "name": "printed_f",
-        "expression": "0.4",
+        "expression": "0.3",
         "unit": "mm"
       }
     },
@@ -68,7 +68,7 @@
       "command": "parameters.add",
       "params": {
         "name": "end_r",
-        "expression": "0.8",
+        "expression": "0.4",
         "unit": "mm"
       }
     },
@@ -194,8 +194,8 @@
         "name": "short6",
         "values": {
           "param:shaft_d": "6",
-          "param:outer_d": "12",
-          "param:length": "16",
+          "param:outer_d": "11.9945",
+          "param:length": "15.9",
           "param:printed_r": "1",
           "param:printed_f": "0.3",
           "param:end_r": "0.4"
@@ -208,8 +208,8 @@
         "name": "short8",
         "values": {
           "param:shaft_d": "8",
-          "param:outer_d": "15",
-          "param:length": "20",
+          "param:outer_d": "14.9945",
+          "param:length": "19.9",
           "param:printed_r": "1",
           "param:printed_f": "0.3",
           "param:end_r": "0.4"
@@ -222,8 +222,8 @@
         "name": "short10",
         "values": {
           "param:shaft_d": "10",
-          "param:outer_d": "19",
-          "param:length": "25",
+          "param:outer_d": "18.9935",
+          "param:length": "24.9",
           "param:printed_r": "1.2",
           "param:printed_f": "0.4",
           "param:end_r": "0.4"
@@ -236,8 +236,8 @@
         "name": "short12",
         "values": {
           "param:shaft_d": "12",
-          "param:outer_d": "21",
-          "param:length": "25",
+          "param:outer_d": "20.9935",
+          "param:length": "24.9",
           "param:printed_r": "1.2",
           "param:printed_f": "0.4",
           "param:end_r": "0.8"
@@ -250,8 +250,8 @@
         "name": "short13",
         "values": {
           "param:shaft_d": "13",
-          "param:outer_d": "23",
-          "param:length": "25",
+          "param:outer_d": "22.9935",
+          "param:length": "24.9",
           "param:printed_r": "1.2",
           "param:printed_f": "0.4",
           "param:end_r": "0.8"
@@ -264,8 +264,8 @@
         "name": "short16",
         "values": {
           "param:shaft_d": "16",
-          "param:outer_d": "28",
-          "param:length": "30",
+          "param:outer_d": "27.9935",
+          "param:length": "29.9",
           "param:printed_r": "1.5",
           "param:printed_f": "0.5",
           "param:end_r": "0.8"
@@ -278,8 +278,8 @@
         "name": "short20",
         "values": {
           "param:shaft_d": "20",
-          "param:outer_d": "32",
-          "param:length": "35",
+          "param:outer_d": "31.992",
+          "param:length": "34.9",
           "param:printed_r": "1.5",
           "param:printed_f": "0.5",
           "param:end_r": "0.8"

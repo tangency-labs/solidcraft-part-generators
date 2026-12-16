@@ -42,9 +42,9 @@ ROUND_DRAWINGS = {
 
 def drawing(code):
     part = parse(code)
-    if part.design_name == 'square_flange':
+    if part.design_name == 'square-flange':
         raise ValueError('Square flange overlay not modeled: catalog corner outline requires vector measurement')
-    if part.design_name == 'round_flange':
+    if part.design_name == 'round-flange':
         return dict(ROUND_DRAWINGS[part.size], plane='x', at=0, pad=.1,
                     source_html='MISUMI 2019 US catalog, printed page 379; shared round flange outer rim only')
     if part.design_name == 'compact':
@@ -85,7 +85,7 @@ def outline(code, pdf, spec):
 def dimensions(code, props, drw):
     part = parse(code)
     u0, u1, v0, v1 = props['bbox']
-    key = 'flange_h' if part.design_name == 'round_flange' else 'outer_d'
+    key = 'flange_h' if part.design_name == 'round-flange' else 'outer_d'
     return [dict(item='Outside diameter ' + axis, tier=1,
                  printed=float(part.spec[key]), drawing=None,
                  ours=value, tol=.005,
@@ -100,7 +100,7 @@ def independent(code, props, build):
 
 
 def notes(code, props, drw):
-    if parse(code).design_name == 'round_flange':
+    if parse(code).design_name == 'round-flange':
         return ['Page 379 shared round flange outer rim scaled by H on both axes; mounting holes require independent spec measurements.',
                 'Axial overlay, undimensioned edge rounds and internal bearing components remain pending. No drawn-only values inferred.',
                 f"End-view x/y scale ratio: {drw.get('scale_x_vs_y', 1):.6f}; half-stroke uncertainty {drw.get('stroke_mm', 0)/2:.6f} mm."]

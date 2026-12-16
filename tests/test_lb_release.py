@@ -39,7 +39,7 @@ class BushingRelease(unittest.TestCase):
                             if candidate in tables['sizes']: key = candidate
                     else:
                         prefix = {'short':'short','compact': 'compact_single' if typ == 'LMK' else 'compact_double',
-                                  'round_flange':'flange_single','square_flange':'flange_single'}[path.parent.name]
+                                  'round-flange':'flange_single','square-flange':'flange_single'}[path.parent.name]
                         candidate = prefix+str(size)
                         if candidate in next(iter(tables.values())): key = candidate
                     if key is None: continue

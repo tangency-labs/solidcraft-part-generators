@@ -92,7 +92,7 @@ def end_round_radii(reply, length, outside_radius):
 
 
 def check(part, design, out):
-    if part.design_name in ("round_flange", "square_flange"):
+    if part.design_name in ("round-flange", "square-flange"):
         from . import flange_check
         return flange_check.check(part, design, out, measure=run_measure)
     if part.design_name == "compact":
@@ -111,6 +111,7 @@ def check(part, design, out):
         length, span, width = (float(part.spec[k]) for k in
                                ('length', 'groove_span', 'groove_w'))
         radial = (float(part.spec['groove_d']) + float(part.spec['outer_d'])) / 4
+        length -= float(TOLERANCES[part.size].get('length_minus') or 0)/2
         first, last = (length-span)/2, (length+span)/2
         for a, b in ((first-width, first), (last, last+width), (first, last)):
             commands.append({'command': 'inspect.measure', 'params': {'items': [
@@ -144,7 +145,12 @@ def check(part, design, out):
         center = (lo[axis] + hi[axis])/2 if lo and hi else None
         rows.num('outside center ' + label, 0, center, .005, 'S1 p.375',
                  'Nominal sleeve datum; physical eccentricity remains a declared GAP.')
-    rows.num('simplified sleeve volume', sleeve_volume(part.spec),
+    # Envelope bands are checked separately. Use the measured envelope
+    # for this exact geometry consistency check, not nominal catalog edges.
+    measured_spec = dict(part.spec)
+    if lo and hi:
+        measured_spec.update(length=hi[0]-lo[0], outer_d=hi[1]-lo[1])
+    rows.num('simplified sleeve volume', sleeve_volume(measured_spec),
              body.get('volume_mm3'), max(.00005, sleeve_volume(part.spec)*1e-7), 'S1 p.375',
              'Exact annular sleeve less two retaining grooves and outer end rounds; excludes '
              'seals and rolling elements. Geometry consistency only; not a mass check.')
@@ -184,12 +190,13 @@ def check(part, design, out):
                                              ('groove_span', 'groove_span'))):
             dimension(rows, part, name, key,
                       distances[index] if index < len(distances) else None)
-        expected_land = (float(part.spec['length']) - float(part.spec['groove_span']))/2 - float(part.spec['groove_w'])
+        measured_length = hi[0]-lo[0] if lo and hi else float(part.spec['length'])
+        expected_land = (measured_length - float(part.spec['groove_span']))/2 - float(part.spec['groove_w'])
         rows.num('groove_first_end_land', expected_land,
                  distances[3] if len(distances) > 3 else None, .005, 'S1 p.375',
-                 'Nominal layout consistency: centered groove pair gives (L-B)/2-W; '
+                 'Layout check: centered groove pair gives (measured length-B)/2-W; '
                  'derived from printed dimensions, not an additional catalog tolerance.')
-    radii_at_ends = end_round_radii(result[2], float(part.spec['length']),
+    radii_at_ends = end_round_radii(result[2], hi[0]-lo[0] if lo and hi else 0,
                                     (hi[1]-lo[1])/2 if lo and hi else None)
     for label, radius in zip(('first', 'last'), radii_at_ends):
         if radius is not None:

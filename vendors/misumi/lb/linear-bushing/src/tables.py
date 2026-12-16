@@ -1,7 +1,7 @@
 """Reproducible tables from cited catalog data."""
 from .bushing import read
 def tables(design):
-    if design in ('round_flange', 'square_flange'):
+    if design in ('round-flange', 'square-flange'):
         rows = read('flange_single_sizes')
         cols = list(rows[0])
         return {'flange_single_sizes.csv': [cols] + [[r[c] for c in cols] for r in rows]}

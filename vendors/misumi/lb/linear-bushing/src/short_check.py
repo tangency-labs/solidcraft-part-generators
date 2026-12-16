@@ -69,10 +69,10 @@ def check(part, design, out, measure=None):
         nominal, minus = float(spec[key]), float(spec[key+'_minus'])
         rows.num(key+str(axis), nominal-minus/2,
                  hi[axis]-lo[axis] if lo and hi else None, minus/2, source,
-                 'Printed unilateral tolerance; nominal recipe geometry.')
+                 'Printed unilateral tolerance; recipe uses the band midpoint.')
     faces = result[1]
     faces = faces['faces'] if isinstance(faces, dict) else faces[0]['faces']
-    length = float(spec['length'])
+    length = hi[0]-lo[0] if lo and hi else 0
     cylinders = []
     for cylinder in hole_cylinders(faces):
         axis, origin = cylinder['axis'], cylinder['origin']

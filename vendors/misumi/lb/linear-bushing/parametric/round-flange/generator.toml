@@ -1,8 +1,8 @@
 format = "solidcraft-generator/2"
-id = "round_flange"
+id = "round-flange"
 name = "MISUMI US single round flange linear bushings"
 license = "CC0-1.0"
-model = "round_flange.sc"
+model = "round-flange.sc"
 [parameters]
 part_type = { type = "choice", values = ["LHFR", "SLHFR"] }
 size = { type = "int", min = 3, max = 50 }

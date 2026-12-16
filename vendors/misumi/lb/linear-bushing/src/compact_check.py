@@ -77,6 +77,7 @@ def check(part, design, out, measure=None):
         length, span, width = (float(part.spec[k]) for k in
                                ('length', 'groove_span', 'groove_w'))
         radial = (float(part.spec['groove_d']) + float(part.spec['outer_d'])) / 4
+        length -= float(part.spec.get('length_minus') or 0)/2
         first, last = (length-span)/2, (length+span)/2
         for a, b in ((first-width, first), (last, last+width), (first, last)):
             commands.append({'command': 'inspect.measure', 'params': {'items': [
@@ -110,7 +111,12 @@ def check(part, design, out, measure=None):
         center = (lo[axis] + hi[axis])/2 if lo and hi else None
         rows.num('outside center ' + label, 0, center, .005, 'S3 p.376',
                  'Nominal sleeve datum; physical eccentricity remains a declared GAP.')
-    rows.num('simplified sleeve volume', sleeve_volume(part.spec),
+    # Envelope bands are checked separately. Use the measured envelope
+    # for this exact geometry consistency check, not nominal catalog edges.
+    measured_spec = dict(part.spec)
+    if lo and hi:
+        measured_spec.update(length=hi[0]-lo[0], outer_d=hi[1]-lo[1])
+    rows.num('simplified sleeve volume', sleeve_volume(measured_spec),
              body.get('volume_mm3'), max(.00005, sleeve_volume(part.spec)*1e-7), 'S3 p.376',
              'Exact annular sleeve less two retaining grooves and outer end chamfers; excludes '
              'seals and rolling elements. Geometry consistency only; not a mass check.')
@@ -150,12 +156,13 @@ def check(part, design, out, measure=None):
                                              ('groove_span', 'groove_span'))):
             dimension(rows, part, name, key,
                       distances[index] if index < len(distances) else None)
-        expected_land = (float(part.spec['length']) - float(part.spec['groove_span']))/2 - float(part.spec['groove_w'])
+        measured_length = hi[0]-lo[0] if lo and hi else float(part.spec['length'])
+        expected_land = (measured_length - float(part.spec['groove_span']))/2 - float(part.spec['groove_w'])
         rows.num('groove_first_end_land', expected_land,
                  distances[3] if len(distances) > 3 else None, .005, 'S3 p.376',
-                 'Nominal layout consistency: centered groove pair gives (L-B)/2-W; '
+                 'Layout check: centered groove pair gives (measured length-B)/2-W; '
                  'derived from printed dimensions, not an additional catalog tolerance.')
-    chamfers = end_chamfers(result[2], length, (hi[1]-lo[1])/2 if lo and hi else None)
+    chamfers = end_chamfers(result[2], hi[0]-lo[0] if lo and hi else 0, (hi[1]-lo[1])/2 if lo and hi else None)
     for label, legs in zip(('first', 'last'), chamfers):
         if legs is None:
             rows.rows.append(('GAP', 'end_c ' + label, part.spec['end_c'], '-', '',
