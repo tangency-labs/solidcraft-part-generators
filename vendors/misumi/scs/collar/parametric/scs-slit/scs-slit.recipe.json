@@ -163,15 +163,47 @@
       "command": "solid.cylinder",
       "params": {
         "diameter": "outer_d",
-        "height": "width",
+        "height": "width-2*edge_c",
+        "base": [
+          0,
+          0,
+          "edge_c"
+        ],
+        "axis": "Z",
+        "name": "CollarBlank",
+        "body_name": "Collar"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "OuterChamferBottom",
+        "diameter": "outer_d-2*edge_c",
+        "top_diameter": "outer_d",
+        "height": "edge_c",
         "base": [
           0,
           0,
           0
         ],
         "axis": "Z",
-        "name": "CollarBlank",
-        "body_name": "Collar"
+        "operation": "add"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "OuterChamferTop",
+        "diameter": "outer_d",
+        "top_diameter": "outer_d-2*edge_c",
+        "height": "edge_c",
+        "base": [
+          0,
+          0,
+          "width-edge_c"
+        ],
+        "axis": "Z",
+        "operation": "add"
       }
     },
     {
@@ -190,33 +222,35 @@
       }
     },
     {
-      "command": "solid.chamfer",
+      "command": "solid.cone",
       "params": {
-        "edges": [
-          [
-            "outer_d/2",
-            0,
-            0
-          ],
-          [
-            "outer_d/2",
-            0,
-            "width"
-          ],
-          [
-            "shaft_bore_d/2",
-            0,
-            0
-          ],
-          [
-            "shaft_bore_d/2",
-            0,
-            "width"
-          ]
+        "name": "BoreChamferBottom",
+        "diameter": "shaft_bore_d+2*edge_c+2",
+        "top_diameter": "shaft_bore_d",
+        "height": "edge_c+1",
+        "base": [
+          0,
+          0,
+          -1
         ],
-        "distance": "edge_c",
-        "body": "Collar",
-        "tangent_chain": false
+        "axis": "Z",
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "BoreChamferTop",
+        "diameter": "shaft_bore_d",
+        "top_diameter": "shaft_bore_d+2*edge_c+2",
+        "height": "edge_c+1",
+        "base": [
+          0,
+          0,
+          "width-edge_c"
+        ],
+        "axis": "Z",
+        "operation": "cut"
       }
     },
     {
