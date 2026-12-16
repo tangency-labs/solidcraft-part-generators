@@ -577,6 +577,10 @@ def within(point, polygon):
 class Fit(unittest.TestCase):
     """Every size: features stay inside their bodies and clear of each other."""
 
+    def test_recipe_byte_limit(self):
+        for design in DESIGNS.values():
+            self.assertLess((GEN / 'parametric' / design / f'{design}.recipe.json').stat().st_size, 190000)
+
     def test_no_fillets(self):
         for design in DESIGNS.values():
             self.assertFalse(any(c['command'] == 'sketch.fillet' for c in recipe(design)))
@@ -607,7 +611,9 @@ class Fit(unittest.TestCase):
         n = layout.block(model, seal)
         rail = reader.RAILS[spec['size']]
         rail_width, rail_height, strip = (float(rail[k]) for k in ('WR', 'HR', 'HC'))
-        channel_top, channel_half = 1.028*rail_height, 1.044*rail_width/2
+        channel_top = rail_height + .3
+        channel_half = rail_width/2 + .3
+        self.assertGreater(n['blk_top'] - n['blk_bot'] - channel_top, 0)
         cap = (n['blk_len'] - n['body_len'])/2
         self.assertGreater(cap - n['stack_t'], n['port_l'] + n['port_dia']/2)
         self.assertGreater(channel_top, strip)
@@ -622,7 +628,7 @@ class Fit(unittest.TestCase):
         self.assertGreater(port - n['port_dia']/2, n['stack_t'])
         self.assertGreater(n['blk_top'] - n['nip_h'] - n['nip_dia']/2, strip)
         self.assertLess(n['blk_top'] - n['port_h'] + n['port_dia']/2, n['cap_top'])
-        self.assertGreater(n['blk_top'] - n['side_t'], n['blk_bot'] + n['wing'])
+        self.assertGreater(n['blk_top'] - n['side_t'], n['blk_bot'] + n['wing_z'])
         if model[3] == 'W':
             self.assertGreater(n['flange_t'], n['side_t'])
             self.assertGreater((n['pitch_b'] - n['relief_dia'])/2, channel_half)

@@ -28,7 +28,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S179 | HIWIN Linear Guideway G99TE24-2410 (2024), tables 2-10-15 through 2-10-17, dust protection | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 179; PDF page index 181; parenthesized lengths include screws and seal lips |
 | S174 | HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-4, table 2-10-1 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 174; PDF page index 176; rail length range 100–4000 mm |
 
-79 cited rows (1 approximate, 77 labelled, 1 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+80 cited rows (1 approximate, 77 labelled, 2 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -109,19 +109,22 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 75 | end seal thickness t1 | 15, 20, 25 = 2.2; 30 = 2.4; 35 = 2.5; 45, 55 = 3.6; 65 = 4.4 | S179 | 179, table 2-10-15 | labelled |
 | 76 | scraper thickness t2 | 15, 20, 25 = 1.0; 30, 35, 45, 55, 65 = 1.5 | S179 | 179, table 2-10-16 | labelled |
 | 77 | installation H1 | 15 = 4; 20 = 5; 25 = 5.5; 30 = 6; 35 = 6.5; 45 = 8; 55 = 10; 65 = 12 | S182 | 182, table 2-10-21 | labelled |
-| 78 | rail raceway profile and block channel, fractions of the drawn section | data/profile.csv | S183 | 183, end view | measured |
+| 78 | rail raceway profile and block channel, fractions of the drawn section | data/profile.csv; data/channel.csv | S183 | 183, end view | measured |
 | 79 | end cap, seal outline, grease fitting, lube port and bolt relief diameters, side chamfers, cover strip width, flange center-row hole depth, block gap |  |  |  | approximate |
+| 80 | block upper corner chamfers and flange underside chamfer | data/corners.csv | S183;S184;S185 | 183-185, end views | measured |
 
 Data tables (every row cites a source id and page):
 
 - `data/blocks.csv`: 43 rows
+- `data/channel.csv`: 8 rows
+- `data/corners.csv`: 3 rows
 - `data/installation.csv`: 8 rows
 - `data/profile.csv`: 22 rows
 - `data/protection-lengths.csv`: 60 rows
 - `data/protection-thickness.csv`: 8 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:7bcf0e9a61a9ccb2640d4fa162e6bcf146d30d6748c6433f0702a0fb461e48d5` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:fb68aba7e2a57fbdc6bd148aeb1debaafbb7e04bc26826e878e1ddddf8745ed4` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -130,7 +133,7 @@ Sources hash: `sha256:7bcf0e9a61a9ccb2640d4fa162e6bcf146d30d6748c6433f0702a0fb46
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 17.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (78 rows agree, 0 corrected). NOT counted: rows not signed off: 78.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (78 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 80; rows not signed off: 78.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -151,7 +154,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.crg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:7bcf0e9a61a9ccb2640d4fa162e6bcf146d30d6748c6433f0702a0fb461e48d5"
+  "sources_hash": "sha256:fb68aba7e2a57fbdc6bd148aeb1debaafbb7e04bc26826e878e1ddddf8745ed4"
 }
 ```
 

@@ -4,11 +4,19 @@ The checker never uses these: it measures the model against the catalog
 tables. They serve the offline tests (the parts must fit together for every
 size) since the Rhai reader only runs inside SolidCraft.
 """
+import csv
+from .guideway import DATA
+
+with (DATA / "channel.csv").open(newline="") as stream:
+    CHANNEL = {r["size"]: r for r in csv.DictReader(stream)}
+with (DATA / 'corners.csv').open(newline='') as stream:
+    CORNERS = {r['family']: r for r in csv.DictReader(stream)}
+
 from .guideway import BLOCKS, RAILS, PROTECTION_LENGTHS, PROTECTION_THICKNESS, standard_rail_layout
 
 # Appearance ratios shared with generator.rhai. None is a catalog dimension.
 INSET = .007       # side relief below T, per width W
-WING = .12         # flange wing chamfer, per width W
+WING = .124615         # flange wing chamfer, per width W
 STRIP = .9         # cover strip width, per rail width WR
 RELIEF = 1.6       # bolt relief under a flange, per nominal M
 NIPPLE = .12       # grease nipple diameter, per end cap width
@@ -18,6 +26,7 @@ PORT = .09         # lube port diameter, per end cap width
 def rail(size, length=None):
     spec = {k: float(v) for k, v in RAILS[size].items() if k in ('WR', 'HR', 'HC', 'D', 'h', 'd', 'P', 'E')}
     values = {'rail_w': spec['WR'], 'rail_h': spec['HR']}
+    values.update({k: float(v) for k, v in CHANNEL[size].items() if k.startswith(('cy', 'cz'))})
     if length is not None:
         values.update(rail_len=length, strip_h=spec['HC'], strip_w=STRIP*spec['WR'], cb_dia=spec['D'],
                       cb_depth=spec['h'], bolt_dia=spec['d'], hole_pitch=spec['P'], hole_end=spec['E'],
@@ -33,6 +42,8 @@ def block(model, protection='SS'):
     cap = float(BLOCKS[f'CRGH{size}CA']['W'])
     depth = float(row['T1'] if flange else row['tap_depth'])
     return {
+        'corner_y': float(CORNERS[model[:4]]['y_ratio'])*n['W'],
+        'corner_z': float(CORNERS[model[:4]]['z_ratio'])*n['H'],
         'blk_len': float(PROTECTION_LENGTHS['CRG' + size + model[-2], protection]['L']),
         'seal_t': float(PROTECTION_THICKNESS[size]['t1']), 'max_len': float(PROTECTION_LENGTHS['CRG' + size + model[-2], protection]['maximum_L']),
         'scraper_t': float(PROTECTION_THICKNESS[size]['t2']),
@@ -40,6 +51,7 @@ def block(model, protection='SS'):
         'body_len': n['L1'], 'blk_w': n['W'], 'cap_w': cap, 'blk_top': n['H'], 'blk_bot': n['H1'],
         'cap_top': float(BLOCKS[f'CRGW{size}CC']['H']), 'side_t': n['T'],
         'flange_t': depth if flange else n['T'], 'inset': INSET*n['W'],
+        'wing_z': float(CORNERS[model[:4]]['wing_z_ratio'])*n['H'] if flange else INSET*n['W'],
         'wing': (WING if flange else INSET)*n['W'], 'tap_dia': n['nominal_M'], # A flange hole runs on into the relief, so no faces coincide.
         'outer_depth': depth + .5 if flange else depth,
         'mid_depth': n['T'] if flange else depth, 'pitch_b': n['B'], 'pitch_c': n['C'],

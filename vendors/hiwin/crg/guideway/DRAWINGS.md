@@ -76,3 +76,25 @@ and visual review still require CI or an authorized SolidCraft proof run.
 | CRGR45 | 183 | 0.782189 | 0.828213 | 0.944429 | 0.319616 | 0.301855 |
 | CRGR55 | 183 | 0.664123 | 0.715275 | 0.928486 | 0.376436 | 0.349516 |
 | CRGR65 | 183 | 0.558706 | 0.593813 | 0.940879 | 0.447462 | 0.421008 |
+
+## Channel clearance and corner correction
+
+`data/channel.csv` replaces the earlier channel fractions in `profile.csv`.
+Coordinates are in millimeters. Starting from the p.183 rail readings, the
+principal right flank vertices (Y/WR, Z/HR) are (0.5, 0.288),
+(0.3235, 0.472), (0.3235, 0.714), (0.5, 0.915), (0.5, 0.970),
+(0.473, 1). The principal flanks enclose the small raceway lips. Offset
+adjacent lines outward by 0.3 mm along their unit normals and intersect them;
+the final line is the roof Z = HR + 0.3 mm. Mirror across Y = 0.
+The lower wall extends through H1. This clearance is an allowance, not a
+printed dimension. W, H, H1, T, mounting locations, WR and HR stay fixed.
+
+`data/corners.csv` records the upper outer chamfer axis ratios from each
+family's vector end view. They use separate printed W/H scales, like the
+proof overlay; the schematic is not a configured drawing for each size.
+The flange underside uses separate drawn horizontal and vertical chamfer ratios:
+5.8569/47 and 6.2308/24. The schematic bottom is 3.2499 mm when calibrated
+to CRGW15 W/H, versus printed H1 = 4 mm; printed H1 wins. The chamfer
+therefore starts at H1 and does not lower the printed bottom to the schematic.
+New real-model overlays and replies are required before claiming an improved
+outline distance or replacing the prior measurement fixtures.

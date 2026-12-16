@@ -169,6 +169,18 @@ fn rail_values(values, item) {
     let size = item.size;
     values = put(values, "rail_w", num(table("rails", size, "WR")));
     values = put(values, "rail_h", num(table("rails", size, "HR")));
+    values = put(values, "cy0", num(table("sizes", size, "cy0")));
+    values = put(values, "cz0", num(table("sizes", size, "cz0")));
+    values = put(values, "cy1", num(table("sizes", size, "cy1")));
+    values = put(values, "cz1", num(table("sizes", size, "cz1")));
+    values = put(values, "cy2", num(table("sizes", size, "cy2")));
+    values = put(values, "cz2", num(table("sizes", size, "cz2")));
+    values = put(values, "cy3", num(table("sizes", size, "cy3")));
+    values = put(values, "cz3", num(table("sizes", size, "cz3")));
+    values = put(values, "cy4", num(table("sizes", size, "cy4")));
+    values = put(values, "cz4", num(table("sizes", size, "cz4")));
+    values = put(values, "cy5", num(table("sizes", size, "cy5")));
+    values = put(values, "cz5", num(table("sizes", size, "cz5")));
     values
 }
 fn rail_hole_values(values, item) {
@@ -206,14 +218,18 @@ fn block_values(values, item) {
     let cap_high = num(table("sizes", size, "cap_top"));
     let key = size + model.sub_string(model.len() - 2, 1) + "_" + item.protection;
     let overall = num(table("lengths", key, "L"));
+    values = put(values, "corner_y", num(table("corners", model.sub_string(0, 4), "y_ratio")) * width);
+    values = put(values, "corner_z", num(table("corners", model.sub_string(0, 4), "z_ratio")) * num(table("blocks", model, "H")));
     let inset = 0.007 * width;
     let wing = inset;
+    let wing_z = inset;
     let outer_depth = 0.0;
     let mid_depth = 0.0;
     let mid_pitch = pitch;
     let flange_t = side;
     if flange {
-        wing = 0.12 * width;
+        wing = num(table("corners", "CRGW", "wing_y_ratio")) * width;
+        wing_z = num(table("corners", "CRGW", "wing_z_ratio")) * num(table("blocks", model, "H"));
         flange_t = parse_float(table("blocks", model, "T1").to_string());
         mid_pitch = parse_float(table("blocks", model, "C1").to_string());
         outer_depth = flange_t + 0.5;
@@ -241,6 +257,7 @@ fn block_values(values, item) {
     values = put(values, "flange_t", flange_t);
     values = put(values, "inset", inset);
     values = put(values, "wing", wing);
+    values = put(values, "wing_z", wing_z);
     values = put(values, "tap_dia", tap);
     values = put(values, "outer_depth", outer_depth);
     values = put(values, "mid_depth", mid_depth);

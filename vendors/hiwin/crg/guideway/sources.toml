@@ -663,11 +663,11 @@ status = "labelled"
 [[dimension]]
 id = 78
 item = "rail raceway profile and block channel, fractions of the drawn section"
-value = "data/profile.csv"
+value = "data/profile.csv; data/channel.csv"
 source = ["S183"]
 page = "183, end view"
 status = "measured"
-note = "Drawn-only, appearance."
+note = "Drawn-only rail section. Channel coordinates offset the principal rail flanks by 0.3 mm normal clearance; the roof is HR + 0.3 mm. Clearance is a modeling allowance, not a printed catalog dimension. The small raceway lip details are enclosed by the principal flanks."
 
 [[dimension]]
 id = 79
@@ -677,3 +677,12 @@ source = []
 page = ""
 status = "approximate"
 note = "Not catalog dimensions."
+
+[[dimension]]
+id = 80
+item = "block upper corner chamfers and flange underside chamfer"
+value = "data/corners.csv"
+source = ["S183", "S184", "S185"]
+page = "183-185, end views"
+status = "measured"
+note = "Drawn-only axis ratios, not printed dimensions. CRGH15: 0.7286 mm horizontal, 0.7637 mm vertical; CRGL30: 1.2861 mm horizontal, 1.3120 mm vertical; CRGW15: 0.8458 mm horizontal, 0.8998 mm vertical. Scaled per family by printed W and H. Flange underside: 5.8569 mm horizontal, 6.2308 mm vertical at W=47/H=24; bottom remains printed H1=4 despite schematic 3.2499."
