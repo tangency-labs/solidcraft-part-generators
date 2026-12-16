@@ -3,7 +3,7 @@ name = "HIWIN CG heavy-load ball linear guideway"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.57.0"
-preview_code = "CGH15CAZ0C"
+preview_code = "CGH25CA2R400ZAC"
 
 [entry]
 parse = "guideway:parse"
