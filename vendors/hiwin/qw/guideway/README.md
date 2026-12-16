@@ -14,7 +14,7 @@ endorsed or checked by HIWIN. It has no SolidCraft check results yet, so it is n
 Sizes are 17, 21, 27 and 35.
 
 Refused, with the rule named in the message: special blocks and rails (`E`), bottom-mounted rails (`T`, no hole
-dimensions are printed), lengths outside 100-4000 mm (p.128), lengths whose end hole would break out of the rail,
+dimensions are printed), lengths outside 100-4000 mm (pp.121,128), lengths whose end hole would break out of the rail,
 dust protection on a rail, `RC` on a block, `SP`/`UP`/`ZB` on interchangeable parts, and more blocks than fit on
 the rail.
 
@@ -37,6 +37,12 @@ clearance under the flange and the joint grooves are approximate.
 
 Not modeled: seals and scrapers (p.125), the optional top lubrication recess (p.124), reinforced caps, drill points.
 The installation limits on p.127 describe the mating support, not this part.
+
+## Independent review status
+
+The independent catalog review is blocked by four printed K1 dimension conflicts on pp.129-130.
+`review.toml` records these as disputed and leaves appearance coordinates unsigned. These are
+printed-dimension conflicts under `docs/review.md`, requiring maintainer resolution before sign-off.
 
 ## Declared conflicts and gaps
 

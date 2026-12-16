@@ -1,5 +1,7 @@
 """Offline QW catalog transcription and grammar checks (standard library only)."""
 import copy
+import csv
+import tomllib
 import dataclasses
 import importlib.util
 import json
@@ -17,6 +19,19 @@ SPEC.loader.exec_module(qw)
 
 
 class QWCatalogueTests(unittest.TestCase):
+    def test_data_source_ids_have_catalog_citations(self):
+        directory = ROOT / 'vendors/hiwin/qw/guideway'
+        sources = tomllib.loads((directory / 'sources.toml').read_text())
+        citations = {s['id']: s for s in sources['source']}
+        self.assertEqual(len(citations), len(sources['source']))
+        for table in (directory / 'data').glob('*.csv'):
+            with table.open(newline='') as stream:
+                for row in csv.DictReader(stream):
+                    with self.subTest(table=table.name, row=row):
+                        self.assertIn(row['source'], citations)
+                        self.assertEqual(row['page'], citations[row['source']]['pages'])
+        self.assertEqual(citations['S124']['pages'], '124')
+
     def test_all_sizes_and_types(self):
         for size in qw.RAILS:
             for typ, mounting in [('H', 'A'), ('W', 'C')]:
