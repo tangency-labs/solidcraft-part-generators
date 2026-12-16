@@ -4772,3 +4772,2004 @@ shared_distance = 100
 columns = {"lengths" = "L"}
 rules = {"lengths" = {"list_values" = true}}
 row_filter = {"type" = ["HFS6"], "profiles" = ["606030"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFS5"], "profiles" = ["2020|2040|4040"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFS5"], "profiles" = ["2020|2040|4040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFSB5"], "profiles" = ["2020|2040|4040"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSB5"], "profiles" = ["2020|2040|4040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["CAF5"], "profiles" = ["2020|2040|4040"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["CAF5"], "profiles" = ["2020|2040|4040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF5"
+key_header = "Type"
+region = [0, 521.3476016999999, 550, 642.3476016999999]
+header_y = [626.1476016999999, 626.5476017]
+body_y = [521.3476016999999, 625.3476016999999]
+key_x = [288.74792189999994, 288.9479219]
+body_x = [338.608994, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [629.2579999999999, 629.458]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["CAF5"], "profiles" = ["2020|2040|4040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSY5"
+key_header = "Type"
+region = [0, 521.3476016999999, 550, 642.3476016999999]
+header_y = [626.1476016999999, 626.5476017]
+body_y = [521.3476016999999, 625.3476016999999]
+key_x = [288.74792189999994, 288.9479219]
+body_x = [338.608994, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [629.2579999999999, 629.458]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSY5"], "profiles" = ["2020"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+body_y = [560.2764, 664.2764]
+key_x = [878.7834, 878.9834000000001]
+body_x = [968.8144, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [669.7484, 669.9484]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFS5"], "profiles" = ["404020"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+body_y = [560.2764, 664.2764]
+key_x = [878.7834, 878.9834000000001]
+body_x = [968.8144, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [669.7484, 669.9484]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFS5"], "profiles" = ["404020"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S34"
+page = "S34 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS6"
+key_header = "Type"
+region = [0, 567.51213, 550, 688.51213]
+header_y = [672.3121299999999, 672.71213]
+body_y = [567.51213, 671.51213]
+key_x = [347.14369999999997, 347.3437]
+body_x = [398.31396, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.0207, 675.2207000000001]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFS6"], "profiles" = ["3030"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S34"
+page = "S34 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS6"
+key_header = "Type"
+region = [0, 567.51213, 550, 688.51213]
+header_y = [672.3121299999999, 672.71213]
+body_y = [567.51213, 671.51213]
+key_x = [347.14369999999997, 347.3437]
+body_x = [398.31396, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.0207, 675.2207000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFS6"], "profiles" = ["3030"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S34"
+page = "S34 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB6"
+key_header = "Type"
+region = [0, 567.51213, 550, 688.51213]
+header_y = [672.3121299999999, 672.71213]
+body_y = [567.51213, 671.51213]
+key_x = [347.14369999999997, 347.3437]
+body_x = [398.31396, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.0207, 675.2207000000001]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFSB6"], "profiles" = ["3030"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S34"
+page = "S34 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB6"
+key_header = "Type"
+region = [0, 567.51213, 550, 688.51213]
+header_y = [672.3121299999999, 672.71213]
+body_y = [567.51213, 671.51213]
+key_x = [347.14369999999997, 347.3437]
+body_x = [398.31396, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.0207, 675.2207000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSB6"], "profiles" = ["3030"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S34"
+page = "S34 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF6"
+key_header = "Type"
+region = [0, 567.51213, 550, 688.51213]
+header_y = [672.3121299999999, 672.71213]
+body_y = [567.51213, 671.51213]
+key_x = [347.14369999999997, 347.3437]
+body_x = [398.31396, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.0207, 675.2207000000001]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["CAF6"], "profiles" = ["3030"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S34"
+page = "S34 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF6"
+key_header = "Type"
+region = [0, 567.51213, 550, 688.51213]
+header_y = [672.3121299999999, 672.71213]
+body_y = [567.51213, 671.51213]
+key_x = [347.14369999999997, 347.3437]
+body_x = [398.31396, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.0207, 675.2207000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["CAF6"], "profiles" = ["3030"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S34"
+page = "S34 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSY6"
+key_header = "Type"
+region = [0, 567.51213, 550, 688.51213]
+header_y = [672.3121299999999, 672.71213]
+body_y = [567.51213, 671.51213]
+key_x = [347.14369999999997, 347.3437]
+body_x = [398.31396, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.0207, 675.2207000000001]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFSY6"], "profiles" = ["3030"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S34"
+page = "S34 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSY6"
+key_header = "Type"
+region = [0, 567.51213, 550, 688.51213]
+header_y = [672.3121299999999, 672.71213]
+body_y = [567.51213, 671.51213]
+key_x = [347.14369999999997, 347.3437]
+body_x = [398.31396, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.0207, 675.2207000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSY6"], "profiles" = ["3030"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S36"
+page = "S36 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB6"
+key_header = "Type"
+region = [0, 567.65387, 550, 688.65387]
+header_y = [672.4538699999999, 672.85387]
+body_y = [567.65387, 671.65387]
+key_x = [315.9633630000001, 316.1633630000001]
+body_x = [368.5486624, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.2822, 675.4822]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFSB6"], "profiles" = ["3060"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S36"
+page = "S36 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB6"
+key_header = "Type"
+region = [0, 567.65387, 550, 688.65387]
+header_y = [672.4538699999999, 672.85387]
+body_y = [567.65387, 671.65387]
+key_x = [315.9633630000001, 316.1633630000001]
+body_x = [368.5486624, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.2822, 675.4822]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSB6"], "profiles" = ["3060"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S36"
+page = "S36 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF6"
+key_header = "Type"
+region = [0, 567.65387, 550, 688.65387]
+header_y = [672.4538699999999, 672.85387]
+body_y = [567.65387, 671.65387]
+key_x = [315.9633630000001, 316.1633630000001]
+body_x = [368.5486624, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.2822, 675.4822]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["CAF6"], "profiles" = ["3060"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S36"
+page = "S36 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF6"
+key_header = "Type"
+region = [0, 567.65387, 550, 688.65387]
+header_y = [672.4538699999999, 672.85387]
+body_y = [567.65387, 671.65387]
+key_x = [315.9633630000001, 316.1633630000001]
+body_x = [368.5486624, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.2822, 675.4822]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["CAF6"], "profiles" = ["3060"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S37"
+page = "S37 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS8"
+key_header = "Type"
+region = [0, 568.2917299999999, 550, 689.2917299999999]
+header_y = [673.0917299999999, 673.49173]
+body_y = [568.2917299999999, 672.2917299999999]
+key_x = [315.48999999999995, 315.69]
+body_x = [379.31006, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.7076, 675.9076]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFS8"], "profiles" = ["84040|84080|88080|840160|880160|8808040"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S37"
+page = "S37 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS8"
+key_header = "Type"
+region = [0, 568.2917299999999, 550, 689.2917299999999]
+header_y = [673.0917299999999, 673.49173]
+body_y = [568.2917299999999, 672.2917299999999]
+key_x = [315.48999999999995, 315.69]
+body_x = [379.31006, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.7076, 675.9076]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFS8"], "profiles" = ["84040|84080|88080|840160|880160|8808040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S37"
+page = "S37 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB8"
+key_header = "Type"
+region = [0, 568.2917299999999, 550, 689.2917299999999]
+header_y = [673.0917299999999, 673.49173]
+body_y = [568.2917299999999, 672.2917299999999]
+key_x = [315.48999999999995, 315.69]
+body_x = [379.31006, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.7076, 675.9076]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFSB8"], "profiles" = ["84040|84080|88080|880160"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S37"
+page = "S37 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB8"
+key_header = "Type"
+region = [0, 568.2917299999999, 550, 689.2917299999999]
+header_y = [673.0917299999999, 673.49173]
+body_y = [568.2917299999999, 672.2917299999999]
+key_x = [315.48999999999995, 315.69]
+body_x = [379.31006, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.7076, 675.9076]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSB8"], "profiles" = ["84040|84080|88080|880160"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S37"
+page = "S37 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF8"
+key_header = "Type"
+region = [0, 568.2917299999999, 550, 689.2917299999999]
+header_y = [673.0917299999999, 673.49173]
+body_y = [568.2917299999999, 672.2917299999999]
+key_x = [315.48999999999995, 315.69]
+body_x = [379.31006, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.7076, 675.9076]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["CAF8"], "profiles" = ["84040|84080|88080"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S37"
+page = "S37 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF8"
+key_header = "Type"
+region = [0, 568.2917299999999, 550, 689.2917299999999]
+header_y = [673.0917299999999, 673.49173]
+body_y = [568.2917299999999, 672.2917299999999]
+key_x = [315.48999999999995, 315.69]
+body_x = [379.31006, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.7076, 675.9076]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["CAF8"], "profiles" = ["84040|84080|88080"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S37"
+page = "S37 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSY8"
+key_header = "Type"
+region = [0, 568.2917299999999, 550, 689.2917299999999]
+header_y = [673.0917299999999, 673.49173]
+body_y = [568.2917299999999, 672.2917299999999]
+key_x = [315.48999999999995, 315.69]
+body_x = [379.31006, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.7076, 675.9076]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFSY8"], "profiles" = ["84040"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S37"
+page = "S37 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSY8"
+key_header = "Type"
+region = [0, 568.2917299999999, 550, 689.2917299999999]
+header_y = [673.0917299999999, 673.49173]
+body_y = [568.2917299999999, 672.2917299999999]
+key_x = [315.48999999999995, 315.69]
+body_x = [379.31006, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.7076, 675.9076]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSY8"], "profiles" = ["84040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC575"
+page = "TC575 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS6"
+key_header = "Type"
+region = [550, 515.9909000000001, 1100, 636.9909000000001]
+header_y = [620.7909000000001, 621.1909000000002]
+body_y = [515.9909000000001, 619.9909000000001]
+key_x = [794.8764, 795.0764]
+body_x = [863.912846, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [625.0366, 625.2366000000001]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFS6"], "profiles" = ["6060"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC575"
+page = "TC575 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS6"
+key_header = "Type"
+region = [550, 515.9909000000001, 1100, 636.9909000000001]
+header_y = [620.7909000000001, 621.1909000000002]
+body_y = [515.9909000000001, 619.9909000000001]
+key_x = [794.8764, 795.0764]
+body_x = [863.912846, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [625.0366, 625.2366000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFS6"], "profiles" = ["6060"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC575"
+page = "TC575 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB6"
+key_header = "Type"
+region = [0, 520.2137041999999, 550, 641.2137041999999]
+header_y = [625.0137041999999, 625.4137042]
+body_y = [520.2137041999999, 624.2137041999999]
+key_x = [270.6085999999999, 270.80859999999996]
+body_x = [309.45606669999995, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [628.5493, 628.7493000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSB6"], "profiles" = ["6060"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC575"
+page = "TC575 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF6"
+key_header = "Type"
+region = [0, 520.2137041999999, 550, 641.2137041999999]
+header_y = [625.0137041999999, 625.4137042]
+body_y = [520.2137041999999, 624.2137041999999]
+key_x = [270.6085999999999, 270.80859999999996]
+body_x = [309.45606669999995, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [628.5493, 628.7493000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["CAF6"], "profiles" = ["6060"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC633"
+page = "TC633 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS8"
+key_header = "Type"
+region = [0, 568.22073, 550, 689.22073]
+header_y = [673.02073, 673.42073]
+body_y = [568.22073, 672.22073]
+key_x = [312.5658606, 312.76586060000005]
+body_x = [376.38086, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.7293, 675.9293]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFS8"], "profiles" = ["84040|84080|88080|840160|880160|8808040"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC633"
+page = "TC633 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS8"
+key_header = "Type"
+region = [0, 568.22073, 550, 689.22073]
+header_y = [673.02073, 673.42073]
+body_y = [568.22073, 672.22073]
+key_x = [312.5658606, 312.76586060000005]
+body_x = [376.38086, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.7293, 675.9293]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFS8"], "profiles" = ["84040|84080|88080|840160|880160|8808040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC633"
+page = "TC633 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB8"
+key_header = "Type"
+region = [0, 568.22073, 550, 689.22073]
+header_y = [673.02073, 673.42073]
+body_y = [568.22073, 672.22073]
+key_x = [312.57082119999995, 312.7708212]
+body_x = [376.38086, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.7293, 675.9293]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFSB8"], "profiles" = ["84040|84080|88080|880160"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC633"
+page = "TC633 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB8"
+key_header = "Type"
+region = [0, 568.22073, 550, 689.22073]
+header_y = [673.02073, 673.42073]
+body_y = [568.22073, 672.22073]
+key_x = [312.57082119999995, 312.7708212]
+body_x = [376.38086, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.7293, 675.9293]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSB8"], "profiles" = ["84040|84080|88080|880160"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC633"
+page = "TC633 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF8"
+key_header = "Type"
+region = [0, 568.22073, 550, 689.22073]
+header_y = [673.02073, 673.42073]
+body_y = [568.22073, 672.22073]
+key_x = [312.57082119999995, 312.7708212]
+body_x = [376.38086, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [675.7293, 675.9293]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["CAF8"], "profiles" = ["84040|84080|88080"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC633"
+page = "TC633 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF8"
+key_header = "Type"
+region = [0, 568.22073, 550, 689.22073]
+header_y = [673.02073, 673.42073]
+body_y = [568.22073, 672.22073]
+key_x = [312.57082119999995, 312.7708212]
+body_x = [376.38086, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [675.7293, 675.9293]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["CAF8"], "profiles" = ["84040|84080|88080"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC635"
+page = "TC635 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS8"
+key_header = "Type"
+region = [0, 566.0041042, 550, 687.0041042]
+header_y = [670.8041042, 671.2041042000001]
+body_y = [566.0041042, 670.0041042]
+key_x = [317.381537, 317.581537]
+body_x = [400.09063330000004, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [674.3397, 674.5397]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFS8"], "profiles" = ["84040|84080|88080|840160|880160|8808040"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC635"
+page = "TC635 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS8"
+key_header = "Type"
+region = [0, 566.0041042, 550, 687.0041042]
+header_y = [670.8041042, 671.2041042000001]
+body_y = [566.0041042, 670.0041042]
+key_x = [317.381537, 317.581537]
+body_x = [400.09063330000004, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [674.3397, 674.5397]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFS8"], "profiles" = ["84040|84080|88080|840160|880160|8808040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC635"
+page = "TC635 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB8"
+key_header = "Type"
+region = [0, 566.0041042, 550, 687.0041042]
+header_y = [670.8041042, 671.2041042000001]
+body_y = [566.0041042, 670.0041042]
+key_x = [317.3815370000001, 317.58153700000014]
+body_x = [400.09063330000004, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [674.3397, 674.5397]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFSB8"], "profiles" = ["84040|84080|88080|880160"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC635"
+page = "TC635 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB8"
+key_header = "Type"
+region = [0, 566.0041042, 550, 687.0041042]
+header_y = [670.8041042, 671.2041042000001]
+body_y = [566.0041042, 670.0041042]
+key_x = [317.3815370000001, 317.58153700000014]
+body_x = [400.09063330000004, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [674.3397, 674.5397]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSB8"], "profiles" = ["84040|84080|88080|880160"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC635"
+page = "TC635 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF8"
+key_header = "Type"
+region = [0, 566.0041042, 550, 687.0041042]
+header_y = [670.8041042, 671.2041042000001]
+body_y = [566.0041042, 670.0041042]
+key_x = [317.3815370000001, 317.58153700000014]
+body_x = [400.09063330000004, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [674.3397, 674.5397]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["CAF8"], "profiles" = ["84040|84080|88080"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC635"
+page = "TC635 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF8"
+key_header = "Type"
+region = [0, 566.0041042, 550, 687.0041042]
+header_y = [670.8041042, 671.2041042000001]
+body_y = [566.0041042, 670.0041042]
+key_x = [317.3815370000001, 317.58153700000014]
+body_x = [400.09063330000004, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [674.3397, 674.5397]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["CAF8"], "profiles" = ["84040|84080|88080"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC635"
+page = "TC635 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS8"
+key_header = "Type"
+region = [550, 564.5868416999999, 1100, 685.5868416999999]
+header_y = [669.3868416999999, 669.7868417]
+body_y = [564.5868416999999, 668.5868416999999]
+key_x = [833.2870369999999, 833.487037]
+body_x = [915.9960332999999, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [673.6311, 673.8311]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFS8"], "profiles" = ["84040|84080|88080|840160|880160|8808040"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC635"
+page = "TC635 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS8"
+key_header = "Type"
+region = [550, 564.5868416999999, 1100, 685.5868416999999]
+header_y = [669.3868416999999, 669.7868417]
+body_y = [564.5868416999999, 668.5868416999999]
+key_x = [833.2870369999999, 833.487037]
+body_x = [915.9960332999999, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [673.6311, 673.8311]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFS8"], "profiles" = ["84040|84080|88080|840160|880160|8808040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC635"
+page = "TC635 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB8"
+key_header = "Type"
+region = [550, 564.5868416999999, 1100, 685.5868416999999]
+header_y = [669.3868416999999, 669.7868417]
+body_y = [564.5868416999999, 668.5868416999999]
+key_x = [833.2870369999998, 833.4870369999999]
+body_x = [915.9960332999999, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [673.6311, 673.8311]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFSB8"], "profiles" = ["84040|84080|88080|880160"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC635"
+page = "TC635 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB8"
+key_header = "Type"
+region = [550, 564.5868416999999, 1100, 685.5868416999999]
+header_y = [669.3868416999999, 669.7868417]
+body_y = [564.5868416999999, 668.5868416999999]
+key_x = [833.2870369999998, 833.4870369999999]
+body_x = [915.9960332999999, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [673.6311, 673.8311]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFSB8"], "profiles" = ["84040|84080|88080|880160"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC637"
+page = "TC637 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS8"
+key_header = "Type"
+region = [0, 563.1694042, 550, 684.1694042]
+header_y = [667.9694042, 668.3694042000001]
+body_y = [563.1694042, 667.1694042]
+key_x = [327.58439999999996, 327.7844]
+body_x = [410.26257669999995, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [671.505, 671.705]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["HFS8"], "profiles" = ["84040|84080|88080|840160|880160|8808040"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "TC637"
+page = "TC637 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS8"
+key_header = "Type"
+region = [0, 563.1694042, 550, 684.1694042]
+header_y = [667.9694042, 668.3694042000001]
+body_y = [563.1694042, 667.1694042]
+key_x = [327.58439999999996, 327.7844]
+body_x = [410.26257669999995, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [671.505, 671.705]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["HFS8"], "profiles" = ["84040|84080|88080|840160|880160|8808040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S41"
+page = "2728 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "EFS6"
+key_header = "Type"
+region = [275, 620, 535, 670]
+header_y = [657, 659]
+header_bands = {"Type" = [662, 664]}
+body_y = [620, 650]
+key_x = [297, 298]
+shared_distance = 12
+anchors = ["Surface Treatment"]
+merged_columns = ["material_label"]
+row_filter = {"type" = ["EFS6"]}
+columns = {"material_label" = "Material"}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S41"
+page = "S41 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "EFS6"
+key_header = "Type"
+region = [0, 552.6762, 550, 673.6762]
+header_y = [657.4762, 657.8762]
+header_bands = {"Type" = [662.8682, 663.0682]}
+body_y = [552.6762, 656.6762]
+key_x = [297.09999999999997, 297.3]
+body_x = [396.9479, 550]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["EFS6"], "profiles" = ["E30300"]}
+merged_columns = ["surface"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S41"
+page = "S41 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "EFS6"
+key_header = "Type"
+region = [0, 552.6762, 550, 673.6762]
+header_y = [657.4762, 657.8762]
+header_bands = {"Type" = [662.8682, 663.0682]}
+body_y = [552.6762, 656.6762]
+key_x = [297.09999999999997, 297.3]
+body_x = [368.9479, 550]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["EFS6"], "profiles" = ["E30300"]}
+merged_columns = ["material_label"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S41"
+page = "S41 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "EFS6"
+key_header = "Type"
+region = [0, 552.6762, 550, 673.6762]
+header_y = [657.4762, 657.8762]
+header_bands = {"Type" = [662.8682, 663.0682]}
+body_y = [552.6762, 656.6762]
+key_x = [297.09999999999997, 297.3]
+body_x = [368.9479, 550]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["EFS6"], "profiles" = ["E30300"]}
+merged_columns = ["surface"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFS5"], "profiles" = ["2020|2040|4040"]}
+merged_columns = ["material_label"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFS5"], "profiles" = ["2020|2040|4040"]}
+merged_columns = ["surface"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFSB5"], "profiles" = ["2020|2040|4040"]}
+merged_columns = ["material_label"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFSB5"], "profiles" = ["2020|2040|4040"]}
+merged_columns = ["surface"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["CAF5"], "profiles" = ["2020|2040|4040"]}
+merged_columns = ["material_label"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["CAF5"], "profiles" = ["2020|2040|4040"]}
+merged_columns = ["surface"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "NFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [853, 1100]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["NFSB5"], "profiles" = ["2040|4040"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "NFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [853, 1100]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["NFSB5"], "profiles" = ["2040|4040"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "NFSB5"
+key_header = "Type"
+region = [0, 521.3476016999999, 550, 642.3476016999999]
+header_y = [626.1476016999999, 626.5476017]
+body_y = [521.3476016999999, 625.3476016999999]
+key_x = [288.74792189999994, 288.9479219]
+body_x = [363, 550]
+shared_distance = 100
+merged_columns = ["material_label"]
+anchors = ["Surface Treatment"]
+header_bands = {"Type" = [629.2579999999999, 629.458]}
+columns = {"material_label" = "Material"}
+row_filter = {"type" = ["NFSB5"], "profiles" = ["2020"]}
+rules = {"material_label" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 type table"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "NFSB5"
+key_header = "Type"
+region = [0, 521.3476016999999, 550, 642.3476016999999]
+header_y = [626.1476016999999, 626.5476017]
+body_y = [521.3476016999999, 625.3476016999999]
+key_x = [288.74792189999994, 288.9479219]
+body_x = [363, 550]
+shared_distance = 100
+merged_columns = ["surface"]
+anchors = ["Material"]
+header_bands = {"Type" = [629.2579999999999, 629.458]}
+columns = {"surface" = "Surface Treatment"}
+row_filter = {"type" = ["NFSB5"], "profiles" = ["2020"]}
+rules = {"surface" = {"multiline" = true}}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "NFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [853, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["NFSB5"], "profiles" = ["2040|4040"]}
+merged_columns = ["material_label"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "NFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [853, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["NFSB5"], "profiles" = ["2040|4040"]}
+merged_columns = ["surface"]
+
+[[table]]
+csv = "data/types.csv"
+source = "S31"
+page = "S31 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [0, 561.0611, 550, 682.0611]
+header_y = [665.8611, 666.2611]
+header_bands = {"Type" = [671.9371, 672.1371]}
+body_y = [561.0611, 665.0611]
+key_x = [344.5035, 344.7035]
+body_x = [401.7544, 550]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFS5"], "profiles" = ["2060|2080|4060|4080|2525|2550"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S31"
+page = "S31 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [0, 561.0611, 550, 682.0611]
+header_y = [665.8611, 666.2611]
+header_bands = {"Type" = [671.9371, 672.1371]}
+body_y = [561.0611, 665.0611]
+key_x = [344.5035, 344.7035]
+body_x = [401.7544, 550]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFS5"], "profiles" = ["2060|2080|4060|4080|2525|2550"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S31"
+page = "S31 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB5"
+key_header = "Type"
+region = [0, 561.0611, 550, 682.0611]
+header_y = [665.8611, 666.2611]
+header_bands = {"Type" = [671.9371, 672.1371]}
+body_y = [561.0611, 665.0611]
+key_x = [344.5035, 344.7035]
+body_x = [401.7544, 550]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFSB5"], "profiles" = ["2525|2550"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S31"
+page = "S31 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB5"
+key_header = "Type"
+region = [0, 561.0611, 550, 682.0611]
+header_y = [665.8611, 666.2611]
+header_bands = {"Type" = [671.9371, 672.1371]}
+body_y = [561.0611, 665.0611]
+key_x = [344.5035, 344.7035]
+body_x = [401.7544, 550]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFSB5"], "profiles" = ["2525|2550"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S31"
+page = "S31 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+key_x = [878.7834, 878.9834000000001]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFS5"], "profiles" = ["2060|2080|4060|4080|2525|2550"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [0, 561.0611, 550, 682.0611]
+header_y = [665.8611, 666.2611]
+header_bands = {"Type" = [671.9371, 672.1371]}
+body_y = [561.0611, 665.0611]
+key_x = [344.5035, 344.7035]
+body_x = [401.7544, 550]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFS5"], "profiles" = ["404020"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+key_x = [878.7834, 878.9834000000001]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFS5"], "profiles" = ["404020"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+key_x = [878.7834, 878.9834000000001]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFS5"], "profiles" = ["404020"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSR5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+key_x = [878.7834, 878.9834000000001]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFSR5"], "profiles" = ["R404020|R2020"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSR5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+key_x = [878.7834, 878.9834000000001]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFSR5"], "profiles" = ["R404020|R2020"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S41"
+page = "S41 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "EFS6"
+key_header = "Type"
+region = [0, 552.6762, 550, 673.6762]
+header_y = [657.4762, 657.8762]
+header_bands = {"Type" = [662.8682, 663.0682]}
+body_y = [552.6762, 656.6762]
+key_x = [297.09999999999997, 297.3]
+body_x = [368.9479, 550]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["EFS6"], "profiles" = ["E30300"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "NFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["NFSB5"], "profiles" = ["2020"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFS5"], "profiles" = ["2020|2040|4040"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFS5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFS5"], "profiles" = ["2020|2040|4040"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFSB5"], "profiles" = ["2020|2040|4040"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFSB5"], "profiles" = ["2020|2040|4040"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["CAF5"], "profiles" = ["2020|2040|4040"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["CAF5"], "profiles" = ["2020|2040|4040"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "NFSB5"
+key_header = "Type"
+region = [550, 517.6625042, 1100, 638.6625042]
+header_y = [622.4625041999999, 622.8625042]
+header_bands = {"Type" = [625.9981, 626.1981000000001]}
+body_y = [517.6625042, 621.6625042]
+key_x = [780.7006443999999, 780.9006443999999]
+body_x = [828.7191939999999, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["NFSB5"], "profiles" = ["2040|4040"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "NFSB5"
+key_header = "Type"
+region = [0, 521.3476016999999, 550, 642.3476016999999]
+header_y = [626.1476016999999, 626.5476017]
+header_bands = {"Type" = [629.2579999999999, 629.458]}
+body_y = [521.3476016999999, 625.3476016999999]
+key_x = [288.74792189999994, 288.9479219]
+body_x = [338.608994, 550]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["NFSB5"], "profiles" = ["2020"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "CAF5"
+key_header = "Type"
+region = [0, 521.3476016999999, 550, 642.3476016999999]
+header_y = [626.1476016999999, 626.5476017]
+header_bands = {"Type" = [629.2579999999999, 629.458]}
+body_y = [521.3476016999999, 625.3476016999999]
+key_x = [288.74792189999994, 288.9479219]
+body_x = [338.608994, 550]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["CAF5"], "profiles" = ["2020|2040|4040"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "HFSY5"
+key_header = "Type"
+region = [0, 521.3476016999999, 550, 642.3476016999999]
+header_y = [626.1476016999999, 626.5476017]
+header_bands = {"Type" = [629.2579999999999, 629.458]}
+body_y = [521.3476016999999, 625.3476016999999]
+key_x = [288.74792189999994, 288.9479219]
+body_x = [338.608994, 550]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFSY5"], "profiles" = ["2020"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = "S1 ruled type cells"
+pdf_page = 1
+key_template = "{type}"
+row_pattern = "NFSB5"
+key_header = "Type"
+region = [0, 521.3476016999999, 550, 642.3476016999999]
+header_y = [626.1476016999999, 626.5476017]
+header_bands = {"Type" = [629.2579999999999, 629.458]}
+body_y = [521.3476016999999, 625.3476016999999]
+key_x = [288.74792189999994, 288.9479219]
+body_x = [338.608994, 550]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["NFSB5"], "profiles" = ["2040|4040"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "HFS__A5"
+row_pattern = "HFS__A5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFS30A5"], "profiles" = ["30A20"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "HFS__A5"
+row_pattern = "HFS__A5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFS45A5"], "profiles" = ["45A20"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "HFS__A5"
+row_pattern = "HFS__A5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"material_label" = "Material"}
+anchors = ["Surface Treatment"]
+rules = {"material_label" = {"multiline" = true}}
+row_filter = {"type" = ["HFS60A5"], "profiles" = ["60A20"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "HFS__A5"
+row_pattern = "HFS__A5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFS30A5"], "profiles" = ["30A20"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "HFS__A5"
+row_pattern = "HFS__A5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFS45A5"], "profiles" = ["45A20"]}
+
+[[table]]
+csv = "data/types.csv"
+source = "S33"
+page = "S33 ruled type cells"
+pdf_page = 1
+key_template = "HFS__A5"
+row_pattern = "HFS__A5"
+key_header = "Type"
+region = [550, 560.2764, 1100, 681.2764]
+header_y = [665.0763999999999, 665.4764]
+header_bands = {"Type" = [669.7484, 669.9484]}
+body_y = [560.2764, 664.2764]
+body_x = [968.8144, 1100]
+shared_distance = 100
+columns = {"surface" = "Surface Treatment"}
+anchors = ["Material"]
+rules = {"surface" = {"multiline" = true}}
+row_filter = {"type" = ["HFS60A5"], "profiles" = ["60A20"]}
