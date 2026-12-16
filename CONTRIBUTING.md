@@ -139,7 +139,7 @@ tools/commit-scope origin/main..HEAD
 ```
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
-The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on the SolidCraft versions in `.github/solidcraft-versions.json`.
 Its spec-check matrix fails only for failed codes or tool errors, and uploads the check records as
 `spec-checks-sc-<version>`. A separate **generated files (committed tree)** job runs provenance, lint, tables, catalog-index,
 and Workshop checks on a fresh checkout, without the matrix's newly written records. It reports stale file paths in the

@@ -12,13 +12,23 @@ concurrency:
   group: generator-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      checked: ${{ steps.versions.outputs.checked }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: versions
+        # each checked version with the SHA-256 of its Linux tarball; 0.55.0 is the first release with generator.parse / generator.insert
+        run: python3 -c 'import json; print("checked=" + json.dumps(list(json.load(open(".github/solidcraft-versions.json"))["checked"])))' >> "$GITHUB_OUTPUT"
   check:
+    needs: versions
     name: spec check (SC ${{ matrix.sc_ver }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        sc_ver: ["0.55.0", "0.57.0", "0.64.0"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.64.0: the current release
+        sc_ver: ${{ fromJSON(needs.versions.outputs.checked) }}
     env:
       SC_VER: ${{ matrix.sc_ver }}
     steps:
@@ -30,6 +40,8 @@ jobs:
         # the official release tarball for $SC_VER (bin/solidcraft-cli inside)
         run: |
           gh release download "v${SC_VER}" --repo tangency-labs/solidcraft --pattern "solidcraft-${SC_VER}-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/sc"
+          digest=$(python3 -c 'import json, os; print(json.load(open(".github/solidcraft-versions.json"))["checked"][os.environ["SC_VER"]])')
+          echo "$digest  $RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" | sha256sum --check --strict
           tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
           echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
