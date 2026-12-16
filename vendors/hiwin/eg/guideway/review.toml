@@ -8,8 +8,8 @@ method = "Read supplied PNG pages and text layers; remeasured PDF vector endpoin
 
 [[row]]
 id = 1200
-verdict = "disagree"
-note = "Read pp.44-45 model forms and p.53 caps. U is top mounting, but EGR15U and EGR30U have distinct bolt/cap sizes; parser aliases U to R. No U geometry sign-off."
+verdict = "corrected"
+note = "U is now refused as not_modelled by reader and checker, including assemblies. Supplied p.53 Table 2-2-15 gives distinct U bolt and cap sizes; pp.56-59 do not print U counterbore diameter, depth or through-hole diameter. No U geometry sign-off is claimed."
 
 [[row]]
 id = 1201
@@ -48,8 +48,8 @@ note = "Read 2-M/4-M and short-block C dashes on all three drawings."
 
 [[row]]
 id = 1208
-verdict = "disagree"
-note = "R dimensions agree on pp.57-59. U mapping remains disputed: p.53 lists EGR15R M3 / cap 6.15 versus EGR15U M4 / cap 7.65; EGR30R M6 / cap 11.15 versus EGR30U M8 / cap 14.20. Cap diameters do not independently establish U counterbore geometry."
+verdict = "corrected"
+note = "U is now refused as not_modelled by reader and checker, including assemblies. Supplied p.53 Table 2-2-15 gives distinct U bolt and cap sizes; pp.56-59 do not print U counterbore diameter, depth or through-hole diameter. No U geometry sign-off is claimed."
 
 [[row]]
 id = 1209

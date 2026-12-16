@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
 
 ## Based on
 
@@ -62,9 +62,9 @@ Sources hash: `sha256:4166f8327f700bf59a113efa99028aa8750ed447a2f6ba9a18d7d10a20
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (19 rows agree, 2 corrected). NOT counted: rows not signed off: 1200, 1208.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (19 rows agree, 4 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed

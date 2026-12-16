@@ -27,6 +27,7 @@ fn rail(code) {
     let mounting = code.sub_string(5, 1);
     if mounting == "T" { refuse("not_modelled", "Bottom rail mounting T has no printed tapped-hole dimensions (pp.57-59)"); }
     if mounting != "R" && mounting != "U" { refuse("invalid", "Rail mounting must be R/U (top) or T (bottom), p.45"); }
+    if mounting == "U" { refuse("not_modelled", "U rail mounting is not modeled: p.53 Table 2-2-15 gives bolt and cap sizes, but pp.56-59 do not print U counterbore diameter, depth or through-hole diameter"); }
     let pos = 6;
     let dots = 0;
     let digits = 0;

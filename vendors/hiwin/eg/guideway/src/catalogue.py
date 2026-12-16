@@ -84,7 +84,7 @@ class EgSet:
     size: str
     load: str | None
     mount: str | None         # block mounting A/B
-    rail_mount: str | None    # R from the top (counterbore; U is the same top mounting); bottom mounting T is refused
+    rail_mount: str | None    # R from the top; U and bottom mounting T are refused
     n_blocks: int
     rail_length: float
     holes: int
@@ -117,6 +117,8 @@ def _size(size):
         raise CodeError(f"EG size {size}: catalog sizes are {', '.join(SIZES)}")
 
 def _rail_mount(rm):
+    if rm.upper() == "U":
+        raise NotModelled("U rail mounting is not modeled: p.53 Table 2-2-15 gives bolt and cap sizes, but pp.56-59 do not print U counterbore diameter, depth or through-hole diameter")
     if rm.upper() == "T":
         raise NotModelled("EGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalog prints no tapped-hole "
                           "dimensions for it (tables (1)-(3) on p.57-59 are the top-mounted R rail), so it is not drawn")

@@ -7,7 +7,7 @@ printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbe
 by the printed nonstandard rail rule. Python parses catalog data only;
 SolidCraft constructs geometry from the parameterized recipe.
 
-The rail reader accepts R/U top-mounted rails with catalog lengths, C/H/P
+The rail reader accepts R top-mounted rails with catalog lengths, C/H/P
 precision and the EG15 stainless option. Hole count and symmetric end distance
 follow p.56 Eq.2.2 with E <= P/2. Es applies to standard lengths only.
 End-breaking counterbores are not modeled and receive an explicit refusal.
@@ -47,3 +47,8 @@ endpoints from separate p.58/p.59 artwork, with two-axis uncertainties in
 data/egw_walls.csv. Straight vertical corner connectors replace undimensioned
 curves (appearance, approximate). T1 is independently measured between faces;
 missing geometry fails rather than becoming a GAP. No mass match is claimed.
+
+U rail mounting is refused as `not_modelled`, including in assemblies.
+The supplied catalog p.53 Table 2-2-15 distinguishes EGR15U and EGR30U
+bolt and cap sizes, but pp.56-59 do not print U counterbore diameter, depth
+or through-hole diameter. Cap dimensions cannot establish the hole geometry.

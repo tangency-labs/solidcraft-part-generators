@@ -26,6 +26,21 @@ class EgCatalogue(unittest.TestCase):
                             with self.assertRaisesRegex(eg.NotModelled, 'at most two blocks.*p.45'):
                                 eg.parse(f'{prefix}{count}R1000')
 
+    def test_u_mounting_never_uses_r_holes(self):
+        reader = (DIR / 'parametric/eg-guideway/generator.rhai').read_text()
+        self.assertIn('if mounting == "U" { refuse("not_modelled",', reader)
+        self.assertIn('p.53 Table 2-2-15', reader)
+        self.assertIn('pp.56-59 do not print U', reader)
+        codes = (DIR / 'codes.txt').read_text().splitlines()
+        for size, length in (('15', 160), ('30', 1000)):
+            for code in (f'EGR{size}U{length}', f'EGH{size}SA1U{length}',
+                         f'EGW{size}CA2U1000'):
+                with self.subTest(code=code):
+                    with self.assertRaisesRegex(eg.NotModelled, 'p.53.*pp.56-59'):
+                        eg.parse(code)
+                    self.assertEqual(eg.parse(code.replace('U', 'R')).rail_mount, 'R')
+            self.assertIn(f'!EGR{size}U{length}', codes)
+
     def test_reader_overrides_are_declared_design_parameters(self):
         """Guard the parameter boundary that previously broke every CI build."""
         import json
@@ -69,8 +84,8 @@ class EgCatalogue(unittest.TestCase):
                 part = eg.parse(f'EGR{size}R{length}')
                 self.assertEqual(part.holes, count)
                 self.assertEqual(part.end_distance, 20)
-                alternate = eg.parse(f'EGR{size}U{length}H')
-                self.assertEqual(alternate.holes, count)
+                with self.assertRaisesRegex(eg.NotModelled, 'p.53.*pp.56-59'):
+                    eg.parse(f'EGR{size}U{length}H')
         for invalid in ('EGR15R160SP', 'EGR15R160UP'):
             with self.assertRaises(eg.CodeError):
                 eg.parse(invalid)
@@ -139,7 +154,7 @@ class EgCatalogue(unittest.TestCase):
                         with self.subTest(size=size, kind=kind, mount=mount, load=load, suffix=suffix):
                             block = eg.parse(f'EG{kind}{size}{load}{mount}{suffix}')
                             self.assertEqual(block.block['n_holes'], 2 if load == 'S' else 4)
-                            assembly = eg.parse(f'EG{kind}{size}{load}{mount}2U1000ZBSP')
+                            assembly = eg.parse(f'EG{kind}{size}{load}{mount}2R1000ZBSP')
                             self.assertEqual(assembly.n_blocks, 2)
                             self.assertEqual(assembly.block, block.block)
         for code in ('EGH20CAZB', 'EGW25SASP', 'EGH15SAM', 'EGW20CAM'):
