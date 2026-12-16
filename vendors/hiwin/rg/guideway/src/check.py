@@ -321,7 +321,10 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                 if part.series == 'RGW':
                     # T1 is the required nominal thread engagement, not the
                     # entire opening through a sloped flange.
-                    rows.at_least(label, b['M_depth'], actual, citation,
+                    # Round away kernel float noise (10 measures 9.999999999999996);
+                    # 1e-9 mm is far below any printed tolerance.
+                    rows.at_least(label, b['M_depth'],
+                                  None if actual is None else round(actual, 9), citation,
                                   'Missing matched bore rims or cylinder.' if actual is None else
                                   'Full printed T1 must fit in the bore material.')
                 else:

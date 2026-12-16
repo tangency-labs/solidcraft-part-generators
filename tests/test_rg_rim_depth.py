@@ -41,3 +41,31 @@ class RGRimDepth(unittest.TestCase):
         self.assertEqual(len(depths), 6)
         self.assertTrue(all(r[0] is False and 'Missing matched bore rims' in r[-1]
                             for r in depths))
+
+
+class RGBoreDepthNoise(unittest.TestCase):
+    """Kernel float noise on a full-depth bore passes; a real shortfall fails."""
+    def rows(self, depth):
+        from unittest.mock import patch
+        g = registry.find('RGW25CC')
+        checker = importlib.import_module(g.entry('check').__module__)
+        part = g.parse('RGW25CC')
+        real = checker.evaluate
+
+        def evaluate(part, measurement, faces, counterbore_depth=None,
+                     mounting_depths=(), channel_margins=()):
+            return real(part, measurement, faces, counterbore_depth,
+                        [depth]*6, channel_margins)
+        replies = [dict(bodies=[])] + [dict(faces=[]) for _ in range(4)] + [dict(edges=[])]
+        with patch.object(checker, 'run_measure', return_value=replies), \
+                patch.object(checker, 'evaluate', side_effect=evaluate):
+            rows = checker.check(part, None, None).rows
+        return [r for r in rows if r[1].endswith('nominal bore depth')]
+
+    def test_float_noise_passes_and_shortfall_fails(self):
+        t1 = registry.find('RGW25CC').parse('RGW25CC').block['M_depth']
+        noisy = self.rows(t1 - 4e-15)
+        self.assertEqual(len(noisy), 4)
+        self.assertTrue(all(r[0] is True for r in noisy))
+        short = self.rows(t1 - 0.01)
+        self.assertTrue(all(r[0] is False for r in short))
