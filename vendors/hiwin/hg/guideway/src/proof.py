@@ -51,14 +51,29 @@ def drawing(code):
     if part.kind == 'block':
         return dict(BLOCK_DRAWINGS[part.series+part.size+part.mount], plane='x',
                     at=-part.block['L1']/2, pad=.1)
-    return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1,
+    return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1, schematic=True,
                 source_html='HIWIN G99TE24-2410 printed p.43, table (6)')
+
+
+def rail_paths(paths, clip, stroke_pt):
+    """Only visible rail strokes fully inside the end-view crop.
+
+    The solid base includes the line across the bottom-mount hole: the thin
+    hidden hole sides are excluded, but that base segment must remain.
+    """
+    return [p for p in paths if p['op'] in ('stroke', 'fillstroke')
+            and abs(p['width'] - stroke_pt) <= .01
+            and all(clip[0] <= q[0] <= clip[2] and clip[1] <= q[1] <= clip[3]
+                    for item in p['items'] for q in item[1:])]
 
 
 def outline(code, pdf, spec):
     from runtime.proof import drawing as dr
+    from runtime.proof.pdfvec import page_paths
+    paths = None if parse(code).kind == 'block' else rail_paths(
+        page_paths(str(pdf), spec['page']), spec['clip'], spec['stroke_pt'])
     return dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
-                      spec['size_mm'], spec['origin_mm'])
+                      spec['size_mm'], spec['origin_mm'], paths=paths)
 
 
 def dimensions(code, props, drw):

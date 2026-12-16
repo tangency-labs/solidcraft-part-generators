@@ -20,6 +20,27 @@ class HGProofTests(unittest.TestCase):
                 self.assertEqual(d['size_mm'], (p.block['W'], p.block['H']-p.block['H1']))
         self.assertEqual(proof.drawing('HGW20CA2R1000')['at'], 0)
 
+    def test_rail_plane_matches_real_end_face(self):
+        from runtime.proof.section import properties
+        # model.edges reply fields for the measured 20 x 17.5 rail end.
+        points = [(0, -10, 0), (0, 10, 0), (0, 10, 17.5), (0, -10, 17.5)]
+        edges = [dict(index=i, start=a, end=b,
+                      mid=[(x+y)/2 for x, y in zip(a, b)],
+                      length=sum((x-y)**2 for x, y in zip(a, b))**.5)
+                 for i, (a, b) in enumerate(zip(points, points[1:]+points[:1]))]
+        spec = proof.drawing('HGH20CA2R1000ZAH')
+        self.assertEqual(properties({'edges': edges}, spec['plane'], spec['at'])['bbox'],
+                         [-10, 10, 0, 17.5])
+
+    def test_line_filter_keeps_all_sides_including_base(self):
+        def path(a, b, width=.5, op='stroke'):
+            return dict(op=op, width=width, items=[('l', a, b)])
+        sides = [path((1, 1), (9, 1)), path((9, 1), (9, 9)),
+                 path((9, 9), (1, 9)), path((1, 9), (1, 1))]
+        noise = [path((2, 2), (8, 2), .2), path((2, 2), (8, 2), .25),
+                 path((11, 1), (12, 9)), path((2, 2), (8, 2), op='fill')]
+        self.assertEqual(proof.rail_paths(sides+noise, [0, 0, 10, 10], .5), sides)
+
     def test_mass_rows_follow_component_kind(self):
         for code, labels in [('HGR20R1000', ['Rail mass kg/m']),
                              ('HGW20CA', ['Block mass kg']),
