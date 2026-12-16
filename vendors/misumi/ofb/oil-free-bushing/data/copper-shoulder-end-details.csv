@@ -13,3 +13,5 @@ MPKZ,inlet guide angle,deg,15,15,15 deg,section view,S446,446,published
 MPKZ,inlet guide axial length,mm,2,2,2 mm,section view,S446,446,published
 MPKZ,detail A angle,deg,10,10,10 deg,detail A,S446,446,published
 MPKZ,detail A extent,mm,0,6,0 to 6 mm,detail A,S446,446,published
+MPGZ,bore outlet radius,mm,1,2,R1.0 to R2.0 mm,section view,S446,446,published
+MPKZ,bore outlet radius,mm,1,2,R1.0 to R2.0 mm,section view,S446,446,published

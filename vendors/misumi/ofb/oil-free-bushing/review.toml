@@ -1,0 +1,1322 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog reviewer"
+author = "Generator author"
+date = "2026-12-15"
+commit = "e516ec537f52c4f8ac9e8cff4a13ddf764441cd6"
+sources_hash = "sha256:915151665f9e76b99f5e4d60d01909275e640ec2c183f2083384827422244cd0"
+method = "Read supplied page images and PDF text; compared CSV rows and derived nominal wall thickness. CSV row ids use file name and type/size or dimension; no dimension ids exist in sources.toml. Native geometry not built."
+
+[[row]]
+id = "bronze-end-details:SHBZ:bore end rounds (2)"
+verdict = "agree"
+note = "bronze-end-details.csv:2; SHBZ:bore end rounds (2); source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHBZ:inlet guide angle"
+verdict = "agree"
+note = "bronze-end-details.csv:3; SHBZ:inlet guide angle; source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHBZ:inlet guide axial length"
+verdict = "agree"
+note = "bronze-end-details.csv:4; SHBZ:inlet guide axial length; source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHBZ:outside end chamfer"
+verdict = "agree"
+note = "bronze-end-details.csv:5; SHBZ:outside end chamfer; source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHBR:bore end rounds (2)"
+verdict = "agree"
+note = "bronze-end-details.csv:6; SHBR:bore end rounds (2); source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHBR:inlet guide angle"
+verdict = "agree"
+note = "bronze-end-details.csv:7; SHBR:inlet guide angle; source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHBR:inlet guide axial length"
+verdict = "agree"
+note = "bronze-end-details.csv:8; SHBR:inlet guide axial length; source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHBR:outside end chamfer"
+verdict = "agree"
+note = "bronze-end-details.csv:9; SHBR:outside end chamfer; source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHFZ:bore end rounds (2)"
+verdict = "agree"
+note = "bronze-end-details.csv:10; SHFZ:bore end rounds (2); source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHFZ:inlet guide angle"
+verdict = "agree"
+note = "bronze-end-details.csv:11; SHFZ:inlet guide angle; source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHFZ:inlet guide axial length"
+verdict = "agree"
+note = "bronze-end-details.csv:12; SHFZ:inlet guide axial length; source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHFZ:flange outer chamfers (2)"
+verdict = "agree"
+note = "bronze-end-details.csv:13; SHFZ:flange outer chamfers (2); source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-end-details:SHFZ:shoulder root round"
+verdict = "agree"
+note = "bronze-end-details.csv:14; SHFZ:shoulder root round; source S449, page 449; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-flange-sizes:SHTZ:6"
+verdict = "agree"
+note = "bronze-flange-sizes.csv:2; SHTZ:6; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-flange-sizes:SHTZ:8"
+verdict = "agree"
+note = "bronze-flange-sizes.csv:3; SHTZ:8; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-flange-sizes:SHTZ:10"
+verdict = "agree"
+note = "bronze-flange-sizes.csv:4; SHTZ:10; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-flange-sizes:SHTZ:12"
+verdict = "agree"
+note = "bronze-flange-sizes.csv:5; SHTZ:12; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-flange-sizes:SHTZ:16"
+verdict = "agree"
+note = "bronze-flange-sizes.csv:6; SHTZ:16; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-flange-sizes:SHTZ:20"
+verdict = "agree"
+note = "bronze-flange-sizes.csv:7; SHTZ:20; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-flange-sizes:SHTZ:25"
+verdict = "agree"
+note = "bronze-flange-sizes.csv:8; SHTZ:25; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-flange-sizes:SHTZ:30"
+verdict = "agree"
+note = "bronze-flange-sizes.csv:9; SHTZ:30; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "bronze-sizes:SHBZ:5"
+verdict = "agree"
+note = "bronze-sizes.csv:2; SHBZ:5; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBZ:6"
+verdict = "agree"
+note = "bronze-sizes.csv:3; SHBZ:6; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBZ:8"
+verdict = "agree"
+note = "bronze-sizes.csv:4; SHBZ:8; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBZ:10"
+verdict = "agree"
+note = "bronze-sizes.csv:5; SHBZ:10; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBZ:12"
+verdict = "agree"
+note = "bronze-sizes.csv:6; SHBZ:12; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBZ:13"
+verdict = "agree"
+note = "bronze-sizes.csv:7; SHBZ:13; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBZ:15"
+verdict = "agree"
+note = "bronze-sizes.csv:8; SHBZ:15; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBZ:16"
+verdict = "agree"
+note = "bronze-sizes.csv:9; SHBZ:16; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBZ:20"
+verdict = "agree"
+note = "bronze-sizes.csv:10; SHBZ:20; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBZ:25"
+verdict = "agree"
+note = "bronze-sizes.csv:11; SHBZ:25; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBZ:30"
+verdict = "agree"
+note = "bronze-sizes.csv:12; SHBZ:30; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:5"
+verdict = "agree"
+note = "bronze-sizes.csv:13; SHBR:5; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:6"
+verdict = "agree"
+note = "bronze-sizes.csv:14; SHBR:6; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:8"
+verdict = "agree"
+note = "bronze-sizes.csv:15; SHBR:8; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:10"
+verdict = "agree"
+note = "bronze-sizes.csv:16; SHBR:10; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:12"
+verdict = "agree"
+note = "bronze-sizes.csv:17; SHBR:12; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:13"
+verdict = "agree"
+note = "bronze-sizes.csv:18; SHBR:13; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:15"
+verdict = "agree"
+note = "bronze-sizes.csv:19; SHBR:15; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:16"
+verdict = "agree"
+note = "bronze-sizes.csv:20; SHBR:16; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:20"
+verdict = "agree"
+note = "bronze-sizes.csv:21; SHBR:20; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:25"
+verdict = "agree"
+note = "bronze-sizes.csv:22; SHBR:25; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHBR:30"
+verdict = "agree"
+note = "bronze-sizes.csv:23; SHBR:30; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:5"
+verdict = "agree"
+note = "bronze-sizes.csv:24; SHFZ:5; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:6"
+verdict = "agree"
+note = "bronze-sizes.csv:25; SHFZ:6; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:8"
+verdict = "agree"
+note = "bronze-sizes.csv:26; SHFZ:8; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:10"
+verdict = "agree"
+note = "bronze-sizes.csv:27; SHFZ:10; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:12"
+verdict = "agree"
+note = "bronze-sizes.csv:28; SHFZ:12; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:13"
+verdict = "agree"
+note = "bronze-sizes.csv:29; SHFZ:13; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:15"
+verdict = "agree"
+note = "bronze-sizes.csv:30; SHFZ:15; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:16"
+verdict = "agree"
+note = "bronze-sizes.csv:31; SHFZ:16; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:20"
+verdict = "agree"
+note = "bronze-sizes.csv:32; SHFZ:20; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:25"
+verdict = "agree"
+note = "bronze-sizes.csv:33; SHFZ:25; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "bronze-sizes:SHFZ:30"
+verdict = "agree"
+note = "bronze-sizes.csv:34; SHFZ:30; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "compact-flange-sizes:SHTNZ:6"
+verdict = "agree"
+note = "compact-flange-sizes.csv:2; SHTNZ:6; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "compact-flange-sizes:SHTNZ:8"
+verdict = "disagree"
+note = "compact-flange-sizes.csv:3; SHTNZ:8; source S450, page 450; populated cells compared with cited table/view. Main table lengths 20|25 conflict with SHTNZ availability grid, which omits 25 mm. No data changed pending clarification."
+
+[[row]]
+id = "compact-flange-sizes:SHTNZ:10"
+verdict = "agree"
+note = "compact-flange-sizes.csv:4; SHTNZ:10; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "compact-flange-sizes:SHTNZ:12"
+verdict = "agree"
+note = "compact-flange-sizes.csv:5; SHTNZ:12; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "compact-flange-sizes:SHTNZ:16"
+verdict = "agree"
+note = "compact-flange-sizes.csv:6; SHTNZ:16; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "compact-flange-sizes:SHTNZ:20"
+verdict = "agree"
+note = "compact-flange-sizes.csv:7; SHTNZ:20; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "compact-flange-sizes:SHTNZ:25"
+verdict = "disagree"
+note = "compact-flange-sizes.csv:8; SHTNZ:25; source S450, page 450; populated cells compared with cited table/view. Main table lengths 30|35|40|50|60 conflict with SHTNZ availability grid, which omits 60 mm. No data changed pending clarification."
+
+[[row]]
+id = "compact-flange-sizes:SHTNZ:30"
+verdict = "disagree"
+note = "compact-flange-sizes.csv:9; SHTNZ:30; source S450, page 450; populated cells compared with cited table/view. Main table lengths 35|40|50|60|70 conflict with SHTNZ availability grid, which omits 70 mm. No data changed pending clarification."
+
+[[row]]
+id = "copper-shoulder-end-details:MPGZ:bore inlet radius"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:2; MPGZ:bore inlet radius; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPGZ:shoulder root radius"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:3; MPGZ:shoulder root radius; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPGZ:detail A radius"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:4; MPGZ:detail A radius; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPGZ:inlet guide angle"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:5; MPGZ:inlet guide angle; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPGZ:inlet guide axial length"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:6; MPGZ:inlet guide axial length; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPGZ:detail A angle"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:7; MPGZ:detail A angle; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPGZ:detail A extent"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:8; MPGZ:detail A extent; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPKZ:bore inlet radius"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:9; MPKZ:bore inlet radius; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPKZ:shoulder root radius"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:10; MPKZ:shoulder root radius; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPKZ:detail A radius"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:11; MPKZ:detail A radius; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPKZ:inlet guide angle"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:12; MPKZ:inlet guide angle; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPKZ:inlet guide axial length"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:13; MPKZ:inlet guide axial length; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPKZ:detail A angle"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:14; MPKZ:detail A angle; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPKZ:detail A extent"
+verdict = "agree"
+note = "copper-shoulder-end-details.csv:15; MPKZ:detail A extent; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "copper-shoulder-end-details:MPGZ:bore outlet radius"
+verdict = "corrected"
+note = "copper-shoulder-end-details.csv:16; MPGZ:bore outlet radius; source S446, page 446; populated cells compared with cited table/view. Previously omitted; section view prints R1.0-2.0 independently of detail A. Added as a GAP only."
+
+[[row]]
+id = "copper-shoulder-end-details:MPKZ:bore outlet radius"
+verdict = "corrected"
+note = "copper-shoulder-end-details.csv:17; MPKZ:bore outlet radius; source S446, page 446; populated cells compared with cited table/view. Previously omitted; section view prints R1.0-2.0 independently of detail A. Added as a GAP only."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:6"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:2; MPGZ:6; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:8"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:3; MPGZ:8; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:10"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:4; MPGZ:10; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:12"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:5; MPGZ:12; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:13"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:6; MPGZ:13; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:15"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:7; MPGZ:15; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:16"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:8; MPGZ:16; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:18"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:9; MPGZ:18; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:20"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:10; MPGZ:20; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:25"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:11; MPGZ:25; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:30"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:12; MPGZ:30; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:35"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:13; MPGZ:35; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:40"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:14; MPGZ:40; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "copper-shoulder-sizes:MPGZ:50"
+verdict = "agree"
+note = "copper-shoulder-sizes.csv:15; MPGZ:50; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "flange-end-details:MPTZ:inlet guide axial length"
+verdict = "agree"
+note = "flange-end-details.csv:2; MPTZ:inlet guide axial length; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTZ:inlet guide angle"
+verdict = "agree"
+note = "flange-end-details.csv:3; MPTZ:inlet guide angle; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTZ:detail A radius"
+verdict = "agree"
+note = "flange-end-details.csv:4; MPTZ:detail A radius; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTZ:detail A angle"
+verdict = "agree"
+note = "flange-end-details.csv:5; MPTZ:detail A angle; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTZ:detail A extent"
+verdict = "agree"
+note = "flange-end-details.csv:6; MPTZ:detail A extent; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTZ:detail A opposite-side extent"
+verdict = "agree"
+note = "flange-end-details.csv:7; MPTZ:detail A opposite-side extent; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTSZ:inlet guide axial length"
+verdict = "agree"
+note = "flange-end-details.csv:8; MPTSZ:inlet guide axial length; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTSZ:inlet guide angle"
+verdict = "agree"
+note = "flange-end-details.csv:9; MPTSZ:inlet guide angle; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTSZ:detail A radius"
+verdict = "agree"
+note = "flange-end-details.csv:10; MPTSZ:detail A radius; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTSZ:detail A angle"
+verdict = "agree"
+note = "flange-end-details.csv:11; MPTSZ:detail A angle; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTSZ:detail A extent"
+verdict = "agree"
+note = "flange-end-details.csv:12; MPTSZ:detail A extent; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTSZ:detail A opposite-side extent"
+verdict = "agree"
+note = "flange-end-details.csv:13; MPTSZ:detail A opposite-side extent; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTNZ:inlet guide axial length"
+verdict = "agree"
+note = "flange-end-details.csv:14; MPTNZ:inlet guide axial length; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTNZ:inlet guide angle"
+verdict = "agree"
+note = "flange-end-details.csv:15; MPTNZ:inlet guide angle; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTNZ:detail A radius"
+verdict = "agree"
+note = "flange-end-details.csv:16; MPTNZ:detail A radius; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTNZ:detail A angle"
+verdict = "agree"
+note = "flange-end-details.csv:17; MPTNZ:detail A angle; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTNZ:detail A extent"
+verdict = "agree"
+note = "flange-end-details.csv:18; MPTNZ:detail A extent; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:MPTNZ:detail A opposite-side extent"
+verdict = "agree"
+note = "flange-end-details.csv:19; MPTNZ:detail A opposite-side extent; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:SHTZ:inlet guide axial length"
+verdict = "agree"
+note = "flange-end-details.csv:20; SHTZ:inlet guide axial length; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:SHTZ:inlet guide angle"
+verdict = "agree"
+note = "flange-end-details.csv:21; SHTZ:inlet guide angle; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:SHTZ:shoulder root rounds"
+verdict = "agree"
+note = "flange-end-details.csv:22; SHTZ:shoulder root rounds; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:SHTNZ:inlet guide axial length"
+verdict = "agree"
+note = "flange-end-details.csv:23; SHTNZ:inlet guide axial length; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:SHTNZ:inlet guide angle"
+verdict = "agree"
+note = "flange-end-details.csv:24; SHTNZ:inlet guide angle; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-end-details:SHTNZ:shoulder root rounds"
+verdict = "agree"
+note = "flange-end-details.csv:25; SHTNZ:shoulder root rounds; source S450, page 450; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:6"
+verdict = "agree"
+note = "flange-sizes.csv:2; MPTZ:6; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:8"
+verdict = "agree"
+note = "flange-sizes.csv:3; MPTZ:8; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:10"
+verdict = "agree"
+note = "flange-sizes.csv:4; MPTZ:10; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:12"
+verdict = "agree"
+note = "flange-sizes.csv:5; MPTZ:12; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:13"
+verdict = "agree"
+note = "flange-sizes.csv:6; MPTZ:13; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:16"
+verdict = "agree"
+note = "flange-sizes.csv:7; MPTZ:16; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:20"
+verdict = "agree"
+note = "flange-sizes.csv:8; MPTZ:20; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:25"
+verdict = "agree"
+note = "flange-sizes.csv:9; MPTZ:25; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:30"
+verdict = "agree"
+note = "flange-sizes.csv:10; MPTZ:30; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:35"
+verdict = "agree"
+note = "flange-sizes.csv:11; MPTZ:35; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:40"
+verdict = "agree"
+note = "flange-sizes.csv:12; MPTZ:40; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTZ:50"
+verdict = "agree"
+note = "flange-sizes.csv:13; MPTZ:50; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:6"
+verdict = "agree"
+note = "flange-sizes.csv:14; MPTSZ:6; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:8"
+verdict = "agree"
+note = "flange-sizes.csv:15; MPTSZ:8; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:10"
+verdict = "agree"
+note = "flange-sizes.csv:16; MPTSZ:10; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:12"
+verdict = "agree"
+note = "flange-sizes.csv:17; MPTSZ:12; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:13"
+verdict = "agree"
+note = "flange-sizes.csv:18; MPTSZ:13; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:16"
+verdict = "agree"
+note = "flange-sizes.csv:19; MPTSZ:16; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:20"
+verdict = "agree"
+note = "flange-sizes.csv:20; MPTSZ:20; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:25"
+verdict = "agree"
+note = "flange-sizes.csv:21; MPTSZ:25; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:30"
+verdict = "agree"
+note = "flange-sizes.csv:22; MPTSZ:30; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:35"
+verdict = "agree"
+note = "flange-sizes.csv:23; MPTSZ:35; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:40"
+verdict = "agree"
+note = "flange-sizes.csv:24; MPTSZ:40; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTSZ:50"
+verdict = "agree"
+note = "flange-sizes.csv:25; MPTSZ:50; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:6"
+verdict = "agree"
+note = "flange-sizes.csv:26; MPTNZ:6; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:8"
+verdict = "agree"
+note = "flange-sizes.csv:27; MPTNZ:8; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:10"
+verdict = "agree"
+note = "flange-sizes.csv:28; MPTNZ:10; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:12"
+verdict = "agree"
+note = "flange-sizes.csv:29; MPTNZ:12; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:13"
+verdict = "agree"
+note = "flange-sizes.csv:30; MPTNZ:13; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:16"
+verdict = "agree"
+note = "flange-sizes.csv:31; MPTNZ:16; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:20"
+verdict = "agree"
+note = "flange-sizes.csv:32; MPTNZ:20; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:25"
+verdict = "agree"
+note = "flange-sizes.csv:33; MPTNZ:25; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:30"
+verdict = "agree"
+note = "flange-sizes.csv:34; MPTNZ:30; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:35"
+verdict = "agree"
+note = "flange-sizes.csv:35; MPTNZ:35; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:40"
+verdict = "agree"
+note = "flange-sizes.csv:36; MPTNZ:40; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "flange-sizes:MPTNZ:50"
+verdict = "agree"
+note = "flange-sizes.csv:37; MPTNZ:50; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTP:6"
+verdict = "agree"
+note = "g6-flange-sizes.csv:2; MPTP:6; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTP:8"
+verdict = "agree"
+note = "g6-flange-sizes.csv:3; MPTP:8; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTP:10"
+verdict = "agree"
+note = "g6-flange-sizes.csv:4; MPTP:10; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTP:12"
+verdict = "agree"
+note = "g6-flange-sizes.csv:5; MPTP:12; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTP:13"
+verdict = "agree"
+note = "g6-flange-sizes.csv:6; MPTP:13; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTP:16"
+verdict = "agree"
+note = "g6-flange-sizes.csv:7; MPTP:16; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTP:20"
+verdict = "agree"
+note = "g6-flange-sizes.csv:8; MPTP:20; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTP:25"
+verdict = "agree"
+note = "g6-flange-sizes.csv:9; MPTP:25; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTP:30"
+verdict = "agree"
+note = "g6-flange-sizes.csv:10; MPTP:30; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTNP:6"
+verdict = "agree"
+note = "g6-flange-sizes.csv:11; MPTNP:6; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTNP:8"
+verdict = "agree"
+note = "g6-flange-sizes.csv:12; MPTNP:8; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTNP:10"
+verdict = "agree"
+note = "g6-flange-sizes.csv:13; MPTNP:10; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTNP:12"
+verdict = "agree"
+note = "g6-flange-sizes.csv:14; MPTNP:12; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTNP:13"
+verdict = "agree"
+note = "g6-flange-sizes.csv:15; MPTNP:13; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTNP:16"
+verdict = "agree"
+note = "g6-flange-sizes.csv:16; MPTNP:16; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTNP:20"
+verdict = "agree"
+note = "g6-flange-sizes.csv:17; MPTNP:20; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTNP:25"
+verdict = "agree"
+note = "g6-flange-sizes.csv:18; MPTNP:25; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "g6-flange-sizes:MPTNP:30"
+verdict = "agree"
+note = "g6-flange-sizes.csv:19; MPTNP:30; source S447, page 447; populated cells compared with cited table/view."
+
+[[row]]
+id = "refusals:C-MUBZ5-10:"
+verdict = "unreadable"
+note = "refusals.csv:2; C-MUBZ5-10; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUBZ20-30:"
+verdict = "unreadable"
+note = "refusals.csv:3; C-MUBZ20-30; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUBZ100-100:"
+verdict = "unreadable"
+note = "refusals.csv:4; C-MUBZ100-100; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUBZU35-15:"
+verdict = "unreadable"
+note = "refusals.csv:5; C-MUBZU35-15; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUBZU12-20:"
+verdict = "unreadable"
+note = "refusals.csv:6; C-MUBZU12-20; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUFZ5-10:"
+verdict = "unreadable"
+note = "refusals.csv:7; C-MUFZ5-10; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUFZ100-100:"
+verdict = "unreadable"
+note = "refusals.csv:8; C-MUFZ100-100; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUFZ18-20:"
+verdict = "unreadable"
+note = "refusals.csv:9; C-MUFZ18-20; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUFZU30-30:"
+verdict = "unreadable"
+note = "refusals.csv:10; C-MUFZU30-30; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUFZU12-15:"
+verdict = "unreadable"
+note = "refusals.csv:11; C-MUFZU12-15; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUTZ6-10:"
+verdict = "unreadable"
+note = "refusals.csv:12; C-MUTZ6-10; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUTZ16-30:"
+verdict = "unreadable"
+note = "refusals.csv:13; C-MUTZ16-30; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUTZ50-100:"
+verdict = "unreadable"
+note = "refusals.csv:14; C-MUTZ50-100; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUTSZ6-10:"
+verdict = "unreadable"
+note = "refusals.csv:15; C-MUTSZ6-10; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUTSZ16-40:"
+verdict = "unreadable"
+note = "refusals.csv:16; C-MUTSZ16-40; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUTSZ50-100:"
+verdict = "unreadable"
+note = "refusals.csv:17; C-MUTSZ50-100; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUTNZ6-15:"
+verdict = "unreadable"
+note = "refusals.csv:18; C-MUTNZ6-15; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUTNZ13-25:"
+verdict = "unreadable"
+note = "refusals.csv:19; C-MUTNZ13-25; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUTNZ30-70:"
+verdict = "unreadable"
+note = "refusals.csv:20; C-MUTNZ30-70; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:C-MUTNZ50-80:"
+verdict = "unreadable"
+note = "refusals.csv:21; C-MUTNZ50-80; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:E-MUGZ10-15:"
+verdict = "unreadable"
+note = "refusals.csv:22; E-MUGZ10-15; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:E-MUGZ50-60:"
+verdict = "unreadable"
+note = "refusals.csv:23; E-MUGZ50-60; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:E-SHBZ10-12:"
+verdict = "unreadable"
+note = "refusals.csv:24; E-SHBZ10-12; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:E-SHBZ13-20:"
+verdict = "unreadable"
+note = "refusals.csv:25; E-SHBZ13-20; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:E-SHFZ8-10:"
+verdict = "unreadable"
+note = "refusals.csv:26; E-SHFZ8-10; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:E-SHFZ30-50:"
+verdict = "unreadable"
+note = "refusals.csv:27; E-SHFZ30-50; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:E-SHTZ25-35:"
+verdict = "unreadable"
+note = "refusals.csv:28; E-SHTZ25-35; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:E-SHTNZ10-25:"
+verdict = "unreadable"
+note = "refusals.csv:29; E-SHTNZ10-25; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "refusals:E-SHTNZ16-40:"
+verdict = "unreadable"
+note = "refusals.csv:30; E-SHTNZ16-40; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+
+[[row]]
+id = "straight-end-details:MPBZ:outer edge chamfer C"
+verdict = "agree"
+note = "straight-end-details.csv:2; MPBZ:outer edge chamfer C; source S442, page 442; populated cells compared with cited table/view."
+
+[[row]]
+id = "straight-end-details:MPBZ:inlet axial extent"
+verdict = "agree"
+note = "straight-end-details.csv:3; MPBZ:inlet axial extent; source S442, page 442; populated cells compared with cited table/view."
+
+[[row]]
+id = "straight-end-details:MPBZ:inlet angle"
+verdict = "agree"
+note = "straight-end-details.csv:4; MPBZ:inlet angle; source S442, page 442; populated cells compared with cited table/view."
+
+[[row]]
+id = "straight-end-details:MPBZ:end radius R"
+verdict = "agree"
+note = "straight-end-details.csv:5; MPBZ:end radius R; source S442, page 442; populated cells compared with cited table/view."
+
+[[row]]
+id = "straight-end-details:MPBZ:end angle"
+verdict = "agree"
+note = "straight-end-details.csv:6; MPBZ:end angle; source S442, page 442; populated cells compared with cited table/view."
+
+[[row]]
+id = "straight-end-details:MPBZ:end axial extent"
+verdict = "agree"
+note = "straight-end-details.csv:7; MPBZ:end axial extent; source S442, page 442; populated cells compared with cited table/view."
+
+[[row]]
+id = "straight-end-details:MPBZU:outer end radius (two places)"
+verdict = "agree"
+note = "straight-end-details.csv:8; MPBZU:outer end radius (two places); source S443, page 443; populated cells compared with cited table/view."
+
+[[row]]
+id = "straight-end-details:MPBZU:inner end radius (two places)"
+verdict = "agree"
+note = "straight-end-details.csv:9; MPBZU:inner end radius (two places); source S443, page 443; populated cells compared with cited table/view."
+
+[[row]]
+id = "straight-end-details:MPBZU:inlet guide diameter deviation from nominal D"
+verdict = "agree"
+note = "straight-end-details.csv:10; MPBZU:inlet guide diameter deviation from nominal D; source S443, page 443; populated cells compared with cited table/view."
+
+[[row]]
+id = "straight-sizes:MPBZ:5"
+verdict = "agree"
+note = "straight-sizes.csv:2; MPBZ:5; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:6"
+verdict = "agree"
+note = "straight-sizes.csv:3; MPBZ:6; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:8"
+verdict = "agree"
+note = "straight-sizes.csv:4; MPBZ:8; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:10"
+verdict = "agree"
+note = "straight-sizes.csv:5; MPBZ:10; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:12"
+verdict = "agree"
+note = "straight-sizes.csv:6; MPBZ:12; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:13"
+verdict = "agree"
+note = "straight-sizes.csv:7; MPBZ:13; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:15"
+verdict = "agree"
+note = "straight-sizes.csv:8; MPBZ:15; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:16"
+verdict = "agree"
+note = "straight-sizes.csv:9; MPBZ:16; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:18"
+verdict = "agree"
+note = "straight-sizes.csv:10; MPBZ:18; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:20"
+verdict = "agree"
+note = "straight-sizes.csv:11; MPBZ:20; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:20A"
+verdict = "agree"
+note = "straight-sizes.csv:12; MPBZ:20A; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:25"
+verdict = "agree"
+note = "straight-sizes.csv:13; MPBZ:25; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:25A"
+verdict = "agree"
+note = "straight-sizes.csv:14; MPBZ:25A; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:30"
+verdict = "agree"
+note = "straight-sizes.csv:15; MPBZ:30; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:32"
+verdict = "agree"
+note = "straight-sizes.csv:16; MPBZ:32; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:35"
+verdict = "agree"
+note = "straight-sizes.csv:17; MPBZ:35; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:38"
+verdict = "agree"
+note = "straight-sizes.csv:18; MPBZ:38; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:40"
+verdict = "agree"
+note = "straight-sizes.csv:19; MPBZ:40; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:45"
+verdict = "agree"
+note = "straight-sizes.csv:20; MPBZ:45; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:50"
+verdict = "agree"
+note = "straight-sizes.csv:21; MPBZ:50; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:55"
+verdict = "agree"
+note = "straight-sizes.csv:22; MPBZ:55; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:60"
+verdict = "agree"
+note = "straight-sizes.csv:23; MPBZ:60; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:65"
+verdict = "agree"
+note = "straight-sizes.csv:24; MPBZ:65; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:70"
+verdict = "agree"
+note = "straight-sizes.csv:25; MPBZ:70; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:80"
+verdict = "agree"
+note = "straight-sizes.csv:26; MPBZ:80; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:90"
+verdict = "agree"
+note = "straight-sizes.csv:27; MPBZ:90; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZ:100"
+verdict = "agree"
+note = "straight-sizes.csv:28; MPBZ:100; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:5"
+verdict = "agree"
+note = "straight-sizes.csv:29; MPBZU:5; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:6"
+verdict = "agree"
+note = "straight-sizes.csv:30; MPBZU:6; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:8"
+verdict = "agree"
+note = "straight-sizes.csv:31; MPBZU:8; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:10"
+verdict = "agree"
+note = "straight-sizes.csv:32; MPBZU:10; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:12"
+verdict = "agree"
+note = "straight-sizes.csv:33; MPBZU:12; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:13"
+verdict = "agree"
+note = "straight-sizes.csv:34; MPBZU:13; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:15"
+verdict = "agree"
+note = "straight-sizes.csv:35; MPBZU:15; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:16"
+verdict = "agree"
+note = "straight-sizes.csv:36; MPBZU:16; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:18"
+verdict = "agree"
+note = "straight-sizes.csv:37; MPBZU:18; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:20"
+verdict = "agree"
+note = "straight-sizes.csv:38; MPBZU:20; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:25"
+verdict = "agree"
+note = "straight-sizes.csv:39; MPBZU:25; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:30"
+verdict = "agree"
+note = "straight-sizes.csv:40; MPBZU:30; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:35"
+verdict = "agree"
+note = "straight-sizes.csv:41; MPBZU:35; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:40"
+verdict = "agree"
+note = "straight-sizes.csv:42; MPBZU:40; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "straight-sizes:MPBZU:50"
+verdict = "agree"
+note = "straight-sizes.csv:43; MPBZU:50; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:6"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:2; MPKZ:6; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:8"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:3; MPKZ:8; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:10"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:4; MPKZ:10; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:12"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:5; MPKZ:12; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:15"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:6; MPKZ:15; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:16"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:7; MPKZ:16; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:18"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:8; MPKZ:18; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:20"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:9; MPKZ:20; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:25"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:10; MPKZ:25; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:30"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:11; MPKZ:30; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:35"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:12; MPKZ:35; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:40"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:13; MPKZ:40; source S446, page 446; populated cells compared with cited table/view."
+
+[[row]]
+id = "thrust-flange-sizes:MPKZ:50"
+verdict = "agree"
+note = "thrust-flange-sizes.csv:14; MPKZ:50; source S446, page 446; populated cells compared with cited table/view."

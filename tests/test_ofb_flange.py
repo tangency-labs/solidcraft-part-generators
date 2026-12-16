@@ -146,7 +146,7 @@ class EndDetailInventory(unittest.TestCase):
         for code in samples():
             row = catalogue(code)
             labels = details(row['type'])
-            self.assertEqual(len(labels), 7 if row['type'] == 'MPKZ' else 6, code)
+            self.assertEqual(len(labels), 8 if row['type'] == 'MPKZ' else 6, code)
             for detail in labels:
                 self.assertEqual((detail['source'], detail['page'], detail['status']),
                                  (row['source'], row['page'], 'published'))

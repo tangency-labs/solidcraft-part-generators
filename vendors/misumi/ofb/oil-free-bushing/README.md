@@ -34,3 +34,12 @@ those types are not validated. E-/C- codes are refused as unavailable in
 the US catalog. Refusals name standard counterparts only where the cited
 availability lookup provides them. The complete refused-type list is in
 LANE-NOTES.md. Public proofs and preview require maintainer review.
+
+## Independent catalog review
+
+The page 450 SHTNZ availability grid omits length 25 for size 8,
+length 60 for size 25, and length 70 for size 30, although the main
+table includes them. These combinations remain disputed in review.toml;
+current ordering data follows the main table pending clarification.
+The Economy availability lookup has no supplied page evidence and remains
+unverified. This review does not establish Reviewed status.

@@ -18,10 +18,23 @@ class CopperShoulder(unittest.TestCase):
                     result = gen.module('bronze_check').evaluate(code, {}, []).rows
                     self.assertTrue(any(r[0] is False for r in result))
                     self.assertEqual({r[1] for r in result if r[0] == 'GAP'},
-                                     {'bore inlet radius', 'shoulder root radius',
+                                     {'bore inlet radius', 'bore outlet radius', 'shoulder root radius',
                                       'detail A radius', 'inlet guide angle',
                                       'inlet guide axial length', 'detail A angle', 'detail A extent'})
                     self.assertTrue(all(r[5] == 'S446 2019 US p.446' for r in result))
+
+    def test_page_446_outlet_and_detail_a_are_separate_gaps(self):
+        details = registry.find('MPGZ6-10').module('end_details').details
+        for kind in ('MPGZ', 'MPKZ'):
+            rows = {r['dimension']: r for r in details(kind)}
+            for label in ('bore outlet radius', 'detail A radius'):
+                with self.subTest(kind=kind, label=label):
+                    self.assertEqual(float(rows[label]['lower']), 1)
+                    self.assertEqual(float(rows[label]['upper']), 2)
+                    self.assertEqual(rows[label]['source'], 'S446')
+                    self.assertEqual(rows[label]['page'], '446')
+            self.assertEqual(rows['bore outlet radius']['view'], 'section view')
+            self.assertEqual(rows['detail A radius']['view'], 'detail A')
 
     def test_invalid_sizes_lengths_and_alterations(self):
         gen = registry.find('MPGZ6-10')

@@ -43,7 +43,7 @@ Data tables (every row cites a source id and page):
 - `data/bronze-flange-sizes.csv`: 8 rows
 - `data/bronze-sizes.csv`: 33 rows
 - `data/compact-flange-sizes.csv`: 8 rows
-- `data/copper-shoulder-end-details.csv`: 14 rows
+- `data/copper-shoulder-end-details.csv`: 16 rows
 - `data/copper-shoulder-sizes.csv`: 14 rows
 - `data/flange-end-details.csv`: 24 rows
 - `data/flange-sizes.csv`: 36 rows
@@ -53,7 +53,7 @@ Data tables (every row cites a source id and page):
 - `data/straight-sizes.csv`: 42 rows
 - `data/thrust-flange-sizes.csv`: 13 rows
 
-Sources hash: `sha256:fd5e6a308c0700c983acf9902ed0b956f74f609f415567f4c1dc668f3b7a3e6c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:915151665f9e76b99f5e4d60d01909275e640ec2c183f2083384827422244cd0` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -62,7 +62,7 @@ Sources hash: `sha256:fd5e6a308c0700c983acf9902ed0b956f74f609f415567f4c1dc668f3b
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (229 rows agree, 2 corrected). NOT counted: rows not signed off: compact-flange-sizes:SHTNZ:25, compact-flange-sizes:SHTNZ:30, compact-flange-sizes:SHTNZ:8, refusals:C-MUBZ100-100:, refusals:C-MUBZ20-30:, refusals:C-MUBZ5-10:, refusals:C-MUBZU12-20:, refusals:C-MUBZU35-15:, refusals:C-MUFZ100-100:, refusals:C-MUFZ18-20:, refusals:C-MUFZ5-10:, refusals:C-MUFZU12-15:, refusals:C-MUFZU30-30:, refusals:C-MUTNZ13-25:, refusals:C-MUTNZ30-70:, refusals:C-MUTNZ50-80:, refusals:C-MUTNZ6-15:, refusals:C-MUTSZ16-40:, refusals:C-MUTSZ50-100:, refusals:C-MUTSZ6-10:, refusals:C-MUTZ16-30:, refusals:C-MUTZ50-100:, refusals:C-MUTZ6-10:, refusals:E-MUGZ10-15:, refusals:E-MUGZ50-60:, refusals:E-SHBZ10-12:, refusals:E-SHBZ13-20:, refusals:E-SHFZ30-50:, refusals:E-SHFZ8-10:, refusals:E-SHTNZ10-25:, refusals:E-SHTNZ16-40:, refusals:E-SHTZ25-35:.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -82,7 +82,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:fd5e6a308c0700c983acf9902ed0b956f74f609f415567f4c1dc668f3b7a3e6c"
+  "sources_hash": "sha256:915151665f9e76b99f5e4d60d01909275e640ec2c183f2083384827422244cd0"
 }
 ```
 
