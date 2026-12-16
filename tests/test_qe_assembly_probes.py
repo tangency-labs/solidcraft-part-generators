@@ -164,7 +164,7 @@ class AssemblyProbes(unittest.TestCase):
         for name in ('qe-assembly', 'qe-single-assembly'):
             recipe = json.loads((root / name / (name + '.recipe.json')).read_text())
             names = [c['params']['body_name'] for c in recipe['commands']
-                     if c['command'] == 'solid.box' and 'body_name' in c['params']]
+                     if c['command'] in ('solid.box', 'solid.extrude') and 'body_name' in c['params']]
             self.assertEqual(names[-1], 'Rail')
             self.assertEqual(len(set(names)), len(names))
 

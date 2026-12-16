@@ -96,7 +96,7 @@ class RailHostProbes(unittest.TestCase):
         for folder in ROOT.glob('parametric/*assembly'):
             commands = json.loads((folder / (folder.name+'.recipe.json')).read_text())['commands']
             names = [c['params']['body_name'] for c in commands
-                     if c['command'] == 'solid.box' and 'body_name' in c['params']]
+                     if c['command'] in ('solid.box', 'solid.extrude') and 'body_name' in c['params']]
             print(f'{folder.name} recipe body names: {names}')
             self.assertEqual(names[-1], 'Rail')
 

@@ -50,7 +50,7 @@ class RecipeDispatch(unittest.TestCase):
         folder = ROOT/'parametric/qe-assembly'
         commands = json.loads((folder/'qe-assembly.recipe.json').read_text())['commands']
         bodies = [c['params']['body_name'] for c in commands
-                  if c['command'] == 'solid.box' and 'body_name' in c['params'] and ' ' not in c['params']['body_name']]
+                  if c['command'] in ('solid.box', 'solid.extrude') and 'body_name' in c['params'] and ' ' not in c['params']['body_name']]
         self.assertEqual(bodies, ['Block1', 'Block2', 'Rail'])
         manifest = tomllib.loads((folder/'generator.toml').read_text())
         rows = {c['params']['name'] for c in commands if c['command'] == 'config.row'}

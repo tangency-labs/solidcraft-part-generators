@@ -140,3 +140,13 @@ def measured_cap_segments(model):
                 (float(row['u']) * factors[0], float(row['w']) * factors[1])))
     return [[kind, [point for _, point in sorted(points)]]
             for (_, kind), points in sorted(groups.items())]
+
+
+def measured_rail_points(model):
+    """Appearance-only p.116 size-30 rail, scaled to printed WR and HR."""
+    target = BLOCKS[model]
+    drawn = BLOCKS['QEH30CA']
+    with (DATA / 'profile.csv').open(newline='') as stream:
+        return [(float(row['u']) * float(target['WR']) / float(drawn['WR']),
+                 float(row['w']) * float(target['HR']) / float(drawn['HR']))
+                for row in csv.DictReader(stream) if row['outline'] == 'rail-l']

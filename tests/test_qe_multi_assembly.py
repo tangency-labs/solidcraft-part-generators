@@ -14,7 +14,7 @@ class MultiAssembly(unittest.TestCase):
             from vendors.hiwin.qe.guideway.src.tables import tables
             self.assertEqual(set(tables(folder.name)), {'blocks.csv', 'protection.csv'})
             commands = json.loads((folder/f'{folder.name}.recipe.json').read_text())['commands']
-            boxes = [c['params'] for c in commands if c['command'] == 'solid.box'
+            boxes = [c['params'] for c in commands if c['command'] in ('solid.box', 'solid.extrude')
                      and 'body_name' in c['params'] and ' ' not in c['params']['body_name']]
             self.assertEqual([p['body_name'] for p in boxes],
                              [f'Block{i}' for i in range(1, count+1)]+['Rail'])

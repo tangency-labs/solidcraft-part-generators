@@ -885,11 +885,11 @@ Data tables (every row cites a source id and page):
 - `data/blocks.csv`: 30 rows
 - `data/dimensions.csv`: 765 rows
 - `data/endviews.csv`: 30 rows
-- `data/profile.csv`: 524 rows
+- `data/profile.csv`: 616 rows
 - `data/protection.csv`: 40 rows
 - `data/protection_specs.csv`: 80 rows
 
-Sources hash: `sha256:1f6eaba599b02a68caeadcb839bd1c6f31ef2097ca9a975974025ad5cd00a652` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d5d3cfad51893e73bd66b77ef33c3ac5d89855c4ddd357e58e1867e54f6f64b4` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -906,6 +906,7 @@ Sources hash: `sha256:1f6eaba599b02a68caeadcb839bd1c6f31ef2097ca9a975974025ad5cd
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Block envelope and rectangular rail clearance are appearance, approximate; raceway profiles are simplified; the side setback and flange width below T1 are appearance, approximate.
+- The rail outline is measured from the size-30 p.116 end view and scaled to other sizes using printed WR and HR as appearance, approximate.
 - Mass is a GAP: no cited density in the chapter.
 - Retainers, balls and raceways are not modeled; seal widths and nipple shapes are appearance, approximate; cap shapes and port diameter and depth are appearance, approximate.
 - Bottom-mount rails and special E variants require additional drawings.
@@ -918,7 +919,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qe.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1f6eaba599b02a68caeadcb839bd1c6f31ef2097ca9a975974025ad5cd00a652"
+  "sources_hash": "sha256:d5d3cfad51893e73bd66b77ef33c3ac5d89855c4ddd357e58e1867e54f6f64b4"
 }
 ```
 

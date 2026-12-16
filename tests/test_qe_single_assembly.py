@@ -14,7 +14,7 @@ class SingleAssembly(unittest.TestCase):
         path = ROOT / 'parametric/qe-single-assembly/qe-single-assembly.recipe.json'
         commands = json.loads(path.read_text())['commands']
         bodies = [c['params']['body_name'] for c in commands
-                  if c['command'] == 'solid.box' and 'body_name' in c['params'] and ' ' not in c['params']['body_name'] and ' ' not in c['params']['body_name']]
+                  if c['command'] in ('solid.box', 'solid.extrude') and 'body_name' in c['params'] and ' ' not in c['params']['body_name'] and ' ' not in c['params']['body_name']]
         self.assertEqual(bodies, ['Block1', 'Rail'])
         self.assertNotIn('Block2', path.read_text())
         self.assertNotIn('rail_length/4', path.read_text())

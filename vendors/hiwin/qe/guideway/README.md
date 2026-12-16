@@ -46,7 +46,8 @@ their printed counts. End counterbores that touch or break out are refused.
 U mounting is not_modelled: pp.108-118 print no U hole dimensions; see also
 p.53 Table 2-2-15 and pp.56-59. End-view references are cited, but their schematic projections
 include rail and hardware; no matching model outline proof is claimed.
-Flanges, raceways, seals, nipples, end caps, retainers and balls are simplified
+The rail outline is measured from the size-30 p.116 end view and scaled to the other sizes’ printed WR and HR as appearance, approximate.
+Flanges, block raceways, seals, nipples, end caps, retainers and balls are simplified
 or absent. These limitations prevent a claim of full catalog conformity.
 
 ## Out of scope

@@ -25,6 +25,7 @@ id = "S116"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "116"
+note = "data/profile.csv: inner rail boundary measured from size-30 vector end view, WR=28 and HR=23 calibration; cubic transitions sampled at quarter intervals, half-stroke uncertainty recorded per row; appearance only, not printed dimensions."
 
 [[source]]
 id = "S117"
