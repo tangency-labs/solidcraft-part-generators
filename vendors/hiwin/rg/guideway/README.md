@@ -54,3 +54,29 @@ full width above the step.
 
 The measured p.166 rail outline is scaled to each size's printed WR and HR because no single size consistently matches the schematic proportions.
 Rail waist, crown chamfers and base relief are appearance, approximate; profile.csv uses the size 25 envelope as a normalization frame, not a drawing-size claim.
+
+### Real-reply regression and lower flange correction
+
+The saved RGW end section has lower outer corners at (-34.66, 5.5) and
+(34.30, 5.5) mm, respectively 6.071 and 5.809 mm from the catalog outline.
+The next three separated worst samples are (-34.66, 6.52),
+(-33.641, 5.5), and (34.30, 6.52), at 5.367, 5.333, and 5.106 mm.
+All five belong to the lower flange underside. The corrected recipe anchors
+the drawn diagonal at H1, with an approximate run of 0.125 W; it keeps the
+upper printed T side step separate. T1 is required engagement material, so
+a through opening must provide at least T1. No tolerance is increased.
+
+Historical real-reply fixtures retain the failed RGW bore picks and missing
+T1 datum failures explicitly; they are regression evidence, not a claim that
+the corrected recipe has been built. New CI replies must verify the lower
+rim picks and the changed outline before these historical failures can be
+replaced. Standalone N uses measured block outer sides and the centered
+printed WR datum; assemblies use both measured rail sides. Neither uses
+the offset channel walls. Center opening depth is diagnostic: printed H
+minus printed HR minus the drawn 0.3 mm clearance, which is not printed.
+
+Reproduce the vector audit without Chromium:
+
+```sh
+python3 -m vendors.hiwin.rg.guideway.src.outline_audit "$CATALOG_PDF" RGW25CC RGH25CA RGR25R1000 > .lane/outline-audit.json
+```

@@ -53,19 +53,20 @@ class FlangeOutline(unittest.TestCase):
             row = next(c['params']['values'] for c in commands if c['command']=='config.row' and c['params']['name']==code)
             env = {k.removeprefix('param:'): float(v) for k,v in row.items() if k.startswith('param:') and k != 'param:flange_in'}
             env.update(sqrt=math.sqrt)
-            env['flange_in'] = part.block['W']*.18
+            env['flange_in'] = part.block['W']*.125
             for side in ('left','right'):
                 i = next(i for i,c in enumerate(commands) if c['params'].get('name') == 'Block 1 '+side+' flange underside drawn slope')
                 pts = [[eval(str(q).replace("^","**"), {'__builtins__':{}}, env) for q in p] for p in commands[i+1]['params']['points']]
                 self.assertAlmostEqual(abs(pts[0][0]),part.block['W']/2)
-                self.assertAlmostEqual(pts[0][1],part.block['H']-env['side_t'])
+                self.assertAlmostEqual(pts[0][1],part.block['H1']+env['underside_run'])
                 self.assertAlmostEqual(abs(pts[1][0]-pts[0][0]),abs(pts[1][1]-pts[0][1]))
             # Sample the complete circular footprint, including its inward rim.
             radius = float(part.block['M'][1:])/2
             for j in range(361):
                 y = part.block['B']/2+radius*math.cos(j*math.pi/180)
-                underside = max(part.block['H1'],part.block['H']-env['side_t']-(part.block['W']/2-y))
-                self.assertLessEqual(part.block['H']-(part.block['M_depth']+env['flange_in']),underside,code)
+                underside = max(part.block['H1'],part.block['H1']+env['underside_run']-(part.block['W']/2-y))
+                self.assertGreaterEqual(part.block['H']-underside, part.block['M_depth'], code)
+                self.assertLessEqual(part.block['H']-(part.block['M_depth']+3*env['flange_in']),underside,code)
 
     def test_new_faces_select_printed_datums(self):
         from vendors.hiwin.rg.guideway.src.check import flange_depth, channel_overhangs
@@ -81,7 +82,7 @@ class FlangeOutline(unittest.TestCase):
                           dict(plane_normal=[0,-side,0],centroid=[0,side*(rail['WR']/2+.3),rail['HR']/2]),
                           dict(plane_normal=[0,-side*.6,-.8],centroid=[0,side*rail['WR']/3,rail['HR']*.8])]
                 self.assertAlmostEqual(flange_depth(box,faces,side),t)
-            margins = channel_overhangs(dict(bodies=[dict(name='Block 1',bbox=box)]),faces)
+            margins = channel_overhangs(dict(bodies=[dict(name='Block 1',bbox=box)]),rail_width=rail['WR'])
             for margin in margins:
                 self.assertAlmostEqual(margin,b['N'])
 

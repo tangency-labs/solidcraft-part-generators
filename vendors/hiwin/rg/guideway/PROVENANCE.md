@@ -49,7 +49,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1616 | Gap of 10 mm between two blocks on one rail |  |  | - | approximate |
 | 1620 | Auxiliary block dimensions K1, K2, G, T, H2, H3 and printed block kg, rail kg/m | data/supplement.csv; one row per printed model | S17 | p.166 table (1); p.168 table (3) | labelled |
 | 1621 | Approximate rail outline | data/profile.csv | S17 | p.166 table (1) end view | measured |
-| 1699 | RGW underside slope | 45 degrees | S17 | pp.166,168 | measured |
+| 1699 | RGW underside slope | 45 degrees; horizontal run 0.125 W | S17 | pp.166,168 | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -61,7 +61,7 @@ Data tables (every row cites a source id and page):
 - `data/rgw.csv`: 8 rows
 - `data/supplement.csv`: 30 rows
 
-Sources hash: `sha256:713bd79afdca0cee9e6a76e528500b40f8e4dae39e60fb5a4bcce52c843f132c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b48e9c4eeb5af78962ea9d250669dfc3f4801004f4871d72b873ec0a6f1d956f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -94,7 +94,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.rg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:713bd79afdca0cee9e6a76e528500b40f8e4dae39e60fb5a4bcce52c843f132c"
+  "sources_hash": "sha256:b48e9c4eeb5af78962ea9d250669dfc3f4801004f4871d72b873ec0a6f1d956f"
 }
 ```
 

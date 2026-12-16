@@ -220,9 +220,9 @@ note = "Right-half vertices normalized independently to WR=23 and HR=23.6; this 
 [[dimension]]
 id = 1699
 item = "RGW underside slope"
-value = "45 degrees"
+value = "45 degrees; horizontal run 0.125 W"
 source = ["S17"]
 source_text = "S17 pp.166,168 end views"
 page = "pp.166,168"
 status = "measured"
-note = "Drawn 45 degree underside begins at full W and printed T and continues toward the approximate lower body width. Outer nominal mounting cylinders extend through the underside. T1 thread depth is not represented by a flange plane. Unresolved outward seal-line portions retain the explicit 0.3 mm clearance approximation."
+note = "Drawn 45 degree underside begins at H1 plus 0.125 W and ends at H1, inset 0.125 W from each outer side. The p.168 size-25 diagnostic frame gives endpoints (26.28, 5.5) and (35.0, 14.66) mm: normalized horizontal run 0.125 W, rounded within the schematic reading accuracy; this is drawn, not printed. T is the separate upper side step. Outer nominal mounting cylinders extend through the underside. T1 thread depth is not represented by a flange plane. Unresolved outward seal-line portions retain the explicit 0.3 mm clearance approximation."

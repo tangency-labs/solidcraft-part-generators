@@ -77,7 +77,7 @@ def tables(design):
         # sloped underside sketch never collapses.
         # Side step below the flange: side setback (1 % of W, as the recipe's
         # side_in) less the lower flange width, never negative.
-        flange_in = b['W']*.18 if part.series == 'RGW' else 0
+        flange_in = b['W']*.125 if part.series == 'RGW' else 0
         dims.append([code[2:], b['W'], b['H'], b['H1'], b['L'], b['L1'],
                      b['B'], b['C'], b['C1'] or b['C'], b['M'][1:], b['M_depth'], *[detail[k] for k in ('K1', 'K2', 'G', 'H2', 'H3')], detail['T'], flange_in, max(b['W']*.01 - flange_in, 0),
                      max(1 - flange_in, 0), max(flange_in, .001)])

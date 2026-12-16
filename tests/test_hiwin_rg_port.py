@@ -261,7 +261,8 @@ class RGMountingDepth(unittest.TestCase):
                     if 'nominal bore depth' in r[1]]
             self.assertEqual(len(depths([depth]*6)), 6 if part.series == "RGH" else 4)
             self.assertTrue(all(r[0] is True for r in depths([depth]*6)))
-            self.assertTrue(all(r[0] is False for r in depths([depth+1]*6)))
+            self.assertTrue(all(r[0] is (part.series == 'RGW') for r in depths([depth+1]*6)))
+            self.assertTrue(all(r[0] is False for r in depths([depth-1]*6)))
             self.assertTrue(all(r[0] is False for r in depths([])))
 
     def test_measure_commands_keep_rail_and_block_depths_separate(self):
@@ -376,30 +377,25 @@ class RGOverhangMeasurements(unittest.TestCase):
         def measured(values):
             return [r for r in RGIndependentRows.check.evaluate(
                 part, {'bodies': []}, {}, channel_margins=values).rows
-                if 'channel-side overhang' in r[1]]
+                if 'rail-side overhang' in r[1]]
         self.assertTrue(all(r[0] is True for r in measured([part.block['N']]*2)))
         self.assertTrue(all(r[0] is False for r in measured([])))
         changed = measured([part.block['N']+1, part.block['N']])
         self.assertIs(changed[0][0], False)
         self.assertIs(changed[1][0], True)
 
-    def test_channel_walls_are_told_from_the_side_step(self):
+    def test_overhang_uses_rail_sides_not_channel_walls(self):
         RGIndependentRows.setUpClass()
         check = RGIndependentRows.check
         part = rg.parse('RGW45CC')
         half, n = part.block['W']/2, part.block['N']
-        measurement = {'bodies': [{'name': 'Block 1', 'bbox': {'min': [-50, -half, 8], 'max': [50, half, 60]}}]}
-        wall = lambda normal, y: {'plane_normal': [0, normal, 0], 'centroid': [0, y, 20]}
-        faces = [wall(-1, -half), wall(-1, -half+.8), wall(1, -half+n),
-                 wall(1, half), wall(1, half-.8), wall(-1, half-n)]
-        for value in check.channel_overhangs(measurement, faces):
-            self.assertAlmostEqual(value, n)
-        moved = check.channel_overhangs(measurement, faces[:2]+[wall(1, -half+n+.1)]+faces[3:])
-        self.assertAlmostEqual(moved[0], n+.1)
-        self.assertAlmostEqual(moved[1], n)
-        self.assertIsNone(check.channel_overhangs(measurement, faces[:-1])[1])
-        self.assertIsNone(check.channel_overhangs(measurement, faces+[wall(-1, half-n-1)])[1])
-        self.assertEqual(check.channel_overhangs({}, faces), (None, None))
+        measurement = {'bodies': [
+            {'name': 'Block 1', 'bbox': {'min': [-50, -half, 8], 'max': [50, half, 60]}},
+            {'name': 'Rail', 'bbox': {'min': [-50, -half+n, 0], 'max': [50, half-n, 30]}}]}
+        self.assertEqual(check.channel_overhangs(measurement), (n, n))
+        measurement['bodies'][1]['bbox']['min'][1] += .1
+        self.assertAlmostEqual(check.channel_overhangs(measurement)[0], n+.1)
+        self.assertEqual(check.channel_overhangs({}), (None, None))
 
     def test_proof_plane_is_front_face_for_every_registered_block(self):
         RGIndependentRows.setUpClass()
@@ -1248,13 +1244,13 @@ class RGMountingTopology(unittest.TestCase):
             holes = [c['params'] for c in commands if c['command']=='solid.hole'
                      and c['params'].get('sketch','').startswith('Mount')]
             for hole in holes:
-                self.assertEqual(hole['depth'], 'center_depth' if hole['sketch'].endswith('Center') else 'thread_depth+flange_in')
+                self.assertEqual(hole['depth'], 'center_depth' if hole['sketch'].endswith('Center') else 'thread_depth+3*flange_in')
 
     def test_center_breakthrough_requires_measured_rims(self):
         RGIndependentRows.setUpClass()
         for size in rg.SIZES:
             part = rg.parse(f'RGW{size}CC')
-            depth = part.block['H']-part.rail['HR']
+            depth = part.block['H']-part.rail['HR']-.3
             for actual, passes in ((depth, True), (depth-1, False), (None, False)):
                 rows = RGIndependentRows.check.evaluate(part, dict(bodies=[]), {},
                     mounting_depths=[part.block['M_depth']]*4+[actual]*2).rows

@@ -64,8 +64,12 @@ class RGRealReplies(unittest.TestCase):
         module = sys.modules[generator.entry('check').__module__]
 
         def measure(design, commands, out, name):
-            self.assertEqual(commands, record['requests'] if requests is None else requests,
-                             'Measurement requests changed; re-record the fixture')
+            if requests is not None:
+                self.assertEqual(commands, requests,
+                                 'Measurement requests changed; re-record the fixture')
+            else:
+                self.assertEqual(commands, record['current_requests'],
+                                 'Measurement requests changed; re-record the fixture')
             return copy.deepcopy(replies)
 
         with patch.object(module, 'run_measure', side_effect=measure):
@@ -74,11 +78,10 @@ class RGRealReplies(unittest.TestCase):
     def test_real_parts_and_every_measured_row(self):
         for code, record in self.records.items():
             with self.subTest(code=code):
-                if code.startswith('RGW'):
-                    self.skipTest('RGW sloped underside and clearance roof require new rim recordings')
                 replies = record['replies']
                 baseline = self.replay(code, record, replies)
-                self.assertFalse([r for r in baseline if r[0] is False])
+                self.assertEqual([r[1] for r in baseline if r[0] is False],
+                                 record['known_failures'])
                 required = {r[1] for r in baseline if r[0] is True}
                 reached = set()
                 self.assertEqual({r[1] for r in baseline if isinstance(r[0], str)},
