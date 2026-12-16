@@ -8,6 +8,12 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `eg-guideway`: `{series}{ordering_code}`; prefixes: `EGH`, `EGW`, `EGR`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |

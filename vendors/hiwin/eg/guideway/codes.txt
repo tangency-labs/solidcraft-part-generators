@@ -32,7 +32,7 @@ EGW20SA1R500  # p.56 Eq.2.2: nine holes, symmetric E=10 mm
 !EGW25CA2R640ZAP+DD  # dust-protection code DD changes the block length, not drawn
 
 # U holes are not dimensioned on pp.56-59; p.53 gives bolt caps only.
-!EGR15U160
-!EGR30U1000
-!EGH15SA1U280ZAC
-!EGW30CA1U1000ZAH
+!EGR15U160  # U rail: pp.56-59 print no mounting hole dimensions; p.53 gives bolt and cap sizes only
+!EGR30U1000  # U rail: pp.56-59 print no mounting hole dimensions; p.53 gives bolt and cap sizes only
+!EGH15SA1U280ZAC  # U rail: pp.56-59 print no mounting hole dimensions; p.53 gives bolt and cap sizes only
+!EGW30CA1U1000ZAH  # U rail: pp.56-59 print no mounting hole dimensions; p.53 gives bolt and cap sizes only
