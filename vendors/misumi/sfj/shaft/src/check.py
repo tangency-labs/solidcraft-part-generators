@@ -124,11 +124,15 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         volume -= pi * hole**2 * depth / 4
         # Locate the pilot by its axial start, never its expected diameter.
         # Cutter convention: left pilot starts 1 mm outside the end; right
-        # pilot starts depth mm inside the end. Exterior walls start elsewhere.
+        # pilot starts depth mm inside the end. When depth equals T, the
+        # right exterior step shares that start. The innermost coaxial wall
+        # is the bore; compare its measured radius without filtering by the
+        # expected diameter. A missing bore then measures the exterior and fails.
         start = origin - 1 if index == 0 else part.length + part.step_t - depth
         candidates = [c for c in cylinders if c.get('origin') is not None
-                      and abs(c['origin'][0] - start) < .002]
-        nearest = 2*candidates[0]['radius'] if len(candidates) == 1 else None
+                      and abs(c['origin'][0] - start) < .002
+                      and abs(c['origin'][1]) < .002 and abs(c['origin'][2]) < .002]
+        nearest = 2*min(c['radius'] for c in candidates) if candidates else None
         rows.num(f'{end}{thread} pilot bore diameter (tap drill)', hole, nearest, .002, 'S261 ISO 261 coarse pitch',
                  'Derived: nominal diameter minus pitch.')
         area = walls[index] if index < len(walls) else None

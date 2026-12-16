@@ -60,3 +60,10 @@ acceptance or geometry.
 ## Checks
 
 The 196 valid examples cover every ordering type, printed family size, recipe configuration row, modeled option and type length endpoints. The 60 refused examples carry checker messages. Offline tests enumerate printed straight type/size boundaries and fixed stock lengths, as well as tapped and stepped selections. Geometry verification runs in CI; preview and check records are not yet available. No mass or density is assumed.
+
+The right pilot can start at the same X coordinate as the exterior step when
+its assumed depth equals T (for example, P11/M6/T15). The checker uses the
+innermost coaxial cylinder at that start, then checks its diameter independently.
+For M6 the pilot is 5 mm in diameter and 15 mm deep; P11 leaves 3 mm of radial
+wall. SC10 locates the wrench flats in the D portion, not on the right step.
+A missing pilot still fails the diameter row.

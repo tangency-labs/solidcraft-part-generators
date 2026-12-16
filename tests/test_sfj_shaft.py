@@ -982,6 +982,51 @@ def stepped_code(typ, key, **over):
 
 
 class SteppedTests(unittest.TestCase):
+    def test_coincident_right_step_and_pilot_starts(self):
+        for size in (40, 50):
+            part = parse(f'SFPH{size}-100-F10-P11-M6-T15-SC10')
+            # Synthetic model.faces reply: the exterior and bore cylinders
+            # share X=100, but their radii are 5.5 and 2.5 mm.
+            exterior = {'cylinder': {'origin': [100, 0, 0], 'radius': 5.5}}
+            pilot = {'cylinder': {'origin': [100, 0, 0], 'radius': 2.5}}
+            for faces, good in (([exterior, pilot], True), ([pilot, exterior], True),
+                                ([exterior], False), ([], False),
+                                ([exterior, {'cylinder': {'origin': [100, 0, 0], 'radius': 3}}], False),
+                                ([exterior, {'cylinder': {'origin': [100, 1, 0], 'radius': 2.5}}], False)):
+                with self.subTest(size=size, faces=faces):
+                    rows = evaluate_tapped(part, {}, faces=faces).rows
+                    row = next(r for r in rows if r[1] == 'right N6 pilot bore diameter (tap drill)')
+                    self.assertIs(row[0], good)
+
+    def test_all_accepted_step_p_thread_sc_combinations_fit(self):
+        count = 0
+        for typ, entry in STEP_TYPES.items():
+            for key, spec in STEP.items():
+                if not key.startswith(entry['family']):
+                    continue
+                size = key[2:]
+                ell = int(FLATS[size]['flat_length'])
+                for p in range(int(spec['p_min_g6']), int(spec['p_max']) + 1):
+                    for m in spec['m_options'].split('|'):
+                        for sc in range(101 - ell):
+                            try:
+                                part = parse(stepped_code(typ, key, p=p, m=m, sc=sc))
+                            except ValueError:
+                                continue
+                            hole, depth, effective = part.pilot(m)
+                            with self.subTest(code=part.code):
+                                self.assertGreater(hole, 0)
+                                self.assertGreater(depth, effective)
+                                self.assertGreater((p - float(m))/2, 0)
+                                self.assertGreater((p - hole)/2, 0)
+                                # SC removes material only beyond W/2 in the
+                                # D portion; even the thread envelope fits.
+                                self.assertGreater(float(FLATS[size]['width']), float(m))
+                                self.assertLessEqual(sc + ell, part.length)
+                                self.assertLess(depth * len(part.threads), part.total)
+                            count += 1
+        self.assertGreater(count, 10000)
+
     def test_every_size_and_type(self):
         for typ, entry in STEP_TYPES.items():
             for key in STEP:

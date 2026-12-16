@@ -94,6 +94,34 @@ class ThreadPoints(unittest.TestCase):
                             count += 1
         self.assertGreater(count, 20)
 
+    def test_positive_primitive_sizes_at_defaults_and_rows(self):
+        for path in RECIPES.glob('*/*.recipe.json'):
+            self.assertLess(path.stat().st_size, 190000)
+            commands = json.loads(path.read_text())['commands']
+            seed = {}
+            for c in commands:
+                p = c['params']
+                if c['command'] == 'parameters.add' and p.get('unit') != 'text':
+                    seed[p['name']] = number(p['expression'], seed)
+            rows = [c['params'] for c in commands if c['command'] == 'config.row']
+            for row in [None, *rows]:
+                values = dict(seed)
+                overrides = row['values'] if row else {}
+                for key, expression in overrides.items():
+                    if key.startswith('param:'):
+                        values[key[6:]] = number(expression, values)
+                for c in commands:
+                    if c['command'] not in ('solid.cylinder', 'solid.box'):
+                        continue
+                    p = c['params']
+                    if overrides.get('suppress:' + p['name'], False):
+                        continue
+                    for field in ('diameter', 'height', 'width', 'length'):
+                        if field in p:
+                            with self.subTest(recipe=path.parent.name, row=row and row['name'],
+                                              feature=p['name'], field=field):
+                                self.assertGreater(number(p[field], values), 0)
+
     def test_point_rejects_strings_and_malformed_vectors(self):
         for point in (["0", 1, 0], [0, 1], [0, 1, 0, 0], [0, float('nan'), 0]):
             with self.assertRaises(AssertionError): self.point(point)
