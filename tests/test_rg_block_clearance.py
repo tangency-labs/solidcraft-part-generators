@@ -84,3 +84,21 @@ class FlangeOutline(unittest.TestCase):
             margins = channel_overhangs(dict(bodies=[dict(name='Block 1',bbox=box)]),faces)
             for margin in margins:
                 self.assertAlmostEqual(margin,b['N'])
+
+
+class DefaultParameters(unittest.TestCase):
+    """The design's default parameters must give the same derived values as a
+    configuration row: a 0 default once drew a zero-length line in CI."""
+
+    def test_derived_defaults_follow_the_table_formula(self):
+        for path in sorted((ROOT/'parametric').glob('*/*.recipe.json')):
+            commands = json.loads(path.read_text())['commands']
+            p = {c['params']['name']: c['params']['expression'] for c in commands if c['command'] == 'parameters.add'}
+            if 'side_step' not in p:
+                continue
+            w = float(p['block_width'])
+            fi = eval(str(p['flange_in']), {'__builtins__': {}}, {'block_width': w})
+            self.assertAlmostEqual(float(p['side_step']), max(w*.01-fi, 0), 9, path.name)
+            self.assertAlmostEqual(float(p['underside_pad']), max(1-fi, 0), 9, path.name)
+            self.assertAlmostEqual(float(p['underside_run']), max(fi, .001), 9, path.name)
+            self.assertGreater(float(p['underside_run']), 0, path.name)
