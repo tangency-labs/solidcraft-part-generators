@@ -1,0 +1,1386 @@
+{
+  "CGH25CAZ0C": {
+    "block.L1": [
+      0,
+      0,
+      "faces",
+      3,
+      "centroid",
+      1
+    ],
+    "block.K2 far end": [
+      0,
+      0,
+      "faces",
+      3,
+      "centroid",
+      1
+    ],
+    "block.L": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block.G": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block hole 1 Y": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block hole 2 Y": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block hole 3 Y": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block hole 4 Y": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block.B": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.B1": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.C": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.K1": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.K2": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.H2": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.H3": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.M": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.l": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.K1 far end": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block mounting hole count": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 1 X": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 1 diameter": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 1 depth": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 2 X": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 2 diameter": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 2 depth": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 3 X": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 3 diameter": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 3 depth": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 4 X": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 4 diameter": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 4 depth": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.N": [
+      0,
+      0,
+      "faces",
+      7,
+      "centroid",
+      0
+    ],
+    "block.T": [
+      0,
+      0,
+      "faces",
+      7,
+      "remove",
+      0
+    ],
+    "block.N right": [
+      0,
+      0,
+      "faces",
+      7,
+      "remove",
+      0
+    ],
+    "block.W": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.min",
+      0
+    ],
+    "block.H1": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.min",
+      2
+    ],
+    "block.H": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.max",
+      2
+    ]
+  },
+  "CGL25CAZ0C": {
+    "block.L1": [
+      0,
+      0,
+      "faces",
+      3,
+      "centroid",
+      1
+    ],
+    "block.K2 far end": [
+      0,
+      0,
+      "faces",
+      3,
+      "centroid",
+      1
+    ],
+    "block.L": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block.G": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block hole 1 Y": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block hole 2 Y": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block hole 3 Y": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block hole 4 Y": [
+      0,
+      0,
+      "faces",
+      5,
+      "centroid",
+      1
+    ],
+    "block.B": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.B1": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.C": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.K1": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.K2": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.H2": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.H3": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.M": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.l": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.K1 far end": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block mounting hole count": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 1 X": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 1 diameter": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 1 depth": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 2 X": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 2 diameter": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 2 depth": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 3 X": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 3 diameter": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 3 depth": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 4 X": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 4 diameter": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block hole 4 depth": [
+      0,
+      0,
+      "faces",
+      5,
+      "remove",
+      0
+    ],
+    "block.N": [
+      0,
+      0,
+      "faces",
+      7,
+      "centroid",
+      0
+    ],
+    "block.T": [
+      0,
+      0,
+      "faces",
+      7,
+      "remove",
+      0
+    ],
+    "block.N right": [
+      0,
+      0,
+      "faces",
+      7,
+      "remove",
+      0
+    ],
+    "block.W": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.min",
+      0
+    ],
+    "block.H1": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.min",
+      2
+    ],
+    "block.H": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.max",
+      2
+    ]
+  },
+  "CGR25R280P": {
+    "rail.D": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail.h": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail.d": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail.E": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail vertical cylinder radius group count": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail mounting station count": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth station count": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth 1 station": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth 1": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth 2 station": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth 2": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth 3 station": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth 3": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth 4 station": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth 4": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth 5 station": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail depth 5": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 1 from first end": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 2 from first end": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 3 from first end": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 4 from first end": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 5 from first end": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 5 on centerline": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail d cylinder count": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 1 d": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 2 d": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 3 d": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 4 d": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 5 d": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail D cylinder count": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 1 D": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 2 D": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 3 D": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 4 D": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 5 D": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail bore 1 opens from bottom to counterbore": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail bore 2 opens from bottom to counterbore": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail bore 3 opens from bottom to counterbore": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail bore 4 opens from bottom to counterbore": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail bore 5 opens from bottom to counterbore": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore count": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore 1 from first end": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore 1 on centerline": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore 2 from first end": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore 2 on centerline": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore 3 from first end": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore 3 on centerline": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore 4 from first end": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore 4 on centerline": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore 5 from first end": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail counterbore 5 on centerline": [
+      0,
+      0,
+      "faces",
+      6,
+      "radius",
+      0
+    ],
+    "rail hole 1 on centerline": [
+      0,
+      0,
+      "faces",
+      6,
+      "origin",
+      0
+    ],
+    "rail.P": [
+      0,
+      0,
+      "faces",
+      6,
+      "origin",
+      1
+    ],
+    "rail vertical cylinder axis count": [
+      0,
+      0,
+      "faces",
+      6,
+      "remove",
+      0
+    ],
+    "rail hole 2 on centerline": [
+      0,
+      0,
+      "faces",
+      9,
+      "origin",
+      0
+    ],
+    "rail hole 3 on centerline": [
+      0,
+      0,
+      "faces",
+      10,
+      "origin",
+      0
+    ],
+    "rail hole 4 on centerline": [
+      0,
+      0,
+      "faces",
+      11,
+      "origin",
+      0
+    ],
+    "rail last end distance": [
+      0,
+      0,
+      "faces",
+      12,
+      "radius",
+      0
+    ],
+    "rail.WR": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.min",
+      0
+    ],
+    "rail.L": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.min",
+      1
+    ],
+    "rail.HR": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.min",
+      2
+    ]
+  },
+  "CGW25CAZ0C": {
+    "block.L": [
+      0,
+      0,
+      "faces",
+      7,
+      "centroid",
+      1
+    ],
+    "block.G": [
+      0,
+      0,
+      "faces",
+      7,
+      "centroid",
+      1
+    ],
+    "block hole 1 Y": [
+      0,
+      0,
+      "faces",
+      7,
+      "centroid",
+      1
+    ],
+    "block hole 2 Y": [
+      0,
+      0,
+      "faces",
+      7,
+      "centroid",
+      1
+    ],
+    "block hole 3 Y": [
+      0,
+      0,
+      "faces",
+      7,
+      "centroid",
+      1
+    ],
+    "block hole 4 Y": [
+      0,
+      0,
+      "faces",
+      7,
+      "centroid",
+      1
+    ],
+    "block.L1": [
+      0,
+      0,
+      "faces",
+      7,
+      "remove",
+      0
+    ],
+    "block.K2": [
+      0,
+      0,
+      "faces",
+      7,
+      "remove",
+      0
+    ],
+    "block.B": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block.B1": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block.C": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block.K1": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block.H2": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block.H3": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block.M": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block.K1 far end": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block.K2 far end": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block mounting hole count": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 1 X": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 1 diameter": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 1 depth": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 2 X": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 2 diameter": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 2 depth": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 3 X": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 3 diameter": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 3 depth": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 4 X": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 4 diameter": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block hole 4 depth": [
+      0,
+      0,
+      "faces",
+      8,
+      "centroid",
+      1
+    ],
+    "block.N": [
+      0,
+      0,
+      "faces",
+      9,
+      "centroid",
+      0
+    ],
+    "block.T": [
+      0,
+      0,
+      "faces",
+      9,
+      "remove",
+      0
+    ],
+    "block.T1": [
+      0,
+      0,
+      "faces",
+      9,
+      "remove",
+      0
+    ],
+    "block.N right": [
+      0,
+      0,
+      "faces",
+      9,
+      "remove",
+      0
+    ],
+    "block.W": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.min",
+      0
+    ],
+    "block.H1": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.min",
+      2
+    ],
+    "block.H": [
+      1,
+      0,
+      "bodies",
+      0,
+      "bbox.max",
+      2
+    ]
+  }
+}

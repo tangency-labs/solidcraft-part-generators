@@ -163,7 +163,8 @@ def rail_measurements(measurement, faces, mounting):
     radii = [group[0]['radius'] for group in groups]
     stations = sorted((c['origin'][1]-lo[1], c['origin'][0]-(lo[0]+hi[0])/2)
                       for c in small)
-    result['rail.thread_d' if mounting == 'T' else 'rail.d'] = 2*radii[0]
+    if len(groups) == (1 if mounting == 'T' else 2):
+        result['rail.thread_d' if mounting == 'T' else 'rail.d'] = 2*radii[0]
     if mounting == 'R' and len(groups) >= 2:
         result['rail.D'] = 2*radii[1]
     if stations:
@@ -325,13 +326,9 @@ def evaluate_rail(part, measurement, faces, edges=()):
         # Require its measured boundaries at the bottom and counterbore floor.
         bounds = single_body_bounds(measurement)
         circles = circular_boundaries(edges)
-        small = [c for c in hole_cylinders(faces, tol=1e-7)
-                 if abs(c['axis'][2]) > 1-1e-9
-                 and abs(2*c['radius']-float(spec['d'])) < 1e-6]
+        small = list(groups[0]) if len(groups) == 2 else []
         small.sort(key=lambda c: c['origin'][1])
-        large = [c for c in hole_cylinders(faces, tol=1e-7)
-                 if abs(c['axis'][2]) > 1-1e-9
-                 and abs(2*c['radius']-float(spec['D'])) < 1e-6]
+        large = list(groups[1]) if len(groups) == 2 else []
         for i in range(count):
             opens = None
             if bounds and i < len(small) and i < len(depths):
@@ -352,9 +349,7 @@ def evaluate_rail(part, measurement, faces, edges=()):
                              and abs(levels[1]-(bounds[1][2]-depth)) < 1e-7)
             rows.eq(f'rail bore {i+1} opens from bottom to counterbore', True, opens,
                     depth_source)
-        counterbores = [c for c in hole_cylinders(faces, tol=1e-7)
-                        if abs(c['axis'][2]) > 1-1e-9
-                        and abs(2*c['radius']-float(spec['D'])) < 1e-6]
+        counterbores = list(groups[1]) if len(groups) == 2 else []
         rows.eq('rail counterbore count', count, len(counterbores), source)
         positions = sorted((c['origin'][1], c['origin'][0]) for c in counterbores)
         bounds = single_body_bounds(measurement)
