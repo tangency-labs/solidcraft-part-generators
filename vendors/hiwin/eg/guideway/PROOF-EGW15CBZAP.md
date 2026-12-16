@@ -69,7 +69,7 @@ Section of the inserted part: area 738.362 mm², Iu 20932.2 mm⁴, Iv 144396.9 m
 | PASS | Block 1 L | 56.8 | 56.8000 | +-0.005 | S15 p.59 table (3) EGW-SB/CB |
 | PASS | Block 1 G | 5.7 | 5.7000 | +-0.005 | S15 p.59 table (3) EGW-SB/CB |
 | PASS | Block 1 grease attachment | 0 | 0.0000 | +-0.005 | S15 p.59 table (3) EGW-SB/CB |
-| PASS | Block 1 H2 | 7.5 | 7.5000 | +-0.005 | S15 p.59 table (3) EGW-SB/CB |
+| PASS | Block 1 H2 | 5.5 | 5.5000 | +-0.005 | S15 p.59 table (3) EGW-SB/CB |
 | PASS | Block 1 K2 axis count side -1 | 1 | 1 | - | S15 p.59 table (3) EGW-SB/CB |
 | PASS | Block 1 K2 side -1 | 3.5 | 3.5000 | +-0.005 | S15 p.59 table (3) EGW-SB/CB |
 | PASS | Block 1 H3 side -1 | 6 | 6.0000 | +-0.005 | S15 p.59 table (3) EGW-SB/CB |
