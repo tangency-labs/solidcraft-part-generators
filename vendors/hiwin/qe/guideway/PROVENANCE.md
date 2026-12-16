@@ -906,7 +906,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Block envelope and rectangular rail clearance are appearance, approximate; raceway profiles are simplified; the side setback and flange width below T1 are appearance, approximate.
 - Mass is a GAP: no cited density in the chapter.
-- Seals, nipples, retainers, balls and raceways are not modeled; cap shapes and port diameter and depth are appearance, approximate.
+- Retainers, balls and raceways are not modeled; seal widths and nipple shapes are appearance, approximate; cap shapes and port diameter and depth are appearance, approximate.
 - Bottom-mount rails and special E variants require additional drawings.
 - U rail mounting lacks published hole dimensions and is not modeled; cut ends follow shared EG rail p.56 Eq.2.2 and refuse touching or breaking counterbores.
 

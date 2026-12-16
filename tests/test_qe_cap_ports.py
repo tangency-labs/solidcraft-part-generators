@@ -14,7 +14,7 @@ class CapPorts(unittest.TestCase):
         for path in (ROOT/'parametric').glob('*/*.recipe.json'):
             commands = json.loads(path.read_text())['commands']
             blocks = sum(c['command'] == 'solid.box' and
-                         c['params'].get('body_name', '').startswith('Block')
+                         c['params'].get('body_name', '').startswith('Block') and ' ' not in c['params']['body_name']
                          for c in commands)
             ports = [c['params'] for c in commands if c['command'] == 'solid.cylinder'
                      and any(n in c['params']['name'] for n in ('TopPort', 'SideScrew', 'EndPort'))]
@@ -42,7 +42,7 @@ class CapPorts(unittest.TestCase):
     def test_independent_axes_and_worst_end(self):
         part = parse('QEH15CAZAC')
         measurement = dict(bodies=[dict(closed=True, bbox=dict(
-            min=[-17, -29.8, 4], max=[17, 29.8, 24]))])
+            min=[-17, -19.9, 4], max=[17, 19.9, 24]))])
         def face(axis, xyz):
             return dict(cylinder=dict(axis=axis, origin=xyz, radius=.6))
         faces = [face([0, 0, 1], [0, y, 24]) for y in (-23.15, 23.15)]

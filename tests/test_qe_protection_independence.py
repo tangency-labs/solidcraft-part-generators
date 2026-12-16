@@ -30,7 +30,7 @@ class IndependentProtection(unittest.TestCase):
                             wrong = {r[1]: r for r in check.evaluate(
                                 part, {'L_max': 999}).rows}
                             self.assertIs(wrong['L_max'][0], False)
-                        self.assertEqual(rows['L'][0], 'GAP')
+                        self.assertIs(rows['L'][0], False)
                         self.assertEqual(rows['L_max'][5], 'S114 p.114')
 
     def test_rail_does_not_acquire_block_protection_dimensions(self):

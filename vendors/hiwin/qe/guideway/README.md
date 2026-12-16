@@ -14,9 +14,10 @@ only to size 15. Block preload is Z0/ZA and assembly preload also permits ZB;
 accuracy is C/H/P, with SP/UP for assemblies. Rail set suffixes II/III/IV
 are metadata. ZZ/DD/KK protection selects the printed envelope; RC is metadata.
 
-The five recipes retain their existing geometry. Blocks use approximate
-rectangular envelopes and rail clearances, with nominal mounting bores.
-Rails have nominal through holes and counterbores. Assemblies place blocks
+All five recipes use the same split-block construction: steel body, two end caps,
+two seals and a grease nipple. The steel retains nominal mounting bores and steps.
+Cap and seal widths, rail clearances and hardware shapes are appearance, approximate.
+Rails have nominal through holes and counterbores, repeated by a feature pattern. Assemblies place blocks
 in equal length cells for display. These arrangements are not installation guidance.
 
 ## Checks
@@ -36,8 +37,9 @@ Exhaustive grammar tests run without building geometry.
 
 T is measured on the side step and T1 on the flange underside, independently
 of mounting-hole depth. The side setback is appearance, approximate.
-Printed G, L and L1 retain explicit GAP rows where
-geometry does not represent them. Printed masses remain GAPs: no density is
+L is measured between outer seal ends, L1 between steel end faces, and G from
+the seal end to the nipple tip. Both seal extensions are checked independently.
+Printed masses remain GAPs: no density is
 assumed. Cut lengths follow the shared EG rail rule (p.108; p.56 Eq.2.2):
 ceil(length/P) holes, equal ends with 0 < E <= P/2. Standard lengths keep
 their printed counts. End counterbores that touch or break out are refused.

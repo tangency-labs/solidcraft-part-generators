@@ -20,11 +20,7 @@ MASS_DIMENSIONS = frozenset(('block_kg', 'rail_kg_m'))
 
 # Explicit feature inventory, not a fallback for failed inspection. Remove an
 # entry only when both the recipe feature and its independent probe exist.
-UNMODELED_BLOCK_DIMENSIONS = {
-    'G': 'Grease-port geometry is not modeled.',
-    'L': 'The shorter protection envelope is not modeled separately from L_max.',
-    'L1': 'The separate steel-body length is not modeled.',
-}
+UNMODELED_BLOCK_DIMENSIONS = {}
 
 
 def spec_rows(part):
@@ -281,6 +277,34 @@ def block_measurements(measurement):
     return dict(W=hi[0]-lo[0], L_max=hi[1]-lo[1], H=hi[2], H1=lo[2])
 
 
+def split_measurements(measurement, selector, expected_length=None):
+    """Measure named steel, seal ends and nipple; missing pieces cannot pass L."""
+    bodies = measurement.get('bodies', [])
+    def bounds(name):
+        matches = [b for b in bodies if b.get('name') == name]
+        return closed_bounds({'bodies': matches})
+    steel = bounds(selector)
+    if steel is None:
+        return {}
+    lo, hi = steel
+    result = block_measurements({'bodies': [b for b in bodies if b.get('name') == selector]})
+    result.pop('L_max', None)
+    result['L1'] = hi[1]-lo[1]
+    a, b = bounds(selector+' sealA'), bounds(selector+' sealB')
+    if a and b:
+        center = (lo[1]+hi[1])/2
+        # Both ends independently: a shifted or asymmetric seal must fail.
+        values = [2*(center-a[0][1]), 2*(b[1][1]-center)]
+        result['L'] = max(values, key=lambda v: abs(v-expected_length)) if expected_length is not None else max(values)
+        nipple = bounds(selector+' nipple')
+        if nipple:
+            result['G'] = a[0][1]-nipple[0][1]
+    caps = [bounds(selector+' cap'+tag) for tag in ('A', 'B')]
+    if a and b and all(caps):
+        result['L_max'] = max(b[1][1], caps[1][1][1])-min(a[0][1], caps[0][0][1])
+    return result
+
+
 def block_step_measurements(part, measurement, faces):
     """Find downward side lands in all four steel-body quadrants.
 
@@ -402,7 +426,7 @@ def block_port_measurements(part, measurement, faces):
             # Infinite X axes lose their X origin. Two opposing side pockets
             # share an axis and are consolidated by hole_cylinders.
             key = ('side', end)
-            groups['K2'].append(abs(y-cy)-spec['L1']/2)
+            groups['K2'].append((lo[1]-y) if end < 0 else (y-hi[1]))
             groups['H3'].append(hi[2]-z)
         elif abs(axis[1]) > .999999 and abs(x-cx) < .005:
             # Opposing end pockets share an infinite Y axis. Finite probes
@@ -421,7 +445,7 @@ def block_port_measurements(part, measurement, faces):
     return result
 
 
-def block_port_commands(part, measurement):
+def block_port_commands(part, measurement, whole=None, selector=None):
     """Probe both ends and both sides with finite mouth-to-floor distances."""
     bounds = closed_bounds(measurement)
     if bounds is None:
@@ -431,19 +455,28 @@ def block_port_commands(part, measurement):
     spec = {r['dimension']: float(r['value']) for r in spec_rows(part)}
     commands = []
     for end in (-1, 1):
-        y = lo[1] if end == -1 else hi[1]
+        cap = None
+        if whole is not None:
+            name = selector+' cap'+('A' if end < 0 else 'B')
+            cap = closed_bounds({'bodies': [b for b in whole['bodies'] if b.get('name') == name]})
+            if cap is None:
+                return []
+        cap_lo, cap_hi = cap if cap else (lo, hi)
+        seal_name = selector+' seal'+('A' if end < 0 else 'B') if whole else None
+        seal = closed_bounds({'bodies': [b for b in whole['bodies'] if b.get('name') == seal_name]}) if whole else None
+        y = (seal[1][1] if end < 0 else seal[0][1]) if seal else (cap_lo[1] if end < 0 else cap_hi[1])
         # A point on the annular end land and the pocket floor.
         pairs = [([1, y, hi[2]-spec['H2']],
                   [0, y-end*.8, hi[2]-spec['H2']])]
         for side in (-1, 1):
-            x = lo[0] if side == -1 else hi[0]
-            sy = cy+end*(spec['L1']/2+spec['K2'])
+            x = cap_lo[0] if side == -1 else cap_hi[0]
+            sy = (lo[1]-spec['K2']) if end < 0 else (hi[1]+spec['K2'])
             pairs.append(([x, sy+1, hi[2]-spec['H3']],
                           [x-side*.8, sy, hi[2]-spec['H3']]))
         ty = cy+end*(spec.get('C', 0)/2+spec['K1'])
         pairs.append(([1, ty, hi[2]], [0, ty, hi[2]-.8]))
         commands.extend({'command': 'inspect.measure', 'params': {'items': [
-            {'type': 'face', 'body': part.code, 'point': point} for point in pair]}}
+            {'type': 'face', 'body': name if whole is not None else part.code, 'point': point} for point in pair]}}
                         for pair in pairs)
     return commands
 
@@ -515,7 +548,8 @@ def assembly_measurements(part, measurement):
     and disjoint in Y. Retain the worst residual so one correct block cannot
     hide an incorrect sibling. Finite hole and shoulder probes run separately.
     """
-    bodies = measurement.get('bodies', [])
+    bodies = [b for b in measurement.get('bodies', [])
+              if not any(t in (b.get('name') or '') for t in (' cap', ' seal', ' nipple'))]
     if part.count < 1 or len(bodies) != part.count + 1:
         return {}
     bounds = [closed_bounds({'bodies': [body]}) for body in bodies]
@@ -559,7 +593,9 @@ def assembly_components(part, measurement):
     """
     if not assembly_measurements(part, measurement):
         return []
-    rail, *blocks = sorted(measurement['bodies'], key=lambda b: b['bbox']['min'][2])
+    rail, *blocks = sorted([b for b in measurement['bodies'] if not any(
+        t in (b.get('name') or '') for t in (' cap', ' seal', ' nipple'))],
+        key=lambda b: b['bbox']['min'][2])
     bodies = [rail, *sorted(blocks, key=lambda b: b['bbox']['min'][1])]
     return [('Rail' if index == 0 else f'Block{index}', body)
             for index, body in enumerate(bodies)]
@@ -592,7 +628,7 @@ def assembly_check(part, design, out):
         # selectors must use recipe names, including finite-depth probes.
         # check() uses independent catalog rows and finite face probes.
         observed = {}
-        check(component, design, out, measurement={'bodies': [body]}, measured=observed)
+        check(component, design, out, measurement={'bodies': [body]+[b for b in measurement['bodies'] if (b.get('name') or '').startswith(selector+' ')]}, measured=observed)
         components.append(observed)
     actual.update(components[0])
     block_labels = {r['dimension'] for r in spec_rows(replace(part, kind='block'))}
@@ -649,15 +685,38 @@ def check(part, design, out, measurement=None, measured=None):
     if part.kind == 'block':
         result = run_measure(design, [
             {'command': 'inspect.measure', 'params': {}},
-            {'command': 'model.faces', 'params': {'body': part.code}},
+            {'command': 'model.faces', 'params': {'body': part.code if part.code.startswith('Block') else 'Block'}},
         ], out, probe_name('qe-block'))
-        observed = measurement if measurement is not None else result[0]
+        whole = measurement if measurement is not None else result[0]
+        selector = part.code if part.code.startswith('Block') else 'Block'
+        selected = [b for b in whole.get('bodies', []) if b.get('name') == selector]
+        if not selected and len(whole.get('bodies', [])) == 1:
+            selected = whole['bodies']
+        observed = {'bodies': selected}
         actual = block_measurements(observed)
+        actual.pop('L_max', None)
+        actual.update(split_measurements(whole, selector, next(
+            float(r['value']) for r in spec_rows(part) if r['dimension'] == 'L')))
+        part = replace(part, code=selector)
         faces = inspected_faces(result[1])
         actual.update(block_hole_measurements(part, observed, faces))
         actual.update(block_step_measurements(part, observed, faces))
-        ports = block_port_measurements(part, observed, faces)
-        port_commands = block_port_commands(part, observed)
+        ports = {}
+        port_commands = []
+        cap_values = []
+        inspected_caps = 0
+        for tag in ('A', 'B'):
+            cap = selector+' cap'+tag
+            if not any(b.get('name') == cap for b in whole.get('bodies', [])):
+                continue
+            reply = run_measure(design, [{'command': 'model.faces', 'params': {'body': cap}}],
+                                out, probe_name('qe-cap-'+tag))[0]
+            cap_faces = inspected_faces(reply)
+            if cap_faces is not None:
+                cap_values.extend(cap_faces)
+                inspected_caps += 1
+        ports = block_port_measurements(part, observed, cap_values) if inspected_caps == 2 else {}
+        port_commands = block_port_commands(part, observed, whole, selector)
         if port_commands and ports:
             replies = run_measure(design, port_commands, out, probe_name('qe-block-ports'))
             # Every mouth must exist. Approximate depth is only a topology

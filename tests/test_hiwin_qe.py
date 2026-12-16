@@ -400,7 +400,7 @@ class BlockMeasurements(unittest.TestCase):
             rows = check.check(qe.parse('QEH15CAZAC'), 'design', 'output').rows
         self.assertEqual(run.call_args_list[0].args[1], [
             {'command': 'inspect.measure', 'params': {}},
-            {'command': 'model.faces', 'params': {'body': 'QEH15CAZAC'}}])
+            {'command': 'model.faces', 'params': {'body': 'Block'}}])
         self.assertTrue(next(r[0] for r in rows if r[1] == 'W'))
         self.assertFalse(next(r[0] for r in rows if r[1] == 'L_max'))
 

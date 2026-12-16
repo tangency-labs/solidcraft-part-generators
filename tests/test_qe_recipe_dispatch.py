@@ -23,7 +23,8 @@ class RecipeDispatch(unittest.TestCase):
         commands = json.loads((folder/'qe-single-assembly.recipe.json').read_text())['commands']
         cylinders = [c['params'] for c in commands if c['command'] == 'solid.cylinder'
                      and c['params']['name'].startswith(('Bore', 'Counterbore'))]
-        self.assertEqual(len(cylinders), 134)
+        self.assertEqual(len(cylinders), 2)
+        self.assertTrue(any(c["command"] == "solid.pattern.rectangular" for c in commands))
         with (ROOT/'data/blocks.csv').open() as stream:
             data = list(csv.DictReader(stream))
         for row in data:
@@ -49,7 +50,7 @@ class RecipeDispatch(unittest.TestCase):
         folder = ROOT/'parametric/qe-assembly'
         commands = json.loads((folder/'qe-assembly.recipe.json').read_text())['commands']
         bodies = [c['params']['body_name'] for c in commands
-                  if c['command'] == 'solid.box' and 'body_name' in c['params']]
+                  if c['command'] == 'solid.box' and 'body_name' in c['params'] and ' ' not in c['params']['body_name']]
         self.assertEqual(bodies, ['Block1', 'Block2', 'Rail'])
         manifest = tomllib.loads((folder/'generator.toml').read_text())
         rows = {c['params']['name'] for c in commands if c['command'] == 'config.row'}
@@ -90,6 +91,6 @@ class AssemblyCutIsolation(unittest.TestCase):
             self.assertTrue(all(i < rail for i in clearances), path)
             cuts = [c for c in commands[rail+1:]
                     if c['params'].get('operation') == 'cut']
-            self.assertEqual(len(cuts), 134, path)
+            self.assertEqual(len(cuts), 2, path)
             self.assertTrue(all(c['params']['name'].startswith(
                 ('Bore', 'Counterbore')) for c in cuts), path)
