@@ -331,7 +331,8 @@ def block_step_measurements(part, measurement, faces):
         for face in faces:
             normal = face.get('plane_normal')
             point = face.get('centroid') or face.get('point')
-            if not normal or not point or abs(normal[2]+1) > 1e-4:
+            if (not normal or not point or abs(normal[2]+1) > 1e-4
+                    or abs(normal[0]) > 1e-4 or abs(normal[1]) > 1e-4):
                 continue
             x, y, z = point
             distance = abs(x-cx)

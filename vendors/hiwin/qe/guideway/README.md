@@ -61,3 +61,10 @@ Cap ports follow pp.116–118: K1 locates top ports from the mounting row;
 K2 locates side screws from the steel-body ends. H2 and H3 descend from
 the top to end ports and side screws. Both ends of every block are checked.
 Port diameter (1.2 mm) and depth (0.8 mm) are appearance, approximate.
+
+The exterior recipes use the measured p.116–117 cap corner transitions and the
+p.117 steel flank slope. QEW caps are narrower than the steel flange; the
+printed W, H, H1, N, T, T1 and mounting pattern remain authoritative. Corner
+curves are represented by chamfer chords, and the lower flank is simplified.
+These drawn-only exterior features are appearance, approximate, scaled from
+the size-30 artwork; they are not additional printed dimensions.

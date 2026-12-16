@@ -32,7 +32,10 @@ class MultiAssembly(unittest.TestCase):
                 self.assertTrue(targets <= features)
                 length = float(row['values']['param:block_length'])
                 variables = dict(block_length=length, steel_length=float(row['values']['param:steel_length']), rail_length=4000)
-                starts = [eval(p['corner'][1], {'__builtins__': {}}, variables)
+                origins = {c['params']['name'].removesuffix(' exterior'): c['params']['plane']['origin'][1]
+                           for c in commands if c['command'] == 'sketch.create'
+                           and c['params']['name'].endswith(' exterior')}
+                starts = [eval(origins[p['body_name']], {'__builtins__': {}}, variables)
                           for p in boxes if p['body_name'] != 'Rail']
                 self.assertAlmostEqual(starts[0]+float(row['values']['param:steel_length'])/2,
                                        -2000+2000/count)

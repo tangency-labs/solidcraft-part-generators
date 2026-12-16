@@ -14,7 +14,7 @@ class CapPorts(unittest.TestCase):
     def test_all_rows_fit_caps_and_each_block_has_eight_pockets(self):
         for path in (ROOT/'parametric').glob('*/*.recipe.json'):
             commands = recipe_commands(path.read_text())
-            blocks = sum(c['command'] == 'solid.box' and
+            blocks = sum(c['command'] in ('solid.box', 'solid.extrude') and
                          c['params'].get('body_name', '').startswith('Block') and ' ' not in c['params']['body_name']
                          for c in commands)
             ports = [c['params'] for c in commands if c['command'] == 'solid.cylinder'

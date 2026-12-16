@@ -24,16 +24,20 @@ class SideStep(unittest.TestCase):
             for side in (-1, 1):
                 for end in (-1, 1):
                     faces.append({'plane_normal': [0, 0, -1],
-                                  'point': [side*(w/2-.1), end*l/4, h-float(r['T'])]})
+                                  'centroid': [side*(w/2-.1), end*l/4, h-float(r['T'])]})
                     if r['T1'] != 'NONE':
                         faces.append({'plane_normal': [0, 0, -1],
-                                      'point': [side*w*.4, end*l/4, h-float(r['T1'])]})
+                                      'centroid': [side*w*.4, end*l/4, h-float(r['T1'])]})
+            # Sloped exterior faces must never substitute for horizontal lands.
+            faces += [{'plane_normal': [side*.25, 0, -.968245837],
+                       'centroid': [side*w*.35, 0, h-float(r['T'])-1]}
+                      for side in (-1, 1)]
             actual = block_step_measurements(part, measurement, faces)
             self.assertAlmostEqual(actual['T'], float(r['T']))
             if r['T1'] != 'NONE':
                 self.assertAlmostEqual(actual['T1'], float(r['T1']))
             # A correct blind hole cannot mask a wrong or missing side land.
-            broken = [dict(f, point=[*f['point'][:2], f['point'][2]-1]) for f in faces]
+            broken = [dict(f, centroid=[*f['centroid'][:2], f['centroid'][2]-1]) for f in faces]
             wrong = block_step_measurements(part, measurement, broken)
             wrong['hole_depth'] = float(r['hole_depth']) if r['hole_depth'] != 'NONE' else 0
             rows = {row[1]: row for row in evaluate(part, wrong).rows}
@@ -41,7 +45,7 @@ class SideStep(unittest.TestCase):
             self.assertNotIn('T', block_step_measurements(part, measurement, [
                 {'plane_normal': [0, 0, 1], 'point': [0, 0, h-float(r['T'])]}]))
             self.assertNotIn('T', block_step_measurements(part, measurement,
-                [f for f in faces if f['point'][0] > 0]))
+                [f for f in faces if f['centroid'][0] > 0]))
 
     def test_every_recipe_configures_printed_steps(self):
         for path in (ROOT/'parametric').glob('*/*.recipe.json'):
