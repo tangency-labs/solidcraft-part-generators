@@ -1,0 +1,7 @@
+E-SHSTM8-25	`E-SHSTM8-25` is not a MISUMI SHST dowel slit support ordering code
+SHSTB8-11	SHSTB8-11: valid type, not modeled
+SHSTBH8-40.1	SHSTBH8-40.1: valid type, not modeled
+SHSTB8-25-TAP	Use type+D-H; no alterations supported
+SHA10	`SHA10` is not a MISUMI SHST dowel slit support ordering code
+SHSTBN18-30	SHSTBN18-30: valid type, not modeled
+SHWTB15-20	D must be a size in the 2019 US p.308 table

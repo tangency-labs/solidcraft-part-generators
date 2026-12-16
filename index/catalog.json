@@ -1137,6 +1137,108 @@
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
    "sources_hash": "sha256:057571a0fb8f4edd2b95dcad75ed654656b99aea00512facb53a062b0f2daa25"
+  },
+  {
+   "id": "misumi.shf.shaft-holder",
+   "name": "MISUMI shaft holders",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft support",
+    "T-shaped",
+    "Slit"
+   ],
+   "keywords": [
+    "shaft",
+    "holder",
+    "SHST"
+   ],
+   "prefixes": [
+    "SHST",
+    "SHWT"
+   ],
+   "valid_codes": 89,
+   "matches": [
+    {
+     "id": "shst-standard",
+     "generator": "holder",
+     "pattern": "^SHST[BMSAD]H?[0-9]+-[0-9]+(?:\\.[0-9])?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHSTM8-25",
+      "SHSTB12-15"
+     ],
+     "negative_examples": [
+      "HFS5-2020-500"
+     ]
+    },
+    {
+     "id": "shst-wide",
+     "generator": "holder",
+     "pattern": "^SHST[BMSA]N[0-9]+-[0-9]+(?:\\.[0-9])?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHSTMN20-30",
+      "SHSTBN30-40"
+     ],
+     "negative_examples": [
+      "HFS5-2020-500"
+     ]
+    },
+    {
+     "id": "shst-dowel",
+     "generator": "holder",
+     "pattern": "^SHST[BMS]K[0-9]+-[0-9]+(?:\\.[0-9])?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHSTBK8-20",
+      "SHSTSK50-80"
+     ],
+     "negative_examples": [
+      "HFS5-2020-500"
+     ]
+    },
+    {
+     "id": "shwt-standard",
+     "generator": "holder",
+     "pattern": "^SHWT[BMSA]H?[0-9]+-[0-9]+(?:\\.[0-9])?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHWTM8-25",
+      "SHWTMH8-25.6"
+     ],
+     "negative_examples": [
+      "HFS5-2020-500"
+     ]
+    },
+    {
+     "id": "shwt-wide",
+     "generator": "holder",
+     "pattern": "^SHWT[BMSA]N[0-9]+-[0-9]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHWTMN8-25"
+     ],
+     "negative_examples": [
+      "HFS5-2020-500"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shf/shaft-holder",
+   "level": "Checked",
+   "sources_hash": "sha256:b43b18aaa27fde6324cb0a8149711f2f67e4ba5607e5dd4a1983ce4ccc1892fd"
   }
  ]
 }
