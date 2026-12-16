@@ -756,7 +756,11 @@ class EgBlockOverlay(unittest.TestCase):
             segments=[['l', [[-6, 0], [6, 10]]]],
             all_paths_mm=[], clip_mm=[[-6, 0], [6, 10]],
             scale_x_vs_y=2, stroke_mm=.2)
-        with patch.dict(sys.modules, {'runtime.proof.drawing': drawing}):
+        # runtime.proof.pdfvec imports pypdf; this test never opens a PDF,
+        # so stub it as the other generators' tests do (CI quick has no pypdf).
+        pdf_stub = {'pypdf': types.SimpleNamespace(PdfReader=None),
+                    'pypdf.generic': types.SimpleNamespace(ContentStream=None)}
+        with patch.dict(sys.modules, {'runtime.proof.drawing': drawing, **pdf_stub}):
             with patch('runtime.proof.drawing', drawing, create=True), patch(
                     'runtime.proof.pdfvec.page_paths', return_value=[]):
                 result = proof.outline('EGR15R160', None,
