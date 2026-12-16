@@ -136,3 +136,38 @@ class GateTests(unittest.TestCase):
         self.assertEqual(len(compare(rows, printed, spec, 'example')), 1)
         printed['A']['D'] = 'Ø2'
         self.assertEqual(len(compare(rows, printed, spec, 'example')), 2)
+
+class CoverageTests(unittest.TestCase):
+    def test_hiwin_missing_map_exemption_and_misumi(self):
+        import contextlib
+        import io
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from runtime.table_check import main
+        scratch = Path(__file__).resolve().parents[1]/'.lane'
+        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+            root = Path(directory)
+            (root/'runtime').mkdir()
+            (root/'tools').mkdir()
+            allow = root/'tools/table-check-exempt.toml'
+            allow.write_text('exempt = []\n')
+            for vendor in ('hiwin', 'misumi'):
+                gen = root/f'vendors/{vendor}/eg/guideway'
+                gen.mkdir(parents=True)
+                (gen/'generator.toml').write_text('')
+                (gen/'sources.toml').write_text('[[source]]\nid="S1"\n')
+            with patch('runtime.table_check.__file__', str(root/'runtime/table_check.py')):
+                output = io.StringIO()
+                with contextlib.redirect_stderr(output):
+                    self.assertEqual(main(['--verify']), 1)
+                self.assertEqual(output.getvalue().strip(),
+                    'hiwin.eg.guideway has no table-check map: add one and run tools/table-check with the catalog')
+                allow.write_text('[[exempt]]\ngenerator="hiwin.eg.guideway"\nsource="S1"\nreason="Catalog PDF has no text layer"\n')
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    self.assertEqual(main(['--verify']), 0)
+                self.assertIn('hiwin.eg.guideway: exempt (S1)', output.getvalue())
+                allow.write_text('[[exempt]]\ngenerator="hiwin.eg.guideway"\nsource="unknown"\nreason="No text layer"\n')
+                with contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(main(['--verify']), 1)
