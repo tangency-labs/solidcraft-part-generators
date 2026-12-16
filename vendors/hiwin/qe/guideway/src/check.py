@@ -37,7 +37,7 @@ def spec_rows(part):
     """Select catalog rows for the requested component, without design tables."""
     if part.kind != 'block':
         # Ordered cut length is an independent envelope requirement. The
-        # catalog range does not establish pitch-compatible end distances.
+        # shared EG rail uses p.56 Eq.2.2 for equal cut ends.
         yield dict(model='rail', dimension='rail_length', value=str(part.length),
                    source='S109', page='109')
     model = part.block or 'QEH'+part.size+'CA'
@@ -59,6 +59,12 @@ def spec_rows(part):
                     yield dict(row, dimension=protection['dimension'],
                                value=protection['value'],
                                source=protection['source'], page=protection['page'])
+        elif rail and row['dimension'] == 'E':
+            pitch = next(float(r['value']) for r in SPEC
+                         if r['model'] == model and r['dimension'] == 'P')
+            count = math.ceil(part.length / pitch)
+            yield dict(row, value=str((part.length-(count-1)*pitch)/2),
+                       source='S056', page='56')
         else:
             yield row
 
@@ -68,8 +74,6 @@ def evaluate(part, measurements):
     specs = list(spec_rows(part))
     # GAP decisions use the same independent ledger as numeric checks.
     # Reader tables drive the recipe and cannot establish its expectations.
-    rail_spec = {row["dimension"]: float(row["value"]) for row in specs
-                 if row["dimension"] in ("P", "E")}
     for row in specs:
         name = row['dimension']
         source = row['source']+' p.'+row['page']
@@ -78,21 +82,12 @@ def evaluate(part, measurements):
             # a numeric pass or a failed measurement disguised as a GAP.
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: no cited material density.'))
-        elif (part.kind != 'block' and name == 'E'
-              and (part.length-2*float(row['value'])) % rail_spec["P"] != 0):
-            # Equal printed end distances require L = 2E + nP. The chapter
-            # gives no cut-end rule for other lengths. Keep the printed value
-            # visible, but do not judge the provisional symmetric placement
-            # against a dimension it cannot satisfy at both ends.
-            rows.rows.append(('GAP', name, row['value'], '-', '', source,
-                              'DECLARED GAP: ordered length cannot have printed E '
-                              'at both ends at printed pitch; cut-end rule is not established.'))
         elif part.kind != 'rail' and name in UNMODELED_BLOCK_DIMENSIONS:
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: '+UNMODELED_BLOCK_DIMENSIONS[name]))
         elif (part.kind != 'block' and name == 'P'
               and measurements.get('mounting_station_count') == 1
-              and part.length < 2*rail_spec["E"]+float(row['value'])):
+              and math.ceil(part.length/float(row['value'])) == 1):
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: a single mounting station has no measurable pitch.'))
         elif measurements.get(name) is not None:
@@ -215,8 +210,7 @@ def rail_measurements(part, measurement, faces, diagnostic=None):
         x, y, _ = cylinder['origin']
         radius = cylinder['radius']
         # A complete nominal mounting bore must lie inside the rail envelope.
-        # In particular, the declared cut-end E gap must not hide stations
-        # outside the solid or counterbores breaking through a cut end.
+        # Reject stations outside the solid or counterbores breaking through a cut end.
         if (abs(x-(lo[0]+hi[0])/2) > .005
                 or x-radius < lo[0]-.005 or x+radius > hi[0]+.005
                 or y-radius < lo[1]-.005 or y+radius > hi[1]+.005):

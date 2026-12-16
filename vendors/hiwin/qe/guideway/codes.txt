@@ -180,7 +180,7 @@ QEW35SA1R100Z0H
 QEW35SA1R4000Z0H
 QEW35SB1R100Z0H
 QEW35SB1R4000Z0H
-QEW15CA2U1000ZBUPMIV+KK+RC
+QEW15CA2R1000ZBUPMIV+KK+RC
 QEH15CAZAPM
 QEH15CA3R1000ZBSPMII
 QEH15CA4R1000ZBPMIII
@@ -193,3 +193,10 @@ QEH15CA4R1000ZBPMIII
 !QEW15CAEZAC  # p.108: special E geometry requires a customer drawing
 !EGR15R1000C # p.108: an EGR rail is made by hiwin.eg.guideway
 !QER15R1000C # p.108 prints EGR, not QER
+
+!QEH15CA1U1000ZAP # pp.108-118: U hole dimensions are not printed
+!QEH15CA2U1000ZAP # pp.108-118: U hole dimensions are not printed
+!QEH15CA3U1000ZAP # pp.108-118: U hole dimensions are not printed
+!QEH15CA4U1000ZAP # pp.108-118: U hole dimensions are not printed
+!QEH15CA1R121ZAP # p.56 Eq.2.2: end counterbore breaks out
+!QEH15CA1R126ZAP # p.56 Eq.2.2: end counterbore touches rail end

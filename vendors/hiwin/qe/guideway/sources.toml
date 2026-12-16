@@ -6797,3 +6797,10 @@ value = 121.0
 status = "labelled"
 source = ["S114"]
 page = "114: table 2-6-13"
+
+[[source]]
+id = "S056"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-2"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "56"
+note = "Shared QE/EG rail per p.108. Eq.2.2 and Table 2-2-22: cut ends E <= P/2; standard lengths retain printed hole counts."

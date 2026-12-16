@@ -3,8 +3,8 @@ reviewer = "independent catalog reviewer"
 author = "generator implementation author"
 date = "2026-12-15"
 commit = "8e973cc0851aebb13b19aae9e11456c5a2ac0104"
-sources_hash = "sha256:52ecbd6855bb35297d9c650d164640bf3fddd4be2aa93eb04f89280245f84798"
-method = "Read printed page images 108, 109, 114, 116-118 and extracted text; compared dimension cells and duplicate ledgers. Re-derived end-view scale arithmetic; no host builds or outline sign-off. Ownership correction: p.108 prints EGR only. Standalone rail package rows removed; all cited block and assembly rail dimensions retained, so no dimension review rows removed."
+sources_hash = "sha256:ca6cf63d054e0728f8db2325a813f7fd847e8e0cc6aa123df3a0589cc39d7a3a"
+method = "Read printed page images 108, 109, 114, 116-118 and extracted text; compared dimension cells and duplicate ledgers. Re-derived end-view scale arithmetic; no host builds or outline sign-off. Ownership correction: p.108 prints EGR only. Standalone rail package rows removed; all cited block and assembly rail dimensions retained, so no dimension review rows removed. Rail correction: extracted public QE pp.108-118 and EG pp.53,56-59; QE supplies no separate cut-length rule or U hole dimensions. Shared rail uses p.56 Eq.2.2 and Table 2-2-22; U refused. Prior dimension verdicts retained; no new geometry sign-off."
 
 [[row]]
 id = 1

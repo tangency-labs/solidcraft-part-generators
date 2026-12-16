@@ -59,6 +59,10 @@ class PrintedGrammar(unittest.TestCase):
                 if not count and (length != 100 or axes or preload == 'ZB' or accuracy in ('SP', 'UP') or 'RC' in option or mounting == 'U'):
                     continue
                 code = key + (f'{count}{mounting}{length}' if count else '') + preload + accuracy + material + axes + option
+                if mounting == 'U' and count:
+                    with self.assertRaisesRegex(ValueError, 'U mounting'):
+                        qe.parse(code)
+                    continue
                 part = qe.parse(code)
                 actual = (part.kind, part.size, part.block, part.count, part.length,
                           part.preload, part.accuracy, part.material, part.rails_per_axis, part.options)

@@ -40,9 +40,9 @@ class QE(unittest.TestCase):
         self.assertFalse(any(c['command']=='sketch.fillet' for c in recipe['commands']))
 
     def test_material_and_axis_fields(self):
-        p = qe.parse('QEW15CA2U1000ZAPMIII+KK+RC')
+        p = qe.parse('QEW15CA2R1000ZAPMIII+KK+RC')
         self.assertEqual((p.material, p.rail_mounting, p.rails_per_axis),
-                         ('stainless steel', 'U', 3))
+                         ('stainless steel', 'R', 3))
         self.assertEqual(qe.parse('QEH20CAZAC').rails_per_axis, 1)
         self.assertIsNone(qe.parse('QEH20CAZAC').rail_mounting)
 
@@ -133,12 +133,12 @@ class GrammarCoverage(unittest.TestCase):
             for preload in ('Z0', 'ZA', 'ZB'):
                 for accuracy in ('C', 'H', 'P', 'SP', 'UP'):
                     for axes, expected in (('', 1), ('II', 2), ('III', 3), ('IV', 4)):
-                        code = 'QEW' + size + 'CB2U1000' + preload + accuracy + axes + '+KK+RC'
+                        code = 'QEW' + size + 'CB2R1000' + preload + accuracy + axes + '+KK+RC'
                         with self.subTest(code=code):
                             part = qe.parse(code)
                             self.assertEqual(part.kind, 'assembly')
                             self.assertEqual(part.rails_per_axis, expected)
-                            self.assertEqual(part.rail_mounting, 'U')
+                            self.assertEqual(part.rail_mounting, 'R')
                             self.assertEqual(part.count, 2)
 
     def test_standalone_rail_ownership(self):
@@ -171,7 +171,7 @@ class GrammarCoverage(unittest.TestCase):
         import importlib
         check = importlib.import_module('vendors.hiwin.qe.guideway.src.check')
         for length in (100, 1000, 4000):
-            for code in (f'EGR15R{length}C', f'QEW35CB2U{length}ZAP'):
+            for code in (f'EGR15R{length}C', f'QEW35CB2R{length}ZAP'):
                 part = rail_component(code) if code.startswith(('EGR', 'QER')) else qe.parse(code)
                 spec = next(r for r in check.spec_rows(part)
                             if r['dimension'] == 'rail_length')
@@ -198,6 +198,7 @@ class RailMeasurements(unittest.TestCase):
         measurement = {'bodies': [{'closed': True, 'bbox': {
             'min': [-s['WR']/2, 0, 0], 'max': [s['WR']/2, 1000, s['HR']]}}]}
         faces = []
+        _, s['E'] = qe.rail_layout(1000, s['P'], s['D'])
         y = s['E']
         while y <= 1000-s['E']:
             for label in ('d', 'D'):
@@ -214,52 +215,20 @@ class RailMeasurements(unittest.TestCase):
             for label in ('WR', 'HR', 'rail_length', 'd', 'D', 'P'):
                 self.assertIs(rows[label], True, (size, label))
             compatible = (1000-2*float(part.spec['E'])) % float(part.spec['P']) == 0
-            self.assertEqual(rows['E'], True if compatible else 'GAP')
+            self.assertIs(rows['E'], True)
             self.assertIs(rows['h'], False)
             self.assertEqual(rows['rail_kg_m'], 'GAP')
 
-    def test_single_station_pitch_gap_requires_valid_short_rail(self):
-        check, _, measurement, faces = self.fixture('30')
-        part = rail_component('EGR30R100C')
-        measurement['bodies'][0]['bbox']['max'][1] = 100
-        faces = faces[:2]
-        for face in faces:
-            face['cylinder']['origin'][1] = 50
-        actual = check.rail_measurements(part, measurement, faces)
-        self.assertEqual(actual['mounting_station_count'], 1)
-        rows = {r[1]: r for r in check.evaluate(part, actual).rows}
-        self.assertEqual(rows['P'][0], 'GAP')
-        self.assertEqual(rows['P'][2], '80')
-        self.assertIn('S116 p.116', rows['P'][5])
-        self.assertEqual(rows['E'][0], 'GAP')
-        self.assertEqual(len(check.depth_commands(part, measurement, faces)), 1)
-        for defective_faces in ([], faces[:1]):
-            bad = check.rail_measurements(part, measurement, defective_faces)
-            row = next(r for r in check.evaluate(part, bad).rows if r[1] == 'P')
-            self.assertIs(row[0], False)
-        long_part = rail_component('EGR30R1000C')
-        row = next(r for r in check.evaluate(long_part, actual).rows if r[1] == 'P')
-        self.assertIs(row[0], False)
-
-    def test_end_gap_is_a_catalog_declaration_not_measurement_fallback(self):
+    def test_cut_end_is_required_measurement(self):
         from vendors.hiwin.qe.guideway.src import check
         for size in ('15', '20', '25', '30', '35'):
-            spec = qe.BLOCKS['QEH'+size+'CA']
-            end, pitch = int(spec['E']), int(spec['P'])
-            length = 2*end+2*pitch
-            for delta in (0, 1):
-                part = rail_component(f'EGR{size}R{length+delta}C')
-                for actual in ({}, {'E': end}, {'E': end+1}):
-                    row = next(r for r in check.evaluate(part, actual).rows
-                               if r[1] == 'E')
-                    with self.subTest(size=size, delta=delta, actual=actual):
-                        self.assertEqual(row[2], str(end))
-                        self.assertEqual(row[5], 'S116 p.116')
-                        if delta:
-                            self.assertEqual(row[0], 'GAP')
-                            self.assertIn('cut-end rule', row[6])
-                        else:
-                            self.assertIs(row[0], actual.get('E') == end)
+            part = rail_component(f'EGR{size}R141C')
+            _, end = qe.rail_layout(141, float(part.spec['P']), float(part.spec['D']))
+            for actual in ({}, {'E': end}, {'E': end+1}):
+                row = next(r for r in check.evaluate(part, actual).rows if r[1] == 'E')
+                self.assertEqual(float(row[2]), end)
+                self.assertEqual(row[5], 'S056 p.56')
+                self.assertIs(row[0], actual.get('E') == end)
 
     def test_cut_end_gap_cannot_hide_bores_outside_rail(self):
         for size in ('15', '20', '25', '30', '35'):

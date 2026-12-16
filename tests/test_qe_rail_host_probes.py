@@ -22,6 +22,7 @@ class RailHostProbes(unittest.TestCase):
     def exercise(self, code, error=0, missing=False):
         part = parse(code)
         width, height, bore, counterbore, depth, pitch, end = RAILS[part.size]
+        end = (1000-((1000-1)//pitch)*pitch)//2
         def body(name, lo, hi):
             return dict(name=name, closed=True, bbox=dict(min=lo, max=hi))
         # The display name differs from the body's recipe selector after insertion.
@@ -74,7 +75,7 @@ class RailHostProbes(unittest.TestCase):
     def test_reported_failures_use_real_rail_probes(self):
         codes = [f'QEW{size}CA2R1000ZAP' for size in RAILS]
         codes += [f'QEH{size}CA1R1000ZAP' for size in RAILS]
-        codes += ['QEW15CA2U1000ZBUPMIV+KK+RC']
+        codes += ['QEW15CA2R1000ZBUPMIV+KK+RC']
         codes += [f'QEH{size}CA{count}R1000ZAP'
                   for size in RAILS for count in (3, 4)]
         for code in codes:
@@ -135,7 +136,7 @@ class IndependentRailRulings(unittest.TestCase):
         with patch.dict(BLOCKS["QEH30CA"], P="1", E="0"):
             rows = {r[1]: r for r in check.evaluate(
                 part, {"mounting_station_count": 1}).rows}
-        self.assertEqual(rows["P"][0], "GAP")
+        self.assertIs(rows["P"][0], False)
 
 
 class RailRejectionEvidence(unittest.TestCase):
@@ -189,7 +190,7 @@ class RailFailureMessages(unittest.TestCase):
     def test_incompatible_cut_end_remains_gap_despite_rejected_inspection(self):
         rows = {row[1]: row for row in check.evaluate(
             rail_component('QER30R999P'), {'rail_inspection_error': 'No cylindrical walls.'}).rows}
-        self.assertEqual(rows['E'][0], 'GAP')
+        self.assertIs(rows['E'][0], False)
         self.assertIs(rows['d'][0], False)
         self.assertEqual(rows['d'][-1], 'No cylindrical walls.')
 

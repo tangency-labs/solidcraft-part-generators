@@ -8,7 +8,7 @@ printed pages 108-118. Status: needs review. Not made, endorsed or checked by HI
 
 Thirty block rows cover QEH square top mounting A and QEW flange mounting
 A/B, short S and standard C loads, sizes 15/20/25/30/35. Assemblies use
-R/U mounting and lengths 100-4000 mm. Standalone EGR rails belong to
+R mounting and lengths 100-4000 mm. Standalone EGR rails belong to
 `hiwin.eg.guideway`; p.108 prints EGR, with no QER ordering code. Stainless M applies
 only to size 15. Block preload is Z0/ZA and assembly preload also permits ZB;
 accuracy is C/H/P, with SP/UP for assemblies. Rail set suffixes II/III/IV
@@ -36,8 +36,11 @@ Exhaustive grammar tests run without building geometry.
 
 Printed G, H2, H3, K1, K2, L, L1, T and T1 retain explicit GAP rows where
 geometry does not represent them. Printed masses remain GAPs: no density is
-assumed. Incompatible cut lengths retain E GAPs because no cut-end rule is
-published. End-view references are cited, but their schematic projections
+assumed. Cut lengths follow the shared EG rail rule (p.108; p.56 Eq.2.2):
+ceil(length/P) holes, equal ends with 0 < E <= P/2. Standard lengths keep
+their printed counts. End counterbores that touch or break out are refused.
+U mounting is not_modelled: pp.108-118 print no U hole dimensions; see also
+p.53 Table 2-2-15 and pp.56-59. End-view references are cited, but their schematic projections
 include rail and hardware; no matching model outline proof is claimed.
 Flanges, raceways, seals, nipples, end caps, retainers and balls are simplified
 or absent. These limitations prevent a claim of full catalog conformity.

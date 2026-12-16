@@ -127,6 +127,7 @@ fn catalog(code) {
     if kind != "block" {
         let length_mm = parse_int(length);
         if length_mm < 100 || length_mm > 4000 { refuse("invalid", "p.109: rail length must be 100–4000 mm"); }
+        if mounting == "U" { refuse("not_modelled", "pp.108-118: U mounting is offered, but no U counterbore diameter, depth or through-hole diameter is printed (shared EG rail: p.53 Table 2-2-15; pp.56-59)"); }
         if mounting == "T" { refuse("invalid", "p.109: bottom mounting rail has no dimension table in this chapter"); }
     }
     #{ kind: kind, size: size, block_key: block_key, count: count,
@@ -141,14 +142,13 @@ fn resolve(fields) {
     if parsed.count != "3" { refuse("not_modelled", "Assembly recipe currently supports 3 blocks only"); }
     let key = parsed.block_key;
     let pitch_cell = table("blocks", key, "P");
-    let end_cell = table("blocks", key, "E");
     let pitch_text = pitch_cell.to_string();
-    let end_text = end_cell.to_string();
     let pitch = parse_int(pitch_text);
-    let nominal_end = parse_int(end_text);
     let length_mm = parse_int(parsed.length);
-    let available = length_mm-2*nominal_end;
-    let intervals = available/pitch;
+    let intervals = (length_mm-1)/pitch;
+    let end_distance = (length_mm-intervals*pitch).to_float()/2.0;
+    let diameter = tnum("blocks", key, "D");
+    if end_distance <= diameter/2.0 { refuse("not_modelled", "p.56 Eq.2.2: end mounting counterbore touches or breaks out of the rail end"); }
     let protection_key = "QE";
     protection_key += parsed.size;
     let load = key.sub_string(5, 1);
@@ -161,7 +161,7 @@ fn resolve(fields) {
     configuration += ":";
     configuration += parsed.protection;
     let params = #{ code: code, rail_length: parsed.length, intervals: intervals.to_string() };
-    let description = "HIWIN QE 3-block assembly, catalog pp.114,116–118. Blocks centered in equal rail-length cells are a display arrangement. Block and rail profiles are appearance, approximate; cut-end rule provisional. Not made, endorsed or checked by HIWIN.";
+    let description = "HIWIN QE 3-block assembly, catalog pp.114,116–118. Blocks centered in equal rail-length cells are a display arrangement. Block and rail profiles are appearance, approximate; equal cut ends follow shared EG rail p.56 Eq.2.2. Not made, endorsed or checked by HIWIN.";
     let props = #{ part_number: code, material: parsed.material, description: description };
     #{ configuration: configuration, parameters: params, properties: props }
 }

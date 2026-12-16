@@ -41,6 +41,16 @@ class Guideway:
         return BLOCKS[self.block or 'QEH'+self.size+'CA']
 
 
+def rail_layout(length, pitch, diameter):
+    """Shared EG rail: p.56 Eq.2.2, positive equal E <= P/2."""
+    from math import ceil
+    count = ceil(length / pitch)
+    end = (length - (count - 1) * pitch) / 2
+    if end <= diameter / 2:
+        raise ValueError('p.56 Eq.2.2: end mounting counterbore touches or breaks out of the rail end')
+    return count, end
+
+
 def parse(code, **opts):
     code = code.strip().upper().replace(' ', '')
     if code.startswith('EGR'):
@@ -84,6 +94,10 @@ def parse(code, **opts):
     if kind != 'block':
         if not 100 <= length <= 4000:
             raise ValueError('p.109: rail length must be 100–4000 mm')
+        if mounting == 'U':
+            raise ValueError('pp.108-118: U mounting is offered, but no U counterbore diameter, depth or through-hole diameter is printed (shared EG rail: p.53 Table 2-2-15; pp.56-59)')
+        row = BLOCKS[block]
+        rail_layout(length, float(row['P']), float(row['D']))
         if mounting == 'T':
             raise ValueError('p.109: bottom mounting rail is offered but no dimension table is supplied in this chapter')
     return Guideway(code,kind,size,block,count,length,preload,accuracy,options,

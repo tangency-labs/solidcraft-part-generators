@@ -144,7 +144,7 @@ class AssemblyProbes(unittest.TestCase):
     def test_rail_selector_uses_recipe_name_even_with_ordering_code_display(self):
         codes = [f'QEW{size}CA2R1000ZAP' for size in ('15', '20', '25', '30', '35')]
         codes.extend(f'QEH{size}CA1R1000ZAP' for size in ('15', '20', '25', '30', '35'))
-        codes.append('QEW15CA2U1000ZBUPMIV+KK+RC')
+        codes.append('QEW15CA2R1000ZBUPMIV+KK+RC')
         for code in codes:
             with self.subTest(code=code):
                 _, measurement = self.fixture()

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
+**Verified by:** no automatic check yet.
 
 ## Ordering codes
 
@@ -28,6 +28,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S116 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 116 |
 | S117 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 117 |
 | S118 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 118 |
+| S056 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-2 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 56 |
 
 845 cited rows (845 labelled). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -887,16 +888,16 @@ Data tables (every row cites a source id and page):
 - `data/protection.csv`: 40 rows
 - `data/protection_specs.csv`: 80 rows
 
-Sources hash: `sha256:52ecbd6855bb35297d9c650d164640bf3fddd4be2aa93eb04f89280245f84798` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:1f5b8e3027b95a93140259c63e34179dfc529604e70f0642fb0cf026a456f414` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 15.
 
-2. **Independent review:** `review.toml`, by independent catalog reviewer on 2026-12-15 (845 rows agree, 0 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by independent catalog reviewer on 2026-12-15 (845 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -907,7 +908,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Mass is a GAP: no cited density in the chapter.
 - Seals, nipples, end caps, retainers, balls and raceways are not modeled.
 - Bottom-mount rails and special E variants require additional drawings.
-- Incompatible cut lengths retain explicit end-distance GAPs.
+- U rail mounting lacks published hole dimensions and is not modeled; cut ends follow shared EG rail p.56 Eq.2.2 and refuse touching or breaking counterbores.
 
 ## Stamp stored on a placed part
 
@@ -916,7 +917,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qe.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:52ecbd6855bb35297d9c650d164640bf3fddd4be2aa93eb04f89280245f84798"
+  "sources_hash": "sha256:1f5b8e3027b95a93140259c63e34179dfc529604e70f0642fb0cf026a456f414"
 }
 ```
 
