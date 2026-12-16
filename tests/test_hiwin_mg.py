@@ -12,6 +12,100 @@ sys.modules[spec.name] = mg
 spec.loader.exec_module(mg)
 
 class HiwinMG(unittest.TestCase):
+    def test_fieldtemplate_reader_matches_checker(self):
+        """Mirror mg-set/generator.rhai using only its generated tables.
+
+        Exhaust the finite printed option product (no sampling): four sizes,
+        two block types, four counts, all listed standard lengths, 64 suffixes,
+        and both cap settings. Probe length and count boundaries separately.
+        Unmatched codes have distinct diagnostics, retained pending source evidence.
+        """
+        import itertools
+        import math
+        from runtime import fieldtemplate
+        from runtime.table import read_csv
+        design = GEN / 'parametric/mg-set'
+        templates = fieldtemplate.load(design)
+        rails = {r['size']: r for r in read_csv(design / 'tables/rails.csv')}
+        blocks = {r['key']: r for r in read_csv(design / 'tables/blocks.csv')}
+
+        def reader(code, caps):
+            match = templates.match(code)
+            if match is None:
+                raise ValueError(fieldtemplate.default_no_match(code, templates.name))
+            f = match[1]
+            size, key = f['size'], f['size'] + f['block_type']
+            length, count = float(f['rail_mm']), f['blocks']
+            if not 1 <= count <= 4:
+                raise ValueError("supported block count is one to four")
+            rail = rails[size]
+            if length > float(rail['max_len']):
+                raise ValueError(f"MGNR{size} max single length is {int(float(rail['max_len']))} mm")
+            pitch, minimum = float(rail['P']), float(rail['Es'])
+            holes = math.floor((length - 2 * minimum) / pitch) + 1
+            if holes < 1:
+                raise ValueError("p.85 rail must accommodate mounting holes")
+            end = (length - (holes - 1) * pitch) / 2
+            suffix = (f.get('suffix') or '').upper()
+            if suffix not in suffixes and (suffix.startswith('E') or suffix.endswith('I')):
+                raise ValueError("p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol")
+            if suffix not in suffixes:
+                raise ValueError("p.78 MGN set model-number grammar: unsupported suffix")
+            if count * float(blocks[key]['L']) + (count - 1) * 10 > length:
+                raise ValueError("blocks do not fit on rail (10 mm illustration spacing)")
+            if caps and size not in ('12', '15'):
+                raise ValueError("p.82 table 2-4-9 lists bolt caps for MGN12 and MGN15 only")
+            return (f"MGN{key}{count}R{f['rail_mm']}{suffix}", key,
+                    length, count, holes, end, caps)
+
+        suffixes = {''.join(parts) for parts in itertools.product(
+            ('', 'ZF', 'Z0', 'Z1'), ('', 'C', 'H', 'P'), ('', 'M', 'HC', 'NC'))}
+        samples = set()
+        for line in (GEN / 'codes.txt').read_text().splitlines():
+            text = line.partition('#')[0].strip()
+            if text:
+                words = text.lstrip('!').split()
+                samples.add((words[0], 'caps' in words[1:]))
+        # Table 2-4-15 prints max standard lengths, not a discrete length list.
+        # Enumerate those lengths plus each hole, fit and maximum boundary.
+        for key, block in blocks.items():
+            rail = rails[block['size']]
+            for count in range(0, 6):
+                fit = count * float(block['L']) + (count - 1) * 10
+                lengths = {1, int(2 * float(rail['Es'])) - 1,
+                           int(2 * float(rail['Es'])), int(float(rail['max_std'])),
+                           int(float(rail['max_len'])), int(float(rail['max_len'])) + 1,
+                           math.ceil(fit) - 1, math.ceil(fit)}
+                for length, suffix, caps in itertools.product(sorted(lengths), sorted(suffixes), (False, True)):
+                    if length > 0:
+                        samples.add((f"MGN{key}{count}R{length}{suffix}", caps))
+        for code, caps in sorted(samples):
+            for spelling in (code, code.lower()):
+                with self.subTest(code=spelling, caps=caps):
+                    # No template match means Rhai is never called. Catalog rows
+                    # do not choose between the host and checker syntax messages.
+                    if templates.match(spelling) is None:
+                        with self.assertRaises(ValueError) as routed:
+                            reader(spelling, caps)
+                        with self.assertRaises(ValueError) as checked:
+                            mg.parse(spelling, caps=caps)
+                        self.assertEqual(str(routed.exception),
+                            fieldtemplate.default_no_match(spelling, templates.name))
+                        self.assertEqual(str(checked.exception),
+                            "p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol")
+                        continue
+                    try:
+                        actual = reader(spelling, caps)
+                    except ValueError as routed:
+                        with self.assertRaises(ValueError) as checked:
+                            mg.parse(spelling, caps=caps)
+                        self.assertEqual(str(routed), str(checked.exception))
+                    else:
+                        part = mg.parse(spelling, caps=caps)
+                        self.assertEqual(actual, (part.code, part.size + part.block_type,
+                            part.rail_length, part.n_blocks, part.holes,
+                            part.end_distance, part.caps))
+
     def test_reader_numeric_captures_for_all_sample_codes(self):
         from runtime.fieldtemplate import load
         templates = load(GEN/'parametric/mg-set')

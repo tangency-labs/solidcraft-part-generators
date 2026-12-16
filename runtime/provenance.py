@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib, json, re, tomllib
 from pathlib import Path
 from runtime.registry import Generator
+from runtime import fieldtemplate, model
 
 LEVELS = ("Checked", "Reviewed", "Drawing-matched")
 
@@ -123,6 +124,24 @@ def render(g: Generator) -> str:
                  "contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:\n")
         L += [f"- {_cell(x)}" for x in conf]
         L.append("")
+    L.append("## Ordering codes\n")
+    L.append("Templates and the ordering-code prefixes SolidCraft lists for each design:\n")
+    for design in model.package_dirs(g):
+        for template in fieldtemplate.load(design).templates:
+            listed = fieldtemplate.prefixes(template)
+            suffix = ""
+            for node in template.nodes:
+                if node[0] == "lit":
+                    continue
+                if node[0] == "field" and node[1].kind in ("choice", "map"):
+                    field = node[1]
+                    count = len(field.values if field.kind == "choice" else field.map)
+                    if count > 64:
+                        suffix = f" (first 64 of {count} choices)"
+                break
+            codes = ", ".join(f"`{_cell(p)}`" for p in listed) or "none"
+            L.append(f"- `{design.name}`: `{_cell(template.pattern)}`; prefixes: {codes}{suffix}.")
+    L.append("")
     L.append("## Based on\n")
     L.append("| Id | Document | URL | Pages used |\n|----|----------|-----|-----------|")
     for d in src.get("source", []):
