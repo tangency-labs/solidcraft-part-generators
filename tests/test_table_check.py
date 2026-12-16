@@ -25,9 +25,32 @@ class TableCheckTests(unittest.TestCase):
                          table_rows(self.cells(),spec),spec,'hiwin.eg.guideway')
         self.assertEqual(errors, ['hiwin.eg.guideway, data/blocks.csv, EGW15SA, H2, 7.5, 5.5, page 58'])
 
+    def test_explicit_key_band_excludes_drawing_label(self):
+        spec = self.spec()
+        spec['header_bands'] = {'Model No.': [99, 101]}
+        cells = self.cells() + [(10, 150, 'Model No.')]
+        self.assertEqual(table_rows(cells, spec)['EGW15CA']['H2'], '5.5')
+
+    def test_parenthetical_maximum_keeps_base_dimension(self):
+        from runtime.table_check import printed_value
+        rule = {'parenthetical_maximum': True}
+        self.assertEqual(printed_value('68.0 (70.4)', rule), normalize('68'))
+        self.assertNotEqual(printed_value('69.0 (70.4)', rule), normalize('68'))
+        self.assertNotEqual(printed_value('68.0 (70.4)', rule), normalize('70.4'))
+        for malformed in ['68', '68 (unknown)', '68 (70) extra']:
+            self.assertIsInstance(printed_value(malformed, rule), tuple)
+
     def test_missing_header_fails(self):
         with self.assertRaises(ValueError):
             table_rows(self.cells()[1:],self.spec())
+
+    def test_key_header_explicit_band(self):
+        spec = self.spec()
+        cells = self.cells() + [(10, 200, 'Model No.')]
+        with self.assertRaises(ValueError):
+            table_rows(cells, spec)
+        spec['header_bands'] = {'Model No.': [99, 101]}
+        self.assertEqual(table_rows(cells, spec)['EGW15SA']['H2'], '5.5')
 
     def test_exact_values(self):
         self.assertEqual(normalize('5.50'),normalize('5.5'))
@@ -67,13 +90,25 @@ class GateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             printed_value('M2', {'strip_prefix':['Ø','M']})
 
+    def test_coarse_pitch_and_thousands(self):
+        from runtime.table_check import printed_value
+        coarse = {'coarse_pitch': True}
+        for ours, printed in [('M5', 'M5 x 0.8P'), ('M8', 'M8x1.25P'), ('M20', 'M20 × 2.5P'), ('M6', 'M6 x 1P')]:
+            self.assertEqual(normalize(ours), printed_value(printed, coarse))
+        self.assertNotEqual(normalize('M8'), printed_value('M8 x 1P', coarse))     # fine pitch
+        self.assertNotEqual(normalize('M8'), printed_value('M10 x 1.5P', coarse))
+        self.assertNotEqual(normalize('M8'), printed_value('M8', coarse))          # pitch required
+        self.assertEqual(normalize('4000.0'), printed_value('4,000', {'thousands': True}))
+        self.assertEqual(normalize('4000'), printed_value('4000', {'thousands': True}))
+        self.assertNotEqual(normalize('4000'), printed_value('4,00', {'thousands': True}))
+        self.assertNotEqual(normalize('4000'), printed_value('4,000', {}))
+
     def test_pass_record(self):
         import tempfile
         from pathlib import Path
         from runtime.table_check import data_hash, write_pass, verify, check_edition
         import hashlib
-        scratch = Path(__file__).resolve().parents[1]/'.lane'
-        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+        with tempfile.TemporaryDirectory() as directory:
             gen = Path(directory)
             (gen/'data').mkdir()
             (gen/'data/a.csv').write_text('a\n2\n')
@@ -145,8 +180,7 @@ class CoverageTests(unittest.TestCase):
         from pathlib import Path
         from unittest.mock import patch
         from runtime.table_check import main
-        scratch = Path(__file__).resolve().parents[1]/'.lane'
-        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root/'runtime').mkdir()
             (root/'tools').mkdir()
@@ -171,3 +205,135 @@ class CoverageTests(unittest.TestCase):
                 allow.write_text('[[exempt]]\ngenerator="hiwin.eg.guideway"\nsource="unknown"\nreason="No text layer"\n')
                 with contextlib.redirect_stderr(io.StringIO()):
                     self.assertEqual(main(['--verify']), 1)
+
+
+class RegionTests(unittest.TestCase):
+    def test_side_by_side_tables_and_row_filters(self):
+        spec = dict(columns={'H': 'H'}, key_header='Size', header_y=[99, 101],
+                    row_pattern='A', region=[0, 0, 60, 110], csv='data/a.csv',
+                    page=1, key_template='{model}', row_filter={'model': ['A']})
+        cells = [(10, 100, 'Size'), (50, 100, 'H'), (10, 90, 'A'), (50, 90, '5'),
+                 (110, 100, 'Size'), (150, 100, 'H'), (110, 90, 'A'), (150, 90, '7')]
+        printed = table_rows(cells, spec)
+        self.assertEqual(printed, {'A': {'H': '5'}})
+        self.assertFalse(compare([dict(model='A', H='5'), dict(model='B', H='7')],
+                                 printed, spec, 'example'))
+        self.assertTrue(compare([dict(model='A', H='7')], printed, spec, 'example'))
+
+    def test_transposed_table_ignores_standard_length_rows(self):
+        spec = dict(columns={'P': 'Pitch'}, key_header='Item', transpose=True,
+                    region=[0, 0, 100, 100], header_y=[-11, -9],
+                    body_y=[-100, -20], body_x=[0, 40], row_pattern='CG15')
+        cells = [(10, 90, 'Item'), (50, 90, 'CG15'), (10, 20, 'Pitch'),
+                 (50, 20, '60'), (50, 70, '220(4)')]
+        self.assertEqual(table_rows(cells, spec), {'CG15': {'P': '60'}})
+
+    def test_thousands_notation_preserves_value_and_rejects_bad_groups(self):
+        from runtime.table_check import printed_value
+        self.assertEqual(printed_value('4,000', {'thousands': True}), normalize('4000'))
+        self.assertNotEqual(printed_value('4,001', {'thousands': True}), normalize('4000'))
+        for value in ['40,00', '4,00,0', '4.000']:
+            self.assertNotEqual(printed_value(value, {'thousands': True}), normalize('4000'))
+
+
+class LooseningRulesStillFail(unittest.TestCase):
+    """Every normalizing option must still fail a real misread, end to end through compare()."""
+
+    def check(self, ours, printed, rule, column='X'):
+        spec = dict(csv='data/a.csv', page=1, key_template='{model}', columns={column: column},
+                    rules={column: rule} if rule else {})
+        return compare([{'model': 'A', column: ours}], {'A': {column: printed}}, spec, 'example')
+
+    def test_coarse_pitch(self):
+        rule = {'coarse_pitch': True}
+        self.assertFalse(self.check('M5', 'M5 x 0.8P', rule))
+        self.assertTrue(self.check('M5', 'M5 x 0.5P', rule))     # printed pitch is not M5 coarse
+        self.assertTrue(self.check('M6', 'M5 x 0.8P', rule))     # wrong size, right pitch for M5
+        self.assertTrue(self.check('M5', 'M6 x 1P', rule))
+        self.assertTrue(self.check('5', 'M5 x 0.8P', rule))      # bare number is not a thread
+
+    def test_thousands(self):
+        rule = {'thousands': True}
+        self.assertFalse(self.check('4000', '4,000', rule))
+        self.assertTrue(self.check('4000', '4,100', rule))
+        self.assertTrue(self.check('4100', '4,000', rule))
+        self.assertTrue(self.check('4000', '40,00', rule))
+        self.assertTrue(self.check('4', '4,000', rule))          # the comma is never a decimal point
+
+    def test_parenthetical_maximum(self):
+        rule = {'parenthetical_maximum': True}
+        self.assertFalse(self.check('68', '68.0 (70.4)', rule))
+        self.assertTrue(self.check('68', '69.0 (70.4)', rule))
+        self.assertTrue(self.check('70.4', '68.0 (70.4)', rule))  # the bracketed maximum is not the value
+        self.assertTrue(self.check('68', '68', rule))             # notation required where declared
+
+    def test_transposed_table_mismatch(self):
+        spec = dict(columns={'P': 'Pitch'}, key_header='Item', transpose=True,
+                    region=[0, 0, 100, 100], header_y=[-11, -9], body_y=[-100, -20], body_x=[0, 40],
+                    row_pattern='CG15', csv='data/a.csv', page=1, key_template='{model}')
+        cells = [(10, 90, 'Item'), (50, 90, 'CG15'), (10, 20, 'Pitch'), (50, 20, '60')]
+        printed = table_rows(cells, spec)
+        self.assertFalse(compare([{'model': 'CG15', 'P': '60'}], printed, spec, 'example'))
+        self.assertTrue(compare([{'model': 'CG15', 'P': '61'}], printed, spec, 'example'))
+
+    def test_region_and_row_filter_mismatch(self):
+        spec = dict(columns={'H': 'H'}, key_header='Size', header_y=[99, 101], row_pattern='A',
+                    region=[0, 0, 60, 110], csv='data/a.csv', page=1, key_template='{model}',
+                    row_filter={'model': ['A']})
+        cells = [(10, 100, 'Size'), (50, 100, 'H'), (10, 90, 'A'), (50, 90, '5'),
+                 (110, 100, 'Size'), (150, 100, 'H'), (110, 90, 'A'), (150, 90, '7')]
+        printed = table_rows(cells, spec)
+        # The neighboring table's 7 is outside the region: ours 7 fails against the 5 in it.
+        self.assertTrue(compare([{'model': 'A', 'H': '7'}], printed, spec, 'example'))
+        # A filtered-in row with no printed cell fails as <missing>, not skipped.
+        self.assertTrue(compare([{'model': 'A', 'H': '5'}], {}, spec, 'example'))
+
+class GlyphStreamTests(unittest.TestCase):
+    def extract_stream(self, stream):
+        try:
+            from pypdf import PageObject
+            from pypdf.generic import (DictionaryObject, NameObject, NumberObject,
+                                       ArrayObject, DecodedStreamObject)
+        except ImportError:
+            self.skipTest('pypdf is optional')
+        from runtime.table_check import extract
+        page = PageObject.create_blank_page(width=300, height=200)
+        font = DictionaryObject({NameObject('/Type'): NameObject('/Font'),
+            NameObject('/Subtype'): NameObject('/Type1'), NameObject('/BaseFont'): NameObject('/Helvetica'),
+            NameObject('/FirstChar'): NumberObject(0),
+            NameObject('/Widths'): ArrayObject([NumberObject(500)]*256)})
+        page[NameObject('/Resources')] = DictionaryObject({NameObject('/Font'):
+            DictionaryObject({NameObject('/F1'): font})})
+        content = DecodedStreamObject()
+        content.set_data(stream)
+        page[NameObject('/Contents')] = content
+        return extract(page)
+
+    def test_joined_and_kerned(self):
+        cells = self.extract_stream(b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(1000) -2000 (183)] TJ ET')
+        self.assertEqual(cells, [(10, 90, '1000'), (50, 90, '183')])
+        cells = self.extract_stream(b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(18) 50 (3)] TJ ET')
+        self.assertEqual(cells, [(10, 90, '183')])
+
+    def test_spacing_and_scale(self):
+        cells = self.extract_stream(b'BT /F1 10 Tf 50 Tz 8 Tc 1 0 0 1 10 90 Tm (12) Tj ET')
+        self.assertEqual(cells, [(10, 90, '1'), (16.5, 90, '2')])
+        cells = self.extract_stream(b'BT /F1 10 Tf 20 Tw 1 0 0 1 10 90 Tm (1 2) Tj ET')
+        self.assertEqual(cells, [(10, 90, '1'), (40, 90, '2')])
+
+    def test_exponent(self):
+        cells = self.extract_stream(b'BT /F1 10 Tf 1 0 0 1 10 90 Tm (0.742x10) Tj /F1 6 Tf 1 0 0 1 50 94 Tm (4) Tj ET')
+        self.assertEqual(cells, [(10, 90, '0.742x10^4')])
+
+    def test_split_wrong_value_fails(self):
+        cells = [(10,100,'Model No.'),(50,100,'Area')]
+        cells += self.extract_stream(b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET')
+        spec = dict(csv='data/a.csv',page=1,columns={'area':'Area'},
+                    row_pattern='A',header_y=[99,101],key_template='{model}')
+        printed = table_rows(cells, spec)
+        self.assertFalse(compare([dict(model='A',area='183')],printed,spec,'example'))
+        self.assertTrue(compare([dict(model='A',area='184')],printed,spec,'example'))
+
+    def test_scaled_text_matrix_exponent(self):
+        cells = self.extract_stream(b'BT /F1 1 Tf 10 0 0 10 10 90 Tm (0.742x10) Tj 6 0 0 6 50 94 Tm (4) Tj ET')
+        self.assertEqual(cells, [(10, 90, '0.742x10^4')])
