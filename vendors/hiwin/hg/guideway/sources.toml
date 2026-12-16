@@ -124,7 +124,7 @@ note = "published; independent human transcription review not recorded"
 
 [[dimension]]
 id = 87
-item = "Block envelope W x L x (H - H1) with the rail channel cut to the rail envelope WR x (HR - H1); rail drawn as a WR x HR box"
+item = "Block envelope W x L x (H - H1) with the rail channel cut to the rail envelope WR x (HR - H1)"
 value = ""
 source = []
 source_text = "-"
@@ -191,3 +191,13 @@ text = "Printed p.38 table (1) source audit: src/audit.py compares all 15 HGH CA
 
 [[note]]
 text = "Side recess symmetry: front views on printed pp.38-42 show the recess on both sides. Both recipe cuts use the same existing approximate side_step value (row 90); no new drawn-only dimension is inferred. The printed T depth is checked independently on each side."
+
+[[dimension]]
+id = 91
+item = "Rail raceways, waist, corner chamfers and base relief"
+value = "data/profile.csv"
+source = ["S7"]
+source_text = "S7 p.43 table (6), size-25 end view vector strokes"
+page = "p.43"
+status = "measured"
+note = "40 vertices; cubic raceways approximated by four chords each; half of the 0.5 pt outline stroke is 0.1174 mm at WR=23 and HR=22. Other sizes scale independently by printed WR and HR. Appearance only, never a dimension check."

@@ -11,6 +11,8 @@ FIELDS = {
     'parameters.add': ('expression',),
     'sketch.create': ('plane',),
     'sketch.point': ('point',),
+    'sketch.line': ('points',),
+    'solid.extrude': ('distance',),
     'solid.box': ('length', 'width', 'height', 'corner'),
     'solid.cylinder': ('diameter', 'height', 'base'),
     'solid.hole': ('diameter', 'depth', 'cb_diameter', 'cb_depth'),

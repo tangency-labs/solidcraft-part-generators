@@ -409,7 +409,7 @@ def check(part, design, out):
             hole_depths(rows, edges.get(block['name'],[]) if block else [], faces.get(block['name'],[]) if block else [], part, part.block)
             identify_block_rows(rows, first_row, i + 1)
     catalogue_gaps(rows, part)
-    omission(rows, 'catalog outline', 0, 'S7 p.38-43', 'Raceways, chamfers, the sloped flange underside and end-cap detail are not modeled.')
+    omission(rows, 'catalog outline', 0, 'S7 p.38-43', 'Block raceways, block chamfers, the sloped flange underside and end-cap detail are not modeled.')
     return rows
 
 
@@ -429,7 +429,7 @@ def catalogue_gaps(rows, part):
         detail = next(r for r in read_csv(DATA/'rail-masses.csv') if r['key'] == key)
         source = detail['source'] + ' ' + detail['page']
         omission(rows, 'rail mass kg/m', float(detail['mass_kg_m']), source,
-                 'Rail raceways are omitted: envelope volume is not the catalog rail section. Mass is a GAP: no complete section or material density is assumed.')
+                 'Rail profile is drawn-only, appearance approximate. Mass is a GAP: no material density is assumed.')
 
 
 def end_envelopes(box, bodies, side):

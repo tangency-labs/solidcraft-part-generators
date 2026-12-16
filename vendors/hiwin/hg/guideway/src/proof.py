@@ -85,7 +85,7 @@ def dimensions(code, props, drw):
                 for label, expected, value in [('W', part.block['W'], y1-y0),
                                                ('H-H1', part.block['H']-part.block['H1'], z1-z0)]]
     return [dict(item=label, tier=1, printed=part.rail[label], drawing=None,
-                 ours=value, tol=.005, note='Printed rail envelope; raceways omitted')
+                 ours=value, tol=.005, note='Printed rail envelope; drawn-only profile')
             for label, value in [('WR', y1-y0), ('HR', z1-z0)]]
 
 
@@ -106,7 +106,7 @@ def independent(code, props, build):
         row = next(r for r in read_csv(DATA/'rail-masses.csv') if r['key'] == key)
         rows.append(dict(item='Rail mass kg/m', published=float(row['mass_kg_m']),
                          ours=None, tol_pct=0,
-                         gap='Rail raceways omitted; envelope volume is not the catalog section; no cited density.',
+                         gap='Drawn-only rail profile; no cited density.',
                          how=row['source']+' '+row['page']+'; no density fitting'))
     return rows
 
@@ -147,9 +147,9 @@ def notes(code, props, drw):
             'GAP: diagnostic outline only; the simplified block cannot match the complete outline or establish mass.'
         ]
     return [
-        'Diagnostic rail end-face comparison at x=0, before the first mounting hole. The rail body is currently an envelope; the drawn raceways are not modeled.',
-        'Printed p.43 reuses one schematic for all sizes. '+calibration_note(drw),
+        'Diagnostic rail end-face comparison at x=0, before the first mounting hole. The rail includes measured raceways, waist, corners and base relief.',
+        'Printed p.43 depicts size 25; other sizes scale its outline by WR and HR. '+calibration_note(drw),
         'Top-mounted rails use the same external profile schematic; hidden bottom-mount thread lines are excluded by stroke width. No hole comparison is claimed by this section.',
-        'GAP: complete raceway geometry remains unverified.',
+        'Rail outline is drawn-only, appearance approximate; reading accuracy is 0.1174 mm at size 25.',
         'GAP: block balls, seals and end caps and rail raceways are omitted; envelope volumes cannot establish catalog masses.'
     ]

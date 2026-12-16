@@ -17,12 +17,12 @@ Appearance, approximate (measured on the size 25 views, which are drawn to
 scale, and scaled for other sizes): the depth of the side step, the body width
 below the flange, the end-cap width and the screw clearance under each hole.
 
-Not modeled: ball raceways, chamfers, the sloped flange underside, seals,
+Not modeled: block ball raceways, block chamfers, the sloped flange underside, seals,
 screws, detailed end caps, accuracy and preload effects and special options. End
 envelopes are appearance, approximate; their overall length follows printed L.
 Assembly placement and 10 mm spacing are illustration choices. Printed masses
 are recorded for blocks, top-mounted rails and bottom-mounted rails. Mass remains
-a GAP because balls, seals, end caps and raceways are omitted. Overlays are
+a GAP because balls, seals, end caps and block raceways are omitted. Overlays are
 diagnostic: rail end face (p.43) and the block front view of each family and
 mounting type (pp.38-42), each with its scale ratio and half-stroke uncertainty.
 
@@ -47,3 +47,5 @@ conventions that the printed ordering diagram does not explicitly specify.
 The supported rail-length policy uses equal end distances and Es as a lower
 bound. Es is the printed standard distance, not a catalog minimum; the
 printed recommendation for nonstandard ends is E <= P/2 (p.37).
+
+The rail profile is measured from the p.43 size-25 end view; other sizes scale that outline to their printed WR and HR (appearance, approximate; half-stroke reading accuracy 0.1174 mm at size 25).
