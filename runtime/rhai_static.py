@@ -181,6 +181,16 @@ def mutation_errors(source):
     return errors
 
 
+REFUSAL_KINDS = ("invalid", "not_modelled")     # SolidCraft's two kinds for refuse(kind, message)
+
+
+def refusal_errors(source):
+    """Literal refuse() kinds that SolidCraft does not know: the script would fail in place of refusing the code."""
+    clean = re.sub(r"//[^\n]*", lambda m: " " * len(m[0]), source)
+    return [f"line {source.count(chr(10), 0, m.start()) + 1}: refuse() takes {' or '.join(REFUSAL_KINDS)}, not {m[1]!r}"
+            for m in re.finditer(r'\brefuse\(\s*"([^"]*)"', clean) if m[1] not in REFUSAL_KINDS]
+
+
 def check(source):
     """Return lint diagnostics; the SolidCraft compiler remains authoritative."""
     try:
@@ -188,4 +198,4 @@ def check(source):
                   for name, depth, limit in budgets(source) if depth > limit]
     except ValueError as error:
         errors = [str(error)]
-    return errors + mutation_errors(source)
+    return errors + mutation_errors(source) + refusal_errors(source)

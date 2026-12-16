@@ -64,6 +64,15 @@ class RhaiStaticTests(unittest.TestCase):
         self.assertEqual(r.budgets(source), [('top level', 4, 12), ('a', 6, 14), ('b', 6, 14)])
         self.assertTrue(r.check('fn bad() {'))
 
+    def test_refusal_kinds(self):
+        self.assertFalse(r.refusal_errors('refuse("invalid", "x"); refuse("not_modelled", "y"); refuse(kind, "z");'))
+        self.assertFalse(r.refusal_errors('// refuse("unsupported", "x")'))
+        for kind in ('unsupported', 'not_modeled'):
+            errors = r.refusal_errors(f'let a = 1;\nrefuse("{kind}", "x");')
+            self.assertEqual(len(errors), 1)
+            self.assertTrue(errors[0].startswith('line 2: '))
+            self.assertIn(repr(kind), errors[0])
+
     def test_all_packages(self):
         root = Path(__file__).resolve().parents[1]
         paths = list(root.glob('vendors/**/parametric/*/generator.rhai'))
