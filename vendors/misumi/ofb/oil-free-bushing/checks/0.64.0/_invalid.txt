@@ -1,0 +1,14 @@
+C-MUBZ5-10	`C-MUBZ5-10` is not a MISUMI US bronze oil-free bushings ordering code
+MDZB10-20	`MDZB10-20` is not a MISUMI US bronze oil-free bushings ordering code
+MPBZ6-11	L must be a listed discrete length on 2019 US pp.442-443; no alterations
+MPTZ10-20-TAP	`MPTZ10-20-TAP` is not a MISUMI US bronze oil-free bushings ordering code
+SHTZ13-25	size not listed on 2019 US pp.446/447/450
+SHTZ16-25-T	`SHTZ16-25-T` is not a MISUMI US bronze oil-free bushings ordering code
+MPGZ7-10	size not listed on 2019 US pp.446/449
+MPGZ16-20-T	`MPGZ16-20-T` is not a MISUMI US bronze oil-free bushings ordering code
+MPTP6-20	L must be a listed discrete length on 2019 US pp.446/447/450; no alterations
+MPTNP35-50	size not listed on 2019 US pp.447/450
+MPTP12-25-T	`MPTP12-25-T` is not a MISUMI US bronze oil-free bushings ordering code
+SHTNZ8-25	SHTNZ length not modeled: 2019 US p.450 main table contradicts the availability grid for SHTNZ8-25, SHTNZ25-60 and SHTNZ30-70
+SHTNZ25-60	size not listed on 2019 US pp.447/450
+SHTNZ30-70	size not listed on 2019 US pp.447/450
