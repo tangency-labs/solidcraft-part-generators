@@ -8,6 +8,17 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `scs-counterbored`: `{part_type: SCSG\|PSCSG\|SSCSG}{bore}-{width_code}`; prefixes: `SCSG`, `PSCSG`, `SSCSG`.
+- `scs-shoulder`: `{part_type: SCSBN\|PSCSBN\|SSCSBN\|SCSLS\|PSCSLS\|SSCSLS}{bore}-{width_code}`; prefixes: `SCSBN`, `PSCSBN`, `SSCSBN`, `SCSLS`, `PSCSLS`, `SSCSLS`.
+- `scs-slit`: `{part_type: SCS\|PSCS\|SSCS\|SCSA\|SCSAW\|SCSAB}{bore}-{width_code}`; prefixes: `SCS`, `PSCS`, `SSCS`, `SCSA`, `SCSAW`, `SCSAB`.
+- `scs-split`: `{part_type: SCSP\|PSCSP\|SSCSP\|SCNPA\|SCNPAW}{bore}-{width_code}`; prefixes: `SCSP`, `PSCSP`, `SSCSP`, `SCNPA`, `SCNPAW`.
+- `scs-three`: `{part_type: SCSGT\|PSCSGT\|SSCSGT}{bore}-{width_code}`; prefixes: `SCSGT`, `PSCSGT`, `SSCSGT`.
+- `scs-through`: `{part_type: SCSM\|PSCSM\|SSCSM}{bore}-{width_code}`; prefixes: `SCSM`, `PSCSM`, `SSCSM`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |
