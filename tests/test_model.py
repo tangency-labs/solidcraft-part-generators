@@ -160,5 +160,23 @@ class CheckerPart(unittest.TestCase):
             model.checker_part(gen, "PART-0")
 
 
+class ParseOptions(unittest.TestCase):
+    """generator.parse receives the order options of a codes.txt line, and no options key without them."""
+
+    def test_options_reach_the_reader(self):
+        import unittest.mock as mock
+        from runtime import model
+        sent = []
+        def run(commands, *args, **kwargs):
+            sent.append(commands[0]["params"])
+            return [{"ok": True}], None
+        with mock.patch.object(model, "_run", run), mock.patch.object(model, "build_design"), \
+                mock.patch.object(model, "package_dirs", lambda gen: [Path("design")]):
+            model.parse(None, "AB1", {"caps": True})
+            model.parse(None, "AB1", {})
+            model.parse(None, "AB1")
+        self.assertEqual(sent[0]["options"], {"caps": True})
+        self.assertEqual([("options" in s) for s in sent[1:]], [False, False])
+
 if __name__ == "__main__":
     unittest.main()

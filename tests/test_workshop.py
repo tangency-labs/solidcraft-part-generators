@@ -1,6 +1,7 @@
 """Workshop source validation via --check never builds models or writes assets."""
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 import toolrepo
 from toolrepo import run_tool, write
@@ -118,6 +119,14 @@ class Workshop(unittest.TestCase):
                 self.refused('invalid package extension: ' + name)
                 p.unlink()
 
+    def test_build_stamp_is_allowed(self):
+        # runtime/model.py leaves it beside a built model; only there, and package_files() never lists it
+        write(self.pkg, '.model-stamp', 'stamp')
+        r = self.run_()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        write(self.pkg, 'notes/.model-stamp', 'stamp')
+        self.refused('invalid package extension: notes/.model-stamp')
+
     def test_script_extension(self):
         write(self.pkg, 'generator.toml', 'script = "reader.md"\n' + MANIFEST)
         write(self.pkg, 'reader.md', '// script')
@@ -200,3 +209,12 @@ class Workshop(unittest.TestCase):
             (g.dir / 'sources.toml').symlink_to('data/real.csv')
             with self.assertRaisesRegex(ValueError, 'symbolic link'):
                 workshop.package_files(g, self.pkg)
+
+    def test_template_without_ordering_code_prefix_is_refused(self):
+        for pattern in ("{n: int 1..9}", "[-AB]{n: int 1..9}"):
+            with self.subTest(pattern=pattern):
+                write(self.pkg, 'generator.toml', MANIFEST + '\n[[template]]\npattern = "' + pattern + '"\n')
+                self.refused(f"package test-part template 2 {pattern!r}: "
+                             "must yield non-empty ordering-code prefixes")
+                self.assertFalse((self.root / 'dist').exists())
+                self.assertFalse((self.pkg / 'part.sc').exists())

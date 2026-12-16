@@ -7,7 +7,7 @@ import importlib, re
 from dataclasses import dataclass, field
 from . import model
 
-SCRIPT_ERROR = re.compile(r"generator script:|script does not parse|\(line \d+, position \d+\)|[Ss]yntax error|exceeds maximum|[Ff]unction not found|[Vv]ariable not found")
+SCRIPT_ERROR = re.compile(r"generator script:|script failed:|script does not parse|\(line \d+, position \d+\)|[Ss]yntax error|exceeds maximum|[Ff]unction not found|[Vv]ariable not found")
 CHUNK = 100
 
 @dataclass

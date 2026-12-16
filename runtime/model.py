@@ -99,20 +99,23 @@ def _run(cmds, save=None, extra=()):
 
 NO_MATCH = " ordering code"       # SolidCraft's refusal when a code fits none of a design's templates: "`X` is not a <name> ordering code"
 
-def _parse_one(pkg: Path, code: str):
+def _parse_one(pkg: Path, code: str, options: dict | None = None):
     build_design(pkg)
-    out, err = _run([{"command": "generator.parse", "params": {"generator": str(pkg.resolve()), "code": code}}])
+    params = {"generator": str(pkg.resolve()), "code": code}
+    if options:
+        params["options"] = options
+    out, err = _run([{"command": "generator.parse", "params": params}])
     rep = out[0] if out else None
     if err or rep is None or (isinstance(rep, dict) and rep.get("ok") is False):
         return None, str(err or (rep or {}).get("message") or rep)
     return rep, None
 
-def design_for(gen, code: str):
+def design_for(gen, code: str, options: dict | None = None):
     """-> (design folder, generator.parse reply) of the one design whose code reader accepts `code`, or (None, refusal message).
     Two designs accepting one code is an error in the generator."""
     ok, msgs = [], []
     for pkg in package_dirs(gen):
-        rep, msg = _parse_one(pkg, code)
+        rep, msg = _parse_one(pkg, code, options)
         (ok.append((pkg, rep)) if rep is not None else msgs.append(msg))
     if len(ok) > 1:
         raise ModelError(f"{code}: accepted by several designs ({', '.join(p.name for p, _ in ok)}): each code must have one")
@@ -121,9 +124,9 @@ def design_for(gen, code: str):
     real = [m for m in msgs if not (m.startswith("`") and NO_MATCH in m.split(":")[0])]
     return None, (real or msgs or ["refused"])[0]
 
-def parse(gen, code: str):
-    """SolidCraft's generator.parse: -> (reply, None) from the design that accepts the code, or (None, the refusal message)."""
-    pkg, rep = design_for(gen, code)
+def parse(gen, code: str, options: dict | None = None):
+    """SolidCraft's generator.parse, with the order options a codes.txt line names: -> (reply, None) from the design that accepts the code, or (None, the refusal message)."""
+    pkg, rep = design_for(gen, code, options)
     return (rep, None) if pkg is not None else (None, rep)
 
 def insert(gen, code: str, out_dir, name: str | None = None, step: Path | None = None) -> tuple[Path, dict]:

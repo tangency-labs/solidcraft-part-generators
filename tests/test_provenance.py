@@ -134,6 +134,8 @@ class ProvenanceTool(unittest.TestCase):
         write(self.root, f"{d}/sources.toml", "")
         write(self.root, f"{d}/codes.txt", "AB-1\n!BAD # rejected\n")
         write(self.root, f"{d}/data/a.csv", "length\n10\n")
+        write(self.root, f"{d}/parametric/main/generator.toml",
+              'format = 1\n[[template]]\npattern = "AB-{n:int 1..9}"\n')
         if checked:
             write(self.root, f"{d}/checks/0.9.0/AB-1.txt", "1/1 passed\n")
         return d
@@ -148,12 +150,36 @@ class ProvenanceTool(unittest.TestCase):
                          (0, f"wrote {d}/PROVENANCE.md  level: Checked\n", ""))
         page = (self.root / d / "PROVENANCE.md").read_text()
         for expected in ("# Provenance: t.s.g 1.2.3", "**Guarantee level: Checked**",
+                         "## Ordering codes",
+                         '- `main`: `AB-{n:int 1..9}`; prefixes: `AB`.',
                          "SolidCraft 0.9.0: 1 of 1 dimension rows match, over 1 codes.",
                          "| `AB-1` | - | 1/1 | `checks/0.9.0/AB-1.txt` |",
                          "- `data/a.csv`: 1 rows", "Invalid codes that must be rejected with a message (`!` lines in codes.txt): 1."):
             self.assertIn(expected, page)
         r = self.run_("--check")
         self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
+
+    def test_designs_templates_and_prefix_limits(self):
+        d = self.gen()
+        values = ", ".join(f'"V{i:02}"' for i in range(66))
+        write(self.root, f"{d}/parametric/main/generator.toml",
+              'format = 1\n[[template]]\npattern = "AB-{n:int 1..9}"\n'
+              '[[template]]\npattern = "{kind}-{n:int 1..9}"\n'
+              f'[parameters.kind]\ntype = "choice"\nvalues = [{values}]\n')
+        write(self.root, f"{d}/parametric/second/generator.toml",
+              'format = 1\n[[template]]\npattern = "{n:int 1..9}"\n'
+              '[[template]]\npattern = "X{side:L=left, R=right}"\n')
+        r = self.run_()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        section = (self.root / d / "PROVENANCE.md").read_text().split("## Ordering codes\n")[1].split("## Based on")[0]
+        self.assertIn('`main`: `AB-{n:int 1..9}`; prefixes: `AB`.', section)
+        self.assertIn('`V00`, `V01`', section)
+        self.assertIn('`V63` (first 64 of 66 choices)', section)
+        self.assertNotIn('`V64`', section)
+        self.assertNotIn('`V65`', section)
+        self.assertIn('`second`: `{n:int 1..9}`; prefixes: none.', section)
+        self.assertIn('prefixes: `XL`, `XR`.', section)
+        self.assertEqual(self.run_("--check").returncode, 0)
 
     def test_check_missing_and_stale_never_writes(self):
         d = self.gen()
