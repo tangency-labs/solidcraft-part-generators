@@ -29,6 +29,14 @@ class TableCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             table_rows(self.cells()[1:],self.spec())
 
+    def test_key_header_explicit_band(self):
+        spec = self.spec()
+        cells = self.cells() + [(10, 200, 'Model No.')]
+        with self.assertRaises(ValueError):
+            table_rows(cells, spec)
+        spec['header_bands'] = {'Model No.': [99, 101]}
+        self.assertEqual(table_rows(cells, spec)['EGW15SA']['H2'], '5.5')
+
     def test_exact_values(self):
         self.assertEqual(normalize('5.50'),normalize('5.5'))
         self.assertNotEqual(normalize('M5'),normalize('5'))

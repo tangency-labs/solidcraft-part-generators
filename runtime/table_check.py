@@ -124,7 +124,7 @@ def table_rows(cells, spec):
     header_ys = []
     for header in set(headers.values()) | set(spec.get('anchors', [])) | {spec.get('key_header', 'Model No.')}:
         hits = [(x, y) for x, y, text in cells
-                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or header == spec.get('key_header', 'Model No.')) and normalize(text) == normalize(header)]
+                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or (header == spec.get('key_header', 'Model No.') and header not in spec.get('header_bands', {}))) and normalize(text) == normalize(header)]
         if len(hits) != 1:
             raise ValueError(f'header {header!r}: expected one origin, found {len(hits)}; set header_y')
         centers[header] = hits[0][0]

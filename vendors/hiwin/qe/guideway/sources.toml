@@ -5,6 +5,7 @@ clean_room = "Public catalog pages only; no manufacturer CAD or images."
 id = "S108"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "108"
 note = "Ordering diagram prints EGR for the shared QE/EG rail; no QER ordering code is printed. Standalone EGR belongs to hiwin.eg.guideway."
 
@@ -12,18 +13,21 @@ note = "Ordering diagram prints EGR for the shared QE/EG rail; no QER ordering c
 id = "S109"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "109"
 
 [[source]]
 id = "S114"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "114"
 
 [[source]]
 id = "S116"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "116"
 note = "data/profile.csv: inner rail boundary measured from size-30 vector end view, WR=28 and HR=23 calibration; cubic transitions sampled at quarter intervals, half-stroke uncertainty recorded per row; appearance only, not printed dimensions."
 
@@ -31,12 +35,14 @@ note = "data/profile.csv: inner rail boundary measured from size-30 vector end v
 id = "S117"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "117"
 
 [[source]]
 id = "S118"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "118"
 
 [[dimension]]
@@ -6803,5 +6809,6 @@ page = "114: table 2-6-13"
 id = "S056"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-2"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "56"
 note = "Shared QE/EG rail per p.108. Eq.2.2 and Table 2-2-22: cut ends E <= P/2; standard lengths retain printed hole counts."
