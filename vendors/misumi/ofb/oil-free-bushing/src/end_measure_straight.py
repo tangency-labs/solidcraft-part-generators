@@ -16,7 +16,8 @@ def meridians(edges):
         u,v=b[0]-a[0],b[1]-a[1]
         s,t=c[0]-a[0],c[1]-a[1]
         det=2*(u*t-v*s)
-        if abs(det)<1e-10:
+        # Straight when the midpoint lies on the chord (within 1e-6 mm).
+        if abs(u*t-v*s) < 1e-6*math.hypot(s,t):
             lines.append((a,c))
         else:
             x=a[0]+((u*u+v*v)*t-(s*s+t*t)*v)/det
