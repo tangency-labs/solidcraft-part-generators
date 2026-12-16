@@ -8,6 +8,19 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `ofb-bronze-shoulder`: `{part_type}{size_code}\-{length}`; prefixes: `SHFZ`, `MPGZ`.
+- `ofb-bronze-straight`: `{part_type}{size_code}\-{length}`; prefixes: `SHBZ`, `SHBR`.
+- `ofb-compact-2`: `{part_type}{size_code}\-{length}`; prefixes: `SHTNZ`, `MPTNZ`, `MPTNP`.
+- `ofb-compact-4`: `{part_type}{size_code}\-{length}`; prefixes: `SHTNZ`, `MPTNZ`, `MPTNP`.
+- `ofb-round-2`: `{part_type}{size_code}\-{length}`; prefixes: `MPTZ`, `SHTZ`, `MPKZ`, `MPTP`.
+- `ofb-round-4`: `{part_type}{size_code}\-{length}`; prefixes: `MPTZ`, `SHTZ`, `MPKZ`, `MPTP`.
+- `ofb-square`: `{part_type}{size_code}\-{length}`; prefixes: `MPTSZ`.
+- `ofb-straight`: `{part_type}{size_code}\-{length}`; prefixes: `MPBZ`, `MPBZU`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |
