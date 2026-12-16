@@ -533,12 +533,18 @@ def chamfer_observations(edges, faces, family):
         radius = diameter/2
         z = planes[0] if end == 'bottom' else planes[1] if wall == 'outer' and family == 'shoulder' else planes[-1]
         selected = rings if family != 'split-standard' else [r for r in rings if r[2] * (-1 if name[-1]=='negative' else 1) > 0]
-        # Isolate this wall using adjacent measured cylinder radii, not expected C.
+        # The chamfer mouth lies between this wall and its adjacent cylinder,
+        # toward material (outward for a bore). Half the gap incorrectly
+        # excludes printed chamfers on thin shoulder rims. Exclude the
+        # adjacent cylinder itself; multiple mouths still remain ambiguous.
         walls = sorted(obs[k]/2 for k in ('D','Ds','D1') if k in obs)
         neighbors = [r for r in walls if abs(r-radius)>1e-7]
-        limit = min(abs(r-radius) for r in neighbors)/2
+        limit = min(abs(r-radius) for r in neighbors)
+        if family != 'shoulder':
+            limit /= 2
         radial = uniq([abs(r-radius) for r, h, _ in selected
-                       if abs(h-z)<1e-7 and 1e-7 < abs(r-radius) < limit], tol=1e-7)
+                       if abs(h-z)<1e-7 and 1e-7 < abs(r-radius) < limit-1e-7
+                       and (r > radius if wall == 'bore' else r < radius)], tol=1e-7)
         axial = uniq([abs(h-z) for r,h,_ in selected
                       if abs(r-radius)<1e-7 and 1e-7 < abs(h-z) < (planes[-1]-planes[0])/2], tol=1e-7)
         # Interior cut boundaries can share this cylinder radius (G50's

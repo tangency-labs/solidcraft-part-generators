@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from vendors.misumi.scs.collar.src.check import (
     chamfer_observations, requirements, evaluate, mounting_requirements,
-    evaluate_mounting, cylinder_observations,
+    evaluate_mounting, cylinder_observations, remaining_requirements, evaluate_remaining,
 )
 
 
@@ -122,3 +122,26 @@ class G50RealChamfer(unittest.TestCase):
                 obs.update(chamfer_observations(missing, faces, 'counterbored'))
                 self.assertIn(label, [r[1] for r in evaluate_mounting(code, 'counterbored', obs).rows
                                       if r[0] is False])
+
+
+class ShoulderRealChamfer(unittest.TestCase):
+    def test_thin_shoulder_keeps_printed_bore_chamfers(self):
+        fixture = json.loads((Path(__file__).parent /
+            'fixtures/pscsbn10_chamfer_replies.json').read_text())
+        edges, faces = fixture['edges'], fixture['faces']
+        observations = chamfer_observations(edges, faces, 'shoulder')
+        self.assertEqual(len(observations), 8)
+        self.assertTrue(all(abs(v - .5) < 1e-7 for v in observations.values()))
+        # Remove each real mouth boundary in turn; the shoulder rim must
+        # never stand in for the missing chamfer.
+        import math
+        for end, z in [('bottom', 0), ('top', 11.5)]:
+            missing = [e for e in edges if not all(
+                abs(math.hypot(*e[k][:2])-5.515) < 1e-7 and
+                abs(e[k][2]-z) < 1e-7 for k in ('start', 'mid', 'end'))]
+            label = 'chamfer bore '+end+' radial'
+            obs = {k: sum(v)/2 for k, v in remaining_requirements('PSCSBN10-12', 'shoulder')[1].items()
+                   if k != label}
+            obs.update(chamfer_observations(missing, faces, 'shoulder'))
+            self.assertIn(label, [r[1] for r in evaluate_remaining('PSCSBN10-12', 'shoulder', obs).rows
+                                  if r[0] is False])
