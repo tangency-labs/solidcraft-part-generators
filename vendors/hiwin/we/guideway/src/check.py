@@ -405,13 +405,10 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
             # Extra coaxial floors must not disappear behind max(depths).
             expected_floors = 0 if flange and column_name != 'center' else 2
             rows.eq(prefix + name + 'internal floor count', expected_floors, len(depths), source)
-            if flange:
-                if column_name != 'center':
-                    walls = [f for f in block_faces if complete and f.get('cylinder')
-                             and math.hypot(f['cylinder']['origin'][0] - key[0],
-                                            f['cylinder']['origin'][1] - key[1]) < .02]
-                    num(name + 'through thread T1', spec['T1'], 2 * (z1 - walls[0]['centroid'][2]) if len(walls) == 1 else None)
-            else:
+            # A flange bore continues through the drawn shoulder below H-T1.
+            # Its cylindrical centroid cannot measure the printed flange
+            # thickness; both underside faces independently check T1 below.
+            if not flange:
                 length = spec['Mxl'].split('x')[1]
                 num(name + 'Mxl length', length, z1 - max(depths) if len(depths) == 2 else None)
     front_y = grid[0][0][1] if complete else None

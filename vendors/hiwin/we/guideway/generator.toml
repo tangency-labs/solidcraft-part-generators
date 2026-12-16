@@ -65,6 +65,7 @@ rail_option = { choices = ["NONE", "RC"] }
 
 [guarantee]
 not_guaranteed = [
+  "Flange shoulders follow the p.74 WEW27 vector slope and sampled cubic; other sizes scale with steel core width and H1 to H-T1 height (drawn only, approximate). Shoulder clearance bores continue the nominal mounting holes to the underside; no thread helices are claimed.",
   "Side setback and flange corner profile, drill extensions and middle flange hole depths are appearance, approximate; T is a side-face height, not a hole depth",
   "No design has yet been accepted by a maintainer; no drawing-match claim.",
   "Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size; its steel stays 0.5 mm clear of the through holes (appearance, approximate).",

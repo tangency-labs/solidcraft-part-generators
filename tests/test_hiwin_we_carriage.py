@@ -77,6 +77,10 @@ def run(part):
         """A hole end inside the body leaves a planar floor or step on its axis,
         except below a flange, where the hole passes through."""
         body = bodies[target]
+        if name.endswith('ShoulderClearance'):
+            # This joins the same-radius threaded flange bore above and
+            # exits below the body; neither end leaves a planar floor.
+            return
         through_flange = (name.endswith('Hole') and 'Center' not in name
                           and part.kind != 'rail' and part.fields['shape'] == 'W')
         for z in (base[2], base[2] + height):
@@ -111,7 +115,7 @@ def run(part):
                     for a,b in zip(polygon, polygon[1:]+polygon[:1]):
                         if max(a[1], b[1]) <= body['low'][2]:
                             continue
-                        if a[0] == b[0]:
+                        if a[0] == b[0] and body['low'][0] <= a[0] <= body['high'][0]:
                             face(target, plane(0, [a[0], y, (a[1]+b[1])/2]))
                         elif a[1] == b[1]:
                             face(target, plane(2, [(a[0]+b[0])/2, y, a[1]]))

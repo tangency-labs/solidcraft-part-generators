@@ -4073,3 +4073,12 @@ status = "measured"
 source = ["S2"]
 page = "Printed pp.73-74"
 note = "Not printed. Isotropic vector calibration gives flange lower bevel (X,Z)=(29.700904,4.000701) to (30.698723,5.000001); square left bevel=(-29.701550,3.999615) to (-30.701820,5.000587). Rounded construction endpoints 29.701,30.702 and rise 1.001 mm; square right artwork is asymmetric by about 0.3 mm. Printed H1 stays 4 mm. Square upper bevels run from (30.499026,27.000059) to (30.999863,26.500627), mirrored on the left. Half stroke is about 0.146 mm."
+
+[[dimension]]
+id = 452
+item = "WEW27 flange shoulder contour"
+value = "data/shoulder.csv"
+status = "measured"
+source = ["S2"]
+page = "Printed p.74, WEW27 end view"
+note = "Pypdf vectors, isotropic printed W=80/H=27 registration, 1.418694213 pt/mm. T1=10 sets the flat underside at H-T1=17, not the inner shoulder. Outer cubic (X,Z): (35.797073,16.999697), (34.341509,16.999697), (33.096702,15.953665), (32.842948,14.521362). Straight slope continues to (31.246762,5.477764). Sampled at 16 intervals; mirrored left, lower endpoint joins the existing steel core. End-cap vertical X=30.698723 is not the steel shoulder. Height normalized between printed H1 and H-T1; width scaled with steel_w for other sizes, approximate. Half-stroke uncertainty 0.146 mm."

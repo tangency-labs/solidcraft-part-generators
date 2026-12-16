@@ -173,6 +173,8 @@ def notes(code, props, drw):
                    'Hidden thread paths are excluded from the outer end-section comparison. '
                    'Mounting holes have nominal cylindrical envelopes; thread helices are omitted.']
     else:
+        if part.fields['shape'] == 'W':
+            result.append('T1 sets the flat flange underside at H-T1 (17 mm for WEW27); the inner shoulder slopes to Z=5.477764 and blends through the drawn cubic. This is drawn-only geometry, not a displaced printed dimension or a not-to-scale exemption. Other sizes use a scaled approximation. End-cap lines remain in the comparison. Shoulder holes continue through the added steel.')
         drawn = end_view(model_of(part))[2]
         if drawn != part.size:
             result.append(f'DECLARED GAP: the catalog prints no end view of this size; the size {drawn} artwork '

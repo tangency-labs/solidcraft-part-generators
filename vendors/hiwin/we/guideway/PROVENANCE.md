@@ -23,7 +23,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S1 | HIWIN Linear Guideway catalog G99TE24-2410, chapter 2-3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 62-75 (PDF page number = printed page + 3) |
 | S2 | HIWIN Linear Guideway catalog G99TE24-2410 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 73-75; size 27 block bevels, channel/seal line and generic rail end-view outline |
 
-451 cited rows (448 labelled, 3 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+452 cited rows (448 labelled, 4 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -478,6 +478,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 449 | Rail schematic profile and construction channel | data/profile.csv | S2 | Printed p.75, rail end-view table | measured |
 | 450 | WEH27CA top relief depth | 0.499924 | S2 | Printed p.73 | measured |
 | 451 | Size 27 lower corner bevels | data/corners.csv | S2 | Printed pp.73-74 | measured |
+| 452 | WEW27 flange shoulder contour | data/shoulder.csv | S2 | Printed p.74, WEW27 end view | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -488,10 +489,11 @@ Data tables (every row cites a source id and page):
 - `data/profile.csv`: 195 rows
 - `data/protection.csv`: 5 rows
 - `data/seals.csv`: 5 rows
+- `data/shoulder.csv`: 19 rows
 - `data/square.csv`: 5 rows
 - `data/top-relief.csv`: 1 rows
 
-Sources hash: `sha256:e7f0ad3a4e3e67135b5b5a7c11da69adda6cb65fc67fd5e4d435ca629e1b93cc` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d9cc142f5f1cfd7e1da731d25be1fa6008424d05c241a00397b81e778389ab00` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -548,13 +550,14 @@ Sources hash: `sha256:e7f0ad3a4e3e67135b5b5a7c11da69adda6cb65fc67fd5e4d435ca629e
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 
-2. **Independent review:** `review.toml`, by Independent catalog review on 2026-12-15 (448 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 449, 450, 451.
+2. **Independent review:** `review.toml`, by Independent catalog review on 2026-12-15 (448 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 449, 450, 451, 452.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
+- Flange shoulders follow the p.74 WEW27 vector slope and sampled cubic; other sizes scale with steel core width and H1 to H-T1 height (drawn only, approximate). Shoulder clearance bores continue the nominal mounting holes to the underside; no thread helices are claimed.
 - Side setback and flange corner profile, drill extensions and middle flange hole depths are appearance, approximate; T is a side-face height, not a hole depth
 - No design has yet been accepted by a maintainer; no drawing-match claim.
 - Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size; its steel stays 0.5 mm clear of the through holes (appearance, approximate).
@@ -573,7 +576,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.we.guideway",
   "version": "0.1.3",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:e7f0ad3a4e3e67135b5b5a7c11da69adda6cb65fc67fd5e4d435ca629e1b93cc"
+  "sources_hash": "sha256:d9cc142f5f1cfd7e1da731d25be1fa6008424d05c241a00397b81e778389ab00"
 }
 ```
 

@@ -105,3 +105,46 @@ class LowerCornerTests(unittest.TestCase):
                 self.assertEqual(r['source'], 'S2')
                 self.assertGreater(float(r['height']), 0)
                 self.assertLess(float(r['land']), float(r['end']))
+
+
+class ShoulderTests(unittest.TestCase):
+    def test_contour_and_clearance_for_every_row_and_defaults(self):
+        commands = json.loads((ROOT / 'parametric/we-carriage/we-carriage.recipe.json').read_text())['commands']
+        defaults = {c['params']['name']: c['params']['expression'] for c in commands
+                    if c['command'] == 'parameters.add' and c['params']['unit'] != 'text'}
+        configs = {}
+        for c in commands:
+            if c['command'] == 'config.row':
+                p = c['params']
+                configs[p['name']] = dict(configs.get(p.get('from'), {}), **p['values'])
+        for name, row in [('defaults', {})] + list(configs.items()):
+            values = {k: float(v) for k, v in defaults.items()}
+            values.update({k[6:]: float(v) for k, v in row.items() if k.startswith('param:')})
+            ev = lambda s: eval(str(s), {'__builtins__': {}}, values)
+            for c in commands:
+                p = c['params']
+                if c['command'] in ('solid.box', 'solid.extrude', 'solid.cylinder'):
+                    for key in ('length', 'width', 'height', 'distance', 'diameter'):
+                        if key in p:
+                            self.assertGreater(ev(p[key]), 0, (name, p.get('name'), key))
+            if name.startswith('WEW') or name == 'defaults':
+                # Core separation still obeys steel_w. Added shoulder steel is
+                # bored completely below the printed threaded flange thickness.
+                self.assertGreaterEqual(values['row_b']-values['thread_d']-values['steel_w'], 1)
+                for side in ('Left', 'Right'):
+                    for end in ('Front', 'Back'):
+                        feature = f'Mount{side}{end}HoleShoulderClearance'
+                        self.assertFalse(row.get('suppress:'+feature, False))
+                        cut = next(c['params'] for c in commands if c['params'].get('name') == feature)
+                        self.assertLess(ev(cut['base'][2]), values['under_h'])
+                        self.assertAlmostEqual(ev(cut['base'][2])+ev(cut['height']), values['block_h']-values['flange_t'])
+                        self.assertEqual(cut['diameter'], 'thread_d')
+                        self.assertGreater(values['row_b']/2-values['thread_d']/2, values['rail_w']/2+.3)
+
+    def test_drawn_shoulder_is_cited_and_reaches_flange_datum(self):
+        with (ROOT / 'data/shoulder.csv').open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertAlmostEqual(float(rows[-1]['z']), 17, places=3)
+        self.assertAlmostEqual(float(rows[-1]['x']), 35.797073, places=5)
+        self.assertTrue(all(r['source']=='S2' and r['page']=='74' for r in rows))
+        self.assertGreater(len(rows), 16)
