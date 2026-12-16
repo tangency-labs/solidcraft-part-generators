@@ -87,8 +87,15 @@ class FlangeChecks(unittest.TestCase):
         self.assertTrue({'d F7 bore diameter', 'L overall length'} <= failed)
 
 
+def real_edges(stations, lines=()):
+    """Edges as SolidCraft reports them: a full circle starts and ends at one point."""
+    edges = [{'start': [x, r, 0], 'mid': [x, -r, 0], 'end': [x, r, 0]} for x, r in stations]
+    return edges + [{'start': [*a, 0], 'mid': [(a[0]+b[0])/2, (a[1]+b[1])/2, 0], 'end': [*b, 0]} for a, b in lines]
+
+
 def guide_edges(length, outer, extent=2, spec=None):
     import math
+    lines=[]
     stations=[(length-extent,outer),(length,outer-extent*math.tan(math.radians(15)))]
     if spec is not None:
         bore=(float(spec['size'])+(float(spec['bore_lower_mm'])+float(spec['bore_upper_mm']))/2)/2
@@ -98,12 +105,14 @@ def guide_edges(length, outer, extent=2, spec=None):
             a=math.radians(10)
             rc=bore+r if plain else bore+(e-r)*math.tan(a)+r/math.cos(a)
             points=[(0,rc),(r,bore)] if plain else [(0,rc),(r*(1-math.sin(a)),rc-r*math.cos(a)),(e,bore)]
-            stations.extend((x if side=='front' else length-x,y) for x,y in points)
+            points=[(x if side=='front' else length-x,y) for x,y in points]
+            stations.extend(points)
+            if not plain: lines.append(points[1:])
         if spec['type']=='MPKZ':
             h=float(spec['flange_d_mm'])/2
             t=float(spec['flange_t_mm'])+(float(spec['flange_t_lower_mm'])+float(spec['flange_t_upper_mm']))/2
             stations += [(0,h-1.25),(1.25,h),(t,outer+.4),(t+.4,outer)]
-    return [{'start':[x,r,0],'mid':[x,0,r],'end':[x,-r,0]} for x,r in stations]
+    return real_edges(stations, lines)
 
 
 class RoundMeasurements(unittest.TestCase):

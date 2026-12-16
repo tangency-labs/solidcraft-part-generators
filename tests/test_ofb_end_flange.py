@@ -7,6 +7,7 @@ import unittest
 from test_ofb_flange import catalogue
 from ofb_flange_src.end_measure_flange import inlet_guide
 from runtime.check import Rows
+from test_ofb_flange import real_edges
 
 ROOT = Path(__file__).resolve().parents[1]/'vendors/misumi/ofb/oil-free-bushing'
 DESIGNS = ('ofb-round-2', 'ofb-round-4', 'ofb-square', 'ofb-compact-2', 'ofb-compact-4')
@@ -19,7 +20,7 @@ class FlangeEnds(unittest.TestCase):
                  for r in (6.0125, 8.9955, 18)]
         stations = [(5,8.9955), (29.8-extent,8.9955),
                     (29.8,8.9955-extent*math.tan(math.radians(angle)))]
-        edges = [{'start':[x,r,0], 'mid':[x,0,r], 'end':[x,-r,0]} for x,r in stations]
+        edges = real_edges(stations)
         rows = Rows()
         inlet_guide(rows,spec,[] if missing else edges,faces,29.8)
         return rows.rows
@@ -86,7 +87,7 @@ class FlangeDetailMeasurement(unittest.TestCase):
         from ofb_flange_src.end_measure_flange import flange_ends
         spec=catalogue(kind+'12-30')
         b=6.0125; length=29.8
-        stations=[]
+        stations,lines=[],[]
         for side,extent in [('front',5),('back',3)]:
             r=1.25 if kind=='SHTZ' else 2
             if wrong==('radius',side):r=3.2 if kind!='SHTZ' else 2.2
@@ -97,8 +98,11 @@ class FlangeDetailMeasurement(unittest.TestCase):
                 a=math.radians(angle)
                 rc=b+(extent-r)*math.tan(a)+r/math.cos(a)
                 points=[(0,rc),(r*(1-math.sin(a)),rc-r*math.cos(a)),(extent,b)]
-            stations.extend((x if side=='front' else length-x,y) for x,y in points)
-        edges=[{'start':[x,r,0],'mid':[x,0,r],'end':[x,-r,0]} for x,r in stations]
+            points=[(x if side=='front' else length-x,y) for x,y in points]
+            stations.extend(points)
+            if kind!='SHTZ': lines.append(points[1:])
+        # The barrel's circle at the flange back lies beside the cone.
+        edges=real_edges(stations+[(3.95,8.9955)],lines)
         faces=[{'cylinder':{'radius':r,'axis':[1,0,0],'origin':[0,0,0]}} for r in (b,8.9955,18)]
         rows=Rows();flange_ends(rows,spec,[] if missing else edges,faces,length)
         return rows.rows
@@ -133,7 +137,7 @@ class FlangeDetailMeasurement(unittest.TestCase):
             stations=[(0,rc),(r*(1-math.sin(a)),rc-r*math.cos(a)),(e,b),
                       (length-bore_round,b),(length,b+bore_round),
                       (0,flange-rim),(rim,flange),(4.985,outer+root),(4.985+root,outer)]
-            edges=[{'start':[x,r,0],'mid':[x,0,r],'end':[x,-r,0]} for x,r in stations]
+            edges=real_edges(stations,[stations[1:3]])
             faces=[{'cylinder':{'radius':r,'axis':[1,0,0],'origin':[0,0,0]}} for r in (b,outer,flange)]
             rows=Rows();flange_ends(rows,spec,[] if missing else edges,faces,length)
             return rows.rows

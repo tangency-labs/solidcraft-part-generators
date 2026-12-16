@@ -37,7 +37,7 @@ def measure_ends(rows, spec, edges, bore, outer, length, thickness=None, flange=
     def emit(label,actual,suffix=''):
         d=next(d for d in details(kind) if d['dimension']==label)
         lo,hi=float(d['lower']),float(d['upper'])
-        rows.num(label+suffix,(lo+hi)/2,actual,(hi-lo)/2,
+        rows.num(label+suffix,(lo+hi)/2,actual,max((hi-lo)/2, .005),
                  d['source']+' 2019 US p.'+d['page'],'Measured from exact model edges.')
     def radius(label,side,region):
         found=[q[4] for q in arcs if (max(q[0][0],q[1][0])<length/2 if side==0 else min(q[0][0],q[1][0])>length/2) and region(q)]

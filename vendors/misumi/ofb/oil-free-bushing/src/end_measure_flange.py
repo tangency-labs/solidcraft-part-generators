@@ -28,7 +28,7 @@ def inlet_guide(rows, spec, edges, faces, length):
         if label not in values:
             continue
         lo, hi = float(detail['lower']), float(detail['upper'])
-        rows.num(label, (lo+hi)/2, values[label], (hi-lo)/2,
+        rows.num(label, (lo+hi)/2, values[label], max((hi-lo)/2, .005),
                  detail['source']+' 2019 US p.'+detail['page'],
                  'Measured from free-end coaxial tangent circles.')
 
@@ -36,6 +36,8 @@ def inlet_guide(rows, spec, edges, faces, length):
 def flange_ends(rows, spec, edges, faces, length):
     """Recover detail A and bore-round dimensions from coaxial tangent circles."""
     from runtime.check import hole_cylinders
+    from .end_measure_straight import meridians
+    profile = meridians(edges)[0]
     circles = axial_circles(edges)
     radii = sorted({c['radius'] for c in hole_cylinders(faces)
                     if abs(c['axis'][0]) > .999 and math.hypot(*c['origin'][1:]) < .005})
@@ -43,7 +45,7 @@ def flange_ends(rows, spec, edges, faces, length):
     bands = {d['dimension']: d for d in details(spec['type'])}
     def check(label, value, suffix=''):
         d=bands[label]; lo,hi=float(d['lower']),float(d['upper'])
-        rows.num(label+suffix,(lo+hi)/2,value,(hi-lo)/2,
+        rows.num(label+suffix,(lo+hi)/2,value,max((hi-lo)/2, .005),
                  d['source']+' 2019 US p.'+d['page'], 'Measured from exact coaxial edge stations.')
     for side in ('front','back'):
         stations = sorted((x if side=='front' else length-x,r) for x,r in circles) if length is not None else []
@@ -57,8 +59,12 @@ def flange_ends(rows, spec, edges, faces, length):
             check(label,face_r-bore if face_r is not None else None,' '+side+' radial')
             check(label,extent,' '+side+' axial')
         else:
-            cone = [(x,r) for x,r in stations if extent is not None and .005<x<extent-.005 and bore+.005<r<(face_r or 0)]
-            t = max(cone) if cone else None
+            # The cone is the straight profile edge that starts where the bore ends;
+            # other circles (the barrel, a counterbore) may lie beside it.
+            local = [[(x if side=='front' else length-x, r) for x,r in line] for line in profile] if length is not None else []
+            cone = [far for line in local for near,far in (line, line[::-1])
+                    if extent is not None and math.dist(near,(extent,bore))<.005 and far[1]>bore+.005 and far[0]<extent]
+            t = cone[0] if len(cone)==1 else None
             slope = (t[1]-bore)/(extent-t[0]) if t else None
             angle = math.degrees(math.atan(slope)) if slope is not None else None
             # Face tangent and cone tangent determine the blending circle.

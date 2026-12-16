@@ -12,7 +12,7 @@ def edges_for(measurement, faces, radius=1.25, chamfer=.4, guide=1.75, angle=15)
     stations = [(0, bore+radius), (radius, bore), (length-radius, bore),
                 (length, bore+radius), (0, outer-chamfer), (chamfer, outer),
                 (length-guide, outer), (length, outer-guide*math.tan(math.radians(angle)))]
-    return [{'start': [x,r,0], 'mid': [x,0,r], 'end': [x,-r,0]} for x,r in stations]
+    return [{'start': [x,r,0], 'mid': [x,-r,0], 'end': [x,r,0]} for x,r in stations]
 
 
 class BronzeEndMeasurements(unittest.TestCase):

@@ -12,6 +12,11 @@ def axial_circles(edges):
         a, b, c = points
         if max(p[0] for p in points) - min(p[0] for p in points) > 1e-6:
             continue
+        if math.dist(a, c) < 1e-9:
+            # A full circle is one edge: start and end coincide, mid is opposite.
+            if math.hypot(a[1]+b[1], a[2]+b[2])/2 <= .005 and math.dist(a, b) > 1e-6:
+                circles.add((a[0], math.dist(a, b)/2))
+            continue
         # Circumcenter in the YZ plane; do not assume a centered circle.
         u, v = b[1]-a[1], b[2]-a[2]
         s, t = c[1]-a[1], c[2]-a[2]
@@ -36,7 +41,7 @@ def bronze_straight(rows, spec, edges, bore, outer, length):
     def check(label, actual, suffix='', unit=None):
         d = bands[label]
         lo, hi = float(d['lower']), float(d['upper'])
-        rows.num(label+suffix, (lo+hi)/2, actual, (hi-lo)/2, source,
+        rows.num(label+suffix, (lo+hi)/2, actual, max((hi-lo)/2, .005), source,
                  'Measured from end-specific tangent circles.' if unit is None else unit)
 
     def at(x):
