@@ -234,3 +234,56 @@ class RegionTests(unittest.TestCase):
         self.assertNotEqual(printed_value('4,001', {'thousands': True}), normalize('4000'))
         for value in ['40,00', '4,00,0', '4.000']:
             self.assertNotEqual(printed_value(value, {'thousands': True}), normalize('4000'))
+
+
+class LooseningRulesStillFail(unittest.TestCase):
+    """Every normalizing option must still fail a real misread, end to end through compare()."""
+
+    def check(self, ours, printed, rule, column='X'):
+        spec = dict(csv='data/a.csv', page=1, key_template='{model}', columns={column: column},
+                    rules={column: rule} if rule else {})
+        return compare([{'model': 'A', column: ours}], {'A': {column: printed}}, spec, 'example')
+
+    def test_coarse_pitch(self):
+        rule = {'coarse_pitch': True}
+        self.assertFalse(self.check('M5', 'M5 x 0.8P', rule))
+        self.assertTrue(self.check('M5', 'M5 x 0.5P', rule))     # printed pitch is not M5 coarse
+        self.assertTrue(self.check('M6', 'M5 x 0.8P', rule))     # wrong size, right pitch for M5
+        self.assertTrue(self.check('M5', 'M6 x 1P', rule))
+        self.assertTrue(self.check('5', 'M5 x 0.8P', rule))      # bare number is not a thread
+
+    def test_thousands(self):
+        rule = {'thousands': True}
+        self.assertFalse(self.check('4000', '4,000', rule))
+        self.assertTrue(self.check('4000', '4,100', rule))
+        self.assertTrue(self.check('4100', '4,000', rule))
+        self.assertTrue(self.check('4000', '40,00', rule))
+        self.assertTrue(self.check('4', '4,000', rule))          # the comma is never a decimal point
+
+    def test_parenthetical_maximum(self):
+        rule = {'parenthetical_maximum': True}
+        self.assertFalse(self.check('68', '68.0 (70.4)', rule))
+        self.assertTrue(self.check('68', '69.0 (70.4)', rule))
+        self.assertTrue(self.check('70.4', '68.0 (70.4)', rule))  # the bracketed maximum is not the value
+        self.assertTrue(self.check('68', '68', rule))             # notation required where declared
+
+    def test_transposed_table_mismatch(self):
+        spec = dict(columns={'P': 'Pitch'}, key_header='Item', transpose=True,
+                    region=[0, 0, 100, 100], header_y=[-11, -9], body_y=[-100, -20], body_x=[0, 40],
+                    row_pattern='CG15', csv='data/a.csv', page=1, key_template='{model}')
+        cells = [(10, 90, 'Item'), (50, 90, 'CG15'), (10, 20, 'Pitch'), (50, 20, '60')]
+        printed = table_rows(cells, spec)
+        self.assertFalse(compare([{'model': 'CG15', 'P': '60'}], printed, spec, 'example'))
+        self.assertTrue(compare([{'model': 'CG15', 'P': '61'}], printed, spec, 'example'))
+
+    def test_region_and_row_filter_mismatch(self):
+        spec = dict(columns={'H': 'H'}, key_header='Size', header_y=[99, 101], row_pattern='A',
+                    region=[0, 0, 60, 110], csv='data/a.csv', page=1, key_template='{model}',
+                    row_filter={'model': ['A']})
+        cells = [(10, 100, 'Size'), (50, 100, 'H'), (10, 90, 'A'), (50, 90, '5'),
+                 (110, 100, 'Size'), (150, 100, 'H'), (110, 90, 'A'), (150, 90, '7')]
+        printed = table_rows(cells, spec)
+        # The neighboring table's 7 is outside the region: ours 7 fails against the 5 in it.
+        self.assertTrue(compare([{'model': 'A', 'H': '7'}], printed, spec, 'example'))
+        # A filtered-in row with no printed cell fails as <missing>, not skipped.
+        self.assertTrue(compare([{'model': 'A', 'H': '5'}], {}, spec, 'example'))
