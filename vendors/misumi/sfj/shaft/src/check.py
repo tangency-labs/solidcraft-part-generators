@@ -117,16 +117,18 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
     volume = pi * diameter**2 * part.length / 4 + volume_steps
     ends = ('left M', 'right N')
     count, threads = len(threads), along_shaft(threads)
-    cylinders = [2*f['cylinder']['radius'] for f in faces if f.get('cylinder')]
+    cylinders = [f['cylinder'] for f in faces if f.get('cylinder')]
     for index, thread in enumerate(part.threads):
         end = ends[index]
         hole, depth, thread_depth = part.pilot(thread)
         volume -= pi * hole**2 * depth / 4
-        # Each blind bore must supply its own cylindrical face. Reusing the
-        # nearest face lets one correct bore hide a wrong second bore.
-        nearest = min(cylinders, key=lambda d: abs(d - hole), default=None)
-        if nearest is not None:
-            cylinders.remove(nearest)
+        # Locate the pilot by its axial start, never its expected diameter.
+        # Cutter convention: left pilot starts 1 mm outside the end; right
+        # pilot starts depth mm inside the end. Exterior walls start elsewhere.
+        start = origin - 1 if index == 0 else part.length + part.step_t - depth
+        candidates = [c for c in cylinders if c.get('origin') is not None
+                      and abs(c['origin'][0] - start) < .002]
+        nearest = 2*candidates[0]['radius'] if len(candidates) == 1 else None
         rows.num(f'{end}{thread} pilot bore diameter (tap drill)', hole, nearest, .002, 'S261 ISO 261 coarse pitch',
                  'Derived: nominal diameter minus pitch.')
         area = walls[index] if index < len(walls) else None
