@@ -23,3 +23,6 @@ AG25H2R1000/R1000Z0HII	`AG25H2R1000/R1000Z0HII` is not a HIWIN AG20H rails with 
 AG35H2R1000/R1000Z0PII	`AG35H2R1000/R1000Z0PII` is not a HIWIN AG20H rails with cross blocks ordering code
 AG25H	`AG25H` is not a HIWIN AG20H rails with cross blocks ordering code
 AGR25R1000	`AGR25R1000` is not a HIWIN AG20H rails with cross blocks ordering code
+AG25H3R1000/R1000Z0PIIII	p.203: this generator models 1 or 2 blocks per rail
+AG25H2T1000/R1000Z0PIIII	p.204: bottom-mounted (T) rail dimensions are in the HG chapter; not modeled
+AG25H2R1000/R1000Z0PIIII+DD	p.203/207: dust protection and lubrication options are not dimensioned for AG; not modeled

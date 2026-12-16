@@ -712,11 +712,11 @@ KHFS8-808040-4000
 HFS8-808040-500-TPW
 KHFS8-4040-1000
 KHFS8-4080-1000
-!HFSL8-4040-500
-!EFS8-40120-500
-!HFSP8-4040-500
-!HFSB8-40160-500
-!HFS8-4040-50-TPW
+!HFSL8-4040-500  # HFSL8: 8 series type not drawn
+!EFS8-40120-500  # EFS8: 8 series type not drawn
+!HFSP8-4040-500  # HFSP8: 8 series type not drawn
+!HFSB8-40160-500  # 40160 type table lists HFS8 only, not HFSB8
+!HFS8-4040-50-TPW  # tapped holes overlap
 EFS6-30300-50
 EFS6-30300-497.5
 EFS6-30300-4000
@@ -746,3 +746,6 @@ KEFS6-30300-4000
 !KEFS6-606030-4000  # not sold on MISUMI US (2019 US catalog)
 !EFSB6-606030-500  # not sold on MISUMI US (2019 US catalog)
 !KEFSB6-606030-4000  # not sold on MISUMI US (2019 US catalog)
+
+# Drawn type discovery-prefix coverage (data/types.csv and data/fixed.csv).
+HFSY5-2020-500
