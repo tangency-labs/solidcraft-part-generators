@@ -90,7 +90,7 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
             cat = f'<path d="{_path_d(drw["segments"])}" fill="none" stroke="#111" stroke-opacity="0.35" stroke-width="{drw["stroke_mm"]:.3f}"/>'
             ol = f'<path d="{_loops_d(props["loops"])}" fill="none" stroke="#e01e1e" stroke-width="{(z1 - z0) / 400:.4f}"/>'
             svg_zoom = panel("zoom", cat + ol, f"{z0} {-zv1} {z1 - z0} {zv1 - zv0}", W, W * (zv1 - zv0) / (z1 - z0),
-                             f"Zoom, mm: grey = the source outline at its real line width ({drw['stroke_mm']:.2f} mm), red = ours.")
+                             f"Zoom, mm: gray = the source outline at its real line width ({drw['stroke_mm']:.2f} mm), red = ours.")
     dim_html = ""; bad = []
     for r in rows:
         d, ok = evaluate(r)

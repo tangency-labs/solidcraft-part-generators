@@ -1,6 +1,6 @@
 """Vector paths of one region of a PDF page (a catalog drawing), in page points, with pypdf only.
 
-A small content-stream interpreter: the graphics state stack (q / Q), the matrix (cm), line width (w), stroke and fill colours
+A small content-stream interpreter: the graphics state stack (q / Q), the matrix (cm), line width (w), stroke and fill colors
 (RG / rg / K / k / G / g / SC / sc / SCN / scn), path construction (m l c v y h re) and painting (S s f F f* B B* b b* n), into
 form XObjects (Do). Text and images are ignored. Output: a list of paths, each {"op": "stroke" | "fill" | "fillstroke", "width":
 line width in points (scaled by the matrix), "stroke": rgb, "fill": rgb, "items": [("l", p0, p1) | ("c", p0, p1, p2, p3)]},

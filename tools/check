@@ -23,7 +23,7 @@ if a.dirs:
     gens = [g for g in gens if g.dir.resolve() in want]
     if not gens:
         raise SystemExit("no generator folder matches " + ", ".join(a.dirs))
-SCRIPT_ERROR = re.compile(r"generator script:|script does not parse|\(line \d+, position \d+\)|[Ss]yntax error|exceeds maximum|[Ff]unction not found|[Vv]ariable not found")
+SCRIPT_ERROR = re.compile(r"generator script:|script failed:|script does not parse|\(line \d+, position \d+\)|[Ss]yntax error|exceeds maximum|[Ff]unction not found|[Vv]ariable not found")
 bad = 0
 for g in gens:
     cdir = g.dir / "checks" / a.ver

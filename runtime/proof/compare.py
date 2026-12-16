@@ -1,34 +1,57 @@
-"""Distance between the drawing's outline and the built section, both ways, with the worst places named (no packages: a grid of
-segments keeps it fast)."""
+"""Distance between the drawing's outline and the built section, both ways, with the worst places named (no packages: a segment
+bounding-box tree keeps it fast)."""
 from __future__ import annotations
 import math
 from . import drawing as dr, section as sec
 
 class _Segs:
-    """Segments in a uniform grid, for nearest-distance queries."""
+    """Balanced segment bounding-box tree for exact nearest-distance queries."""
     def __init__(self, polys, cell=0.5):
-        self.c = cell; self.g = {}
-        for poly in polys:
-            for a, b in zip(poly[:-1], poly[1:]):
-                i0, i1 = sorted((int(math.floor(a[0] / cell)), int(math.floor(b[0] / cell))))
-                j0, j1 = sorted((int(math.floor(a[1] / cell)), int(math.floor(b[1] / cell))))
-                for i in range(i0, i1 + 1):
-                    for j in range(j0, j1 + 1):
-                        self.g.setdefault((i, j), []).append((a, b))
+        # Keep the former grid's cell argument for callers; tree queries need no scale.
+        segments = [(a, b) for poly in polys for a, b in zip(poly[:-1], poly[1:])]
+
+        def build(items):
+            if not items:
+                return None
+            box = (min(min(a[0], b[0]) for a, b in items),
+                   min(min(a[1], b[1]) for a, b in items),
+                   max(max(a[0], b[0]) for a, b in items),
+                   max(max(a[1], b[1]) for a, b in items))
+            if len(items) <= 4:
+                return box, items, None, None
+            axis = 0 if box[2] - box[0] >= box[3] - box[1] else 1
+            items.sort(key=lambda ab: ab[0][axis] + ab[1][axis])
+            mid = len(items) // 2
+            return box, None, build(items[:mid]), build(items[mid:])
+
+        self.root = build(segments)
+
     def dist(self, q):
-        i, j = int(math.floor(q[0] / self.c)), int(math.floor(q[1] / self.c))
+        def bound(node):
+            x0, y0, x1, y1 = node[0]
+            return math.hypot(max(x0 - q[0], 0.0, q[0] - x1),
+                              max(y0 - q[1], 0.0, q[1] - y1))
+
         found = math.inf
-        for ring in range(0, 400):
-            best = math.inf
-            for di in range(-ring, ring + 1):
-                for dj in range(-ring, ring + 1):
-                    if max(abs(di), abs(dj)) != ring: continue
-                    for a, b in self.g.get((i + di, j + dj), ()):
-                        abx, aby = b[0] - a[0], b[1] - a[1]; L2 = abx * abx + aby * aby
-                        t = 0.0 if L2 < 1e-18 else max(0.0, min(1.0, ((q[0] - a[0]) * abx + (q[1] - a[1]) * aby) / L2))
-                        best = min(best, math.hypot(a[0] + abx * t - q[0], a[1] + aby * t - q[1]))
-            found = min(found, best)
-            if found <= ring * self.c: return found
+        stack = [] if self.root is None else [(0.0, self.root)]
+        while stack:
+            lower, node = stack.pop()
+            # Leave room for roundoff in the box bound and projected endpoint.
+            if lower > found + 1e-12 * max(1.0, found):
+                continue
+            _, items, left, right = node
+            if items is not None:
+                for a, b in items:
+                    abx, aby = b[0] - a[0], b[1] - a[1]
+                    L2 = abx * abx + aby * aby
+                    t = 0.0 if L2 < 1e-18 else max(0.0, min(1.0, ((q[0] - a[0]) * abx + (q[1] - a[1]) * aby) / L2))
+                    found = min(found, math.hypot(a[0] + abx * t - q[0], a[1] + aby * t - q[1]))
+            else:
+                dl, dright = bound(left), bound(right)
+                if dl < dright:
+                    stack.extend(((dright, right), (dl, left)))
+                else:
+                    stack.extend(((dl, left), (dright, right)))
         return found
 
 def outline_distance(drawing: dict, props: dict, exclude=()) -> dict:
@@ -53,7 +76,7 @@ def outline_distance(drawing: dict, props: dict, exclude=()) -> dict:
 BAND_ALLOW_MM = 0.1      # a filled band is the drawing's ink: ours may sit this far past the band's half width
 
 def outline_ok(cmpd: dict) -> bool:
-    """A stroked outline is a centre line: every drawing point within half its line width of ours. A filled band (the drawing's ink,
+    """A stroked outline is a center line: every drawing point within half its line width of ours. A filled band (the drawing's ink,
     no stroke) has two edges: ours must lie within half the band width + BAND_ALLOW_MM of its nearest band edge all the way round."""
     if cmpd.get("fill"):
         return cmpd["reverse_max"] <= cmpd["stroke_mm"] / 2 + BAND_ALLOW_MM
