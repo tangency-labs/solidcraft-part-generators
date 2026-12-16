@@ -1032,6 +1032,131 @@
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
    "sources_hash": "sha256:057571a0fb8f4edd2b95dcad75ed654656b99aea00512facb53a062b0f2daa25"
+  },
+  {
+   "id": "misumi.sth.flanged-shaft-support",
+   "name": "MISUMI US flanged shaft supports",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flanged shaft support"
+   ],
+   "keywords": [
+    "shaft",
+    "flange",
+    "support"
+   ],
+   "prefixes": [
+    "STHRB",
+    "STHRBL",
+    "STHR",
+    "STHRL",
+    "SSTHR",
+    "SSTHRL",
+    "ATHR",
+    "BTHR",
+    "STHRBT",
+    "STHRT",
+    "SSTHRT",
+    "STHSB",
+    "STHS",
+    "SSTHS",
+    "ATHS",
+    "STHSBL",
+    "STHSL",
+    "SSTHSL",
+    "STHRBN",
+    "STHRN",
+    "SSTHRN",
+    "STHRNA",
+    "STHRND",
+    "STHRBNL",
+    "STHRNL",
+    "SSTHRNL",
+    "STHSBN",
+    "STHSN",
+    "SSTHSN",
+    "STHSBNL",
+    "STHSNL",
+    "SSTHSNL"
+   ],
+   "valid_codes": 122,
+   "matches": [
+    {
+     "id": "sth-round",
+     "generator": "sth-round",
+     "pattern": "^(STHRB|STHR|SSTHR|STHRBL|STHRL|SSTHRL|ATHR|BTHR|STHRBT|STHRT|SSTHRT)[0-9]+M?(-MB)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "STHRB12",
+      "STHR20",
+      "SSTHRL16",
+      "STHRB12-MB"
+     ],
+     "negative_examples": [
+      "E-STHRB12",
+      "STHCB12"
+     ]
+    },
+    {
+     "id": "sth-thick-round",
+     "generator": "sth-thick-round",
+     "pattern": "^(STHRBN|STHRN|SSTHRN|STHRNA|STHRND|STHRBNL|STHRNL|SSTHRNL)[0-9]+(-MB)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "STHRBN12",
+      "STHRNL50",
+      "STHRNA8-MB"
+     ],
+     "negative_examples": [
+      "STHRB12",
+      "STHRBN8M"
+     ]
+    },
+    {
+     "id": "sth-square",
+     "generator": "sth-square",
+     "pattern": "^(STHSB|STHS|SSTHS|ATHS|STHSBL|STHSL|SSTHSL)[0-9]+M?(-MB)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "STHSB12",
+      "STHSL16",
+      "ATHS20-MB"
+     ],
+     "negative_examples": [
+      "STHSBT12",
+      "STHRB12"
+     ]
+    },
+    {
+     "id": "sth-thick-square",
+     "generator": "sth-thick-square",
+     "pattern": "^(STHSBN|STHSN|SSTHSN|STHSBNL|STHSNL|SSTHSNL)[0-9]+(-MB)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "STHSBN12",
+      "STHSNL50",
+      "SSTHSN8-MB"
+     ],
+     "negative_examples": [
+      "STHSB12",
+      "STHSBN8M"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sth/flanged-shaft-support",
+   "level": "Reviewed",
+   "sources_hash": "sha256:594e6411a554ee613ed2cccd295887d8cc3215501ab450bf1fa7e4dcf2dcc31c"
   }
  ]
 }
