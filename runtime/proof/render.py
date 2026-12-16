@@ -1,4 +1,4 @@
-"""Pictures for the proof page: the vendor page rendered with its lettering (pypdfium2, else poppler's pdftoppm), every panel turned
+"""Pictures for the proof page: the vendor page rendered with its lettering (pypdfium2), every panel turned
 into a PNG, the page printed to PDF and to one full-page PNG (a headless Chromium). The page then holds only inline PNGs and opens
 the same in any browser or PDF viewer.
 
@@ -59,7 +59,7 @@ def pdf_png(pdf: Path, out_png: Path, scale: float = 1.5) -> Path:
     return out_png
 
 def clip_png(pdf: Path, page: int, clip, out_png: Path, dpi: int = 864) -> bool:
-    """The clip (page points, top-left origin) of a PDF page rendered as it prints, lettering included. pypdfium2, else pdftoppm."""
+    """The clip (page points, top-left origin) of a PDF page rendered as it prints, lettering included. pypdfium2 (Apache-2.0/BSD); False without it."""
     try:
         import pypdfium2 as pdfium
     except ImportError:
@@ -71,11 +71,4 @@ def clip_png(pdf: Path, page: int, clip, out_png: Path, dpi: int = 864) -> bool:
         img = pg.render(scale=dpi / 72, crop=(x0, h - y1, w - x1, y0)).to_pil()
         img.save(out_png)
         return out_png.exists()
-    exe = shutil.which("pdftoppm")
-    if not exe:
-        return False
-    k = dpi / 72
-    x, y, cw, ch = int(clip[0] * k), int(clip[1] * k), int((clip[2] - clip[0]) * k), int((clip[3] - clip[1]) * k)
-    r = subprocess.run([exe, "-png", "-singlefile", "-r", str(dpi), "-f", str(page + 1), "-l", str(page + 1), "-x", str(x), "-y", str(y),
-                        "-W", str(cw), "-H", str(ch), str(pdf), str(out_png.with_suffix(""))], capture_output=True)
-    return r.returncode == 0 and out_png.exists()
+    return False

@@ -111,21 +111,13 @@ class Rendering(unittest.TestCase):
             out.touch()
             self.assertTrue(render.clip_png(Path("source.pdf"), 1, (10, 20, 80, 100), out))
 
-    def test_clip_fallback_arguments_and_failures(self):
+    def test_clip_without_pypdfium2_runs_nothing(self):
+        """No GPL renderer fallback: without pypdfium2 the clip is not drawn and no program is run."""
         with patch.dict(sys.modules, {"pypdfium2": None}), tempfile.TemporaryDirectory() as d:
             out = Path(d) / "clip.png"
-            with patch.object(render.shutil, "which", return_value=None), patch.object(render.subprocess, "run") as run:
+            with patch.object(render.subprocess, "run") as run:
                 self.assertFalse(render.clip_png(Path("source.pdf"), 0, (0, 0, 10, 10), out))
                 run.assert_not_called()
-            with patch.object(render.shutil, "which", return_value="pdftoppm"), patch.object(render.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as run:
-                self.assertFalse(render.clip_png(Path("source.pdf"), 2, (1.25, 2.5, 11.75, 22.5), out, 144))
-                run.assert_called_once_with(["pdftoppm", "-png", "-singlefile", "-r", "144", "-f", "3", "-l", "3", "-x", "2", "-y", "5",
-                                            "-W", "21", "-H", "40", "source.pdf", str(out.with_suffix(""))], capture_output=True)
-                out.touch()
-                self.assertTrue(render.clip_png(Path("source.pdf"), 0, (0, 0, 1, 1), out))
-                run.return_value.returncode = 1
-                self.assertFalse(render.clip_png(Path("source.pdf"), 0, (0, 0, 1, 1), out))
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,11 +1,31 @@
-"""Keep GPL/AGPL PDF dependencies out of repository Python and CI installs."""
+"""Keep GPL/LGPL/AGPL libraries out of repository Python and CI installs."""
 import ast
 import re
 
-# These PDF bindings are GPL/AGPL, or depend on GPL/AGPL rendering engines.
-# The table checker uses BSD-3-Clause pypdf instead.
+# GPL/LGPL/AGPL libraries, or bindings to them: PDF engines (MuPDF, poppler),
+# geometry (GEOS via Shapely/pygeos) and OpenCASCADE (OCP, pythonocc, cadquery,
+# build123d, FreeCAD). Use pypdf / pypdfium2 for PDFs, pyclipper for polygons,
+# solidcraft-cli for solid geometry.
 BANNED = {'fitz', 'pymupdf', 'mupdf', 'pdf2image', 'poppler', 'python-poppler',
-          'pypoppler', 'python-poppler-qt5', 'python-poppler-qt6', 'popplerqt5', 'popplerqt6'}
+          'pypoppler', 'python-poppler-qt5', 'python-poppler-qt6', 'popplerqt5', 'popplerqt6',
+          'shapely', 'pygeos', 'ocp', 'cadquery-ocp', 'occ', 'pythonocc-core', 'cadquery',
+          'build123d', 'freecad'}
+# GPL command-line programs that code must not run (poppler, Ghostscript, MuPDF).
+BANNED_PROGRAMS = {'pdftoppm', 'pdftocairo', 'pdftotext', 'pdfimages', 'gs', 'ghostscript', 'mutool'}
+
+
+def _program(call):
+    """The program a call runs or looks up: shutil.which("x"), or subprocess.*(["x", ...]) / os.exec*("x")."""
+    name = call.func.attr if isinstance(call.func, ast.Attribute) else getattr(call.func, 'id', '')
+    if not call.args:
+        return None
+    first = call.args[0]
+    if isinstance(first, (ast.List, ast.Tuple)) and first.elts:
+        first = first.elts[0]
+    if name in {'which', 'run', 'call', 'check_call', 'check_output', 'Popen', 'system', 'popen'} or name.startswith('exec'):
+        if isinstance(first, ast.Constant) and isinstance(first.value, str):
+            return first.value.split()[0] if first.value.split() else None
+    return None
 
 
 def scan(path, relative):
@@ -30,5 +50,10 @@ def scan(path, relative):
                  for token in re.findall(r'[A-Za-z][A-Za-z0-9_-]*', line)]
     else:
         return []
-    return [f'{relative}:{line}: forbidden GPL/AGPL PDF dependency {name}'
-            for line, name in names if name.lower().replace('_', '-') in BANNED]
+    found = [f'{relative}:{line}: forbidden GPL/LGPL/AGPL dependency {name}'
+             for line, name in names if name.lower().replace('_', '-') in BANNED]
+    if path.suffix == '.py':
+        found += [f'{relative}:{node.lineno}: forbidden GPL program {program}'
+                  for node in ast.walk(tree) if isinstance(node, ast.Call)
+                  for program in [_program(node)] if program in BANNED_PROGRAMS]
+    return found
