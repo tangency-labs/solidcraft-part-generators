@@ -48,15 +48,18 @@ def outline(code, pdf, spec):
                       spec['size_mm'], spec['origin_mm'])
 
 
-def dimensions(code, props, drw):
+def dimensions(code, props, drw, build=None):
     part = parse(code)
     page = _page(part)
-    x0, x1, y0, y1 = props['bbox']
-    return [dict(item='D1 horizontal envelope', tier=1,
+    # The drawn end face is the inner edge of its end chamfer, so its outline
+    # is smaller than D1. D1 is the inserted body's envelope across X.
+    body = build['properties']['bodies'][0]['bbox']
+    return [dict(item='D1 body envelope (X)', tier=1,
                  printed=float(part.spec['D1']), drawing=None,
-                 ours=x1-x0, tol=.1,
+                 ours=body['max'][0]-body['min'][0], tol=.1,
                  note='US' + page + ' p.' + page + ': printed D1 +/-0.1 mm. '
-                      'Horizontal envelope; the slit remains visible in the outline.')]
+                      'Measured on the inserted body, across X, clear of the slit; '
+                      'the end-face outline lies inside the end chamfer.')]
 
 
 def independent(code, props, build):
