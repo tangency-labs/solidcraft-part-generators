@@ -75,3 +75,27 @@ class RealCaps(unittest.TestCase):
                                if abs(f['cylinder']['axis'][2]) > .99)
                     top['cylinder']['origin'][1] = float('nan')
                     self.assertIs(run(malformed)[0], False)
+
+    def test_size30_real_caps_have_no_top_port(self):
+        record = json.loads((Path(__file__).parent/'fixtures/qe30_cap_real_replies.json').read_text())
+        part = parse('QEH30CA1R1000ZAP')
+        self.assertEqual(len(record['faces']), 6)
+        self.assertFalse(any(abs(f['cylinder']['axis'][2]) > .99 for f in record['faces']))
+        actual = check.block_port_measurements(part, record['measurement'], record['faces'])
+        self.assertNotIn('K1', actual)
+        row = next(r for r in check.evaluate(part, actual).rows if r[1] == 'K1')
+        self.assertIs(row[0], False)
+
+    def test_top_port_cuts_start_below_the_cap_roof(self):
+        root = Path('vendors/hiwin/qe/guideway/parametric')
+        for path in root.glob('*/*.recipe.json'):
+            if path.parent.name == 'qe-guideway':  # Rail-only recipe has no caps.
+                continue
+            commands = json.loads(path.read_text())['commands']
+            ports = [c['params'] for c in commands if c['command'] == 'solid.cylinder'
+                     and '_TopPort' in c['params'].get('name', '')]
+            self.assertTrue(ports)
+            for port in ports:
+                self.assertEqual(port['base'][2], '41/42*assembly_height-0.8')
+                self.assertEqual(port['height'], '0.8')
+            self.assertLess(path.stat().st_size, 190000)

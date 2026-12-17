@@ -417,6 +417,9 @@ def block_port_measurements(part, measurement, faces):
     """Measure every cap feature from observed axes; retain the worst residual.
 
     H2 and H3 descend from the top datum, not the rail base (pp.116-118).
+    K1 runs from the outer mounting row (C/2; center for SA/SB) to
+    the vertical cap-port axis, as drawn on pp.116-118. A missing axis
+    cannot be replaced by a cap bound or an end/side lubrication axis.
     Port diameters and depths are appearance only and are never checked.
     """
     bounds = closed_bounds(measurement)
