@@ -60,6 +60,14 @@ fn unmodeled(fields) {
     }
 }
 
+fn refuse_numeral(fields) {
+    let order = "AG30C";
+    order += "1R" + fields.x_length.to_string();
+    order += "/R" + fields.y_length.to_string();
+    order += fields.preload.to_upper() + "P";
+    refuse("invalid", "p.203: a single rail per axis has no numeral, as in the other HIWIN series: order " + order);
+}
+
 fn resolve(fields) {
     unmodeled(fields);
     let count = parse_int(fields.block_count.to_string());
@@ -69,7 +77,13 @@ fn resolve(fields) {
     if count > 2 {
         refuse("invalid", "p.203: this generator models 1 or 2 blocks per rail");
     }
-    let set_text = fields.matched_set.to_upper();
+    let set_text = "I";     // a single rail per axis has no numeral (EG, WE, MG, QH and QW print this rule; AG p.203 leaves it open)
+    if fields.matched_set != () {
+        set_text = fields.matched_set.to_upper();
+        if count == 1 && set_text == "I" {
+            refuse_numeral(fields);
+        }
+    }
     let rails = roman_count(set_text);
     if rails != count {
         refuse("invalid", "p.202/203: each block sits where an X rail crosses a Y rail, so rails per axis must equal blocks per rail");
@@ -99,8 +113,10 @@ fn resolve(fields) {
 }
 
 fn fields(configuration, parameters) {
+    let numeral = ();     // a part inserted with the old numeral I is read as the code without it
+    if parameters.set_code != "I" { numeral = parameters.set_code; }
     #{ special_block: (), block_count: parameters.block_count.to_string(),
         x_mounting: "R", x_length: parameters.x_length.to_string(), special_x: (),
         y_mounting: "R", y_length: parameters.y_length.to_string(), special_y: (),
-        preload: parameters.preload_code, matched_set: parameters.set_code, options: () }
+        preload: parameters.preload_code, matched_set: numeral, options: () }
 }
