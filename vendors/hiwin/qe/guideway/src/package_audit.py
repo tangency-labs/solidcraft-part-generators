@@ -71,6 +71,8 @@ def manifest_errors(manifest):
 def expression_errors(value, names):
     if not isinstance(value, str):
         return []
+    # A unit straight after a number, as in (1 mm), is not a parameter.
+    value = re.sub(r'(?<=\d)\s+mm\b', '', value)
     return sorted(set(IDENTIFIER.findall(value)) - names)
 
 

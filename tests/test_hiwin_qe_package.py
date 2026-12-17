@@ -12,6 +12,14 @@ class PackageAudit(unittest.TestCase):
             'name': 'width', 'expression': 'missing+1', 'unit': 'mm'}}]
         self.assertIn('parameters.add: undeclared parameter missing', recipe_errors(commands))
 
+    def test_units_only_after_a_number(self):
+        def errors(expression):
+            return recipe_errors([{'command': 'parameters.add', 'params': {
+                'name': 'width', 'expression': expression, 'unit': 'mm'}}])
+        self.assertEqual(errors('2*(1 mm)'), [])
+        for expression in ('2*mm', '(mm)', '2 mmx', '2 cm2'):
+            self.assertTrue(errors(expression), expression)
+
     def test_parameter_limit(self):
         commands = [{'command': 'parameters.add', 'params': {
             'name': f'p{i}', 'expression': '1', 'unit': 'mm'}} for i in range(65)]

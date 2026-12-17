@@ -33,6 +33,8 @@ class Channel(unittest.TestCase):
                     values[f'cw{k}'] = float(base[f'param:cw{k}'])
                 self.assertEqual(sum(values[f'cw{k}'] for k in range(5)), 1)
                 sketch = next(c['params']['points'] for c in commands if c['command']=='sketch.line' and 'cw0' in c['params']['points'][0][0])
+                # Offsets carry (1 mm); values here are plain millimeters.
+                sketch = [[e.replace('(1 mm)', '1') for e in point] for point in sketch]
                 points = [(-eval(x, {'__builtins__': {}}, values),eval(z, {'__builtins__': {}}, values)) for x,z in sketch]
                 rail = measured_rail_points(model)
                 for i, (a,b) in enumerate(zip(rail,rail[1:]+rail[:1])):
