@@ -1,4 +1,15 @@
+KNFS5-2020-4000	not sold on MISUMI US (2019 US catalog); use HFS5-2020, the same section
+KNFSB5-2020-4000	not sold on MISUMI US (2019 US catalog); use HFSB5-2020, the same section
+NFSB5-2020-250	not sold on MISUMI US (2019 US catalog); use HFSB5-2020, the same section
+NFS5-2020-300	not sold on MISUMI US (2019 US catalog); use HFS5-2020, the same section
+NFS5-2040-300	not sold on MISUMI US (2019 US catalog); use HFS5-2040, the same section
+NFSB5-2040-250-LTP	not sold on MISUMI US (2019 US catalog); use HFSB5-2040, the same section
+KNFSB5-2040-4000	not sold on MISUMI US (2019 US catalog); use HFSB5-2040, the same section
+NFS5-4040-300	not sold on MISUMI US (2019 US catalog); use HFS5-4040, the same section
+NFSB5-4040-250-LTP	not sold on MISUMI US (2019 US catalog); use HFSB5-4040, the same section
 KHFS5-4040-1000	KHFS5-4040 comes only in [4000] mm, not 1000
+KNFS5-4040-4000	not sold on MISUMI US (2019 US catalog); use HFS5-4040, the same section
+KNFSB5-4040-4000	not sold on MISUMI US (2019 US catalog); use HFSB5-4040, the same section
 HFS5-2020-49-LTP	length 49 mm outside 50-4000 mm
 KHFS5-2020-800	KHFS5-2020 comes only in [1000, 4000] mm, not 800
 HFS5-2020-100-LTP-LTP	alteration LTP given twice
@@ -10,12 +21,12 @@ HFS5-2020-100-LHP	LHP: heli-coil end tapping: parsed, not modelled
 HFS5-2040-49-LTP	length 49 mm outside 50-4000 mm
 KHFS5-2040-2000	KHFS5-2040 comes only in [1000, 4000] mm, not 2000
 HFS5-2040-100-RTP-TPW	end tapping given twice for the same end (TPW)
-HFSY5-2040-300	HFSY5-2040: HFSY5 is not sold in the 2040 profile (the catalogue's type table for 2040 lists ['CAF5', 'HFS5', 'HFSB5', 'NFS5', 'NFSB5'])
+HFSY5-2040-300	HFSY5-2040: HFSY5 is not sold in the 2040 profile (the catalogue's type table for 2040 lists ['CAF5', 'HFS5', 'HFSB5'])
 HFS5-2040-300-LCH	LCH: wrench access holes: valid, but not modelled yet on the 2040 profile (S3 p.759)
 HFS5-4040-49-LTP	length 49 mm outside 50-4000 mm
 KHFS5-4040-2000	KHFS5-4040 comes only in [4000] mm, not 2000
 HFS5-4040-100-RTP-TPW	end tapping given twice for the same end (TPW)
-HFSY5-4040-300	HFSY5-4040: HFSY5 is not sold in the 4040 profile (the catalogue's type table for 4040 lists ['CAF5', 'HFS5', 'HFSB5', 'NFS5', 'NFSB5'])
+HFSY5-4040-300	HFSY5-4040: HFSY5 is not sold in the 4040 profile (the catalogue's type table for 4040 lists ['CAF5', 'HFS5', 'HFSB5'])
 HFS5-4040-300-LCH	LCH: wrench access holes: valid, but not modelled yet on the 4040 profile (S3 p.759)
 HFS5-2060-49-LTP	length 49 mm outside 50-4000 mm
 KHFS5-2060-2000	KHFS5-2060 comes only in [4000] mm, not 2000
@@ -85,7 +96,8 @@ HFS5-2550-300-LCH	LCH: wrench access holes: valid, but not modelled yet on the 2
 HFS5-2550-100-LHP	LHP: heli-coil end tapping: parsed, not modelled
 KHFSB5-2020-1000	KHFSB5-2020 comes only in [4000] mm, not 1000
 KCAF5-2040-1000	KCAF5-2040 comes only in [4000] mm, not 1000
-KHFSY5-2040-4000	HFSY5-2040: HFSY5 is not sold in the 2040 profile (the catalogue's type table for 2040 lists ['CAF5', 'HFS5', 'HFSB5', 'NFS5', 'NFSB5'])
+KHFSY5-2040-4000	HFSY5-2040: HFSY5 is not sold in the 2040 profile (the catalogue's type table for 2040 lists ['CAF5', 'HFS5', 'HFSB5'])
+KNFS5-2040-4000	not sold on MISUMI US (2019 US catalog); use HFS5-2040, the same section
 KHFSR5-404020-4000	KHFSR5-404020: HFSR5 404020 is not sold as a fixed-length (K) extrusion
 HFSR5-2020-500-LTP	LTP: end tapping on the HFSR5-2020 is not modelled: the page rings the O3.3 bore for tapping, but the tap size, depth and number per end are on the alteration pages (P.2862), which are not available
 HFS30A5-20-500-LCH	LCH: wrench access holes: valid, but not modelled yet on the 20 profile (S3 p.759)
@@ -107,7 +119,8 @@ GFS6-3030-500	GFS6: valid 6 series type, but only ['CAF6', 'EFS6', 'HFS6', 'HFSB
 HFSL6-3030-500	HFSL6: valid 6 series type, but only ['CAF6', 'EFS6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
 HFS6-30300-500	profile '30300' not available for HFS6 here; modelled for the 6 series: ['100100', '30120', '3030', '3060', '3090', '50100', '5050', '60120', '6060', '606030', '6090', 'E30300']
 HFS6-2020-500	profile '2020' not available for HFS6 here; modelled for the 6 series: ['100100', '30120', '3030', '3060', '3090', '50100', '5050', '60120', '6060', '606030', '6090', 'E30300']
-HFSY6-3060-500	HFSY6-3060: HFSY6 is not sold in the 3060 profile (the catalogue's type table for 3060 lists ['CAF6', 'HFS6', 'HFSB6'])
+HFSY6-3060-500	HFSY6-3060 comes only in the fixed length KHFSY6-3060-4000
+KHFSY6-3060-1000	KHFSY6-3060 comes only in [4000] mm, not 1000
 KHFSB6-3060-1000	KHFSB6-3060 comes only in [4000] mm, not 1000
 KCAF6-3060-1000	KCAF6-3060 comes only in [4000] mm, not 1000
 KHFS6-3060-2000	KHFS6-3060 comes only in [1000, 4000] mm, not 2000

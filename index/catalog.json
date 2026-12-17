@@ -4,7 +4,7 @@
   {
    "id": "hiwin.ag.guideway",
    "name": "HIWIN AG angle linear guideway",
-   "version": "0.1.7",
+   "version": "0.1.8",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -322,7 +322,7 @@
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.7",
+   "version": "0.1.8",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -341,7 +341,7 @@
    "prefixes": [
     "QH"
    ],
-   "valid_codes": 102,
+   "valid_codes": 101,
    "matches": [
     {
      "id": "qh-guideway",
@@ -353,7 +353,7 @@
      "examples": [
       "QHH25CA2R640ZAC",
       "QHW25CCZAH",
-      "QHR25R640C"
+      "QHW25CC1R640ZAP"
      ],
      "negative_examples": [
       "MGN15C",
@@ -428,7 +428,7 @@
   {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -570,7 +570,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.17.9",
+   "version": "0.18.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -703,7 +703,7 @@
     "KHFSY8",
     "EFSB6"
    ],
-   "valid_codes": 540,
+   "valid_codes": 530,
    "matches": [
     {
      "id": "hfs5-2020",
@@ -718,7 +718,7 @@
      "examples": [
       "HFS5-2020-120-LTP-RTP-LCH",
       "KHFS5-2020-1000",
-      "NFSB5-2020-250",
+      "HFSB5-2020-250",
       "HFS5-2020-497.5-TPW-LEV-REH",
       "HFS5-2040-500-TPW",
       "KHFS5-2040-4000",
@@ -859,7 +859,7 @@
     {
      "id": "hfs6-3060",
      "generator": "extrusion",
-     "pattern": "^K?(?:HFS|HFSB|CAF)6-(?P<profile>3060)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "pattern": "^(?:K?(?:HFS|HFSB|CAF)|KHFSY)6-(?P<profile>3060)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
      "flags": "i",
      "confidence": "exact",
      "params": {
@@ -871,6 +871,7 @@
       "HFSB6-3060-1000-LTP-RTP",
       "KHFS6-3060-1000",
       "KCAF6-3060-4000",
+      "KHFSY6-3060-4000",
       "HFS6-3060-497.5-TPW"
      ],
      "negative_examples": [
@@ -1043,7 +1044,7 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:2fecac418b7acf08f049079817330a4802e5bf5ced13ca3b37694fec7b6f8324"
+   "sources_hash": "sha256:86524f58570304361f7898c4444ee534480ba4abea36ea5d1a6d452acb4fb450"
   },
   {
    "id": "misumi.hnt.nut",

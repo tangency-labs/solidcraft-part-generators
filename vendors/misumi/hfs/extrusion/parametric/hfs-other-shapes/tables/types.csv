@@ -13,6 +13,7 @@ HFSP5:P404020,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodi
 HFS6:3060,HFS6,6,A6N01SS-T5,Clear Anodize,S36,p.573 type table (HFS6 / KHFS6; the A6N01SS-T5 cell is merged over EFS6 and HFS6),labelled
 HFSB6:3060,HFSB6,6,A6N01SS-T5,Black Anodize,S36,"p.573 type table (HFSB6 / KHFSB6, in the A6N01SS-T5 cell merged over EFSB6, HFSB6 and CAF6)",labelled
 CAF6:3060,CAF6,6,A6N01SS-T5,Clear Coating (Anodize + Clear Coating),S36,"p.573 type table (CAF6 / KCAF6, in the merged A6N01SS-T5 cell)",labelled
+HFSY6:3060,HFSY6,6,A6N01SS-T5,Baked-on Finish (Yellow),S39,p.2725 fixed-length table (KHFSY6 Baked-on Finish (Yellow); the page lists no configurable HFSY6-3060; material: the A6N01SS-T5 cell of the page's type table),labelled
 HFS6:3090,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.576 type table (HFS6 / KHFS6; the table lists NEFS6, EFS6, HFS6 and EFSB6 only: no HFSB6, CAF6 or HFSY6 is sold in the 3090 and 30120)",labelled
 HFS6:30120,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.576 type table (HFS6 / KHFS6; the table lists NEFS6, EFS6, HFS6 and EFSB6 only: no HFSB6, CAF6 or HFSY6 is sold in the 3090 and 30120)",labelled
 HFS6:6060,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.575 type table (left-hand page of the spread) (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 and NFSB6 in A6063S-T5)",labelled

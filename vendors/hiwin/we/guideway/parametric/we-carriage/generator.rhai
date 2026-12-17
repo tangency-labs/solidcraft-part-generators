@@ -43,9 +43,8 @@ fn read_options(pieces) {
 fn check_matched(symbol) {
     if symbol == "" { return; }
     let rest = symbol;
-    while rest.starts_with("M") { rest = rest.sub_string(1); }
-    for group in [["CM", "CD", "DCCC", "DCC", "DC", "D", "CCC", "CC", "C"],
-                  ["XC", "XL", "LXXX", "LXX", "LX", "L", "XXX", "XX", "X"],
+    if rest.contains("M") { refuse("invalid", "p.62: WE has no material letter M (stainless steel)"); }
+    for group in [["XXX", "XX", "X"],
                   ["IX", "IV", "VIII", "VII", "VI", "V", "III", "II", "I"]] {
         rest = rest.sub_string(starts_at(rest, 0, group).len());
     }

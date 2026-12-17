@@ -40,7 +40,10 @@ def reader(design, code):
     count = int(f['block_count'])
     if not 1 <= count <= 2:
         refuse('1 or 2 blocks')
-    text = f['matched_set'].upper()
+    text = (f.get('matched_set') or 'I').upper()
+    if count == 1 and (f.get('matched_set') or '').upper() == 'I':
+        raise ValueError('p.203: a single rail per axis has no numeral, as in the other HIWIN series: order '
+                         f"AG{design.name[3:].upper()}1R{f['x_length']}/R{f['y_length']}{f['preload'].upper()}P")
     rest, total = text, 0
     tokens = [('M', 1000), ('CM', 900), ('D', 500), ('CD', 400), ('C', 100),
               ('XC', 90), ('L', 50), ('XL', 40), ('X', 10), ('IX', 9),
@@ -74,7 +77,9 @@ def reader(design, code):
                   x_holes=str((lengths[0] - 40) // int(row['pitch']) + 1),
                   y_holes=str((lengths[1] - 40) // int(row['pitch']) + 1),
                   block_count=str(count), preload_code=f['preload'], set_code=text)
-    f['matched_set'] = text
+    f.pop('matched_set', None)
+    if count > 1:
+        f['matched_set'] = text
     return templates.print(f, match[0]), 'N' + str(count), params
 
 

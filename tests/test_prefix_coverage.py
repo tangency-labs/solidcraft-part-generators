@@ -19,9 +19,13 @@ def missing_prefixes(prefixes, codes):
 
 def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.hfs.extrusion':
-        # types.csv lists drawn types; fixed.csv lists their sold K variants.
-        types = {r['type'] for r in read_csv(generator.dir / 'data/types.csv')}
-        types |= {'K' + r['type'] for r in read_csv(generator.dir / 'data/fixed.csv')}
+        # types.csv lists drawn types; fixed.csv lists their sold K variants; not_sold.csv names the (type, size) pairs refused.
+        refused = {(r['type'], r['size']) for r in read_csv(generator.dir / 'data/not_sold.csv')}
+
+        def sold(row):
+            return any((row['type'], p) not in refused for p in row['profiles'].split('|'))
+        types = {r['type'] for r in read_csv(generator.dir / 'data/types.csv') if sold(r)}
+        types |= {'K' + r['type'] for r in read_csv(generator.dir / 'data/fixed.csv') if sold(r)}
         return prefixes & types
     if generator.id == 'hiwin.ag.guideway':
         # AG20C has no dimension row in catalog p.210 and the reader refuses it.
