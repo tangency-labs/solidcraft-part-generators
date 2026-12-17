@@ -236,6 +236,19 @@ class RegionTests(unittest.TestCase):
             self.assertNotEqual(printed_value(value, {'thousands': True}), normalize('4000'))
 
 
+    def test_power_of_ten_notation_is_exact(self):
+        from runtime.table_check import printed_value
+        rule = {'power_of_ten': True}
+        self.assertEqual(printed_value('0.742x10^4', rule), normalize('7420.0'))
+        self.assertEqual(printed_value('1.358 x10^4', rule), normalize('13580'))
+        self.assertEqual(printed_value('5x10^-2', rule), normalize('0.05'))
+        self.assertEqual(printed_value('27.3 X 10^4', rule), normalize('273000'))
+        self.assertNotEqual(printed_value('0.742x10^4', rule), normalize('7421'))
+        self.assertNotEqual(printed_value('0.742x10^3', rule), normalize('7420'))
+        for value in ['7420', '0.742x10', '0.742x10^', 'x10^4']:
+            self.assertIsInstance(printed_value(value, rule), tuple)
+
+
 class LooseningRulesStillFail(unittest.TestCase):
     """Every normalizing option must still fail a real misread, end to end through compare()."""
 
@@ -243,6 +256,68 @@ class LooseningRulesStillFail(unittest.TestCase):
         spec = dict(csv='data/a.csv', page=1, key_template='{model}', columns={column: column},
                     rules={column: rule} if rule else {})
         return compare([{'model': 'A', column: ours}], {'A': {column: printed}}, spec, 'example')
+
+    def test_range_endpoints(self):
+        for separator in ('~', '-', 'Œ'):
+            printed = '100' + separator + '3000'
+            self.assertFalse(self.check('100', printed, {'range_part': 'min'}))
+            self.assertFalse(self.check('3000', printed, {'range_part': 'max'}))
+            self.assertTrue(self.check('101', printed, {'range_part': 'min'}))
+            self.assertTrue(self.check('3001', printed, {'range_part': 'max'}))
+            spec = dict(csv='data/a.csv', page=1, key_template='{model}',
+                        columns={'lo': 'L', 'hi': 'L'},
+                        rules={'lo': {'range_part': 'min'}, 'hi': {'range_part': 'max'}})
+            self.assertEqual(len(compare([dict(model='A', lo='3000', hi='100')],
+                {'A': {'lo': printed, 'hi': printed}}, spec, 'example')), 2)
+        for printed in ('100', '~3000', '100~', '100~~3000', '100–3000',
+                        '100～3000', '3000~100', '100~3000 extra'):
+            self.assertTrue(self.check('100', printed, {'range_part': 'min'}))
+            self.assertTrue(self.check('3000', printed, {'range_part': 'max'}))
+        self.assertTrue(self.check('100', '100~3000', {}))
+
+    def test_csv_range(self):
+        rule = {'csv_range': ':'}
+        for separator in ('~', '-', 'Œ'):
+            self.assertFalse(self.check('3.5:6', f'3.5{separator}6', rule))
+        for ours in ('3.6:6', '3.5:7', '6:3.5', '3.5', '6', '',
+                     '3.5::6', ':6', '3.5:', '3.5:6:7', 'NaN:6'):
+            with self.subTest(ours=ours):
+                self.assertTrue(self.check(ours, '3.5Œ6', rule))
+        for printed in ('3.6Œ6', '3.5Œ7', '6Œ3.5', '3.5', '6', '',
+                        '3.5Œ', 'Œ6', '3.5ŒŒ6', '3.5–6', '3.5:6', '<missing>'):
+            with self.subTest(printed=printed):
+                self.assertTrue(self.check('3.5:6', printed, rule))
+        self.assertTrue(self.check('3.5:6', '3.5Œ6', {}))
+        self.assertFalse(self.check('3.5|6', '3.5Œ6', {'csv_range': '|'}))
+        self.assertTrue(self.check('3.5:6', '3.5Œ6', {'csv_range': '|'}))
+        for separator in ('', True, 1, ' '):
+            with self.assertRaises(ValueError):
+                self.check('3.5:6', '3.5Œ6', {'csv_range': separator})
+        with self.assertRaises(ValueError):
+            self.check('3.5:6', '3.5Œ6', dict(rule, range_part='min'))
+
+    def test_length_sets(self):
+        rule = {'list_values': True, 'list_separator': ','}
+        self.assertFalse(self.check('1000|4000', '4000, 1000', rule))
+        for ours in ('1000', '1000|4000|5000', '1001|4000', '1000||4000',
+                     '1000|4000|4000', ''):
+            self.assertTrue(self.check(ours, '1000,4000', rule))
+        for printed in ('1000', '1000,4000,5000', '1000,,4000',
+                        '1000,4000,4000', '1000|4000', '<missing>'):
+            self.assertTrue(self.check('1000|4000', printed, rule))
+        spec = dict(csv='data/a.csv', page=1, key_template='{model}', columns={'X': 'X'},
+                    rules={'X': rule})
+        self.assertTrue(compare([dict(model='A', X='1000|4000')],
+            {'A': {'X': '1000'}, 'B': {'X': '4000'}}, spec, 'example'))
+        self.assertFalse(self.check('4000|1000', '1000|4000', {'list_values': True}))
+        self.assertTrue(self.check('1000|4000', '1000,4000', {}))
+
+    def test_power_of_ten(self):
+        rule = {'power_of_ten': True}
+        self.assertFalse(self.check('7420.0', '0.742x10^4', rule))
+        self.assertTrue(self.check('7420.0', '0.743x10^4', rule))   # different printed digits
+        self.assertTrue(self.check('7420.0', '0.742x10^5', rule))   # different exponent
+        self.assertTrue(self.check('7420.0', '7420', rule))         # undeclared notation
 
     def test_coarse_pitch(self):
         rule = {'coarse_pitch': True}
@@ -367,3 +442,42 @@ class GlyphStreamTests(unittest.TestCase):
             self.extract_stream(
                 b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET '
                 b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET')
+
+    def test_consecutive_shows_advance_product_key(self):
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 10 90 Tm (H) Tj (F) Tj (S) Tj (6) Tj ET')
+        self.assertEqual(cells, [(10, 90, 'HFS6')])
+        spec = dict(csv='data/a.csv',page=1,columns={'area':'Area'},
+                    row_pattern='HFS6',header_y=[99,101],key_template='{model}')
+        printed = table_rows([(10,100,'Model No.'),(50,100,'Area'),(50,90,'5')]+cells, spec)
+        self.assertTrue(compare([dict(model='HFS6',area='6')],printed,spec,'example'))
+
+    def test_consecutive_length_and_negative_advances(self):
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 10 90 Tm (4) Tj (0) Tj (0) Tj (0) Tj ET')
+        self.assertEqual(cells, [(10, 90, '4000')])
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 25 90 Tm [(0) 1000 (0) 1000 (0) 1000 (4)] TJ ET')
+        self.assertEqual(cells, [(10, 90, '4000')])
+        spec = dict(csv='data/a.csv',page=1,columns={'length':'Length'},
+                    row_pattern='A',header_y=[99,101],key_template='{model}')
+        printed = table_rows([(0,100,'Model No.'),(10,100,'Length'),(0,90,'A')]+cells, spec)
+        self.assertTrue(compare([dict(model='A',length='4001')],printed,spec,'example'))
+
+    def test_split_scientific_notation_and_wrong_value(self):
+        stream = (b'BT /F1 10 Tf 1 0 0 1 50 90 Tm (27.3 x ) Tj (10) Tj '
+                  b'/F1 6 Tf 1 0 0 1 95 94 Tm (4) Tj ET')
+        cells = self.extract_stream(stream)
+        self.assertEqual(cells, [(50, 90, '27.3 x 10^4')])
+        spec = dict(csv='data/a.csv', page=1, columns={'area':'Area'},
+                    row_pattern='A', header_y=[99,101], key_template='{model}',
+                    rules={'area': {'power_of_ten':True}})
+        printed = table_rows([(10,100,'Model No.'),(50,100,'Area'),(10,90,'A')]+cells, spec)
+        self.assertFalse(compare([dict(model='A',area='273000')],printed,spec,'example'))
+        self.assertTrue(compare([dict(model='A',area='273001')],printed,spec,'example'))
+        self.assertNotIn('^', str(self.extract_stream(stream.replace(b'95 94', b'130 94'))))
+
+    def test_separate_description_retains_legacy_origin(self):
+        cells = self.extract_stream(
+            rb'BT /F1 10 Tf 1 0 0 1 10 90 Tm (HFS6) Tj ( \(Black\)) Tj ET')
+        self.assertEqual(cells, [(10,90,'HFS6'), (10,90,'(Black)')])

@@ -1,4 +1,5 @@
 """Appearance profile recipe and source-data contracts."""
+from runtime.preview_fit import PREVIEW_BYTE_LIMIT
 import csv
 import json
 import unittest
@@ -17,7 +18,7 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(r['page'], '58')
             self.assertGreater(float(r['uncertainty']), 0)
         path = ROOT / 'parametric/eg-guideway/eg-guideway.recipe.json'
-        self.assertLess(path.stat().st_size, 200 * 1024)
+        self.assertLess(path.stat().st_size, PREVIEW_BYTE_LIMIT)
         commands = json.loads(path.read_text())['commands']
         lines = [c['params']['points'] for c in commands
                  if c['command'] == 'sketch.line']

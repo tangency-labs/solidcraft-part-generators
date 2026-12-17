@@ -27,13 +27,13 @@ class CatalogueTests(unittest.TestCase):
 
     def test_assembly_and_rail(self):
         for size in qh.RAILS:
-            self.assertEqual(qh.catalogue('HGR'+size+'R1600H').length, 1600)
+            self.assertEqual(qh.catalogue('QHR'+size+'R1600H').length, 1600)
             p = qh.catalogue('QHW'+size+'CA2R1600ZAP')
             self.assertEqual((p.kind, p.count), ('assembly', 2))
 
     def test_refusals_name_rules(self):
         for code in ('QHW15HAZAH', 'QHH25CBZAH', 'QHW25CAZBP', 'QHW35CAZAHM',
-                     'QHW25CAZAH+KK/DD', 'HGR25R1600H+E2', 'QHW25CAZAH+RC'):
+                     'QHW25CAZAH+KK/DD', 'QHR25R1600H+E2', 'QHW25CAZAH+RC'):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'p[p]?\\.'):
                 qh.catalogue(code)
 
@@ -47,21 +47,21 @@ class GrammarRegressionTests(unittest.TestCase):
         self.assertEqual(p.options, 'KK/E2+RC')
         self.assertEqual((p.axes, p.special, p.material), ('II', True, 'M'))
         self.assertEqual(qh.catalogue('QHW25CAEZAPM+KK/E2').options, 'KK/E2')
-        self.assertEqual(qh.catalogue('HGR25R1600EPM+RC').options, 'RC')
+        self.assertEqual(qh.catalogue('QHR25R1600EPM+RC').options, 'RC')
 
     def test_accessory_group_refusals(self):
         for suffix in ('+', '+RC+RC', '+KK/RC', '+KK+E2', '+KK/E2+RC+RC'):
             with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, 'p.94'):
                 qh.catalogue('QHW25CA2R1600ZAP'+suffix)
-        for code in ('QHW25CAZAH+KK/E2+RC', 'HGR25R1600H+KK+RC'):
+        for code in ('QHW25CAZAH+KK/E2+RC', 'QHR25R1600H+KK+RC'):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'p.94'):
                 qh.catalogue(code)
 
     def test_length_bounds(self):
         for length in (100, 4000):
-            self.assertEqual(qh.catalogue(f'HGR25R{length}H').length, length)
+            self.assertEqual(qh.catalogue(f'QHR25R{length}H').length, length)
         for length in (99, 4001):
-            for code in (f'HGR25R{length}H', f'QHW25CA2R{length}ZAP'):
+            for code in (f'QHR25R{length}H', f'QHW25CA2R{length}ZAP'):
                 with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'p.95'):
                     qh.catalogue(code)
 

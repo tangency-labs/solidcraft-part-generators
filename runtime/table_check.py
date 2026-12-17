@@ -1,6 +1,7 @@
 """Compare CSV cells with positioned PDF text, without reading design tables."""
 import argparse
 import csv
+from functools import lru_cache
 from decimal import Decimal, InvalidOperation
 import hashlib
 import os
@@ -29,6 +30,7 @@ ISO_COARSE = {'1': '0.25', '1.2': '0.25', '1.4': '0.3', '1.6': '0.35', '2': '0.4
               '14': '2', '16': '2', '18': '2.5', '20': '2.5', '22': '2.5', '24': '3', '27': '3',
               '30': '3.5', '33': '3.5', '36': '4'}
 THOUSANDS = re.compile(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?')
+POWER_OF_TEN = re.compile(r'(\d+(?:\.\d+)?)[xX]10\^(-?\d+)')
 COARSE = re.compile(r'M(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)P?')
 
 
@@ -40,8 +42,76 @@ def _shown(path, root):
         return path
 
 
+# ASCII catalog ranges and the S35 tilde glyph decoded by pypdf's positioned extraction.
+RANGE = re.compile(r'([0-9]+(?:\.[0-9]+)?)[~Œ-]([0-9]+(?:\.[0-9]+)?)')
+
+
+def range_values(value, separator=None):
+    """Read two ordered decimal endpoints, with no scalar fallback."""
+    pattern = RANGE if separator is None else re.compile(
+        r'([0-9]+(?:\.[0-9]+)?)' + re.escape(separator) + r'([0-9]+(?:\.[0-9]+)?)')
+    match = pattern.fullmatch(re.sub(r'\s+', '', str(value)))
+    if not match or Decimal(match[1]) > Decimal(match[2]):
+        return ('invalid range', str(value))
+    return [Decimal(match[1]), Decimal(match[2])]
+
+
+def length_set(value, separator):
+    """An exact nonempty set of numeric lengths; never discard bad or duplicate entries."""
+    parts = str(value).split(separator)
+    if any(not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?', p.strip()) for p in parts):
+        return ('invalid length set', str(value))
+    numbers = [Decimal(p.strip()) for p in parts]
+    if len(set(numbers)) != len(numbers):
+        return ('duplicate length', str(value))
+    return frozenset(numbers)
+
+
+def alternative_values(value, separator=None):
+    """Read an ordered pair of numbers or literal labels, retaining duplicates."""
+    atom = r'(?:[+-]?[0-9]+(?:\.[0-9]+)?|[A-Za-z][A-Za-z0-9.]*)'
+    pattern = (rf'({atom}) \(({atom})\)' if separator is None
+               else rf'({atom}){re.escape(separator)}({atom})')
+    match = re.fullmatch(pattern, str(value))
+    if not match:
+        return ('invalid alternatives', str(value))
+    return [Decimal(part) if re.fullmatch(r'[+-]?[0-9]+(?:\.[0-9]+)?', part)
+            else part for part in match.groups()]
+
+
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
+    if 'csv_range' in rule:
+        return range_values(value)
+    if 'literal_prefix' in rule or 'literal_suffix' in rule:
+        value = str(value).strip()
+        for name in ('literal_prefix', 'literal_suffix'):
+            if name not in rule:
+                continue
+            literal = rule[name]
+            if not isinstance(literal, str) or not literal:
+                raise ValueError(f'{name} must be a nonempty literal')
+            if name == 'literal_prefix' and value.startswith(literal):
+                value = value[len(literal):]
+            elif name == 'literal_suffix' and value.endswith(literal):
+                value = value[:-len(literal)]
+            else:
+                return ('unexpected literal', value)
+        if not re.fullmatch(r'[+-]?[0-9]+(?:\.[0-9]+)?', value.strip()):
+            return ('expected numeric literal', value)
+        return normalize(value)
+    if rule.get('list_values'):
+        separator = rule.get('list_separator', '|')
+        if not isinstance(separator, str) or not separator:
+            raise ValueError('list_separator must be a nonempty literal separator')
+        return length_set(value, separator)
+    if 'range_part' in rule:
+        if rule['range_part'] not in ('min', 'max'):
+            raise ValueError('range_part must be min or max')
+        match = RANGE.fullmatch(re.sub(r'\s+', '', str(value)))
+        if not match or Decimal(match[1]) > Decimal(match[2]):
+            return ('invalid range', str(value))
+        return Decimal(match[1 if rule['range_part'] == 'min' else 2])
     value = re.sub(r'\s+', '', str(value)).replace('×', 'x')
     if rule.get('empty_dash') and value == ('-' if rule['empty_dash'] is True else rule['empty_dash']):
         return ''
@@ -52,6 +122,13 @@ def printed_value(value, rule):
         return -number
     if rule.get('thousands') and THOUSANDS.fullmatch(value):
         value = value.replace(',', '')
+    if rule.get('power_of_ten'):
+        # "0.742x10^4" (a raised exponent, see extract) is exactly 7420: the
+        # mantissa's printed digits are kept, never rounded.
+        m = POWER_OF_TEN.fullmatch(value)
+        if not m:
+            return ('unexpected notation', value)
+        return Decimal(m.group(1)).scaleb(int(m.group(2)))
     if rule.get('coarse_pitch'):
         # "M5 x 0.8P" is the size M5 only when 0.8 is M5's ISO coarse pitch; a fine
         # pitch stays a different value.
@@ -164,6 +241,7 @@ def merged_cell_candidates(candidates, row_y, boundaries):
     return [c for c in candidates if below[-1] <= c[1] < above[0]]
 
 
+@lru_cache(maxsize=None)
 def table_rules(path, page_index):
     """Horizontal painted paths in the same bottom-left coordinates as text."""
     from runtime.proof.pdfvec import page_paths
@@ -179,7 +257,26 @@ def table_rules(path, page_index):
                 if abs(a[1] - b[1]) < 0.2 and abs(a[0] - b[0]) > 1:
                     lines.append((min(a[0], b[0])+x0, max(a[0], b[0])+x0,
                                   height-a[1]+y0))
-    return lines
+    return tuple(lines)
+
+
+@lru_cache(maxsize=None)
+def table_vertical_rules(path, page_index):
+    """Vertical painted paths, used to bound a header's drawn column."""
+    from runtime.proof.pdfvec import page_paths
+    from pypdf import PdfReader
+    page = PdfReader(path).pages[page_index]
+    height = float(page.mediabox.height)
+    x0, y0 = float(page.mediabox.left), float(page.mediabox.bottom)
+    lines = []
+    for drawing in page_paths(path, page_index):
+        for item in drawing['items']:
+            if item[0] == 'l':
+                a, b = item[1:]
+                if abs(a[0] - b[0]) < 0.2 and abs(a[1] - b[1]) > 1:
+                    lines.append((a[0]+x0, height-max(a[1], b[1])+y0,
+                                  height-min(a[1], b[1])+y0))
+    return tuple(lines)
 
 
 def extract(page):
@@ -197,6 +294,7 @@ def extract(page):
     state = dict(font=None, size=12., tc=0., tw=0., scale=1., rise=0.)
     stack, runs = [], []
     offset = 0.
+    epoch = 0
 
     def width(font, code):
         if '/DescendantFonts' in font:
@@ -221,7 +319,7 @@ def extract(page):
         return float(font.get('/FontDescriptor', {}).get('/MissingWidth', 500))
 
     def visit(op, args, cm, tm):
-        nonlocal offset, state, resources, fonts
+        nonlocal offset, state, resources, fonts, epoch
         if op == b'Do':
             resource_stack.append((resources, fonts, state.copy(), offset))
             obj = resources.get('/XObject', {}).get(args[0])
@@ -241,6 +339,7 @@ def extract(page):
             state[key] = float(args[0]) / (100 if op == b'Tz' else 1)
         if op in (b'BT', b'Tm', b'Td', b'TD', b'T*', b"'", b'"'):
             offset = 0.
+            epoch += 1
         if op not in (b'Tj', b'TJ') or state['font'] is None:
             return
         font, size = state['font'], state['size']
@@ -264,20 +363,50 @@ def extract(page):
                 advance = width(font, code) * size / 1000 * state['scale']
                 glyphs.append((cm[0]*x+cm[2]*y+cm[4], cm[1]*x+cm[3]*y+cm[5], char, offset, advance, cm[0]*tm[0]*advance+cm[2]*tm[1]*advance))
                 offset += advance + (state['tc'] + (state['tw'] if code == 32 else 0)) * state['scale']
-        parts = []
-        for glyph in glyphs:
-            if parts and glyph[3] - parts[-1][-1][3] - parts[-1][-1][4] > size * abs(state['scale']) * .6:
-                parts.append([])
-            if not parts:
-                parts.append([])
-            parts[-1].append(glyph)
-        if glyphs:
-            runs.append((parts, size * (abs(tm[0]*cm[0]+tm[1]*cm[2]) or 1)))
+        run_size = size * (abs(tm[0]*cm[0]+tm[1]*cm[2]) or 1)
+        origin = (cm[0]*tm[4]+cm[2]*tm[5]+cm[4], cm[1]*tm[4]+cm[3]*tm[5]+cm[5])
+        if (runs and runs[-1][2] == epoch and runs[-1][1] == run_size
+                and runs[-1][3] == origin
+                and (len(glyphs) == 1 or
+                     (''.join(g[2] for g in glyphs).strip() == '10'
+                      and ''.join(g[2] for g in runs[-1][0]).rstrip().endswith(('x', '×'))))):
+            runs[-1][0].extend(glyphs)
+        elif glyphs:
+            runs.append((glyphs, run_size, epoch, origin, abs(state["scale"])))
     def after(op, args, cm, tm):
         nonlocal resources, fonts, state, offset
         if op == b'Do':
             resources, fonts, state, offset = resource_stack.pop()
     page.extract_text(visitor_operand_before=visit, visitor_operand_after=after)
+    positioned = []
+    for glyphs, size, _, origin, scale in runs:
+        # Consecutive shows advance the text cursor even when pypdf reports
+        # the unchanged text matrix to visitors. Match their legacy fragments
+        # in stream order before replacing them with positioned text.
+        text = re.sub(r'\s+', '', ''.join(g[2] for g in glyphs))
+        hits = [i for i,(x,y,t) in enumerate(legacy)
+                if abs(x-origin[0])<.2 and abs(y-origin[1])<.2]
+        if len(hits)>1 and hits == list(range(hits[0], hits[-1]+1)):
+            joined = re.sub(r'\s+', '', ''.join(legacy[i][2] for i in hits))
+            if joined == text:
+                legacy[hits[0]:hits[-1]+1] = [(origin[0], origin[1], ''.join(g[2] for g in glyphs).strip())]
+        parts = []
+        horizontal = all(abs(g[1]-glyphs[0][1])<.2 for g in glyphs)
+        ordered = sorted(glyphs, key=lambda g:g[0]) if horizontal else glyphs
+        for glyph in ordered:
+            if parts and (glyph[0]-parts[-1][-1][0]-abs(parts[-1][-1][5]) if horizontal else glyph[3]-parts[-1][-1][3]-parts[-1][-1][4]) > size * scale * .6:
+                parts.append([])
+            if not parts:
+                parts.append([])
+            parts[-1].append(glyph)
+        positioned.append((parts, size))
+        if horizontal and ordered != glyphs:
+            hits = [i for i,(x,y,t) in enumerate(legacy)
+                    if abs(x-origin[0])<.2 and abs(y-origin[1])<.2
+                    and re.sub(r'\s+', '', t) == text]
+            if len(hits) == 1:
+                legacy[hits[0]] = (ordered[0][0], ordered[0][1], ''.join(g[2] for g in ordered).strip())
+    runs = positioned
     for parts, size in runs:
         if len(parts)<2:
             continue
@@ -321,7 +450,7 @@ def extract(page):
     return legacy
 
 
-def table_rows(cells, spec, rules=()):
+def table_rows(cells, spec, rules=(), vertical_rules=()):
     """Find headers, split columns at midpoints, and assign shared cells by proximity.
 
     Regions bound a table before optional transposition (x, y) -> (y, -x).
@@ -333,7 +462,14 @@ def table_rows(cells, spec, rules=()):
     if 'region' in spec:
         x0, y0, x1, y1 = spec['region']
         cells = [(x, y, t) for x, y, t in cells if x0 <= x <= x1 and y0 <= y <= y1]
-    if spec.get('transpose') and spec.get('merged_columns'):
+    shared_keys = [column for column, rule in spec.get('rules', {}).items()
+                   if 'shared_key' in rule]
+    for column in shared_keys:
+        if (spec['rules'][column] != {'shared_key': 'space'}
+                or column not in spec.get('merged_columns', [])):
+            raise ValueError('shared_key requires space, merged_columns, and no other notation rules')
+    multiline = [column for column, rule in spec.get('rules', {}).items() if rule.get('multiline')]
+    if spec.get('transpose') and (spec.get('merged_columns') or multiline):
         raise ValueError('merged_columns requires an untransposed table')
     if spec.get('transpose'):
         cells = [(y, -x, t) for x, y, t in cells]
@@ -379,12 +515,37 @@ def table_rows(cells, spec, rules=()):
                           and spec.get("body_x", [-1e9, 1e9])[0] <= x <= spec.get("body_x", [-1e9, 1e9])[1]]
             if not candidates:
                 raise ValueError(f'{key}: missing printed column {header}')
-            if column in spec.get('merged_columns', []):
+            if column in spec.get('merged_columns', []) or column in multiline:
+                # Body text locates the column interior even when its header
+                # overhangs a neighboring cell. Use an observed origin (the
+                # median), never a midpoint that could fall in a text gap.
+                origins = sorted({x for d, cy, x, text in candidates})
+                # Prefer body origins inside the drawn column containing the
+                # header. Midpoint spans can also contain adjacent wrapped text.
+                # If no body origin is there, retain the body-based fallback for
+                # headers that overhang their own column's left rule.
+                walls = sorted({rx for rx, y0, y1 in vertical_rules
+                                if y0 < y < y1})
+                left_walls = [rx for rx in walls if rx < centers[header]]
+                right_walls = [rx for rx in walls if rx > centers[header]]
+                if left_walls and right_walls:
+                    inside = [x for x in origins
+                              if left_walls[-1] < x < right_walls[0]]
+                    if inside:
+                        origins = inside
+                rule_x = origins[len(origins)//2]
                 boundaries = [ry for x0, x1, ry in rules
-                              if x0 <= centers[header] <= x1]
+                              if x0 < rule_x < x1]
                 candidates = merged_cell_candidates(candidates, y, boundaries)
                 if not candidates:
                     raise ValueError(f'{key}: empty ruled cell for {header}')
+            if column in multiline:
+                lines = {}
+                for d, cy, x, text in candidates:
+                    lines.setdefault(round(cy, 1), []).append((x, text))
+                result[key][column] = ' '.join(''.join(t for x, t in sorted(lines[cy]))
+                                                    for cy in sorted(lines, reverse=True))
+                continue
             distance = min(d for d, cy, x, t in candidates)
             if distance > spec.get('shared_distance', 12):
                 raise ValueError(f'{key}: no nearby cell for {header}')
@@ -392,7 +553,16 @@ def table_rows(cells, spec, rules=()):
             lines = {}
             for cy, x, text in near:
                 lines.setdefault(round(cy, 1), []).append((x, text))
-            values = {''.join(t for x, t in sorted(parts)) for parts in lines.values()}
+            if column in shared_keys:
+                # Only distinct positioned runs establish separate printed keys.
+                # Whitespace inside one run never creates another key.
+                if any(len({x for x, t in parts}) != len(parts)
+                       for parts in lines.values()):
+                    raise ValueError(f'{key}: ambiguous shared key origins for {header}')
+                values = {' '.join(re.sub(r'\s+', '', t) for x, t in sorted(parts))
+                          for parts in lines.values()}
+            else:
+                values = {''.join(t for x, t in sorted(parts)) for parts in lines.values()}
             if len(values) != 1:
                 raise ValueError(f'{key}: ambiguous cell for {header}: {values}')
             result[key][column] = values.pop()
@@ -417,9 +587,57 @@ def compare(rows, printed, spec, generator, conflicts=()):
             actual = printed.get(key, {}).get(column, '<missing>')
             rule = spec.get('rules', {}).get(column, {})
             rule = rule.get('by_key', {}).get(key, rule)
-            if ours == '' and not rule.get('empty_dash'):
+            if 'shared_key' in rule:
+                if rule != {'shared_key': 'space'}:
+                    raise ValueError('shared_key requires space and no other notation rules')
+                values = length_set(actual, ' ')
+                if isinstance(values, frozenset) and normalize(ours) in values:
+                    continue
+                failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
                 continue
-            if normalize(ours) == printed_value(actual, rule):
+            if 'csv_empty' in rule:
+                sentinel = rule['csv_empty']
+                dash = rule.get('empty_dash')
+                if not isinstance(sentinel, str) or not sentinel or not dash:
+                    raise ValueError('csv_empty requires a nonempty literal and empty_dash')
+                if not (dash is True or isinstance(dash, str)):
+                    raise ValueError('empty_dash must be true or a literal dash')
+                # Both sides are literal: no normalization or conflict exemption.
+                if ours == sentinel and actual == ('-' if dash is True else dash):
+                    continue
+                failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
+                continue
+            if 'printed_alternative' in rule:
+                separator = rule.get('list_separator')
+                if (rule['printed_alternative'] != '()'
+                        or not isinstance(separator, str) or not separator
+                        or any(c.isspace() for c in separator)):
+                    raise ValueError('printed_alternative requires () and a nonempty list_separator without whitespace')
+                expected = alternative_values(ours, separator)
+                if isinstance(expected, list) and expected == alternative_values(actual):
+                    continue
+                failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
+                continue
+            if ours == '' and not (rule.get('empty_dash') or rule.get('list_values') or 'list_index' in rule or 'range_part' in rule or 'csv_range' in rule):
+                continue
+            expected = length_set(ours, "|") if rule.get("list_values") else normalize(ours)
+            if 'csv_range' in rule:
+                separator = rule['csv_range']
+                if not isinstance(separator, str) or not separator or any(c.isspace() for c in separator):
+                    raise ValueError('csv_range must be a nonempty literal separator without whitespace')
+                if any(name != 'csv_range' for name in rule):
+                    raise ValueError('csv_range must be the only notation rule')
+                expected = range_values(ours, separator)
+            if 'list_index' in rule:
+                index, count = rule['list_index'], rule.get('list_count')
+                if (type(index) is not int or type(count) is not int
+                        or not 0 <= index < count):
+                    raise ValueError('list_index requires a zero-based index and positive list_count')
+                parts = ours.split('|')
+                expected = (normalize(parts[index])
+                            if len(parts) == count and isinstance(length_set(ours, '|'), frozenset)
+                            else ('invalid list cardinality or elements', ours))
+            if (not isinstance(expected, tuple) and expected == printed_value(actual, rule)):
                 continue
             # Only a matching, cited conflict can exempt this exact pair of values.
             if any(c.get('model') == key and c.get('item') == column
@@ -466,9 +684,18 @@ def main(argv=None):
     parser.add_argument('--cache', type=Path, default=Path(os.environ.get('TABLE_CHECK_CACHE', Path.home()/'.cache'/'solidcraft-table-check')))
     parser.add_argument('--pdf', action='append', default=[], metavar='URL=PATH', help='use a local copy of a source URL (repeatable)')
     parser.add_argument('--verify', action='store_true', help='verify committed pass records without PDFs')
+    parser.add_argument('--coverage', action='store_true', help='report CSV column mapping coverage without PDFs')
+    parser.add_argument('--strict', action='store_true', help='fail coverage reporting on unmapped columns')
     args = parser.parse_args(argv)
+    if args.strict and not args.coverage:
+        parser.error('--strict requires --coverage')
+    if args.coverage and (args.verify or args.pdf):
+        parser.error('--coverage cannot be combined with --verify or --pdf')
     root = Path(__file__).resolve().parents[1]
     generators = [root / g for g in args.generators] if args.generators else [p.parent for p in root.glob('vendors/*/*/*/generator.toml')]
+    if args.coverage:
+        from runtime.table_check_coverage import report
+        return report(generators, root, args.strict)
     errors = []
     active = []
     for gen in generators:
@@ -502,7 +729,7 @@ def main(argv=None):
         from pypdf import PdfReader
     except ImportError:
         parser.exit(2, 'table-check requires pypdf (BSD-3-Clause)\n')
-    readers = {}
+    readers, page_cells = {}, {}
     unavailable = set()
     for gen in generators:
         map_path = gen / 'table-check.toml'
@@ -525,8 +752,14 @@ def main(argv=None):
                 check_edition(path, source.get('sha256', ''))
                 if path not in readers:
                     readers[path] = PdfReader(path)
-                printed = table_rows(extract(readers[path].pages[spec['pdf_page']-1]), spec,
-                                     table_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') else ())
+                page_key = (path, spec['pdf_page'])
+                if page_key not in page_cells:
+                    page_cells[page_key] = extract(readers[path].pages[spec['pdf_page']-1])
+                printed = table_rows(list(page_cells[page_key]), spec,
+                                     table_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') or any(
+                                         r.get('multiline') for r in spec.get('rules', {}).values()) else (),
+                                     table_vertical_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') or any(
+                                         r.get('multiline') for r in spec.get('rules', {}).values()) else ())
                 with (gen/spec['csv']).open(newline='') as stream:
                     rows = list(csv.DictReader(stream))
                 errors.extend(compare(rows, printed, spec, str(_shown(gen, root)), conflicts))

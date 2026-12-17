@@ -1,4 +1,5 @@
 """Catalog data preservation and rail-length arithmetic for the MG port."""
+from runtime.preview_fit import PREVIEW_BYTE_LIMIT
 import importlib.util
 from pathlib import Path
 import sys
@@ -924,7 +925,7 @@ class PackageLimitTests(unittest.TestCase):
         for path in (GEN/'parametric').rglob('*'):  # the SolidCraft package; preview, shots and PROOF pages are not in it
             if path.is_file() and '__pycache__' not in path.parts:
                 with self.subTest(path=path.name):
-                    self.assertLess(path.stat().st_size, 200*1024)
+                    self.assertLess(path.stat().st_size, PREVIEW_BYTE_LIMIT)
 
     def test_parameters_are_declared_and_targets_exist(self):
         import re

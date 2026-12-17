@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
+    inputs:
+      generators:
+        description: "Generator folders to check, space-separated (vendors/<vendor>/<series>/<name>); empty checks every generator"
+        required: false
+        default: ""
 concurrency:
   group: generator-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -35,7 +40,16 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: Changed generators
         id: changed
+        env:
+          GENERATORS: ${{ inputs.generators }}
         run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$GENERATORS" ]; then
+            # a hand run of one family: only those folders, each a real generator folder
+            for d in $GENERATORS; do
+              [[ "$d" =~ ^vendors/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+$ ]] && [ -f "$d/generator.toml" ] || { echo "::error::not a generator folder: $d"; exit 1; }
+            done
+            echo "dirs=$(echo $GENERATORS)" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "dirs=" >> "$GITHUB_OUTPUT"; exit 0; fi
           base=$(git merge-base origin/${{ github.base_ref }} HEAD)
           changed=$(git diff --name-only "$base" HEAD)   # on its own so bash -e stops the job if it fails
@@ -91,3 +105,26 @@ jobs:
       - name: Workshop tests
         if: ${{ !cancelled() }}
         run: tools/test-workshop
+  rebuild:
+    # A part a design already holds must rebuild unchanged when its generator's design changes (tools/rebuild-check).
+    # QH 0.1.7 moved new HGR inserts to hiwin.hg.guideway; an HGR rail inserted with QH 0.1.6 must still rebuild the same.
+    name: held part rebuild (SC 0.64.0)
+    runs-on: ubuntu-latest
+    env:
+      SC_VER: "0.64.0"
+      QH_016: 3cdb05a69706112c06f042b646fbc11c4b687444   # main with hiwin.qh.guideway 0.1.6
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: SolidCraft CLI
+        run: |
+          gh release download "v${SC_VER}" --repo tangency-labs/solidcraft --pattern "solidcraft-${SC_VER}-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/sc"
+          tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
+          echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: QH 0.1.6 HGR rail rebuilds unchanged
+        run: tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_016" --code HGR25R1600C
+      - name: Control (an altered rail profile must change the rebuilt part)
+        run: tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_016" --code HGR25R1600C --control "11.5*rail_w/23=11.4*rail_w/23"

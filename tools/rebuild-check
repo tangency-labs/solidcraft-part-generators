@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""A part a design already holds must rebuild unchanged when its generator's design changes.
+
+    tools/rebuild-check DESIGN --old-ref REF --code CODE [--control OLD=NEW] [--out DIR]
+
+DESIGN is a package folder (vendors/<vendor>/<series>/<name>/parametric/<design>). The check copies DESIGN as it was at
+git REF into a scratch folder, builds its model and inserts CODE with SolidCraft's generator.insert, saving the design. It then
+replaces that folder's contents with DESIGN as it is now (same path, so the saved link points at it), builds the new model,
+runs component.update_links on the saved design and measures it again. Every body must keep its name, volume, bounding box
+and face, edge and vertex counts; otherwise it exits 1 and names the difference.
+
+--control OLD=NEW replaces text in the new recipe before the rebuild and inverts the verdict: the rebuilt part must DIFFER.
+Run it once next to the real check to show that the rebuild re-reads the swapped-in model. Needs solidcraft-cli (SC_CLI).
+"""
+import argparse
+import io
+import json
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from runtime import model  # noqa: E402
+
+VOLUME_REL = 1e-9
+LENGTH_MM = 1e-9
+SKIP = {".model-stamp"}
+
+
+def run(commands, design=None, save=None):
+    out, err = model._run(commands, save=save, extra=(["--in", str(design)] if design else []))
+    if err:
+        raise SystemExit(f"rebuild-check: {commands[0]['command']} failed: {err}")
+    return out
+
+
+def measure(design):
+    reply = run([{"command": "inspect.measure", "params": {}}], design=design)[0]
+    return {b["name"]: {"volume_mm3": b["volume_mm3"], "bbox": b["bbox"], "faces": b["faces"],
+                        "edges": b["edges"], "vertices": b["vertices"]} for b in reply["bodies"]}
+
+
+def differences(before, after):
+    out = []
+    if set(before) != set(after):
+        out.append(f"bodies {sorted(before)} -> {sorted(after)}")
+    for name in sorted(set(before) & set(after)):
+        a, b = before[name], after[name]
+        if abs(a["volume_mm3"] - b["volume_mm3"]) > VOLUME_REL * max(abs(a["volume_mm3"]), 1.0):
+            out.append(f"{name}: volume {a['volume_mm3']} -> {b['volume_mm3']} mm3")
+        for corner in ("min", "max"):
+            for axis, (p, q) in enumerate(zip(a["bbox"][corner], b["bbox"][corner])):
+                if abs(p - q) > LENGTH_MM:
+                    out.append(f"{name}: bbox {corner}[{axis}] {p} -> {q} mm")
+        for key in ("faces", "edges", "vertices"):
+            if a[key] != b[key]:
+                out.append(f"{name}: {key} {a[key]} -> {b[key]}")
+    return out
+
+
+def old_design(ref, design, into):
+    data = subprocess.run(["git", "-C", str(ROOT), "archive", "--format=tar", ref, design.as_posix()],
+                          capture_output=True, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        prefix = design.as_posix().rstrip("/") + "/"
+        for member in tar.getmembers():
+            if member.isfile() and member.name.startswith(prefix):
+                target = into / member.name[len(prefix):]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(tar.extractfile(member).read())
+
+
+def replace_contents(folder, source):
+    for child in folder.iterdir():
+        shutil.rmtree(child) if child.is_dir() else child.unlink()
+    for path in sorted(source.rglob("*")):
+        rel = path.relative_to(source)
+        if path.is_file() and rel.name not in SKIP and rel.name != model.manifest(source)["model"]:
+            (folder / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, folder / rel)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("design", type=Path)
+    ap.add_argument("--old-ref", required=True)
+    ap.add_argument("--code", required=True)
+    ap.add_argument("--control", help="OLD=NEW text replaced in the new recipe; the rebuilt part must then differ")
+    ap.add_argument("--out", type=Path)
+    args = ap.parse_args()
+    design = args.design.resolve().relative_to(ROOT)
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(args.out or tmp).resolve()
+        pkg = work / "pkg" / design.name
+        pkg.mkdir(parents=True, exist_ok=True)
+        old_design(args.old_ref, design, pkg)
+        model.build_design(pkg, force=True)
+        saved = work / "held.sc"
+        run([{"command": "generator.insert", "params": {"generator": str(pkg), "code": args.code}}], save=saved)
+        before = measure(saved)
+        replace_contents(pkg, ROOT / design)
+        if args.control:
+            old, new = args.control.split("=", 1)
+            recipe = model.recipe_path(pkg)
+            text = recipe.read_text()
+            if old not in text:
+                raise SystemExit(f"rebuild-check: control text {old!r} is not in the recipe")
+            recipe.write_text(text.replace(old, new))
+        model.build_design(pkg, force=True)
+        rebuilt = work / "rebuilt.sc"
+        run([{"command": "component.update_links", "params": {}}], design=saved, save=rebuilt)
+        after = measure(rebuilt)
+    found = differences(before, after)
+    report = {"design": design.as_posix(), "old_ref": args.old_ref, "code": args.code, "control": args.control,
+              "bodies": before, "differences": found}
+    print(json.dumps(report, indent=1))
+    if not before:
+        raise SystemExit("rebuild-check: the inserted design has no bodies")
+    if args.control:
+        if not found:
+            raise SystemExit("rebuild-check: the control change did not alter the rebuilt part: the rebuild did not re-read the model")
+        print(f"control: the altered model changed the rebuilt part ({len(found)} difference(s)), as it must")
+    elif found:
+        raise SystemExit("rebuild-check: the held part changed on rebuild:\n  " + "\n  ".join(found))
+    else:
+        print(f"{args.code}: {len(before)} body(ies) rebuilt unchanged from {args.old_ref}")
+
+
+if __name__ == "__main__":
+    main()

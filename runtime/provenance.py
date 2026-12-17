@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib, json, re, tomllib
 from pathlib import Path
 from runtime.registry import Generator
-from runtime import fieldtemplate, model
+from runtime import fieldtemplate, minimum, model
 
 LEVELS = ("Checked", "Reviewed", "Drawing-matched")
 
@@ -117,6 +117,9 @@ def render(g: Generator) -> str:
     L.append(f"**Guarantee level: {level or 'NOT PUBLISHABLE (' + why + ')'}**  "
              f"(levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)\n")
     L.append(f"**Verified by:** {verified_by(g)}.\n")
+    need = minimum.min_solidcraft(g)
+    if need:
+        L.append(f"**Needs SolidCraft {need} or newer.** Older releases refuse these designs and name the version they need.\n")
     conf = sorted({" ".join(l.split()[1:]).split(" spec ")[0] + " -- " + l.split("SOURCE CONFLICT: ", 1)[-1]
                    for r in res for l in r.get("conflicts", [])})
     if conf:

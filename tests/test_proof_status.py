@@ -9,6 +9,9 @@ def row(ours, published=100.0, tol_pct=1.0, **kw):
 
 
 class IndepStatus(unittest.TestCase):
+    def test_missing_mass_is_an_explicit_gap(self):
+        self.assertEqual(indep_status(row(None, gap="No cited density")), (None, "GAP"))
+
     def test_match(self):
         pct, st = indep_status(row(100.5))
         self.assertAlmostEqual(pct, 0.5)
