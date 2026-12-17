@@ -38,16 +38,19 @@ class Part:
 
 
 def matched_rails(symbol):
-    """p.62: canonical Roman numerals; a single rail has no symbol.
+    """p.62: canonical Roman numerals of I, V and X; a single rail has no symbol.
 
-    No maximum number of matched rails is printed. Do not impose the previous
-    reader's arbitrary ten-rail limit.
+    No maximum number of matched rails is printed. M is refused because it is
+    the stainless steel letter of the HG, QH and EG codes, which p.62 does not
+    list for WE; L, C and D (50 rails and more) are refused with it.
     """
     if not symbol:
         return 1
-    if not re.fullmatch(r'M*(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})', symbol):
+    if 'M' in symbol:
+        raise ValueError('p.62: WE has no material letter M (stainless steel)')
+    if not re.fullmatch(r'X{0,3}(IX|IV|V?I{0,3})', symbol):
         raise ValueError('p.62: matched rails require a canonical Roman numeral')
-    values = dict(I=1, V=5, X=10, L=50, C=100, D=500, M=1000)
+    values = dict(I=1, V=5, X=10)
     total = sum(-values[c] if i + 1 < len(symbol) and values[c] < values[symbol[i + 1]]
                 else values[c] for i, c in enumerate(symbol))
     if total == 1:

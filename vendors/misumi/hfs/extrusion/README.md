@@ -36,11 +36,11 @@ The generator has four pieces. Read them in this order.
 | Field | Allowed values | Source |
 |---|---|---|
 | `K` prefix | fixed length: 1000 or 4000 mm, no alterations | S1 p.529 |
-| type | `NFS5` `NFSB5` `HFS5` `HFSB5` `CAF5` `HFSY5` (2020 only: p.530 lists no `HFSY5`; 2060, 2080, 4060 and 4080: `HFS5` only, p.2688): material and finish only, the section is the same. Other 5 series types of the catalog (`NFSF5`, `HFST5`, `HFSR5` ...) are different sections and are refused as not modeled | S1 p.529 |
+| type | `HFS5` `HFSB5` `CAF5` `HFSY5` (2020 only: p.530 lists no `HFSY5`; 2060, 2080, 4060 and 4080: `HFS5` only, p.2688): material and finish only, the section is the same. Other 5 series types of the catalog (`NFSF5`, `HFST5`, `HFSR5` ...) are different sections and are refused as not modeled. `NFS5` and `NFSB5` (the same sections in A6063S) are in the 2014 catalog only: they are refused as not sold on MISUMI US, and the message names the `HFS5` or `HFSB5` to use | S1 p.529 |
 | length | 50 to 4000 mm in 0.5 mm steps; tolerance ±0.5, or ±0.2 with `SC` (L ≤ 1500) | S1 p.529, S5 |
 | `LTP` / `RTP` / `TPW` | end tapping, left / right / both ends: M5, depth 15, in each bore (one on the 2020, two on the 2040, four on the 4040, three on the 2060, four on the 2080, four on the 4060, four on the 4080; the 2525 and 2550: M8, depth 24, one hole on the 2525 and two on the 2550) | S2 p.757 |
 | `<L\|R><C\|W\|E><H\|V>` | wrench access holes at the left or right end: one, two or three holes, horizontal or vertical. First hole 10 mm from the end, then 20, then 20; diameter 7.35 | S3 p.759 |
-| `FL` / `FR` | moves that end's wrench holes 3 mm toward the end (the table lists the 6 and 8 series only, so this is unverified on the 5 series and says so) | S3 p.760 |
+| `FL` / `FR` | moves that end's wrench holes 3 mm toward the end; only together with a wrench hole code for that end | S5 p.755, S3 p.760 |
 | `SC` | high precision cut: tolerance only, no geometry | S5, S2 |
 | refused, with a message | `LHP` / `RHP` / `HPW` heli-coil tapping, `CW` chamfer, `P` (crisscross) wrench holes, 45 degree cuts and the other S5 alterations; wrench codes on the 2040, 4040, 2060 and 2080; the 6 series types and sizes other than the 3030 | S2, S3, S5 |
 
@@ -488,6 +488,10 @@ are refused as "not sold on MISUMI US (2019 US catalog)" (S38-S42,
 p.2722-2731). Configurable 30300 lengths are 50-4000 mm by 0.5 mm.
 KEFS6 is named in the type table; the fixed-length heading gives 4000 mm,
 although its product rows list KHFS6 only. No other K length is inferred.
+
+The same rule covers NFS5 and NFSB5 (0.18.0): the 2019 US catalog, p.2686 and p.2687 (S32), does not list them in 2020, 2040 or
+4040, so they and their K codes are refused, and the message names the HFS5 or HFSB5 with the same section. Parts already in a design
+keep working (`tools/rebuild-check` in CI). HFSY6-3060 comes only as KHFSY6-3060-4000 (p.2725).
 
 The US vector section agrees with 2014 p.576 within line width, so geometry
 is retained and the proof now uses the US drawing. Printed area 2962 mm2

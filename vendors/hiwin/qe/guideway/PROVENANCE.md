@@ -1085,7 +1085,7 @@ Sources hash: `sha256:f965057a4df9cd8a089f6b8ae0aa2b80580b7f5ea99bbde1ed614ad423
    | `QEH15CA3R1000ZBSPMII` | - | 26/26 | `checks/0.64.0/QEH15CA3R1000ZBSPMII.txt` |
    | `QEH15CA4R1000ZBPMIII` | - | 26/26 | `checks/0.64.0/QEH15CA4R1000ZBPMIII.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 15.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 16.
 
 2. **Independent review:** `review.toml`, by independent catalog reviewer on 2026-12-15 (845 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review.
 3. **Drawing match** (only where the vendor allows it): none yet.

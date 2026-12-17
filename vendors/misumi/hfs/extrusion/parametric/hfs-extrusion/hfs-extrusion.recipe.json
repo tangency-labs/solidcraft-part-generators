@@ -19,7 +19,7 @@
 {"command": "parameters.add", "params": {"name": "void_sh", "expression": "2", "unit": "mm", "comment": "two-bore profiles: the central cavity's straight walls run between +-void_sh (measured from the S1 p.530 drawing, not printed); set by the configuration row from data/profiles.csv; the default and the 2020 row hold the 2040 values too: every sketch, even a suppressed one, must stay valid"}},
 {"command": "parameters.add", "params": {"name": "void_r", "expression": "0.3", "unit": "mm", "comment": "two-bore profiles: round on the eight shoulder corners of the central cavity (measured from the S1 p.530 drawing, not printed); set by the configuration row from data/profiles.csv; the default and the 2020 row hold the 2040 values too: every sketch, even a suppressed one, must stay valid"}},
 {"command": "parameters.add", "params": {"name": "profile", "expression": "2020", "unit": "", "comment": "profile code: the configuration row (2020)"}},
-{"command": "parameters.add", "params": {"name": "part_type", "expression": "HFS5", "unit": "text", "comment": "catalog type (HFS5, HFSB5, NFS5, CAF5 ...): material and finish only, no geometry"}},
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "HFS5", "unit": "text", "comment": "catalog type (HFS5, HFSB5, CAF5 ...): material and finish only, no geometry"}},
 {"command": "parameters.add", "params": {"name": "length", "expression": "1000", "unit": "mm", "comment": "extrusion length L"}},
 {"command": "parameters.add", "params": {"name": "fixed", "expression": "0", "unit": "", "comment": "1 = fixed-length K type (1000 or 4000 only)"}},
 {"command": "parameters.add", "params": {"name": "tap_l", "expression": "0", "unit": "", "comment": "end tapping on the left end (LTP / TPW)"}},

@@ -88,8 +88,15 @@ class MovedHgrRailTests(unittest.TestCase):
                 if name in ('square_params', 'flange_params'):
                     # Block reliefs only: the parameter set to 1, the literal 0.1.6 used.
                     self.assertEqual(new[name].replace('    params.relief_extension = "1";\n', ''), old[name])
+                elif name == 'resolve':
+                    # 0.1.8 refuses new QHR codes before anything else is read.
+                    refusal = new[name][new[name].index('    if code.starts_with("QHR")'):new[name].index('    let groups')]
+                    self.assertEqual(new[name].replace(refusal, ''), old[name])
+                elif name == 'fields':
+                    # 0.1.8 reads a held QHR rail as the HGR code of the same rail.
+                    self.assertEqual(new[name].replace(' || code.starts_with("QHR")', ''), old[name])
                 else:
-                    self.assertEqual(new[name], old[name])
+                    self.assertEqual(new[name].replace('expected a QHH or QHW block with', 'expected QHH/QHW block or QHR rail with'), old[name])
         self.assertIn('base.starts_with("HGR") || base.starts_with("QHR")', new['read_base'])
         for code in ACCEPTED_BEFORE:
             with self.subTest(code=code):

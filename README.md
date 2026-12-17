@@ -58,16 +58,16 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 
 | Name | ID | Version | Level | Valid codes | Ordering-code prefixes |
 |------|----|---------|-------|-------------|------------------------|
-| [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.7 | Checked | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
+| [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.8 | Checked | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
 | [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.1.0 | Checked | 22 | EGH, EGW, EGR |
 | [HIWIN HG heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/hg/guideway/) | hiwin.hg.guideway | 0.1.0 | Checked | 97 | HGH, HGL, HGW, HGR |
 | [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.1.6 | Checked | 10 | MGN7, MGN9, MGN12, MGN15 |
 | [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.1.0 | Checked | 184 | QEH, QEW |
-| [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.1.7 | Checked | 102 | QH |
+| [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.1.8 | Checked | 101 | QH |
 | [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.1.2 | Checked | 21 | QWH, QWW |
-| [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.1.4 | Checked | 44 | WER, WEH, WEW |
+| [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.1.5 | Checked | 44 | WER, WEH, WEW |
 | [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.1.5 | Checked | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
-| [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.17.9 | Checked | 540 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
+| [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.18.0 | Checked | 530 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
 | [MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.4.5 | Checked | 112 | HNST6, HNST8, HNTT6, HNTT8, PACK-HNTT6, … |
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.0 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
 | [MISUMI US slit, split counterbored and through-hole shaft collars](vendors/misumi/scs/collar/) | misumi.scs.collar | 0.1.0 | Checked | 200 | SCSG, PSCSG, SSCSG, SCSBN, PSCSBN, … |

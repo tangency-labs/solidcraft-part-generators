@@ -28,6 +28,12 @@ def _token(key):
 def _fmt(x):
     return f"{x:g}" if x == int(x) else repr(x)
 
+def _us_types(types, not_sold, fixed_only):
+    """types.csv as the US catalog sells it: without the (type, size) pairs of not_sold.csv and those sold in a fixed length only."""
+    drop = not_sold | fixed_only
+    return [dict(r, profiles="|".join(p for p in r["profiles"].split("|") if (r["type"], p) not in drop)) for r in types
+            if not r["profiles"] or any((r["type"], p) not in drop for p in r["profiles"].split("|"))]
+
 def codes(gen, n, seed=20261208):
     if n < 0:
         raise ValueError("n must be non-negative")
@@ -38,9 +44,12 @@ def codes(gen, n, seed=20261208):
     # tap_depth lives only in series-common.csv
     profiles = [r for t in sorted((gen.dir / "parametric").glob("*/tables/sections.csv")) for r in read_csv(t)]     # every design's profiles
     fixed = read_csv(d / "fixed.csv")
-    par = {r["name"]: float(r["value"]) for r in read_csv(d / "params.csv")}
+    par = {r["name"]: float(r["value"]) for r in read_csv(d / "params.csv") if r["unit"]}
     lmin, lmax, step = par["l_min"], par["l_max"], par["l_step"]
     alltypes = sorted({r["type"] for r in types})
+    not_sold = {(r["type"], r["size"]) for r in read_csv(d / "not_sold.csv")}
+    fixed_only = {tuple(v.split(":")) for r in read_csv(d / "params.csv") if r["name"] == "fixed_only" for v in r["value"].split("|")}
+    types = _us_types(types, not_sold, fixed_only)
     tokens = {(t, _token(p["key"])) for p in profiles for t in _sold(types, p["key"])}      # the (type, size) pairs that are sold
     milled = [r for t in sorted((gen.dir / "parametric").glob("*/tables/milled.csv")) for r in read_csv(t)]       # the HFSP5 sizes (the base section's key in `base`)
     tokens |= {("HFSP5", m["size"]) for m in milled}
@@ -87,7 +96,7 @@ def codes(gen, n, seed=20261208):
         notsold = [t for t in alltypes if t not in sold]
         for t in notsold:
             ambiguous = (t, prof) in tokens                       # a sold (type, size) of another profile with the same size
-            if not ambiguous:
+            if not ambiguous and (t, prof) not in fixed_only:
                 add(f"{t}-{prof}-500", "invalid: type not sold in this profile")
                 add(f"K{t}-{prof}-4000", "invalid: K type not sold in this profile")
         for t in OTHER_TYPES:
@@ -166,6 +175,13 @@ def codes(gen, n, seed=20261208):
         for t in _sold(types, p["key"]):
             if (t, p["key"]) not in have:
                 add(f"K{t}-{_token(p['key'])}-4000", "invalid: K type not sold in this profile")
+    for t, q in sorted(not_sold):         # listed in an older catalog only
+        add(f"{t}-{q}-500", "invalid: not sold on MISUMI US")
+        add(f"K{t}-{q}-4000", "invalid: not sold on MISUMI US")
+    for t, q in sorted(fixed_only):
+        add(f"{t}-{q}-500", "invalid: sold in a fixed length only")
+        add(f"K{t}-{q}-4000", "valid")
+        add(f"K{t}-{q}-1000", "invalid: not a fixed length of this profile")
     for t in alltypes:            # other series, unknown profiles and types, malformed
         other = t[:-1] + ("6" if t.endswith("5") else "5")        # the same type name in the other series
         if (other, "3030") not in tokens:

@@ -1,4 +1,10 @@
 AG20C2R1000/R1000Z0PII	p.210: AG20C is not in the dimension table
+AG20H1R220/R280Z0PI	p.203: a single rail per axis has no numeral, as in the other HIWIN series: order AG20H1R220/R280Z0P
+AG25C1R340/R340ZAPI	p.203: a single rail per axis has no numeral, as in the other HIWIN series: order AG25C1R340/R340ZAP
+AG25H1R640/R460ZBPI	p.203: a single rail per axis has no numeral, as in the other HIWIN series: order AG25H1R640/R460ZBP
+AG30C1R440/R600Z0PI	p.203: a single rail per axis has no numeral, as in the other HIWIN series: order AG30C1R440/R600Z0P
+AG30H1R760/R760Z0PI	p.203: a single rail per axis has no numeral, as in the other HIWIN series: order AG30H1R760/R760Z0P
+AG25H2R1000/R1000Z0P	p.202/203: each block sits where an X rail crosses a Y rail, so rails per axis must equal blocks per rail
 AG25HE2R1000/R1000Z0PII	p.203: special block or rail (E) needs manufacturer dimensions; not modeled
 AG25H2R1000E/R1000Z0PII	p.203: special block or rail (E) needs manufacturer dimensions; not modeled
 AG25H2R1000/R1000EZ0PII	p.203: special block or rail (E) needs manufacturer dimensions; not modeled
@@ -16,7 +22,7 @@ AG25H2R999/R1000Z0PII	p.209: the standard end distance 20 mm needs L = (n-1)P + 
 AG30H2R1640/R1000Z0PII	p.203/209: rail length is 100 to 1200 mm; the AG30 entries 1640 and 2040 exceed the printed maximum
 AG30H2R1000/R2040Z0PII	p.203/209: rail length is 100 to 1200 mm; the AG30 entries 1640 and 2040 exceed the printed maximum
 AG20H2R1240/R1000Z0PII	p.203/209: rail length is 100 to 1200 mm; the AG30 entries 1640 and 2040 exceed the printed maximum
-AG20H1R40/R280Z0PI	p.203/209: rail length is 100 to 1200 mm; the AG30 entries 1640 and 2040 exceed the printed maximum
+AG20H1R40/R280Z0PI	p.203: a single rail per axis has no numeral, as in the other HIWIN series: order AG20H1R40/R280Z0P
 AG30H2R280/R280Z0PII	p.210: the blocks (length L plus nipples) do not fit on a rail this short
 AG25H2R1000/R1000ZCPII	`AG25H2R1000/R1000ZCPII` is not a HIWIN AG20H rails with cross blocks ordering code
 AG25H2R1000/R1000Z0HII	`AG25H2R1000/R1000Z0HII` is not a HIWIN AG20H rails with cross blocks ordering code

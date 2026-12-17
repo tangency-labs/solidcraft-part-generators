@@ -138,11 +138,10 @@ class Catalogue(unittest.TestCase):
     def test_matched_rail_numerals(self):
         from hiwin_we_test.catalogue import matched_rails
         for symbol, count in [('', 1), ('II', 2), ('IV', 4), ('IX', 9),
-                              ('XI', 11), ('XL', 40), ('XC', 90), ('CD', 400),
-                              ('CM', 900), ('MMXXIV', 2024)]:
+                              ('XI', 11), ('XXXIX', 39)]:
             self.assertEqual(matched_rails(symbol), count)
             parse('WEW27CC2R1600ZAP' + symbol)
-        for symbol in ('I', 'IIII', 'VX', 'IC', 'IIV', 'XXC'):
+        for symbol in ('I', 'IIII', 'VX', 'IC', 'IIV', 'XXC', 'XXXX', 'L', 'XL', 'C', 'D', 'M', 'MII'):
             with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, 'p.62'):
                 parse('WEW27CC2R1600ZAP' + symbol)
 

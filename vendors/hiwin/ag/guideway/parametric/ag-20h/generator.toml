@@ -24,7 +24,7 @@ preload_code = { type = "text", min = 1, max = 8 }
 set_code = { type = "text", min = 1, max = 30 }
 
 [[template]]
-pattern = 'AG20{load_type}[{special_block}]{block_count: int 0..999999}{x_mounting}{x_length: int 0..999999}[{special_x}]\/{y_mounting}{y_length: int 0..999999}[{special_y}]{preload}P{matched_set}[+{options}]'
+pattern = 'AG20{load_type}[{special_block}]{block_count: int 0..999999}{x_mounting}{x_length: int 0..999999}[{special_x}]\/{y_mounting}{y_length: int 0..999999}[{special_y}]{preload}P[{matched_set}][+{options}]'
 
 [rows.N1]
 source = "S210"

@@ -276,7 +276,7 @@ source = ["S1"]
 source_text = "S1"
 page = "p.529 type table"
 status = "published"
-note = ""
+note = "the 2019 US catalog p.2686 and p.2687 (S32) lists HFS5, HFSB5, CAF5 and HFSY5 only: NFS5 and NFSB5 (2020, 2040, 4040, K codes included) are refused as not sold on MISUMI US (data/not_sold.csv)"
 
 [[dimension]]
 id = 19
@@ -376,7 +376,7 @@ source = ["S3"]
 source_text = "S3"
 page = "p.760 \"Available Alteration Combinations\""
 status = "published"
-note = ""
+note = "a modifier of the wrench access hole alteration; p.755 lists FL/FR for the extrusions of p.529 to p.690, the 5 series included"
 
 [[dimension]]
 id = 29
@@ -547,7 +547,7 @@ source = ["S1"]
 source_text = "S1 p.530 type table (2 Slots): NFS#5 / KNFS#5, NFSB5 / KNFSB5 (A6063SS-T5); HFS5 / KHFS5, HFSB5 / KHFSB5, CAF5 / KCAF5 (A6N01SS-T5)"
 page = "p.530 type table"
 status = "published"
-note = "the NFS material is printed A6063SS-T5 here and A6063S-T5 on p.529 (row 19): each is recorded as printed. HFSY5 (baked yellow paint) is on the 1 slot page only, so HFSY5-2040 is refused as not sold"
+note = "the NFS material is printed A6063SS-T5 here and A6063S-T5 on p.529 (row 19): each is recorded as printed. HFSY5 (baked yellow paint) is on the 1 slot page only, so HFSY5-2040 is refused as not sold. NFS5 and NFSB5 are not in the 2019 US catalog (S32 p.2687): refused as not sold on MISUMI US"
 
 [[dimension]]
 id = 2010

@@ -47,6 +47,10 @@ fn plist(name) { nonempty(split_bar(param(name))) }          // a bar-separated 
 // ---- the type and profile -----------------------------------------------------------------------
 fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
+    let message = table("not_sold", typ + ":" + ktext(fields.profile), "message");
+    if message != () && message != "" {
+        refuse("invalid", message);
+    }
     let last = ch(typ, typ.len() - 1);
     if last != "5" && last != "6" && last != "8" {
         let shown = fields.code;
@@ -224,7 +228,6 @@ fn shift_one(a, r) {
     let side = ch(a, 1);
     if !(side in r.wrench) { let sn = side_name(side); refuse("invalid", `${a} shifts a wrench hole on the ${sn} end, but there is none`); }
     r.wrench[side].shift = 3.0;
-    r.notes.push(`${a}: the p.760 table lists 6 and 8 series only; availability on the 5 series is unverified`);
     r
 }
 fn hole_positions(w, side, wh, length) {
