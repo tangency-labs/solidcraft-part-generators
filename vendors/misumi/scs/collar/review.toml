@@ -3,7 +3,7 @@ reviewer = "Independent catalog reviewer"
 author = "Generator contributor"
 date = "2026-12-15"
 commit = "b1b46c748d7f5d9603fd5e71c26bb85d6bb4d1c1"
-sources_hash = "sha256:12d209984225437ad1880b6749855e3ee1a97c4864aef748ba35707af031de4c"
+sources_hash = "sha256:f819206881a684d8f296187a36ae1d17585a3d4497548f4498fd03f7f024b8ba"
 method = "Read the five supplied catalog PNGs; checked PDF extraction against supplied text; compared CSV fields and ordering tables. No geometry build. Unresolved evidence is not signed off."
 
 [[row]]

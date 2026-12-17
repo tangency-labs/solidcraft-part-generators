@@ -47,3 +47,10 @@ p.337 ambiguous availability, p.338 D18 ordering conflicts and p.347 aluminum
 availability conflicts remain refused with their catalog reasons.
 
 The three-hole drawing dimensions Z only on the 2-Hole Type; three-hole Z is a declared gap.
+
+## Catalog table comparison
+
+The edition-pinned table map covers portions of all five dimension tables.
+[Findings and exact unchecked cells](TABLE-CHECK-NOTES.md) record the remaining
+comparison and coverage failures, including the through-hole S discrepancy at
+D=13, B=15. No clean table-check pass is claimed.

@@ -3,30 +3,35 @@ clean_room = "Supplied public 2019 US catalog pages only; no CAD or other-region
 
 [[source]]
 id = "US332"
+sha256 = "2c5b718af385edeb231ca83f2a88469187fc25a758f3f4f73f0dde5eb290709b"
 catalogue = "MISUMI FA catalog 2019 US: Slit standard"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0332.pdf"
 pages = "332; PDF page index 0"
 
 [[source]]
 id = "US334"
+sha256 = "daaad1eb135f55894bfc3013df42293778903406172215eb57249c575fc88861"
 catalogue = "MISUMI FA catalog 2019 US: Split standard"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0334.pdf"
 pages = "334; PDF page index 0"
 
 [[source]]
 id = "US337"
+sha256 = "85e562ff454ac3edb0e92f3f01d27440bb70516e81af6d7750f6a428387c9cb4"
 catalogue = "MISUMI FA catalog 2019 US: Counterbored mounting holes"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0336.pdf"
 pages = "337; PDF page index 0"
 
 [[source]]
 id = "US338"
+sha256 = "49eecd4353cb3adba2a802f12347411827f285715747a48c73e3f4b8bc36f7a0"
 catalogue = "MISUMI FA catalog 2019 US: Through mounting holes"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0338.pdf"
 pages = "338; PDF page index 0"
 
 [[source]]
 id = "US347"
+sha256 = "6fc38f41275ff1691a671775970a68d10b8568bcb5e7315580f90722d385e150"
 catalogue = "MISUMI FA catalog 2019 US: Bearing fixing slit"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0346.pdf"
 pages = "347; PDF page index 0"

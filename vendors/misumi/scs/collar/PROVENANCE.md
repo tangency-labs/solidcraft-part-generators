@@ -421,7 +421,7 @@ Data tables (every row cites a source id and page):
 - `data/through-holes-types.csv`: 6 rows
 - `data/through-holes.csv`: 52 rows
 
-Sources hash: `sha256:12d209984225437ad1880b6749855e3ee1a97c4864aef748ba35707af031de4c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:f819206881a684d8f296187a36ae1d17585a3d4497548f4498fd03f7f024b8ba` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -451,7 +451,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.scs.collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:12d209984225437ad1880b6749855e3ee1a97c4864aef748ba35707af031de4c"
+  "sources_hash": "sha256:f819206881a684d8f296187a36ae1d17585a3d4497548f4498fd03f7f024b8ba"
 }
 ```
 
