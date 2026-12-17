@@ -6,30 +6,35 @@ edition_note = "2019 US is authoritative. No older or other-region source used."
 id = "S1"
 catalogue = "MISUMI FA catalogue 2019 US: HBLFS6 and HBLFSB6 drawing and product table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2734.pdf"
+sha256 = "cc3fb7054767c02b494cda6b6611a97f2a88ee2a6f0b9f62b96daea99248ea6c"
 pages = "2735; PDF page index 0"
 
 [[source]]
 id = "S2"
 catalogue = "MISUMI FA catalogue 2019 US: 6 series alterations and accessory availability"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2736.pdf"
+sha256 = "abc1d4cb543985388b34a43e8dd65891b668d45529296f1a06cf0484c5fdda0a"
 pages = "2736; PDF page index 0"
 
 [[source]]
 id = "S3"
 catalogue = "MISUMI FA catalogue 2019 US: HBLFS8 and HBLFSB8 drawing and product table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2776.pdf"
+sha256 = "bceeac0b2cec9c150f06ec1929146cf73f6cfd2513ecfbf34c38b9490631b59c"
 pages = "2777; PDF page index 0"
 
 [[source]]
 id = "S4"
 catalogue = "MISUMI FA catalogue 2019 US: 8 series alterations and accessory sets"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2778.pdf"
+sha256 = "0f1536111e0c9c6243d43e7ca4465bdd1669522ec3aae105e7598b6267252215"
 pages = "2778; PDF page index 0"
 
 [[source]]
 id = "S5"
 catalogue = "MISUMI FA catalogue 2019 US: Bracket and captured-washer screw compatibility"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2858.pdf"
+sha256 = "00ac4b60b6cd6402ddd8128001f1c293405452be5cc8c2a2b24e38f67e7eb723"
 pages = "2858; PDF page index 0"
 
 [[dimension]]

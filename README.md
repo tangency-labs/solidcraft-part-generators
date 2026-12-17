@@ -54,9 +54,20 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 
 ## Generators
 
-| Generator | Codes (examples) | Folder |
-|-----------|------------------|--------|
-| MISUMI aluminum extrusions, 5 series 2020, 2040 and 4040 | `HFS5-2020-500`, `HFS5-2040-1000-LTP-RTP`, `KHFS5-2020-1000` | `vendors/misumi/hfs/extrusion` |
+<!-- generators:start -->
+
+| Name | ID | Version | Level | Valid codes | Ordering-code prefixes |
+|------|----|---------|-------|-------------|------------------------|
+| [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.6 | Checked | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
+| [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.1.0 | Checked | 22 | EGH, EGW, EGR |
+| [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.1.5 | Checked | 10 | MGN7, MGN9, MGN12, MGN15 |
+| [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.1.5 | Checked | 112 | QH, HGR |
+| [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.1.2 | Checked | 21 | QWH, QWW |
+| [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.1.3 | Checked | 44 | WER, WEH, WEW |
+| [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.1.4 | Checked | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
+| [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.17.7 | Checked | 540 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
+| [MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.4.4 | Checked | 112 | HNST6, HNST8, HNTT6, HNTT8, PACK-HNTT6, … |
+
 <!-- generators:end -->
 
 Each generator's `PROVENANCE.md` (generated, never hand-edited) states where its numbers come from and how they were checked.
@@ -90,6 +101,8 @@ Open an issue first to check it fits (issue #1 explains why), then read `CONTRIB
 source; the design authored in SolidCraft and committed as its recipe; `tools/check` passing on the current SolidCraft release
 with its `checks/` results committed; the drawing-free proof (`tools/proof <code> --public`: `PROOF-<CODE>.md`) committed and its summary in the pull request; the preview, provenance and index regenerated; and
 a row added to the table above.
+
+Run `tools/new-generator <vendor>/<series>/<family>` to create an unfinished starter folder for an existing vendor.
 
 Every design template must yield non-empty ordering-code prefixes: SolidCraft uppercases the leading literal text, drops separators (`-`, `_`, space, `/`, `.`), and expands the next choice or letter-map field into at most 64 prefixes.
 `tools/lint` rejects templates that start with an optional part or an unrestricted field before any literal or choice, and warns when a leading choice has more than 64 values.

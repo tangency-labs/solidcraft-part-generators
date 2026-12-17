@@ -1,6 +1,6 @@
 # Where every dimension comes from; catalogue sources and dimension tiers.
 # status: labelled / published = printed in the catalogue; measured = read from the vertex coordinates of the published vector
-# drawing; derived = computed from labelled numbers; approximate = an estimate (appearance or an illustration choice); none.
+# drawing; derived = computed from labeled numbers; approximate = an estimate (appearance or an illustration choice); none.
 # source = [] is allowed only for approximate / none rows.
 
 [meta]
@@ -94,7 +94,7 @@ source = ["S1"]
 source_text = "S1 p.529 drawing and table \"2020\""
 page = "p.529 drawing and table \"2020\""
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 2
@@ -104,7 +104,7 @@ source = ["S1"]
 source_text = "S1 p.529"
 page = "p.529"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 3
@@ -114,7 +114,7 @@ source = ["S1"]
 source_text = "S1 p.529"
 page = "p.529"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 4
@@ -124,7 +124,7 @@ source = ["S1"]
 source_text = "S1 p.529 (bottom dimension row 2 / 4 / 8)"
 page = "p.529 (bottom dimension row 2 / 4 / 8)"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 5
@@ -134,7 +134,7 @@ source = ["S1"]
 source_text = "S1 p.529"
 page = "p.529"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 6
@@ -144,7 +144,7 @@ source = ["S1"]
 source_text = "S1 p.529"
 page = "p.529"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 7
@@ -164,7 +164,7 @@ source = ["S1"]
 source_text = "S1 p.529 \"O4.2\""
 page = "p.529 \"O4.2\""
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 9
@@ -174,7 +174,7 @@ source = ["S1"]
 source_text = "S1 p.529 \"4-R1\""
 page = "p.529 \"4-R1\""
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 10

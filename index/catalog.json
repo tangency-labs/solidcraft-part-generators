@@ -4,7 +4,7 @@
   {
    "id": "hiwin.ag.guideway",
    "name": "HIWIN AG angle linear guideway",
-   "version": "0.1.3",
+   "version": "0.1.6",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -27,6 +27,7 @@
     "AG30C",
     "AG30H"
    ],
+   "valid_codes": 10,
    "matches": [
     {
      "id": "ag-guideway",
@@ -47,12 +48,117 @@
    ],
    "path": "vendors/hiwin/ag/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:51144ef30f9392114f5ff921c96e96e8e38dfa849bf45ce7f3de320cae0bf2f2"
+   "sources_hash": "sha256:5caea40d849942123e79d5196ccb7f6420bc987dc61ed3383654818cbb39e2ff"
+  },
+  {
+   "id": "hiwin.eg.guideway",
+   "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guideway",
+    "Linear rail",
+    "EG rail",
+    "EG block",
+    "EGH",
+    "EGW",
+    "EGR",
+    "Low profile guideway"
+   ],
+   "keywords": [
+    "low profile guideway",
+    "low profile ball type linear guide",
+    "flange block",
+    "carriage"
+   ],
+   "prefixes": [
+    "EGH",
+    "EGW",
+    "EGR"
+   ],
+   "valid_codes": 22,
+   "matches": [
+    {
+     "id": "eg-set",
+     "generator": "guideway",
+     "pattern": "^EG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35)\\s*(?P<load>[CS])\\s*(?P<mount>[AB])\\s*E?\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RUT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "EG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "EGH20CA2R1000ZAH",
+      "EGW25CB1R640ZAP",
+      "EGH15SA1R280"
+     ],
+     "negative_examples": [
+      "EGH20CA",
+      "EGR15R160M",
+      "EGH20CA2",
+      "EG20"
+     ]
+    },
+    {
+     "id": "eg-block",
+     "generator": "guideway",
+     "pattern": "^EG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35)\\s*(?P<load>[CS])\\s*(?P<mount>[AB])\\s*E?\\s*(?:Z0|ZA)?\\s*(?:[CHP])?\\s*M?\\s*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "EG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}"
+     },
+     "examples": [
+      "EGW35CA",
+      "EGH20SA"
+     ],
+     "negative_examples": [
+      "EGH20CA2R1000ZAH",
+      "EGR15R160M",
+      "EGH20",
+      "EGW35"
+     ]
+    },
+    {
+     "id": "eg-rail",
+     "generator": "guideway",
+     "pattern": "^EGR\\s*(?P<size>15|20|25|30|35)\\s*(?P<rm>[RUT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "EGR15R160",
+      "EGR25R640",
+      "EGR30R1000"
+     ],
+     "negative_examples": [
+      "EGR15",
+      "EGH20CA",
+      "EGR99R100"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/eg/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:303e97f2780c7a390778e67ca8873bbe43a5d68b232a23e2ea78407734defad8"
   },
   {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
-   "version": "0.1.3",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -76,6 +182,7 @@
     "MGN12",
     "MGN15"
    ],
+   "valid_codes": 10,
    "matches": [
     {
      "id": "mgn-set",
@@ -104,12 +211,12 @@
    ],
    "path": "vendors/hiwin/mg/rail-set",
    "level": "Checked",
-   "sources_hash": "sha256:51a5f3633384086ab1bc129b423a564e0b514d9e75993fbcca7ac32c6b02def0"
+   "sources_hash": "sha256:a626b072c75ad657bfa32adffdc7e65cf5b6d6ee76559a49c0f6a63cac8e0f45"
   },
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.3",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -129,6 +236,7 @@
     "QH",
     "HGR"
    ],
+   "valid_codes": 112,
    "matches": [
     {
      "id": "qh-guideway",
@@ -151,12 +259,163 @@
    ],
    "path": "vendors/hiwin/qh/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:ccf3dbeb4ba1e29bfb5fb9d02e83c9c86f39c3c706ee8be638676b92a67259ac"
+   "sources_hash": "sha256:130b0f74524fdfa528bb9703100414a0569ec6a2baa5d531c0cc20c86ec55459"
+  },
+  {
+   "id": "hiwin.qw.guideway",
+   "name": "HIWIN QW quiet wide-rail guideway",
+   "version": "0.1.2",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "QW",
+    "Linear guideway"
+   ],
+   "keywords": [
+    "rail",
+    "SynchMotion",
+    "wide rail"
+   ],
+   "prefixes": [
+    "QWH",
+    "QWW"
+   ],
+   "valid_codes": 21,
+   "matches": [
+    {
+     "id": "qw-block",
+     "generator": "catalogue",
+     "pattern": "^QW(?:H(?:17|21|27|35)CA|W(?:17|21|27|35)CC)(?:Z0|ZA)[CHP](?:\\+(?:ZZ|DD|KK))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "QWH17CAZ0C",
+      "QWW35CCZAH+KK"
+     ],
+     "negative_examples": [
+      "QWH17CCZ0C",
+      "QWW17CAZ0C"
+     ]
+    },
+    {
+     "id": "qw-assembly",
+     "generator": "catalogue",
+     "pattern": "^QW(?:H(?:17|21|27|35)CA|W(?:17|21|27|35)CC)[1-9][0-9]*R[0-9]+(?:Z0|ZA|ZB)(?:SP|UP|C|H|P)(?:II|III|IV|V|VI|VII|VIII|IX|X)?(?:\\+(?:ZZ|DD|KK))?(?:\\+RC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "QWH27CA2R460Z0P",
+      "QWW27CC2R1600ZAPII+KK+RC"
+     ],
+     "negative_examples": [
+      "QWH27CA0R460Z0P",
+      "QWH27CA2T460Z0P"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/qw/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:0a7c594f9d7abcc6625cf7fb01f9ce4bc14756ec54a85cb790419c1ff5437d1c"
+  },
+  {
+   "id": "hiwin.we.guideway",
+   "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "WE wide linear guideway",
+    "WE rail",
+    "WE block",
+    "WEH",
+    "WEW",
+    "WER"
+   ],
+   "keywords": [
+    "linear guide",
+    "wide rail",
+    "WE"
+   ],
+   "prefixes": [
+    "WER",
+    "WEH",
+    "WEW"
+   ],
+   "valid_codes": 44,
+   "matches": [
+    {
+     "id": "we-rail",
+     "generator": "we-rail",
+     "pattern": "^WER(?:17|21|27|35|50)R[0-9]+[CHP](?:\\+RC)?$",
+     "flags": "i",
+     "confidence": "possible",
+     "examples": [
+      "WER17R110C",
+      "WER50R3000P"
+     ],
+     "negative_examples": [
+      "WER17T110C",
+      "WEH17CAZAC"
+     ]
+    },
+    {
+     "id": "we-bottom-rail",
+     "generator": "we-bottom-rail",
+     "pattern": "^WER(?:17|21|27|35|50)T[0-9]+[CHP](?:\\+RC)?$",
+     "flags": "i",
+     "confidence": "possible",
+     "examples": [
+      "WER17T110C",
+      "WER50T3000P"
+     ],
+     "negative_examples": [
+      "WER17R110C",
+      "WEW17CCZ0C"
+     ]
+    },
+    {
+     "id": "we-block",
+     "generator": "we-carriage",
+     "pattern": "^WE(?:H(?:17|21|27|35|50)CA|W(?:17|21|27|35|50)CC)(?:Z0|ZA)[CHP](?:\\+(?:ZZ|KK|DD))?$",
+     "flags": "i",
+     "confidence": "possible",
+     "examples": [
+      "WEH17CAZAP",
+      "WEW27CCZ0H+ZZ"
+     ],
+     "negative_examples": [
+      "WEH17CCZAP",
+      "WEH17CAZBP"
+     ]
+    },
+    {
+     "id": "we-set",
+     "generator": "we-carriage",
+     "pattern": "^WE(?:H(?:17|21|27|35|50)CA|W(?:17|21|27|35|50)CC)[1-9][0-9]*[RT][0-9]+(?:Z0|ZA|ZB)(?:SP|UP|C|H|P)[IVXLCDM]*(?:\\+(?:ZZ|KK|DD|RC))*$",
+     "flags": "i",
+     "confidence": "possible",
+     "examples": [
+      "WEH35CA2R1000ZAP",
+      "WEW27CC2R1600ZAPII+KK+RC"
+     ],
+     "negative_examples": [
+      "WEH35CAZAP",
+      "WER35R1000P"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/we/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:651065d25430b9d9f4ee2d72dd090da7984419b8dddee8e56e66ae6c0e0ec619"
   },
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -177,6 +436,7 @@
     "HBLFS8",
     "HBLFSB8"
    ],
+   "valid_codes": 26,
    "matches": [
     {
      "id": "hblfs-bracket",
@@ -200,12 +460,12 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Checked",
-   "sources_hash": "sha256:f125925684f3f4ee464207f7fc9b59a158f712f19aebf67ac3369eb8ca520555"
+   "sources_hash": "sha256:40198e94069af1dea26ae51446008300d475aa72e838c86c2c47846b7ed112cb"
   },
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.17.5",
+   "version": "0.17.7",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -338,6 +598,7 @@
     "KHFSY8",
     "EFSB6"
    ],
+   "valid_codes": 540,
    "matches": [
     {
      "id": "hfs5-2020",
@@ -677,12 +938,12 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:bde36d80206e5c64a89ecd52695a6ac6f37340dd59e82517a032388cb03e6d2d"
+   "sources_hash": "sha256:3645371498cbf57e8bf16359e4a7574394b2dda88dda4c0aa01430b12f3d0308"
   },
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.4.2",
+   "version": "0.4.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -747,6 +1008,7 @@
     "SHNTU8",
     "PACK-SHNTU8"
    ],
+   "valid_codes": 112,
    "matches": [
     {
      "id": "hnt-nut",
@@ -874,7 +1136,7 @@
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
-   "sources_hash": "sha256:057571a0fb8f4edd2b95dcad75ed654656b99aea00512facb53a062b0f2daa25"
+   "sources_hash": "sha256:8ca8ca92d3da3a5512afaf43092d170604af820d369f1f1afa01fab1f3b01924"
   }
  ]
 }

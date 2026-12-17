@@ -2,16 +2,18 @@
 """tools/lint: the repository rules that no spec check can see.
   - every generator folder is complete (generator.toml, README.md, PROVENANCE.md, icon.svg, preview.png, src/, data/, sources.toml,
     codes.txt, checks/) and PROVENANCE.md is exactly what tools/provenance writes;
+  - no duplicate or contradictory codes.txt cases after case/separator normalization, preserving options and template meaning;
   - every row of every data/*.csv names a source id that exists in sources.toml and has a page and a status; every source has a URL;
   - no vendor CAD, logo or photo files (CAD extensions anywhere; images only as icon.svg, preview.png and shots/*.png; no <image> in an svg);
   - no personal paths, development-session text or (locally) private words in any file (runtime/privacy.py), inflate-aware: PNG
     chunks and their zlib streams are scanned too.
-US spelling findings are warnings only. Exit 1 for rule violations."""
+US spelling findings are errors. Exit 1 for rule violations."""
 import csv, json, re, struct, subprocess, sys, tomllib, warnings, zlib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, provenance, privacy, fieldtemplate, spelling
+from runtime import (registry, provenance, privacy, fieldtemplate, spelling, markdown_links,
+                     code_duplicates, record_consistency, recipe_static, rhai_static, license_guard)
 
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}
@@ -60,14 +62,18 @@ def png_blobs(data: bytes):
 
 for p in files():
     rel = p.relative_to(ROOT); ext = p.suffix.lower(); parts = rel.parts
+    for message in license_guard.scan(p, rel): bad(message)
     for location, word, replacement in spelling.scan(p, rel):
-        print(f"WARN spelling  {rel}:{location}: {word} -> {replacement}")
+        bad(f"spelling  {rel}:{location}: {word} -> {replacement}")
     if ext in CAD:
         bad(f"{rel}: vendor CAD / geometry file")
     if ext in IMG:
         ok = (p.name in ("icon.svg", "preview.png") and len(parts) == 5) or (ext == ".png" and "shots" in parts) or p.name == "LICENSE" \
             or rel.as_posix() == "library-card.png"  # the library's card picture, built by tools/card from our previews
         if not ok: bad(f"{rel}: image or document file outside icon.svg / preview.png / shots/ / library-card.png (no vendor logos or photos)")
+    if p.name == "generator.rhai" and p.parent.parent.name == "parametric":
+        for error in rhai_static.check(p.read_text()):
+            bad(f"{rel}: {error}")
     data = p.read_bytes()
     if ext == ".svg" and b"<image" in data:
         bad(f"{rel}: svg embeds a raster image")
@@ -81,6 +87,9 @@ for p in files():
 need = ["generator.toml", "README.md", "PROVENANCE.md", "icon.svg", "preview.png", "sources.toml", "codes.txt"]
 for g in registry.generators():
     rel = g.dir.relative_to(ROOT)
+    for message in code_duplicates.duplicates(g):
+        bad(f"{rel}/{message}")
+    problems.extend(record_consistency.problems(g))
     for n in need:
         if not (g.dir / n).is_file(): bad(f"{rel}: missing {n}")
     for n in ("src", "data", "checks"):
@@ -128,6 +137,8 @@ import json, tomllib
 # command list, {"commands": [{"command": ..., "params": {...}}]}) and never a committed model (runtime/model.py builds it)
 for g in registry.generators():
     rel = g.dir.relative_to(ROOT)
+    for error in recipe_static.check_entries(g.dir):
+        bad(f"{rel}: {error}")
     designs = [t.parent for t in sorted((g.dir / "parametric").glob("*/generator.toml"))]
     if not designs:
         bad(f"{rel}: no design (parametric/<design>/generator.toml)")
@@ -136,6 +147,8 @@ for g in registry.generators():
             m = tomllib.loads((d / "generator.toml").read_text())
         except tomllib.TOMLDecodeError as ex:
             bad(f"{rel}/parametric/{d.name}/generator.toml: {ex}"); continue
+        for error in recipe_static.check(d):
+            bad(f"{d.relative_to(ROOT)}: {error}")
         # every template must give SolidCraft non-empty ordering-code prefixes (README "Add a generator")
         choices = {k: v["values"] for k, v in m.get("parameters", {}).items()
                    if v.get("type") == "choice"}
@@ -190,6 +203,7 @@ if (ROOT / "library.toml").is_file():
             bad(f"library.toml card {lib['card']}: {e}")
     for e in validate(probe, json.loads((ROOT / "schema" / "parts-library.schema.json").read_text())):
         bad(f"library.toml: {e}")
+problems.extend(markdown_links.findings(ROOT))
 for x in problems:
     print("LINT  " + x)
 print(f"{len(problems)} problem(s)" if problems else "lint: clean")

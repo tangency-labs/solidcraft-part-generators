@@ -1,0 +1,205 @@
+# Printed product and accessory tables only; drawing-label gaps are listed in LANE-NOTES.md.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2735
+pdf_page = 1
+key_template = "HBLFS{key}"
+row_pattern = 'HBLFS6'
+key_header = "Part Number"
+region = [610, 538, 850, 580]
+header_y = [574, 577]
+body_y = [538, 565]
+row_filter = {key = "6"}
+anchors = ["Screw", "T Nut"]
+body_x = [680, 730]
+[table.header_bands]
+Screw = [568, 569]
+"T Nut" = [568, 569]
+[table.columns]
+mass_g = "Mass"
+
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2735
+pdf_page = 1
+key_template = "HBLFS{key}"
+row_pattern = 'HBLFS6'
+key_header = "Part Number"
+region = [610, 538, 850, 580]
+header_y = [574, 577]
+body_y = [538, 565]
+row_filter = {key = "6"}
+anchors = ["Screw", "T Nut"]
+body_x = [815, 850]
+[table.header_bands]
+Screw = [568, 569]
+"T Nut" = [568, 569]
+[table.columns]
+load_n = "Allowable Load"
+
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S3"
+page = 2777
+pdf_page = 1
+key_template = "HBLFS{key}"
+row_pattern = 'HBLFS8'
+key_header = "Part Number"
+region = [610, 339, 850, 377]
+header_y = [371, 375]
+body_y = [339, 360]
+row_filter = {key = "8"}
+anchors = ["Screw", "T Nut"]
+body_x = [680, 730]
+[table.header_bands]
+Screw = [365, 366]
+"T Nut" = [365, 366]
+[table.columns]
+mass_g = "Mass"
+
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S3"
+page = 2777
+pdf_page = 1
+key_template = "HBLFS{key}"
+row_pattern = 'HBLFS8'
+key_header = "Part Number"
+region = [610, 339, 850, 377]
+header_y = [371, 375]
+body_y = [339, 360]
+row_filter = {key = "8"}
+anchors = ["Screw", "T Nut"]
+body_x = [815, 850]
+[table.header_bands]
+Screw = [365, 366]
+"T Nut" = [365, 366]
+[table.columns]
+load_n = "Allowable"
+
+
+[[table]]
+csv = "data/accessories.csv"
+source = "S2"
+page = 2736
+pdf_page = 1
+key_template = "{suffix}"
+row_pattern = 'S(?:ET|ST|EU|SU|EP|SP|EC)'
+key_header = "Code"
+region = [295, 98, 372, 150]
+header_y = [148, 150]
+body_y = [98, 145]
+row_filter = {size = "6"}
+body_x = [310, 340]
+[table.columns]
+screw = "Screws"
+
+
+[[table]]
+csv = "data/accessories.csv"
+source = "S2"
+page = 2736
+pdf_page = 1
+key_template = "{suffix}"
+row_pattern = 'S(?:ET|ST|EU|SU|EP|SP|EC)'
+key_header = "Code"
+region = [295, 98, 372, 150]
+header_y = [148, 150]
+body_y = [98, 145]
+row_filter = {size = "6"}
+body_x = [340, 372]
+[table.columns]
+nut = "Nuts"
+
+
+[[table]]
+csv = "data/accessories.csv"
+source = "S4"
+page = 2778
+pdf_page = 1
+key_template = "{suffix}"
+row_pattern = 'S(?:ET|ST|EU|SU|EP|SP|EC)'
+key_header = "Code"
+region = [395, 81, 495, 134]
+header_y = [132, 134]
+body_y = [81, 127]
+row_filter = {size = "8"}
+body_x = [410, 440]
+[table.columns]
+screw = "Screw"
+
+
+[[table]]
+csv = "data/accessories.csv"
+source = "S4"
+page = 2778
+pdf_page = 1
+key_template = "{suffix}"
+row_pattern = 'S(?:ET|ST|EU|SU|EP|SP|EC)'
+key_header = "Code"
+region = [395, 81, 495, 134]
+header_y = [132, 134]
+body_y = [81, 127]
+row_filter = {size = "8"}
+body_x = [450, 480]
+[table.columns]
+nut = "Nut"
+
+
+[[table]]
+csv = "data/compatibility.csv"
+source = "S5"
+page = 2858
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBLFS[68]'
+key_header = "Bracket"
+region = [690, 150, 880, 435]
+header_y = [433, 435]
+body_y = [150, 420]
+body_x = [810, 880]
+row_filter = {key = ["HBLFS6", "HBLFS8"]}
+[table.columns]
+washer_screw = "Hex Socket Head Cap Screws"
+
+
+[[table]]
+csv = "data/compatibility.csv"
+source = "S5"
+page = 2858
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBLFS[68]-C'
+key_header = "Bracket (With Tapped Hole)"
+region = [900, 150, 1130, 435]
+header_y = [433, 435]
+body_y = [150, 420]
+body_x = [1030, 1130]
+row_filter = {key = ["HBLFS6-C", "HBLFS8-C"]}
+[table.columns]
+washer_screw = "Hex Socket Head Cap Screws"
+
+# Isolate the screw Qty header; the second Qty is outside this region.
+[[table]]
+csv = "data/accessories.csv"
+source = "S4"
+page = 2778
+pdf_page = 1
+key_template = "{suffix}"
+row_pattern = 'S(?:ET|ST|EU|SU|EP|SP|EC)'
+key_header = "Code"
+region = [395, 81, 450, 134]
+header_y = [132, 134]
+body_y = [81, 127]
+body_x = [444, 446]
+shared_distance = 23
+row_filter = {size = "8"}
+[table.columns]
+screw_qty = "Qty"
+

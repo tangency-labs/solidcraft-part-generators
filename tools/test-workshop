@@ -5,6 +5,7 @@ import importlib.machinery
 import importlib.util
 import json
 import shutil
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -92,7 +93,7 @@ class WorkshopTest(unittest.TestCase):
 
     def test_no_committed_model(self):
         # tools/check and a release build every model from its recipe; a committed .sc would be a second, unchecked source.
-        tracked = w.subprocess.run(['git', 'ls-files', 'vendors/*/*/*/parametric/*.sc', 'vendors/*/*/*/parametric/*/*.sc'],
+        tracked = subprocess.run(['git', 'ls-files', 'vendors/*/*/*/parametric/*.sc', 'vendors/*/*/*/parametric/*/*.sc'],
                                    cwd=ROOT, capture_output=True, text=True).stdout.split()
         self.assertEqual(tracked, [])
 
