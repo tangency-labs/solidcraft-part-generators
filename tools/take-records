@@ -5,6 +5,7 @@ import re
 import stat
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,7 +35,24 @@ def reports(path):
     return result
 
 
-def plan(folder, allow_fail):
+def select_generators(values):
+    manifests = sorted((ROOT / 'vendors').glob('*/*/*/generator.toml'))
+    known = {}
+    for manifest in manifests:
+        ident = tomllib.loads(manifest.read_text())['id']
+        known[ident] = manifest.parent
+    selected = set()
+    for value in values:
+        path = Path(value).resolve()
+        matches = {ident for ident, directory in known.items()
+                   if value == ident or path == directory.resolve()}
+        if not matches:
+            raise ValueError(f"unknown generator for --only: {value}")
+        selected.update(matches)
+    return {known[ident] for ident in selected}
+
+
+def plan(folder, allow_fail, selected=None):
     plain_ancestors(folder)
     directory(folder)
     artifacts = [folder] if folder.name.startswith('spec-checks-sc-') else sorted(folder.iterdir())
@@ -56,6 +74,9 @@ def plan(folder, allow_fail):
                 plain_ancestors(dest / 'generator.toml')
                 if not (dest / 'generator.toml').is_file():
                     raise ValueError(f"unknown generator: {relative}")
+                if selected is not None and dest not in selected:
+                    print(f"skipped {'.'.join(relative.parts)} / {version}", flush=True)
+                    return
                 children = list(path.iterdir())
                 if len(children) != 1 or children[0].name != 'checks':
                     raise ValueError(f"expected only checks/: {relative}")
@@ -86,9 +107,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('--allow-fail', action='store_true')
+    parser.add_argument('--only', action='append', default=[], metavar='GENERATOR',
+                        help='import only this generator id or directory (repeatable)')
     args = parser.parse_args()
     try:
-        changes = plan(args.folder.absolute(), args.allow_fail)
+        selected = select_generators(args.only) if args.only else None
+        changes = plan(args.folder.absolute(), args.allow_fail, selected)
         for target, (old, incoming) in changes.items():
             target.mkdir(parents=True, exist_ok=True)
             for name in old.keys() - incoming.keys():
@@ -102,8 +126,12 @@ def main():
             counts = [len(names - {'_invalid.txt'}) for names in (added, removed, changed)]
             print(f"{'.'.join(target.relative_to(ROOT).parts[1:4])} / {target.name}: "
                   f"codes added {counts[0]}, removed {counts[1]}, changed {counts[2]}", flush=True)
-        subprocess.run([sys.executable, str(ROOT / 'tools/provenance')], cwd=ROOT, check=True)
-        subprocess.run([sys.executable, str(ROOT / 'tools/build-index')], cwd=ROOT, check=True)
+        dirs = sorted({target.parent.parent for target in changes}) if selected is not None else []
+        subprocess.run([sys.executable, str(ROOT / 'tools/provenance'), *map(str, dirs)],
+                       cwd=ROOT, check=True)
+        index_args = [arg for directory in dirs
+                      for arg in ('--only', tomllib.loads((directory / 'generator.toml').read_text())['id'])]
+        subprocess.run([sys.executable, str(ROOT / 'tools/build-index'), *index_args], cwd=ROOT, check=True)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
         return 1

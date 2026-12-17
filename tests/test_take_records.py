@@ -14,7 +14,7 @@ class TakeRecordsTests(unittest.TestCase):
         copy_tools(self.root, ['take-records'])
         for tool in ('provenance', 'build-index'):
             write(self.root, 'tools/' + tool,
-                  "from pathlib import Path\nPath('" + tool + ".ran').write_text('yes')\n")
+                  "import sys\nfrom pathlib import Path\nPath('" + tool + ".ran').write_text('\\n'.join(sys.argv[1:]))\n")
         self.gen = 'vendors/t/s/g'
         write(self.root, self.gen + '/generator.toml', 'id = "t.s.g"\n')
         self.art = 'artifacts/spec-checks-sc-1.2.3/t/s/g/checks/1.2.3/'
@@ -87,3 +87,51 @@ class TakeRecordsTests(unittest.TestCase):
         write(self.root, 'artifacts/spec-checks-sc-2.0.0/t/s/unknown/checks/2.0.0/A.txt', 'PASS\n')
         self.assertNotEqual(self.run_import().returncode, 0)
         self.assertFalse((self.root / self.gen / 'checks').exists())
+
+    def test_only_id_or_path_preserves_other_generator(self):
+        for selector in ('t.s.g', self.gen):
+            with self.subTest(selector=selector):
+                write(self.root, 'vendors/u/s/g/generator.toml', 'id = "u.s.g"\n')
+                write(self.root, 'artifacts/spec-checks-sc-1.2.3/u/s/g/checks/1.2.3/B.txt',
+                      'FAIL skipped\n')
+                preserved = {
+                    'vendors/u/s/g/checks/1.2.3/B.txt': 'PASS old\n',
+                    'vendors/u/s/g/PROVENANCE.md': 'old provenance\n',
+                }
+                for name, content in preserved.items():
+                    write(self.root, name, content)
+                result = self.run_import('--only', selector)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn('skipped u.s.g / 1.2.3', result.stdout)
+                self.assertEqual((self.root / 'provenance.ran').read_text(),
+                                 str(self.root / self.gen))
+                self.assertEqual((self.root / 'build-index.ran').read_text(),
+                                 '--only\nt.s.g')
+                self.assertEqual((self.root / self.gen / 'checks/1.2.3/A.txt').read_text(),
+                                 'PASS length\n')
+                for name, content in preserved.items():
+                    self.assertEqual((self.root / name).read_bytes(), content.encode())
+
+    def test_unknown_selector_refuses_before_writes(self):
+        result = self.run_import('--only', 't.s.g', '--only', 'unknown.id')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('unknown generator for --only: unknown.id', result.stderr)
+        self.assertFalse((self.root / self.gen / 'checks').exists())
+        self.assertFalse((self.root / 'provenance.ran').exists())
+
+    def test_repeated_only_imports_both(self):
+        write(self.root, 'vendors/u/s/g/generator.toml', 'id = "u.s.g"\n')
+        write(self.root, 'artifacts/spec-checks-sc-1.2.3/u/s/g/checks/1.2.3/B.txt', 'PASS\n')
+        result = self.run_import('--only', 't.s.g', '--only', 'vendors/u/s/g')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.root / 'vendors/u/s/g/checks/1.2.3/B.txt').exists())
+
+    def test_only_with_nothing_to_import_refuses_without_regenerating(self):
+        write(self.root, 'vendors/u/s/g/generator.toml', 'id = "u.s.g"\n')
+        result = self.run_import('--only', 'u.s.g')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('no generator records found', result.stderr)
+        self.assertFalse((self.root / 'provenance.ran').exists())
+        self.assertFalse((self.root / 'build-index.ran').exists())
+        self.assertFalse((self.root / self.gen / 'checks').exists())
+

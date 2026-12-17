@@ -155,6 +155,11 @@ To keep your own words out too (machine names, say), list them, one regular expr
 
 Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
 The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.
+Use repeatable `--only <generator-id or path>` options to import a subset, for example
+`tools/take-records <folder> --only hiwin.ag.guideway --only vendors/hiwin/eg/guideway`.
+Only those generators' records, provenance, and catalog index entries are refreshed;
+other generators are reported as skipped and left unchanged. Unknown selectors are refused
+before any files are written. Without `--only`, all included generators are imported as before.
 To summarize an unpacked `generator.yml` artifact download, run `tools/check-summary <folder>`
 (no network or git access). It reports code counts by generator and SolidCraft version,
 then groups failed checks across versions with an example and affected codes. Output is
