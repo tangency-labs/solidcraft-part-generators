@@ -24,6 +24,8 @@ jobs:
         run: tools/versions check "origin/${{ github.base_ref }}"
       - run: tools/provenance --check
       - run: tools/lint
+      - name: Python packages for the unit tests (Pillow for tools/preview-fit; HPND license)
+        run: python3 -m pip install pillow==13.0.0
       - name: Unit tests of the shared runtime (no SolidCraft)
         run: python3 -m unittest discover -s tests
       - run: tools/tables --check
