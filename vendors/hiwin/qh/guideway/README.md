@@ -78,8 +78,8 @@ O-ring tables (pp.99-102) are recorded in `data/` for reference.
 
 ## Changes
 
-- **0.1.7, changed:** standalone `HGR` rails are now made by `hiwin.hg.guideway`, from the same catalog rail
-  (same WR, HR, D, h, d, P, E and mass per size). A code such as `HGR25R1600C` that QH accepted before still
-  resolves: inserting it finds HG, which builds that rail. A design that holds an HGR rail inserted with QH 0.1.6
-  is refused when it rebuilds, with a message naming `hiwin.hg.guideway` and the code to insert there. QH's own
-  rails are `QHR`; its template no longer reads `HGR`, so only HG owns those codes.
+- **0.1.7, changed:** new standalone `HGR` rails are inserted with `hiwin.hg.guideway`, which builds the same
+  catalog rail (same WR, HR, D, h, d, P, E and mass per size): inserting a code such as `HGR25R1600C` finds HG,
+  and QH's template reads only `QH` codes, so one generator owns each code. An HGR rail a design already holds,
+  inserted with QH 0.1.6, rebuilds unchanged: the link rebuilds from its stored row and parameters, and QH's model
+  at its defaults is byte-identical to 0.1.6's (`tests/test_hiwin_qh_hgr_moved.py`). QH's own rails are `QHR`.

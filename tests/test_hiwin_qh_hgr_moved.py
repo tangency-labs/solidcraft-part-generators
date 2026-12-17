@@ -1,5 +1,6 @@
-"""QH 0.1.7 moved standalone HGR rails to hiwin.hg.guideway: no former QH HGR code may be lost."""
+"""QH 0.1.7: new HGR rails go to hiwin.hg.guideway; no HGR rail a design already holds may change."""
 import csv
+import hashlib
 import importlib.util
 from pathlib import Path
 import re
@@ -33,6 +34,8 @@ ACCEPTED_BEFORE = ['HGR15R1600C', 'HGR20R1600C', 'HGR25R1600C', 'HGR30R1640C', '
 REFUSED_BEFORE = ['HGR25R1600H+E2', 'HGR25R1600H+ZZ', 'HGR25R99H', 'HGR25R4001H', 'HGR25R101C',
                   'HGR30R1600H', 'HGR25T1600H', 'HGR25R1600EH', 'HGR25R1600H+RC', 'HGR25R640C']
 FORMER = ACCEPTED_BEFORE + REFUSED_BEFORE
+# sha256 of qh-guideway.recipe.json in QH 0.1.6 (main f5d9664a).
+QH_016_RECIPE_SHA256 = 'c4ab407a1b46765f08a65a8dde20f49c90188b4f57942ef8dd2307f0dfc4d66a'
 
 
 class MovedHgrRailTests(unittest.TestCase):
@@ -50,18 +53,47 @@ class MovedHgrRailTests(unittest.TestCase):
                 self.assertIn('hiwin.hg.guideway', message)
                 self.assertIn(f'insert {code} with', message)
 
-    def test_reader_refuses_hgr_with_the_same_message(self):
-        rhai = (QH / 'parametric/qh-guideway/generator.rhai').read_text()
-        self.assertIn('if code.starts_with("HGR") { invalid(moved_rail(code)); };', rhai)
-        self.assertIn('"p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert " + code + '
-                      '" with hiwin.hg.guideway (the same catalog rail)"', rhai)
+    def test_new_hgr_inserts_go_to_hg_only(self):
         manifest = tomllib.loads((QH / 'parametric/qh-guideway/generator.toml').read_text())
-        # Stored 0.1.6 designs keep series HGR; new codes are read only by HG.
+        # The series parameter keeps HGR for rails designs already hold; the template reads only QH.
         self.assertIn('HGR', manifest['parameters']['series']['values'])
         templates = fieldtemplate.load(QH / 'parametric/qh-guideway')
         for code in FORMER:
             with self.subTest(code=code):
                 self.assertIsNone(templates.match(code))
+
+    def test_existing_hgr_rail_rebuilds_as_in_0_1_6(self):
+        # A link rebuilds from its stored row and parameters through the model (SolidCraft
+        # docs/formats/generator.md section 4): with relief_extension at its only value, 1, the
+        # 0.1.7 model is byte-identical to QH 0.1.6's, so an HGR rail rebuilds unchanged.
+        recipe = (QH / 'parametric/qh-guideway/qh-guideway.recipe.json').read_text()
+        manifest = tomllib.loads((QH / 'parametric/qh-guideway/generator.toml').read_text())
+        self.assertEqual((manifest['parameters']['relief_extension']['min'],
+                          manifest['parameters']['relief_extension']['max']), (1, 1))
+        at_default = '\n'.join(line for line in recipe.split('\n')
+                               if '"name": "relief_extension"' not in line)
+        at_default = at_default.replace('h1-relief_extension', 'h1-1').replace(
+            '(body_top-body_bot)*relief_extension/', '(body_top-body_bot)/')
+        self.assertEqual(hashlib.sha256(at_default.encode()).hexdigest(), QH_016_RECIPE_SHA256)
+
+    def test_reader_reads_hgr_rails_the_0_1_6_way(self):
+        def functions(source):
+            source = re.sub(r'^\s*//.*\n', '', source, flags=re.M).replace('HGR/QHR rail', 'QHR rail')
+            return {m.group(1): m.group(0) for m in re.finditer(r'^fn (\w+)\(.*?^}', source, re.S | re.M)}
+        old = functions((ROOT / 'tests/fixtures/hiwin-qh-0.1.6-generator.rhai').read_text())
+        new = functions((QH / 'parametric/qh-guideway/generator.rhai').read_text())
+        self.assertEqual(set(old), set(new))
+        for name in old:
+            with self.subTest(function=name):
+                if name in ('square_params', 'flange_params'):
+                    # Block reliefs only: the parameter set to 1, the literal 0.1.6 used.
+                    self.assertEqual(new[name].replace('    params.relief_extension = "1";\n', ''), old[name])
+                else:
+                    self.assertEqual(new[name], old[name])
+        self.assertIn('base.starts_with("HGR") || base.starts_with("QHR")', new['read_base'])
+        for code in ACCEPTED_BEFORE:
+            with self.subTest(code=code):
+                hg.parse(code)
 
     def test_codes_txt_lists_every_former_code_as_a_refusal(self):
         refused = {line[1:].split('#')[0].strip()

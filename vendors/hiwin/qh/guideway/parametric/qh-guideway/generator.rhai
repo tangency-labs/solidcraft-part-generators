@@ -27,7 +27,6 @@ fn not_modeled(rule) {
 fn resolve(fields) {
     let code = (fields.series + fields.ordering_code).to_upper();
     code.trim();
-    if code.starts_with("HGR") { invalid(moved_rail(code)); };
     let groups = code.split("+");
     let options = read_options(groups);
     let order = read_base(groups[0]);
@@ -37,12 +36,9 @@ fn resolve(fields) {
     build(code, order)
 }
 
-// Since 0.1.7 a standalone HGR rail is made by hiwin.hg.guideway (same catalog rail). The template reads only
-// QH; the series parameter still accepts HGR, so a design holding a 0.1.6 HGR rail is refused naming HG.
-fn moved_rail(code) {
-    "p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert " + code + " with hiwin.hg.guideway (the same catalog rail)"
-}
-
+// Since 0.1.7 new HGR rails are inserted with hiwin.hg.guideway (same catalog rail): the template reads only QH.
+// An HGR rail a design already holds keeps building exactly as in 0.1.6: its link rebuilds from the stored
+// row and parameters, and the series parameter and read_base still read HGR the 0.1.6 way.
 fn fields(configuration, parameters) {
     let code = parameters.ordering_code.to_upper();
     if code.starts_with("HGR") {
@@ -113,7 +109,7 @@ fn is_size(size) {
 }
 
 fn read_base(base) {
-    if base.starts_with("QHR") { return read_rail(base); };
+    if base.starts_with("HGR") || base.starts_with("QHR") { return read_rail(base); };
     read_block(base)
 }
 
