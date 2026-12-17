@@ -36,6 +36,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -67,6 +70,9 @@ anchors = ["Type", "M", "d", "R", "Y"]
 "X" = "X"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -101,6 +107,9 @@ anchors = ["Type", "Y"]
 "X" = "X"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -135,6 +144,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -169,6 +181,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -202,6 +217,9 @@ anchors = ["Type", "R", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -236,6 +254,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -268,6 +289,9 @@ anchors = ["Type", "D1", "W", "X"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -300,6 +324,9 @@ anchors = ["Type", "D1", "W", "X"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -333,6 +360,9 @@ anchors = ["Type", "W", "Y"]
 "X" = "X"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -366,6 +396,9 @@ anchors = ["Type", "W", "Y"]
 "X" = "X"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -398,6 +431,9 @@ anchors = ["Type", "W", "X", "Y"]
 "R" = "R"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -431,6 +467,9 @@ anchors = ["Type", "W", "X"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -465,6 +504,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -499,6 +541,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -533,6 +578,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -567,6 +615,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -635,6 +686,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -668,6 +722,9 @@ anchors = ["Type", "W", "Y"]
 "X" = "X"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -737,6 +794,9 @@ anchors = ["Type"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -772,6 +832,9 @@ anchors = ["Type"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -806,6 +869,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -840,6 +906,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -873,6 +942,9 @@ anchors = ["Type", "D1", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -907,6 +979,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -941,6 +1016,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -975,6 +1053,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1009,6 +1090,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1043,6 +1127,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1077,6 +1164,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1110,6 +1200,9 @@ anchors = ["Type", "D1", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1144,6 +1237,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1178,6 +1274,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1206,6 +1305,9 @@ anchors = ["Type", "D1", "M", "d", "R", "W", "X", "Y"]
 "B" = "B"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1240,6 +1342,9 @@ anchors = ["Type", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1272,6 +1377,9 @@ anchors = ["Type", "D1", "W", "X"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -2993,6 +3101,9 @@ anchors = ["Type"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3032,6 +3143,9 @@ anchors = ["Type"]
 "d2" = "d2"
 "t" = "t"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3065,6 +3179,9 @@ anchors = ["Type", "W", "X", "Y", "d1", "d2", "t"]
 "Z" = "Z"
 "P" = "P"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3103,6 +3220,9 @@ anchors = ["Type", "W"]
 "d2" = "d2"
 "t" = "t"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3143,6 +3263,9 @@ anchors = ["Type", "W"]
 [table.rules.B]
 literal_prefix = "*"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3183,6 +3306,9 @@ anchors = ["Type", "W"]
 [table.rules.B]
 literal_prefix = "*"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3221,6 +3347,9 @@ anchors = ["Type", "W"]
 "d2" = "d2"
 "t" = "t"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3259,6 +3388,9 @@ anchors = ["Type", "W"]
 "d2" = "d2"
 "t" = "t"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3299,6 +3431,9 @@ anchors = ["Type", "W"]
 [table.rules.B]
 literal_prefix = "*"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3337,6 +3472,9 @@ anchors = ["Type", "W"]
 "d2" = "d2"
 "t" = "t"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3450,6 +3588,9 @@ anchors = ["Type", "d1", "d2", "t"]
 "Z" = "Z"
 "P" = "P"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3491,6 +3632,9 @@ anchors = ["Type"]
 [table.rules.B]
 literal_prefix = "*"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3529,6 +3673,9 @@ anchors = ["Type", "W"]
 "d2" = "d2"
 "t" = "t"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3567,6 +3714,9 @@ anchors = ["Type", "W"]
 "d2" = "d2"
 "t" = "t"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3643,6 +3793,9 @@ anchors = ["Type", "W"]
 "d2" = "d2"
 "t" = "t"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3681,6 +3834,9 @@ anchors = ["Type", "W"]
 "d2" = "d2"
 "t" = "t"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3721,6 +3877,9 @@ anchors = ["Type", "W"]
 [table.rules.B]
 literal_prefix = "*"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3759,6 +3918,9 @@ anchors = ["Type", "W"]
 "d2" = "d2"
 "t" = "t"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"
@@ -3916,6 +4078,9 @@ anchors = ["Type"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -3955,6 +4120,9 @@ anchors = ["Type"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -3991,6 +4159,9 @@ anchors = ["Type", "W", "S", "M1"]
 "Z" = "Z"
 "P" = "P"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4029,6 +4200,9 @@ anchors = ["Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4064,6 +4238,9 @@ anchors = ["Type", "D1", "W", "X", "S"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4100,6 +4277,9 @@ anchors = ["Type", "D1", "W", "X", "S", "P"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4137,6 +4317,9 @@ anchors = ["Type", "W", "Y"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4174,6 +4357,9 @@ anchors = ["Type", "W", "Y"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4210,6 +4396,9 @@ anchors = ["Type", "W", "X", "Y"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4249,6 +4438,9 @@ anchors = ["Type", "W", "X"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4287,6 +4479,9 @@ anchors = ["Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4325,6 +4520,9 @@ anchors = ["Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4363,6 +4561,9 @@ anchors = ["Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4401,6 +4602,9 @@ anchors = ["Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4477,6 +4681,9 @@ anchors = ["Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4516,6 +4723,9 @@ anchors = ["Type", "W", "Y"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4554,6 +4764,9 @@ anchors = ["Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4592,6 +4805,9 @@ anchors = ["Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4630,6 +4846,9 @@ anchors = ["Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4669,6 +4888,9 @@ anchors = ["Type"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4708,6 +4930,9 @@ anchors = ["Type"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4745,6 +4970,9 @@ anchors = ["Type", "D1", "P"]
 "S" = "S"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4856,6 +5084,9 @@ anchors = ["D", "Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4895,6 +5126,9 @@ anchors = ["D", "Type", "W"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4934,6 +5168,9 @@ anchors = ["D", "Type", "W"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4973,6 +5210,9 @@ anchors = ["D", "Type", "W"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5047,6 +5287,9 @@ anchors = ["Type", "W", "Y"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5086,6 +5329,9 @@ anchors = ["Type", "W", "Y"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5125,6 +5371,9 @@ anchors = ["Type", "W", "Y"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5164,6 +5413,9 @@ anchors = ["Type", "W", "Y"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5196,6 +5448,9 @@ anchors = ["Type", "D1", "M", "d", "R", "W", "X", "S"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5233,6 +5488,9 @@ anchors = ["Type", "D1", "W", "X", "M1"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5270,6 +5528,9 @@ anchors = ["Type", "D1", "W", "X", "M1"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5307,6 +5568,9 @@ anchors = ["Type", "D1", "W", "X", "M1"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5740,6 +6004,9 @@ anchors = ["D", "Type", "W"]
 "P" = "P"
 "M1" = "M1"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5779,6 +6046,9 @@ anchors = ["D", "Type", "W"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5818,6 +6088,9 @@ anchors = ["D", "Type", "W"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5857,6 +6130,9 @@ anchors = ["D", "Type", "W"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -5888,6 +6164,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -5919,6 +6198,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -5950,6 +6232,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -5981,6 +6266,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -6012,6 +6300,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -6048,6 +6339,9 @@ anchors = ["Type", "D1", "Y"]
 "X" = "X"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -6084,6 +6378,9 @@ anchors = ["Type", "D1", "Y"]
 "X" = "X"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -6115,6 +6412,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -6148,6 +6448,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W"]
 [table.rules]
 "Ds" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -6179,6 +6482,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -6209,6 +6515,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W", "Y"]
 "X" = "X"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -6241,6 +6550,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W", "Y"]
 [table.rules]
 "Ds" = {literal_prefix = "*"}
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -6271,6 +6583,9 @@ anchors = ["Type", "B", "B1", "M", "b", "d", "R", "W", "Y"]
 "X" = "X"
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -7697,6 +8012,9 @@ anchors = ["D", "B", "D1", "M", "d", "R", "W", "X", "Y", "Type"]
 [table.columns]
 "Z" = "Z"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -9115,6 +9433,9 @@ anchors = ["D", "B", "M", "d", "R", "X", "Y", "P", "d1", "d2", "t", "Type", "D1"
 [table.rules.B]
 literal_prefix = "*"
 
+
+[table.rules.Z]
+csv_range = ":"
 [[table]]
 csv = "data/counterbored.csv"
 source = "US337"

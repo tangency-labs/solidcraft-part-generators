@@ -2,154 +2,51 @@
 
 All five dimensional source PDFs are present in the cache. CSV data, runtime and tests are unchanged. Version remains 0.1.0 because this generator is new on the branch.
 
-A clean pass record is blocked by the comparisons below. No unequal printed values are equated. Range colons, slash-separated alternatives, and NONE versus a printed dash remain strict comparison failures, not confirmed numeric defects. The second pass adds 257 mappings using the enclosing drawn rules to extend each column’s body band; repeated keys still fail rather than borrowing another row.
+A clean pass record is blocked by the comparisons below. No unequal printed values are equated. The map now declares 107 `csv_range = ":"` rules, comparing both endpoints without rounding. This resolves 105 range findings. Slash-separated alternatives and NONE versus a printed dash remain strict comparison failures, not confirmed numeric defects. The second pass adds 257 mappings using the enclosing drawn rules to extend each column’s body band; repeated keys still fail rather than borrowing another row.
+
+Remaining comparison categories: 17 alternatives, 2 underscore, 21 sentinel dash, 1 numeric mismatch, 12 merged bore. All 53 cells are listed below with row identity, printed page, and selected PDF coordinate band. The 268 unchecked selection diagnostics are listed separately; they are not passes.
 
 | CSV | Row | Column | Ours | Printed | Page | PDF coordinates |
 |---|---|---|---|---|---|---|
-| data/slit-standard.csv | D=4, B=8 | Z | 3.5:6 | 3.5Œ6 | 332 | x=348.386; body y=461.900..470.848 |
-| data/slit-standard.csv | D=5, B=8 | Z | 5:6.5 | 5Œ6.5 | 332 | x=348.386; body y=444.004..461.900 |
-| data/slit-standard.csv | D=5, B=10 | Z | 6:7 | 6Œ7 | 332 | x=348.386; body y=444.004..461.900 |
-| data/slit-standard.csv | D=6, B=8 | Z | 6:6.5 | 6Œ6.5 | 332 | x=348.386; body y=426.108..444.004 |
-| data/slit-standard.csv | D=6, B=10 | Z | 6:6.5 | 6Œ6.5 | 332 | x=348.386; body y=426.108..444.004 |
 | data/slit-standard.csv | D=8, B=8 | X | 8/7 | 8 (7) | 332 | x=289.754; body y=390.317..426.108 |
-| data/slit-standard.csv | D=8, B=8 | Z | 7:9 | 7Œ9 | 332 | x=348.386; body y=390.317..426.108 |
 | data/slit-standard.csv | D=8, B=10 | M | M4/M4 | M4 (M4) | 332 | x=172.154; body y=390.317..426.108 |
 | data/slit-standard.csv | D=8, B=10 | d | 4.5/3.4 | 4.5 (3.4) | 332 | x=202.118; body y=390.317..426.108 |
 | data/slit-standard.csv | D=8, B=10 | R | 3.75/3 | 3.75 (3) | 332 | x=231.200; body y=390.317..426.108 |
 | data/slit-standard.csv | D=8, B=10 | X | 8/7 | 8 (7) | 332 | x=289.754; body y=390.317..426.108 |
-| data/slit-standard.csv | D=8, B=10 | Z | 7:9 | 7Œ9 | 332 | x=348.386; body y=390.317..426.108 |
-| data/slit-standard.csv | D=8, B=12 | Z | 7:10 | 7Œ10 | 332 | x=348.386; body y=390.317..426.108 |
-| data/slit-standard.csv | D=8, B=15 | Z | 7:10 | 7Œ10 | 332 | x=348.386; body y=390.317..426.108 |
-| data/slit-standard.csv | D=10, B=8 | Z | 8:10 | 8Œ10 | 332 | x=348.386; body y=354.525..390.317 |
-| data/slit-standard.csv | D=10, B=10 | Z | 8:10 | 8Œ10 | 332 | x=348.386; body y=354.525..390.317 |
-| data/slit-standard.csv | D=10, B=12 | Z | 8:10 | 8Œ10 | 332 | x=348.386; body y=354.525..390.317 |
-| data/slit-standard.csv | D=10, B=15 | Z | 8:12 | 8Œ12 | 332 | x=348.386; body y=354.525..390.317 |
-| data/slit-standard.csv | D=12, B=8 | Z | 9:10 | 9Œ10 | 332 | x=348.386; body y=318.733..354.525 |
-| data/slit-standard.csv | D=12, B=10 | Z | 9:10 | 9Œ10 | 332 | x=348.386; body y=318.733..354.525 |
-| data/slit-standard.csv | D=12, B=12 | Z | 9:10 | 9Œ10 | 332 | x=348.386; body y=318.733..354.525 |
-| data/slit-standard.csv | D=12, B=15 | Z | 9:12 | 9Œ12 | 332 | x=348.386; body y=318.733..354.525 |
-| data/slit-standard.csv | D=13, B=12 | Z | 10:12 | 10Œ12 | 332 | x=348.386; body y=291.890..318.733 |
-| data/slit-standard.csv | D=13, B=15 | Z | 10:12 | 10Œ12 | 332 | x=348.386; body y=291.890..318.733 |
-| data/slit-standard.csv | D=15, B=12 | Z | 11:13 | 11Œ13 | 332 | x=348.386; body y=265.046..291.890 |
-| data/slit-standard.csv | D=15, B=15 | Z | 11:13 | 11Œ13 | 332 | x=348.386; body y=265.046..291.890 |
-| data/slit-standard.csv | D=16, B=10 | Z | 11:12 | 11Œ12 | 332 | x=348.386; body y=238.202..265.046 |
-| data/slit-standard.csv | D=16, B=12 | Z | 11:12 | 11Œ12 | 332 | x=348.386; body y=238.202..265.046 |
-| data/slit-standard.csv | D=16, B=15 | Z | 11:13 | 11Œ13 | 332 | x=348.386; body y=238.202..265.046 |
 | data/slit-standard.csv | D=18, B=10 | Z | 13:14 | 13_14 | 332 | x=348.386; body y=211.359..238.202 |
 | data/slit-standard.csv | D=18, B=12 | Z | 13:14 | 13_14 | 332 | x=348.386; body y=211.359..238.202 |
-| data/slit-standard.csv | D=18, B=15 | Z | 13:15 | 13Œ15 | 332 | x=348.386; body y=211.359..238.202 |
-| data/slit-standard.csv | D=20, B=10 | Z | 13:14 | 13Œ14 | 332 | x=348.386; body y=175.567..211.359 |
-| data/slit-standard.csv | D=20, B=12 | Z | 13:14 | 13Œ14 | 332 | x=348.386; body y=175.567..211.359 |
 | data/slit-standard.csv | D=20, B=15 | D1 | 45/40 | 45 (40) | 332 | x=142.572; body y=175.567..211.359 |
 | data/slit-standard.csv | D=20, B=15 | M | M6/M5 | M6 (M5) | 332 | x=172.154; body y=175.567..211.359 |
 | data/slit-standard.csv | D=20, B=15 | d | 6.6/5.5 | 6.6 (5.5) | 332 | x=202.118; body y=175.567..211.359 |
 | data/slit-standard.csv | D=20, B=15 | R | 6/4.5 | 6 (4.5) | 332 | x=231.200; body y=175.567..211.359 |
 | data/slit-standard.csv | D=20, B=15 | X | 15/14 | 15 (14) | 332 | x=289.754; body y=175.567..211.359 |
 | data/slit-standard.csv | D=20, B=15 | Y | 8/7 | 8 (7) | 332 | x=319.052; body y=175.567..211.359 |
-| data/slit-standard.csv | D=20, B=15 | Z | 13:15 | 13Œ15 | 332 | x=348.386; body y=175.567..211.359 |
-| data/slit-standard.csv | D=20, B=20 | Z | 13:15 | 13Œ15 | 332 | x=348.386; body y=175.567..211.359 |
-| data/slit-standard.csv | D=25, B=12 | Z | 16:18 | 16Œ18 | 332 | x=348.386; body y=148.723..175.567 |
 | data/slit-standard.csv | D=25, B=15 | D1 | 50/45 | 50 (45) | 332 | x=142.572; body y=148.723..175.567 |
 | data/slit-standard.csv | D=25, B=15 | M | M6/M5 | M6 (M5) | 332 | x=172.154; body y=148.723..175.567 |
 | data/slit-standard.csv | D=25, B=15 | d | 6.6/5.5 | 6.6 (5.5) | 332 | x=202.118; body y=148.723..175.567 |
 | data/slit-standard.csv | D=25, B=15 | R | 6/4.5 | 6 (4.5) | 332 | x=231.200; body y=148.723..175.567 |
 | data/slit-standard.csv | D=25, B=15 | X | 18/17 | 18 (17) | 332 | x=289.754; body y=148.723..175.567 |
 | data/slit-standard.csv | D=25, B=15 | Y | 10/7 | 10 (7) | 332 | x=319.052; body y=148.723..175.567 |
-| data/slit-standard.csv | D=25, B=15 | Z | 16:18 | 16Œ18 | 332 | x=348.386; body y=148.723..175.567 |
-| data/slit-standard.csv | D=25, B=20 | Z | 16:20 | 16Œ20 | 332 | x=348.386; body y=148.723..175.567 |
-| data/slit-standard.csv | D=30, B=12 | Z | 18:20 | 18Œ20 | 332 | x=348.386; body y=130.827..148.723 |
-| data/slit-standard.csv | D=30, B=15 | Z | 18:21 | 18Œ21 | 332 | x=348.386; body y=130.827..148.723 |
 | data/slit-standard.csv | D=80, B=32 | Z | NONE | Š | 332 | x=348.386; body y=86.088..95.036 |
-| data/counterbored.csv | D=6, B=8 | Z | 6:8 | 6Œ8 | 337 | x=970.916; body y=486.006..500.406 |
-| data/counterbored.csv | D=6, B=10 | Z | 6:8 | 6Œ8 | 337 | x=970.916; body y=486.006..500.406 |
-| data/counterbored.csv | D=8, B=8 | Z | 7:9 | 7Œ9 | 337 | x=970.916; body y=471.606..486.006 |
-| data/counterbored.csv | D=10, B=10 | Z | 10:11 | 10Œ11 | 337 | x=970.916; body y=450.006..471.606 |
-| data/counterbored.csv | D=10, B=12 | Z | 10:11 | 10Œ11 | 337 | x=970.916; body y=450.006..471.606 |
-| data/counterbored.csv | D=10, B=15 | Z | 11:12 | 11Œ12 | 337 | x=970.916; body y=450.006..471.606 |
-| data/counterbored.csv | D=12, B=10 | Z | 10:12 | 10Œ12 | 337 | x=970.916; body y=428.406..450.006 |
-| data/counterbored.csv | D=12, B=12 | Z | 10:12 | 10Œ12 | 337 | x=970.916; body y=428.406..450.006 |
-| data/counterbored.csv | D=12, B=15 | Z | 11:13 | 11Œ13 | 337 | x=970.916; body y=428.406..450.006 |
-| data/counterbored.csv | D=13, B=10 | Z | 10:11 | 10Œ11 | 337 | x=970.916; body y=406.806..428.406 |
-| data/counterbored.csv | D=15, B=12 | Z | 11:13 | 11Œ13 | 337 | x=970.916; body y=392.406..406.806 |
-| data/counterbored.csv | D=15, B=15 | Z | 11:13 | 11Œ13 | 337 | x=970.916; body y=392.406..406.806 |
-| data/counterbored.csv | D=16, B=10 | Z | 11:12 | 11Œ12 | 337 | x=970.916; body y=370.806..392.406 |
-| data/counterbored.csv | D=16, B=12 | Z | 12:13 | 12Œ13 | 337 | x=970.916; body y=370.806..392.406 |
-| data/counterbored.csv | D=20, B=12 | Z | 13:14 | 13Œ14 | 337 | x=970.916; body y=349.206..370.806 |
-| data/counterbored.csv | D=20, B=15 | Z | 14:15 | 14Œ15 | 337 | x=970.916; body y=349.206..370.806 |
-| data/counterbored.csv | D=20, B=20 | Z | 14:15 | 14Œ15 | 337 | x=970.916; body y=349.206..370.806 |
-| data/counterbored.csv | D=25, B=12 | Z | 14:16 | 14Œ16 | 337 | x=970.916; body y=334.806..349.206 |
-| data/through-holes.csv | D=6, B=8 | Z | 6:6.5 | 6Œ6.5 | 338 | x=320.054; body y=480.888..495.061 |
-| data/through-holes.csv | D=6, B=10 | Z | 6:6.5 | 6Œ6.5 | 338 | x=320.054; body y=480.888..495.061 |
-| data/through-holes.csv | D=8, B=8 | Z | 7:9 | 7Œ9 | 338 | x=320.054; body y=452.541..480.888 |
-| data/through-holes.csv | D=8, B=10 | Z | 7:9 | 7Œ9 | 338 | x=320.054; body y=452.541..480.888 |
-| data/through-holes.csv | D=8, B=12 | Z | 7:10 | 7Œ10 | 338 | x=320.054; body y=452.541..480.888 |
-| data/through-holes.csv | D=8, B=15 | Z | 7:10 | 7Œ10 | 338 | x=320.054; body y=452.541..480.888 |
 | data/through-holes.csv | D=8, B=15 | M1 | NONE | Š | 338 | x=387.374; body y=452.541..480.888 |
-| data/through-holes.csv | D=10, B=8 | Z | 8:10 | 8Œ10 | 338 | x=320.054; body y=424.195..452.541 |
-| data/through-holes.csv | D=10, B=10 | Z | 8:10 | 8Œ10 | 338 | x=320.054; body y=424.195..452.541 |
-| data/through-holes.csv | D=10, B=12 | Z | 8:10 | 8Œ10 | 338 | x=320.054; body y=424.195..452.541 |
-| data/through-holes.csv | D=10, B=15 | Z | 8:12 | 8Œ12 | 338 | x=320.054; body y=424.195..452.541 |
 | data/through-holes.csv | D=10, B=15 | M1 | NONE | Š | 338 | x=387.374; body y=424.195..452.541 |
-| data/through-holes.csv | D=12, B=8 | Z | 9:10 | 9Œ10 | 338 | x=320.054; body y=395.849..424.195 |
-| data/through-holes.csv | D=12, B=10 | Z | 9:10 | 9Œ10 | 338 | x=320.054; body y=395.849..424.195 |
-| data/through-holes.csv | D=12, B=12 | Z | 9:10 | 9Œ10 | 338 | x=320.054; body y=395.849..424.195 |
-| data/through-holes.csv | D=12, B=15 | Z | 9:12 | 9Œ12 | 338 | x=320.054; body y=395.849..424.195 |
-| data/through-holes.csv | D=13, B=12 | Z | 10:12 | 10Œ12 | 338 | x=320.054; body y=374.589..395.849 |
-| data/through-holes.csv | D=13, B=15 | Z | 10:12 | 10Œ12 | 338 | x=320.054; body y=374.589..395.849 |
 | data/through-holes.csv | D=13, B=15 | S | 6.6 | 5.5 | 338 | x=342.938; body y=374.589..395.849 |
 | data/through-holes.csv | D=13, B=15 | M1 | NONE | Š | 338 | x=387.374; body y=374.589..395.849 |
-| data/through-holes.csv | D=15, B=10 | Z | 10:11 | 10Œ11 | 338 | x=320.054; body y=353.329..374.589 |
-| data/through-holes.csv | D=15, B=12 | Z | 11:13 | 11Œ13 | 338 | x=320.054; body y=353.329..374.589 |
-| data/through-holes.csv | D=15, B=15 | Z | 11:13 | 11Œ13 | 338 | x=320.054; body y=353.329..374.589 |
-| data/through-holes.csv | D=16, B=10 | Z | 11:12 | 11Œ12 | 338 | x=320.054; body y=332.069..353.329 |
-| data/through-holes.csv | D=16, B=12 | Z | 11:12 | 11Œ12 | 338 | x=320.054; body y=332.069..353.329 |
-| data/through-holes.csv | D=16, B=15 | Z | 11:13 | 11Œ13 | 338 | x=320.054; body y=332.069..353.329 |
-| data/through-holes.csv | D=20, B=15 | Z | 13:15 | 13Œ15 | 338 | x=320.054; body y=289.549..332.069 |
-| data/through-holes.csv | D=20, B=20 | Z | 13:15 | 13Œ15 | 338 | x=320.054; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=20 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/through-holes.csv | D=20, B=25 | Z | 13:15 | 13Œ15 | 338 | x=320.054; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=25 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/through-holes.csv | D=20, B=30 | Z | 13:15 | 13Œ15 | 338 | x=320.054; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=30 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/through-holes.csv | D=25, B=15 | Z | 16:18 | 16Œ18 | 338 | x=320.054; body y=254.116..289.549 |
-| data/through-holes.csv | D=25, B=20 | Z | 16:20 | 16Œ20 | 338 | x=320.054; body y=254.116..289.549 |
 | data/through-holes.csv | D=25, B=20 | M1 | NONE | Š | 338 | x=387.374; body y=254.116..289.549 |
-| data/through-holes.csv | D=25, B=25 | Z | 16:20 | 16Œ20 | 338 | x=320.054; body y=254.116..289.549 |
 | data/through-holes.csv | D=25, B=25 | M1 | NONE | Š | 338 | x=387.374; body y=254.116..289.549 |
-| data/through-holes.csv | D=25, B=30 | Z | 16:20 | 16Œ20 | 338 | x=320.054; body y=254.116..289.549 |
 | data/through-holes.csv | D=25, B=30 | M1 | NONE | Š | 338 | x=387.374; body y=254.116..289.549 |
-| data/through-holes.csv | D=30, B=15 | Z | 18:20 | 18Œ20 | 338 | x=320.054; body y=225.770..254.116 |
-| data/through-holes.csv | D=30, B=20 | Z | 18:21 | 18Œ21 | 338 | x=320.054; body y=225.770..254.116 |
-| data/through-holes.csv | D=30, B=25 | Z | 18:21 | 18Œ21 | 338 | x=320.054; body y=225.770..254.116 |
-| data/through-holes.csv | D=30, B=30 | Z | 18:21 | 18Œ21 | 338 | x=320.054; body y=225.770..254.116 |
 | data/through-holes.csv | D=35, B=15 | M1 | NONE | Š | 338 | x=387.374; body y=197.423..225.770 |
 | data/through-holes.csv | D=35, B=20 | M1 | NONE | Š | 338 | x=387.374; body y=197.423..225.770 |
 | data/through-holes.csv | D=35, B=25 | M1 | NONE | Š | 338 | x=387.374; body y=197.423..225.770 |
 | data/through-holes.csv | D=35, B=30 | M1 | NONE | Š | 338 | x=387.374; body y=197.423..225.770 |
-| data/through-holes.csv | D=18, B=15 | Z | 13:15 | 13Œ15 | 338 | x=320.054; body y=289.549..332.069 |
-| data/through-holes.csv | D=18, B=20 | Z | 13:15 | 13Œ15 | 338 | x=320.054; body y=289.549..332.069 |
 | data/through-holes.csv | D=18, B=20 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/through-holes.csv | D=18, B=25 | Z | 13:15 | 13Œ15 | 338 | x=320.054; body y=289.549..332.069 |
 | data/through-holes.csv | D=18, B=25 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/through-holes.csv | D=18, B=30 | Z | 13:15 | 13Œ15 | 338 | x=320.054; body y=289.549..332.069 |
 | data/through-holes.csv | D=18, B=30 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/shoulder.csv | D=3, Ds=5 | Z | 3:5 | 3Œ5 | 347 | x=866.563; body y=434.664..453.715 |
-| data/shoulder.csv | D=3, Ds=6 | Z | 3:5 | 3Œ5 | 347 | x=866.563; body y=434.664..453.715 |
-| data/shoulder.csv | D=3, Ds=8 | Z | 3:5 | 3Œ5 | 347 | x=866.563; body y=434.664..453.715 |
-| data/shoulder.csv | D=4, Ds=6 | Z | 3.5:6 | 3.5Œ6 | 347 | x=866.563; body y=422.106..434.664 |
-| data/shoulder.csv | D=4, Ds=7 | Z | 3.5:6 | 3.5Œ6 | 347 | x=866.563; body y=422.106..434.664 |
-| data/shoulder.csv | D=5, Ds=7 | Z | 5:6.5 | 5Œ6.5 | 347 | x=866.563; body y=404.405..422.106 |
-| data/shoulder.csv | D=5, Ds=8 | Z | 5:6.5 | 5Œ6.5 | 347 | x=866.563; body y=404.405..422.106 |
-| data/shoulder.csv | D=6, Ds=8 | Z | 6:6.5 | 6Œ6.5 | 347 | x=866.563; body y=385.568..404.405 |
-| data/shoulder.csv | D=6, Ds=9 | Z | 6:6.5 | 6Œ6.5 | 347 | x=866.563; body y=385.568..404.405 |
-| data/shoulder.csv | D=6, Ds=12 | Z | 6:6.5 | 6Œ6.5 | 347 | x=866.563; body y=385.568..404.405 |
-| data/shoulder.csv | D=8, Ds=11 | Z | 7:9 | 7Œ9 | 347 | x=866.563; body y=366.731..385.568 |
-| data/shoulder.csv | D=8, Ds=12 | Z | 7:9 | 7Œ9 | 347 | x=866.563; body y=366.731..385.568 |
-| data/shoulder.csv | D=8, Ds=14 | Z | 7:9 | 7Œ9 | 347 | x=866.563; body y=366.731..385.568 |
-| data/slit-standard.csv | D=15, B=10 | Z | 10:12 | 10Œ12 | 332 | x=348.386; body y=265.046..309.785 |
 | data/slit-standard.csv | D=60, B=22 | Z | NONE | Š | 332 | x=348.386; body y=77.140..103.984 |
 | data/slit-standard.csv | D=100, B=36 | Z | NONE | Š | 332 | x=348.386; body y=77.140..103.984 |
-| data/counterbored.csv | D=16, B=15 | Z | 13:14 | 13Œ14 | 337 | x=970.916; body y=363.606..392.406 |
 | data/through-holes.csv | D=20, B=10 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=12 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=15 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
@@ -444,17 +341,14 @@ Through-hole D=18 and D=20: the bore cell prints both 18 and 20; literal concate
 
 The five *-common.csv files contain drawing annotations, tolerances, formulas and accessory counts rather than keyed dimension-table rows; they are unchecked by this map. The *-types.csv files contain materials, finishes and availability metadata, not dimension rows; they are unchecked. migration.csv is an ordering-code audit, not a dimensional PDF source. slit-not-modeled.csv records exclusions and refusal reasons, not dimensions. Availability flags, type lists, uncertainty and ordering-conflict metadata are not compared.
 
-Remaining work: resolve the rule limitations below before ranges, alternatives and sentinel dashes can pass; resolve remaining unchecked key selections and review the numeric discrepancies against the cited drawn bounds. Then rerun the comparison and --verify. Runtime and CSV changes are outside this change’s authorized scope.
+Remaining work: resolve the rule limitations below before alternatives and sentinel dashes can pass; resolve remaining unchecked key selections and review the numeric discrepancies against the cited drawn bounds. Then rerun the comparison and --verify. Runtime and CSV changes are outside this change’s authorized scope.
 
 Geometry sampling remains capped at 200 codes for 271 recipe rows. Missing checks/ blocks lint and index publication; geometry checks and public proofs must run in CI or on a build machine.
 
-## Rule limitations verified against the current implementation
+## Rule review against the current implementation
 
-- `range_part` selects a printed endpoint only. The CSV expectation is still
-  `normalize(ours)`, so `3.5:6` remains a literal, not either endpoint. Missing:
-  a CSV endpoint selector with validation of the complete colon pair. Neither
-  `value_templates` nor Python format strings can split that cell. Both endpoints
-  must be checked; hard-coded endpoint templates would bypass the CSV evidence.
+- `csv_range = ":"` validates both endpoints of each mapped colon range.
+  The two underscore cells below remain findings; no glyph substitution is made.
 - `list_index` splits CSV text on `|` only and requires distinct numeric members.
   Slash values, thread strings, and repeated alternatives such as `M4/M4` fail.
   It also does not select parenthesized printed alternatives. Missing: explicit
@@ -472,7 +366,9 @@ Geometry sampling remains capped at 200 codes for 271 recipe rows. Missing check
   it does not prove the column is absent. Remaining such entries above are
   unchecked selection failures. Widening their bands introduces repeated keys
   or still leaves no value inside the enclosing ruled cell. The current map
-  cannot select key y bands independently from value y bands.
+  retains these failures rather than borrowing a different row. Body-column rule
+  sampling is available, but does not authorize changing row selection or
+  substituting values from adjacent ruled cells.
 
 The numeric S discrepancy remains a finding, as do all unequal comparisons
 listed above. No pass record is manufactured while findings remain.
