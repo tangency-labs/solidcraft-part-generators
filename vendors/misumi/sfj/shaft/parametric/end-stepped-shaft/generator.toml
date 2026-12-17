@@ -13,7 +13,8 @@ step_p = { type = "int", min = 1, max = 60 }
 thread_m = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
 step_t = { type = "int", min = 0, max = 300 }
 sc = { type = "int", min = 0, max = 1500 }
-alts = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.-]" }
+# US pp.249, 253: LKC is the only modeled alteration; use it at most once.
+alts = { type = "choice", values = ["LKC"] }
 
 [[template]]
 pattern = '{part_type}{size}-{length}-F{step_f}-P{step_p}-M{thread_m}[-T{step_t}]-SC{sc}[-{alts}]'
