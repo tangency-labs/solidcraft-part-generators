@@ -464,6 +464,68 @@ class GlyphStreamTests(unittest.TestCase):
         printed = table_rows([(0,100,'Model No.'),(10,100,'Length'),(0,90,'A')]+cells, spec)
         self.assertTrue(compare([dict(model='A',length='4001')],printed,spec,'example'))
 
+    def test_reordered_range_fragments_and_wrong_value(self):
+        # Endpoints are shown first; TJ moves the cursor back to the separator.
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 50 90 Tm (15) Tj '
+            b'[-500 (900)] TJ [2000 (~)] TJ ET')
+        self.assertEqual(cells, [(50, 90, '15~900')])
+        spec = dict(csv='data/a.csv', page=1, columns={'length': 'Length'},
+                    row_pattern='A', header_y=[99, 101], key_template='{model}',
+                    rules={'length': {'range_part': 'max'}})
+        printed = table_rows([(10, 100, 'Model No.'), (50, 100, 'Length'),
+                              (10, 90, 'A')] + cells, spec)
+        self.assertFalse(compare([dict(model='A', length='900')], printed, spec, 'example'))
+        self.assertTrue(compare([dict(model='A', length='901')], printed, spec, 'example'))
+        spec['rules']['length']['range_part'] = 'min'
+        self.assertTrue(compare([dict(model='A', length='16')], printed, spec, 'example'))
+
+    def test_reordered_split_run_keeps_lookup_origin(self):
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 50 90 Tm '
+            b'(12) Tj [-2000 (90) 3500 (~)] TJ ET')
+        self.assertEqual(cells, [(50, 90, '12~'), (80, 90, '90')])
+
+    def test_reordered_labels_keep_separate_runs(self):
+        # A shared origin and a backward cursor do not prove labels are one cell.
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 50 90 Tm (AB) Tj '
+            b'[-500 (CDE)] TJ [2000 (FG)] TJ ET')
+        self.assertEqual(cells, [(50, 90, 'AB'), (50, 90, 'CDE'), (50, 90, 'FG')])
+
+    def test_in_order_fragments_keep_single_glyph_header(self):
+        # Joining every show would absorb the standalone header at this origin.
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 50 90 Tm (x) Tj (Description) Tj ET')
+        self.assertEqual(cells, [(50, 90, 'x'), (50, 90, 'Description')])
+
+    def test_in_order_header_keeps_visitor_decoding(self):
+        from unittest.mock import patch
+        encoding = {i: chr(i) for i in range(256)}
+        with patch('pypdf._cmap.get_encoding', return_value=(encoding, {'a': 'ℓ'})):
+            cells = self.extract_stream(
+                b'BT /F1 10 Tf 1 0 0 1 50 90 Tm (a) Tj (x) Tj ET')
+        self.assertEqual(cells, [(50, 90, 'a'), (50, 90, 'x')])
+
+    def test_in_order_fragments_keep_joined_run_origin(self):
+        # The second show starts at an advanced cursor, while the legacy
+        # visitor retains the text matrix origin for its joined cell.
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 50 90 Tm (AB) Tj '
+            b'[(CD) -2000 (EF)] TJ ET')
+        self.assertEqual(cells, [(50, 90, 'AB'), (60, 90, 'CD'), (90, 90, 'EF')])
+
+    def test_fragment_positions_preserve_visitor_decoding(self):
+        from unittest.mock import patch
+        # A font's glyph mapping can differ from the visitor's string decoding.
+        # Positions must use raw widths while text keeps the visitor's spelling.
+        encoding = {i: chr(i) for i in range(256)}
+        with patch('pypdf._cmap.get_encoding', return_value=(encoding, {'~': '–'})):
+            cells = self.extract_stream(
+                b'BT /F1 10 Tf 1 0 0 1 50 90 Tm (15) Tj '
+                b'[-500 (900)] TJ [2000 (~)] TJ ET')
+        self.assertEqual(cells, [(50, 90, '15~900')])
+
     def test_split_scientific_notation_and_wrong_value(self):
         stream = (b'BT /F1 10 Tf 1 0 0 1 50 90 Tm (27.3 x ) Tj (10) Tj '
                   b'/F1 6 Tf 1 0 0 1 95 94 Tm (4) Tj ET')
