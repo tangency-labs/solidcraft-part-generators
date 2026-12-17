@@ -150,6 +150,12 @@ and Workshop checks on a fresh checkout, without the matrix's newly written reco
 check logs and runs all checks even if one fails. A red generated-files job therefore describes the committed tree;
 it does not mean that a code failed the spec check.
 Pull requests run the light checks and build changed designs in `quick.yml`; they do not run the full spec matrix.
+Two offline gates run on every PR: `tools/preview-fit --check` checks every preview the PR
+adds or changes against the shared strict 200 KiB limit, and `tools/table-check --coverage`
+reports every generator with a `table-check.toml`. The job summary contains one row
+per mapped generator with checked, intentionally unchecked, and unmapped column counts.
+Coverage report errors fail the job; unmapped columns are informational for now
+(the workflow does not use `--strict`). Neither gate accesses PDFs or the network.
 
 Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook runs `tools/lint` (files) and `tools/privacy`
 (commit messages and author addresses) and `tools/commit-scope` (generator id in the subject) and refuses personal paths, development-session links or trailers, vendor CAD and stray
@@ -314,10 +320,23 @@ Additional cell rules are opt-in under `[table.rules.COLUMN]`:
   list, declaring the corresponding index and total count on each column.
 - `multiline = true` assembles all text baselines inside the horizontal drawn
   rules enclosing the row at the median distinct body-text x origin in the
-  column, top to bottom and left to right. It requires an untransposed table and enclosing `table_rules`;
+  column, preferring origins inside the vertical rules around the header. If
+  none lie there, body origins resolve an overhanging header. Text is assembled
+  top to bottom and left to right. It requires an untransposed table and enclosing `table_rules`;
   missing rules or empty cells fail. Other columns retain proximity selection.
 - `literal_suffix = "mm"` or `literal_prefix = "Depth "` requires that exact
   literal and compares the remaining numeric text. The literal is case-sensitive
   and preserves internal spaces; only outer cell whitespace is ignored.
   Undeclared labels, other units, and extra text fail. These numeric affix rules
   are alternatives to other numeric notation rules.
+
+The dash rule may additionally declare `csv_empty = "NONE"`. This requires
+that exact CSV sentinel and the exact declared printed dash, without whitespace
+or glyph normalization. A blank, number, other sentinel, or other dash fails.
+
+`printed_alternative = "()"` with `list_separator = "/"` compares a CSV pair
+such as `8/7` to exactly `8 (7)`. Both elements must match in order:
+numbers compare exactly without rounding; labels such as `M4` compare as exact
+literals. Repeated alternatives such as `M4/M4` are allowed. Missing, extra,
+swapped, or unequal alternatives fail. These rules apply only when declared
+under `[table.rules.COLUMN]`.
