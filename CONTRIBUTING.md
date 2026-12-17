@@ -104,6 +104,10 @@ How the repository is organized (commit subjects, versions and tags, CI scope, o
    current SolidCraft release: every code inserted through SolidCraft passes the spec check and every `!CODE` is refused;
    commit the new `checks/<version>/` files.
 3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`, and the `PROOF-<CODE>.md` that `tools/proof <code> --public` writes.
+   If the preview exceeds the package size limit, run `tools/preview-fit <dir> ...` (requires Pillow).
+   It tries lossless PNG optimization first, then progressively smaller color palettes, without resizing.
+   It reports before/after bytes; `tools/preview-fit --check <dir> ...` reports oversized previews and exits 1 without writing.
+   The tool and package tests share a strict 200 KiB boundary.
 4. Every ordering-code template starts with literal text or a choice/letter-map field: `tools/lint` reports an empty
    prefix. A leading choice lists the types the design draws first, within the first 64 prefixes. No other generator's
    design may read your codes (`tests/test_code_ownership.py`). Run the light checks below and regenerate
@@ -146,6 +150,12 @@ and Workshop checks on a fresh checkout, without the matrix's newly written reco
 check logs and runs all checks even if one fails. A red generated-files job therefore describes the committed tree;
 it does not mean that a code failed the spec check.
 Pull requests run the light checks and build changed designs in `quick.yml`; they do not run the full spec matrix.
+Two offline gates run on every PR: `tools/preview-fit --check` checks every preview the PR
+adds or changes against the shared strict 200 KiB limit, and `tools/table-check --coverage`
+reports every generator with a `table-check.toml`. The job summary contains one row
+per mapped generator with checked, intentionally unchecked, and unmapped column counts.
+Coverage report errors fail the job; unmapped columns are informational for now
+(the workflow does not use `--strict`). Neither gate accesses PDFs or the network.
 
 Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook runs `tools/lint` (files) and `tools/privacy`
 (commit messages and author addresses) and `tools/commit-scope` (generator id in the subject) and refuses personal paths, development-session links or trailers, vendor CAD and stray
@@ -155,6 +165,11 @@ To keep your own words out too (machine names, say), list them, one regular expr
 
 Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
 The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.
+Use repeatable `--only <generator-id or path>` options to import a subset, for example
+`tools/take-records <folder> --only hiwin.ag.guideway --only vendors/hiwin/eg/guideway`.
+Only those generators' records, provenance, and catalog index entries are refreshed;
+other generators are reported as skipped and left unchanged. Unknown selectors are refused
+before any files are written. Without `--only`, all included generators are imported as before.
 To summarize an unpacked `generator.yml` artifact download, run `tools/check-summary <folder>`
 (no network or git access). It reports code counts by generator and SolidCraft version,
 then groups failed checks across versions with an example and affected codes. Output is
@@ -170,6 +185,24 @@ cell workflow runs this check for changed mapped generators and caches downloads
 by source URL. No PDF, page image, or catalog prose belongs in the repository.
 The default local cache is outside the repository; `--cache` selects a cache
 directory. `--pdf URL=PATH` reads an existing local catalog without network access.
+
+`tools/table-check --coverage [GENERATOR ...]` lists every `data/*.csv` column
+as checked, unchecked with a reason, or unmapped. It reads only CSVs and
+`table-check.toml`, requires no PDF dependency or cache, and does not write pass
+records. Add `--strict` to exit 1 if any column is unmapped. Checked means a
+column supplies a mapped cell (including value-template fields); it does not
+claim that every row has been compared. Key and metadata columns are not
+implicitly checked. Declare intentional omissions in `table-check.toml`:
+
+```toml
+[[unchecked]]
+csv = "data/blocks.csv"
+column = "source"
+reason = "Citation metadata, not a printed dimension."
+```
+
+Generators without a map report all columns as unmapped. Blank omission reasons
+are errors. Coverage reporting leaves existing checks and pass records unchanged.
 
 Each generator's `table-check.toml` lists `[[table]]` entries with a CSV path,
 source id, printed `page`, one-based `pdf_page`, `key_template`, `row_pattern`,
@@ -196,10 +229,114 @@ The source's `sha256` pins the PDF edition; a different edition is refused.
 without a PDF. Missing or stale records fail CI and prevent release packing.
 A release requires a clean local table-check, including MG.
 
+Joined text-show runs are split when the gap after a glyph exceeds 0.6 times
+its font size (in horizontally scaled text space). Positions include font
+widths, character and word spacing, horizontal scaling, text and page matrices,
+and TJ adjustments. Ordinary single-cell runs retain their existing origins.
+When several runs share an origin, a joined run must uniquely match the full
+decoded text there (ignoring whitespace only); indistinguishable overprints fail.
+A smaller raised numeric exponent attached to a value is recorded as
+`0.742x10^4`, for example. A column whose CSV stores the plain number declares
+`power_of_ten = true`, which reads that notation as exactly 7420 (the printed
+mantissa digits are kept; nothing is rounded) and fails any other notation.
+No implicit exponent conversion is performed without that rule.
+
 Column rules live under `[table.rules.COLUMN]`: `strip_prefix = ["Ø"]`
 requires diameter notation, while `thread = "M"` requires a thread size.
+`coarse_pitch = true` reads a printed `M5 x 0.8P` as `M5` only when the
+pitch is that size's ISO coarse pitch (a fine pitch stays a mismatch), and
+`thousands = true` reads `4,000` as 4000 when the commas group by three.
 Only one notation is allowed per rule. A `by_key.MODEL` subtable replaces the
 rule for that model, for columns whose interface type varies by model.
 Undeclared columns keep exact numeric or literal comparison.
+`range_part = "min"` or `"max"` selects exactly one endpoint of a printed
+numeric range. The only accepted separators are ASCII `~`, ASCII `-`, and
+`Œ` (the S35 tilde as decoded by pypdf's positioned extraction). Both endpoints
+are required, and reversed ranges fail. Other dash and tilde glyphs fail.
+
+`csv_range = ":"` compares both endpoints of a CSV cell such as `3.5:6`
+with a printed range such as `3.5Œ6`. Declare the exact nonempty CSV separator;
+the printed separators are the same as for `range_part`. Both endpoints must
+match numerically, in order, without rounding. Missing endpoints, scalar cells,
+and reversed ranges fail. This rule cannot be combined with other notation rules.
+
+`list_values = true` compares a CSV pipe-separated set such as `1000|4000`
+with the complete set in that row's single mapped printed cell. Printed values
+use `|` by default; `list_separator = ","`, for example, declares a different
+literal separator. Whitespace around elements is ignored; order is immaterial.
+Missing, extra, duplicate, empty, or nonnumeric elements fail. The mapped cell
+must contain the whole set: neighboring rows or products are never searched.
+These rules are opt-in; existing maps and pass record format stay unchanged.
+
 HTTP 403 reports catalog unavailability with exit code 3; CI skips the PDF
 comparison and records the message in its summary. Mismatches still exit 1.
+
+HIWIN generators must have a map and a current pass record for verification and
+release. This requirement applies only to HIWIN for now; MISUMI generators
+without maps are not refused yet. Catalogs without a text layer may be listed
+in `tools/table-check-exempt.toml` with the generator id, source id, and reason.
+Exemptions are reported explicitly and do not count as comparison passes.
+
+
+MISUMI layouts can opt in to these table-map options (all coordinates are PDF
+page points):
+
+- `key_strip_prefix = "D"` removes exactly that literal prefix after matching
+  `row_pattern`; keys without it are rejected.
+- `key_x = [left, right]` bounds key origins when selectable heights or length
+  lists occupy the same column band.
+- `header_x = {counter_depth = [888.8, 889.6]}` selects a column header by its
+  x band rather than text, within its header y band. This is position-based,
+  edition-specific mapping; test it against recorded cells from the real page.
+  Include neighboring headers or anchors so midpoint column boundaries stay valid.
+- `region = [left, bottom, right, top]` selects side-by-side subgroups before
+  header detection; repeated headers at the same height require separate regions.
+- `merged_columns = ["L", "W"]` assigns values only within the horizontal
+  painted PDF rules enclosing each row at the median distinct body-text x origin
+  in that column. Missing enclosing rules fail. Increase `shared_distance` explicitly for tall cells.
+  This option uses pypdf vector paths, not page images. It currently requires
+  untransposed tables.
+- `[table.rules.COLUMN]` may declare `negate = true` to compare a stored
+  magnitude to a nonpositive printed number. A positive printed number fails.
+  `empty_dash = true` compares an empty CSV cell to a literal printed dash;
+  `empty_dash = "Š"` declares an edition's exact extracted dash glyph instead.
+  A printed number or missing cell fails. Without this option, empty cells
+  retain their existing skip behavior.
+
+Consecutive PDF text-show operators share a cursor until a text-positioning
+operator resets it. The extractor places those glyphs at their advanced origins
+and joins fragments within a cell. Horizontal glyphs are ordered by their actual
+x positions, including runs with negative advances. Split mantissa and `10` shows
+are assembled before a smaller raised adjacent exponent is attached; a distant
+number cannot supply an exponent. These extraction repairs require no map changes
+and retain table-check tool version 2 and existing pass record fingerprints.
+
+Additional cell rules are opt-in under `[table.rules.COLUMN]`:
+
+- `list_index = 0` selects the first CSV pipe-separated numeric element;
+  `list_count = 2` requires exactly two elements. Indices are zero-based and
+  order matters. Empty, duplicate, extra, missing, or nonnumeric elements fail.
+  Map separate printed columns with `value_templates` pointing to the same CSV
+  list, declaring the corresponding index and total count on each column.
+- `multiline = true` assembles all text baselines inside the horizontal drawn
+  rules enclosing the row at the median distinct body-text x origin in the
+  column, preferring origins inside the vertical rules around the header. If
+  none lie there, body origins resolve an overhanging header. Text is assembled
+  top to bottom and left to right. It requires an untransposed table and enclosing `table_rules`;
+  missing rules or empty cells fail. Other columns retain proximity selection.
+- `literal_suffix = "mm"` or `literal_prefix = "Depth "` requires that exact
+  literal and compares the remaining numeric text. The literal is case-sensitive
+  and preserves internal spaces; only outer cell whitespace is ignored.
+  Undeclared labels, other units, and extra text fail. These numeric affix rules
+  are alternatives to other numeric notation rules.
+
+The dash rule may additionally declare `csv_empty = "NONE"`. This requires
+that exact CSV sentinel and the exact declared printed dash, without whitespace
+or glyph normalization. A blank, number, other sentinel, or other dash fails.
+
+`printed_alternative = "()"` with `list_separator = "/"` compares a CSV pair
+such as `8/7` to exactly `8 (7)`. Both elements must match in order:
+numbers compare exactly without rounding; labels such as `M4` compare as exact
+literals. Repeated alternatives such as `M4/M4` are allowed. Missing, extra,
+swapped, or unequal alternatives fail. These rules apply only when declared
+under `[table.rules.COLUMN]`.
