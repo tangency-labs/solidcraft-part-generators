@@ -40,6 +40,8 @@ class ReleaseNotes(unittest.TestCase):
         self.assertIn("New packages: part.", notes)
         result = run_tool(self.root, "release", "--tag", "v9.0.0", "--notes", "missing.md")
         self.assertNotEqual(result.returncode, 0)
+        self.assertIn("release notes failed:", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
         self.assertFalse((self.root / "missing.md").exists())
 
     def test_tag_comparison_new_removed_unchanged_and_packages(self):
