@@ -5,6 +5,7 @@ edition_note = "2019 US dimensions and ordering rules for the modeled flange fam
 id = "S294"
 catalogue = "MISUMI FA 2019 US: round flanged supports, dimensions and availability tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf"
+sha256 = "af71631a8a4d0c34588635a8a0b31dbc641e9442df28106d4986620df39e3066"
 pages = "294-295; PDF page index 0"
 [[source]]
 id = "S900"
@@ -1844,18 +1845,21 @@ note = "Zero in long sleeve columns denotes unavailable, not a geometric dimensi
 id = "S296"
 catalogue = "MISUMI FA 2019 US: shaft support type and material tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf"
+sha256 = "c0de657b568c1b546b599c2ec8f6f5a1e93adab3c6c5e76a26d3924e2ceae25f"
 pages = "296-297; PDF page index 0"
 
 [[source]]
 id = "S298"
 catalogue = "MISUMI FA 2019 US: shaft support type and material tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0298.pdf"
+sha256 = "a7d9b171d6999fcc1e70d43900224a55850c9fbfb8aaac593678e9b1c42c81f3"
 pages = "298-299; PDF page index 0"
 
 [[source]]
 id = "S300"
 catalogue = "MISUMI FA 2019 US: shaft support type and material tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0300.pdf"
+sha256 = "316f18bd85c15bdeb91a485eba804243c63dfc9f5fdfb9e5a5a4f78623b5b406"
 pages = "300-301; PDF page index 0"
 
 # Ordering availability is transcribed separately from the dimensions table.
@@ -1866,6 +1870,7 @@ pages = "300-301; PDF page index 0"
 id = "S295"
 catalogue = "MISUMI FA 2019 US: Hex Socket Set Screw included alteration table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf"
+sha256 = "af71631a8a4d0c34588635a8a0b31dbc641e9442df28106d4986620df39e3066"
 pages = "295; PDF page index 0"
 
 [[dimension]]
@@ -3068,6 +3073,7 @@ page = "296: Standard and Long Sleeve dimensions table"
 id = "S297"
 catalogue = "MISUMI FA 2019 US: thick-sleeve MB accessory table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf"
+sha256 = "c0de657b568c1b546b599c2ec8f6f5a1e93adab3c6c5e76a26d3924e2ceae25f"
 pages = "297; PDF page index 0"
 
 [[dimension]]
