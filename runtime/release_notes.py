@@ -55,8 +55,14 @@ def render(root, target):
             result.check_returncode()
     old = snapshot(root, previous) if previous else {}
     new = snapshot(root, commit)
-    lines = [f"# Release {target}", "",
-             f"Compared with {previous}." if previous else "First release; all generators are listed.", ""]
+    lines = [f"# Release {target}", ""]
+    # What changed for users, written by hand and reviewed in the release pull request; read from the
+    # tagged commit, never the working tree.
+    summary = subprocess.run(["git", "-C", str(root), "show", f"{commit}:release-notes/{target}.md"],
+                             capture_output=True, text=True)
+    if summary.returncode == 0 and summary.stdout.strip():
+        lines += ["## What changed", "", summary.stdout.strip(), "", "## Generators", ""]
+    lines += [f"Compared with {previous}." if previous else "First release; all generators are listed.", ""]
     unchanged = 0
     empty = ("none", set(), set())
     for gid in sorted(old.keys() | new.keys()):
