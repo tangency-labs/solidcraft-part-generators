@@ -1,0 +1,122 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog reviewer"
+author = "Generator author"
+date = "2026-12-15"
+commit = "8ab6f30f06fbb803f3cfcbfdc56279651a76225c"
+sources_hash = "sha256:4166f8327f700bf59a113efa99028aa8750ed447a2f6ba9a18d7d10a20110cca"
+method = "Read supplied PNG pages and text layers; remeasured PDF vector endpoints; compared printed table cells. No SolidCraft build performed."
+
+[[row]]
+id = 1200
+verdict = "corrected"
+note = "U is now refused as not_modelled by reader and checker, including assemblies. Supplied p.53 Table 2-2-15 gives distinct U bolt and cap sizes; pp.56-59 do not print U counterbore diameter, depth or through-hole diameter. No U geometry sign-off is claimed."
+
+[[row]]
+id = 1201
+verdict = "agree"
+note = "Read p.46 block types, height/length ranges and top/bottom rail types."
+
+[[row]]
+id = 1202
+verdict = "agree"
+note = "Compared every egh.csv envelope and pattern cell against p.57 table (1), including merged SA/CA cells."
+
+[[row]]
+id = 1203
+verdict = "agree"
+note = "Compared Mxl and T in all five p.57 size rows; T remains a declared GAP."
+
+[[row]]
+id = 1204
+verdict = "agree"
+note = "Compared every egw.csv shared envelope and pattern cell against both p.58 and p.59."
+
+[[row]]
+id = 1205
+verdict = "agree"
+note = "Compared M, T and T1 for all five sizes on p.58; printed T1 is modeled."
+
+[[row]]
+id = 1206
+verdict = "agree"
+note = "Compared all five p.59 M diameters; drilling envelope is approximate."
+
+[[row]]
+id = 1207
+verdict = "agree"
+note = "Read 2-M/4-M and short-block C dashes on all three drawings."
+
+[[row]]
+id = 1208
+verdict = "corrected"
+note = "U is now refused as not_modelled by reader and checker, including assemblies. Supplied p.53 Table 2-2-15 gives distinct U bolt and cap sizes; pp.56-59 do not print U counterbore diameter, depth or through-hole diameter. No U geometry sign-off is claimed."
+
+[[row]]
+id = 1209
+verdict = "corrected"
+note = "Corrected stale note: p.56 Es=20 applies to standard lengths, not the nonstandard minimum. Re-derived hole count and E from Eq.2.2. Data and geometry unchanged."
+
+[[row]]
+id = 1210
+verdict = "agree"
+note = "Read p.46 range and p.56 maximum lengths, including stainless note 4."
+
+[[row]]
+id = 1211
+verdict = "agree"
+note = "Read p.45 note 4 and p.56 stainless rail note."
+
+[[row]]
+id = 1212
+verdict = "agree"
+note = "Read p.49 preload choices and stiffness, and p.54 tolerance dashes. EG15 ZB exists; p.49 recommends no greater than ZA below EG20."
+
+[[row]]
+id = 1213
+verdict = "corrected"
+note = "Corrected stale box-only approximation description to name measured EGH corners, EGW walls and printed T1. Ball grooves and end-cap contours remain approximate; no full profile match claimed."
+
+[[row]]
+id = 1214
+verdict = "agree"
+note = "10 mm spacing is an explicitly approximate illustration choice; no catalog guarantee."
+
+[[row]]
+id = 1215
+verdict = "agree"
+note = "1 mm transverse fitting envelope is explicitly approximate; G/H2 remain separate printed datums."
+
+[[row]]
+id = 1216
+verdict = "agree"
+note = "Read p.58 section and remeasured all A wall numeric cells from its PDF."
+
+[[row]]
+id = 1217
+verdict = "agree"
+note = "Read p.59 section and independently remeasured all B wall numeric cells."
+
+[[row]]
+id = 1218
+verdict = "agree"
+note = "Read p.57 top corner lines and remeasured run/drop and both uncertainty cells for all five sizes."
+
+[[row]]
+id = 1219
+verdict = "agree"
+note = "Read p.57 bottom corner lines and remeasured run/rise and both uncertainty cells for all five sizes."
+
+[[row]]
+id = 1220
+verdict = "agree"
+note = "Re-read with tools/table-check (pypdf text layer): both EGW15 H2 cells on pp.58-59 print 5.5 mm, as does EGH15 p.57."
+
+[[row]]
+id = 1221
+verdict = "agree"
+note = "Remeasured all wall widths/heights, uncertainties and axis ratios from pp.58-59 PDFs; all 70 numeric cells match."
+
+[[row]]
+id = 1222
+verdict = "agree"
+note = "Straight connectors are explicitly approximate replacements for drawn curves; no radius guarantee."

@@ -317,7 +317,7 @@ size; dimension and centre lines are thinner. Start with a generous rectangle ar
 SC_CLI=<solidcraft-cli> tools/proof <CODE>
 ```
 
-Use a real ordering code, such as `HFS5-2020-500`. It needs `pip install pypdf pypdfium2 pillow` (BSD, Apache-2.0, HPND: never
+Use a real ordering code, such as `HFS5-2020-500`. It needs `pip install -r requirements-proof.txt` (BSD, Apache-2.0, HPND: never
 PyMuPDF, which is AGPL) and a Chromium or Chrome (`CHROME=<path>`, else one on PATH or Playwright's cached browser). The command:
 
 1. Inserts the code in SolidCraft through the generator's design (`generator.insert`), the way a user gets it.
