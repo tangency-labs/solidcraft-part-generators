@@ -2,65 +2,29 @@
 
 All five dimensional source PDFs are present in the cache. CSV data, runtime and tests are unchanged. Version remains 0.1.0 because this generator is new on the branch.
 
-A clean pass record is blocked by the comparisons below. No unequal printed values are equated. The map now declares 107 `csv_range = ":"` rules, comparing both endpoints without rounding. This resolves 105 range findings. Slash-separated alternatives and NONE versus a printed dash remain strict comparison failures, not confirmed numeric defects. The second pass adds 257 mappings using the enclosing drawn rules to extend each column’s body band; repeated keys still fail rather than borrowing another row.
+The map declares exact #118 notation rules on the 38 affected row/column mappings: 21 literal `NONE`/`Š` sentinel pairs and 17 ordered slash/parenthesized alternatives. No other comparisons are loosened. Existing colon ranges still compare both endpoints without rounding. CSV data and runtime are unchanged.
 
-Remaining comparison categories: 17 alternatives, 2 underscore, 21 sentinel dash, 1 numeric mismatch, 12 merged bore. All 53 cells are listed below with row identity, printed page, and selected PDF coordinate band. The 268 unchecked selection diagnostics are listed separately; they are not passes.
+Expected remaining comparison categories after applying these rules: 2 underscore glyphs, 1 numeric mismatch, and 12 shared bore cells. All 15 are listed below with row identity, CSV and printed values, page, and PDF coordinates. The 268 unchecked selection diagnostics are listed separately and are not passes. No pass record is written while findings remain.
 
 | CSV | Row | Column | Ours | Printed | Page | PDF coordinates |
 |---|---|---|---|---|---|---|
-| data/slit-standard.csv | D=8, B=8 | X | 8/7 | 8 (7) | 332 | x=289.754; body y=390.317..426.108 |
-| data/slit-standard.csv | D=8, B=10 | M | M4/M4 | M4 (M4) | 332 | x=172.154; body y=390.317..426.108 |
-| data/slit-standard.csv | D=8, B=10 | d | 4.5/3.4 | 4.5 (3.4) | 332 | x=202.118; body y=390.317..426.108 |
-| data/slit-standard.csv | D=8, B=10 | R | 3.75/3 | 3.75 (3) | 332 | x=231.200; body y=390.317..426.108 |
-| data/slit-standard.csv | D=8, B=10 | X | 8/7 | 8 (7) | 332 | x=289.754; body y=390.317..426.108 |
 | data/slit-standard.csv | D=18, B=10 | Z | 13:14 | 13_14 | 332 | x=348.386; body y=211.359..238.202 |
 | data/slit-standard.csv | D=18, B=12 | Z | 13:14 | 13_14 | 332 | x=348.386; body y=211.359..238.202 |
-| data/slit-standard.csv | D=20, B=15 | D1 | 45/40 | 45 (40) | 332 | x=142.572; body y=175.567..211.359 |
-| data/slit-standard.csv | D=20, B=15 | M | M6/M5 | M6 (M5) | 332 | x=172.154; body y=175.567..211.359 |
-| data/slit-standard.csv | D=20, B=15 | d | 6.6/5.5 | 6.6 (5.5) | 332 | x=202.118; body y=175.567..211.359 |
-| data/slit-standard.csv | D=20, B=15 | R | 6/4.5 | 6 (4.5) | 332 | x=231.200; body y=175.567..211.359 |
-| data/slit-standard.csv | D=20, B=15 | X | 15/14 | 15 (14) | 332 | x=289.754; body y=175.567..211.359 |
-| data/slit-standard.csv | D=20, B=15 | Y | 8/7 | 8 (7) | 332 | x=319.052; body y=175.567..211.359 |
-| data/slit-standard.csv | D=25, B=15 | D1 | 50/45 | 50 (45) | 332 | x=142.572; body y=148.723..175.567 |
-| data/slit-standard.csv | D=25, B=15 | M | M6/M5 | M6 (M5) | 332 | x=172.154; body y=148.723..175.567 |
-| data/slit-standard.csv | D=25, B=15 | d | 6.6/5.5 | 6.6 (5.5) | 332 | x=202.118; body y=148.723..175.567 |
-| data/slit-standard.csv | D=25, B=15 | R | 6/4.5 | 6 (4.5) | 332 | x=231.200; body y=148.723..175.567 |
-| data/slit-standard.csv | D=25, B=15 | X | 18/17 | 18 (17) | 332 | x=289.754; body y=148.723..175.567 |
-| data/slit-standard.csv | D=25, B=15 | Y | 10/7 | 10 (7) | 332 | x=319.052; body y=148.723..175.567 |
-| data/slit-standard.csv | D=80, B=32 | Z | NONE | Š | 332 | x=348.386; body y=86.088..95.036 |
-| data/through-holes.csv | D=8, B=15 | M1 | NONE | Š | 338 | x=387.374; body y=452.541..480.888 |
-| data/through-holes.csv | D=10, B=15 | M1 | NONE | Š | 338 | x=387.374; body y=424.195..452.541 |
 | data/through-holes.csv | D=13, B=15 | S | 6.6 | 5.5 | 338 | x=342.938; body y=374.589..395.849 |
-| data/through-holes.csv | D=13, B=15 | M1 | NONE | Š | 338 | x=387.374; body y=374.589..395.849 |
-| data/through-holes.csv | D=20, B=20 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/through-holes.csv | D=20, B=25 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/through-holes.csv | D=20, B=30 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/through-holes.csv | D=25, B=20 | M1 | NONE | Š | 338 | x=387.374; body y=254.116..289.549 |
-| data/through-holes.csv | D=25, B=25 | M1 | NONE | Š | 338 | x=387.374; body y=254.116..289.549 |
-| data/through-holes.csv | D=25, B=30 | M1 | NONE | Š | 338 | x=387.374; body y=254.116..289.549 |
-| data/through-holes.csv | D=35, B=15 | M1 | NONE | Š | 338 | x=387.374; body y=197.423..225.770 |
-| data/through-holes.csv | D=35, B=20 | M1 | NONE | Š | 338 | x=387.374; body y=197.423..225.770 |
-| data/through-holes.csv | D=35, B=25 | M1 | NONE | Š | 338 | x=387.374; body y=197.423..225.770 |
-| data/through-holes.csv | D=35, B=30 | M1 | NONE | Š | 338 | x=387.374; body y=197.423..225.770 |
-| data/through-holes.csv | D=18, B=20 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/through-holes.csv | D=18, B=25 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/through-holes.csv | D=18, B=30 | M1 | NONE | Š | 338 | x=387.374; body y=289.549..332.069 |
-| data/slit-standard.csv | D=60, B=22 | Z | NONE | Š | 332 | x=348.386; body y=77.140..103.984 |
-| data/slit-standard.csv | D=100, B=36 | Z | NONE | Š | 332 | x=348.386; body y=77.140..103.984 |
 | data/through-holes.csv | D=20, B=10 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=12 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=15 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=20 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=25 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=30 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
-| data/through-holes.csv | D=40, B=18 | M1 | NONE | Š | 338 | x=387.374; body y=169.077..247.029 |
-| data/through-holes.csv | D=50, B=22 | M1 | NONE | Š | 338 | x=387.374; body y=169.077..247.029 |
 | data/through-holes.csv | D=18, B=10 | D | 18 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=18, B=12 | D | 18 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=18, B=15 | D | 18 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=18, B=20 | D | 18 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=18, B=25 | D | 18 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=18, B=30 | D | 18 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
+
+The full cached-PDF rerun and unit suite are queued for a build machine. Direct comparison checks confirm all 38 declared pairs pass and reject altered printed values. The expected remaining counts below retain the previous PDF extraction results; a fresh PDF run must confirm them.
 
 ## Unchecked cells
 
@@ -341,20 +305,10 @@ Through-hole D=18 and D=20: the bore cell prints both 18 and 20; literal concate
 
 The five *-common.csv files contain drawing annotations, tolerances, formulas and accessory counts rather than keyed dimension-table rows; they are unchecked by this map. The *-types.csv files contain materials, finishes and availability metadata, not dimension rows; they are unchecked. migration.csv is an ordering-code audit, not a dimensional PDF source. slit-not-modeled.csv records exclusions and refusal reasons, not dimensions. Availability flags, type lists, uncertainty and ordering-conflict metadata are not compared.
 
-Remaining work: resolve the rule limitations below before alternatives and sentinel dashes can pass; resolve remaining unchecked key selections and review the numeric discrepancies against the cited drawn bounds. Then rerun the comparison and --verify. Runtime and CSV changes are outside this change’s authorized scope.
-
-Geometry sampling remains capped at 200 codes for 271 recipe rows. Missing checks/ blocks lint and index publication; geometry checks and public proofs must run in CI or on a build machine.
-
 ## Rule review against the current implementation
 
-- `csv_range = ":"` validates both endpoints of each mapped colon range.
-  The two underscore cells below remain findings; no glyph substitution is made.
-- `list_index` splits CSV text on `|` only and requires distinct numeric members.
-  Slash values, thread strings, and repeated alternatives such as `M4/M4` fail.
-  It also does not select parenthesized printed alternatives. Missing: explicit
-  per-part selection on both sides preserving threads, duplicates and order.
-- `empty_dash = "Š"` maps the printed glyph to an empty CSV value, not `NONE`.
-  A literal sentinel-to-dash mapping is unavailable. These remain findings.
+- The shared bore cell on page 338 prints `18 20` for both sizes. Ordinary extraction concatenates the same-line fragments as `1820`. `merged_columns` bounds the candidates to their painted cell but does not interpret multiple members. `multiline` also joins same-line fragments without a separator; separate lines become `18 20`, which is still not a scalar bore. `list_index` selects only from a pipe-separated CSV list, not from the printed cell; `list_separator` does not change that behavior. The key is B, not D, in these mappings, so changing key selection would not validate D. No existing option checks exact membership of this shared printed cell. The 12 findings remain rather than accepting a substring or another cell. Runtime changes are outside this task.
+- `csv_empty = "NONE"` with `empty_dash = "Š"` applies only to the 21 affected sentinel cells. `printed_alternative = "()"` with `list_separator = "/"` applies only to the 17 affected alternatives, retaining order, duplicates, and thread literals.
 - The positioned extraction reports `13_14` at (342.5764, 226.6834) on page 332.
   Its text-show bytes are `31 33 5F 31 34`, font
   `/QDKFTV+HelveticaNeue-Condensed`, WinAnsi encoding with Differences only for
@@ -371,4 +325,7 @@ Geometry sampling remains capped at 200 codes for 271 recipe rows. Missing check
   substituting values from adjacent ruled cells.
 
 The numeric S discrepancy remains a finding, as do all unequal comparisons
-listed above. No pass record is manufactured while findings remain.
+listed above. The two Z cells print an underscore, not an authorized range glyph;
+the S cell prints 5.5 while CSV records 6.6. Their coordinates are in the table. No pass record is manufactured while findings remain.
+
+Geometry sampling remains capped at 200 codes for 271 recipe rows. Missing checks/ blocks lint and index publication; geometry checks and public proofs must run in CI or on a build machine. Version remains 0.1.0 because this generator is absent from origin/main.

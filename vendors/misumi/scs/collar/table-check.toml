@@ -220,6 +220,10 @@ anchors = ["Type", "R", "W"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.X]
+printed_alternative = "()"
+list_separator = "/"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -257,6 +261,22 @@ anchors = ["Type", "W"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.d]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.R]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.X]
+printed_alternative = "()"
+list_separator = "/"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1167,6 +1187,30 @@ anchors = ["Type", "W"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.D1]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.M]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.d]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.R]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.X]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.Y]
+printed_alternative = "()"
+list_separator = "/"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1277,6 +1321,30 @@ anchors = ["Type", "W"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.D1]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.M]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.d]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.R]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.X]
+printed_alternative = "()"
+list_separator = "/"
+
+[table.rules.Y]
+printed_alternative = "()"
+list_separator = "/"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -1545,6 +1613,10 @@ anchors = ["Type", "M", "d", "R", "W"]
 "Y" = "Y"
 "Z" = "Z"
 
+
+[table.rules.Z]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -4280,6 +4352,10 @@ anchors = ["Type", "D1", "W", "X", "S", "P"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4441,6 +4517,10 @@ anchors = ["Type", "W", "X"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -4726,6 +4806,10 @@ anchors = ["Type", "W", "Y"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5129,6 +5213,10 @@ anchors = ["D", "Type", "W"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5171,6 +5259,10 @@ anchors = ["D", "Type", "W"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5213,6 +5305,10 @@ anchors = ["D", "Type", "W"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5332,6 +5428,10 @@ anchors = ["Type", "W", "Y"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5374,6 +5474,10 @@ anchors = ["Type", "W", "Y"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5416,6 +5520,10 @@ anchors = ["Type", "W", "Y"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5612,6 +5720,10 @@ anchors = ["Type"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5653,6 +5765,10 @@ anchors = ["Type"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5694,6 +5810,10 @@ anchors = ["Type"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -5735,6 +5855,10 @@ anchors = ["Type"]
 [table.rules]
 "B" = {literal_prefix = "*"}
 
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -6049,6 +6173,10 @@ anchors = ["D", "Type", "W"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -6091,6 +6219,10 @@ anchors = ["D", "Type", "W"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -6133,6 +6265,10 @@ anchors = ["D", "Type", "W"]
 
 [table.rules.Z]
 csv_range = ":"
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/shoulder.csv"
 source = "US347"
@@ -8275,6 +8411,10 @@ anchors = ["D", "B", "D1", "M", "d", "R", "W", "X", "Y", "Type"]
 [table.columns]
 "Z" = "Z"
 
+
+[table.rules.Z]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/slit-standard.csv"
 source = "US332"
@@ -8405,6 +8545,10 @@ anchors = ["D", "B", "D1", "M", "d", "R", "W", "X", "Y", "Type"]
 [table.columns]
 "Z" = "Z"
 
+
+[table.rules.Z]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/split-standard.csv"
 source = "US334"
@@ -10026,6 +10170,10 @@ anchors = ["D", "B", "D1", "M", "d", "R", "X", "Y", "Z", "S", "P", "Type", "W"]
 [table.rules.B]
 literal_prefix = "*"
 
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
@@ -10055,6 +10203,10 @@ anchors = ["D", "B", "D1", "M", "d", "R", "W", "X", "Y", "Z", "S", "P", "Type"]
 [table.rules.B]
 literal_prefix = "*"
 
+
+[table.rules.M1]
+empty_dash = "Š"
+csv_empty = "NONE"
 [[table]]
 csv = "data/through-holes.csv"
 source = "US338"
