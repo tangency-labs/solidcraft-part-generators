@@ -119,6 +119,32 @@ class CellOptionsTests(unittest.TestCase):
         self.assertEqual(table_rows(cells, spec, rules, walls)['A']['value'],
                          'Material')
 
+    def test_walls_rule_still_refuses_empty_cell_under_overhanging_header(self):
+        spec, cells, rules = self.overhanging_header()
+        # Row B owns a drawn value cell (60..70) between the column walls, with no text.
+        cells = cells + [(10, 65, 'B')]
+        rules = rules + [(50, 90, 60), (0, 50.25, 62)]
+        walls = [(0, 55, 110), (50, 55, 110), (90, 55, 110)]
+        spec['row_pattern'] = '[AB]'
+        for multiline in (False, True):
+            with self.subTest(multiline=multiline):
+                spec['rules'] = {'value': {'multiline': True}} if multiline else {}
+                with self.assertRaisesRegex(ValueError, 'empty ruled cell'):
+                    table_rows(cells, spec, rules, walls)
+
+    def test_walls_rule_does_not_fill_empty_cell_from_wrapped_neighbor(self):
+        spec = self.spec({'multiline': True})
+        spec['shared_distance'] = 30
+        # The mapped column (walls 40..60) is empty; only the neighbor holds wrapped text.
+        cells = [(10, 100, 'Model No.'), (50, 100, 'Value'),
+                 (100, 100, 'Neighbor'), (10, 80, 'A'),
+                 (65, 96, 'Wrapped'), (66, 95, 'neighbor'), (67, 94, 'text')]
+        spec['anchors'] = ['Neighbor']
+        rules = [(40, 90, 60), (40, 90, 90), (60, 90, 78), (60, 90, 82)]
+        walls = [(40, 60, 110), (60, 60, 110), (90, 60, 110)]
+        with self.assertRaisesRegex(ValueError, 'empty ruled cell for Value'):
+            table_rows(cells, spec, rules, walls)
+
     def test_overhanging_header_with_vertical_rules(self):
         spec, cells, rules = self.overhanging_header()
         walls = [(0, 60, 110), (50, 60, 110), (90, 60, 110)]
