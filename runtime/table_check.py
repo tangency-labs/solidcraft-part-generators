@@ -81,9 +81,6 @@ def alternative_values(value, separator=None):
 
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
-<<<<<<< HEAD
-    value = re.sub(r'\s+', '', str(value))
-=======
     if 'csv_range' in rule:
         return range_values(value)
     if 'literal_prefix' in rule or 'literal_suffix' in rule:
@@ -142,7 +139,6 @@ def printed_value(value, rule):
         if ISO_COARSE.get(size) is None or normalize(m.group(2)) != normalize(ISO_COARSE[size]):
             return ('not the coarse pitch', value)
         return normalize('M' + size)
->>>>>>> origin/main
     if rule.get('parenthetical_maximum'):
         # The leading dimension excludes the separately printed maximum with seals.
         match = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)\([0-9]+(?:\.[0-9]+)?\)', value)
@@ -482,11 +478,7 @@ def table_rows(cells, spec, rules=(), vertical_rules=()):
     for header in set(headers.values()) | set(spec.get('anchors', [])) | {spec.get('key_header', 'Model No.')}:
         band = positional.get(header[1:]) if header.startswith('@') else None
         hits = [(x, y) for x, y, text in cells
-<<<<<<< HEAD
-                if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or (header == spec.get('key_header', 'Model No.') and header not in spec.get('header_bands', {}))) and normalize(text) == normalize(header)]
-=======
                 if (spec.get('header_bands', {}).get(header, [low, high])[0] <= y <= spec.get('header_bands', {}).get(header, [low, high])[1] or (header == spec.get('key_header', 'Model No.') and header not in spec.get('header_bands', {}))) and ((band[0] <= x < band[1]) if band else normalize(text) == normalize(header))]
->>>>>>> origin/main
         if len(hits) != 1:
             raise ValueError(f'header {header!r}: expected one origin, found {len(hits)}; set header_y')
         centers[header] = hits[0][0]
