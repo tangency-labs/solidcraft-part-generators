@@ -27,3 +27,22 @@ QHH25CA2R640C	p.94: interchangeable block requires Z0/ZA and C/H/P; assembly req
 HGR25R640C	`HGR25R640C` is not a HIWIN QH guideway ordering code
 QHH20HBZAC	pp.103-106: this block/load/mounting combination is not listed
 QHR20R99C	p.95 table 2-5-3: rail length must be 100-4000 mm
+HGR15R1600C	`HGR15R1600C` is not a HIWIN QH guideway ordering code
+HGR20R1600C	`HGR20R1600C` is not a HIWIN QH guideway ordering code
+HGR25R1600C	`HGR25R1600C` is not a HIWIN QH guideway ordering code
+HGR30R1640C	`HGR30R1640C` is not a HIWIN QH guideway ordering code
+HGR35R1640C	`HGR35R1640C` is not a HIWIN QH guideway ordering code
+HGR45R1620C	`HGR45R1620C` is not a HIWIN QH guideway ordering code
+HGR15R100C	`HGR15R100C` is not a HIWIN QH guideway ordering code
+HGR25R4000H	`HGR25R4000H` is not a HIWIN QH guideway ordering code
+HGR45R150C	`HGR45R150C` is not a HIWIN QH guideway ordering code
+HGR30R200P	`HGR30R200P` is not a HIWIN QH guideway ordering code
+HGR25R1600H+E2	`HGR25R1600H+E2` is not a HIWIN QH guideway ordering code
+HGR25R1600H+ZZ	`HGR25R1600H+ZZ` is not a HIWIN QH guideway ordering code
+HGR25R99H	`HGR25R99H` is not a HIWIN QH guideway ordering code
+HGR25R4001H	`HGR25R4001H` is not a HIWIN QH guideway ordering code
+HGR25R101C	`HGR25R101C` is not a HIWIN QH guideway ordering code
+HGR30R1600H	`HGR30R1600H` is not a HIWIN QH guideway ordering code
+HGR25T1600H	`HGR25T1600H` is not a HIWIN QH guideway ordering code
+HGR25R1600EH	`HGR25R1600EH` is not a HIWIN QH guideway ordering code
+HGR25R1600H+RC	`HGR25R1600H+RC` is not a HIWIN QH guideway ordering code
