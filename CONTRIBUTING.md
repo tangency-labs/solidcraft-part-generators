@@ -217,7 +217,9 @@ page. Only an exact, cited pair in `data/conflicts.csv` exempts a conflict.
 
 The license guard in `runtime/license_guard.py` rejects GPL/AGPL PDF imports
 and workflow pip installs; keep its dependency list centralized. Use `pypdf`
-for text extraction. Offline parser tests do not require the PDF dependency.
+for text extraction, at the exact version in `requirements-proof.txt`: the table check reads text
+positions, and versions differ (6.4.1 and 7.3.0 split some MISUMI and HIWIN cells differently), so
+`table-check.yml` installs that same version. Offline parser tests do not require the PDF dependency.
 
 Before pushing a mapped generator's data change, maintainers run
 `tools/table-check --cache DIR` against their local catalog cache and commit the
