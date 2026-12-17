@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Fit generator previews to the package byte limit without resizing."""
+import argparse
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from runtime.preview_fit import PREVIEW_BYTE_LIMIT, fit
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='report oversized previews without writing')
+    parser.add_argument('generators', nargs='+', type=Path, help='generator directories containing preview.png')
+    args = parser.parse_args()
+    failed = False
+    for directory in args.generators:
+        path = directory / 'preview.png'
+        try:
+            before, after = fit(path, check=args.check)
+            over = after >= PREVIEW_BYTE_LIMIT
+            print(f'{path}: {before} -> {after} bytes' + (' (over limit)' if over else ''))
+            failed |= over
+        except (OSError, ValueError) as error:
+            print(str(error), file=sys.stderr)
+            failed = True
+    return int(failed)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
