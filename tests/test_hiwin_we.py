@@ -1,4 +1,5 @@
 """Offline catalogue groundwork; these tests make no geometry claim."""
+from runtime.preview_fit import PREVIEW_BYTE_LIMIT
 import re
 import importlib.util
 from pathlib import Path
@@ -289,7 +290,7 @@ class RailRecipe(unittest.TestCase):
         for path in package.rglob('*'):
             # Rendered images and their check records have their own limits; this bounds the sources.
             if path.is_file() and path.suffix != '.png' and '__pycache__' not in path.parts:
-                self.assertLess(path.stat().st_size, 200 * 1024, str(path.relative_to(package)))
+                self.assertLess(path.stat().st_size, PREVIEW_BYTE_LIMIT, str(path.relative_to(package)))
 
 
 class RailMeasurements(unittest.TestCase):
