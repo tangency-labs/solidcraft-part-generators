@@ -12,6 +12,8 @@ class FlangeDatum(unittest.TestCase):
                              support.SQUARE_AVAILABILITY, support.THICK_SQUARE_AVAILABILITY):
             for typ, sizes in availability.items():
                 for size in sizes:
+                    if typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                        continue
                     part = support.parse(typ+size)
                     half = float(part.spec['flange_d'])/2
                     for axis in (1, 2):

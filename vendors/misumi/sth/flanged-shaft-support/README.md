@@ -7,7 +7,7 @@ pp.294–297. Status: needs review. Not made, endorsed or checked by MISUMI.
 ## Coverage
 
 Four recipes cover the ordering types listed in `generator.toml`. Examples:
-`STHRB12`, `STHSB12`, `STHRBN12`, `STHSBN12`. Availability follows each
+`STHRB12`, `STHSB12`, `STHRBN15`, `STHSBN15`. Availability follows each
 printed type/size table, including long-sleeve restrictions, aluminum finish
 restrictions and the starred tapped-mounting sizes. The optional `-MB` suffix
 records supplied screws; it does not add screw geometry.
@@ -58,11 +58,12 @@ The standard family's tapped mounting option is separately labeled `M1`
 on p.294; its type suffix `T` does not apply to the thick families. The
 ordering and MB screw notes on pp.295 and 297 do not supply missing d1 values.
 
-The thick table leaves d1 blank at sizes 10, 12, and 13. Those data cells
-remain empty. Their drawn mounting holes are labeled "(appearance, approximate)"
-and use a design-only estimate of 0.12 times P, independently of size 8's
-printed 3.5 mm. Neither the checker nor the proof dimension table checks
-these estimated diameters. Count and center locations retain their checks.
-The printed merged values 5.5, 6.6, and 9 for subsequent size groups remain
-catalog dimensions. Visual confirmation of the PDF and a clean table-check
-record are still required before release.
+The thick table prints a blank merged d1 cell spanning sizes 10, 12, and 13
+(S296 p.296; `data/conflicts.csv`, d1-gap). Codes requiring that diameter,
+including MB alterations, are refused. No diameter is estimated or borrowed.
+The round, square, and compact drawings share this table; compact types
+remain outside the modeled scope. The table-check map checks every printed
+d1 group and declares the blank group unchecked because exact blank
+comparisons are unsupported. Printed diameters at size 8 and sizes 15–50
+remain checked. Catalog rendering is unavailable locally; drawn rules and
+positioned text confirm the merged cell boundaries.

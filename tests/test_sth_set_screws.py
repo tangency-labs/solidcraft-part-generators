@@ -25,6 +25,8 @@ class SetScrews(unittest.TestCase):
     def test_each_hole_dimension_fails_independently(self):
         for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY | s.SQUARE_AVAILABILITY | s.THICK_SQUARE_AVAILABILITY).items():
             for size in sizes:
+                if typ in (s.THICK_TYPES | s.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                    continue
                 part = s.parse(typ+size)
                 faces = tap_faces(part)
                 self.assertTrue(all(r[0] is True for r in c.set_screw_rows(part, faces).rows), part.code)

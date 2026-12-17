@@ -88,12 +88,17 @@ class STHRealReplies(unittest.TestCase):
     def test_real_parts_pass(self):
         self.assertEqual(set(FIXTURES), {'STHRB12', 'STHSB12', 'STHRBN12', 'STHSBN12'})
         for code in FIXTURES:
+            if code in ('STHRBN12', 'STHSBN12'):
+                with self.assertRaisesRegex(ValueError, 'd1-gap'): replay(code)
+                continue
             with self.subTest(code=code):
                 self.assertFalse([r for r in replay(code) if r[0] is False])
         self.assertLess((Path(__file__).parent/'fixtures/sth_real_replies.json').stat().st_size, 200_000)
 
     def test_every_measured_row_detects_a_damaged_feature(self):
         for code, fixture in FIXTURES.items():
+            if code in ('STHRBN12', 'STHSBN12'):
+                continue
             passing = {r[1] for r in replay(code) if r[0] is True}
             detected = set()
             variants = dict(mutations(fixture['replies']))
@@ -102,8 +107,6 @@ class STHRealReplies(unittest.TestCase):
                     failed = {r[1] for r in replay(code, variants[feature]) if r[0] is False}
                     # Extra failures are allowed only for rows sharing this
                     # feature, explicitly listed alongside each mutation.
-                    # Historical replies include undimensioned thick d1 diameters.
-                    # They are now GAPs, while count and position remain checked.
                     self.assertEqual(failed, set(expected) & passing)
                     detected.update(failed)
             self.assertEqual(passing - detected, set(), code)

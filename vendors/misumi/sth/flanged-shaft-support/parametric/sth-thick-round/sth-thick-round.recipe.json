@@ -128,7 +128,7 @@
         ],
         "axis": "X",
         "operation": "cut",
-        "name": "MountingHole1 (appearance, approximate)"
+        "name": "MountingHole1"
       }
     },
     {
@@ -143,7 +143,7 @@
         ],
         "axis": "X",
         "operation": "cut",
-        "name": "MountingHole2 (appearance, approximate)"
+        "name": "MountingHole2"
       }
     },
     {
@@ -158,7 +158,7 @@
         ],
         "axis": "X",
         "operation": "cut",
-        "name": "MountingHole3 (appearance, approximate)"
+        "name": "MountingHole3"
       }
     },
     {
@@ -173,7 +173,7 @@
         ],
         "axis": "X",
         "operation": "cut",
-        "name": "MountingHole4 (appearance, approximate)"
+        "name": "MountingHole4"
       }
     },
     {
@@ -286,82 +286,6 @@
           "param:length": "16",
           "param:tap_d": "3",
           "param:tap_at": "10",
-          "suppress:SetScrew2_Upper": true,
-          "suppress:SetScrew2_Lower": true
-        }
-      }
-    },
-    {
-      "command": "config.row",
-      "params": {
-        "name": "10",
-        "values": {
-          "param:sleeve_d": "20",
-          "param:flange_d": "38",
-          "param:flange_t": "5",
-          "param:pitch": "30",
-          "param:hole_d": "3.6",
-          "param:bore_d": "10",
-          "param:length": "20",
-          "param:tap_d": "3",
-          "param:tap_at": "12",
-          "suppress:SetScrew2_Upper": true,
-          "suppress:SetScrew2_Lower": true
-        }
-      }
-    },
-    {
-      "command": "config.row",
-      "params": {
-        "name": "12",
-        "values": {
-          "param:sleeve_d": "22",
-          "param:flange_d": "40",
-          "param:flange_t": "6",
-          "param:pitch": "32",
-          "param:hole_d": "3.84",
-          "param:bore_d": "12",
-          "param:length": "24",
-          "param:tap_d": "4",
-          "param:tap_at": "15",
-          "suppress:SetScrew2_Upper": true,
-          "suppress:SetScrew2_Lower": true
-        }
-      }
-    },
-    {
-      "command": "config.row",
-      "params": {
-        "name": "12L",
-        "values": {
-          "param:sleeve_d": "22",
-          "param:flange_d": "40",
-          "param:flange_t": "6",
-          "param:pitch": "32",
-          "param:hole_d": "3.84",
-          "param:bore_d": "12",
-          "param:length": "30",
-          "param:tap_d": "4",
-          "param:tap_at": "15",
-          "suppress:SetScrew2_Upper": true,
-          "suppress:SetScrew2_Lower": true
-        }
-      }
-    },
-    {
-      "command": "config.row",
-      "params": {
-        "name": "13",
-        "values": {
-          "param:sleeve_d": "24",
-          "param:flange_d": "42",
-          "param:flange_t": "6",
-          "param:pitch": "34",
-          "param:hole_d": "4.08",
-          "param:bore_d": "13",
-          "param:length": "26",
-          "param:tap_d": "4",
-          "param:tap_at": "16",
           "suppress:SetScrew2_Upper": true,
           "suppress:SetScrew2_Lower": true
         }

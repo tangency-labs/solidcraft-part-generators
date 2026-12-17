@@ -51,11 +51,11 @@ class Support:
                     surface="Black Oxide" if black else "Unspecified")
     @property
     def mounting_d(self):
-        if self.thick and not self.spec['hole_d']:
-            return float(self.spec['pitch'])*0.12  # Appearance only; not a printed d1.
         return float(MOUNTING_TAPS[self.size]['thread_d'] if self.part_type.endswith('T') else self.spec['hole_d'])
     @property
     def spec(self): return (THICK_SQUARE_SIZES if self.part_type in THICK_SQUARE_TYPES else SQUARE_SIZES if self.square else THICK_SIZES if self.thick else SIZES)[self.size]
+D1_GAP = 'd1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)'
+
 def parse(code, **opts):
     code = code.strip().upper()
     if code.startswith(('E-', 'C-')):
@@ -75,6 +75,8 @@ def parse(code, **opts):
             raise ValueError('size not listed in 2019 US p.296')
         if size not in THICK_SQUARE_AVAILABILITY[typ]:
             raise ValueError('type/size not available in 2019 US p.296 Available Types table')
+        if not THICK_SQUARE_SIZES[size]['hole_d']:
+            raise ValueError(D1_GAP)
         return Support(code, typ, size, 'MB' if separator else 'NONE')
     if typ in SQUARE_TYPES:
         if size not in SQUARE_SIZES:
@@ -87,6 +89,8 @@ def parse(code, **opts):
             raise ValueError('size not listed in 2019 US p.296')
         if size not in THICK_AVAILABILITY[typ]:
             raise ValueError('type/size not available in 2019 US p.296 Available Types table; aluminum only starred *2 sizes; long sleeve only *1 sizes')
+        if not THICK_SIZES[size]['hole_d']:
+            raise ValueError(D1_GAP)
         return Support(code, typ, size, 'MB' if separator else 'NONE')
     if typ not in TYPES:
         if typ in KNOWN_TYPES:

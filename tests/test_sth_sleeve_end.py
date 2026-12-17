@@ -13,6 +13,8 @@ class SleeveEnd(unittest.TestCase):
                              support.SQUARE_AVAILABILITY, support.THICK_SQUARE_AVAILABILITY):
             for typ, sizes in availability.items():
                 for size in sizes:
+                    if typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                        continue
                     yield support.parse(typ+size)
 
     def test_probe_is_on_annulus_for_every_size_and_length(self):
@@ -41,7 +43,7 @@ class SleeveEnd(unittest.TestCase):
                     self.assertEqual(row[5], part.spec['source']+' p.'+part.spec['page'])
 
     def test_actual_probe_result_is_used_for_round_and_square(self):
-        for code in ('STHRB12', 'STHSB12', 'STHRBN12', 'STHSBN12'):
+        for code in ('STHRB12', 'STHSB12', 'STHRBN15', 'STHSBN15'):
             part = support.parse(code)
             results = [{}, {'faces': []}, {'distance_mm': 6}]
             if part.square:

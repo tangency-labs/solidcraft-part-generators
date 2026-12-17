@@ -19,6 +19,8 @@ class PrintedCoverage(unittest.TestCase):
             for typ, sizes in availability.items():
                 for size in sizes:
                     for suffix in ('', '-MB'):
+                        if typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                            continue
                         part = support.parse(typ+size+suffix)
                         with self.subTest(code=part.code):
                             self.verify(part)

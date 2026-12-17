@@ -31,10 +31,12 @@ fn resolve(fields) {
     if !available.contains(size) {
         refuse("invalid", "type/size not available in 2019 US p.296 Available Types table");
     }
+    if size == "10" || size == "12" || size == "13" {
+        refuse("not_modelled", "d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)");
+    }
     let material = table("thick_square_types", typ, "material");
     let surface = table("thick_square_types", typ, "surface");
     let desc = "MISUMI 2019 US p.296; H7 bore. Set-screw taps are nominal M cylinders through the sleeve wall; thread helices not modeled. Not made, endorsed or checked by MISUMI.";
-    if size == "10" || size == "12" || size == "13" { desc += " Mounting holes (appearance, approximate): d1 is not printed for thick sizes 10, 12, and 13."; };
     if typ.ends_with("T") { desc += " Mounting threads are nominal cylinders; helices not modeled (M1, US p.296)."; }
     if ordering.len() == 2 {
         let screw_d = table("thick_square_sizes", size, "thread_d").to_string();

@@ -20,6 +20,8 @@ class FrontCalibration(unittest.TestCase):
                 row = proof.CALIBRATION[family]
                 for typ, sizes in types.items():
                     for size in sizes:
+                        if typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                            continue
                         part = support.parse(typ+size)
                         spec = proof.drawing(part.code)
                         cal = spec['calibration']

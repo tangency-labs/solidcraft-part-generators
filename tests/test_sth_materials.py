@@ -14,6 +14,8 @@ class MaterialRequirements(unittest.TestCase):
             for typ, sizes in availability.items():
                 for size in sizes:
                     for suffix in ('', '-MB'):
+                        if typ in (SUPPORT.THICK_TYPES | SUPPORT.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                            continue
                         part = SUPPORT.parse(typ+size+suffix)
                         with self.subTest(code=part.code):
                             rows = {r[1]: r for r in CHECK.evaluate(part, {}, []).rows}

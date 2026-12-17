@@ -33,6 +33,8 @@ class FrontDimensions(unittest.TestCase):
                              support.SQUARE_AVAILABILITY, support.THICK_SQUARE_AVAILABILITY):
             for typ, sizes in availability.items():
                 for size in sizes:
+                    if typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                        continue
                     part = support.parse(typ+size)
                     with self.subTest(code=part.code):
                         rows = proof.dimensions(part.code, section(part), {})
@@ -48,6 +50,8 @@ class FrontDimensions(unittest.TestCase):
                            ('STHRBN', support.THICK_SIZES),
                            ('STHSBN', support.THICK_SQUARE_SIZES)):
             for size in sizes:
+                if typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                    continue
                 part = support.parse(typ+size)
                 for axis in (0, 1):
                     for shift in (-.1, 0, .1):
@@ -135,6 +139,8 @@ class FrontDimensions(unittest.TestCase):
                            ('STHRBN', support.THICK_SIZES),
                            ('STHSBN', support.THICK_SQUARE_SIZES)):
             for size in sizes:
+                if typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                    continue
                 part = support.parse(typ+size)
                 nominal = float(size.rstrip('M'))
                 upper = nominal+float(part.spec['bore_tol'])
@@ -169,6 +175,8 @@ class MountingPatternCount(unittest.TestCase):
                            ('STHRBN', support.THICK_SIZES),
                            ('STHSBN', support.THICK_SQUARE_SIZES)):
             for size in sizes:
+                if typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                    continue
                 part = support.parse(typ+size)
                 for mode in ('complete', 'extra', 'duplicate', 'missing'):
                     props = section(part)
@@ -194,6 +202,8 @@ class MountingCoordinates(unittest.TestCase):
                              support.SQUARE_AVAILABILITY, support.THICK_SQUARE_AVAILABILITY):
             for typ, sizes in availability.items():
                 for size in sizes:
+                    if typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                        continue
                     part = support.parse(typ+size)
                     for mode in ('correct', 'radial', 'centerline', 'missing', 'duplicate'):
                         props = section(part)

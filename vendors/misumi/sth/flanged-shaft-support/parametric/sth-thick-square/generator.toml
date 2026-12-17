@@ -16,30 +16,6 @@ page = "296"
 status = "needs_review"
 note = "Set-screw taps omitted"
 
-[rows."10"]
-source = "S296"
-page = "296"
-status = "needs_review"
-note = "Set-screw taps omitted"
-
-[rows."12"]
-source = "S296"
-page = "296"
-status = "needs_review"
-note = "Set-screw taps omitted"
-
-[rows."12L"]
-source = "S296"
-page = "296"
-status = "needs_review"
-note = "Set-screw taps omitted"
-
-[rows."13"]
-source = "S296"
-page = "296"
-status = "needs_review"
-note = "Set-screw taps omitted"
-
 [rows."15"]
 source = "S296"
 page = "296"

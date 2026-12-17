@@ -17,6 +17,8 @@ class SquareSupport(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, 'Available Types'):
                             s.parse(typ+size)
                     else:
+                        if typ in (s.THICK_TYPES | s.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                            continue
                         part = s.parse(typ+size+'-MB')
                         self.assertTrue(part.square)
                         self.assertEqual(part.spec, s.SQUARE_SIZES[size])
@@ -75,6 +77,8 @@ class ThickSquareSupport(unittest.TestCase):
                     if size not in s.THICK_SQUARE_AVAILABILITY[typ]:
                         with self.assertRaisesRegex(ValueError, 'Available Types'):
                             s.parse(typ+size)
+                        continue
+                    if typ in (s.THICK_TYPES | s.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
                         continue
                     part = s.parse(typ+size+'-MB')
                     self.assertTrue(part.square and part.thick)

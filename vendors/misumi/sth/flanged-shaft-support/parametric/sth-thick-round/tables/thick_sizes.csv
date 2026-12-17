@@ -1,8 +1,8 @@
 key,wall,length,long_length,sleeve_d,flange_d,flange_t,screw_at,long_screw_at,thread_d,pitch,hole_d,bore_tol,source,page,status
 8,3.5,16,0,15,32,5,10,0,3,25,3.5,.015,S296,296,needs_review
-10,5,20,0,20,38,5,12,0,3,30,3.6,.015,S296,296,needs_review
-12,5,24,30,22,40,6,15,15,4,32,3.84,.018,S296,296,needs_review
-13,5.5,26,0,24,42,6,16,0,4,34,4.08,.018,S296,296,needs_review
+10,5,20,0,20,38,5,12,0,3,30,,.015,S296,296,needs_review
+12,5,24,30,22,40,6,15,15,4,32,,.018,S296,296,needs_review
+13,5.5,26,0,24,42,6,16,0,4,34,,.018,S296,296,needs_review
 15,5.5,30,0,26,48,6,18,0,4,38,5.5,.018,S296,296,needs_review
 16,6,32,48,28,50,6,19,16,4,40,5.5,.018,S296,296,needs_review
 20,7.5,32,48,35,63,8,20,16,5,50,6.6,.021,S296,296,needs_review

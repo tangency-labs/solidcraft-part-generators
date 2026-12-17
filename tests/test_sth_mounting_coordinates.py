@@ -13,6 +13,8 @@ class MountingCoordinates(unittest.TestCase):
                              support.THICK_AVAILABILITY, support.THICK_SQUARE_AVAILABILITY):
             for typ, sizes in availability.items():
                 for size in sizes:
+                    if typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
+                        continue
                     yield support.parse(typ+size)
 
     def test_each_station_reports_signed_pitch_and_centerline(self):

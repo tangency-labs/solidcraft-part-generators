@@ -35,7 +35,7 @@ class GrammarCoverage(unittest.TestCase):
             self.assertEqual(actual, {c['params']['name'] for c in commands if c['command']=='config.row'})
             for typ in types:
                 availability = next(a for a, _ in self.families() if typ in a)
-                parts = [support.parse(typ+size) for size in availability[typ]]
+                parts = [support.parse(typ+size) for size in availability[typ] if not (typ in (support.THICK_TYPES | support.THICK_SQUARE_TYPES) and size in ('10', '12', '13'))]
                 def length(p): return float(p.spec['long_length' if p.type_spec['long_sleeve']=='true' else 'length'])
                 lengths = [length(p) for p in selected if p.part_type == typ]
                 self.assertEqual(min(lengths), min(map(length, parts)))
@@ -69,7 +69,7 @@ class GrammarCoverage(unittest.TestCase):
                         fields = template.match(code)
                         self.assertIsNotNone(fields, code)
                         self.assertEqual(fields['part_type'] + fields['code'], code)
-                        allowed = size in available[typ]['sizes'].split('|')
+                        allowed = size in available[typ]['sizes'].split('|') and not (stem.startswith('thick') and size in ('10', '12', '13'))
                         if not allowed:
                             with self.assertRaises(ValueError): support.parse(code)
                             continue
