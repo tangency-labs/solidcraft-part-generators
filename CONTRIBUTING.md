@@ -342,3 +342,11 @@ numbers compare exactly without rounding; labels such as `M4` compare as exact
 literals. Repeated alternatives such as `M4/M4` are allowed. Missing, extra,
 swapped, or unequal alternatives fail. These rules apply only when declared
 under `[table.rules.COLUMN]`.
+
+A numeric column containing several shared keys can declare
+`shared_key = "space"` as its only notation rule and must also be listed in
+`merged_columns`. Each distinct positioned text run in the selected ruled
+cell supplies one complete numeric key. A CSV value must match one of those
+keys exactly; a single run containing `1820` or `18 20` is never split into
+18 and 20. Duplicate, overprinted, and nonnumeric keys fail. Neighboring
+ruled cells cannot supply another key. This rule is opt-in.
