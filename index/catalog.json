@@ -426,6 +426,113 @@
    "sources_hash": "sha256:0a7c594f9d7abcc6625cf7fb01f9ce4bc14756ec54a85cb790419c1ff5437d1c"
   },
   {
+   "id": "hiwin.rg.guideway",
+   "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guideway",
+    "Linear rail",
+    "RG rail",
+    "RG block",
+    "RGH",
+    "RGW",
+    "RGR",
+    "Roller type guideway"
+   ],
+   "keywords": [
+    "roller type linear guide",
+    "high rigidity guideway",
+    "flange block",
+    "carriage"
+   ],
+   "prefixes": [
+    "RGH",
+    "RGW",
+    "RGR"
+   ],
+   "valid_codes": 181,
+   "matches": [
+    {
+     "id": "rg-set",
+     "generator": "guideway",
+     "pattern": "^RG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*E?\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "RG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RGH20CA2R1000ZAH",
+      "RGW25CC1R640ZAP",
+      "RGH65HA1R1270"
+     ],
+     "negative_examples": [
+      "RGH20CA",
+      "RGR15R160",
+      "RGH20CA2",
+      "RG20"
+     ]
+    },
+    {
+     "id": "rg-block",
+     "generator": "guideway",
+     "pattern": "^RG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*E?\\s*(?:Z0|ZA)?\\s*(?:[HP])?\\s*(?:\\+.*)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "RG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}"
+     },
+     "examples": [
+      "RGW45CC",
+      "RGH20CA",
+      "RGW25CCZAP",
+      "RGW25CCEZAP+ZZ"
+     ],
+     "negative_examples": [
+      "RGH20CA2R1000ZAH",
+      "RGR15R160",
+      "RGH20",
+      "RGW45"
+     ]
+    },
+    {
+     "id": "rg-rail",
+     "generator": "guideway",
+     "pattern": "^RGR\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RGR15R160",
+      "RGR25R640",
+      "RGR65R1270"
+     ],
+     "negative_examples": [
+      "RGR15",
+      "RGH20CA",
+      "RGR99R100"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/rg/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:d357b130c97127f0694a76825179aadff9889517354fad51c0647c91078149e9"
+  },
+  {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
    "version": "0.1.4",
@@ -1242,113 +1349,6 @@
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
    "sources_hash": "sha256:8ca8ca92d3da3a5512afaf43092d170604af820d369f1f1afa01fab1f3b01924"
-  },
-  {
-   "id": "hiwin.rg.guideway",
-   "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.1.0",
-   "kind": "generator",
-   "min_host_version": "0.55.0",
-   "vendor": "HIWIN",
-   "labels": [
-    "Linear guideway",
-    "Linear rail",
-    "RG rail",
-    "RG block",
-    "RGH",
-    "RGW",
-    "RGR",
-    "Roller type guideway"
-   ],
-   "keywords": [
-    "roller type linear guide",
-    "high rigidity guideway",
-    "flange block",
-    "carriage"
-   ],
-   "prefixes": [
-    "RGH",
-    "RGW",
-    "RGR"
-   ],
-   "valid_codes": 181,
-   "matches": [
-    {
-     "id": "rg-set",
-     "generator": "guideway",
-     "pattern": "^RG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*E?\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "series": "RG{kind}",
-      "size": "{size}",
-      "load": "{load}",
-      "mount": "{mount}",
-      "blocks": "{blocks}",
-      "length_mm": "{length}"
-     },
-     "examples": [
-      "RGH20CA2R1000ZAH",
-      "RGW25CC1R640ZAP",
-      "RGH65HA1R1270"
-     ],
-     "negative_examples": [
-      "RGH20CA",
-      "RGR15R160",
-      "RGH20CA2",
-      "RG20"
-     ]
-    },
-    {
-     "id": "rg-block",
-     "generator": "guideway",
-     "pattern": "^RG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*E?\\s*(?:Z0|ZA)?\\s*(?:[HP])?\\s*(?:\\+.*)?$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "series": "RG{kind}",
-      "size": "{size}",
-      "load": "{load}",
-      "mount": "{mount}"
-     },
-     "examples": [
-      "RGW45CC",
-      "RGH20CA",
-      "RGW25CCZAP",
-      "RGW25CCEZAP+ZZ"
-     ],
-     "negative_examples": [
-      "RGH20CA2R1000ZAH",
-      "RGR15R160",
-      "RGH20",
-      "RGW45"
-     ]
-    },
-    {
-     "id": "rg-rail",
-     "generator": "guideway",
-     "pattern": "^RGR\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "size": "{size}",
-      "length_mm": "{length}"
-     },
-     "examples": [
-      "RGR15R160",
-      "RGR25R640",
-      "RGR65R1270"
-     ],
-     "negative_examples": [
-      "RGR15",
-      "RGH20CA",
-      "RGR99R100"
-     ]
-    }
-   ],
-   "path": "vendors/hiwin/rg/guideway",
-   "level": "Checked",
-   "sources_hash": "sha256:d357b130c97127f0694a76825179aadff9889517354fad51c0647c91078149e9"
   }
  ]
 }
