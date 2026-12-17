@@ -1,0 +1,11 @@
+type,shoulder,material,finish,screw_material,source,page,status
+SCSBN,short,1045 Carbon Steel or Equivalent,Black Oxide Coating,4137 Alloy Steel or Equivalent,US347,2019 US p.347,labelled
+SCSLS,long,1045 Carbon Steel or Equivalent,Black Oxide Coating,4137 Alloy Steel or Equivalent,US347,2019 US p.347,labelled
+PSCSBN,short,1045 Carbon Steel or Equivalent,Electroless Nickel Plating,304 Stainless Steel or Equivalent,US347,2019 US p.347,labelled
+PSCSLS,long,1045 Carbon Steel or Equivalent,Electroless Nickel Plating,304 Stainless Steel or Equivalent,US347,2019 US p.347,labelled
+SSCSBN,short,304 Stainless Steel or Equivalent,NONE,304 Stainless Steel or Equivalent,US347,2019 US p.347,labelled
+SSCSLS,long,304 Stainless Steel or Equivalent,NONE,304 Stainless Steel or Equivalent,US347,2019 US p.347,labelled
+SCSNAW,short,2000 Series Aluminum Alloy,Clear Anodize,304 Stainless Steel or Equivalent,US347,2019 US p.347,labelled
+SCSLAW,long,2000 Series Aluminum Alloy,Clear Anodize,304 Stainless Steel or Equivalent,US347,2019 US p.347,labelled
+SCSNAB,short,2000 Series Aluminum Alloy,Black Anodize,304 Stainless Steel or Equivalent,US347,2019 US p.347,labelled
+SCSLAB,long,2000 Series Aluminum Alloy,Black Anodize,304 Stainless Steel or Equivalent,US347,2019 US p.347,labelled

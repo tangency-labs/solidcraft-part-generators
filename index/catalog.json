@@ -1244,6 +1244,136 @@
    "sources_hash": "sha256:8ca8ca92d3da3a5512afaf43092d170604af820d369f1f1afa01fab1f3b01924"
   },
   {
+   "id": "misumi.ofb.oil-free-bushing",
+   "name": "MISUMI US oil-free bushings",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Oil-free bushing",
+    "Straight bushing",
+    "Flanged bushing"
+   ],
+   "keywords": [
+    "bushing",
+    "bronze",
+    "graphite",
+    "shoulder"
+   ],
+   "prefixes": [
+    "SHFZ",
+    "MPGZ",
+    "SHBZ",
+    "SHBR",
+    "SHTNZ",
+    "MPTNZ",
+    "MPTNP",
+    "MPTZ",
+    "SHTZ",
+    "MPKZ",
+    "MPTP",
+    "MPTSZ",
+    "MPBZ",
+    "MPBZU"
+   ],
+   "valid_codes": 189,
+   "matches": [
+    {
+     "id": "ofb-us",
+     "generator": "part",
+     "pattern": "^(?:MPBZ|MPBZU|SHBZ|SHBR|SHFZ|MPTZ|MPTSZ|MPTNZ|SHTZ|SHTNZ|MPGZ|MPKZ|MPTP|MPTNP)[0-9].*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHBZ10-12",
+      "SHFZ30-50",
+      "MPBZ6-10",
+      "MPTZ10-20"
+     ],
+     "negative_examples": [
+      "HBLFS6",
+      "HNTT8-6"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ofb/oil-free-bushing",
+   "level": "Checked",
+   "sources_hash": "sha256:5745e7d08f05afc3117618f9066fb430d597f9433992c60a503d4002c0634892"
+  },
+  {
+   "id": "misumi.scs.collar",
+   "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft collar",
+    "Slit collar",
+    "Split collar"
+   ],
+   "keywords": [
+    "shaft",
+    "collar",
+    "steel",
+    "stainless",
+    "aluminum"
+   ],
+   "prefixes": [
+    "SCSG",
+    "PSCSG",
+    "SSCSG",
+    "SCSBN",
+    "PSCSBN",
+    "SSCSBN",
+    "SCSLS",
+    "PSCSLS",
+    "SSCSLS",
+    "SCS",
+    "PSCS",
+    "SSCS",
+    "SCSA",
+    "SCSAW",
+    "SCSAB",
+    "SCSP",
+    "PSCSP",
+    "SSCSP",
+    "SCNPA",
+    "SCNPAW",
+    "SCSGT",
+    "PSCSGT",
+    "SSCSGT",
+    "SCSM",
+    "PSCSM",
+    "SSCSM"
+   ],
+   "valid_codes": 200,
+   "matches": [
+    {
+     "id": "scs-collar",
+     "generator": "collar",
+     "pattern": "^(?:SCSBN|PSCSBN|SSCSBN|SCSLS|PSCSLS|SSCSLS|SCSM|PSCSM|SSCSM|SCSAW|SCSAB|SCSA|PSCS|SSCS|SCS|PSCSP|SSCSP|SCNPAW|SCNPA|SCSP|PSCSGT|SSCSGT|SCSGT|PSCSG|SSCSG|SCSG)[0-9]+-[0-9]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SCS10-10",
+      "SCSP10-10",
+      "SCSG10-10"
+     ],
+     "negative_examples": [
+      "E-SCS10-10",
+      "SCD6"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/scs/collar",
+   "level": "Checked",
+   "sources_hash": "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
+  },
+  {
    "id": "misumi.sth.flanged-shaft-support",
    "name": "MISUMI US flanged shaft supports",
    "version": "0.1.0",

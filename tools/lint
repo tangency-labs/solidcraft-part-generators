@@ -7,14 +7,15 @@
   - no vendor CAD, logo or photo files (CAD extensions anywhere; images only as icon.svg, preview.png and shots/*.png; no <image> in an svg);
   - no personal paths, development-session text or (locally) private words in any file (runtime/privacy.py), inflate-aware: PNG
     chunks and their zlib streams are scanned too;
-  - no unresolved merge conflict markers in any text file (runtime/conflict_markers.py).
+  - no unresolved merge conflict markers in any text file (runtime/conflict_markers.py);
+  - every design of a generator declares the same valid min_solidcraft, and no checks/<version>/ is older than it.
 US spelling findings are errors. Exit 1 for rule violations."""
 import csv, json, re, struct, subprocess, sys, tomllib, warnings, zlib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from runtime import (registry, provenance, privacy, fieldtemplate, spelling, markdown_links,
-                     code_duplicates, record_consistency, recipe_static, rhai_static, license_guard, conflict_markers)
+                     code_duplicates, record_consistency, recipe_static, rhai_static, license_guard, conflict_markers, minimum)
 
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}
@@ -94,6 +95,14 @@ for g in registry.generators():
     for message in code_duplicates.duplicates(g):
         bad(f"{rel}/{message}")
     problems.extend(record_consistency.problems(g))
+    try:
+        need_sc = minimum.min_solidcraft(g)
+    except minimum.MinimumError as ex:
+        bad(f"{rel}: {ex}"); need_sc = None
+    if need_sc:
+        for old in sorted(p.name for p in (g.dir / "checks").glob("*") if p.is_dir()):
+            if re.fullmatch(r"\d+\.\d+\.\d+", old) and minimum.version_key(old) < minimum.version_key(need_sc):
+                bad(f"{rel}: checks/{old}/ is older than min_solidcraft {need_sc}: SolidCraft {old} refuses these designs")
     for n in need:
         if not (g.dir / n).is_file(): bad(f"{rel}: missing {n}")
     for n in ("src", "data", "checks"):

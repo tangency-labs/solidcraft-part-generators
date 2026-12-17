@@ -40,6 +40,8 @@ class ReleaseNotes(unittest.TestCase):
         self.assertIn("New packages: part.", notes)
         result = run_tool(self.root, "release", "--tag", "v9.0.0", "--notes", "missing.md")
         self.assertNotEqual(result.returncode, 0)
+        self.assertIn("release notes failed:", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
         self.assertFalse((self.root / "missing.md").exists())
 
     def test_tag_comparison_new_removed_unchanged_and_packages(self):
@@ -92,6 +94,20 @@ class ReleaseNotes(unittest.TestCase):
         notes = self.notes("v1.0.1")
         self.assertNotIn("What changed", notes)
         self.assertTrue(notes.startswith("# Release v1.0.1\n\nCompared with v1.0.0."), notes)
+
+
+    def test_a_new_minimum_solidcraft_is_listed(self):
+        self.generator("one")
+        self.tag("v1.0.0")
+        self.generator("one", version="1.0.1")
+        write(self.root, "vendors/test/series/one/parametric/part/generator.toml",
+              'id = "part"\nmin_solidcraft = "0.57.0"\n')
+        self.tag("v1.0.1")
+        notes = self.notes("v1.0.1")
+        self.assertIn("version 1.0.0 to 1.0.1; valid codes added: 0; removed: 0.\n  Needs SolidCraft 0.57.0 or newer.", notes)
+        self.generator("one", version="1.0.2")
+        self.tag("v1.0.2")
+        self.assertIn("No longer needs a minimum SolidCraft release.", self.notes("v1.0.2"))
 
 
 if __name__ == "__main__":

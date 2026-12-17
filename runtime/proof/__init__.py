@@ -16,3 +16,13 @@ def folder(code: str) -> str:
     """The file-name form of a code: its proof folder .proof/<folder>/ and PROOF-<folder>.md. A code may hold "/" (two-rail
     sets such as AG20H2R1000/R1000Z0PII), which would otherwise open a subfolder; it becomes "_"."""
     return code.replace("/", "_")
+
+
+def dimension_rows(hook, code, props, drw, build):
+    """A generator's proof dimension rows. A hook whose dimensions() takes a `build` argument also gets the build record
+    (build.json: the inserted part's measured bodies), for a dimension the drawn face's section cannot show, such as an
+    outside diameter behind an end chamfer."""
+    import inspect
+    if "build" in inspect.signature(hook.dimensions).parameters:
+        return hook.dimensions(code, props, drw, build=build)
+    return hook.dimensions(code, props, drw)

@@ -1,0 +1,9 @@
+type,size,lengths_mm,outer_mm,flange_d_mm,flange_t_mm,counterbore_depth_mm,hole_d_mm,counterbore_d_mm,pcd_mm,square_width_mm,flat_spacing_mm,compact_height_mm,bore_lower_mm,bore_upper_mm,outer_lower_mm,outer_upper_mm,length_lower_mm,length_upper_mm,flange_t_lower_mm,flange_t_upper_mm,hole_count,source,page,status
+SHTZ,6,15,10,25,4,2.2,3.5,6,17,,,,0.010,0.022,-0.015,0,-0.3,-0.1,-0.1,0,2,S450,450,published
+SHTZ,8,20|25,12,27,4,2.2,3.5,6,19,,,,0.013,0.028,-0.018,0,-0.3,-0.1,-0.1,0,2,S450,450,published
+SHTZ,10,25|30,14,29,4,2.2,3.5,6,21,,,,0.013,0.028,-0.018,0,-0.3,-0.1,-0.1,0,2,S450,450,published
+SHTZ,12,25|30,18,36,5,3,4.5,7.5,26,,,,0.016,0.034,-0.018,0,-0.3,-0.1,-0.1,0,2,S450,450,published
+SHTZ,16,25|30|35|40,22,40,5,3,4.5,7.5,30,,,,0.016,0.034,-0.021,0,-0.3,-0.1,-0.1,0,4,S450,450,published
+SHTZ,20,30|35|40|50,28,49,6,3.7,5.5,9,38,,,,0.020,0.041,-0.021,0,-0.3,-0.1,-0.1,0,4,S450,450,published
+SHTZ,25,30|35|40|50|60,33,54,6,3.7,5.5,9,43,,,,0.020,0.041,-0.025,0,-0.3,-0.1,-0.1,0,4,S450,450,published
+SHTZ,30,35|40|50|60|70,38,63,8,4.2,6.6,11,50,,,,0.020,0.041,-0.025,0,-0.3,-0.1,-0.1,0,4,S450,450,published
