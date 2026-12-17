@@ -321,3 +321,14 @@ Additional cell rules are opt-in under `[table.rules.COLUMN]`:
   and preserves internal spaces; only outer cell whitespace is ignored.
   Undeclared labels, other units, and extra text fail. These numeric affix rules
   are alternatives to other numeric notation rules.
+
+The dash rule may additionally declare `csv_empty = "NONE"`. This requires
+that exact CSV sentinel and the exact declared printed dash, without whitespace
+or glyph normalization. A blank, number, other sentinel, or other dash fails.
+
+`printed_alternative = "()"` with `list_separator = "/"` compares a CSV pair
+such as `8/7` to exactly `8 (7)`. Both elements must match in order:
+numbers compare exactly without rounding; labels such as `M4` compare as exact
+literals. Repeated alternatives such as `M4/M4` are allowed. Missing, extra,
+swapped, or unequal alternatives fail. These rules apply only when declared
+under `[table.rules.COLUMN]`.

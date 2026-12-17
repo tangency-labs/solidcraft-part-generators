@@ -67,6 +67,18 @@ def length_set(value, separator):
     return frozenset(numbers)
 
 
+def alternative_values(value, separator=None):
+    """Read an ordered pair of numbers or literal labels, retaining duplicates."""
+    atom = r'(?:[+-]?[0-9]+(?:\.[0-9]+)?|[A-Za-z][A-Za-z0-9.]*)'
+    pattern = (rf'({atom}) \(({atom})\)' if separator is None
+               else rf'({atom}){re.escape(separator)}({atom})')
+    match = re.fullmatch(pattern, str(value))
+    if not match:
+        return ('invalid alternatives', str(value))
+    return [Decimal(part) if re.fullmatch(r'[+-]?[0-9]+(?:\.[0-9]+)?', part)
+            else part for part in match.groups()]
+
+
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
     if 'csv_range' in rule:
@@ -528,6 +540,29 @@ def compare(rows, printed, spec, generator, conflicts=()):
             actual = printed.get(key, {}).get(column, '<missing>')
             rule = spec.get('rules', {}).get(column, {})
             rule = rule.get('by_key', {}).get(key, rule)
+            if 'csv_empty' in rule:
+                sentinel = rule['csv_empty']
+                dash = rule.get('empty_dash')
+                if not isinstance(sentinel, str) or not sentinel or not dash:
+                    raise ValueError('csv_empty requires a nonempty literal and empty_dash')
+                if not (dash is True or isinstance(dash, str)):
+                    raise ValueError('empty_dash must be true or a literal dash')
+                # Both sides are literal: no normalization or conflict exemption.
+                if ours == sentinel and actual == ('-' if dash is True else dash):
+                    continue
+                failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
+                continue
+            if 'printed_alternative' in rule:
+                separator = rule.get('list_separator')
+                if (rule['printed_alternative'] != '()'
+                        or not isinstance(separator, str) or not separator
+                        or any(c.isspace() for c in separator)):
+                    raise ValueError('printed_alternative requires () and a nonempty list_separator without whitespace')
+                expected = alternative_values(ours, separator)
+                if isinstance(expected, list) and expected == alternative_values(actual):
+                    continue
+                failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
+                continue
             if ours == '' and not (rule.get('empty_dash') or rule.get('list_values') or 'list_index' in rule or 'range_part' in rule or 'csv_range' in rule):
                 continue
             expected = length_set(ours, "|") if rule.get("list_values") else normalize(ours)
