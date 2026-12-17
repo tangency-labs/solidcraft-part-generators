@@ -462,6 +462,12 @@ def table_rows(cells, spec, rules=(), vertical_rules=()):
     if 'region' in spec:
         x0, y0, x1, y1 = spec['region']
         cells = [(x, y, t) for x, y, t in cells if x0 <= x <= x1 and y0 <= y <= y1]
+    shared_keys = [column for column, rule in spec.get('rules', {}).items()
+                   if 'shared_key' in rule]
+    for column in shared_keys:
+        if (spec['rules'][column] != {'shared_key': 'space'}
+                or column not in spec.get('merged_columns', [])):
+            raise ValueError('shared_key requires space, merged_columns, and no other notation rules')
     multiline = [column for column, rule in spec.get('rules', {}).items() if rule.get('multiline')]
     if spec.get('transpose') and (spec.get('merged_columns') or multiline):
         raise ValueError('merged_columns requires an untransposed table')
@@ -547,7 +553,16 @@ def table_rows(cells, spec, rules=(), vertical_rules=()):
             lines = {}
             for cy, x, text in near:
                 lines.setdefault(round(cy, 1), []).append((x, text))
-            values = {''.join(t for x, t in sorted(parts)) for parts in lines.values()}
+            if column in shared_keys:
+                # Only distinct positioned runs establish separate printed keys.
+                # Whitespace inside one run never creates another key.
+                if any(len({x for x, t in parts}) != len(parts)
+                       for parts in lines.values()):
+                    raise ValueError(f'{key}: ambiguous shared key origins for {header}')
+                values = {' '.join(re.sub(r'\s+', '', t) for x, t in sorted(parts))
+                          for parts in lines.values()}
+            else:
+                values = {''.join(t for x, t in sorted(parts)) for parts in lines.values()}
             if len(values) != 1:
                 raise ValueError(f'{key}: ambiguous cell for {header}: {values}')
             result[key][column] = values.pop()
@@ -572,6 +587,14 @@ def compare(rows, printed, spec, generator, conflicts=()):
             actual = printed.get(key, {}).get(column, '<missing>')
             rule = spec.get('rules', {}).get(column, {})
             rule = rule.get('by_key', {}).get(key, rule)
+            if 'shared_key' in rule:
+                if rule != {'shared_key': 'space'}:
+                    raise ValueError('shared_key requires space and no other notation rules')
+                values = length_set(actual, ' ')
+                if isinstance(values, frozenset) and normalize(ours) in values:
+                    continue
+                failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
+                continue
             if 'csv_empty' in rule:
                 sentinel = rule['csv_empty']
                 dash = rule.get('empty_dash')

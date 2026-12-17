@@ -40,6 +40,9 @@ class Ordering:
 def catalogue(code):
     """Decode p.94 grammar; retain special/options so no geometry can ignore them."""
     code = code.strip().upper()
+    if code.startswith('HGR'):
+        raise ValueError(f'p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert {code} with '
+                         'hiwin.hg.guideway (the same catalog rail)')
     groups = code.split('+')
     base = groups[0]
     options = ''
@@ -59,7 +62,7 @@ def catalogue(code):
         if groups[2] != 'RC' or options == 'RC':
             raise ValueError('p.94: final accessory group must be +RC once')
         reinforced = True
-    rail = re.fullmatch(r'(?:HG|QH)R(15|20|25|30|35|45)(R|T)([1-9][0-9]*)(E?)(C|H|P)(M?)', base)
+    rail = re.fullmatch(r'QHR(15|20|25|30|35|45)(R|T)([1-9][0-9]*)(E?)(C|H|P)(M?)', base)
     if rail:
         size, mounting, length, special, accuracy, material = rail.groups()
         if reinforced or (options and options != 'RC'):
@@ -69,7 +72,7 @@ def catalogue(code):
     else:
         block = re.fullmatch(r'(QH[WH](15|20|25|30|35|45)[CH][ABC])(E?)(.*)', base)
         if not block:
-            raise ValueError('p.94: expected QHH/QHW block or HGR/QHR rail with a listed size')
+            raise ValueError('p.94: expected QHH/QHW block or QHR rail with a listed size')
         typ, size, special, rest = block.groups()
         if typ not in BLOCKS:
             raise ValueError('pp.103-106: this block/load/mounting combination is not listed')

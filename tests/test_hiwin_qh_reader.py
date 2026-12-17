@@ -45,13 +45,13 @@ class Reader:
                 refuse('p.94: final accessory group must be +RC once')
             tokens.append('RC')
         base = groups[0]
-        grammar = 'p.94: expected QHH/QHW block or HGR/QHR rail with a listed size'
+        grammar = 'p.94: expected QHH/QHW block or QHR rail with a listed size'
         rule = 'p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy'
         size, block, length, count = '', '', 0, 0
         mounting = material = axes = preload = ''
         special = False
-        if base.startswith(('HGR', 'QHR')):
-            m = re.fullmatch(r'(?:HGR|QHR)(15|20|25|30|35|45)(R|T)([1-9][0-9]{0,5})(E?)(C|H|P)(M?)', base)
+        if base.startswith("QHR"):
+            m = re.fullmatch(r'QHR(15|20|25|30|35|45)(R|T)([1-9][0-9]{0,5})(E?)(C|H|P)(M?)', base)
             if not m:
                 refuse(grammar)
             size, mounting, length, special, accuracy, material = m.groups()
@@ -154,7 +154,7 @@ class QHReader(unittest.TestCase):
                  ['', 'II', 'III', 'IV'], accessories]):
             samples.setdefault(f'{block}{count}{mount}{length}{special}{preload}{accuracy}{material}{axes}{option}', (None, ''))
         for prefix, size, mount, length, special, accuracy, material, option in even_product(
-                [['HGR', 'QHR'], sizes, ['R', 'T'], ['99', '100', '101', '340', '360', '465', '1620', '4000', '4001'],
+                [["QHR"], sizes, ['R', 'T'], ['99', '100', '101', '340', '360', '465', '1620', '4000', '4001'],
                  ['', 'E'], ['C', 'H', 'P'], ['', 'M'], accessories]):
             samples.setdefault(f'{prefix}{size}{mount}{length}{special}{accuracy}{material}{option}', (None, ''))
         def outcome(parse, code):
@@ -167,6 +167,11 @@ class QHReader(unittest.TestCase):
                 with self.subTest(code=spelling):
                     expected = outcome(lambda c: (g.parse(c).code, g.parse(c).configuration), spelling)
                     actual = outcome(reader.read, spelling)
+                    if code.startswith('HGR'):
+                        # The ordering template never matches an HGR rail, so only the checker names its generator.
+                        self.assertFalse(actual[0])
+                        self.assertEqual(expected, (False, message))
+                        continue
                     self.assertEqual(actual, expected)
                     if valid is not None:
                         self.assertEqual(actual[0], valid)
