@@ -87,6 +87,8 @@ class GrammarTests(unittest.TestCase):
                 ('AG20C2R1000/R1000Z0PII', 'p.210'), ('AG25HE2R1000/R1000Z0PII', 'special'),
                 ('AG25H2R1000/R1000Z0PII+E2', 'dust protection'), ('AG25H2T1000/R1000Z0PII', 'HG chapter'),
                 ('AG25H3R1000/R1000Z0PIII', '1 or 2 blocks'), ('AG25H2R1000/R1000Z0PI', 'rails per axis'),
+                ('AG25H2R1000/R1000Z0P', 'rails per axis'), ('AG25C1R340/R340ZAPI', 'order AG25C1R340/R340ZAP$'),
+                ('AG25C1R340/R340ZAPII', 'rails per axis'),
                 ('AG30H2R1640/R1000Z0PII', 'maximum'), ('AG25H2R999/R1000Z0PII', 'end distance'),
                 ('AG30H2R280/R280Z0PII', 'do not fit'), ('AG25H2R1000/R1000Z0PIIV', 'Roman'),
                 ('AG25H2R1000/R1000ZCPII', 'preload')):
@@ -112,7 +114,7 @@ class RecipeTests(unittest.TestCase):
             self.assertEqual(set(rows), {'N1', 'N2'})
             for values in rows.values():
                 self.assertEqual({k.removeprefix('suppress:') for k in values} - features, set())
-            part = ag.parse(model + '1R1000/R1000Z0PI')
+            part = ag.parse(model + '1R1000/R1000Z0P')
             bodies, _ = ev.run(part)
             self.assertEqual(set(bodies), {'X rail 1', 'Y rail 1', 'Block 1', 'Block 1 X nipple', 'Block 1 Y nipple'})
 

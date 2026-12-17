@@ -1,4 +1,4 @@
-== AG25C1R340/R340ZAPI
+== AG25C1R340/R340ZAP
 GAP       block mass (kg)                                              spec not published  got not checked           [S210 p.210] DECLARED GAP: Chapter 2-12 prints neither mass nor density; no mass comparison or inferred density is claimed.
 GAP       rail mass per length (kg/m)                                  spec not published  got not checked           [S210 p.210] DECLARED GAP: Chapter 2-12 prints neither mass nor density; no mass comparison or inferred density is claimed.
 PASS      one body X rail 1                                            spec         1  got          1           [S203 p.203]

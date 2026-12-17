@@ -9,8 +9,8 @@ from vendors.hiwin.ag.guideway.src.catalogue import parse
 from vendors.hiwin.ag.guideway.src.check import circle, evaluate
 
 CODES = ['AG20H2R1000/R1000Z0PII', 'AG25C2R1000/R1000ZAPII', 'AG25H2R1000/R1000ZBPII',
-         'AG30C2R1000/R1000Z0PII', 'AG30H2R1000/R1000Z0PII', 'AG20H1R220/R280Z0PI',
-         'AG25C1R340/R340ZAPI', 'AG25H1R640/R460ZBPI', 'AG30C1R440/R600Z0PI', 'AG30H1R760/R760Z0PI']
+         'AG30C2R1000/R1000Z0PII', 'AG30H2R1000/R1000Z0PII', 'AG20H1R220/R280Z0P',
+         'AG25C1R340/R340ZAP', 'AG25H1R640/R460ZBP', 'AG30C1R440/R600Z0P', 'AG30H1R760/R760Z0P']
 
 
 def failures(rows):
@@ -119,7 +119,7 @@ class CheckTests(unittest.TestCase):
         self.assertFalse(any(n.startswith('Block 3') for n in names))
 
     def test_damaged_geometry_fails_the_matching_rows(self):
-        part = parse('AG30H1R760/R760Z0PI')
+        part = parse('AG30H1R760/R760Z0P')
         good = ev.recipe(part.model)
         for feature, key, expect in (
                 ('Block 1 X start mounting hole 1', 'diameter', ' M'),

@@ -6,7 +6,7 @@ crossing one cross-shaped block that rides on both.
 ```
 AG25H2R1000/R1000Z0PII
 AG 25 H   2 R 1000 / R 1000 Z0 P II
-   |  |   | |  |     |  |    |  | +-- rails per axis (Roman numeral)
+   |  |   | |  |     |  |    |  | +-- rails per axis: II, or nothing for a single rail
    |  |   | |  |     |  |    |  +---- accuracy P
    |  |   | |  |     |  |    +------- preload Z0, ZA or ZB
    |  |   | |  |     +--+------------ Y rail: mounting and length
@@ -23,6 +23,12 @@ AG 25 H   2 R 1000 / R 1000 Z0 P II
   the center tab on each cap (C3), mounting holes on all four faces (M, l, B, C, C1, C4), the K1 and K2 screws, the end ports (H2)
   and the grease nipples (G).
 - **Grid**: n blocks per rail and n rails per axis give n x n blocks named `Block 1` to `Block 4`, on `X rail 1..2` and `Y rail 1..2`.
+
+## Single rails
+
+Page 203 does not say how a single rail per axis is written. The EG, MG, WE, QH and QW chapters (pp.45, 62, 78, 94, 120) say it has
+no symbol, so the code ends in `P`: `AG25C1R340/R340ZAP`. Versions up to 0.1.7 asked for a numeral `I`; that form is now refused, and
+the message names the code to use. Parts already in a design rebuild unchanged.
 
 ## What is refused
 
