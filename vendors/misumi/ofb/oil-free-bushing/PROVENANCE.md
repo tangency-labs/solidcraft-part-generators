@@ -67,18 +67,18 @@ Data tables (every row cites a source id and page):
 - `data/straight-sizes.csv`: 42 rows
 - `data/thrust-flange-sizes.csv`: 13 rows
 
-Sources hash: `sha256:36f0fd7011871ce4cea921c443873d1a5ef56290ef347eb2cebe8743cf31cdf6` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:5745e7d08f05afc3117618f9066fb430d597f9433992c60a503d4002c0634892` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.64.0: 4540 of 4540 dimension rows match, over 186 codes.
+   - SolidCraft 0.64.0: 4635 of 4635 dimension rows match, over 189 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
    | `MPBZ10-8` | - | 21/21 | `checks/0.64.0/MPBZ10-8.txt` |
-   | `MPBZ100-120` | - | 21/21 | `checks/0.64.0/MPBZ100-120.txt` |
+   | `MPBZ100-100` | - | 21/21 | `checks/0.64.0/MPBZ100-100.txt` |
    | `MPBZ100-80` | - | 21/21 | `checks/0.64.0/MPBZ100-80.txt` |
    | `MPBZ12-8` | - | 21/21 | `checks/0.64.0/MPBZ12-8.txt` |
    | `MPBZ13-9` | - | 21/21 | `checks/0.64.0/MPBZ13-9.txt` |
@@ -253,6 +253,9 @@ Sources hash: `sha256:36f0fd7011871ce4cea921c443873d1a5ef56290ef347eb2cebe8743cf
    | `SHTNZ30-35` | - | 35/35 | `checks/0.64.0/SHTNZ30-35.txt` |
    | `SHTNZ6-15` | - | 25/25 | `checks/0.64.0/SHTNZ6-15.txt` |
    | `SHTNZ8-20` | - | 25/25 | `checks/0.64.0/SHTNZ8-20.txt` |
+   | `SHTNZ8-25` | - | 25/25 | `checks/0.64.0/SHTNZ8-25.txt` |
+   | `SHTNZ25-60` | - | 35/35 | `checks/0.64.0/SHTNZ25-60.txt` |
+   | `SHTNZ30-70` | - | 35/35 | `checks/0.64.0/SHTNZ30-70.txt` |
    | `SHTZ10-25` | - | 22/22 | `checks/0.64.0/SHTZ10-25.txt` |
    | `SHTZ12-25` | - | 22/22 | `checks/0.64.0/SHTZ12-25.txt` |
    | `SHTZ16-25` | - | 30/30 | `checks/0.64.0/SHTZ16-25.txt` |
@@ -264,9 +267,9 @@ Sources hash: `sha256:36f0fd7011871ce4cea921c443873d1a5ef56290ef347eb2cebe8743cf
    | `SHTZ8-20` | - | 22/22 | `checks/0.64.0/SHTZ8-20.txt` |
    | `SHTNZ30-60` | - | 35/35 | `checks/0.64.0/SHTNZ30-60.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (225 rows agree, 9 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: refusals:C-MUBZ100-100:, refusals:C-MUBZ20-30:, refusals:C-MUBZ5-10:, refusals:C-MUBZU12-20:, refusals:C-MUBZU35-15:, refusals:C-MUFZ100-100:, refusals:C-MUFZ18-20:, refusals:C-MUFZ5-10:, refusals:C-MUFZU12-15:, refusals:C-MUFZU30-30:, refusals:C-MUTNZ13-25:, refusals:C-MUTNZ30-70:, refusals:C-MUTNZ50-80:, refusals:C-MUTNZ6-15:, refusals:C-MUTSZ16-40:, refusals:C-MUTSZ50-100:, refusals:C-MUTSZ6-10:, refusals:C-MUTZ16-30:, refusals:C-MUTZ50-100:, refusals:C-MUTZ6-10:, refusals:E-MUGZ10-15:, refusals:E-MUGZ50-60:, refusals:E-SHBZ10-12:, refusals:E-SHBZ13-20:, refusals:E-SHFZ30-50:, refusals:E-SHFZ8-10:, refusals:E-SHTNZ10-25:, refusals:E-SHTNZ16-40:, refusals:E-SHTZ25-35:.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (224 rows agree, 10 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: refusals:C-MUBZ100-100:, refusals:C-MUBZ20-30:, refusals:C-MUBZ5-10:, refusals:C-MUBZU12-20:, refusals:C-MUBZU35-15:, refusals:C-MUFZ100-100:, refusals:C-MUFZ18-20:, refusals:C-MUFZ5-10:, refusals:C-MUFZU12-15:, refusals:C-MUFZU30-30:, refusals:C-MUTNZ13-25:, refusals:C-MUTNZ30-70:, refusals:C-MUTNZ50-80:, refusals:C-MUTNZ6-15:, refusals:C-MUTSZ16-40:, refusals:C-MUTSZ50-100:, refusals:C-MUTSZ6-10:, refusals:C-MUTZ16-30:, refusals:C-MUTZ50-100:, refusals:C-MUTZ6-10:, refusals:E-MUGZ10-15:, refusals:E-MUGZ50-60:, refusals:E-SHBZ10-12:, refusals:E-SHBZ13-20:, refusals:E-SHFZ30-50:, refusals:E-SHFZ8-10:, refusals:E-SHTNZ10-25:, refusals:E-SHTNZ16-40:, refusals:E-SHTZ25-35:.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -287,7 +290,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:36f0fd7011871ce4cea921c443873d1a5ef56290ef347eb2cebe8743cf31cdf6"
+  "sources_hash": "sha256:5745e7d08f05afc3117618f9066fb430d597f9433992c60a503d4002c0634892"
 }
 ```
 

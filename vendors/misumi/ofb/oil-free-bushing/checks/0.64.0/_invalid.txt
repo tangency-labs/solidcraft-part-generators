@@ -9,6 +9,3 @@ MPGZ16-20-T	`MPGZ16-20-T` is not a MISUMI US bronze oil-free bushings ordering c
 MPTP6-20	L must be a listed discrete length on 2019 US pp.446/447/450; no alterations
 MPTNP35-50	size not listed on 2019 US pp.447/450
 MPTP12-25-T	`MPTP12-25-T` is not a MISUMI US bronze oil-free bushings ordering code
-SHTNZ8-25	SHTNZ length not modeled: 2019 US p.450 main table contradicts the availability grid for SHTNZ8-25, SHTNZ25-60 and SHTNZ30-70
-SHTNZ25-60	size not listed on 2019 US pp.447/450
-SHTNZ30-70	size not listed on 2019 US pp.447/450
