@@ -59,12 +59,12 @@ class PrintedGrammar(unittest.TestCase):
                 if not count and (length != 100 or axes or preload == 'ZB' or accuracy in ('SP', 'UP') or 'RC' in option or mounting == 'U'):
                     continue
                 code = key + (f'{count}{mounting}{length}' if count else '') + preload + accuracy + material + axes + option
-                if mounting == 'U' and count:
-                    with self.assertRaisesRegex(ValueError, 'U mounting'):
-                        qe.parse(code)
-                    continue
                 if count and material and length > 2000:
                     with self.assertRaisesRegex(ValueError, 'p.56 note 4'):
+                        qe.parse(code)
+                    continue
+                if mounting == 'U' and count:
+                    with self.assertRaisesRegex(ValueError, 'U mounting'):
                         qe.parse(code)
                     continue
                 part = qe.parse(code)
