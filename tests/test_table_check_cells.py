@@ -1,0 +1,63 @@
+"""Synthetic opt-in cell layouts; no catalog content."""
+import unittest
+from runtime.table_check import compare, table_rows
+
+
+class CellOptionsTests(unittest.TestCase):
+    def spec(self, rules):
+        return dict(csv='data/test.csv', page=1, columns={'value': 'Value'},
+                    key_template='{model}', row_pattern='A', header_y=[99, 101],
+                    rules={'value': rules})
+
+    def check(self, spec, ours, actual):
+        return compare([dict(model='A', value=ours)], {'A': {'value': actual}}, spec, 'test')
+
+    def test_list_elements_and_cardinality(self):
+        spec = self.spec({'list_index': 1, 'list_count': 2})
+        self.assertFalse(self.check(spec, '1000|4000', '4000'))
+        for ours, printed in [('1000|4000', '3000'), ('1000', '1000'),
+                              ('1000|4000|5000', '4000'), ('4000|4000', '4000'),
+                              ('1000|', '1000'), ('', '1000')]:
+            self.assertTrue(self.check(spec, ours, printed))
+        spec['rules']['value']['list_index'] = 0
+        self.assertFalse(self.check(spec, '1000|4000', '1000'))
+        self.assertTrue(self.check(spec, '4000|1000', '1000'))
+
+    def test_list_in_separate_printed_columns(self):
+        spec = self.spec({})
+        spec['columns'] = {'first': 'Short', 'second': 'Long'}
+        spec['value_templates'] = {'first': '{lengths}', 'second': '{lengths}'}
+        spec['rules'] = {'first': {'list_index': 0, 'list_count': 2},
+                         'second': {'list_index': 1, 'list_count': 2}}
+        cells = [(10, 100, 'Model No.'), (50, 100, 'Short'), (90, 100, 'Long'),
+                 (10, 80, 'A'), (50, 80, '1000'), (90, 80, '4000')]
+        printed = table_rows(cells, spec)
+        for lengths, fails in [('1000|4000', False), ('1000|3000', True),
+                               ('1000|4000|5000', True), ('1000', True)]:
+            self.assertEqual(bool(compare([dict(model='A', lengths=lengths)],
+                                          printed, spec, 'test')), fails)
+
+    def test_multiline_uses_entire_ruled_cell(self):
+        spec = self.spec({'multiline': True})
+        cells = [(10, 100, 'Model No.'), (50, 100, 'Value'), (10, 80, 'A'),
+                 (50, 85, 'First'), (70, 85, 'line'), (50, 75, 'second'),
+                 (50, 65, 'outside')]
+        printed = table_rows(cells, spec, [(30, 100, 70), (30, 100, 90)])
+        self.assertEqual(printed['A']['value'], 'Firstline second')
+        self.assertFalse(compare([dict(model='A', value='Firstline second')], printed, spec, 'test'))
+        self.assertTrue(compare([dict(model='A', value='Firstline wrong')], printed, spec, 'test'))
+        with self.assertRaises(ValueError):
+            table_rows(cells, spec)
+        spec['rules'] = {}
+        with self.assertRaises(ValueError):
+            table_rows(cells, spec)
+
+    def test_exact_numeric_affixes(self):
+        for rule, good, bad in [({'literal_suffix': 'mm'}, '15mm', ['15cm', '15', '15mm extra', 'x15mm']),
+                                ({'literal_prefix': 'Depth '}, 'Depth 15', ['Width 15', 'Depth15', '15', 'Depth 16'])]:
+            spec = self.spec(rule)
+            self.assertFalse(self.check(spec, '15', good))
+            self.assertTrue(self.check(spec, '16', good))
+            for value in bad:
+                self.assertTrue(self.check(spec, '15', value))
+            self.assertTrue(self.check(self.spec({}), '15', good))
