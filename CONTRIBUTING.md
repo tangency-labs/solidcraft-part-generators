@@ -104,6 +104,10 @@ How the repository is organized (commit subjects, versions and tags, CI scope, o
    current SolidCraft release: every code inserted through SolidCraft passes the spec check and every `!CODE` is refused;
    commit the new `checks/<version>/` files.
 3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`, and the `PROOF-<CODE>.md` that `tools/proof <code> --public` writes.
+   If the preview exceeds the package size limit, run `tools/preview-fit <dir> ...` (requires Pillow).
+   It tries lossless PNG optimization first, then progressively smaller color palettes, without resizing.
+   It reports before/after bytes; `tools/preview-fit --check <dir> ...` reports oversized previews and exits 1 without writing.
+   The tool and package tests share a strict 200 KiB boundary.
 4. Every ordering-code template starts with literal text or a choice/letter-map field: `tools/lint` reports an empty
    prefix. A leading choice lists the types the design draws first, within the first 64 prefixes. No other generator's
    design may read your codes (`tests/test_code_ownership.py`). Run the light checks below and regenerate
@@ -155,6 +159,11 @@ To keep your own words out too (machine names, say), list them, one regular expr
 
 Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
 The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.
+Use repeatable `--only <generator-id or path>` options to import a subset, for example
+`tools/take-records <folder> --only hiwin.ag.guideway --only vendors/hiwin/eg/guideway`.
+Only those generators' records, provenance, and catalog index entries are refreshed;
+other generators are reported as skipped and left unchanged. Unknown selectors are refused
+before any files are written. Without `--only`, all included generators are imported as before.
 To summarize an unpacked `generator.yml` artifact download, run `tools/check-summary <folder>`
 (no network or git access). It reports code counts by generator and SolidCraft version,
 then groups failed checks across versions with an example and affected codes. Output is
@@ -170,6 +179,24 @@ cell workflow runs this check for changed mapped generators and caches downloads
 by source URL. No PDF, page image, or catalog prose belongs in the repository.
 The default local cache is outside the repository; `--cache` selects a cache
 directory. `--pdf URL=PATH` reads an existing local catalog without network access.
+
+`tools/table-check --coverage [GENERATOR ...]` lists every `data/*.csv` column
+as checked, unchecked with a reason, or unmapped. It reads only CSVs and
+`table-check.toml`, requires no PDF dependency or cache, and does not write pass
+records. Add `--strict` to exit 1 if any column is unmapped. Checked means a
+column supplies a mapped cell (including value-template fields); it does not
+claim that every row has been compared. Key and metadata columns are not
+implicitly checked. Declare intentional omissions in `table-check.toml`:
+
+```toml
+[[unchecked]]
+csv = "data/blocks.csv"
+column = "source"
+reason = "Citation metadata, not a printed dimension."
+```
+
+Generators without a map report all columns as unmapped. Blank omission reasons
+are errors. Coverage reporting leaves existing checks and pass records unchanged.
 
 Each generator's `table-check.toml` lists `[[table]]` entries with a CSV path,
 source id, printed `page`, one-based `pdf_page`, `key_template`, `row_pattern`,
@@ -221,6 +248,12 @@ numeric range. The only accepted separators are ASCII `~`, ASCII `-`, and
 `Œ` (the S35 tilde as decoded by pypdf's positioned extraction). Both endpoints
 are required, and reversed ranges fail. Other dash and tilde glyphs fail.
 
+`csv_range = ":"` compares both endpoints of a CSV cell such as `3.5:6`
+with a printed range such as `3.5Œ6`. Declare the exact nonempty CSV separator;
+the printed separators are the same as for `range_part`. Both endpoints must
+match numerically, in order, without rounding. Missing endpoints, scalar cells,
+and reversed ranges fail. This rule cannot be combined with other notation rules.
+
 `list_values = true` compares a CSV pipe-separated set such as `1000|4000`
 with the complete set in that row's single mapped printed cell. Printed values
 use `|` by default; `list_separator = ","`, for example, declares a different
@@ -253,8 +286,8 @@ page points):
 - `region = [left, bottom, right, top]` selects side-by-side subgroups before
   header detection; repeated headers at the same height require separate regions.
 - `merged_columns = ["L", "W"]` assigns values only within the horizontal
-  painted PDF rules enclosing each row at that column's header origin. Missing
-  enclosing rules fail. Increase `shared_distance` explicitly for tall cells.
+  painted PDF rules enclosing each row at the median distinct body-text x origin
+  in that column. Missing enclosing rules fail. Increase `shared_distance` explicitly for tall cells.
   This option uses pypdf vector paths, not page images. It currently requires
   untransposed tables.
 - `[table.rules.COLUMN]` may declare `negate = true` to compare a stored
@@ -280,8 +313,8 @@ Additional cell rules are opt-in under `[table.rules.COLUMN]`:
   Map separate printed columns with `value_templates` pointing to the same CSV
   list, declaring the corresponding index and total count on each column.
 - `multiline = true` assembles all text baselines inside the horizontal drawn
-  rules enclosing the row at the column header origin, top to bottom and left
-  to right. It requires an untransposed table and enclosing `table_rules`;
+  rules enclosing the row at the median distinct body-text x origin in the
+  column, top to bottom and left to right. It requires an untransposed table and enclosing `table_rules`;
   missing rules or empty cells fail. Other columns retain proximity selection.
 - `literal_suffix = "mm"` or `literal_prefix = "Depth "` requires that exact
   literal and compares the remaining numeric text. The literal is case-sensitive

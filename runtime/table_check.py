@@ -46,6 +46,16 @@ def _shown(path, root):
 RANGE = re.compile(r'([0-9]+(?:\.[0-9]+)?)[~Œ-]([0-9]+(?:\.[0-9]+)?)')
 
 
+def range_values(value, separator=None):
+    """Read two ordered decimal endpoints, with no scalar fallback."""
+    pattern = RANGE if separator is None else re.compile(
+        r'([0-9]+(?:\.[0-9]+)?)' + re.escape(separator) + r'([0-9]+(?:\.[0-9]+)?)')
+    match = pattern.fullmatch(re.sub(r'\s+', '', str(value)))
+    if not match or Decimal(match[1]) > Decimal(match[2]):
+        return ('invalid range', str(value))
+    return [Decimal(match[1]), Decimal(match[2])]
+
+
 def length_set(value, separator):
     """An exact nonempty set of numeric lengths; never discard bad or duplicate entries."""
     parts = str(value).split(separator)
@@ -59,6 +69,8 @@ def length_set(value, separator):
 
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
+    if 'csv_range' in rule:
+        return range_values(value)
     if 'literal_prefix' in rule or 'literal_suffix' in rule:
         value = str(value).strip()
         for name in ('literal_prefix', 'literal_suffix'):
@@ -467,8 +479,13 @@ def table_rows(cells, spec, rules=()):
             if not candidates:
                 raise ValueError(f'{key}: missing printed column {header}')
             if column in spec.get('merged_columns', []) or column in multiline:
+                # Body text locates the column interior even when its header
+                # overhangs a neighboring cell. Use an observed origin (the
+                # median), never a midpoint that could fall in a text gap.
+                origins = sorted({x for d, cy, x, text in candidates})
+                rule_x = origins[len(origins)//2]
                 boundaries = [ry for x0, x1, ry in rules
-                              if x0 <= centers[header] <= x1]
+                              if x0 < rule_x < x1]
                 candidates = merged_cell_candidates(candidates, y, boundaries)
                 if not candidates:
                     raise ValueError(f'{key}: empty ruled cell for {header}')
@@ -511,9 +528,16 @@ def compare(rows, printed, spec, generator, conflicts=()):
             actual = printed.get(key, {}).get(column, '<missing>')
             rule = spec.get('rules', {}).get(column, {})
             rule = rule.get('by_key', {}).get(key, rule)
-            if ours == '' and not (rule.get('empty_dash') or rule.get('list_values') or 'list_index' in rule or 'range_part' in rule):
+            if ours == '' and not (rule.get('empty_dash') or rule.get('list_values') or 'list_index' in rule or 'range_part' in rule or 'csv_range' in rule):
                 continue
             expected = length_set(ours, "|") if rule.get("list_values") else normalize(ours)
+            if 'csv_range' in rule:
+                separator = rule['csv_range']
+                if not isinstance(separator, str) or not separator or any(c.isspace() for c in separator):
+                    raise ValueError('csv_range must be a nonempty literal separator without whitespace')
+                if any(name != 'csv_range' for name in rule):
+                    raise ValueError('csv_range must be the only notation rule')
+                expected = range_values(ours, separator)
             if 'list_index' in rule:
                 index, count = rule['list_index'], rule.get('list_count')
                 if (type(index) is not int or type(count) is not int
@@ -570,9 +594,18 @@ def main(argv=None):
     parser.add_argument('--cache', type=Path, default=Path(os.environ.get('TABLE_CHECK_CACHE', Path.home()/'.cache'/'solidcraft-table-check')))
     parser.add_argument('--pdf', action='append', default=[], metavar='URL=PATH', help='use a local copy of a source URL (repeatable)')
     parser.add_argument('--verify', action='store_true', help='verify committed pass records without PDFs')
+    parser.add_argument('--coverage', action='store_true', help='report CSV column mapping coverage without PDFs')
+    parser.add_argument('--strict', action='store_true', help='fail coverage reporting on unmapped columns')
     args = parser.parse_args(argv)
+    if args.strict and not args.coverage:
+        parser.error('--strict requires --coverage')
+    if args.coverage and (args.verify or args.pdf):
+        parser.error('--coverage cannot be combined with --verify or --pdf')
     root = Path(__file__).resolve().parents[1]
     generators = [root / g for g in args.generators] if args.generators else [p.parent for p in root.glob('vendors/*/*/*/generator.toml')]
+    if args.coverage:
+        from runtime.table_check_coverage import report
+        return report(generators, root, args.strict)
     errors = []
     active = []
     for gen in generators:

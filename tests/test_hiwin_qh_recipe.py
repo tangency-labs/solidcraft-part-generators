@@ -4,6 +4,7 @@ rows, the reader's names and the independent checker on ideal geometry.
 SolidCraft is not run here. `params` mirrors the Rhai reader's formulas so that
 the recipe's expressions can be evaluated; CI proves the reader itself.
 """
+from runtime.preview_fit import PREVIEW_BYTE_LIMIT
 import ast
 from functools import lru_cache
 import csv
@@ -649,7 +650,7 @@ class PackageLimitTests(unittest.TestCase):
         for path in (GEN/'parametric').rglob('*'):
             if path.is_file() and '__pycache__' not in path.parts:
                 with self.subTest(path=path.name):
-                    self.assertLess(path.stat().st_size, 200*1024)
+                    self.assertLess(path.stat().st_size, PREVIEW_BYTE_LIMIT)
         manifest = tomllib.loads((DESIGN/'generator.toml').read_text())
         self.assertLessEqual(len(manifest['parameters']), 64)
 
