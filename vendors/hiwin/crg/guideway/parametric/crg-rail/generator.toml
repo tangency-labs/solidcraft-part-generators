@@ -1,0 +1,25 @@
+format = "solidcraft-generator/2"
+id = "crg-rail"
+name = "HIWIN CRG rail"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "crg-rail.sc"
+
+[parameters]
+series = { type = "choice", values = ["CRGR"] }
+ordering_code = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."CS"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."NC"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
