@@ -104,6 +104,10 @@ How the repository is organized (commit subjects, versions and tags, CI scope, o
    current SolidCraft release: every code inserted through SolidCraft passes the spec check and every `!CODE` is refused;
    commit the new `checks/<version>/` files.
 3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`, and the `PROOF-<CODE>.md` that `tools/proof <code> --public` writes.
+   If the preview exceeds the package size limit, run `tools/preview-fit <dir> ...` (requires Pillow).
+   It tries lossless PNG optimization first, then progressively smaller color palettes, without resizing.
+   It reports before/after bytes; `tools/preview-fit --check <dir> ...` reports oversized previews and exits 1 without writing.
+   The tool and package tests share a strict 200 KiB boundary.
 4. Every ordering-code template starts with literal text or a choice/letter-map field: `tools/lint` reports an empty
    prefix. A leading choice lists the types the design draws first, within the first 64 prefixes. No other generator's
    design may read your codes (`tests/test_code_ownership.py`). Run the light checks below and regenerate

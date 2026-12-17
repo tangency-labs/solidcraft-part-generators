@@ -1,4 +1,5 @@
 """Offline insertion contract checks for the EG package."""
+from runtime.preview_fit import PREVIEW_BYTE_LIMIT
 import ast
 import csv
 import json
@@ -63,7 +64,7 @@ class EgPackage(unittest.TestCase):
         for path in PACKAGE.rglob('*'):
             if path.is_file() and '__pycache__' not in path.parts:
                 with self.subTest(path=str(path.relative_to(PACKAGE))):
-                    self.assertLess(path.stat().st_size, 200 * 1024)
+                    self.assertLess(path.stat().st_size, PREVIEW_BYTE_LIMIT)
 
     def test_entry_modules_exist(self):
         manifest = tomllib.loads((PACKAGE / 'generator.toml').read_text())
