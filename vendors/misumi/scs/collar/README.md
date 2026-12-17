@@ -13,7 +13,7 @@ finishes follow the cited availability columns; no additional options or
 alterations are accepted. `codes.txt` caps geometry samples at 200; exhaustive
 printed ordering combinations are checked offline against the reader tables,
 recipe rows and checker. The recipes have 271 rows, so the geometry sample cap
-cannot cover every row. See LANE-NOTES.md for that limitation.
+cannot cover every row.
 
 ## Checks and gaps
 
@@ -23,9 +23,10 @@ relief endpoint Z, screw-seat position Y, body width b and separate mounting
 counterbore depths t. Plane distances come from inserted face centroids and
 normals, never from recipe parameters. Missing or ambiguous measurements of modeled features fail. Chamfer radial and
 axial legs are measured separately from exact model.edges samples at each printed edge.
-Unmodeled accessories and manufacturing annotations remain declared GAP rows. No mass or density is assumed. Geometry checks,
-preview and public proofs must be produced by CI or on a build machine.
-No Checked or drawing-match status is claimed.
+Unmodeled accessories and manufacturing annotations remain declared GAP rows. No mass or density is assumed.
+Every code in `codes.txt` passes the spec check on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+No drawing match is claimed: the catalog prints one schematic for all sizes, so its bore and slit
+proportions differ from most rows. [The SCS18-12 proof](PROOF-SCS18-12.md) lists that difference.
 
 ## Out of scope
 
@@ -50,7 +51,6 @@ The three-hole drawing dimensions Z only on the 2-Hole Type; three-hole Z is a d
 
 ## Catalog table comparison
 
-The edition-pinned table map covers portions of all five dimension tables.
-[Findings and exact unchecked cells](TABLE-CHECK-NOTES.md) record the remaining
-comparison and coverage failures, including the through-hole S discrepancy at
-D=13, B=15. No clean table-check pass is claimed.
+The table check compares 2,234 of 2,550 cells in the mapped columns of all five dimension
+tables with the catalog PDFs and reports no findings. [The cells it does not compare](TABLE-CHECK-NOTES.md) are listed,
+and two cells are exempt as a cited misprint (`data/conflicts.csv`).

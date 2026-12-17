@@ -1,7 +1,7 @@
 # Deterministic greedy cover: seed each type at its minimum/maximum body width;
 # then maximize new recipe rows (weight 100) and type/bore pairs (weight 1),
 # breaking ties lexically, until 200 codes. All printed codes are tested offline.
-# 271 recipe rows cannot fit the 200-code cap; see LANE-NOTES.md.
+# 271 recipe rows cannot fit the 200-code cap.
 PSCS10-8
 PSCS12-10
 PSCS13-10
