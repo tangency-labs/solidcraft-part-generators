@@ -1,0 +1,37 @@
+== SSCSG50-22
+PASS      D                                  spec     50.03  got    50.0300  +-0.0200001 [US337 2019 US p.337] Printed bounds 50.01 to 50.05 mm
+PASS      B                                  spec        22  got    22.0000  +-0.1    [US337 2019 US p.337] Printed bounds 21.9 to 22.1 mm
+PASS      D1                                 spec        88  got    88.0000  +-0.1    [US337 2019 US p.337] Printed bounds 87.9 to 88.1 mm
+PASS      d                                  spec        11  got    11.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 11.0 to 11.0 mm
+PASS      R                                  spec         9  got     9.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 9.0 to 9.0 mm
+PASS      W                                  spec         3  got     3.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 3.0 to 3.0 mm
+PASS      X                                  spec        32  got    32.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 32.0 to 32.0 mm
+PASS      Y                                  spec        16  got    16.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 16.0 to 16.0 mm
+PASS      Z                                  spec        29  got    29.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 29.0 to 29.0 mm
+PASS      P                                  spec        71  got    71.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 71.0 to 71.0 mm
+PASS      mounting offset left               spec      35.5  got    35.5000  +-1e-07  [US337 2019 US p.337] Derived from printed P and centered mounting pattern; bounds 35.5 to 35.5 mm
+PASS      mounting offset right              spec      35.5  got    35.5000  +-1e-07  [US337 2019 US p.337] Derived from printed P and centered mounting pattern; bounds 35.5 to 35.5 mm
+PASS      d1 left                            spec        11  got    11.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 11.0 to 11.0 mm
+PASS      d1 right                           spec        11  got    11.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 11.0 to 11.0 mm
+PASS      d2 left                            spec      17.5  got    17.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 17.5 to 17.5 mm
+PASS      d2 right                           spec      17.5  got    17.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 17.5 to 17.5 mm
+PASS      t left                             spec      10.8  got    10.8000  +-1e-07  [US337 2019 US p.337] Printed bounds 10.8 to 10.8 mm
+PASS      t right                            spec      10.8  got    10.8000  +-1e-07  [US337 2019 US p.337] Printed bounds 10.8 to 10.8 mm
+PASS      screw axial position               spec        11  got    11.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 11.0 to 11.0 mm
+PASS      counterbore diameter               spec        18  got    18.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 18.0 to 18.0 mm
+PASS      chamfer outer bottom radial        spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer bottom axial         spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer top radial           spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer top axial            spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore bottom radial         spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore bottom axial          spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore top radial            spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore top axial             spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
+PASS      M clamp thread                     spec        10  got    10.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 10.0 to 10.0 mm
+GAP       included clamp screw count         spec   1 count  got          -           [US337 2019 US p.337] DECLARED GAP: Included screws are not modeled.
+GAP       surface roughness, marked faces    spec    6.3 um  got          -           [US337 2019 US p.337] DECLARED GAP: Surface roughness measurement is not implemented.
+GAP       surface roughness, unmarked faces  spec     25 um  got          -           [US337 2019 US p.337] DECLARED GAP: Surface roughness measurement is not implemented.
+PASS      inserted closed bodies             spec         1  got          1           [US337 2019 US p.337]
+PASS      slit walls clamp side              spec       yes  got        yes           [US337 2019 US p.337]
+PASS      slit walls relief side             spec       yes  got        yes           [US337 2019 US p.337]
+32/32 passed, 3 declared gaps (GAP rows: shown, not counted)
