@@ -37,6 +37,35 @@ class MisumiLayoutTests(unittest.TestCase):
                                 {'13': {'L': '-0.009'}},
                                 self.spec(rules={'L': {'negate': True}}), 'shf'))
 
+    def test_exact_csv_sentinel(self):
+        spec = self.spec(rules={'L': {'empty_dash': 'Š', 'csv_empty': 'NONE'}})
+        for ours, printed in [('NONE', 'Š'), ('NONE', '4'), ('NONE', ''),
+                              ('NONE', '-'), ('NONE', '–'), ('NONE', ' Š'),
+                              (' NONE', 'Š'), ('none', 'Š'), ('', 'Š'),
+                              ('4', '4'), ('NONE', '<missing>')]:
+            with self.subTest(ours=ours, printed=printed):
+                failures = compare([dict(model='13', L=ours)],
+                                   {'13': {'L': printed}}, spec, 'scs')
+                self.assertEqual(bool(failures), (ours, printed) != ('NONE', 'Š'))
+
+    def test_parenthesized_alternatives(self):
+        spec = self.spec(rules={'L': {'printed_alternative': '()', 'list_separator': '/'}})
+        good = [('8/7', '8 (7)'), ('M4/M4', 'M4 (M4)'),
+                ('4.5/3.4', '4.5 (3.4)'), ('8.0/7', '8 (7)')]
+        bad = [('8/7', text) for text in
+               ['8', '8 (7) (6)', '7 (8)', '8 (6)', '', '8/7', '8(7)', '8 (7 )']]
+        bad += [('M4/M4', 'M4 (m4)'), ('8', '8 (7)'), ('8/7/6', '8 (7)'),
+                ('', ''), ('8/', '8 (7)'), ('M 4/M4', 'M4 (M4)')]
+        for expected_good, pairs in [(True, good), (False, bad)]:
+            for ours, printed in pairs:
+                with self.subTest(ours=ours, printed=printed):
+                    self.assertEqual(not compare([dict(model='13', L=ours)],
+                                                 {'13': {'L': printed}}, spec, 'scs'),
+                                     expected_good)
+        # Undeclared notation retains literal comparison.
+        self.assertTrue(compare([dict(model='13', L='8/7')],
+                                {'13': {'L': '8 (7)'}}, self.spec(), 'scs'))
+
     def recorded(self):
         fixtures = Path(__file__).parent/'fixtures'
         return (json.loads((fixtures/'shf_table_cells.json').read_text()),
