@@ -275,6 +275,27 @@ class LooseningRulesStillFail(unittest.TestCase):
             self.assertTrue(self.check('3000', printed, {'range_part': 'max'}))
         self.assertTrue(self.check('100', '100~3000', {}))
 
+    def test_csv_range(self):
+        rule = {'csv_range': ':'}
+        for separator in ('~', '-', 'Œ'):
+            self.assertFalse(self.check('3.5:6', f'3.5{separator}6', rule))
+        for ours in ('3.6:6', '3.5:7', '6:3.5', '3.5', '6', '',
+                     '3.5::6', ':6', '3.5:', '3.5:6:7', 'NaN:6'):
+            with self.subTest(ours=ours):
+                self.assertTrue(self.check(ours, '3.5Œ6', rule))
+        for printed in ('3.6Œ6', '3.5Œ7', '6Œ3.5', '3.5', '6', '',
+                        '3.5Œ', 'Œ6', '3.5ŒŒ6', '3.5–6', '3.5:6', '<missing>'):
+            with self.subTest(printed=printed):
+                self.assertTrue(self.check('3.5:6', printed, rule))
+        self.assertTrue(self.check('3.5:6', '3.5Œ6', {}))
+        self.assertFalse(self.check('3.5|6', '3.5Œ6', {'csv_range': '|'}))
+        self.assertTrue(self.check('3.5:6', '3.5Œ6', {'csv_range': '|'}))
+        for separator in ('', True, 1, ' '):
+            with self.assertRaises(ValueError):
+                self.check('3.5:6', '3.5Œ6', {'csv_range': separator})
+        with self.assertRaises(ValueError):
+            self.check('3.5:6', '3.5Œ6', dict(rule, range_part='min'))
+
     def test_length_sets(self):
         rule = {'list_values': True, 'list_separator': ','}
         self.assertFalse(self.check('1000|4000', '4000, 1000', rule))
