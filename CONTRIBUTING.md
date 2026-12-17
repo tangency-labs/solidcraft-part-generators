@@ -103,7 +103,9 @@ How the repository is organized (commit subjects, versions and tags, CI scope, o
 2. The design is committed as its recipe, never as a `.sc` (`tools/model <dir>` builds it), and its tables are what
    `tools/tables <dir>` writes from `data/`. `tools/check <dir>` passes on the
    current SolidCraft release: every code inserted through SolidCraft passes the spec check and every `!CODE` is refused;
-   commit the new `checks/<version>/` files.
+   commit the new `checks/<version>/` files. A design that an older SolidCraft release in CI's matrix cannot build declares
+   `min_solidcraft = "X.Y.Z"` in every `parametric/*/generator.toml` of the generator. SolidCraft refuses it on older
+   releases and names the version needed, `tools/check` skips them with a SKIP line, and the generator page states it.
 3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`, and the `PROOF-<CODE>.md` that `tools/proof <code> --public` writes.
    If the preview exceeds the package size limit, run `tools/preview-fit <dir> ...` (requires Pillow).
    It tries lossless PNG optimization first, then progressively smaller color palettes, without resizing.

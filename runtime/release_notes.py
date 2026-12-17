@@ -30,12 +30,15 @@ def snapshot(root, ref):
             continue
         folder = path.rsplit("/", 1)[0]
         manifest = tomllib.loads(git(root, "show", f"{ref}:{path}"))
-        packages = set()
+        packages, minimum = set(), set()
         for package in paths:
             if re.fullmatch(re.escape(folder) + r"/parametric/[^/]+/generator.toml", package):
-                packages.add(tomllib.loads(git(root, "show", f"{ref}:{package}"))["id"])
+                design = tomllib.loads(git(root, "show", f"{ref}:{package}"))
+                packages.add(design["id"])
+                minimum.add(design.get("min_solidcraft"))
         generators[manifest["id"]] = (manifest["version"],
-            valid_codes(git(root, "show", f"{ref}:{folder}/codes.txt")), packages)
+            valid_codes(git(root, "show", f"{ref}:{folder}/codes.txt")), packages,
+            max((v for v in minimum if v), key=lambda v: tuple(map(int, v.split("."))), default=None))
     return generators
 
 
@@ -64,7 +67,7 @@ def render(root, target):
         lines += ["## What changed", "", summary.stdout.strip(), "", "## Generators", ""]
     lines += [f"Compared with {previous}." if previous else "First release; all generators are listed.", ""]
     unchanged = 0
-    empty = ("none", set(), set())
+    empty = ("none", set(), set(), None)
     for gid in sorted(old.keys() | new.keys()):
         before, after = old.get(gid, empty), new.get(gid, empty)
         if before == after:
@@ -73,6 +76,9 @@ def render(root, target):
         status = " (new generator)" if gid not in old else " (removed generator)" if gid not in new else ""
         lines.append(f"- {gid}{status}: version {before[0]} to {after[0]}; "
                      f"valid codes added: {len(after[1] - before[1])}; removed: {len(before[1] - after[1])}.")
+        if gid in new and after[3] != before[3]:
+            lines.append(f"  Needs SolidCraft {after[3]} or newer." if after[3]
+                         else "  No longer needs a minimum SolidCraft release.")
         for label, packages in (("New packages", after[2] - before[2]),
                                 ("Removed packages", before[2] - after[2])):
             if packages:
