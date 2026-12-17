@@ -61,3 +61,34 @@ class CellOptionsTests(unittest.TestCase):
             for value in bad:
                 self.assertTrue(self.check(spec, '15', value))
             self.assertTrue(self.check(self.spec({}), '15', good))
+
+    def overhanging_header(self):
+        spec = self.spec({})
+        spec['merged_columns'] = ['value']
+        spec['shared_distance'] = 30
+        cells = [(10, 100, 'Model No.'), (49, 100, 'Value'),
+                 (10, 80, 'A'), (55, 75, '0.012')]
+        # The value column starts at 50. Neighbor rules slightly overshoot it.
+        rules = [(50, 90, 70), (50, 90, 90),
+                 (0, 50.25, 78), (0, 50.25, 82)]
+        return spec, cells, rules
+
+    def test_overhanging_header_ignores_short_neighbor_rules(self):
+        spec, cells, rules = self.overhanging_header()
+        for multiline in (False, True):
+            with self.subTest(multiline=multiline):
+                spec['rules'] = {'value': {'multiline': True}} if multiline else {}
+                printed = table_rows(cells, spec, rules)
+                self.assertEqual(printed['A']['value'], '0.012')
+                self.assertFalse(compare([dict(model='A', value='0.012')],
+                                         printed, spec, 'test'))
+                self.assertTrue(compare([dict(model='A', value='0.013')],
+                                        printed, spec, 'test'))
+
+    def test_rule_inside_value_column_still_refuses_crossing(self):
+        spec, cells, rules = self.overhanging_header()
+        for multiline in (False, True):
+            with self.subTest(multiline=multiline):
+                spec['rules'] = {'value': {'multiline': True}} if multiline else {}
+                with self.assertRaisesRegex(ValueError, 'empty ruled cell'):
+                    table_rows(cells, spec, rules + [(50, 90, 78)])

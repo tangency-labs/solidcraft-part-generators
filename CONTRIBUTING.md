@@ -276,8 +276,8 @@ page points):
 - `region = [left, bottom, right, top]` selects side-by-side subgroups before
   header detection; repeated headers at the same height require separate regions.
 - `merged_columns = ["L", "W"]` assigns values only within the horizontal
-  painted PDF rules enclosing each row at that column's header origin. Missing
-  enclosing rules fail. Increase `shared_distance` explicitly for tall cells.
+  painted PDF rules enclosing each row at the median distinct body-text x origin
+  in that column. Missing enclosing rules fail. Increase `shared_distance` explicitly for tall cells.
   This option uses pypdf vector paths, not page images. It currently requires
   untransposed tables.
 - `[table.rules.COLUMN]` may declare `negate = true` to compare a stored
@@ -303,8 +303,8 @@ Additional cell rules are opt-in under `[table.rules.COLUMN]`:
   Map separate printed columns with `value_templates` pointing to the same CSV
   list, declaring the corresponding index and total count on each column.
 - `multiline = true` assembles all text baselines inside the horizontal drawn
-  rules enclosing the row at the column header origin, top to bottom and left
-  to right. It requires an untransposed table and enclosing `table_rules`;
+  rules enclosing the row at the median distinct body-text x origin in the
+  column, top to bottom and left to right. It requires an untransposed table and enclosing `table_rules`;
   missing rules or empty cells fail. Other columns retain proximity selection.
 - `literal_suffix = "mm"` or `literal_prefix = "Depth "` requires that exact
   literal and compares the remaining numeric text. The literal is case-sensitive
