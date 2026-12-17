@@ -63,6 +63,10 @@ class PrintedGrammar(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, 'U mounting'):
                         qe.parse(code)
                     continue
+                if count and material and length > 2000:
+                    with self.assertRaisesRegex(ValueError, 'p.56 note 4'):
+                        qe.parse(code)
+                    continue
                 part = qe.parse(code)
                 actual = (part.kind, part.size, part.block, part.count, part.length,
                           part.preload, part.accuracy, part.material, part.rails_per_axis, part.options)
