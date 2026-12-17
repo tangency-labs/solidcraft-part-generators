@@ -29,7 +29,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S295 | MISUMI FA 2019 US: Hex Socket Set Screw included alteration table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 295; PDF page index 0 |
 | S297 | MISUMI FA 2019 US: thick-sleeve MB accessory table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf | 297; PDF page index 0 |
 
-404 cited rows (2 derived, 398 labelled, 4 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+401 cited rows (2 derived, 395 labelled, 4 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -263,7 +263,6 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 2026 | Round thick sleeve 10 screw_at | 12 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2028 | Round thick sleeve 10 thread_d | 3 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2029 | Round thick sleeve 10 pitch | 30 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
-| 2030 | Round thick sleeve 10 hole_d | 3.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2031 | Round thick sleeve 10 bore_tol | 0.015 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2040 | Round thick sleeve 12 wall | 5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2041 | Round thick sleeve 12 length | 24 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
@@ -275,7 +274,6 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 2047 | Round thick sleeve 12 long_screw_at | 15 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2048 | Round thick sleeve 12 thread_d | 4 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2049 | Round thick sleeve 12 pitch | 32 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
-| 2050 | Round thick sleeve 12 hole_d | 4.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2051 | Round thick sleeve 12 bore_tol | 0.018 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2060 | Round thick sleeve 13 wall | 5.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2061 | Round thick sleeve 13 length | 26 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
@@ -285,7 +283,6 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 2066 | Round thick sleeve 13 screw_at | 16 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2068 | Round thick sleeve 13 thread_d | 4 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2069 | Round thick sleeve 13 pitch | 34 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
-| 2070 | Round thick sleeve 13 hole_d | 4.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2071 | Round thick sleeve 13 bore_tol | 0.018 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2080 | Round thick sleeve 15 wall | 5.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
 | 2081 | Round thick sleeve 15 length | 30 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
@@ -458,7 +455,7 @@ Data tables (every row cites a source id and page):
 - `data/thick-types.csv`: 8 rows
 - `data/types.csv`: 11 rows
 
-Sources hash: `sha256:c23297768ab43bcda5b874968e943064d30ac54a361468a938c5bfebaa1253b5` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:5705647ab840c2a163c975146d91a5bdeda0d58a5626f9edbe244df2badc2382` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -600,6 +597,7 @@ Sources hash: `sha256:c23297768ab43bcda5b874968e943064d30ac54a361468a938c5bfebaa
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
+- Thick sizes 10, 12, and 13: mounting hole diameters (appearance, approximate); 4-d1 is drawn but d1 is blank. The visual estimate is 0.12 times P, not a catalog dimension.
 - Material composition and surface treatment are catalog ordering metadata only; support and MB accessory requirements remain runtime GAP rows.
 - Compact, end mounting and slit/clamp geometries are out of scope.
 - Supplied MB screws are metadata only, not modeled. Set-screw taps use nominal M cylinders; thread helices and unprinted entry chamfers are not guaranteed.
@@ -614,7 +612,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:c23297768ab43bcda5b874968e943064d30ac54a361468a938c5bfebaa1253b5"
+  "sources_hash": "sha256:5705647ab840c2a163c975146d91a5bdeda0d58a5626f9edbe244df2badc2382"
 }
 ```
 

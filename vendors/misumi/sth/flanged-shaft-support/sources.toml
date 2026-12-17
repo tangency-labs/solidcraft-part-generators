@@ -2125,13 +2125,6 @@ status = "labelled"
 source = ["S296"]
 page = "296: Standard and Long Sleeve dimensions table"
 
-[[dimension]]
-id = 2030
-item = "Round thick sleeve 10 hole_d"
-value = 3.5
-status = "labelled"
-source = ["S296"]
-page = "296: Standard and Long Sleeve dimensions table"
 
 [[dimension]]
 id = 2031
@@ -2221,13 +2214,6 @@ status = "labelled"
 source = ["S296"]
 page = "296: Standard and Long Sleeve dimensions table"
 
-[[dimension]]
-id = 2050
-item = "Round thick sleeve 12 hole_d"
-value = 4.5
-status = "labelled"
-source = ["S296"]
-page = "296: Standard and Long Sleeve dimensions table"
 
 [[dimension]]
 id = 2051
@@ -2301,13 +2287,6 @@ status = "labelled"
 source = ["S296"]
 page = "296: Standard and Long Sleeve dimensions table"
 
-[[dimension]]
-id = 2070
-item = "Round thick sleeve 13 hole_d"
-value = 4.5
-status = "labelled"
-source = ["S296"]
-page = "296: Standard and Long Sleeve dimensions table"
 
 [[dimension]]
 id = 2071

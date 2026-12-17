@@ -36,7 +36,8 @@ class FrontDimensions(unittest.TestCase):
                     part = support.parse(typ+size)
                     with self.subTest(code=part.code):
                         rows = proof.dimensions(part.code, section(part), {})
-                        self.assertEqual(len(rows), 24 if part.square else 22)
+                        self.assertEqual(len(rows), (24 if part.square else 22) -
+                                         (4 if part.thick and not part.spec['hole_d'] else 0))
                         for row in rows:
                             from runtime.proof.page import evaluate
                             self.assertTrue(evaluate(row)[1])

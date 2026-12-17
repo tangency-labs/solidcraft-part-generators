@@ -51,6 +51,8 @@ class Support:
                     surface="Black Oxide" if black else "Unspecified")
     @property
     def mounting_d(self):
+        if self.thick and not self.spec['hole_d']:
+            return float(self.spec['pitch'])*0.12  # Appearance only; not a printed d1.
         return float(MOUNTING_TAPS[self.size]['thread_d'] if self.part_type.endswith('T') else self.spec['hole_d'])
     @property
     def spec(self): return (THICK_SQUARE_SIZES if self.part_type in THICK_SQUARE_TYPES else SQUARE_SIZES if self.square else THICK_SIZES if self.thick else SIZES)[self.size]

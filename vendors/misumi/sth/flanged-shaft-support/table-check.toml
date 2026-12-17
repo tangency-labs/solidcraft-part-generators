@@ -780,10 +780,33 @@ key_x = [190, 200]
 region = [185, 140, 540, 395]
 body_x = [521.99, 535.99]
 header_y = [358.67, 359.07]
-body_y = [140, 345]
+body_y = [333, 345]
 shared_distance = 100
-merged_columns = ["hole_d"]
-row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+merged_columns = ["hole_d"] # Blank size 10, 12, and 13 cells are excluded by the body bands.
+row_filter = {key = ["8"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+hole_d = "position"
+[table.header_x]
+hole_d = [527.79, 528.19]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [521.99, 535.99]
+header_y = [358.67, 359.07]
+body_y = [210, 300]
+shared_distance = 100
+merged_columns = ["hole_d"] # Blank size 10, 12, and 13 cells are excluded by the body bands.
+row_filter = {key = ["15", "16", "20", "25", "30", "35", "40", "50"]}
 [table.header_bands]
 D = [350, 381]
 [table.columns]
@@ -1059,10 +1082,33 @@ key_x = [190, 200]
 region = [185, 140, 540, 395]
 body_x = [521.99, 535.99]
 header_y = [358.67, 359.07]
-body_y = [140, 345]
+body_y = [333, 345]
 shared_distance = 100
-merged_columns = ["hole_d"]
-row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+merged_columns = ["hole_d"] # Blank size 10, 12, and 13 cells are excluded by the body bands.
+row_filter = {key = ["8"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+hole_d = "position"
+[table.header_x]
+hole_d = [527.79, 528.19]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [521.99, 535.99]
+header_y = [358.67, 359.07]
+body_y = [210, 300]
+shared_distance = 100
+merged_columns = ["hole_d"] # Blank size 10, 12, and 13 cells are excluded by the body bands.
+row_filter = {key = ["15", "16", "20", "25", "30", "35", "40", "50"]}
 [table.header_bands]
 D = [350, 381]
 [table.columns]

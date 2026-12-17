@@ -97,7 +97,7 @@ class ThickSquareSupport(unittest.TestCase):
                 continue
             row = command['params']
             spec = s.THICK_SQUARE_SIZES[row['name'].rstrip('L')]
-            for field in ('square_width', 'flange_d', 'sleeve_d', 'flange_t', 'pitch', 'hole_d'):
+            for field in ('square_width', 'flange_d', 'sleeve_d', 'flange_t', 'pitch'):
                 self.assertEqual(row['values']['param:'+field], spec[field])
             self.assertEqual(row['values']['param:length'],
                              spec['long_length' if row['name'].endswith('L') else 'length'])

@@ -286,7 +286,7 @@ class STH(unittest.TestCase):
                 config = rows[size+('L' if long else '')]
                 self.assertEqual(float(config['param:length']), float(spec['long_length' if long else 'length']))
                 self.assertEqual(float(spec['sleeve_d'])-int(size), 2*float(spec['wall']))
-                self.assertLess(float(spec['pitch'])+float(spec['hole_d']),float(spec['flange_d']))
+                self.assertLess(float(spec['pitch'])+part.mounting_d,float(spec['flange_d']))
                 self.assertEqual(proof.drawing(part.code)['stroke_pt'], .608)
                 bore, sleeve, flange = [float(v)/2 for v in (size, spec['sleeve_d'], spec['flange_d'])]
                 pitch = float(spec['pitch'])/2
@@ -301,7 +301,7 @@ class STH(unittest.TestCase):
                 faces[1]['cylinder']['radius'] += 1
                 self.assertTrue(any(row[0] is False for row in c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows))
                 gaps = [row for row in c.evaluate(part, {}, []).rows if row[0]=='GAP']
-                self.assertEqual(len(gaps), 6)
+                self.assertEqual(len(gaps), 6 + (4 if not spec['hole_d'] else 0))
                 self.assertTrue(all(row[5]=='S296 p.296' for row in gaps))
                 screws = s.parse(part.code+'-MB').screws
                 self.assertEqual(screws['thread_d'], int(spec['thread_d']))

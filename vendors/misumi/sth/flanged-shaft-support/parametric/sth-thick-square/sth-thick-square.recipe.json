@@ -336,7 +336,7 @@
         ],
         "axis": "X",
         "operation": "cut",
-        "name": "MountingHole1"
+        "name": "MountingHole1 (appearance, approximate)"
       }
     },
     {
@@ -351,7 +351,7 @@
         ],
         "axis": "X",
         "operation": "cut",
-        "name": "MountingHole2"
+        "name": "MountingHole2 (appearance, approximate)"
       }
     },
     {
@@ -366,7 +366,7 @@
         ],
         "axis": "X",
         "operation": "cut",
-        "name": "MountingHole3"
+        "name": "MountingHole3 (appearance, approximate)"
       }
     },
     {
@@ -381,7 +381,7 @@
         ],
         "axis": "X",
         "operation": "cut",
-        "name": "MountingHole4"
+        "name": "MountingHole4 (appearance, approximate)"
       }
     },
     {
@@ -510,7 +510,7 @@
           "param:flange_d": "38",
           "param:flange_t": "5",
           "param:pitch": "30",
-          "param:hole_d": "3.5",
+          "param:hole_d": "3.6",
           "param:square_width": "30",
           "param:bore_d": "10",
           "param:length": "20",
@@ -530,7 +530,7 @@
           "param:flange_d": "40",
           "param:flange_t": "6",
           "param:pitch": "32",
-          "param:hole_d": "4.5",
+          "param:hole_d": "3.84",
           "param:square_width": "32",
           "param:bore_d": "12",
           "param:length": "24",
@@ -550,7 +550,7 @@
           "param:flange_d": "40",
           "param:flange_t": "6",
           "param:pitch": "32",
-          "param:hole_d": "4.5",
+          "param:hole_d": "3.84",
           "param:square_width": "32",
           "param:bore_d": "12",
           "param:length": "30",
@@ -570,7 +570,7 @@
           "param:flange_d": "42",
           "param:flange_t": "6",
           "param:pitch": "34",
-          "param:hole_d": "4.5",
+          "param:hole_d": "4.08",
           "param:square_width": "34",
           "param:bore_d": "13",
           "param:length": "26",

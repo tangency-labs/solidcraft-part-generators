@@ -132,6 +132,8 @@ def dimensions(code, props, drw):
         pitch = float(part.spec['pitch'])
         found = [edge for edge in circles
                  if hypot(edge.c[0]-y*pitch/2, edge.c[1]-z*pitch/2) < .005]
+        if part.thick and not part.spec['hole_d']:
+            continue  # Undimensioned appearance holes must not become proof dimensions.
         rows.append(dict(item=f'Mounting hole {index} diameter', tier=1,
                          printed=part.mounting_d, drawing=None,
                          ours=2*found[0].r if len(found) == 1 else None,

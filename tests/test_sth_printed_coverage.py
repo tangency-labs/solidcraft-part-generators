@@ -57,6 +57,10 @@ class PrintedCoverage(unittest.TestCase):
             self.assertIs(row[0], False, 'absent measurements must fail: '+name)
         for index in range(1, 5):
             row = by_name['mounting hole '+str(index)]
+            if part.thick and not part.spec['hole_d']:
+                self.assertEqual(row[0], 'GAP')
+                self.assertEqual(row[2], '-')
+                continue
             self.assertEqual(float(row[2]), part.mounting_d)
             self.assertIs(row[0], False)
         if part.part_type.endswith('T'):

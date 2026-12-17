@@ -102,7 +102,9 @@ class STHRealReplies(unittest.TestCase):
                     failed = {r[1] for r in replay(code, variants[feature]) if r[0] is False}
                     # Extra failures are allowed only for rows sharing this
                     # feature, explicitly listed alongside each mutation.
-                    self.assertEqual(failed, set(expected))
+                    # Historical replies include undimensioned thick d1 diameters.
+                    # They are now GAPs, while count and position remain checked.
+                    self.assertEqual(failed, set(expected) & passing)
                     detected.update(failed)
             self.assertEqual(passing - detected, set(), code)
 

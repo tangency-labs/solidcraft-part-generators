@@ -126,7 +126,11 @@ def evaluate(part, measurement, faces, flange_thickness=None, square_width=None)
     for i, (y,z) in enumerate([(1,0),(-1,0),(0,1),(0,-1)]):
         pitch = float(s['pitch'])
         found = [h for h in mounting if abs(h['origin'][1]-y*pitch/2)<.005 and abs(h['origin'][2]-z*pitch/2)<.005]
-        r.num('mounting hole '+str(i+1),part.mounting_d,2*found[0]['radius'] if len(found)==1 else None,.005,source)
+        if not part.thick or s['hole_d']:
+            r.num('mounting hole '+str(i+1),part.mounting_d,2*found[0]['radius'] if len(found)==1 else None,.005,source)
+        else:
+            r.rows.append(('GAP', 'mounting hole '+str(i+1), '-', '-', '', source,
+                           'Drawn 4-d1 holes (appearance, approximate): d1 is blank for thick sizes 10, 12, and 13.'))
     # Identify stations by direction, independently of the expected P radius.
     # Diameter matching above must not hide a misplaced center behind an
     # absent-diameter result. Each station also lies on a printed centerline.

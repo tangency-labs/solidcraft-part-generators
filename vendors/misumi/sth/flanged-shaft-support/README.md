@@ -48,3 +48,21 @@ refused. Economy E-/C- codes and non-US codes are refused without substitution.
 The Python checker retains detailed catalog reasons and any known US
 standard equivalent. Each design advertises only the types it builds.
 Other alterations and unavailable type/size combinations are refused.
+
+### Thick-sleeve mounting diameters
+
+On the 2019 US catalog p.296, the round and square front views call out
+`4-d1`; the radial sleeve taps are `2-M`. The dimension `F` belongs to the
+compact flange, alongside `W`, rather than a round or square counterbore.
+The standard family's tapped mounting option is separately labeled `M1`
+on p.294; its type suffix `T` does not apply to the thick families. The
+ordering and MB screw notes on pp.295 and 297 do not supply missing d1 values.
+
+The thick table leaves d1 blank at sizes 10, 12, and 13. Those data cells
+remain empty. Their drawn mounting holes are labeled "(appearance, approximate)"
+and use a design-only estimate of 0.12 times P, independently of size 8's
+printed 3.5 mm. Neither the checker nor the proof dimension table checks
+these estimated diameters. Count and center locations retain their checks.
+The printed merged values 5.5, 6.6, and 9 for subsequent size groups remain
+catalog dimensions. Visual confirmation of the PDF and a clean table-check
+record are still required before release.
