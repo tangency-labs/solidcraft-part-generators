@@ -576,6 +576,16 @@ class EndViewReferences(unittest.TestCase):
         self.assertCountEqual(proof.cap_paths(paths, (0, 0)), boundary)
 
 
+class CapSeeds(unittest.TestCase):
+    def test_each_printed_end_view_has_a_cap_seed_inside_its_clip(self):
+        from vendors.hiwin.qe.guideway.src import proof
+        self.assertEqual(set(proof.CAP_SEEDS), {row['page'] for row in proof.ENDVIEWS.values()})
+        for row in proof.ENDVIEWS.values():
+            x, y = proof.CAP_SEEDS[row['page']]
+            x0, y0, x1, y1 = (float(v) for v in row['clip'].split(','))
+            self.assertTrue(x0 < x < x1 and y0 < y < y1, row['model'])
+
+
 class PackageTableKeys(unittest.TestCase):
     def test_every_package_table_has_unique_nonempty_first_column(self):
         import csv

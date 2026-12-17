@@ -15,6 +15,9 @@ DRAWINGS = {
     for key, row in ENDVIEWS.items()
 }
 
+# A point on the cap boundary of each printed end view (PDF points): p.116 QEH, p.117 QEW-A, p.118 QEW-B.
+CAP_SEEDS = {'116': (86.6478, 344.2187), '117': (139.1996, 357.8323), '118': (113.9284, 355.8179)}
+
 
 def drawing(code):
     import json
@@ -88,7 +91,7 @@ def outline(code, pdf, spec):
     # Calibrate from the entire printed W/H view before selecting cap lines.
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         spec['size_mm'], spec['origin_mm'], paths=paths)
-    seed = (86.6478, 344.2187) if parse(code).block.startswith('QEH') else (139.1996, 357.8323)
+    seed = CAP_SEEDS[ENDVIEWS[parse(code).block]['page']]
     selected = cap_paths(paths, seed)
     if not selected:
         raise ValueError('No connected catalog cap boundary')

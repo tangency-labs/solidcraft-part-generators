@@ -1242,6 +1242,49 @@
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
    "sources_hash": "sha256:8ca8ca92d3da3a5512afaf43092d170604af820d369f1f1afa01fab1f3b01924"
+  },
+  {
+   "id": "hiwin.qe.guideway",
+   "name": "HIWIN QE quiet low-profile guideway",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "QE linear guideway"
+   ],
+   "keywords": [
+    "linear guide",
+    "SynchMotion",
+    "low profile"
+   ],
+   "prefixes": [
+    "QEH",
+    "QEW"
+   ],
+   "valid_codes": 184,
+   "matches": [
+    {
+     "id": "qe-guideway",
+     "generator": "qe-guideway",
+     "pattern": "^QE[HW](?:15|20|25|30|35)[SC][AB][A-Z0-9+]*$",
+     "flags": "i",
+     "confidence": "possible",
+     "params": {},
+     "examples": [
+      "QEH15CAZAC",
+      "QEW15CA2R1000ZAP"
+     ],
+     "negative_examples": [
+      "QHH25CAZAC",
+      "MGN15C",
+      "QEH40CAZAC"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/qe/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:f965057a4df9cd8a089f6b8ae0aa2b80580b7f5ea99bbde1ed614ad423a4e49c"
   }
  ]
 }
