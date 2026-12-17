@@ -18,6 +18,8 @@ from runtime.schema import validate
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("--check", action="store_true")
+ap.add_argument("--only", action="append", default=[], metavar="GENERATOR_ID",
+                help="refresh only these generator entries (repeatable)")
 a = ap.parse_args()
 schema = json.loads((ROOT / "schema" / "generator.schema.json").read_text())
 gens = registry.generators()
@@ -82,6 +84,17 @@ for x in errors:
     print("REFUSED  " + x)
 if errors:
     sys.exit(1)
+if a.only:
+    selected = set(a.only)
+    unknown = selected - {g.id for g in gens}
+    if unknown:
+        print("REFUSED  unknown generator: " + ", ".join(sorted(unknown)))
+        sys.exit(1)
+    previous = json.loads((ROOT / "index" / "catalog.json").read_text())
+    updates = {entry["id"]: entry for entry in entries if entry["id"] in selected}
+    entries = [updates.pop(entry["id"], entry) if entry["id"] in selected else entry
+               for entry in previous["generators"]]
+    entries.extend(updates.values())
 text = json.dumps({"schema": 1, "generators": entries}, indent=1, ensure_ascii=False) + "\n"
 f = ROOT / "index" / "catalog.json"
 readme = ROOT / "README.md"
