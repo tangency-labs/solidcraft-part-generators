@@ -104,3 +104,23 @@ class CellOptionsTests(unittest.TestCase):
                 spec['rules'] = {'value': {'multiline': True}} if multiline else {}
                 with self.assertRaisesRegex(ValueError, 'empty ruled cell'):
                     table_rows(cells, spec, rules + [(50, 90, 78)])
+
+    def test_wrapped_neighbor_origins_do_not_move_material_sample(self):
+        spec = self.spec({'multiline': True})
+        spec['shared_distance'] = 30
+        cells = [(10, 100, 'Model No.'), (50, 100, 'Value'),
+                 (100, 100, 'Neighbor'), (10, 80, 'A'),
+                 (48, 72, 'Material'), (65, 96, 'Wrapped'),
+                 (66, 95, 'neighbor'), (67, 94, 'text')]
+        spec['anchors'] = ['Neighbor']
+        rules = [(40, 90, 60), (40, 90, 90), (60, 90, 78),
+                 (60, 90, 82)]
+        walls = [(40, 60, 110), (60, 60, 110), (90, 60, 110)]
+        self.assertEqual(table_rows(cells, spec, rules, walls)['A']['value'],
+                         'Material')
+
+    def test_overhanging_header_with_vertical_rules(self):
+        spec, cells, rules = self.overhanging_header()
+        walls = [(0, 60, 110), (50, 60, 110), (90, 60, 110)]
+        self.assertEqual(table_rows(cells, spec, rules, walls)['A']['value'],
+                         '0.012')
