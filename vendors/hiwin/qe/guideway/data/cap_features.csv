@@ -1,0 +1,3 @@
+model,feature,value,uncertainty,source,page,status
+QEH30CA,cap_roof_z,40.999963058,0.228173320,S116,116,drawn-only
+QEW30CA,cap_roof_z,41.000129051,0.246370725,S117,117,drawn-only
