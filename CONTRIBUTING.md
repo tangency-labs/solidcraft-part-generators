@@ -200,10 +200,13 @@ Joined text-show runs are split when the gap after a glyph exceeds 0.6 times
 its font size (in horizontally scaled text space). Positions include font
 widths, character and word spacing, horizontal scaling, text and page matrices,
 and TJ adjustments. Ordinary single-cell runs retain their existing origins.
+When several runs share an origin, a joined run must uniquely match the full
+decoded text there (ignoring whitespace only); indistinguishable overprints fail.
 A smaller raised numeric exponent attached to a value is recorded as
-`0.742x10^4`, for example; use that exact literal in a column's
-`value_templates` when the CSV stores another notation. No numeric rounding or
-implicit exponent conversion is performed.
+`0.742x10^4`, for example. A column whose CSV stores the plain number declares
+`power_of_ten = true`, which reads that notation as exactly 7420 (the printed
+mantissa digits are kept; nothing is rounded) and fails any other notation.
+No implicit exponent conversion is performed without that rule.
 
 Column rules live under `[table.rules.COLUMN]`: `strip_prefix = ["Ø"]`
 requires diameter notation, while `thread = "M"` requires a thread size.
@@ -213,6 +216,19 @@ pitch is that size's ISO coarse pitch (a fine pitch stays a mismatch), and
 Only one notation is allowed per rule. A `by_key.MODEL` subtable replaces the
 rule for that model, for columns whose interface type varies by model.
 Undeclared columns keep exact numeric or literal comparison.
+`range_part = "min"` or `"max"` selects exactly one endpoint of a printed
+numeric range. The only accepted separators are ASCII `~`, ASCII `-`, and
+`Œ` (the S35 tilde as decoded by pypdf's positioned extraction). Both endpoints
+are required, and reversed ranges fail. Other dash and tilde glyphs fail.
+
+`list_values = true` compares a CSV pipe-separated set such as `1000|4000`
+with the complete set in that row's single mapped printed cell. Printed values
+use `|` by default; `list_separator = ","`, for example, declares a different
+literal separator. Whitespace around elements is ignored; order is immaterial.
+Missing, extra, duplicate, empty, or nonnumeric elements fail. The mapped cell
+must contain the whole set: neighboring rows or products are never searched.
+These rules are opt-in; existing maps and pass record format stay unchanged.
+
 HTTP 403 reports catalog unavailability with exit code 3; CI skips the PDF
 comparison and records the message in its summary. Mismatches still exit 1.
 
@@ -247,3 +263,28 @@ page points):
   `empty_dash = "Š"` declares an edition's exact extracted dash glyph instead.
   A printed number or missing cell fails. Without this option, empty cells
   retain their existing skip behavior.
+
+Consecutive PDF text-show operators share a cursor until a text-positioning
+operator resets it. The extractor places those glyphs at their advanced origins
+and joins fragments within a cell. Horizontal glyphs are ordered by their actual
+x positions, including runs with negative advances. Split mantissa and `10` shows
+are assembled before a smaller raised adjacent exponent is attached; a distant
+number cannot supply an exponent. These extraction repairs require no map changes
+and retain table-check tool version 2 and existing pass record fingerprints.
+
+Additional cell rules are opt-in under `[table.rules.COLUMN]`:
+
+- `list_index = 0` selects the first CSV pipe-separated numeric element;
+  `list_count = 2` requires exactly two elements. Indices are zero-based and
+  order matters. Empty, duplicate, extra, missing, or nonnumeric elements fail.
+  Map separate printed columns with `value_templates` pointing to the same CSV
+  list, declaring the corresponding index and total count on each column.
+- `multiline = true` assembles all text baselines inside the horizontal drawn
+  rules enclosing the row at the column header origin, top to bottom and left
+  to right. It requires an untransposed table and enclosing `table_rules`;
+  missing rules or empty cells fail. Other columns retain proximity selection.
+- `literal_suffix = "mm"` or `literal_prefix = "Depth "` requires that exact
+  literal and compares the remaining numeric text. The literal is case-sensitive
+  and preserves internal spaces; only outer cell whitespace is ignored.
+  Undeclared labels, other units, and extra text fail. These numeric affix rules
+  are alternatives to other numeric notation rules.
