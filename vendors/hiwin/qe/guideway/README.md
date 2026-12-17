@@ -27,7 +27,8 @@ It measures rail D, h, d, P and E from the rail body, including in assemblies,
 and block mounting patterns, blind depths and clearances from their bodies.
 Missing measurements fail. Offline regressions exercise all 21 previously
 reported assembly rail failures, malformed inspection replies and dimension defects.
-Host geometry verification runs in CI; no Checked or Reviewed claim is made.
+Host geometry verification runs in CI: the results are in `checks/`, and the
+`PROOF-*.md` pages compare two blocks with the catalog end views.
 
 `codes.txt` samples all 120 shared block/protection configurations and every
 assembly size, topology, material and suffix, plus endpoint lengths for each type.
