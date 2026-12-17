@@ -320,7 +320,9 @@ Additional cell rules are opt-in under `[table.rules.COLUMN]`:
   list, declaring the corresponding index and total count on each column.
 - `multiline = true` assembles all text baselines inside the horizontal drawn
   rules enclosing the row at the median distinct body-text x origin in the
-  column, top to bottom and left to right. It requires an untransposed table and enclosing `table_rules`;
+  column, preferring origins inside the vertical rules around the header. If
+  none lie there, body origins resolve an overhanging header. Text is assembled
+  top to bottom and left to right. It requires an untransposed table and enclosing `table_rules`;
   missing rules or empty cells fail. Other columns retain proximity selection.
 - `literal_suffix = "mm"` or `literal_prefix = "Depth "` requires that exact
   literal and compares the remaining numeric text. The literal is case-sensitive

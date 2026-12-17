@@ -260,6 +260,25 @@ def table_rules(path, page_index):
     return tuple(lines)
 
 
+@lru_cache(maxsize=None)
+def table_vertical_rules(path, page_index):
+    """Vertical painted paths, used to bound a header's drawn column."""
+    from runtime.proof.pdfvec import page_paths
+    from pypdf import PdfReader
+    page = PdfReader(path).pages[page_index]
+    height = float(page.mediabox.height)
+    x0, y0 = float(page.mediabox.left), float(page.mediabox.bottom)
+    lines = []
+    for drawing in page_paths(path, page_index):
+        for item in drawing['items']:
+            if item[0] == 'l':
+                a, b = item[1:]
+                if abs(a[0] - b[0]) < 0.2 and abs(a[1] - b[1]) > 1:
+                    lines.append((a[0]+x0, height-max(a[1], b[1])+y0,
+                                  height-min(a[1], b[1])+y0))
+    return tuple(lines)
+
+
 def extract(page):
     """Preserve run origins, splitting only runs with geometric cell gaps.
 
@@ -431,7 +450,7 @@ def extract(page):
     return legacy
 
 
-def table_rows(cells, spec, rules=()):
+def table_rows(cells, spec, rules=(), vertical_rules=()):
     """Find headers, split columns at midpoints, and assign shared cells by proximity.
 
     Regions bound a table before optional transposition (x, y) -> (y, -x).
@@ -495,6 +514,19 @@ def table_rows(cells, spec, rules=()):
                 # overhangs a neighboring cell. Use an observed origin (the
                 # median), never a midpoint that could fall in a text gap.
                 origins = sorted({x for d, cy, x, text in candidates})
+                # Prefer body origins inside the drawn column containing the
+                # header. Midpoint spans can also contain adjacent wrapped text.
+                # If no body origin is there, retain the body-based fallback for
+                # headers that overhang their own column's left rule.
+                walls = sorted({rx for rx, y0, y1 in vertical_rules
+                                if y0 < y < y1})
+                left_walls = [rx for rx in walls if rx < centers[header]]
+                right_walls = [rx for rx in walls if rx > centers[header]]
+                if left_walls and right_walls:
+                    inside = [x for x in origins
+                              if left_walls[-1] < x < right_walls[0]]
+                    if inside:
+                        origins = inside
                 rule_x = origins[len(origins)//2]
                 boundaries = [ry for x0, x1, ry in rules
                               if x0 < rule_x < x1]
@@ -702,6 +734,8 @@ def main(argv=None):
                     page_cells[page_key] = extract(readers[path].pages[spec['pdf_page']-1])
                 printed = table_rows(list(page_cells[page_key]), spec,
                                      table_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') or any(
+                                         r.get('multiline') for r in spec.get('rules', {}).values()) else (),
+                                     table_vertical_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') or any(
                                          r.get('multiline') for r in spec.get('rules', {}).values()) else ())
                 with (gen/spec['csv']).open(newline='') as stream:
                     rows = list(csv.DictReader(stream))
