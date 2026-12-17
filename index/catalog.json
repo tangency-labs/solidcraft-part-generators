@@ -1292,7 +1292,7 @@
     "STHSNL",
     "SSTHSNL"
    ],
-   "valid_codes": 122,
+   "valid_codes": 113,
    "matches": [
     {
      "id": "sth-round",
@@ -1366,7 +1366,7 @@
    ],
    "path": "vendors/misumi/sth/flanged-shaft-support",
    "level": "Checked",
-   "sources_hash": "sha256:5705647ab840c2a163c975146d91a5bdeda0d58a5626f9edbe244df2badc2382"
+   "sources_hash": "sha256:595475c396000571b7be5176492dd451f57ba4d629aed20fb4d92c204656189e"
   }
  ]
 }

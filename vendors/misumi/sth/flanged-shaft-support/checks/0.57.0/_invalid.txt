@@ -1,3 +1,14 @@
+SSTHRN10	unknown shaft-support type
+SSTHRN12	unknown shaft-support type
+SSTHRN13	unknown shaft-support type
+SSTHRNL12	unknown shaft-support type
+SSTHSN10	unknown shaft-support type
+SSTHSN12	unknown shaft-support type
+SSTHSN13	unknown shaft-support type
+STHRBNL12	unknown shaft-support type
+STHRNL12	unknown shaft-support type
+STHSBNL12	unknown shaft-support type
+STHSNL12	unknown shaft-support type
 E-STHRB6	`E-STHRB6` is not a MISUMI US round flanged shaft supports ordering code
 STHRL50	long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)
 STHRB7	size not listed in 2019 US p.294
