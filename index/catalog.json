@@ -1244,88 +1244,134 @@
    "sources_hash": "sha256:8ca8ca92d3da3a5512afaf43092d170604af820d369f1f1afa01fab1f3b01924"
   },
   {
-   "id": "hiwin.crg.guideway",
-   "name": "HIWIN CRG roller guideway: rail, block or rail with blocks",
+   "id": "misumi.ofb.oil-free-bushing",
+   "name": "MISUMI US oil-free bushings",
    "version": "0.1.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
-   "vendor": "HIWIN",
+   "vendor": "MISUMI",
    "labels": [
-    "CRG",
-    "CRGH",
-    "CRGL",
-    "CRGW",
-    "CRGR",
-    "Roller guideway",
-    "Linear rail"
+    "Oil-free bushing",
+    "Straight bushing",
+    "Flanged bushing"
    ],
    "keywords": [
-    "linear guideway",
-    "roller guideway",
-    "linear block",
-    "linear rail"
+    "bushing",
+    "bronze",
+    "graphite",
+    "shoulder"
    ],
    "prefixes": [
-    "CRGH",
-    "CRGL",
-    "CRGW",
-    "CRGR"
+    "SHFZ",
+    "MPGZ",
+    "SHBZ",
+    "SHBR",
+    "SHTNZ",
+    "MPTNZ",
+    "MPTNP",
+    "MPTZ",
+    "SHTZ",
+    "MPKZ",
+    "MPTP",
+    "MPTSZ",
+    "MPBZ",
+    "MPBZU"
    ],
-   "valid_codes": 168,
+   "valid_codes": 189,
    "matches": [
     {
-     "id": "crg-block",
-     "generator": "guideway",
-     "pattern": "^CRG[HLW](?:15|20|25|30|35|45|55|65)(?:CA|HA|CC|HC)(?:Z0|ZA)[HP](?:\\+(?:ZZ|DD|KK))?\\+CS$",
+     "id": "ofb-us",
+     "generator": "part",
+     "pattern": "^(?:MPBZ|MPBZU|SHBZ|SHBR|SHFZ|MPTZ|MPTSZ|MPTNZ|SHTZ|SHTNZ|MPGZ|MPKZ|MPTP|MPTNP)[0-9].*$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
      "examples": [
-      "CRGH15CAZAP+CS",
-      "CRGW35CCZ0H+ZZ+CS"
+      "SHBZ10-12",
+      "SHFZ30-50",
+      "MPBZ6-10",
+      "MPTZ10-20"
      ],
      "negative_examples": [
-      "CRGH15CA",
-      "CRGH15CA1R400ZAPI+CS",
-      "CRGR15R160P"
-     ]
-    },
-    {
-     "id": "crg-rail",
-     "generator": "guideway",
-     "pattern": "^CRGR(?:15|20|25|30|35|45|55|65)R[1-9][0-9]{2,3}[HP](?:\\+CS)?$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {},
-     "examples": [
-      "CRGR15R160P+CS",
-      "CRGR25R640H"
-     ],
-     "negative_examples": [
-      "CRGR15",
-      "CRGH15CAZAP+CS"
-     ]
-    },
-    {
-     "id": "crg-set",
-     "generator": "guideway",
-     "pattern": "^CRG[HLW](?:15|20|25|30|35|45|55|65)(?:CA|HA|CC|HC)[1-4]R[1-9][0-9]{2,3}(?:Z0|ZA|ZB)(?:SP|UP|H|P)[IVXLCDM]+(?:\\+(?:ZZ|DD|KK))?\\+CS$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {},
-     "examples": [
-      "CRGH15CA2R400ZAPII+CS",
-      "CRGW35CC2R440ZAPII+CS"
-     ],
-     "negative_examples": [
-      "CRGH15CAZAP+CS",
-      "CRGH15CA2R400ZAP+CS"
+      "HBLFS6",
+      "HNTT8-6"
      ]
     }
    ],
-   "path": "vendors/hiwin/crg/guideway",
+   "path": "vendors/misumi/ofb/oil-free-bushing",
    "level": "Checked",
-   "sources_hash": "sha256:76b7bcfaa51344bc9883af9b680bd0d9e865b2e09f589bad7f5cf5f1a2fa89bc"
+   "sources_hash": "sha256:5745e7d08f05afc3117618f9066fb430d597f9433992c60a503d4002c0634892"
+  },
+  {
+   "id": "misumi.scs.collar",
+   "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft collar",
+    "Slit collar",
+    "Split collar"
+   ],
+   "keywords": [
+    "shaft",
+    "collar",
+    "steel",
+    "stainless",
+    "aluminum"
+   ],
+   "prefixes": [
+    "SCSG",
+    "PSCSG",
+    "SSCSG",
+    "SCSBN",
+    "PSCSBN",
+    "SSCSBN",
+    "SCSLS",
+    "PSCSLS",
+    "SSCSLS",
+    "SCS",
+    "PSCS",
+    "SSCS",
+    "SCSA",
+    "SCSAW",
+    "SCSAB",
+    "SCSP",
+    "PSCSP",
+    "SSCSP",
+    "SCNPA",
+    "SCNPAW",
+    "SCSGT",
+    "PSCSGT",
+    "SSCSGT",
+    "SCSM",
+    "PSCSM",
+    "SSCSM"
+   ],
+   "valid_codes": 200,
+   "matches": [
+    {
+     "id": "scs-collar",
+     "generator": "collar",
+     "pattern": "^(?:SCSBN|PSCSBN|SSCSBN|SCSLS|PSCSLS|SSCSLS|SCSM|PSCSM|SSCSM|SCSAW|SCSAB|SCSA|PSCS|SSCS|SCS|PSCSP|SSCSP|SCNPAW|SCNPA|SCSP|PSCSGT|SSCSGT|SCSGT|PSCSG|SSCSG|SCSG)[0-9]+-[0-9]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SCS10-10",
+      "SCSP10-10",
+      "SCSG10-10"
+     ],
+     "negative_examples": [
+      "E-SCS10-10",
+      "SCD6"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/scs/collar",
+   "level": "Checked",
+   "sources_hash": "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
   }
  ]
 }

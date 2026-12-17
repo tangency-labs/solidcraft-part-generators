@@ -1,0 +1,121 @@
+format = "solidcraft-generator/2"
+id = "ofb-round-2"
+name = "MISUMI US round flange oil-free bushings"
+license = "CC0-1.0"
+model = "ofb-round-2.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MPTZ", "SHTZ", "MPKZ", "MPTP"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9]" }
+length = { type = "int", min = 1, max = 200 }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}'
+
+[rows."MPTZ6"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "End treatments, graphite distribution and accessories omitted"
+
+[rows."MPTZ8"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "End treatments, graphite distribution and accessories omitted"
+
+[rows."MPTZ10"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "End treatments, graphite distribution and accessories omitted"
+
+[rows."MPTZ12"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "End treatments, graphite distribution and accessories omitted"
+
+[rows."MPTZ13"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "End treatments, graphite distribution and accessories omitted"
+
+[rows."SHTZ6"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."SHTZ8"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."SHTZ10"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."SHTZ12"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."MPKZ6"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ8"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ10"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ12"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPTP6"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTP8"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTP10"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTP12"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTP13"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"

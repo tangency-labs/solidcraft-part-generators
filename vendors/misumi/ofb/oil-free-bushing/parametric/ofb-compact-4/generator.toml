@@ -1,0 +1,104 @@
+format = "solidcraft-generator/2"
+id = "ofb-compact-4"
+name = "MISUMI US compact flange oil-free bushings"
+license = "CC0-1.0"
+model = "ofb-compact-4.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHTNZ", "MPTNZ", "MPTNP"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9]" }
+length = { type = "int", min = 1, max = 200 }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}'
+
+
+[rows."SHTNZ16"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."SHTNZ20"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."SHTNZ25"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."SHTNZ30"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."MPTNZ16"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTNZ20"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTNZ25"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTNZ30"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTNZ35"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTNZ40"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTNZ50"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTNP16"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTNP20"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTNP25"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTNP30"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"

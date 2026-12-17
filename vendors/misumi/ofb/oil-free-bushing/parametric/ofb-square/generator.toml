@@ -1,0 +1,86 @@
+format = "solidcraft-generator/2"
+id = "ofb-square"
+name = "MISUMI US square flange oil-free bushings"
+license = "CC0-1.0"
+model = "ofb-square.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MPTSZ"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9]" }
+length = { type = "int", min = 1, max = 200 }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}'
+
+
+[rows."MPTSZ6"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ8"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ10"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ12"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ13"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ16"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ20"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ25"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ30"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ35"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ40"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"
+
+[rows."MPTSZ50"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "Printed end treatments omitted"

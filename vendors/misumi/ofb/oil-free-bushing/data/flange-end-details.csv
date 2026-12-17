@@ -1,0 +1,25 @@
+type,dimension,unit,lower,upper,printed,view,source,page,status
+MPTZ,inlet guide axial length,mm,1,3,1 to 3 mm,section view,S447,447,published
+MPTZ,inlet guide angle,deg,15,15,15 deg,section view,S447,447,published
+MPTZ,detail A radius,mm,1,3,R1 to R3 mm,detail A,S447,447,published
+MPTZ,detail A angle,deg,10,10,10 deg,detail A,S447,447,published
+MPTZ,detail A extent,mm,3,7,3 to 7 mm,detail A,S447,447,published
+MPTZ,detail A opposite-side extent,mm,2,4,2 to 4 mm,detail A,S447,447,published
+MPTSZ,inlet guide axial length,mm,1,3,1 to 3 mm,section view,S447,447,published
+MPTSZ,inlet guide angle,deg,15,15,15 deg,section view,S447,447,published
+MPTSZ,detail A radius,mm,1,3,R1 to R3 mm,detail A,S447,447,published
+MPTSZ,detail A angle,deg,10,10,10 deg,detail A,S447,447,published
+MPTSZ,detail A extent,mm,3,7,3 to 7 mm,detail A,S447,447,published
+MPTSZ,detail A opposite-side extent,mm,2,4,2 to 4 mm,detail A,S447,447,published
+MPTNZ,inlet guide axial length,mm,1,3,1 to 3 mm,section view,S447,447,published
+MPTNZ,inlet guide angle,deg,15,15,15 deg,section view,S447,447,published
+MPTNZ,detail A radius,mm,1,3,R1 to R3 mm,detail A,S447,447,published
+MPTNZ,detail A angle,deg,10,10,10 deg,detail A,S447,447,published
+MPTNZ,detail A extent,mm,3,7,3 to 7 mm,detail A,S447,447,published
+MPTNZ,detail A opposite-side extent,mm,2,4,2 to 4 mm,detail A,S447,447,published
+SHTZ,inlet guide axial length,mm,1,2.5,1 to 2.5 mm,section view,S450,450,published
+SHTZ,inlet guide angle,deg,15,15,15 deg,section view,S450,450,published
+SHTZ,bore end rounds (2),mm,0.5,2,2-R0.5 to R2 mm,section view,S450,450,published
+SHTNZ,inlet guide axial length,mm,1,2.5,1 to 2.5 mm,section view,S450,450,published
+SHTNZ,inlet guide angle,deg,15,15,15 deg,section view,S450,450,published
+SHTNZ,bore end rounds (2),mm,0.5,2,2-R0.5 to R2 mm,section view,S450,450,published
