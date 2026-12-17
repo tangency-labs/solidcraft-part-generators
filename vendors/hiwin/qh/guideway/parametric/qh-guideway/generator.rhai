@@ -27,6 +27,7 @@ fn not_modeled(rule) {
 fn resolve(fields) {
     let code = (fields.series + fields.ordering_code).to_upper();
     code.trim();
+    if code.starts_with("HGR") { invalid(moved_rail(code)); };
     let groups = code.split("+");
     let options = read_options(groups);
     let order = read_base(groups[0]);
@@ -36,9 +37,19 @@ fn resolve(fields) {
     build(code, order)
 }
 
+// Since 0.1.7 a standalone HGR rail is made by hiwin.hg.guideway (same catalog rail). The template still
+// reads the HGR series so a code QH accepted before is refused with the generator to use, not unrecognized.
+fn moved_rail(code) {
+    "HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert " + code + " with hiwin.hg.guideway (the same catalog rail)"
+}
+
 fn fields(configuration, parameters) {
     let code = parameters.ordering_code.to_upper();
-    #{ series: "QH", ordering_code: code.sub_string(2) }
+    if code.starts_with("HGR") {
+        #{ series: "HGR", ordering_code: code.sub_string(3) }
+    } else {
+        #{ series: "QH", ordering_code: code.sub_string(2) }
+    }
 }
 
 // Accessory groups: +ZZ, +KK/E2, +KK/E2+RC.

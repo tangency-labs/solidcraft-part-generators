@@ -5,7 +5,7 @@ license = "CC0-1.0"
 model = "qh-guideway.sc"
 
 [parameters]
-series = { type = "choice", values = ["QH"] }
+series = { type = "choice", values = ["QH", "HGR"] }
 ordering_code = { type = "text", min = 1, max = 64, escape = "[+/]" }
 rail_w = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 rail_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }

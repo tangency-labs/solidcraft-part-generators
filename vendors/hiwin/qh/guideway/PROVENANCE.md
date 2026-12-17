@@ -12,7 +12,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Templates and the ordering-code prefixes SolidCraft lists for each design:
 
-- `qh-guideway`: `{series}{ordering_code}`; prefixes: `QH`.
+- `qh-guideway`: `{series}{ordering_code}`; prefixes: `QH`, `HGR`.
 
 ## Based on
 
@@ -1215,7 +1215,7 @@ Sources hash: `sha256:130b0f74524fdfa528bb9703100414a0569ec6a2baa5d531c0cc20c86e
    | `QHW15CBZACM` | - | 21/21 | `checks/0.64.0/QHW15CBZACM.txt` |
    | `QHH20CA1R340ZACM` | - | 31/31 | `checks/0.64.0/QHH20CA1R340ZACM.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 29.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 48.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.

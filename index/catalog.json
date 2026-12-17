@@ -339,7 +339,8 @@
     "heavy load"
    ],
    "prefixes": [
-    "QH"
+    "QH",
+    "HGR"
    ],
    "valid_codes": 102,
    "matches": [

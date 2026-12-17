@@ -75,3 +75,10 @@ Raceways and the block channel, end caps, seals, ports, nipple diameter and the
 underside relief are approximate. Top face recesses, chamfers, screws,
 scrapers, seal lips and the ball train are not modeled. Installation, seal and
 O-ring tables (pp.99-102) are recorded in `data/` for reference.
+
+## Changes
+
+- **0.1.7, changed:** standalone `HGR` rails are now made by `hiwin.hg.guideway`, from the same catalog rail
+  (same WR, HR, D, h, d, P, E and mass per size). A code such as `HGR25R1600C` that QH accepted before still
+  resolves: a search finds it in HG, and QH, asked directly, refuses with a message naming
+  `hiwin.hg.guideway` and the code to insert there. QH's own rails are `QHR`.
