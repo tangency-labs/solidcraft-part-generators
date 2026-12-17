@@ -1,0 +1,38 @@
+== SHTNZ30-60
+PASS      one closed bushing                spec         1  got          1           [S450 2019 US p.450]
+PASS      L overall length                  spec      59.8  got    59.8000  +-0.1    [S450 2019 US p.450] Printed limits 59.7 to 59.9 mm.
+PASS      concentric axial surface count    spec       >=2  got          3           [S450 2019 US p.450]
+PASS      d F7 bore diameter                spec     30.03  got    30.0305  +-0.0105 [S450 2019 US p.450] Printed limits 30.02 to 30.041 mm.
+PASS      D barrel diameter                 spec     37.99  got    37.9875  +-0.0125 [S450 2019 US p.450] Printed limits 37.975 to 38 mm.
+PASS      H flange diameter                 spec        63  got    63.0000  +-0      [S450 2019 US p.450] Printed nominal; no fit tolerance stated.
+PASS      T flange thickness                spec      7.95  got     7.9500  +-0.05   [S450 2019 US p.450]
+PASS      D+6 compact flange width          spec        44  got    44.0000  +-0      [S450 2019 US p.450]
+PASS      mounting hole count               spec         4  got          4           [S450 2019 US p.450]
+PASS      d1 mounting clearance diameter 1  spec       6.6  got     6.6000  +-0      [S450 2019 US p.450]
+PASS      d2 counterbore diameter 1         spec        11  got    11.0000  +-0      [S450 2019 US p.450]
+PASS      F mounting coordinate 1           spec        15  got    15.0000  +-0      [S450 2019 US p.450]
+PASS      A mounting coordinate 1           spec        20  got    20.0000  +-0      [S450 2019 US p.450]
+PASS      t counterbore depth 1             spec       4.2  got     4.2000  +-0      [S450 2019 US p.450]
+PASS      d1 mounting clearance diameter 2  spec       6.6  got     6.6000  +-0      [S450 2019 US p.450]
+PASS      d2 counterbore diameter 2         spec        11  got    11.0000  +-0      [S450 2019 US p.450]
+PASS      F mounting coordinate 2           spec       -15  got   -15.0000  +-0      [S450 2019 US p.450]
+PASS      A mounting coordinate 2           spec        20  got    20.0000  +-0      [S450 2019 US p.450]
+PASS      t counterbore depth 2             spec       4.2  got     4.2000  +-0      [S450 2019 US p.450]
+PASS      d1 mounting clearance diameter 3  spec       6.6  got     6.6000  +-0      [S450 2019 US p.450]
+PASS      d2 counterbore diameter 3         spec        11  got    11.0000  +-0      [S450 2019 US p.450]
+PASS      F mounting coordinate 3           spec        15  got    15.0000  +-0      [S450 2019 US p.450]
+PASS      A mounting coordinate 3           spec       -20  got   -20.0000  +-0      [S450 2019 US p.450]
+PASS      t counterbore depth 3             spec       4.2  got     4.2000  +-0      [S450 2019 US p.450]
+PASS      d1 mounting clearance diameter 4  spec       6.6  got     6.6000  +-0      [S450 2019 US p.450]
+PASS      d2 counterbore diameter 4         spec        11  got    11.0000  +-0      [S450 2019 US p.450]
+PASS      F mounting coordinate 4           spec       -15  got   -15.0000  +-0      [S450 2019 US p.450]
+PASS      A mounting coordinate 4           spec       -20  got   -20.0000  +-0      [S450 2019 US p.450]
+PASS      t counterbore depth 4             spec       4.2  got     4.2000  +-0      [S450 2019 US p.450]
+PASS      inlet guide axial length          spec      1.75  got     1.7500  +-0.75   [S450 2019 US p.450] Measured from free-end coaxial tangent circles.
+PASS      inlet guide angle                 spec        15  got    15.0000  +-0.005  [S450 2019 US p.450] Measured from free-end coaxial tangent circles.
+PASS      bore end rounds (2) front radial  spec      1.25  got     1.2500  +-0.75   [S450 2019 US p.450] Measured from exact coaxial edge stations.
+PASS      bore end rounds (2) front axial   spec      1.25  got     1.2500  +-0.75   [S450 2019 US p.450] Measured from exact coaxial edge stations.
+PASS      bore end rounds (2) back radial   spec      1.25  got     1.2500  +-0.75   [S450 2019 US p.450] Measured from exact coaxial edge stations.
+PASS      bore end rounds (2) back axial    spec      1.25  got     1.2500  +-0.75   [S450 2019 US p.450] Measured from exact coaxial edge stations.
+GAP       flange-back undercut              spec no printed size  got          -           [S450 2019 US p.450] Not modeled: no size is printed.
+35/35 passed, 1 declared gap (GAP rows: shown, not counted)
