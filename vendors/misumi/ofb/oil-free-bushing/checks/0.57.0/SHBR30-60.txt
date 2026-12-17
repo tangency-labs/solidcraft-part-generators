@@ -1,0 +1,19 @@
+== SHBR30-60
+PASS      one closed bushing                     spec         1  got          1           [S449 2019 US p.449]
+PASS      L overall length                       spec      59.8  got    59.8000  +-0.1    [S449 2019 US p.449] Printed limits 59.7 to 59.9 mm.
+PASS      concentric axial surface count         spec       >=2  got          2           [S449 2019 US p.449]
+PASS      d bore diameter                        spec     30.05  got    30.0505  +-0.0105 [S449 2019 US p.449] Printed limits 30.04 to 30.061 mm.
+PASS      D barrel diameter                      spec     38.04  got    38.0420  +-0.008  [S449 2019 US p.449] Printed limits 38.034 to 38.05 mm.
+PASS      N radial wall                          spec     3.996  got     3.9958  +-0.00925 [S449 2019 US p.449] Reference wall interval propagated from printed diameter fits.
+PASS      bore end rounds (2) left radial        spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      bore end rounds (2) left axial         spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      quarter round tangent agreement left   spec         0  got     0.0000  +-0.005  [S449 2019 US p.449]
+PASS      bore end rounds (2) right radial       spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      bore end rounds (2) right axial        spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      quarter round tangent agreement right  spec         0  got     0.0000  +-0.005  [S449 2019 US p.449]
+PASS      outside end chamfer radial             spec       0.4  got     0.4000  +-0.1    [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      outside end chamfer axial              spec       0.4  got     0.4000  +-0.1    [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      outside chamfer angle                  spec        45  got    45.0000  +-0.005  [S449 2019 US p.449]
+PASS      inlet guide axial length               spec      1.75  got     1.7500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      inlet guide angle                      spec        15  got    15.0000  +-0.005  [S449 2019 US p.449] Measured from end-specific tangent circles.
+17/17 passed

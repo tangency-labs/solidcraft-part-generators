@@ -1,0 +1,265 @@
+format = "solidcraft-generator/2"
+id = "ofb-straight"
+name = "MISUMI US straight oil-free bushings"
+license = "CC0-1.0"
+model = "ofb-straight.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MPBZ", "MPBZU"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9]" }
+length = { type = "int", min = 1, max = 200 }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}'
+
+[rows."MPBZ5"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ6"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ8"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ10"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ12"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ13"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ15"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ16"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ18"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ20"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ20A"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ25"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ25A"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ30"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ32"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ35"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ38"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ40"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ45"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ50"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ55"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ60"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ65"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ70"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ80"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ90"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZ100"]
+source = "S442"
+page = "2019 US p.442"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU5"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU6"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU8"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU10"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU12"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU13"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU15"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU16"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU18"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU20"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU25"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU30"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU35"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU40"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
+
+[rows."MPBZU50"]
+source = "S443"
+page = "2019 US p.443"
+status = "needs_review"
+note = "Nominal envelope only; guide and end treatments not modeled"
