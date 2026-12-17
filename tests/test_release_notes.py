@@ -71,5 +71,28 @@ class ReleaseNotes(unittest.TestCase):
         self.assertNotIn("users.noreply", notes)
 
 
+    def test_hand_written_summary_comes_from_the_tag(self):
+        self.generator("one")
+        self.tag("v1.0.0")
+        self.generator("one", version="1.0.1")
+        write(self.root, "release-notes/v1.0.1.md", "- The one series gains a size.\n")
+        self.tag("v1.0.1")
+        write(self.root, "release-notes/v1.0.1.md", "- Edited after the tag.\n")
+        notes = self.notes("v1.0.1")
+        self.assertIn("## What changed\n\n- The one series gains a size.\n\n## Generators\n\nCompared with v1.0.0.", notes)
+        self.assertNotIn("Edited after the tag", notes)
+        self.assertIn("version 1.0.0 to 1.0.1", notes)
+
+    def test_no_summary_keeps_the_generated_notes(self):
+        self.generator("one")
+        self.tag("v1.0.0")
+        write(self.root, "release-notes/v0.9.0.md", "- Another release.\n")
+        self.generator("one", version="1.0.1")
+        self.tag("v1.0.1")
+        notes = self.notes("v1.0.1")
+        self.assertNotIn("What changed", notes)
+        self.assertTrue(notes.startswith("# Release v1.0.1\n\nCompared with v1.0.0."), notes)
+
+
 if __name__ == "__main__":
     unittest.main()
