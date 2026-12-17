@@ -1,16 +1,15 @@
 # Collar table-check findings and remaining work
 
-All five dimensional source PDFs are present in the cache. CSV data, runtime and tests are unchanged. Version remains 0.1.0 because this generator is new on the branch.
+All five dimensional source PDFs are present in the cache. This review updates no CSV data, runtime or tests. Version remains 0.1.0 because this generator is new on the branch.
 
 The map declares exact #118 notation rules on the 38 affected row/column mappings: 21 literal `NONE`/`Š` sentinel pairs and 17 ordered slash/parenthesized alternatives. No other comparisons are loosened. Existing colon ranges still compare both endpoints without rounding. CSV data and runtime are unchanged.
 
-Expected remaining comparison categories after applying these rules: 2 underscore glyphs, 1 numeric mismatch, and 12 shared bore cells. All 15 are listed below with row identity, CSV and printed values, page, and PDF coordinates. The 268 unchecked selection diagnostics are listed separately and are not passes. No pass record is written while findings remain.
+Remaining comparison categories: 2 underscore glyphs and 12 shared bore cells. All 14 are listed below with row identity, CSV and printed values, page, and PDF coordinates. The 268 unchecked selection diagnostics are listed separately and are not passes. No pass record is written while findings remain.
 
 | CSV | Row | Column | Ours | Printed | Page | PDF coordinates |
 |---|---|---|---|---|---|---|
 | data/slit-standard.csv | D=18, B=10 | Z | 13:14 | 13_14 | 332 | x=348.386; body y=211.359..238.202 |
 | data/slit-standard.csv | D=18, B=12 | Z | 13:14 | 13_14 | 332 | x=348.386; body y=211.359..238.202 |
-| data/through-holes.csv | D=13, B=15 | S | 6.6 | 5.5 | 338 | x=342.938; body y=374.589..395.849 |
 | data/through-holes.csv | D=20, B=10 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=12 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=20, B=15 | D | 20 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
@@ -24,7 +23,7 @@ Expected remaining comparison categories after applying these rules: 2 underscor
 | data/through-holes.csv | D=18, B=25 | D | 18 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 | data/through-holes.csv | D=18, B=30 | D | 18 | 1820 | 338 | x=108.045; body y=289.549..332.069 |
 
-The full cached-PDF rerun and unit suite are queued for a build machine. Direct comparison checks confirm all 38 declared pairs pass and reject altered printed values. The expected remaining counts below retain the previous PDF extraction results; a fresh PDF run must confirm them.
+The cached-PDF rerun confirms 14 remaining findings (exit 1): 12 shared 18/20 bore cells and two underscore glyphs. No numeric S mismatch remains. The previously recorded unchecked selection diagnostics remain listed below.
 
 ## Unchecked cells
 
@@ -324,8 +323,6 @@ The five *-common.csv files contain drawing annotations, tolerances, formulas an
   sampling is available, but does not authorize changing row selection or
   substituting values from adjacent ruled cells.
 
-The numeric S discrepancy remains a finding, as do all unequal comparisons
-listed above. The two Z cells print an underscore, not an authorized range glyph;
-the S cell prints 5.5 while CSV records 6.6. Their coordinates are in the table. No pass record is manufactured while findings remain.
+The numeric S mismatch is resolved: an independent re-read of page 338 confirms that D=13, B=15 shares the printed S=5.5 cell with B=12, matching the corrected CSV. Neighboring CSV lines 17 and 19 also agree in every field. The 12 shared 18/20 bore cells and two Z underscore glyphs remain findings. No pass record is manufactured while findings remain.
 
 Geometry sampling remains capped at 200 codes for 271 recipe rows. Missing checks/ blocks lint and index publication; geometry checks and public proofs must run in CI or on a build machine. Version remains 0.1.0 because this generator is absent from origin/main.
