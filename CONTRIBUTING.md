@@ -171,6 +171,24 @@ by source URL. No PDF, page image, or catalog prose belongs in the repository.
 The default local cache is outside the repository; `--cache` selects a cache
 directory. `--pdf URL=PATH` reads an existing local catalog without network access.
 
+`tools/table-check --coverage [GENERATOR ...]` lists every `data/*.csv` column
+as checked, unchecked with a reason, or unmapped. It reads only CSVs and
+`table-check.toml`, requires no PDF dependency or cache, and does not write pass
+records. Add `--strict` to exit 1 if any column is unmapped. Checked means a
+column supplies a mapped cell (including value-template fields); it does not
+claim that every row has been compared. Key and metadata columns are not
+implicitly checked. Declare intentional omissions in `table-check.toml`:
+
+```toml
+[[unchecked]]
+csv = "data/blocks.csv"
+column = "source"
+reason = "Citation metadata, not a printed dimension."
+```
+
+Generators without a map report all columns as unmapped. Blank omission reasons
+are errors. Coverage reporting leaves existing checks and pass records unchanged.
+
 Each generator's `table-check.toml` lists `[[table]]` entries with a CSV path,
 source id, printed `page`, one-based `pdf_page`, `key_template`, `row_pattern`,
 and CSV-to-printed-header `columns`. `header_y` and `body_y` bound the table in

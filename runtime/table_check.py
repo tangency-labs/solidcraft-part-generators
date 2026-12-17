@@ -570,9 +570,18 @@ def main(argv=None):
     parser.add_argument('--cache', type=Path, default=Path(os.environ.get('TABLE_CHECK_CACHE', Path.home()/'.cache'/'solidcraft-table-check')))
     parser.add_argument('--pdf', action='append', default=[], metavar='URL=PATH', help='use a local copy of a source URL (repeatable)')
     parser.add_argument('--verify', action='store_true', help='verify committed pass records without PDFs')
+    parser.add_argument('--coverage', action='store_true', help='report CSV column mapping coverage without PDFs')
+    parser.add_argument('--strict', action='store_true', help='fail coverage reporting on unmapped columns')
     args = parser.parse_args(argv)
+    if args.strict and not args.coverage:
+        parser.error('--strict requires --coverage')
+    if args.coverage and (args.verify or args.pdf):
+        parser.error('--coverage cannot be combined with --verify or --pdf')
     root = Path(__file__).resolve().parents[1]
     generators = [root / g for g in args.generators] if args.generators else [p.parent for p in root.glob('vendors/*/*/*/generator.toml')]
+    if args.coverage:
+        from runtime.table_check_coverage import report
+        return report(generators, root, args.strict)
     errors = []
     active = []
     for gen in generators:
