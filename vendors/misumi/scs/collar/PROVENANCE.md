@@ -36,7 +36,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S347 | MISUMI FA catalog 2019 US: Bearing fixing slit | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0346.pdf | 347; PDF page index 0 |
 | S900 | Supplied MISUMI US ordering-code resolution audit, checked 2026-12-11 | https://us.misumi-ec.com/ | Not a dimensional source; exact-code lookup only |
 
-361 cited rows (361 labelled). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+363 cited rows (363 labelled). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -401,9 +401,12 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 359 | data/through-holes.csv:51 |  | S338 | 2019 US p.338 | labelled |
 | 360 | data/through-holes.csv:52 |  | S338 | 2019 US p.338 | labelled |
 | 361 | data/through-holes.csv:53 |  | S338 | 2019 US p.338 | labelled |
+| 362 | data/conflicts.csv:2 |  | S332 | 2019 US p.332 | labelled |
+| 363 | data/conflicts.csv:3 |  | S332 | 2019 US p.332 | labelled |
 
 Data tables (every row cites a source id and page):
 
+- `data/conflicts.csv`: 2 rows
 - `data/counterbored-common.csv`: 12 rows
 - `data/counterbored-types.csv`: 6 rows
 - `data/counterbored.csv`: 27 rows
@@ -421,7 +424,7 @@ Data tables (every row cites a source id and page):
 - `data/through-holes-types.csv`: 6 rows
 - `data/through-holes.csv`: 52 rows
 
-Sources hash: `sha256:11c53e54740e753a21d7cd169c4847896341ec5e1b9768b7d1a8697a5692499f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -430,7 +433,7 @@ Sources hash: `sha256:11c53e54740e753a21d7cd169c4847896341ec5e1b9768b7d1a8697a56
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 26.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-16 (277 rows agree, 0 corrected). NOT counted: rows not signed off: 28, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 108, 111, 114, 115, 119, 120, 122, 123, 124, 126, 127, 129, 130, 133, 134, 135, 139, 142, 146, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 193, 194, 219, 222, 356, 357, 358, 359, 360, 361.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-17 (279 rows agree, 0 corrected). NOT counted: rows not signed off: 28, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 108, 111, 114, 115, 119, 120, 122, 123, 124, 126, 127, 129, 130, 133, 134, 135, 139, 142, 146, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 193, 194, 219, 222, 356, 357, 358, 359, 360, 361.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -451,7 +454,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.scs.collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:11c53e54740e753a21d7cd169c4847896341ec5e1b9768b7d1a8697a5692499f"
+  "sources_hash": "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
 }
 ```
 

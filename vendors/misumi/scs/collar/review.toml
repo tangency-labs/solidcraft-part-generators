@@ -1,9 +1,9 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog reviewer"
 author = "Generator contributor"
-date = "2026-12-16"
-commit = "a53891dbd1775e2df97db38673ea381d96537891"
-sources_hash = "sha256:11c53e54740e753a21d7cd169c4847896341ec5e1b9768b7d1a8697a5692499f"
+date = "2026-12-17"
+commit = "051d4cbda14f407a1ba1b963e78940534e65db01"
+sources_hash = "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
 method = "Read the five supplied catalog PNGs; checked PDF extraction against supplied text; compared CSV fields and ordering tables. No geometry build. Unresolved evidence is not signed off."
 
 [[row]]
@@ -1810,3 +1810,13 @@ note = "data/through-holes.csv:52: D18 shares D20 table cells, but tapped-only f
 id = 361
 verdict = "disagree"
 note = "data/through-holes.csv:53: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+
+[[row]]
+id = 362
+verdict = "agree"
+note = "data/conflicts.csv:2: Checked p.332 Slit / Standard Type, D=18 B=10, column Z, in the PDF text layer: the cell prints 13_14 with an underscore (U+005F), while the neighboring Z cells print ranges with an en dash (11–13, 13–15, and 13–14 in the D=20 row). data/slit-standard.csv stores 13:14 for D=18 B=10. Every column of the entry matches; the exemption is this exact pair only."
+
+[[row]]
+id = 363
+verdict = "agree"
+note = "data/conflicts.csv:3: Checked p.332 Slit / Standard Type, D=18 B=12, column Z: the same merged cell as B=10 (one printed 13_14, underscore U+005F, neighbors with an en dash). data/slit-standard.csv stores 13:14 for D=18 B=12. Every column of the entry matches; the exemption is this exact pair only."

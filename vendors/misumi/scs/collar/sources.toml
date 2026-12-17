@@ -2974,3 +2974,19 @@ source = ["S338"]
 page = "2019 US p.338"
 status = "labelled"
 note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 362
+item = "data/conflicts.csv:2"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: model, item, printed, other, source, page, status, why"
+
+[[dimension]]
+id = 363
+item = "data/conflicts.csv:3"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: model, item, printed, other, source, page, status, why"
