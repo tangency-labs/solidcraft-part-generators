@@ -7,7 +7,7 @@ from .bronze_flange import SIZES, COMPACT, catalogue as flange
 
 URL = 'https://us.misumi-ec.com/pdf/fa/2019/2019_US_0450.pdf'
 CLIPS = {'SHTZ2': [302, 130, 340, 175],
-         'SHTZ4': [352, 128, 400, 180],
+         'SHTZ4': [352, 128, 404, 182],
          'SHTNZ2': [417, 134, 450, 175],
          'SHTNZ4': [468, 130, 509, 180]}
 ROWS = {(row['type'], size): row for rows in (SIZES, COMPACT)

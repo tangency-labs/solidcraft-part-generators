@@ -53,7 +53,14 @@ def outline(code, pdf, spec):
                       spec['size_mm'], spec['origin_mm'])
 
 
-def dimensions(code, props, drw):
+def dimensions(code, props, drw, build=None):
+    if build is not None:
+        # The section at X=0 is the end face, whose outline lies inside the
+        # printed end rounds. Diameters and flats are the inserted body's
+        # envelope across Y and Z.
+        body = build['properties']['bodies'][0]['bbox']
+        props = dict(props, bbox=[body['min'][1], body['max'][1],
+                                  body['min'][2], body['max'][2]])
     if code.strip().upper().startswith(('MPTSZ', 'MPTNZ')):
         return f7_flange_proof.dimensions(code, props, drw)
     if code.strip().upper().startswith(('MPTP', 'MPTNP')):
@@ -73,7 +80,7 @@ def dimensions(code, props, drw):
     u0, u1, v0, v1 = props['bbox']
     return [dict(item='D outside diameter ' + axis, tier=1,
                  printed=(lo+hi)/2, drawing=None, ours=value, tol=(hi-lo)/2,
-                 note='Printed m6 limits; front section at X=0. Bore and end details require the independent spec check.')
+                 note='Printed m6 limits; measured on the inserted body. Bore and end details require the independent spec check.')
             for axis, value in [('Y', u1-u0), ('Z', v1-v0)]]
 
 

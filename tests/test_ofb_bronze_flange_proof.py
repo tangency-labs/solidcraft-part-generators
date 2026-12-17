@@ -10,7 +10,7 @@ class BronzeFlangeProof(unittest.TestCase):
         proof = gen.module('proof')
         hooks = gen.module('bronze_flange_proof')
         codes = flange.samples()
-        self.assertEqual(len(codes), 47)
+        self.assertEqual(len(codes), 50)
         self.assertEqual(len(hooks.DRAWINGS), 16)
         for code in codes:
             with self.subTest(code=code):

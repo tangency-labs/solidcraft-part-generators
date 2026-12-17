@@ -25,7 +25,7 @@ MPBZ65,65,80,50|60|70|80,S442,442,80.0205,2,0,2,Midpoint printed ranges; on thin
 MPBZ70,70,85,50|60|70|80,S442,442,85.0240,2,0,2,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
 MPBZ80,80,96,50|60|70|80,S442,442,96.0240,2,0,2,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
 MPBZ90,90,110,80|90,S442,442,110.0240,2,0,2,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
-MPBZ100,100,120,80|100|120,S442,442,120.0240,2,0,2,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
+MPBZ100,100,120,80|100,S442,442,120.0240,2,0,2,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
 MPBZU5,5,7,8|10|12,S443,443,6.9600,0.5,0.25,0.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
 MPBZU6,6,8,8|10|12|15|16,S443,443,7.9600,0.5,0.25,0.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.
 MPBZU8,8,10,8|10|12|15|16|20,S443,443,9.9600,0.5,0.25,0.5,Midpoint printed ranges; on thin walls the largest 0.05 mm step that leaves a 0.2 mm flat end face.

@@ -284,7 +284,7 @@ note = "compact-flange-sizes.csv:2; SHTNZ:6; source S450, page 450; populated ce
 [[row]]
 id = "compact-flange-sizes:SHTNZ:8"
 verdict = "corrected"
-note = "compact-flange-sizes.csv:3; SHTNZ:8; source S450, page 450; populated cells compared with cited table/view. Main table lengths 20|25 conflict with SHTNZ availability grid, which omits 25 mm. Printed data retained; reader and checker now refuse the disputed code as not_modelled because p.450 contradicts itself."
+note = "compact-flange-sizes.csv:3; SHTNZ:8; source S450, page 450; populated cells compared with cited table/view. Main table lengths 20|25 agree with the SHTNZ availability grid. The first read wrongly reported a missing dot; corrected 2026-12-17 from the PDF text and a rendered crop."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:10"
@@ -309,12 +309,12 @@ note = "compact-flange-sizes.csv:7; SHTNZ:20; source S450, page 450; populated c
 [[row]]
 id = "compact-flange-sizes:SHTNZ:25"
 verdict = "corrected"
-note = "compact-flange-sizes.csv:8; SHTNZ:25; source S450, page 450; populated cells compared with cited table/view. Main table lengths 30|35|40|50|60 conflict with SHTNZ availability grid, which omits 60 mm. Printed data retained; reader and checker now refuse the disputed code as not_modelled because p.450 contradicts itself."
+note = "compact-flange-sizes.csv:8; SHTNZ:25; source S450, page 450; populated cells compared with cited table/view. Main table lengths 30|35|40|50|60 agree with the SHTNZ availability grid. The first read wrongly reported a missing dot; corrected 2026-12-17 from the PDF text and a rendered crop."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:30"
 verdict = "corrected"
-note = "compact-flange-sizes.csv:9; SHTNZ:30; source S450, page 450; populated cells compared with cited table/view. Main table lengths 35|40|50|60|70 conflict with SHTNZ availability grid, which omits 70 mm. Printed data retained; reader and checker now refuse the disputed code as not_modelled because p.450 contradicts itself."
+note = "compact-flange-sizes.csv:9; SHTNZ:30; source S450, page 450; populated cells compared with cited table/view. Main table lengths 35|40|50|60|70 agree with the SHTNZ availability grid. The first read wrongly reported a missing dot; corrected 2026-12-17 from the PDF text and a rendered crop."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:flange rim radius"
@@ -1178,8 +1178,8 @@ note = "straight-sizes.csv:27; MPBZ:90; source S442, page 442; populated cells c
 
 [[row]]
 id = "straight-sizes:MPBZ:100"
-verdict = "agree"
-note = "straight-sizes.csv:28; MPBZ:100; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+verdict = "corrected"
+note = "straight-sizes.csv:28; MPBZ:100; source S442, page 442; the first read missed that length 120 is not printed: the row prints 80 and 100, and 120 is its outer diameter. Removed 2026-12-17 from the PDF text and a rendered crop. Re-derived N=(D-d)/2."
 
 [[row]]
 id = "straight-sizes:MPBZU:5"

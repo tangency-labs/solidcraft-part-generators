@@ -6,13 +6,6 @@ fn resolve(fields) {
     let lengths = table("sizes", key, "lengths");
     if lengths == () { refuse("invalid", "size not listed on 2019 US pp.447/450"); }
     let requested = fields.length.to_string();
-    if typ == "SHTNZ" {
-        if (size == "8" && requested == "25") ||
-           (size == "25" && requested == "60") ||
-           (size == "30" && requested == "70") {
-            refuse("not_modelled", "SHTNZ length not modeled: 2019 US p.450 main table contradicts the availability grid for SHTNZ8-25, SHTNZ25-60 and SHTNZ30-70");
-        }
-    }
     let allowed = false;
     for item in lengths.to_string().split("|") {
         if item == requested { allowed = true; }

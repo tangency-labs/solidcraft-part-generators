@@ -10,6 +10,17 @@ from runtime.fieldtemplate import Template, prefixes
 
 
 class ExhaustiveOrdering(unittest.TestCase):
+    def test_lengths_settled_against_the_rendered_pages(self):
+        from runtime.fieldtemplate import Refusal
+        # p.442 prints 80 and 100 for size 100; 120 is that row's outer diameter.
+        registry.find('MPBZ100-100').parse('MPBZ100-100')
+        with self.assertRaises((Refusal, ValueError)):
+            registry.find('MPBZ100-100').parse('MPBZ100-120')
+        # The p.450 availability grid prints a dot for each of these.
+        for code in ('SHTNZ8-25', 'SHTNZ25-60', 'SHTNZ30-70'):
+            with self.subTest(code=code):
+                registry.find('SHTNZ16-25').parse(code)
+
     def test_all_printed_codes_against_native_reader_tables(self):
         generator = registry.find('SHBZ10-12')
         ordering = generator.module('ordering')
@@ -34,11 +45,8 @@ class ExhaustiveOrdering(unittest.TestCase):
                         self.assertEqual(str(fields['length']), length)
                         self.assertNotIn(code, owners, code)
                         owners[code] = folder.name
-                        if code in generator.module('bronze_flange').CONFLICT_CODES:
-                            owners.pop(code)
-                            continue
                         self.assertEqual(ordering.catalogue(code)['length_mm'], length)
-        self.assertEqual(len(owners), 777)
+        self.assertEqual(len(owners), 779)
         self.assertEqual(set(owners), set(ordering.samples()))
         for code in ordering.samples():
             with self.subTest(code=code):

@@ -7,7 +7,7 @@ from .flange import SIZES, catalogue as flange
 
 URL = 'https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf'
 CLIPS = {'MPTZ2': [870, 137, 914, 181],
-         'MPTZ4': [870, 208, 914, 252]}
+         'MPTZ4': [866, 204, 918, 256]}
 ROWS = {key: row for key, row in SIZES.items() if key[0] == 'MPTZ'}
 DRAWINGS = {
     key: dict(url=URL, page=0,

@@ -67,7 +67,10 @@ def recipe_problems(commands, manifest):
 
 class InsertionLimits(unittest.TestCase):
     def test_package_files_under_200_kib(self):
-        files = [p for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+        # The files a package ships: check records, proofs and shots stay in the repository.
+        files = [p for p in ROOT.rglob('*') if p.is_file() and (
+            p.relative_to(ROOT).parts[0] in ('parametric', 'data')
+            or p.name in ('sources.toml', 'PROVENANCE.md', 'preview.png', 'icon.svg', 'generator.toml'))]
         self.assertTrue(files)
         for path in files:
             with self.subTest(file=str(path.relative_to(ROOT))):

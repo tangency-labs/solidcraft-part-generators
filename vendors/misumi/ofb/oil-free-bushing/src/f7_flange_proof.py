@@ -9,7 +9,7 @@ URL = 'https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf'
 CLIPS = {'MPTSZ2': [938, 137, 986, 181],
          'MPTSZ4': [935, 204, 990, 255],
          'MPTNZ2': [1012, 137, 1045, 181],
-         'MPTNZ4': [1012, 208, 1045, 253]}
+         'MPTNZ4': [1007, 204, 1049, 256]}
 ROWS = {key: row for key, row in SIZES.items()
         if key[0] in ('MPTSZ', 'MPTNZ')}
 

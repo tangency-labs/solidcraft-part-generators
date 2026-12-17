@@ -16,7 +16,11 @@ Fits use the midpoint of printed limits. No unlisted alterations are accepted.
 Independent Python checks read catalog data separately from design tables.
 They measure bore, barrel, length, flange thickness, flats, and mounting
 holes and recesses where applicable. Missing measurements fail. Geometry
-insertion and spec checks run in CI; no Checked or Reviewed status is claimed.
+insertion and spec checks run in CI on every code in codes.txt.
+
+The table check compares the printed nominal dimensions with the catalog PDFs and reports no findings.
+It does not cover the length lists or the fit deviations. The length lists were compared with the PDF text of
+pages 442, 443, 446, 447, 449 and 450, and with the availability grids on pages 446, 449 and 450, and agree.
 
 ## Gaps
 
@@ -51,14 +55,13 @@ housings, are refused as valid types not modeled. Sizes and options for
 those types are not validated. E-/C- codes are refused as unavailable in
 the US catalog. Refusals name standard counterparts only where the cited
 availability lookup provides them. The complete refused-type list is in
-LANE-NOTES.md. Public proofs and preview require maintainer review.
+`src/ordering.py`.
 
 ## Independent catalog review
 
-The page 450 SHTNZ availability grid omits length 25 for size 8,
-length 60 for size 25, and length 70 for size 30, although the main
-table includes them. The reader and checker refuse SHTNZ8-25, SHTNZ25-60 and SHTNZ30-70
-as not_modelled because the catalog contradicts itself. Printed values
-remain in data/ with the conflict recorded in sources.toml.
-The Economy availability lookup has no supplied page evidence and remains
-unverified. This review does not establish Reviewed status.
+An independent AI read compared the data rows with the cited pages. Two of its readings were wrong and were
+corrected from the PDF text and rendered crops: MPBZ100-120 is not printed (p.442 lists 80 and 100; 120 is the
+outer diameter), and SHTNZ8-25, SHTNZ25-60 and SHTNZ30-70 do have availability dots on p.450. That grid heads its
+last two columns L60; the last is read as L70, the length the main table prints for size 30.
+The Economy availability lookup has no catalog page and remains unverified. This review does not establish
+Reviewed status.

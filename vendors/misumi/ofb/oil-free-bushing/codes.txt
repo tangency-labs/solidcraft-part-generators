@@ -2,7 +2,7 @@
 # plus the longest printed length of each type (ties use lexical code order).
 # All printed combinations are exercised without geometry in Python tests.
 MPBZ10-8
-MPBZ100-120
+MPBZ100-100
 MPBZ100-80
 MPBZ12-8
 MPBZ13-9
@@ -177,6 +177,9 @@ SHTNZ25-30
 SHTNZ30-35
 SHTNZ6-15
 SHTNZ8-20
+SHTNZ8-25
+SHTNZ25-60
+SHTNZ30-70
 SHTZ10-25
 SHTZ12-25
 SHTZ16-25
@@ -199,7 +202,4 @@ SHTZ8-20
 !MPTNP35-50  # G6 size not listed on 2019 US p.447
 !MPTP12-25-T  # expected MPTP or MPTNP<size>-<L>; no alterations listed on 2019 US p.447
 
-!SHTNZ8-25 # p.450 main table contradicts SHTNZ availability grid
-!SHTNZ25-60 # p.450 main table contradicts SHTNZ availability grid
-!SHTNZ30-70 # p.450 main table contradicts SHTNZ availability grid
 SHTNZ30-60

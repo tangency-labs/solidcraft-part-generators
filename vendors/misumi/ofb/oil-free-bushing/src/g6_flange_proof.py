@@ -7,9 +7,9 @@ from .g6_flange import SIZES, catalogue as flange
 
 URL = 'https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf'
 CLIPS = {'MPTP2': [870, 137, 914, 181],
-         'MPTP4': [870, 208, 914, 252],
+         'MPTP4': [866, 204, 918, 256],
          'MPTNP2': [1012, 137, 1045, 181],
-         'MPTNP4': [1012, 208, 1045, 253]}
+         'MPTNP4': [1007, 204, 1049, 256]}
 ROWS = SIZES
 
 

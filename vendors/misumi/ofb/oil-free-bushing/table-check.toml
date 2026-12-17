@@ -1,6 +1,6 @@
 # Printed nominal cells only. Each body_x band selects value origins,
 # excluding length lists, fit deviations, and adjacent subgroups.
-# Unmapped columns and extraction limits are documented in LANE-NOTES.md.
+# Length lists and fit deviations are not mapped; see README.md.
 
 [[table]]
 csv = "data/straight-sizes.csv"
