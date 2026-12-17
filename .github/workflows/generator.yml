@@ -110,6 +110,7 @@ jobs:
     # QH 0.1.7 moved new HGR inserts to hiwin.hg.guideway; an HGR rail inserted with QH 0.1.6 must still rebuild the same.
     # HFS 0.18.0 refuses new NFS5 inserts; an NFS5 extrusion inserted with HFS 0.17.9 must still open and rebuild the same.
     # AG 0.1.8 refuses new single-rail codes that end in the numeral I; a set inserted with 0.1.7 must still rebuild the same.
+    # WE 0.1.5 refuses the letter M after the accuracy code; a set inserted with it in 0.1.4 must still rebuild the same.
     name: held part rebuild (SC 0.64.0)
     runs-on: ubuntu-latest
     env:
@@ -143,3 +144,6 @@ jobs:
         run: |
           tools/rebuild-check vendors/hiwin/ag/guideway/parametric/ag-25c --old-ref "$AG_017" --code AG25C1R340/R340ZAPI
           tools/rebuild-check vendors/hiwin/ag/guideway/parametric/ag-20h --old-ref "$AG_017" --code AG20H1R220/R280Z0PI
+      - name: WE 0.1.4 set with the letter M rebuilds unchanged
+        env: { WE_014: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
+        run: tools/rebuild-check vendors/hiwin/we/guideway/parametric/we-carriage --old-ref "$WE_014" --code WEH17CA1R1000Z0CM
