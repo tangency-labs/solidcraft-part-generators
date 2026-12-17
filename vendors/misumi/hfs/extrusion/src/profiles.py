@@ -919,10 +919,11 @@ if __name__ == "__main__":
               "I", round(ix), round(iy), "published", p.published_i)
 
 # ---- density -------------------------------------------------------------------------------
-CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "conflicts.csv")}   # declared source conflicts
+# Catalog text conflicts use model/item; only profile/row conflicts affect section measurements.
+CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "conflicts.csv") if not r.get("item")}   # declared source conflicts
 # the material a declared row holds for ("" = every material). A mass conflict holds only at the density of the material its codes are made of:
 # the 2040's holds at A6N01SS-T5 (2.704) and not at A6063SS-T5 (2.72, which has its own fit), so the mass lookups go through mass_conflict().
-CONFLICT_MATERIAL = {(r["profile"], r["row"]): (r.get("material") or "").strip() for r in read_csv(DATA / "conflicts.csv")}
+CONFLICT_MATERIAL = {(r["profile"], r["row"]): (r.get("material") or "").strip() for r in read_csv(DATA / "conflicts.csv") if not r.get("item")}
 CONFLICT_ROWS = ("area", "mass", "moments", "moment_smaller", "moment_larger")      # "moments" declares both moments; the other two, one each
 for _k in CONFLICTS:
     assert _k[0] in P and _k[1] in CONFLICT_ROWS, f"data/conflicts.csv: unknown profile or row {_k}"
