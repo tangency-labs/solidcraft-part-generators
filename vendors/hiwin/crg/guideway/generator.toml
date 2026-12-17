@@ -23,7 +23,7 @@ flags = "i"
 confidence = "exact"
 params = {}
 examples = ["CRGH15CAZAP+CS", "CRGW35CCZ0H+ZZ+CS"]
-negative_examples = ["CRGH15CA", "CRGH15CA1R400ZAPI+CS", "CRGR15R160P"]
+negative_examples = ["CRGH15CA", "CRGH15CA1R400ZAP+CS", "CRGR15R160P"]
 
 [[declares.matches]]
 id = "crg-rail"
@@ -38,7 +38,7 @@ negative_examples = ["CRGR15", "CRGH15CAZAP+CS"]
 [[declares.matches]]
 id = "crg-set"
 generator = "guideway"
-pattern = '^CRG[HLW](?:15|20|25|30|35|45|55|65)(?:CA|HA|CC|HC)[1-4]R[1-9][0-9]{2,3}(?:Z0|ZA|ZB)(?:SP|UP|H|P)[IVXLCDM]+(?:\+(?:ZZ|DD|KK))?\+CS$'
+pattern = '^CRG[HLW](?:15|20|25|30|35|45|55|65)(?:CA|HA|CC|HC)[1-4]R[1-9][0-9]{2,3}(?:Z0|ZA|ZB)(?:SP|UP|H|P)[IVXLCDM]*(?:\+(?:ZZ|DD|KK))?\+CS$'
 flags = "i"
 confidence = "exact"
 params = {}

@@ -43,9 +43,7 @@ fn group(rest, nine, four, five, one) {
     eat(remaining, one, 3)
 }
 fn canonical_roman(text) {
-    let rest = eat(text, "M", text.len());
-    rest = group(rest, "CM", "CD", "D", "C");
-    rest = group(rest, "XC", "XL", "L", "X");
+    let rest = eat(text, "X", 3);
     rest = group(rest, "IX", "IV", "V", "I");
     rest == ""
 }
@@ -115,7 +113,8 @@ fn matched_rails(tail) {
         roman += letter;
     }
     let canonical = canonical_roman(roman);
-    if roman == "" || !canonical { bad("p.173: matched rail count is required and must use canonical positive Roman numerals"); }
+    if roman == "I" { bad("p.173: a single rail has no numeral, as in the other HIWIN series: leave out the I"); }
+    if !canonical { bad("p.173: matched rails are counted with a Roman numeral of I, V and X, from II"); }
     roman.len()
 }
 fn read_protection(tail) {

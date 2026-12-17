@@ -278,9 +278,15 @@ class Grammar(unittest.TestCase):
                     self.assertEqual((part.kind, part.protection), ('block', seal[1:] or 'SS'))
 
     def test_matched_count_is_canonical(self):
-        for bad in ('', 'IIII', 'VX', 'IC'):
-            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'matched rail count'):
+        for bad in ('IIII', 'VX', 'IC', 'M', 'L', 'C', 'D', 'XXXX'):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'matched rails are counted'):
                 reader.parse(f'CRGW35CC2R440ZAP{bad}+CS')
+        for good in ('', 'II', 'IV', 'XI'):
+            self.assertEqual(reader.parse(f'CRGW35CC2R440ZAP{good}+CS').count, 2)
+
+    def test_single_rail_has_no_numeral(self):
+        with self.assertRaisesRegex(ValueError, 'a single rail has no numeral.*leave out the I$'):
+            reader.parse('CRGW35CC2R440ZAPI+CS')
 
     def test_unsupported_block_counts_are_refused_before_configuration(self):
         for count in range(5, 11):
@@ -316,7 +322,7 @@ class Grammar(unittest.TestCase):
                     reader.parse(code)
         for size in reader.RAILS:
             for code in (f'CRGR{size}R1200EP+CS',
-                         f'CRGW{size}CC1R1200EZAPI+CS'):
+                         f'CRGW{size}CC1R1200EZAP+CS'):
                 with self.subTest(code=code):
                     self.assertTrue(reader.ordering(code).special_rail)
                     with self.assertRaisesRegex(ValueError, 'E special rail'):
@@ -621,7 +627,7 @@ class Fit(unittest.TestCase):
             pitch, end = (float(reader.RAILS[size][k]) for k in ('P', 'E'))
             length = next(int(2*end + n*pitch) for n in range(8, 40)
                           if (2*end + n*pitch).is_integer())
-            _, _, polygons = interpret(reader.parse(f'CRGW{size}CC1R{length}ZAPI+CS'))
+            _, _, polygons = interpret(reader.parse(f'CRGW{size}CC1R{length}ZAP+CS'))
             channel = polygons['ChannelCut1'][1]
             rail = polygons['Rail steel'][1]
             bottom = min(z for _, z in channel)

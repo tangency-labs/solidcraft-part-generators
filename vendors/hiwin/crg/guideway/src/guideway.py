@@ -116,8 +116,10 @@ def ordering(code):
      special_rail, matched_preload, matched_accuracy, rails, protection) = block.groups()
     if model not in BLOCKS:
         raise ValueError('pp.183–185: block type, size and load/mounting combination is not tabulated')
-    if count and (not rails or not re.fullmatch(r'M*(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})', rails)):
-        raise ValueError('p.173: matched rail count is required and must use canonical positive Roman numerals')
+    if count and rails == 'I':
+        raise ValueError('p.173: a single rail has no numeral, as in the other HIWIN series: leave out the I')
+    if count and not re.fullmatch(r'X{0,3}(?:IX|IV|V?I{0,3})', rails):
+        raise ValueError('p.173: matched rails are counted with a Roman numeral of I, V and X, from II')
     if count:
         length = int(length)
         if not 100 <= length <= 4000:

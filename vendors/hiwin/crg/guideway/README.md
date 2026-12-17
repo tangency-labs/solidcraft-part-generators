@@ -15,7 +15,9 @@ Not made or endorsed by HIWIN.
 43 block models (15 CRGH, 13 CRGL, 15 CRGW) in rail sizes 15 to 65. Options:
 preload Z0, ZA (ZB in matched assemblies); accuracy H, P (SP, UP in matched
 assemblies); dust protection standard, ZZ, DD, KK (sets the overall length L,
-table 2-10-17). Preload and accuracy do not change the geometry.
+table 2-10-17). Preload and accuracy do not change the geometry. Matched rails are
+counted with II, III and so on. A single rail has no numeral: p.173 does not define
+it, and the other HIWIN series print this rule (pp.45, 62, 78, 94, 108, 120).
 
 Refused, with the rule named: untabulated models, E special blocks and rails,
 rail lengths outside 100-4000 mm (p.174) or not equal to 2E + (n - 1)P (p.183),
@@ -59,8 +61,8 @@ The representative `codes.txt` covers all 43 block models, eight rail sizes,
 recipe configurations, protection options and grades, with standard rail length
 boundaries. Python tests exercise exhaustive reader combinations without building
 geometry and check recipe parameters against the cited dimensions. SolidCraft
-insertion and independent geometry measurements run in CI; no check records or
-public proof pages are included yet.
+insertion and independent geometry measurements run in CI. The results are in
+`checks/`, and the `PROOF-*.md` pages show two parts against the catalog drawing.
 
 ## Out of scope
 
