@@ -46,6 +46,16 @@ def _shown(path, root):
 RANGE = re.compile(r'([0-9]+(?:\.[0-9]+)?)[~Œ-]([0-9]+(?:\.[0-9]+)?)')
 
 
+def range_values(value, separator=None):
+    """Read two ordered decimal endpoints, with no scalar fallback."""
+    pattern = RANGE if separator is None else re.compile(
+        r'([0-9]+(?:\.[0-9]+)?)' + re.escape(separator) + r'([0-9]+(?:\.[0-9]+)?)')
+    match = pattern.fullmatch(re.sub(r'\s+', '', str(value)))
+    if not match or Decimal(match[1]) > Decimal(match[2]):
+        return ('invalid range', str(value))
+    return [Decimal(match[1]), Decimal(match[2])]
+
+
 def length_set(value, separator):
     """An exact nonempty set of numeric lengths; never discard bad or duplicate entries."""
     parts = str(value).split(separator)
@@ -59,6 +69,8 @@ def length_set(value, separator):
 
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
+    if 'csv_range' in rule:
+        return range_values(value)
     if 'literal_prefix' in rule or 'literal_suffix' in rule:
         value = str(value).strip()
         for name in ('literal_prefix', 'literal_suffix'):
@@ -511,9 +523,16 @@ def compare(rows, printed, spec, generator, conflicts=()):
             actual = printed.get(key, {}).get(column, '<missing>')
             rule = spec.get('rules', {}).get(column, {})
             rule = rule.get('by_key', {}).get(key, rule)
-            if ours == '' and not (rule.get('empty_dash') or rule.get('list_values') or 'list_index' in rule or 'range_part' in rule):
+            if ours == '' and not (rule.get('empty_dash') or rule.get('list_values') or 'list_index' in rule or 'range_part' in rule or 'csv_range' in rule):
                 continue
             expected = length_set(ours, "|") if rule.get("list_values") else normalize(ours)
+            if 'csv_range' in rule:
+                separator = rule['csv_range']
+                if not isinstance(separator, str) or not separator or any(c.isspace() for c in separator):
+                    raise ValueError('csv_range must be a nonempty literal separator without whitespace')
+                if any(name != 'csv_range' for name in rule):
+                    raise ValueError('csv_range must be the only notation rule')
+                expected = range_values(ours, separator)
             if 'list_index' in rule:
                 index, count = rule['list_index'], rule.get('list_count')
                 if (type(index) is not int or type(count) is not int

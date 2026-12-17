@@ -248,6 +248,12 @@ numeric range. The only accepted separators are ASCII `~`, ASCII `-`, and
 `Œ` (the S35 tilde as decoded by pypdf's positioned extraction). Both endpoints
 are required, and reversed ranges fail. Other dash and tilde glyphs fail.
 
+`csv_range = ":"` compares both endpoints of a CSV cell such as `3.5:6`
+with a printed range such as `3.5Œ6`. Declare the exact nonempty CSV separator;
+the printed separators are the same as for `range_part`. Both endpoints must
+match numerically, in order, without rounding. Missing endpoints, scalar cells,
+and reversed ranges fail. This rule cannot be combined with other notation rules.
+
 `list_values = true` compares a CSV pipe-separated set such as `1000|4000`
 with the complete set in that row's single mapped printed cell. Printed values
 use `|` by default; `list_separator = ","`, for example, declares a different
