@@ -11,7 +11,9 @@ CRGR25R90P	p.174: rail length must be 100-4000 mm
 CRGR25R640SP	p.173: interchangeable rail accuracy must be H or P
 CRGR25R640EP+CS	p.173: E special rail has no standard dimension table
 CRGW35CC0R440ZAPII+CS	p.173: number of blocks per rail must be positive
-CRGW35CC2R440ZAP+CS	p.173: matched rail count is required and must use canonical positive Roman numerals
+CRGW35CC2R440ZAPI+CS	p.173: a single rail has no numeral, as in the other HIWIN series: leave out the I
+CRGW35CC2R440ZAPIIII+CS	p.173: matched rails are counted with a Roman numeral of I, V and X, from II
+CRGW35CC2R440ZAPM+CS	p.173: matched rails are counted with a Roman numeral of I, V and X, from II
 CRGW35CC5R1000ZAPII+CS	p.173: assemblies are modeled with 1 to 4 blocks per rail
 CRGW35CC4R440ZAPII+CS	p.173: the blocks do not fit on the rail length (overall block length plus a G + 5 mm running gap per block)
 CRGR25R640P+ZZ	p.173: a rail code ends after the accuracy or with +CS
