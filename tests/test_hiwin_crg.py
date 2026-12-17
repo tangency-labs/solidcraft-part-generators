@@ -284,6 +284,18 @@ class Grammar(unittest.TestCase):
         for good in ('', 'II', 'IV', 'XI'):
             self.assertEqual(reader.parse(f'CRGW35CC2R440ZAP{good}+CS').count, 2)
 
+    def test_search_pattern_takes_the_same_numerals_as_the_reader(self):
+        text = (GEN / 'generator.toml').read_text()
+        pattern = next(p for p in re.findall(r"pattern = '(.*)'", text) if '[1-4]R' in p)
+        for numeral in ('', 'I', 'II', 'III', 'IIII', 'IV', 'V', 'VIII', 'IX', 'X', 'XI', 'XIV', 'XXXIX', 'XXXX', 'M', 'L'):
+            code = f'CRGW35CC2R440ZAP{numeral}+CS'
+            with self.subTest(code=code):
+                try:
+                    accepted = bool(reader.parse(code))
+                except ValueError:
+                    accepted = False
+                self.assertEqual(bool(re.match(pattern, code)), accepted)
+
     def test_single_rail_has_no_numeral(self):
         with self.assertRaisesRegex(ValueError, 'a single rail has no numeral.*leave out the I$'):
             reader.parse('CRGW35CC2R440ZAPI+CS')
