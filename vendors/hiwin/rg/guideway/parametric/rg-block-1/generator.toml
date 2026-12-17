@@ -2,6 +2,7 @@ format = "solidcraft-generator/2"
 id = "rg-block-1"
 name = "HIWIN RG block"
 license = "CC0-1.0"
+min_solidcraft = "0.57.0"
 model = "rg-block-1.sc"
 
 [parameters]

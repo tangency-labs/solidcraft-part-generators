@@ -2,6 +2,7 @@ format = "solidcraft-generator/2"
 id = "rg-rail-0"
 name = "HIWIN RG rail"
 license = "CC0-1.0"
+min_solidcraft = "0.57.0"
 model = "rg-rail-0.sc"
 
 [parameters]
