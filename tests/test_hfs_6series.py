@@ -115,7 +115,7 @@ class Codes(unittest.TestCase):
 
     def test_parse(self):
         e = ext.parse("HFSB6-3030-497.5-TPW")
-        self.assertEqual((e.type, e.profile, e.length, e.surface, e.material), ("HFSB6", "3030", 497.5, "Black anodize", "A6N01SS-T5"))
+        self.assertEqual((e.type, e.profile, e.length, e.surface, e.material), ("HFSB6", "3030", 497.5, "Black Anodize", "A6N01SS-T5"))
         self.assertEqual(sorted(e.end_tap), ["L", "R"])
         self.assertTrue(e.spec.free)
 

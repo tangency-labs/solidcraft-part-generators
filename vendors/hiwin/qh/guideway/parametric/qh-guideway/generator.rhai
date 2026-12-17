@@ -36,9 +36,10 @@ fn resolve(fields) {
     build(code, order)
 }
 
+// Since 0.1.7 new HGR rails are inserted with hiwin.hg.guideway (same catalog rail): the template reads only QH.
+// An HGR rail a design already holds keeps building exactly as in 0.1.6: its link rebuilds from the stored
+// row and parameters, and the series parameter and read_base still read HGR the 0.1.6 way.
 fn fields(configuration, parameters) {
-    // The template reads the series ("QH" blocks and sets, "HGR" rails) apart from the rest, so the
-    // code dialog can offer QH and HGR as prefixes; the design keeps the whole code.
     let code = parameters.ordering_code.to_upper();
     if code.starts_with("HGR") {
         #{ series: "HGR", ordering_code: code.sub_string(3) }
@@ -115,7 +116,7 @@ fn read_base(base) {
 fn read_rail(base) {
     let order = empty_order();
     order.kind = "rail";
-    let grammar = "p.94: expected QHH/QHW block or HGR/QHR rail with a listed size";
+    let grammar = "p.94: expected QHH/QHW block or QHR rail with a listed size";
     order.size = base.sub_string(3, 2);
     if !is_size(order.size) { invalid(grammar); };
     order.mounting = base.sub_string(5, 1);
@@ -135,7 +136,7 @@ fn read_rail(base) {
 
 fn read_block(base) {
     let order = empty_order();
-    let grammar = "p.94: expected QHH/QHW block or HGR/QHR rail with a listed size";
+    let grammar = "p.94: expected QHH/QHW block or QHR rail with a listed size";
     order.block = base.sub_string(0, 7);
     let series = base.sub_string(0, 3);
     order.size = base.sub_string(3, 2);
@@ -283,6 +284,7 @@ fn square_params(params, key) {
     params.notch_in = inset.to_string();
     params.cap_half = cap.to_string();
     params.cap_top = (height - drop).to_string();
+    params.relief_extension = "1";
     params.flange_t = (step + 1.0).to_string();
     params.body_top = (width / 2.0 - inset - 0.5).to_string();
     params.body_bot = (width / 2.0 - inset - 1.0).to_string();
@@ -319,6 +321,7 @@ fn flange_params(params, key) {
     params.notch_in = inset.to_string();
     params.cap_half = cap.to_string();
     params.cap_top = (height - drop).to_string();
+    params.relief_extension = "1";
     params.flange_t = flange.to_string();
     params.body_top = top.to_string();
     params.body_bot = bottom.to_string();

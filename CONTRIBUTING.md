@@ -27,6 +27,7 @@ Pull requests only: nothing is pushed to `main` directly. Coding agents read `AG
 - **Appearance is separate and labeled.** Anything not in the catalog (groove shapes, caps, colors, screws) is tagged "appearance, approximate" in the part
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
+- **No merge conflict markers.** `tools/lint` fails on a line git writes into a file it could not merge.
 - US English everywhere: code, comments, commit messages, docs (center, aluminum, color, catalog, -ize, license as noun and verb). Keep file names and identifiers unchanged; quote published document titles as published.
   `tools/lint` rejects UK spelling in user-visible fields. Published `source.catalogue` titles and code identifiers are excluded.
 
@@ -144,18 +145,32 @@ tools/commit-scope origin/main..HEAD
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
 The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+A hand run checks every generator unless its `generators` input names folders
+(`gh workflow run generator.yml --ref <branch> -f generators="vendors/hiwin/crg/guideway"`); then
+import its records with `tools/take-records --only <id>`.
 Its spec-check matrix fails only for failed codes or tool errors, and uploads the check records as
 `spec-checks-sc-<version>`. A separate **generated files (committed tree)** job runs provenance, lint, tables, catalog-index,
 and Workshop checks on a fresh checkout, without the matrix's newly written records. It reports stale file paths in the
 check logs and runs all checks even if one fails. A red generated-files job therefore describes the committed tree;
 it does not mean that a code failed the spec check.
 Pull requests run the light checks and build changed designs in `quick.yml`; they do not run the full spec matrix.
+Two offline gates run on every PR: `tools/preview-fit --check` checks every preview the PR
+adds or changes against the shared strict 200 KiB limit, and `tools/table-check --coverage`
+reports every generator with a `table-check.toml`. The job summary contains one row
+per mapped generator with checked, intentionally unchecked, and unmapped column counts.
+Coverage report errors fail the job; unmapped columns are informational for now
+(the workflow does not use `--strict`). Neither gate accesses PDFs or the network.
 
 Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook runs `tools/lint` (files) and `tools/privacy`
 (commit messages and author addresses) and `tools/commit-scope` (generator id in the subject) and refuses personal paths, development-session links or trailers, vendor CAD and stray
 images; use your GitHub noreply address as the commit email. The `privacy` workflow runs the same checks on every pull request.
 To keep your own words out too (machine names, say), list them, one regular expression per line, in
 `~/.config/sc-parts/private-words` (or the file `$SC_PARTS_PRIVATE_WORDS` names); that file stays on your machine.
+
+When a change to a design must not alter parts that designs already hold, `tools/rebuild-check DESIGN --old-ref REF --code CODE`
+inserts CODE with the design as of REF, swaps in the current design, rebuilds the saved design with `component.update_links` and
+compares every body (volume, bounding box, faces, edges, vertices); `--control OLD=NEW` alters the recipe and must show a
+difference. The `rebuild` job of `generator.yml` runs it for QH 0.1.6 HGR rails.
 
 Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
 The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.
@@ -211,7 +226,9 @@ page. Only an exact, cited pair in `data/conflicts.csv` exempts a conflict.
 
 The license guard in `runtime/license_guard.py` rejects GPL/AGPL PDF imports
 and workflow pip installs; keep its dependency list centralized. Use `pypdf`
-for text extraction. Offline parser tests do not require the PDF dependency.
+for text extraction, at the exact version in `requirements-proof.txt`: the table check reads text
+positions, and versions differ (6.4.1 and 7.3.0 split some MISUMI and HIWIN cells differently), so
+`table-check.yml` installs that same version. Offline parser tests do not require the PDF dependency.
 
 Before pushing a mapped generator's data change, maintainers run
 `tools/table-check --cache DIR` against their local catalog cache and commit the
@@ -314,10 +331,31 @@ Additional cell rules are opt-in under `[table.rules.COLUMN]`:
   list, declaring the corresponding index and total count on each column.
 - `multiline = true` assembles all text baselines inside the horizontal drawn
   rules enclosing the row at the median distinct body-text x origin in the
-  column, top to bottom and left to right. It requires an untransposed table and enclosing `table_rules`;
+  column, preferring origins inside the vertical rules around the header. If
+  none lie there, body origins resolve an overhanging header. Text is assembled
+  top to bottom and left to right. It requires an untransposed table and enclosing `table_rules`;
   missing rules or empty cells fail. Other columns retain proximity selection.
 - `literal_suffix = "mm"` or `literal_prefix = "Depth "` requires that exact
   literal and compares the remaining numeric text. The literal is case-sensitive
   and preserves internal spaces; only outer cell whitespace is ignored.
   Undeclared labels, other units, and extra text fail. These numeric affix rules
   are alternatives to other numeric notation rules.
+
+The dash rule may additionally declare `csv_empty = "NONE"`. This requires
+that exact CSV sentinel and the exact declared printed dash, without whitespace
+or glyph normalization. A blank, number, other sentinel, or other dash fails.
+
+`printed_alternative = "()"` with `list_separator = "/"` compares a CSV pair
+such as `8/7` to exactly `8 (7)`. Both elements must match in order:
+numbers compare exactly without rounding; labels such as `M4` compare as exact
+literals. Repeated alternatives such as `M4/M4` are allowed. Missing, extra,
+swapped, or unequal alternatives fail. These rules apply only when declared
+under `[table.rules.COLUMN]`.
+
+A numeric column containing several shared keys can declare
+`shared_key = "space"` as its only notation rule and must also be listed in
+`merged_columns`. Each distinct positioned text run in the selected ruled
+cell supplies one complete numeric key. A CSV value must match one of those
+keys exactly; a single run containing `1820` or `18 20` is never split into
+18 and 20. Duplicate, overprinted, and nonnumeric keys fail. Neighboring
+ruled cells cannot supply another key. This rule is opt-in.

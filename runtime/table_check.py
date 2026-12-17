@@ -67,6 +67,18 @@ def length_set(value, separator):
     return frozenset(numbers)
 
 
+def alternative_values(value, separator=None):
+    """Read an ordered pair of numbers or literal labels, retaining duplicates."""
+    atom = r'(?:[+-]?[0-9]+(?:\.[0-9]+)?|[A-Za-z][A-Za-z0-9.]*)'
+    pattern = (rf'({atom}) \(({atom})\)' if separator is None
+               else rf'({atom}){re.escape(separator)}({atom})')
+    match = re.fullmatch(pattern, str(value))
+    if not match:
+        return ('invalid alternatives', str(value))
+    return [Decimal(part) if re.fullmatch(r'[+-]?[0-9]+(?:\.[0-9]+)?', part)
+            else part for part in match.groups()]
+
+
 def printed_value(value, rule):
     """Accept exactly one declared notation, preserving feature distinctions."""
     if 'csv_range' in rule:
@@ -248,6 +260,25 @@ def table_rules(path, page_index):
     return tuple(lines)
 
 
+@lru_cache(maxsize=None)
+def table_vertical_rules(path, page_index):
+    """Vertical painted paths, used to bound a header's drawn column."""
+    from runtime.proof.pdfvec import page_paths
+    from pypdf import PdfReader
+    page = PdfReader(path).pages[page_index]
+    height = float(page.mediabox.height)
+    x0, y0 = float(page.mediabox.left), float(page.mediabox.bottom)
+    lines = []
+    for drawing in page_paths(path, page_index):
+        for item in drawing['items']:
+            if item[0] == 'l':
+                a, b = item[1:]
+                if abs(a[0] - b[0]) < 0.2 and abs(a[1] - b[1]) > 1:
+                    lines.append((a[0]+x0, height-max(a[1], b[1])+y0,
+                                  height-min(a[1], b[1])+y0))
+    return tuple(lines)
+
+
 def extract(page):
     """Preserve run origins, splitting only runs with geometric cell gaps.
 
@@ -419,7 +450,7 @@ def extract(page):
     return legacy
 
 
-def table_rows(cells, spec, rules=()):
+def table_rows(cells, spec, rules=(), vertical_rules=()):
     """Find headers, split columns at midpoints, and assign shared cells by proximity.
 
     Regions bound a table before optional transposition (x, y) -> (y, -x).
@@ -431,6 +462,12 @@ def table_rows(cells, spec, rules=()):
     if 'region' in spec:
         x0, y0, x1, y1 = spec['region']
         cells = [(x, y, t) for x, y, t in cells if x0 <= x <= x1 and y0 <= y <= y1]
+    shared_keys = [column for column, rule in spec.get('rules', {}).items()
+                   if 'shared_key' in rule]
+    for column in shared_keys:
+        if (spec['rules'][column] != {'shared_key': 'space'}
+                or column not in spec.get('merged_columns', [])):
+            raise ValueError('shared_key requires space, merged_columns, and no other notation rules')
     multiline = [column for column, rule in spec.get('rules', {}).items() if rule.get('multiline')]
     if spec.get('transpose') and (spec.get('merged_columns') or multiline):
         raise ValueError('merged_columns requires an untransposed table')
@@ -483,6 +520,19 @@ def table_rows(cells, spec, rules=()):
                 # overhangs a neighboring cell. Use an observed origin (the
                 # median), never a midpoint that could fall in a text gap.
                 origins = sorted({x for d, cy, x, text in candidates})
+                # Prefer body origins inside the drawn column containing the
+                # header. Midpoint spans can also contain adjacent wrapped text.
+                # If no body origin is there, retain the body-based fallback for
+                # headers that overhang their own column's left rule.
+                walls = sorted({rx for rx, y0, y1 in vertical_rules
+                                if y0 < y < y1})
+                left_walls = [rx for rx in walls if rx < centers[header]]
+                right_walls = [rx for rx in walls if rx > centers[header]]
+                if left_walls and right_walls:
+                    inside = [x for x in origins
+                              if left_walls[-1] < x < right_walls[0]]
+                    if inside:
+                        origins = inside
                 rule_x = origins[len(origins)//2]
                 boundaries = [ry for x0, x1, ry in rules
                               if x0 < rule_x < x1]
@@ -503,7 +553,16 @@ def table_rows(cells, spec, rules=()):
             lines = {}
             for cy, x, text in near:
                 lines.setdefault(round(cy, 1), []).append((x, text))
-            values = {''.join(t for x, t in sorted(parts)) for parts in lines.values()}
+            if column in shared_keys:
+                # Only distinct positioned runs establish separate printed keys.
+                # Whitespace inside one run never creates another key.
+                if any(len({x for x, t in parts}) != len(parts)
+                       for parts in lines.values()):
+                    raise ValueError(f'{key}: ambiguous shared key origins for {header}')
+                values = {' '.join(re.sub(r'\s+', '', t) for x, t in sorted(parts))
+                          for parts in lines.values()}
+            else:
+                values = {''.join(t for x, t in sorted(parts)) for parts in lines.values()}
             if len(values) != 1:
                 raise ValueError(f'{key}: ambiguous cell for {header}: {values}')
             result[key][column] = values.pop()
@@ -528,6 +587,37 @@ def compare(rows, printed, spec, generator, conflicts=()):
             actual = printed.get(key, {}).get(column, '<missing>')
             rule = spec.get('rules', {}).get(column, {})
             rule = rule.get('by_key', {}).get(key, rule)
+            if 'shared_key' in rule:
+                if rule != {'shared_key': 'space'}:
+                    raise ValueError('shared_key requires space and no other notation rules')
+                values = length_set(actual, ' ')
+                if isinstance(values, frozenset) and normalize(ours) in values:
+                    continue
+                failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
+                continue
+            if 'csv_empty' in rule:
+                sentinel = rule['csv_empty']
+                dash = rule.get('empty_dash')
+                if not isinstance(sentinel, str) or not sentinel or not dash:
+                    raise ValueError('csv_empty requires a nonempty literal and empty_dash')
+                if not (dash is True or isinstance(dash, str)):
+                    raise ValueError('empty_dash must be true or a literal dash')
+                # Both sides are literal: no normalization or conflict exemption.
+                if ours == sentinel and actual == ('-' if dash is True else dash):
+                    continue
+                failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
+                continue
+            if 'printed_alternative' in rule:
+                separator = rule.get('list_separator')
+                if (rule['printed_alternative'] != '()'
+                        or not isinstance(separator, str) or not separator
+                        or any(c.isspace() for c in separator)):
+                    raise ValueError('printed_alternative requires () and a nonempty list_separator without whitespace')
+                expected = alternative_values(ours, separator)
+                if isinstance(expected, list) and expected == alternative_values(actual):
+                    continue
+                failures.append(f'{generator}, {spec["csv"]}, {key}, {column}, {ours}, {actual}, page {spec["page"]}')
+                continue
             if ours == '' and not (rule.get('empty_dash') or rule.get('list_values') or 'list_index' in rule or 'range_part' in rule or 'csv_range' in rule):
                 continue
             expected = length_set(ours, "|") if rule.get("list_values") else normalize(ours)
@@ -667,6 +757,8 @@ def main(argv=None):
                     page_cells[page_key] = extract(readers[path].pages[spec['pdf_page']-1])
                 printed = table_rows(list(page_cells[page_key]), spec,
                                      table_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') or any(
+                                         r.get('multiline') for r in spec.get('rules', {}).values()) else (),
+                                     table_vertical_rules(path, spec['pdf_page']-1) if spec.get('merged_columns') or any(
                                          r.get('multiline') for r in spec.get('rules', {}).values()) else ())
                 with (gen/spec['csv']).open(newline='') as stream:
                     rows = list(csv.DictReader(stream))
