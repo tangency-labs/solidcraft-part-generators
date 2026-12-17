@@ -212,6 +212,10 @@ def independent(code, props, build):
         from pathlib import Path
         from runtime.proof.drawing import fetch
         out = Path(build['host']).parent
+        if not Path(build['host']).is_file():
+            # tools/proof --skip-build on replies from CI: there is no inserted design to measure for the local overlay.
+            print('assembly end overlay skipped: no inserted design', build['host'])
+            return []
         # tools/proof has already fetched this catalog into its shared cache.
         from runtime.registry import ROOT
         cache = ROOT/'.proof'/'sources'

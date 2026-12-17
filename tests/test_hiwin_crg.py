@@ -1169,6 +1169,12 @@ class AssemblyEndProjectionTests(unittest.TestCase):
         build = {'host': str(host)}
         code = 'CRGW35CC2R440ZAPII+CS'
         with patch.dict(sys.modules, {'runtime.proof.drawing': drawing}), \
+                patch.object(Path, 'is_file', return_value=False), \
+                patch.object(proof, 'write_assembly_overlay') as write:
+            self.assertEqual(proof.independent(code, {}, build), [])
+            write.assert_not_called()
+        with patch.dict(sys.modules, {'runtime.proof.drawing': drawing}), \
+                patch.object(Path, 'is_file', return_value=True), \
                 patch.object(proof, 'write_assembly_overlay') as write:
             self.assertEqual(proof.independent(code, {}, build), [])
             drawing.fetch.assert_called_once_with(proof.URL, ROOT / '.proof' / 'sources')
