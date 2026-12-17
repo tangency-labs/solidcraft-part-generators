@@ -73,16 +73,5 @@ class RecipeUnits(unittest.TestCase):
             skipped += unknown
             recipes += 1
             with self.subTest(recipe=str(path.relative_to(ROOT))):
-                if path.parent.name == 'qh-guideway':
-                    expected = {
-                        (i, f'points[3][0]', expression)
-                        for base in (66, 104, 142, 180)
-                        for i, expression in (
-                            (base, 'body_bot-(body_top-body_bot)/(block_h-flange_t-h1)'),
-                            (base+1, '-(body_bot-(body_top-body_bot)/(block_h-flange_t-h1))'),
-                        )
-                    }
-                    self.assertEqual({e[:3] for e in errors}, expected)
-                else:
-                    self.assertEqual(errors, [])
+                self.assertEqual(errors, [])
         print(f'Recipe units: {recipes} recipes, {checked} checked, {skipped} skipped')
