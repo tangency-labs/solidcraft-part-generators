@@ -27,6 +27,7 @@ Pull requests only: nothing is pushed to `main` directly. Coding agents read `AG
 - **Appearance is separate and labeled.** Anything not in the catalog (groove shapes, caps, colors, screws) is tagged "appearance, approximate" in the part
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
+- **No merge conflict markers.** `tools/lint` fails on a line git writes into a file it could not merge.
 - US English everywhere: code, comments, commit messages, docs (center, aluminum, color, catalog, -ize, license as noun and verb). Keep file names and identifiers unchanged; quote published document titles as published.
   `tools/lint` rejects UK spelling in user-visible fields. Published `source.catalogue` titles and code identifiers are excluded.
 
@@ -102,7 +103,9 @@ How the repository is organized (commit subjects, versions and tags, CI scope, o
 2. The design is committed as its recipe, never as a `.sc` (`tools/model <dir>` builds it), and its tables are what
    `tools/tables <dir>` writes from `data/`. `tools/check <dir>` passes on the
    current SolidCraft release: every code inserted through SolidCraft passes the spec check and every `!CODE` is refused;
-   commit the new `checks/<version>/` files.
+   commit the new `checks/<version>/` files. A design that an older SolidCraft release in CI's matrix cannot build declares
+   `min_solidcraft = "X.Y.Z"` in every `parametric/*/generator.toml` of the generator. SolidCraft refuses it on older
+   releases and names the version needed, `tools/check` skips them with a SKIP line, and the generator page states it.
 3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`, and the `PROOF-<CODE>.md` that `tools/proof <code> --public` writes.
    If the preview exceeds the package size limit, run `tools/preview-fit <dir> ...` (requires Pillow).
    It tries lossless PNG optimization first, then progressively smaller color palettes, without resizing.
@@ -165,6 +168,11 @@ Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook ru
 images; use your GitHub noreply address as the commit email. The `privacy` workflow runs the same checks on every pull request.
 To keep your own words out too (machine names, say), list them, one regular expression per line, in
 `~/.config/sc-parts/private-words` (or the file `$SC_PARTS_PRIVATE_WORDS` names); that file stays on your machine.
+
+When a change to a design must not alter parts that designs already hold, `tools/rebuild-check DESIGN --old-ref REF --code CODE`
+inserts CODE with the design as of REF, swaps in the current design, rebuilds the saved design with `component.update_links` and
+compares every body (volume, bounding box, faces, edges, vertices); `--control OLD=NEW` alters the recipe and must show a
+difference. The `rebuild` job of `generator.yml` runs it for QH 0.1.6 HGR rails.
 
 Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
 The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.
@@ -345,3 +353,11 @@ numbers compare exactly without rounding; labels such as `M4` compare as exact
 literals. Repeated alternatives such as `M4/M4` are allowed. Missing, extra,
 swapped, or unequal alternatives fail. These rules apply only when declared
 under `[table.rules.COLUMN]`.
+
+A numeric column containing several shared keys can declare
+`shared_key = "space"` as its only notation rule and must also be listed in
+`merged_columns`. Each distinct positioned text run in the selected ruled
+cell supplies one complete numeric key. A CSV value must match one of those
+keys exactly; a single run containing `1820` or `18 20` is never split into
+18 and 20. Duplicate, overprinted, and nonnumeric keys fail. Neighboring
+ruled cells cannot supply another key. This rule is opt-in.

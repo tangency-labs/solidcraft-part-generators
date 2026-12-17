@@ -23,7 +23,7 @@ The listing in the parts index (runtime/index_listing.py), instead of packing:
   --check-index           fail when the index lists an older release than the newest published one and no pull request lists it
   --open-index-pr FILE    move the listing to the manifest FILE (the release's <library>.json): a new commit on the ONE open
                           listing pull request (it keeps its number and review), or a new pull request if none is open"""
-import argparse, contextlib, hashlib, io, json, os, re, shlex, shutil, sys, tomllib
+import argparse, contextlib, hashlib, io, json, os, re, shlex, shutil, subprocess, sys, tomllib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))

@@ -164,7 +164,7 @@ class Types(unittest.TestCase):
         for k in NEW:
             e = ext.parse(f"HFS6-{k}-400-LTP-RTP")
             with self.subTest(size=k):
-                self.assertEqual((e.profile, e.material, e.surface), (k, "A6N01SS-T5", "Clear anodize"))
+                self.assertEqual((e.profile, e.material, e.surface), (k, "A6N01SS-T5", "Clear Anodize"))
                 self.assertEqual(sorted(e.end_tap), ["L", "R"])
                 self.assertIn("end tapped M8 depth 24", e.description)
 

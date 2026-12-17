@@ -1,0 +1,52 @@
+== HGR15R160M
+PASS      rail datum start X            spec         0  got     0.0000  +-0.005  [S7 p.37-43] Derived datum: E from the rail end, WR centered on holes, HR from the rail base
+PASS      rail datum left Y             spec      -7.5  got    -7.5000  +-0.005  [S7 p.37-43] Derived datum: E from the rail end, WR centered on holes, HR from the rail base
+PASS      rail datum base Z             spec         0  got    -0.0000  +-0.005  [S7 p.37-43] Derived datum: E from the rail end, WR centered on holes, HR from the rail base
+PASS      rail length                   spec       160  got   160.0000  +-0.005  [S7 p.37-43]
+PASS      rail WR                       spec        15  got    15.0000  +-0.005  [S7 p.37-43]
+PASS      rail HR                       spec        15  got    15.0000  +-0.005  [S7 p.37-43]
+PASS      rail d hole count             spec         3  got          3           [S7 p.38-43]
+PASS      rail d diameter 1             spec       4.5  got     4.5000  +-0.005  [S7 p.38-43]
+PASS      rail d centerline 1           spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail d diameter 2             spec       4.5  got     4.5000  +-0.005  [S7 p.38-43]
+PASS      rail d centerline 2           spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail d diameter 3             spec       4.5  got     4.5000  +-0.005  [S7 p.38-43]
+PASS      rail d centerline 3           spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail d E left                 spec        20  got    20.0000  +-0.005  [S7 p.37]
+PASS      rail d E right                spec        20  got    20.0000  +-0.005  [S7 p.37]
+PASS      rail d P 1                    spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail d P 2                    spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail D hole count             spec         3  got          3           [S7 p.38-43]
+PASS      rail D diameter 1             spec       7.5  got     7.5000  +-0.005  [S7 p.38-43]
+PASS      rail D centerline 1           spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail D diameter 2             spec       7.5  got     7.5000  +-0.005  [S7 p.38-43]
+PASS      rail D centerline 2           spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail D diameter 3             spec       7.5  got     7.5000  +-0.005  [S7 p.38-43]
+PASS      rail D centerline 3           spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail D E left                 spec        20  got    20.0000  +-0.005  [S7 p.37]
+PASS      rail D E right                spec        20  got    20.0000  +-0.005  [S7 p.37]
+PASS      rail D P 1                    spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail D P 2                    spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail d bore depth axis count  spec         3  got          3           [S7 p.38-43]
+PASS      rail d bore depth 1           spec       9.7  got     9.6999  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail d bore depth 1 bottom Z  spec         0  got     0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail d bore depth 1 top Z     spec       9.7  got     9.6999  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail d bore depth 2           spec       9.7  got     9.6999  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail d bore depth 2 bottom Z  spec         0  got     0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail d bore depth 2 top Z     spec       9.7  got     9.6999  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail d bore depth 3           spec       9.7  got     9.6999  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail d bore depth 3 bottom Z  spec         0  got     0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail d bore depth 3 top Z     spec       9.7  got     9.6999  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail h axis count             spec         3  got          3           [S7 p.38-43]
+PASS      rail h 1                      spec       5.3  got     5.3000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail h 1 bottom Z             spec       9.7  got     9.6999  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail h 1 top Z                spec        15  got    14.9999  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail h 2                      spec       5.3  got     5.3000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail h 2 bottom Z             spec       9.7  got     9.6999  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail h 2 top Z                spec        15  got    14.9999  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail h 3                      spec       5.3  got     5.3000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail h 3 bottom Z             spec       9.7  got     9.6999  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail h 3 top Z                spec        15  got    14.9999  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+GAP       rail mass kg/m                spec      1.45  got          -           [S7 p.38 table (1)] DECLARED GAP: Rail profile is drawn-only, appearance approximate. Mass is a GAP: no material density is assumed.
+GAP       catalog outline               spec         0  got          -           [S7 p.38-43] DECLARED GAP: Block chamfers and end-cap detail remain simplified; full drawing agreement is not established.
+48/48 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -9,7 +9,7 @@ review. Not made, endorsed or checked by HIWIN.
 
 | Part | Model number (p.94) | Example |
 | --- | --- | --- |
-| Rail | `HGR` or `QHR`, size, `R`, length, accuracy `C/H/P`, `M` | `HGR25R640C` |
+| Rail | `QHR`, size, `R`, length, accuracy `C/H/P`, `M` | `QHR25R640C` |
 | Block | `QHH`/`QHW`, size, `C/H` load, `A/B/C` mounting, `Z0/ZA`, accuracy, `M` | `QHW25CCZAH` |
 | Rail with blocks | block, count, `R`, length, `Z0/ZA/ZB`, accuracy `C/H/P/SP/UP`, `M` | `QHH25CA2R640ZAC` |
 
@@ -75,3 +75,11 @@ Raceways and the block channel, end caps, seals, ports, nipple diameter and the
 underside relief are approximate. Top face recesses, chamfers, screws,
 scrapers, seal lips and the ball train are not modeled. Installation, seal and
 O-ring tables (pp.99-102) are recorded in `data/` for reference.
+
+## Changes
+
+- **0.1.7, changed:** new standalone `HGR` rails are inserted with `hiwin.hg.guideway`, which builds the same
+  catalog rail (same WR, HR, D, h, d, P, E and mass per size): inserting a code such as `HGR25R1600C` finds HG,
+  and QH's template reads only `QH` codes, so one generator owns each code. An HGR rail a design already holds,
+  inserted with QH 0.1.6, rebuilds unchanged: the link rebuilds from its stored row and parameters, and QH's model
+  at its defaults is byte-identical to 0.1.6's (`tests/test_hiwin_qh_hgr_moved.py`). QH's own rails are `QHR`.
