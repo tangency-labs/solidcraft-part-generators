@@ -111,7 +111,7 @@ class Free(unittest.TestCase):
 class Codes(unittest.TestCase):
     def test_the_6_series_types_of_the_3030(self):
         self.assertEqual(ext.types_for("3030"), ["CAF6", "HFS6", "HFSB6", "HFSY6"])
-        self.assertEqual(ext.types_for("2020"), ["CAF5", "HFS5", "HFSB5", "HFSY5", "NFS5", "NFSB5"])
+        self.assertEqual(ext.types_for("2020"), ["CAF5", "HFS5", "HFSB5", "HFSY5"])
 
     def test_parse(self):
         e = ext.parse("HFSB6-3030-497.5-TPW")

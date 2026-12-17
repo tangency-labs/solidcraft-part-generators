@@ -27,11 +27,14 @@ TYPES_OF = {5: TYPES5, 6: TYPES6, 8: TYPES8}
 TYPE_BY_PROFILE = {(_r["type"], _pf): (_r["material"], _r["surface"]) for _r in _TYPE_ROWS for _pf in _r["profiles"].split("|") if _pf}
 TYPES = {**TYPES5, **TYPES6, **TYPES8}
 GENERIC_TYPES = {_r["type"] for _r in _TYPE_ROWS if not _r["profiles"]}     # sold in every profile modelled
-def types_for(profile: str) -> list:
-    """The types the catalog sells in this profile: those with a row for it, and the generic ones (S1 p.529 / p.530 type tables). A profile
+def listed_for(profile: str) -> list:
+    """The types a cited catalog lists in this profile: those with a row for it, and the generic ones (S1 p.529 / p.530 type tables). A profile
     belongs to one series, and so do its types."""
     sd = P[profile].series if profile in P else 5
     return sorted(t for t in TYPES_OF[sd] if (t, profile) in TYPE_BY_PROFILE or t in GENERIC_TYPES)
+def types_for(profile: str) -> list:
+    """The types sold in this profile: the listed ones without those the 2019 US catalog no longer lists (data/not_sold.csv)."""
+    return [t for t in listed_for(profile) if f"{t}:{profile}" not in _NOT_SOLD]
 # Valid catalogue types whose cross-section is not drawn here: the 5 series types of the 1-slot to 3-slot pages, and the 6 series types of the pages
 # 2-571 to 2-573 (the sections without the four corner holes, the light and the high-rigidity types, the flat-sided ones) and p.757's NFS6 / NFSB6.
 OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5",
@@ -46,6 +49,7 @@ OTHER_TYPES |= {"NEFS8", "NEFSB8", "NFS8", "NFSB8", "EFS8", "EFSB8", "NFSL8", "H
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 # Fixed-length (K) codes the product tables sell: (type, profile) -> lengths (data/fixed.csv, S22 p.529 / p.530).
 FIXED = {(_r["type"], _p): sorted(int(v) for v in _r["lengths"].split("|")) for _r in read_csv(DATA / "fixed.csv") for _p in _r["profiles"].split("|")}
+FIXED_ONLY = set(_PARAMS["fixed_only"].split("|"))      # <type>:<profile> sold only in a fixed length
 L_MIN, L_MAX, L_STEP = (float(_PARAMS[k]) for k in ("l_min", "l_max", "l_step"))   # S1, S10: 50-4000 mm, 0.5 mm steps
 L_MIN_MILLED, L_MAX_MILLED = (float(_PARAMS[k]) for k in ("l_min_milled", "l_max_milled"))   # S35 p.2690: the HFSP5 comes in 100-3000 mm, 0.5 mm steps
 # The milled sizes: the HFSP5 is ordered as HFSP5-<size> (S35 p.2690); the generator names the profile P<size>.
@@ -218,6 +222,8 @@ def parse(code: str) -> Extrusion:
         if length not in sold:
             raise CodeError(f"K{typ}-{token} comes only in {sold} mm, not {length:g}")
     else:
+        if f"{typ}:{prof}" in FIXED_ONLY:
+            raise CodeError(f"{typ}-{token} comes only in the fixed length K{typ}-{token}-{FIXED[(typ, prof)][0]}")
         lo, hi = (L_MIN_MILLED, L_MAX_MILLED) if typ == MILLED_TYPE else (L_MIN, L_MAX)
         if not (lo <= length <= hi):
             raise CodeError(f"length {length:g} mm outside {lo:g}-{hi:g} mm")
@@ -288,7 +294,6 @@ def parse(code: str) -> Extrusion:
             if side not in e.wrench:
                 raise CodeError(f"{a} shifts a wrench hole on the {'left' if side == 'L' else 'right'} end, but there is none")
             e.wrench[side]["shift"] = 3.0      # S3 p.760: moves the hole 3 mm toward the end (end cap thickness)
-            e.notes.append(f"{a}: the p.760 table lists 6 and 8 series only; availability on the 5 series is unverified")
     if e.end_tap and 2 * sp.tap[1] > length:
         raise CodeError("tapped holes overlap")
     for side, w in e.wrench.items():

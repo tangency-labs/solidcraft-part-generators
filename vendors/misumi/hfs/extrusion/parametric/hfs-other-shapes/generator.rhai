@@ -122,6 +122,12 @@ fn check_length(fields, prof) {   // -> length (float); refuses
         }
         return length;
     }
+    let pair = fields.part_type.to_upper() + ":" + prof;
+    if pair in plist("fixed_only") {
+        let typ = fields.part_type.to_upper(); let size = ktext(fields.size);
+        let only = param(`fixed_${typ}_${prof}`);
+        refuse("invalid", `${typ}-${size} comes only in the fixed length K${typ}-${size}-${only}`);
+    }
     let sfx = if fields.part_type.to_upper() == "HFSP5" { "_milled" } else { "" };           // the HFSP5 comes in its own range (S35 p.2690)
     let lo = num(param("l_min" + sfx)); let hi = num(param("l_max" + sfx));
     let gmin = g(lo); let gmax = g(hi);
@@ -245,7 +251,6 @@ fn shift_one(a, r) {
     let side = ch(a, 1);
     if !(side in r.wrench) { let sn = side_name(side); refuse("invalid", `${a} shifts a wrench hole on the ${sn} end, but there is none`); }
     r.wrench[side].shift = 3.0;
-    r.notes.push(`${a}: the p.760 table lists 6 and 8 series only; availability on the 5 series is unverified`);
     r
 }
 fn hole_positions(w, side, wh, length) {

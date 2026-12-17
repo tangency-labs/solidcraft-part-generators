@@ -43,6 +43,9 @@ def catalogue(code):
     if code.startswith('HGR'):
         raise ValueError(f'p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert {code} with '
                          'hiwin.hg.guideway (the same catalog rail)')
+    if code.startswith('QHR'):
+        raise ValueError(f'p.94: the QH rail is ordered as HGR: insert HGR{code[3:]} with '
+                         'hiwin.hg.guideway (the same catalog rail)')
     groups = code.split('+')
     base = groups[0]
     options = ''
@@ -62,39 +65,31 @@ def catalogue(code):
         if groups[2] != 'RC' or options == 'RC':
             raise ValueError('p.94: final accessory group must be +RC once')
         reinforced = True
-    rail = re.fullmatch(r'QHR(15|20|25|30|35|45)(R|T)([1-9][0-9]*)(E?)(C|H|P)(M?)', base)
-    if rail:
-        size, mounting, length, special, accuracy, material = rail.groups()
-        if reinforced or (options and options != 'RC'):
-            raise ValueError('p.94: interchangeable rail option is RC only')
-        result = Ordering(code, 'rail', size, length=int(length), accuracy=accuracy,
-                          material=material, options=options, special=bool(special), rail_mounting=mounting)
+    block = re.fullmatch(r'(QH[WH](15|20|25|30|35|45)[CH][ABC])(E?)(.*)', base)
+    if not block:
+        raise ValueError('p.94: expected a QHH or QHW block with a listed size')
+    typ, size, special, rest = block.groups()
+    if typ not in BLOCKS:
+        raise ValueError('pp.103-106: this block/load/mounting combination is not listed')
+    assembly = re.fullmatch(r'([1-9][0-9]*)(R|T)([1-9][0-9]*)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)(II|III|IV)?', rest)
+    if assembly:
+        count, mounting, length, rail_special, preload, accuracy, material, axes = assembly.groups()
+        if reinforced:
+            options += '+RC'
+        if size == '15' and preload == 'ZB':
+            raise ValueError('p.101 tables 2-5-19/20: QH15 has no ZB entry')
+        result = Ordering(code, 'assembly', size, typ, int(length), int(count), preload,
+                          accuracy, material, options, bool(special or rail_special), mounting, axes or '')
     else:
-        block = re.fullmatch(r'(QH[WH](15|20|25|30|35|45)[CH][ABC])(E?)(.*)', base)
-        if not block:
-            raise ValueError('p.94: expected QHH/QHW block or QHR rail with a listed size')
-        typ, size, special, rest = block.groups()
-        if typ not in BLOCKS:
-            raise ValueError('pp.103-106: this block/load/mounting combination is not listed')
-        assembly = re.fullmatch(r'([1-9][0-9]*)(R|T)([1-9][0-9]*)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)(II|III|IV)?', rest)
-        if assembly:
-            count, mounting, length, rail_special, preload, accuracy, material, axes = assembly.groups()
-            if reinforced:
-                options += '+RC'
-            if size == '15' and preload == 'ZB':
-                raise ValueError('p.101 tables 2-5-19/20: QH15 has no ZB entry')
-            result = Ordering(code, 'assembly', size, typ, int(length), int(count), preload,
-                              accuracy, material, options, bool(special or rail_special), mounting, axes or '')
-        else:
-            fields = re.fullmatch(r'(Z0|ZA)(C|H|P)(M?)', rest)
-            if not fields:
-                raise ValueError('p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy')
-            preload, accuracy, material = fields.groups()
-            if reinforced or 'RC' in options.split('/'):
-                raise ValueError('p.94: RC is a rail option, not an interchangeable block option')
-            result = Ordering(code, 'block', size, typ, preload=preload, accuracy=accuracy,
-                              material=material, options=options, special=bool(special))
-    if result.kind in ('rail', 'assembly') and not 100 <= result.length <= 4000:
+        fields = re.fullmatch(r'(Z0|ZA)(C|H|P)(M?)', rest)
+        if not fields:
+            raise ValueError('p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy')
+        preload, accuracy, material = fields.groups()
+        if reinforced or 'RC' in options.split('/'):
+            raise ValueError('p.94: RC is a rail option, not an interchangeable block option')
+        result = Ordering(code, 'block', size, typ, preload=preload, accuracy=accuracy,
+                          material=material, options=options, special=bool(special))
+    if result.kind == 'assembly' and not 100 <= result.length <= 4000:
         raise ValueError('p.95 table 2-5-3: rail length must be 100-4000 mm')
     if result.material and result.size not in ('15', '20', '25'):
         raise ValueError('p.94 note 4: stainless steel is available only for QH15/20/25')
