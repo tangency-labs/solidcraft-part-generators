@@ -1,0 +1,459 @@
+== HGH35CA4T1240ZBP+DD
+PASS      rail datum start X                              spec         0  got     0.0000  +-0.005  [S7 p.37-43] Derived datum: E from the rail end, WR centered on holes, HR from the rail base
+PASS      rail datum left Y                               spec       -17  got   -17.0000  +-0.005  [S7 p.37-43] Derived datum: E from the rail end, WR centered on holes, HR from the rail base
+PASS      rail datum base Z                               spec         0  got     0.0000  +-0.005  [S7 p.37-43] Derived datum: E from the rail end, WR centered on holes, HR from the rail base
+PASS      rail length                                     spec      1240  got  1240.0000  +-0.005  [S7 p.37-43]
+PASS      rail WR                                         spec        34  got    34.0000  +-0.005  [S7 p.37-43]
+PASS      rail HR                                         spec        29  got    29.0000  +-0.005  [S7 p.37-43]
+PASS      rail S nominal diameter hole count              spec        16  got         16           [S7 p.38-43]
+PASS      rail S nominal diameter diameter 1              spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 1            spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 2              spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 2            spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 3              spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 3            spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 4              spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 4            spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 5              spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 5            spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 6              spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 6            spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 7              spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 7            spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 8              spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 8            spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 9              spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 9            spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 10             spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 10           spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 11             spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 11           spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 12             spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 12           spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 13             spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 13           spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 14             spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 14           spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 15             spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 15           spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 16             spec         8  got     8.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 16           spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter E left                  spec        20  got    20.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter E right                 spec        20  got    20.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 1                     spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 2                     spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 3                     spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 4                     spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 5                     spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 6                     spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 7                     spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 8                     spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 9                     spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 10                    spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 11                    spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 12                    spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 13                    spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 14                    spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 15                    spec        80  got    80.0000  +-0.005  [S7 p.37]
+PASS      rail hT axis count                              spec        16  got         16           [S7 p.38-43]
+PASS      rail hT 1                                       spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 1 bottom Z                              spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 1 top Z                                 spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 2                                       spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 2 bottom Z                              spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 2 top Z                                 spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 3                                       spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 3 bottom Z                              spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 3 top Z                                 spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 4                                       spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 4 bottom Z                              spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 4 top Z                                 spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 5                                       spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 5 bottom Z                              spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 5 top Z                                 spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 6                                       spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 6 bottom Z                              spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 6 top Z                                 spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 7                                       spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 7 bottom Z                              spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 7 top Z                                 spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 8                                       spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 8 bottom Z                              spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 8 top Z                                 spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 9                                       spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 9 bottom Z                              spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 9 top Z                                 spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 10                                      spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 10 bottom Z                             spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 10 top Z                                spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 11                                      spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 11 bottom Z                             spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 11 top Z                                spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 12                                      spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 12 bottom Z                             spec         0  got     0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 12 top Z                                spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 13                                      spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 13 bottom Z                             spec         0  got     0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 13 top Z                                spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 14                                      spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 14 bottom Z                             spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 14 top Z                                spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 15                                      spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 15 bottom Z                             spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 15 top Z                                spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 16                                      spec        17  got    17.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 16 bottom Z                             spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 16 top Z                                spec        17  got    17.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      steel block instance count                      spec         4  got          4           [S7 p.22-23; ordered block count]
+PASS      block 1 L1                                      spec        80  got    80.0000  +-0.005  [S7 p.38-42]
+PASS      block 1 W                                       spec        70  got    70.0000  +-0.005  [S7 p.38-42]
+PASS      block 1 H                                       spec        55  got    55.0000  +-0.005  [S7 p.38-42]
+PASS      block 1 H1                                      spec       7.5  got     7.5000  +-0.005  [S7 p.38-42]
+PASS      block 1 L                                       spec     112.4  got   112.4000  +-0.005  [S7 p.38-42] Overall end envelopes; end shape is appearance, approximate
+PASS      block 1 channel boundary count                  spec        34  got         34           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 0                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 1                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 2                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 3                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 4                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 5                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 6                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 7                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 8                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 9                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 10                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 11                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 12                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 13                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 14                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 15                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 16                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 17                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 18                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 19                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 20                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 21                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 22                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 23                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 24                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 25                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 26                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 27                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 28                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 29                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 30                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 31                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 32                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 channel vertex 33                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 1 T side -1                               spec      10.2  got    10.2000  +-0.005  [S7 p.38 table (1)]
+PASS      block 1 T side 1                                spec      10.2  got    10.2000  +-0.005  [S7 p.38 table (1)]
+PASS      block 1 end envelope count -1                   spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 1 K1 axis count -1                        spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 1 K1 -1                                   spec      20.6  got    20.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 1 K2 axis count -1                        spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 1 K2 -1                                   spec         7  got     7.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 1 H3 -1                                   spec      19.6  got    19.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 1 end envelope count 1                    spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 1 K1 axis count 1                         spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 1 K1 1                                    spec      20.6  got    20.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 1 K2 axis count 1                         spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 1 K2 1                                    spec         7  got     7.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 1 H3 1                                    spec      19.6  got    19.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 1 grease envelope count                   spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 1 G                                       spec        12  got    12.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 1 H2                                      spec        16  got    16.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 1 mounting hole count                     spec         4  got          4           [S7 p.38-43]
+PASS      block 1 mounting diameter 1                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 1 mounting diameter 2                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 1 mounting diameter 3                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 1 mounting diameter 4                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 1 C                                       spec        50  got    50.0000  +-0.005  [S7 p.38-43]
+PASS      block 1 B                                       spec        50  got    50.0000  +-0.005  [S7 p.38-43]
+PASS      block 1 mounting grid 411.4,-24.99999999999997  spec         1  got          1           [S7 p.38-43]
+PASS      block 1 mounting grid 411.4,25.00000000000003   spec         1  got          1           [S7 p.38-43]
+PASS      block 1 mounting grid 461.4,-24.99999999999997  spec         1  got          1           [S7 p.38-43]
+PASS      block 1 mounting grid 461.4,25.00000000000003   spec         1  got          1           [S7 p.38-43]
+PASS      block 1 B1 left                                 spec        10  got    10.0000  +-0.005  [S7 p.38-43]
+PASS      block 1 C end margin left                       spec        15  got    15.0000  +-0.005  [S7 p.38-43] Derived from printed L1 and centered C
+PASS      block 1 B1 right                                spec        10  got    10.0000  +-0.005  [S7 p.38-43]
+PASS      block 1 C end margin right                      spec        15  got    15.0000  +-0.005  [S7 p.38-43] Derived from printed L1 and centered C
+PASS      block 1 assembly N left                         spec        18  got    18.0000  +-0.005  [S7 p.38-43]
+PASS      block 1 assembly N right                        spec        18  got    18.0000  +-0.005  [S7 p.38-43]
+PASS      block 1 mounting depth l axis count             spec         4  got          4           [S7 p.38-43]
+PASS      block 1 mounting depth l 1                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 1 mounting depth l 1 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 1 mounting depth l 1 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 1 mounting depth l 2                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 1 mounting depth l 2 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 1 mounting depth l 2 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 1 mounting depth l 3                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 1 mounting depth l 3 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 1 mounting depth l 3 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 1 mounting depth l 4                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 1 mounting depth l 4 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 1 mounting depth l 4 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 2 L1                                      spec        80  got    80.0000  +-0.005  [S7 p.38-42]
+PASS      block 2 W                                       spec        70  got    70.0000  +-0.005  [S7 p.38-42]
+PASS      block 2 H                                       spec        55  got    55.0000  +-0.005  [S7 p.38-42]
+PASS      block 2 H1                                      spec       7.5  got     7.5000  +-0.005  [S7 p.38-42]
+PASS      block 2 L                                       spec     112.4  got   112.4000  +-0.005  [S7 p.38-42] Overall end envelopes; end shape is appearance, approximate
+PASS      block 2 channel boundary count                  spec        34  got         34           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 0                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 1                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 2                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 3                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 4                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 5                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 6                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 7                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 8                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 9                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 10                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 11                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 12                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 13                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 14                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 15                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 16                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 17                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 18                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 19                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 20                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 21                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 22                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 23                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 24                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 25                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 26                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 27                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 28                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 29                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 30                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 31                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 32                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 channel vertex 33                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 2 T side -1                               spec      10.2  got    10.2000  +-0.005  [S7 p.38 table (1)]
+PASS      block 2 T side 1                                spec      10.2  got    10.2000  +-0.005  [S7 p.38 table (1)]
+PASS      block 2 end envelope count -1                   spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 2 K1 axis count -1                        spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 2 K1 -1                                   spec      20.6  got    20.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 2 K2 axis count -1                        spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 2 K2 -1                                   spec         7  got     7.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 2 H3 -1                                   spec      19.6  got    19.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 2 end envelope count 1                    spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 2 K1 axis count 1                         spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 2 K1 1                                    spec      20.6  got    20.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 2 K2 axis count 1                         spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 2 K2 1                                    spec         7  got     7.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 2 H3 1                                    spec      19.6  got    19.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 2 grease envelope count                   spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 2 G                                       spec        12  got    12.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 2 H2                                      spec        16  got    16.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 2 mounting hole count                     spec         4  got          4           [S7 p.38-43]
+PASS      block 2 mounting diameter 1                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 2 mounting diameter 2                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 2 mounting diameter 3                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 2 mounting diameter 4                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 2 C                                       spec        50  got    50.0000  +-0.005  [S7 p.38-43]
+PASS      block 2 B                                       spec        50  got    50.0000  +-0.005  [S7 p.38-43]
+PASS      block 2 mounting grid 533.8,-24.99999999999997  spec         1  got          1           [S7 p.38-43]
+PASS      block 2 mounting grid 533.8,25.00000000000003   spec         1  got          1           [S7 p.38-43]
+PASS      block 2 mounting grid 583.8,-24.99999999999997  spec         1  got          1           [S7 p.38-43]
+PASS      block 2 mounting grid 583.8,25.00000000000003   spec         1  got          1           [S7 p.38-43]
+PASS      block 2 B1 left                                 spec        10  got    10.0000  +-0.005  [S7 p.38-43]
+PASS      block 2 C end margin left                       spec        15  got    15.0000  +-0.005  [S7 p.38-43] Derived from printed L1 and centered C
+PASS      block 2 B1 right                                spec        10  got    10.0000  +-0.005  [S7 p.38-43]
+PASS      block 2 C end margin right                      spec        15  got    15.0000  +-0.005  [S7 p.38-43] Derived from printed L1 and centered C
+PASS      block 2 assembly N left                         spec        18  got    18.0000  +-0.005  [S7 p.38-43]
+PASS      block 2 assembly N right                        spec        18  got    18.0000  +-0.005  [S7 p.38-43]
+PASS      block 2 mounting depth l axis count             spec         4  got          4           [S7 p.38-43]
+PASS      block 2 mounting depth l 1                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 2 mounting depth l 1 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 2 mounting depth l 1 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 2 mounting depth l 2                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 2 mounting depth l 2 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 2 mounting depth l 2 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 2 mounting depth l 3                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 2 mounting depth l 3 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 2 mounting depth l 3 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 2 mounting depth l 4                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 2 mounting depth l 4 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 2 mounting depth l 4 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 3 L1                                      spec        80  got    80.0000  +-0.005  [S7 p.38-42]
+PASS      block 3 W                                       spec        70  got    70.0000  +-0.005  [S7 p.38-42]
+PASS      block 3 H                                       spec        55  got    55.0000  +-0.005  [S7 p.38-42]
+PASS      block 3 H1                                      spec       7.5  got     7.5000  +-0.005  [S7 p.38-42]
+PASS      block 3 L                                       spec     112.4  got   112.4000  +-0.005  [S7 p.38-42] Overall end envelopes; end shape is appearance, approximate
+PASS      block 3 channel boundary count                  spec        34  got         34           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 0                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 1                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 2                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 3                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 4                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 5                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 6                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 7                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 8                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 9                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 10                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 11                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 12                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 13                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 14                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 15                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 16                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 17                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 18                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 19                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 20                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 21                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 22                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 23                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 24                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 25                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 26                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 27                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 28                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 29                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 30                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 31                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 32                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 channel vertex 33                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 3 T side -1                               spec      10.2  got    10.2000  +-0.005  [S7 p.38 table (1)]
+PASS      block 3 T side 1                                spec      10.2  got    10.2000  +-0.005  [S7 p.38 table (1)]
+PASS      block 3 end envelope count -1                   spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 3 K1 axis count -1                        spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 3 K1 -1                                   spec      20.6  got    20.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 3 K2 axis count -1                        spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 3 K2 -1                                   spec         7  got     7.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 3 H3 -1                                   spec      19.6  got    19.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 3 end envelope count 1                    spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 3 K1 axis count 1                         spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 3 K1 1                                    spec      20.6  got    20.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 3 K2 axis count 1                         spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 3 K2 1                                    spec         7  got     7.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 3 H3 1                                    spec      19.6  got    19.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 3 grease envelope count                   spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 3 G                                       spec        12  got    12.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 3 H2                                      spec        16  got    16.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 3 mounting hole count                     spec         4  got          4           [S7 p.38-43]
+PASS      block 3 mounting diameter 1                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 3 mounting diameter 2                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 3 mounting diameter 3                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 3 mounting diameter 4                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 3 C                                       spec        50  got    50.0000  +-0.005  [S7 p.38-43]
+PASS      block 3 B                                       spec        50  got    50.0000  +-0.005  [S7 p.38-43]
+PASS      block 3 mounting grid 656.2,-24.99999999999997  spec         1  got          1           [S7 p.38-43]
+PASS      block 3 mounting grid 656.2,25.00000000000003   spec         1  got          1           [S7 p.38-43]
+PASS      block 3 mounting grid 706.2,-24.99999999999997  spec         1  got          1           [S7 p.38-43]
+PASS      block 3 mounting grid 706.2,25.00000000000003   spec         1  got          1           [S7 p.38-43]
+PASS      block 3 B1 left                                 spec        10  got    10.0000  +-0.005  [S7 p.38-43]
+PASS      block 3 C end margin left                       spec        15  got    15.0000  +-0.005  [S7 p.38-43] Derived from printed L1 and centered C
+PASS      block 3 B1 right                                spec        10  got    10.0000  +-0.005  [S7 p.38-43]
+PASS      block 3 C end margin right                      spec        15  got    15.0000  +-0.005  [S7 p.38-43] Derived from printed L1 and centered C
+PASS      block 3 assembly N left                         spec        18  got    18.0000  +-0.005  [S7 p.38-43]
+PASS      block 3 assembly N right                        spec        18  got    18.0000  +-0.005  [S7 p.38-43]
+PASS      block 3 mounting depth l axis count             spec         4  got          4           [S7 p.38-43]
+PASS      block 3 mounting depth l 1                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 3 mounting depth l 1 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 3 mounting depth l 1 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 3 mounting depth l 2                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 3 mounting depth l 2 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 3 mounting depth l 2 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 3 mounting depth l 3                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 3 mounting depth l 3 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 3 mounting depth l 3 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 3 mounting depth l 4                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 3 mounting depth l 4 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 3 mounting depth l 4 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 4 L1                                      spec        80  got    80.0000  +-0.005  [S7 p.38-42]
+PASS      block 4 W                                       spec        70  got    70.0000  +-0.005  [S7 p.38-42]
+PASS      block 4 H                                       spec        55  got    55.0000  +-0.005  [S7 p.38-42]
+PASS      block 4 H1                                      spec       7.5  got     7.5000  +-0.005  [S7 p.38-42]
+PASS      block 4 L                                       spec     112.4  got   112.4000  +-0.005  [S7 p.38-42] Overall end envelopes; end shape is appearance, approximate
+PASS      block 4 channel boundary count                  spec        34  got         34           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 0                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 1                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 2                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 3                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 4                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 5                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 6                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 7                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 8                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 9                        spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 10                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 11                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 12                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 13                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 14                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 15                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 16                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 17                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 18                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 19                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 20                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 21                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 22                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 23                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 24                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 25                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 26                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 27                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 28                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 29                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 30                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 31                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 32                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 channel vertex 33                       spec         1  got          1           [S7 p.43; drawn, not printed; 0.3 mm clearance]
+PASS      block 4 T side -1                               spec      10.2  got    10.2000  +-0.005  [S7 p.38 table (1)]
+PASS      block 4 T side 1                                spec      10.2  got    10.2000  +-0.005  [S7 p.38 table (1)]
+PASS      block 4 end envelope count -1                   spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 4 K1 axis count -1                        spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 4 K1 -1                                   spec      20.6  got    20.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 4 K2 axis count -1                        spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 4 K2 -1                                   spec         7  got     7.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 4 H3 -1                                   spec      19.6  got    19.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 4 end envelope count 1                    spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 4 K1 axis count 1                         spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 4 K1 1                                    spec      20.6  got    20.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 4 K2 axis count 1                         spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 4 K2 1                                    spec         7  got     7.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 4 H3 1                                    spec      19.6  got    19.6000  +-0.005  [S7 p.38 table (1)]
+PASS      block 4 grease envelope count                   spec         1  got          1           [S7 p.38 table (1)]
+PASS      block 4 G                                       spec        12  got    12.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 4 H2                                      spec        16  got    16.0000  +-0.005  [S7 p.38 table (1)]
+PASS      block 4 mounting hole count                     spec         4  got          4           [S7 p.38-43]
+PASS      block 4 mounting diameter 1                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 4 mounting diameter 2                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 4 mounting diameter 3                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 4 mounting diameter 4                     spec         8  got     8.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
+PASS      block 4 C                                       spec        50  got    50.0000  +-0.005  [S7 p.38-43]
+PASS      block 4 B                                       spec        50  got    50.0000  +-0.005  [S7 p.38-43]
+PASS      block 4 mounting grid 778.6,-24.99999999999997  spec         1  got          1           [S7 p.38-43]
+PASS      block 4 mounting grid 778.6,25.00000000000003   spec         1  got          1           [S7 p.38-43]
+PASS      block 4 mounting grid 828.6,-24.99999999999997  spec         1  got          1           [S7 p.38-43]
+PASS      block 4 mounting grid 828.6,25.00000000000003   spec         1  got          1           [S7 p.38-43]
+PASS      block 4 B1 left                                 spec        10  got    10.0000  +-0.005  [S7 p.38-43]
+PASS      block 4 C end margin left                       spec        15  got    15.0000  +-0.005  [S7 p.38-43] Derived from printed L1 and centered C
+PASS      block 4 B1 right                                spec        10  got    10.0000  +-0.005  [S7 p.38-43]
+PASS      block 4 C end margin right                      spec        15  got    15.0000  +-0.005  [S7 p.38-43] Derived from printed L1 and centered C
+PASS      block 4 assembly N left                         spec        18  got    18.0000  +-0.005  [S7 p.38-43]
+PASS      block 4 assembly N right                        spec        18  got    18.0000  +-0.005  [S7 p.38-43]
+PASS      block 4 mounting depth l axis count             spec         4  got          4           [S7 p.38-43]
+PASS      block 4 mounting depth l 1                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 4 mounting depth l 1 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 4 mounting depth l 1 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 4 mounting depth l 2                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 4 mounting depth l 2 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 4 mounting depth l 2 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 4 mounting depth l 3                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 4 mounting depth l 3 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 4 mounting depth l 3 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 4 mounting depth l 4                      spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      block 4 mounting depth l 4 bottom Z             spec        43  got    43.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      block 4 mounting depth l 4 top Z                spec        55  got    55.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+GAP       block mass kg                                   spec      1.45  got          -           [S7 p.38 table (1)] DECLARED GAP: Printed mass includes balls, seals and end caps; with the raceways not modeled, a complete-component mass comparison is not possible.
+GAP       rail mass kg/m                                  spec      6.51  got          -           [S7 p.43 table (6)] DECLARED GAP: Rail profile is drawn-only, appearance approximate. Mass is a GAP: no material density is assumed.
+GAP       catalog outline                                 spec         0  got          -           [S7 p.38-43] DECLARED GAP: Block chamfers and end-cap detail remain simplified; full drawing agreement is not established.
+454/454 passed, 3 declared gaps (GAP rows: shown, not counted)

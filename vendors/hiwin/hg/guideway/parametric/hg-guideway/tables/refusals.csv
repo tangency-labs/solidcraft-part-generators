@@ -1,0 +1,10 @@
+key,reason
+HGH15HA2R200,"HGH15HA load class: not listed for this size, S7 pp.38-42 (HG15 has C only)"
+HGW20HC1R500,"rail length 500 leaves end distance 40.00 mm, above P/2 = 30 mm (unstable rail end, p.37)"
+HGH20CA1R10,rail length 10 mm below 2 x Es = 40 mm (S7 p.37 table 2-1-27)
+HGR15R5000,rail length 5000 mm above the maximum 4000 mm (S7 p.37 table 2-1-27)
+HGH20CB,"block mounting: HGH/HGL use A only, S7 pp.38-39: HGH20CA (the catalog lists HGH-CA / HGH-HA)"
+HGH20CAE,"E denotes a special block or rail, p.23; special geometry is not modeled"
+HGR20R1000E,"E denotes a special block or rail, p.23; special geometry is not modeled"
+HGH20CA2R1000II,"Roman numerals denote matched rails, p.23; multi-rail axes are not modeled"
+HGR20R1000+RC,"RC reinforced cap: accessory not modeled, S7 p.23"

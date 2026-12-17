@@ -1,0 +1,468 @@
+# Printed dimensions only; drawn-only profile.csv and prose limits are outside table checks.
+
+[[table]]
+csv = "data/hgh.csv"
+source = "S7"
+page = 38
+pdf_page = 41
+key_template = "HGH{size}CA"
+row_pattern = "HGH\\d+[CH]A"
+key_header = "Model No."
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C_ca" = "C"
+"L1_ca" = "L1"
+"L_ca" = "L"
+"M" = "Mxl"
+[table.value_templates]
+"M" = "{M}x{l}"
+
+[[table]]
+csv = "data/hgh.csv"
+source = "S7"
+page = 38
+pdf_page = 41
+key_template = "HGH{size}HA"
+row_pattern = "HGH\\d+[CH]A"
+key_header = "Model No."
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"C_ha" = "C"
+"L1_ha" = "L1"
+"L_ha" = "L"
+
+[[table]]
+csv = "data/hgl.csv"
+source = "S7"
+page = 39
+pdf_page = 42
+key_template = "HGL{size}CA"
+row_pattern = "HGL\\d+[CH]A"
+key_header = "Model"
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C_ca" = "C"
+"L1_ca" = "L1"
+"L_ca" = "L"
+"M" = "Mxl"
+[table.value_templates]
+"M" = "{M}x{l}"
+
+[[table]]
+csv = "data/hgl.csv"
+source = "S7"
+page = 39
+pdf_page = 42
+key_template = "HGL{size}HA"
+row_pattern = "HGL\\d+[CH]A"
+key_header = "Model"
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"C_ha" = "C"
+"L1_ha" = "L1"
+"L_ha" = "L"
+
+[[table]]
+csv = "data/hgw.csv"
+source = "S7"
+page = 40
+pdf_page = 43
+key_template = "HGW{size}CA"
+row_pattern = "HGW\\d+[CH]A"
+key_header = "Model"
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C_ca" = "C"
+"L1_ca" = "L1"
+"L_ca" = "L"
+"M" = "M"
+"T" = "T"
+
+[[table]]
+csv = "data/hgw.csv"
+source = "S7"
+page = 40
+pdf_page = 43
+key_template = "HGW{size}HA"
+row_pattern = "HGW\\d+[CH]A"
+key_header = "Model"
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"C_ha" = "C"
+"L1_ha" = "L1"
+"L_ha" = "L"
+
+[[table]]
+csv = "data/hgw.csv"
+source = "S7"
+page = 41
+pdf_page = 44
+key_template = "HGW{size}CB"
+row_pattern = "HGW\\d+[CH]B"
+key_header = "Model"
+header_y = [327, 328]
+body_y = [60, 326]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "T2", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"hole_d_cb" = "M"
+[table.rules."hole_d_cb"]
+strip_prefix = ["\u00d8"]
+
+[[table]]
+csv = "data/block-details.csv"
+source = "S7"
+page = 38
+pdf_page = 41
+key_template = "{key}"
+row_pattern = "HGH\\d+[CH]A"
+key_header = "Model No."
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+row_page = "p.38 table (1)"
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"mass_kg" = "Block"
+
+[[table]]
+csv = "data/block-details.csv"
+source = "S7"
+page = 39
+pdf_page = 42
+key_template = "{key}"
+row_pattern = "HGL\\d+[CH]A"
+key_header = "Model"
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+row_page = "p.39 table (2)"
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"mass_kg" = "Block"
+
+[[table]]
+csv = "data/block-details.csv"
+source = "S7"
+page = 40
+pdf_page = 43
+key_template = "{key}"
+row_pattern = "HGW\\d+[CH]A"
+key_header = "Model"
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+row_page = "p.40 table (3)"
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"T1" = "T1"
+"mass_kg" = "Block"
+
+[[table]]
+csv = "data/block-details.csv"
+source = "S7"
+page = 41
+pdf_page = 44
+key_template = "{key}"
+row_pattern = "HGW\\d+[CH]B"
+key_header = "Model"
+header_y = [327, 328]
+body_y = [60, 326]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "T2", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+row_page = "p.41 table (4)"
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"T1" = "T1"
+"T2" = "T2"
+"mass_kg" = "Block"
+
+[[table]]
+csv = "data/block-details.csv"
+source = "S7"
+page = 42
+pdf_page = 45
+key_template = "{key}"
+row_pattern = "HGW\\d+[CH]C"
+key_header = "Model"
+header_y = [329.9, 330.2]
+body_y = [60, 328.9]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "T2", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+row_page = "p.42 table (5)"
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"T1" = "T1"
+"T2" = "T2"
+"mass_kg" = "Block"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S7"
+page = 38
+pdf_page = 41
+key_template = "HGH{size}CA"
+row_pattern = "HGH\\d+[CH]A"
+key_header = "Model No."
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"Es" = "E"
+"bolt" = "(mm)"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S7"
+page = 43
+pdf_page = 46
+key_template = "HGR{size}T"
+row_pattern = "HGR\\d+T"
+key_header = "Model No."
+header_y = [343, 344]
+body_y = [60, 342]
+anchors = ["WR", "HR", "S", "h", "P", "E", "(kg/m)"]
+[table.columns]
+"S" = "S"
+[table.rules."S"]
+coarse_pitch = true
+
+[[table]]
+csv = "data/rails.csv"
+source = "S7"
+page = 43
+pdf_page = 46
+key_template = "HGR{size}T"
+row_pattern = "HGR\\d+T"
+key_header = "Model No."
+header_y = [343, 344]
+body_y = [60, 342]
+anchors = ["WR", "HR", "S", "h", "P", "E", "(kg/m)"]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"hT" = "h"
+"P" = "P"
+"Es" = "E"
+
+[[table]]
+csv = "data/rail-masses.csv"
+source = "S7"
+page = 38
+pdf_page = 41
+key_template = "HGH{key[3]}{key[4]}CA"
+row_pattern = "HGH\\d+[CH]A"
+key_header = "Model No."
+header_y = [329, 330]
+body_y = [60, 328]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "(kN)", "Block", "Rail", "MR", "MP", "MY"]
+row_page = "p.38 table (1)"
+[table.header_bands]
+Block = [343, 347]
+Rail = [343, 347]
+MR = [341, 345]
+MP = [341, 345]
+MY = [341, 345]
+[table.columns]
+"mass_kg_m" = "Rail"
+
+[[table]]
+csv = "data/rail-masses.csv"
+source = "S7"
+page = 43
+pdf_page = 46
+key_template = "{key}"
+row_pattern = "HGR\\d+T"
+key_header = "Model No."
+header_y = [343, 344]
+body_y = [60, 342]
+anchors = ["WR", "HR", "S", "h", "P", "E", "(kg/m)"]
+row_page = "p.43 table (6)"
+[table.columns]
+"mass_kg_m" = "(kg/m)"
+
+# Table 2-1-27 is transposed: sizes are column headers.
+[[table]]
+csv = "data/rails.csv"
+source = "S7"
+page = 37
+pdf_page = 40
+key_template = "DistancetoEnd(E"
+row_pattern = 'DistancetoEnd\(E'
+key_header = "Item"
+header_y = [381, 382]
+body_y = [190, 240]
+anchors = [")", "HG15", "HG20", "HG25", "HG30", "HG35", "HG45", "HG55", "HG65"]
+label_column = "size"
+value_column = "Es"
+[table.header_bands]
+")" = [224, 225]
+[table.columns]
+"15" = "HG15"
+"20" = "HG20"
+"25" = "HG25"
+"30" = "HG30"
+"35" = "HG35"
+"45" = "HG45"
+"55" = "HG55"
+"65" = "HG65"
+
+[[table]]
+csv = "data/params.csv"
+source = "S7"
+page = 37
+pdf_page = 40
+key_template = "Max.Length"
+row_pattern = 'Max\.Length'
+key_header = "Item"
+header_y = [381, 382]
+body_y = [190, 240]
+anchors = ["HG15", "HG20", "HG25", "HG30", "HG35", "HG45", "HG55", "HG65"]
+label_column = "name"
+value_column = "value"
+[table.columns]
+max_len = "HG15"
+[table.rules.max_len]
+thousands = true
