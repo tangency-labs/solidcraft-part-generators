@@ -163,6 +163,11 @@ images; use your GitHub noreply address as the commit email. The `privacy` workf
 To keep your own words out too (machine names, say), list them, one regular expression per line, in
 `~/.config/sc-parts/private-words` (or the file `$SC_PARTS_PRIVATE_WORDS` names); that file stays on your machine.
 
+When a change to a design must not alter parts that designs already hold, `tools/rebuild-check DESIGN --old-ref REF --code CODE`
+inserts CODE with the design as of REF, swaps in the current design, rebuilds the saved design with `component.update_links` and
+compares every body (volume, bounding box, faces, edges, vertices); `--control OLD=NEW` alters the recipe and must show a
+difference. The `rebuild` job of `generator.yml` runs it for QH 0.1.6 HGR rails.
+
 Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
 The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.
 Use repeatable `--only <generator-id or path>` options to import a subset, for example
