@@ -27,6 +27,7 @@ Pull requests only: nothing is pushed to `main` directly. Coding agents read `AG
 - **Appearance is separate and labeled.** Anything not in the catalog (groove shapes, caps, colors, screws) is tagged "appearance, approximate" in the part
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
+- **No merge conflict markers.** `tools/lint` fails on a line git writes into a file it could not merge.
 - US English everywhere: code, comments, commit messages, docs (center, aluminum, color, catalog, -ize, license as noun and verb). Keep file names and identifiers unchanged; quote published document titles as published.
   `tools/lint` rejects UK spelling in user-visible fields. Published `source.catalogue` titles and code identifiers are excluded.
 
@@ -165,6 +166,11 @@ Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook ru
 images; use your GitHub noreply address as the commit email. The `privacy` workflow runs the same checks on every pull request.
 To keep your own words out too (machine names, say), list them, one regular expression per line, in
 `~/.config/sc-parts/private-words` (or the file `$SC_PARTS_PRIVATE_WORDS` names); that file stays on your machine.
+
+When a change to a design must not alter parts that designs already hold, `tools/rebuild-check DESIGN --old-ref REF --code CODE`
+inserts CODE with the design as of REF, swaps in the current design, rebuilds the saved design with `component.update_links` and
+compares every body (volume, bounding box, faces, edges, vertices); `--control OLD=NEW` alters the recipe and must show a
+difference. The `rebuild` job of `generator.yml` runs it for QH 0.1.6 HGR rails.
 
 Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
 The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.

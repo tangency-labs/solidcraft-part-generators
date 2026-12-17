@@ -1,0 +1,104 @@
+format = "solidcraft-generator/2"
+id = "hg-guideway"
+name = "HIWIN HG guideway"
+license = "CC0-1.0"
+model = "hg-guideway.sc"
+
+[parameters]
+series = { type = "choice", values = ["HGH", "HGL", "HGW", "HGR"] }
+ordering_code = { type = "text", min = 1, max = 125, escape = "[A-Za-z0-9+/. ]" }
+
+block0_K1 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_K2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_G = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_H2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_H3 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+
+rail_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_height = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+pitch = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+end_distance = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+counterbore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+counterbore_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_count = { type = "int", min = 1, max = 100 }
+rail_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+dynamic_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+
+block0_centre = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_steel_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_bottom = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_channel_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_channel_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_overall_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_spacing_b = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_spacing_c = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_count = { type = "int", min = 0, max = 4000 }
+block_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_side_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_side_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_flange_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_body_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_end_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_relief_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+
+preload_code = { type = "text", min = 1, max = 128 }
+accuracy_code = { type = "text", min = 1, max = 128 }
+material_code = { type = "text", min = 1, max = 128 }
+accessory_code = { type = "text", min = 1, max = 128 }
+
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."HGR20R1000"]
+source = "S7"
+page = "p.38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope"
+
+[rows."HGR25T640"]
+source = "S7"
+page = "p.38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope"
+
+[rows."blockS"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope"
+
+[rows."blockF"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope"
+
+[rows."setRS"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope"
+
+[rows."setRF"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope"
+
+[rows."setTS"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope"
+
+[rows."setTF"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope"
