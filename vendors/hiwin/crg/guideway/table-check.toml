@@ -1,7 +1,7 @@
 # Regions separate the paired seal and scraper tables; row filters select each half.
 # Positioned text bands use PDF page coordinates (points).
-# The HC heading is split into H, C and a footnote; its unique footnote
-# origin anchors that column. H uses its distinct text baseline.
+# The rail HC heading extracts as H^3 (raised footnote attached to H).
+# H uses its distinct text baseline.
 
 [[table]]
 csv = "data/blocks.csv"
@@ -14,7 +14,7 @@ row_pattern = "CRGH\\d+(?:CA|HA|CC|HC)"
 key_header = "Model No."
 header_y = [274, 276]
 body_y = [0, 270]
-anchors = ["WR", "HR", "3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+anchors = ["WR", "HR", "H^3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
 [table.header_bands]
 "H" = [275.0395, 275.0405]
 "Block" = [288, 290]
@@ -22,7 +22,7 @@ anchors = ["WR", "HR", "3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", 
 "MR" = [288, 290]
 "MP" = [288, 290]
 "MY" = [288, 290]
-"3" = [276, 278]
+"H^3" = [274, 276]
 [table.columns]
 "H" = "H"
 "H1" = "H1"
@@ -63,7 +63,7 @@ anchors = ["H", "H1", "N", "W", "B", "B1", "K2", "G", "T", "H2", "H3", "C", "L1"
 "MR" = [288, 290]
 "MP" = [288, 290]
 "MY" = [288, 290]
-"3" = [276, 278]
+"H^3" = [274, 276]
 [table.columns]
 "WR" = "WR"
 "HR" = "HR"
@@ -72,7 +72,7 @@ anchors = ["H", "H1", "N", "W", "B", "B1", "K2", "G", "T", "H2", "H3", "C", "L1"
 "d" = "d"
 "P" = "P"
 "E" = "E"
-"HC" = "3"
+"HC" = "H^3"
 "rail_kg_m" = "Rail"
 
 [[table]]
@@ -86,7 +86,7 @@ row_pattern = "CRGL\\d+(?:CA|HA|CC|HC)"
 key_header = "Model No."
 header_y = [274, 276]
 body_y = [0, 270]
-anchors = ["WR", "HR", "3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+anchors = ["WR", "HR", "H^3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
 [table.header_bands]
 "H" = [274.8587, 274.8589]
 "Block" = [288, 290]
@@ -94,7 +94,7 @@ anchors = ["WR", "HR", "3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", 
 "MR" = [288, 290]
 "MP" = [288, 290]
 "MY" = [288, 290]
-"3" = [276, 278]
+"H^3" = [274, 276]
 [table.columns]
 "H" = "H"
 "H1" = "H1"
@@ -127,7 +127,7 @@ row_pattern = "CRGW\\d+(?:CA|HA|CC|HC)"
 key_header = "Model No."
 header_y = [274, 276]
 body_y = [0, 270]
-anchors = ["WR", "HR", "3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+anchors = ["WR", "HR", "H^3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
 [table.header_bands]
 "H" = [274.8587, 274.8589]
 "Block" = [288, 290]
@@ -135,7 +135,7 @@ anchors = ["WR", "HR", "3", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", 
 "MR" = [288, 290]
 "MP" = [288, 290]
 "MY" = [288, 290]
-"3" = [276, 278]
+"H^3" = [274, 276]
 [table.columns]
 "H" = "H"
 "H1" = "H1"
