@@ -1,0 +1,56 @@
+# MISUMI US shaft collars
+
+`misumi.scs.collar` 0.1.0 inserts slit standard, split standard, two- and
+three-hole counterbored mounting, two-hole through mounting, and bearing fixing
+shoulder collars. Sources: MISUMI FA catalog 2019 US, pages 332, 334, 337,
+338 and 347. Status: needs review. Not made, endorsed or checked by MISUMI.
+
+## Coverage
+
+Codes use `TYPE<D>-<B>`, or `TYPE<D>-<Ds>` for shoulder collars.
+The six design templates list only their modeled ordering types. Materials and
+finishes follow the cited availability columns; no additional options or
+alterations are accepted. `codes.txt` caps geometry samples at 200; exhaustive
+printed ordering combinations are checked offline against the reader tables,
+recipe rows and checker. The recipes have 271 rows, so the geometry sample cap
+cannot cover every row.
+
+## Checks and gaps
+
+The checker independently reads `data/` and measures the envelope, bore and
+identifiable cylinder patterns, nominal clamp-thread major diameters, slit width W,
+relief endpoint Z, screw-seat position Y, body width b and separate mounting
+counterbore depths t. Plane distances come from inserted face centroids and
+normals, never from recipe parameters. Missing or ambiguous measurements of modeled features fail. Chamfer radial and
+axial legs are measured separately from exact model.edges samples at each printed edge.
+Unmodeled accessories and manufacturing annotations remain declared GAP rows. No mass or density is assumed.
+Every code in `codes.txt` passes the spec check on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+No drawing match is claimed: the catalog prints one schematic for all sizes, so its bore and slit
+proportions differ from most rows. [The SCS18-12 proof](PROOF-SCS18-12.md) lists that difference.
+
+## Out of scope
+
+Clamp threads are nominal major-diameter cylinders; helices and accessories
+are omitted. Thread engagement depths are appearance, approximate because the
+catalog does not print them. The printed chamfers C on the outer and bore edges are modeled. The
+unlabeled bevel on the shoulder tip (2019 US p.347) has no printed size and is
+not modeled. Perpendicularity, roughness,
+material properties and finishes are not verified. Bore deviations use their
+midpoints and slit endpoints use the printed lower bound. Drawing overlays do
+not establish every size's undimensioned geometry.
+
+Economy E-/C- codes are refused by this library. The supplied catalog pages
+do not establish their US availability; the separate lookup audit was unavailable
+for independent review and cannot establish dimensional interchangeability. Tapped
+mounting collars SCSW, PSCSW and SSCSW are refused because their M1 mounting
+threads are not modeled (2019 US p.338); urethane collars are not modeled. Parenthesized slit alternatives,
+p.337 ambiguous availability, p.338 D18 ordering conflicts and p.347 aluminum
+availability conflicts remain refused with their catalog reasons.
+
+The three-hole drawing dimensions Z only on the 2-Hole Type; three-hole Z is a declared gap.
+
+## Catalog table comparison
+
+The table check compares 2,234 of 2,550 cells in the mapped columns of all five dimension
+tables with the catalog PDFs and reports no findings. [The cells it does not compare](TABLE-CHECK-NOTES.md) are listed,
+and two cells are exempt as a cited misprint (`data/conflicts.csv`).
