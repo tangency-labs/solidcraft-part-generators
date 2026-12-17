@@ -1,0 +1,614 @@
+format = "solidcraft-generator/2"
+id = "scs-shoulder"
+name = "MISUMI two-hole bearing fixing collar "
+license = "CC0-1.0"
+model = "scs-shoulder.sc"
+
+[parameters]
+part_type = { type = "text", min = 3, max = 7, escape = "[A-Za-z]" }
+bore = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+width_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type: SCSBN|PSCSBN|SSCSBN|SCSLS|PSCSLS|SSCSLS}{bore}-{width_code}'
+
+[rows."10-12-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."10-12-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."10-13-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."10-13-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."10-14-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."10-14-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."10-16-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."10-16-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."12-14-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."12-14-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."12-15-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."12-15-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."12-16-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."12-16-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."12-18-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."12-18-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."15-17-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."15-17-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."15-18-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."15-18-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."15-19-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."15-19-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."15-21-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."15-21-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."17-20-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."17-20-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."17-21-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."17-21-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."17-23-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."17-23-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."20-23-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."20-23-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."20-24-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."20-24-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."20-27-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."20-27-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."20-28-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."20-28-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."25-28-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."25-28-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."25-29-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."25-29-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."25-31-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."25-31-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."25-32-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."25-32-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."25-33-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."25-33-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."3-5-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."3-5-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."3-6-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."3-6-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."3-8-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."3-8-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."30-33-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."30-33-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."30-35-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."30-35-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."30-38-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."30-38-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."35-38-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."35-38-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."35-41-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."35-41-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."35-43-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."35-43-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."35-45-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."35-45-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."4-6-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."4-6-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."4-7-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."4-7-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."40-43-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."40-43-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."40-45-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."40-45-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."40-48-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."40-48-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."40-50-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."40-50-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."5-7-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."5-7-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."5-8-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."5-8-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."50-55-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."50-55-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."50-57-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."50-57-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."6-12-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."6-12-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."6-8-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."6-8-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."6-9-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."6-9-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."8-11-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."8-11-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."8-12-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."8-12-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."8-14-long"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+
+[rows."8-14-short"]
+source = "US347"
+page = "2019 US p.347"
+status = "needs_review"
+note = "Threads and printed chamfers modeled; bore and shoulder use midpoints of printed deviations"
+

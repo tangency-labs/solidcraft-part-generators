@@ -1,0 +1,241 @@
+format = "solidcraft-generator/2"
+id = "scs-slit"
+name = "MISUMI slit standard collar "
+license = "CC0-1.0"
+model = "scs-slit.sc"
+
+[parameters]
+part_type = { type = "text", min = 3, max = 6, escape = "[A-Za-z]" }
+bore = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+width_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type: SCS|PSCS|SSCS|SCSA|SCSAW|SCSAB}{bore}-{width_code}'
+
+[rows."3-8"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."4-8"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."5-8"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."5-10"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."6-8"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."6-10"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."8-12"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."8-15"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."10-8"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."10-10"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."10-12"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."10-15"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."12-8"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."12-10"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."12-12"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."12-15"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."13-10"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."13-12"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."13-15"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."15-10"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."15-12"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."15-15"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."16-10"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."16-12"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."16-15"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."18-10"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."18-12"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."18-15"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."20-10"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."20-12"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."20-20"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."25-12"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."25-20"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."30-12"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."30-15"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."35-15"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."40-18"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
+
+[rows."50-22"]
+source = "US332"
+page = "2019 US p.332"
+status = "needs_review"
+note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"

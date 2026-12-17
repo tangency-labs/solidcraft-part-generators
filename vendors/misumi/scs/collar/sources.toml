@@ -1,0 +1,2992 @@
+[meta]
+clean_room = "Supplied public 2019 US catalog pages only; no CAD or other-region dimensions used."
+
+[[source]]
+id = "US332"
+sha256 = "2c5b718af385edeb231ca83f2a88469187fc25a758f3f4f73f0dde5eb290709b"
+catalogue = "MISUMI FA catalog 2019 US: Slit standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0332.pdf"
+pages = "332; PDF page index 0"
+
+[[source]]
+id = "US334"
+sha256 = "daaad1eb135f55894bfc3013df42293778903406172215eb57249c575fc88861"
+catalogue = "MISUMI FA catalog 2019 US: Split standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0334.pdf"
+pages = "334; PDF page index 0"
+
+[[source]]
+id = "US337"
+sha256 = "85e562ff454ac3edb0e92f3f01d27440bb70516e81af6d7750f6a428387c9cb4"
+catalogue = "MISUMI FA catalog 2019 US: Counterbored mounting holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0336.pdf"
+pages = "337; PDF page index 0"
+
+[[source]]
+id = "US338"
+sha256 = "49eecd4353cb3adba2a802f12347411827f285715747a48c73e3f4b8bc36f7a0"
+catalogue = "MISUMI FA catalog 2019 US: Through mounting holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0338.pdf"
+pages = "338; PDF page index 0"
+
+[[source]]
+id = "US347"
+sha256 = "6fc38f41275ff1691a671775970a68d10b8568bcb5e7315580f90722d385e150"
+catalogue = "MISUMI FA catalog 2019 US: Bearing fixing slit"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0346.pdf"
+pages = "347; PDF page index 0"
+
+[[source]]
+id = "US_LOOKUP"
+catalogue = "Supplied MISUMI US ordering-code resolution audit, checked 2026-12-11"
+url = "https://us.misumi-ec.com/"
+pages = "Not a dimensional source; exact-code lookup only"
+
+[transcription]
+slit_standard = "US332, printed page 332: lower dimensional and availability table; upper drawing for common dimensions. Slash retains parenthesized alternative, colon retains interval, NONE retains dash. No material assignment inferred for alternatives."
+split_standard = "US334, printed page 334: dimensional table and five availability columns; upper drawing for common dimensions and upper type table for materials, finishes and included screws. Merged cells expanded per row; NONE means a printed dash."
+counterbored = "US337, printed page 337: lower dimensional table (D through t), independent six-column availability table. Merged cells expanded per row; colon retains interval. Dimensional-table asterisks retained separately: availability-table asterisks differ. SSCSG12-15 availability prints a percent sign rather than a dot: unresolved, not accepted."
+through_holes = "US338, printed page 338: lower dimensional and availability table; merged cells expanded, colon retains Z interval, NONE retains dash. D18 shares D20 cells but its tapped-only footnote conflicts with dots and starred widths: all D18 combinations remain unresolved. Upper drawing and type table supply common labels and materials."
+
+
+shoulder = "US347, printed page 347: right-hand dimensional table D through Z and five paired availability columns; merged cells expanded. Colon retains interval. Stars and availability dots preserved independently. All aluminum ordering combinations remain a CONFLICT between the type note and the starred-size footnote. Upper drawing and material table supply common labels and type properties."
+
+[[source]]
+id = "S332"
+catalogue = "MISUMI FA catalog 2019 US: Slit standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0332.pdf"
+pages = "332; PDF page index 0"
+
+[[source]]
+id = "S334"
+catalogue = "MISUMI FA catalog 2019 US: Split standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0334.pdf"
+pages = "334; PDF page index 0"
+
+[[source]]
+id = "S337"
+catalogue = "MISUMI FA catalog 2019 US: Counterbored mounting holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0336.pdf"
+pages = "337; PDF page index 0"
+
+[[source]]
+id = "S338"
+catalogue = "MISUMI FA catalog 2019 US: Through mounting holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0338.pdf"
+pages = "338; PDF page index 0"
+
+[[source]]
+id = "S347"
+catalogue = "MISUMI FA catalog 2019 US: Bearing fixing slit"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0346.pdf"
+pages = "347; PDF page index 0"
+
+[[source]]
+id = "S900"
+catalogue = "Supplied MISUMI US ordering-code resolution audit, checked 2026-12-11"
+url = "https://us.misumi-ec.com/"
+pages = "Not a dimensional source; exact-code lookup only"
+
+[[dimension]]
+id = 1
+item = "data/counterbored-common.csv:2"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 2
+item = "data/counterbored-common.csv:3"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 3
+item = "data/counterbored-common.csv:4"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 4
+item = "data/counterbored-common.csv:5"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 5
+item = "data/counterbored-common.csv:6"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 6
+item = "data/counterbored-common.csv:7"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 7
+item = "data/counterbored-common.csv:8"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 8
+item = "data/counterbored-common.csv:9"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 9
+item = "data/counterbored-common.csv:10"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 10
+item = "data/counterbored-common.csv:11"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 11
+item = "data/counterbored-common.csv:12"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 12
+item = "data/counterbored-common.csv:13"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 13
+item = "data/counterbored-types.csv:2"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, holes"
+
+[[dimension]]
+id = 14
+item = "data/counterbored-types.csv:3"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, holes"
+
+[[dimension]]
+id = 15
+item = "data/counterbored-types.csv:4"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, holes"
+
+[[dimension]]
+id = 16
+item = "data/counterbored-types.csv:5"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, holes"
+
+[[dimension]]
+id = 17
+item = "data/counterbored-types.csv:6"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, holes"
+
+[[dimension]]
+id = 18
+item = "data/counterbored-types.csv:7"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, holes"
+
+[[dimension]]
+id = 19
+item = "data/counterbored.csv:2"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 20
+item = "data/counterbored.csv:3"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 21
+item = "data/counterbored.csv:4"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 22
+item = "data/counterbored.csv:5"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 23
+item = "data/counterbored.csv:6"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 24
+item = "data/counterbored.csv:7"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 25
+item = "data/counterbored.csv:8"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 26
+item = "data/counterbored.csv:9"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 27
+item = "data/counterbored.csv:10"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 28
+item = "data/counterbored.csv:11"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 29
+item = "data/counterbored.csv:12"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 30
+item = "data/counterbored.csv:13"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 31
+item = "data/counterbored.csv:14"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 32
+item = "data/counterbored.csv:15"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 33
+item = "data/counterbored.csv:16"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 34
+item = "data/counterbored.csv:17"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 35
+item = "data/counterbored.csv:18"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 36
+item = "data/counterbored.csv:19"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 37
+item = "data/counterbored.csv:20"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 38
+item = "data/counterbored.csv:21"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 39
+item = "data/counterbored.csv:22"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 40
+item = "data/counterbored.csv:23"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 41
+item = "data/counterbored.csv:24"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 42
+item = "data/counterbored.csv:25"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 43
+item = "data/counterbored.csv:26"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 44
+item = "data/counterbored.csv:27"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 45
+item = "data/counterbored.csv:28"
+source = ["S337"]
+page = "2019 US p.337"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, P, d1, d2, t, types, uncertain_types, starred"
+
+[[dimension]]
+id = 46
+item = "data/migration.csv:2"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 47
+item = "data/migration.csv:3"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 48
+item = "data/migration.csv:4"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 49
+item = "data/migration.csv:5"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 50
+item = "data/migration.csv:6"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 51
+item = "data/migration.csv:7"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 52
+item = "data/migration.csv:8"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 53
+item = "data/migration.csv:9"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 54
+item = "data/migration.csv:10"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 55
+item = "data/migration.csv:11"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 56
+item = "data/migration.csv:12"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 57
+item = "data/migration.csv:13"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 58
+item = "data/migration.csv:14"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 59
+item = "data/migration.csv:15"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 60
+item = "data/migration.csv:16"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 61
+item = "data/migration.csv:17"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 62
+item = "data/migration.csv:18"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 63
+item = "data/migration.csv:19"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 64
+item = "data/migration.csv:20"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 65
+item = "data/migration.csv:21"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 66
+item = "data/migration.csv:22"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 67
+item = "data/migration.csv:23"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 68
+item = "data/migration.csv:24"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 69
+item = "data/migration.csv:25"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 70
+item = "data/migration.csv:26"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 71
+item = "data/migration.csv:27"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 72
+item = "data/migration.csv:28"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 73
+item = "data/migration.csv:29"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 74
+item = "data/migration.csv:30"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 75
+item = "data/migration.csv:31"
+source = ["S900"]
+page = "Ordering-code resolution audit"
+status = "labelled"
+note = "CSV columns: code, standard_code, product_url, checked"
+
+[[dimension]]
+id = 76
+item = "data/shoulder-common.csv:2"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 77
+item = "data/shoulder-common.csv:3"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 78
+item = "data/shoulder-common.csv:4"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 79
+item = "data/shoulder-common.csv:5"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 80
+item = "data/shoulder-common.csv:6"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 81
+item = "data/shoulder-common.csv:7"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 82
+item = "data/shoulder-common.csv:8"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 83
+item = "data/shoulder-common.csv:9"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 84
+item = "data/shoulder-common.csv:10"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 85
+item = "data/shoulder-common.csv:11"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 86
+item = "data/shoulder-common.csv:12"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 87
+item = "data/shoulder-common.csv:13"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 88
+item = "data/shoulder-common.csv:14"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 89
+item = "data/shoulder-common.csv:15"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 90
+item = "data/shoulder-types.csv:2"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: type, shoulder, material, finish, screw_material"
+
+[[dimension]]
+id = 91
+item = "data/shoulder-types.csv:3"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: type, shoulder, material, finish, screw_material"
+
+[[dimension]]
+id = 92
+item = "data/shoulder-types.csv:4"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: type, shoulder, material, finish, screw_material"
+
+[[dimension]]
+id = 93
+item = "data/shoulder-types.csv:5"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: type, shoulder, material, finish, screw_material"
+
+[[dimension]]
+id = 94
+item = "data/shoulder-types.csv:6"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: type, shoulder, material, finish, screw_material"
+
+[[dimension]]
+id = 95
+item = "data/shoulder-types.csv:7"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: type, shoulder, material, finish, screw_material"
+
+[[dimension]]
+id = 96
+item = "data/shoulder-types.csv:8"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: type, shoulder, material, finish, screw_material"
+
+[[dimension]]
+id = 97
+item = "data/shoulder-types.csv:9"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: type, shoulder, material, finish, screw_material"
+
+[[dimension]]
+id = 98
+item = "data/shoulder-types.csv:10"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: type, shoulder, material, finish, screw_material"
+
+[[dimension]]
+id = 99
+item = "data/shoulder-types.csv:11"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: type, shoulder, material, finish, screw_material"
+
+[[dimension]]
+id = 100
+item = "data/shoulder.csv:2"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 101
+item = "data/shoulder.csv:3"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 102
+item = "data/shoulder.csv:4"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 103
+item = "data/shoulder.csv:5"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 104
+item = "data/shoulder.csv:6"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 105
+item = "data/shoulder.csv:7"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 106
+item = "data/shoulder.csv:8"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 107
+item = "data/shoulder.csv:9"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 108
+item = "data/shoulder.csv:10"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 109
+item = "data/shoulder.csv:11"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 110
+item = "data/shoulder.csv:12"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 111
+item = "data/shoulder.csv:13"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 112
+item = "data/shoulder.csv:14"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 113
+item = "data/shoulder.csv:15"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 114
+item = "data/shoulder.csv:16"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 115
+item = "data/shoulder.csv:17"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 116
+item = "data/shoulder.csv:18"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 117
+item = "data/shoulder.csv:19"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 118
+item = "data/shoulder.csv:20"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 119
+item = "data/shoulder.csv:21"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 120
+item = "data/shoulder.csv:22"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 121
+item = "data/shoulder.csv:23"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 122
+item = "data/shoulder.csv:24"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 123
+item = "data/shoulder.csv:25"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 124
+item = "data/shoulder.csv:26"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 125
+item = "data/shoulder.csv:27"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 126
+item = "data/shoulder.csv:28"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 127
+item = "data/shoulder.csv:29"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 128
+item = "data/shoulder.csv:30"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 129
+item = "data/shoulder.csv:31"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 130
+item = "data/shoulder.csv:32"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 131
+item = "data/shoulder.csv:33"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 132
+item = "data/shoulder.csv:34"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 133
+item = "data/shoulder.csv:35"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 134
+item = "data/shoulder.csv:36"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 135
+item = "data/shoulder.csv:37"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 136
+item = "data/shoulder.csv:38"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 137
+item = "data/shoulder.csv:39"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 138
+item = "data/shoulder.csv:40"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 139
+item = "data/shoulder.csv:41"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 140
+item = "data/shoulder.csv:42"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 141
+item = "data/shoulder.csv:43"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 142
+item = "data/shoulder.csv:44"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 143
+item = "data/shoulder.csv:45"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 144
+item = "data/shoulder.csv:46"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 145
+item = "data/shoulder.csv:47"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 146
+item = "data/shoulder.csv:48"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 147
+item = "data/shoulder.csv:49"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 148
+item = "data/shoulder.csv:50"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 149
+item = "data/shoulder.csv:51"
+source = ["S347"]
+page = "2019 US p.347"
+status = "labelled"
+note = "CSV columns: D, Ds, B, B1, D1, M, b, d, R, W, X, Y, Z, starred, types"
+
+[[dimension]]
+id = 150
+item = "data/slit-not-modeled.csv:2"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 151
+item = "data/slit-not-modeled.csv:3"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 152
+item = "data/slit-not-modeled.csv:4"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 153
+item = "data/slit-not-modeled.csv:5"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 154
+item = "data/slit-not-modeled.csv:6"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 155
+item = "data/slit-not-modeled.csv:7"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 156
+item = "data/slit-not-modeled.csv:8"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 157
+item = "data/slit-not-modeled.csv:9"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 158
+item = "data/slit-not-modeled.csv:10"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 159
+item = "data/slit-not-modeled.csv:11"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 160
+item = "data/slit-not-modeled.csv:12"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 161
+item = "data/slit-not-modeled.csv:13"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 162
+item = "data/slit-not-modeled.csv:14"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 163
+item = "data/slit-not-modeled.csv:15"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 164
+item = "data/slit-not-modeled.csv:16"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 165
+item = "data/slit-not-modeled.csv:17"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 166
+item = "data/slit-not-modeled.csv:18"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 167
+item = "data/slit-not-modeled.csv:19"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 168
+item = "data/slit-not-modeled.csv:20"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 169
+item = "data/slit-not-modeled.csv:21"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 170
+item = "data/slit-not-modeled.csv:22"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 171
+item = "data/slit-not-modeled.csv:23"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 172
+item = "data/slit-not-modeled.csv:24"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 173
+item = "data/slit-not-modeled.csv:25"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: code, reason"
+
+[[dimension]]
+id = 174
+item = "data/slit-standard-common.csv:2"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 175
+item = "data/slit-standard-common.csv:3"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 176
+item = "data/slit-standard-common.csv:4"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 177
+item = "data/slit-standard-common.csv:5"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 178
+item = "data/slit-standard-common.csv:6"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 179
+item = "data/slit-standard-common.csv:7"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 180
+item = "data/slit-standard-common.csv:8"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 181
+item = "data/slit-standard-common.csv:9"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 182
+item = "data/slit-standard-common.csv:10"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 183
+item = "data/slit-standard-common.csv:11"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 184
+item = "data/slit-standard-common.csv:12"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 185
+item = "data/slit-standard-common.csv:13"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 186
+item = "data/slit-standard-common.csv:14"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 187
+item = "data/slit-standard.csv:2"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 188
+item = "data/slit-standard.csv:3"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 189
+item = "data/slit-standard.csv:4"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 190
+item = "data/slit-standard.csv:5"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 191
+item = "data/slit-standard.csv:6"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 192
+item = "data/slit-standard.csv:7"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 193
+item = "data/slit-standard.csv:8"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 194
+item = "data/slit-standard.csv:9"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 195
+item = "data/slit-standard.csv:10"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 196
+item = "data/slit-standard.csv:11"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 197
+item = "data/slit-standard.csv:12"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 198
+item = "data/slit-standard.csv:13"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 199
+item = "data/slit-standard.csv:14"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 200
+item = "data/slit-standard.csv:15"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 201
+item = "data/slit-standard.csv:16"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 202
+item = "data/slit-standard.csv:17"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 203
+item = "data/slit-standard.csv:18"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 204
+item = "data/slit-standard.csv:19"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 205
+item = "data/slit-standard.csv:20"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 206
+item = "data/slit-standard.csv:21"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 207
+item = "data/slit-standard.csv:22"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 208
+item = "data/slit-standard.csv:23"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 209
+item = "data/slit-standard.csv:24"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 210
+item = "data/slit-standard.csv:25"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 211
+item = "data/slit-standard.csv:26"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 212
+item = "data/slit-standard.csv:27"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 213
+item = "data/slit-standard.csv:28"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 214
+item = "data/slit-standard.csv:29"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 215
+item = "data/slit-standard.csv:30"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 216
+item = "data/slit-standard.csv:31"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 217
+item = "data/slit-standard.csv:32"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 218
+item = "data/slit-standard.csv:33"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 219
+item = "data/slit-standard.csv:34"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 220
+item = "data/slit-standard.csv:35"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 221
+item = "data/slit-standard.csv:36"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 222
+item = "data/slit-standard.csv:37"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 223
+item = "data/slit-standard.csv:38"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 224
+item = "data/slit-standard.csv:39"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 225
+item = "data/slit-standard.csv:40"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 226
+item = "data/slit-standard.csv:41"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 227
+item = "data/slit-standard.csv:42"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 228
+item = "data/slit-standard.csv:43"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 229
+item = "data/slit-standard.csv:44"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 230
+item = "data/slit-standard.csv:45"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 231
+item = "data/slit-standard.csv:46"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, types"
+
+[[dimension]]
+id = 232
+item = "data/split-standard-common.csv:2"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 233
+item = "data/split-standard-common.csv:3"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 234
+item = "data/split-standard-common.csv:4"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 235
+item = "data/split-standard-common.csv:5"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 236
+item = "data/split-standard-common.csv:6"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 237
+item = "data/split-standard-common.csv:7"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 238
+item = "data/split-standard-common.csv:8"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 239
+item = "data/split-standard-common.csv:9"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 240
+item = "data/split-standard-common.csv:10"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 241
+item = "data/split-standard-common.csv:11"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 242
+item = "data/split-standard-common.csv:12"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 243
+item = "data/split-standard-common.csv:13"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 244
+item = "data/split-standard-types.csv:2"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material"
+
+[[dimension]]
+id = 245
+item = "data/split-standard-types.csv:3"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material"
+
+[[dimension]]
+id = 246
+item = "data/split-standard-types.csv:4"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material"
+
+[[dimension]]
+id = 247
+item = "data/split-standard-types.csv:5"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material"
+
+[[dimension]]
+id = 248
+item = "data/split-standard-types.csv:6"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material"
+
+[[dimension]]
+id = 249
+item = "data/split-standard.csv:2"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 250
+item = "data/split-standard.csv:3"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 251
+item = "data/split-standard.csv:4"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 252
+item = "data/split-standard.csv:5"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 253
+item = "data/split-standard.csv:6"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 254
+item = "data/split-standard.csv:7"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 255
+item = "data/split-standard.csv:8"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 256
+item = "data/split-standard.csv:9"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 257
+item = "data/split-standard.csv:10"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 258
+item = "data/split-standard.csv:11"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 259
+item = "data/split-standard.csv:12"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 260
+item = "data/split-standard.csv:13"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 261
+item = "data/split-standard.csv:14"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 262
+item = "data/split-standard.csv:15"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 263
+item = "data/split-standard.csv:16"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 264
+item = "data/split-standard.csv:17"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 265
+item = "data/split-standard.csv:18"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 266
+item = "data/split-standard.csv:19"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 267
+item = "data/split-standard.csv:20"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 268
+item = "data/split-standard.csv:21"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 269
+item = "data/split-standard.csv:22"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 270
+item = "data/split-standard.csv:23"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 271
+item = "data/split-standard.csv:24"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 272
+item = "data/split-standard.csv:25"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 273
+item = "data/split-standard.csv:26"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 274
+item = "data/split-standard.csv:27"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 275
+item = "data/split-standard.csv:28"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 276
+item = "data/split-standard.csv:29"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 277
+item = "data/split-standard.csv:30"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 278
+item = "data/split-standard.csv:31"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 279
+item = "data/split-standard.csv:32"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 280
+item = "data/split-standard.csv:33"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 281
+item = "data/split-standard.csv:34"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 282
+item = "data/split-standard.csv:35"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 283
+item = "data/split-standard.csv:36"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 284
+item = "data/split-standard.csv:37"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 285
+item = "data/split-standard.csv:38"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 286
+item = "data/split-standard.csv:39"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 287
+item = "data/split-standard.csv:40"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 288
+item = "data/split-standard.csv:41"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 289
+item = "data/split-standard.csv:42"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 290
+item = "data/split-standard.csv:43"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 291
+item = "data/split-standard.csv:44"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 292
+item = "data/split-standard.csv:45"
+source = ["S334"]
+page = "2019 US p.334"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, types"
+
+[[dimension]]
+id = 293
+item = "data/through-holes-common.csv:2"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 294
+item = "data/through-holes-common.csv:3"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 295
+item = "data/through-holes-common.csv:4"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 296
+item = "data/through-holes-common.csv:5"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 297
+item = "data/through-holes-common.csv:6"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 298
+item = "data/through-holes-common.csv:7"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 299
+item = "data/through-holes-common.csv:8"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 300
+item = "data/through-holes-common.csv:9"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 301
+item = "data/through-holes-common.csv:10"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 302
+item = "data/through-holes-common.csv:11"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 303
+item = "data/through-holes-common.csv:12"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: key, value, unit, applies"
+
+[[dimension]]
+id = 304
+item = "data/through-holes-types.csv:2"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, mounting"
+
+[[dimension]]
+id = 305
+item = "data/through-holes-types.csv:3"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, mounting"
+
+[[dimension]]
+id = 306
+item = "data/through-holes-types.csv:4"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, mounting"
+
+[[dimension]]
+id = 307
+item = "data/through-holes-types.csv:5"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, mounting"
+
+[[dimension]]
+id = 308
+item = "data/through-holes-types.csv:6"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, mounting"
+
+[[dimension]]
+id = 309
+item = "data/through-holes-types.csv:7"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: type, material, finish, screw_material, mounting"
+
+[[dimension]]
+id = 310
+item = "data/through-holes.csv:2"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 311
+item = "data/through-holes.csv:3"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 312
+item = "data/through-holes.csv:4"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 313
+item = "data/through-holes.csv:5"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 314
+item = "data/through-holes.csv:6"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 315
+item = "data/through-holes.csv:7"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 316
+item = "data/through-holes.csv:8"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 317
+item = "data/through-holes.csv:9"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 318
+item = "data/through-holes.csv:10"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 319
+item = "data/through-holes.csv:11"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 320
+item = "data/through-holes.csv:12"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 321
+item = "data/through-holes.csv:13"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 322
+item = "data/through-holes.csv:14"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 323
+item = "data/through-holes.csv:15"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 324
+item = "data/through-holes.csv:16"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 325
+item = "data/through-holes.csv:17"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 326
+item = "data/through-holes.csv:18"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 327
+item = "data/through-holes.csv:19"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 328
+item = "data/through-holes.csv:20"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 329
+item = "data/through-holes.csv:21"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 330
+item = "data/through-holes.csv:22"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 331
+item = "data/through-holes.csv:23"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 332
+item = "data/through-holes.csv:24"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 333
+item = "data/through-holes.csv:25"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 334
+item = "data/through-holes.csv:26"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 335
+item = "data/through-holes.csv:27"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 336
+item = "data/through-holes.csv:28"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 337
+item = "data/through-holes.csv:29"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 338
+item = "data/through-holes.csv:30"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 339
+item = "data/through-holes.csv:31"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 340
+item = "data/through-holes.csv:32"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 341
+item = "data/through-holes.csv:33"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 342
+item = "data/through-holes.csv:34"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 343
+item = "data/through-holes.csv:35"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 344
+item = "data/through-holes.csv:36"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 345
+item = "data/through-holes.csv:37"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 346
+item = "data/through-holes.csv:38"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 347
+item = "data/through-holes.csv:39"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 348
+item = "data/through-holes.csv:40"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 349
+item = "data/through-holes.csv:41"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 350
+item = "data/through-holes.csv:42"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 351
+item = "data/through-holes.csv:43"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 352
+item = "data/through-holes.csv:44"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 353
+item = "data/through-holes.csv:45"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 354
+item = "data/through-holes.csv:46"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 355
+item = "data/through-holes.csv:47"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 356
+item = "data/through-holes.csv:48"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 357
+item = "data/through-holes.csv:49"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 358
+item = "data/through-holes.csv:50"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 359
+item = "data/through-holes.csv:51"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 360
+item = "data/through-holes.csv:52"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 361
+item = "data/through-holes.csv:53"
+source = ["S338"]
+page = "2019 US p.338"
+status = "labelled"
+note = "CSV columns: D, B, D1, M, d, R, W, X, Y, Z, S, P, M1, types, starred, ordering_conflict"
+
+[[dimension]]
+id = 362
+item = "data/conflicts.csv:2"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: model, item, printed, other, source, page, status, why"
+
+[[dimension]]
+id = 363
+item = "data/conflicts.csv:3"
+source = ["S332"]
+page = "2019 US p.332"
+status = "labelled"
+note = "CSV columns: model, item, printed, other, source, page, status, why"

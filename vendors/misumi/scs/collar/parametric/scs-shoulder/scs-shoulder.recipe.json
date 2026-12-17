@@ -1,0 +1,2498 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "edge_c",
+        "expression": "0.5",
+        "unit": "mm",
+        "comment": "Printed C and C prime; cited family common chamfer table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thread_d",
+        "expression": "4",
+        "unit": "mm",
+        "comment": "Printed M major diameter; nominal thread cylinder, no helix"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "SCSBN",
+        "unit": "text",
+        "comment": "Ordering metadata"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore",
+        "expression": "3",
+        "unit": "text",
+        "comment": "Ordering metadata"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_code",
+        "expression": "5",
+        "unit": "text",
+        "comment": "Ordering metadata"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "3",
+        "unit": "mm",
+        "comment": "2019 US p.347; shoulder geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "9",
+        "unit": "mm",
+        "comment": "2019 US p.347; shoulder geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "16",
+        "unit": "mm",
+        "comment": "2019 US p.347; shoulder geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slit_w",
+        "expression": "1",
+        "unit": "mm",
+        "comment": "2019 US p.347; shoulder geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slit_end",
+        "expression": "3",
+        "unit": "mm",
+        "comment": "2019 US p.347; shoulder geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screw_x",
+        "expression": "4.5",
+        "unit": "mm",
+        "comment": "2019 US p.347; shoulder geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_y",
+        "expression": "2.2",
+        "unit": "mm",
+        "comment": "2019 US p.347; shoulder geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_d",
+        "expression": "3.4",
+        "unit": "mm",
+        "comment": "2019 US p.347; shoulder geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_r",
+        "expression": "3",
+        "unit": "mm",
+        "comment": "2019 US p.347; shoulder geometry, not a complete collar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_lower_deviation",
+        "expression": "0.01",
+        "unit": "mm",
+        "comment": "US347, 2019 US p.347: printed lower bore deviation"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_upper_deviation",
+        "expression": "0.05",
+        "unit": "mm",
+        "comment": "US347, 2019 US p.347: printed upper bore deviation"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shaft_bore_d",
+        "expression": "bore_d+(bore_lower_deviation+bore_upper_deviation)/2",
+        "unit": "mm",
+        "comment": "US347, 2019 US p.347: midpoint of printed bore limits; bore_d remains ordering nominal"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "body_width",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "US347, 2019 US p.347: shoulder dimensions and midpoint of printed deviations"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shoulder_d",
+        "expression": "5",
+        "unit": "mm",
+        "comment": "US347, 2019 US p.347: shoulder dimensions and midpoint of printed deviations"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shoulder_upper_deviation",
+        "expression": "0",
+        "unit": "mm",
+        "comment": "US347, 2019 US p.347: shoulder dimensions and midpoint of printed deviations"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shoulder_lower_deviation",
+        "expression": "-0.2",
+        "unit": "mm",
+        "comment": "US347, 2019 US p.347: shoulder dimensions and midpoint of printed deviations"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fitted_shoulder_d",
+        "expression": "shoulder_d+(shoulder_lower_deviation+shoulder_upper_deviation)/2",
+        "unit": "mm",
+        "comment": "US347, 2019 US p.347: shoulder dimensions and midpoint of printed deviations"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Bearing fixing slit collar"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "outer_d",
+        "height": "body_width-2*edge_c",
+        "base": [
+          0,
+          0,
+          "edge_c"
+        ],
+        "axis": "Z",
+        "name": "CollarBlank",
+        "body_name": "Collar"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "OuterChamferBottom",
+        "diameter": "outer_d-2*edge_c",
+        "top_diameter": "outer_d",
+        "height": "edge_c",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "Z",
+        "operation": "add"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "OuterChamferTop",
+        "diameter": "outer_d",
+        "top_diameter": "outer_d-2*edge_c",
+        "height": "edge_c",
+        "base": [
+          0,
+          0,
+          "body_width-edge_c"
+        ],
+        "axis": "Z",
+        "operation": "add"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "BearingShoulder",
+        "diameter": "fitted_shoulder_d",
+        "height": "width-body_width",
+        "base": [
+          0,
+          0,
+          "body_width"
+        ],
+        "axis": "Z",
+        "operation": "add"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "shaft_bore_d",
+        "height": "width+2",
+        "base": [
+          0,
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "ShaftBore"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "BoreChamferBottom",
+        "diameter": "shaft_bore_d+2*edge_c+2",
+        "top_diameter": "shaft_bore_d",
+        "height": "edge_c+1",
+        "base": [
+          0,
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "BoreChamferTop",
+        "diameter": "shaft_bore_d",
+        "top_diameter": "shaft_bore_d+2*edge_c+2",
+        "height": "edge_c+1",
+        "base": [
+          0,
+          0,
+          "width-edge_c"
+        ],
+        "axis": "Z",
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "slit_w",
+        "width": "outer_d/2+slit_end",
+        "height": "width+2",
+        "corner": [
+          "-slit_w/2",
+          "-outer_d/2",
+          -1
+        ],
+        "operation": "cut",
+        "name": "ClampingSlit"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "clearance_d",
+        "height": "outer_d/2+1",
+        "base": [
+          0,
+          "-screw_x",
+          "body_width/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ClampClearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2*head_r",
+        "height": "outer_d/2+1",
+        "base": [
+          "counterbore_y",
+          "-screw_x",
+          "body_width/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ScrewHeadSeat"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "ClampThread",
+        "diameter": "thread_d",
+        "height": "outer_d/2",
+        "base": [
+          "-outer_d/2",
+          "-screw_x",
+          "body_width/2"
+        ],
+        "axis": "X",
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "bore_d",
+          "width",
+          "outer_d",
+          "slit_w",
+          "slit_end",
+          "screw_x",
+          "counterbore_y",
+          "clearance_d",
+          "head_r",
+          "body_width",
+          "shoulder_d",
+          "thread_d",
+          "edge_c"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-12-long",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "14",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "12",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-12-short",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "11.5",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "12",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-13-long",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "14",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "13",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-13-short",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "11.5",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "13",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-14-long",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "14",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "14",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-14-short",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "11.5",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "14",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-16-long",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "14",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "16",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10-16-short",
+        "values": {
+          "param:bore_d": "10",
+          "param:width": "11.5",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "9",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "16",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-14-long",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "14",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "14",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-14-short",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "11.5",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "14",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-15-long",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "14",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "15",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-15-short",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "11.5",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "15",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-16-long",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "14",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "16",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-16-short",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "11.5",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "16",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-18-long",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "14",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "18",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12-18-short",
+        "values": {
+          "param:bore_d": "12",
+          "param:width": "11.5",
+          "param:outer_d": "30",
+          "param:slit_w": "1.5",
+          "param:slit_end": "10",
+          "param:screw_x": "10",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "18",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-17-long",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "14",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "17",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-17-short",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "11.5",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "17",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-18-long",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "14",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "18",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-18-short",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "11.5",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "18",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-19-long",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "14",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "19",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-19-short",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "11.5",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "19",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-21-long",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "14",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "21",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15-21-short",
+        "values": {
+          "param:bore_d": "15",
+          "param:width": "11.5",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "21",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "17-20-long",
+        "values": {
+          "param:bore_d": "17",
+          "param:width": "14",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "20",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "17-20-short",
+        "values": {
+          "param:bore_d": "17",
+          "param:width": "11.5",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "20",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "17-21-long",
+        "values": {
+          "param:bore_d": "17",
+          "param:width": "14",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "21",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "17-21-short",
+        "values": {
+          "param:bore_d": "17",
+          "param:width": "11.5",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "21",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "17-23-long",
+        "values": {
+          "param:bore_d": "17",
+          "param:width": "14",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "23",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "17-23-short",
+        "values": {
+          "param:bore_d": "17",
+          "param:width": "11.5",
+          "param:outer_d": "34",
+          "param:slit_w": "1.5",
+          "param:slit_end": "12",
+          "param:screw_x": "11.5",
+          "param:counterbore_y": "6",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "23",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-23-long",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "17",
+          "param:outer_d": "40",
+          "param:slit_w": "1.5",
+          "param:slit_end": "14",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "23",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-23-short",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "14",
+          "param:outer_d": "40",
+          "param:slit_w": "1.5",
+          "param:slit_end": "14",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "23",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-24-long",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "17",
+          "param:outer_d": "40",
+          "param:slit_w": "1.5",
+          "param:slit_end": "14",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "24",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-24-short",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "14",
+          "param:outer_d": "40",
+          "param:slit_w": "1.5",
+          "param:slit_end": "14",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "24",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-27-long",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "17",
+          "param:outer_d": "40",
+          "param:slit_w": "1.5",
+          "param:slit_end": "14",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "27",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-27-short",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "14",
+          "param:outer_d": "40",
+          "param:slit_w": "1.5",
+          "param:slit_end": "14",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "27",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-28-long",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "17",
+          "param:outer_d": "40",
+          "param:slit_w": "1.5",
+          "param:slit_end": "14",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "28",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20-28-short",
+        "values": {
+          "param:bore_d": "20",
+          "param:width": "14",
+          "param:outer_d": "40",
+          "param:slit_w": "1.5",
+          "param:slit_end": "14",
+          "param:screw_x": "14",
+          "param:counterbore_y": "7",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "28",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-28-long",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "17",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "17",
+          "param:screw_x": "17",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "28",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-28-short",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "14",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "17",
+          "param:screw_x": "17",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "28",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-29-long",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "17",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "17",
+          "param:screw_x": "17",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "29",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-29-short",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "14",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "17",
+          "param:screw_x": "17",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "29",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-31-long",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "17",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "17",
+          "param:screw_x": "17",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "31",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-31-short",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "14",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "17",
+          "param:screw_x": "17",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "31",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-32-long",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "17",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "17",
+          "param:screw_x": "17",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "32",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-32-short",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "14",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "17",
+          "param:screw_x": "17",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "32",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-33-long",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "17",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "17",
+          "param:screw_x": "17",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "33",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25-33-short",
+        "values": {
+          "param:bore_d": "25",
+          "param:width": "14",
+          "param:outer_d": "45",
+          "param:slit_w": "1.5",
+          "param:slit_end": "17",
+          "param:screw_x": "17",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "5.5",
+          "param:head_r": "4.5",
+          "param:body_width": "12",
+          "param:shoulder_d": "33",
+          "param:thread_d": "5",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "3-5-long",
+        "values": {
+          "param:bore_d": "3",
+          "param:width": "12",
+          "param:outer_d": "16",
+          "param:slit_w": "1",
+          "param:slit_end": "3",
+          "param:screw_x": "4.5",
+          "param:counterbore_y": "2.2",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "5",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "3-5-short",
+        "values": {
+          "param:bore_d": "3",
+          "param:width": "9",
+          "param:outer_d": "16",
+          "param:slit_w": "1",
+          "param:slit_end": "3",
+          "param:screw_x": "4.5",
+          "param:counterbore_y": "2.2",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "5",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "3-6-long",
+        "values": {
+          "param:bore_d": "3",
+          "param:width": "12",
+          "param:outer_d": "16",
+          "param:slit_w": "1",
+          "param:slit_end": "3",
+          "param:screw_x": "4.5",
+          "param:counterbore_y": "2.2",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "6",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "3-6-short",
+        "values": {
+          "param:bore_d": "3",
+          "param:width": "9",
+          "param:outer_d": "16",
+          "param:slit_w": "1",
+          "param:slit_end": "3",
+          "param:screw_x": "4.5",
+          "param:counterbore_y": "2.2",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "6",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "3-8-long",
+        "values": {
+          "param:bore_d": "3",
+          "param:width": "12",
+          "param:outer_d": "16",
+          "param:slit_w": "1",
+          "param:slit_end": "3",
+          "param:screw_x": "4.5",
+          "param:counterbore_y": "2.2",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "8",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "3-8-short",
+        "values": {
+          "param:bore_d": "3",
+          "param:width": "9",
+          "param:outer_d": "16",
+          "param:slit_w": "1",
+          "param:slit_end": "3",
+          "param:screw_x": "4.5",
+          "param:counterbore_y": "2.2",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "8",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30-33-long",
+        "values": {
+          "param:bore_d": "30",
+          "param:width": "21",
+          "param:outer_d": "55",
+          "param:slit_w": "2",
+          "param:slit_end": "18",
+          "param:screw_x": "20",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "33",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30-33-short",
+        "values": {
+          "param:bore_d": "30",
+          "param:width": "17.5",
+          "param:outer_d": "55",
+          "param:slit_w": "2",
+          "param:slit_end": "18",
+          "param:screw_x": "20",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "33",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30-35-long",
+        "values": {
+          "param:bore_d": "30",
+          "param:width": "21",
+          "param:outer_d": "55",
+          "param:slit_w": "2",
+          "param:slit_end": "18",
+          "param:screw_x": "20",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "35",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30-35-short",
+        "values": {
+          "param:bore_d": "30",
+          "param:width": "17.5",
+          "param:outer_d": "55",
+          "param:slit_w": "2",
+          "param:slit_end": "18",
+          "param:screw_x": "20",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "35",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30-38-long",
+        "values": {
+          "param:bore_d": "30",
+          "param:width": "21",
+          "param:outer_d": "55",
+          "param:slit_w": "2",
+          "param:slit_end": "18",
+          "param:screw_x": "20",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "38",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30-38-short",
+        "values": {
+          "param:bore_d": "30",
+          "param:width": "17.5",
+          "param:outer_d": "55",
+          "param:slit_w": "2",
+          "param:slit_end": "18",
+          "param:screw_x": "20",
+          "param:counterbore_y": "10",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "38",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35-38-long",
+        "values": {
+          "param:bore_d": "35",
+          "param:width": "21",
+          "param:outer_d": "60",
+          "param:slit_w": "2",
+          "param:slit_end": "21",
+          "param:screw_x": "23",
+          "param:counterbore_y": "12",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "38",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35-38-short",
+        "values": {
+          "param:bore_d": "35",
+          "param:width": "17.5",
+          "param:outer_d": "60",
+          "param:slit_w": "2",
+          "param:slit_end": "21",
+          "param:screw_x": "23",
+          "param:counterbore_y": "12",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "38",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35-41-long",
+        "values": {
+          "param:bore_d": "35",
+          "param:width": "21",
+          "param:outer_d": "60",
+          "param:slit_w": "2",
+          "param:slit_end": "21",
+          "param:screw_x": "23",
+          "param:counterbore_y": "12",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "41",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35-41-short",
+        "values": {
+          "param:bore_d": "35",
+          "param:width": "17.5",
+          "param:outer_d": "60",
+          "param:slit_w": "2",
+          "param:slit_end": "21",
+          "param:screw_x": "23",
+          "param:counterbore_y": "12",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "41",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35-43-long",
+        "values": {
+          "param:bore_d": "35",
+          "param:width": "21",
+          "param:outer_d": "60",
+          "param:slit_w": "2",
+          "param:slit_end": "21",
+          "param:screw_x": "23",
+          "param:counterbore_y": "12",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "43",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35-43-short",
+        "values": {
+          "param:bore_d": "35",
+          "param:width": "17.5",
+          "param:outer_d": "60",
+          "param:slit_w": "2",
+          "param:slit_end": "21",
+          "param:screw_x": "23",
+          "param:counterbore_y": "12",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "43",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35-45-long",
+        "values": {
+          "param:bore_d": "35",
+          "param:width": "21",
+          "param:outer_d": "60",
+          "param:slit_w": "2",
+          "param:slit_end": "21",
+          "param:screw_x": "23",
+          "param:counterbore_y": "12",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "45",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35-45-short",
+        "values": {
+          "param:bore_d": "35",
+          "param:width": "17.5",
+          "param:outer_d": "60",
+          "param:slit_w": "2",
+          "param:slit_end": "21",
+          "param:screw_x": "23",
+          "param:counterbore_y": "12",
+          "param:clearance_d": "6.6",
+          "param:head_r": "6",
+          "param:body_width": "15",
+          "param:shoulder_d": "45",
+          "param:thread_d": "6",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "4-6-long",
+        "values": {
+          "param:bore_d": "4",
+          "param:width": "12",
+          "param:outer_d": "18",
+          "param:slit_w": "1",
+          "param:slit_end": "3.5",
+          "param:screw_x": "5",
+          "param:counterbore_y": "3",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "6",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "4-6-short",
+        "values": {
+          "param:bore_d": "4",
+          "param:width": "9",
+          "param:outer_d": "18",
+          "param:slit_w": "1",
+          "param:slit_end": "3.5",
+          "param:screw_x": "5",
+          "param:counterbore_y": "3",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "6",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "4-7-long",
+        "values": {
+          "param:bore_d": "4",
+          "param:width": "12",
+          "param:outer_d": "18",
+          "param:slit_w": "1",
+          "param:slit_end": "3.5",
+          "param:screw_x": "5",
+          "param:counterbore_y": "3",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "7",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "4-7-short",
+        "values": {
+          "param:bore_d": "4",
+          "param:width": "9",
+          "param:outer_d": "18",
+          "param:slit_w": "1",
+          "param:slit_end": "3.5",
+          "param:screw_x": "5",
+          "param:counterbore_y": "3",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "7",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40-43-long",
+        "values": {
+          "param:bore_d": "40",
+          "param:width": "21",
+          "param:outer_d": "70",
+          "param:slit_w": "2",
+          "param:slit_end": "23",
+          "param:screw_x": "26",
+          "param:counterbore_y": "13",
+          "param:clearance_d": "9",
+          "param:head_r": "7",
+          "param:body_width": "15",
+          "param:shoulder_d": "43",
+          "param:thread_d": "8",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40-43-short",
+        "values": {
+          "param:bore_d": "40",
+          "param:width": "17.5",
+          "param:outer_d": "70",
+          "param:slit_w": "2",
+          "param:slit_end": "23",
+          "param:screw_x": "26",
+          "param:counterbore_y": "13",
+          "param:clearance_d": "9",
+          "param:head_r": "7",
+          "param:body_width": "15",
+          "param:shoulder_d": "43",
+          "param:thread_d": "8",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40-45-long",
+        "values": {
+          "param:bore_d": "40",
+          "param:width": "21",
+          "param:outer_d": "70",
+          "param:slit_w": "2",
+          "param:slit_end": "23",
+          "param:screw_x": "26",
+          "param:counterbore_y": "13",
+          "param:clearance_d": "9",
+          "param:head_r": "7",
+          "param:body_width": "15",
+          "param:shoulder_d": "45",
+          "param:thread_d": "8",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40-45-short",
+        "values": {
+          "param:bore_d": "40",
+          "param:width": "17.5",
+          "param:outer_d": "70",
+          "param:slit_w": "2",
+          "param:slit_end": "23",
+          "param:screw_x": "26",
+          "param:counterbore_y": "13",
+          "param:clearance_d": "9",
+          "param:head_r": "7",
+          "param:body_width": "15",
+          "param:shoulder_d": "45",
+          "param:thread_d": "8",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40-48-long",
+        "values": {
+          "param:bore_d": "40",
+          "param:width": "21",
+          "param:outer_d": "70",
+          "param:slit_w": "2",
+          "param:slit_end": "23",
+          "param:screw_x": "26",
+          "param:counterbore_y": "13",
+          "param:clearance_d": "9",
+          "param:head_r": "7",
+          "param:body_width": "15",
+          "param:shoulder_d": "48",
+          "param:thread_d": "8",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40-48-short",
+        "values": {
+          "param:bore_d": "40",
+          "param:width": "17.5",
+          "param:outer_d": "70",
+          "param:slit_w": "2",
+          "param:slit_end": "23",
+          "param:screw_x": "26",
+          "param:counterbore_y": "13",
+          "param:clearance_d": "9",
+          "param:head_r": "7",
+          "param:body_width": "15",
+          "param:shoulder_d": "48",
+          "param:thread_d": "8",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40-50-long",
+        "values": {
+          "param:bore_d": "40",
+          "param:width": "21",
+          "param:outer_d": "70",
+          "param:slit_w": "2",
+          "param:slit_end": "23",
+          "param:screw_x": "26",
+          "param:counterbore_y": "13",
+          "param:clearance_d": "9",
+          "param:head_r": "7",
+          "param:body_width": "15",
+          "param:shoulder_d": "50",
+          "param:thread_d": "8",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40-50-short",
+        "values": {
+          "param:bore_d": "40",
+          "param:width": "17.5",
+          "param:outer_d": "70",
+          "param:slit_w": "2",
+          "param:slit_end": "23",
+          "param:screw_x": "26",
+          "param:counterbore_y": "13",
+          "param:clearance_d": "9",
+          "param:head_r": "7",
+          "param:body_width": "15",
+          "param:shoulder_d": "50",
+          "param:thread_d": "8",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "5-7-long",
+        "values": {
+          "param:bore_d": "5",
+          "param:width": "12",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "5",
+          "param:screw_x": "5.5",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "7",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "5-7-short",
+        "values": {
+          "param:bore_d": "5",
+          "param:width": "9",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "5",
+          "param:screw_x": "5.5",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "7",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "5-8-long",
+        "values": {
+          "param:bore_d": "5",
+          "param:width": "12",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "5",
+          "param:screw_x": "5.5",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "8",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "5-8-short",
+        "values": {
+          "param:bore_d": "5",
+          "param:width": "9",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "5",
+          "param:screw_x": "5.5",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "8",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50-55-long",
+        "values": {
+          "param:bore_d": "50",
+          "param:width": "26",
+          "param:outer_d": "85",
+          "param:slit_w": "3",
+          "param:slit_end": "28",
+          "param:screw_x": "32",
+          "param:counterbore_y": "16",
+          "param:clearance_d": "11",
+          "param:head_r": "9",
+          "param:body_width": "20",
+          "param:shoulder_d": "55",
+          "param:thread_d": "10",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50-55-short",
+        "values": {
+          "param:bore_d": "50",
+          "param:width": "22.5",
+          "param:outer_d": "85",
+          "param:slit_w": "3",
+          "param:slit_end": "28",
+          "param:screw_x": "32",
+          "param:counterbore_y": "16",
+          "param:clearance_d": "11",
+          "param:head_r": "9",
+          "param:body_width": "20",
+          "param:shoulder_d": "55",
+          "param:thread_d": "10",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50-57-long",
+        "values": {
+          "param:bore_d": "50",
+          "param:width": "26",
+          "param:outer_d": "85",
+          "param:slit_w": "3",
+          "param:slit_end": "28",
+          "param:screw_x": "32",
+          "param:counterbore_y": "16",
+          "param:clearance_d": "11",
+          "param:head_r": "9",
+          "param:body_width": "20",
+          "param:shoulder_d": "57",
+          "param:thread_d": "10",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50-57-short",
+        "values": {
+          "param:bore_d": "50",
+          "param:width": "22.5",
+          "param:outer_d": "85",
+          "param:slit_w": "3",
+          "param:slit_end": "28",
+          "param:screw_x": "32",
+          "param:counterbore_y": "16",
+          "param:clearance_d": "11",
+          "param:head_r": "9",
+          "param:body_width": "20",
+          "param:shoulder_d": "57",
+          "param:thread_d": "10",
+          "param:edge_c": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6-12-long",
+        "values": {
+          "param:bore_d": "6",
+          "param:width": "12",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "6",
+          "param:screw_x": "6",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "12",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6-12-short",
+        "values": {
+          "param:bore_d": "6",
+          "param:width": "9",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "6",
+          "param:screw_x": "6",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "12",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6-8-long",
+        "values": {
+          "param:bore_d": "6",
+          "param:width": "12",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "6",
+          "param:screw_x": "6",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "8",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6-8-short",
+        "values": {
+          "param:bore_d": "6",
+          "param:width": "9",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "6",
+          "param:screw_x": "6",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "8",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6-9-long",
+        "values": {
+          "param:bore_d": "6",
+          "param:width": "12",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "6",
+          "param:screw_x": "6",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "9",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6-9-short",
+        "values": {
+          "param:bore_d": "6",
+          "param:width": "9",
+          "param:outer_d": "20",
+          "param:slit_w": "1",
+          "param:slit_end": "6",
+          "param:screw_x": "6",
+          "param:counterbore_y": "4",
+          "param:clearance_d": "3.4",
+          "param:head_r": "3",
+          "param:body_width": "8",
+          "param:shoulder_d": "9",
+          "param:thread_d": "3",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8-11-long",
+        "values": {
+          "param:bore_d": "8",
+          "param:width": "14",
+          "param:outer_d": "25",
+          "param:slit_w": "1.5",
+          "param:slit_end": "7",
+          "param:screw_x": "7",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "11",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8-11-short",
+        "values": {
+          "param:bore_d": "8",
+          "param:width": "11.5",
+          "param:outer_d": "25",
+          "param:slit_w": "1.5",
+          "param:slit_end": "7",
+          "param:screw_x": "7",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "11",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8-12-long",
+        "values": {
+          "param:bore_d": "8",
+          "param:width": "14",
+          "param:outer_d": "25",
+          "param:slit_w": "1.5",
+          "param:slit_end": "7",
+          "param:screw_x": "7",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "12",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8-12-short",
+        "values": {
+          "param:bore_d": "8",
+          "param:width": "11.5",
+          "param:outer_d": "25",
+          "param:slit_w": "1.5",
+          "param:slit_end": "7",
+          "param:screw_x": "7",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "12",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8-14-long",
+        "values": {
+          "param:bore_d": "8",
+          "param:width": "14",
+          "param:outer_d": "25",
+          "param:slit_w": "1.5",
+          "param:slit_end": "7",
+          "param:screw_x": "7",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "14",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8-14-short",
+        "values": {
+          "param:bore_d": "8",
+          "param:width": "11.5",
+          "param:outer_d": "25",
+          "param:slit_w": "1.5",
+          "param:slit_end": "7",
+          "param:screw_x": "7",
+          "param:counterbore_y": "5",
+          "param:clearance_d": "4.5",
+          "param:head_r": "3.75",
+          "param:body_width": "10",
+          "param:shoulder_d": "14",
+          "param:thread_d": "4",
+          "param:edge_c": "0.5"
+        }
+      }
+    }
+  ]
+}
