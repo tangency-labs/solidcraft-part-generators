@@ -280,3 +280,23 @@ class BuildIndex(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_only_preserves_unselected_index_entry_and_readme_row(self):
+        first = self.gen()
+        other = self.gen(name="h", pattern=r"^CD-(?P<n>\d+)$",
+                         examples=("CD-1",), negatives=("AB-1",), codes="CD-1\n")
+        write(self.root, other + '/checks/0.57.0/CD-1.txt', 'PASS x\n1/1 passed\n')
+        self.assertEqual(self.run_().returncode, 0)
+        index = self.root / 'index/catalog.json'
+        before = json.loads(index.read_text())['generators'][1]
+        row = next(line for line in (self.root / 'README.md').read_text().splitlines()
+                   if '| t.s.h |' in line)
+        for directory in (first, other):
+            path = self.root / directory / 'generator.toml'
+            path.write_text(path.read_text().replace('0.1.0', '0.1.1'))
+        result = self.run_('--only', 't.s.g')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        entries = json.loads(index.read_text())['generators']
+        self.assertEqual(entries[0]['version'], '0.1.1')
+        self.assertEqual(entries[1], before)
+        self.assertIn(row, (self.root / 'README.md').read_text())
