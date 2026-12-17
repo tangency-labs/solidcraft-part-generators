@@ -10,9 +10,14 @@ ROOT = Path(__file__).resolve().parents[1] / 'vendors/hiwin/hg/guideway'
 
 class HostLimitTests(unittest.TestCase):
     def test_package_files_are_under_200_kib(self):
-        for path in ROOT.rglob('*'):
-            if path.is_file() and '__pycache__' not in path.parts:
-                self.assertLess(path.stat().st_size, 200 * 1024, str(path.relative_to(ROOT)))
+        # The files tools/workshop package_files ships, plus the preview; check records stay in the repo.
+        shipped = [p for p in (ROOT / 'parametric').rglob('*')
+                   if p.is_file() and '__pycache__' not in p.parts]
+        shipped += [ROOT / 'sources.toml', ROOT / 'PROVENANCE.md', ROOT / 'preview.png']
+        shipped += sorted((ROOT / 'data').glob('*.csv'))
+        self.assertTrue(any(p.suffix == '.rhai' for p in shipped))
+        for path in shipped:
+            self.assertLess(path.stat().st_size, 200 * 1024, str(path.relative_to(ROOT)))
 
     def test_inserted_designs_have_at_most_64_parameters(self):
         recipes = list((ROOT / 'parametric').rglob('*.recipe.json'))

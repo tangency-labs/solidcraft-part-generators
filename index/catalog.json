@@ -156,6 +156,112 @@
    "sources_hash": "sha256:303e97f2780c7a390778e67ca8873bbe43a5d68b232a23e2ea78407734defad8"
   },
   {
+   "id": "hiwin.hg.guideway",
+   "name": "HIWIN HG heavy-load linear guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guideway",
+    "Linear rail",
+    "HG rail",
+    "HG block",
+    "HGH",
+    "HGL",
+    "HGW",
+    "HGR"
+   ],
+   "keywords": [
+    "heavy load guideway",
+    "ball type linear guide",
+    "flange block",
+    "carriage"
+   ],
+   "prefixes": [
+    "HGH",
+    "HGL",
+    "HGW",
+    "HGR"
+   ],
+   "valid_codes": 97,
+   "matches": [
+    {
+     "id": "hg-set",
+     "generator": "guideway",
+     "pattern": "^HG(?P<kind>[HWL])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[ABC])\\s*E?\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "HG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HGH20CA2R1000ZAH",
+      "HGW25CC1R640ZAP",
+      "HGH65HA1R1270"
+     ],
+     "negative_examples": [
+      "HGH20CA",
+      "HGR15R160M",
+      "HGH20CA2",
+      "HG20"
+     ]
+    },
+    {
+     "id": "hg-block",
+     "generator": "guideway",
+     "pattern": "^HG(?P<kind>[HWL])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[ABC])\\s*E?\\s*(?:Z0|ZA)?\\s*(?:[CHP])?\\s*M?\\s*(?:\\+.*)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "HG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}"
+     },
+     "examples": [
+      "HGW45CB",
+      "HGH20CA"
+     ],
+     "negative_examples": [
+      "HGH20CA2R1000ZAH",
+      "HGR15R160M",
+      "HGH20",
+      "HGW45"
+     ]
+    },
+    {
+     "id": "hg-rail",
+     "generator": "guideway",
+     "pattern": "^HGR\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HGR15R160M",
+      "HGR25T640",
+      "HGR20R1000"
+     ],
+     "negative_examples": [
+      "HGR15",
+      "HGH20CA",
+      "HGR99R100"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/hg/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:4b47db3d2185630356791c0cbabccf18654dbd67f837c37316644b9922e8e0a2"
+  },
+  {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
    "version": "0.1.6",
@@ -216,7 +322,7 @@
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.6",
+   "version": "0.1.7",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -233,22 +339,21 @@
     "heavy load"
    ],
    "prefixes": [
-    "QH",
-    "HGR"
+    "QH"
    ],
-   "valid_codes": 112,
+   "valid_codes": 102,
    "matches": [
     {
      "id": "qh-guideway",
      "generator": "qh-guideway",
-     "pattern": "^(?:QH[HW]\\s*(?:15|20|25|30|35|45)[CH][ABC]|(?:HG|QH)R(?:15|20|25|30|35|45)[RT])[A-Z0-9+/]*$",
+     "pattern": "^(?:QH[HW]\\s*(?:15|20|25|30|35|45)[CH][ABC]|QHR(?:15|20|25|30|35|45)[RT])[A-Z0-9+/]*$",
      "flags": "i",
      "confidence": "possible",
      "params": {},
      "examples": [
       "QHH25CA2R640ZAC",
       "QHW25CCZAH",
-      "HGR25R640C"
+      "QHR25R640C"
      ],
      "negative_examples": [
       "MGN15C",
