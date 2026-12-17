@@ -73,6 +73,11 @@ class InsertionLimits(unittest.TestCase):
             with self.subTest(file=str(path.relative_to(ROOT))):
                 self.assertLess(path.stat().st_size, 200 * 1024)
 
+    def test_recipes_under_190000_bytes(self):
+        for path in sorted((ROOT / 'parametric').glob('*/*.recipe.json')):
+            with self.subTest(recipe=path.name):
+                self.assertLess(path.stat().st_size, 190_000)
+
     def test_every_design_parameter_and_configuration_target(self):
         for folder in sorted((ROOT / 'parametric').iterdir()):
             with self.subTest(design=folder.name):
