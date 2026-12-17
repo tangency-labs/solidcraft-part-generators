@@ -108,6 +108,7 @@ jobs:
   rebuild:
     # A part a design already holds must rebuild unchanged when its generator's design changes (tools/rebuild-check).
     # QH 0.1.7 moved new HGR inserts to hiwin.hg.guideway; an HGR rail inserted with QH 0.1.6 must still rebuild the same.
+    # WE 0.1.5 refuses the letter M after the accuracy code; a set inserted with it in 0.1.4 must still rebuild the same.
     name: held part rebuild (SC 0.64.0)
     runs-on: ubuntu-latest
     env:
@@ -128,3 +129,6 @@ jobs:
         run: tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_016" --code HGR25R1600C
       - name: Control (an altered rail profile must change the rebuilt part)
         run: tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_016" --code HGR25R1600C --control "11.5*rail_w/23=11.4*rail_w/23"
+      - name: WE 0.1.4 set with the letter M rebuilds unchanged
+        env: { WE_014: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
+        run: tools/rebuild-check vendors/hiwin/we/guideway/parametric/we-carriage --old-ref "$WE_014" --code WEH17CA1R1000Z0CM
