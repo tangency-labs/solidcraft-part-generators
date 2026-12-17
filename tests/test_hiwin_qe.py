@@ -576,6 +576,19 @@ class EndViewReferences(unittest.TestCase):
         self.assertCountEqual(proof.cap_paths(paths, (0, 0)), boundary)
 
 
+class StainlessRailLength(unittest.TestCase):
+    def test_stainless_rail_stops_at_2000(self):
+        qe.parse('QEH15CA1R2000ZAPM')
+        qe.parse('QEH15CA1R2020ZAP')
+        for count in range(1, 5):
+            with self.assertRaisesRegex(ValueError, 'p.56 note 4'):
+                qe.parse(f'QEH15CA{count}R2020ZAPM')
+
+    def test_every_design_reader_has_the_same_limit(self):
+        for path in sorted((ROOT / 'vendors/hiwin/qe/guideway/parametric').glob('*/generator.rhai')):
+            self.assertIn('if material == "stainless steel" && length_mm > 2000 { refuse("invalid", "p.56 note 4', path.read_text(), path.parent.name)
+
+
 class CapSeeds(unittest.TestCase):
     def test_each_printed_end_view_has_a_cap_seed_inside_its_clip(self):
         from vendors.hiwin.qe.guideway.src import proof

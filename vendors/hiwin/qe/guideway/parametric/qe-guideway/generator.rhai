@@ -120,6 +120,7 @@ fn catalog(code) {
     if kind != "block" {
         let length_mm = parse_int(length);
         if length_mm < 100 || length_mm > 4000 { refuse("invalid", "p.109: rail length must be 100–4000 mm"); }
+        if material == "stainless steel" && length_mm > 2000 { refuse("invalid", "p.56 note 4: a stainless steel size 15 rail is at most 2000 mm long"); }
         if mounting == "U" { refuse("not_modelled", "pp.108-118: U mounting is offered, but no U counterbore diameter, depth or through-hole diameter is printed (shared EG rail: p.53 Table 2-2-15; pp.56-59)"); }
         if mounting == "T" { refuse("invalid", "p.109: bottom mounting rail has no dimension table in this chapter"); }
     }

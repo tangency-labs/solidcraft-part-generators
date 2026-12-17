@@ -10,7 +10,7 @@ Thirty block rows cover QEH square top mounting A and QEW flange mounting
 A/B, short S and standard C loads, sizes 15/20/25/30/35. Assemblies use
 R mounting and lengths 100-4000 mm. Standalone EGR rails belong to
 `hiwin.eg.guideway`; p.108 prints EGR, with no QER ordering code. Stainless M applies
-only to size 15. Block preload is Z0/ZA and assembly preload also permits ZB;
+only to size 15, with rails up to 2000 mm (p.56 note 4). Block preload is Z0/ZA and assembly preload also permits ZB;
 accuracy is C/H/P, with SP/UP for assemblies. Rail set suffixes II/III/IV
 are metadata. ZZ/DD/KK protection selects the printed envelope; RC is metadata.
 
