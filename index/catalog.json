@@ -322,7 +322,7 @@
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.7",
+   "version": "0.1.8",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -341,7 +341,7 @@
    "prefixes": [
     "QH"
    ],
-   "valid_codes": 102,
+   "valid_codes": 101,
    "matches": [
     {
      "id": "qh-guideway",
@@ -353,7 +353,7 @@
      "examples": [
       "QHH25CA2R640ZAC",
       "QHW25CCZAH",
-      "QHR25R640C"
+      "QHW25CC1R640ZAP"
      ],
      "negative_examples": [
       "MGN15C",

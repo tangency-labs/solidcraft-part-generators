@@ -30,6 +30,8 @@ class Reader:
         groups = code.split('+')
         def refuse(message):
             raise ValueError(message)
+        if code.startswith('QHR'):
+            refuse(f'p.94: the QH rail is ordered as HGR: insert HGR{code[3:]} with hiwin.hg.guideway (the same catalog rail)')
         if len(groups) > 3 or any(not x for x in groups):
             refuse('p.94: empty or excess accessory group')
         options = groups[1] if len(groups) > 1 else ''
@@ -45,39 +47,30 @@ class Reader:
                 refuse('p.94: final accessory group must be +RC once')
             tokens.append('RC')
         base = groups[0]
-        grammar = 'p.94: expected QHH/QHW block or QHR rail with a listed size'
+        grammar = 'p.94: expected a QHH or QHW block with a listed size'
         rule = 'p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy'
         size, block, length, count = '', '', 0, 0
         mounting = material = axes = preload = ''
         special = False
-        if base.startswith("QHR"):
-            m = re.fullmatch(r'QHR(15|20|25|30|35|45)(R|T)([1-9][0-9]{0,5})(E?)(C|H|P)(M?)', base)
+        m = re.fullmatch(r'(QH[HW](15|20|25|30|35|45)[CH][ABC])(E?)(.*)', base)
+        if not m:
+            refuse(grammar)
+        block, size, special, tail = m.groups()
+        if block not in self.tables['blocks']:
+            refuse('pp.103-106: this block/load/mounting combination is not listed')
+        if tail[:1].isdigit():
+            m = re.fullmatch(r'([1-9][0-9]{0,5})(R|T)([1-9][0-9]{0,5})(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)(II|III|IV)?', tail)
             if not m:
-                refuse(grammar)
-            size, mounting, length, special, accuracy, material = m.groups()
-            length, kind = int(length), 'rail'
+                refuse(rule)
+            count, mounting, length, rail_special, preload, accuracy, material, axes = m.groups()
+            count, length, kind = int(count), int(length), 'assembly'
+            special = special or rail_special
         else:
-            m = re.fullmatch(r'(QH[HW](15|20|25|30|35|45)[CH][ABC])(E?)(.*)', base)
+            m = re.fullmatch(r'(Z0|ZA)(C|H|P)(M?)', tail)
             if not m:
-                refuse(grammar)
-            block, size, special, tail = m.groups()
-            if block not in self.tables['blocks']:
-                refuse('pp.103-106: this block/load/mounting combination is not listed')
-            if tail[:1].isdigit():
-                m = re.fullmatch(r'([1-9][0-9]{0,5})(R|T)([1-9][0-9]{0,5})(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)(II|III|IV)?', tail)
-                if not m:
-                    refuse(rule)
-                count, mounting, length, rail_special, preload, accuracy, material, axes = m.groups()
-                count, length, kind = int(count), int(length), 'assembly'
-                special = special or rail_special
-            else:
-                m = re.fullmatch(r'(Z0|ZA)(C|H|P)(M?)', tail)
-                if not m:
-                    refuse(rule)
-                preload, accuracy, material = m.groups()
-                kind = 'block'
-        if kind == 'rail' and (tokens and options != 'RC' or len(tokens) > 1):
-            refuse('p.94: interchangeable rail option is RC only')
+                refuse(rule)
+            preload, accuracy, material = m.groups()
+            kind = 'block'
         if kind == 'block' and 'RC' in tokens:
             refuse('p.94: RC is a rail option, not an interchangeable block option')
         if kind == 'assembly' and size == '15' and preload == 'ZB':
@@ -98,8 +91,6 @@ class Reader:
             span = length - 2 * self.num('rails', size, 'E')
             if span < 0 or span % self.num('rails', size, 'P') > .000001:
                 refuse('p.103: rail length must be 2E + nP; other end cuts are not modeled')
-        if kind == 'rail':
-            return code, 'rail'
         family = 'h' if block.startswith('QHH') else 'wa' if block[-1] == 'A' else 'wp'
         if kind == 'block':
             return code, 'block-' + family

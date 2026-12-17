@@ -1,6 +1,6 @@
 id = "hiwin.qh.guideway"
 name = "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks"
-version = "0.1.7"
+version = "0.1.8"
 kind = "generator"
 min_host_version = "0.57.0"
 preview_code = "QHH25CA2R640ZAC"
@@ -22,11 +22,11 @@ pattern = '^(?:QH[HW]\s*(?:15|20|25|30|35|45)[CH][ABC]|QHR(?:15|20|25|30|35|45)[
 flags = "i"
 confidence = "possible"
 params = {}
-examples = ["QHH25CA2R640ZAC", "QHW25CCZAH", "QHR25R640C"]
+examples = ["QHH25CA2R640ZAC", "QHW25CCZAH", "QHW25CC1R640ZAP"]
 negative_examples = ["MGN15C", "HGR55R100C", "QHH10CAZAH"]
 
 [inputs]
-series = { choices = ["QHH", "QHW", "QHR"] }
+series = { choices = ["QHH", "QHW"] }
 size = { choices = ["15", "20", "25", "30", "35", "45"] }
 load = { choices = ["C", "H"] }
 mount = { choices = ["A", "B", "C"] }

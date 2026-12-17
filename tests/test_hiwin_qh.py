@@ -25,9 +25,8 @@ class CatalogueTests(unittest.TestCase):
             with self.subTest(typ=typ):
                 self.assertEqual(qh.catalogue(typ+'ZAH').block, typ)
 
-    def test_assembly_and_rail(self):
+    def test_assembly(self):
         for size in qh.RAILS:
-            self.assertEqual(qh.catalogue('QHR'+size+'R1600H').length, 1600)
             p = qh.catalogue('QHW'+size+'CA2R1600ZAP')
             self.assertEqual((p.kind, p.count), ('assembly', 2))
 
@@ -36,6 +35,16 @@ class CatalogueTests(unittest.TestCase):
                      'QHW25CAZAH+KK/DD', 'QHR25R1600H+E2', 'QHW25CAZAH+RC'):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'p[p]?\\.'):
                 qh.catalogue(code)
+
+    def test_qhr_is_refused_with_the_hgr_code(self):
+        # p.94 prints the QH rail as HG R 25 R 1600 E P M + RC; QHR is not a catalog code.
+        hg = __import__('importlib').import_module('vendors.hiwin.hg.guideway.src.catalogue')
+        for code in ('QHR15R340C', 'QHR20R580PM', 'qhr25r640c', 'QHR45R1620H'):
+            with self.subTest(code=code), self.assertRaises(ValueError) as caught:
+                qh.catalogue(code)
+            named = 'HGR' + code[3:].upper()
+            self.assertIn(f'insert {named} with hiwin.hg.guideway', str(caught.exception))
+            hg.parse(named)
 
     def test_no_proof_dependency(self):
         self.assertNotIn('pypdf', qh.__dict__)
@@ -47,7 +56,6 @@ class GrammarRegressionTests(unittest.TestCase):
         self.assertEqual(p.options, 'KK/E2+RC')
         self.assertEqual((p.axes, p.special, p.material), ('II', True, 'M'))
         self.assertEqual(qh.catalogue('QHW25CAEZAPM+KK/E2').options, 'KK/E2')
-        self.assertEqual(qh.catalogue('QHR25R1600EPM+RC').options, 'RC')
 
     def test_accessory_group_refusals(self):
         for suffix in ('+', '+RC+RC', '+KK/RC', '+KK+E2', '+KK/E2+RC+RC'):
@@ -59,11 +67,11 @@ class GrammarRegressionTests(unittest.TestCase):
 
     def test_length_bounds(self):
         for length in (100, 4000):
-            self.assertEqual(qh.catalogue(f'QHR25R{length}H').length, length)
+            self.assertEqual(qh.catalogue(f'QHW25CA2R{length}ZAP').length, length)
         for length in (99, 4001):
-            for code in (f'QHR25R{length}H', f'QHW25CA2R{length}ZAP'):
-                with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'p.95'):
-                    qh.catalogue(code)
+            code = f'QHW25CA2R{length}ZAP'
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'p.95'):
+                qh.catalogue(code)
 
     def test_additional_table_coverage(self):
         import tomllib
