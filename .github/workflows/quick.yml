@@ -26,6 +26,45 @@ jobs:
       - run: tools/lint
       - name: Python packages for the unit tests (Pillow for tools/preview-fit; HPND license)
         run: python3 -m pip install pillow==13.0.0
+      - name: Preview size gate (previews this pull request adds or changes)
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'vendors/*/*/*/preview.png')
+          if [ -n "$changed" ]; then tools/preview-fit --check $(dirname $changed); else echo "no preview changed"; fi
+      - name: Table mapping coverage (offline)
+        run: |
+          python3 - <<'PYTHON'
+          from collections import Counter
+          import os
+          from pathlib import Path
+          import subprocess
+
+          failed = False
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("### Table mapping coverage\n\n")
+              summary.write("| Generator | Checked | Unchecked | Unmapped | Report |\n")
+              summary.write("| --- | ---: | ---: | ---: | --- |\n")
+              for mapping in sorted(Path("vendors").glob("*/*/*/table-check.toml")):
+                  generator = mapping.parent
+                  result = subprocess.run(
+                      ["tools/table-check", "--coverage", str(generator)],
+                      capture_output=True, text=True,
+                  )
+                  print(result.stdout, end="")
+                  print(result.stderr, end="")
+                  counts = Counter()
+                  for line in result.stdout.splitlines():
+                      fields = line.split(": ", 3)
+                      if len(fields) == 4:
+                          counts[fields[3].split(" ", 1)[0]] += 1
+                  status = "ERROR" if result.returncode else "OK"
+                  failed |= bool(result.returncode)
+                  summary.write(
+                      f"| {generator} | {counts['checked']} | {counts['unchecked']} | "
+                      f"{counts['unmapped']} | {status} |\n"
+                  )
+          raise SystemExit(int(failed))
+          PYTHON
       - name: Unit tests of the shared runtime (no SolidCraft)
         run: python3 -m unittest discover -s tests
       - run: tools/tables --check
