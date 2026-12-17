@@ -1,0 +1,1370 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "MPTZ",
+        "unit": "text",
+        "comment": "2019 US p.447; printed fit midpoints; inlet guide modeled; printed end profiles modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_code",
+        "expression": "6",
+        "unit": "text",
+        "comment": "2019 US p.447; printed fit midpoints; inlet guide modeled; printed end profiles modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "6.0160",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; inlet guide modeled; printed end profiles modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "9.9925",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; inlet guide modeled; printed end profiles modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "15",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; inlet guide modeled; printed end profiles modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_d",
+        "expression": "25",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; inlet guide modeled; printed end profiles modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_t",
+        "expression": "3.9500",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; inlet guide modeled; printed end profiles modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_d",
+        "expression": "3.5",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "recess_d",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "recess_depth",
+        "expression": "2.2",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_pcd",
+        "expression": "17",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Round flange oil-free bushing"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "guide_l",
+        "expression": "2",
+        "unit": "mm",
+        "comment": "S447/S450 section view; midpoint of printed inlet guide range"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "front_r",
+        "expression": "1.65",
+        "unit": "mm",
+        "comment": "Printed end ranges; size-specific end-face land selection"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "front_e",
+        "expression": "5",
+        "unit": "mm",
+        "comment": "Printed end ranges; size-specific end-face land selection"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "front_rc",
+        "expression": "5.27414929498",
+        "unit": "mm",
+        "comment": "Printed end ranges; size-specific end-face land selection"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "back_r",
+        "expression": "1",
+        "unit": "mm",
+        "comment": "Printed end ranges; size-specific end-face land selection"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "back_e",
+        "expression": "2.3",
+        "unit": "mm",
+        "comment": "Printed end ranges; size-specific end-face land selection"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "back_rc",
+        "expression": "4.25265168681",
+        "unit": "mm",
+        "comment": "Printed end ranges; size-specific end-face land selection"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_r",
+        "expression": "1.25",
+        "unit": "mm",
+        "comment": "Printed end ranges; size-specific end-face land selection"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "root_r",
+        "expression": "0.4",
+        "unit": "mm",
+        "comment": "Printed end ranges; size-specific end-face land selection"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "EndSectioncone"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "0",
+          "front_rc"
+        ],
+        "through": [
+          "front_r*(1-1.1736481776669303/1.532088886237956)",
+          "front_rc-front_r*0.984807753012208/1.532088886237956"
+        ],
+        "end": [
+          "front_r*(1-0.17364817766693033)",
+          "front_rc-front_r*0.984807753012208"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "front_r*(1-0.17364817766693033)",
+            "front_rc-front_r*0.984807753012208"
+          ],
+          [
+            "front_e",
+            "bore_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "front_e",
+            "bore_d/2"
+          ],
+          [
+            "length-0.2-back_e",
+            "bore_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-(back_e)",
+            "bore_d/2"
+          ],
+          [
+            "length-0.2-(back_r*(1-0.17364817766693033))",
+            "back_rc-back_r*0.984807753012208"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "length-0.2-(back_r*(1-0.17364817766693033))",
+          "back_rc-back_r*0.984807753012208"
+        ],
+        "through": [
+          "length-0.2-(back_r*(1-1.1736481776669303/1.532088886237956))",
+          "back_rc-back_r*0.984807753012208/1.532088886237956"
+        ],
+        "end": [
+          "length-0.2-(0)",
+          "back_rc"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2",
+            "back_rc"
+          ],
+          [
+            "length-0.2",
+            "outer_d/2-guide_l*tan(15 deg)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2",
+            "outer_d/2-guide_l*tan(15 deg)"
+          ],
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ],
+          [
+            "flange_t",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "flange_t",
+            "outer_d/2"
+          ],
+          [
+            "flange_t",
+            "flange_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "flange_t",
+            "flange_d/2"
+          ],
+          [
+            "0",
+            "flange_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "0",
+            "flange_d/2"
+          ],
+          [
+            "0",
+            "front_rc"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": "EndSectioncone",
+        "axis": "X",
+        "angle": "360 deg",
+        "name": "PrintedEndcone",
+        "body_name": "Bushing"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PrintedEndcone",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "EndSectionround"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "0",
+          "front_rc"
+        ],
+        "through": [
+          "front_r*(1-1/sqrt(2))",
+          "bore_d/2+front_r*(1-1/sqrt(2))"
+        ],
+        "end": [
+          "front_e",
+          "bore_d/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "front_e",
+            "bore_d/2"
+          ],
+          [
+            "length-0.2-back_e",
+            "bore_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "length-0.2-(back_e)",
+          "bore_d/2"
+        ],
+        "through": [
+          "length-0.2-(back_r*(1-1/sqrt(2)))",
+          "bore_d/2+back_r*(1-1/sqrt(2))"
+        ],
+        "end": [
+          "length-0.2-(0)",
+          "back_rc"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2",
+            "back_rc"
+          ],
+          [
+            "length-0.2",
+            "outer_d/2-guide_l*tan(15 deg)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2",
+            "outer_d/2-guide_l*tan(15 deg)"
+          ],
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ],
+          [
+            "flange_t",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "flange_t",
+            "outer_d/2"
+          ],
+          [
+            "flange_t",
+            "flange_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "flange_t",
+            "flange_d/2"
+          ],
+          [
+            "0",
+            "flange_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "0",
+            "flange_d/2"
+          ],
+          [
+            "0",
+            "front_rc"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": "EndSectionround",
+        "axis": "X",
+        "angle": "360 deg",
+        "name": "PrintedEndround",
+        "body_name": "Bushing"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PrintedEndround",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "EndSectioncopper"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "0",
+          "front_rc"
+        ],
+        "through": [
+          "front_r*(1-1.1736481776669303/1.532088886237956)",
+          "front_rc-front_r*0.984807753012208/1.532088886237956"
+        ],
+        "end": [
+          "front_r*(1-0.17364817766693033)",
+          "front_rc-front_r*0.984807753012208"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "front_r*(1-0.17364817766693033)",
+            "front_rc-front_r*0.984807753012208"
+          ],
+          [
+            "front_e",
+            "bore_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "front_e",
+            "bore_d/2"
+          ],
+          [
+            "length-0.2-back_e",
+            "bore_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "length-0.2-(back_e)",
+          "bore_d/2"
+        ],
+        "through": [
+          "length-0.2-(back_r*(1-1/sqrt(2)))",
+          "bore_d/2+back_r*(1-1/sqrt(2))"
+        ],
+        "end": [
+          "length-0.2-(0)",
+          "back_rc"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2",
+            "back_rc"
+          ],
+          [
+            "length-0.2",
+            "outer_d/2-guide_l*tan(15 deg)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2",
+            "outer_d/2-guide_l*tan(15 deg)"
+          ],
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "length-0.2-guide_l",
+            "outer_d/2"
+          ],
+          [
+            "flange_t+root_r",
+            "outer_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "flange_t+root_r",
+          "outer_d/2"
+        ],
+        "through": [
+          "flange_t+root_r-root_r/sqrt(2)",
+          "outer_d/2+root_r-root_r/sqrt(2)"
+        ],
+        "end": [
+          "flange_t",
+          "outer_d/2+root_r"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "flange_t",
+            "outer_d/2+root_r"
+          ],
+          [
+            "flange_t",
+            "flange_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "flange_t",
+            "flange_d/2"
+          ],
+          [
+            "rim_r",
+            "flange_d/2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "rim_r",
+          "flange_d/2"
+        ],
+        "through": [
+          "rim_r-rim_r/sqrt(2)",
+          "flange_d/2-rim_r+rim_r/sqrt(2)"
+        ],
+        "end": [
+          "0",
+          "flange_d/2-rim_r"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "0",
+            "flange_d/2-rim_r"
+          ],
+          [
+            "0",
+            "front_rc"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": "EndSectioncopper",
+        "axis": "X",
+        "angle": "360 deg",
+        "name": "PrintedEndcopper",
+        "body_name": "Bushing"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PrintedEndcopper",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PrintedEndcone",
+        "suppressed": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "flange_t+2",
+        "base": [
+          -1,
+          0,
+          "mount_pcd/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Clearance1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "recess_d",
+        "height": "recess_depth",
+        "base": [
+          0,
+          0,
+          "mount_pcd/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Counterbore1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "flange_t+2",
+        "base": [
+          -1,
+          0,
+          "-mount_pcd/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Clearance2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "recess_d",
+        "height": "recess_depth",
+        "base": [
+          0,
+          0,
+          "-mount_pcd/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Counterbore2"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "bore_d",
+          "outer_d",
+          "flange_d",
+          "flange_t",
+          "mount_d",
+          "recess_d",
+          "recess_depth",
+          "mount_pcd",
+          "guide_l",
+          "front_r",
+          "front_e",
+          "front_rc",
+          "back_r",
+          "back_e",
+          "back_rc",
+          "rim_r",
+          "root_r"
+        ],
+        "features": [
+          "PrintedEndcone",
+          "PrintedEndround",
+          "PrintedEndcopper"
+        ]
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTZ6",
+        "values": {
+          "param:bore_d": "6.0160",
+          "param:outer_d": "9.9925",
+          "param:flange_d": "25",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "17",
+          "param:guide_l": "2",
+          "param:front_r": "1.65",
+          "param:front_e": "5",
+          "param:front_rc": "5.27414929498",
+          "param:back_r": "1",
+          "param:back_e": "2.3",
+          "param:back_rc": "4.25265168681",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": false,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTZ8",
+        "values": {
+          "param:bore_d": "8.0205",
+          "param:outer_d": "11.9910",
+          "param:flange_d": "27",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "19",
+          "param:guide_l": "2",
+          "param:front_r": "1.65",
+          "param:front_e": "5",
+          "param:front_rc": "6.27639929498",
+          "param:back_r": "1",
+          "param:back_e": "2.3",
+          "param:back_rc": "5.25490168681",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": false,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTZ10",
+        "values": {
+          "param:bore_d": "10.0205",
+          "param:outer_d": "13.9910",
+          "param:flange_d": "29",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "21",
+          "param:guide_l": "2",
+          "param:front_r": "1.65",
+          "param:front_e": "5",
+          "param:front_rc": "7.27639929498",
+          "param:back_r": "1",
+          "param:back_e": "2.3",
+          "param:back_rc": "6.25490168681",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": false,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTZ12",
+        "values": {
+          "param:bore_d": "12.0250",
+          "param:outer_d": "17.9910",
+          "param:flange_d": "36",
+          "param:flange_t": "4.9500",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "26",
+          "param:guide_l": "2",
+          "param:front_r": "2",
+          "param:front_e": "5",
+          "param:front_rc": "8.5723341659",
+          "param:back_r": "2",
+          "param:back_e": "3",
+          "param:back_rc": "8.21968020448",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": false,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTZ13",
+        "values": {
+          "param:bore_d": "13.0250",
+          "param:outer_d": "18.9895",
+          "param:flange_d": "37",
+          "param:flange_t": "4.9500",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "27",
+          "param:guide_l": "2",
+          "param:front_r": "2",
+          "param:front_e": "5",
+          "param:front_rc": "9.0723341659",
+          "param:back_r": "2",
+          "param:back_e": "3",
+          "param:back_rc": "8.71968020448",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": false,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHTZ6",
+        "values": {
+          "param:bore_d": "6.0160",
+          "param:outer_d": "9.9925",
+          "param:flange_d": "25",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "17",
+          "param:guide_l": "1.75",
+          "param:front_r": "1.25",
+          "param:front_e": "1.25",
+          "param:front_rc": "4.258",
+          "param:back_r": "1.25",
+          "param:back_e": "1.25",
+          "param:back_rc": "4.258",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": true,
+          "suppress:PrintedEndround": false,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHTZ8",
+        "values": {
+          "param:bore_d": "8.0205",
+          "param:outer_d": "11.9910",
+          "param:flange_d": "27",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "19",
+          "param:guide_l": "1.75",
+          "param:front_r": "1.25",
+          "param:front_e": "1.25",
+          "param:front_rc": "5.26025",
+          "param:back_r": "1.25",
+          "param:back_e": "1.25",
+          "param:back_rc": "5.26025",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": true,
+          "suppress:PrintedEndround": false,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHTZ10",
+        "values": {
+          "param:bore_d": "10.0205",
+          "param:outer_d": "13.9910",
+          "param:flange_d": "29",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "21",
+          "param:guide_l": "1.75",
+          "param:front_r": "1.25",
+          "param:front_e": "1.25",
+          "param:front_rc": "6.26025",
+          "param:back_r": "1.25",
+          "param:back_e": "1.25",
+          "param:back_rc": "6.26025",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": true,
+          "suppress:PrintedEndround": false,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHTZ12",
+        "values": {
+          "param:bore_d": "12.0250",
+          "param:outer_d": "17.9910",
+          "param:flange_d": "36",
+          "param:flange_t": "4.9500",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "26",
+          "param:guide_l": "1.75",
+          "param:front_r": "1.25",
+          "param:front_e": "1.25",
+          "param:front_rc": "7.2625",
+          "param:back_r": "1.25",
+          "param:back_e": "1.25",
+          "param:back_rc": "7.2625",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": true,
+          "suppress:PrintedEndround": false,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ6",
+        "values": {
+          "param:bore_d": "6.016",
+          "param:outer_d": "10.0105",
+          "param:flange_d": "25",
+          "param:flange_t": "3.985",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "17",
+          "param:guide_l": "2",
+          "param:front_r": "1.5",
+          "param:front_e": "3",
+          "param:front_rc": "4.79563038889",
+          "param:back_r": "1.25",
+          "param:back_e": "1.25",
+          "param:back_rc": "4.258",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": true,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ8",
+        "values": {
+          "param:bore_d": "8.0205",
+          "param:outer_d": "12.0125",
+          "param:flange_d": "27",
+          "param:flange_t": "3.985",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "19",
+          "param:guide_l": "2",
+          "param:front_r": "1.5",
+          "param:front_e": "3",
+          "param:front_rc": "5.79788038889",
+          "param:back_r": "1.25",
+          "param:back_e": "1.25",
+          "param:back_rc": "5.26025",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": true,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ10",
+        "values": {
+          "param:bore_d": "10.0205",
+          "param:outer_d": "14.0125",
+          "param:flange_d": "29",
+          "param:flange_t": "3.985",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "21",
+          "param:guide_l": "2",
+          "param:front_r": "1.5",
+          "param:front_e": "3",
+          "param:front_rc": "6.79788038889",
+          "param:back_r": "1.25",
+          "param:back_e": "1.25",
+          "param:back_rc": "6.26025",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": true,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ12",
+        "values": {
+          "param:bore_d": "12.025",
+          "param:outer_d": "18.0125",
+          "param:flange_d": "36",
+          "param:flange_t": "4.985",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "26",
+          "param:guide_l": "2",
+          "param:front_r": "1.5",
+          "param:front_e": "3",
+          "param:front_rc": "7.80013038889",
+          "param:back_r": "1.5",
+          "param:back_e": "1.5",
+          "param:back_rc": "7.5125",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": true,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTP6",
+        "values": {
+          "param:bore_d": "6.008",
+          "param:outer_d": "9.9925",
+          "param:flange_d": "25",
+          "param:flange_t": "3.95",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "17",
+          "param:guide_l": "2",
+          "param:front_r": "1.65",
+          "param:front_e": "5",
+          "param:front_rc": "5.27014929498",
+          "param:back_r": "1",
+          "param:back_e": "2.35",
+          "param:back_rc": "4.25746803584",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": false,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTP8",
+        "values": {
+          "param:bore_d": "8.0095",
+          "param:outer_d": "11.991",
+          "param:flange_d": "27",
+          "param:flange_t": "3.95",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "19",
+          "param:guide_l": "2",
+          "param:front_r": "1.65",
+          "param:front_e": "5",
+          "param:front_rc": "6.27089929498",
+          "param:back_r": "1",
+          "param:back_e": "2.35",
+          "param:back_rc": "5.25821803584",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": false,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTP10",
+        "values": {
+          "param:bore_d": "10.0095",
+          "param:outer_d": "13.991",
+          "param:flange_d": "29",
+          "param:flange_t": "3.95",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "21",
+          "param:guide_l": "2",
+          "param:front_r": "1.65",
+          "param:front_e": "5",
+          "param:front_rc": "7.27089929498",
+          "param:back_r": "1",
+          "param:back_e": "2.35",
+          "param:back_rc": "6.25821803584",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": false,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTP12",
+        "values": {
+          "param:bore_d": "12.0115",
+          "param:outer_d": "17.991",
+          "param:flange_d": "36",
+          "param:flange_t": "4.95",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "26",
+          "param:guide_l": "2",
+          "param:front_r": "2",
+          "param:front_e": "5",
+          "param:front_rc": "8.5655841659",
+          "param:back_r": "2",
+          "param:back_e": "3",
+          "param:back_rc": "8.21293020448",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": false,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTP13",
+        "values": {
+          "param:bore_d": "13.0115",
+          "param:outer_d": "18.9895",
+          "param:flange_d": "37",
+          "param:flange_t": "4.95",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "27",
+          "param:guide_l": "2",
+          "param:front_r": "2",
+          "param:front_e": "5",
+          "param:front_rc": "9.0655841659",
+          "param:back_r": "2",
+          "param:back_e": "3",
+          "param:back_rc": "8.71293020448",
+          "param:rim_r": "1.25",
+          "param:root_r": "0.4",
+          "suppress:PrintedEndcone": false,
+          "suppress:PrintedEndround": true,
+          "suppress:PrintedEndcopper": true
+        }
+      }
+    }
+  ]
+}
