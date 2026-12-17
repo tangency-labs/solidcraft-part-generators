@@ -150,6 +150,12 @@ and Workshop checks on a fresh checkout, without the matrix's newly written reco
 check logs and runs all checks even if one fails. A red generated-files job therefore describes the committed tree;
 it does not mean that a code failed the spec check.
 Pull requests run the light checks and build changed designs in `quick.yml`; they do not run the full spec matrix.
+Two offline gates run on every PR: `tools/preview-fit --check` checks every preview the PR
+adds or changes against the shared strict 200 KiB limit, and `tools/table-check --coverage`
+reports every generator with a `table-check.toml`. The job summary contains one row
+per mapped generator with checked, intentionally unchecked, and unmapped column counts.
+Coverage report errors fail the job; unmapped columns are informational for now
+(the workflow does not use `--strict`). Neither gate accesses PDFs or the network.
 
 Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook runs `tools/lint` (files) and `tools/privacy`
 (commit messages and author addresses) and `tools/commit-scope` (generator id in the subject) and refuses personal paths, development-session links or trailers, vendor CAD and stray
