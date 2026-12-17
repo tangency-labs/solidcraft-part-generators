@@ -1,0 +1,5 @@
+# Python packages for tools/proof, tools/table-check and tools/preview-fit (permissive licenses only:
+# no GPL/LGPL/AGPL; tools/lint refuses them).
+pypdf>=6.4          # BSD-3-Clause: catalog text and vector paths
+pypdfium2>=4.30     # Apache-2.0 / BSD-3-Clause: catalog clips with lettering, proof.png
+pillow>=10          # HPND (MIT-CMU): image files

@@ -4,24 +4,28 @@ edition_note = "2019 US authoritative; side artwork is schematic and conflicts w
 
 [[source]]
 id = "S1"
+sha256 = "0716e1f9ffd5fbc187a84f900aec10c5eee427a0854928288a783f70b6001609"
 catalogue = "MISUMI FA catalogue 2019 US: HNTT, HNST and SHNST drawings, material and availability tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf"
 pages = "2756; PDF page index 0, left page"
 
 [[source]]
 id = "S2"
+sha256 = "ab1098c59c411b33e73cb74d5e824313847cd38bafee66ff7ac8cb6734edc41d"
 catalogue = "MISUMI FA catalogue 2019 US: HNTT, HNST and SHNST drawings, material and availability tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf"
 pages = "2796; PDF page index 0, left page"
 
 [[source]]
 id = "S5"
+sha256 = "0716e1f9ffd5fbc187a84f900aec10c5eee427a0854928288a783f70b6001609"
 catalogue = "MISUMI FA catalogue 2019 US: HNTE and SHNTE stopper integrated nuts, drawing and availability table (shared HNTE/SHNTE geometry; HNTE carbon-steel material and finish)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf"
 pages = "2757; PDF page index 0, right page"
 
 [[source]]
 id = "S6"
+sha256 = "ab1098c59c411b33e73cb74d5e824313847cd38bafee66ff7ac8cb6734edc41d"
 catalogue = "MISUMI FA catalogue 2019 US: HNTE and SHNTE stopper integrated nuts, drawing and availability table (shared HNTE/SHNTE geometry; HNTE carbon-steel material and finish)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf"
 pages = "2797; PDF page index 0, right page"
@@ -208,12 +212,14 @@ note = "Two-axis scales 1.993444, 2.454471 pt/mm; half-stroke uncertainty 0.1422
 
 [[source]]
 id = "S3"
+sha256 = "3651678db56197e09d1874585dfb34c91ceaffd198839f151292276153ef6f13"
 catalogue = "MISUMI FA catalogue 2019 US: HNTA drawing and availability tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2758.pdf"
 pages = "2759; PDF page index 0, right page"
 
 [[source]]
 id = "S4"
+sha256 = "c2f5499a2510ffd3978d5f02df6a19d8f2810beabc225466766bacd38082567b"
 catalogue = "MISUMI FA catalogue 2019 US: HNTA and HNTASN drawing and availability tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2798.pdf"
 pages = "2799; PDF page index 0, right page"

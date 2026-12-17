@@ -7,7 +7,7 @@
         generator's src/proof.py, and writes DIR/index.html (default .proof/<CODE>/, which git ignores). --skip-build reuses
         DIR/build.json (no SolidCraft needed: page only). Writes index.html (every picture an inline PNG), proof.pdf (the page
         printed by a headless Chromium: what goes to the reviewer) and proof.png (the whole page as one picture). Needs
-        `pip install pypdf pypdfium2 pillow` and a Chromium or Chrome (CHROME=<path>; runtime/proof/render.py).
+        `pip install -r requirements-proof.txt` and a Chromium or Chrome (CHROME=<path>; runtime/proof/render.py).
         --public also writes the drawing-free proof (PROOF-<CODE>.md, shots/proof-<code>-*.png) into the generator folder: the numbers,
         our own pictures and this command, never the vendor's drawing. That is what is committed and shown in the PR.
         Without SolidCraft at hand: run the "proof build" workflow (.github/workflows/proof-build.yml) by hand on the branch with
@@ -105,7 +105,7 @@ def main():
     print(render.pdf_png(pdf, out / "proof.png"))                   # the whole page as one picture, to look at before sending
     if a.public:
         from runtime.proof import public
-        cmd = f"SC_CLI=<solidcraft-cli> tools/proof {code}    # writes .proof/{folder(code)}/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)"
+        cmd = f"SC_CLI=<solidcraft-cli> tools/proof {code}    # writes .proof/{folder(code)}/proof.pdf (pip install -r requirements-proof.txt; a Chromium)"
         print(public.write(gen.dir, out, b, props, cmpd, rows, ind, notes, d, cmd))
 
 main()

@@ -67,8 +67,8 @@ def outline(pdf: Path, page: int, clip, stroke_pt: float, size_mm, origin_mm=(0.
             "clip_mm": [tr((clip[0], clip[3])), tr((clip[2], clip[1]))]}
 
 def raster(pdf: Path, page: int, clip, out_png: Path, dpi=864) -> bool:
-    """A picture of the clip as the page prints, lettering included (render.clip_png: pypdfium2, else pdftoppm). False when
-    neither is installed: the page then redraws the drawing's vector paths (lines only, no lettering) and says so."""
+    """A picture of the clip as the page prints, lettering included (render.clip_png: pypdfium2). False when
+    it is not installed: the page then redraws the drawing's vector paths (lines only, no lettering) and says so."""
     from .render import clip_png
     return clip_png(pdf, page, clip, out_png, dpi)
 

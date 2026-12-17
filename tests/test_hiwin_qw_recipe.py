@@ -3,6 +3,7 @@
 The readers cannot run without SolidCraft, so these tests evaluate the recipe
 expressions with the committed table values and check the geometry they give.
 """
+from runtime.preview_fit import PREVIEW_BYTE_LIMIT
 import ast
 import csv
 import itertools
@@ -86,7 +87,7 @@ class RecipeTests(unittest.TestCase):
         for path in package.rglob('*'):
             if path.is_file() and '__pycache__' not in path.parts:
                 with self.subTest(file=path.relative_to(package)):
-                    self.assertLess(path.stat().st_size, 200 * 1024)
+                    self.assertLess(path.stat().st_size, PREVIEW_BYTE_LIMIT)
         manifest = tomllib.loads((package / 'generator.toml').read_text())
         for entry in manifest['entry'].values():
             self.assertTrue((package / 'src' / (entry.split(':')[0] + '.py')).is_file(), entry)
