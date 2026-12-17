@@ -8,6 +8,8 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet.
 
+**Needs SolidCraft 0.57.0 or newer.** Older releases refuse these designs and name the version they need.
+
 ## Ordering codes
 
 Templates and the ordering-code prefixes SolidCraft lists for each design:
