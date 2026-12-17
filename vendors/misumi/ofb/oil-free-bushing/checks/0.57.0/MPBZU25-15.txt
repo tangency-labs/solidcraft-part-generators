@@ -1,0 +1,23 @@
+== MPBZU25-15
+PASS      one closed bushing                             spec         1  got          1           [S443 2019 US p.443]
+PASS      L overall length                               spec      14.8  got    14.8000  +-0.1    [S443 2019 US p.443] Printed limits 14.7 to 14.9 mm; no nominal-size allowance.
+PASS      D outside diameter axis 1                      spec     29.01  got    29.0145  +-0.0065 [S443 2019 US p.443] Printed limits 29.008 to 29.021 mm; no nominal-size allowance.
+PASS      D outside diameter axis 2                      spec     29.01  got    29.0145  +-0.0065 [S443 2019 US p.443] Printed limits 29.008 to 29.021 mm; no nominal-size allowance.
+PASS      two concentric axial cylindrical surfaces      spec       >=2  got          3           [S443 2019 US p.443]
+PASS      cylinder 0 center axis 1                       spec         0  got     0.0000  +-0.005  [S443 2019 US p.443]
+PASS      cylinder 0 center axis 2                       spec         0  got     0.0000  +-0.005  [S443 2019 US p.443]
+PASS      cylinder 1 center axis 1                       spec         0  got     0.0000  +-0.005  [S443 2019 US p.443]
+PASS      cylinder 1 center axis 2                       spec         0  got     0.0000  +-0.005  [S443 2019 US p.443]
+PASS      cylinder 2 center axis 1                       spec         0  got     0.0000  +-0.005  [S443 2019 US p.443]
+PASS      cylinder 2 center axis 2                       spec         0  got     0.0000  +-0.005  [S443 2019 US p.443]
+PASS      d bore diameter                                spec     25.03  got    25.0305  +-0.0105 [S443 2019 US p.443] Printed limits 25.02 to 25.041 mm; no nominal-size allowance.
+PASS      D cylindrical outside diameter                 spec     29.01  got    29.0145  +-0.0065 [S443 2019 US p.443] Printed limits 29.008 to 29.021 mm; no nominal-size allowance.
+PASS      N radial wall                                  spec     1.992  got     1.9920  +-0.0085 [S443 2019 US p.443] Nominal N with interval propagated from printed d F7 and D m6 limits.
+PASS      inlet guide diameter deviation from nominal D  spec     -0.04  got    -0.0400  +-0.01   [S443 2019 US p.443] Measured coaxial guide cylinder; axial depth is appearance, approximate.
+PASS      inner end radius (two places) left             spec      0.75  got     0.7500  +-0.25   [S443 2019 US p.443] Measured from exact model edges.
+PASS      outer end radius (two places) left             spec      0.25  got     0.2500  +-0.05   [S443 2019 US p.443] Measured from exact model edges.
+PASS      inner end radius (two places) right            spec      0.75  got     0.7500  +-0.25   [S443 2019 US p.443] Measured from exact model edges.
+PASS      outer end radius (two places) right            spec      0.25  got     0.2500  +-0.05   [S443 2019 US p.443] Measured from exact model edges.
+GAP       inlet guide axial depth                        spec not printed  got          -           [S443 2019 US p.443] No axial depth is printed.
+GAP       surface roughness                              spec printed finish  got          -           [S443 2019 US p.443] Manufacturing finish is not geometry; no surface texture measurement is available.
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

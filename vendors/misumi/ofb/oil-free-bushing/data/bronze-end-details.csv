@@ -1,0 +1,14 @@
+type,dimension,unit,lower,upper,printed,view,source,page,status
+SHBZ,bore end rounds (2),mm,.5,2,R0.5 to R2 mm,section view,S449,449,published
+SHBZ,inlet guide angle,deg,15,15,15 deg,section view,S449,449,published
+SHBZ,inlet guide axial length,mm,1,2.5,1 to 2.5 mm,section view,S449,449,published
+SHBZ,outside end chamfer,mm,.3,.5,C0.3 to C0.5 mm,section view,S449,449,published
+SHBR,bore end rounds (2),mm,.5,2,R0.5 to R2 mm,section view,S449,449,published
+SHBR,inlet guide angle,deg,15,15,15 deg,section view,S449,449,published
+SHBR,inlet guide axial length,mm,1,2.5,1 to 2.5 mm,section view,S449,449,published
+SHBR,outside end chamfer,mm,.3,.5,C0.3 to C0.5 mm,section view,S449,449,published
+SHFZ,bore end rounds (2),mm,.5,2,R0.5 to R2 mm,section view,S449,449,published
+SHFZ,inlet guide angle,deg,15,15,15 deg,section view,S449,449,published
+SHFZ,inlet guide axial length,mm,1,2.5,1 to 2.5 mm,section view,S449,449,published
+SHFZ,flange outer chamfers (2),mm,.3,.5,C0.3 to C0.5 mm,section view,S449,449,published
+SHFZ,shoulder root round,mm,.3,.5,R0.3 to R0.5 mm,section view,S449,449,published
