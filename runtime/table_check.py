@@ -479,8 +479,13 @@ def table_rows(cells, spec, rules=()):
             if not candidates:
                 raise ValueError(f'{key}: missing printed column {header}')
             if column in spec.get('merged_columns', []) or column in multiline:
+                # Body text locates the column interior even when its header
+                # overhangs a neighboring cell. Use an observed origin (the
+                # median), never a midpoint that could fall in a text gap.
+                origins = sorted({x for d, cy, x, text in candidates})
+                rule_x = origins[len(origins)//2]
                 boundaries = [ry for x0, x1, ry in rules
-                              if x0 <= centers[header] <= x1]
+                              if x0 < rule_x < x1]
                 candidates = merged_cell_candidates(candidates, y, boundaries)
                 if not candidates:
                     raise ValueError(f'{key}: empty ruled cell for {header}')
