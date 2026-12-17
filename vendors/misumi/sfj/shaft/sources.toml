@@ -4,12 +4,14 @@ edition_note = "2019 US replaces ASEAN Economy codes."
 
 [[source]]
 id = "S202"
+sha256 = "9fbd0f759753a0f1ef32aedc99d8b991e14bef699214b1e76bf667cfe8e044b1"
 catalogue = "MISUMI FA 2019 US straight precision linear shafts"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf"
 pages = "202"
 
 [[source]]
 id = "S203"
+sha256 = "9fbd0f759753a0f1ef32aedc99d8b991e14bef699214b1e76bf667cfe8e044b1"
 catalogue = "MISUMI FA 2019 US straight shaft alterations"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf"
 pages = "203"
@@ -1663,42 +1665,49 @@ note = "CONFLICT: W is transverse width, X is the right axial offset. The printe
 
 [[source]]
 id = "S1204"
+sha256 = "6513149b62d6485cc4fbc6d2a50cfeee193126b3e0d2f1fcd213e40e535b4d79"
 catalogue = "MISUMI FA 2019 US tapped shafts: type table, thread selection and length ranges"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0204_001.pdf"
 pages = "204"
 
 [[source]]
 id = "S1206"
+sha256 = "ef8e4e78655243dd61ca0c0096ad421e5c6279e291a1b1560c6ecda647c4a1d2"
 catalogue = "MISUMI FA 2019 US tapped shafts: type table, thread selection and length ranges"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0206_001.pdf"
 pages = "206"
 
 [[source]]
 id = "S1208"
+sha256 = "f6eccbe15d3592079c0de470466645618c9db56cc0ac9077aef3bb4c1446c5f3"
 catalogue = "MISUMI FA 2019 US tapped shafts: type table, thread selection and length ranges"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0208_001.pdf"
 pages = "208"
 
 [[source]]
 id = "S1210"
+sha256 = "d422104e9be58d90f0c0ee7c1852b3f593dfd53ae2e5a38b276d8835e02cf491"
 catalogue = "MISUMI FA 2019 US tapped shafts: type table, thread selection and length ranges"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0210_001.pdf"
 pages = "210"
 
 [[source]]
 id = "S1248"
+sha256 = "f85cdb8ccb19f334289dd8eb79556eacd02617b41bdb051ee6333b8d7ef89ca8"
 catalogue = "MISUMI FA 2019 US stepped and tapped shafts with wrench flats"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0248_001.pdf"
 pages = "248"
 
 [[source]]
 id = "S1252"
+sha256 = "6252f0517dd68155b0f3952e77fec286b6b3403562415bcbbbce391662b1ba08"
 catalogue = "MISUMI FA 2019 US stepped and tapped shafts with wrench flats"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0252_001.pdf"
 pages = "252"
 
 [[source]]
 id = "S1202"
+sha256 = "9fbd0f759753a0f1ef32aedc99d8b991e14bef699214b1e76bf667cfe8e044b1"
 catalogue = "MISUMI FA 2019 US shafts type table (availability only)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf"
 pages = "202"

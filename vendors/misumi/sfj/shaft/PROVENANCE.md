@@ -804,7 +804,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 10 rows
 - `data/unmodelled.csv`: 58 rows
 
-Sources hash: `sha256:b9f0aa1769781e9e5b27c7c18e7af7f03b0d53c6986137565f6fbafd249c801b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:0fda1c4679ca992e9f00bf2163b9c30480a36b140f627f72c618f0766e9ddc23` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -1013,7 +1013,7 @@ Sources hash: `sha256:b9f0aa1769781e9e5b27c7c18e7af7f03b0d53c6986137565f6fbafd24
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 60.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-15 (722 rows agree, 1 corrected). NOT counted: rows not signed off: 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-15 (722 rows agree, 1 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -1035,7 +1035,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfj.shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:b9f0aa1769781e9e5b27c7c18e7af7f03b0d53c6986137565f6fbafd249c801b"
+  "sources_hash": "sha256:0fda1c4679ca992e9f00bf2163b9c30480a36b140f627f72c618f0766e9ddc23"
 }
 ```
 
