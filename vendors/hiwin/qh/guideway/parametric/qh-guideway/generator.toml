@@ -52,7 +52,7 @@ xc3 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 xc4 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 
 [[template]]
-pattern = "{series}{ordering_code}"
+pattern = "{series: QH}{ordering_code}"
 
 [rows."rail"]
 source = "S103"

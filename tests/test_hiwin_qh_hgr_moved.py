@@ -7,6 +7,8 @@ import sys
 import tomllib
 import unittest
 
+from runtime import fieldtemplate
+
 ROOT = Path(__file__).resolve().parents[1]
 QH = ROOT / 'vendors/hiwin/qh/guideway'
 HG = ROOT / 'vendors/hiwin/hg/guideway'
@@ -51,10 +53,15 @@ class MovedHgrRailTests(unittest.TestCase):
     def test_reader_refuses_hgr_with_the_same_message(self):
         rhai = (QH / 'parametric/qh-guideway/generator.rhai').read_text()
         self.assertIn('if code.starts_with("HGR") { invalid(moved_rail(code)); };', rhai)
-        self.assertIn('"HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert " + code + '
+        self.assertIn('"p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert " + code + '
                       '" with hiwin.hg.guideway (the same catalog rail)"', rhai)
         manifest = tomllib.loads((QH / 'parametric/qh-guideway/generator.toml').read_text())
+        # Stored 0.1.6 designs keep series HGR; new codes are read only by HG.
         self.assertIn('HGR', manifest['parameters']['series']['values'])
+        templates = fieldtemplate.load(QH / 'parametric/qh-guideway')
+        for code in FORMER:
+            with self.subTest(code=code):
+                self.assertIsNone(templates.match(code))
 
     def test_codes_txt_lists_every_former_code_as_a_refusal(self):
         refused = {line[1:].split('#')[0].strip()

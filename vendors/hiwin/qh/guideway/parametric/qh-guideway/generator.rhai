@@ -37,10 +37,10 @@ fn resolve(fields) {
     build(code, order)
 }
 
-// Since 0.1.7 a standalone HGR rail is made by hiwin.hg.guideway (same catalog rail). The template still
-// reads the HGR series so a code QH accepted before is refused with the generator to use, not unrecognized.
+// Since 0.1.7 a standalone HGR rail is made by hiwin.hg.guideway (same catalog rail). The template reads only
+// QH; the series parameter still accepts HGR, so a design holding a 0.1.6 HGR rail is refused naming HG.
 fn moved_rail(code) {
-    "HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert " + code + " with hiwin.hg.guideway (the same catalog rail)"
+    "p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert " + code + " with hiwin.hg.guideway (the same catalog rail)"
 }
 
 fn fields(configuration, parameters) {

@@ -41,7 +41,7 @@ def catalogue(code):
     """Decode p.94 grammar; retain special/options so no geometry can ignore them."""
     code = code.strip().upper()
     if code.startswith('HGR'):
-        raise ValueError(f'HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert {code} with '
+        raise ValueError(f'p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert {code} with '
                          'hiwin.hg.guideway (the same catalog rail)')
     groups = code.split('+')
     base = groups[0]

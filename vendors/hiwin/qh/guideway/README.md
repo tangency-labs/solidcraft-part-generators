@@ -80,5 +80,6 @@ O-ring tables (pp.99-102) are recorded in `data/` for reference.
 
 - **0.1.7, changed:** standalone `HGR` rails are now made by `hiwin.hg.guideway`, from the same catalog rail
   (same WR, HR, D, h, d, P, E and mass per size). A code such as `HGR25R1600C` that QH accepted before still
-  resolves: a search finds it in HG, and QH, asked directly, refuses with a message naming
-  `hiwin.hg.guideway` and the code to insert there. QH's own rails are `QHR`.
+  resolves: inserting it finds HG, which builds that rail. A design that holds an HGR rail inserted with QH 0.1.6
+  is refused when it rebuilds, with a message naming `hiwin.hg.guideway` and the code to insert there. QH's own
+  rails are `QHR`; its template no longer reads `HGR`, so only HG owns those codes.

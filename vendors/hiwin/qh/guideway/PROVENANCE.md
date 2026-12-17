@@ -12,7 +12,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Templates and the ordering-code prefixes SolidCraft lists for each design:
 
-- `qh-guideway`: `{series}{ordering_code}`; prefixes: `QH`, `HGR`.
+- `qh-guideway`: `{series: QH}{ordering_code}`; prefixes: `QH`.
 
 ## Based on
 

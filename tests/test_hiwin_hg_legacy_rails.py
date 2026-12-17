@@ -33,5 +33,5 @@ class LegacyRails(unittest.TestCase):
         for code in legacy['codes']:
             with self.subTest(code=code):
                 self.assertEqual(HG.parse(code).kind, 'rail')
-                with self.assertRaisesRegex(ValueError, 'HGR rail is made by hiwin.hg.guideway'):
+                with self.assertRaisesRegex(ValueError, 'HGR rails moved to hiwin.hg.guideway'):
                     QH.catalogue(code)
