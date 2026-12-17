@@ -31,8 +31,6 @@ class Part:
 
     @property
     def configuration(self):
-        if self.kind == 'rail':
-            return 'rail'
         family = self.family.lower()
         return 'block-'+family if self.kind == 'block' else f'set-{family}{self.count}'
 
@@ -79,7 +77,7 @@ def parse(code):
         overall = overall_length(order.block, order.options)
     if order.kind == 'block':
         count, centers = 1, (0.0,)
-    if order.kind in ('rail', 'assembly'):
+    if order.kind == 'assembly':
         rail = RAILS[order.size]
         span = order.length-2*float(rail['E'])
         if span < 0 or span % float(rail['P']):
