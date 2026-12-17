@@ -1,0 +1,24 @@
+== MPBZ40-20
+PASS      one closed bushing                         spec         1  got          1           [S442 2019 US p.442]
+PASS      L overall length                           spec      19.8  got    19.8000  +-0.1    [S442 2019 US p.442] Printed limits 19.7 to 19.9 mm; no nominal-size allowance.
+PASS      D outside diameter axis 1                  spec     50.02  got    50.0170  +-0.008  [S442 2019 US p.442] Printed limits 50.009 to 50.025 mm; no nominal-size allowance.
+PASS      D outside diameter axis 2                  spec     50.02  got    50.0170  +-0.008  [S442 2019 US p.442] Printed limits 50.009 to 50.025 mm; no nominal-size allowance.
+PASS      two concentric axial cylindrical surfaces  spec       >=2  got          2           [S442 2019 US p.442]
+PASS      cylinder 0 center axis 1                   spec         0  got     0.0000  +-0.005  [S442 2019 US p.442]
+PASS      cylinder 0 center axis 2                   spec         0  got     0.0000  +-0.005  [S442 2019 US p.442]
+PASS      cylinder 1 center axis 1                   spec         0  got     0.0000  +-0.005  [S442 2019 US p.442]
+PASS      cylinder 1 center axis 2                   spec         0  got     0.0000  +-0.005  [S442 2019 US p.442]
+PASS      d bore diameter                            spec     40.04  got    40.0375  +-0.0125 [S442 2019 US p.442] Printed limits 40.025 to 40.05 mm; no nominal-size allowance.
+PASS      D cylindrical outside diameter             spec     50.02  got    50.0170  +-0.008  [S442 2019 US p.442] Printed limits 50.009 to 50.025 mm; no nominal-size allowance.
+PASS      N radial wall                              spec      4.99  got     4.9898  +-0.01025 [S442 2019 US p.442] Nominal N with interval propagated from printed d F7 and D m6 limits.
+PASS      end radius R left                          spec         2  got     2.0000  +-1      [S442 2019 US p.442] Measured from exact model edges.
+PASS      end angle                                  spec        10  got    10.0000  +-0.005  [S442 2019 US p.442] Measured from exact model edges.
+PASS      end axial extent                           spec         2  got     2.0000  +-2      [S442 2019 US p.442] Measured from exact model edges.
+PASS      end radius R right                         spec         2  got     2.0000  +-1      [S442 2019 US p.442] Measured from exact model edges.
+PASS      end angle                                  spec        10  got    10.0000  +-0.005  [S442 2019 US p.442] Measured from exact model edges.
+PASS      end axial extent                           spec         2  got     2.0000  +-2      [S442 2019 US p.442] Measured from exact model edges.
+PASS      outer edge chamfer C                       spec       0.4  got     0.4000  +-0.1    [S442 2019 US p.442] Measured from exact model edges.
+PASS      inlet angle                                spec        15  got    15.0000  +-0.005  [S442 2019 US p.442] Measured from exact model edges.
+PASS      inlet axial extent                         spec         2  got     2.0000  +-1      [S442 2019 US p.442] Measured from exact model edges.
+GAP       surface roughness                          spec printed finish  got          -           [S442 2019 US p.442] Manufacturing finish is not geometry; no surface texture measurement is available.
+21/21 passed, 1 declared gap (GAP rows: shown, not counted)

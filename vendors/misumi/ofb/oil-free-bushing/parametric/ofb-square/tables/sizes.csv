@@ -1,0 +1,13 @@
+key,bore,outside,lengths,source,page,front_r,front_e,front_rc,back_r,back_e,back_rc,guide_l,note
+MPTSZ6,6,10,15|20,S447,447,1.65,5,5.274149295,1,2.3,4.252651687,2,front: R1.65 E5; flat >= 0.2 mm; reduced within printed range for end-face land; back: R1 E2.3; flat >= 0.2 mm; reduced within printed range for end-face land
+MPTSZ8,8,12,20|25,S447,447,1.65,5,6.276399295,1,2.3,5.254901687,2,front: R1.65 E5; flat >= 0.2 mm; reduced within printed range for end-face land; back: R1 E2.3; flat >= 0.2 mm; reduced within printed range for end-face land
+MPTSZ10,10,14,20|25|30,S447,447,1.65,5,7.276399295,1,2.3,6.254901687,2,front: R1.65 E5; flat >= 0.2 mm; reduced within printed range for end-face land; back: R1 E2.3; flat >= 0.2 mm; reduced within printed range for end-face land
+MPTSZ12,12,18,20|25|30,S447,447,2,5,8.572334166,2,3,8.219680204,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTSZ13,13,19,20|25|30|35,S447,447,2,5,9.072334166,2,3,8.719680204,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTSZ16,16,22,20|25|30|35|40,S447,447,2,5,10.57233417,2,3,10.2196802,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTSZ20,20,28,25|30|35|40|50,S447,447,2,5,12.57508417,2,3,12.2224302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTSZ25,25,33,30|35|40|50|60,S447,447,2,5,15.07508417,2,3,14.7224302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTSZ30,30,38,35|40|50|60|70,S447,447,2,5,17.57508417,2,3,17.2224302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTSZ35,35,44,50|60|70,S447,447,2,5,20.07858417,2,3,19.7259302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTSZ40,40,50,60|70|80,S447,447,2,5,22.57858417,2,3,22.2259302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTSZ50,50,62,70|80|100,S447,447,2,5,27.57858417,2,3,27.2259302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint

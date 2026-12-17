@@ -1,0 +1,15 @@
+key,value,unit,applies,status,source,page
+bore_lower_deviation,0.01,mm,all,labelled,US347,2019 US p.347
+bore_upper_deviation,0.05,mm,all,labelled,US347,2019 US p.347
+shoulder_lower_deviation,-0.2,mm,all,labelled,US347,2019 US p.347
+shoulder_upper_deviation,0,mm,all,labelled,US347,2019 US p.347
+outer_diameter_tolerance,0.1,mm,all,labelled,US347,2019 US p.347
+width_tolerance,0.1,mm,B|B1|b,labelled,US347,2019 US p.347
+perpendicularity_to_A,0.02,mm,all,labelled,US347,2019 US p.347
+screw_position,b/2,mm,all,labelled,US347,2019 US p.347
+counterbore_diameter,2*R,mm,all,labelled,US347,2019 US p.347
+chamfer,0.5,mm,D3:D25,labelled,US347,2019 US p.347
+chamfer,1,mm,D30:D50,labelled,US347,2019 US p.347
+included_screws,1,count,all,labelled,US347,2019 US p.347
+surface_roughness,6.3,um,marked faces,labelled,US347,2019 US p.347
+general_surface_roughness,25,um,unmarked faces,labelled,US347,2019 US p.347
