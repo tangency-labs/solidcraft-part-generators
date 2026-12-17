@@ -144,6 +144,9 @@ tools/commit-scope origin/main..HEAD
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
 The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+A hand run checks every generator unless its `generators` input names folders
+(`gh workflow run generator.yml --ref <branch> -f generators="vendors/hiwin/crg/guideway"`); then
+import its records with `tools/take-records --only <id>`.
 Its spec-check matrix fails only for failed codes or tool errors, and uploads the check records as
 `spec-checks-sc-<version>`. A separate **generated files (committed tree)** job runs provenance, lint, tables, catalog-index,
 and Workshop checks on a fresh checkout, without the matrix's newly written records. It reports stale file paths in the
@@ -222,7 +225,9 @@ page. Only an exact, cited pair in `data/conflicts.csv` exempts a conflict.
 
 The license guard in `runtime/license_guard.py` rejects GPL/AGPL PDF imports
 and workflow pip installs; keep its dependency list centralized. Use `pypdf`
-for text extraction. Offline parser tests do not require the PDF dependency.
+for text extraction, at the exact version in `requirements-proof.txt`: the table check reads text
+positions, and versions differ (6.4.1 and 7.3.0 split some MISUMI and HIWIN cells differently), so
+`table-check.yml` installs that same version. Offline parser tests do not require the PDF dependency.
 
 Before pushing a mapped generator's data change, maintainers run
 `tools/table-check --cache DIR` against their local catalog cache and commit the

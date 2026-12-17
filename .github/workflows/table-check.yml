@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install pypdf==6.4.1
+      - run: python -m pip install pypdf==7.3.0   # the version in requirements-proof.txt
       - name: Verify catalog pass records
         run: tools/table-check --verify
       - name: Catalog cache identity
