@@ -344,5 +344,39 @@ class OpenLoops(Case):
         self.assertEqual(sorted(len(l) for l in loops(es)), [4, 4])
 
 
+class BoundingBox(unittest.TestCase):
+    def slit_ring(self, ro=20.0, ri=10.0, w=1.58):
+        """A slit collar's end face: outer and bore arcs broken by a slit at the bottom, in one loop."""
+        ao, ai = math.asin(w / 2 / ro), math.asin(w / 2 / ri)
+        t0o, t0i = -PI / 2 + ao, -PI / 2 + ai
+        at = lambda r, t: (r * math.cos(t), r * math.sin(t))
+        return reply(arc((0, 0), ro, t0o, 2 * PI - 2 * ao), line(at(ro, -PI / 2 - ao), at(ri, -PI / 2 - ai)),
+                     arc((0, 0), ri, -PI / 2 - ai, -(2 * PI - 2 * ai)), line(at(ri, t0i), at(ro, t0o)))
+
+    def test_long_arc_reaches_its_true_extent(self):
+        # A slit collar of D1 = 40: sampling its outer arc at nine points gave a width of 38.42.
+        p = properties(self.slit_ring())
+        u0, u1, v0, v1 = p["bbox"]
+        self.assertAlmostEqual(u1 - u0, 40.0, places=9)
+        self.assertAlmostEqual(v1, 20.0, places=9)
+        self.assertAlmostEqual(v0, -math.sqrt(20.0 ** 2 - 0.79 ** 2), places=9)
+
+    def test_arc_extremes_stay_inside_its_sweep(self):
+        # A quarter arc from 10 to 80 degrees passes no axis: its box is set by its ends alone.
+        r, t0, sw = 5.0, math.radians(10), math.radians(70)
+        e = Edge(*[(r * math.cos(t), r * math.sin(t)) for t in (t0, t0 + sw, t0 + sw / 2)][:2],
+                 m=(r * math.cos(t0 + sw / 2), r * math.sin(t0 + sw / 2)))
+        us = [p[0] for p in e.extremes()]; vs = [p[1] for p in e.extremes()]
+        self.assertAlmostEqual(max(us), r * math.cos(t0), places=12)
+        self.assertAlmostEqual(max(vs), r * math.sin(t0 + sw), places=12)
+
+    def test_arc_through_an_axis_adds_that_extreme(self):
+        r = 5.0
+        e = Edge((r * math.cos(-0.3), r * math.sin(-0.3)), (r * math.cos(0.3), r * math.sin(0.3)), m=(r, 0.0))
+        self.assertAlmostEqual(max(p[0] for p in e.extremes()), r, places=12)
+        self.assertAlmostEqual(e.reversed().extremes()[0][0], r * math.cos(0.3), places=12)
+        self.assertAlmostEqual(max(p[0] for p in e.reversed().extremes()), r, places=12)
+
+
 if __name__ == "__main__":
     unittest.main()
