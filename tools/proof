@@ -7,7 +7,7 @@
         generator's src/proof.py, and writes DIR/index.html (default .proof/<CODE>/, which git ignores). --skip-build reuses
         DIR/build.json (no SolidCraft needed: page only). Writes index.html (every picture an inline PNG), proof.pdf (the page
         printed by a headless Chromium: what goes to the reviewer) and proof.png (the whole page as one picture). Needs
-        `pip install pypdf pypdfium2 pillow` and a Chromium or Chrome (CHROME=<path>; runtime/proof/render.py).
+        `pip install -r requirements-proof.txt` and a Chromium or Chrome (CHROME=<path>; runtime/proof/render.py).
         --public also writes the drawing-free proof (PROOF-<CODE>.md, shots/proof-<code>-*.png) into the generator folder: the numbers,
         our own pictures and this command, never the vendor's drawing. That is what is committed and shown in the PR.
         Without SolidCraft at hand: run the "proof build" workflow (.github/workflows/proof-build.yml) by hand on the branch with
@@ -63,7 +63,7 @@ def main():
         gen = registry.find(code)
     except ValueError as ex:
         raise SystemExit(str(ex))
-    from runtime.proof import folder
+    from runtime.proof import folder, dimension_rows
     out = Path(a.out or ROOT / ".proof" / folder(code)); out.mkdir(parents=True, exist_ok=True)
     if a.skip_build:
         b = json.loads((out / "build.json").read_text())
@@ -93,7 +93,7 @@ def main():
         drw["clip_mm"] = [sect(q) for q in drw[key]]
     has_png = dr.raster(pdf, d["page"], view, png)
     cmpd = cp.outline_distance(drw, props, d.get("exclude", ()))
-    rows = hook.dimensions(code, props, drw); ind = hook.independent(code, props, b); notes = hook.notes(code, props, drw)
+    rows = dimension_rows(hook, code, props, drw, b); ind = hook.independent(code, props, b); notes = hook.notes(code, props, drw)
     summary = {k: v for k, v in props.items() if k != "loops"}
     (out / "proof.json").write_text(json.dumps({"section": summary, "compare": cmpd, "dimensions": rows, "independent": ind, "notes": notes,
                                                 "drawing": {k: v for k, v in drw.items() if k not in ("segments", "all_paths_mm")}}, indent=1, default=str))
@@ -104,7 +104,7 @@ def main():
     print(render.pdf_png(pdf, out / "proof.png"))                   # the whole page as one picture, to look at before sending
     if a.public:
         from runtime.proof import public
-        cmd = f"SC_CLI=<solidcraft-cli> tools/proof {code}    # writes .proof/{folder(code)}/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)"
+        cmd = f"SC_CLI=<solidcraft-cli> tools/proof {code}    # writes .proof/{folder(code)}/proof.pdf (pip install -r requirements-proof.txt; a Chromium)"
         print(public.write(gen.dir, out, b, props, cmpd, rows, ind, notes, d, cmd))
 
 main()

@@ -18,6 +18,9 @@ tools/release --keep          # also keep the unpacked folder to look at
 tools/release --tag v<version> --notes dist/release-notes.md  # notes only, from committed tags
 ```
 
+- The release pull request may add `release-notes/v<version>.md`: what changed for users, in a few plain bullets (new
+  families, codes that moved, corrected catalog values). The notes open with it under "What changed", read from the tagged
+  commit; the per-generator version and code counts follow.
 - `library.toml` holds the library's id (`tangency-labs.part-generators`), name, license, description, tags and `version`.
   Bump `version` for every release; the tag is `v<version>`.
 - `tools/release` refuses when any packed code fails its spec check, when no generator is Checked, when the folder breaks the

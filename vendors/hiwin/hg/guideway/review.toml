@@ -1,0 +1,82 @@
+reviewer_kind = "ai"
+reviewer = "independent catalog review"
+author = "original generator contributor (identity unverified)"
+date = "2026-12-15"
+commit = "1cde85eafe5606c755444b010fdde2563626915c"
+sources_hash = "sha256:8e9233b2f21c46903984dc303e65618666d8fc9311e40950e3544f669bd75db5"
+method = "Read supplied PNG pages 22-23 and 37-43, checked PDF text and supplied extraction, compared retained cells with merged cells expanded, re-evaluated Eq.2.1; no geometry built. Row 90 vector estimates remain unverified."
+
+[[row]]
+id = 76
+verdict = "corrected"
+note = "p.23: all three forms and suffix vocabularies read; replaced unsupported I-IV range with matched Roman numerals without a printed upper bound. Parser conveniences and unsupported combinations are documented in GRAMMAR.md."
+
+[[row]]
+id = 77
+verdict = "corrected"
+note = "pp.38-39 tables (1)-(2): envelopes, patterns and C/H lengths agree, including merged cells; citation now includes HGL."
+
+[[row]]
+id = 78
+verdict = "corrected"
+note = "pp.38-39: nominal threads and depths agree; citation now includes the distinct HGL M4x4 and M6x6 depths."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "pp.40-42 tables (3)-(5): all retained envelope and mounting-pattern cells agree across A/B/C and both load classes."
+
+[[row]]
+id = 80
+verdict = "agree"
+note = "pp.40,42: nominal M5 through M16 agree; front views distinguish T1 and T2 hole extents."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "p.41: through diameters 4.5,6,7,9,9,11,14,16 mm agree; front view shows T2 boss."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "pp.38-42: WR,HR,D,h,d,P,E and bolt cells agree for every retained family/load row; dimensions mm, rail masses kg/m."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "p.43: all eight WR,HR,S,h,P,E and mass rows agree; nominal S retained, helical pitch omitted."
+
+[[row]]
+id = 84
+verdict = "corrected"
+note = "p.37: standard Es and P agree; Eq.2.1 independently re-evaluated for all 68 printed L(n) pairs. Corrected note: Es lower bound is a generator policy, not a printed minimum."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "p.37: all eight maximum lengths are 4000 mm; note 4 limits stainless HGR15/20/25 to 2000 mm."
+
+[[row]]
+id = 86
+verdict = "agree"
+note = "p.23 note 5: stainless HG15C, HG20C, HG25C agrees with params.csv; heavy-load class only."
+
+[[row]]
+id = 87
+verdict = "agree"
+note = "pp.38-43: W,L,H,H1,WR,HR define envelope differences H-H1 and HR-H1; simplified channel and omitted raceways are expressly approximate, not drawing compliance."
+
+[[row]]
+id = 88
+verdict = "agree"
+note = "No printed source claimed: 10 mm is explicitly an illustration choice, including the assembly fit restriction."
+
+[[row]]
+id = 89
+verdict = "agree"
+note = "pp.38-42 front views and tables: every retained T,T1,T2 cell agrees; p.39 HGL T included; empty T1/T2 cells are not invented dimensions."
+
+[[row]]
+id = 90
+verdict = "unreadable"
+note = "pp.38,42 drawings are readable, but the claimed 0.305/0.697 mm vector readings and scale/half-stroke derivation were not independently reproduced. No printed cells support these estimates. Approximate appearance only; do not treat as independently verified measurements."

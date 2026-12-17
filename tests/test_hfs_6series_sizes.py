@@ -181,7 +181,7 @@ class Codes(unittest.TestCase):
                 self.assertIn("the slot floor is flat as drawn", e.description)
                 self.assertIn(f"{e.spec.w:g}", e.description)
         e = ext.parse("HFS6-3090-500")
-        self.assertEqual((e.material, e.surface), ("A6N01SS-T5", "Clear anodize"))
+        self.assertEqual((e.material, e.surface), ("A6N01SS-T5", "Clear Anodize"))
 
     def test_the_sizes_still_refused_as_not_modelled(self):
         self.assertEqual(ext.NOT_YET[6], set())

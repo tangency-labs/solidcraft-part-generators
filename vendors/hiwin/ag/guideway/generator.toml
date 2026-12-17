@@ -1,6 +1,6 @@
 id = "hiwin.ag.guideway"
 name = "HIWIN AG angle linear guideway"
-version = "0.1.6"
+version = "0.1.7"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "AG25H2R460/R460Z0PII"
