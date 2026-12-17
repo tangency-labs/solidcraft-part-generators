@@ -1,0 +1,16 @@
+key,bore,outside,lengths,source,page,front_r,front_e,front_rc,back_r,back_e,back_rc,guide_l,note
+SHTNZ16,16,22,25|30|35|40,S450,450,1.25,1.25,9.2625,1.25,1.25,9.2625,1.75,front: R1.25 E1.25; flat >= 0.2 mm; midpoint; back: R1.25 E1.25; flat >= 0.2 mm; midpoint
+SHTNZ20,20,28,30|35|40|50,S450,450,1.25,1.25,11.26525,1.25,1.25,11.26525,1.75,front: R1.25 E1.25; flat >= 0.2 mm; midpoint; back: R1.25 E1.25; flat >= 0.2 mm; midpoint
+SHTNZ25,25,33,30|35|40|50|60,S450,450,1.25,1.25,13.76525,1.25,1.25,13.76525,1.75,front: R1.25 E1.25; flat >= 0.2 mm; midpoint; back: R1.25 E1.25; flat >= 0.2 mm; midpoint
+SHTNZ30,30,38,35|40|50|60|70,S450,450,1.25,1.25,16.26525,1.25,1.25,16.26525,1.75,front: R1.25 E1.25; flat >= 0.2 mm; midpoint; back: R1.25 E1.25; flat >= 0.2 mm; midpoint
+MPTNZ16,16,22,20|25|30|35|40,S447,447,2,5,10.57233417,2,3,10.2196802,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNZ20,20,28,25|30|35|40|50,S447,447,2,5,12.57508417,2,3,12.2224302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNZ25,25,33,30|35|40|50|60,S447,447,2,5,15.07508417,2,3,14.7224302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNZ30,30,38,35|40|50|60|70,S447,447,2,5,17.57508417,2,3,17.2224302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNZ35,35,44,50|60|70,S447,447,2,5,20.07858417,2,3,19.7259302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNZ40,40,50,60|70|80,S447,447,2,5,22.57858417,2,3,22.2259302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNZ50,50,62,70|80|100,S447,447,2,5,27.57858417,2,3,27.2259302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNP16,16,22,25|30|35|40,S447,447,2,5,10.56558417,2,3,10.2129302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNP20,20,28,30|35|40,S447,447,2,5,12.56658417,2,3,12.2139302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNP25,25,33,30|35|40,S447,447,2,5,15.06658417,2,3,14.7139302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
+MPTNP30,30,38,35|40|50,S447,447,2,5,17.56658417,2,3,17.2139302,2,front: R2 E5; flat >= 0.2 mm; midpoint; back: R2 E3; flat >= 0.2 mm; midpoint
