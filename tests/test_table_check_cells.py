@@ -85,6 +85,18 @@ class CellOptionsTests(unittest.TestCase):
                 self.assertTrue(compare([dict(model='A', value='0.013')],
                                         printed, spec, 'test'))
 
+    def test_overhanging_header_still_refuses_genuinely_empty_cell(self):
+        spec, cells, rules = self.overhanging_header()
+        # Row B has its own drawn value cell (60..70) with no text in it.
+        cells = cells + [(10, 65, 'B')]
+        rules = rules + [(50, 90, 60), (0, 50.25, 62)]
+        spec['row_pattern'] = '[AB]'
+        for multiline in (False, True):
+            with self.subTest(multiline=multiline):
+                spec['rules'] = {'value': {'multiline': True}} if multiline else {}
+                with self.assertRaisesRegex(ValueError, 'empty ruled cell'):
+                    table_rows(cells, spec, rules)
+
     def test_rule_inside_value_column_still_refuses_crossing(self):
         spec, cells, rules = self.overhanging_header()
         for multiline in (False, True):
