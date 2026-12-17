@@ -1,6 +1,7 @@
 QEH25CBZAC	pp.116–118: square blocks have top mounting A only
 QEH40CAZAC	p.108: size must be 15, 20, 25, 30 or 35
 QEH25CAZBC	p.108: block preload is Z0/ZA; assembly also permits ZB
+QEH15CA1R2020ZAPM	p.56 note 4: a stainless steel size 15 rail is at most 2000 mm long
 QEH25CAZACM	p.108 note 4: stainless steel is available for QE15 only
 QEW15CAZAC+RC	p.108: RC requires a rail
 QEW15CAZAC+ZZ+DD	p.113: choose one dust protection option
