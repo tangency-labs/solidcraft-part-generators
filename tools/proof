@@ -63,7 +63,7 @@ def main():
         gen = registry.find(code)
     except ValueError as ex:
         raise SystemExit(str(ex))
-    from runtime.proof import folder
+    from runtime.proof import folder, dimension_rows
     out = Path(a.out or ROOT / ".proof" / folder(code)); out.mkdir(parents=True, exist_ok=True)
     if a.skip_build:
         b = json.loads((out / "build.json").read_text())
@@ -93,7 +93,7 @@ def main():
         drw["clip_mm"] = [sect(q) for q in drw[key]]
     has_png = dr.raster(pdf, d["page"], view, png)
     cmpd = cp.outline_distance(drw, props, d.get("exclude", ()))
-    rows = hook.dimensions(code, props, drw); ind = hook.independent(code, props, b); notes = hook.notes(code, props, drw)
+    rows = dimension_rows(hook, code, props, drw, b); ind = hook.independent(code, props, b); notes = hook.notes(code, props, drw)
     summary = {k: v for k, v in props.items() if k != "loops"}
     (out / "proof.json").write_text(json.dumps({"section": summary, "compare": cmpd, "dimensions": rows, "independent": ind, "notes": notes,
                                                 "drawing": {k: v for k, v in drw.items() if k not in ("segments", "all_paths_mm")}}, indent=1, default=str))
