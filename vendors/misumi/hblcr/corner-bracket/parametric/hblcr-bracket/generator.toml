@@ -1,0 +1,17 @@
+format = "solidcraft-generator/2"
+id = "hblcr-bracket"
+name = "MISUMI HBLCR5 three-way corner bracket"
+license = "CC0-1.0"
+model = "hblcr-bracket.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HBLCR5-B", "HBLCR5-S"] }
+
+[[template]]
+pattern = '{part_type}'
+
+[rows."HBLCR5"]
+source = "S1"
+page = "2019 US p.2703"
+status = "needs_review"
+note = "Printed outline and hole labels; hole positions, depths, hollow inside, cap and screws are appearance or separate items"
