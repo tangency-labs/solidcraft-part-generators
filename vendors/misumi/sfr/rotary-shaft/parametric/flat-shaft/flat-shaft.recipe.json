@@ -2,7 +2,7 @@
 {"command": "parameters.add", "params": {"name": "size_code", "expression": "5", "unit": "text", "comment": "Shaft diameter D"}},
 {"command": "parameters.add", "params": {"name": "length", "expression": "60", "unit": "mm", "comment": "Catalog length L"}},
 {"command": "parameters.add", "params": {"name": "fc", "expression": "1", "unit": "mm", "comment": "Distance FC from the end face to the start of the set screw flat"}},
-{"command": "parameters.add", "params": {"name": "g", "expression": "20", "unit": "mm", "comment": "Set screw flat length G"}},
+{"command": "parameters.add", "params": {"name": "flat_g", "expression": "20", "unit": "mm", "comment": "Set screw flat length G"}},
 {"command": "parameters.add", "params": {"name": "shank_d", "expression": "5", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "chamfer", "expression": "0.5", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "flat_h", "expression": "0.5", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
@@ -12,9 +12,9 @@
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.revolve", "params": {"sketch": "ShaftProfile", "axis": "X", "angle": "360 deg", "name": "ShaftRevolve", "body_name": "Shaft"}},
 {"command": "sketch.create", "params": {"plane": "XY", "name": "FlatSection"}},
-{"command": "sketch.line", "params": {"points": [["fc", "shank_d/2-flat_h"], ["fc+g", "shank_d/2-flat_h"], ["fc+g", "shank_d/2+1"], ["fc", "shank_d/2+1"]], "closed": true}},
+{"command": "sketch.line", "params": {"points": [["fc", "shank_d/2-flat_h"], ["fc+flat_g", "shank_d/2-flat_h"], ["fc+flat_g", "shank_d/2+1"], ["fc", "shank_d/2+1"]], "closed": true}},
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.extrude", "params": {"distance": "shank_d+2", "direction": "symmetric", "operation": "cut", "name": "SetScrewFlat"}},
-{"command": "config.configure", "params": {"params": ["size_code", "length", "fc", "g", "shank_d", "chamfer", "flat_h"], "features": []}},
+{"command": "config.configure", "params": {"params": ["size_code", "length", "fc", "flat_g", "shank_d", "chamfer", "flat_h"], "features": []}},
 {"command": "config.row", "params": {"name": "D5", "values": {"param:shank_d": "5", "param:chamfer": "0.5", "param:flat_h": "0.5"}}}
 ]}
