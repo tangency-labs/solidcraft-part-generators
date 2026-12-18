@@ -1,0 +1,41 @@
+id = "misumi.gpa.timing-pulley"
+name = "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "GPA20GT2060-A-H5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Timing pulley", "GT2 pulley", "2GT pulley", "GPA", "Voron"]
+keywords = ["timing pulley", "GT2", "2GT", "2 mm pitch", "belt pulley", "flanged pulley", "20 tooth", "20T", "5 mm bore", "Voron"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "gpa-pulley"
+generator  = "gpa-pulley"
+pattern    = '^GPA(?P<teeth>\d{2})GT2(?P<width>040|060|090)-(?P<shape>[AB])-H(?P<bore>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { teeth = "{teeth}", width = "{width}", shape = "{shape}", bore = "{bore}" }
+examples          = ["GPA20GT2060-A-H5", "GPA20GT2090-A-H5", "GPA32GT2060-A-H8"]
+negative_examples = ["GPA20GT2060", "GPA20GT2060-A", "GPA20GT2050-A-H5"]
+
+[inputs]
+teeth = { min = 14, max = 60 }
+width = { choices = ["040", "060", "090"] }
+shape = { choices = ["A", "B"] }
+bore  = { min = 3, max = 29 }
+
+[guarantee]
+not_guaranteed = [
+  "The teeth are not modeled: the tooth zone is a plain cylinder at the printed O.D. over the printed belt-width length A (appearance, approximate). The printed tooth groove shape, the 2 mm pitch and the tooth count are not drawn; the pitch diameter P.D. is in the part properties and is not a separate feature.",
+  "The flange is a straight 1.0 mm disc of the printed diameter F at each end, with the printed 1.65 mm from its outer face to the tooth zone (appearance, approximate); the slanted flange rim and its edge rounds are not modeled. The body diameter E is a plain cylinder between the flanges and the tooth zone.",
+  "Only the A shape (flanged, no hub) with the H round hole bore in whole millimeters is offered. The B shape with a hub, the P, N, C, V, F and Y bore specifications, set screws and tapped holes, the inch bores, the 4.5 and 6.35 mm bores and every alteration (hub shortening, flange cuts, side holes) are outside this generator. A B shape code is refused as not modeled.",
+  "Teeth counts and bores are only those the 2019 US catalog prints for the A shape with H round holes: 14, 15, 16, 18, 20, 21, 22, 24, 25, 26, 28, 30, 32, 34, 36, 38, 40, 44, 48, 50 and 60 teeth. The 16 tooth pulley has no 5 mm bore on the page, and 80 teeth is not printed at all.",
+  "Mass, surface finish (clear anodize) and material are stated in the part properties and are not modeled."
+]

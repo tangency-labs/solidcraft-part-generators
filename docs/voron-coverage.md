@@ -32,7 +32,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 
 | BOM item | Builds using it | This library |
 |---|---|---|
-| GT2 20T pulley, 5 mm bore, 6 mm wide | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
+| GT2 20T pulley, 5 mm bore, 6 mm wide | V0.2, V2.4, Trident, Switchwire, Legacy | `misumi.gpa.timing-pulley` (GPA20GT2060-A-H5) |
 | GT2 open belt, 6 mm wide (cut to length) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
 | M2x10 self-tapping screw | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
 | M3 heat-set insert (M3x5x4) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
@@ -57,7 +57,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | M5x40 SHCS | V2.4, Switchwire, Legacy | `misumi.cb.cap-screw` (CB5-40) |
 | MGN12H linear rail with one carriage | V2.4, Trident, Switchwire | `hiwin.mg.rail-set` (MGN12H1R…); `ldo.mgn.rail-set` (SLR12H, LDO-MGN12H) |
 | Rubber foot | V0.2, Trident, Switchwire | not yet |
-| GT2 20T toothed idler, 5 mm bore, 6 mm wide | V2.4, Trident | not yet |
+| GT2 20T toothed idler, 5 mm bore, 6 mm wide | V2.4, Trident | not yet: the MISUMI US page prints 2GT idlers with a 5 mm bore only for 30 teeth |
 | M3 hammer-head T-nut | V2.4, Trident | `misumi.hnt.nut` (HNTT5-3; slot 6, 2020) |
 | M3 Washer | V2.4, Trident | `misumi.lbnr.nut-washer-shim` (`PWF3`) |
 | M3x10 FHCS | V2.4, Trident | `misumi.cb.cap-screw` (SFB3-10) |
@@ -80,10 +80,10 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | Die spring 8x4x20 mm | V0.2 | not yet |
 | F623-RS Bearing | V0.2 | `misumi.brg.ball-bearing` (`FL623ZZ`: 3 x 10 x 4, flange 11.5 x 1; MISUMI prints metal shields, not the rubber seal of the RS) |
 | GE5C Spherical Bearing | Trident | not yet: the 2019 US catalog prints no spherical plain bearing table |
-| GT2 16T pulley, 5 mm bore, 6 mm wide | V2.4 | not yet |
-| GT2 20T pulley, 5 mm bore, 9 mm wide | V2.4 | not yet |
-| GT2 20T toothed idler, 5 mm bore, 9 mm wide | V2.4 | not yet |
-| GT2 80T pulley, 5 mm bore, 6 mm wide | V2.4 | not yet |
+| GT2 16T pulley, 5 mm bore, 6 mm wide | V2.4 | not yet: the MISUMI US page prints only 3 and 4 mm bores for 16 teeth |
+| GT2 20T pulley, 5 mm bore, 9 mm wide | V2.4 | `misumi.gpa.timing-pulley` (GPA20GT2090-A-H5) |
+| GT2 20T toothed idler, 5 mm bore, 9 mm wide | V2.4 | not yet: the MISUMI US page prints 2GT idlers with a 5 mm bore only for 30 teeth |
+| GT2 80T pulley, 5 mm bore, 6 mm wide | V2.4 | not yet: the MISUMI US page stops at 60 teeth |
 | GT2 closed belt loop, 6 mm wide, 188 mm | V2.4 | not yet |
 | GT2 open belt, 9 mm wide (cut to length) | V2.4 | not yet |
 | LM8LUU Linear Bearing | Legacy | `misumi.lmu.linear-bushing` (`LMUW8`: 8 x 15 x 45, the double bushing; the single `LMU8` is the 24 mm LM8UU) |

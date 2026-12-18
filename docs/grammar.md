@@ -60,3 +60,18 @@ the printed list), the stainless SB, SBR, SFL and SMFL, single shielded, rubber 
 
 Refused: any other shaft diameter (the refusal names the printed list), and every suffixed or flanged version (LMU-N, LMUF,
 LMUR, LMUM, SLMU and the rest).
+
+## misumi.gpa.timing-pulley
+
+`GPA{teeth}GT2{belt}-{shape}-H{d}`, for example `GPA20GT2060-A-H5` or `GPA32GT2060-A-H8`. Source: MISUMI FA catalog 2019 US,
+p.1340 (High Torque Timing Pulleys, 2GT Type).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| teeth | 14, 15, 16, 18, 20, 21, 22, 24, 25, 26, 28, 30, 32, 34, 36, 38, 40, 44, 48, 50, 60 | the 2GT dimension table |
+| belt | 040, 060, 090 (GT2040, GT2060, GT2090: 4, 6 and 9 mm belts) | Belt Nominal Width table |
+| shape | A (B is read and refused as not modeled) | the shape drawings |
+| d | the whole-millimeter bores of the A shape, H round hole selection list for that tooth count | the 2GT selection table |
+
+Refused: any tooth count, belt or bore the page does not print (the refusal names the printed list), the B shape, and every other
+bore specification (P, N, C, V, F, Y).
