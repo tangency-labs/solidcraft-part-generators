@@ -1,0 +1,143 @@
+# Product table of the 2019 US page 2703 (right half of 2019_US_2702.pdf).
+# Drawing labels (19, 18, 3-5.1, 2-10, cap 20, 30, 2) are not table cells; they are listed under [[unchecked]].
+
+[[table]]
+csv = "data/product.csv"
+source = "S1"
+page = 2703
+pdf_page = 1
+key_template = "{key}-B"
+row_pattern = 'HBLCR5-B'
+key_header = "Part Number"
+region = [612, 421, 851, 475]
+header_y = [460, 470]
+body_y = [436, 446]
+body_x = [670, 700]
+shared_distance = 12
+[table.columns]
+mass_g = "Mass"
+
+[[table]]
+csv = "data/product.csv"
+source = "S1"
+page = 2703
+pdf_page = 1
+key_template = "{key}-B"
+row_pattern = 'HBLCR5-B'
+key_header = "Part Number"
+region = [612, 421, 851, 475]
+header_y = [460, 470]
+body_y = [436, 446]
+body_x = [708, 760]
+shared_distance = 12
+[table.columns]
+screw = "Screw"
+
+[[table]]
+csv = "data/product.csv"
+source = "S1"
+page = 2703
+pdf_page = 1
+key_template = "{key}-B"
+row_pattern = 'HBLCR5-B'
+key_header = "Part Number"
+region = [612, 421, 851, 475]
+header_y = [460, 470]
+body_y = [436, 446]
+body_x = [770, 790]
+shared_distance = 12
+[table.columns]
+screw_qty = "Qty."
+
+[[table]]
+csv = "data/product.csv"
+source = "S1"
+page = 2703
+pdf_page = 1
+key_template = "{key}-B"
+row_pattern = 'HBLCR5-B'
+key_header = "Part Number"
+region = [612, 421, 851, 475]
+header_y = [460, 470]
+body_y = [436, 446]
+body_x = [815, 845]
+shared_distance = 12
+[table.columns]
+load_n = "Allowable Load"
+
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "width_x"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "depth_y"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "height_z"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "access_hole_d"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "access_hole_qty"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "screw_hole_d"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "screw_hole_qty"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/cap.csv"
+column = "edge"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/cap.csv"
+column = "across_corners"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/cap.csv"
+column = "wall"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "cap_color"
+reason = "printed in the drawing heading (Cap: Black, Cap: Gray), not a table cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "bracket_material"
+reason = "printed in the material table at the top of the page, not the product table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "cap_material"
+reason = "printed in the material table at the top of the page, not the product table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "size"
+reason = "the 5 of the HFS5 series named in the heading"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "value"
+reason = "not printed: appearance"
+
