@@ -14,7 +14,6 @@ shots  = "shots"
 labels   = ["Linear bushing", "Linear ball bushing", "LMU", "LMUW", "Voron"]
 keywords = ["linear bushing", "linear bearing", "ball bushing", "LM8LUU", "LM8UU", "shaft", "Voron"]
 vendor   = "MISUMI"
-coexists = ["misumi.lb.linear-bushing"]
 
 [[declares.matches]]
 id         = "linear-bushing"
