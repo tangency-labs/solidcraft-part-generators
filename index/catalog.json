@@ -720,6 +720,114 @@
    "sources_hash": "sha256:11fbd91c264ac6acbcc4804b139cf5731ab496346b77b0c7edf60eb6a50228b7"
   },
   {
+   "id": "misumi.cb.cap-screw",
+   "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Socket head cap screw",
+    "Button head cap screw",
+    "Flat head cap screw",
+    "CB",
+    "BCB",
+    "FB",
+    "SFB",
+    "Voron"
+   ],
+   "keywords": [
+    "cap screw",
+    "SHCS",
+    "BHCS",
+    "FHCS",
+    "hex socket",
+    "socket head",
+    "button head",
+    "flat head",
+    "countersunk",
+    "M3",
+    "Voron"
+   ],
+   "prefixes": [
+    "BCB",
+    "CB",
+    "FB",
+    "SFB",
+    "PACK-SFB"
+   ],
+   "valid_codes": 68,
+   "matches": [
+    {
+     "id": "cb-screw",
+     "generator": "cb-screw",
+     "pattern": "^CB(?P<size>\\d{1,2})-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "CB3-12",
+      "CB8-40",
+      "CB2-8"
+     ],
+     "negative_examples": [
+      "CB3",
+      "CB3-",
+      "BCB3-12"
+     ]
+    },
+    {
+     "id": "bcb-screw",
+     "generator": "bcb-screw",
+     "pattern": "^BCB(?P<size>\\d{1,2})-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "BCB3-8",
+      "BCB4-10",
+      "BCB8-50"
+     ],
+     "negative_examples": [
+      "BCB3",
+      "BCBFB6-15",
+      "CB3-8"
+     ]
+    },
+    {
+     "id": "flat-screw",
+     "generator": "flat-screw",
+     "pattern": "^(?P<type>FB|SFB|PACK-SFB)(?P<size>\\d{1,2})-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "FB4-10",
+      "SFB3-6",
+      "PACK-SFB2-6"
+     ],
+     "negative_examples": [
+      "SFB3",
+      "FBX4-10",
+      "PACK-FB4-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cb/cap-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:98b59ac25ce9f5b6a0ddffcea3fe263660d69d6cf585138daa901db0ff2b10f5"
+  },
+  {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
    "version": "0.1.5",
@@ -772,7 +880,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.18.0",
+   "version": "0.19.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -905,7 +1013,7 @@
     "KHFSY8",
     "EFSB6"
    ],
-   "valid_codes": 530,
+   "valid_codes": 532,
    "matches": [
     {
      "id": "hfs5-2020",

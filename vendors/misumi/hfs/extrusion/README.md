@@ -39,10 +39,10 @@ The generator has four pieces. Read them in this order.
 | type | `HFS5` `HFSB5` `CAF5` `HFSY5` (2020 only: p.530 lists no `HFSY5`; 2060, 2080, 4060 and 4080: `HFS5` only, p.2688): material and finish only, the section is the same. Other 5 series types of the catalog (`NFSF5`, `HFST5`, `HFSR5` ...) are different sections and are refused as not modeled. `NFS5` and `NFSB5` (the same sections in A6063S) are in the 2014 catalog only: they are refused as not sold on MISUMI US, and the message names the `HFS5` or `HFSB5` to use | S1 p.529 |
 | length | 50 to 4000 mm in 0.5 mm steps; tolerance ±0.5, or ±0.2 with `SC` (L ≤ 1500) | S1 p.529, S5 |
 | `LTP` / `RTP` / `TPW` | end tapping, left / right / both ends: M5, depth 15, in each bore (one on the 2020, two on the 2040, four on the 4040, three on the 2060, four on the 2080, four on the 4060, four on the 4080; the 2525 and 2550: M8, depth 24, one hole on the 2525 and two on the 2550) | S2 p.757 |
-| `<L\|R><C\|W\|E><H\|V>` | wrench access holes at the left or right end: one, two or three holes, horizontal or vertical. First hole 10 mm from the end, then 20, then 20; diameter 7.35 | S3 p.759 |
+| `<L\|R><C\|W\|E><H\|V\|P>` | wrench access holes at the left or right end: one, two or three holes, horizontal, vertical or crisscross. Crisscross (`P`) drills both directions at the same positions, as the p.759 drawings of LCP, LWP and LEP show. First hole 10 mm from the end, then 20, then 20; diameter 7.35 | S3 p.759 |
 | `FL` / `FR` | moves that end's wrench holes 3 mm toward the end; only together with a wrench hole code for that end | S5 p.755, S3 p.760 |
 | `SC` | high precision cut: tolerance only, no geometry | S5, S2 |
-| refused, with a message | `LHP` / `RHP` / `HPW` heli-coil tapping, `CW` chamfer, `P` (crisscross) wrench holes, 45 degree cuts and the other S5 alterations; wrench codes on the 2040, 4040, 2060 and 2080; the 6 series types and sizes other than the 3030 | S2, S3, S5 |
+| refused, with a message | `LHP` / `RHP` / `HPW` heli-coil tapping, `CW` chamfer, `AV<n>` added wrench holes, 45 degree cuts and the other S5 alterations; wrench codes on the 2040, 4040, 2060 and 2080; the 6 series types and sizes other than the 3030 | S2, S3, S5 |
 
 `generator.toml` holds the code template, `[K:fixed]{part_type}-{profile}[-{length}][-{alts}]`. `generator.rhai`
 (`resolve`) checks the fields against `tables/` and returns the configuration row (`2020`) and the parameter values: `length`,
@@ -308,7 +308,7 @@ convention as SolidCraft's own tapped hole.
 `src/ext.py` reads the code into what the part must be, from `data/` only; it shares nothing with the reader or the design.
 `src/check.py` measures the part SolidCraft inserted: the bounding box; slot mouth, cavity, lip, depth and core; the groove's
 two flank planes (45 degrees on the 2014 profiles, the printed 120 degrees included on the 2060 and 2080), depth and width; the bores, the corner and lip-tip rounds; each thread's designation, depth and pilot
-diameter; each wrench hole's diameter and position; on the 2040, 2060 and 2080 also the core, the leg, the cavity's width, height and wall length and the
+diameter; each wrench hole's diameter and position (for a crisscross `P` code, the horizontal and the vertical holes each on their own); on the 2040, 2060 and 2080 also the core, the leg, the cavity's width, height and wall length and the
 depth of every slot; and the section area, mass per meter and moments against the printed
 table (area within 0.3 %, moments within 1 %, mass within half a unit of the printed digit). SolidCraft's own inertia tensor of a plain
 bar is compared with the printed moments up to 1000 mm only: for longer bars it drifts (on 0.57.0, 2040: -0.6 % at 1000 mm, -2.1 % at
@@ -500,3 +500,8 @@ is retained and the proof now uses the US drawing. Printed area 2962 mm2
 The pooled A6N01SS-T5 density is 2.704 g/cm3 after removing unlisted rows;
 no model area enters that calculation. Fresh SolidCraft checks and public
 proofs are required for this version; older check records are historical.
+
+Crisscross wrench holes (0.19.0): `LCP` / `LWP` / `LEP` and `RCP` / `RWP` / `REP` were refused because the p.759 text names them
+"crisscross" without saying how. The drawings on the same page settle it: each shows a hole in a horizontal and a hole in a
+vertical slot at every H / J / K position, so `P` drills both directions at the same positions. Only codes that were refused
+now build; the `H` and `V` codes keep their model and their check rows.

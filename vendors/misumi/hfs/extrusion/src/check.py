@@ -452,16 +452,21 @@ def check(e, sc, out):
     for side in e.wrench:
         xs = ext.wrench_positions(e, side)
         d = e.wrench_d
-        axis = (0, 1, 0) if e.wrench[side]["orient"] == "H" else (0, 0, 1)
-        hs = [(rr, o, a) for rr, cylinders in g.items() for (o, a) in cylinders if abs(abs(a[1]) - axis[1]) < 1e-6 and abs(abs(a[2]) - axis[2]) < 1e-6
-              and (o[0] < L / 2 if side == "L" else o[0] > L / 2)]      # this end's holes only (the other end may use the same axis)
-        diameters = [2 * rr for rr, _, _ in hs]
-        # Report the worst measured diameter, so an extra wrong bore cannot hide.
-        actual = max(diameters, key=lambda value: abs(value - d)) if diameters else None
-        R.num(f"wrench {side}: diameter", d, actual, 0.001, "S3 p.759 'd'")
-        got_x = uniq([o[0] for rr, o, a in hs])
-        R.eq(f"wrench {side}: hole count", len(xs), len(got_x), "S3 p.759 rows")
-        for i, (sx, gx) in enumerate(zip(sorted(xs), got_x)):
-            R.num(f"wrench {side}: hole {i + 1} position", sx, gx, 0.005, "S3 p.759 H/J/K from the end")
+        orient = e.wrench[side]["orient"]
+        # P (crisscross) drills both directions at the same positions (S3 p.759 drawings); each direction is checked on its own.
+        for name, axis in (("H", (0, 1, 0)), ("V", (0, 0, 1))):
+            hs = [(rr, o, a) for rr, cylinders in g.items() for (o, a) in cylinders if abs(abs(a[1]) - axis[1]) < 1e-6 and abs(abs(a[2]) - axis[2]) < 1e-6
+                  and (o[0] < L / 2 if side == "L" else o[0] > L / 2)]      # this end's holes only (the other end may use the same axis)
+            label = f"wrench {side}" if orient != "P" else f"wrench {side} {'horizontal' if name == 'H' else 'vertical'}"
+            if orient not in (name, "P"):
+                continue
+            diameters = [2 * rr for rr, _, _ in hs]
+            # Report the worst measured diameter, so an extra wrong bore cannot hide.
+            actual = max(diameters, key=lambda value: abs(value - d)) if diameters else None
+            R.num(f"{label}: diameter", d, actual, 0.001, "S3 p.759 'd'")
+            got_x = uniq([o[0] for rr, o, a in hs])
+            R.eq(f"{label}: hole count", len(xs), len(got_x), "S3 p.759 rows")
+            for i, (sx, gx) in enumerate(zip(sorted(xs), got_x)):
+                R.num(f"{label}: hole {i + 1} position", sx, gx, 0.005, "S3 p.759 H/J/K from the end")
     R.eq("part number metadata", e.code, (cm.get("metadata") or cm).get("part_number"), "-")
     return R

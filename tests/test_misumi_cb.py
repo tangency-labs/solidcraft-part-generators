@@ -1,0 +1,225 @@
+"""MISUMI CB, BCB, FB, SFB and PACK-SFB cap screws: the printed values, the check, the recipe rows, the code reader."""
+import csv
+import dataclasses
+import importlib.util
+import json
+import math
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+GEN = ROOT / 'vendors/misumi/cb/cap-screw'
+sys.path.insert(0, str(ROOT))
+spec = importlib.util.spec_from_file_location('misumi_cb_catalogue', GEN / 'src/catalogue.py')
+cat = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = cat
+spec.loader.exec_module(cat)
+
+DESIGNS = {'cb-screw': ('CB',), 'bcb-screw': ('BCB',), 'flat-screw': ('FB', 'SFB', 'PACK-SFB')}
+
+
+def load_check():
+    from runtime import registry
+    generator = [g for g in registry.generators() if g.id == 'misumi.cb.cap-screw'][0]
+    return generator.module('check')
+
+
+def reader(code):
+    """Mirror the three generator.rhai readers from their generated tables only: (part number, row, parameters)."""
+    from runtime import fieldtemplate
+    from runtime.table import read_csv
+    for design, types in DESIGNS.items():
+        pkg = GEN / 'parametric' / design
+        match = fieldtemplate.load(pkg).match(code)
+        if match is None:
+            continue
+        f = match[1]
+        typ = f.get('part_type') or types[0]
+        screws = {r['key']: r for r in read_csv(pkg / 'tables/screws.csv')}
+        kinds = {r['key']: r for r in read_csv(pkg / 'tables/types.csv')}
+        size = str(f['size_code'])
+        key = typ.replace('-', '') + size
+        page = str(kinds[typ]['page'])
+        if key not in screws:
+            raise ValueError(f"{typ}{size}: not offered here; this generator models {typ} in {kinds[typ]['sizes_text']} "
+                             f"(2019 US catalog p.{page})")
+        listed = str(screws[key]['lengths']).split('|')
+        requested = str(f['length'])
+        if requested not in listed:
+            raise ValueError(f"{typ}{size}-{requested}: {requested} mm is not a listed length (2019 US catalog p.{page}); "
+                             f"listed: {', '.join(listed)}")
+        return f'{typ}{size}-{requested}', key, int(requested)
+    raise ValueError('no template matches')
+
+
+def python(code):
+    p = cat.parse(code)
+    return p.code, p.key, p.length
+
+
+def measurement(part):
+    """What inspect.measure and model.faces report for a screw built to `part`'s numbers."""
+    a = part.A_max
+    flat = part.part_type in ('FB', 'SFB', 'PACK-SFB')
+    tip = part.length - part.B if flat else part.length
+    faces = [{'cylinder': {'radius': part.size / 2, 'origin': [0, 0, 0], 'axis': [1, 0, 0]}}]
+    for k in range(6):
+        angle = math.radians(60 * k + 30)
+        faces.append({'plane_normal': [0, math.cos(angle), math.sin(angle)],
+                      'centroid': [-part.B / 2, part.E / 2 * math.cos(angle), part.E / 2 * math.sin(angle)]})
+    body = {'closed': True, 'bbox': {'min': [-part.B, -a / 2, -a / 2], 'max': [tip, a / 2, a / 2]}}
+    return {'bodies': [body]}, faces
+
+
+class PrintedValues(unittest.TestCase):
+    def test_drawing_values(self):
+        """Pinned to the printed tables: key -> (A min, A max, E, B)."""
+        printed = {'CB2': (3.8, 3.8, 2, 1.5), 'CB3': (5.5, 5.5, 3, 2.5), 'CB4': (7, 7, 4, 3), 'CB5': (8.5, 8.5, 5, 4),
+                   'CB6': (10, 10, 6, 5), 'CB8': (13, 13, 8, 6),
+                   'BCB3': (5.7, 5.7, 1.65, 2), 'BCB4': (7.6, 7.6, 2.2, 2.5), 'BCB5': (9.5, 9.5, 2.75, 3),
+                   'BCB6': (10.5, 10.5, 3.3, 4), 'BCB8': (14.0, 14.0, 4.4, 5),
+                   'FB4': (8, 8, 2.3, 2.5), 'FB5': (10, 10, 2.8, 3),
+                   'SFB3': (5.54, 6.72, 1.86, 2), 'SFB4': (7.53, 8.96, 2.48, 2.5), 'SFB5': (9.43, 11.2, 3.1, 3),
+                   'PACKSFB2': (3.7, 4.0, 1.2, 1.3)}
+        self.assertEqual(sorted(cat.SCREWS), sorted(printed))
+        for key, values in printed.items():
+            row = cat.SCREWS[key]
+            self.assertEqual((row['A_min'], row['A_max'], row['E'], row['B']), values, key)
+        self.assertEqual({k for k, r in cat.SCREWS.items() if r['E_kind'] == 'max'}, {'SFB3', 'SFB4', 'SFB5', 'PACKSFB2'})
+
+    def test_length_lists(self):
+        lengths = lambda key: [int(x) for x in cat.SCREWS[key]['lengths'].split('|')]
+        self.assertEqual(lengths('CB2'), [4, 5, 8, 10, 12, 15])
+        self.assertEqual(lengths('CB3'), [5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 55])
+        self.assertEqual(lengths('CB8')[-1], 75)
+        self.assertEqual(lengths('BCB3'), [4, 5, 6, 8, 10, 12, 15, 20, 25])
+        self.assertEqual(lengths('BCB8'), [10, 12, 15, 20, 25, 30, 35, 40, 45, 50])
+        self.assertEqual(lengths('FB4'), [10, 15, 20, 25, 30, 35])
+        self.assertEqual(lengths('SFB3'), [5, 6, 8, 10, 12, 15, 20, 25, 30])
+        self.assertEqual(lengths('PACKSFB2'), [4, 5, 6])
+        for key in cat.SCREWS:
+            values = lengths(key)
+            self.assertEqual(values, sorted(set(values)), key)
+
+    def test_counts(self):
+        counts = {}
+        for row in cat.SCREWS.values():
+            counts[row['part_type']] = counts.get(row['part_type'], 0) + len(row['lengths'].split('|'))
+        self.assertEqual(counts, {'CB': 110, 'BCB': 43, 'FB': 15, 'SFB': 23, 'PACK-SFB': 3})
+
+    def test_voron_rows(self):
+        """Which Voron screws the catalog offers; the others are refused, never guessed."""
+        offered = ['CB2-8', 'CB3-8', 'CB3-12', 'CB3-16', 'CB3-20', 'CB3-25', 'CB3-30', 'CB3-40', 'CB3-50', 'CB5-40',
+                   'BCB3-6', 'BCB3-8', 'BCB3-10', 'BCB3-12', 'BCB3-25', 'BCB4-6', 'BCB4-8', 'BCB5-10', 'BCB5-30',
+                   'SFB3-6', 'SFB3-8', 'SFB3-10', 'SFB3-12', 'PACK-SFB2-6']
+        for code in offered:
+            cat.parse(code)
+        missing = ['CB2-6', 'BCB3-16', 'BCB3-30', 'BCB3-35', 'BCB3-40', 'BCB5-16', 'BCB5-40', 'BCB8-16']
+        for code in missing:
+            with self.assertRaises(ValueError, msg=code):
+                cat.parse(code)
+
+
+class SpecCheck(unittest.TestCase):
+    def test_a_built_screw_passes(self):
+        check = load_check()
+        for code in ('CB3-12', 'BCB4-8', 'FB4-10', 'SFB3-6', 'PACK-SFB2-6'):
+            part = cat.parse(code)
+            rows = check.evaluate(part, *measurement(part))
+            failed = [r for r in rows.rows if r[0] is False]
+            self.assertEqual(failed, [], code)
+
+    def test_a_wrong_value_is_caught(self):
+        """A screw built to a deliberately wrong table value fails the check against the printed value."""
+        check = load_check()
+        part = cat.parse('CB3-12')
+        for field, wrong in (('B', 3.0), ('A_max', 6.0), ('E', 2.5), ('size', 4), ('length', 14)):
+            bad = dataclasses.replace(part, **{field: wrong, **({'A_min': wrong} if field == 'A_max' else {})})
+            rows = check.evaluate(part, *measurement(bad))
+            self.assertTrue([r for r in rows.rows if r[0] is False], field)
+        flat = cat.parse('SFB4-10')
+        bad = dataclasses.replace(flat, E=2.6)
+        self.assertTrue([r for r in check.evaluate(flat, *measurement(bad)).rows if r[0] is False])
+        bad = dataclasses.replace(flat, A_max=9.5)
+        self.assertTrue([r for r in check.evaluate(flat, *measurement(bad)).rows if r[0] is False])
+
+
+class Recipes(unittest.TestCase):
+    @staticmethod
+    def g(value):
+        return ('%.4f' % float(value)).rstrip('0').rstrip('.')
+
+    def rows(self, design):
+        commands = json.loads((GEN / f'parametric/{design}/{design}.recipe.json').read_text())['commands']
+        return {c['params']['name']: c['params']['values'] for c in commands if c['command'] == 'config.row'}
+
+    def test_recipe_rows_match_data(self):
+        data = list(csv.DictReader((GEN / 'data/screws.csv').open()))
+        for design, types in DESIGNS.items():
+            rows = self.rows(design)
+            want = {r['key']: {'param:head_d': self.g(r['A_max']), 'param:head_h': self.g(r['B']),
+                               'param:socket_af': self.g(r['E']), 'param:shank_d': self.g(r['size'])}
+                    for r in data if r['part_type'] in types}
+            self.assertEqual(rows, want, design)
+
+    def test_a_wrong_recipe_value_differs(self):
+        rows = self.rows('cb-screw')
+        self.assertEqual(rows['CB3']['param:head_h'], '2.5')
+        rows['CB3']['param:head_h'] = '3'
+        self.assertNotEqual(rows['CB3']['param:head_h'], self.g(cat.SCREWS['CB3']['B']))
+
+    def test_tables_follow_data(self):
+        import subprocess
+        done = subprocess.run([str(ROOT / 'tools/tables'), '--check', str(GEN)], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+
+class Reader(unittest.TestCase):
+    def test_reader_matches_parser(self):
+        """Every type, size 1 to 12 and length 1 to 100: the same part, or the same refusal."""
+        for typ in ('CB', 'BCB', 'FB', 'SFB', 'PACK-SFB'):
+            for size in range(1, 13):
+                for length in range(1, 101):
+                    code = f'{typ}{size}-{length}'
+                    try:
+                        want = ('ok', reader(code))
+                    except ValueError as error:
+                        want = ('refused', str(error))
+                    try:
+                        got = ('ok', python(code))
+                    except ValueError as error:
+                        got = ('refused', str(error))
+                    self.assertEqual(want, got, code)
+
+    def test_codes_file(self):
+        """Valid codes parse and reach their design; each refusal gives the reason written after it."""
+        for line in (GEN / 'codes.txt').read_text().splitlines():
+            text, _, why = line.partition('#')
+            text = text.strip()
+            if not text:
+                continue
+            code = text.lstrip('!')
+            if text.startswith('!'):
+                with self.assertRaises(ValueError, msg=text) as refused:
+                    cat.parse(code)
+                self.assertEqual(str(refused.exception), why.strip(), text)
+                with self.assertRaises(ValueError) as refused:
+                    reader(code)
+                self.assertEqual(str(refused.exception), why.strip(), text)
+            else:
+                self.assertEqual(python(code), reader(code), text)
+
+    def test_codes_stay_ours(self):
+        from runtime import registry
+        for code in ('CB3-12', 'BCB4-8', 'FB4-10', 'SFB3-6', 'PACK-SFB2-6'):
+            self.assertEqual(registry.find(code).id, 'misumi.cb.cap-screw', code)
+
+    def test_voron_rows_have_codes(self):
+        lines = {l.split('#')[0].strip() for l in (GEN / 'codes.txt').read_text().splitlines()}
+        for code in ('CB2-8', 'CB3-8', 'CB3-50', 'CB5-40', 'BCB3-25', 'BCB4-6', 'BCB5-30', 'SFB3-12', 'PACK-SFB2-6'):
+            self.assertIn(code, lines)
+
+
+if __name__ == '__main__':
+    unittest.main()

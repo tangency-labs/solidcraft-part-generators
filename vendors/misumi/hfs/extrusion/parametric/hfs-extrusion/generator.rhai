@@ -194,10 +194,9 @@ fn tap(a, r) {
 }
 fn wrench_option(a, r) {
     let side = ch(a, 0); let rows = ch(a, 1); let orient = ch(a, 2);
-    if orient == "P" { refuse("not_modelled", `${a}: crisscross (P) layout is ambiguous in the catalogue text; use H or V`); }
     if side in r.wrench { let sn = side_name(side); refuse("invalid", `two wrench-hole options for the ${sn} end`); }
-    r.wrench[side] = #{ rows: if rows == "C" { 1 } else if rows == "W" { 2 } else { 3 }, dir: if orient == "H" { 0 } else { 1 }, shift: 0.0,
-                        axis_name: if orient == "H" { "horizontal" } else { "vertical" } };
+    r.wrench[side] = #{ rows: if rows == "C" { 1 } else if rows == "W" { 2 } else { 3 }, dir: if orient == "H" { 0 } else if orient == "V" { 1 } else { 2 }, shift: 0.0,
+                        axis_name: if orient == "H" { "horizontal" } else if orient == "V" { "vertical" } else { "crisscross" } };    // P: both directions at the same positions (S3 p.759 drawings)
     r
 }
 fn high_precision(r, length) {
@@ -410,7 +409,7 @@ fn wrench_letters(parameters, s) {
     let rows = parse_int(parameters[p + "_rows"]);
     if rows == 0 { return ""; }
     let n = "E"; if rows == 1 { n = "C"; } if rows == 2 { n = "W"; }
-    let o = "H"; if parameters[p + "_dir"] != "0" { o = "V"; }
+    let o = "H"; if parameters[p + "_dir"] == "1" { o = "V"; } if parameters[p + "_dir"] == "2" { o = "P"; }
     s + n + o
 }
 fn fields(configuration, parameters) {
