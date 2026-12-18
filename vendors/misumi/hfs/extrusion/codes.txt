@@ -8,6 +8,8 @@ HFS5-2020-300-TPW-RWV
 HFS5-2020-497.5-TPW-LEV-REH
 HFS5-2020-300-LCV-FL-RCV-FR  # FL / FR: p.755 and p.760
 HFSB5-2020-750-LCH-RCH
+HFSB5-2020-470-LCP-RCP  # P crisscross: both directions at the same positions (p.759 drawings); the Voron 2.4 and Trident Z extrusion
+HFS5-2020-300-LEP-RCV-FR  # three crisscross rows on the left, one vertical row moved 3 mm on the right
 KHFS5-2020-1000
 KHFSB5-2020-4000
 KHFSY5-2020-4000

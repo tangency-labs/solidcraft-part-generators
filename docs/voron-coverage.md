@@ -68,7 +68,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | M5 T-nut for 2020 extrusion | Switchwire, Legacy | not yet |
 | MGN9H linear rail with one carriage | V2.4, Trident | `hiwin.mg.rail-set` (MGN9H1R…); `ldo.mgn.rail-set` (SLR9H, LDO-MGN9H) |
 | MISUMI HBLCR5-B blind joint | V2.4, Trident | not yet |
-| MISUMI HFSB5-2020 extrusion (cut to length, tapped) | V2.4, Trident | partly: `misumi.hfs.extrusion` builds HFSB5-2020 with TPW, LTP and RTP; the Z extrusions' `-LCP-RCP` is refused (the catalog text leaves the crisscross layout open) |
+| MISUMI HFSB5-2020 extrusion (cut to length, tapped) | V2.4, Trident | `misumi.hfs.extrusion`: HFSB5-2020 with TPW, LTP, RTP and the 2.4's Z extrusion `-LCP-RCP`; the Trident's `-AV<n>` (an added wrench hole) is not yet |
 | OpenBuilds Cube Corner Connector | V2.4, Trident | not yet |
 | Ø5 mm shaft (cut to length) | V2.4, Trident | not yet |
 | 2020 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS5-2020-340); the BOM names no vendor |

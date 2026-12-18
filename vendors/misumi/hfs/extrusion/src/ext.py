@@ -256,12 +256,10 @@ def parse(code: str) -> Extrusion:
             if not sp.wrench_modelled:
                 raise NotModelled(f"{a}: wrench access holes: valid, but not modeled yet on the {token} profile (S3 p.759)")
             side, rows, orient = WRENCH.match(a).groups()
-            if orient == "P":
-                raise NotModelled(f"{a}: crisscross (P) layout is ambiguous in the catalog text; use H or V")
             if side in e.wrench:
                 raise CodeError(f"two wrench-hole options for the {'left' if side == 'L' else 'right'} end")
             e.wrench[side] = dict(rows=WRENCH_ROWS[rows], orient=orient, shift=0.0,
-                                  axis_name="horizontal" if orient == "H" else "vertical")
+                                  axis_name={"H": "horizontal", "V": "vertical", "P": "crisscross"}[orient])   # P: both directions at the same positions (S3 p.759 drawings)
         elif XDIA.match(a):
             xdia = float(XDIA.match(a).group(1))
         elif a in ("FL", "FR"):

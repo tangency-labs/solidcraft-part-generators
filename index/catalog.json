@@ -880,7 +880,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.18.0",
+   "version": "0.19.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1013,7 +1013,7 @@
     "KHFSY8",
     "EFSB6"
    ],
-   "valid_codes": 530,
+   "valid_codes": 532,
    "matches": [
     {
      "id": "hfs5-2020",
