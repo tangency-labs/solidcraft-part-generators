@@ -1,0 +1,10 @@
+[meta]
+clean_room = "Public MISUMI US catalog page only. No CAD, vendor images, logos or copied catalog text."
+edition_note = "2019 US is authoritative. No older or other-region source used."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalogue 2019 US: Corner Bracket Set / Corner Blind Brackets (HBLCR5 drawing and product table)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2702.pdf"
+sha256 = "7d0b05ab6609bbdcc808874ed3211ab70c3e7f687ddfbc8e8f14c9c59c519223"
+pages = "2703 (right half of the file; the left half is p.2702); PDF page index 0"

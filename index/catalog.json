@@ -720,6 +720,88 @@
    "sources_hash": "sha256:11fbd91c264ac6acbcc4804b139cf5731ab496346b77b0c7edf60eb6a50228b7"
   },
   {
+   "id": "misumi.brg.ball-bearing",
+   "name": "MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Deep groove ball bearing",
+    "Small ball bearing",
+    "Flanged ball bearing",
+    "B",
+    "BR",
+    "FL",
+    "MFL",
+    "Voron"
+   ],
+   "keywords": [
+    "ball bearing",
+    "deep groove",
+    "MR85",
+    "F695",
+    "F623",
+    "flanged bearing",
+    "miniature bearing",
+    "Voron"
+   ],
+   "prefixes": [
+    "B",
+    "BR",
+    "FL",
+    "MFL"
+   ],
+   "valid_codes": 15,
+   "matches": [
+    {
+     "id": "ball-bearing",
+     "generator": "ball-bearing",
+     "pattern": "^(?P<type>B|BR)(?P<series>\\d{2,3}A|\\d{2,3})ZZ$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "series": "{series}"
+     },
+     "examples": [
+      "B625ZZ",
+      "B682AZZ",
+      "BR148ZZ"
+     ],
+     "negative_examples": [
+      "B625",
+      "FL625ZZ",
+      "BCB3-8"
+     ]
+    },
+    {
+     "id": "flange-bearing",
+     "generator": "flange-bearing",
+     "pattern": "^(?P<type>FL|MFL)(?P<series>\\d{3,4}A|\\d{3,4})ZZ$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "series": "{series}"
+     },
+     "examples": [
+      "FL695ZZ",
+      "FL623ZZ",
+      "MFL104ZZ"
+     ],
+     "negative_examples": [
+      "FL695",
+      "B695ZZ",
+      "MFL"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/brg/ball-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49348f6e"
+  },
+  {
    "id": "misumi.cb.cap-screw",
    "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
    "version": "0.1.0",
@@ -828,6 +910,63 @@
    "sources_hash": "sha256:98b59ac25ce9f5b6a0ddffcea3fe263660d69d6cf585138daa901db0ff2b10f5"
   },
   {
+   "id": "misumi.gbn.belt-2gt",
+   "name": "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt",
+    "GT2 belt",
+    "2GT belt",
+    "Endless belt",
+    "GBN",
+    "Voron"
+   ],
+   "keywords": [
+    "GT2",
+    "2GT",
+    "timing belt",
+    "endless belt",
+    "belt loop",
+    "6 mm belt",
+    "9 mm belt",
+    "Voron",
+    "MISUMI GBN"
+   ],
+   "prefixes": [
+    "GBN"
+   ],
+   "valid_codes": 10,
+   "matches": [
+    {
+     "id": "gbn-2gt-belt",
+     "generator": "gbn-2gt",
+     "pattern": "^GBN(?P<length>\\d{2,4})-2GT-(?P<width>40|60|90)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "belt_len": "{length}",
+      "width": "{width}"
+     },
+     "examples": [
+      "GBN188-2GT-60",
+      "GBN200-2GT-90",
+      "GBN66-2GT-40"
+     ],
+     "negative_examples": [
+      "GBN188-2GT",
+      "GBN188-3GT-60",
+      "GBN188-2GT-50"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gbn/belt-2gt",
+   "level": "Checked",
+   "sources_hash": "sha256:a7b9a7f60ff43319165b547a66f2362537edf292a34000775e6810345c1e4d65"
+  },
+  {
    "id": "misumi.gpa.timing-pulley",
    "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
    "version": "0.1.0",
@@ -885,6 +1024,59 @@
    "path": "vendors/misumi/gpa/timing-pulley",
    "level": "Checked",
    "sources_hash": "sha256:abf164cb3da38de24c0d4205ab5b7bb7adb5060ed4128c72e96d7ff9298e46bf"
+  },
+  {
+   "id": "misumi.hblcr.corner-bracket",
+   "name": "MISUMI HBLCR5 three-way corner bracket (HFS5 series)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Corner bracket",
+    "Blind joint",
+    "HBLCR5",
+    "Voron"
+   ],
+   "keywords": [
+    "corner bracket",
+    "three-way corner",
+    "blind joint",
+    "aluminum frame",
+    "HFS5",
+    "2020",
+    "Voron"
+   ],
+   "prefixes": [
+    "HBLCR5-B",
+    "HBLCR5-S"
+   ],
+   "valid_codes": 2,
+   "matches": [
+    {
+     "id": "hblcr-bracket",
+     "generator": "hblcr-bracket",
+     "pattern": "^HBLCR5-(?P<cap>[BS])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "HBLCR5-{cap}"
+     },
+     "examples": [
+      "HBLCR5-B",
+      "HBLCR5-S"
+     ],
+     "negative_examples": [
+      "HBLCR5",
+      "HBLCR5-G",
+      "HBLCR6-B",
+      "HBLCS5-B"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hblcr/corner-bracket",
+   "level": "Checked",
+   "sources_hash": "sha256:7c0bf1f22ed02f047af932900da4e2bdda728de7837b7d5ab17c75d619dd9d14"
   },
   {
    "id": "misumi.hblfs.bracket",
@@ -1749,6 +1941,61 @@
    "path": "vendors/misumi/lbnr/nut-washer-shim",
    "level": "Checked",
    "sources_hash": "sha256:40def76985b9ba983f22da65fdbcd5886c5a06fab5056b5fec1dd231d374ba55"
+  },
+  {
+   "id": "misumi.lmu.linear-bushing",
+   "name": "MISUMI LMU single and LMUW double standard linear bushings",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear bushing",
+    "Linear ball bushing",
+    "LMU",
+    "LMUW",
+    "Voron"
+   ],
+   "keywords": [
+    "linear bushing",
+    "linear bearing",
+    "ball bushing",
+    "LM8LUU",
+    "LM8UU",
+    "shaft",
+    "Voron"
+   ],
+   "prefixes": [
+    "LMU",
+    "LMUW"
+   ],
+   "valid_codes": 8,
+   "matches": [
+    {
+     "id": "linear-bushing",
+     "generator": "linear-bushing",
+     "pattern": "^(?P<type>LMUW|LMU)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "shaft_dia": "{size}"
+     },
+     "examples": [
+      "LMU8",
+      "LMUW8",
+      "LMUW12"
+     ],
+     "negative_examples": [
+      "LMU",
+      "LMUW",
+      "LM8LUU"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lmu/linear-bushing",
+   "level": "Checked",
+   "sources_hash": "sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045b71ce2"
   },
   {
    "id": "misumi.ofb.oil-free-bushing",

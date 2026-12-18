@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "gbn-2gt"
+name = "MISUMI GBN 2GT endless timing belts"
+license = "CC0-1.0"
+model = "gbn-2gt.sc"
+
+[parameters]
+belt_len = { type = "int", min = 1, max = 9999 }
+width = { type = "choice", values = ["40", "60", "90"] }
+
+[[template]]
+pattern = 'GBN{belt_len}\-2GT\-{width}'
+
+[rows."W40"]
+source = "S1"
+page = "2019 US p.1430"
+status = "needs_review"
+note = "Printed 2GT pitch, total thickness H, circumferential length and 4 mm nominal width; teeth are appearance"
+
+[rows."W60"]
+source = "S1"
+page = "2019 US p.1430"
+status = "needs_review"
+note = "Printed 2GT pitch, total thickness H, circumferential length and 6 mm nominal width; teeth are appearance"
+
+[rows."W90"]
+source = "S1"
+page = "2019 US p.1430"
+status = "needs_review"
+note = "Printed 2GT pitch, total thickness H, circumferential length and 9 mm nominal width; teeth are appearance"

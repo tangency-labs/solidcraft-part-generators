@@ -1,0 +1,4 @@
+HBLCR5	`HBLCR5` is not a MISUMI HBLCR5 three-way corner bracket ordering code
+HBLCR5-G	`HBLCR5-G` is not a MISUMI HBLCR5 three-way corner bracket ordering code
+HBLCR6-B	`HBLCR6-B` is not a MISUMI HBLCR5 three-way corner bracket ordering code
+HBLCS5-B	`HBLCS5-B` is not a MISUMI HBLCR5 three-way corner bracket ordering code

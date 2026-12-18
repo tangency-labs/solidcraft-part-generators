@@ -1,0 +1,3 @@
+name,applies_to,value,note,source,page,status
+tooth_profile,all,solid strip,the belt is one solid rectangular strip of the printed total thickness H; the teeth and the tooth height h are not drawn,S1,not printed as a shape (appearance only),approximate
+loop_shape,all,straight strip,the endless belt is drawn straight at its printed circumferential length; the loop around two pulleys is not modeled,S1,not printed (appearance only),approximate

@@ -1,0 +1,51 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text and printed dimension tables). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD. The newest US catalog edition that serves these pages as PDF is 2019; the current misumi-ec.com product pages are rendered by script and print no table text, so a later edition may differ from the one cited here."
+
+[[source]]
+id = "S1"
+sha256 = "d211c3f4ceb83f680bd526139cdab48a1436bc3316b3e054787599e99ad99ad4"
+catalogue = "MISUMI FA catalog 2019 US: Linear Bushings (Straight) Standard Type, Single (LMU) and Double (LMUW)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf"
+pages = "375 (the right page of the 374-375 PDF; the left page 374 is the short type)"
+
+[[dimension]]
+id = 1
+item = "LMU single: shaft diameter dr, outside diameter D and length L (mm): 3 7 10; 4 8 12; 5 10 15; 6 12 19; 8 15 24; 10 19 29; 12 21 30; 13 23 32; 16 28 37; 20 32 42; 25 40 59; 30 45 64; 35 52 70; 40 60 80; 50 80 100"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "375 Single table (Part Number, dr, D, L)"
+status = "labelled"
+note = "data/bushings.csv dr, D, L"
+
+[[dimension]]
+id = 2
+item = "LMUW double: dr, D and L (mm): 3 7 19; 4 8 23; 5 10 28; 6 12 35; 8 15 45; 10 19 55; 12 21 57; 13 23 61; 16 28 70; 20 32 80; 25 40 112; 30 45 123; 35 52 135; 40 60 151; 50 80 192"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "375 Double table (Part Number, dr, D, L)"
+status = "labelled"
+note = "data/bushings.csv dr, D, L"
+
+[[dimension]]
+id = 3
+item = "Material of the outer cylinder 52100 bearing steel (58 HRC min.), plastic retainer, nitrile rubber seals except for dr 3 and 4"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "375 header"
+status = "published"
+note = "Stated in the part properties; not modeled."
+
+[[dimension]]
+id = 4
+item = "The bushing as a plain tube: balls, retainer, seals and retaining ring grooves not drawn"
+value = ""
+source = []
+page = "not printed"
+status = "approximate"
+note = "data/appearance.csv; appearance only, never checked."

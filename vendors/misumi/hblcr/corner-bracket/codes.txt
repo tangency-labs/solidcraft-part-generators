@@ -1,0 +1,7 @@
+# Catalog insertion samples.
+HBLCR5-B
+HBLCR5-S
+!HBLCR5  # the cap color letter is part of the code
+!HBLCR5-G  # only B (black cap) and S (gray cap) are printed
+!HBLCR6-B  # only the 5 series is modeled here
+!HBLCS5-B  # the two-way bracket is a different part
