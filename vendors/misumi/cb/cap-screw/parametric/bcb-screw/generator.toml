@@ -1,0 +1,42 @@
+format = "solidcraft-generator/2"
+id = "bcb-screw"
+name = "MISUMI BCB hexagon socket button head cap screws"
+license = "CC0-1.0"
+model = "bcb-screw.sc"
+
+[parameters]
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+length = { type = "int", min = 1, max = 999 }
+
+[[template]]
+pattern = 'BCB{size_code}\-{length}'
+
+[rows."BCB3"]
+source = "S2"
+page = "2019 US p.2388"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."BCB4"]
+source = "S2"
+page = "2019 US p.2388"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."BCB5"]
+source = "S2"
+page = "2019 US p.2388"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."BCB6"]
+source = "S2"
+page = "2019 US p.2388"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."BCB8"]
+source = "S2"
+page = "2019 US p.2388"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"

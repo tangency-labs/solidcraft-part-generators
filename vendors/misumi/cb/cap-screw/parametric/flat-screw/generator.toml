@@ -1,0 +1,49 @@
+format = "solidcraft-generator/2"
+id = "flat-screw"
+name = "MISUMI FB, SFB and PACK-SFB hexagon socket flat head cap screws"
+license = "CC0-1.0"
+model = "flat-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FB", "SFB", "PACK-SFB"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+length = { type = "int", min = 1, max = 999 }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}'
+
+[rows."FB4"]
+source = "S2"
+page = "2019 US p.2389"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."FB5"]
+source = "S2"
+page = "2019 US p.2389"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."SFB3"]
+source = "S3"
+page = "2019 US p.2390"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."SFB4"]
+source = "S3"
+page = "2019 US p.2390"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."SFB5"]
+source = "S3"
+page = "2019 US p.2390"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."PACKSFB2"]
+source = "S3"
+page = "2019 US p.2390"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"

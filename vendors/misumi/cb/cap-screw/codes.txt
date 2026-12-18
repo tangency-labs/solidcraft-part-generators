@@ -1,0 +1,95 @@
+# Codes CI builds and checks. `CODE [option ...]` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# Every size has its shortest, a middle and its longest catalog length here, plus every length a Voron printer uses; tests/test_misumi_cb.py reads every length of data/screws.csv.
+
+# CB
+CB2-4
+CB2-8
+CB2-10
+CB2-15
+CB3-5
+CB3-8
+CB3-12
+CB3-16
+CB3-20
+CB3-25
+CB3-30
+CB3-40
+CB3-50
+CB3-55
+CB4-5
+CB4-20
+CB4-60
+CB5-5
+CB5-25
+CB5-40
+CB5-80
+CB6-6
+CB6-35
+CB6-95
+CB8-8
+CB8-30
+CB8-75
+# BCB
+BCB3-4
+BCB3-6
+BCB3-8
+BCB3-10
+BCB3-12
+BCB3-25
+BCB4-6
+BCB4-8
+BCB4-15
+BCB4-30
+BCB5-6
+BCB5-10
+BCB5-15
+BCB5-30
+BCB6-8
+BCB6-20
+BCB6-35
+BCB8-10
+BCB8-30
+BCB8-50
+# FB
+FB4-10
+FB4-25
+FB4-35
+FB5-10
+FB5-20
+FB5-40
+# SFB
+SFB3-5
+SFB3-6
+SFB3-8
+SFB3-10
+SFB3-12
+SFB3-30
+SFB4-8
+SFB4-15
+SFB4-30
+SFB5-8
+SFB5-15
+SFB5-30
+# PACK-SFB
+PACK-SFB2-4
+PACK-SFB2-5
+PACK-SFB2-6
+
+# Refusals.
+!CB7-12  # CB7: not offered here; this generator models CB in M2, M3, M4, M5, M6, M8 (2019 US catalog p.2378)
+!CB10-20  # CB10: not offered here; this generator models CB in M2, M3, M4, M5, M6, M8 (2019 US catalog p.2378)
+!CB2-6  # CB2-6: 6 mm is not a listed length (2019 US catalog p.2378); listed: 4, 5, 8, 10, 12, 15
+!CB3-7  # CB3-7: 7 mm is not a listed length (2019 US catalog p.2378); listed: 5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 55
+!CB8-6  # CB8-6: 6 mm is not a listed length (2019 US catalog p.2378); listed: 8, 10, 12, 15, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75
+!BCB2-4  # BCB2: not offered here; this generator models BCB in M3, M4, M5, M6, M8 (2019 US catalog p.2388)
+!BCB3-16  # BCB3-16: 16 mm is not a listed length (2019 US catalog p.2388); listed: 4, 5, 6, 8, 10, 12, 15, 20, 25
+!BCB3-40  # BCB3-40: 40 mm is not a listed length (2019 US catalog p.2388); listed: 4, 5, 6, 8, 10, 12, 15, 20, 25
+!BCB5-16  # BCB5-16: 16 mm is not a listed length (2019 US catalog p.2388); listed: 6, 8, 10, 12, 15, 20, 25, 30
+!BCB8-16  # BCB8-16: 16 mm is not a listed length (2019 US catalog p.2388); listed: 10, 12, 15, 20, 25, 30, 35, 40, 45, 50
+!FB3-8  # FB3: not offered here; this generator models FB in M4, M5 (2019 US catalog p.2389)
+!FB4-12  # FB4-12: 12 mm is not a listed length (2019 US catalog p.2389); listed: 10, 15, 20, 25, 30, 35
+!SFB2-6  # SFB2: not offered here; this generator models SFB in M3, M4, M5 (2019 US catalog p.2390)
+!SFB3-4  # SFB3-4: 4 mm is not a listed length (2019 US catalog p.2390); listed: 5, 6, 8, 10, 12, 15, 20, 25, 30
+!SFB4-6  # SFB4-6: 6 mm is not a listed length (2019 US catalog p.2390); listed: 8, 10, 12, 15, 20, 25, 30
+!PACK-SFB3-6  # PACK-SFB3: not offered here; this generator models PACK-SFB in M2 (2019 US catalog p.2390)
+!PACK-SFB2-8  # PACK-SFB2-8: 8 mm is not a listed length (2019 US catalog p.2390); listed: 4, 5, 6

@@ -1,0 +1,165 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text and printed dimension tables). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD. The newest US catalog edition that serves these pages as PDF is 2019; the current misumi-ec.com product pages are rendered by script and print no table text, so a later edition may differ from the one cited here."
+
+[[source]]
+id = "S1"
+sha256 = "96aa8f676241692a30fa870c09ee12e8c45b71e757ce075d8ec0c919886b8df1"
+catalogue = "MISUMI FA catalog 2019 US: Hexagon Socket Head Cap Screws (CB) and Hexagon Socket Head Cap Screws, Stainless Steel (SCB; not modeled)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2378.pdf"
+pages = "2378 (CB: left page of the PDF; the right page 2379 is SCB)"
+
+[[source]]
+id = "S2"
+sha256 = "d1c5713a8d82f5b134af294906a894997015089f47c9a429562bcd60290e0a7f"
+catalogue = "MISUMI FA catalog 2019 US: Hexagon Socket Cap Screws, Button Head (BCB) on p.2388, and Flanged Button Head / Flat Head (FB) on p.2389"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2388.pdf"
+pages = "2388 (BCB: left page of the PDF) and 2389 (FB: right page)"
+
+[[source]]
+id = "S3"
+sha256 = "6ae18c4b1735ef81df49f9d15c08c476bd8b3a24cb2efc826981158f98c6b0da"
+catalogue = "MISUMI FA catalog 2019 US: Hexagon Socket Cap Screws, Flat Head Stainless Steel (SFB, PACK-SFB)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2390.pdf"
+pages = "2390 (left page of the PDF; the right page 2391 is the hexagon screws RCB and RSCB)"
+
+[[dimension]]
+id = 1
+item = "CB head diameter A, hex socket E and head height B by thread size: M2 3.8, 2, 1.5; M3 5.5, 3, 2.5; M4 7, 4, 3; M5 8.5, 5, 4; M6 10, 6, 5; M8 13, 8, 6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2378 dimension table (M x P, A, E, B)"
+status = "labelled"
+note = "data/screws.csv A_min, A_max, E, B (A_min equals A_max where one value is printed)"
+
+[[dimension]]
+id = 2
+item = "CB lengths L per size (the part number is CB<M>-<L>, example CB8-40): M2 4, 5, 8, 10, 12, 15; M3 5 to 55 (5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 55); M4 5 to 60; M5 5 to 80; M6 6 to 95; M8 8 to 75"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2378 Part Number tables (Type, M - L)"
+status = "labelled"
+note = "data/screws.csv lengths"
+
+[[dimension]]
+id = 3
+item = "CB material 4137 alloy steel, black oxide, strength class 12.9 (M3 to M12), hardness 38 to 43 HRC min."
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2378 header"
+status = "published"
+note = "Stated in the part properties; not modeled."
+
+[[dimension]]
+id = 4
+item = "BCB head diameter A, hex socket E and head height B: M3 5.7, 1.65, 2; M4 7.6, 2.2, 2.5; M5 9.5, 2.75, 3; M6 10.5, 3.3, 4; M8 14.0, 4.4, 5 (C, d and e are printed too and are not modeled)"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2388 dimension table (M x P, A, E, B, C, d, e)"
+status = "labelled"
+note = "data/screws.csv"
+
+[[dimension]]
+id = 5
+item = "BCB lengths L per size (example BCB4-10): M3 4, 5, 6, 8, 10, 12, 15, 20, 25; M4 6 to 30; M5 6 to 30; M6 8 to 35; M8 10 to 50"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2388 Part Number tables (Type, M - L)"
+status = "labelled"
+note = "data/screws.csv lengths"
+
+[[dimension]]
+id = 6
+item = "BCB material 4137 alloy steel, black oxide, strength class 10.9, hardness 34 to 44 HRC min."
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2388 header"
+status = "published"
+note = "Stated in the part properties; not modeled."
+
+[[dimension]]
+id = 7
+item = "FB head diameter A, hex socket E and head height B: M4 8, 2.3, 2.5; M5 10, 2.8, 3.0"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2389 dimension table (M x P, A, E, B)"
+status = "labelled"
+note = "data/screws.csv"
+
+[[dimension]]
+id = 8
+item = "FB lengths L (example FB4-10): M4 10, 15, 20, 25, 30, 35; M5 10, 12, 15, 16, 20, 25, 30, 35, 40"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2389 Part Number table (Type, M - L)"
+status = "labelled"
+note = "data/screws.csv lengths"
+
+[[dimension]]
+id = 9
+item = "FB material 4137 alloy steel, black oxide, strength class 10.9 equivalent, hardness 32 to 39 HRC min."
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2389 header"
+status = "published"
+note = "Stated in the part properties; not modeled."
+
+[[dimension]]
+id = 10
+item = "SFB head diameter A (min. and max.), hex socket E (max.) and head height B (nominal): M2 3.7 to 4.0, 1.2, 1.3; M3 5.54 to 6.72, 1.86, 2.0; M4 7.53 to 8.96, 2.48, 2.5; M5 9.43 to 11.2, 3.1, 3.0"
+value = ""
+source = ["S3"]
+source_text = "printed table"
+page = "2390 dimension table (M x P, A Min./Max., E Max., B Nominal)"
+status = "labelled"
+note = "data/screws.csv A_min, A_max, E (E_kind max), B. The model sits at the maximum A and the maximum E."
+
+[[dimension]]
+id = 11
+item = "SFB lengths L (example SFB3-5): M3 5, 6, 8, 10, 12, 15, 20, 25, 30; M4 8, 10, 12, 15, 20, 25, 30; M5 8, 10, 12, 15, 20, 25, 30"
+value = ""
+source = ["S3"]
+source_text = "printed table"
+page = "2390 Part Number table SFB (Type, M - L)"
+status = "labelled"
+note = "data/screws.csv lengths"
+
+[[dimension]]
+id = 12
+item = "PACK-SFB (pack of 100, example PACK-SFB2-6) lengths: M2 4, 5, 6. Only M2 of the pack table is modeled, because SFB covers M3 to M5 from the same dimension table"
+value = ""
+source = ["S3"]
+source_text = "printed table"
+page = "2390 Part Number table PACK-SFB (Type, M - L, Pcs/Pack)"
+status = "labelled"
+note = "data/screws.csv lengths; data/types.csv package_qty"
+
+[[dimension]]
+id = 13
+item = "SFB and PACK-SFB material 304 stainless steel or equivalent, strength class A2-50 equivalent"
+value = ""
+source = ["S3"]
+source_text = "printed table"
+page = "2390 header"
+status = "published"
+note = "Stated in the part properties; not modeled."
+
+[[dimension]]
+id = 14
+item = "Hex socket depth (60 percent of the head height), button head dome (flat top of 60 percent of the head radius, rim of half the head height), flat head cone shape (straight from A to the shank), thread as a plain cylinder"
+value = ""
+source = []
+page = "not printed"
+status = "approximate"
+note = "data/appearance.csv; appearance only, never checked."
