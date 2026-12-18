@@ -1,0 +1,18 @@
+== GPA50GT2060-A-H8
+PASS      one closed pulley body                                  spec         1  got          1           [S1 2019 US p.1340]
+PASS      W overall width (A + 2 x 1.65)                          spec      10.3  got    10.3000  +-0.005  [S1 2019 US p.1340] GT2060: A 7
+PASS      F flange diameter (Y)                                   spec        36  got    36.0000  +-0.005  [S1 2019 US p.1340]
+PASS      F flange diameter (Z)                                   spec        36  got    36.0000  +-0.005  [S1 2019 US p.1340]
+PASS      d shaft bore (cylinder face)                            spec         8  got     8.0000  +-0.005  [S1 2019 US p.1340]
+PASS      E body diameter (cylinder face)                         spec        27  got    27.0000  +-0.005  [S1 2019 US p.1340]
+PASS      O.D. outside diameter (cylinder face)                   spec     31.32  got    31.3200  +-0.005  [S1 2019 US p.1340]
+PASS      F flange diameter (cylinder face)                       spec        36  got    36.0000  +-0.005  [S1 2019 US p.1340]
+PASS      four coaxial cylinder faces (bore, body, O.D., flange)  spec         4  got          4           [S1 2019 US p.1340]
+PASS      x of pulley end                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.1340]
+PASS      x of t flange thickness                                 spec         1  got     1.0000  +-0.005  [S1 2019 US p.1340]
+PASS      x of flange face to tooth zone 1.65                     spec      1.65  got     1.6500  +-0.005  [S1 2019 US p.1340]
+PASS      x of tooth zone end (1.65 + A)                          spec      8.65  got     8.6500  +-0.005  [S1 2019 US p.1340]
+PASS      x of t flange thickness, far flange                     spec       9.3  got     9.3000  +-0.005  [S1 2019 US p.1340]
+PASS      x of pulley far end                                     spec      10.3  got    10.3000  +-0.005  [S1 2019 US p.1340]
+GAP       tooth profile and flange rim                            spec not printed as a dimensioned shape  got          -           [S1 2019 US p.1340] appearance, approximate; never checked
+15/15 passed, 1 declared gap (GAP rows: shown, not counted)

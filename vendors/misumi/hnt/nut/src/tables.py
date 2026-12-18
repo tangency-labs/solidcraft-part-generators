@@ -25,7 +25,7 @@ def tables(design):
         out = {}
         for name in ('sizes', 'types', 'outline'):
             out[name+'.csv'] = _csv(hnta.read(hnta.DATA/('hnta-'+name+'.csv')))
-        out['series.csv'] = _series(hnta, SIZES_ORDER)
+        out['series.csv'] = _series(hnta, NUT_SIZES_ORDER)
         return out
     if design == 'hnst-stopper':
         from . import hnst
@@ -47,8 +47,10 @@ def tables(design):
     out = {}
     for name in ('sizes', 'types', 'outline'):
         out[name+'.csv'] = _csv(read(DATA/(name+'.csv')))
-    out['series.csv'] = _series(nut, SIZES_ORDER)
+    out['series.csv'] = _series(nut, NUT_SIZES_ORDER)
     return out
 
 
 SIZES_ORDER = ('6', '8')
+# HNTT and HNTA also sell the 5 series (2020 extrusion); appended so the 6 and 8 rows keep their place.
+NUT_SIZES_ORDER = ('6', '8', '5')

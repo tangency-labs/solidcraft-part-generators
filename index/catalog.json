@@ -828,6 +828,122 @@
    "sources_hash": "sha256:98b59ac25ce9f5b6a0ddffcea3fe263660d69d6cf585138daa901db0ff2b10f5"
   },
   {
+   "id": "misumi.gbn.belt-2gt",
+   "name": "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt",
+    "GT2 belt",
+    "2GT belt",
+    "Endless belt",
+    "GBN",
+    "Voron"
+   ],
+   "keywords": [
+    "GT2",
+    "2GT",
+    "timing belt",
+    "endless belt",
+    "belt loop",
+    "6 mm belt",
+    "9 mm belt",
+    "Voron",
+    "MISUMI GBN"
+   ],
+   "prefixes": [
+    "GBN"
+   ],
+   "valid_codes": 10,
+   "matches": [
+    {
+     "id": "gbn-2gt-belt",
+     "generator": "gbn-2gt",
+     "pattern": "^GBN(?P<length>\\d{2,4})-2GT-(?P<width>40|60|90)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "belt_len": "{length}",
+      "width": "{width}"
+     },
+     "examples": [
+      "GBN188-2GT-60",
+      "GBN200-2GT-90",
+      "GBN66-2GT-40"
+     ],
+     "negative_examples": [
+      "GBN188-2GT",
+      "GBN188-3GT-60",
+      "GBN188-2GT-50"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gbn/belt-2gt",
+   "level": "Checked",
+   "sources_hash": "sha256:a7b9a7f60ff43319165b547a66f2362537edf292a34000775e6810345c1e4d65"
+  },
+  {
+   "id": "misumi.gpa.timing-pulley",
+   "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing pulley",
+    "GT2 pulley",
+    "2GT pulley",
+    "GPA",
+    "Voron"
+   ],
+   "keywords": [
+    "timing pulley",
+    "GT2",
+    "2GT",
+    "2 mm pitch",
+    "belt pulley",
+    "flanged pulley",
+    "20 tooth",
+    "20T",
+    "5 mm bore",
+    "Voron"
+   ],
+   "prefixes": [
+    "GPA"
+   ],
+   "valid_codes": 84,
+   "matches": [
+    {
+     "id": "gpa-pulley",
+     "generator": "gpa-pulley",
+     "pattern": "^GPA(?P<teeth>\\d{2})GT2(?P<width>040|060|090)-(?P<shape>[AB])-H(?P<bore>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "teeth": "{teeth}",
+      "width": "{width}",
+      "shape": "{shape}",
+      "bore": "{bore}"
+     },
+     "examples": [
+      "GPA20GT2060-A-H5",
+      "GPA20GT2090-A-H5",
+      "GPA32GT2060-A-H8"
+     ],
+     "negative_examples": [
+      "GPA20GT2060",
+      "GPA20GT2060-A",
+      "GPA20GT2050-A-H5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gpa/timing-pulley",
+   "level": "Checked",
+   "sources_hash": "sha256:abf164cb3da38de24c0d4205ab5b7bb7adb5060ed4128c72e96d7ff9298e46bf"
+  },
+  {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
    "version": "0.1.5",
@@ -1359,7 +1475,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.4.5",
+   "version": "0.5.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1368,6 +1484,8 @@
     "Stopper",
     "HNTT6",
     "HNTT8",
+    "HNTT5",
+    "HNTA5",
     "HNST6",
     "HNST8",
     "SHNTE6",
@@ -1379,6 +1497,7 @@
    "keywords": [
     "nut",
     "aluminum frame",
+    "slot 6",
     "slot 8",
     "slot 10"
    ],
@@ -1393,6 +1512,10 @@
     "HNTTSS8",
     "HNTTZ6",
     "HNTTZ8",
+    "HNTT5",
+    "PACK-HNTT5",
+    "HNTTSS5",
+    "HNTTZ5",
     "HNTA6",
     "HNTA8",
     "PACK-HNTA6",
@@ -1405,6 +1528,13 @@
     "HNTAV8",
     "HNTASN6",
     "PACK-HNTASN6",
+    "HNTA5",
+    "PACK-HNTA5",
+    "HNTAV5",
+    "HNTAZ5",
+    "HNTASS5",
+    "HNTASN5",
+    "PACK-HNTASN5",
     "HNTASN8",
     "PACK-HNTASN8",
     "HNTU6",
@@ -1424,12 +1554,12 @@
     "SHNTU8",
     "PACK-SHNTU8"
    ],
-   "valid_codes": 112,
+   "valid_codes": 136,
    "matches": [
     {
      "id": "hnt-nut",
      "generator": "nut",
-     "pattern": "^(?:PACK-)?HNTT(?:SS|Z)?[68](?:-[0-9]+)?$",
+     "pattern": "^(?:PACK-)?HNTT(?:SS|Z)?[568](?:-[0-9]+)?$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
@@ -1437,30 +1567,38 @@
       "HNTT6-3",
       "HNTT6-6",
       "HNTT8-4",
-      "PACK-HNTT8-8"
+      "PACK-HNTT8-8",
+      "HNTT5-3",
+      "HNTT5-5",
+      "PACK-HNTT5-4"
      ],
      "negative_examples": [
       "HNTU6-6",
       "HNTTSN8-8",
       "HNTTV6-6",
-      "HNTT5-5"
+      "HNTT7-7",
+      "HNTTV5-5"
      ]
     },
     {
      "id": "hnta-nut",
      "generator": "hnta",
-     "pattern": "^(?:PACK-)?HNTA(?:(?:SS|V|Z)?[68]|SN6)(?:-[0-9]+)?$",
+     "pattern": "^(?:PACK-)?HNTA(?:(?:SS|V|Z)?[568]|SN[56])(?:-[0-9]+)?$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
      "examples": [
       "HNTA6-3",
       "HNTA8-8",
-      "PACK-HNTA8-4"
+      "PACK-HNTA8-4",
+      "HNTA5-3",
+      "HNTA5-5",
+      "PACK-HNTASN5-4"
      ],
      "negative_examples": [
-      "HNTA5-5",
-      "HNTASN8-8"
+      "HNTA7-7",
+      "HNTASN8-8",
+      "HNTAJ5-5"
      ]
     },
     {
@@ -1552,7 +1690,7 @@
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
-   "sources_hash": "sha256:8ca8ca92d3da3a5512afaf43092d170604af820d369f1f1afa01fab1f3b01924"
+   "sources_hash": "sha256:f738e186423640607eea3c27df469f85042fee95571951b89d072a6333fb7ac2"
   },
   {
    "id": "misumi.lbnr.nut-washer-shim",

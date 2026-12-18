@@ -1,0 +1,3 @@
+name,applies_to,value,note,source,page,status
+tooth_profile,all,plain cylinder at O.D.,teeth are not modeled: the tooth zone is a plain cylinder at the printed O.D. over the belt-width length A,S1,not printed as a dimensioned shape (appearance only),approximate
+flange_position,all,outer ends,each flange is a 1.0 mm disc of the printed F diameter at the two ends of the pulley; the printed 1.65 mm is the distance from the flange face to the tooth zone; the slanted flange rim is not modeled,S1,drawn but not dimensioned (appearance only),approximate
