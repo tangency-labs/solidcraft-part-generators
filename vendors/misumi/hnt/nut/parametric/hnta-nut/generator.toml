@@ -5,7 +5,7 @@ license = "CC0-1.0"
 model = "hnta-nut.sc"
 
 [parameters]
-part_type = { type = "choice", values = ["HNTA6", "HNTA8", "PACK-HNTA6", "PACK-HNTA8", "HNTASS6", "HNTASS8", "HNTAZ6", "HNTAZ8", "HNTAV6", "HNTAV8", "HNTASN6", "PACK-HNTASN6"] }
+part_type = { type = "choice", values = ["HNTA6", "HNTA8", "PACK-HNTA6", "PACK-HNTA8", "HNTASS6", "HNTASS8", "HNTAZ6", "HNTAZ8", "HNTAV6", "HNTAV8", "HNTASN6", "PACK-HNTASN6", "HNTA5", "PACK-HNTA5", "HNTAV5", "HNTAZ5", "HNTASS5", "HNTASN5", "PACK-HNTASN5"] }
 m = { type = "text", min = 1, max = 3, escape = "[0-9]" }
 
 [[template]]
@@ -22,3 +22,9 @@ source = "S2"
 page = "2019 US p.2799"
 status = "needs_review"
 note = "Printed labels win over conflicting side artwork; CI pending"
+
+[rows."5"]
+source = "S8"
+page = "2019 US p.2714"
+status = "needs_review"
+note = "5 series (2020 extrusion). Printed labels win over schematic side artwork; CI pending"
