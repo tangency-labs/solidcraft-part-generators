@@ -1,5 +1,5 @@
 id = "misumi.lb.linear-bushing"
-name = "MISUMI US straight and round flange linear bushings (draft)"
+name = "MISUMI US straight and flanged linear bushings (draft)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
@@ -22,9 +22,9 @@ params = {}
 examples = ["LMU12", "LMUW12", "SLMU12", "SLMUW12"]
 negative_examples = ["E-LB12DUU", "LMU7", "SLMU50"]
 [inputs]
-type = { choices = ["LHFR", "SLHFR", "LMK", "LMKW", "LMUT", "SLMUT", "LMU", "LMUW", "SLMU", "SLMUW", "LMU-N", "LMUF-N", "LMUF", "LMUW-N", "LMUWF", "SLMUS", "SLMUWS", "LMUM", "LMUMF", "LMUWM", "LMUWMF", "LMUR", "LMUWR"] }
+type = { choices = ["LHFS", "SLHFS", "LHFR", "SLHFR", "LMK", "LMKW", "LMUT", "SLMUT", "LMU", "LMUW", "SLMU", "SLMUW", "LMU-N", "LMUF-N", "LMUF", "LMUW-N", "LMUWF", "SLMUS", "SLMUWS", "LMUM", "LMUMF", "LMUWM", "LMUWMF", "LMUR", "LMUWR"] }
 [guarantee]
-not_guaranteed = ["Retaining grooves awaiting CI validation; outer end rounds awaiting CI validation", "Balls, retainer, seals and lubrication not modeled", "Square and compact flanged, pilot and center flanged types pending; round flange undimensioned edge rounds omitted", "Printed tolerance bands checked; load ratings are declared physical-testing GAPs", "Mass comparison GAP: no sourced density; outer-rim overlay only; axial overlays pending"]
+not_guaranteed = ["Retaining grooves awaiting CI validation; outer end rounds awaiting CI validation", "Balls, retainer, seals and lubrication not modeled", "Compact flanged, pilot and center flanged types pending; round and square flange undimensioned edge rounds omitted", "Printed tolerance bands checked; load ratings are declared physical-testing GAPs", "Mass comparison GAP: no sourced density; outer-rim overlay only; axial overlays pending"]
 
 [[declares.matches]]
 id = "short"
@@ -55,3 +55,13 @@ confidence = "exact"
 params = {}
 examples = ["LHFR12", "SLHFR20H"]
 negative_examples = ["LHFR7", "LHFR12-TAP"]
+
+[[declares.matches]]
+id = "square_flange"
+generator = "bushing"
+pattern = '^(?:SLHFS|LHFS)[0-9]+[LGH]?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["LHFS12", "SLHFS20H"]
+negative_examples = ["LHFS7", "LHFS12-TAP"]

@@ -12,7 +12,7 @@ from runtime.fieldtemplate import Template
 # Expression-bearing fields used by this package's native cylinder recipe.
 # Keep the schema explicit: treating every string as an expression would mistake
 # feature names and operation labels for undeclared parameters.
-EXPRESSION_FIELDS = {'solid.cylinder': {'diameter', 'height', 'base'},
+EXPRESSION_FIELDS = {'solid.box': {'length', 'width', 'height', 'corner'}, 'solid.cylinder': {'diameter', 'height', 'base'},
                      'sketch.line': {'points'},
                      'sketch.circle.center': {'center', 'diameter'}, 'sketch.fillet': {'radius'}}
 
@@ -31,7 +31,7 @@ def undeclared_expressions(commands):
     errors = []
     for command in commands:
         for field in EXPRESSION_FIELDS.get(command['command'], ()):
-            unknown = expression_names(command['params'].get(field)) - names
+            unknown = expression_names(command['params'].get(field)) - names - {'sqrt'}
             if unknown:
                 errors.append((command['params'].get('name'), field, sorted(unknown)))
     return errors

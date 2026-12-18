@@ -92,7 +92,7 @@ def end_round_radii(reply, length, outside_radius):
 
 
 def check(part, design, out):
-    if part.design_name == "round_flange":
+    if part.design_name in ("round_flange", "square_flange"):
         from .flange_check import check as flange_check
         return flange_check(part, design, out)
     if part.design_name == "compact":

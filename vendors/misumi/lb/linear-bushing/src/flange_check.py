@@ -10,6 +10,8 @@ def evaluate(part, measurement, faces, distances):
     rows = Rows()
     source = 'S10 p.379'
     spec, perf = part.spec, PERFORMANCE[part.size]
+    square = part.design_name == 'square_flange'
+    envelope = 'square_w' if square else 'flange_h'
     def dim(name, key, actual):
         minus = float(perf.get(key+'_minus', 0))
         symmetric = float(perf['length_tolerance']) if key == 'length' else 0
@@ -20,13 +22,14 @@ def evaluate(part, measurement, faces, distances):
     bbox = bodies[0].get('bbox', {}) if bodies else {}
     lo, hi = bbox.get('min'), bbox.get('max')
     rows.num('first end axial datum', 0, lo[0] if lo else None, .005, source)
-    for axis, key in ((0, 'length'), (1, 'flange_h'), (2, 'flange_h')):
+    for axis, key in ((0, 'length'), (1, envelope), (2, envelope)):
         dim(key+str(axis), key, hi[axis]-lo[axis] if lo and hi else None)
     cylinders = [c for c in hole_cylinders(faces) if math.dist(c['axis'], [1,0,0]) < 1e-6]
     coaxial = sorted(c['radius'] for c in cylinders if math.hypot(*c['origin'][1:]) < .005)
-    rows.eq('coaxial cylinder count', 3, len(coaxial), source)
-    dim('shaft_d', 'shaft_d', 2*coaxial[0] if len(coaxial) == 3 else None)
-    dim('outer_d', 'outer_d', 2*coaxial[1] if len(coaxial) == 3 else None)
+    count = 2 if square else 3
+    rows.eq('coaxial cylinder count', count, len(coaxial), source)
+    dim('shaft_d', 'shaft_d', 2*coaxial[0] if len(coaxial) == count else None)
+    dim('outer_d', 'outer_d', 2*coaxial[1] if len(coaxial) == count else None)
     # Group holes by their measured axis lines; do not select by expected diameter.
     groups = []
     for cylinder in cylinders:
@@ -46,10 +49,11 @@ def evaluate(part, measurement, faces, distances):
             dim(f'{key} {i+1}', key, 2*radii[index] if len(radii) == 2 else None)
         y, z = group[0]['origin'][1:]
         dim(f'pitch_d {i+1}', 'pitch_d', 2*math.hypot(y,z))
-        rows.num(f'hole axis cardinal {i+1}', 0, min(abs(y),abs(z)), .005, source)
+        offset = abs(abs(y)-abs(z)) if square else min(abs(y),abs(z))
+        rows.num(f'hole axis pattern {i+1}', 0, offset, .005, source)
     for i, key in enumerate(('flange_t', 'counterbore_depth')):
         dim(key, key, distances[i] if i < len(distances) else None)
-    for key in ('eccentricity_max', 'perpendicularity_max', 'ball_rows', 'dynamic_n', 'static_n', 'round_mass_g'):
+    for key in ('eccentricity_max', 'perpendicularity_max', 'ball_rows', 'dynamic_n', 'static_n', ('square_mass_g' if square else 'round_mass_g')):
         rows.rows.append(('GAP', key, perf[key], '-', '', source,
                           'DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.'))
     return rows
@@ -64,6 +68,8 @@ def check(part, design, out):
                 {'command':'model.faces','params':{'body':part.code}}]
     for a,b in (([0,shoulder,0], [s['flange_t'],shoulder,0]),
                 ([0,radial,0], [s['counterbore_depth'],s['pitch_d']/2+(s['mounting_d']+s['counterbore_d'])/4,0])):
+        if part.design_name == 'square_flange' and b[0] == s['counterbore_depth']:
+            b = [b[0], s['pitch_d']/(2*math.sqrt(2))+(s['mounting_d']+s['counterbore_d'])/4, s['pitch_d']/(2*math.sqrt(2))]
         commands.append({'command':'inspect.measure','params':{'items':[
             {'type':'face','body':part.code,'point':point} for point in (a,b)]}})
     result = run_measure(design, commands, out, part.design_name)

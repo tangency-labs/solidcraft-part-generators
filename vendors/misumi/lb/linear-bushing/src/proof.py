@@ -42,6 +42,8 @@ ROUND_DRAWINGS = {
 
 def drawing(code):
     part = parse(code)
+    if part.design_name == 'square_flange':
+        raise ValueError('Square flange overlay not modeled: catalog corner outline requires vector measurement')
     if part.design_name == 'round_flange':
         return dict(ROUND_DRAWINGS[part.size], plane='x', at=0, pad=.1,
                     source_html='MISUMI 2019 US catalog, printed page 379; shared round flange outer rim only')

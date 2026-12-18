@@ -139,3 +139,5 @@ mounting hole must have two coaxial cylindrical walls. Physical load ratings,
 accuracy, internal components and mass remain declared GAPs. Undimensioned
 edge rounds are omitted. The shared end-view proof compares the flange rim
 at X=0; it does not prove the axial profile or mounting-hole outlines.
+
+Single square flanges LHFS and SLHFS use the page 379 dimensions and a separate recipe. The four mounting holes lie on the printed pitch circle at 45 degrees to the flange edges. Undimensioned corner rounds are omitted; square flange overlays remain outstanding.

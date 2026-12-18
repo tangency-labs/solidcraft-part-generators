@@ -37,3 +37,24 @@ class RoundFlange(unittest.TestCase):
         self.assertFalse(any(r[0] is False for r in evaluate(part, measurement, faces, [6,4.1]).rows))
         faces[-1]['cylinder']['origin'][2] = -15
         self.assertTrue(any(r[0] is False for r in evaluate(part, measurement, faces, [6,4.1]).rows))
+
+    def test_square_sizes_and_independent_measurements(self):
+        import math
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        reader = gen.module('bushing')
+        for row in reader.read('flange_single_sizes'):
+            for typ in ('LHFS', 'SLHFS'):
+                for suffix in ('', 'L', 'G', 'H'):
+                    self.assertEqual(reader.parse(typ+row['shaft_d']+suffix).design_name, 'square_flange')
+        part = reader.parse('LHFS12')
+        def face(radius,y=0,z=0):
+            return {'cylinder':{'axis':[1,0,0],'origin':[0,y,z],'radius':radius}}
+        faces = [face(6),face(10.5)]
+        pitch = 16/math.sqrt(2)
+        for y,z in ((pitch,pitch),(pitch,-pitch),(-pitch,-pitch),(-pitch,pitch)):
+            faces += [face(2.25,y,z),face(3.75,y,z)]
+        measurement = {'bodies':[{'closed':True,'bbox':{'min':[0,-16,-16],'max':[30,16,16]}}]}
+        evaluate=gen.module('flange_check').evaluate
+        self.assertFalse(any(r[0] is False for r in evaluate(part,measurement,faces,[6,4.1]).rows))
+        measurement['bodies'][0]['bbox']['max'][1]=17
+        self.assertTrue(any(r[0] is False for r in evaluate(part,measurement,faces,[6,4.1]).rows))
