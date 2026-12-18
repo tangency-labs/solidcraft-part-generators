@@ -20,3 +20,18 @@ G99TE24-2410 (2024), printed page numbers.
 
 Refused: special block or rail (`E`), any rails-per-axis symbol (a single rail has none), `+` accessories and MGW. Bolt
 caps (p.82, sizes 12 and 15) are the `caps` insert option, not part of the code.
+
+## misumi.cb.cap-screw
+
+`{type}{M}-{L}`, for example `CB3-12`, `BCB4-8`, `FB4-10`, `SFB3-6` or `PACK-SFB2-6`. Source: MISUMI FA catalog 2019 US,
+pp.2378 (CB), 2388 (BCB), 2389 (FB) and 2390 (SFB, PACK-SFB).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | CB (socket head), BCB (button head), FB (flat head, steel), SFB (flat head, stainless steel), PACK-SFB (SFB in packs of 100) | pp.2378, 2388, 2389, 2390 |
+| M | CB 2, 3, 4, 5, 6, 8; BCB 3, 4, 5, 6, 8; FB 4, 5; SFB 3, 4, 5; PACK-SFB 2 | the dimension tables |
+| L | only the lengths the catalog prints for that type and size (CB 4 to 95, BCB 4 to 50, FB 10 to 40, SFB 5 to 30, PACK-SFB 4 to 6) | the Part Number tables |
+
+L is the length under the head for CB and BCB and the overall length for the flat heads. Refused: any size or length the
+catalog does not print (the refusal names the printed list), the stainless SCB and SBCB, the flanged BCBFB and BCBFS and
+sizes above M8 (M10 and up).
