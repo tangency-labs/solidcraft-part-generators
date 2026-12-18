@@ -72,6 +72,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.1.5 | Checked | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
 | [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.19.0 | Checked | 532 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
 | [MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.5.0 | Checked | 136 | HNST6, HNST8, HNTT6, HNTT8, PACK-HNTT6, … |
+| [MISUMI hex nuts, flat washers and shim rings](vendors/misumi/lbnr/nut-washer-shim/) | misumi.lbnr.nut-washer-shim | 0.1.0 | Checked | 31 | PWF, SPWF, LBNR, SLBNR, KNTR, … |
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.0 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
 | [MISUMI US slit, split counterbored and through-hole shaft collars](vendors/misumi/scs/collar/) | misumi.scs.collar | 0.1.0 | Checked | 200 | SCSG, PSCSG, SSCSG, SCSBN, PSCSBN, … |
 

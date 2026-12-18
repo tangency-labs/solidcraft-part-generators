@@ -1,0 +1,62 @@
+id = "misumi.lbnr.nut-washer-shim"
+name = "MISUMI hex nuts, flat washers and shim rings"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SLBNR3"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Hex nut", "Flat washer", "Shim ring", "LBNR", "SLBNR", "KNTR", "SKNTR", "PWF", "SPWF", "CIMRS", "Voron"]
+keywords = ["hex nut", "nut", "washer", "flat washer", "shim", "shim ring", "M2", "M3", "M5", "Voron"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hex-nut"
+generator  = "hex-nut"
+pattern    = '^(?P<type>LBNR|SLBNR|KNTR|SKNTR)(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["SLBNR3", "LBNR5", "KNTR4"]
+negative_examples = ["SLBNR", "LBNR-5", "HNT5"]
+
+[[declares.matches]]
+id         = "flat-washer"
+generator  = "flat-washer"
+pattern    = '^(?P<type>SPWF|PWF)(?P<size>\d{1,2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["PWF3", "SPWF5", "PWF2.5"]
+negative_examples = ["PWF", "PACK-PWFN3", "PWF3-"]
+
+[[declares.matches]]
+id         = "shim-ring"
+generator  = "shim-ring"
+pattern    = '^(?P<type>CIMRS|CIMRB|CIMR)(?P<d>\d{1,2})-(?P<outer>\d{1,2})-(?P<t>\d(?:\.\d{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", outer_code = "{outer}", t_code = "{t}" }
+examples          = ["CIMRS3-6-0.5", "CIMRS5-10-1.0", "CIMRB4-8-0.1"]
+negative_examples = ["CIMRS3", "CIMRS3-6", "PCIMRS3-6-0.5"]
+
+[inputs]
+part_type = { choices = ["LBNR", "SLBNR", "KNTR", "SKNTR", "PWF", "SPWF", "CIMRS", "CIMRB", "CIMR"] }
+size_code = { choices = ["2", "2.5", "2.6", "3", "4", "5", "6", "8", "10", "12", "16", "20", "24"] }
+d_code = { min = 2, max = 45 }
+outer_code = { min = 3, max = 55 }
+t_code = { min = 0.01, max = 1 }
+
+[guarantee]
+not_guaranteed = [
+  "Nuts: the thread is a plain cylinder bore at the major diameter M: no helix, pitch or chamfer. The coarse pitch is printed but not modeled. The nut is a straight hexagonal prism sized by the printed width across flats B; the printed (e) across corners is a reference value, shown in the check as a declared gap, and the 30 degree chamfer is not modeled.",
+  "Nuts: JIS class 1 (LBNR, SLBNR) is modeled at the printed height T and JIS class 3 (KNTR, SKNTR) at the printed height T1, as the catalog drawings label them. Strength class, hardness, plating thickness and mass are stated in the part properties where printed and are not modeled.",
+  "Washers: a plain flat ring of the printed d, D and t with sharp edges. The printed flat washers PWF and SPWF are JIS B 1256 flat washers; no chamfer, burr or edge round is modeled.",
+  "Shim rings: a plain flat ring of the chosen d, D and T. The printed tolerances (d +0.3/0, D -0.3/0 and the thickness tolerance by T) are not modeled and not checked. The thickness is accepted for every listed D of a d, as the catalog prints one list of T beside each table.",
+  "Only sizes the 2019 US catalog prints in these tables are accepted: hex nuts SLBNR M2 to M16 and LBNR, KNTR, SKNTR M3 to M16 (M2, M2.5, M2.6, M20 and M24 are left out where the catalog's own size notes and availability dots disagree), flat washers M2 to M24, and every d, D and T of the three shim ring tables. The left-hand, fine, thin and cost-saving-box nut variants, the washers for slotted holes, spring washers, the shim ring packages and the configurable shim rings are outside this generator."
+]
