@@ -1,0 +1,24 @@
+# MISUMI HBLCR5 three-way corner bracket
+
+Version 0.1.0 supplies a named SolidCraft recipe and reader for `HBLCR5-B` (black cap) and `HBLCR5-S` (gray cap), the
+three-way corner bracket for HFS5 series extrusion (20 mm square, 6 mm slot). The two codes draw the same bracket.
+Source: MISUMI FA catalog 2019 US, printed p.2703 (right half of `2019_US_2702.pdf`), cited in `sources.toml`.
+
+What is printed and modeled: the 19 x 18 x 19 mm outline, the 2 holes of 10 mm and the 3 holes of 5.1 mm (diameter and
+count). The product table (mass 25 g, screw BCB5-15, 3 screws, allowable load 676 N) and the cap's printed values (20 mm edge,
+30 mm across the corners, 2 mm wall) are recorded in `data/` and not modeled. The product table is checked against the
+catalog text by `tools/table-check`; the drawing labels are not table cells.
+
+Appearance, approximate (never dimension-checked): hole positions (face centers) and depths, and the solid block itself,
+which stands in for the hollow casting. The catalog prints no inside view.
+
+Left out, with the reason:
+
+| Item | Reason |
+| --- | --- |
+| HBLCR6-B and HBLCR6-S | 6 series (30 mm extrusion): outside this lane's HFS5 scope |
+| HBLCS5-B two-way corner bracket and HBLCD5-S stainless set | different parts on the same page |
+| Cap for corner brackets and BCB5-15 screws | separate catalog items; printed values only recorded |
+| OpenBuilds cube and billet angle corner connectors | no MISUMI US table; this lane uses no other maker's pages |
+
+Not made, endorsed or checked by MISUMI.

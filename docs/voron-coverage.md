@@ -67,9 +67,9 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | M5 hex nut | V2.4, Legacy | `misumi.lbnr.nut-washer-shim` (`LBNR5`) |
 | M5 T-nut for 2020 extrusion | Switchwire, Legacy | `misumi.hnt.nut` (HNTT5-5, pre-assembly) |
 | MGN9H linear rail with one carriage | V2.4, Trident | `hiwin.mg.rail-set` (MGN9H1R…); `ldo.mgn.rail-set` (SLR9H, LDO-MGN9H) |
-| MISUMI HBLCR5-B blind joint | V2.4, Trident | not yet |
+| MISUMI HBLCR5-B blind joint | V2.4, Trident | `misumi.hblcr.corner-bracket`: `HBLCR5-B` (the catalog's three-way corner bracket for HFS5 extrusion; no separate blind joint is named HBLCR5-B) |
 | MISUMI HFSB5-2020 extrusion (cut to length, tapped) | V2.4, Trident | `misumi.hfs.extrusion`: HFSB5-2020 with TPW, LTP, RTP and the 2.4's Z extrusion `-LCP-RCP`; the Trident's `-AV<n>` (an added wrench hole) is not yet |
-| OpenBuilds Cube Corner Connector | V2.4, Trident | not yet |
+| OpenBuilds Cube Corner Connector | V2.4, Trident | not yet: no MISUMI US table; no other maker's page is used in this lane |
 | Ø5 mm shaft (cut to length) | V2.4, Trident | not yet |
 | 2020 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS5-2020-340); the BOM names no vendor |
 | 3030 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS6-3030-300/360/400); the BOM names no vendor |
@@ -119,7 +119,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | MR85 Bearing | V0.2 | `misumi.brg.ball-bearing` (`B675ZZ`: 5 x 8 x 2.5, MISUMI's name for the 675 size) |
 | NEMA17 stepper with integrated TR8x4 lead screw | Trident | not yet: no maker drawing found that prints a TR8x4 (4 mm lead) motor |
 | NEMA17 stepper with integrated TR8x8 lead screw | Legacy | not yet: the only maker drawing found (Changzhou Songyang SY42STH38, hosted by Pololu) labels its thread TR8x3, which Pololu says is wrong; the lead is not printed correctly by a maker |
-| OpenBuilds Billet Angle Corner Connector (2020) | V2.4 | not yet |
+| OpenBuilds Billet Angle Corner Connector (2020) | V2.4 | not yet: no MISUMI US table; no other maker's page is used in this lane |
 | T8x8 anti-backlash flange nut | V0.2 | not yet: no maker page found that prints its dimensions (OpenBuilds lists it only as a STEP file; igus pages print no table text) |
 | TR8x4 lead screw nut | Trident | not yet: the MISUMI US 2019 pages 834 to 841 and 850 print 8 mm nuts only at 1.5 mm pitch (slide screw sets at leads 1, 2, 12, 24), never 4 mm lead |
 | TR8x8 lead screw nut | Legacy | not yet: the MISUMI US 2019 pages 834 to 841 and 850 print 8 mm nuts only at 1.5 mm pitch (slide screw sets at leads 1, 2, 12, 24), never 8 mm lead |

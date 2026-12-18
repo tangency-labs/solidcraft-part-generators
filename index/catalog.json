@@ -1026,6 +1026,59 @@
    "sources_hash": "sha256:abf164cb3da38de24c0d4205ab5b7bb7adb5060ed4128c72e96d7ff9298e46bf"
   },
   {
+   "id": "misumi.hblcr.corner-bracket",
+   "name": "MISUMI HBLCR5 three-way corner bracket (HFS5 series)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Corner bracket",
+    "Blind joint",
+    "HBLCR5",
+    "Voron"
+   ],
+   "keywords": [
+    "corner bracket",
+    "three-way corner",
+    "blind joint",
+    "aluminum frame",
+    "HFS5",
+    "2020",
+    "Voron"
+   ],
+   "prefixes": [
+    "HBLCR5-B",
+    "HBLCR5-S"
+   ],
+   "valid_codes": 2,
+   "matches": [
+    {
+     "id": "hblcr-bracket",
+     "generator": "hblcr-bracket",
+     "pattern": "^HBLCR5-(?P<cap>[BS])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "HBLCR5-{cap}"
+     },
+     "examples": [
+      "HBLCR5-B",
+      "HBLCR5-S"
+     ],
+     "negative_examples": [
+      "HBLCR5",
+      "HBLCR5-G",
+      "HBLCR6-B",
+      "HBLCS5-B"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hblcr/corner-bracket",
+   "level": "Checked",
+   "sources_hash": "sha256:7c0bf1f22ed02f047af932900da4e2bdda728de7837b7d5ab17c75d619dd9d14"
+  },
+  {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
    "version": "0.1.5",
