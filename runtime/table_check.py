@@ -292,7 +292,7 @@ def extract(page):
     resources = page['/Resources']
     resource_stack = []
     state = dict(font=None, size=12., tc=0., tw=0., scale=1., rise=0.)
-    stack, runs = [], []
+    stack, runs, fragments = [], [], []
     offset = 0.
     epoch = 0
 
@@ -365,6 +365,8 @@ def extract(page):
                 offset += advance + (state['tc'] + (state['tw'] if code == 32 else 0)) * state['scale']
         run_size = size * (abs(tm[0]*cm[0]+tm[1]*cm[2]) or 1)
         origin = (cm[0]*tm[4]+cm[2]*tm[5]+cm[4], cm[1]*tm[4]+cm[3]*tm[5]+cm[5])
+        if glyphs:
+            fragments.append((glyphs.copy(), run_size, epoch, origin, abs(state["scale"])))
         if (runs and runs[-1][2] == epoch and runs[-1][1] == run_size
                 and runs[-1][3] == origin
                 and (len(glyphs) == 1 or
@@ -372,12 +374,30 @@ def extract(page):
                       and ''.join(g[2] for g in runs[-1][0]).rstrip().endswith(('x', '×'))))):
             runs[-1][0].extend(glyphs)
         elif glyphs:
-            runs.append((glyphs, run_size, epoch, origin, abs(state["scale"])))
+            runs.append((glyphs.copy(), run_size, epoch, origin, abs(state["scale"])))
     def after(op, args, cm, tm):
         nonlocal resources, fonts, state, offset
         if op == b'Do':
             resources, fonts, state, offset = resource_stack.pop()
     page.extract_text(visitor_operand_before=visit, visitor_operand_after=after)
+    # Broaden fragment joining only for cursor-driven shows actually drawn
+    # out of order. Ordinary headers and descriptions retain legacy grouping.
+    groups = []
+    for run in fragments:
+        if groups and groups[-1][-1][1:] == run[1:]:
+            groups[-1].append(run)
+        else:
+            groups.append([run])
+    for group in groups:
+        glyphs = [g for run in group for g in run[0]]
+        if (len(group) > 1
+                and re.fullmatch(r'[0-9.\s~Œ+−–-]+', ''.join(g[2] for g in glyphs))
+                and all(abs(g[1]-glyphs[0][1]) < .2 for g in glyphs)
+                and any(b[0] < a[0] for a, b in zip(glyphs, glyphs[1:]))):
+            key = group[0][1:]
+            indices = [i for i, run in enumerate(runs) if run[1:] == key]
+            if indices:
+                runs[indices[0]:indices[-1]+1] = [(glyphs, *key)]
     positioned = []
     for glyphs, size, _, origin, scale in runs:
         # Consecutive shows advance the text cursor even when pypdf reports
@@ -388,6 +408,14 @@ def extract(page):
                 if abs(x-origin[0])<.2 and abs(y-origin[1])<.2]
         if len(hits)>1 and hits == list(range(hits[0], hits[-1]+1)):
             joined = re.sub(r'\s+', '', ''.join(legacy[i][2] for i in hits))
+            # Keep the visitor's decoding (including edition-specific glyphs)
+            # when it supplies exactly one character per positioned glyph.
+            decoded = ''.join(legacy[i][2] for i in hits)
+            peers = [r for r in runs if r[3] == origin]
+            if (len(peers) == 1 and len(decoded) == len(glyphs)
+                    and any(b[0] < a[0] for a, b in zip(glyphs, glyphs[1:]))):
+                glyphs = [(*g[:2], char, *g[3:]) for g, char in zip(glyphs, decoded)]
+                text = re.sub(r'\s+', '', decoded)
             if joined == text:
                 legacy[hits[0]:hits[-1]+1] = [(origin[0], origin[1], ''.join(g[2] for g in glyphs).strip())]
         parts = []
@@ -399,22 +427,23 @@ def extract(page):
             if not parts:
                 parts.append([])
             parts[-1].append(glyph)
-        positioned.append((parts, size))
+        positioned.append((parts, size, origin))
         if horizontal and ordered != glyphs:
             hits = [i for i,(x,y,t) in enumerate(legacy)
                     if abs(x-origin[0])<.2 and abs(y-origin[1])<.2
                     and re.sub(r'\s+', '', t) == text]
             if len(hits) == 1:
                 legacy[hits[0]] = (ordered[0][0], ordered[0][1], ''.join(g[2] for g in ordered).strip())
+                positioned[-1] = (parts, size, ordered[0][:2])
     runs = positioned
-    for parts, size in runs:
+    for parts, size, origin in runs:
         if len(parts)<2:
             continue
         if not ''.join(g[2] for p in parts for g in p).strip():
             # A run of spaces places no cell; pypdf drops it from the
             # legacy cells, so there is nothing to split.
             continue
-        x,y = parts[0][0][:2]
+        x,y = origin
         hits = [i for i,(cx,cy,t) in enumerate(legacy) if abs(cx-x)<.2 and abs(cy-y)<.2]
         if len(hits) > 1:
             # Overprinted runs may share an origin. Match the complete decoded
@@ -426,7 +455,7 @@ def extract(page):
         legacy[hits[0]:hits[0]+1] = [(p[0][0],p[0][1],''.join(g[2] for g in p).strip()) for p in parts
                                     if ''.join(g[2] for g in p).strip()]
     # Attach a raised, smaller numeric run at the preceding cell's right edge.
-    for parts, size in runs:
+    for parts, size, origin in runs:
         if len(parts) != 1:
             continue
         part = parts[0]
@@ -434,7 +463,7 @@ def extract(page):
         if not re.fullmatch(r'[0-9]+', text):
             continue
         x, y = part[0][:2]
-        for base_parts, base_size in runs:
+        for base_parts, base_size, _ in runs:
             for base in base_parts:
                 end = base[-1]
                 if (size < base_size * .9 and 0 < y-base[0][1] < base_size
