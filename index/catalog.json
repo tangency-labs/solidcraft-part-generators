@@ -2128,6 +2128,98 @@
    "sources_hash": "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
   },
   {
+   "id": "misumi.sfr.rotary-shaft",
+   "name": "MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rotary shaft",
+    "Straight shaft",
+    "SFR",
+    "SFMR",
+    "SFHR",
+    "Voron"
+   ],
+   "keywords": [
+    "shaft",
+    "rotary shaft",
+    "5 mm shaft",
+    "D5",
+    "D cut",
+    "set screw flat",
+    "flat",
+    "motor shaft",
+    "Voron"
+   ],
+   "prefixes": [
+    "NSFMR",
+    "SFMR",
+    "PSFMR",
+    "SSFMR",
+    "NSFHR",
+    "SFHR",
+    "PSFHR",
+    "SSFHR",
+    "NSFR",
+    "SFR",
+    "PSFR",
+    "SSFR"
+   ],
+   "valid_codes": 65,
+   "matches": [
+    {
+     "id": "shaft",
+     "generator": "shaft",
+     "pattern": "^(?P<type>NSFMR|SFMR|PSFMR|SSFMR|NSFHR|SFHR|PSFHR|SSFHR|NSFR|SFR|PSFR|SSFR)(?P<size>\\d{1,2})-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "SFR5-60",
+      "SFMR5-100",
+      "PSFHR5-250"
+     ],
+     "negative_examples": [
+      "SFR5",
+      "SFR5-",
+      "HFR5-60"
+     ]
+    },
+    {
+     "id": "flat-shaft",
+     "generator": "flat-shaft",
+     "pattern": "^(?P<type>NSFMR|SFMR|PSFMR|SSFMR|NSFHR|SFHR|PSFHR|SSFHR|NSFR|SFR|PSFR|SSFR)(?P<size>\\d{1,2})-(?P<length>\\d{1,3})-FC(?P<fc>\\d{1,3})-G(?P<g>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}",
+      "fc": "{fc}",
+      "g": "{g}"
+     },
+     "examples": [
+      "SFR5-60-FC1-G20",
+      "SFMR5-60-FC5-G25"
+     ],
+     "negative_examples": [
+      "SFR5-60-FC20",
+      "SFR5-60-G3",
+      "SFR5-60-FC-G3"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfr/rotary-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:0fd9a3d468bb63ac5c6b25ca86c6c22daedee0bb7a39e8e649700be88f457c40"
+  },
+  {
    "id": "skf.ge.radial-bearing",
    "name": "SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2",
    "version": "0.1.0",

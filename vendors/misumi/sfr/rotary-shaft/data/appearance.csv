@@ -1,0 +1,3 @@
+name,applies_to,value,note,source,page,status
+end_chamfer_shape,all types,straight 45 degree chamfer,the printed 2-C0.5 is a 0.5 mm chamfer on both ends; its angle is not printed and is drawn at 45 degrees,S1,not printed (appearance only),approximate
+flat_ends,all flat codes,square ends,the set screw flat is a plane cut with square ends; the catalog drawing's end shape is not printed in text,S1,not printed (appearance only),approximate

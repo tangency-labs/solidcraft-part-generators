@@ -1,0 +1,13 @@
+key,name,tolerance_class,d_upper,d_lower,material,surface,source,page,status
+NSFMR,Rotary shaft D h9 cold-drawn,h9,0,-0.030,1045 carbon steel or equivalent,none,S1,854,labelled
+SFMR,Rotary shaft D h9 cold-drawn,h9,0,-0.030,1045 carbon steel or equivalent,black oxide,S1,854,labelled
+PSFMR,Rotary shaft D h9 cold-drawn,h9,0,-0.030,1045 carbon steel or equivalent,electroless nickel plating,S1,854,labelled
+SSFMR,Rotary shaft D h9 cold-drawn,h9,0,-0.030,304 stainless steel,none,S1,854,labelled
+NSFHR,Rotary shaft D h7 ground,h7,0,-0.012,1045 carbon steel or equivalent,none,S1,854,labelled
+SFHR,Rotary shaft D h7 ground,h7,0,-0.012,1045 carbon steel or equivalent,black oxide,S1,854,labelled
+PSFHR,Rotary shaft D h7 ground,h7,0,-0.012,1045 carbon steel or equivalent,electroless nickel plating,S1,854,labelled
+SSFHR,Rotary shaft D h7 ground,h7,0,-0.012,304 stainless steel,none,S1,854,labelled
+NSFR,Rotary shaft D g6 ground,g6,-0.004,-0.012,1045 carbon steel or equivalent,none,S1,854,labelled
+SFR,Rotary shaft D g6 ground,g6,-0.004,-0.012,1045 carbon steel or equivalent,black oxide,S1,854,labelled
+PSFR,Rotary shaft D g6 ground,g6,-0.004,-0.012,1045 carbon steel or equivalent,electroless nickel plating,S1,854,labelled
+SSFR,Rotary shaft D g6 ground,g6,-0.004,-0.012,304 stainless steel,none,S1,854,labelled

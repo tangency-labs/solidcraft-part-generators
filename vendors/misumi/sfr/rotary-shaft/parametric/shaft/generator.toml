@@ -1,0 +1,19 @@
+format = "solidcraft-generator/2"
+id = "shaft"
+name = "MISUMI D5 straight rotary shafts"
+license = "CC0-1.0"
+model = "shaft.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NSFMR", "SFMR", "PSFMR", "SSFMR", "NSFHR", "SFHR", "PSFHR", "SSFHR", "NSFR", "SFR", "PSFR", "SSFR"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+length = { type = "int", min = 1, max = 999 }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}'
+
+[rows."D5"]
+source = "S1"
+page = "2019 US p.854"
+status = "needs_review"
+note = "Printed D, L range and C0.5 chamfer; the tolerance band and chamfer angle are not modeled"
