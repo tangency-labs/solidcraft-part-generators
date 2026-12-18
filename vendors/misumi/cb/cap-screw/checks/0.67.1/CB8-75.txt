@@ -1,0 +1,17 @@
+== CB8-75
+PASS      one closed screw body                                 spec         1  got          1           [S1 2019 US p.2378]
+PASS      A head diameter (Y)                                   spec        13  got    13.0000  +-0.005  [S1 2019 US p.2378]
+PASS      A head diameter (Z)                                   spec        13  got    13.0000  +-0.005  [S1 2019 US p.2378]
+PASS      B head height                                         spec         6  got     6.0000  +-0.005  [S1 2019 US p.2378] head top to seat plane
+PASS      L length under the head                               spec        75  got    75.0000  +-0.005  [S1 2019 US p.2378] seat plane to tip
+PASS      M thread size (plain cylinder at the major diameter)  spec         8  got     8.0000  +-0.005  [S1 2019 US p.2378]
+PASS      hex socket flats                                      spec         6  got          6           [S1 2019 US p.2378]
+PASS      E across flats 0                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.2378]
+PASS      E across flats 1                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.2378]
+PASS      E across flats 2                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.2378]
+PASS      E across flats 3                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.2378]
+PASS      E across flats 4                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.2378]
+PASS      E across flats 5                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.2378]
+GAP       socket depth                                          spec not printed  got          -           [S1 2019 US p.2378] appearance, approximate; never checked
+GAP       thread helix, chamfers, dome and cone shape           spec not printed  got          -           [S1 2019 US p.2378] appearance, approximate; never checked
+13/13 passed, 2 declared gaps (GAP rows: shown, not counted)
