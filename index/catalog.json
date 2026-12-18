@@ -720,6 +720,88 @@
    "sources_hash": "sha256:11fbd91c264ac6acbcc4804b139cf5731ab496346b77b0c7edf60eb6a50228b7"
   },
   {
+   "id": "misumi.brg.ball-bearing",
+   "name": "MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Deep groove ball bearing",
+    "Small ball bearing",
+    "Flanged ball bearing",
+    "B",
+    "BR",
+    "FL",
+    "MFL",
+    "Voron"
+   ],
+   "keywords": [
+    "ball bearing",
+    "deep groove",
+    "MR85",
+    "F695",
+    "F623",
+    "flanged bearing",
+    "miniature bearing",
+    "Voron"
+   ],
+   "prefixes": [
+    "B",
+    "BR",
+    "FL",
+    "MFL"
+   ],
+   "valid_codes": 15,
+   "matches": [
+    {
+     "id": "ball-bearing",
+     "generator": "ball-bearing",
+     "pattern": "^(?P<type>B|BR)(?P<series>\\d{2,3}A|\\d{2,3})ZZ$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "series": "{series}"
+     },
+     "examples": [
+      "B625ZZ",
+      "B682AZZ",
+      "BR148ZZ"
+     ],
+     "negative_examples": [
+      "B625",
+      "FL625ZZ",
+      "BCB3-8"
+     ]
+    },
+    {
+     "id": "flange-bearing",
+     "generator": "flange-bearing",
+     "pattern": "^(?P<type>FL|MFL)(?P<series>\\d{3,4}A|\\d{3,4})ZZ$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "series": "{series}"
+     },
+     "examples": [
+      "FL695ZZ",
+      "FL623ZZ",
+      "MFL104ZZ"
+     ],
+     "negative_examples": [
+      "FL695",
+      "B695ZZ",
+      "MFL"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/brg/ball-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49348f6e"
+  },
+  {
    "id": "misumi.cb.cap-screw",
    "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
    "version": "0.1.0",
@@ -1806,6 +1888,61 @@
    "path": "vendors/misumi/lbnr/nut-washer-shim",
    "level": "Checked",
    "sources_hash": "sha256:40def76985b9ba983f22da65fdbcd5886c5a06fab5056b5fec1dd231d374ba55"
+  },
+  {
+   "id": "misumi.lmu.linear-bushing",
+   "name": "MISUMI LMU single and LMUW double standard linear bushings",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear bushing",
+    "Linear ball bushing",
+    "LMU",
+    "LMUW",
+    "Voron"
+   ],
+   "keywords": [
+    "linear bushing",
+    "linear bearing",
+    "ball bushing",
+    "LM8LUU",
+    "LM8UU",
+    "shaft",
+    "Voron"
+   ],
+   "prefixes": [
+    "LMU",
+    "LMUW"
+   ],
+   "valid_codes": 8,
+   "matches": [
+    {
+     "id": "linear-bushing",
+     "generator": "linear-bushing",
+     "pattern": "^(?P<type>LMUW|LMU)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "shaft_dia": "{size}"
+     },
+     "examples": [
+      "LMU8",
+      "LMUW8",
+      "LMUW12"
+     ],
+     "negative_examples": [
+      "LMU",
+      "LMUW",
+      "LM8LUU"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lmu/linear-bushing",
+   "level": "Checked",
+   "sources_hash": "sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045b71ce2"
   },
   {
    "id": "misumi.ofb.oil-free-bushing",

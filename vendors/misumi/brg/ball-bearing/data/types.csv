@@ -1,0 +1,5 @@
+key,name,listed,material,closure,source,page,status
+B,"Deep groove ball bearing, small, double shielded","682, 692, 602, 682A, 692A, 673, 683, 693, 603, 623, 633, 674, 684, 694, 604, 624, 634, 675, 685, 695, 605, 625, 635, 676, 686, 696, 606, 626, 636, 678, 688, 698, 608, 628, 638",52100 bearing steel,double shielded (ZZ),S1,1028,labelled
+BR,"Deep groove ball bearing, small, double shielded (non-standard size)","52, 62, 72, 93, 84, 104, 95, 105, 115, 126, 148",52100 bearing steel,double shielded (ZZ),S1,1028,labelled
+FL,"Deep groove ball bearing, small, double shielded with flange","682, 692, 682A, 692A, 673, 683, 693, 603, 623, 674, 684, 694, 604, 624, 675, 685, 695, 605, 625, 676, 686, 696, 606, 626, 678, 688, 698, 608, 6700, 6800, 6900, 6701, 6801, 6901, 6702, 6802, 6902, 6703, 6803, 6903, 6704, 6804, 6904, 6805, 6905",52100 bearing steel,double shielded (ZZ),S2,1032,labelled
+MFL,"Deep groove ball bearing, small, double shielded with flange (non-standard size)","104, 105, 126, 148",52100 bearing steel,double shielded (ZZ),S2,1032,labelled
