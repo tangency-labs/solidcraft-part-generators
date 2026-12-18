@@ -35,9 +35,9 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | GT2 20T pulley, 5 mm bore, 6 mm wide | V0.2, V2.4, Trident, Switchwire, Legacy | `misumi.gpa.timing-pulley` (GPA20GT2060-A-H5) |
 | GT2 open belt, 6 mm wide (cut to length) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
 | M2x10 self-tapping screw | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
-| M3 heat-set insert (M3x5x4) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
+| M3 heat-set insert (M3x5x4) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet: no reachable maker table |
 | 6x3 mm round neodymium magnet | V0.2, V2.4, Trident, Switchwire | not yet |
-| F695 Bearing | V2.4, Trident, Switchwire, Legacy | not yet |
+| F695 Bearing | V2.4, Trident, Switchwire, Legacy | `misumi.brg.ball-bearing` (`FL695ZZ`: 5 x 13 x 4, flange 15 x 1; MISUMI's name for the flanged 695) |
 | M3x12 SHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (CB3-12) |
 | M3x16 SHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (CB3-16) |
 | M3x20 SHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (CB3-20) |
@@ -75,18 +75,18 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | 3030 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS6-3030-300/360/400); the BOM names no vendor |
 | 3060 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS6-3060-520); the BOM names no vendor |
 | 3x6x0.5 Shim Washer | V0.2 | `misumi.lbnr.nut-washer-shim` (`CIMRS3-6-0.5`) |
-| 625 Bearing | V2.4 | not yet |
+| 625 Bearing | V2.4 | `misumi.brg.ball-bearing` (`B625ZZ`: 5 x 16 x 5) |
 | 6x6x3mm Spacer (SS) | Switchwire | not yet |
 | Die spring 8x4x20 mm | V0.2 | not yet |
-| F623-RS Bearing | V0.2 | not yet |
-| GE5C Spherical Bearing | Trident | not yet |
+| F623-RS Bearing | V0.2 | `misumi.brg.ball-bearing` (`FL623ZZ`: 3 x 10 x 4, flange 11.5 x 1; MISUMI prints metal shields, not the rubber seal of the RS) |
+| GE5C Spherical Bearing | Trident | not yet: the 2019 US catalog prints no spherical plain bearing table |
 | GT2 16T pulley, 5 mm bore, 6 mm wide | V2.4 | not yet: the MISUMI US page prints only 3 and 4 mm bores for 16 teeth |
 | GT2 20T pulley, 5 mm bore, 9 mm wide | V2.4 | `misumi.gpa.timing-pulley` (GPA20GT2090-A-H5) |
 | GT2 20T toothed idler, 5 mm bore, 9 mm wide | V2.4 | not yet: the MISUMI US page prints 2GT idlers with a 5 mm bore only for 30 teeth |
 | GT2 80T pulley, 5 mm bore, 6 mm wide | V2.4 | not yet: the MISUMI US page stops at 60 teeth |
 | GT2 closed belt loop, 6 mm wide, 188 mm | V2.4 | not yet |
 | GT2 open belt, 9 mm wide (cut to length) | V2.4 | not yet |
-| LM8LUU Linear Bearing | Legacy | not yet |
+| LM8LUU Linear Bearing | Legacy | `misumi.lmu.linear-bushing` (`LMUW8`: 8 x 15 x 45, the double bushing; the single `LMU8` is the 24 mm LM8UU) |
 | M2 Nut | V0.2 | `misumi.lbnr.nut-washer-shim` (`SLBNR2`; MISUMI lists M2 hex nuts in stainless steel only) |
 | M2x6 FHCS | V0.2 | `misumi.cb.cap-screw` (PACK-SFB2-6) |
 | M2x6 SHCS | V0.2 | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
@@ -107,7 +107,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | M3x8 BHCS | V0.2 | `misumi.cb.cap-screw` (BCB3-8) |
 | M3x8 FHCS | V0.2 | `misumi.cb.cap-screw` (SFB3-8) |
 | M5 drop-in T-nut for 2020 extrusion | Trident | `misumi.hnt.nut` (HNTA5-5, post-assembly) |
-| M5 heat-set insert (M5x7x6) | Trident | not yet |
+| M5 heat-set insert (M5x7x6) | Trident | not yet: no reachable maker table |
 | M5 Post-install T-nut | V2.4 | `misumi.hnt.nut` (HNTA5-5; slot 6, 2020) |
 | M5 T-nut for 3030 extrusion | Switchwire | `misumi.hnt.nut` (HNTT6-5; slot 8, 3030) |
 | M5 Washer | Legacy | `misumi.lbnr.nut-washer-shim` (`PWF5`) |
@@ -116,7 +116,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | MakerBeam XL 15x15 extrusion | V0.2 | not yet |
 | Makerbeam XL M3 t-nut | V0.2 | not yet: MakerBeam XL is not a MISUMI slot; no catalog page in this lane |
 | MGN7H linear rail with one carriage (150 mm) | V0.2 | `hiwin.mg.rail-set` (MGN7H1R150); LDO SLR7H not yet (no LDO MGN7 drawing) |
-| MR85 Bearing | V0.2 | not yet |
+| MR85 Bearing | V0.2 | `misumi.brg.ball-bearing` (`B675ZZ`: 5 x 8 x 2.5, MISUMI's name for the 675 size) |
 | NEMA17 stepper with integrated TR8x4 lead screw | Trident | not yet |
 | NEMA17 stepper with integrated TR8x8 lead screw | Legacy | not yet |
 | OpenBuilds Billet Angle Corner Connector (2020) | V2.4 | not yet |
