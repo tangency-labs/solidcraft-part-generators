@@ -112,6 +112,18 @@ class Rendering(unittest.TestCase):
             out.touch()
             self.assertTrue(render.clip_png(Path("source.pdf"), 1, (10, 20, 80, 100), out))
 
+    def test_clip_of_a_rotated_page_uses_the_unrotated_frame(self):
+        """A sheet stored with /Rotate must be cropped in the frame the vector paths use, or the clip shows another area."""
+        pg = Mock()
+        calls = []
+        pg.set_rotation.side_effect = lambda angle: calls.append(('rotation', angle))
+        pg.get_size.side_effect = lambda: calls.append(('size',)) or (1191, 1684)
+        pdfium.PdfDocument.return_value = [pg]
+        with tempfile.TemporaryDirectory() as d:
+            render.clip_png(Path("sheet.pdf"), 0, (950, 798, 1000, 866), Path(d) / "clip.png", 72)
+        self.assertEqual(calls, [('rotation', 0), ('size',)])
+        pg.render.assert_called_once_with(scale=1, crop=(950, 1684 - 866, 1191 - 1000, 798))
+
     def test_clip_without_pypdfium2_runs_nothing(self):
         """No GPL renderer fallback: without pypdfium2 the clip is not drawn and no program is run."""
         with patch.dict(sys.modules, {"pypdfium2": None}), tempfile.TemporaryDirectory() as d:
