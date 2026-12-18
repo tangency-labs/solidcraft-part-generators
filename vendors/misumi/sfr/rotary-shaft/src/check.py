@@ -1,6 +1,6 @@
 """Spec check of an inserted D5 rotary shaft against the 2019 US catalog values, read from data/ on their own (never the design's tables).
 
-The shaft lies along X from x = 0 to x = L. A set screw flat is a plane on the +Y side, 0.5 mm below the surface. Printed and checked:
+The shaft lies along X from x = 0 to x = L. A set screw flat is a plane on the +Y side, 0.5 mm below the surface, from x = FC to x = FC+G. Printed and checked:
 D, L, the 2-C0.5 end chamfers, and for a flat its depth H, its distance FC from the end face and its length G. The tolerance band, the
 chamfer angle and the shape of the flat's ends are not checked.
 """
@@ -19,11 +19,14 @@ def evaluate(part, measurement, faces):
     d = part.size
     rows.num("L length", part.length, hi[0] - lo[0] if lo and hi else None, .005, src, "end face to end face")
     rows.num("D diameter (Z)", d, hi[2] - lo[2] if lo and hi else None, .005, src, "nominal; the printed tolerance band is not checked")
-    cut = part.flat_h if part.fc is not None else 0
-    rows.num("D diameter (Y, less any flat)", d - cut, hi[1] - lo[1] if lo and hi else None, .005, src)
+    rows.num("D diameter (Y)", d, hi[1] - lo[1] if lo and hi else None, .005, src,
+             "a flat covers only FC to FC+G, so the full D remains elsewhere along the shaft")
     radii = sorted({round(c["radius"], 4) for c in hole_cylinders(faces) if abs(c["axis"][0]) > .999})
     rows.num("D diameter (cylinder)", d, 2 * radii[0] if radii else None, .005, src)
-    ends = sorted((f for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) > .999),
+    # The end faces lie at x = 0 and x = L; a flat's two step faces also face along X but sit at FC and FC+G.
+    x0, x1 = (lo[0], hi[0]) if lo and hi else (None, None)
+    ends = sorted((f for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) > .999
+                   and x0 is not None and min(abs(f["centroid"][0] - x0), abs(f["centroid"][0] - x1)) < .001),
                   key=lambda f: f["centroid"][0])
     rows.eq("end faces", 2, len(ends), src)
     want = math.pi * (d / 2 - part.chamfer) ** 2

@@ -70,7 +70,8 @@ def measurement(part):
     """What inspect.measure and model.faces report for a shaft built to `part`'s numbers (X axis, from x = 0 to L)."""
     r, c = part.size / 2, part.chamfer
     top = r - (part.flat_h if part.fc is not None else 0)
-    body = {'closed': True, 'bbox': {'min': [0, -r, -r], 'max': [part.length, top, r]}}
+    # The flat covers only FC to FC+G, so the box still spans the full D in Y (as SolidCraft reports it).
+    body = {'closed': True, 'bbox': {'min': [0, -r, -r], 'max': [part.length, r, r]}}
     end_area = math.pi * (r - c) ** 2
     faces = [{'cylinder': {'radius': r, 'origin': [0, 0, 0], 'axis': [1, 0, 0]}},
              {'plane_normal': [-1, 0, 0], 'centroid': [0, 0, 0], 'area': end_area},
@@ -78,6 +79,11 @@ def measurement(part):
     if part.fc is not None:
         width = 2 * math.sqrt(r * r - top * top)
         faces.append({'plane_normal': [0, 1, 0], 'centroid': [part.fc + part.g / 2, top, 0], 'area': width * part.g})
+        # The two step faces at each end of the flat also face along X (spec run 50328759880 picked one as an end face).
+        h = part.flat_h
+        step = r * r * math.acos((r - h) / r) - (r - h) * math.sqrt(2 * r * h - h * h)
+        faces.append({'plane_normal': [1, 0, 0], 'centroid': [part.fc, r - h / 2, 0], 'area': step})
+        faces.append({'plane_normal': [-1, 0, 0], 'centroid': [part.fc + part.g, r - h / 2, 0], 'area': step})
     return {'bodies': [body]}, faces
 
 
