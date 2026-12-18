@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib, json, re, tomllib
 from pathlib import Path
 from runtime.registry import Generator
+from runtime import fieldtemplate, minimum, model
 
 LEVELS = ("Checked", "Reviewed", "Drawing-matched")
 
@@ -116,6 +117,9 @@ def render(g: Generator) -> str:
     L.append(f"**Guarantee level: {level or 'NOT PUBLISHABLE (' + why + ')'}**  "
              f"(levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)\n")
     L.append(f"**Verified by:** {verified_by(g)}.\n")
+    need = minimum.min_solidcraft(g)
+    if need:
+        L.append(f"**Needs SolidCraft {need} or newer.** Older releases refuse these designs and name the version they need.\n")
     conf = sorted({" ".join(l.split()[1:]).split(" spec ")[0] + " -- " + l.split("SOURCE CONFLICT: ", 1)[-1]
                    for r in res for l in r.get("conflicts", [])})
     if conf:
@@ -123,6 +127,24 @@ def render(g: Generator) -> str:
                  "contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:\n")
         L += [f"- {_cell(x)}" for x in conf]
         L.append("")
+    L.append("## Ordering codes\n")
+    L.append("Templates and the ordering-code prefixes SolidCraft lists for each design:\n")
+    for design in model.package_dirs(g):
+        for template in fieldtemplate.load(design).templates:
+            listed = fieldtemplate.prefixes(template)
+            suffix = ""
+            for node in template.nodes:
+                if node[0] == "lit":
+                    continue
+                if node[0] == "field" and node[1].kind in ("choice", "map"):
+                    field = node[1]
+                    count = len(field.values if field.kind == "choice" else field.map)
+                    if count > 64:
+                        suffix = f" (first 64 of {count} choices)"
+                break
+            codes = ", ".join(f"`{_cell(p)}`" for p in listed) or "none"
+            L.append(f"- `{design.name}`: `{_cell(template.pattern)}`; prefixes: {codes}{suffix}.")
+    L.append("")
     L.append("## Based on\n")
     L.append("| Id | Document | URL | Pages used |\n|----|----------|-----|-----------|")
     for d in src.get("source", []):
@@ -131,8 +153,8 @@ def render(g: Generator) -> str:
     cnt: dict = {}
     for r in rows:
         cnt[r["status"]] = cnt.get(r["status"], 0) + 1
-    L.append(f"\n{len(rows)} cited rows ({', '.join(f'{v} {k}' for k, v in sorted(cnt.items()))}). \"labelled\" / \"published\" = a number printed in the "
-             "catalog; \"measured\" = read from the vertex coordinates of the published vector drawing; \"derived\" = computed from labelled "
+    L.append(f"\n{len(rows)} cited rows ({', '.join(f'{v} {k}' for k, v in sorted(cnt.items()))}). \"labeled\" / \"published\" = a number printed in the "
+             "catalog; \"measured\" = read from the vertex coordinates of the published vector drawing; \"derived\" = computed from labeled "
              "numbers; \"approximate\" = an estimate, shown only as appearance or as an illustration choice.\n")
     L.append("| # | Item | Value | Source | Page / how | Status |\n|---|------|-------|--------|-----------|--------|")
     for r in rows:

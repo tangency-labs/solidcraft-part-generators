@@ -1,4 +1,4 @@
-"""EFS6 catalogue grammar, section recipes and tapping without SolidCraft."""
+"""EFS6 catalog grammar, section recipes and tapping without SolidCraft."""
 import json
 import math
 import sys
@@ -42,7 +42,7 @@ class EFS6(unittest.TestCase):
             self.assertNotIn('E'+size, proof.DRAWINGS)
             for typ in ('EFS6','EFSB6'):
                 for prefix,length in (('',500),('K',4000)):
-                    with self.assertRaisesRegex(ext.CodeError, r'not sold on MISUMI US \(2019 US catalogue\)'):
+                    with self.assertRaisesRegex(ext.CodeError, r'not sold on MISUMI US \(2019 US catalog\)'):
                         ext.parse(f'{prefix}{typ}-{size}-{length}')
 
     def test_committed_sketches_and_conflicts(self):

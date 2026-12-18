@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Create an unfinished generator: tools/new-generator <vendor>/<series>/<family>."""
+import argparse
+from pathlib import Path
+import re
+import tomllib
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def scaffold(identifier):
+    # Match the generator schema, with slashes separating the three id fields.
+    if not re.fullmatch(r'[a-z0-9]+/[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*', identifier):
+        raise ValueError('expected a lowercase vendor/series/family id (letters, digits and hyphens)')
+    vendor, series, family = identifier.split('/')
+    vendor_dir = ROOT / 'vendors' / vendor
+    if not (vendor_dir / 'vendor.toml').is_file():
+        raise ValueError(f'unknown vendor: add vendors/{vendor}/vendor.toml first')
+    vendor_name = tomllib.loads((vendor_dir / 'vendor.toml').read_text())['name']
+    target = ROOT / 'vendors' / identifier
+    if target.exists() or target.is_symlink():
+        raise ValueError(f'folder already exists: vendors/{identifier}')
+    if not target.resolve().is_relative_to((ROOT / 'vendors').resolve()):
+        raise ValueError('generator folder must stay inside vendors/')
+    gid = identifier.replace('/', '.')
+    import json
+    quote = json.dumps
+    files = {
+        'generator.toml': f'''# TODO: replace names, preview code and declarations with catalog-backed values.
+id = "{gid}"
+name = "TODO {gid}"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "TODO"
+
+[entry]
+parse = "check:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["TODO"]
+keywords = ["TODO"]
+vendor = {quote(vendor_name)}
+
+[[declares.matches]]
+id = "{family}"
+generator = "{gid}"
+# Match nothing until the real ordering-code grammar is implemented.
+pattern = '^(?!)$'
+confidence = "possible"
+examples = ["TODO"]
+negative_examples = ["TODO-INVALID"]
+
+[inputs]
+# TODO: catalog ordering-code fields.
+
+[guarantee]
+not_guaranteed = ["Unfinished scaffold: no geometry or dimensions are guaranteed."]
+''',
+        'sources.toml': '''# TODO: add public catalog sources with id, catalogue, URL and pages.
+# Add dimension entries with item, source ids, page and status; never guess values.
+source = []
+dimension = []
+''',
+        'codes.txt': '# TODO: add valid catalog codes and !invalid codes with rejection reasons.\n',
+        'data/README.md': '# Catalog tables\n\nTODO: add CSV tables transcribed from public catalogs. Every row needs source, page and status.\n',
+        'src/__init__.py': '',
+        'src/check.py': '''"""TODO: read catalog data independently of the design tables and measure the inserted part."""
+
+def parse(code, **opts):
+    raise ValueError("Unfinished generator: implement catalog ordering-code parsing")
+
+
+def check(part, sc_path, out_dir):
+    raise NotImplementedError("Implement independent catalog dimension checks")
+''',
+        'src/shots.py': '"""TODO: define camera views for tools/shots and tools/preview."""\n',
+        f'parametric/{gid}/generator.toml': f'''# TODO: implement catalog code templates and configuration rows.
+format = "solidcraft-generator/2"
+id = "{gid}"
+name = "TODO {gid}"
+license = "CC0-1.0"
+model = "{gid}.sc"
+
+# TODO: add [[template]] entries with non-empty ordering-code prefixes.
+''',
+        f'parametric/{gid}/generator.rhai': '// TODO: implement the catalog code reader. Refuse every code until then.\nthrow "Unfinished generator: catalog code reader required";\n',
+        f'parametric/{gid}/tables/README.md': '# Design tables\n\nTODO: generate these from data/ with tools/tables; the checker must not read them.\n',
+        'README.md': f'''# {gid}
+
+Unfinished scaffold. No dimensions, sources or geometry are claimed.
+
+TODO: fill in catalog metadata, sources.toml, data/ CSVs, valid and invalid codes,
+ordering-code declarations and design templates. Implement the independent checker,
+code reader and camera views; replace icon.svg with an original icon.
+Author the design in SolidCraft and export its recipe into parametric/{gid}/;
+never hand-edit or commit a .sc model. Add unit tests in test_generator.py.
+
+Then follow CONTRIBUTING.md and skills/prove-a-part/SKILL.md: build tables and models,
+run checks and commit checks/<version>/, render preview.png, generate PROVENANCE.md
+and public proofs, and regenerate the index. The initial lint failures for missing
+PROVENANCE.md, preview.png, checks/ and the recipe are intentional.
+''',
+        'icon.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Unfinished generator placeholder</title><rect x="2" y="2" width="60" height="60" fill="none" stroke="gray"/><text x="32" y="38" text-anchor="middle">TODO</text></svg>\n',
+        'test_generator.py': '''"""TODO: replace this scaffold guard with catalog parsing and checker tests.
+Run with python3 -m unittest discover -s <generator-folder> -p 'test_*.py'.
+"""
+import unittest
+from src.check import parse
+
+
+class Scaffold(unittest.TestCase):
+    def test_unfinished_reader_refuses_codes(self):
+        with self.assertRaisesRegex(ValueError, "Unfinished generator"):
+            parse("TODO")
+''',
+    }
+    target.mkdir(parents=True, exist_ok=False)
+    for rel, content in files.items():
+        path = target / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding='utf-8')
+    return target
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('id', help='vendor/series/family (vendor.toml must exist)')
+    args = parser.parse_args()
+    try:
+        target = scaffold(args.id)
+    except (ValueError, OSError, KeyError) as exc:
+        parser.exit(1, f'new-generator: {exc}\n')
+    print(f'Created {target.relative_to(ROOT)}; see its README.md for required work.')
+
+
+if __name__ == '__main__':
+    main()

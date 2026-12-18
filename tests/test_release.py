@@ -39,6 +39,61 @@ tags = ["parts"]
     def manifest(self):
         return json.loads((self.root / "dist/example/parts.json").read_text())
 
+    def test_archive_reproducible_across_folders_and_file_times(self):
+        import os
+        import shutil
+        other = self.root / 'other-checkout'
+        shutil.copytree(self.root, other)
+        digests = []
+        for root, timestamp in ((self.root, 946684800), (other, 1700000000)):
+            for path in root.rglob('*'):
+                if path.is_file():
+                    os.utime(path, (timestamp, timestamp))
+                    path.chmod(0o755)
+            result = run_tool(root, 'release', '--out', str(root / 'packed'),
+                              SOURCE_DATE_EPOCH='')
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            archive = root / 'packed/parts-2.3.4.zip'
+            digests.append(hashlib.sha256(archive.read_bytes()).hexdigest())
+            with zipfile.ZipFile(archive) as packed:
+                self.assertEqual(packed.namelist(), sorted(packed.namelist()))
+                for info in packed.infolist():
+                    self.assertEqual(info.create_system, 3)
+                    self.assertEqual(info.date_time, (1980, 1, 1, 0, 0, 0))
+                    self.assertEqual(info.extra, b'')
+                    self.assertEqual(info.comment, b'')
+        self.assertEqual(*digests)
+
+    def test_index_pr_without_actions_token_is_a_notice(self):
+        # Any index access fails, proving the skip happens before remote work.
+        write(self.root, "runtime/index_listing.py", 'raise AssertionError("unexpected index access")\n')
+        for manifest in ("dist/example/parts.json", "downloaded release/parts.json"):
+            with self.subTest(manifest=manifest):
+                r = self.run_("--open-index-pr", manifest, GITHUB_ACTIONS="true",
+                              GH_TOKEN="", GITHUB_TOKEN="")
+                import shlex
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertEqual(r.stdout, "::notice::No index pull request was opened because "
+                                 "PARTS_INDEX_TOKEN is empty. Run locally: tools/release --open-index-pr "
+                                 + shlex.quote(manifest) + "\n")
+                self.assertEqual(r.stderr, "")
+                self.assertFalse((self.root / "dist").exists())
+
+    def test_index_pr_with_token_keeps_existing_behavior(self):
+        write(self.root, "runtime/index_listing.py", '''def open_pr(lib, manifest):
+    print(f"open_pr: {lib['library']} {manifest}")
+    return 7
+''')
+        for gh_token, github_token, actions in (("test-token", "", "true"),
+                                                ("", "test-token", "true"),
+                                                ("", "", "")):
+            with self.subTest(gh_token=bool(gh_token), github_token=bool(github_token), actions=actions):
+                r = self.run_("--open-index-pr", "dist/example/parts.json", GITHUB_ACTIONS=actions,
+                              GH_TOKEN=gh_token, GITHUB_TOKEN=github_token)
+                self.assertEqual(r.returncode, 7, r.stderr)
+                self.assertEqual(r.stdout, "open_pr: parts dist/example/parts.json\n")
+                self.assertEqual(r.stderr, "")
+
     def test_archive_manifest_notes_checksum_and_cleanup(self):
         r = self.run_("--tag", "v2.3.4", "--commit", "a" * 40)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -65,7 +120,7 @@ tags = ["parts"]
             self.assertEqual(z.read("Catalog/V/S g/AB-1.sc"), b"native fixture")
             notes = z.read("Catalog/README.md").decode()
             for text in ("# Example parts\n", "Version 2.3.4, built with SolidCraft 0.57.0.",
-                         "| V/S g | `v.s.g` 1.2.3 | Checked | 1 |", "Licence: MIT (LICENSE)."):
+                         "| V/S g | `v.s.g` 1.2.3 | Checked | 1 |", "License: MIT (LICENSE)."):
                 self.assertIn(text, notes)
             for info in z.infolist():
                 self.assertEqual(info.date_time, (2000, 1, 1, 0, 0, 0))
@@ -77,6 +132,56 @@ tags = ["parts"]
         self.assertEqual(zpath.read_bytes(), before)
         self.assertNotIn("commit", self.manifest()["release"])
         self.assertNotIn("artwork", self.manifest()["release"])
+
+    def test_generator_packages_ship_in_generators_folder(self):
+        # a design folder (parametric/<id>/) ships whole under <folder>/Generators/<id>/, the files tools/workshop zips,
+        # so a Parts Library install also gives Insert From Ordering Code its packages (solidcraft#32549)
+        self.package_fixture()
+        r = self.run_()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with zipfile.ZipFile(self.root / "dist/parts-2.3.4.zip") as z:
+            names = set(z.namelist())
+            for name in ("generator.toml", "ab-part.sc", "generator.rhai", "tables/sizes.csv", "PROVENANCE.md"):
+                self.assertIn("Catalog/Generators/ab-part/" + name, names)
+            self.assertNotIn("Catalog/Generators/ab-part/ab-part.recipe.json", names)
+            self.assertEqual(z.read("Catalog/Generators/ab-part/ab-part.sc"), b"model fixture")
+            self.assertIn("Generators/ holds the generator packages (ab-part)", z.read("Catalog/README.md").decode())
+
+    def package_fixture(self):
+        toolrepo.copy_tools(self.root, ["workshop"])
+        model = self.root / "runtime/model.py"
+        model.write_text(model.read_text() + """
+def package_dirs(gen):
+    return sorted(p.parent for p in (gen.dir / "parametric").glob("*/generator.toml"))
+
+def build_design(pkg, force=False):
+    import tomllib
+    out = Path(pkg) / tomllib.loads((Path(pkg) / "generator.toml").read_text())["model"]
+    out.write_text("model fixture")
+    return out
+""")
+        pkg = self.d + "/parametric/ab-part"
+        write(self.root, pkg + "/generator.toml", 'format = "solidcraft-generator/2"\nid = "ab-part"\nname = "AB part"\n'
+              'model = "ab-part.sc"\nscript = "generator.rhai"\n[[template]]\npattern = "AB-{n: int 1..9}"\n')
+        write(self.root, pkg + "/ab-part.recipe.json", '{"commands": []}\n')
+        write(self.root, pkg + "/generator.rhai", "fn resolve(fields) { fields }\n")
+        write(self.root, pkg + "/tables/sizes.csv", "key,a\n1,2\n")
+        write(self.root, self.d + "/sources.toml", "[[source]]\nid = \"S1\"\ncatalogue = \"Catalog\"\nurl = \"https://example.org/c.pdf\"\n")
+        return self.root / pkg
+
+    def test_package_without_ordering_code_prefix_is_refused(self):
+        pkg = self.package_fixture()
+        manifest = pkg / "generator.toml"
+        valid = manifest.read_text()
+        for pattern in ("{n: int 1..9}", "[-AB]{n: int 1..9}"):
+            with self.subTest(pattern=pattern):
+                manifest.write_text(valid + '\n[[template]]\npattern = "' + pattern + '"\n')
+                r = self.run_()
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn(f"REFUSED  v.s.g package ab-part: package ab-part template 2 {pattern!r}: "
+                              "must yield non-empty ordering-code prefixes", r.stdout)
+                self.assertFalse((self.root / "dist/parts-2.3.4.zip").exists())
+                self.assertFalse((self.root / "dist/example/parts.json").exists())
 
     def _card(self, width, height, pad=0):
         import struct, zlib
@@ -177,10 +282,10 @@ tags = ["parts"]
         with zipfile.ZipFile(self.root / "dist/parts-2.3.4.zip") as z:
             self.assertFalse(any("unchecked" in n for n in z.namelist()))
 
-    def test_epoch_clamped_and_git_time_fallback(self):
+    def test_epoch_clamped_and_constant_fallback(self):
         import os
         for epoch, git_output, expected in [("1", "", (1980, 1, 1, 0, 0, 0)),
-                                             ("", "946684800", (2000, 1, 1, 0, 0, 0)),
+                                             ("", "946684800", (1980, 1, 1, 0, 0, 0)),
                                              ("", "", (1980, 1, 1, 0, 0, 0))]:
             with self.subTest(epoch=epoch, git_output=git_output):
                 write(self.root, "bin/git", "#!/bin/sh\necho '" + git_output + "'\n")

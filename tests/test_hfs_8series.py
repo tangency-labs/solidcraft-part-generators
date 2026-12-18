@@ -1,4 +1,4 @@
-"""Offline catalogue, parsing, tapping and recipe coverage of standard slot-10 HFS8."""
+"""Offline catalog, parsing, tapping and recipe coverage of standard slot-10 HFS8."""
 import json
 import math
 import pathlib

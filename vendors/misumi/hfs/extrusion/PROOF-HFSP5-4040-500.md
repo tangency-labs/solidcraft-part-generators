@@ -2,9 +2,9 @@
 
 Generator `misumi.hfs.extrusion` 0.12.0, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/hfs-extrusion/, the way a user gets it.
 
-Source: MISUMI FA catalogue 2019 (US), page 2690 (PDF, the left-hand page of the two-page spread 2690 / 2691) for the HFSP5 (T, A, the milled lip); the overlay is the drawing of the HFS5 4040 on MISUMI FA catalogue 2014, page 2-530 (PDF, the two-page spread 2-529 / 2-530): https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf.
+Source: MISUMI FA catalog 2019 (US), page 2690 (PDF, the left-hand page of the two-page spread 2690 / 2691) for the HFSP5 (T, A, the milled lip); the overlay is the drawing of the HFS5 4040 on MISUMI FA catalog 2014, page 2-530 (PDF, the two-page spread 2-529 / 2-530): https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf.
 
-This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalogue (it is never committed or uploaded):
+This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalog (it is never committed or uploaded):
 
 ```
 SC_CLI=<solidcraft-cli> tools/proof HFSP5-4040-500    # writes .proof/HFSP5-4040-500/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
@@ -37,7 +37,7 @@ Tier 1 = printed: must match. Tier 2 = drawn, not dimensioned: measured from the
 
 | Quantity | Published | Ours | Diff | Tolerance | Result | How |
 |---|---|---|---|---|---|---|
-| Consistency, not independent: HFS5 4040 printed area less the removed strip, mm2 | 450.46 | 455.264 | +1.07 % | ±0.3 % | **CONFLICT** | p.2690 prints no area, mass or moment. This is the base section's printed 472 (S1/S31/S33 table) less 21.540 mm2 that our exact clip of its outline removes with the two milled faces: it checks the built end face, not the catalogue. SOURCE CONFLICT: the printed area 472 mm2 cannot be reached with the printed dimensions and the printed moments: all material lies at least 11.08 mm from the centre, so taking out the 4.30 mm2 or more that 472 needs lowers Ix + Iy by at least 4.30 x 11.08^2 = 528 mm4, while ours (Ix + Iy 177664) is already 36 below the lowest sum the printed 8.89 x 10^4 each allow (177700), so it may not drop at all. Ours follows the drawing (mean outline distance 0.016 mm); its moments are declared below |
+| Consistency, not independent: HFS5 4040 printed area less the removed strip, mm2 | 450.46 | 455.264 | +1.07 % | ±0.3 % | **CONFLICT** | p.2690 prints no area, mass or moment. This is the base section's printed 472 (S1/S31/S33 table) less 21.540 mm2 that our exact clip of its outline removes with the two milled faces: it checks the built end face, not the catalog. SOURCE CONFLICT: the printed area 472 mm2 cannot be reached with the printed dimensions and the printed moments: all material lies at least 11.08 mm from the center, so taking out the 4.30 mm2 or more that 472 needs lowers Ix + Iy by at least 4.30 x 11.08^2 = 528 mm4, while ours (Ix + Iy 177664) is already 36 below the lowest sum the printed 8.89 x 10^4 each allow (177700), so it may not drop at all. Ours follows the drawing (mean outline distance 0.016 mm); its moments are declared below |
 
 Section of the inserted part: area 455.264 mm², Iu 80389.4 mm⁴, Iv 85846.1 mm⁴ (exact integrals over 144 lines and 32 arcs of the end face).
 
@@ -76,9 +76,9 @@ Section of the inserted part: area 455.264 mm², Iu 80389.4 mm⁴, Iv 85846.1 mm
 | PASS | slot depth, L slot 2 (outer face to floor) | 6 | 6.0000 | +-0.005 | S35 p.2690 depth '6' |
 | PASS | slot depth, B slot 1 (outer face to floor) | 6 | 6.0000 | +-0.005 | S35 p.2690 depth '6' |
 | PASS | slot depth, B slot 2 (outer face to floor) | 6 | 6.0000 | +-0.005 | S35 p.2690 depth '6' |
-| PASS | slot-floor centre groove: two flank planes in the top slot | 2 | 2 | - | S32 p.2686 Slot Bottom Details '0.3', '120 deg' |
-| PASS | slot-floor centre groove depth | 0.3 | 0.3000 | +-0.005 | S32 p.2686 Slot Bottom Details '0.3', '120 deg' |
-| PASS | slot-floor centre groove width | 1.039 | 1.0392 | +-0.005 | S32 p.2686 Slot Bottom Details '0.3', '120 deg' |
+| PASS | slot-floor center groove: two flank planes in the top slot | 2 | 2 | - | S32 p.2686 Slot Bottom Details '0.3', '120 deg' |
+| PASS | slot-floor center groove depth | 0.3 | 0.3000 | +-0.005 | S32 p.2686 Slot Bottom Details '0.3', '120 deg' |
+| PASS | slot-floor center groove width | 1.039 | 1.0392 | +-0.005 | S32 p.2686 Slot Bottom Details '0.3', '120 deg' |
 | PASS | cross-section area vs drawing | 455.3 | 455.2645 | +-0.455264 | S35 p.2690 drawing |
 | PASS | series-common values: no two profiles of the series carry different values for a shared dimension | yes | yes | - | data/series-common.csv |
 | PASS | polar moment Ix + Iy vs the exact clip of the section (SolidCraft inertia tensor) | 1.662e+05 | 166099.4482 | +-1662.36 | S35 p.2690 drawing |

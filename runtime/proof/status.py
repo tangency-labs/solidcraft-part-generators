@@ -8,6 +8,8 @@ def indep_status(r):
     """(percent difference, status) of an independent row: "match", "OUTSIDE", "CONFLICT" (outside, and the generator declares why:
     the source's printed values contradict each other) or "STALE CONFLICT" (declared, yet inside its band: the declaration must go)."""
     # A non-empty gap declares missing model detail, independently of the band.
+    if r.get("gap") and r["ours"] is None:
+        return None, GAP
     pct = (r["ours"] / r["published"] - 1) * 100; ok = abs(pct) <= r["tol_pct"] + 1e-9
     if r.get("gap"):
         return pct, GAP

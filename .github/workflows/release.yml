@@ -36,12 +36,13 @@ jobs:
         run: |
           ver="${GITHUB_REF_NAME#v}"
           read -r pub lib < <(python3 -c 'import tomllib;l=tomllib.load(open("library.toml","rb"));print(l["publisher"],l["library"])')
-          gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file <(cat "dist/${pub}/${lib}.json") \
+          tools/release --tag "${GITHUB_REF_NAME}" --notes dist/release-notes.md
+          gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file dist/release-notes.md \
             "dist/${lib}-${ver}.zip" "dist/${lib}-${ver}.zip.sha256" "dist/${pub}/${lib}.json" dist/workshop/*.zip dist/workshop/*.sha256 dist/workshop/*.json \
             $(ls dist/"${lib}-card-${ver}.png" 2>/dev/null)
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: Parts index pull request
-        # needs a token that can push a branch to tangency-labs/solidcraft-parts; without one this step fails and says
+        # needs a token that can push a branch to tangency-labs/solidcraft-parts; without one this step prints a notice with
         # what to run by hand, and the next release's index check refuses until it is done
         run: |
           read -r pub lib < <(python3 -c 'import tomllib;l=tomllib.load(open("library.toml","rb"));print(l["publisher"],l["library"])')

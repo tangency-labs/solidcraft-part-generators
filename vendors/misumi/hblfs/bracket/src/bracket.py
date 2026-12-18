@@ -40,13 +40,13 @@ class Bracket:
 
 
 def catalogue(code):
-    """Read what is SOLD separately from whether its geometry has been modelled."""
+    """Read what is SOLD separately from whether its geometry has been modeled."""
     code = code.strip().upper()
     tokens = code.split("-")
     typ = tokens.pop(0)
     if typ not in TYPES:
         if re.fullmatch(r"HBLFSB?\d+", typ):
-            raise ValueError("not sold on MISUMI US (2019 US catalogue)")
+            raise ValueError("not sold on MISUMI US (2019 US catalog)")
         raise ValueError("not an HBLFS6 or HBLFS8 ordering code")
     size = TYPES[typ]["size"]
     cover = bool(tokens and tokens[0] == "C")
@@ -55,10 +55,10 @@ def catalogue(code):
     accessory = None
     if tokens:
         if len(tokens) != 1 or size + "-" + tokens[0] not in ACCESSORIES:
-            raise ValueError("not sold on MISUMI US (2019 US catalogue)")
+            raise ValueError("not sold on MISUMI US (2019 US catalog)")
         accessory = ACCESSORIES[size + "-" + tokens[0]]
-        if "B" in typ and accessory["finishes"] == "plain":
-            raise ValueError("not sold on MISUMI US (2019 US catalogue)")
+        if typ.startswith("HBLFSB") and accessory["finishes"] == "plain":
+            raise ValueError("not sold on MISUMI US (2019 US catalog)")
     return Bracket(code, typ, size, cover, accessory)
 
 

@@ -49,8 +49,8 @@ class Printed(unittest.TestCase):
         self.assertEqual(got, {(k, "area") for k in AREA_CONFLICT} | {(k, "mass") for k in MASS_CONFLICT})
 
     def test_the_centroid_lies_on_the_drawing_centre(self):
-        """The 60120's central cavity is drawn 0.19 mm off the centre line, inside the drawing's uncertainty u = 0.272 mm (sources.toml 7013), so it is modelled
-        centred (mirror-symmetric walls); every size is then centred to 0.02 mm."""
+        """The 60120's central cavity is drawn 0.19 mm off the center line, inside the drawing's uncertainty u = 0.272 mm (sources.toml 7013), so it is modeled
+        centered (mirror-symmetric walls); every size is then centered to 0.02 mm."""
         from src import free
         for k in NEW:
             p = pr.P[k]
@@ -158,7 +158,7 @@ class Taps(unittest.TestCase):
 
 class Codes(unittest.TestCase):
     def test_types_and_fixed_lengths(self):
-        self.assertEqual(ext.types_for("3060"), ["CAF6", "HFS6", "HFSB6"])
+        self.assertEqual(ext.types_for("3060"), ["CAF6", "HFS6", "HFSB6", "HFSY6"])        # HFSY6 as KHFSY6-3060-4000 only
         self.assertEqual(ext.types_for("6060"), ["CAF6", "HFS6", "HFSB6"])
         for k in ("3090", "30120", "6090", "60120"):
             self.assertEqual(ext.types_for(k), ["HFS6"])
@@ -181,7 +181,7 @@ class Codes(unittest.TestCase):
                 self.assertIn("the slot floor is flat as drawn", e.description)
                 self.assertIn(f"{e.spec.w:g}", e.description)
         e = ext.parse("HFS6-3090-500")
-        self.assertEqual((e.material, e.surface), ("A6N01SS-T5", "Clear anodize"))
+        self.assertEqual((e.material, e.surface), ("A6N01SS-T5", "Clear Anodize"))
 
     def test_the_sizes_still_refused_as_not_modelled(self):
         self.assertEqual(ext.NOT_YET[6], set())
@@ -314,7 +314,7 @@ class ProofHook(unittest.TestCase):
                 for item in ("Slot mouth", "Slot cavity width", "Lip thickness", "Slot depth (face to floor)", "Slot floor half width"):
                     self.assertIn(item, rows)
                 self.assertTrue("Bore diameter O6.8" in rows or rows["Bore diameter"]["printed"] == 6.8)       # the 6060 has no other bore diameter
-                self.assertEqual("Corner holes O4.2: distance between centres" in rows, k != "6060")
+                self.assertEqual("Corner holes O4.2: distance between centers" in rows, k != "6060")
                 for r in rows.values():
                     if r["printed"] is not None:
                         self.assertAlmostEqual(r["ours"], r["printed"], delta=r["tol"], msg=r["item"])

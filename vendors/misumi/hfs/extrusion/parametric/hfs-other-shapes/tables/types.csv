@@ -1,44 +1,45 @@
 key,type,series,material,surface,source,page,status
-HFS5:404020,HFS5,5,A6N01SS-T5,Clear anodize,S33,"p.2689 type table (other shapes: the page prints the material as ""A6N01SS-T5 Aluminum Alloy"", one merged cell for all three type rows)",labelled
-HFSR5:R404020,HFSR5,5,A6N01SS-T5,Clear anodize,S33,p.2689 type table (other shapes; the same merged material and surface cell),labelled
-HFSR5:R2020,HFSR5,5,A6N01SS-T5,Clear anodize,S33,p.2689 type table (other shapes; the same merged material and surface cell),labelled
-HFS30A5:30A20,HFS30A5,5,A6N01SS-T5,Clear anodize,S33,"p.2689 type table (the type ""HFS_ _A5"" with 30 filling the blanks; the same merged cell)",labelled
-HFS45A5:45A20,HFS45A5,5,A6N01SS-T5,Clear anodize,S33,"p.2689 type table (the type ""HFS_ _A5"" with 45 filling the blanks; the same merged cell)",labelled
-HFS60A5:60A20,HFS60A5,5,A6N01SS-T5,Clear anodize,S33,"p.2689 type table (the type ""HFS_ _A5"" with 60 filling the blanks; the same merged cell)",labelled
-HFS6:3030,HFS6,6,A6N01SS-T5,Clear anodize,S34,"p.571 type table (HFS6 / KHFS6, one cell for EFS6 and HFS6)",labelled
-HFSB6:3030,HFSB6,6,A6N01SS-T5,Black anodize,S34,"p.571 type table (HFSB6 / KHFSB6, the A6N01SS-T5 cell is merged over EFSB6, HFSB6, HFSLB6, CAF6 and HFSY6)",labelled
-CAF6:3030,CAF6,6,A6N01SS-T5,Clear coating (anodize + clear coating),S34,"p.571 type table (CAF6 / KCAF6, in the merged A6N01SS-T5 cell)",labelled
-HFSY6:3030,HFSY6,6,A6N01SS-T5,Baked paint (yellow),S34,"p.571 type table (HFSY6 / KHFSY6, in the merged A6N01SS-T5 cell)",labelled
+HFS5:404020,HFS5,5,A6N01SS-T5,Clear Anodize,S33,"p.2689 type table (other shapes: the page prints the material as ""A6N01SS-T5 Aluminum Alloy"", one merged cell for all three type rows)",labelled
+HFSR5:R404020,HFSR5,5,A6N01SS-T5,Clear Anodize,S33,p.2689 type table (other shapes; the same merged material and surface cell),labelled
+HFSR5:R2020,HFSR5,5,A6N01SS-T5,Clear Anodize,S33,p.2689 type table (other shapes; the same merged material and surface cell),labelled
+HFS30A5:30A20,HFS30A5,5,A6N01SS-T5,Clear Anodize,S33,"p.2689 type table (the type ""HFS_ _A5"" with 30 filling the blanks; the same merged cell)",labelled
+HFS45A5:45A20,HFS45A5,5,A6N01SS-T5,Clear Anodize,S33,"p.2689 type table (the type ""HFS_ _A5"" with 45 filling the blanks; the same merged cell)",labelled
+HFS60A5:60A20,HFS60A5,5,A6N01SS-T5,Clear Anodize,S33,"p.2689 type table (the type ""HFS_ _A5"" with 60 filling the blanks; the same merged cell)",labelled
+HFS6:3030,HFS6,6,A6N01SS-T5,Clear Anodize,S34,"p.571 type table (HFS6 / KHFS6, one cell for EFS6 and HFS6)",labelled
+HFSB6:3030,HFSB6,6,A6N01SS-T5,Black Anodize,S34,"p.571 type table (HFSB6 / KHFSB6, the A6N01SS-T5 cell is merged over EFSB6, HFSB6, HFSLB6, CAF6 and HFSY6)",labelled
+CAF6:3030,CAF6,6,A6N01SS-T5,Clear Coating (Anodize + Clear Coating),S34,"p.571 type table (CAF6 / KCAF6, in the merged A6N01SS-T5 cell)",labelled
+HFSY6:3030,HFSY6,6,A6N01SS-T5,Baked Paint (Yellow),S34,"p.571 type table (HFSY6 / KHFSY6, in the merged A6N01SS-T5 cell)",labelled
 HFSP5:P404020,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
-HFS6:3060,HFS6,6,A6N01SS-T5,Clear anodize,S36,p.573 type table (HFS6 / KHFS6; the A6N01SS-T5 cell is merged over EFS6 and HFS6),labelled
-HFSB6:3060,HFSB6,6,A6N01SS-T5,Black anodize,S36,"p.573 type table (HFSB6 / KHFSB6, in the A6N01SS-T5 cell merged over EFSB6, HFSB6 and CAF6)",labelled
-CAF6:3060,CAF6,6,A6N01SS-T5,Clear coating (anodize + clear coating),S36,"p.573 type table (CAF6 / KCAF6, in the merged A6N01SS-T5 cell)",labelled
-HFS6:3090,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.576 type table (HFS6 / KHFS6; the table lists NEFS6, EFS6, HFS6 and EFSB6 only: no HFSB6, CAF6 or HFSY6 is sold in the 3090 and 30120)",labelled
-HFS6:30120,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.576 type table (HFS6 / KHFS6; the table lists NEFS6, EFS6, HFS6 and EFSB6 only: no HFSB6, CAF6 or HFSY6 is sold in the 3090 and 30120)",labelled
-HFS6:6060,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.575 type table (left-hand page of the spread) (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 and NFSB6 in A6063S-T5)",labelled
-HFSB6:6060,HFSB6,6,A6N01SS-T5,Black anodize,S36,p.575 type table (left-hand page of the spread) (HFSB6 / KHFSB6),labelled
-CAF6:6060,CAF6,6,A6N01SS-T5,Clear coating (anodize + clear coating),S36,p.575 type table (left-hand page of the spread) (CAF6 / KCAF6),labelled
-HFS6:6090,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.577 left-hand type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NEFS6 in A6063S-T5)",labelled
-HFS6:60120,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.577 left-hand type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NEFS6 in A6063S-T5)",labelled
-HFS6:5050,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.579 type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 in A6063S-T5; the 5050 alone also has HFSL6, HFSF6 and HFST6, which are not modelled)",labelled
-HFS6:50100,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.579 type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 in A6063S-T5; the 5050 alone also has HFSL6, HFSF6 and HFST6, which are not modelled)",labelled
-HFS6:100100,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.579 type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 in A6063S-T5; the 5050 alone also has HFSL6, HFSF6 and HFST6, which are not modelled)",labelled
-HFSB6:5050,HFSB6,6,A6N01SS-T5,Black anodize,S36,p.579 type table (HFSB6 / KHFSB6),labelled
-HFSB6:50100,HFSB6,6,A6N01SS-T5,Black anodize,S36,p.579 type table (HFSB6 / KHFSB6),labelled
-HFSB6:100100,HFSB6,6,A6N01SS-T5,Black anodize,S36,p.579 type table (HFSB6 / KHFSB6),labelled
-HFS6:606030,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.578 type table (the right-hand page of the spread) (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NEFS6 and EFS6)",labelled
-HFS8:84040,HFS8,8,A6N01SS-T5,Clear anodize,S37,p.631 to p.637 type and product tables,labelled
-HFS8:84080,HFS8,8,A6N01SS-T5,Clear anodize,S37,p.631 to p.637 type and product tables,labelled
-HFS8:88080,HFS8,8,A6N01SS-T5,Clear anodize,S37,p.631 to p.637 type and product tables,labelled
-HFS8:840160,HFS8,8,A6N01SS-T5,Clear anodize,S37,p.631 to p.637 type and product tables,labelled
-HFS8:880160,HFS8,8,A6N01SS-T5,Clear anodize,S37,p.631 to p.637 type and product tables,labelled
-HFS8:8808040,HFS8,8,A6N01SS-T5,Clear anodize,S37,p.631 to p.637 type and product tables,labelled
-HFSB8:84040,HFSB8,8,A6N01SS-T5,Black anodize,S37,p.631 to p.637 type and product tables,labelled
-HFSB8:84080,HFSB8,8,A6N01SS-T5,Black anodize,S37,p.631 to p.637 type and product tables,labelled
-HFSB8:88080,HFSB8,8,A6N01SS-T5,Black anodize,S37,p.631 to p.637 type and product tables,labelled
-HFSB8:880160,HFSB8,8,A6N01SS-T5,Black anodize,S37,p.631 to p.637 type and product tables,labelled
-CAF8:84040,CAF8,8,A6N01SS-T5,Clear coating (anodize + clear coating),S37,p.631 to p.637 type and product tables,labelled
-CAF8:84080,CAF8,8,A6N01SS-T5,Clear coating (anodize + clear coating),S37,p.631 to p.637 type and product tables,labelled
-CAF8:88080,CAF8,8,A6N01SS-T5,Clear coating (anodize + clear coating),S37,p.631 to p.637 type and product tables,labelled
-HFSY8:84040,HFSY8,8,A6N01SS-T5,Baked paint (yellow),S37,p.631 to p.637 type and product tables,labelled
+HFS6:3060,HFS6,6,A6N01SS-T5,Clear Anodize,S36,p.573 type table (HFS6 / KHFS6; the A6N01SS-T5 cell is merged over EFS6 and HFS6),labelled
+HFSB6:3060,HFSB6,6,A6N01SS-T5,Black Anodize,S36,"p.573 type table (HFSB6 / KHFSB6, in the A6N01SS-T5 cell merged over EFSB6, HFSB6 and CAF6)",labelled
+CAF6:3060,CAF6,6,A6N01SS-T5,Clear Coating (Anodize + Clear Coating),S36,"p.573 type table (CAF6 / KCAF6, in the merged A6N01SS-T5 cell)",labelled
+HFSY6:3060,HFSY6,6,A6N01SS-T5,Baked-on Finish (Yellow),S39,p.2725 fixed-length table (KHFSY6 Baked-on Finish (Yellow); the page lists no configurable HFSY6-3060; material: the A6N01SS-T5 cell of the page's type table),labelled
+HFS6:3090,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.576 type table (HFS6 / KHFS6; the table lists NEFS6, EFS6, HFS6 and EFSB6 only: no HFSB6, CAF6 or HFSY6 is sold in the 3090 and 30120)",labelled
+HFS6:30120,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.576 type table (HFS6 / KHFS6; the table lists NEFS6, EFS6, HFS6 and EFSB6 only: no HFSB6, CAF6 or HFSY6 is sold in the 3090 and 30120)",labelled
+HFS6:6060,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.575 type table (left-hand page of the spread) (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 and NFSB6 in A6063S-T5)",labelled
+HFSB6:6060,HFSB6,6,A6N01SS-T5,Black Anodize,S36,p.575 type table (left-hand page of the spread) (HFSB6 / KHFSB6),labelled
+CAF6:6060,CAF6,6,A6N01SS-T5,Clear Coating (Anodize + Clear Coating),S36,p.575 type table (left-hand page of the spread) (CAF6 / KCAF6),labelled
+HFS6:6090,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.577 left-hand type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NEFS6 in A6063S-T5)",labelled
+HFS6:60120,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.577 left-hand type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NEFS6 in A6063S-T5)",labelled
+HFS6:5050,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.579 type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 in A6063S-T5; the 5050 alone also has HFSL6, HFSF6 and HFST6, which are not modeled)",labelled
+HFS6:50100,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.579 type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 in A6063S-T5; the 5050 alone also has HFSL6, HFSF6 and HFST6, which are not modeled)",labelled
+HFS6:100100,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.579 type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 in A6063S-T5; the 5050 alone also has HFSL6, HFSF6 and HFST6, which are not modeled)",labelled
+HFSB6:5050,HFSB6,6,A6N01SS-T5,Black Anodize,S36,p.579 type table (HFSB6 / KHFSB6),labelled
+HFSB6:50100,HFSB6,6,A6N01SS-T5,Black Anodize,S36,p.579 type table (HFSB6 / KHFSB6),labelled
+HFSB6:100100,HFSB6,6,A6N01SS-T5,Black Anodize,S36,p.579 type table (HFSB6 / KHFSB6),labelled
+HFS6:606030,HFS6,6,A6N01SS-T5,Clear Anodize,S36,"p.578 type table (the right-hand page of the spread) (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NEFS6 and EFS6)",labelled
+HFS8:84040,HFS8,8,A6N01SS-T5,Clear Anodize,S37,p.631 to p.637 type and product tables,labelled
+HFS8:84080,HFS8,8,A6N01SS-T5,Clear Anodize,S37,p.631 to p.637 type and product tables,labelled
+HFS8:88080,HFS8,8,A6N01SS-T5,Clear Anodize,S37,p.631 to p.637 type and product tables,labelled
+HFS8:840160,HFS8,8,A6N01SS-T5,Clear Anodize,S37,p.631 to p.637 type and product tables,labelled
+HFS8:880160,HFS8,8,A6N01SS-T5,Clear Anodize,S37,p.631 to p.637 type and product tables,labelled
+HFS8:8808040,HFS8,8,A6N01SS-T5,Clear Anodize,S37,p.631 to p.637 type and product tables,labelled
+HFSB8:84040,HFSB8,8,A6N01SS-T5,Black Anodize,S37,p.631 to p.637 type and product tables,labelled
+HFSB8:84080,HFSB8,8,A6N01SS-T5,Black Anodize,S37,p.631 to p.637 type and product tables,labelled
+HFSB8:88080,HFSB8,8,A6N01SS-T5,Black Anodize,S37,p.631 to p.637 type and product tables,labelled
+HFSB8:880160,HFSB8,8,A6N01SS-T5,Black Anodize,S37,p.631 to p.637 type and product tables,labelled
+CAF8:84040,CAF8,8,A6N01SS-T5,Clear Coating (Anodize + Clear Coating),S37,p.631 to p.637 type and product tables,labelled
+CAF8:84080,CAF8,8,A6N01SS-T5,Clear Coating (Anodize + Clear Coating),S37,p.631 to p.637 type and product tables,labelled
+CAF8:88080,CAF8,8,A6N01SS-T5,Clear Coating (Anodize + Clear Coating),S37,p.631 to p.637 type and product tables,labelled
+HFSY8:84040,HFSY8,8,A6N01SS-T5,Baked Paint (Yellow),S37,p.631 to p.637 type and product tables,labelled
 EFS6:E30300,EFS6,6,A6N01SS-T5,Clear Anodize,S41,2019 (US) p.2728 type table and fixed-length heading,labelled

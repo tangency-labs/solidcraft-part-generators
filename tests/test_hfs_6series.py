@@ -67,7 +67,7 @@ class Loader(unittest.TestCase):
         self.assertEqual(self.merged()["2020"]["bores"], "0:0:4.2")
 
     def test_the_shared_bore_diameter_is_read_off_the_tapped_bores_only(self):
-        """The 3030 has the O6.8 centre bore (tapped) and four O4.2 corner holes; only the tapped one is the series' bore_d."""
+        """The 3030 has the O6.8 center bore (tapped) and four O4.2 corner holes; only the tapped one is the series' bore_d."""
         self.assertEqual(pr._ACCESS["bore_d"](pr.P["3030"]), (6.8,))
         self.assertEqual(pr._ACCESS["bore_d"](pr.P["2020"]), (4.2,))
 
@@ -111,11 +111,11 @@ class Free(unittest.TestCase):
 class Codes(unittest.TestCase):
     def test_the_6_series_types_of_the_3030(self):
         self.assertEqual(ext.types_for("3030"), ["CAF6", "HFS6", "HFSB6", "HFSY6"])
-        self.assertEqual(ext.types_for("2020"), ["CAF5", "HFS5", "HFSB5", "HFSY5", "NFS5", "NFSB5"])
+        self.assertEqual(ext.types_for("2020"), ["CAF5", "HFS5", "HFSB5", "HFSY5"])
 
     def test_parse(self):
         e = ext.parse("HFSB6-3030-497.5-TPW")
-        self.assertEqual((e.type, e.profile, e.length, e.surface, e.material), ("HFSB6", "3030", 497.5, "Black anodize", "A6N01SS-T5"))
+        self.assertEqual((e.type, e.profile, e.length, e.surface, e.material), ("HFSB6", "3030", 497.5, "Black Anodize", "A6N01SS-T5"))
         self.assertEqual(sorted(e.end_tap), ["L", "R"])
         self.assertTrue(e.spec.free)
 
@@ -143,9 +143,9 @@ class Codes(unittest.TestCase):
     def test_the_3030_part_text_says_what_is_drawn_and_that_there_is_no_groove(self):
         d = ext.parse("HFS6-3030-500").description
         self.assertIn("the slot floor is flat as drawn", d)
-        self.assertIn("23.2 centre distance", d)
-        self.assertNotIn("centre groove follows", d)
-        self.assertIn("centre groove follows", ext.parse("HFS5-404020-500").description)       # the other shapes keep theirs
+        self.assertIn("23.2 center distance", d)
+        self.assertNotIn("center groove follows", d)
+        self.assertIn("center groove follows", ext.parse("HFS5-404020-500").description)       # the other shapes keep theirs
 
 
 class CheckerAndProofHook(unittest.TestCase):
@@ -176,18 +176,18 @@ class CheckerAndProofHook(unittest.TestCase):
         props = self._props("3030")
         rows = {r["item"]: r for r in proof.dimensions("HFS6-3030-500", props, None)}
         for item in ("Slot mouth", "Slot cavity width", "Lip thickness", "Slot depth (face to floor)", "Bore diameter O6.8", "Core between opposite slot floors",
-                     "Corner holes O4.2: distance between centres", "Slot floor half width", "Slot-floor centre groove depth (none)"):
+                     "Corner holes O4.2: distance between centers", "Slot floor half width", "Slot-floor center groove depth (none)"):
             self.assertIn(item, rows)
         for r in rows.values():
             if r["printed"] is not None:
                 self.assertAlmostEqual(r["ours"], r["printed"], delta=r["tol"], msg=r["item"])
-        self.assertFalse([i for i in rows if "centre groove width" in i])               # no groove rows on a flat floor
+        self.assertFalse([i for i in rows if "center groove width" in i])               # no groove rows on a flat floor
         self.assertAlmostEqual(rows["Slot floor half width"]["ours"], 4.587, places=3)
         self.assertAlmostEqual(rows["Cavity wall end / 45 degree flank start (from the face)"]["ours"], 5.337, places=3)
 
     def test_the_proof_rows_of_a_grooved_shape_keep_their_groove_rows(self):
         rows = {r["item"] for r in proof.dimensions("HFS5-404020-500", self._props("404020"), None)}
-        self.assertIn("Slot-floor centre groove depth", rows)
+        self.assertIn("Slot-floor center groove depth", rows)
         self.assertTrue([i for i in rows if "groove width" in i])
 
     def test_the_proof_notes_and_independent_rows(self):

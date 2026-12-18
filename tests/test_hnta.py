@@ -13,7 +13,7 @@ class HNTA(unittest.TestCase):
         pkg = n.DATA.parent/'parametric'
         readers = [load(pkg/d) for d in ('hnt-nut', 'hnta-nut')]
         for typ, r in n.TYPES.items():
-            sold = n.SIZES[r['size']]['threads'].split('|') if typ.startswith(('HNTA6', 'HNTA8', 'HNTASN6', 'PACK-')) else [r['size']]
+            sold = n.SIZES[r['size']]['threads'].split('|') if typ.startswith(('HNTA5', 'HNTA6', 'HNTA8', 'HNTASN5', 'HNTASN6', 'PACK-')) else [r['size']]
             for m in range(1, 13):
                 code = typ+'-'+str(m)
                 if str(m) in sold:

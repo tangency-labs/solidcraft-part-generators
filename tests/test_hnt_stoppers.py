@@ -19,7 +19,7 @@ sc = importlib.import_module(PKG+'stopper_check')
 tb = importlib.import_module(PKG+'tables')
 ROOT = Path(__file__).resolve().parent.parent
 GEN = nut.DATA.parent
-DESIGNS = ('hnt-nut', 'hnta-nut', 'hnst-stopper', 'shnte-nut', 'hntasn8-nut')
+DESIGNS = ('hnt-nut', 'hnta-nut', 'hnst-stopper', 'shnte-nut', 'hntasn8-nut', 'hntu-nut', 'shntu8-nut')
 REFUSAL = re.escape(nut.REFUSAL)
 
 UNIT_NAMES = {'m', 'mm', 'cm', 'in', 'deg', 'rad', 'ft', 'um', 'text'}
@@ -101,7 +101,7 @@ class Availability(unittest.TestCase):
 
     def test_shnst_is_not_modelled(self):
         for code in ('SHNST6', 'SHNST8'):
-            with self.assertRaisesRegex(ValueError, 'not modelled'):
+            with self.assertRaisesRegex(ValueError, 'not modeled'):
                 nut.parse(code)
             self.assertEqual(accepted(code), [])
 
@@ -148,7 +148,7 @@ class SharedSlotValues(unittest.TestCase):
         want = {r['name']: r for r in hnta.read(hnta.DATA/'hnta-outline.csv') if r['size'] == '8'}
         self.assertEqual({k: v[3] for k, v in got.items()}, {k: v['value'] for k, v in want.items()})
         self.assertEqual(sorted(p.name for p in (nut.DATA).glob('*outline*.csv')),
-                         ['hnst-outline.csv', 'hnta-outline.csv', 'outline.csv', 'shnte-outline.csv'])
+                         ['hnst-outline.csv', 'hnta-outline.csv', 'hntu-outline.csv', 'outline.csv', 'shnte-outline.csv'])
 
 
 class Geometry(unittest.TestCase):
@@ -202,7 +202,11 @@ class Geometry(unittest.TestCase):
     def test_back_solves_stay_inside_their_uncertainty(self):
         for r in hnta.read(hnta.DATA/'hnta-outline.csv'):
             if r['status'] == 'derived':
-                self.assertEqual((r['size'], r['name']), ('8', 'tip_round'))
+                # HNTA8's tip round, and the two 5-series rounds derived (inside their uncertainty) to fit the rounds on the flank step.
+                measured = {('8', 'tip_round'): None, ('5', 'tip_round'): 0.154525, ('5', 'crest_round'): 0.770012}
+                self.assertIn((r['size'], r['name']), measured)
+                if measured[(r['size'], r['name'])] is not None:
+                    self.assertLessEqual(abs(float(r['value'])-measured[(r['size'], r['name'])]), float(r['uncertainty']))
         for name in ('hnst-outline.csv', 'shnte-outline.csv'):
             self.assertTrue(all(r['status'] == 'measured' for r in hnta.read(nut.DATA/name)), name)   # nothing back-solved here
 
@@ -296,7 +300,7 @@ class Checker(unittest.TestCase):
             self.assertIn(key, names)
         rows = sc.evaluate_shnte(nut.parse('SHNTE8-8'), {}, [], [None]*3).rows
         names = {r[1] for r in rows}
-        for key in ('stopper length', 'stopper width', 'thickness', 'length', 'neck', 'shoulder', 'nominal thread hole M8', 'hole centre 0', 'hole centre 1'):
+        for key in ('stopper length', 'stopper width', 'thickness', 'length', 'neck', 'shoulder', 'nominal thread hole M8', 'hole center 0', 'hole center 1'):
             self.assertIn(key, names)
 
     def test_hntasn8_uses_its_own_thickness_in_the_hnta_rows(self):

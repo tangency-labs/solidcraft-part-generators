@@ -1,0 +1,396 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bolt_cap_h",
+        "expression": "1.1",
+        "unit": "mm",
+        "comment": "S1 printed p.69 Table 2-3-13; undeformed bolt cap"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bolt_cap_d",
+        "expression": "7.65",
+        "unit": "mm",
+        "comment": "S1 printed p.69 Table 2-3-13; undeformed bolt cap"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_count",
+        "expression": "3",
+        "unit": "",
+        "comment": "S1 p.72 equal-end layout"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_w",
+        "expression": "33",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_h",
+        "expression": "9.3",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_length",
+        "expression": "110",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_pitch",
+        "expression": "40",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "end_distance",
+        "expression": "15",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "row_spacing",
+        "expression": "18",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_d",
+        "expression": "4.5",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_d",
+        "expression": "7.5",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_depth",
+        "expression": "5.3",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ordering_code",
+        "expression": "WER17R110P",
+        "unit": "text",
+        "comment": "Original ordering code"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "code_tail",
+        "expression": "17R110P",
+        "unit": "text",
+        "comment": "Ordering code after WER"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "WE rail (raceways not modeled)"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rail_w",
+        "width": "rail_length",
+        "height": "rail_h",
+        "corner": [
+          "-rail_w/2",
+          0,
+          0
+        ],
+        "name": "RailEnvelope",
+        "body_name": "Rail"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "rail_h",
+        "base": [
+          "-row_spacing/2",
+          "end_distance+0*hole_pitch",
+          0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Left1Hole"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          "-row_spacing/2",
+          "end_distance+0*hole_pitch",
+          "rail_h-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Left1Counterbore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "rail_h",
+        "base": [
+          "row_spacing/2",
+          "end_distance+0*hole_pitch",
+          0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Right1Hole"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          "row_spacing/2",
+          "end_distance+0*hole_pitch",
+          "rail_h-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Right1Counterbore"
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "features": [
+          "Left1Hole",
+          "Right1Hole"
+        ],
+        "dir1": [
+          0,
+          1,
+          0
+        ],
+        "count1": "hole_count",
+        "spacing1": "hole_pitch",
+        "name": "HolePitch"
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "features": [
+          "Left1Counterbore",
+          "Right1Counterbore"
+        ],
+        "dir1": [
+          0,
+          1,
+          0
+        ],
+        "count1": "hole_count",
+        "spacing1": "hole_pitch",
+        "name": "CounterborePitch"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bolt_cap_d",
+        "height": "bolt_cap_h",
+        "base": [
+          "-row_spacing/2",
+          "end_distance",
+          "rail_h-bolt_cap_h"
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "name": "BoltCapLeft",
+        "body_name": "BoltCapLeft"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bolt_cap_d",
+        "height": "bolt_cap_h",
+        "base": [
+          "row_spacing/2",
+          "end_distance",
+          "rail_h-bolt_cap_h"
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "name": "BoltCapRight",
+        "body_name": "BoltCapRight"
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "bodies": [
+          "BoltCapLeft",
+          "BoltCapRight"
+        ],
+        "dir1": [
+          0,
+          1,
+          0
+        ],
+        "count1": "hole_count",
+        "spacing1": "hole_pitch",
+        "name": "MoreBoltCaps"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "rail_w",
+          "rail_h",
+          "hole_pitch",
+          "row_spacing",
+          "hole_d",
+          "counterbore_d",
+          "counterbore_depth",
+          "bolt_cap_d",
+          "bolt_cap_h"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "17",
+        "values": {
+          "param:rail_w": "33",
+          "param:rail_h": "9.3",
+          "param:hole_pitch": "40",
+          "param:row_spacing": "18",
+          "param:hole_d": "4.5",
+          "param:counterbore_d": "7.5",
+          "param:counterbore_depth": "5.3",
+          "param:bolt_cap_d": "7.65",
+          "param:bolt_cap_h": "1.1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "21",
+        "values": {
+          "param:rail_w": "37",
+          "param:rail_h": "11",
+          "param:hole_pitch": "50",
+          "param:row_spacing": "22",
+          "param:hole_d": "4.5",
+          "param:counterbore_d": "7.5",
+          "param:counterbore_depth": "5.3",
+          "param:bolt_cap_d": "7.65",
+          "param:bolt_cap_h": "1.1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "27",
+        "values": {
+          "param:rail_w": "42",
+          "param:rail_h": "15",
+          "param:hole_pitch": "60",
+          "param:row_spacing": "24",
+          "param:hole_d": "4.5",
+          "param:counterbore_d": "7.5",
+          "param:counterbore_depth": "5.3",
+          "param:bolt_cap_d": "7.65",
+          "param:bolt_cap_h": "1.1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35",
+        "values": {
+          "param:rail_w": "69",
+          "param:rail_h": "19",
+          "param:hole_pitch": "80",
+          "param:row_spacing": "40",
+          "param:hole_d": "7",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "9",
+          "param:bolt_cap_d": "11.15",
+          "param:bolt_cap_h": "2.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50",
+        "values": {
+          "param:rail_w": "90",
+          "param:rail_h": "24",
+          "param:hole_pitch": "80",
+          "param:row_spacing": "60",
+          "param:hole_d": "9",
+          "param:counterbore_d": "14",
+          "param:counterbore_depth": "12",
+          "param:bolt_cap_d": "14.2",
+          "param:bolt_cap_h": "3.5"
+        }
+      }
+    }
+  ]
+}

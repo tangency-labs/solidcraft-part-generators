@@ -1,7 +1,7 @@
-"""MISUMI aluminium extrusion cross-sections (5 series 2020, 2040 and 4040): the catalogue dimensions and the outline they give, for the checker.
+"""MISUMI aluminum extrusion cross-sections (5 series 2020, 2040 and 4040): the catalog dimensions and the outline they give, for the checker.
 
-Every number is cited in sources.toml: "labelled" = printed on the catalogue drawing, "measured" = read from the vertex
-coordinates of the vector drawing in the catalogue PDF (accuracy about 0.05 mm), "approximate" = not printed and not
+Every number is cited in sources.toml: "labeled" = printed on the catalog drawing, "measured" = read from the vertex
+coordinates of the vector drawing in the catalog PDF (accuracy about 0.05 mm), "approximate" = not printed and not
 measurable on the page (the part description says so).
 """
 from __future__ import annotations
@@ -44,9 +44,9 @@ class Void:
 @dataclass(frozen=True)
 class Cross:
     """The central cavity of the four-bore profile (4040): drawn, not fully dimensioned. One closed loop, symmetric about both axes and
-    both diagonals: four arms (a rib of `arm_hw` half width ends 2 from each face, `end` from the centre line) widening by 45 degree
+    both diagonals: four arms (a rib of `arm_hw` half width ends 2 from each face, `end` from the center line) widening by 45 degree
     flanks to the walls at +-`wall` (printed: 6 / 8 / 12 / 8 / 6), and at each of the four diagonals the bore: the O4.2 circle, open
-    over a wedge of +-`notch_deg` about the diagonal toward the centre whose two straight sides run radially out to the core's faces
+    over a wedge of +-`notch_deg` about the diagonal toward the center whose two straight sides run radially out to the core's faces
     (round `notch_r` where they meet a face). The arm tip corners are rounded `arm_r`. The flank lies `web` (printed 1.5) from the
     slot's own flank, which fixes its position (x + y = flank_c in the first quadrant)."""
     wall: float         # cavity wall at +-wall = pitch / 2 - core / 2 (printed pitch 20, core 8; also the printed 12 between the walls)
@@ -87,7 +87,7 @@ class Pocket:
     """The hollow in each outer corner of the 25 series sections (2525, 2550): drawn, not dimensioned (all measured, sources.toml rows 6001 to 6004).
     In the corner (+, +) of a square of half side X = w / 2 (the other corners are its mirror images): the top edge y = e and the right edge x = e
     with e = X - `skin`, the outer corner round `ro`, and on the inner side an arm of half width `hw` along the diagonal that ends in a half circle
-    of radius `hw` whose centre is (`cap`, `cap`); the arm widens at the wing line x + y = `wing` (square to the diagonal) into two lobes of radius
+    of radius `hw` whose center is (`cap`, `cap`); the arm widens at the wing line x + y = `wing` (square to the diagonal) into two lobes of radius
     `rl` that are tangent to the wing line and to the edge. One closed loop of lines and arcs per corner, symmetric about the diagonal."""
     skin: float         # outer face to the hollow's edge (the 1.3 skin)
     ro: float           # round on the hollow's outer corner
@@ -98,10 +98,10 @@ class Pocket:
 
 @dataclass(frozen=True)
 class Lobes:
-    """The centre bore of the 25 series sections with its four small holes (2525, 2550): the O6.8 bore (printed) is open over +-asin(`w` / R)
-    about each diagonal into a neck of half width `w` whose sides run parallel to the diagonal out to a lobe, a circle of radius `r` whose centre
+    """The center bore of the 25 series sections with its four small holes (2525, 2550): the O6.8 bore (printed) is open over +-asin(`w` / R)
+    about each diagonal into a neck of half width `w` whose sides run parallel to the diagonal out to a lobe, a circle of radius `r` whose center
     is `d` from the bore axis on the diagonal. One closed loop per bore: four bore arcs, four necks, four lobes (drawn, not dimensioned,
-    sources.toml row 6003). The pink ring of the drawing is the catalogue's marker for the tapping position, not geometry."""
+    sources.toml row 6003). The pink ring of the drawing is the catalog's marker for the tapping position, not geometry."""
     r: float            # lobe radius
     d: float            # lobe centre to bore axis, along the diagonal
     w: float            # half width of the neck
@@ -323,8 +323,8 @@ def shared_mismatches(series: int, profiles: dict | None = None) -> list[str]:
 # ---- geometry -----------------------------------------------------------------------------
 SIDES = "RTLB"   # CCW: right (+x) first, then top (+y), left, bottom
 def side_frame(p: Profile, side: str):
-    """(outward normal n, tangent t, centre point of the side's outer face, half length). t = n rotated +90 degrees,
-    the direction of travel of the CCW outline; offsets in p.slots are measured along t from the side's centre."""
+    """(outward normal n, tangent t, center point of the side's outer face, half length). t = n rotated +90 degrees,
+    the direction of travel of the CCW outline; offsets in p.slots are measured along t from the side's center."""
     hx, hy = p.w / 2, p.h / 2
     return {"R": ((1, 0), (0, 1), (hx, 0), hy), "T": ((0, 1), (-1, 0), (0, hy), hx),
             "L": ((-1, 0), (0, -1), (-hx, 0), hy), "B": ((0, -1), (1, 0), (0, -hy), hx)}[side]
@@ -340,7 +340,7 @@ def slot_local(s: SlotDim):
             (w, s.d0, ""), (w, s.lip, ""), (m, s.lip, ""), (m, 0.0, "mouth")]
 
 def slot_point(p: Profile, side: str, off: float, u: float, v: float):
-    """Sketch point at (u along the side's tangent, v depth) of the slot on `side` whose centre is `off` along it."""
+    """Sketch point at (u along the side's tangent, v depth) of the slot on `side` whose center is `off` along it."""
     n, t, c, _ = side_frame(p, side)
     uu = off + u
     return (c[0] + uu * t[0] - v * n[0], c[1] + uu * t[1] - v * n[1])
@@ -359,7 +359,7 @@ def outline(p: Profile):
     return pts
 
 def void_outline(p: Profile, cy: float = 0.0):
-    """The outline of the central cavity centred at height cy, counter-clockwise: list of (x, y, rounded). The eight shoulder corners
+    """The outline of the central cavity centered at height cy, counter-clockwise: list of (x, y, rounded). The eight shoulder corners
     are rounded (R void.r)."""
     v = p.void
     if v is None:
@@ -371,8 +371,8 @@ def void_outline(p: Profile, cy: float = 0.0):
 
 # ---- the four-bore profile's cavity: an exact closed loop of lines and arcs ------------------------------------------------------
 def _fillet_chain(pts, radii):
-    """A polyline through `pts` whose interior vertex i is rounded with radius radii[i] (0 = sharp): [("L", p, q) | ("A", centre, r, a0, sweep)],
-    the arc turning with the polyline (a0 the angle of its first tangent point about the centre, sweep signed, radians)."""
+    """A polyline through `pts` whose interior vertex i is rounded with radius radii[i] (0 = sharp): [("L", p, q) | ("A", center, r, a0, sweep)],
+    the arc turning with the polyline (a0 the angle of its first tangent point about the center, sweep signed, radians)."""
     n = len(pts); cut = []
     for i in range(1, n - 1):
         (x0, y0), (x1, y1), (x2, y2) = pts[i - 1], pts[i], pts[i + 1]
@@ -407,7 +407,7 @@ def _rot_seg(s, k):
     return ("A", _rot(s[1], k), s[2], s[3] + k * math.pi / 2, s[4])
 
 def cross_loop(p: Profile):
-    """The central cavity's loop, counter-clockwise (the cavity on the left): list of ("L", p, q) and ("A", centre, r, a0, sweep). The
+    """The central cavity's loop, counter-clockwise (the cavity on the left): list of ("L", p, q) and ("A", center, r, a0, sweep). The
     first quadrant's chain runs from the end of the bore (+,+) arc, out along its radial side to the wall, up the wall, along the
     flank, round the +y arm's tip and back down the other side to the next bore; the other three are that chain turned by quarter turns."""
     c = p.cross
@@ -451,7 +451,7 @@ def _xf(chain, m):
 
 def hollow_loops(p: Profile):
     """The closed cavities of the 4060 / 4080, each counter-clockwise (the cavity on the left): a list of loops of ("L", p, q) and
-    ("A", centre, r, a0, sweep). Every straight edge is placed from printed numbers (the slot, the core 8, the bore pitch 20, the lip 2,
+    ("A", center, r, a0, sweep). Every straight edge is placed from printed numbers (the slot, the core 8, the bore pitch 20, the lip 2,
     the leg 3.5, the web 1.5 between the cavities) and the web `fweb` from each slot's 45 degree flank; the rest is measured (Hollow)."""
     h = p.hollow
     if h is None: return []
@@ -559,14 +559,14 @@ def lobe_chain(lb: Lobes, bore_r: float):
     return [_rot_seg(s, k) for k in range(4) for s in unit]
 
 def lobe_loops(p: Profile):
-    """One loop per bore of a section with lobes (the bore group about each bore centre)."""
+    """One loop per bore of a section with lobes (the bore group about each bore center)."""
     if p.lobes is None: return []
     return [[_shift_seg(s, bx, by) for s in lobe_chain(p.lobes, d / 2)] for bx, by, d in p.bores]
 
 
 def nearest_material_r(p: Profile, n: int = 400) -> float:
-    """The smallest distance from the section's centre to any of its material (on the four-bore profile: the central loop, sampled
-    n points per segment; the material nearest the centre lies on that loop)."""
+    """The smallest distance from the section's center to any of its material (on the four-bore profile: the central loop, sampled
+    n points per segment; the material nearest the center lies on that loop)."""
     best = float("inf")
     for s in cross_loop(p):
         for i in range(n + 1):
@@ -650,7 +650,7 @@ def tap_bores(p: Profile) -> list:
 
 def tap_arcs(p: Profile, bore) -> int:
     """How many thread features one tapped bore carries: one per arc of its wall. A plain bore or a keyhole is one arc; a lobed bore (the 2525 and 2550's, and the 5050's with
-    its four notches) is four arcs between the lobes or notches, counted from the free loops (the arcs of the bore's radius about its centre)."""
+    its four notches) is four arcs between the lobes or notches, counted from the free loops (the arcs of the bore's radius about its center)."""
     if p.lobes:
         return 4
     if p.free:
@@ -854,7 +854,7 @@ def _poly_moments(poly):
     return A / 2, Ix / 12, Iy / 12
 
 def expected_moments(p: Profile):
-    """(Ix, Iy) about the section centre from the outline and bores (round-offs of the corners and lip tips included)."""
+    """(Ix, Iy) about the section center from the outline and bores (round-offs of the corners and lip tips included)."""
     if p.free:
         _, _, ix, iy, _ = free_section(p)
         return ix, iy
@@ -919,10 +919,11 @@ if __name__ == "__main__":
               "I", round(ix), round(iy), "published", p.published_i)
 
 # ---- density -------------------------------------------------------------------------------
-CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "conflicts.csv")}   # declared source conflicts
+# Catalog text conflicts use model/item; only profile/row conflicts affect section measurements.
+CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "conflicts.csv") if not r.get("item")}   # declared source conflicts
 # the material a declared row holds for ("" = every material). A mass conflict holds only at the density of the material its codes are made of:
 # the 2040's holds at A6N01SS-T5 (2.704) and not at A6063SS-T5 (2.72, which has its own fit), so the mass lookups go through mass_conflict().
-CONFLICT_MATERIAL = {(r["profile"], r["row"]): (r.get("material") or "").strip() for r in read_csv(DATA / "conflicts.csv")}
+CONFLICT_MATERIAL = {(r["profile"], r["row"]): (r.get("material") or "").strip() for r in read_csv(DATA / "conflicts.csv") if not r.get("item")}
 CONFLICT_ROWS = ("area", "mass", "moments", "moment_smaller", "moment_larger")      # "moments" declares both moments; the other two, one each
 for _k in CONFLICTS:
     assert _k[0] in P and _k[1] in CONFLICT_ROWS, f"data/conflicts.csv: unknown profile or row {_k}"
@@ -1000,7 +1001,7 @@ def _round_inside(lo: float, hi: float) -> float:
 
 def density(material: str, group: str = "") -> Density:
     """The density of one stated material (sources: data/materials.csv). The order: a value the maker prints; else one back-solved
-    from THIS material's printed figures (printed mass per metre / printed sectional area, each with half a unit of its last digit,
+    from THIS material's printed figures (printed mass per meter / printed sectional area, each with half a unit of its last digit,
     intersected over the profiles whose row lists a type of this material; the value is the range's midpoint rounded to the fewest decimals, 2 to 4, that keep it inside the range); else, when that range is wider than 1 % either way, the
     alloy's published nominal value, cited. Never another alloy's value, never the value that makes a row pass. A profile with a
     declared area conflict is left out (its printed area contradicts its own printed moments)."""

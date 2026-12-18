@@ -1,5 +1,11 @@
 """Catalogue selections, source coverage and shared extrusion geometry."""
+import csv
 import importlib
+from pathlib import Path
+import tomllib
+
+from runtime import fieldtemplate
+from runtime.table import read_csv
 import sys
 import types
 import unittest
@@ -15,6 +21,93 @@ c = importlib.import_module("vendors.misumi.hblfs.bracket.src.check")
 
 
 class HBLFS(unittest.TestCase):
+    def test_type_choice_matches_tables(self):
+        design = b.DATA.parent / "parametric/hblfs-bracket"
+        rows = read_csv(design / "tables/types.csv")
+        sizes = {r["key"] for r in read_csv(design / "tables/sizes.csv")}
+        drawn = [r["key"] for r in rows if r["size"] in sizes]
+        other = [r["key"] for r in rows if r["size"] not in sizes]
+        manifest = tomllib.loads((design / "generator.toml").read_text())
+        self.assertEqual(manifest["parameters"]["part_type"],
+                         {"type": "choice", "values": drawn + other})
+        self.assertLessEqual(len(drawn), 64)
+        self.assertEqual(set(drawn + other), set(b.TYPES))
+        for template in manifest["template"]:
+            self.assertTrue(template["pattern"].startswith("{part_type}"))
+
+    def test_fieldtemplate_reader_matches_checker(self):
+        """Mirror generator.rhai after template matching; preserve catalog refusals."""
+        design = b.DATA.parent / "parametric/hblfs-bracket"
+        templates = fieldtemplate.load(design)
+        types = {r["key"]: r for r in read_csv(design / "tables/types.csv")}
+        accessories = {r["key"]: r for r in read_csv(design / "tables/accessories.csv")}
+
+        def reader(code):
+            match = templates.match(code)
+            if match is None:
+                raise ValueError(fieldtemplate.default_no_match(code, "MISUMI standard tabbed brackets"))
+            fields = match[1]
+            typ = fields["part_type"].upper()
+            size = types[typ]["size"]
+            alt = str(fields.get("alts") or "").upper()
+            alts = alt.split("-") if alt else []
+            if alts and alts[0] == "C":
+                alts.pop(0)
+            if alts:
+                accessory = accessories.get(size + "-" + alts[0])
+                if (len(alts) != 1 or accessory is None
+                        or (typ == "HBLFSB6" and accessory["finishes"] == "plain")):
+                    raise ValueError("not sold on MISUMI US (2019 US catalog)")
+            return typ + ("-" + alt if alt else ""), size
+
+        samples = []
+        for line in (b.DATA.parent / "codes.txt").read_text().splitlines():
+            code, _, message = line.partition("#")
+            code = code.strip()
+            if code:
+                samples.append((code.lstrip("!"), not code.startswith("!"), message.strip()))
+        for typ in types:
+            for alt in ("", "-C", "-UNKNOWN", "-SET-C", "-C-C"):
+                samples.append((typ + alt, not alt or alt == "-C", ""))
+            for accessory in accessories.values():
+                if (accessory["size"] == types[typ]["size"]
+                        and (accessory["finishes"] != "plain" or typ == "HBLFSB6")):
+                    sold = not (typ == "HBLFSB6" and accessory["finishes"] == "plain")
+                    for cover in ("", "-C"):
+                        samples.append((typ + cover + "-" + accessory["suffix"], sold, ""))
+        for code, valid, message in samples:
+            for spelling in (code, code.lower()):
+                with self.subTest(code=spelling):
+                    if valid:
+                        part = b.parse(spelling)
+                        self.assertEqual(reader(spelling), (part.code, part.size))
+                    else:
+                        with self.assertRaises(ValueError) as checker:
+                            b.parse(spelling)
+                        with self.assertRaises(ValueError) as routed:
+                            reader(spelling)
+                        self.assertEqual(str(routed.exception), str(checker.exception))
+                        if message:
+                            self.assertEqual(str(routed.exception), message)
+        self.assertIsNone(templates.match("MADEUP6"))
+
+    def test_templates_only_read_catalog_bracket_types(self):
+        from pathlib import Path
+        from runtime import fieldtemplate
+        design = Path(b.__file__).resolve().parents[1] / "parametric/hblfs-bracket"
+        templates = fieldtemplate.load(design)
+        self.assertEqual(set(templates.templates[0].parameters["part_type"]["values"]),
+                         set(b.TYPES))
+        for typ in b.TYPES:
+            for suffix in ("", "-C", "-SET", "-C-SEC"):
+                with self.subTest(code=typ + suffix):
+                    self.assertIsNotNone(templates.match(typ + suffix))
+                    self.assertIsNotNone(templates.match((typ + suffix).lower()))
+        for code in ("MGN12H2R300Z0C", "QHH15CAZAC", "HFS30A5-20-500",
+                     "HNTTSS6-6", "WIDGET6", "HBLFS9"):
+            with self.subTest(code=code):
+                self.assertIsNone(templates.match(code))
+
     def test_all_sizes_and_finishes_use_adc12_and_correct_mass(self):
         for size, mass in [("6", 13), ("8", 54)]:
             for finish in ["", "B"]:
@@ -40,7 +133,7 @@ class HBLFS(unittest.TestCase):
             self.assertEqual(b.parse(code), b.catalogue(code))
         for code in ["HBLFS6-UNKNOWN", "HBLFSB6-SST", "HBLFSB6-SSU",
                      "HBLFSB6-SSP", "HBLFS6-SET-C", "HBLFS8-C-C"]:
-            with self.assertRaisesRegex(ValueError, "not sold on MISUMI US \\(2019 US catalogue\\)"):
+            with self.assertRaisesRegex(ValueError, "not sold on MISUMI US \\(2019 US catalog\\)"):
                 b.catalogue(code)
         b.catalogue("HBLFSB8-SST")
 
@@ -76,15 +169,35 @@ class HBLFS(unittest.TestCase):
         self.assertIn("expected heavier", mass_row(7000)[6])
 
     def test_all_us_variants_insert_through_catalogue_reader(self):
-        for typ in b.TYPES:
+        # Mirror resolve() using the design tables; CI runs the actual Rhai reader.
+        design = b.DATA.parent / "parametric/hblfs-bracket/tables"
+        def rows(name):
+            with (design / (name + ".csv")).open(newline="") as stream:
+                return {row["key"]: row for row in csv.DictReader(stream)}
+        types = rows("types")
+        accessories = rows("accessories")
+        self.assertEqual(set(types), set(b.TYPES))
+        suffixes = {row["suffix"] for row in b.ACCESSORIES.values()}
+        for typ, row in types.items():
             for cover in ("", "-C"):
                 self.assertEqual(b.parse(typ + cover).part_type, typ)
-                for accessory in b.ACCESSORIES.values():
-                    if accessory["key"].split("-")[0] != b.TYPES[typ]["size"]:
-                        continue
-                    if "B" in typ and accessory["finishes"] == "plain":
-                        continue
-                    self.assertIsNotNone(b.parse(typ + cover + "-" + accessory["key"].split("-")[1]))
+                for suffix in sorted(suffixes):
+                    code = typ + cover + "-" + suffix
+                    with self.subTest(code=code):
+                        accessory = accessories.get(row["size"] + "-" + suffix)
+                        refused = (accessory is None or
+                                   (typ == "HBLFSB6" and accessory["finishes"] == "plain"))
+                        if refused:
+                            with self.assertRaises(ValueError) as error:
+                                b.parse(code)
+                            self.assertEqual(str(error.exception),
+                                             "not sold on MISUMI US (2019 US catalog)")
+                        else:
+                            part = b.parse(code)
+                            self.assertEqual(part.part_type, typ)
+                            self.assertEqual(part.size, row["size"])
+                            self.assertEqual(part.cover, bool(cover))
+                            self.assertEqual(part.accessories, accessory)
 
 
 class HBLFSOutline(unittest.TestCase):

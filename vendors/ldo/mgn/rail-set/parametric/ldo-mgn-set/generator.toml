@@ -1,0 +1,43 @@
+format = "solidcraft-generator/2"
+id = "ldo-mgn-set"
+name = "LDO MGN miniature linear rails with one carriage"
+license = "CC0-1.0"
+model = "ldo-mgn-set.sc"
+[parameters]
+prefix = { type = "choice", values = ["LDO"] }
+series = { type = "choice", values = ["SLR", "MGN"] }
+size = { type = "choice", values = ["7", "9", "12", "15"] }
+block_type = { type = "choice", values = ["C", "H"] }
+blocks = { type = "int", min = 0, max = 9 }
+rail_mm = { type = "int", min = 1, max = 9999 }
+preload = { type = "choice", values = ["Z0", "Z1", "Z2", "Z3"] }
+[[template]]
+pattern = '{series: SLR}{size}{block_type}\-[{blocks}R\-]{rail_mm}[{preload}]'
+[[template]]
+pattern = '{prefix}\-{series: SLR}{size}{block_type}\-[{blocks}R\-]{rail_mm}[{preload}]'
+[[template]]
+pattern = '{prefix}\-{series: MGN}{size}{block_type}\-[{blocks}R\-]{rail_mm}[{preload}]'
+
+[rows."9C"]
+source = "S1"
+page = "MGN9C carriage views"
+status = "needs_review"
+note = "LDO drawing dimensions"
+
+[rows."9H"]
+source = "S1"
+page = "MGN9H carriage views"
+status = "needs_review"
+note = "LDO drawing dimensions"
+
+[rows."12C"]
+source = "S2"
+page = "MGN12C carriage views"
+status = "needs_review"
+note = "LDO drawing dimensions"
+
+[rows."12H"]
+source = "S2"
+page = "MGN12H carriage views"
+status = "needs_review"
+note = "LDO drawing dimensions"

@@ -8,6 +8,9 @@ DRAWINGS = {
     '8': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2798.pdf',
               page=0, clip=[865, 150, 883, 189], stroke_pt=.567,
               size_mm=(6.5, 14.5), origin_mm=(-3.25, 7.25)),
+    '5': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2714.pdf',
+              page=0, clip=[388, 174, 411, 222], stroke_pt=.71,
+              size_mm=(3.2, 8), origin_mm=(-1.6, 4)),
 }
 
 
@@ -61,4 +64,4 @@ def notes(code, props, drw):
             f"The side artwork is not drawn to one scale: scaled to the printed width, its x/y scale ratio is {drw.get('scale_x_vs_y', 1.0):.2f} "
             '(1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.',
             'Flanks and rounds measured using two printed scales; half-stroke uncertainty in data/hnta-outline.csv. One HNTA8 tip back-solve: measured 0.296566, used 0.19 within uncertainty 0.118109, to fit adjacent rounds.',
-            'Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modelled. Both rows need review.']
+            'Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modeled. Both rows need review.']

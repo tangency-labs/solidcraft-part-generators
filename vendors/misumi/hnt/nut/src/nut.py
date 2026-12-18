@@ -1,4 +1,4 @@
-"""Independent US catalogue reader, never the design's tables."""
+"""Independent US catalog reader, never the design's tables."""
 import csv
 import re
 from dataclasses import dataclass
@@ -6,7 +6,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 SERIES = DATA.parents[2] / 'hfs/extrusion/data/series-common.csv'
-REFUSAL = 'not sold on MISUMI US (2019 US catalogue)'
+REFUSAL = 'not sold on MISUMI US (2019 US catalog)'
 
 
 def read(path):
@@ -40,18 +40,23 @@ class Nut:
 def parse(code, **opts):
     code = code.strip().upper()
     # Version 0.3.0 designs, each with its own geometry: exactly one reader (and one checker module) takes each code.
+    if re.match(r'(?:PACK-)?(?:HNTU|SHNTU)', code):
+        from .hntu import parse as parse_hntu
+        return parse_hntu(code)
     if re.match(r'(?:PACK-)?HNTASN8', code):
         from .hntasn import parse as parse_hntasn
         return parse_hntasn(code)
     if code.startswith('HNST'):
         from .hnst import parse as parse_hnst
         return parse_hnst(code)
-    if code.startswith('SHNTE'):
+    if code.startswith(('PACK-HNTE', 'PACK-SHNTE')):
+        raise ValueError(REFUSAL)
+    if code.startswith(('SHNTE', 'HNTE')):
         from .shnte import parse as parse_shnte
         return parse_shnte(code)
     if code.startswith('SHNST'):
         # Drawn as one isometric sheet clip with three overall sizes and no section: not modelled (LANE-NOTES, README).
-        raise ValueError('SHNST is not modelled: the 2019 US pages give no sectional drawing of the sheet clip')
+        raise ValueError('SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip')
     if re.match(r'(?:PACK-)?HNTA', code):
         from .hnta import parse as parse_hnta
         return parse_hnta(code)

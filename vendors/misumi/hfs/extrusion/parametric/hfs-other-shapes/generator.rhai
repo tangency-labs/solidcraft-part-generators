@@ -49,12 +49,13 @@ fn plist(name) { nonempty(split_bar(param(name))) }          // a bar-separated 
 // ---- the type and profile -----------------------------------------------------------------------
 fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
-    if typ in ["EFS6", "EFSB6"] && ktext(fields.size) in ["3030", "3060", "3090", "30120", "606030"] {
-        refuse("invalid", "not sold on MISUMI US (2019 US catalogue)");
+    let message = table("not_sold", typ + ":" + ktext(fields.size), "message");
+    if message != () && message != "" {
+        refuse("invalid", message);
     }
     let last = ch(typ, typ.len() - 1);
     if last != "5" && last != "6" && last != "8" {
-        let shown = code_template(fields);
+        let shown = fields.code;
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
     let types_here = sorted_list(plist("types" + last));
@@ -120,6 +121,12 @@ fn check_length(fields, prof) {   // -> length (float); refuses
             refuse("invalid", `K${typ}-${size} comes only in [${fs}] mm, not ${gl}`);
         }
         return length;
+    }
+    let pair = fields.part_type.to_upper() + ":" + prof;
+    if pair in plist("fixed_only") {
+        let typ = fields.part_type.to_upper(); let size = ktext(fields.size);
+        let only = param(`fixed_${typ}_${prof}`);
+        refuse("invalid", `${typ}-${size} comes only in the fixed length K${typ}-${size}-${only}`);
     }
     let sfx = if fields.part_type.to_upper() == "HFSP5" { "_milled" } else { "" };           // the HFSP5 comes in its own range (S35 p.2690)
     let lo = num(param("l_min" + sfx)); let hi = num(param("l_max" + sfx));
@@ -198,7 +205,7 @@ fn parse_one(a, r, length) {              // early returns keep the if-chain fla
     if a.len() == 2 && ch(a, 0) == "X" && (ch(a, 1) in ["5", "8"]) { r.xdia = parse_float(ch(a, 1)); return r; }
     if a == "FL" || a == "FR" { return r; }
     if a == "SC" { return high_precision(r, length); }
-    if a == "CW" { refuse("not_modelled", "CW: End face C chamfer (thread chamfer C0.2-0.3): not modelled"); }
+    if a == "CW" { refuse("not_modelled", "CW: End face C chamfer (thread chamfer C0.2-0.3): not modeled"); }
     refuse("invalid", `unknown or unsupported alteration '${a}'`);
 }
 fn tap(a, r) {
@@ -244,7 +251,6 @@ fn shift_one(a, r) {
     let side = ch(a, 1);
     if !(side in r.wrench) { let sn = side_name(side); refuse("invalid", `${a} shifts a wrench hole on the ${sn} end, but there is none`); }
     r.wrench[side].shift = 3.0;
-    r.notes.push(`${a}: the p.760 table lists 6 and 8 series only; availability on the 5 series is unverified`);
     r
 }
 fn hole_positions(w, side, wh, length) {
@@ -280,7 +286,7 @@ fn groove_sentence(prof, milled) {
         let drawn = if milled { "" } else { " (this page's section drawing shows it smaller)" };
         return `; the slot-floor centre groove follows the printed depth ${gg} and ${gaa} degree angle of ${whose}Slot Bottom Details${drawn}`;
     }
-    if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor centre groove is measured from the drawing, not a printed dimension"; }
+    if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor center groove is measured from the drawing, not a printed dimension"; }
     ""
 }
 
@@ -328,11 +334,22 @@ fn foreign(fields) {
     false
 }
 
+// the code reads the fixed-length K and the type as one choice (so every code starts with a listed prefix);
+// split them here, and keep the code as written for the part number and the messages
+fn split_k(f) {
+    let t = f.part_type.to_upper();
+    f.code = code_template(f);
+    f.fixed = t.starts_with("K");
+    f.part_type = if f.fixed { t.sub_string(1) } else { t };
+    f
+}
+
 // ---- resolve: fields -> the configuration row and the parameter values -----------------------------------------
 fn resolve(fields) {
+    let fields = split_k(fields);
     if foreign(fields) {
-        let shown = code_template(fields);
-        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 and 6 series 3030 ordering code");
+        let shown = fields.code;
+        refuse("invalid", "`" + shown + "` is not a MISUMI aluminum extrusions, other shapes (2019 p.2689) and 6 series 3030 to 100100 and 606030 (2014 p.2-571 to p.2-579) ordering code");
     }
     let typ = fields.part_type.to_upper();
     let size = ktext(fields.size);
@@ -367,7 +384,7 @@ fn resolve(fields) {
     let params = make_parameters(typ, size, mk, length, fields.fixed, r);
     let ptype = (if fields.fixed { "K" } else { "" }) + typ;
     let desc = describe_part(ptype, size, sec, mk, surface, material, length, r, d, tap_thread, tap_depth);
-    let pn = code_template(fields);
+    let pn = fields.code;
     #{ configuration: sec, parameters: params,
        properties: #{ part_number: pn, description: desc, material: material, surface: surface, tolerance: r.tolerance, notes: r.notes, type_name: ptype } }
 }
@@ -386,7 +403,7 @@ fn fields(configuration, parameters) {
     if tl && tr { alts.push("TPW"); }
     if tl && !tr { alts.push("LTP"); }
     if tr && !tl { alts.push("RTP"); }
-    let f = #{ fixed: parameters.fixed == "1", part_type: parameters.part_type, size: parameters.size, length: parse_float(parameters.length.split(" ")[0]), alts: () };
+    let f = #{ part_type: (if parameters.fixed == "1" { "K" } else { "" }) + parameters.part_type, size: parameters.size, length: parse_float(parameters.length.split(" ")[0]), alts: () };
     if alts.len() > 0 { f.alts = join(alts, "-"); }
     f
 }

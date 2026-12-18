@@ -1,4 +1,4 @@
-"""Series-common dimensions (RULING E): the dimensions the catalogue marks "common to all series", or draws identically on several profiles
+"""Series-common dimensions (RULING E): the dimensions the catalog marks "common to all series", or draws identically on several profiles
 of a series, are defined once, in data/series-common.csv, and every profile reads them from there. data/profiles.csv holds only what is
 the profile's own (size, slot and bore layout, the printed table values, its own cavity features). This module merges the two into one
 row per profile (the row the loader, tools/tables and the checker read) and refuses a profile row that still carries a value of its own

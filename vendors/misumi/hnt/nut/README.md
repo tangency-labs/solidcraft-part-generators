@@ -1,27 +1,27 @@
 # MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers (6 and 8 series)
 
-Version 0.1.0 supplies a named, parameterised SolidCraft recipe and code reader
-for the 2019 US catalogue pp.2756 and 2796. Both rows need review. No SolidCraft
+Version 0.1.0 supplies a named, parameterized SolidCraft recipe and code reader
+for the 2019 US catalog pp.2756 and 2796. Both rows need review. No SolidCraft
 insertion, geometry check, preview or public proof has been run in this lane.
 
 HNTT6 accepts M3, M4, M5 and M6; HNTT8 accepts M4, M5, M6 and M8.
 PACK-HNTT6 and PACK-HNTT8 accept the same explicit thread sizes and insert one
 nut with package quantity 100 in metadata. Omitted threads on plain HNTT6 and
 HNTT8 default to M6 and M8 respectively, as printed. Other thread sizes are
-refused as not sold on MISUMI US (2019 US catalogue). HNTTSS6-6 and HNTTSS8-8 are the printed 303 stainless steel equivalents;
+refused as not sold on MISUMI US (2019 US catalog). HNTTSS6-6 and HNTTSS8-8 are the printed 303 stainless steel equivalents;
 HNTTZ6-6 and HNTTZ8-8 add the printed thread-locking resin coating. They
 share the nut envelope. HNTTSN and HNTTV are explicitly outside this brief;
 they are not claimed to be unsold.
 
-The catalogue calls these **pre-assembly** nuts. The plain and resin-coated types are 1010 carbon steel with trivalent
+The catalog calls these **pre-assembly** nuts. The plain and resin-coated types are 1010 carbon steel with trivalent
 chromate; HNTTSS is 303 stainless steel equivalent without a listed treatment. No mass or density is printed: there is no mass
 specification row and no invented density or independent mass guarantee.
 The thread is a through hole at the nominal M diameter, without a helix.
 Thread lead-in and coating thickness have no dimensioned drawing and are not
-modelled. Shared seating geometry is read from the HFS extrusion's
+modeled. Shared seating geometry is read from the HFS extrusion's
 `data/series-common.csv`; it is never stored again as authoritative nut data.
 
-The recipe extrudes `SeatingSection` along X from 0 to length; width is centred
+The recipe extrudes `SeatingSection` along X from 0 to length; width is centered
 on Y, back is Z=0 and the neck top is Z=thickness. `NominalThreadHole` cuts along
 Z at X=length/2, Y=0. Printed length, width, neck, shoulder and total thickness
 are parameters. Named drawn-only flank and round measurements are recorded in
@@ -68,7 +68,7 @@ HNTASN8 is excluded: its printed T=6.0 differs from HNTA8 T=6.5.
 
 Version 0.3.0 adds the HNST stoppers, the SHNTE stopper-integrated nuts and HNTASN8, each geometry that differs as its own
 design under `parametric/`, so exactly one code reader takes each code. Every HNTT and HNTA code, row and proof is unchanged.
-Sizes, codes and numbers are from the newest US catalogue (2019 US pp.2756, 2757, 2796, 2797 and 2799).
+Sizes, codes and numbers are from the newest US catalog (2019 US pp.2756, 2757, 2796, 2797 and 2799).
 
 | Design | Codes | Source |
 |---|---|---|
@@ -89,9 +89,48 @@ scale (x/y ratio 1.00). None is back-solved except HNTA8's existing tip round. T
 from `crest_z` (where the flank meets the full width) to the printed shoulder, 3.41 (6) and 3.15 (8) against the standalone
 HNST's printed 3.9 and 3.6: two different drawings, the printed HNST labels win for HNST. The printed nut width is the plateau the
 stopper fuses to, so its check is a declared gap. The thread is a nominal cylindrical hole. HNST's clip tabs, notches and bowed
-side are drawn but not dimensioned and are not modelled. No mass is printed for any of these parts.
+side are drawn but not dimensioned and are not modeled. No mass is printed for any of these parts.
 
-**Not modelled.** SHNST6 and SHNST8 (metal stoppers) are one isometric sheet clip with three overall sizes (14 x 7 x 6.3 and
+**Not modeled.** SHNST6 and SHNST8 (metal stoppers) are one isometric sheet clip with three overall sizes (14 x 7 x 6.3 and
 17 x 8 x 9.1) and no section, sheet thickness or bend radius: they are left out, and refused by every reader. HNTE6/HNTE8
 (carbon steel body, same drawing as SHNTE) and the other siblings (HNTAT, HNTBT, HNTF, HNKK, HNAST, HNBST, HNTJ, HNTC, HNTHSN,
 HNTU) are not claimed. All rows need review: CI must build, check and prove each new code.
+
+Version 0.4.0 adds HNTE6 (M3/M4/M5/M6) and HNTE8 (M4/M5/M6/M8)
+to the existing `shnte-nut` design, from the same 2019 US pp.2757/2797
+drawing. The main body is 1010 carbon steel with trivalent chromate;
+the stopper is polyamide. No bare-code default or PACK code is printed.
+The existing printed dimensions, drawn-only values and declared gaps apply.
+No mass is printed. The HNTU continuation is described below; see LANE-NOTES.md.
+
+The 0.4.0 continuation adds HNTU6/8, HNTUV6/8, HNTUZ6/8 and SHNTU6/8,
+with the printed PACK-HNTU and PACK-SHNTU availability. Explicit thread
+sizes are mandatory. `hntu-nut` covers carbon steel and SHNTU6;
+`shntu8-nut` has the distinct printed L1=5.5 hole center. Availability,
+dimensions, vector scales and gaps are recorded in the root LANE-NOTES.md.
+Ball, spring, internal recess and small shoulder detents are not modeled;
+the diagnostic outline is a GAP. SHNTU8 has a material CONFLICT (316 in the
+ordering table versus 304 in the material table). No material grade guarantee
+is made for it. No mass or density is printed. CI builds and public proofs
+remain required; version 0.4.0 remains unreleased.
+
+Version 0.5.0 adds the 5 series (slot 6, for HFS5 20, 25 and 40 mm extrusion) of two existing designs: the pre-assembly
+insertion nut HNTT (2019 US p.2710) in `hnt-nut` and the post-assembly insertion nut HNTA (2019 US p.2714) in `hnta-nut`.
+Both are new rows keyed `5` in the existing tables; every code of the 6 and 8 series, every row and every recipe row is
+unchanged (`tests/test_hnt_5series.py` pins them).
+
+| Codes | Threads (M) | Printed size (L x W, neck, T, E) |
+|---|---|---|
+| `HNTT5-M`, `PACK-HNTT5-M` (quantity 100) | 3, 4, 5; a bare `HNTT5` means `HNTT5-5` | 10 x 10, 5.8, 4.1, 3.3 |
+| `HNTTSS5-5`, `HNTTZ5-5` | 5 only | same |
+| `HNTA5-M`, `PACK-HNTA5-M` (quantity 100), `HNTASN5-M`, `PACK-HNTASN5-M` | 3, 4, 5 (no default: a bare code is refused) | 15 x 8, 5.8, 3.2, 2.5 |
+| `HNTAV5-5`, `HNTAZ5-5`, `HNTASS5-5` | 5 only | same |
+
+The 5 series slot values (mouth 6, cavity 12, depth 6) are read from the HFS extrusion table, profile 2020, never copied.
+Flank positions and rounds are drawn-only, measured from the vector side view like the 6 and 8 series; the HNTT5 tip round
+(0.12 from 0.195), the HNTA5 tip round (0.105 from 0.155) and the HNTA5 crest round (0.75 from 0.770) are derived, each inside
+its half-stroke uncertainty, so that the rounds fit between the flank and the printed shoulder.
+
+Left out, with the reason: HNTTV5 and HNTTSN5/PACK-HNTTSN5 (the 6 and 8 series do not offer them either; HNTTSN5 prints a
+different E and T), HNTTBS5 (sheet-metal type, not modeled), HNTF5, HNTAT5, HNTBT5 and the stoppers HNAST5, HNBST5,
+HNST5, SHNST5 (stopper or set types), HNTAJ5 and the other siblings. HNTA5-5 has a thin wall near the tap (printed note).

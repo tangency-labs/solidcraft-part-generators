@@ -1,0 +1,69 @@
+name: catalog table cells
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tables:
+    outputs:
+      unavailable: ${{ steps.compare.outputs.unavailable }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pypdf==7.3.0   # the version in requirements-proof.txt
+      - name: Verify catalog pass records
+        run: tools/table-check --verify
+      - name: Catalog cache identity
+        id: sources
+        run: |
+          python - <<'PY'
+          import hashlib, os, pathlib, tomllib
+          urls = sorted({s['url'] for p in pathlib.Path('vendors').glob('*/*/*/sources.toml') for s in tomllib.loads(p.read_text())['source']})
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('key=' + hashlib.sha256('\n'.join(urls).encode()).hexdigest() + '\n')
+          PY
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/solidcraft-table-check
+          key: catalog-pdf-${{ steps.sources.outputs.key }}
+      - name: Compare changed generators
+        id: compare
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, subprocess, sys
+          maps = sorted(pathlib.Path('vendors').glob('*/*/*/table-check.toml'))
+          base = os.environ.get('BASE')
+          if base:
+              changed = subprocess.check_output(['git', 'diff', '--name-only', base, 'HEAD'], text=True).splitlines()
+              shared = any(p.startswith(('runtime/', 'tools/', '.github/workflows/table-check')) for p in changed)
+              maps = [p for p in maps if shared or any(c.startswith(str(p.parent) + '/') for c in changed)]
+          if maps:
+              result = subprocess.run(['tools/table-check', *[str(p.parent) for p in maps]], text=True, capture_output=True)
+              print(result.stdout)
+              print(result.stderr, file=sys.stderr)
+              if result.returncode == 3:
+                  with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+                      summary.write('Catalog comparison skipped (unavailable):\n\n' + result.stderr)
+                  print('::notice::Catalog comparison skipped: catalog unavailable (HTTP 403)')
+                  with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                      output.write('unavailable=true\n')
+              elif result.returncode:
+                  sys.exit(result.returncode)
+          else:
+              print('No mapped generators changed.')
+          PY
+  comparison:
+    name: Catalog comparison
+    needs: tables
+    if: needs.tables.outputs.unavailable != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Catalog comparison completed."

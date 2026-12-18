@@ -1,4 +1,4 @@
-"""Report named side-view measurements from a local catalogue PDF, no geometry.
+"""Report named side-view measurements from a local catalog PDF, no geometry.
 
 python -m vendors.misumi.hnt.nut.src.measure_outline SIZE LOCAL_PDF
 Output is diagnostic JSON; source drawings and vectors must remain local.

@@ -1,0 +1,5281 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_thickness",
+    "expression": "7",
+    "unit": "mm",
+    "comment": "S15 pp.58-59 T1 printed; slope endpoints drawn-only, source 1221; corner connectors appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall_lower_width",
+    "expression": "36.880140296",
+    "unit": "mm",
+    "comment": "S15 pp.58-59 T1 printed; slope endpoints drawn-only, source 1221; corner connectors appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall_upper_width",
+    "expression": "41.729231",
+    "unit": "mm",
+    "comment": "S15 pp.58-59 T1 printed; slope endpoints drawn-only, source 1221; corner connectors appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall_lower_height",
+    "expression": "1.084093476",
+    "unit": "mm",
+    "comment": "S15 pp.58-59 T1 printed; slope endpoints drawn-only, source 1221; corner connectors appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall_upper_height",
+    "expression": "10.61021035",
+    "unit": "mm",
+    "comment": "S15 pp.58-59 T1 printed; slope endpoints drawn-only, source 1221; corner connectors appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottom_corner_drop",
+    "expression": "1.124871",
+    "unit": "mm",
+    "comment": "S15 p.57 drawn-only bottom corner; source dimension 1219, BOTTOM-CORNERS-H.md"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottom_corner_run",
+    "expression": "1.062375",
+    "unit": "mm",
+    "comment": "S15 p.57 drawn-only bottom corner; source dimension 1219, BOTTOM-CORNERS-H.md"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "corner_drop",
+    "expression": "1.049991",
+    "unit": "mm",
+    "comment": "S15 p.57 drawn-only straight top corner; source dimension 1218, FRONT-CORNERS-H.md"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "corner_run",
+    "expression": "0.991655",
+    "unit": "mm",
+    "comment": "S15 p.57 drawn-only straight top corner; source dimension 1218, FRONT-CORNERS-H.md"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "top_fastener_offset",
+    "expression": "14.8",
+    "unit": "mm",
+    "comment": "K1: S15 pp.57-59; top port axis, diameter and depth appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fastener_drop",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "K2/H3: S15 pp.57-59; side port axis, diameter and depth appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fastener_offset",
+    "expression": "3.5",
+    "unit": "mm",
+    "comment": "K2/H3: S15 pp.57-59; side port axis, diameter and depth appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grease_length",
+    "expression": "5.7",
+    "unit": "mm",
+    "comment": "G/H2: S15 pp.57-59; transverse width is appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grease_drop",
+    "expression": "5.5",
+    "unit": "mm",
+    "comment": "G/H2: S15 pp.57-59; transverse width is appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grease_width",
+    "expression": "1",
+    "unit": "mm",
+    "comment": "G/H2: S15 pp.57-59; transverse width is appearance, approximate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_length",
+    "expression": "280.0",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_w",
+    "expression": "15",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_h",
+    "expression": "12.5",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_d",
+    "expression": "3.5",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_cb",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_depth",
+    "expression": "4.5",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_pitch",
+    "expression": "60",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_end",
+    "expression": "20.0",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_count",
+    "expression": "5",
+    "unit": "",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "block_w",
+    "expression": "34",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "block_h",
+    "expression": "24",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "block_bottom",
+    "expression": "4.5",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "block_length",
+    "expression": "40.1",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "steel_length",
+    "expression": "23.1",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_b",
+    "expression": "26",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_c",
+    "expression": "0",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "4.0",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_depth",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "centre1",
+    "expression": "140.0",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "centre2",
+    "expression": "140.0",
+    "unit": "mm",
+    "comment": "S15 printed dimensions or derived positioning; see data and notes"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "EG guideway"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "RailEnvelopeSketch",
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "rail_w*2.50022/23",
+      "rail_h*0.502797/18"
+     ],
+     [
+      "rail_w*3.000094/23",
+      "rail_h*0.0/18"
+     ],
+     [
+      "rail_w*10.299978/23",
+      "rail_h*0.0/18"
+     ],
+     [
+      "rail_w*11.5/23",
+      "rail_h*1.206881/18"
+     ],
+     [
+      "rail_w*11.5/23",
+      "rail_h*4.194953/18"
+     ],
+     [
+      "rail_w*11.461073/23",
+      "rail_h*4.589061/18"
+     ],
+     [
+      "rail_w*11.347648/23",
+      "rail_h*4.964489/18"
+     ],
+     [
+      "rail_w*11.163901/23",
+      "rail_h*5.310687/18"
+     ],
+     [
+      "rail_w*10.914161/23",
+      "rail_h*5.617022/18"
+     ],
+     [
+      "rail_w*9.449956/23",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "rail_w*8.522182/23",
+      "rail_h*7.880162/18"
+     ],
+     [
+      "rail_w*8.385024/23",
+      "rail_h*8.0485/18"
+     ],
+     [
+      "rail_w*8.284054/23",
+      "rail_h*8.238908/18"
+     ],
+     [
+      "rail_w*8.221695/23",
+      "rail_h*8.445408/18"
+     ],
+     [
+      "rail_w*8.200371/23",
+      "rail_h*8.66202/18"
+     ],
+     [
+      "rail_w*8.19998/23",
+      "rail_h*9.743868/18"
+     ],
+     [
+      "rail_w*8.221304/23",
+      "rail_h*9.960814/18"
+     ],
+     [
+      "rail_w*8.283662/23",
+      "rail_h*10.167277/18"
+     ],
+     [
+      "rail_w*8.384632/23",
+      "rail_h*10.357501/18"
+     ],
+     [
+      "rail_w*8.521791/23",
+      "rail_h*10.525728/18"
+     ],
+     [
+      "rail_w*8.97546/23",
+      "rail_h*10.98185/18"
+     ],
+     [
+      "rail_w*9.089464/23",
+      "rail_h*11.215701/18"
+     ],
+     [
+      "rail_w*9.30551/23",
+      "rail_h*11.923066/18"
+     ],
+     [
+      "rail_w*9.732011/23",
+      "rail_h*12.501772/18"
+     ],
+     [
+      "rail_w*10.323676/23",
+      "rail_h*12.907895/18"
+     ],
+     [
+      "rail_w*11.035213/23",
+      "rail_h*13.097516/18"
+     ],
+     [
+      "rail_w*11.400011/23",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "rail_w*11.400011/23",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "rail_w*11.034822/23",
+      "rail_h*15.059172/18"
+     ],
+     [
+      "rail_w*10.323614/23",
+      "rail_h*15.248792/18"
+     ],
+     [
+      "rail_w*9.731913/23",
+      "rail_h*15.654915/18"
+     ],
+     [
+      "rail_w*9.30523/23",
+      "rail_h*16.23362/18"
+     ],
+     [
+      "rail_w*9.089073/23",
+      "rail_h*16.940987/18"
+     ],
+     [
+      "rail_w*8.97546/23",
+      "rail_h*17.17452/18"
+     ],
+     [
+      "rail_w*8.271702/23",
+      "rail_h*17.882209/18"
+     ],
+     [
+      "rail_w*7.988883/23",
+      "rail_h*18.0/18"
+     ],
+     [
+      "-(rail_w*7.988883/23)",
+      "rail_h*18.0/18"
+     ],
+     [
+      "-(rail_w*8.271702/23)",
+      "rail_h*17.882209/18"
+     ],
+     [
+      "-(rail_w*8.97546/23)",
+      "rail_h*17.17452/18"
+     ],
+     [
+      "-(rail_w*9.089073/23)",
+      "rail_h*16.940987/18"
+     ],
+     [
+      "-(rail_w*9.30523/23)",
+      "rail_h*16.23362/18"
+     ],
+     [
+      "-(rail_w*9.731913/23)",
+      "rail_h*15.654915/18"
+     ],
+     [
+      "-(rail_w*10.323614/23)",
+      "rail_h*15.248792/18"
+     ],
+     [
+      "-(rail_w*11.034822/23)",
+      "rail_h*15.059172/18"
+     ],
+     [
+      "-(rail_w*11.400011/23)",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "-(rail_w*11.400011/23)",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "-(rail_w*11.035213/23)",
+      "rail_h*13.097516/18"
+     ],
+     [
+      "-(rail_w*10.323676/23)",
+      "rail_h*12.907895/18"
+     ],
+     [
+      "-(rail_w*9.732011/23)",
+      "rail_h*12.501772/18"
+     ],
+     [
+      "-(rail_w*9.30551/23)",
+      "rail_h*11.923066/18"
+     ],
+     [
+      "-(rail_w*9.089464/23)",
+      "rail_h*11.215701/18"
+     ],
+     [
+      "-(rail_w*8.97546/23)",
+      "rail_h*10.98185/18"
+     ],
+     [
+      "-(rail_w*8.521791/23)",
+      "rail_h*10.525728/18"
+     ],
+     [
+      "-(rail_w*8.384632/23)",
+      "rail_h*10.357501/18"
+     ],
+     [
+      "-(rail_w*8.283662/23)",
+      "rail_h*10.167277/18"
+     ],
+     [
+      "-(rail_w*8.221304/23)",
+      "rail_h*9.960814/18"
+     ],
+     [
+      "-(rail_w*8.19998/23)",
+      "rail_h*9.743868/18"
+     ],
+     [
+      "-(rail_w*8.200371/23)",
+      "rail_h*8.66202/18"
+     ],
+     [
+      "-(rail_w*8.221695/23)",
+      "rail_h*8.445408/18"
+     ],
+     [
+      "-(rail_w*8.284054/23)",
+      "rail_h*8.238908/18"
+     ],
+     [
+      "-(rail_w*8.385024/23)",
+      "rail_h*8.0485/18"
+     ],
+     [
+      "-(rail_w*8.522182/23)",
+      "rail_h*7.880162/18"
+     ],
+     [
+      "-(rail_w*9.449956/23)",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "-(rail_w*10.914161/23)",
+      "rail_h*5.617022/18"
+     ],
+     [
+      "-(rail_w*11.163901/23)",
+      "rail_h*5.310687/18"
+     ],
+     [
+      "-(rail_w*11.347648/23)",
+      "rail_h*4.964489/18"
+     ],
+     [
+      "-(rail_w*11.461073/23)",
+      "rail_h*4.589061/18"
+     ],
+     [
+      "-(rail_w*11.5/23)",
+      "rail_h*4.194953/18"
+     ],
+     [
+      "-(rail_w*11.5/23)",
+      "rail_h*1.206881/18"
+     ],
+     [
+      "-(rail_w*10.299978/23)",
+      "rail_h*0.0/18"
+     ],
+     [
+      "-(rail_w*3.000094/23)",
+      "rail_h*0.0/18"
+     ],
+     [
+      "-(rail_w*2.50022/23)",
+      "rail_h*0.502797/18"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RailEnvelope",
+    "distance": "rail_length",
+    "body_name": "Rail"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "rail_h"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "RailMountingSketch"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "rail_end",
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "RailMountingSketch",
+    "diameter": "rail_d",
+    "type": "counterbore",
+    "cb_diameter": "rail_cb",
+    "cb_depth": "rail_depth",
+    "targets": [
+     "Rail"
+    ],
+    "name": "RailFirstHole"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "RailFirstHole"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": "rail_count",
+    "spacing1": "rail_pitch",
+    "name": "RailMountingPattern"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block1FlangeProfile",
+    "plane": {
+     "origin": [
+      "centre1-steel_length/2",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "wall_lower_width/2-block_w*2.309/94.0226",
+      "block_bottom"
+     ],
+     [
+      "wall_lower_width/2",
+      "block_bottom+wall_lower_height"
+     ],
+     [
+      "wall_upper_width/2",
+      "block_bottom+wall_upper_height"
+     ],
+     [
+      "block_w*0.405926806",
+      "(block_bottom+wall_upper_height)*(1-0.405097926)+(block_h-flange_thickness)*0.405097926"
+     ],
+     [
+      "block_w*0.413477185",
+      "(block_bottom+wall_upper_height)*(1-0.721198157)+(block_h-flange_thickness)*0.721198157"
+     ],
+     [
+      "block_w*0.423181302",
+      "(block_bottom+wall_upper_height)*(1-0.926699309)+(block_h-flange_thickness)*0.926699309"
+     ],
+     [
+      "block_w*0.434323237",
+      "(block_bottom+wall_upper_height)*(1-1.000000000)+(block_h-flange_thickness)*1.000000000"
+     ],
+     [
+      "block_w/2",
+      "block_h-flange_thickness"
+     ],
+     [
+      "block_w/2",
+      "block_h-(block_h-block_bottom)*1.2771/33.1419"
+     ],
+     [
+      "block_w/2-block_w*1.2771/93.2313",
+      "block_h"
+     ],
+     [
+      "-block_w/2+block_w*1.2771/93.2313",
+      "block_h"
+     ],
+     [
+      "-block_w/2",
+      "block_h-(block_h-block_bottom)*1.2771/33.1419"
+     ],
+     [
+      "-block_w/2",
+      "block_h-flange_thickness"
+     ],
+     [
+      "-(block_w*0.434323237)",
+      "(block_bottom+wall_upper_height)*(1-1.000000000)+(block_h-flange_thickness)*1.000000000"
+     ],
+     [
+      "-(block_w*0.423181302)",
+      "(block_bottom+wall_upper_height)*(1-0.926699309)+(block_h-flange_thickness)*0.926699309"
+     ],
+     [
+      "-(block_w*0.413477185)",
+      "(block_bottom+wall_upper_height)*(1-0.721198157)+(block_h-flange_thickness)*0.721198157"
+     ],
+     [
+      "-(block_w*0.405926806)",
+      "(block_bottom+wall_upper_height)*(1-0.405097926)+(block_h-flange_thickness)*0.405097926"
+     ],
+     [
+      "-wall_upper_width/2",
+      "block_bottom+wall_upper_height"
+     ],
+     [
+      "-wall_lower_width/2",
+      "block_bottom+wall_lower_height"
+     ],
+     [
+      "-wall_lower_width/2+block_w*2.309/94.0226",
+      "block_bottom"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "steel_length",
+    "name": "block1SteelEnvelope",
+    "body_name": "Block 1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block1CornerProfile",
+    "plane": {
+     "origin": [
+      "centre1-steel_length/2",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-block_w/2+block_w*0.4028/64.4233+bottom_corner_run",
+      "block_bottom"
+     ],
+     [
+      "block_w/2-block_w*0.4028/64.4233-bottom_corner_run",
+      "block_bottom"
+     ],
+     [
+      "block_w/2-block_w*0.4028/64.4233",
+      "block_bottom+bottom_corner_drop"
+     ],
+     [
+      "block_w/2-block_w*0.4028/64.4233",
+      "block_h-(block_h-block_bottom)*10.737/34.8291-block_w*0.4028/64.4233"
+     ],
+     [
+      "block_w/2",
+      "block_h-(block_h-block_bottom)*10.737/34.8291"
+     ],
+     [
+      "block_w/2",
+      "block_h-corner_drop"
+     ],
+     [
+      "block_w/2-corner_run",
+      "block_h"
+     ],
+     [
+      "block_w*12.0798/64.4233",
+      "block_h"
+     ],
+     [
+      "block_w*11.2415/64.4233",
+      "block_h-(block_h-block_bottom)*0.6709/34.8291"
+     ],
+     [
+      "-block_w*11.2415/64.4233",
+      "block_h-(block_h-block_bottom)*0.6709/34.8291"
+     ],
+     [
+      "-block_w*12.0798/64.4233",
+      "block_h"
+     ],
+     [
+      "-block_w/2+corner_run",
+      "block_h"
+     ],
+     [
+      "-block_w/2",
+      "block_h-corner_drop"
+     ],
+     [
+      "-block_w/2",
+      "block_h-(block_h-block_bottom)*10.737/34.8291"
+     ],
+     [
+      "-block_w/2+block_w*0.4028/64.4233",
+      "block_h-(block_h-block_bottom)*10.737/34.8291-block_w*0.4028/64.4233"
+     ],
+     [
+      "-block_w/2+block_w*0.4028/64.4233",
+      "block_bottom+bottom_corner_drop"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "steel_length",
+    "name": "block1CornerSteel",
+    "body_name": "Block 1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block1RailChannelSketch",
+    "plane": {
+     "origin": [
+      "centre1-steel_length/2-1",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "rail_w*11.226656/23",
+      "block_bottom-1"
+     ],
+     [
+      "rail_w*11.226656/23",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "rail_w*10.122147/23",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "rail_w*10.269656/23",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "rail_w*10.374737/23",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "rail_w*10.434967/23",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "rail_w*10.514674/23",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "rail_w*10.672117/23",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "rail_w*10.890488/23",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "rail_w*11.152976/23",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "rail_w*11.467231/23",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "rail_w*11.769273/23",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "rail_w*11.970307/23",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "rail_w*11.970072/23",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "rail_w*11.769039/23",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "rail_w*11.466997/23",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "rail_w*11.153132/23",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "rail_w*10.890644/23",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "rail_w*10.672274/23",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "rail_w*10.51483/23",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "rail_w*10.435123/23",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "rail_w*10.374989/23",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "rail_w*10.269873/23",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "rail_w*10.122179/23",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "rail_w*8.726623/23",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "rail_w*8.567506/23",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "rail_w*8.387918/23",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "rail_w*8.193209/23",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "rail_w*7.988883/23",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*7.988883/23)",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*8.193209/23)",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "-(rail_w*8.387918/23)",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "-(rail_w*8.567506/23)",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "-(rail_w*8.726623/23)",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "-(rail_w*10.122179/23)",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "-(rail_w*10.269873/23)",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "-(rail_w*10.374989/23)",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "-(rail_w*10.435123/23)",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "-(rail_w*10.51483/23)",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "-(rail_w*10.672274/23)",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "-(rail_w*10.890644/23)",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "-(rail_w*11.153132/23)",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "-(rail_w*11.466997/23)",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "-(rail_w*11.769039/23)",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "-(rail_w*11.970072/23)",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "-(rail_w*11.970307/23)",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "-(rail_w*11.769273/23)",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "-(rail_w*11.467231/23)",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "-(rail_w*11.152976/23)",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "-(rail_w*10.890488/23)",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "-(rail_w*10.672117/23)",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "-(rail_w*10.514674/23)",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "-(rail_w*10.434967/23)",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "-(rail_w*10.374737/23)",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "-(rail_w*10.269656/23)",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "-(rail_w*10.122147/23)",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "block_bottom-1"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "block1RailChannel",
+    "distance": "steel_length+2",
+    "operation": "cut",
+    "targets": [
+     "Block 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "(block_length-steel_length)/2",
+    "width": "block_w",
+    "height": "block_h-block_bottom",
+    "corner": [
+     "centre1-block_length/2",
+     "-block_w/2",
+     "block_bottom"
+    ],
+    "operation": "new",
+    "body_name": "Block 1 End -1 (appearance, approximate)",
+    "name": "block1End-1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block1EndChannel-1Sketch",
+    "plane": {
+     "origin": [
+      "centre1-block_length/2",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "rail_w*11.226656/23",
+      "block_bottom-1"
+     ],
+     [
+      "rail_w*11.226656/23",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "rail_w*10.122147/23",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "rail_w*10.269656/23",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "rail_w*10.374737/23",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "rail_w*10.434967/23",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "rail_w*10.514674/23",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "rail_w*10.672117/23",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "rail_w*10.890488/23",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "rail_w*11.152976/23",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "rail_w*11.467231/23",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "rail_w*11.769273/23",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "rail_w*11.970307/23",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "rail_w*11.970072/23",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "rail_w*11.769039/23",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "rail_w*11.466997/23",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "rail_w*11.153132/23",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "rail_w*10.890644/23",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "rail_w*10.672274/23",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "rail_w*10.51483/23",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "rail_w*10.435123/23",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "rail_w*10.374989/23",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "rail_w*10.269873/23",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "rail_w*10.122179/23",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "rail_w*8.726623/23",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "rail_w*8.567506/23",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "rail_w*8.387918/23",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "rail_w*8.193209/23",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "rail_w*7.988883/23",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*7.988883/23)",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*8.193209/23)",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "-(rail_w*8.387918/23)",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "-(rail_w*8.567506/23)",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "-(rail_w*8.726623/23)",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "-(rail_w*10.122179/23)",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "-(rail_w*10.269873/23)",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "-(rail_w*10.374989/23)",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "-(rail_w*10.435123/23)",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "-(rail_w*10.51483/23)",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "-(rail_w*10.672274/23)",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "-(rail_w*10.890644/23)",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "-(rail_w*11.153132/23)",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "-(rail_w*11.466997/23)",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "-(rail_w*11.769039/23)",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "-(rail_w*11.970072/23)",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "-(rail_w*11.970307/23)",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "-(rail_w*11.769273/23)",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "-(rail_w*11.467231/23)",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "-(rail_w*11.152976/23)",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "-(rail_w*10.890488/23)",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "-(rail_w*10.672117/23)",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "-(rail_w*10.514674/23)",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "-(rail_w*10.434967/23)",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "-(rail_w*10.374737/23)",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "-(rail_w*10.269656/23)",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "-(rail_w*10.122147/23)",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "block_bottom-1"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "block1EndChannel-1",
+    "distance": "block_length",
+    "operation": "cut",
+    "targets": [
+     "Block 1 End -1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "(block_length-steel_length)/2",
+    "width": "block_w",
+    "height": "block_h-block_bottom",
+    "corner": [
+     "centre1+steel_length/2",
+     "-block_w/2",
+     "block_bottom"
+    ],
+    "operation": "new",
+    "body_name": "Block 1 End 1 (appearance, approximate)",
+    "name": "block1End1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block1EndChannel1Sketch",
+    "plane": {
+     "origin": [
+      "centre1-block_length/2",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "rail_w*11.226656/23",
+      "block_bottom-1"
+     ],
+     [
+      "rail_w*11.226656/23",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "rail_w*10.122147/23",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "rail_w*10.269656/23",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "rail_w*10.374737/23",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "rail_w*10.434967/23",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "rail_w*10.514674/23",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "rail_w*10.672117/23",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "rail_w*10.890488/23",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "rail_w*11.152976/23",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "rail_w*11.467231/23",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "rail_w*11.769273/23",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "rail_w*11.970307/23",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "rail_w*11.970072/23",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "rail_w*11.769039/23",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "rail_w*11.466997/23",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "rail_w*11.153132/23",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "rail_w*10.890644/23",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "rail_w*10.672274/23",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "rail_w*10.51483/23",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "rail_w*10.435123/23",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "rail_w*10.374989/23",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "rail_w*10.269873/23",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "rail_w*10.122179/23",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "rail_w*8.726623/23",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "rail_w*8.567506/23",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "rail_w*8.387918/23",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "rail_w*8.193209/23",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "rail_w*7.988883/23",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*7.988883/23)",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*8.193209/23)",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "-(rail_w*8.387918/23)",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "-(rail_w*8.567506/23)",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "-(rail_w*8.726623/23)",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "-(rail_w*10.122179/23)",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "-(rail_w*10.269873/23)",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "-(rail_w*10.374989/23)",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "-(rail_w*10.435123/23)",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "-(rail_w*10.51483/23)",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "-(rail_w*10.672274/23)",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "-(rail_w*10.890644/23)",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "-(rail_w*11.153132/23)",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "-(rail_w*11.466997/23)",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "-(rail_w*11.769039/23)",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "-(rail_w*11.970072/23)",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "-(rail_w*11.970307/23)",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "-(rail_w*11.769273/23)",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "-(rail_w*11.467231/23)",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "-(rail_w*11.152976/23)",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "-(rail_w*10.890488/23)",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "-(rail_w*10.672117/23)",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "-(rail_w*10.514674/23)",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "-(rail_w*10.434967/23)",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "-(rail_w*10.374737/23)",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "-(rail_w*10.269656/23)",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "-(rail_w*10.122147/23)",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "block_bottom-1"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "block1EndChannel1",
+    "distance": "block_length",
+    "operation": "cut",
+    "targets": [
+     "Block 1 End 1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "block_h"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "block1ShortSketch"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre1+0",
+     "-1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre1+0",
+     "1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "block1ShortSketch",
+    "diameter": "hole_d",
+    "depth": "hole_depth",
+    "targets": [
+     "Block 1"
+    ],
+    "name": "block1ShortMountingBores"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "block_h"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "block1LongSketch"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre1+-hole_c/2",
+     "-1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre1+-hole_c/2",
+     "1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre1+hole_c/2",
+     "-1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre1+hole_c/2",
+     "1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "block1LongSketch",
+    "diameter": "hole_d",
+    "depth": "hole_depth",
+    "targets": [
+     "Block 1"
+    ],
+    "name": "block1LongMountingBores"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block2FlangeProfile",
+    "plane": {
+     "origin": [
+      "centre2-steel_length/2",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "wall_lower_width/2-block_w*2.309/94.0226",
+      "block_bottom"
+     ],
+     [
+      "wall_lower_width/2",
+      "block_bottom+wall_lower_height"
+     ],
+     [
+      "wall_upper_width/2",
+      "block_bottom+wall_upper_height"
+     ],
+     [
+      "block_w*0.405926806",
+      "(block_bottom+wall_upper_height)*(1-0.405097926)+(block_h-flange_thickness)*0.405097926"
+     ],
+     [
+      "block_w*0.413477185",
+      "(block_bottom+wall_upper_height)*(1-0.721198157)+(block_h-flange_thickness)*0.721198157"
+     ],
+     [
+      "block_w*0.423181302",
+      "(block_bottom+wall_upper_height)*(1-0.926699309)+(block_h-flange_thickness)*0.926699309"
+     ],
+     [
+      "block_w*0.434323237",
+      "(block_bottom+wall_upper_height)*(1-1.000000000)+(block_h-flange_thickness)*1.000000000"
+     ],
+     [
+      "block_w/2",
+      "block_h-flange_thickness"
+     ],
+     [
+      "block_w/2",
+      "block_h-(block_h-block_bottom)*1.2771/33.1419"
+     ],
+     [
+      "block_w/2-block_w*1.2771/93.2313",
+      "block_h"
+     ],
+     [
+      "-block_w/2+block_w*1.2771/93.2313",
+      "block_h"
+     ],
+     [
+      "-block_w/2",
+      "block_h-(block_h-block_bottom)*1.2771/33.1419"
+     ],
+     [
+      "-block_w/2",
+      "block_h-flange_thickness"
+     ],
+     [
+      "-(block_w*0.434323237)",
+      "(block_bottom+wall_upper_height)*(1-1.000000000)+(block_h-flange_thickness)*1.000000000"
+     ],
+     [
+      "-(block_w*0.423181302)",
+      "(block_bottom+wall_upper_height)*(1-0.926699309)+(block_h-flange_thickness)*0.926699309"
+     ],
+     [
+      "-(block_w*0.413477185)",
+      "(block_bottom+wall_upper_height)*(1-0.721198157)+(block_h-flange_thickness)*0.721198157"
+     ],
+     [
+      "-(block_w*0.405926806)",
+      "(block_bottom+wall_upper_height)*(1-0.405097926)+(block_h-flange_thickness)*0.405097926"
+     ],
+     [
+      "-wall_upper_width/2",
+      "block_bottom+wall_upper_height"
+     ],
+     [
+      "-wall_lower_width/2",
+      "block_bottom+wall_lower_height"
+     ],
+     [
+      "-wall_lower_width/2+block_w*2.309/94.0226",
+      "block_bottom"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "steel_length",
+    "name": "block2SteelEnvelope",
+    "body_name": "Block 2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block2CornerProfile",
+    "plane": {
+     "origin": [
+      "centre2-steel_length/2",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-block_w/2+block_w*0.4028/64.4233+bottom_corner_run",
+      "block_bottom"
+     ],
+     [
+      "block_w/2-block_w*0.4028/64.4233-bottom_corner_run",
+      "block_bottom"
+     ],
+     [
+      "block_w/2-block_w*0.4028/64.4233",
+      "block_bottom+bottom_corner_drop"
+     ],
+     [
+      "block_w/2-block_w*0.4028/64.4233",
+      "block_h-(block_h-block_bottom)*10.737/34.8291-block_w*0.4028/64.4233"
+     ],
+     [
+      "block_w/2",
+      "block_h-(block_h-block_bottom)*10.737/34.8291"
+     ],
+     [
+      "block_w/2",
+      "block_h-corner_drop"
+     ],
+     [
+      "block_w/2-corner_run",
+      "block_h"
+     ],
+     [
+      "block_w*12.0798/64.4233",
+      "block_h"
+     ],
+     [
+      "block_w*11.2415/64.4233",
+      "block_h-(block_h-block_bottom)*0.6709/34.8291"
+     ],
+     [
+      "-block_w*11.2415/64.4233",
+      "block_h-(block_h-block_bottom)*0.6709/34.8291"
+     ],
+     [
+      "-block_w*12.0798/64.4233",
+      "block_h"
+     ],
+     [
+      "-block_w/2+corner_run",
+      "block_h"
+     ],
+     [
+      "-block_w/2",
+      "block_h-corner_drop"
+     ],
+     [
+      "-block_w/2",
+      "block_h-(block_h-block_bottom)*10.737/34.8291"
+     ],
+     [
+      "-block_w/2+block_w*0.4028/64.4233",
+      "block_h-(block_h-block_bottom)*10.737/34.8291-block_w*0.4028/64.4233"
+     ],
+     [
+      "-block_w/2+block_w*0.4028/64.4233",
+      "block_bottom+bottom_corner_drop"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "steel_length",
+    "name": "block2CornerSteel",
+    "body_name": "Block 2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block2RailChannelSketch",
+    "plane": {
+     "origin": [
+      "centre2-steel_length/2-1",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "rail_w*11.226656/23",
+      "block_bottom-1"
+     ],
+     [
+      "rail_w*11.226656/23",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "rail_w*10.122147/23",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "rail_w*10.269656/23",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "rail_w*10.374737/23",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "rail_w*10.434967/23",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "rail_w*10.514674/23",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "rail_w*10.672117/23",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "rail_w*10.890488/23",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "rail_w*11.152976/23",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "rail_w*11.467231/23",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "rail_w*11.769273/23",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "rail_w*11.970307/23",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "rail_w*11.970072/23",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "rail_w*11.769039/23",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "rail_w*11.466997/23",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "rail_w*11.153132/23",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "rail_w*10.890644/23",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "rail_w*10.672274/23",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "rail_w*10.51483/23",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "rail_w*10.435123/23",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "rail_w*10.374989/23",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "rail_w*10.269873/23",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "rail_w*10.122179/23",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "rail_w*8.726623/23",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "rail_w*8.567506/23",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "rail_w*8.387918/23",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "rail_w*8.193209/23",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "rail_w*7.988883/23",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*7.988883/23)",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*8.193209/23)",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "-(rail_w*8.387918/23)",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "-(rail_w*8.567506/23)",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "-(rail_w*8.726623/23)",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "-(rail_w*10.122179/23)",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "-(rail_w*10.269873/23)",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "-(rail_w*10.374989/23)",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "-(rail_w*10.435123/23)",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "-(rail_w*10.51483/23)",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "-(rail_w*10.672274/23)",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "-(rail_w*10.890644/23)",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "-(rail_w*11.153132/23)",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "-(rail_w*11.466997/23)",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "-(rail_w*11.769039/23)",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "-(rail_w*11.970072/23)",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "-(rail_w*11.970307/23)",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "-(rail_w*11.769273/23)",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "-(rail_w*11.467231/23)",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "-(rail_w*11.152976/23)",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "-(rail_w*10.890488/23)",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "-(rail_w*10.672117/23)",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "-(rail_w*10.514674/23)",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "-(rail_w*10.434967/23)",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "-(rail_w*10.374737/23)",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "-(rail_w*10.269656/23)",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "-(rail_w*10.122147/23)",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "block_bottom-1"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "block2RailChannel",
+    "distance": "steel_length+2",
+    "operation": "cut",
+    "targets": [
+     "Block 2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "(block_length-steel_length)/2",
+    "width": "block_w",
+    "height": "block_h-block_bottom",
+    "corner": [
+     "centre2-block_length/2",
+     "-block_w/2",
+     "block_bottom"
+    ],
+    "operation": "new",
+    "body_name": "Block 2 End -1 (appearance, approximate)",
+    "name": "block2End-1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block2EndChannel-1Sketch",
+    "plane": {
+     "origin": [
+      "centre2-block_length/2",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "rail_w*11.226656/23",
+      "block_bottom-1"
+     ],
+     [
+      "rail_w*11.226656/23",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "rail_w*10.122147/23",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "rail_w*10.269656/23",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "rail_w*10.374737/23",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "rail_w*10.434967/23",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "rail_w*10.514674/23",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "rail_w*10.672117/23",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "rail_w*10.890488/23",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "rail_w*11.152976/23",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "rail_w*11.467231/23",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "rail_w*11.769273/23",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "rail_w*11.970307/23",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "rail_w*11.970072/23",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "rail_w*11.769039/23",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "rail_w*11.466997/23",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "rail_w*11.153132/23",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "rail_w*10.890644/23",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "rail_w*10.672274/23",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "rail_w*10.51483/23",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "rail_w*10.435123/23",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "rail_w*10.374989/23",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "rail_w*10.269873/23",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "rail_w*10.122179/23",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "rail_w*8.726623/23",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "rail_w*8.567506/23",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "rail_w*8.387918/23",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "rail_w*8.193209/23",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "rail_w*7.988883/23",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*7.988883/23)",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*8.193209/23)",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "-(rail_w*8.387918/23)",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "-(rail_w*8.567506/23)",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "-(rail_w*8.726623/23)",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "-(rail_w*10.122179/23)",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "-(rail_w*10.269873/23)",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "-(rail_w*10.374989/23)",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "-(rail_w*10.435123/23)",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "-(rail_w*10.51483/23)",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "-(rail_w*10.672274/23)",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "-(rail_w*10.890644/23)",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "-(rail_w*11.153132/23)",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "-(rail_w*11.466997/23)",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "-(rail_w*11.769039/23)",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "-(rail_w*11.970072/23)",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "-(rail_w*11.970307/23)",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "-(rail_w*11.769273/23)",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "-(rail_w*11.467231/23)",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "-(rail_w*11.152976/23)",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "-(rail_w*10.890488/23)",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "-(rail_w*10.672117/23)",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "-(rail_w*10.514674/23)",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "-(rail_w*10.434967/23)",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "-(rail_w*10.374737/23)",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "-(rail_w*10.269656/23)",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "-(rail_w*10.122147/23)",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "block_bottom-1"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "block2EndChannel-1",
+    "distance": "block_length",
+    "operation": "cut",
+    "targets": [
+     "Block 2 End -1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "(block_length-steel_length)/2",
+    "width": "block_w",
+    "height": "block_h-block_bottom",
+    "corner": [
+     "centre2+steel_length/2",
+     "-block_w/2",
+     "block_bottom"
+    ],
+    "operation": "new",
+    "body_name": "Block 2 End 1 (appearance, approximate)",
+    "name": "block2End1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block2EndChannel1Sketch",
+    "plane": {
+     "origin": [
+      "centre2-block_length/2",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "rail_w*11.226656/23",
+      "block_bottom-1"
+     ],
+     [
+      "rail_w*11.226656/23",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "rail_w*9.556287/23",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "rail_w*10.122147/23",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "rail_w*10.269656/23",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "rail_w*10.374737/23",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "rail_w*10.434967/23",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "rail_w*10.514674/23",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "rail_w*10.672117/23",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "rail_w*10.890488/23",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "rail_w*11.152976/23",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "rail_w*11.467231/23",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "rail_w*11.769273/23",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "rail_w*11.970307/23",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "rail_w*12.043321/23",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "rail_w*11.970072/23",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "rail_w*11.769039/23",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "rail_w*11.466997/23",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "rail_w*11.090962/23",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "rail_w*11.153132/23",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "rail_w*10.890644/23",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "rail_w*10.672274/23",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "rail_w*10.51483/23",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "rail_w*10.435123/23",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "rail_w*10.374989/23",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "rail_w*10.269873/23",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "rail_w*10.122179/23",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "rail_w*9.934554/23",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "rail_w*8.726623/23",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "rail_w*8.567506/23",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "rail_w*8.387918/23",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "rail_w*8.193209/23",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "rail_w*7.988883/23",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*7.988883/23)",
+      "rail_h*18.646982/18"
+     ],
+     [
+      "-(rail_w*8.193209/23)",
+      "rail_h*18.626684/18"
+     ],
+     [
+      "-(rail_w*8.387918/23)",
+      "rail_h*18.567261/18"
+     ],
+     [
+      "-(rail_w*8.567506/23)",
+      "rail_h*18.470932/18"
+     ],
+     [
+      "-(rail_w*8.726623/23)",
+      "rail_h*18.339751/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*18.138972/18"
+     ],
+     [
+      "-(rail_w*10.122179/23)",
+      "rail_h*17.916317/18"
+     ],
+     [
+      "-(rail_w*10.269873/23)",
+      "rail_h*17.667533/18"
+     ],
+     [
+      "-(rail_w*10.374989/23)",
+      "rail_h*17.397785/18"
+     ],
+     [
+      "-(rail_w*10.435123/23)",
+      "rail_h*17.112318/18"
+     ],
+     [
+      "-(rail_w*10.51483/23)",
+      "rail_h*16.851342/18"
+     ],
+     [
+      "-(rail_w*10.672274/23)",
+      "rail_h*16.637829/18"
+     ],
+     [
+      "-(rail_w*10.890644/23)",
+      "rail_h*16.487945/18"
+     ],
+     [
+      "-(rail_w*11.153132/23)",
+      "rail_h*16.417858/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*15.703713/18"
+     ],
+     [
+      "-(rail_w*11.466997/23)",
+      "rail_h*15.596925/18"
+     ],
+     [
+      "-(rail_w*11.769039/23)",
+      "rail_h*15.367308/18"
+     ],
+     [
+      "-(rail_w*11.970072/23)",
+      "rail_h*15.044684/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*14.658479/18"
+     ],
+     [
+      "-(rail_w*12.043321/23)",
+      "rail_h*13.497893/18"
+     ],
+     [
+      "-(rail_w*11.970307/23)",
+      "rail_h*13.11175/18"
+     ],
+     [
+      "-(rail_w*11.769273/23)",
+      "rail_h*12.789161/18"
+     ],
+     [
+      "-(rail_w*11.467231/23)",
+      "rail_h*12.559729/18"
+     ],
+     [
+      "-(rail_w*11.090962/23)",
+      "rail_h*12.452738/18"
+     ],
+     [
+      "-(rail_w*11.152976/23)",
+      "rail_h*11.738357/18"
+     ],
+     [
+      "-(rail_w*10.890488/23)",
+      "rail_h*11.668601/18"
+     ],
+     [
+      "-(rail_w*10.672117/23)",
+      "rail_h*11.518681/18"
+     ],
+     [
+      "-(rail_w*10.514674/23)",
+      "rail_h*11.304984/18"
+     ],
+     [
+      "-(rail_w*10.434967/23)",
+      "rail_h*11.043896/18"
+     ],
+     [
+      "-(rail_w*10.374737/23)",
+      "rail_h*10.758684/18"
+     ],
+     [
+      "-(rail_w*10.269656/23)",
+      "rail_h*10.488898/18"
+     ],
+     [
+      "-(rail_w*10.122147/23)",
+      "rail_h*10.239929/18"
+     ],
+     [
+      "-(rail_w*9.934554/23)",
+      "rail_h*10.01748/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*9.637259/18"
+     ],
+     [
+      "-(rail_w*9.556287/23)",
+      "rail_h*8.769103/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "rail_h*7.089407/18"
+     ],
+     [
+      "-(rail_w*11.226656/23)",
+      "block_bottom-1"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "block2EndChannel1",
+    "distance": "block_length",
+    "operation": "cut",
+    "targets": [
+     "Block 2 End 1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "block_h"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "block2ShortSketch"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre2+0",
+     "-1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre2+0",
+     "1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "block2ShortSketch",
+    "diameter": "hole_d",
+    "depth": "hole_depth",
+    "targets": [
+     "Block 2"
+    ],
+    "name": "block2ShortMountingBores"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "block_h"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "block2LongSketch"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre2+-hole_c/2",
+     "-1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre2+-hole_c/2",
+     "1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre2+hole_c/2",
+     "-1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "centre2+hole_c/2",
+     "1*hole_b/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "block2LongSketch",
+    "diameter": "hole_d",
+    "depth": "hole_depth",
+    "targets": [
+     "Block 2"
+    ],
+    "name": "block2LongMountingBores"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "grease_length",
+    "width": "grease_width",
+    "height": "grease_width",
+    "corner": [
+     "centre1-block_length/2-grease_length",
+     "-grease_width/2",
+     "block_h-grease_drop-grease_width/2"
+    ],
+    "operation": "new",
+    "body_name": "Block 1 Grease (appearance, approximate)",
+    "name": "block1GreaseEnvelope"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "grease_length",
+    "width": "grease_width",
+    "height": "grease_width",
+    "corner": [
+     "centre2-block_length/2-grease_length",
+     "-grease_width/2",
+     "block_h-grease_drop-grease_width/2"
+    ],
+    "operation": "new",
+    "body_name": "Block 2 Grease (appearance, approximate)",
+    "name": "block2GreaseEnvelope"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block1Fastener-1",
+    "diameter": "grease_width",
+    "height": "grease_width",
+    "axis": "Y",
+    "base": [
+     "centre1+-1*(steel_length/2+fastener_offset)",
+     "-block_w/2",
+     "block_h-fastener_drop"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 1 End -1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block1Fastener1",
+    "diameter": "grease_width",
+    "height": "grease_width",
+    "axis": "Y",
+    "base": [
+     "centre1+1*(steel_length/2+fastener_offset)",
+     "-block_w/2",
+     "block_h-fastener_drop"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 1 End 1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block2Fastener-1",
+    "diameter": "grease_width",
+    "height": "grease_width",
+    "axis": "Y",
+    "base": [
+     "centre2+-1*(steel_length/2+fastener_offset)",
+     "-block_w/2",
+     "block_h-fastener_drop"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 2 End -1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block2Fastener1",
+    "diameter": "grease_width",
+    "height": "grease_width",
+    "axis": "Y",
+    "base": [
+     "centre2+1*(steel_length/2+fastener_offset)",
+     "-block_w/2",
+     "block_h-fastener_drop"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 2 End 1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block1TopFastener-1",
+    "diameter": "grease_width",
+    "height": "grease_width",
+    "axis": "Z",
+    "base": [
+     "centre1+-1*(hole_c/2+top_fastener_offset)",
+     0,
+     "block_h-grease_width"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 1 End -1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block1TopFastener1",
+    "diameter": "grease_width",
+    "height": "grease_width",
+    "axis": "Z",
+    "base": [
+     "centre1+1*(hole_c/2+top_fastener_offset)",
+     0,
+     "block_h-grease_width"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 1 End 1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block2TopFastener-1",
+    "diameter": "grease_width",
+    "height": "grease_width",
+    "axis": "Z",
+    "base": [
+     "centre2+-1*(hole_c/2+top_fastener_offset)",
+     0,
+     "block_h-grease_width"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 2 End -1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block2TopFastener1",
+    "diameter": "grease_width",
+    "height": "grease_width",
+    "axis": "Z",
+    "base": [
+     "centre2+1*(hole_c/2+top_fastener_offset)",
+     0,
+     "block_h-grease_width"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 2 End 1 (appearance, approximate)"
+    ]
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "rail_length",
+     "rail_w",
+     "rail_h",
+     "rail_d",
+     "rail_cb",
+     "rail_depth",
+     "rail_pitch",
+     "rail_end",
+     "rail_count",
+     "block_w",
+     "block_h",
+     "block_bottom",
+     "block_length",
+     "steel_length",
+     "hole_b",
+     "hole_c",
+     "hole_d",
+     "hole_depth",
+     "centre1",
+     "centre2",
+     "grease_length",
+     "grease_drop",
+     "grease_width",
+     "fastener_offset",
+     "fastener_drop",
+     "top_fastener_offset",
+     "corner_run",
+     "corner_drop",
+     "bottom_corner_run",
+     "bottom_corner_drop",
+     "flange_thickness",
+     "wall_lower_width",
+     "wall_upper_width",
+     "wall_lower_height",
+     "wall_upper_height"
+    ],
+    "features": [
+     "RailEnvelope",
+     "RailFirstHole",
+     "RailMountingPattern",
+     "block1SteelEnvelope",
+     "block1RailChannel",
+     "block1End-1",
+     "block1EndChannel-1",
+     "block1End1",
+     "block1EndChannel1",
+     "block1ShortMountingBores",
+     "block1LongMountingBores",
+     "block2SteelEnvelope",
+     "block2RailChannel",
+     "block2End-1",
+     "block2EndChannel-1",
+     "block2End1",
+     "block2EndChannel1",
+     "block2ShortMountingBores",
+     "block2LongMountingBores",
+     "block1GreaseEnvelope",
+     "block2GreaseEnvelope",
+     "block1Fastener-1",
+     "block1Fastener1",
+     "block2Fastener-1",
+     "block2Fastener1",
+     "block1TopFastener-1",
+     "block1TopFastener1",
+     "block2TopFastener-1",
+     "block2TopFastener1",
+     "block1CornerSteel",
+     "block2CornerSteel"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH15SA1R280ZAC",
+    "values": {
+     "param:rail_length": "280.0",
+     "param:rail_w": "15",
+     "param:rail_h": "12.5",
+     "param:rail_d": "3.5",
+     "param:rail_cb": "6",
+     "param:rail_depth": "4.5",
+     "param:rail_pitch": "60",
+     "param:rail_end": "20.0",
+     "param:rail_count": "5",
+     "param:block_w": "34",
+     "param:block_h": "24",
+     "param:block_bottom": "4.5",
+     "param:block_length": "40.1",
+     "param:steel_length": "23.1",
+     "param:hole_b": "26",
+     "param:hole_c": "0",
+     "param:hole_d": "4.0",
+     "param:hole_depth": "6",
+     "param:centre1": "140.0",
+     "param:centre2": "140.0",
+     "suppress:RailEnvelope": false,
+     "suppress:RailFirstHole": false,
+     "suppress:RailMountingPattern": false,
+     "suppress:block1SteelEnvelope": false,
+     "suppress:block1RailChannel": false,
+     "suppress:block1End-1": false,
+     "suppress:block1EndChannel-1": false,
+     "suppress:block1End1": false,
+     "suppress:block1EndChannel1": false,
+     "suppress:block1ShortMountingBores": false,
+     "suppress:block1LongMountingBores": true,
+     "suppress:block2SteelEnvelope": true,
+     "suppress:block2RailChannel": true,
+     "suppress:block2End-1": true,
+     "suppress:block2EndChannel-1": true,
+     "suppress:block2End1": true,
+     "suppress:block2EndChannel1": true,
+     "suppress:block2ShortMountingBores": true,
+     "suppress:block2LongMountingBores": true,
+     "param:grease_length": "5.7",
+     "param:grease_drop": "5.5",
+     "param:grease_width": "1",
+     "suppress:block1GreaseEnvelope": false,
+     "suppress:block2GreaseEnvelope": true,
+     "param:fastener_offset": "3.5",
+     "param:fastener_drop": "6",
+     "suppress:block1Fastener-1": false,
+     "suppress:block1Fastener1": false,
+     "suppress:block2Fastener-1": true,
+     "suppress:block2Fastener1": true,
+     "param:top_fastener_offset": "14.8",
+     "suppress:block1TopFastener-1": false,
+     "suppress:block1TopFastener1": false,
+     "suppress:block2TopFastener-1": true,
+     "suppress:block2TopFastener1": true,
+     "suppress:block1CornerSteel": true,
+     "suppress:block2CornerSteel": true,
+     "param:bottom_corner_run": "1.062375",
+     "param:bottom_corner_drop": "1.124871",
+     "param:flange_thickness": "7",
+     "param:wall_lower_width": "36.880140296",
+     "param:wall_upper_width": "41.729231",
+     "param:wall_lower_height": "1.084093476",
+     "param:wall_upper_height": "10.61021035"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH15CA1R280ZBP",
+    "values": {
+     "param:block_length": "56.8",
+     "param:steel_length": "39.8",
+     "param:hole_c": "26",
+     "suppress:block1ShortMountingBores": true,
+     "suppress:block1LongMountingBores": false,
+     "param:top_fastener_offset": "10.15"
+    },
+    "from": "EGH15SA1R280ZAC"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH20CA2R1000ZAH",
+    "values": {
+     "param:rail_length": "1000.0",
+     "param:rail_w": "20",
+     "param:rail_h": "15.5",
+     "param:rail_d": "6",
+     "param:rail_cb": "9.5",
+     "param:rail_depth": "8.5",
+     "param:rail_count": "17",
+     "param:block_w": "42",
+     "param:block_h": "28",
+     "param:block_bottom": "6",
+     "param:block_length": "69.1",
+     "param:steel_length": "48.1",
+     "param:hole_b": "32",
+     "param:hole_c": "32",
+     "param:hole_d": "5.0",
+     "param:hole_depth": "7",
+     "param:centre1": "460.45",
+     "param:centre2": "539.55",
+     "suppress:block2SteelEnvelope": false,
+     "suppress:block2RailChannel": false,
+     "suppress:block2End-1": false,
+     "suppress:block2EndChannel-1": false,
+     "suppress:block2End1": false,
+     "suppress:block2EndChannel1": false,
+     "suppress:block2LongMountingBores": false,
+     "param:grease_length": "12",
+     "param:grease_drop": "6",
+     "suppress:block2GreaseEnvelope": false,
+     "param:fastener_offset": "4.15",
+     "suppress:block2Fastener-1": false,
+     "suppress:block2Fastener1": false,
+     "param:top_fastener_offset": "12.3",
+     "suppress:block2TopFastener-1": false,
+     "suppress:block2TopFastener1": false,
+     "param:flange_thickness": "9",
+     "param:wall_lower_width": "41.844774567",
+     "param:wall_upper_width": "47.346627481",
+     "param:wall_lower_height": "1.223079819",
+     "param:wall_upper_height": "11.970493729"
+    },
+    "from": "EGH15CA1R280ZBP"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH25SA2R460ZBP",
+    "values": {
+     "param:rail_length": "460.0",
+     "param:rail_w": "23",
+     "param:rail_h": "18",
+     "param:rail_d": "7",
+     "param:rail_cb": "11",
+     "param:rail_depth": "9",
+     "param:rail_count": "8",
+     "param:block_w": "48",
+     "param:block_h": "33",
+     "param:block_bottom": "7",
+     "param:block_length": "59.1",
+     "param:steel_length": "35.5",
+     "param:hole_b": "35",
+     "param:hole_c": "0",
+     "param:hole_d": "6.0",
+     "param:hole_depth": "9",
+     "param:centre1": "195.45",
+     "param:centre2": "264.55",
+     "suppress:block1ShortMountingBores": false,
+     "suppress:block1LongMountingBores": true,
+     "suppress:block2ShortMountingBores": false,
+     "suppress:block2LongMountingBores": true,
+     "param:grease_drop": "8",
+     "param:fastener_offset": "4.55",
+     "param:fastener_drop": "8",
+     "param:top_fastener_offset": "21.9",
+     "param:flange_thickness": "10",
+     "param:wall_lower_width": "51.774043108",
+     "param:wall_upper_width": "58.581420443",
+     "param:wall_lower_height": "1.445457968",
+     "param:wall_upper_height": "14.146947134"
+    },
+    "from": "EGH20CA2R1000ZAH"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH30CA1R640Z0C",
+    "values": {
+     "param:rail_length": "640.0",
+     "param:rail_w": "28",
+     "param:rail_h": "23",
+     "param:rail_pitch": "80",
+     "param:rail_end": "40.0",
+     "param:block_w": "60",
+     "param:block_h": "42",
+     "param:block_bottom": "10",
+     "param:block_length": "98.1",
+     "param:steel_length": "70.1",
+     "param:hole_b": "40",
+     "param:hole_c": "40",
+     "param:hole_d": "8.0",
+     "param:hole_depth": "12",
+     "param:centre1": "320.0",
+     "param:centre2": "320.0",
+     "suppress:block1ShortMountingBores": true,
+     "suppress:block1LongMountingBores": false,
+     "suppress:block2SteelEnvelope": true,
+     "suppress:block2RailChannel": true,
+     "suppress:block2End-1": true,
+     "suppress:block2EndChannel-1": true,
+     "suppress:block2End1": true,
+     "suppress:block2EndChannel1": true,
+     "suppress:block2ShortMountingBores": true,
+     "suppress:block2GreaseEnvelope": true,
+     "param:fastener_offset": "6",
+     "param:fastener_drop": "9",
+     "suppress:block2Fastener-1": true,
+     "suppress:block2Fastener1": true,
+     "param:top_fastener_offset": "21.05",
+     "suppress:block2TopFastener-1": true,
+     "suppress:block2TopFastener1": true,
+     "param:wall_lower_width": "63.831012051",
+     "param:wall_upper_width": "72.223669039",
+     "param:wall_lower_height": "1.779025191",
+     "param:wall_upper_height": "17.411627242"
+    },
+    "from": "EGH25SA2R460ZBP"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH35CA1R840ZAP",
+    "values": {
+     "param:rail_length": "840.0",
+     "param:rail_w": "34",
+     "param:rail_h": "27.5",
+     "param:rail_d": "9",
+     "param:rail_cb": "14",
+     "param:rail_depth": "12",
+     "param:rail_end": "20.0",
+     "param:rail_count": "11",
+     "param:block_w": "70",
+     "param:block_h": "48",
+     "param:block_bottom": "11",
+     "param:block_length": "108",
+     "param:steel_length": "78",
+     "param:hole_b": "50",
+     "param:hole_c": "50",
+     "param:centre1": "420.0",
+     "param:centre2": "420.0",
+     "param:grease_drop": "8.5",
+     "param:fastener_offset": "7",
+     "param:fastener_drop": "8.5",
+     "param:top_fastener_offset": "20",
+     "param:flange_thickness": "13",
+     "param:wall_lower_width": "70.923346723",
+     "param:wall_upper_width": "80.248521154",
+     "param:wall_lower_height": "2.056997877",
+     "param:wall_upper_height": "20.132193998"
+    },
+    "from": "EGH30CA1R640Z0C"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW15CB1R160",
+    "values": {
+     "param:rail_length": "160.0",
+     "param:rail_w": "15",
+     "param:rail_h": "12.5",
+     "param:rail_d": "3.5",
+     "param:rail_cb": "6",
+     "param:rail_depth": "4.5",
+     "param:rail_pitch": "60",
+     "param:rail_count": "3",
+     "param:block_w": "52",
+     "param:block_h": "24",
+     "param:block_bottom": "4.5",
+     "param:block_length": "56.8",
+     "param:steel_length": "39.8",
+     "param:hole_b": "41",
+     "param:hole_c": "26",
+     "param:hole_d": "4.5",
+     "param:hole_depth": "19.5",
+     "param:centre1": "80.0",
+     "param:centre2": "80.0",
+     "param:grease_length": "5.7",
+     "param:grease_drop": "7.5",
+     "param:fastener_offset": "3.5",
+     "param:fastener_drop": "6",
+     "param:top_fastener_offset": "10.15",
+     "param:flange_thickness": "7",
+     "param:wall_lower_width": "36.880596793",
+     "param:wall_upper_width": "41.729260837",
+     "param:wall_lower_height": "1.084255319",
+     "param:wall_upper_height": "10.610212766"
+    },
+    "from": "EGH35CA1R840ZAP"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW20SA1R220ZAC",
+    "values": {
+     "param:rail_length": "220.0",
+     "param:rail_w": "20",
+     "param:rail_h": "15.5",
+     "param:rail_d": "6",
+     "param:rail_cb": "9.5",
+     "param:rail_depth": "8.5",
+     "param:rail_count": "4",
+     "param:block_w": "59",
+     "param:block_h": "28",
+     "param:block_bottom": "6",
+     "param:block_length": "50",
+     "param:steel_length": "29",
+     "param:hole_b": "49",
+     "param:hole_c": "0",
+     "param:hole_d": "6.0",
+     "param:hole_depth": "7",
+     "param:centre1": "110.0",
+     "param:centre2": "110.0",
+     "suppress:block1ShortMountingBores": false,
+     "suppress:block1LongMountingBores": true,
+     "param:grease_length": "12",
+     "param:grease_drop": "6",
+     "param:fastener_offset": "4.15",
+     "param:top_fastener_offset": "18.75",
+     "param:flange_thickness": "9",
+     "param:wall_lower_width": "41.844774567",
+     "param:wall_upper_width": "47.346627481",
+     "param:wall_lower_height": "1.223079819",
+     "param:wall_upper_height": "11.970493729"
+    },
+    "from": "EGW15CB1R160"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW25CA2R640ZAP",
+    "values": {
+     "param:rail_length": "640.0",
+     "param:rail_w": "23",
+     "param:rail_h": "18",
+     "param:rail_d": "7",
+     "param:rail_cb": "11",
+     "param:rail_depth": "9",
+     "param:rail_count": "11",
+     "param:block_w": "73",
+     "param:block_h": "33",
+     "param:block_bottom": "7",
+     "param:block_length": "82.6",
+     "param:steel_length": "59",
+     "param:hole_b": "60",
+     "param:hole_c": "35",
+     "param:hole_d": "8.0",
+     "param:hole_depth": "7.5",
+     "param:centre1": "273.7",
+     "param:centre2": "366.3",
+     "suppress:block1ShortMountingBores": true,
+     "suppress:block1LongMountingBores": false,
+     "suppress:block2SteelEnvelope": false,
+     "suppress:block2RailChannel": false,
+     "suppress:block2End-1": false,
+     "suppress:block2EndChannel-1": false,
+     "suppress:block2End1": false,
+     "suppress:block2EndChannel1": false,
+     "suppress:block2LongMountingBores": false,
+     "param:grease_drop": "8",
+     "suppress:block2GreaseEnvelope": false,
+     "param:fastener_offset": "4.55",
+     "param:fastener_drop": "8",
+     "suppress:block2Fastener-1": false,
+     "suppress:block2Fastener1": false,
+     "param:top_fastener_offset": "16.15",
+     "suppress:block2TopFastener-1": false,
+     "suppress:block2TopFastener1": false,
+     "param:flange_thickness": "10",
+     "param:wall_lower_width": "51.774043108",
+     "param:wall_upper_width": "58.581420443",
+     "param:wall_lower_height": "1.445457968",
+     "param:wall_upper_height": "14.146947134"
+    },
+    "from": "EGW20SA1R220ZAC"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW25SB1R340",
+    "values": {
+     "param:rail_length": "340.0",
+     "param:rail_count": "6",
+     "param:block_length": "59.1",
+     "param:steel_length": "35.5",
+     "param:hole_c": "0",
+     "param:hole_d": "7",
+     "param:hole_depth": "26",
+     "param:centre1": "170.0",
+     "param:centre2": "170.0",
+     "suppress:block1ShortMountingBores": false,
+     "suppress:block1LongMountingBores": true,
+     "suppress:block2SteelEnvelope": true,
+     "suppress:block2RailChannel": true,
+     "suppress:block2End-1": true,
+     "suppress:block2EndChannel-1": true,
+     "suppress:block2End1": true,
+     "suppress:block2EndChannel1": true,
+     "suppress:block2LongMountingBores": true,
+     "suppress:block2GreaseEnvelope": true,
+     "suppress:block2Fastener-1": true,
+     "suppress:block2Fastener1": true,
+     "param:top_fastener_offset": "21.9",
+     "suppress:block2TopFastener-1": true,
+     "suppress:block2TopFastener1": true,
+     "param:wall_lower_width": "51.774683959",
+     "param:wall_upper_width": "58.581462329",
+     "param:wall_lower_height": "1.445673759",
+     "param:wall_upper_height": "14.146950355"
+    },
+    "from": "EGW25CA2R640ZAP"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW30CA1R760ZAH",
+    "values": {
+     "param:rail_length": "760.0",
+     "param:rail_w": "28",
+     "param:rail_h": "23",
+     "param:rail_pitch": "80",
+     "param:rail_count": "10",
+     "param:block_w": "90",
+     "param:block_h": "42",
+     "param:block_bottom": "10",
+     "param:block_length": "98.1",
+     "param:steel_length": "70.1",
+     "param:hole_b": "72",
+     "param:hole_c": "40",
+     "param:hole_d": "10.0",
+     "param:hole_depth": "7",
+     "param:centre1": "380.0",
+     "param:centre2": "380.0",
+     "suppress:block1ShortMountingBores": true,
+     "suppress:block1LongMountingBores": false,
+     "param:fastener_offset": "6",
+     "param:fastener_drop": "9",
+     "param:top_fastener_offset": "21.05",
+     "param:wall_lower_width": "63.831012051",
+     "param:wall_upper_width": "72.223669039",
+     "param:wall_lower_height": "1.779025191",
+     "param:wall_upper_height": "17.411627242"
+    },
+    "from": "EGW25SB1R340"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW35CB2R1000ZBH",
+    "values": {
+     "param:rail_length": "1000.0",
+     "param:rail_w": "34",
+     "param:rail_h": "27.5",
+     "param:rail_d": "9",
+     "param:rail_cb": "14",
+     "param:rail_depth": "12",
+     "param:rail_count": "13",
+     "param:block_w": "100",
+     "param:block_h": "48",
+     "param:block_bottom": "11",
+     "param:block_length": "108",
+     "param:steel_length": "78",
+     "param:hole_b": "82",
+     "param:hole_c": "50",
+     "param:hole_d": "9",
+     "param:hole_depth": "37",
+     "param:centre1": "441.0",
+     "param:centre2": "559.0",
+     "suppress:block2SteelEnvelope": false,
+     "suppress:block2RailChannel": false,
+     "suppress:block2End-1": false,
+     "suppress:block2EndChannel-1": false,
+     "suppress:block2End1": false,
+     "suppress:block2EndChannel1": false,
+     "suppress:block2LongMountingBores": false,
+     "param:grease_drop": "8.5",
+     "suppress:block2GreaseEnvelope": false,
+     "param:fastener_offset": "7",
+     "param:fastener_drop": "8.5",
+     "suppress:block2Fastener-1": false,
+     "suppress:block2Fastener1": false,
+     "param:top_fastener_offset": "20",
+     "suppress:block2TopFastener-1": false,
+     "suppress:block2TopFastener1": false,
+     "param:flange_thickness": "13",
+     "param:wall_lower_width": "70.924224601",
+     "param:wall_upper_width": "80.248578533",
+     "param:wall_lower_height": "2.057304965",
+     "param:wall_upper_height": "20.132198582"
+    },
+    "from": "EGW30CA1R760ZAH"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW35SA",
+    "values": {
+     "param:rail_length": "160",
+     "param:rail_end": "20",
+     "param:rail_count": "3",
+     "param:block_length": "75",
+     "param:steel_length": "45",
+     "param:hole_c": "0",
+     "param:hole_d": "10.0",
+     "param:hole_depth": "10",
+     "param:centre1": "0.0",
+     "param:centre2": "0.0",
+     "suppress:RailEnvelope": true,
+     "suppress:RailFirstHole": true,
+     "suppress:RailMountingPattern": true,
+     "suppress:block1ShortMountingBores": false,
+     "suppress:block1LongMountingBores": true,
+     "suppress:block2SteelEnvelope": true,
+     "suppress:block2RailChannel": true,
+     "suppress:block2End-1": true,
+     "suppress:block2EndChannel-1": true,
+     "suppress:block2End1": true,
+     "suppress:block2EndChannel1": true,
+     "suppress:block2LongMountingBores": true,
+     "suppress:block2GreaseEnvelope": true,
+     "suppress:block2Fastener-1": true,
+     "suppress:block2Fastener1": true,
+     "param:top_fastener_offset": "28.5",
+     "suppress:block2TopFastener-1": true,
+     "suppress:block2TopFastener1": true,
+     "param:wall_lower_width": "70.923346723",
+     "param:wall_upper_width": "80.248521154",
+     "param:wall_lower_height": "2.056997877",
+     "param:wall_upper_height": "20.132193998"
+    },
+    "from": "EGW35CB2R1000ZBH"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW15CBZAP",
+    "values": {
+     "param:rail_w": "15",
+     "param:rail_h": "12.5",
+     "param:rail_d": "3.5",
+     "param:rail_cb": "6",
+     "param:rail_depth": "4.5",
+     "param:rail_pitch": "60",
+     "param:block_w": "52",
+     "param:block_h": "24",
+     "param:block_bottom": "4.5",
+     "param:block_length": "56.8",
+     "param:steel_length": "39.8",
+     "param:hole_b": "41",
+     "param:hole_c": "26",
+     "param:hole_d": "4.5",
+     "param:hole_depth": "19.5",
+     "suppress:block1ShortMountingBores": true,
+     "suppress:block1LongMountingBores": false,
+     "param:grease_length": "5.7",
+     "param:grease_drop": "7.5",
+     "param:fastener_offset": "3.5",
+     "param:fastener_drop": "6",
+     "param:top_fastener_offset": "10.15",
+     "param:flange_thickness": "7",
+     "param:wall_lower_width": "36.880596793",
+     "param:wall_upper_width": "41.729260837",
+     "param:wall_lower_height": "1.084255319",
+     "param:wall_upper_height": "10.610212766"
+    },
+    "from": "EGW35SA"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH20CA",
+    "values": {
+     "param:rail_w": "20",
+     "param:rail_h": "15.5",
+     "param:rail_d": "6",
+     "param:rail_cb": "9.5",
+     "param:rail_depth": "8.5",
+     "param:block_w": "42",
+     "param:block_h": "28",
+     "param:block_bottom": "6",
+     "param:block_length": "69.1",
+     "param:steel_length": "48.1",
+     "param:hole_b": "32",
+     "param:hole_c": "32",
+     "param:hole_d": "5.0",
+     "param:hole_depth": "7",
+     "param:grease_length": "12",
+     "param:grease_drop": "6",
+     "param:fastener_offset": "4.15",
+     "param:top_fastener_offset": "12.3",
+     "param:flange_thickness": "9",
+     "param:wall_lower_width": "41.844774567",
+     "param:wall_upper_width": "47.346627481",
+     "param:wall_lower_height": "1.223079819",
+     "param:wall_upper_height": "11.970493729"
+    },
+    "from": "EGW15CBZAP"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGR15R160",
+    "values": {
+     "param:rail_length": "160.0",
+     "param:rail_w": "15",
+     "param:rail_h": "12.5",
+     "param:rail_d": "3.5",
+     "param:rail_cb": "6",
+     "param:rail_depth": "4.5",
+     "param:rail_end": "20.0",
+     "param:block_w": "34",
+     "param:block_h": "24",
+     "param:block_bottom": "4.5",
+     "param:block_length": "56.8",
+     "param:steel_length": "39.8",
+     "param:hole_b": "26",
+     "param:hole_c": "26",
+     "param:hole_d": "4.0",
+     "param:hole_depth": "6",
+     "param:centre1": "113.4",
+     "param:centre2": "46.6",
+     "suppress:RailEnvelope": false,
+     "suppress:RailFirstHole": false,
+     "suppress:RailMountingPattern": false,
+     "suppress:block1SteelEnvelope": true,
+     "suppress:block1RailChannel": true,
+     "suppress:block1End-1": true,
+     "suppress:block1EndChannel-1": true,
+     "suppress:block1End1": true,
+     "suppress:block1EndChannel1": true,
+     "suppress:block1LongMountingBores": true,
+     "param:grease_length": "5.7",
+     "param:grease_drop": "5.5",
+     "suppress:block1GreaseEnvelope": true,
+     "param:fastener_offset": "3.5",
+     "suppress:block1Fastener-1": true,
+     "suppress:block1Fastener1": true,
+     "param:top_fastener_offset": "10.15",
+     "suppress:block1TopFastener-1": true,
+     "suppress:block1TopFastener1": true,
+     "param:flange_thickness": "7",
+     "param:wall_lower_width": "36.880140296",
+     "param:wall_upper_width": "41.729231",
+     "param:wall_lower_height": "1.084093476",
+     "param:wall_upper_height": "10.61021035"
+    },
+    "from": "EGH20CA"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGR20R1000",
+    "values": {
+     "param:rail_length": "1000.0",
+     "param:rail_w": "20",
+     "param:rail_h": "15.5",
+     "param:rail_d": "6",
+     "param:rail_cb": "9.5",
+     "param:rail_depth": "8.5",
+     "param:rail_count": "17",
+     "param:block_w": "42",
+     "param:block_h": "28",
+     "param:block_bottom": "6",
+     "param:block_length": "69.1",
+     "param:steel_length": "48.1",
+     "param:hole_b": "32",
+     "param:hole_c": "32",
+     "param:hole_d": "5.0",
+     "param:hole_depth": "7",
+     "param:centre1": "539.55",
+     "param:centre2": "460.45",
+     "param:grease_length": "12",
+     "param:grease_drop": "6",
+     "param:fastener_offset": "4.15",
+     "param:top_fastener_offset": "12.3",
+     "param:flange_thickness": "9"
+    },
+    "from": "EGR15R160"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGR25R640",
+    "values": {
+     "param:rail_length": "640.0",
+     "param:rail_w": "23",
+     "param:rail_h": "18",
+     "param:rail_d": "7",
+     "param:rail_cb": "11",
+     "param:rail_depth": "9",
+     "param:rail_count": "11",
+     "param:block_w": "48",
+     "param:block_h": "33",
+     "param:block_bottom": "7",
+     "param:block_length": "82.6",
+     "param:steel_length": "59",
+     "param:hole_b": "35",
+     "param:hole_c": "35",
+     "param:hole_d": "6.0",
+     "param:hole_depth": "9",
+     "param:centre1": "366.3",
+     "param:centre2": "273.7",
+     "param:grease_drop": "8",
+     "param:fastener_offset": "4.55",
+     "param:fastener_drop": "8",
+     "param:top_fastener_offset": "16.15",
+     "param:flange_thickness": "10"
+    },
+    "from": "EGR20R1000"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGR30R1000",
+    "values": {
+     "param:rail_length": "1000.0",
+     "param:rail_w": "28",
+     "param:rail_h": "23",
+     "param:rail_pitch": "80",
+     "param:rail_count": "13",
+     "param:block_w": "60",
+     "param:block_h": "42",
+     "param:block_bottom": "10",
+     "param:block_length": "98.1",
+     "param:steel_length": "70.1",
+     "param:hole_b": "40",
+     "param:hole_c": "40",
+     "param:hole_d": "8.0",
+     "param:hole_depth": "12",
+     "param:centre1": "554.05",
+     "param:centre2": "445.95",
+     "param:fastener_offset": "6",
+     "param:fastener_drop": "9",
+     "param:top_fastener_offset": "21.05"
+    },
+    "from": "EGR25R640"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGR35R840",
+    "values": {
+     "param:rail_length": "840.0",
+     "param:rail_w": "34",
+     "param:rail_h": "27.5",
+     "param:rail_d": "9",
+     "param:rail_cb": "14",
+     "param:rail_depth": "12",
+     "param:rail_count": "11",
+     "param:block_w": "70",
+     "param:block_h": "48",
+     "param:block_bottom": "11",
+     "param:block_length": "108",
+     "param:steel_length": "78",
+     "param:hole_b": "50",
+     "param:hole_c": "50",
+     "param:centre1": "479.0",
+     "param:centre2": "361.0",
+     "param:grease_drop": "8.5",
+     "param:fastener_offset": "7",
+     "param:fastener_drop": "8.5",
+     "param:top_fastener_offset": "20",
+     "param:flange_thickness": "13"
+    },
+    "from": "EGR30R1000"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGR15R160M",
+    "values": {
+     "param:rail_length": "160.0",
+     "param:rail_w": "15",
+     "param:rail_h": "12.5",
+     "param:rail_d": "3.5",
+     "param:rail_cb": "6",
+     "param:rail_depth": "4.5",
+     "param:rail_pitch": "60",
+     "param:rail_count": "3",
+     "param:block_w": "34",
+     "param:block_h": "24",
+     "param:block_bottom": "4.5",
+     "param:block_length": "56.8",
+     "param:steel_length": "39.8",
+     "param:hole_b": "26",
+     "param:hole_c": "26",
+     "param:hole_d": "4.0",
+     "param:hole_depth": "6",
+     "param:centre1": "113.4",
+     "param:centre2": "46.6",
+     "param:grease_length": "5.7",
+     "param:grease_drop": "5.5",
+     "param:fastener_offset": "3.5",
+     "param:fastener_drop": "6",
+     "param:top_fastener_offset": "10.15",
+     "param:flange_thickness": "7"
+    },
+    "from": "EGR35R840"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW20SA1R500",
+    "values": {
+     "param:rail_length": "500.0",
+     "param:rail_w": "20",
+     "param:rail_h": "15.5",
+     "param:rail_d": "6",
+     "param:rail_cb": "9.5",
+     "param:rail_depth": "8.5",
+     "param:rail_end": "10.0",
+     "param:rail_count": "9",
+     "param:block_w": "59",
+     "param:block_h": "28",
+     "param:block_bottom": "6",
+     "param:block_length": "50",
+     "param:steel_length": "29",
+     "param:hole_b": "49",
+     "param:hole_c": "0",
+     "param:hole_d": "6.0",
+     "param:hole_depth": "7",
+     "param:centre1": "250.0",
+     "param:centre2": "250.0",
+     "suppress:block1SteelEnvelope": false,
+     "suppress:block1RailChannel": false,
+     "suppress:block1End-1": false,
+     "suppress:block1EndChannel-1": false,
+     "suppress:block1End1": false,
+     "suppress:block1EndChannel1": false,
+     "suppress:block1ShortMountingBores": false,
+     "param:grease_length": "12",
+     "param:grease_drop": "6",
+     "suppress:block1GreaseEnvelope": false,
+     "param:fastener_offset": "4.15",
+     "suppress:block1Fastener-1": false,
+     "suppress:block1Fastener1": false,
+     "param:top_fastener_offset": "18.75",
+     "suppress:block1TopFastener-1": false,
+     "suppress:block1TopFastener1": false,
+     "param:flange_thickness": "9",
+     "param:wall_lower_width": "41.844774567",
+     "param:wall_upper_width": "47.346627481",
+     "param:wall_lower_height": "1.223079819",
+     "param:wall_upper_height": "11.970493729"
+    },
+    "from": "EGR15R160M"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH15SA1R280ZAC_H",
+    "values": {
+     "param:rail_length": "280.0",
+     "param:rail_w": "15",
+     "param:rail_h": "12.5",
+     "param:rail_d": "3.5",
+     "param:rail_cb": "6",
+     "param:rail_depth": "4.5",
+     "param:rail_end": "20.0",
+     "param:rail_count": "5",
+     "param:block_w": "34",
+     "param:block_h": "24",
+     "param:block_bottom": "4.5",
+     "param:block_length": "40.1",
+     "param:steel_length": "23.1",
+     "param:hole_b": "26",
+     "param:hole_d": "4.0",
+     "param:hole_depth": "6",
+     "param:centre1": "140.0",
+     "param:centre2": "140.0",
+     "suppress:block1SteelEnvelope": true,
+     "param:grease_length": "5.7",
+     "param:grease_drop": "5.5",
+     "param:fastener_offset": "3.5",
+     "param:top_fastener_offset": "14.8",
+     "suppress:block1CornerSteel": false,
+     "param:flange_thickness": "7",
+     "param:wall_lower_width": "36.880140296",
+     "param:wall_upper_width": "41.729231",
+     "param:wall_lower_height": "1.084093476",
+     "param:wall_upper_height": "10.61021035"
+    },
+    "from": "EGW20SA1R500"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH15CA1R280ZBP_H",
+    "values": {
+     "param:block_length": "56.8",
+     "param:steel_length": "39.8",
+     "param:hole_c": "26",
+     "suppress:block1ShortMountingBores": true,
+     "suppress:block1LongMountingBores": false,
+     "param:top_fastener_offset": "10.15"
+    },
+    "from": "EGH15SA1R280ZAC_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH20CA2R1000ZAH_H",
+    "values": {
+     "param:rail_length": "1000.0",
+     "param:rail_w": "20",
+     "param:rail_h": "15.5",
+     "param:rail_d": "6",
+     "param:rail_cb": "9.5",
+     "param:rail_depth": "8.5",
+     "param:rail_count": "17",
+     "param:block_w": "42",
+     "param:block_h": "28",
+     "param:block_bottom": "6",
+     "param:block_length": "69.1",
+     "param:steel_length": "48.1",
+     "param:hole_b": "32",
+     "param:hole_c": "32",
+     "param:hole_d": "5.0",
+     "param:hole_depth": "7",
+     "param:centre1": "460.45",
+     "param:centre2": "539.55",
+     "suppress:block2RailChannel": false,
+     "suppress:block2End-1": false,
+     "suppress:block2EndChannel-1": false,
+     "suppress:block2End1": false,
+     "suppress:block2EndChannel1": false,
+     "suppress:block2LongMountingBores": false,
+     "param:grease_length": "12",
+     "param:grease_drop": "6",
+     "suppress:block2GreaseEnvelope": false,
+     "param:fastener_offset": "4.15",
+     "suppress:block2Fastener-1": false,
+     "suppress:block2Fastener1": false,
+     "param:top_fastener_offset": "12.3",
+     "suppress:block2TopFastener-1": false,
+     "suppress:block2TopFastener1": false,
+     "suppress:block2CornerSteel": false,
+     "param:flange_thickness": "9",
+     "param:wall_lower_width": "41.844774567",
+     "param:wall_upper_width": "47.346627481",
+     "param:wall_lower_height": "1.223079819",
+     "param:wall_upper_height": "11.970493729"
+    },
+    "from": "EGH15CA1R280ZBP_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH25SA2R460ZBP_H",
+    "values": {
+     "param:rail_length": "460.0",
+     "param:rail_w": "23",
+     "param:rail_h": "18",
+     "param:rail_d": "7",
+     "param:rail_cb": "11",
+     "param:rail_depth": "9",
+     "param:rail_count": "8",
+     "param:block_w": "48",
+     "param:block_h": "33",
+     "param:block_bottom": "7",
+     "param:block_length": "59.1",
+     "param:steel_length": "35.5",
+     "param:hole_b": "35",
+     "param:hole_c": "0",
+     "param:hole_d": "6.0",
+     "param:hole_depth": "9",
+     "param:centre1": "195.45",
+     "param:centre2": "264.55",
+     "suppress:block1ShortMountingBores": false,
+     "suppress:block1LongMountingBores": true,
+     "suppress:block2ShortMountingBores": false,
+     "suppress:block2LongMountingBores": true,
+     "param:grease_drop": "8",
+     "param:fastener_offset": "4.55",
+     "param:fastener_drop": "8",
+     "param:top_fastener_offset": "21.9",
+     "param:flange_thickness": "10",
+     "param:wall_lower_width": "51.774043108",
+     "param:wall_upper_width": "58.581420443",
+     "param:wall_lower_height": "1.445457968",
+     "param:wall_upper_height": "14.146947134"
+    },
+    "from": "EGH20CA2R1000ZAH_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH30CA1R640Z0C_H",
+    "values": {
+     "param:rail_length": "640.0",
+     "param:rail_w": "28",
+     "param:rail_h": "23",
+     "param:rail_pitch": "80",
+     "param:rail_end": "40.0",
+     "param:block_w": "60",
+     "param:block_h": "42",
+     "param:block_bottom": "10",
+     "param:block_length": "98.1",
+     "param:steel_length": "70.1",
+     "param:hole_b": "40",
+     "param:hole_c": "40",
+     "param:hole_d": "8.0",
+     "param:hole_depth": "12",
+     "param:centre1": "320.0",
+     "param:centre2": "320.0",
+     "suppress:block1ShortMountingBores": true,
+     "suppress:block1LongMountingBores": false,
+     "suppress:block2RailChannel": true,
+     "suppress:block2End-1": true,
+     "suppress:block2EndChannel-1": true,
+     "suppress:block2End1": true,
+     "suppress:block2EndChannel1": true,
+     "suppress:block2ShortMountingBores": true,
+     "suppress:block2GreaseEnvelope": true,
+     "param:fastener_offset": "6",
+     "param:fastener_drop": "9",
+     "suppress:block2Fastener-1": true,
+     "suppress:block2Fastener1": true,
+     "param:top_fastener_offset": "21.05",
+     "suppress:block2TopFastener-1": true,
+     "suppress:block2TopFastener1": true,
+     "suppress:block2CornerSteel": true,
+     "param:wall_lower_width": "63.831012051",
+     "param:wall_upper_width": "72.223669039",
+     "param:wall_lower_height": "1.779025191",
+     "param:wall_upper_height": "17.411627242"
+    },
+    "from": "EGH25SA2R460ZBP_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH35CA1R840ZAP_H",
+    "values": {
+     "param:rail_length": "840.0",
+     "param:rail_w": "34",
+     "param:rail_h": "27.5",
+     "param:rail_d": "9",
+     "param:rail_cb": "14",
+     "param:rail_depth": "12",
+     "param:rail_end": "20.0",
+     "param:rail_count": "11",
+     "param:block_w": "70",
+     "param:block_h": "48",
+     "param:block_bottom": "11",
+     "param:block_length": "108",
+     "param:steel_length": "78",
+     "param:hole_b": "50",
+     "param:hole_c": "50",
+     "param:centre1": "420.0",
+     "param:centre2": "420.0",
+     "param:grease_drop": "8.5",
+     "param:fastener_offset": "7",
+     "param:fastener_drop": "8.5",
+     "param:top_fastener_offset": "20",
+     "param:flange_thickness": "13",
+     "param:wall_lower_width": "70.923346723",
+     "param:wall_upper_width": "80.248521154",
+     "param:wall_lower_height": "2.056997877",
+     "param:wall_upper_height": "20.132193998"
+    },
+    "from": "EGH30CA1R640Z0C_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW15CB1R160_H",
+    "values": {
+     "param:rail_length": "160.0",
+     "param:rail_w": "15",
+     "param:rail_h": "12.5",
+     "param:rail_d": "3.5",
+     "param:rail_cb": "6",
+     "param:rail_depth": "4.5",
+     "param:rail_pitch": "60",
+     "param:rail_count": "3",
+     "param:block_w": "52",
+     "param:block_h": "24",
+     "param:block_bottom": "4.5",
+     "param:block_length": "56.8",
+     "param:steel_length": "39.8",
+     "param:hole_b": "41",
+     "param:hole_c": "26",
+     "param:hole_d": "4.5",
+     "param:hole_depth": "19.5",
+     "param:centre1": "80.0",
+     "param:centre2": "80.0",
+     "param:grease_length": "5.7",
+     "param:grease_drop": "7.5",
+     "param:fastener_offset": "3.5",
+     "param:fastener_drop": "6",
+     "param:top_fastener_offset": "10.15",
+     "param:flange_thickness": "7",
+     "param:wall_lower_width": "36.880596793",
+     "param:wall_upper_width": "41.729260837",
+     "param:wall_lower_height": "1.084255319",
+     "param:wall_upper_height": "10.610212766"
+    },
+    "from": "EGH35CA1R840ZAP_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW20SA1R220ZAC_H",
+    "values": {
+     "param:rail_length": "220.0",
+     "param:rail_w": "20",
+     "param:rail_h": "15.5",
+     "param:rail_d": "6",
+     "param:rail_cb": "9.5",
+     "param:rail_depth": "8.5",
+     "param:rail_count": "4",
+     "param:block_w": "59",
+     "param:block_h": "28",
+     "param:block_bottom": "6",
+     "param:block_length": "50",
+     "param:steel_length": "29",
+     "param:hole_b": "49",
+     "param:hole_c": "0",
+     "param:hole_d": "6.0",
+     "param:hole_depth": "7",
+     "param:centre1": "110.0",
+     "param:centre2": "110.0",
+     "suppress:block1ShortMountingBores": false,
+     "suppress:block1LongMountingBores": true,
+     "param:grease_length": "12",
+     "param:grease_drop": "6",
+     "param:fastener_offset": "4.15",
+     "param:top_fastener_offset": "18.75",
+     "param:flange_thickness": "9",
+     "param:wall_lower_width": "41.844774567",
+     "param:wall_upper_width": "47.346627481",
+     "param:wall_lower_height": "1.223079819",
+     "param:wall_upper_height": "11.970493729"
+    },
+    "from": "EGW15CB1R160_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW25CA2R640ZAP_H",
+    "values": {
+     "param:rail_length": "640.0",
+     "param:rail_w": "23",
+     "param:rail_h": "18",
+     "param:rail_d": "7",
+     "param:rail_cb": "11",
+     "param:rail_depth": "9",
+     "param:rail_count": "11",
+     "param:block_w": "73",
+     "param:block_h": "33",
+     "param:block_bottom": "7",
+     "param:block_length": "82.6",
+     "param:steel_length": "59",
+     "param:hole_b": "60",
+     "param:hole_c": "35",
+     "param:hole_d": "8.0",
+     "param:hole_depth": "7.5",
+     "param:centre1": "273.7",
+     "param:centre2": "366.3",
+     "suppress:block1ShortMountingBores": true,
+     "suppress:block1LongMountingBores": false,
+     "suppress:block2RailChannel": false,
+     "suppress:block2End-1": false,
+     "suppress:block2EndChannel-1": false,
+     "suppress:block2End1": false,
+     "suppress:block2EndChannel1": false,
+     "suppress:block2LongMountingBores": false,
+     "param:grease_drop": "8",
+     "suppress:block2GreaseEnvelope": false,
+     "param:fastener_offset": "4.55",
+     "param:fastener_drop": "8",
+     "suppress:block2Fastener-1": false,
+     "suppress:block2Fastener1": false,
+     "param:top_fastener_offset": "16.15",
+     "suppress:block2TopFastener-1": false,
+     "suppress:block2TopFastener1": false,
+     "suppress:block2CornerSteel": false,
+     "param:flange_thickness": "10",
+     "param:wall_lower_width": "51.774043108",
+     "param:wall_upper_width": "58.581420443",
+     "param:wall_lower_height": "1.445457968",
+     "param:wall_upper_height": "14.146947134"
+    },
+    "from": "EGW20SA1R220ZAC_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW25SB1R340_H",
+    "values": {
+     "param:rail_length": "340.0",
+     "param:rail_count": "6",
+     "param:block_length": "59.1",
+     "param:steel_length": "35.5",
+     "param:hole_c": "0",
+     "param:hole_d": "7",
+     "param:hole_depth": "26",
+     "param:centre1": "170.0",
+     "param:centre2": "170.0",
+     "suppress:block1ShortMountingBores": false,
+     "suppress:block1LongMountingBores": true,
+     "suppress:block2RailChannel": true,
+     "suppress:block2End-1": true,
+     "suppress:block2EndChannel-1": true,
+     "suppress:block2End1": true,
+     "suppress:block2EndChannel1": true,
+     "suppress:block2LongMountingBores": true,
+     "suppress:block2GreaseEnvelope": true,
+     "suppress:block2Fastener-1": true,
+     "suppress:block2Fastener1": true,
+     "param:top_fastener_offset": "21.9",
+     "suppress:block2TopFastener-1": true,
+     "suppress:block2TopFastener1": true,
+     "suppress:block2CornerSteel": true,
+     "param:wall_lower_width": "51.774683959",
+     "param:wall_upper_width": "58.581462329",
+     "param:wall_lower_height": "1.445673759",
+     "param:wall_upper_height": "14.146950355"
+    },
+    "from": "EGW25CA2R640ZAP_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW30CA1R760ZAH_H",
+    "values": {
+     "param:rail_length": "760.0",
+     "param:rail_w": "28",
+     "param:rail_h": "23",
+     "param:rail_pitch": "80",
+     "param:rail_count": "10",
+     "param:block_w": "90",
+     "param:block_h": "42",
+     "param:block_bottom": "10",
+     "param:block_length": "98.1",
+     "param:steel_length": "70.1",
+     "param:hole_b": "72",
+     "param:hole_c": "40",
+     "param:hole_d": "10.0",
+     "param:hole_depth": "7",
+     "param:centre1": "380.0",
+     "param:centre2": "380.0",
+     "suppress:block1ShortMountingBores": true,
+     "suppress:block1LongMountingBores": false,
+     "param:fastener_offset": "6",
+     "param:fastener_drop": "9",
+     "param:top_fastener_offset": "21.05",
+     "param:wall_lower_width": "63.831012051",
+     "param:wall_upper_width": "72.223669039",
+     "param:wall_lower_height": "1.779025191",
+     "param:wall_upper_height": "17.411627242"
+    },
+    "from": "EGW25SB1R340_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW35CB2R1000ZBH_H",
+    "values": {
+     "param:rail_length": "1000.0",
+     "param:rail_w": "34",
+     "param:rail_h": "27.5",
+     "param:rail_d": "9",
+     "param:rail_cb": "14",
+     "param:rail_depth": "12",
+     "param:rail_count": "13",
+     "param:block_w": "100",
+     "param:block_h": "48",
+     "param:block_bottom": "11",
+     "param:block_length": "108",
+     "param:steel_length": "78",
+     "param:hole_b": "82",
+     "param:hole_c": "50",
+     "param:hole_d": "9",
+     "param:hole_depth": "37",
+     "param:centre1": "441.0",
+     "param:centre2": "559.0",
+     "suppress:block2RailChannel": false,
+     "suppress:block2End-1": false,
+     "suppress:block2EndChannel-1": false,
+     "suppress:block2End1": false,
+     "suppress:block2EndChannel1": false,
+     "suppress:block2LongMountingBores": false,
+     "param:grease_drop": "8.5",
+     "suppress:block2GreaseEnvelope": false,
+     "param:fastener_offset": "7",
+     "param:fastener_drop": "8.5",
+     "suppress:block2Fastener-1": false,
+     "suppress:block2Fastener1": false,
+     "param:top_fastener_offset": "20",
+     "suppress:block2TopFastener-1": false,
+     "suppress:block2TopFastener1": false,
+     "suppress:block2CornerSteel": false,
+     "param:flange_thickness": "13",
+     "param:wall_lower_width": "70.924224601",
+     "param:wall_upper_width": "80.248578533",
+     "param:wall_lower_height": "2.057304965",
+     "param:wall_upper_height": "20.132198582"
+    },
+    "from": "EGW30CA1R760ZAH_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW35SA_H",
+    "values": {
+     "param:rail_length": "160",
+     "param:rail_end": "20",
+     "param:rail_count": "3",
+     "param:block_length": "75",
+     "param:steel_length": "45",
+     "param:hole_c": "0",
+     "param:hole_d": "10.0",
+     "param:hole_depth": "10",
+     "param:centre1": "0.0",
+     "param:centre2": "0.0",
+     "suppress:RailEnvelope": true,
+     "suppress:RailFirstHole": true,
+     "suppress:RailMountingPattern": true,
+     "suppress:block1ShortMountingBores": false,
+     "suppress:block1LongMountingBores": true,
+     "suppress:block2RailChannel": true,
+     "suppress:block2End-1": true,
+     "suppress:block2EndChannel-1": true,
+     "suppress:block2End1": true,
+     "suppress:block2EndChannel1": true,
+     "suppress:block2LongMountingBores": true,
+     "suppress:block2GreaseEnvelope": true,
+     "suppress:block2Fastener-1": true,
+     "suppress:block2Fastener1": true,
+     "param:top_fastener_offset": "28.5",
+     "suppress:block2TopFastener-1": true,
+     "suppress:block2TopFastener1": true,
+     "suppress:block2CornerSteel": true,
+     "param:wall_lower_width": "70.923346723",
+     "param:wall_upper_width": "80.248521154",
+     "param:wall_lower_height": "2.056997877",
+     "param:wall_upper_height": "20.132193998"
+    },
+    "from": "EGW35CB2R1000ZBH_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW15CBZAP_H",
+    "values": {
+     "param:rail_w": "15",
+     "param:rail_h": "12.5",
+     "param:rail_d": "3.5",
+     "param:rail_cb": "6",
+     "param:rail_depth": "4.5",
+     "param:rail_pitch": "60",
+     "param:block_w": "52",
+     "param:block_h": "24",
+     "param:block_bottom": "4.5",
+     "param:block_length": "56.8",
+     "param:steel_length": "39.8",
+     "param:hole_b": "41",
+     "param:hole_c": "26",
+     "param:hole_d": "4.5",
+     "param:hole_depth": "19.5",
+     "suppress:block1ShortMountingBores": true,
+     "suppress:block1LongMountingBores": false,
+     "param:grease_length": "5.7",
+     "param:grease_drop": "7.5",
+     "param:fastener_offset": "3.5",
+     "param:fastener_drop": "6",
+     "param:top_fastener_offset": "10.15",
+     "param:flange_thickness": "7",
+     "param:wall_lower_width": "36.880596793",
+     "param:wall_upper_width": "41.729260837",
+     "param:wall_lower_height": "1.084255319",
+     "param:wall_upper_height": "10.610212766"
+    },
+    "from": "EGW35SA_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGH20CA_H",
+    "values": {
+     "param:rail_w": "20",
+     "param:rail_h": "15.5",
+     "param:rail_d": "6",
+     "param:rail_cb": "9.5",
+     "param:rail_depth": "8.5",
+     "param:block_w": "42",
+     "param:block_h": "28",
+     "param:block_bottom": "6",
+     "param:block_length": "69.1",
+     "param:steel_length": "48.1",
+     "param:hole_b": "32",
+     "param:hole_c": "32",
+     "param:hole_d": "5.0",
+     "param:hole_depth": "7",
+     "param:grease_length": "12",
+     "param:grease_drop": "6",
+     "param:fastener_offset": "4.15",
+     "param:top_fastener_offset": "12.3",
+     "param:flange_thickness": "9",
+     "param:wall_lower_width": "41.844774567",
+     "param:wall_upper_width": "47.346627481",
+     "param:wall_lower_height": "1.223079819",
+     "param:wall_upper_height": "11.970493729"
+    },
+    "from": "EGW15CBZAP_H"
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "EGW20SA1R500_H",
+    "values": {
+     "param:rail_length": "500.0",
+     "param:rail_end": "10.0",
+     "param:rail_count": "9",
+     "param:block_w": "59",
+     "param:block_length": "50",
+     "param:steel_length": "29",
+     "param:hole_b": "49",
+     "param:hole_c": "0",
+     "param:hole_d": "6.0",
+     "param:centre1": "250.0",
+     "param:centre2": "250.0",
+     "suppress:RailEnvelope": false,
+     "suppress:RailFirstHole": false,
+     "suppress:RailMountingPattern": false,
+     "suppress:block1ShortMountingBores": false,
+     "suppress:block1LongMountingBores": true,
+     "param:top_fastener_offset": "18.75"
+    },
+    "from": "EGH20CA_H"
+   }
+  }
+ ]
+}

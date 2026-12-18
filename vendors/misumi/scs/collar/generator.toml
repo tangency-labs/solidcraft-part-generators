@@ -1,0 +1,32 @@
+id = "misumi.scs.collar"
+name = "MISUMI US slit, split counterbored and through-hole shaft collars"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SCS10-10"
+
+[entry]
+parse = "collar:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Shaft collar", "Slit collar", "Split collar"]
+keywords = ["shaft", "collar", "steel", "stainless", "aluminum"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "scs-collar"
+generator = "collar"
+pattern = '^(?:SCSBN|PSCSBN|SSCSBN|SCSLS|PSCSLS|SSCSLS|SCSM|PSCSM|SSCSM|SCSAW|SCSAB|SCSA|PSCS|SSCS|SCS|PSCSP|SSCSP|SCNPAW|SCNPA|SCSP|PSCSGT|SSCSGT|SCSGT|PSCSG|SSCSG|SCSG)[0-9]+-[0-9]+$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SCS10-10", "SCSP10-10", "SCSG10-10"]
+negative_examples = ["E-SCS10-10", "SCD6"]
+
+[inputs]
+type = { choices = ["SCSBN", "PSCSBN", "SSCSBN", "SCSLS", "PSCSLS", "SSCSLS", "SCSGT", "PSCSGT", "SSCSGT", "SCSM", "PSCSM", "SSCSM", "PSCS", "PSCSG", "PSCSP", "SCNPA", "SCNPAW", "SCS", "SCSA", "SCSAB", "SCSAW", "SCSG", "SCSP", "SSCS", "SSCSG", "SSCSP"] }
+
+[guarantee]
+not_guaranteed = ["The three-hole drawing dimensions Z only on the 2-Hole Type; three-hole Z is a declared gap.", "The shoulder collars' drawing shows a small bevel on the outer edge of the shoulder tip without a size (2019 US p.347); it is not modeled.", "Clamp threads use printed nominal major-diameter cylinders without helices. Printed edge chamfers are modeled and checked by both legs. Thread engagement depths are appearance, approximate; the catalog does not print them. Datum perpendicularity, surface roughness, material properties and finish are not verified. Bore diameters use tolerance midpoints; shoulder diameters use deviation midpoints; slit endpoints use the printed lower bound.", "Only slit, split, two- and three-hole counterbored, two-hole through-mounting and bearing-fixing shoulder collars are modeled. Tapped-mounting and urethane collars are not.", "Through-mounting and shoulder shapes have no drawing overlay. Drawing match is not claimed.", "Missing or ambiguous measurements of modeled dimensions fail. Unmodeled accessories and manufacturing annotations remain declared GAP rows. Accessories are not modeled."]

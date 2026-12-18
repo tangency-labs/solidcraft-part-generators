@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Import unpacked spec-checks-sc-<version> artifacts without network or git access."""
+import argparse
+import re
+import stat
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+VERSION = r"[0-9]+\.[0-9]+\.[0-9]+"
+
+
+def directory(path):
+    if not stat.S_ISDIR(path.lstat().st_mode):
+        raise ValueError(f"not a plain directory: {path.name}")
+
+
+def plain_ancestors(path):
+    for parent in [path, *path.parents]:
+        if parent.is_symlink():
+            raise ValueError(f"symbolic link: {parent.name}")
+
+
+def reports(path):
+    directory(path)
+    result = {}
+    for item in sorted(path.iterdir()):
+        if not stat.S_ISREG(item.lstat().st_mode) or item.suffix != '.txt':
+            raise ValueError(f"unexpected record type: {item.name}")
+        data = item.read_bytes()
+        data.decode('utf-8')
+        result[item.name] = data
+    return result
+
+
+def select_generators(values):
+    manifests = sorted((ROOT / 'vendors').glob('*/*/*/generator.toml'))
+    known = {}
+    for manifest in manifests:
+        ident = tomllib.loads(manifest.read_text())['id']
+        known[ident] = manifest.parent
+    selected = set()
+    for value in values:
+        path = Path(value).resolve()
+        matches = {ident for ident, directory in known.items()
+                   if value == ident or path == directory.resolve()}
+        if not matches:
+            raise ValueError(f"unknown generator for --only: {value}")
+        selected.update(matches)
+    return {known[ident] for ident in selected}
+
+
+def plan(folder, allow_fail, selected=None):
+    plain_ancestors(folder)
+    directory(folder)
+    artifacts = [folder] if folder.name.startswith('spec-checks-sc-') else sorted(folder.iterdir())
+    if not artifacts:
+        raise ValueError('no artifacts found')
+    changes = {}
+    for artifact in artifacts:
+        directory(artifact)
+        match = re.fullmatch('spec-checks-sc-(' + VERSION + ')', artifact.name)
+        if not match:
+            raise ValueError(f"unexpected artifact: {artifact.name}")
+        version = match[1]
+
+        def walk(path, depth=0):
+            directory(path)
+            if depth == 3:
+                relative = path.relative_to(artifact)
+                dest = ROOT / 'vendors' / relative
+                plain_ancestors(dest / 'generator.toml')
+                if not (dest / 'generator.toml').is_file():
+                    raise ValueError(f"unknown generator: {relative}")
+                if selected is not None and dest not in selected:
+                    print(f"skipped {'.'.join(relative.parts)} / {version}", flush=True)
+                    return
+                children = list(path.iterdir())
+                if len(children) != 1 or children[0].name != 'checks':
+                    raise ValueError(f"expected only checks/: {relative}")
+                checks = children[0]
+                directory(checks)
+                versions = list(checks.iterdir())
+                if len(versions) != 1 or versions[0].name != version:
+                    raise ValueError(f"artifact version mismatch: {relative}")
+                incoming = reports(versions[0])
+                if not allow_fail and any(re.search(rb'(?m)^\s*FAIL\b', data) for data in incoming.values()):
+                    raise ValueError(f"FAIL row: {relative} (use --allow-fail to import)")
+                target = dest / 'checks' / version
+                plain_ancestors(target)
+                old = reports(target) if target.exists() else {}
+                if target in changes:
+                    raise ValueError('duplicate generator/version')
+                changes[target] = (old, incoming)
+                return
+            for child in sorted(path.iterdir()):
+                walk(child, depth + 1)
+        walk(artifact)
+    if not changes:
+        raise ValueError('no generator records found')
+    return changes
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folder', type=Path)
+    parser.add_argument('--allow-fail', action='store_true')
+    parser.add_argument('--only', action='append', default=[], metavar='GENERATOR',
+                        help='import only this generator id or directory (repeatable)')
+    args = parser.parse_args()
+    try:
+        selected = select_generators(args.only) if args.only else None
+        changes = plan(args.folder.absolute(), args.allow_fail, selected)
+        for target, (old, incoming) in changes.items():
+            target.mkdir(parents=True, exist_ok=True)
+            for name in old.keys() - incoming.keys():
+                (target / name).unlink()
+            for name, data in incoming.items():
+                (target / name).write_bytes(data)
+            added = incoming.keys() - old.keys()
+            removed = old.keys() - incoming.keys()
+            changed = {name for name in old.keys() & incoming.keys() if old[name] != incoming[name]}
+            # _invalid.txt is an aggregate refusal report, not an ordering code.
+            counts = [len(names - {'_invalid.txt'}) for names in (added, removed, changed)]
+            print(f"{'.'.join(target.relative_to(ROOT).parts[1:4])} / {target.name}: "
+                  f"codes added {counts[0]}, removed {counts[1]}, changed {counts[2]}", flush=True)
+        dirs = sorted({target.parent.parent for target in changes}) if selected is not None else []
+        subprocess.run([sys.executable, str(ROOT / 'tools/provenance'), *map(str, dirs)],
+                       cwd=ROOT, check=True)
+        index_args = [arg for directory in dirs
+                      for arg in ('--only', tomllib.loads((directory / 'generator.toml').read_text())['id'])]
+        subprocess.run([sys.executable, str(ROOT / 'tools/build-index'), *index_args], cwd=ROOT, check=True)
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        print(f"REFUSED: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,28 @@
+"""Independent G6 fit and ordering rows, printed 2019 US p.447 (S447)."""
+import csv
+from pathlib import Path
+import re
+
+with (Path(__file__).resolve().parent.parent / 'data/g6-flange-sizes.csv').open(newline='') as stream:
+    SIZES = {(row['type'], row['size']): row for row in csv.DictReader(stream)}
+
+
+def catalogue(code):
+    from .refusals import refuse_economy
+    normal = code.strip().upper()
+    refuse_economy(normal)
+    match = re.fullmatch(r'(MPTP|MPTNP)([1-9][0-9]*)-([1-9][0-9]*)', normal)
+    if not match:
+        raise ValueError('expected MPTP or MPTNP<size>-<L>; no alterations listed on 2019 US p.447')
+    kind, size, length = match.groups()
+    row = SIZES.get((kind, size))
+    if row is None:
+        raise ValueError('G6 size not listed on 2019 US p.447')
+    if length not in row['lengths_mm'].split('|'):
+        raise ValueError('G6 L must be a listed discrete length on 2019 US p.447')
+    return dict(row, length_mm=length)
+
+
+def samples():
+    return [kind+size+'-'+length for (kind, size), row in SIZES.items()
+            for length in row['lengths_mm'].split('|')]

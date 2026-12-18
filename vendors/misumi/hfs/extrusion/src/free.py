@@ -4,7 +4,7 @@ Every section is a set of closed loops (the outline, the cavities) in the sketch
 elements (data/shape.csv), the region on the left of the direction of travel:
   L  a straight line: its normal n (degrees, pointing out of the region, into the material for a cavity) and its distance d from the origin
   F  a line parallel to a slot's 45 degree flank, `web` away from it into the material (the web between a slot flank and a cavity flank)
-  C  a circle arc: centre (cx, cy), radius, and whether the region lies inside it (+1) or outside it (-1)
+  C  a circle arc: center (cx, cy), radius, and whether the region lies inside it (+1) or outside it (-1)
 Consecutive elements meet at their intersection, rounded by the element's `r` when it is not zero. A line of the outline may carry slots
 (the series' shared slot, profiles.SlotDim): `slots` gives each slot's id and its position along the line. Nothing here is a dimension: the
 numbers are in the table, each with its source and how it was read.
@@ -65,7 +65,7 @@ def read_shape(path, profile, web=0.0, corner_r=0.0):
 # ---- slots ---------------------------------------------------------------------------------------------------
 def slot_polyline(slot, centre, n, t, tip_r_tag=True):
     """The slot's outline points (x, y, round) from its first lip tip to its last, on the face with outward normal n (a unit vector)
-    and travel direction t, centred at `centre`: u along t, depth v against n (profiles.slot_local)."""
+    and travel direction t, centered at `center`: u along t, depth v against n (profiles.slot_local)."""
     from .profiles import slot_local
     pts = []
     for u, v, tag in slot_local(slot):
@@ -148,7 +148,7 @@ def _tangent(e, q, S, frames):
     return ((-ry / m, rx / m) if e.sgn > 0 else (ry / m, -rx / m))
 
 def _round(e1, e2, q, r, S, frames):
-    """The round of radius r at the junction q of e1 and e2: (centre, T1 on e1, T2 on e2, left turn?)."""
+    """The round of radius r at the junction q of e1 and e2: (center, T1 on e1, T2 on e2, left turn?)."""
     t1, t2 = _tangent(e1, q, S, frames), _tangent(e2, q, S, frames)
     left = _cross(t1, t2) > 0
     # offset curves: the round's centre lies r inside the region at a left turn, r outside at a right turn
@@ -185,7 +185,7 @@ def _arc_seg(c, r, p, q, ccw):
     return ("A", c, r, a0, d if ccw else d - TAU)
 
 def build_loop(elems, S, frames):
-    """The loop's segments, counter-clockwise: [("L", p, q) | ("A", centre, r, a0, sweep)], and the slot frames met on its lines."""
+    """The loop's segments, counter-clockwise: [("L", p, q) | ("A", center, r, a0, sweep)], and the slot frames met on its lines."""
     from .profiles import _fillet_chain
     n = len(elems)
     # junction k joins elems[k] and elems[k + 1]: the sharp vertex, and the round when r > 0

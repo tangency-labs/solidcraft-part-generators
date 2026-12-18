@@ -55,6 +55,15 @@ class Edge:
     def deriv(self, u):
         if not self.arc: return (self.b[0] - self.a[0], self.b[1] - self.a[1])
         t = self.t0 + self.sw * u; return (-self.r * self.sw * math.sin(t), self.r * self.sw * math.cos(t))
+    def extremes(self):
+        """The points that bound this edge: its ends and, for an arc, each axis extreme (0, 90, 180, 270 degrees) it sweeps."""
+        if not self.arc: return [self.a, self.b]
+        pts = [self.point(0.0), self.point(1.0)]
+        lo, hi = sorted((self.t0, self.t0 + self.sw))
+        k = math.ceil(lo / (math.pi / 2) - 1e-12)
+        while k * math.pi / 2 <= hi + 1e-12:
+            t = k * math.pi / 2; pts.append((self.c[0] + self.r * math.cos(t), self.c[1] + self.r * math.sin(t))); k += 1
+        return pts
     def reversed(self):
         if self.full:
             e = Edge(self.a, self.b, self.m); e.sw = -self.sw; return e
@@ -126,7 +135,8 @@ def properties(edges_reply, plane="x", at=0.0) -> dict:
     A, Su, Sv, Iuu, Ivv = [o - sum(v[k] for v, _ in vals[1:]) for k, o in enumerate(vals[0][0])]
     uc, vc = Su / A, Sv / A
     Iu = Ivv - A * vc * vc; Iv = Iuu - A * uc * uc
-    pts = [e.point(t / 8) for _, lp in vals for e in lp for t in range(9)]
+    # Each edge's exact extremes: sampling a long arc at a few points falls short of its true extent.
+    pts = [p for _, lp in vals for e in lp for p in e.extremes()]
     umin = min(p[0] for p in pts); umax = max(p[0] for p in pts); vmin = min(p[1] for p in pts); vmax = max(p[1] for p in pts)
     radii = {}
     for _, lp in vals:

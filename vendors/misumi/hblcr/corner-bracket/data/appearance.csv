@@ -1,0 +1,4 @@
+name,applies_to,value,note,source,page,status
+access_pocket_depth,both,4,depth of each 10 mm pocket on the +X and +Z faces; no depth is printed,S1,not printed (appearance only),approximate
+hole_centers,both,face centers,every hole sits on the center of its face; no position is printed,S1,not printed (appearance only),approximate
+screw_hole_depth,both,to the block center,each 5.1 mm hole runs from its face to the center of the block; no depth is printed,S1,not printed (appearance only),approximate

@@ -37,8 +37,43 @@ def copy_tools(root, tools=(), runtime=False, schema=False):
 
 
 def run_tool(root, name, *args, **extra):
-    return subprocess.run([sys.executable, str(Path(root) / "tools" / name), *args], capture_output=True, text=True,
-                          cwd=str(root), env=env(**extra))
+    # Execute the script with a fresh import namespace, just as a new Python
+    # process would, while keeping real subprocesses used by the tool intact.
+    import contextlib
+    import io
+    import runpy
+    from unittest.mock import patch
+    root = Path(root).resolve()
+    stdout, stderr = io.StringIO(), io.StringIO()
+    modules = sys.modules.copy()
+    path = sys.path[:]
+    cwd = Path.cwd()
+    for key in list(sys.modules):
+        if key == "runtime" or key.startswith(("runtime.", "vendors.")) or key == "vendors":
+            del sys.modules[key]
+    status = 0
+    try:
+        os.chdir(root)
+        with patch.dict(os.environ, env(**extra), clear=True), \
+             patch.object(sys, "argv", [str(root / "tools" / name), *args]), \
+             contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            try:
+                runpy.run_path(str(root / "tools" / name), run_name="__main__")
+            except Exception:
+                import traceback
+                traceback.print_exc(file=stderr)
+                status = 1
+            except SystemExit as ex:
+                status = ex.code or 0
+                if not isinstance(status, int):
+                    print(status, file=stderr)
+                    status = 1
+    finally:
+        os.chdir(cwd)
+        sys.path[:] = path
+        sys.modules.clear()
+        sys.modules.update(modules)
+    return subprocess.CompletedProcess([name, *args], status, stdout.getvalue(), stderr.getvalue())
 
 
 def write(root, rel, text):

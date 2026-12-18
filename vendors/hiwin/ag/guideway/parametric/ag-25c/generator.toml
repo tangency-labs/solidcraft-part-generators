@@ -1,0 +1,38 @@
+format = "solidcraft-generator/2"
+id = "ag-25c"
+name = "HIWIN AG25C rails with cross blocks"
+license = "CC0-1.0"
+model = "ag-25c.sc"
+
+[parameters]
+special_block = { type = "choice", values = ["E"] }
+special_x = { type = "choice", values = ["E"] }
+special_y = { type = "choice", values = ["E"] }
+block_count = { type = "int", min = 0, max = 999999 }
+x_mounting = { type = "choice", values = ["R", "T"] }
+y_mounting = { type = "choice", values = ["R", "T"] }
+x_length = { type = "int", min = 0, max = 999999 }
+y_length = { type = "int", min = 0, max = 999999 }
+preload = { type = "choice", values = ["Z0", "ZA", "ZB"] }
+matched_set = { type = "text", min = 1, max = 30, escape = "[IVXLCDMivxlcdm]" }
+options = { type = "text", min = 1, max = 30, escape = "[A-Za-z0-9/+]" }
+half_gap = { type = "decimal", min = 0, max = 1000, unit = "mm" }
+x_holes = { type = "int", min = 2, max = 30 }
+y_holes = { type = "int", min = 2, max = 30 }
+preload_code = { type = "text", min = 1, max = 8 }
+set_code = { type = "text", min = 1, max = 30 }
+
+[[template]]
+pattern = 'AG25C[{special_block}]{block_count: int 0..999999}{x_mounting}{x_length: int 0..999999}[{special_x}]\/{y_mounting}{y_length: int 0..999999}[{special_y}]{preload}P[{matched_set}][+{options}]'
+
+[rows.N1]
+source = "S210"
+page = "210"
+status = "verified"
+note = "One block on one X rail and one Y rail"
+
+[rows.N2]
+source = "S210"
+page = "210"
+status = "verified"
+note = "Four blocks on two X rails and two Y rails"

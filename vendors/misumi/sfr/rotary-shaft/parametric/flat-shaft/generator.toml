@@ -1,0 +1,21 @@
+format = "solidcraft-generator/2"
+id = "flat-shaft"
+name = "MISUMI D5 straight rotary shafts with a set screw flat"
+license = "CC0-1.0"
+model = "flat-shaft.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NSFMR", "SFMR", "PSFMR", "SSFMR", "NSFHR", "SFHR", "PSFHR", "SSFHR", "NSFR", "SFR", "PSFR", "SSFR"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+length = { type = "int", min = 1, max = 999 }
+fc = { type = "int", min = 0, max = 999 }
+g = { type = "int", min = 0, max = 999 }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}\-FC{fc}\-G{g}'
+
+[rows."D5"]
+source = "S1"
+page = "2019 US p.854 and p.855"
+status = "needs_review"
+note = "Printed D, L range, C0.5 chamfer and set screw flat H and G limit; the tolerance band and chamfer angle are not modeled"

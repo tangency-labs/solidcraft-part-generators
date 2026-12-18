@@ -1,34 +1,38 @@
 # Where every dimension comes from; catalogue sources and dimension tiers.
 # status: labelled / published = printed in the catalogue; measured = read from the vertex coordinates of the published vector
-# drawing; derived = computed from labelled numbers; approximate = an estimate (appearance or an illustration choice); none.
+# drawing; derived = computed from labeled numbers; approximate = an estimate (appearance or an illustration choice); none.
 # source = [] is allowed only for approximate / none rows.
 
 [meta]
-clean_room = "Clean-room: only public catalogue pages and PDFs from the manufacturers' own sites. No vendor CAD (STEP/IGES/...) was downloaded or used, no other CAD program or generator was consulted. Where a value is not printed as a number, the table says how it was obtained. current web catalogue may differ; see \"Open questions\" in README.md."
-edition_note = "Catalogue edition: the MISUMI PDFs below are the 2014 FA catalogue, \"2nd\" edition pages (P.529, 755-760). The"
+clean_room = "Clean-room: only public catalog pages and PDFs from the manufacturers' own sites. No vendor CAD (STEP/IGES/...) was downloaded or used, no other CAD program or generator was consulted. Where a value is not printed as a number, the table says how it was obtained. current web catalog may differ; see \"Open questions\" in README.md."
+edition_note = "Catalog edition: the MISUMI PDFs below are the 2014 FA catalog, \"2nd\" edition pages (P.529, 755-760). The"
 
 [[source]]
 id = "S1"
 catalogue = "MISUMI FA catalogue, \"5 Series Aluminum Extrusions 20, 25, 40mm Square\""
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_529.pdf"
+sha256 = "7c081cac36713b5cccd1179afc52890c4a573836160f506e5a0cc02cc437805b"
 pages = "2-529 (1 Slot: HFS5-2020 drawing and table), 2-530 (2 Slots: HFS5-2040 and HFS5-4040 drawings and tables; the PDF is the two-page spread 2-529 / 2-530)"
 
 [[source]]
 id = "S2"
 catalogue = "MISUMI FA catalogue, \"Tapping\" (end tapping LTP/RTP/TPW, LHP/RHP/HPW)"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_757.pdf"
+sha256 = "b490643629b80d6a58121b1505520861e8fd6d093125916f62adbc971d106180"
 pages = "2-757 (and 2-758: High Precision Cut SC, 45 degree cut)"
 
 [[source]]
 id = "S3"
 catalogue = "MISUMI FA catalogue, \"Fastening Location Wrench Access Hole Alterations\""
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_759.pdf"
+sha256 = "98b6215d9d84d8892a35757dcff462166be813f6bfa400d4a2291443d8c87cf2"
 pages = "2-759 (hole position and size table, code method), 2-760 (FL/FR)"
 
 [[source]]
 id = "S5"
 catalogue = "MISUMI FA catalogue, \"Alterations for Aluminum Extrusions - Overview\""
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_513_755.pdf"
+sha256 = "908345842f57958358904b93e3c633a1910d04e1fd5404eded931f746410afac"
 pages = "2-755, 2-756 (code list, position convention, CW, labeling ZZZ, R0.3 / 5-R1 drawing)"
 
 [[source]]
@@ -41,49 +45,57 @@ pages = "p.2 (physical properties: density 2.70 g/cm3)"
 id = "S22"
 catalogue = "MISUMI FA catalogue, \"5 Series Aluminum Extrusions 20, 25, 40mm Square\": the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4) under the drawings"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_529.pdf"
+sha256 = "7c081cac36713b5cccd1179afc52890c4a573836160f506e5a0cc02cc437805b"
 pages = "2-529 (table 2020) and 2-530 (table 2040): \"Configurable Length Extrusions\" (mass, area, lx, ly) and the two \"Fixed Length Extrusion\" tables (area, lx, ly again, same values)"
 
 [[source]]
 id = "S31"
 catalogue = "MISUMI FA catalogue 2019 (US), \"Aluminum Extrusions (HFS5 Series) 3 or More Slots (20, 25, 40 mm Square)\": the drawings of HFS5-2060 and HFS5-2080, the type table and the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf"
+sha256 = "309a103ae879ded4768e47601d3f0cb3e089ba7d2cc068baddc753c6918391a2"
 pages = "2688 (3 or more slots: drawings, type table, Configurable and Fixed Length tables, Slot Bottom Details; the PDF is the two-page spread 2688 / 2689, page index 0, and page 2689 is the Other Shapes page, not used here)"
 
 [[source]]
 id = "S32"
 catalogue = "MISUMI FA catalogue 2019 (US), \"Aluminum Extrusions (HFS5 Series)\" 1 Slot and 2 Slots (20, 25, 40 mm Square): the drawings of HFS5-2020, 2040 and 4040, their product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4) and the Slot Bottom Details (HFS, CAF Series, Common to All Series)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2686.pdf"
+sha256 = "65fe688af21ed1531551395e87ab422ee10443e3e284d343de23831a9dd17eae"
 pages = "2686 (1 slot: HFS5-2020 and the Slot Bottom Details \"0.3, 120 degrees\", common to all series) and 2687 (2 slots: HFS5-2040 and HFS5-4040); the PDF is the two-page spread 2686 / 2687, page index 0. Its product tables repeat the 2014 values (2020: 183, 2040: 324, 4040: 472 mm2, the same moments)"
 
 [[source]]
 id = "S33"
 catalogue = "MISUMI FA catalogue 2019 (US), \"5 Series Aluminum Extrusions: Other Shapes\" (HFS5-404020, HFSR5-404020, HFSR5-2020, HFS30A5-20, HFS45A5-20, HFS60A5-20)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf"
-pages = "2689 (the right-hand page of the two-page spread 2688 / 2689, page index 0 of the PDF): the type and product tables, the six section drawings, Details of Slot and Details of Slot Bottom. The alteration pages it names (P.2862 to 2875) are not published as PDFs on the MISUMI catalogue server (HTTP 404 when checked on 2026-12-07)"
+sha256 = "309a103ae879ded4768e47601d3f0cb3e089ba7d2cc068baddc753c6918391a2"
+pages = "2689 (the right-hand page of the two-page spread 2688 / 2689, page index 0 of the PDF): the type and product tables, the six section drawings, Details of Slot and Details of Slot Bottom. The alteration pages it names (P.2862 to 2875) are not published as PDFs on the MISUMI catalog server (HTTP 404 when checked on 2026-12-07)"
 
 [[source]]
 id = "S34"
 catalogue = "MISUMI FA catalogue 2014, \"6 Series Aluminum Extrusions 30mm Square\" (HFS6-3030 and the types of its type table): the drawing, the type table, the Configurable and Fixed Length tables and the product table (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4)"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_571.pdf"
+sha256 = "526a3f03a747067209b99ff54e123cbf4b8f7593dcace3eec064b65700e48fc1"
 pages = "2-571 (the 30 mm square, slot 8: drawing, type table, product table, Configurable and Fixed Length tables; p.2-572 is the same family's other shapes, not used here)"
 
 [[source]]
 id = "S36"
 catalogue = "MISUMI FA catalogue 2014, \"6 Series Aluminum Extrusions 30, 60mm\" (HFS6-3060, HFS6-6060, HFS6-3090, HFS6-30120, HFS6-6090, HFS6-60120, HFS6-5050, HFS6-50100, HFS6-100100 and HFS6-606030 and the types of their type tables): the drawings, the type tables, the Configurable and Fixed Length tables and the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4)"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_573.pdf"
+sha256 = "3615b8d37ea33d532d89b854d0b9bbb3d92f2917358dff4b0cff314256bea0fb"
 pages = "2-573 (the 3060; p2_573.pdf holds the spread 2-573 / 2-574, page index 0), 2-575 (the 6060; https://in.misumi-ec.com/pdf/fa/2014/p2_575.pdf holds 2-575 / 2-576), 2-576 (the 3090, 30120 and 30300, the right-hand page of the same spread) and 2-577 (the 6090 and 60120; https://in.misumi-ec.com/pdf/fa/2014/p2_577.pdf holds 2-577 / 2-578, whose right-hand page 2-578 is the other shapes: the 606030 is used (its HFS6 drawing, type table and product table), the HFS30A6 and the rest are not) and 2-579 (the 5050, 50100 and 100100; https://in.misumi-ec.com/pdf/fa/2014/p2_579.pdf holds 2-579 / 2-580, page index 0). The clips of the drawings are in the PDF's own frame (p.573 is cropped 45.35 pt from the origin, the others are not)"
 
 [[source]]
 id = "S35"
 catalogue = "MISUMI FA catalogue 2019 (US), 'Aluminum Extrusions (HFS5 Series) With Milled Surfaces (20, 25, 40 mm Square)' (HFSP5): the milled-surface drawings, the detailed view of the slot on a milled surface, the product table (T, A, length range, alteration charges, tapping) and the alteration tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf"
+sha256 = "cbca1bf6283f21b5a167455219c1dd54256f450fd2426e5b3dba8a2cd90822c6"
 pages = "2690 (the left-hand page of the two-page spread 2690 / 2691; page 2691 is Curved Extrusions HFSMG5 / HFSFMG5, bent, not milled: not used here); the PDF is the spread, page index 0"
 
 [[source]]
 id = "S37"
 catalogue = "MISUMI FA catalogue 2014, 8 series 40 and 80 mm standard sections"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_631.pdf"
-pages = "2-631 to 2-640: p2_631.pdf (4040), p2_633.pdf (4080), p2_635.pdf (8080, 40160 and 80160), p2_637.pdf (808040); each PDF holds two catalogue pages. Other sections on these pages are refused."
+sha256 = "54e26d2923187c296a1935edeb5df6af6923777300cfff8982bdb99602a10215"
+pages = "2-631 to 2-640: p2_631.pdf (4040), p2_633.pdf (4080), p2_635.pdf (8080, 40160 and 80160), p2_637.pdf (808040); each PDF holds two catalog pages. Other sections on these pages are refused."
 
 
 [[dimension]]
@@ -94,7 +106,7 @@ source = ["S1"]
 source_text = "S1 p.529 drawing and table \"2020\""
 page = "p.529 drawing and table \"2020\""
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 2
@@ -104,7 +116,7 @@ source = ["S1"]
 source_text = "S1 p.529"
 page = "p.529"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 3
@@ -114,17 +126,17 @@ source = ["S1"]
 source_text = "S1 p.529"
 page = "p.529"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 4
-item = "Core (centre block) width"
+item = "Core (center block) width"
 value = "8"
 source = ["S1"]
 source_text = "S1 p.529 (bottom dimension row 2 / 4 / 8)"
 page = "p.529 (bottom dimension row 2 / 4 / 8)"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 5
@@ -134,7 +146,7 @@ source = ["S1"]
 source_text = "S1 p.529"
 page = "p.529"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 6
@@ -144,7 +156,7 @@ source = ["S1"]
 source_text = "S1 p.529"
 page = "p.529"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 7
@@ -158,13 +170,13 @@ note = "derived from 5 + 6; also drawn"
 
 [[dimension]]
 id = 8
-item = "Centre bore diameter"
+item = "Center bore diameter"
 value = "4.2"
 source = ["S1"]
 source_text = "S1 p.529 \"O4.2\""
 page = "p.529 \"O4.2\""
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 9
@@ -174,7 +186,7 @@ source = ["S1"]
 source_text = "S1 p.529 \"4-R1\""
 page = "p.529 \"4-R1\""
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 10
@@ -194,7 +206,7 @@ source = ["S1"]
 source_text = "S1 p.529 drawing"
 page = "p.529 drawing"
 status = "measured"
-note = "the slot floor half width and, with it, the depth where the cavity wall ends (one value: the 45 degree flank closes on the printed cavity 12 and depth 6, so d0 = floor half width). Not printed; measured, and the ONE series value of data/series-common.csv (row slot_floor, RULING E, solidcraft 2026-12-08), shared by all seven profiles. 2020 reading, re-measured at higher precision from the 2014 vector drawing (outline 20 mm = 37.9064 pt, 1.89532 pt/mm, bore centre = outline centre): the cavity wall ends 2.9395 below the face (7.0605 against the face at 10), the floor half width is 2.9391 (2.9386 and 2.9396 at its two ends), the flank rises 3.0613 over a run of 3.0602 (45 degrees within 0.001): 2.94 to 0.01 mm, the same as the 2040, 4040, 2060, 2080, 4060 and 4080 (rows 2006, 3007, 4003, 5003). The 2020 once back-solved this value to 2.90 from the printed area under RULING (D) (generator 0.7.0); that is removed: a shared value may not move for one profile alone (RULING E 2). Is there a joint value? No. The floor half width keeps each profile's area inside the checker's band (0.3 %, never below 0.5 mm2) only in these ranges: 2020 2.876 to 2.920, 2040 2.900 to 2.952, 2060 2.932 to 2.989, 2080 2.935 to 2.994 (the 4040, 4060 and 4080 are far off at any floor value: 3.01 or more, 2.82 or less, 2.99 or more). The 2020 needs at most 2.920, the 2060 and 2080 at least 2.932 and 2.935: they pull in opposite directions, so by RULING E 3 the error is not in the floor. At 2.94 the 2020 section is 181.96 mm2 (-1.04 against 183, 0.49 under the band's lower edge 182.451): declared a source conflict (data/conflicts.csv, row 1900). Reproduce: tools/proof prints the interval table (src/proof.py floor_interval)."
+note = "the slot floor half width and, with it, the depth where the cavity wall ends (one value: the 45 degree flank closes on the printed cavity 12 and depth 6, so d0 = floor half width). Not printed; measured, and the ONE series value of data/series-common.csv (row slot_floor, RULING E, solidcraft 2026-12-08), shared by all seven profiles. 2020 reading, re-measured at higher precision from the 2014 vector drawing (outline 20 mm = 37.9064 pt, 1.89532 pt/mm, bore center = outline center): the cavity wall ends 2.9395 below the face (7.0605 against the face at 10), the floor half width is 2.9391 (2.9386 and 2.9396 at its two ends), the flank rises 3.0613 over a run of 3.0602 (45 degrees within 0.001): 2.94 to 0.01 mm, the same as the 2040, 4040, 2060, 2080, 4060 and 4080 (rows 2006, 3007, 4003, 5003). The 2020 once back-solved this value to 2.90 from the printed area under RULING (D) (generator 0.7.0); that is removed: a shared value may not move for one profile alone (RULING E 2). Is there a joint value? No. The floor half width keeps each profile's area inside the checker's band (0.3 %, never below 0.5 mm2) only in these ranges: 2020 2.876 to 2.920, 2040 2.900 to 2.952, 2060 2.932 to 2.989, 2080 2.935 to 2.994 (the 4040, 4060 and 4080 are far off at any floor value: 3.01 or more, 2.82 or less, 2.99 or more). The 2020 needs at most 2.920, the 2060 and 2080 at least 2.932 and 2.935: they pull in opposite directions, so by RULING E 3 the error is not in the floor. At 2.94 the 2020 section is 181.96 mm2 (-1.04 against 183, 0.49 under the band's lower edge 182.451): declared a source conflict (data/conflicts.csv, row 1900). Reproduce: tools/proof prints the interval table (src/proof.py floor_interval)."
 
 [[dimension]]
 id = 12
@@ -211,8 +223,8 @@ id = 13
 item = "Lip-tip outer corner radius"
 value = "R0.3 (8x)"
 source = ["S1", "S5"]
-source_text = "S1 p.529 drawing (arcs); R0.3 is labelled on a 5 series section in S5 p.756"
-page = "p.529 drawing (arcs); R0.3 is labelled on a 5 series section in S5 p.756"
+source_text = "S1 p.529 drawing (arcs); R0.3 is labeled on a 5 series section in S5 p.756"
+page = "p.529 drawing (arcs); R0.3 is labeled on a 5 series section in S5 p.756"
 status = "measured"
 note = "measured, S5 confirms the value"
 
@@ -264,7 +276,7 @@ source = ["S1"]
 source_text = "S1"
 page = "p.529 type table"
 status = "published"
-note = ""
+note = "the 2019 US catalog p.2686 and p.2687 (S32) lists HFS5, HFSB5, CAF5 and HFSY5 only: NFS5 and NFSB5 (2020, 2040, 4040, K codes included) are refused as not sold on MISUMI US (data/not_sold.csv)"
 
 [[dimension]]
 id = 19
@@ -309,7 +321,7 @@ note = ""
 [[dimension]]
 id = 23
 item = "End tapping, HFS5-2020"
-value = "M5, depth 15, 1 hole per end (centre bore), LTP left / RTP right / TPW both"
+value = "M5, depth 15, 1 hole per end (center bore), LTP left / RTP right / TPW both"
 source = ["S2"]
 source_text = "S2"
 page = "p.757 table, row HFS5/NFS5/CAF5/HFSY5 2020, column Tap Shape"
@@ -322,7 +334,7 @@ item = "Heli-coil end tapping LHP/RHP/HPW, 2020"
 value = "M3 depth 6"
 source = ["S2"]
 source_text = "S2"
-page = "p.757 table (parsed, not modelled)"
+page = "p.757 table (parsed, not modeled)"
 status = "published"
 note = ""
 
@@ -364,7 +376,7 @@ source = ["S3"]
 source_text = "S3"
 page = "p.760 \"Available Alteration Combinations\""
 status = "published"
-note = ""
+note = "a modifier of the wrench access hole alteration; p.755 lists FL/FR for the extrusions of p.529 to p.690, the 5 series included"
 
 [[dimension]]
 id = 29
@@ -379,7 +391,7 @@ note = ""
 [[dimension]]
 id = 30
 item = "End face C chamfer CW"
-value = "thread chamfer C0.2-0.3 (not modelled)"
+value = "thread chamfer C0.2-0.3 (not modeled)"
 source = ["S5"]
 source_text = "S5"
 page = "p.756"
@@ -388,13 +400,13 @@ note = ""
 
 [[dimension]]
 id = 1900
-item = "HFS5-2020 table values: mass per metre, sectional area, moments of inertia"
+item = "HFS5-2020 table values: mass per meter, sectional area, moments of inertia"
 value = "0.5 kg/m; 183 mm2; lx = ly = 0.742 x 10^4 mm4"
 source = ["S22"]
 source_text = "S22 p.529 table \"Configurable Length Extrusions\", row 2020 (NFS5 / NFSB5 / HFS5 / HFSB5 / CAF5 / HFSY5): Mass kg/m 0.5, Sectional Area 183, lx 0.742x10^4, ly 0.742x10^4"
 page = "p.529 table \"Configurable Length Extrusions\" row 2020; repeated in the two Fixed Length tables (183, 0.742x10^4)"
 status = "published"
-note = "published; area and moments to 3 figures, mass to 1 decimal. History: model area 181.13 (-1.0 %) before the slot floor was measured, 182.8 with it, 182.47 with the 0.3 x 0.6 groove measured from the 2014 drawing (row 1906, generator 0.3.0); with the printed 120 degree groove (2019 p.2686) and the measured floor half width 2.93 it was 182.21; generator 0.7.0 back-solved the floor to 2.90 (RULING D, 182.95); RULING (E) removed that back-solve (row 11): at the series floor 2.94 the area is 181.96 mm2 (-1.04 against 183: outside the 0.3 % band, whose lower edge is 182.451, and 0.54 under the printed rounding 182.5 to 183.5), Ix = Iy 7419 (printed 7420 +-5: inside its rounding) and mass 0.4931 kg/m at 2.71 / 0.4949 at 2.72 g/cm3 (printed 0.5 +-0.05: passes). DECLARED SOURCE CONFLICT (data/conflicts.csv): the printed dimensions and the printed moments agree, the printed area does not; the 2020 has no drawn dimension of its own, and no joint value of the shared floor fits it with the 2060 and 2080 (row 11). Not the 4040's argument (row 3008): there the moments forbid the missing area; here 1.04 mm2 could sit near the centre, so the declaration rests on the printed dimensions plus the shared series values, on the agreeing moments, on there being no 2020-specific drawn dimension and no joint floor value. Systematic-cause test (row 1907): no single cause explains the gaps of the seven profiles. Checked by check.py: area is a CONFLICT row (fails if it comes within its band), moments within 1 %, mass as a normal row. The 2019 US catalogue p.2686 prints the same 183 / 0.742 x 10^4 / 0.5"
+note = "published; area and moments to 3 figures, mass to 1 decimal. History: model area 181.13 (-1.0 %) before the slot floor was measured, 182.8 with it, 182.47 with the 0.3 x 0.6 groove measured from the 2014 drawing (row 1906, generator 0.3.0); with the printed 120 degree groove (2019 p.2686) and the measured floor half width 2.93 it was 182.21; generator 0.7.0 back-solved the floor to 2.90 (RULING D, 182.95); RULING (E) removed that back-solve (row 11): at the series floor 2.94 the area is 181.96 mm2 (-1.04 against 183: outside the 0.3 % band, whose lower edge is 182.451, and 0.54 under the printed rounding 182.5 to 183.5), Ix = Iy 7419 (printed 7420 +-5: inside its rounding) and mass 0.4931 kg/m at 2.71 / 0.4949 at 2.72 g/cm3 (printed 0.5 +-0.05: passes). DECLARED SOURCE CONFLICT (data/conflicts.csv): the printed dimensions and the printed moments agree, the printed area does not; the 2020 has no drawn dimension of its own, and no joint value of the shared floor fits it with the 2060 and 2080 (row 11). Not the 4040's argument (row 3008): there the moments forbid the missing area; here 1.04 mm2 could sit near the center, so the declaration rests on the printed dimensions plus the shared series values, on the agreeing moments, on there being no 2020-specific drawn dimension and no joint floor value. Systematic-cause test (row 1907): no single cause explains the gaps of the seven profiles. Checked by check.py: area is a CONFLICT row (fails if it comes within its band), moments within 1 %, mass as a normal row. The 2019 US catalog p.2686 prints the same 183 / 0.742 x 10^4 / 0.5"
 
 [[dimension]]
 id = 1904
@@ -404,28 +416,28 @@ source = ["S22"]
 source_text = "S22 p.529 table"
 page = "table of row 1900"
 status = "derived"
-note = "The tables round: area to 3 figures (183 stands for 182.5 to 183.5, 0.27 %), moments to 3 figures (0.742 = 7415 to 7425), mass to 1 or 2 decimals. The area band 0.3 % is at the printed precision, never below half a unit (0.5 mm2). The 1 % moment band absorbs the 3-figure rounding and the approximate tip round R0.3 (about 0.1 %). Density: the catalogue prints none (the extrusion pages, technical pages 2-753 to 2-761, selection pages 2-513 to 2-525 and the metal table were searched), so it is set per stated material in data/materials.csv (src/profiles.py density): a printed value; else back-solved from THAT material's printed mass per metre and printed sectional area (each plus or minus half a unit of its last digit, intersected over the profiles whose table row lists a type of the material: A6N01SS-T5 2.700 to 2.732 from the 2040 alone, midpoint 2.72 (the 2020 is left out, its area is a declared conflict; its range was the same); A6063SS-T5 the same from the 2040); else, when that range is wider than 1 % either way, the alloy's published nominal value (A6063S-T5: the 2020's 0.5 kg/m allows 2.46 to 3.01, so 2.70 g/cm3 from S30). Never another alloy's value, never the value that makes a row pass. A profile with a declared area conflict (data/conflicts.csv: the 2020, 4040, 4060 and 4080) is left out of every density back-solve. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence. SolidCraft's inertia tensor of the plain bar gives the polar moment Ix + Iy (I_xx / (rho L), planar faces exact) and is checked against the sum of the printed moments up to 1000 mm; Ix and Iy separately are computed from the profile geometry in check.py (profiles.expected_moments)"
+note = "The tables round: area to 3 figures (183 stands for 182.5 to 183.5, 0.27 %), moments to 3 figures (0.742 = 7415 to 7425), mass to 1 or 2 decimals. The area band 0.3 % is at the printed precision, never below half a unit (0.5 mm2). The 1 % moment band absorbs the 3-figure rounding and the approximate tip round R0.3 (about 0.1 %). Density: the catalog prints none (the extrusion pages, technical pages 2-753 to 2-761, selection pages 2-513 to 2-525 and the metal table were searched), so it is set per stated material in data/materials.csv (src/profiles.py density): a printed value; else back-solved from THAT material's printed mass per meter and printed sectional area (each plus or minus half a unit of its last digit, intersected over the profiles whose table row lists a type of the material: A6N01SS-T5 2.700 to 2.732 from the 2040 alone, midpoint 2.72 (the 2020 is left out, its area is a declared conflict; its range was the same); A6063SS-T5 the same from the 2040); else, when that range is wider than 1 % either way, the alloy's published nominal value (A6063S-T5: the 2020's 0.5 kg/m allows 2.46 to 3.01, so 2.70 g/cm3 from S30). Never another alloy's value, never the value that makes a row pass. A profile with a declared area conflict (data/conflicts.csv: the 2020, 4040, 4060 and 4080) is left out of every density back-solve. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence. SolidCraft's inertia tensor of the plain bar gives the polar moment Ix + Iy (I_xx / (rho L), planar faces exact) and is checked against the sum of the printed moments up to 1000 mm; Ix and Iy separately are computed from the profile geometry in check.py (profiles.expected_moments)"
 
 [[dimension]]
 id = 1905
-item = "Tapped end holes: what is modelled (tap drill and nominal thread)"
-value = "the printed pilot bore O4.2 is the modelled hole; a cosmetic thread of the catalogue's nominal size (M5 depth 15) is laid on it"
+item = "Tapped end holes: what is modeled (tap drill and nominal thread)"
+value = "the printed pilot bore O4.2 is the modeled hole; a cosmetic thread of the catalog's nominal size (M5 depth 15) is laid on it"
 source = ["S2", "S1"]
 source_text = "S2 p.757 tapping table (M5 Depth 15, M8 Depth 24; note: \"the number of pilot hole for tapping in the end\", \"Heli-coil is inserted into the pilot holes\"); S1 p.529 \"O4.2\""
 page = "p.757 table and notes; p.529 drawing"
 status = "derived"
-note = "The catalogue calls the profile bores pilot holes for end tapping: O4.2 is the ISO tap drill of M5 (5 - 0.8). Convention used (same as SolidCraft's own tapped hole, solid.hole with thread, which takes the tap drill): the geometry is the printed pilot bore, never the nominal diameter; the thread is cosmetic (solid.thread, extent length, listed by model.threads) with the nominal designation and the catalogue depth, starting at the end face. check.py checks that the cylinder carrying each thread has the printed pilot diameter, that the thread designation is the catalogue's and that its depth is the printed depth (interrupted only by a wrench hole). Heli-coil LHP / RHP / HPW (M3 depth 6) are not modelled"
+note = "The catalog calls the profile bores pilot holes for end tapping: O4.2 is the ISO tap drill of M5 (5 - 0.8). Convention used (same as SolidCraft's own tapped hole, solid.hole with thread, which takes the tap drill): the geometry is the printed pilot bore, never the nominal diameter; the thread is cosmetic (solid.thread, extent length, listed by model.threads) with the nominal designation and the catalog depth, starting at the end face. check.py checks that the cylinder carrying each thread has the printed pilot diameter, that the thread designation is the catalog's and that its depth is the printed depth (interrupted only by a wrench hole). Heli-coil LHP / RHP / HPW (M3 depth 6) are not modeled"
 
 
 [[dimension]]
 id = 1906
-item = "Slot-floor centre groove (2020): 0.3 deep, 120 degrees included"
+item = "Slot-floor center groove (2020): 0.3 deep, 120 degrees included"
 value = "0.3 deep, 120 degrees included angle (a width at the floor of 2 x 0.3 x tan 60 = 1.0392), 4 slots"
 source = ["S32", "S1"]
 source_text = "S32 p.2686 Slot Bottom Details (HFS, CAF Series; Common to All Series), Enlarged View of A: 0.3, 120 degrees. S1 p.529 drawing HFS5-2020: the groove is drawn, not dimensioned"
 page = "2019 (US) p.2686 Slot Bottom Details; 2014 p.529 drawing"
 status = "published"
-note = "printed on the 2019 US catalogue p.2686 (\"Common to All Series\"); the width follows from the two printed numbers. Before generator 0.6.0 (generator 0.3.0 to 0.5.0) it was the 2014 drawing's reading: measured from the vector drawing at its own scale (outline 20 mm = 37.906 pt, 1.8953 pt/mm), the floor line stops 0.300 mm either side of the slot centre and two 45 degree lines meet 0.300 mm below it (0.300 / 0.600, a 90 degree V); that drawing is small (stroke 0.299 mm) and the two widths differ by 0.22 mm, so it cannot tell them apart. A printed number beats a measured one (as for the 2060 and 2080, row 4005). Effect: area -0.066 mm2 per slot against the 0.6 wide groove (-0.26 mm2 over the 4 slots), so 182.47 -> 182.21 with the other values unchanged (then 182.95 with the RULING D back-solve of generator 0.7.0, which RULING E removed: 181.96 at the series floor 2.94, row 11). The groove takes 0.156 mm2 out of the section per slot"
+note = "printed on the 2019 US catalog p.2686 (\"Common to All Series\"); the width follows from the two printed numbers. Before generator 0.6.0 (generator 0.3.0 to 0.5.0) it was the 2014 drawing's reading: measured from the vector drawing at its own scale (outline 20 mm = 37.906 pt, 1.8953 pt/mm), the floor line stops 0.300 mm either side of the slot center and two 45 degree lines meet 0.300 mm below it (0.300 / 0.600, a 90 degree V); that drawing is small (stroke 0.299 mm) and the two widths differ by 0.22 mm, so it cannot tell them apart. A printed number beats a measured one (as for the 2060 and 2080, row 4005). Effect: area -0.066 mm2 per slot against the 0.6 wide groove (-0.26 mm2 over the 4 slots), so 182.47 -> 182.21 with the other values unchanged (then 182.95 with the RULING D back-solve of generator 0.7.0, which RULING E removed: 181.96 at the series floor 2.94, row 11). The groove takes 0.156 mm2 out of the section per slot"
 
 [[dimension]]
 id = 1907
@@ -435,7 +447,7 @@ source = ["S1", "S31", "S32", "S2", "S3", "S5"]
 source_text = "the pages cited per row of data/series-common.csv"
 page = "see data/series-common.csv (the 2014 pages p.529 / p.530, the 2019 pages p.2686 / p.2688, S2 p.757, S3 p.759, S5 p.756)"
 status = "derived"
-note = "RULING (E), solidcraft for the owner, 2026-12-08, on top of ruling (D): (1) a dimension the catalogue marks common to all series (p.2686 Slot Bottom Details; the slot, the core, the bore, the groove) or draws identically across the profiles of a series lives in ONE table, data/series-common.csv, with its source and page, and every profile reads it; a profile row in data/profiles.csv that carries its own value for a shared column is refused by the loader (src/common.py). (2) A back-solve may never move a shared value for one profile alone: fit it jointly for all profiles sharing it within u, or back-solve a drawn dimension that is the profile's own, or declare a CONFLICT for the profile. (3) Two profiles needing a shared value to move in opposite directions is evidence the error is not in that value. (4) check.py fails if two profiles of a series carry different values for a shared dimension. Audit at 0.8.0: shared and already consistent (corner round, slot, core, pitch, bores, groove, tip round, tapping, wrench holes, the central cavity of the bore-pair profiles, the arm half width 2 and R0.3 of the 4040 and 4060, the core round R2 of the 4060 and 4080, the bore opening of the 4040 and 4080); inconsistent and fixed to one value: the slot floor half width (2020 2.90 against 2.94 elsewhere: 2.94, row 11) and the web between a slot flank and the cavity flank (4040 1.5, 4060 1.576, 4080 1.453: 1.5, rows 5005, 5006), the web between two cavities (4060 printed 1.5, 4080 drawn 1.500: 1.5, shared by the reviewer's ruling)."
+note = "RULING (E), solidcraft for the owner, 2026-12-08, on top of ruling (D): (1) a dimension the catalog marks common to all series (p.2686 Slot Bottom Details; the slot, the core, the bore, the groove) or draws identically across the profiles of a series lives in ONE table, data/series-common.csv, with its source and page, and every profile reads it; a profile row in data/profiles.csv that carries its own value for a shared column is refused by the loader (src/common.py). (2) A back-solve may never move a shared value for one profile alone: fit it jointly for all profiles sharing it within u, or back-solve a drawn dimension that is the profile's own, or declare a CONFLICT for the profile. (3) Two profiles needing a shared value to move in opposite directions is evidence the error is not in that value. (4) check.py fails if two profiles of a series carry different values for a shared dimension. Audit at 0.8.0: shared and already consistent (corner round, slot, core, pitch, bores, groove, tip round, tapping, wrench holes, the central cavity of the bore-pair profiles, the arm half width 2 and R0.3 of the 4040 and 4060, the core round R2 of the 4060 and 4080, the bore opening of the 4040 and 4080); inconsistent and fixed to one value: the slot floor half width (2020 2.90 against 2.94 elsewhere: 2.94, row 11) and the web between a slot flank and the cavity flank (4040 1.5, 4060 1.576, 4080 1.453: 1.5, rows 5005, 5006), the web between two cavities (4060 printed 1.5, 4080 drawn 1.500: 1.5, shared by the reviewer's ruling)."
 
 [[dimension]]
 id = 1908
@@ -455,7 +467,7 @@ source = ["S1"]
 source_text = "S1 p.530 drawing HFS5-2040: 20 across the top, 40 on the right"
 page = "p.530 drawing HFS5-2040"
 status = "labelled"
-note = "labelled; drawn 20 wide and 40 tall, as sketched (width along Y, height along Z)"
+note = "labeled; drawn 20 wide and 40 tall, as sketched (width along Y, height along Z)"
 
 [[dimension]]
 id = 2002
@@ -470,22 +482,22 @@ note = "the same printed numbers as the 2020 (rows 2 to 9). The 2 and 4 are the 
 [[dimension]]
 id = 2003
 item = "HFS5-2040: two bores and the six slots' positions"
-value = "2-O4.2 on the centre line, 10 from each end, 20 apart (10 / 20 / 10 = 40); one slot in each short side, two in each long side"
+value = "2-O4.2 on the center line, 10 from each end, 20 apart (10 / 20 / 10 = 40); one slot in each short side, two in each long side"
 source = ["S1"]
 source_text = "S1 p.530 drawing HFS5-2040: \"2-O4.2\", the right-hand dimension chain 10 / 20 / 10 and 40"
 page = "p.530 drawing HFS5-2040"
 status = "labelled"
-note = "the two slots of each long side share the centre lines of the 10 / 20 / 10 chain with the bores (drawn on the same centre lines); a slot there is the same slot as on the 2020"
+note = "the two slots of each long side share the center lines of the 10 / 20 / 10 chain with the bores (drawn on the same center lines); a slot there is the same slot as on the 2020"
 
 [[dimension]]
 id = 2004
 item = "HFS5-2040: roof and floor of the central cavity"
-value = "6 from the centre line (= 20 / 2 - 8 / 2)"
+value = "6 from the center line (= 20 / 2 - 8 / 2)"
 source = ["S1"]
 source_text = "S1 p.530 drawing HFS5-2040: bore pitch 20 and core 8 (rows 2002, 2003)"
 page = "p.530 drawing HFS5-2040"
 status = "derived"
-note = "derived from two printed numbers: the bore centre is 10 from the centre line and the core below its slot floor is 8 deep, which ends 6 from the centre line (the drawing's horizontal at 6.00 agrees)"
+note = "derived from two printed numbers: the bore center is 10 from the center line and the core below its slot floor is 8 deep, which ends 6 from the center line (the drawing's horizontal at 6.00 agrees)"
 
 [[dimension]]
 id = 2005
@@ -509,23 +521,23 @@ note = "measured to 0.01 mm from the vertex coordinates of this drawing (cavity 
 
 [[dimension]]
 id = 2007
-item = "HFS5-2040: slot-floor centre groove (0.3 deep, 120 degrees included)"
+item = "HFS5-2040: slot-floor center groove (0.3 deep, 120 degrees included)"
 value = "0.3 deep, 120 degrees included angle (a width at the floor of 1.0392), 6 slots"
 source = ["S32", "S1"]
 source_text = "S32 p.2686 Slot Bottom Details (Common to All Series): 0.3, 120 degrees. S1 p.530 drawing HFS5-2040: drawn, not dimensioned"
 page = "2019 (US) p.2686 Slot Bottom Details; 2014 p.530 drawing"
 status = "published"
-note = "printed on the 2019 US catalogue p.2686, as for the 2020 (row 1906). The 2014 drawing's reading, kept here: the floor line stops 0.30 mm either side of the slot centre and two 45 degree lines meet 0.30 below it (0.3 x 0.6, 90 degrees). Effect: area -0.066 mm2 per slot (-0.40 mm2 over the 6 slots): 323.87 -> 323.48 against the printed 324 (+-0.97 band), Ix / Iy 13565 / 51231 -> 13561 / 51179"
+note = "printed on the 2019 US catalog p.2686, as for the 2020 (row 1906). The 2014 drawing's reading, kept here: the floor line stops 0.30 mm either side of the slot center and two 45 degree lines meet 0.30 below it (0.3 x 0.6, 90 degrees). Effect: area -0.066 mm2 per slot (-0.40 mm2 over the 6 slots): 323.87 -> 323.48 against the printed 324 (+-0.97 band), Ix / Iy 13565 / 51231 -> 13561 / 51179"
 
 [[dimension]]
 id = 2008
-item = "HFS5-2040 table values: mass per metre, sectional area, moments of inertia"
+item = "HFS5-2040 table values: mass per meter, sectional area, moments of inertia"
 value = "0.88 kg/m; 324 mm2; lx = 1.358 x 10^4 mm4, ly = 5.13 x 10^4 mm4"
 source = ["S22"]
 source_text = "S22 p.530 table \"Configurable Length Extrusions\", row 2040 (NFS5 / NFSB5 / HFS5 / HFSB5 / CAF5): Mass kg/m 0.88, Sectional Area 324, lx 1.358x10^4, ly 5.13x10^4; repeated in the two Fixed Length tables (324, 1.358x10^4, 5.13x10^4)"
 page = "p.530 table \"Configurable Length Extrusions\" row 2040; repeated in the two Fixed Length tables"
 status = "published"
-note = "published; area to 3 figures, lx to 4 figures, ly to 3, mass to 2 decimals. The catalogue does not say which axis lx and ly belong to: the smaller and the larger are compared with the smaller and the larger of ours. Tolerances as row 1904 (area 0.3 %, never below 0.5 mm2; moments 1 %; mass half a unit of the last printed digit, here 0.005 kg/m). Ours with the printed 120 degree groove (row 2007): area 323.48 (-0.16 %: 0.02 below the printed rounding 323.5 to 324.5, inside the 0.3 % band 324 +- 0.97), 13561 and 51179 (-0.14 % and -0.24 %, inside the 1 % band). The 2019 US catalogue p.2686 / 2687 prints the same 324 / 1.358 x 10^4 / 5.13 x 10^4 / 0.88 (S32)"
+note = "published; area to 3 figures, lx to 4 figures, ly to 3, mass to 2 decimals. The catalog does not say which axis lx and ly belong to: the smaller and the larger are compared with the smaller and the larger of ours. Tolerances as row 1904 (area 0.3 %, never below 0.5 mm2; moments 1 %; mass half a unit of the last printed digit, here 0.005 kg/m). Ours with the printed 120 degree groove (row 2007): area 323.48 (-0.16 %: 0.02 below the printed rounding 323.5 to 324.5, inside the 0.3 % band 324 +- 0.97), 13561 and 51179 (-0.14 % and -0.24 %, inside the 1 % band). The 2019 US catalog p.2686 / 2687 prints the same 324 / 1.358 x 10^4 / 5.13 x 10^4 / 0.88 (S32)"
 
 [[dimension]]
 id = 2009
@@ -535,7 +547,7 @@ source = ["S1"]
 source_text = "S1 p.530 type table (2 Slots): NFS#5 / KNFS#5, NFSB5 / KNFSB5 (A6063SS-T5); HFS5 / KHFS5, HFSB5 / KHFSB5, CAF5 / KCAF5 (A6N01SS-T5)"
 page = "p.530 type table"
 status = "published"
-note = "the NFS material is printed A6063SS-T5 here and A6063S-T5 on p.529 (row 19): each is recorded as printed. HFSY5 (baked yellow paint) is on the 1 slot page only, so HFSY5-2040 is refused as not sold"
+note = "the NFS material is printed A6063SS-T5 here and A6063S-T5 on p.529 (row 19): each is recorded as printed. HFSY5 (baked yellow paint) is on the 1 slot page only, so HFSY5-2040 is refused as not sold. NFS5 and NFSB5 are not in the 2019 US catalog (S32 p.2687): refused as not sold on MISUMI US"
 
 [[dimension]]
 id = 2010
@@ -560,12 +572,12 @@ note = "the same as the 2020 (rows 16, 17)"
 [[dimension]]
 id = 2012
 item = "Wrench access holes on the 2040"
-value = "valid alterations; refused as not modelled yet"
+value = "valid alterations; refused as not modeled yet"
 source = ["S3"]
 source_text = "S3 p.759: the Hole Position and Size table is per series (HFS5: H 10, J 20, K 20, d 7.35) and the pictures show a one-slot section only"
 page = "p.759"
 status = "published"
-note = "where the hole goes in a two-slot section is not shown, so no hole is modelled and every wrench code on the 2040 is refused with a message"
+note = "where the hole goes in a two-slot section is not shown, so no hole is modeled and every wrench code on the 2040 is refused with a message"
 
 [[dimension]]
 id = 3001
@@ -575,7 +587,7 @@ source = ["S1"]
 source_text = "S1 p.530 drawing HFS5-4040: 40 along the bottom, 40 on the left"
 page = "p.530 drawing HFS5-4040"
 status = "labelled"
-note = "labelled: 40 along the bottom and 40 down the left side; drawn square"
+note = "labeled: 40 along the bottom and 40 down the left side; drawn square"
 
 [[dimension]]
 id = 3002
@@ -585,7 +597,7 @@ source = ["S1"]
 source_text = "S1 p.530 drawing HFS5-4040: 4-R1, the dimension chains 6 / 8 / 12 / 8 / 6, 2"
 page = "p.530 drawing HFS5-4040"
 status = "labelled"
-note = "the slot is the 2020 and 2040 slot (rows 2 to 9, 2002); this drawing prints 4-R1 and the chains 6 / 8 / 12 / 8 / 6 along the bottom and the right side, whose 6 is the slot depth, and 2 at the top centre (the lip). The 6 mouth and 12 cavity of a slot are printed on the 2040 drawing of the same page and drawn here at the same scale (measured on this drawing: mouth 6.00, cavity 12.00)"
+note = "the slot is the 2020 and 2040 slot (rows 2 to 9, 2002); this drawing prints 4-R1 and the chains 6 / 8 / 12 / 8 / 6 along the bottom and the right side, whose 6 is the slot depth, and 2 at the top center (the lip). The 6 mouth and 12 cavity of a slot are printed on the 2040 drawing of the same page and drawn here at the same scale (measured on this drawing: mouth 6.00, cavity 12.00)"
 
 [[dimension]]
 id = 3003
@@ -595,7 +607,7 @@ source = ["S1"]
 source_text = "S1 p.530 drawing HFS5-4040: 4-O4.2, 10 / 20 / 10 and 40"
 page = "p.530 drawing HFS5-4040"
 status = "labelled"
-note = "labelled: 4-O4.2, the chains 10 / 20 / 10 along the top and the left side (40 in all). The slots of a side share the centre lines of the bores"
+note = "labeled: 4-O4.2, the chains 10 / 20 / 10 along the top and the left side (40 in all). The slots of a side share the center lines of the bores"
 
 [[dimension]]
 id = 3004
@@ -605,7 +617,7 @@ source = ["S1"]
 source_text = "S1 p.530 drawing HFS5-4040: 6 / 8 / 12 / 8 / 6"
 page = "p.530 drawing HFS5-4040"
 status = "labelled"
-note = "labelled: the chain 6 / 8 / 12 / 8 / 6 along the bottom and the right side. 6 = the slot depth, 8 = the core, 12 = the cavity between its walls; 6 + 8 + 12 + 8 + 6 = 40. The wall lies 10 - 8 / 2 = 6 from the centre line (bore pitch 20 and core 8, both printed)"
+note = "labeled: the chain 6 / 8 / 12 / 8 / 6 along the bottom and the right side. 6 = the slot depth, 8 = the core, 12 = the cavity between its walls; 6 + 8 + 12 + 8 + 6 = 40. The wall lies 10 - 8 / 2 = 6 from the center line (bore pitch 20 and core 8, both printed)"
 
 [[dimension]]
 id = 3005
@@ -615,17 +627,17 @@ source = ["S1"]
 source_text = "S1 p.530 drawing HFS5-4040: 2 at the top, 1.5 on the leader to the diagonal web"
 page = "p.530 drawing HFS5-4040"
 status = "labelled"
-note = "labelled: the 2 at the top centre and the 1.5 on the diagonal leader. The 1.5 is the distance square to the two parallel 45 degree lines; it fixes the cavity flank from the slot flank: x + y = 18.94 in the first quadrant. The drawing agrees to 0.02 mm (flank corners read at (5.99, 12.94) and (1.99, 16.97); the two lines are 1.506 apart)"
+note = "labeled: the 2 at the top center and the 1.5 on the diagonal leader. The 1.5 is the distance square to the two parallel 45 degree lines; it fixes the cavity flank from the slot flank: x + y = 18.94 in the first quadrant. The drawing agrees to 0.02 mm (flank corners read at (5.99, 12.94) and (1.99, 16.97); the two lines are 1.506 apart)"
 
 [[dimension]]
 id = 3006
 item = "HFS5-4040: the central cavity: arm width, the opening of each bore, rounds"
-value = "arm half width 2 (tip walls at +-2, from the flank end 1.06 below the roof up to the roof at 18); each bore opens toward the centre over +-30 degrees about the diagonal, the two sides straight and radial from the bore centre (15 degrees off the axes) out to the core faces at 6, rounded R0.5 where they meet them; R0.3 on the eight tip corners of the arms"
+value = "arm half width 2 (tip walls at +-2, from the flank end 1.06 below the roof up to the roof at 18); each bore opens toward the center over +-30 degrees about the diagonal, the two sides straight and radial from the bore center (15 degrees off the axes) out to the core faces at 6, rounded R0.5 where they meet them; R0.3 on the eight tip corners of the arms"
 source = ["S1"]
 source_text = "S1 p.530 drawing HFS5-4040"
 page = "p.530 drawing HFS5-4040"
 status = "measured"
-note = "measured from the vertex coordinates of the vector drawing at its own scale (outline 40 mm = 63.49 pt, 1.5873 pt/mm): arm walls at x = 1.99 to 2.00, roof at 17.99 to 18.05, flank end (1.99, 16.97); the bore circle (r 2.095 about (10, 10)) is drawn as a C open between 195.0 and about 255 degrees (a 60 degree opening), its sides lie on lines through the bore centre (slope 0.29 against 0.27 for 15 degrees) and meet the faces x = 6 and y = 6 at 8.9, where the corners round with about R0.5; the arm tip corners round with R0.3. Not printed: the part text says so. The bores are not separate circles here: each is part of the one inner loop of the section"
+note = "measured from the vertex coordinates of the vector drawing at its own scale (outline 40 mm = 63.49 pt, 1.5873 pt/mm): arm walls at x = 1.99 to 2.00, roof at 17.99 to 18.05, flank end (1.99, 16.97); the bore circle (r 2.095 about (10, 10)) is drawn as a C open between 195.0 and about 255 degrees (a 60 degree opening), its sides lie on lines through the bore center (slope 0.29 against 0.27 for 15 degrees) and meet the faces x = 6 and y = 6 at 8.9, where the corners round with about R0.5; the arm tip corners round with R0.3. Not printed: the part text says so. The bores are not separate circles here: each is part of the one inner loop of the section"
 
 [[dimension]]
 id = 3007
@@ -635,17 +647,17 @@ source = ["S1", "S32"]
 source_text = "S1 p.530 drawing HFS5-4040: the eight slots. S32 p.2686 Slot Bottom Details (Common to All Series): 0.3, 120 degrees"
 page = "p.530 drawing HFS5-4040"
 status = "measured"
-note = "d0 and the floor half width: measured to 0.01 mm from the vertex coordinates of the 2014 drawing (the cavity wall ends 2.94 below the face, the floor half width is 2.939: 7.061 to 12.939 about a slot centre at 10). The groove: printed on the 2019 US catalogue p.2686 (0.3, 120 degrees, common to all series; row 1906); the 2014 drawing's reading, kept here, is 0.3 x 0.6 (the floor line stops 0.30 either side of the slot centre, two 45 degree lines meet 0.30 below it, 90 degrees). Effect of the printed groove: area 477.33 -> 476.80 (-0.066 mm2 per slot). Unlike the 2040 drawing this one draws the lip tips rounded (R0.3 arcs at the slot mouth), as the 2020 does. d0 and the floor half width are the series value 2.94 of data/series-common.csv (RULING E); d0, the floor half width and the lip tips are not printed: the part text says so"
+note = "d0 and the floor half width: measured to 0.01 mm from the vertex coordinates of the 2014 drawing (the cavity wall ends 2.94 below the face, the floor half width is 2.939: 7.061 to 12.939 about a slot center at 10). The groove: printed on the 2019 US catalog p.2686 (0.3, 120 degrees, common to all series; row 1906); the 2014 drawing's reading, kept here, is 0.3 x 0.6 (the floor line stops 0.30 either side of the slot center, two 45 degree lines meet 0.30 below it, 90 degrees). Effect of the printed groove: area 477.33 -> 476.80 (-0.066 mm2 per slot). Unlike the 2040 drawing this one draws the lip tips rounded (R0.3 arcs at the slot mouth), as the 2020 does. d0 and the floor half width are the series value 2.94 of data/series-common.csv (RULING E); d0, the floor half width and the lip tips are not printed: the part text says so"
 
 [[dimension]]
 id = 3008
-item = "HFS5-4040 table values: mass per metre, sectional area, moments of inertia"
+item = "HFS5-4040 table values: mass per meter, sectional area, moments of inertia"
 value = "1.28 kg/m; 472 mm2; lx = ly = 8.89 x 10^4 mm4"
 source = ["S22"]
 source_text = "S22 p.530 table row 4040 (NFS5 / NFSB5 / HFS5 / HFSB5 / CAF5): Mass kg/m 1.28, Sectional Area 472, lx 8.89x10^4, ly 8.89x10^4"
 page = "p.530 table \"Configurable Length Extrusions\" row 4040; repeated in the two Fixed Length tables"
 status = "published"
-note = "published; mass to 2 decimals, area to 3 figures, lx = ly to 3 figures. Tolerances as rows 1904 and 2008. DECLARED SOURCE CONFLICT (data/conflicts.csv): the printed area 472 mm2 cannot be reached with the printed dimensions and the printed moments at once. Ours is 476.80 mm2 with Ix + Iy 177664 mm4 (with the printed 120 degree groove of row 3007; 477.33 and 177819 with the 0.3 x 0.6 groove of the 2014 drawing); the printed 8.89 x 10^4 each allow 177700 to 177900 for the sum, so ours is already 36 below the lowest sum the printed moments allow. Reaching 472.5 takes out at least 4.30 mm2, and no material lies nearer the centre than 11.08 mm, so Ix + Iy would drop by at least 4.30 x 11.08^2 = 528 mm4, when it has no room to drop at all. The printed mass agrees with the printed area (2.71 g/cm3), so it conflicts for the same reason. The area and mass rows show as CONFLICT (not counted as passes, and they fail if the value ever comes within its band); the moments are checked as usual and match (-0.08 %, inside the 1 % band, 18 below the printed rounding of each). The 2019 US catalogue p.2686 / 2687 prints the same 472 / 1.28 / 8.89 x 10^4 with the same dimensions (S32)"
+note = "published; mass to 2 decimals, area to 3 figures, lx = ly to 3 figures. Tolerances as rows 1904 and 2008. DECLARED SOURCE CONFLICT (data/conflicts.csv): the printed area 472 mm2 cannot be reached with the printed dimensions and the printed moments at once. Ours is 476.80 mm2 with Ix + Iy 177664 mm4 (with the printed 120 degree groove of row 3007; 477.33 and 177819 with the 0.3 x 0.6 groove of the 2014 drawing); the printed 8.89 x 10^4 each allow 177700 to 177900 for the sum, so ours is already 36 below the lowest sum the printed moments allow. Reaching 472.5 takes out at least 4.30 mm2, and no material lies nearer the center than 11.08 mm, so Ix + Iy would drop by at least 4.30 x 11.08^2 = 528 mm4, when it has no room to drop at all. The printed mass agrees with the printed area (2.71 g/cm3), so it conflicts for the same reason. The area and mass rows show as CONFLICT (not counted as passes, and they fail if the value ever comes within its band); the moments are checked as usual and match (-0.08 %, inside the 1 % band, 18 below the printed rounding of each). The 2019 US catalog p.2686 / 2687 prints the same 472 / 1.28 / 8.89 x 10^4 with the same dimensions (S32)"
 
 [[dimension]]
 id = 3009
@@ -680,12 +692,12 @@ note = "p.530's Fixed Length (1000mm) table lists KHFS5 2040 only, so the 4040 c
 [[dimension]]
 id = 3012
 item = "Wrench access holes on the 4040"
-value = "valid alterations; refused as not modelled yet"
+value = "valid alterations; refused as not modeled yet"
 source = ["S3"]
 source_text = "S3 p.759"
 page = "p.759"
 status = "published"
-note = "as the 2040 (row 2012): the position table is per series and the pictures show a one-slot section only, so no hole is modelled and every wrench code on the 4040 is refused with a message"
+note = "as the 2040 (row 2012): the position table is per series and the pictures show a one-slot section only, so no hole is modeled and every wrench code on the 4040 is refused with a message"
 
 [[dimension]]
 id = 4001
@@ -695,7 +707,7 @@ source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-2060 and HFS5-2080: 20 and 10 / 10 across the top, 60 or 80 down the right, bore positions 10 / 20 / 20 / 10 (2060) and 10 / 20 / 20 / 20 / 10 (2080), the 6 / 8 / 12 / 8 / 12 / 8 / 6 chain (2060) and 6 / 8 / 12 / 8 / 12 / 8 / 12 / 8 / 6 (2080) down the left, the 2 at a left leg, 4-R1, 3-O4.2 and 4-O4.2"
 page = "p.2688 drawings HFS5-2060 and HFS5-2080"
 status = "labelled"
-note = "labelled. Each section is 20 wide with one slot on each short face and 3 (2060) or 4 (2080) slots on each long face, level with the bores: the structure of the 2040 (row 2002) with more bores. The height is two slot depths 12 + the 8 core + (bores - 1) x the bore pitch 20, which gives the printed 60 and 80. The leg 2 outside each central cavity is printed: it fixes the cavity wall at +-8 (measured, not printed, on the 2040)"
+note = "labeled. Each section is 20 wide with one slot on each short face and 3 (2060) or 4 (2080) slots on each long face, level with the bores: the structure of the 2040 (row 2002) with more bores. The height is two slot depths 12 + the 8 core + (bores - 1) x the bore pitch 20, which gives the printed 60 and 80. The leg 2 outside each central cavity is printed: it fixes the cavity wall at +-8 (measured, not printed, on the 2040)"
 
 [[dimension]]
 id = 4002
@@ -705,7 +717,7 @@ source = ["S31"]
 source_text = "S31 p.2688 Slot Details (Common to All Series): 6, 12, 4, 2"
 page = "p.2688 Slot Details"
 status = "labelled"
-note = "labelled; the same slot as the 2014 pages (rows 2 to 7)"
+note = "labeled; the same slot as the 2014 pages (rows 2 to 7)"
 
 [[dimension]]
 id = 4003
@@ -720,26 +732,26 @@ note = "measured from the vertex coordinates of the 2060 drawing at its own scal
 [[dimension]]
 id = 4004
 item = "HFS5-2060 and HFS5-2080: the central cavities between the bore cores (shoulder height, rounds)"
-value = "walls at +-8 (printed leg 2), between +-2 about each cavity's centre, R0.3 on each cavity's eight shoulder corners; roof and floor 6 from each cavity's centre; 45 degree flanks from a roof half width of 2.94"
+value = "walls at +-8 (printed leg 2), between +-2 about each cavity's center, R0.3 on each cavity's eight shoulder corners; roof and floor 6 from each cavity's center; 45 degree flanks from a roof half width of 2.94"
 source = ["S31"]
-source_text = "S31 p.2688 drawings HFS5-2060 (two cavities, centred at +-10) and HFS5-2080 (three, centred at 0 and +-20)"
+source_text = "S31 p.2688 drawings HFS5-2060 (two cavities, centered at +-10) and HFS5-2080 (three, centered at 0 and +-20)"
 page = "p.2688 drawings HFS5-2060 and HFS5-2080"
 status = "measured"
-note = "the walls at +-8 follow from the printed leg 2 and the printed width 20; each cavity's roof and floor, 6 from its centre, follow from the printed bore pitch 20 and core 8 (row 4001); the shoulder at +-2 (on the 2060 drawing a wall runs from 8.3 to 11.7 beside a corner round, with the shoulder line at 12, about a centre at 10) and the R0.3 rounds are measured from the vertex coordinates of the drawing at its own scale, to 0.01 mm. The same cavity as the 2040's (row 2005), repeated: twice on the 2060, three times on the 2080. Not printed: the part text says so"
+note = "the walls at +-8 follow from the printed leg 2 and the printed width 20; each cavity's roof and floor, 6 from its center, follow from the printed bore pitch 20 and core 8 (row 4001); the shoulder at +-2 (on the 2060 drawing a wall runs from 8.3 to 11.7 beside a corner round, with the shoulder line at 12, about a center at 10) and the R0.3 rounds are measured from the vertex coordinates of the drawing at its own scale, to 0.01 mm. The same cavity as the 2040's (row 2005), repeated: twice on the 2060, three times on the 2080. Not printed: the part text says so"
 
 [[dimension]]
 id = 4005
-item = "HFS5-2060 and HFS5-2080: slot-floor centre groove"
+item = "HFS5-2060 and HFS5-2080: slot-floor center groove"
 value = "0.3 deep, 120 degrees included angle (a width at the floor of 2 x 0.3 x tan 60 = 1.0392)"
 source = ["S31"]
 source_text = "S31 p.2688 Slot Bottom Details (HFS, CAF, HFSY Series): 120 degrees, 0.3, Enlarged View of A"
 page = "p.2688 Slot Bottom Details"
 status = "published"
-note = "printed on this page; the 2014 pages print no angle (their grooves, rows 1906, 2007 and 3007, are measured at 0.3 deep x 0.6 wide, two 45 degree lines). The page's own enlarged view is drawn at 30 degrees from the floor (its flank rises 2.84 over 4.91), so 120 degrees included is what the page means. The same page's section drawings of the 2060 and 2080 draw the groove 0.3 deep and 0.3 either side of the slot centre (0.6 wide, 90 degrees): the two differ by 0.22 mm in half width, half the drawing's line width (0.44 mm), and the section drawing is small (1.34 pt/mm). The printed values are used: a printed number beats a measured one. The groove takes 0.156 mm2 out of the section per slot against 0.090 for the 0.6 wide groove; over the 10 slots of the 2080 that is 0.66 mm2 more. The 2020, 2040 and 4040 were switched to the same printed 120 degrees afterwards, from the 2019 US catalogue p.2686 (\"Common to All Series\", S32; rows 1906, 2007, 3007)"
+note = "printed on this page; the 2014 pages print no angle (their grooves, rows 1906, 2007 and 3007, are measured at 0.3 deep x 0.6 wide, two 45 degree lines). The page's own enlarged view is drawn at 30 degrees from the floor (its flank rises 2.84 over 4.91), so 120 degrees included is what the page means. The same page's section drawings of the 2060 and 2080 draw the groove 0.3 deep and 0.3 either side of the slot center (0.6 wide, 90 degrees): the two differ by 0.22 mm in half width, half the drawing's line width (0.44 mm), and the section drawing is small (1.34 pt/mm). The printed values are used: a printed number beats a measured one. The groove takes 0.156 mm2 out of the section per slot against 0.090 for the 0.6 wide groove; over the 10 slots of the 2080 that is 0.66 mm2 more. The 2020, 2040 and 4040 were switched to the same printed 120 degrees afterwards, from the 2019 US catalog p.2686 (\"Common to All Series\", S32; rows 1906, 2007, 3007)"
 
 [[dimension]]
 id = 4006
-item = "HFS5-2060 table values: mass per metre, sectional area, moments of inertia"
+item = "HFS5-2060 table values: mass per meter, sectional area, moments of inertia"
 value = "1.26 kg/m; 464 mm2; lx = 1.97 x 10^4, ly = 15.98 x 10^4 mm4"
 source = ["S31"]
 source_text = "S31 p.2688 table Configurable Length Extrusions, row HFS5 2060: Mass kg/m 1.26, Sectional Area 464, lx 1.97 x 10^4, ly 15.98 x 10^4"
@@ -749,13 +761,13 @@ note = "published; mass to 2 decimals, area and moments to 3 figures (the area 4
 
 [[dimension]]
 id = 4007
-item = "HFS5-2080 table values: mass per metre, sectional area, moments of inertia"
+item = "HFS5-2080 table values: mass per meter, sectional area, moments of inertia"
 value = "1.64 kg/m; 605 mm2; lx = 2.56 x 10^4, ly = 36.0 x 10^4 mm4"
 source = ["S31"]
 source_text = "S31 p.2688 table Configurable Length Extrusions, row HFS5 2080: Mass kg/m 1.64, Sectional Area 605, lx 2.56 x 10^4, ly 36.0 x 10^4"
 page = "p.2688 table row 2080; repeated in the Fixed Length table (605, 2.56 x 10^4, 36.0 x 10^4)"
 status = "published"
-note = "published; mass to 2 decimals, area and moments to 3 figures. Ours: area 606.50 (+0.25 %: 1.0 beyond the printed rounding 604.5 to 605.5, inside the 0.3 % band of 1.8), smaller moment 25845 (+0.96 % against 25600: 195 beyond the printed rounding 25550 to 25650, inside the 1 % band of 256) and larger 361089 (+0.30 %). NOT a declared source conflict, because every row is inside its band; but it is the profile nearest a band edge, so the argument is written out. Bringing both inside the printed rounding would take at least 1.0 mm2 out of the area and 195 mm4 out of the smaller moment together; the farthest material from the vertical axis is the outer face at x = 10, where taking out dA lowers the moment by only 100 dA, so it needs 1.95 mm2 at the outer faces (a printed dimension) and leaves the area at the very bottom of its range. Sweeping each drawn-only feature alone (shoulder height, the R0.3 cavity rounds, the flank start with the floor half width, the groove, the lip tip rounds) leaves the smaller moment at 25739 or more: its lowest value, with the flank start and the floor half width at 3.0, has the area at 602.87, below the printed range. Nothing was moved. The 2060, one module smaller, matches the moments to within about 0.1 %; the printed 2.56 may be rounded oddly, but that is not shown here Additivity check (the smaller moment is about the long axis, so each added 20 mm cell adds the same amount): the catalogue's own values step 13580 (2040) -> 19700 (2060) -> 25600 (2080), i.e. +6120 then +5900, a 220 mm4 break beyond the printed rounding; ours step 13565 -> 19703 -> 25845, i.e. +6138 then +6142. A 2080 value consistent with the catalogue's own 2040 and 2060 would be about 25820, so the +0.96 % is in the printed 2080 figure, not the model. Inside the 1 % band, so the row passes; nothing was changed for it."
+note = "published; mass to 2 decimals, area and moments to 3 figures. Ours: area 606.50 (+0.25 %: 1.0 beyond the printed rounding 604.5 to 605.5, inside the 0.3 % band of 1.8), smaller moment 25845 (+0.96 % against 25600: 195 beyond the printed rounding 25550 to 25650, inside the 1 % band of 256) and larger 361089 (+0.30 %). NOT a declared source conflict, because every row is inside its band; but it is the profile nearest a band edge, so the argument is written out. Bringing both inside the printed rounding would take at least 1.0 mm2 out of the area and 195 mm4 out of the smaller moment together; the farthest material from the vertical axis is the outer face at x = 10, where taking out dA lowers the moment by only 100 dA, so it needs 1.95 mm2 at the outer faces (a printed dimension) and leaves the area at the very bottom of its range. Sweeping each drawn-only feature alone (shoulder height, the R0.3 cavity rounds, the flank start with the floor half width, the groove, the lip tip rounds) leaves the smaller moment at 25739 or more: its lowest value, with the flank start and the floor half width at 3.0, has the area at 602.87, below the printed range. Nothing was moved. The 2060, one module smaller, matches the moments to within about 0.1 %; the printed 2.56 may be rounded oddly, but that is not shown here Additivity check (the smaller moment is about the long axis, so each added 20 mm cell adds the same amount): the catalog's own values step 13580 (2040) -> 19700 (2060) -> 25600 (2080), i.e. +6120 then +5900, a 220 mm4 break beyond the printed rounding; ours step 13565 -> 19703 -> 25845, i.e. +6138 then +6142. A 2080 value consistent with the catalog's own 2040 and 2060 would be about 25820, so the +0.96 % is in the printed 2080 figure, not the model. Inside the 1 % band, so the row passes; nothing was changed for it."
 
 [[dimension]]
 id = 4008
@@ -765,7 +777,7 @@ source = ["S31"]
 source_text = "S31 p.2688 type table: material A6N01SS-T5 or 6005A-T5 Aluminum Alloy"
 page = "p.2688 type table and product tables"
 status = "derived"
-note = "as row 1904, with the material of this page as a group of its own (data/materials.csv): the catalogue prints no density, so it is back-solved from this group's own printed mass and area, 2060 (1.26 / 464) and 2080 (1.64 / 605), each plus or minus half a unit of its last digit, intersected: 2.704 to 2.719 g/cm3, midpoint 2.71. Never pooled with the 2014 pages' A6N01SS-T5 (2.702 to 2.705, 2.704): a different stated material even where the names overlap. Never the value that makes a row pass. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence"
+note = "as row 1904, with the material of this page as a group of its own (data/materials.csv): the catalog prints no density, so it is back-solved from this group's own printed mass and area, 2060 (1.26 / 464) and 2080 (1.64 / 605), each plus or minus half a unit of its last digit, intersected: 2.704 to 2.719 g/cm3, midpoint 2.71. Never pooled with the 2014 pages' A6N01SS-T5 (2.702 to 2.705, 2.704): a different stated material even where the names overlap. Never the value that makes a row pass. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence"
 
 [[dimension]]
 id = 4009
@@ -775,7 +787,7 @@ source = ["S31"]
 source_text = "S31 p.2688 type table: HFS5 / KHFS5 and HFSB5 / KHFSB5 against material and surface treatment; the Configurable Length table lists HFS5 2060, 2080, 4060, 4080, 2525, 2550 and HFSB5 2525, 2550"
 page = "p.2688 type table and product tables"
 status = "published"
-note = "HFSB5-2060, HFSB5-2080, NFS5, NFSB5, CAF5 and HFSY5 in these two profiles are refused as not sold. The 2014 catalogue's p.531 (not drawn here) lists NFS5 for 2060 and 2080; the page these profiles are drawn from does not, and the rule is to sell only what it lists"
+note = "HFSB5-2060, HFSB5-2080, NFS5, NFSB5, CAF5 and HFSY5 in these two profiles are refused as not sold. The 2014 catalog's p.531 (not drawn here) lists NFS5 for 2060 and 2080; the page these profiles are drawn from does not, and the rule is to sell only what it lists"
 
 [[dimension]]
 id = 4010
@@ -785,7 +797,7 @@ source = ["S2"]
 source_text = "S2 p.757 table, rows HFS5 / NFS5 / CAF5 / HFSY5 2060 and 2080 (P.531): M5 Depth 15, number of tapped holes per end 3 and 4"
 page = "p.757 table, rows 2060 and 2080 (P.531), column Number of Tapped Holes"
 status = "published"
-note = "taken from the 2014 catalogue's tapping table (S2), the generator's tapping source. The 2019 catalogue's own alteration pages, which p.2688 names (refer to P.2862), were not available as PDFs on MISUMI's catalogue server when checked on 2026-12-07 (HTTP 404 for 2019_US_2862.pdf, 2864, 2866, 2868, 2870, 2872 and 2874, while 2019_US_2860.pdf and 2019_US_2876.pdf exist), so no 2019 page confirms or contradicts the 3 and 4. Heli-coil tapping stays refused as not modelled"
+note = "taken from the 2014 catalog's tapping table (S2), the generator's tapping source. The 2019 catalog's own alteration pages, which p.2688 names (refer to P.2862), were not available as PDFs on MISUMI's catalog server when checked on 2026-12-07 (HTTP 404 for 2019_US_2862.pdf, 2864, 2866, 2868, 2870, 2872 and 2874, while 2019_US_2860.pdf and 2019_US_2876.pdf exist), so no 2019 page confirms or contradicts the 3 and 4. Heli-coil tapping stays refused as not modeled"
 
 [[dimension]]
 id = 4011
@@ -800,22 +812,22 @@ note = "the page's Fixed Length table prints 4000 only, for KHFS5. Which K type 
 [[dimension]]
 id = 4012
 item = "Wrench access holes and the cut alterations on the 2060 and 2080"
-value = "wrench holes valid, refused as not modelled; SC (high precision cut) accepted"
+value = "wrench holes valid, refused as not modeled; SC (high precision cut) accepted"
 source = ["S3"]
 source_text = "S3 p.759 (2014): the table lists 2060 and 2080 among the four-side-slot types; its drawings show a one-slot section only"
 page = "p.759"
 status = "published"
-note = "as the 2040 (row 2012): where a hole goes in a multi-slot section is not shown, so no hole is modelled and every wrench code on these profiles is refused with a message. SC changes the tolerance only (S2 p.757 / 758 list 2060 and 2080)"
+note = "as the 2040 (row 2012): where a hole goes in a multi-slot section is not shown, so no hole is modeled and every wrench code on these profiles is refused with a message. SC changes the tolerance only (S2 p.757 / 758 list 2060 and 2080)"
 
 [[dimension]]
 id = 5001
 item = "HFS5-4060 and HFS5-4080: overall size, bores, bore pitch, core, leg, web"
-value = "4060: 40 x 60, 4-O4.2 (10 from the centre line, 20 pitch), core 8, web 1.5 between the two cavities, lip 2 over the arm; 4080: 40 x 80, 8-O4.2, core 8, leg 3.5; 4-R1 on both"
+value = "4060: 40 x 60, 4-O4.2 (10 from the center line, 20 pitch), core 8, web 1.5 between the two cavities, lip 2 over the arm; 4080: 40 x 80, 8-O4.2, core 8, leg 3.5; 4-R1 on both"
 source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-4060 and HFS5-4080: 40, 10 / 20 / 10 across the top, 60 (4060) and 80 (4080) down the right, bore positions 10 / 20 / 20 / 10 (4060) and 10 / 20 / 20 / 20 / 10 (4080), the 8, 8, 2 and 1.5 of the 4060, the 3.5 of the 4080, 4-R1, 4-O4.2 (4060) and 8-O4.2 (4080)"
 page = "p.2688 drawings HFS5-4060 and HFS5-4080"
 status = "labelled"
-note = "labelled. Each section is 40 wide with two slots on each short face (the 4060's top and bottom; the 4080's) and 3 (4060) or 4 (4080) on each long face, level with the bores. The 4060's four bores are at (+-10, +-20); the 4080's eight are at (+-10, +-30) and (+-10, +-10), the middle four open into the central cavity. The height is two slot depths 12 + the 8 core + (bore rows - 1) x the pitch 20, which gives the printed 60 and 80. The 8 x 8 core around each bore, the 1.5 web between the 4060's two cavities, the lip 2 over its arms and the 3.5 leg of the 4080 are printed on the drawings"
+note = "labeled. Each section is 40 wide with two slots on each short face (the 4060's top and bottom; the 4080's) and 3 (4060) or 4 (4080) on each long face, level with the bores. The 4060's four bores are at (+-10, +-20); the 4080's eight are at (+-10, +-30) and (+-10, +-10), the middle four open into the central cavity. The height is two slot depths 12 + the 8 core + (bore rows - 1) x the pitch 20, which gives the printed 60 and 80. The 8 x 8 core around each bore, the 1.5 web between the 4060's two cavities, the lip 2 over its arms and the 3.5 leg of the 4080 are printed on the drawings"
 
 [[dimension]]
 id = 5002
@@ -879,7 +891,7 @@ note = "each drawn-only dimension moved alone from its value until the exact are
 
 [[dimension]]
 id = 5008
-item = "HFS5-4060 table values: mass per metre, sectional area, moments of inertia"
+item = "HFS5-4060 table values: mass per meter, sectional area, moments of inertia"
 value = "1.8 kg/m; 665 mm2; lx = 12.63 x 10^4, ly = 27.0 x 10^4 mm4"
 source = ["S31"]
 source_text = "S31 p.2688 table Configurable Length Extrusions, row HFS5 4060: Mass kg/m 1.8, Sectional Area 665, lx 12.63 x 10^4, ly 27.0 x 10^4"
@@ -889,7 +901,7 @@ note = "published; area and moments to 3 figures (the area 665 stands for 664.5 
 
 [[dimension]]
 id = 5009
-item = "HFS5-4080 table values: mass per metre, sectional area, moments of inertia"
+item = "HFS5-4080 table values: mass per meter, sectional area, moments of inertia"
 value = "2.69 kg/m; 994 mm2; lx = 18.29 x 10^4, ly = 63.3 x 10^4 mm4"
 source = ["S31"]
 source_text = "S31 p.2688 table Configurable Length Extrusions, row HFS5 4080: Mass kg/m 2.69, Sectional Area 994, lx 18.29 x 10^4, ly 63.3 x 10^4"
@@ -920,17 +932,17 @@ note = "as rows 4009 and 4011: HFSB5, NFS5, CAF5 and HFSY5 in these profiles are
 [[dimension]]
 id = 5012
 item = "End tapping, wrench holes and cut alterations on the 4060 and 4080"
-value = "M5, depth 15, 4 holes per end, LTP / RTP / TPW; wrench holes valid, refused as not modelled; SC accepted; heli-coil refused as not modelled"
+value = "M5, depth 15, 4 holes per end, LTP / RTP / TPW; wrench holes valid, refused as not modeled; SC accepted; heli-coil refused as not modeled"
 source = ["S2"]
 source_text = "S2 p.757 table, rows HFS5 / NFS5 / CAF5 / HFSY5 4060 and 4080 (P.531): M5 Depth 15, number of tapped holes per end 4 (one merged cell, confirmed on the page image because the text layer of that table is garbled)"
 page = "p.757 table, rows 4060 and 4080 (P.531), column Number of Tapped Holes"
 status = "published"
-note = "as rows 4010 and 4012. The 2019 alteration pages that p.2688 names (P.2862 and following) are not published as PDFs on MISUMI's catalogue server (HTTP 404 on 2026-12-07), so the 2014 table is the tapping source and nothing in 2019 confirms it. The 4080 has eight bores; the table's 4 tapped holes per end are modelled in the four outer bores, which bore (+-10, +-30): the table does not say which four. Wrench holes: where they go in a multi-slot section is not shown (as row 2012)"
+note = "as rows 4010 and 4012. The 2019 alteration pages that p.2688 names (P.2862 and following) are not published as PDFs on MISUMI's catalog server (HTTP 404 on 2026-12-07), so the 2014 table is the tapping source and nothing in 2019 confirms it. The 4080 has eight bores; the table's 4 tapped holes per end are modeled in the four outer bores, which bore (+-10, +-30): the table does not say which four. Wrench holes: where they go in a multi-slot section is not shown (as row 2012)"
 
 [[dimension]]
 id = 6001
 item = "HFS5-2525 and HFS5-2550: the printed dimensions of the section"
-value = "25 x 25 and 25 x 50; slot 6 / 12 (mouth / cavity) and the 2 / 4 / 13 chain from the face to the opposite slot floor (lip 2 + 4 + core 13 = 19); 2525: 25 x 25 with one O6.8 bore; 2550: 25 x 50 with two O6.8 bores 12.5 either side of the centre (25 apart), 4-R1 corners"
+value = "25 x 25 and 25 x 50; slot 6 / 12 (mouth / cavity) and the 2 / 4 / 13 chain from the face to the opposite slot floor (lip 2 + 4 + core 13 = 19); 2525: 25 x 25 with one O6.8 bore; 2550: 25 x 50 with two O6.8 bores 12.5 either side of the center (25 apart), 4-R1 corners"
 source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550: 25, 12, 6, 2, 4, 13, 12.5, 25, 50, 4-R1, O6.8, 2-O6.8"
 page = "p.2688 (right-hand drawings)"
@@ -950,22 +962,22 @@ note = "every slot dimension is the same as on the 2020 to 4080 (ruling E: share
 [[dimension]]
 id = 6003
 item = "HFS5-2525 and HFS5-2550: the four corner hollows"
-value = "skin 1.3, outer round R1.5, lobe-tip rounds R0.5, wing line x + y = 17.488 (from the hollow centre), arm half width 1.0 with a semicircular end R1.0 whose centre is 8.226 along each axis; one value for both profiles"
+value = "skin 1.3, outer round R1.5, lobe-tip rounds R0.5, wing line x + y = 17.488 (from the hollow center), arm half width 1.0 with a semicircular end R1.0 whose center is 8.226 along each axis; one value for both profiles"
 source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550: the hollow at each outer corner (not dimensioned)"
 page = "p.2688 (the section drawings)"
 status = "measured"
-note = "measured from the vertex coordinates of the public vector page (pdfvec path walk, form XObjects included), at 0.001 mm, in the frame of the 25 x 25 square (the 2550 hollows sit in the end squares). Eight hollows measured: skin edges at 11.200 (sd 0.001), wing line 17.487 to 17.490, arm half width 0.993 to 1.004, lobe-tip rounds R0.5, outer round R1.5 (centre 9.7, 9.7), the semicircle end R1.000 with its centre 8.107 to 8.333 (scatter of the drawing: the cap tips lie 7.40 to 7.63): the mean 8.226 of both drawings is used. The drawn lines overshoot the arc starts by 0.1 to 0.19 mm (inside the 0.45 mm line), so the model closes the loops exactly. Drawn pocket areas 13.69 to 14.11, model 13.92. Not printed: the part text and not_guaranteed say so; matching the drawing again is not independent evidence Defined once, with the lobes of row 6004, in data/series-common.csv for the 2525 and 2550 (RULING E)."
+note = "measured from the vertex coordinates of the public vector page (pdfvec path walk, form XObjects included), at 0.001 mm, in the frame of the 25 x 25 square (the 2550 hollows sit in the end squares). Eight hollows measured: skin edges at 11.200 (sd 0.001), wing line 17.487 to 17.490, arm half width 0.993 to 1.004, lobe-tip rounds R0.5, outer round R1.5 (center 9.7, 9.7), the semicircle end R1.000 with its center 8.107 to 8.333 (scatter of the drawing: the cap tips lie 7.40 to 7.63): the mean 8.226 of both drawings is used. The drawn lines overshoot the arc starts by 0.1 to 0.19 mm (inside the 0.45 mm line), so the model closes the loops exactly. Drawn pocket areas 13.69 to 14.11, model 13.92. Not printed: the part text and not_guaranteed say so; matching the drawing again is not independent evidence Defined once, with the lobes of row 6004, in data/series-common.csv for the 2525 and 2550 (RULING E)."
 
 [[dimension]]
 id = 6004
 item = "HFS5-2525 and HFS5-2550: the lobed O6.8 bore"
-value = "bore O6.8 (printed) with four lobes R1.3 centred 5.185 from the axis on the diagonals, joined by necks 0.875 either side of the diagonal (half angle 14.9 degrees on the bore)"
+value = "bore O6.8 (printed) with four lobes R1.3 centered 5.185 from the axis on the diagonals, joined by necks 0.875 either side of the diagonal (half angle 14.9 degrees on the bore)"
 source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550: the bore with its four small holes (O6.8 printed)"
 page = "p.2688 (the section drawings)"
 status = "measured"
-note = "measured as for row 6003: the bore is one closed loop with the four lobes (areas 62.26 on the 2525 drawing and 61.79 on the 2550 drawing, model 62.10), lobe radii 1.291 to 1.305, centre distances 5.175 to 5.195, neck half widths 0.873 to 0.876; one value for both profiles (the two drawings show them alike). The drawn bore centre lies 0.16 mm off the outline centre (noise): the model is centred. The pink ring (stroke 1.98 pt) is the tapping marker, not geometry. Not printed Defined once in data/series-common.csv for the 2525 and 2550 (RULING E)."
+note = "measured as for row 6003: the bore is one closed loop with the four lobes (areas 62.26 on the 2525 drawing and 61.79 on the 2550 drawing, model 62.10), lobe radii 1.291 to 1.305, center distances 5.175 to 5.195, neck half widths 0.873 to 0.876; one value for both profiles (the two drawings show them alike). The drawn bore center lies 0.16 mm off the outline center (noise): the model is centered. The pink ring (stroke 1.98 pt) is the tapping marker, not geometry. Not printed Defined once in data/series-common.csv for the 2525 and 2550 (RULING E)."
 
 [[dimension]]
 id = 6005
@@ -975,7 +987,7 @@ source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550 and the table row HFS5 2525: Sectional Area 320, lx 1.71 x 10^4, ly 1.71 x 10^4"
 page = "p.2688 table row 2525"
 status = "published"
-note = "Method (solidcraft ruling D): (1) re-measure the drawn-only dimensions at higher precision: done at 0.001 mm (rows 6002 to 6004); the area stays 302.86. (2) Back-solve ONE drawn-only dimension within its uncertainty u: u = 0.225 mm (half the line, 0.566 pt = 0.450 mm at 1.2566 pt/mm). Moved alone to reach the printed 320 (exact area, Green over lines and arcs): corner-hollow skin +0.484, hollow arm end +1.511, hollow wing line +1.583, lobe centre distance -2.447, slot floor half width -0.635 (the shared 2.94: not moved for one profile, ruling E); the arm half width, the hollow rounds, the lobe radius and neck width and the lip tip round cannot reach it (the area peaks at 316 or less). Every needed change exceeds u (the nearest is +0.484, 2.2 u). (3) So it is a declared conflict, not a back-solve. The argument anyone can redo: reaching 319.5 takes 16.64 mm2 more material, no material lies nearer the centre than the bore wall at 3.40 mm, so Ix + Iy rises by at least 16.64 x 3.40^2 = 192 mm4 while ours (34358) is already 58 above the highest sum the printed 1.71 x 10^4 each allow (34300). The printed mass 0.81 corresponds to about 299 mm2 (296.6 to 301.4 at 2.704 to 2.714 g/cm3), not to 320 (0.867 kg/m): ours is 0.8208 kg/m (0.0058 above the printed rounding 0.815), so the mass row is declared with the area; the moments are 17179 against 17100 (29 above the printed rounding 17050 to 17150, inside the 1 % band), declared with it (moments rule). The 2525 is left out of the density back-solve. Nothing was changed to make a row pass"
+note = "Method (solidcraft ruling D): (1) re-measure the drawn-only dimensions at higher precision: done at 0.001 mm (rows 6002 to 6004); the area stays 302.86. (2) Back-solve ONE drawn-only dimension within its uncertainty u: u = 0.225 mm (half the line, 0.566 pt = 0.450 mm at 1.2566 pt/mm). Moved alone to reach the printed 320 (exact area, Green over lines and arcs): corner-hollow skin +0.484, hollow arm end +1.511, hollow wing line +1.583, lobe center distance -2.447, slot floor half width -0.635 (the shared 2.94: not moved for one profile, ruling E); the arm half width, the hollow rounds, the lobe radius and neck width and the lip tip round cannot reach it (the area peaks at 316 or less). Every needed change exceeds u (the nearest is +0.484, 2.2 u). (3) So it is a declared conflict, not a back-solve. The argument anyone can redo: reaching 319.5 takes 16.64 mm2 more material, no material lies nearer the center than the bore wall at 3.40 mm, so Ix + Iy rises by at least 16.64 x 3.40^2 = 192 mm4 while ours (34358) is already 58 above the highest sum the printed 1.71 x 10^4 each allow (34300). The printed mass 0.81 corresponds to about 299 mm2 (296.6 to 301.4 at 2.704 to 2.714 g/cm3), not to 320 (0.867 kg/m): ours is 0.8208 kg/m (0.0058 above the printed rounding 0.815), so the mass row is declared with the area; the moments are 17179 against 17100 (29 above the printed rounding 17050 to 17150, inside the 1 % band), declared with it (moments rule). The 2525 is left out of the density back-solve. Nothing was changed to make a row pass"
 
 [[dimension]]
 id = 6006
@@ -989,7 +1001,7 @@ note = "cavity measured from the vertex coordinates (12 vertices, no rounds): ro
 
 [[dimension]]
 id = 6007
-item = "HFS5-2525 and HFS5-2550 table values: mass per metre, sectional area, moments of inertia"
+item = "HFS5-2525 and HFS5-2550 table values: mass per meter, sectional area, moments of inertia"
 value = "2525: 0.81 kg/m; 320 mm2; lx = ly = 1.71 x 10^4 mm4. 2550: 1.36 kg/m; 503 mm2; lx = 2.97 x 10^4, ly = 12.74 x 10^4 mm4"
 source = ["S31"]
 source_text = "S31 p.2688 table Configurable Length Extrusions rows HFS5 2525, 2550 (and HFSB5 2525, 2550, the same values) and the Fixed Length table (KHFS5, KHFSB5)"
@@ -1005,7 +1017,7 @@ source = ["S2"]
 source_text = "S2 p.757 table row \"HFS5/NFS5/CAF5/HFSY5 2525: M8 Depth 24, 1 tapped hole per end; 2550: M8 Depth 24, 2 tapped holes\"; the notes table: 5 series square 25 standard tap depth 24"
 page = "2014 p.2-757 tapping table"
 status = "published"
-note = "from the 2014 catalogue (read as an image); the 2019 alteration pages P.2862 to 2875 are not published as PDFs (HTTP 404), so no 2019 page confirms it. M8 is consistent with the printed O6.8 pilot bore (the tap drill). Heli-coil (M5 depth 10) is not modelled. The modelled hole is the printed pilot bore; each of its four arcs between the lobes carries one thread feature (solid.thread takes one face with single_face_selection); the thread itself is cosmetic. Wrench holes: where they go on a 25 section is not shown, so they are refused as not modelled"
+note = "from the 2014 catalog (read as an image); the 2019 alteration pages P.2862 to 2875 are not published as PDFs (HTTP 404), so no 2019 page confirms it. M8 is consistent with the printed O6.8 pilot bore (the tap drill). Heli-coil (M5 depth 10) is not modeled. The modeled hole is the printed pilot bore; each of its four arcs between the lobes carries one thread feature (solid.thread takes one face with single_face_selection); the thread itself is cosmetic. Wrench holes: where they go on a 25 section is not shown, so they are refused as not modeled"
 
 [[dimension]]
 id = 7001
@@ -1015,7 +1027,7 @@ source = ["S34"]
 source_text = "S34 p.571 drawing HFS6-3030: \"4-R2\""
 page = "p.571 drawing"
 status = "labelled"
-note = "labelled. A 6 series value of its own in data/series-common.csv (corner_r6); the 5 series 4-R1 is not used (RULING E)."
+note = "labeled. A 6 series value of its own in data/series-common.csv (corner_r6); the 5 series 4-R1 is not used (RULING E)."
 
 [[dimension]]
 id = 7002
@@ -1025,7 +1037,7 @@ source = ["S34"]
 source_text = "S34 p.571 drawing HFS6-3030: \"30\", \"30\", \"8\", \"2\", \"16.5\", \"7\", \"12\""
 page = "p.571 drawing"
 status = "labelled"
-note = "labelled. 6 series values of data/series-common.csv (mouth6, lip6, cavity6, depth6, core6), each written once for the 6 series. The floor is 6 from the centre (core 12 / 2), which the 4 slots share."
+note = "labeled. 6 series values of data/series-common.csv (mouth6, lip6, cavity6, depth6, core6), each written once for the 6 series. The floor is 6 from the center (core 12 / 2), which the 4 slots share."
 
 [[dimension]]
 id = 7003
@@ -1039,13 +1051,13 @@ note = "measured to 0.001 mm: the floor half width is the one drawn-only dimensi
 
 [[dimension]]
 id = 7004
-item = "HFS6-3030: the centre bore"
-value = "O6.8, centred; a plain bore (tapped M8 on a tapped end, row 7006)"
+item = "HFS6-3030: the center bore"
+value = "O6.8, centered; a plain bore (tapped M8 on a tapped end, row 7006)"
 source = ["S34"]
 source_text = "S34 p.571 drawing HFS6-3030: \"O6.8\""
 page = "p.571 drawing"
 status = "labelled"
-note = "labelled. bore_d6 in data/series-common.csv; the ISO tap drill of M8."
+note = "labeled. bore_d6 in data/series-common.csv; the ISO tap drill of M8."
 
 [[dimension]]
 id = 7005
@@ -1060,22 +1072,22 @@ note = "published figures against the section built from the printed dimensions 
 [[dimension]]
 id = 7006
 item = "HFS6-3030: end tapping"
-value = "M8, depth 24, one tapped hole per end (the O6.8 centre bore); the four corner holes are not tapped"
+value = "M8, depth 24, one tapped hole per end (the O6.8 center bore); the four corner holes are not tapped"
 source = ["S2"]
 source_text = "S2 p.757 table row \"6 Series 3030 (HFS6 ... P.571): M8 Depth 24\""
 page = "2014 p.2-757 tapping table"
 status = "published"
-note = "from the 2014 catalogue (read as an image). Heli-coil end tapping (M5 depth 10) is not modelled. The thread is the cosmetic thread of the proof threads, on the centre bore only (tap_thread6, tap_depth6 in data/series-common.csv)."
+note = "from the 2014 catalog (read as an image). Heli-coil end tapping (M5 depth 10) is not modeled. The thread is the cosmetic thread of the proof threads, on the center bore only (tap_thread6, tap_depth6 in data/series-common.csv)."
 
 [[dimension]]
 id = 7007
 item = "HFS6-3030: the four corner holes"
-value = "four O4.2 holes, 23.2 apart (centres at +-11.6 on both axes), through the whole length"
+value = "four O4.2 holes, 23.2 apart (centers at +-11.6 on both axes), through the whole length"
 source = ["S34"]
 source_text = "S34 p.571 drawing HFS6-3030: \"4-O4.2\", \"23.2\""
 page = "p.571 drawing"
 status = "labelled"
-note = "labelled. The drawing places the centres at 11.625 (vector outline); the printed 23.2 wins over the drawn value (the difference 0.025 is inside u = 0.2385). These holes belong to this profile, not to the 6 series: the 3060 page has none, so they are in data/profiles.csv, not in series-common.csv. Untapped on a tapped end."
+note = "labeled. The drawing places the centers at 11.625 (vector outline); the printed 23.2 wins over the drawn value (the difference 0.025 is inside u = 0.2385). These holes belong to this profile, not to the 6 series: the 3060 page has none, so they are in data/profiles.csv, not in series-common.csv. Untapped on a tapped end."
 
 [[dimension]]
 id = 7008
@@ -1085,28 +1097,28 @@ source = ["S34"]
 source_text = "S34 p.571 type table (the A6N01SS-T5 material cell is merged over EFS6, HFS6, HFSB6, CAF6, HFSY6 and the others) and the Fixed Length Extrusions (1000mm) and (Effective Length 4000mm) tables"
 page = "p.571 type table and fixed length tables"
 status = "labelled"
-note = "labelled. The density is the pooled 2014 A6N01SS-T5 value (data/materials.csv): the 3030's printed one-decimal mass allows 2.553 to 2.853 and moves nothing (the pool is 2.704 g/cm3, 2.702 to 2.705)."
+note = "labeled. The density is the pooled 2014 A6N01SS-T5 value (data/materials.csv): the 3030's printed one-decimal mass allows 2.553 to 2.853 and moves nothing (the pool is 2.704 g/cm3, 2.702 to 2.705)."
 
 [[dimension]]
 id = 7009
-item = "HFS6-3030: valid codes that are refused as not modelled"
-value = "NEFS6, NEFSB6, GFS6, light and flat-sided sections remain refused; only US-listed EFS6-30300 is modelled (rows 9101-9103)"
+item = "HFS6-3030: valid codes that are refused as not modeled"
+value = "NEFS6, NEFSB6, GFS6, light and flat-sided sections remain refused; only US-listed EFS6-30300 is modeled (rows 9101-9103)"
 source = ["S2"]
 source_text = "S2 p.757 tapping table (the 6 series sizes it lists); S34 p.571 type table; S36 p.576 (30300), p.579 (5050, 50100, 100100 type table)"
 page = "p.571, p.757"
 status = "published"
-note = "recorded so that nothing is guessed: each is a valid catalogue code whose section this generator has not read; the checker and the code reader refuse it as not modelled (NOT_YET / OTHER_TYPES in src/ext.py)."
+note = "recorded so that nothing is guessed: each is a valid catalog code whose section this generator has not read; the checker and the code reader refuse it as not modeled (NOT_YET / OTHER_TYPES in src/ext.py)."
 
 
 [[dimension]]
 id = 7010
 item = "HFS6-3030: the slot floor"
-value = "a flat floor: two collinear segments, no centre groove"
+value = "a flat floor: two collinear segments, no center groove"
 source = ["S34"]
 source_text = "S34 p.571 drawing HFS6-3030 (vertex coordinates of the vector outline)"
 page = "p.571 drawing"
 status = "measured"
-note = "measured. The 2019 US 'Slot Bottom Details' (0.3 deep at 120 degrees) are on the 5 series pages of another edition; this 2014 6 series page prints no groove, so none is modelled (groove_d6, groove_w6, groove_angle6 = 0 in data/series-common.csv)."
+note = "measured. The 2019 US 'Slot Bottom Details' (0.3 deep at 120 degrees) are on the 5 series pages of another edition; this 2014 6 series page prints no groove, so none is modeled (groove_d6, groove_w6, groove_angle6 = 0 in data/series-common.csv)."
 
 [[dimension]]
 id = 7011
@@ -1116,7 +1128,7 @@ source = ["S36"]
 source_text = "S36 p.573 drawing HFS6-3060 (\"60\", \"30\", \"15\", \"2-O6.8\", \"4-R2\", the slot numbers), p.576 drawings HFS6-3090 and HFS6-30120 (\"3-O6.8\", \"4-O6.8\", \"4-R2\"), p.575 drawing HFS6-6060 (\"4-O6.8\", \"4-R2\") and p.577 drawings HFS6-6090 and HFS6-60120 (\"4-O6.8\", \"4-R2\")"
 page = "p.573, p.575, p.576 and p.577 drawings"
 status = "labelled"
-note = "labelled. The slot, the corner round and the bore diameter are the 6 series values of data/series-common.csv (RULING E: they apply to these profiles too); the section size is in data/profiles.csv. The bores are this profile's own (positions from the drawings: 15 from the centre on the 3060, 30 pitch on the 3090 and 30120, the 15 / 30 / 45 stations of the 6 series 60 mm sizes)."
+note = "labeled. The slot, the corner round and the bore diameter are the 6 series values of data/series-common.csv (RULING E: they apply to these profiles too); the section size is in data/profiles.csv. The bores are this profile's own (positions from the drawings: 15 from the center on the 3060, 30 pitch on the 3090 and 30120, the 15 / 30 / 45 stations of the 6 series 60 mm sizes)."
 
 [[dimension]]
 id = 7012
@@ -1126,7 +1138,7 @@ source = ["S36"]
 source_text = "S36 drawings: \"53.25\" along the 3060 (p.573 HFS6-3060), \"83.2\" along the 3090 and \"113.2\" along the 30120 (p.576), \"53.2\", \"83.2\" and \"113.2\" with \"4-O4.2\" on the 6090 and 60120 (p.577); the 23.2 across of the 30 mm sizes is printed on the 3030 (S34 p.571 \"4-O4.2\", \"23.2\") and on the HFSF6-3060 drawing (p.573); vector outline: circles of diameter 4.200 at +-11.625 across and 3.375 from the end faces"
 page = "p.573, p.576 and p.577 drawings"
 status = "labelled"
-note = "printed spacing where a page prints it, else the 3030's 23.2 across. The drawings read 11.625 / 26.625 / 41.625 / 56.625: 0.025 off each printed 23.2 / 53.2 centre (inside u = 0.24 mm for the 0.567 pt line) and exactly the printed 53.25 of the 3060. The diameter 4.2 is the 3030's printed one (4.200 drawn). Untapped on a tapped end (the pages' M5 depth 10 column is not read)."
+note = "printed spacing where a page prints it, else the 3030's 23.2 across. The drawings read 11.625 / 26.625 / 41.625 / 56.625: 0.025 off each printed 23.2 / 53.2 center (inside u = 0.24 mm for the 0.567 pt line) and exactly the printed 53.25 of the 3060. The diameter 4.2 is the 3030's printed one (4.200 drawn). Untapped on a tapped end (the pages' M5 depth 10 column is not read)."
 
 [[dimension]]
 id = 7013
@@ -1136,7 +1148,7 @@ source = ["S36"]
 source_text = "S36 p.573, p.575, p.576 and p.577 drawings (vertex coordinates of the vector outline; scale 0.8881 pt per mm on the 3060, 0.7476 on the 3090, 0.7569 on the 30120, 1.0385 on the 6060, 1.0450 on the 6090 and 1.0447 on the 60120, set from the printed section sizes; stroke 0.567 pt)"
 page = "p.573, p.575, p.576 and p.577 drawings"
 status = "measured"
-note = "measured, not dimensioned. The model's outline matches the drawn one to 0.004 mm (the outer loop) and 0.14 mm at most (the cavities, half a line width); the one value shared by the sizes is the web 2.0 (RULING E). Nothing is back-solved: the web that would close the 3090 and the 30120 (1.95) opens the 3060 and the 6060, and the one that closes the 6090 (about 1.88) opens the 60120, so no one web fits every size (data/conflicts.csv, rows 3090 area, 6090 area, 30120 mass and 6060 mass). The 60120's central cavity is drawn off the centre line: its bore-core arc centres are at y = -16.124 and +16.500 and its core walls at -11.786 and +12.154, so the cavity's centre is 0.188 mm above the section's. That is 0.69 u, with u = 0.272 mm (half the 0.567 pt line at 1.0447 pt/mm = 0.271 mm, plus 0.001 mm of scale error: the width and height scales agree to 0.003 %), and each wall is 0.184 mm (0.68 u) from the mirror-symmetric position; a real extrusion of this kind is symmetric, so the cavity is modelled centred: the mirrored walls take the mean of the two drawn magnitudes (core walls +-11.970, the walls beside the cores +-13.8145, arc centres +-16.312, the 45 degree walls 20.213 from the centre, the value the slot-flank offset gives on the upper side). The drawing's offset is within its uncertainty. The section's centroid is 0.016 mm off centre."
+note = "measured, not dimensioned. The model's outline matches the drawn one to 0.004 mm (the outer loop) and 0.14 mm at most (the cavities, half a line width); the one value shared by the sizes is the web 2.0 (RULING E). Nothing is back-solved: the web that would close the 3090 and the 30120 (1.95) opens the 3060 and the 6060, and the one that closes the 6090 (about 1.88) opens the 60120, so no one web fits every size (data/conflicts.csv, rows 3090 area, 6090 area, 30120 mass and 6060 mass). The 60120's central cavity is drawn off the center line: its bore-core arc centers are at y = -16.124 and +16.500 and its core walls at -11.786 and +12.154, so the cavity's center is 0.188 mm above the section's. That is 0.69 u, with u = 0.272 mm (half the 0.567 pt line at 1.0447 pt/mm = 0.271 mm, plus 0.001 mm of scale error: the width and height scales agree to 0.003 %), and each wall is 0.184 mm (0.68 u) from the mirror-symmetric position; a real extrusion of this kind is symmetric, so the cavity is modeled centered: the mirrored walls take the mean of the two drawn magnitudes (core walls +-11.970, the walls beside the cores +-13.8145, arc centers +-16.312, the 45 degree walls 20.213 from the center, the value the slot-flank offset gives on the upper side). The drawing's offset is within its uncertainty. The section's centroid is 0.016 mm off center."
 
 [[dimension]]
 id = 7014
@@ -1156,24 +1168,24 @@ source = ["S2"]
 source_text = "S2 p.757 table rows \"6 Series 3060 (HFS6 ... P.573): M8 Depth 24\" and the rows of the 3090 and 30120 (P.576), 6060 (P.575), 6090 and 60120 (P.577); holes per end: 3060 2, 3090 3, 30120 4, 6060 4, 6090 4, 60120 4"
 page = "2014 p.2-757 tapping table"
 status = "published"
-note = "from the 2014 catalogue (read as an image). The page's M5 depth 10 column (the corner holes) is not modelled. tap_thread6 and tap_depth6 in data/series-common.csv apply to these profiles too. On the 6060 and 6090 the tapped bore is the keyhole arc of the cavity outline (one face per bore and end, 285 and 291 degrees): the thread point lies on the arc, on the side away from the slit."
+note = "from the 2014 catalog (read as an image). The page's M5 depth 10 column (the corner holes) is not modeled. tap_thread6 and tap_depth6 in data/series-common.csv apply to these profiles too. On the 6060 and 6090 the tapped bore is the keyhole arc of the cavity outline (one face per bore and end, 285 and 291 degrees): the thread point lies on the arc, on the side away from the slit."
 
 [[dimension]]
 id = 7016
 item = "the 6 series sizes of S36: the types, material and fixed lengths"
 value = "3060 and 6060: HFS6 clear anodize, HFSB6 black anodize, CAF6 clear coating; 3090, 30120, 6090 and 60120: HFS6 only; all A6N01SS-T5; fixed lengths: KHFS6 3060 1000 and 4000, KHFSB6 and KCAF6 3060 4000, KHFS6 / KHFSB6 / KCAF6 6060 4000, KHFS6 3090, 30120, 6090 and 60120 4000"
 source = ["S36"]
-source_text = "S36 type tables (p.573: HFS6, HFSB6, CAF6 beside the types not modelled; p.575: NFS6, NFSB6, NFSF6, HFS6, HFS#6, HFSB6, CAF6; p.576: NEFS6, EFS6, HFS6, EFSB6; p.577: NEFS6, HFS6) and Fixed Length tables (p.573 1000 mm: KHFS6 3060 only; the 4000 mm tables)"
+source_text = "S36 type tables (p.573: HFS6, HFSB6, CAF6 beside the types not modeled; p.575: NFS6, NFSB6, NFSF6, HFS6, HFS#6, HFSB6, CAF6; p.576: NEFS6, EFS6, HFS6, EFSB6; p.577: NEFS6, HFS6) and Fixed Length tables (p.573 1000 mm: KHFS6 3060 only; the 4000 mm tables)"
 page = "p.573, p.575, p.576 and p.577 type and fixed length tables"
 status = "labelled"
-note = "labelled. HFSY6 is not in these tables, so HFSY6-3060 and the others are refused as not sold; HFSB6 and CAF6 are not sold in the 3090, 30120, 6090 and 60120."
+note = "labeled. HFSY6 is not in these tables, so HFSY6-3060 and the others are refused as not sold; HFSB6 and CAF6 are not sold in the 3090, 30120, 6090 and 60120."
 
 [[dimension]]
 id = 7017
 item = "HFS6-5050: the half width of the bores' notches (RULING D back-solve)"
 value = "drawn 0.987 mm from the notch axis (0.981 to 0.993 over the twelve notches, mean of the orbit), used 1.051 mm (the notch 2.10 wide against the drawn 1.97)"
 source = ["S36"]
-source_text = "S36 p.579 drawing HFS6-5050 (the vector outline of the four bore loops: each bore is a circle O6.8 with three notches whose walls run on the bore's diagonals, tip flat 5.48 from the bore axis, tip corners R0.5, junction fillets R0.3 with the bore; the fourth side faces the centre and is the chamber's wall)"
+source_text = "S36 p.579 drawing HFS6-5050 (the vector outline of the four bore loops: each bore is a circle O6.8 with three notches whose walls run on the bore's diagonals, tip flat 5.48 from the bore axis, tip corners R0.5, junction fillets R0.3 with the bore; the fourth side faces the center and is the chamber's wall)"
 page = "p.579"
 status = "derived"
 note = "the one drawn-only value of the 5050 moved to meet a printed figure. The section from the drawing and the series values has 860.42 mm2 with the drawn notch (+0.40 %, 0.85 mm2 above the 0.3 % band's upper edge 859.57 of the printed 857; mass 2.327 against 2.32 printed). The notch half width is the value that moves the area without moving any other drawn number: 0.064 mm per side takes the area to 857.00 (mass 2.317, Ix = Iy = 216527 against 216000 printed, +0.24 %), 0.21 u (u = 0.30 mm, half the 0.595 mm line width of the 0.51 pt outline at 0.857 pt/mm). No other drawn value is touched (the chamber walls, the tip distance 5.48 and the rounds stay as read); the shared series values are never moved (RULING E)."
@@ -1181,12 +1193,12 @@ note = "the one drawn-only value of the 5050 moved to meet a printed figure. The
 [[dimension]]
 id = 7018
 item = "the 6 series sizes 5050, 50100, 100100 and 606030 of S36: the sections and their drawn-only values"
-value = "read from the fill outlines of the drawings (the outer loop and every chamber, bore loop and hole; scale 0.857, 0.8625, 0.8615 and 0.8333 pt/mm from the printed 50, 100, 100 and 60), recentred on the outer loop's bounding box and symmetrised: D4 on the 5050 (orbit deviation 0.03 mm at most), D2 on the 50100 (0.20) and the 100100 (0.19, the drawing's two axes differ: its wall between the slots lies 43.3 from the centre across the sides and 44.9 across the top and bottom), the diagonal mirror on the 606030 (0.04); the outer loops are the series slot on the printed faces (5050: 4 faces, 2 slots each at +-10; 50100: 2 and 4 slots at +-10 and +-15, +-35; 100100: 4 slots at +-15 and +-35 on each face; 606030: six faces, 8 slots, 5-R2 and the inside R0.3)"
+value = "read from the fill outlines of the drawings (the outer loop and every chamber, bore loop and hole; scale 0.857, 0.8625, 0.8615 and 0.8333 pt/mm from the printed 50, 100, 100 and 60), recentred on the outer loop's bounding box and symmetrized: D4 on the 5050 (orbit deviation 0.03 mm at most), D2 on the 50100 (0.20) and the 100100 (0.19, the drawing's two axes differ: its wall between the slots lies 43.3 from the center across the sides and 44.9 across the top and bottom), the diagonal mirror on the 606030 (0.04); the outer loops are the series slot on the printed faces (5050: 4 faces, 2 slots each at +-10; 50100: 2 and 4 slots at +-10 and +-15, +-35; 100100: 4 slots at +-15 and +-35 on each face; 606030: six faces, 8 slots, 5-R2 and the inside R0.3)"
 source = ["S36"]
 source_text = "S36 p.579 drawings HFS6-5050, HFS6-50100 and HFS6-100100, p.578 drawing HFS6-606030 (labels: 4-O6.8, 4-R2, 15/20/15; 8-O6.8, 15/20/30/20/15; 4-O6.8; 3-O6.8, 5-O4.2 23.2 apart, 5-R2, R0.3, 12, 2, 15/30/15) and their vector outlines"
 page = "p.578, p.579"
 status = "measured"
-note = "measured, not dimensioned, except the printed numbers. Drawn-only: every chamber wall, arm, round and nook (rows of data/shape.csv, status measured), the 5050's notch tip distance 5.48 and rounds R0.5 and R0.3, the 50100's keyhole nooks; printed beats drawn: the bores are O6.8 where the drawn circles read 6.77 (the 100100: 6.6 to 6.8), the 606030's five O4.2 holes sit 3.4 from the faces (23.2 apart) where the drawing reads 3.5. The 12 printed on the 606030 is the lip to lip width of the slot (8 + 2 + 2), the 2 the web. The chamber of the 5050 is the 6060's R6 bore core about each bore with walls 4 from the centre and the 45 degree arms at the series web 2.0 from the slot flanks; the 50100's and the 100100's chambers are read as drawn with the series web where the walls run parallel to a slot flank (F rows)."
+note = "measured, not dimensioned, except the printed numbers. Drawn-only: every chamber wall, arm, round and nook (rows of data/shape.csv, status measured), the 5050's notch tip distance 5.48 and rounds R0.5 and R0.3, the 50100's keyhole nooks; printed beats drawn: the bores are O6.8 where the drawn circles read 6.77 (the 100100: 6.6 to 6.8), the 606030's five O4.2 holes sit 3.4 from the faces (23.2 apart) where the drawing reads 3.5. The 12 printed on the 606030 is the lip to lip width of the slot (8 + 2 + 2), the 2 the web. The chamber of the 5050 is the 6060's R6 bore core about each bore with walls 4 from the center and the 45 degree arms at the series web 2.0 from the slot flanks; the 50100's and the 100100's chambers are read as drawn with the series web where the walls run parallel to a slot flank (F rows)."
 
 [[dimension]]
 id = 7019
@@ -1199,13 +1211,13 @@ status = "published"
 note = "published figures against the section built from the drawings and the series values. The 5050 meets all four (area by the ruling-D back-solve of row 7017: Ix = Iy +0.24 %). The 50100 meets its area, both moments and, with no back-solve, everything but the mass (area +0.06 %, smaller moment +0.44 %, larger +0.01 %; mass 4.367 against 4.36, 0.002 above the printed rounding: declared in data/conflicts.csv; the drawing is mirror symmetric to 0.08 mm, the first reading of its nooks was not and, being 1.3 mm2 smaller, met the mass band). The 100100 does not: area -11.13 %, moments -9.4 % and -7.0 %, mass 4.909 against 5.52; the chamber walls would have to move 0.64 mm everywhere (2.1 u), so the area, mass and moments rows are declared source conflicts (data/conflicts.csv). The 606030's area is +0.76 % (870.56; the drawing's own filled area is 857.29, -0.78 %, and the printed 864 lies between) and its mass 2.354 against 2.33, declared conflicts; its moments are met (+0.52 %). The density stays 2.704 g/cm3: the pool is the 2040, 3030, 3060, 30120, 6060, 60120, 5050 and 50100 (2.702 to 2.705); the 100100 and 606030 have declared area conflicts and are left out (the 606030's own printed figures would have narrowed the range to 2.702 to 2.704 and moved the value to 2.703). The 5050 tapped holes are the bores' three arcs each (twelve thread features per end)."
 
 [[note]]
-text = "\"Labelled\" = printed as a number on the drawing. \"Measured\" = read from the vertex coordinates of the"
+text = "\"Labeled\" = printed as a number on the drawing. \"Measured\" = read from the vertex coordinates of the"
 
 [[note]]
 text = "vector outline of that same drawing (public page, no CAD file), accuracy about 0.05 mm, rounded to the"
 
 [[note]]
-text = "nearest 0.1 mm that is consistent with the labelled dimensions."
+text = "nearest 0.1 mm that is consistent with the labeled dimensions."
 
 [[note]]
 text = "Source count for the MISUMI generator: 105 dimension rows (6 documents counting S4 below)."
@@ -1213,12 +1225,12 @@ text = "Source count for the MISUMI generator: 105 dimension rows (6 documents c
 [[dimension]]
 id = 6101
 item = "HFS30A5-20, HFS45A5-20, HFS60A5-20: the printed dimensions"
-value = "base 20 wide; base to the bore axis 10; 30 / 45 / 60 degrees between the two slot faces; the slot face 10 to the slot centre line and 20 long; 30A left wall 2; 4-R1; bores O4.2 (2-O4.2 on the 30A and 45A, one bore on the 60A); reference (8.26) and 10 / 3.5 (30A), (7.1) and 10 / 3 (45A)"
+value = "base 20 wide; base to the bore axis 10; 30 / 45 / 60 degrees between the two slot faces; the slot face 10 to the slot center line and 20 long; 30A left wall 2; 4-R1; bores O4.2 (2-O4.2 on the 30A and 45A, one bore on the 60A); reference (8.26) and 10 / 3.5 (30A), (7.1) and 10 / 3 (45A)"
 source = ["S33"]
 source_text = "S33 p.2689 drawings HFS30A5-20, HFS45A5-20, HFS60A5-20: \"30 deg\" / \"45 deg\" / \"60 deg\", \"10\", \"20\", \"10 and 3.5\" / \"10 and 3\" along the base, \"(8.26)\" / \"(7.1)\", \"2\", \"4-R1\", \"2-O4.2\", \"O4.2\""
 page = "p.2689 drawings HFS30A5-20, HFS45A5-20, HFS60A5-20"
 status = "labelled"
-note = "labelled. Each section is built in the frame of its first bore (the one with the tapping ring), with the base face 10 below it and the base slot centred on it. The drawings print no overall size: the width and height are those of the outline built from the printed numbers"
+note = "labeled. Each section is built in the frame of its first bore (the one with the tapping ring), with the base face 10 below it and the base slot centered on it. The drawings print no overall size: the width and height are those of the outline built from the printed numbers"
 
 [[dimension]]
 id = 6102
@@ -1238,7 +1250,7 @@ source = ["S33"]
 source_text = "S33 p.2689 drawing HFS5-404020: \"5-R1\", \"20\", \"2-O4.2\", \"40\" with \"10 / 20 / 10\", \"8\", \"R0.3\", \"8\", \"20\", \"2\", \"10 / 20 / 10 and 40\""
 page = "p.2689 drawing HFS5-404020"
 status = "labelled"
-note = "labelled. The L is two 20 wide legs (the left column and the bottom row) closed by a diagonal web; it has eight slots as drawn (two on the bottom, one on the right of the lower leg, one on the top of the lower leg, one on the right of the upper block, one on the top and two on the left)"
+note = "labeled. The L is two 20 wide legs (the left column and the bottom row) closed by a diagonal web; it has eight slots as drawn (two on the bottom, one on the right of the lower leg, one on the top of the lower leg, one on the right of the upper block, one on the top and two on the left)"
 
 [[dimension]]
 id = 6104
@@ -1253,22 +1265,22 @@ note = "measured (tier 2). The two bores are separate circles; the cavity loop h
 [[dimension]]
 id = 6105
 item = "HFSR5-404020: the printed dimensions and the cavities"
-value = "as the 404020 but the outer corner of the square is the arc R20 (printed) about its centre, 4-R1, R0.3; two cavities (R18 inner arc, wall 2.0 drawn) split by a 1.5 diagonal web (drawn)"
+value = "as the 404020 but the outer corner of the square is the arc R20 (printed) about its center, 4-R1, R0.3; two cavities (R18 inner arc, wall 2.0 drawn) split by a 1.5 diagonal web (drawn)"
 source = ["S33"]
 source_text = "S33 p.2689 drawing HFSR5-404020: \"4-R1\", \"40\" with \"10 / 20 / 10\", \"2-O4.2\", \"R0.3\", \"R20\", \"8\", \"20\", \"8\""
 page = "p.2689 drawing HFSR5-404020"
 status = "labelled"
-note = "labelled for R20, 4-R1, the 40 and the cores 8; the R18 inner arc, the web 1.5 and the rounds R0.5 are measured"
+note = "labeled for R20, 4-R1, the 40 and the cores 8; the R18 inner arc, the web 1.5 and the rounds R0.5 are measured"
 
 [[dimension]]
 id = 6106
 item = "HFSR5-2020: the printed dimensions and the cavity"
-value = "20 x 20; R15 arc (centre 5 right of and 5 below the centre of the square, tangent to the top and left faces); wall 1 (so the inner arc is R14); O3.3 centre bore; 3-R1; the bore is part of the cavity loop (R3.5 boss, radial opening sides, R0.3 rounds, as drawn)"
+value = "20 x 20; R15 arc (center 5 right of and 5 below the center of the square, tangent to the top and left faces); wall 1 (so the inner arc is R14); O3.3 center bore; 3-R1; the bore is part of the cavity loop (R3.5 boss, radial opening sides, R0.3 rounds, as drawn)"
 source = ["S33"]
 source_text = "S33 p.2689 drawing HFSR5-2020: \"R15\", \"O3.3\", \"1\", \"3-R1\", \"10 and 10, 20\" along the bottom and the right"
 page = "p.2689 drawing HFSR5-2020"
 status = "labelled"
-note = "labelled for R15, O3.3, the wall 1, 3-R1 and the 20 x 20; the boss R3.5, the opening and its rounds are measured. The page rings the O3.3 bore for tapping: the tap size is on the alteration pages (not available), so tapping is refused here"
+note = "labeled for R15, O3.3, the wall 1, 3-R1 and the 20 x 20; the boss R3.5, the opening and its rounds are measured. The page rings the O3.3 bore for tapping: the tap size is on the alteration pages (not available), so tapping is refused here"
 
 [[dimension]]
 id = 6107
@@ -1288,7 +1300,7 @@ source = ["S33"]
 source_text = "S33 p.2689 product table \"Configurable Length Extrusions\" (Mass kg/m, Sectional Area mm2, Ix / Iy x 10^4 mm4) and the fixed length table (area and moments only)"
 page = "p.2689 product tables"
 status = "labelled"
-note = "labelled. The 45A and 60A share one merged cell for the Iy 0.92. Declared source conflicts against our sections are in data/conflicts.csv (404020 area and mass; 45A moments; R2020 area, mass and moments); the others agree within the printed rounding"
+note = "labeled. The 45A and 60A share one merged cell for the Iy 0.92. Declared source conflicts against our sections are in data/conflicts.csv (404020 area and mass; 45A moments; R2020 area, mass and moments); the others agree within the printed rounding"
 
 [[dimension]]
 id = 6109
@@ -1298,7 +1310,7 @@ source = ["S33"]
 source_text = "S33 p.2689 type table (Type, Material, Surface Treatment), \"L: 0.5 mm Inc., 50 to 4,000\", \"Fixed Length Extrusions (Effective Length 4,000 mm)\": KHFS30A5, KHFS45A5, KHFS60A5, KHFS5 404020, KHFSR5 2020"
 page = "p.2689 type table and fixed length table"
 status = "labelled"
-note = "labelled. The 2014 pages print the black anodize (HFSB5) and other treatments; this page prints none of them for these shapes, so none is offered"
+note = "labeled. The 2014 pages print the black anodize (HFSB5) and other treatments; this page prints none of them for these shapes, so none is offered"
 
 [[dimension]]
 id = 6110
@@ -1308,7 +1320,7 @@ source = ["S33"]
 source_text = "S33 p.2689 drawings (\"Red circle shows the position of tapping for alteration\") and S2 p.757 (the 2014 tapping table: M5 Depth 15 for the O4.2 bores)"
 page = "p.2689 drawings and p.757 table"
 status = "published"
-note = "the 2019 alteration pages (P.2862 and following) that p.2689 names are not published as PDFs on the MISUMI catalogue server (HTTP 404 on 2026-12-07), so the 2014 table is the tapping source and nothing in 2019 confirms it (as rows 5012 and 4012). The O3.3 bore of the R2020 is ringed too; its tap size is not known (M4 would be the ISO tap drill 3.3), so LTP / RTP / TPW are refused as not modelled on it"
+note = "the 2019 alteration pages (P.2862 and following) that p.2689 names are not published as PDFs on the MISUMI catalog server (HTTP 404 on 2026-12-07), so the 2014 table is the tapping source and nothing in 2019 confirms it (as rows 5012 and 4012). The O3.3 bore of the R2020 is ringed too; its tap size is not known (M4 would be the ISO tap drill 3.3), so LTP / RTP / TPW are refused as not modeled on it"
 
 [[dimension]]
 id = 6111
@@ -1338,7 +1350,7 @@ source = ["S35"]
 source_text = "S35 p.2690 'Material: A6N01SS-T5 Aluminum Alloy', 'Surface Treatment: Anodize', 'Milled and cut end surfaces are not anodized', the part number column HFSP5 and its size column"
 page = "p.2690 header, drawing block and product table"
 status = "labelled"
-note = "labelled. Every size is the section of the HFS5 product of the same size without the P (a printed instruction on the page: 'For detailed dimensions and shapes EXCEPT the slots on the milled surface, A and T dimensions, please refer to the drawing of the product of the below Part Number Without P. (For HFS5 series, refer to P.2686)'). The page has no K (fixed length) type and no other type: HFSP5 only"
+note = "labeled. Every size is the section of the HFS5 product of the same size without the P (a printed instruction on the page: 'For detailed dimensions and shapes EXCEPT the slots on the milled surface, A and T dimensions, please refer to the drawing of the product of the below Part Number Without P. (For HFS5 series, refer to P.2686)'). The page has no K (fixed length) type and no other type: HFSP5 only"
 
 [[dimension]]
 id = 8002
@@ -1348,7 +1360,7 @@ source = ["S35"]
 source_text = "S35 p.2690 product table column 'L 0.5 mm Increment' (100-3000), drawing 'L +-0.5'"
 page = "p.2690 product table and drawing"
 status = "labelled"
-note = "labelled. The HFS5 pages sell 50 to 4000 (S1 p.529): the milled product has its own range, so the reader uses data/params.csv l_min_milled / l_max_milled for HFSP5 and the HFS5 values for everything else. The page prints no high-precision cut (SC), no chamfer (CW) and no K length for HFSP5"
+note = "labeled. The HFS5 pages sell 50 to 4000 (S1 p.529): the milled product has its own range, so the reader uses data/params.csv l_min_milled / l_max_milled for HFSP5 and the HFS5 values for everything else. The page prints no high-precision cut (SC), no chamfer (CW) and no K length for HFSP5"
 
 [[dimension]]
 id = 8003
@@ -1358,7 +1370,7 @@ source = ["S35"]
 source_text = "S35 p.2690 product table, columns T and A"
 page = "p.2690 product table"
 status = "labelled"
-note = "labelled. T is the overall dimension across the two milled faces, A the width of a milled face (the drawings: 'T +-0.05' beside the section, 'A' under it). Each T is the size's dimension across the milled faces less 0.8: see 8004"
+note = "labeled. T is the overall dimension across the two milled faces, A the width of a milled face (the drawings: 'T +-0.05' beside the section, 'A' under it). Each T is the size's dimension across the milled faces less 0.8: see 8004"
 
 [[dimension]]
 id = 8004
@@ -1368,7 +1380,7 @@ source = ["S35"]
 source_text = "S35 p.2690 drawings (the blue marks on the top and bottom lips of each section; none on the sides); product table T"
 page = "p.2690 drawings and product table"
 status = "derived"
-note = "derived. The depth is not a printed number: it follows from the printed T of every size (size - T = 0.8 on all 16 rows, whichever axis the faces are on) and from the printed milled lip 1.6 (the HFS5 lip 2 less 0.4: row 8005). One value for the series (data/series-common.csv row mill_d, RULING E). The blue marks are drawn shorter than the flats: they mark the faces, not their extent, so the whole flat of each lip is milled (the section is cut by the plane T/2 from the centre)"
+note = "derived. The depth is not a printed number: it follows from the printed T of every size (size - T = 0.8 on all 16 rows, whichever axis the faces are on) and from the printed milled lip 1.6 (the HFS5 lip 2 less 0.4: row 8005). One value for the series (data/series-common.csv row mill_d, RULING E). The blue marks are drawn shorter than the flats: they mark the faces, not their extent, so the whole flat of each lip is milled (the section is cut by the plane T/2 from the center)"
 
 [[dimension]]
 id = 8005
@@ -1378,7 +1390,7 @@ source = ["S35"]
 source_text = "S35 p.2690 detailed view of slot on milled surface: '6', '12', '4', '1.6 +-0.2'"
 page = "p.2690 detailed view"
 status = "labelled"
-note = "labelled. 1.6 is the HFS5 lip 2 (S32 p.2686, S31 p.2688) less the milled depth 0.4, so the printed 1.6 agrees with the depth of 8004; the loader asserts it. The 4 is the cavity depth below the lip (the HFS5 slot depth 6 less the lip 2) and is unchanged by milling. The note beside the view ('Due to the extrusion tolerance, the thickness tolerance of the slot on the milled surface becomes as shown above, while T dimension tolerance is +-0.1') is recorded in 8006"
+note = "labeled. 1.6 is the HFS5 lip 2 (S32 p.2686, S31 p.2688) less the milled depth 0.4, so the printed 1.6 agrees with the depth of 8004; the loader asserts it. The 4 is the cavity depth below the lip (the HFS5 slot depth 6 less the lip 2) and is unchanged by milling. The note beside the view ('Due to the extrusion tolerance, the thickness tolerance of the slot on the milled surface becomes as shown above, while T dimension tolerance is +-0.1') is recorded in 8006"
 
 [[dimension]]
 id = 8006
@@ -1388,7 +1400,7 @@ source = ["S35"]
 source_text = "S35 p.2690 drawings 'T +-0.05', the note on the detailed view, '0.1 / 100 D', '6.3' marks"
 page = "p.2690 drawings"
 status = "labelled"
-note = "labelled. The two printed tolerances of T disagree (+-0.05 on the drawings, +-0.1 in the note on the slot detail). No geometry depends on them: the model is at the nominal T, and the part text states +-0.05 (the drawings') and names the note. Parallelism and roughness are not geometry and are not modelled"
+note = "labeled. The two printed tolerances of T disagree (+-0.05 on the drawings, +-0.1 in the note on the slot detail). No geometry depends on them: the model is at the nominal T, and the part text states +-0.05 (the drawings') and names the note. Parallelism and roughness are not geometry and are not modeled"
 
 [[dimension]]
 id = 8007
@@ -1398,7 +1410,7 @@ source = ["S35"]
 source_text = "S35 p.2690 product table, column 'Tapping (Refer to P.2864) Tap Shapes', and the example 'HFSP5 - 4040 - 800 - LTP'"
 page = "p.2690 product table and alteration example"
 status = "labelled"
-note = "labelled. The same threads as the HFS5 of the same section (S2 p.757): the tapped bores are the section's bores, which milling does not touch. The 5025 is the 2550 on its side (M8 Depth 24 on the page)"
+note = "labeled. The same threads as the HFS5 of the same section (S2 p.757): the tapped bores are the section's bores, which milling does not touch. The 5025 is the 2550 on its side (M8 Depth 24 on the page)"
 
 [[dimension]]
 id = 8008
@@ -1408,7 +1420,7 @@ source = ["S35"]
 source_text = "S35 p.2690 alteration table 'Specifications of Hole Size & Position' and the two part number examples"
 page = "p.2690 alteration table"
 status = "labelled"
-note = "labelled and not modelled. The page prints the diameters and the position range, not the depth of the counterbore or which walls the wrench hole passes, and its direction drawings ('Counterboring Direction' and 'Wrench Hole Machining Direction', one small picture per section) are too small to read a position or a face from. The codes are valid; the reader refuses them with a message that says so (nothing is guessed)"
+note = "labeled and not modeled. The page prints the diameters and the position range, not the depth of the counterbore or which walls the wrench hole passes, and its direction drawings ('Counterboring Direction' and 'Wrench Hole Machining Direction', one small picture per section) are too small to read a position or a face from. The codes are valid; the reader refuses them with a message that says so (nothing is guessed)"
 
 [[dimension]]
 id = 8009
@@ -1418,7 +1430,7 @@ source = ["S35"]
 source_text = "S35 p.2690 drawings 'Square Type', 'Rectangle Type (Horizontal)', 'Rectangle Type (Vertical)', 'L-Shaped Type'"
 page = "p.2690 drawings"
 status = "labelled"
-note = "labelled. The model keeps the axes of the HFS5 section it is cut from (section on its YZ plane, first axis across, second up) and mills the faces at the ends of T: for the six horizontal sizes T is therefore along the model's Y and A along Z. The part is the same whichever way it lies; the part text says which way. An open question for the reviewer"
+note = "labeled. The model keeps the axes of the HFS5 section it is cut from (section on its YZ plane, first axis across, second up) and mills the faces at the ends of T: for the six horizontal sizes T is therefore along the model's Y and A along Z. The part is the same whichever way it lies; the part text says which way. An open question for the reviewer"
 
 [[dimension]]
 id = 8010
@@ -1480,67 +1492,114 @@ id = 9101
 item = "EFS6 availability, material, lengths and totals"
 value = "EFS6-30300 only; A6N01SS-T5; configurable 50-4000 by 0.5; KEFS6 named in type table; fixed-length heading 4000 mm (product table lists KHFS6 only)"
 source = ["S41"]
-source_text = "MISUMI FA catalogue 2019 US p.2728; vector outline agrees with 2014 p.576 within line width"
+source_text = "MISUMI FA catalog 2019 US p.2728; vector outline agrees with 2014 p.576 within line width"
 page = "2019 (US) p.2728 type table, product table and vector section"
 status = "labelled"
-note = "Printed labels take precedence; measured components are not catalogue dimensions. No approximate dimensions or back-solves."
+note = "Printed labels take precedence; measured components are not catalog dimensions. No approximate dimensions or back-solves."
 
 [[dimension]]
 id = 9102
 item = "EFS6 measured reusable components"
 value = "Named chamber walls, roofs, bore reliefs and pocket circles are defined once in series-common.csv, with half-stroke uncertainty u; chamber-design6efs.csv places the supporting curves. Rounds use named radii; no traced endpoint coordinates and no back-solve. Numerical sweeps and drawing/table gaps are recorded by profile in src/proof.py CONFLICT_SWEEP."
 source = ["S41"]
-source_text = "MISUMI FA catalogue 2019 US p.2728; vector outline agrees with 2014 p.576 within line width"
+source_text = "MISUMI FA catalog 2019 US p.2728; vector outline agrees with 2014 p.576 within line width"
 page = "2019 (US) p.2728 type table, product table and vector section"
 status = "measured"
-note = "Printed labels take precedence; measured components are not catalogue dimensions. No approximate dimensions or back-solves."
+note = "Printed labels take precedence; measured components are not catalog dimensions. No approximate dimensions or back-solves."
 
 [[dimension]]
 id = 9103
 item = "EFS6 tapping"
 value = "M8 depth 24; ten bores per end on EFS6-30300; price-free end tapping only"
 source = ["S2"]
-source_text = "Supplied MISUMI FA catalogue 2014 pages only"
+source_text = "Supplied MISUMI FA catalog 2014 pages only"
 page = "p.757 Four-Side Slots EFS6 rows"
 status = "labelled"
-note = "Printed labels take precedence; measured components are not catalogue dimensions. No approximate dimensions or back-solves."
+note = "Printed labels take precedence; measured components are not catalog dimensions. No approximate dimensions or back-solves."
 
 [[source]]
 id = "S38"
 catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2722.pdf"
+sha256 = "62836bae4a9b5f4d8913948b541f55740067c351cc3712e8f361775a70cb7e1c"
 pages = "2722 and 2723, type and product tables and section drawings"
 
 [[source]]
 id = "S39"
 catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2724.pdf"
+sha256 = "2ebc23d61825bec0382fb03138c4a0e10b1d6170c7f772e7aa1d11b5ac187f57"
 pages = "2724 and 2725, type and product tables and section drawings"
 
 [[source]]
 id = "S40"
 catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2726.pdf"
+sha256 = "22ee1422e7ea7f5f1f139d77d77c515f8b493d248d6b3fd010924a5190ca0b8c"
 pages = "2726 and 2727, type and product tables and section drawings"
 
 [[source]]
 id = "S41"
 catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2728.pdf"
+sha256 = "0fcd7f3b651424996098e295561e3e4fef581598cefac2b0707c7b7262f0ef6f"
 pages = "2728 and 2729, type and product tables and section drawings"
 
 [[source]]
 id = "S42"
 catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2730.pdf"
+sha256 = "d6f3ea95f75bf5ddba490b2ea45b7634760f1e5677788dd7518802c37205c968"
 pages = "2730 and 2731, type and product tables and section drawings"
 
 [[dimension]]
 id = 9104
 item = "US-first EFS6 scope and source conflicts"
-value = "Use the newest US catalogue first for sizes and printed figures; older or other-region pages supply drawings only where the US page lacks them. EFS6 and EFSB6 3030, 3060, 3090, 30120 and 606030 are not sold on MISUMI US (2019 US catalogue)."
+value = "Use the newest US catalog first for sizes and printed figures; older or other-region pages supply drawings only where the US page lacks them. EFS6 and EFSB6 3030, 3060, 3090, 30120 and 606030 are not sold on MISUMI US (2019 US catalog)."
 source = ["S38", "S39", "S40", "S41", "S42"]
-source_text = "2019 US HFS6 type and product tables"
+source_text = "2019 US HFS6 type and product tables: S38 p.2722 (3030), p.2723 (3060); S39 p.2724 (3090 and 30120); S41 p.2729 (606030). Exclusions are recorded in data/not_sold.csv."
 page = "2722-2731"
 status = "published"
 note = "30300: 2019 prints mass 7.15 kg/m against 2014 p.576 8.15; the check uses 7.15 because US-first governs printed figures. The drawn area about 2615 mm2 conflicts with printed 2962 (2970 in the older fixed table), and the larger moment about 21.24 million conflicts with printed 2.126 million mm4. These remain CONFLICT, never fitted. Both vector drawings scale from 30 and 300 to 0.774617 pt/mm; sampled separation 0.00142 mm against 0.732 mm line width. Geometry retained; proof uses the US vector drawing."
+
+[[source]]
+id = "TC575"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_575.pdf"
+sha256 = "512f9c18b76a259737c8d6c09320c0cc7c3e1c04c46936e674e5b26947101b36"
+pages = "2-575 and 2-576: type and product tables"
+
+[[source]]
+id = "TC577"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_577.pdf"
+sha256 = "83990ff3f7fb945209a0e4c6e00f697615a99cec907ff2bc29743ebb1bac4078"
+pages = "2-577 and 2-578: type and product tables"
+
+[[source]]
+id = "TC579"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_579.pdf"
+sha256 = "d28f330d51fe18686bee6890212c042eaad94a261276c20285cc8f837fa77210"
+pages = "2-579 and 2-580: type and product tables"
+
+[[source]]
+id = "TC633"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_633.pdf"
+sha256 = "1efa7b359642470673fdc8428d81a0a1b8a9aedac87bfe1ea360fa3630d31770"
+pages = "2-633 and 2-634: type and product tables"
+
+[[source]]
+id = "TC635"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_635.pdf"
+sha256 = "fbe155240c608adc7e69596185f9d9260da8778cf9d0eb4f3da716dda686c397"
+pages = "2-635 and 2-636: type and product tables"
+
+[[source]]
+id = "TC637"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_637.pdf"
+sha256 = "15e71706c8355ad36ae7fa118374c978a10825f80fb6ca4fa90bcd006fd5a850"
+pages = "2-637 and 2-638: type and product tables"

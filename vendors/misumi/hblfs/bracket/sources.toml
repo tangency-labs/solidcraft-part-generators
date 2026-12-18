@@ -1,35 +1,40 @@
 [meta]
-clean_room = "Supplied public MISUMI catalogue PDFs and reviewer-specified JIS H 5302 reference density. No CAD, web access, vendor images or copied catalogue text."
+clean_room = "Supplied public MISUMI catalog PDFs and reviewer-specified JIS H 5302 reference density. No CAD, web access, vendor images or copied catalog text."
 edition_note = "2019 US is authoritative. No older or other-region source used."
 
 [[source]]
 id = "S1"
 catalogue = "MISUMI FA catalogue 2019 US: HBLFS6 and HBLFSB6 drawing and product table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2734.pdf"
+sha256 = "cc3fb7054767c02b494cda6b6611a97f2a88ee2a6f0b9f62b96daea99248ea6c"
 pages = "2735; PDF page index 0"
 
 [[source]]
 id = "S2"
 catalogue = "MISUMI FA catalogue 2019 US: 6 series alterations and accessory availability"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2736.pdf"
+sha256 = "abc1d4cb543985388b34a43e8dd65891b668d45529296f1a06cf0484c5fdda0a"
 pages = "2736; PDF page index 0"
 
 [[source]]
 id = "S3"
 catalogue = "MISUMI FA catalogue 2019 US: HBLFS8 and HBLFSB8 drawing and product table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2776.pdf"
+sha256 = "bceeac0b2cec9c150f06ec1929146cf73f6cfd2513ecfbf34c38b9490631b59c"
 pages = "2777; PDF page index 0"
 
 [[source]]
 id = "S4"
 catalogue = "MISUMI FA catalogue 2019 US: 8 series alterations and accessory sets"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2778.pdf"
+sha256 = "0f1536111e0c9c6243d43e7ca4465bdd1669522ec3aae105e7598b6267252215"
 pages = "2778; PDF page index 0"
 
 [[source]]
 id = "S5"
 catalogue = "MISUMI FA catalogue 2019 US: Bracket and captured-washer screw compatibility"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2858.pdf"
+sha256 = "00ac4b60b6cd6402ddd8128001f1c293405452be5cc8c2a2b24e38f67e7eb723"
 pages = "2858; PDF page index 0"
 
 [[dimension]]
@@ -197,7 +202,7 @@ note = "Printed requirement; not yet checked against a built casting."
 [[dimension]]
 id = 19
 item = "Cover mounting thread, both sizes"
-value = "M5 on both sides; centres 12 from heel"
+value = "M5 on both sides; centers 12 from heel"
 status = "labelled"
 source = ["S1", "S2", "S3", "S4"]
 page = "2019 US pp.2735, 2736, 2777, 2778"
@@ -216,7 +221,7 @@ value = 2.70
 status = "published"
 source = ["S6"]
 page = "JIS H 5302 ADC12 reference value"
-note = "Reference value specified by the reviewer; not fitted to modelled volume. Mass tolerance is 0.5 g printed rounding plus 3 percent casting variation."
+note = "Reference value specified by the reviewer; not fitted to modeled volume. Mass tolerance is 0.5 g printed rounding plus 3 percent casting variation."
 
 [[dimension]]
 id = 21

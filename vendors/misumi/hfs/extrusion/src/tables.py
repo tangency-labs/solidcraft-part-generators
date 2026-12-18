@@ -33,11 +33,12 @@ def tables(design: str) -> dict:
             continue                                        # a type row of the other design's profiles
         keys = [f'{r["type"]}:{p}' for p in mine] if r["profiles"] else [r["type"]]
         types += [[k, r["type"], r["series"], r["material"], r["surface"], r["source"], r["page"], r["status"]] for k in keys]
+    not_sold = [r for r in read_csv(DATA / "not_sold.csv") if r["size"] in keep]      # each design refuses the sizes it draws
     params = [["name", "value", "unit", "source", "page", "status"]]
     params += [[r["name"], r["value"], r["unit"], r["source"], r["page"], r["status"]] for r in read_csv(DATA / "params.csv")]
     # HFSR5 is a "valid type, not drawn" for the first design (the catalogue's other-type list it always was in), the second design draws it
     mykeys = set(keep)
-    mytypes_of = {sd: {t for t in ext.TYPES_OF[sd] if any(p in mykeys for p, q in ext.P.items() if q.series == sd and t in ext.types_for(p))} for sd in (5, 6, 8)}
+    mytypes_of = {sd: {t for t in ext.TYPES_OF[sd] if any(p in mykeys for p, q in ext.P.items() if q.series == sd and t in ext.listed_for(p))} for sd in (5, 6, 8)}
     mytypes = set().union(*mytypes_of.values())
     pre = lambda sd: [(f"types{sd}", sorted(mytypes_of[sd])), ("other_types", sorted(set(ext.OTHER_TYPES) | ({"HFSR5"} if not other else set()))) if sd == 5 else None,
                       (f"profiles{sd}", sorted(k for k in mykeys if ext.P[k].series == sd and not ext.P[k].mill_axis)), (f"not_yet{sd}", sorted(ext.NOT_YET[sd]))]
@@ -47,21 +48,27 @@ def tables(design: str) -> dict:
     # which design owns a code: the (type, size) pairs and the types only the other design sells. A design refuses a code of the other design with the
     # host's own "not an ... ordering code" message, so the other design's refusal (or acceptance) is the one that counts.
     theirs = {k for k, p in ext.P.items() if p.free != other}
-    their_pairs = sorted(f"{t}:{ext.token_of(k)}" for k in theirs for t in ext.types_for(k))
-    their_types = {t for k in theirs for t in ext.types_for(k)}
+    their_pairs = sorted(f"{t}:{ext.token_of(k)}" for k in theirs for t in ext.listed_for(k))
+    their_types = {t for k in theirs for t in ext.listed_for(k)}
     # one row per type (other_pairs_<type>: the size tokens), since SolidCraft refuses a table cell over 512 characters
     pair_types = sorted({p.split(":")[0] for p in their_pairs})
     derived += [("other_pair_types", pair_types)] + [(f"other_pairs_{t}", sorted(p.split(":", 1)[1] for p in their_pairs if p.split(":")[0] == t)) for t in pair_types]
     derived += [("other_only_types", sorted(their_types - (mytypes - {"HFSR5"} if not other else mytypes)))]
     where = "p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)" if other else "p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688)"
-    params += [[n, "|".join(v), "", "S33" if other else "S1", where, "labelled"] for n, v in derived]
+    params += [[n, "|".join(v), "", "S33" if other else "S1", where, "labeled"] for n, v in derived]
+    params += [["not_sold_types", "|".join(sorted({r["type"] for r in not_sold})), "",
+                "|".join(sorted({r["source"] for r in not_sold})),
+                "; ".join(sorted({r["page"] for r in not_sold})), "published"]]
     # the HFSP5 sizes this design draws (milled_sizes: every size the page sells, for the refusal that lists them): the HFS5 section each is cut from (the reader looks its section up by that key), the milled depth, the axis the
     # two milled faces are normal to, and the printed A and T (data/milled.csv, merged with series-common.csv mill_d)
     milled = [["key", "size", "base", "axis", "mill", "a", "t", "source", "page", "status"]] + [
         [k, p.size, p.base, p.mill_axis, repr(p.mill), repr(p.size_a), repr(p.size_t), p.page.split(" ", 1)[0], p.edition + p.page.split(" ", 1)[1], "verified"]
         for k, p in sorted(ext.P.items()) if p.mill_axis and k in mykeys]
-    params += [["milled_sizes", "|".join(sorted(p.size for p in ext.P.values() if p.mill_axis)), "", "S35", "p.2690 product table", "labelled"]]
+    params += [["milled_sizes", "|".join(sorted(p.size for p in ext.P.values() if p.mill_axis)), "", "S35", "p.2690 product table", "labeled"]]
     out = {"sections.csv": sections, "types.csv": types, "params.csv": params}
+    if not_sold:
+        header = ["key", "type", "size", "message", "source", "page", "status"]
+        out["not_sold.csv"] = [header] + [[r[c] for c in header] for r in not_sold]
     if any(len(r) > 1 for r in milled[1:]):
         out["milled.csv"] = milled
     if not other:

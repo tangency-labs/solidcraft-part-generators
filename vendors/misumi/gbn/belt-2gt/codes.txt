@@ -1,0 +1,23 @@
+# Codes CI builds and checks. `CODE [option ...]` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# The shortest, a middle and the longest length in each width, plus the Voron belt loop; tests/test_misumi_gbn.py reads every length.
+
+# 4 mm
+GBN66-2GT-40
+GBN300-2GT-40
+GBN994-2GT-40
+# 6 mm (the Voron 2.4 loop is 188 mm)
+GBN188-2GT-60
+GBN66-2GT-60
+GBN400-2GT-60
+GBN994-2GT-60
+# 9 mm
+GBN66-2GT-90
+GBN300-2GT-90
+GBN994-2GT-90
+
+# Rejected, each with a message
+!GBN187-2GT-60  # not a listed length
+!GBN100-2GT-50  # no 5 mm width is printed
+!GBN200-3GT-60  # 3GT is a different belt
+!GBN1000-2GT-60  # longer than the longest printed
+!GBN188-2GT  # no width code

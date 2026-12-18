@@ -4,7 +4,7 @@ from __future__ import annotations
 import base64, html, math
 from pathlib import Path
 from . import drawing as dr, section as sec, render
-from .compare import outline_ok, outline_rule
+from .compare import outline_rule, outline_failure, overlay_note, distance_text
 
 from .status import CONFLICT, GAP, indep_status, spec_label, beyond_rounding, verdict_beyond   # pure helpers (no PDF libraries), shared with public.py and the tests
 
@@ -90,7 +90,7 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
             cat = f'<path d="{_path_d(drw["segments"])}" fill="none" stroke="#111" stroke-opacity="0.35" stroke-width="{drw["stroke_mm"]:.3f}"/>'
             ol = f'<path d="{_loops_d(props["loops"])}" fill="none" stroke="#e01e1e" stroke-width="{(z1 - z0) / 400:.4f}"/>'
             svg_zoom = panel("zoom", cat + ol, f"{z0} {-zv1} {z1 - z0} {zv1 - zv0}", W, W * (zv1 - zv0) / (z1 - z0),
-                             f"Zoom, mm: grey = the source outline at its real line width ({drw['stroke_mm']:.2f} mm), red = ours.")
+                             f"Zoom, mm: gray = the source outline at its real line width ({drw['stroke_mm']:.2f} mm), red = ours.")
     dim_html = ""; bad = []
     for r in rows:
         d, ok = evaluate(r)
@@ -109,24 +109,19 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
         if st == CONFLICT: conflicts.append(r["item"])
         how = r.get("how", "") + (f" DECLARED GAP: {r['gap']}" if r.get("gap") else "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
         ind_html += (f'<tr class="{"" if st.startswith("match") else "warn"}"><td>{html.escape(r["item"])}</td><td>{r["published"]:g}</td><td>{_fmt(r["ours"], 3)}</td>'
-                     f'<td>{pct:+.2f} %</td><td>&plusmn;{r["tol_pct"]:.3g} %</td><td>{st}</td><td>{html.escape(how)}</td></tr>')
+                     f'<td>{format(pct, "+.2f") + " %" if pct is not None else "-"}</td><td>&plusmn;{r["tol_pct"]:.3g} %</td><td>{st}</td><td>{html.escape(how)}</td></tr>')
     spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == CONFLICT]
     sgap = [r for r in spec if r[0] == GAP]
     spec_html = "".join(f'<tr class="{"" if r[0] is True else "warn"}"><td>{spec_label(r[0])}</td>' + "".join(f"<td>{html.escape(str(c))}</td>" for c in r[1:6]) + "</tr>" for r in spec)
     dist = ""
     if cmpd:
-        ex = f' leaving out {len(cmpd["excluded"])} listed place(s) (with them: max {cmpd["max"]:.3f} mm)' if cmpd["excluded"] else ""
-        dist = (f'<p>Outline distance over {cmpd["samples"]} points of the source outline to ours: <b>max {cmpd["max_kept"]:.3f} mm, 95 % within '
-                f'{cmpd["p95_kept"]:.3f} mm, mean {cmpd["mean_kept"]:.4f} mm</b>{ex}. Ours to the source: max {cmpd["reverse_max"]:.3f} mm. '
-                f'The source line is {cmpd["stroke_mm"]:.2f} mm wide.</p>')
-        if meta.get("schematic"):      # a drawing the page does not scale (src/proof.py marks it): the distance is shown, the layout is what it is read for
-            dist += "<p>This drawing is schematic (no scale is printed; its scale is set from the printed overall size), so the distance is not held to half its line width.</p>"
-        elif not outline_ok(cmpd):
-            bad.append(f"outline distance is outside the drawing's band ({outline_rule(cmpd)})" if cmpd.get("fill") else
-                       f"outline distance {cmpd['max_kept']:.3f} mm is more than half the drawing's line width")
+        dist = "<p>" + html.escape(distance_text(cmpd) + " " + (overlay_note(meta) or outline_rule(cmpd))) + "</p>"
+        failure = outline_failure(cmpd, meta)
+        if failure: bad.insert(0, failure)
     notes_html = "".join(f"<li>{html.escape(n)}</li>" for n in notes) or "<li>None.</li>"
     verdict = ("Everything checked matches within its stated tolerance." if not bad and not sfail else
                "NOT all matching: " + "; ".join(html.escape(x) for x in bad + [r[1] for r in sfail]) + ".")
+    verdict += " " + html.escape(overlay_note(meta)) if overlay_note(meta) else ""
     if conflicts or sconf:
         verdict = verdict.replace("Everything checked", "Everything else checked", 1)
         verdict += (" Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): "
@@ -147,7 +142,17 @@ tr.dep td{{background:#eef2f7}} .verdict{{border:1px solid #9ccc9c;background:#e
 .row{{display:flex;gap:18px;flex-wrap:wrap}} figure{{margin:0}} figcaption{{font-size:13px;color:#555;max-width:{W}px}} img.shot{{width:100%;border:1px solid #ccc;margin-top:8px}}
 code{{background:#f2f4f6;padding:0 3px}} figure,tr,.verdict{{break-inside:avoid}} img.shot{{break-inside:avoid}}
 .row{{flex-wrap:nowrap}} .row figure{{flex:1 1 0;min-width:0}} .row figure img{{width:100%;height:auto}}
-@media print{{body{{margin:0;max-width:none;font-size:12px}} h2{{break-after:avoid}} img.shot{{max-height:420px;object-fit:contain}}}}</style></head><body>
+@media print{{
+@page{{size:A4;margin:12mm}}
+body{{margin:0;max-width:none;font-size:12px}}
+h2{{margin-top:16px;break-after:avoid-page}}
+.row{{break-inside:avoid-page}}
+figure{{break-inside:avoid-page}} figcaption{{break-before:avoid-page}}
+figure img,.row figure img,figure svg{{display:block;width:100%;height:auto;max-height:85mm;object-fit:contain}}
+img.shot{{width:auto;max-width:100%;height:auto;max-height:150mm;object-fit:contain}}
+table,tbody{{break-inside:auto}} thead{{display:table-header-group}} tr{{break-inside:avoid-page}}
+th,td{{padding:1px 5px;font-size:10px;line-height:1.3}}
+}}</style></head><body>
 <h1>Proof: {html.escape(b["code"])}</h1>
 <p>Generator <code>{b["generator"]}</code> {b["generator_version"]}, {html.escape(b["solidcraft"])}; inserted by {html.escape(b["inserted_by"].split(" (")[0])}.
 Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for review only: it stays on this computer and is never committed or published.</p>
@@ -155,16 +160,16 @@ Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for 
 <h2>1. Source drawing next to ours, same scale</h2><div class="row">{svg_side}</div>
 <h2>2. Overlay</h2><div class="row">{svg_over}{svg_zoom}</div>{dist}
 <h2>3. Dimension by dimension</h2>
-<table><tr><th>Dimension (mm)</th><th>Tier</th><th>Printed</th><th>Drawing, measured from its vectors</th><th>Ours, exact geometry</th><th>Ours, SolidCraft measure</th><th>Diff</th><th>Tol</th><th>Result</th><th>Note</th></tr>{dim_html}</table>
+<table><thead><tr><th>Dimension (mm)</th><th>Tier</th><th>Printed</th><th>Drawing, measured from its vectors</th><th>Ours, exact geometry</th><th>Ours, SolidCraft measure</th><th>Diff</th><th>Tol</th><th>Result</th><th>Note</th></tr></thead><tbody>{dim_html}</tbody></table>
 <p>Tier 1 = printed: must match. Tier 2 = drawn, not dimensioned: measured from the drawing and marked so in the part. Tier 3 = not shown: approximate or left out, marked. Blue rows were read from this same drawing when the generator was written: agreeing again only shows they were carried over correctly.</p>
 <h2>4. Independent checks: values the source publishes that the model was not built from</h2>
-<table><tr><th>Quantity</th><th>Published</th><th>Ours</th><th>Diff</th><th>Tolerance</th><th>Result</th><th>How</th></tr>{ind_html}</table>
+<table><thead><tr><th>Quantity</th><th>Published</th><th>Ours</th><th>Diff</th><th>Tolerance</th><th>Result</th><th>How</th></tr></thead><tbody>{ind_html}</tbody></table>
 <p>Section of the built part: area {props["area"]:.3f} mm2, Iu {props["Iu"]:.1f} mm4, Iv {props["Iv"]:.1f} mm4, Zu {props["Zu"]:.1f} mm3, Zv {props["Zv"]:.1f} mm3
 (exact integrals over {props["lines"]} lines and {props["arcs"]} arcs, about the centroid ({props["centroid"][0]:.2e}, {props["centroid"][1]:.2e})).</p>
 <h2>5. The part in SolidCraft</h2>{shots_html}
 <h2>6. Differences and gaps (none hidden)</h2><ol>{notes_html}</ol>
 <h2>7. The generator's own spec check on the inserted part ({len(spec) - len(sfail) - len(sconf) - len(sgap)} of {len(spec) - len(sconf) - len(sgap)} pass{f', {len(sconf)} declared source conflicts' if sconf else ''}{f', {len(sgap)} declared gaps' if sgap else ''})</h2>
-<table><tr><th></th><th>Check</th><th>Spec</th><th>Got</th><th>Tol</th><th>Source</th></tr>{spec_html}</table>
+<table><thead><tr><th></th><th>Check</th><th>Spec</th><th>Got</th><th>Tol</th><th>Source</th></tr></thead><tbody>{spec_html}</tbody></table>
 <p style="color:#666;font-size:13px">Made by <code>tools/proof</code>. Section properties: Green's theorem over the face's loops; each arc is fixed by the
 start, middle and end point SolidCraft reports, and its length is checked against SolidCraft's. Drawing: the vendor PDF's own vector
 paths, scaled so the outline has the printed overall size{f' ({drw["pt_per_mm"]:.4f} pt/mm, x/y scale ratio {drw["scale_x_vs_y"]:.5f})' if drw else ''}.</p>

@@ -8,7 +8,7 @@ from __future__ import annotations
 import html, re, shutil
 from pathlib import Path
 from . import page as pg, render, section as sec
-from .compare import outline_ok, outline_rule
+from .compare import outline_rule, outline_failure, overlay_note, distance_text
 
 def _f(v, nd=4):
     if v is None or v == "": return "-"
@@ -64,13 +64,15 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
         if st in ("OUTSIDE", "STALE CONFLICT"): bad.append(r["item"])
         if st == pg.CONFLICT: conflicts.append(r["item"])
         how = r.get("how", "") + (f" DECLARED GAP: {r['gap']}" if r.get("gap") else "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
-        ind.append(f"| {_f(r['item'])} | {r['published']:g} | {_f(r['ours'], 3)} | {pct:+.2f} % | ±{r['tol_pct']:.3g} % | "
+        ind.append(f"| {_f(r['item'])} | {r['published']:g} | {_f(r['ours'], 3)} | {format(pct, "+.2f") + " %" if pct is not None else "-"} | ±{r['tol_pct']:.3g} % | "
                    f"{st if st.startswith('match') else '**' + st + '**'} | {_f(how)} |")
     spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == pg.CONFLICT]
     sgap = [r for r in spec if r[0] == pg.GAP]
-    if cmpd and not outline_ok(cmpd): bad.append("outline distance")
+    failure = outline_failure(cmpd, meta)
+    if failure: bad.insert(0, failure)
     verdict = ("Everything checked matches within its stated tolerance." if not bad and not sfail
                else "NOT all matching: " + "; ".join(bad + [str(r[1]) for r in sfail]) + ".")
+    verdict += " " + overlay_note(meta) if overlay_note(meta) else ""
     if conflicts or sconf:
         verdict = verdict.replace("Everything checked", "Everything else checked", 1)
         verdict += (" Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): "
@@ -83,11 +85,8 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
         verdict = verdict.replace("matches within its stated tolerance.", "is within its stated tolerance.", 1) + pg.verdict_beyond(wide)
     L += [f"**Verdict.** {verdict} Listed differences and gaps: {len(notes)}.", ""]
     if cmpd:
-        ex = f", leaving out {len(cmpd['excluded'])} listed place(s)" if cmpd["excluded"] else ""
         L += ["## Outline against the drawing", "",
-              f"Over {cmpd['samples']} points of the drawing's outline: max {cmpd['max_kept']:.3f} mm to ours, 95 % within "
-              f"{cmpd['p95_kept']:.3f} mm, mean {cmpd['mean_kept']:.4f} mm{ex}; ours to the drawing: max {cmpd['reverse_max']:.3f} mm. "
-              + outline_rule(cmpd), ""]
+              distance_text(cmpd) + " " + (overlay_note(meta) or outline_rule(cmpd)), ""]
     L += ["## Dimension by dimension", "", *dim, "",
           "Tier 1 = printed: must match. Tier 2 = drawn, not dimensioned: measured from the drawing and marked so in the part. "
           "Tier 3 = not shown: approximate or left out, marked.", "",
@@ -102,4 +101,5 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
           "## Pictures (ours only)", "",
           *[f"![{p}](shots/{p})" for p in pics], "",
           f"`{pics[0]}`: the end face of the inserted part from its exact edges. The others: SolidCraft's own renderer.", ""]
-    p = gen_dir / f"PROOF-{b['code']}.md"; p.write_text("\n".join(L)); return p
+    from runtime.proof import folder
+    p = gen_dir / f"PROOF-{folder(b['code'])}.md"; p.write_text("\n".join(L)); return p

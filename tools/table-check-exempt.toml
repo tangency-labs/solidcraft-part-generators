@@ -1,0 +1,3 @@
+# Only catalogs without a text layer qualify. Each [[exempt]] needs
+# generator, source (from sources.toml), and a specific reason.
+exempt = []

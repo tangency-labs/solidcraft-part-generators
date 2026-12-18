@@ -1,4 +1,4 @@
-# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550, the other shapes of p.2689, the milled HFSP5 of p.2690 and the 6 series 3030, 3060, 3090, 30120, 6060, 6090, 60120, 5050, 50100, 100100 and 606030
+# misumi.hfs.extrusion: MISUMI aluminum extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550, the other shapes of p.2689, the milled HFSP5 of p.2690 and the 6 series 3030, 3060, 3090, 30120, 6060, 6090, 60120, 5050, 50100, 100100 and 606030
 
 Type the ordering code, get the part: `HFS5-2020-497.5-TPW-LEV-REH` inserts a 497.5 mm MISUMI 5 series 2020 extrusion, tapped
 at both ends, with three vertical wrench access holes at the left end and three horizontal ones at the right, as a native,
@@ -6,12 +6,12 @@ parametric SolidCraft design. `HFS5-2040-1000-LTP-RTP` inserts the two-slot 2040
 end), `HFS5-4040-500-TPW` the 40 x 40 profile with two slots on each side and four bores (four M5 holes per end), and
 `HFS5-2060-500` / `HFS5-2080-500` the 20 x 60 and 20 x 80 profiles (three and four slots on each long face, three and four bores), and `HFS5-4060-500` / `HFS5-4080-500` the 40 x 60 and 40 x 80 profiles (two cavities and four bores; three cavities and eight bores), and `HFS5-2525-500` / `HFS5-2550-500` the 25 x 25 and 25 x 50 profiles (one slot on each face, corner hollows and an O6.8 bore with four small holes; the 2550 adds a central cavity and a second bore).
 `HFSP5-4040-500` inserts the milled 4040 (the HFS5 section with its two faces at the ends of T milled by 0.4 mm), and
-`HFS6-3030-500` inserts the 6 series 30 mm square with slot 8 (four slots, an O6.8 centre bore and four O4.2 corner holes).
-Every number comes from the MISUMI FA catalogue (2014, pages 2-529 and 2-530, the 6 series page 2-571 and the alteration pages 2-755 to 2-760; for the
+`HFS6-3030-500` inserts the 6 series 30 mm square with slot 8 (four slots, an O6.8 center bore and four O4.2 corner holes).
+Every number comes from the MISUMI FA catalog (2014, pages 2-529 and 2-530, the 6 series page 2-571 and the alteration pages 2-755 to 2-760; for the
 2060, 2080, 4060, 4080, 2525 and 2550, the 2019 US edition, page 2688) and is cited in `sources.toml`.
 
-This generator models the **2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 profiles**, the six other shapes of the 2019 page 2689 and the **6 series 3030, 3060, 3090, 30120, 6060, 6090, 60120, 5050, 50100, 100100 and 606030**. The other 6 series size (30300) and the other types are refused as not modelled (lists in the sections on the 3030 and on the six larger sizes). On the 2040, 4040,
-2060, 2080, 4060 and 4080, wrench access holes are valid alterations that are refused as not modelled (the catalogue shows where they go on a one-slot section
+This generator models the **2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 profiles**, the six other shapes of the 2019 page 2689 and the **6 series 3030, 3060, 3090, 30120, 6060, 6090, 60120, 5050, 50100, 100100 and 606030**. The other 6 series size (30300) and the other types are refused as not modeled (lists in the sections on the 3030 and on the six larger sizes). On the 2040, 4040,
+2060, 2080, 4060 and 4080, wrench access holes are valid alterations that are refused as not modeled (the catalog shows where they go on a one-slot section
 only), and `HFSY5` is refused because p.530 does not list it. The 2060, 2080, 4060 and 4080 are sold as `HFS5` and `KHFS5` only (page 2688
 lists no other type for them: `HFSB5`, `NFS5` and `CAF5` are refused as not sold); the 2525 and 2550 are sold as `HFS5`, `HFSB5`, `KHFS5` and `KHFSB5` (4000 mm only), `NFS5`, `CAF5` and `HFSY5` refused. **The 2525 carries a declared source conflict** in its printed area (320 mm²), mass (0.81 kg/m) and, by 29 mm⁴, its moments: the drawn section is 302.9 mm² (`data/conflicts.csv`, `sources.toml` row 6005). **The 4040 carries a declared source conflict:** MISUMI's printed area (472 mm²) cannot be reached
 with its printed dimensions and printed moments at once. The part follows the dimensions and moments. The area and mass rows show as
@@ -24,7 +24,7 @@ The generator has four pieces. Read them in this order.
 | 1. Code reader | `parametric/hfs-extrusion/generator.toml`, `generator.rhai`, `tables/` | SolidCraft runs it: an ordering code becomes a configuration row and parameter values, or a refusal that says why |
 | 2. Design | `parametric/hfs-extrusion/hfs-extrusion.recipe.json` | the SolidCraft commands that make the parametric model (`tools/model` builds `hfs-extrusion.sc` from it) |
 | 3. Sources | `data/*.csv`, `sources.toml` | every number, with its page and how it was read |
-| 4. Checker | `src/` | reads the code and the catalogue tables on its own and measures the part SolidCraft inserted |
+| 4. Checker | `src/` | reads the code and the catalog tables on its own and measures the part SolidCraft inserted |
 
 ## 1. The ordering code and its reader
 
@@ -36,13 +36,13 @@ The generator has four pieces. Read them in this order.
 | Field | Allowed values | Source |
 |---|---|---|
 | `K` prefix | fixed length: 1000 or 4000 mm, no alterations | S1 p.529 |
-| type | `NFS5` `NFSB5` `HFS5` `HFSB5` `CAF5` `HFSY5` (2020 only: p.530 lists no `HFSY5`; 2060, 2080, 4060 and 4080: `HFS5` only, p.2688): material and finish only, the section is the same. Other 5 series types of the catalogue (`NFSF5`, `HFST5`, `HFSR5` ...) are different sections and are refused as not modelled | S1 p.529 |
+| type | `HFS5` `HFSB5` `CAF5` `HFSY5` (2020 only: p.530 lists no `HFSY5`; 2060, 2080, 4060 and 4080: `HFS5` only, p.2688): material and finish only, the section is the same. Other 5 series types of the catalog (`NFSF5`, `HFST5`, `HFSR5` ...) are different sections and are refused as not modeled. `NFS5` and `NFSB5` (the same sections in A6063S) are in the 2014 catalog only: they are refused as not sold on MISUMI US, and the message names the `HFS5` or `HFSB5` to use | S1 p.529 |
 | length | 50 to 4000 mm in 0.5 mm steps; tolerance ±0.5, or ±0.2 with `SC` (L ≤ 1500) | S1 p.529, S5 |
 | `LTP` / `RTP` / `TPW` | end tapping, left / right / both ends: M5, depth 15, in each bore (one on the 2020, two on the 2040, four on the 4040, three on the 2060, four on the 2080, four on the 4060, four on the 4080; the 2525 and 2550: M8, depth 24, one hole on the 2525 and two on the 2550) | S2 p.757 |
-| `<L\|R><C\|W\|E><H\|V>` | wrench access holes at the left or right end: one, two or three holes, horizontal or vertical. First hole 10 mm from the end, then 20, then 20; diameter 7.35 | S3 p.759 |
-| `FL` / `FR` | moves that end's wrench holes 3 mm toward the end (the table lists the 6 and 8 series only, so this is unverified on the 5 series and says so) | S3 p.760 |
+| `<L\|R><C\|W\|E><H\|V\|P>` | wrench access holes at the left or right end: one, two or three holes, horizontal, vertical or crisscross. Crisscross (`P`) drills both directions at the same positions, as the p.759 drawings of LCP, LWP and LEP show. First hole 10 mm from the end, then 20, then 20; diameter 7.35 | S3 p.759 |
+| `FL` / `FR` | moves that end's wrench holes 3 mm toward the end; only together with a wrench hole code for that end | S5 p.755, S3 p.760 |
 | `SC` | high precision cut: tolerance only, no geometry | S5, S2 |
-| refused, with a message | `LHP` / `RHP` / `HPW` heli-coil tapping, `CW` chamfer, `P` (crisscross) wrench holes, 45 degree cuts and the other S5 alterations; wrench codes on the 2040, 4040, 2060 and 2080; the 6 series types and sizes other than the 3030 | S2, S3, S5 |
+| refused, with a message | `LHP` / `RHP` / `HPW` heli-coil tapping, `CW` chamfer, `AV<n>` added wrench holes, 45 degree cuts and the other S5 alterations; wrench codes on the 2040, 4040, 2060 and 2080; the 6 series types and sizes other than the 3030 | S2, S3, S5 |
 
 `generator.toml` holds the code template, `[K:fixed]{part_type}-{profile}[-{length}][-{alts}]`. `generator.rhai`
 (`resolve`) checks the fields against `tables/` and returns the configuration row (`2020`) and the parameter values: `length`,
@@ -50,7 +50,7 @@ The generator has four pieces. Read them in this order.
 writes the part number and the description, which names the source page, links MISUMI's product page and says which values
 are measured from the drawing. `tables/` is written from `data/` by `tools/tables`, never by hand.
 
-## The other shapes (2019 US catalogue p.2689): a second design
+## The other shapes (2019 US catalog p.2689): a second design
 
 `HFS30A5-20-500`, `HFS45A5-20-500` and `HFS60A5-20-500` (two slot faces at 30, 45 and 60 degrees, `HFS__A5` with the angle filling the
 blanks), `HFS5-404020-500` (an L of two 20 wide legs closed by a diagonal web), `HFSR5-404020-500` (the same with an R20 arc and two
@@ -60,7 +60,7 @@ are not slot-cell profiles, so they are the generator's second design, `parametr
 keys are `30A20`, `45A20`, `60A20`, `404020`, `R404020` and `R2020` (the type's own marks and the size).
 
 - **Where the numbers are.** `data/shape.csv` is a table of boundary elements (lines by normal angle and distance from the bore axis or
-  the centre of the square, circle arcs, and lines parallel to a slot flank at the shared 1.5 web), each row with its status (printed,
+  the center of the square, circle arcs, and lines parallel to a slot flank at the shared 1.5 web), each row with its status (printed,
   measured, back-solved) and a note; `src/free.py` joins them (rounding each junction) into closed loops. The slot is the shared one
   (mouth 6, lip 2, cavity 12, depth 6, groove 0.3 at 120 degrees, R0.3). The recipe's sketches are written from those loops.
 - **Printed beats drawn.** The 30A and 45A drawings sit about 0.5 mm off their printed base-to-bore height 10, and the 30A shows 25.4
@@ -70,12 +70,12 @@ keys are `30A20`, `45A20`, `60A20`, `404020`, `R404020` and `R2020` (the type's 
 - **Declared source conflicts** (`data/conflicts.csv`, shown as `CONFLICT`): the 404020's printed area 429 and mass 1.16; the 45A's
   printed Ix and Iy; the R2020's printed area 153, mass 0.42 and moments. For each, the tool in the row shows what moving every
   drawn-only dimension within the uncertainty can and cannot reach.
-- **Not modelled.** Wrench access holes (refused); end tapping on the R2020 (refused: its O3.3 bore is ringed on the page, but the tap size
+- **Not modeled.** Wrench access holes (refused); end tapping on the R2020 (refused: its O3.3 bore is ringed on the page, but the tap size
   is on the alteration pages, which are not available); `KHFSR5-404020` (the fixed length table has no such row). End tapping on the
   others is M5 depth 15 on the ringed bores, from the 2014 table (S2), like the 2060 and above. Only `HFS5`, `HFSR5` and `HFS__A5`
   are sold (A6N01SS-T5, clear anodize, one merged cell on the page); the density of this page's figures is its own group (data/materials.csv).
 
-## The milled HFSP5 (2019 US catalogue p.2690)
+## The milled HFSP5 (2019 US catalog p.2690)
 
 `HFSP5-2020-500`, `HFSP5-4020-300-LTP`, `HFSP5-404020-150`: the HFS5 sections with the two faces at the ends of T milled. Sixteen sizes: 2020, 4020, 2040, 2525,
 5025, 2550, 6020, 2060, 8020, 2080, 4040, 6040, 4060, 8040, 4080 and 404020. One type, `HFSP5` (no `K` fixed lengths, no other type), length 100 to 3000 mm in 0.5 mm
@@ -87,13 +87,13 @@ ruling E), read by every section it applies to.
   is not scaled.
 - **Derived, not printed**: the milled depth 0.4 = (size - T) / 2 on every size (the lip 2 less the printed 1.6 gives the same 0.4): one value, never tuned (row 8004).
   Every other dimension is the HFS5 section's own, at its shared values.
-- **Modelled**: the HFS5 section cut by the two milling planes, exactly (`src/profiles.py` `clip_loop`): the R1 corner rounds are cut through, the R0.3 lip-tip
+- **Modeled**: the HFS5 section cut by the two milling planes, exactly (`src/profiles.py` `clip_loop`): the R1 corner rounds are cut through, the R0.3 lip-tip
   rounds of the slots on a milled face are gone, nothing else reaches the strips (`inner_clear` checks every size). In the design, four boxes (`MillTop`,
   `MillBottom`, `MillRight`, `MillLeft`; the 404020's two in the second design) are cut by rules that read the code's two switches. End tapping `LTP` `RTP` `TPW` as the
   HFS5 section of the size.
 - **Orientation**: the six horizontal sizes (4020, 6020, 8020, 5025, 6040, 8040) keep their HFS5 section's axes: the milled faces are the ones at the ends of T, with
   T along the model's Y for them (row 8009). The page's drawing is not scaled, so which way a size lies on the page is not a dimension.
-- **Not modelled** (valid catalogue codes, refused with "not modelled"): the counterbore `Z5` / `Z6` with `XA` to `XE` (the page prints the diameters and the position
+- **Not modeled** (valid catalog codes, refused with "not modeled"): the counterbore `Z5` / `Z6` with `XA` to `XE` (the page prints the diameters and the position
   range, not the depth or what it passes), the wrench hole drilling `D7` with `AV` to `EV` (8008). `K` types, and every HFS5 alteration the page does not list (`LCH`,
   `SC`, ...), are invalid.
 - **No printed area, mass or moment**: the page prints none, so section 4 of the proof sheet (`tools/proof HFSP5-4040-500`, `HFSP5-404020-500`) has no independent row: it
@@ -105,10 +105,10 @@ ruling E), read by every section it applies to.
   section's drawing with the two milled faces listed as excluded places. The page's drawings are about 2 to 7 % off the printed A : T, so their distance is not held
   to half the line width.
 
-## The 6 series 3030 (2014 catalogue p.2-571)
+## The 6 series 3030 (2014 catalog p.2-571)
 
 `HFS6-3030-500`, `HFSB6-3030-500` (black anodize), `CAF6-3030-500` (clear coating) and `HFSY6-3030-500` (baked paint, yellow), fixed lengths `KHFS6-3030-1000`
-and `-4000` (the other three types: 4000 only). The 3030 is a 30 square with one slot (8 wide, slot depth 9) in each face, an O6.8 centre bore and four
+and `-4000` (the other three types: 4000 only). The 3030 is a 30 square with one slot (8 wide, slot depth 9) in each face, an O6.8 center bore and four
 O4.2 corner holes 23.2 apart, so it is a section of the second design (`parametric/hfs-other-shapes/`, shape 7, profile key `3030`): four plain faces in
 `data/shape.csv`, each rounded R2 at the corners and carrying one slot, and its own series values in `data/series-common.csv` (ruling E: the 5 series
 rows now name the profiles they apply to, and the 6 series rows are the 3030's own, never the 5 series numbers).
@@ -116,15 +116,15 @@ rows now name the profiles they apply to, and the 6 series rows are the 3030's o
 - **Printed** (S34 p.571): the 30 square, 4-R2, slot mouth 8, lip 2, cavity 16.5, depth 9 (7 under the lip plus the lip 2), core 12, O6.8, 4-O4.2 at 23.2, and
   the table's area 333 mm2, mass 0.9 kg/m, Ix = Iy = 2.83 x 10^4 mm4.
 - **Drawn, not dimensioned**: the slot floor half width 4.587 (the wall end 5.337 follows at the 45 degree flank) and the R0.3 lip-tip rounds, read from the vector
-  drawing to 0.001 mm (sources.toml 7003). The floor is flat: this page prints no centre groove and draws none, so the 5 series groove is not applied (7010).
+  drawing to 0.001 mm (sources.toml 7003). The floor is flat: this page prints no center groove and draws none, so the 5 series groove is not applied (7010).
 - **Printed beats drawn**: the drawn corner holes are 23.25 apart, the printed 23.2 is used (7007).
 - **No back-solve and no declared conflict**: the section has 332.35 mm2 (-0.20 %, inside the 0.3 % band), Ix = Iy 28411 mm4 (+0.39 %, inside the 1 % band) and,
   at the pooled 2.704 g/cm3 of A6N01SS-T5, 0.899 kg/m (7005).
-- **End tapping**: M8, depth 24, one hole per end in the centre bore only (S2 p.757); the corner holes are not tapped. Heli-coil tapping and wrench access holes are refused.
-- **Not modelled** (valid catalogue codes, refused with "not modelled"): the types NEFS6 and NEFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6
+- **End tapping**: M8, depth 24, one hole per end in the center bore only (S2 p.757); the corner holes are not tapped. Heli-coil tapping and wrench access holes are refused.
+- **Not modeled** (valid catalog codes, refused with "not modeled"): the types NEFS6 and NEFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6
   and HFSLB6 (light), NFS6 and NFSB6, and the flat-sided, one-sided and other types of p.572 (sources.toml 7009).
 
-## The 6 series 3060, 3090, 30120, 6060, 6090 and 60120 (2014 catalogue p.2-573, p.2-575, p.2-576, p.2-577)
+## The 6 series 3060, 3090, 30120, 6060, 6090 and 60120 (2014 catalog p.2-573, p.2-575, p.2-576, p.2-577)
 
 `HFS6-3060-500` (also `HFSB6`, `CAF6`; `KHFS6-3060-1000` and `-4000`, `KHFSB6` / `KCAF6` 4000), `HFS6-3090-500`, `HFS6-30120-500` (p.576), `HFS6-6060-500` (also
 `HFSB6`, `CAF6`; p.575), `HFS6-6090-500` and `HFS6-60120-500` (p.577), each with its `KHFS6-...-4000`. Same slot, corner round, bore and tapping as the 3030; each
@@ -154,16 +154,16 @@ the 6060 has none).
   2.70, would be outside). No other group changes (their 2-decimal values are inside their ranges). The fit uses the printed areas and masses only, so a mass
   conflict is a section whose area differs from the printed one: 2040 (0.0003 under), 3090 (0.002 over, follows its area conflict), 30120 (0.006 over) and 60120 (0.009 over)
   are declared; the 6060 is inside its band. A mass conflict holds at one material's density: `data/conflicts.csv` has a `material` column (blank = every material), so the 2040's holds for A6N01SS-T5 (2.704) and not for the NFS5 / NFSB5 2040 in A6063SS-T5 (2.72, 0.8799, inside its band). The band is half a unit of the printed digit taken from the printed text (3.10 is +-0.005, 3.1 is +-0.05).
-- **Centred**: the 60120's central cavity is drawn 0.188 mm off the centre line, 0.69 u with u = 0.272 mm (half the line plus the scale error), so it is modelled mirror-symmetric (sources.toml 7013); the centroid is 0.016 mm off. The 3060's O4.2 holes are at the printed 53.25 along;
+- **Centered**: the 60120's central cavity is drawn 0.188 mm off the center line, 0.69 u with u = 0.272 mm (half the line plus the scale error), so it is modeled mirror-symmetric (sources.toml 7013); the centroid is 0.016 mm off. The 3060's O4.2 holes are at the printed 53.25 along;
   the 3090 / 30120 (83.2, 113.2) and the 6090 / 60120 (53.2 across, 83.2, 113.2 along) are printed too.
-- **Refused as not modelled**, with the reason (sources.toml 7009):
-  - **30300**: EFS6 only; modelled since 0.16.0 with the 2962 / 2970 table discrepancy declared.
+- **Refused as not modeled**, with the reason (sources.toml 7009):
+  - **30300**: EFS6 only; modeled since 0.16.0 with the 2962 / 2970 table discrepancy declared.
 
-## The 6 series 5050, 50100, 100100 and 606030 (2014 catalogue p.2-579 and p.2-578, 0.14.0)
+## The 6 series 5050, 50100, 100100 and 606030 (2014 catalog p.2-579 and p.2-578, 0.14.0)
 
 `HFS6-5050-500`, `HFSB6-50100-500`, `HFS6-100100-500` (p.579, HFS6 and HFSB6, `KHFS6` / `KHFSB6` in 4000 only) and `HFS6-606030-500` (p.578, HFS6 only, `KHFS6-606030-4000`).
 Same slot, corner round, bore and tapping as the 3030 (series values of `data/series-common.csv`, RULING E); the chambers, notches and keyholes are read from the vector
-outlines of the drawings and written in `data/shape.csv` (sources.toml 7018): recentred on the outer loop and symmetrised (D4 on the 5050, D2 on the 50100 and the 100100,
+outlines of the drawings and written in `data/shape.csv` (sources.toml 7018): recentred on the outer loop and symmetrized (D4 on the 5050, D2 on the 50100 and the 100100,
 the diagonal mirror on the 606030; the largest deviation of any wall from its orbit is 0.20 mm, u = 0.30 mm). Printed beats drawn: Ø6.8 bores, the 606030's 5-Ø4.2 holes 23.2
 apart, 5-R2 and the inside R0.3.
 
@@ -174,12 +174,12 @@ apart, 5-R2 and the inside R0.3.
 | 100100 | 1815.62 (-11.13 %, conflict) | 2043 | 4.909 (conflict) | 5.52 | 2403481 and 2467041 / 2652000 (-9.4 %, -7.0 %, conflict) |
 | 606030 | 870.56 (+0.76 %, conflict) | 864 | 2.354 (conflict) | 2.33 | 274432 / 273000 (+0.52 %), the same |
 
-- **5050**: each O6.8 bore is a circle with three notches on its diagonals (the fourth side, towards the centre, is the chamber's wall); the central chamber has R6 cores
-  about the bores, walls 4 from the centre and 45 degree arms at the series web from the slot flanks. One ruling-D back-solve: the notch half width, drawn 0.987 (0.981 to
+- **5050**: each O6.8 bore is a circle with three notches on its diagonals (the fourth side, towards the center, is the chamber's wall); the central chamber has R6 cores
+  about the bores, walls 4 from the center and 45 degree arms at the series web from the slot flanks. One ruling-D back-solve: the notch half width, drawn 0.987 (0.981 to
   0.993 over the twelve notches), used 1.051 (0.064 per side, 0.21 u), takes the area from 860.42 (+0.40 %, outside the 0.3 % band) to 857.00 (sources.toml 7017). Each bore is
   tapped on its three arcs: 12 thread features per end.
 - **50100**: three chambers; the eight O6.8 bores are keyholes in the upper and lower chamber outlines, the four outer ones tapped. Meets its printed area and both moments with no back-solve; its mass is 0.002 kg/m over the printed rounding (declared in `data/conflicts.csv`).
-- **100100**: one large chamber (its wall between the slots lies 43.3 from the centre across the sides and 44.9 across the top and bottom, so the drawn section is not square-symmetric, where
+- **100100**: one large chamber (its wall between the slots lies 43.3 from the center across the sides and 44.9 across the top and bottom, so the drawn section is not square-symmetric, where
   the printed moments are equal). The chamber's walls would have to move 0.64 mm everywhere (2.1 u) to reach the printed area: area, mass and moments are declared source
   conflicts (`data/conflicts.csv`), nothing is tuned.
 - **606030**: an L of three 30 x 30 cells (the upper-left quarter missing): six faces, eight slots, five R2 corners and the inside R0.3, two chambers, three O6.8 bores (three tapped
@@ -197,8 +197,8 @@ apart, 5-R2 and the inside R0.3.
    a comment saying what it is and where it comes from; the code's values (`length`, `tap_l` ...); the wrench hole positions
    (`wh_h`, `wh_j`, `wh_k`, `wh_d`) and the hole positions derived from them.
 2. **Profile2020.** One sketch on the YZ plane: the outline with four slots, every point an expression of the section
-   parameters, `sketch.fillet` for the outer corners and the lip tips, and the centre bore. Each slot floor carries the
-   centre V-groove of the printed 0.3 deep and 120 degrees (1.04 wide at the floor).
+   parameters, `sketch.fillet` for the outer corners and the lip tips, and the center bore. Each slot floor carries the
+   center V-groove of the printed 0.3 deep and 120 degrees (1.04 wide at the floor).
 3. **Extrusion2020.** `solid.extrude` along +X by `length`.
 4. **Taps.** A cosmetic M5 thread, depth 15, on the O4.2 pilot bore at each end (`TapL2020_1`, `TapR2020_1`).
 5. **Wrench holes.** Twelve cylinder cuts, `Wrench<L|R><1-3><H|V>`, at the derived positions, diameter `wh_d`.
@@ -213,7 +213,7 @@ apart, 5-R2 and the inside R0.3.
 
 3c. **Profile4040 / Extrusion4040.** The 40 x 40 profile is a third sketch in the same design, built from `s4 = pitch + core + 2 * depth` (the
    2040's trick again, so that it is valid at every row's values): eight slots, and one inner loop that is the central cavity *and* the
-   four bores together. Each bore is a 300 degree arc (`sketch.arc.three_point`) open toward the centre; the cavity is four chains of
+   four bores together. Each bore is a 300 degree arc (`sketch.arc.three_point`) open toward the center; the cavity is four chains of
    lines (arm, flank, wall, the two straight sides of a bore's opening) with `sketch.fillet` rounds, closed by the four arcs. Its
    points come from printed numbers (`cav_wall` 6 from the 6 / 8 / 12 / 8 / 6 chain, `cav_end` 18 from the printed lip 2, the flank
    from the printed web 1.5: `flank_c`) and from four measured ones (`arm_hw`, `notch_a`, `notch_r`, `arm_r`). Taps
@@ -245,7 +245,7 @@ would get a second design folder beside this one, with its own recipe and reader
 
 ## Series-common dimensions (ruling E)
 
-What the catalogue marks "common to all series" (p.2686 Slot Bottom Details) and what is drawn identically across the profiles of a series
+What the catalog marks "common to all series" (p.2686 Slot Bottom Details) and what is drawn identically across the profiles of a series
 is defined once, in `data/series-common.csv`: one row per value, with its source and page, the profile fields it fills (`fills`: a field name,
 or `field@key+key` where the same feature has different names on different profiles, as the 4040's `cross_web` and the 4060's `fweb`) and the
 profiles it applies to (`applies`, empty = all). `data/profiles.csv` holds only what is the profile's own: its size, its slot and bore layout,
@@ -268,7 +268,7 @@ Not guaranteed (also listed in `generator.toml`):
   one series value (ruling E, below), never back-solved for one profile: the 2020 once was (2.90, ruling D, generator 0.7.0), which
   moved a value the other six profiles share. With 2.94 the 2020's area is 181.96 mm², 1.04 under the printed 183, a declared source
   conflict (below).
-- The slot-floor centre groove is printed (0.3 deep, 120 degrees, "Common to All Series" on the 2019 US catalogue p.2686, S32;
+- The slot-floor center groove is printed (0.3 deep, 120 degrees, "Common to All Series" on the 2019 US catalog p.2686, S32;
   rows 1906, 2007, 3007), while the 2014 section drawings show it 0.3 × 0.6 (90 degrees).
 - 2040: the central cavity between the two bore cores (walls at ±8, shoulders at ±2, R0.3 rounds), drawn but not dimensioned,
   measured from the drawing (row 2005); its roof and floor follow from the printed bore pitch 20 and core 8 (row 2004). The 2040
@@ -295,10 +295,10 @@ Not guaranteed (also listed in `generator.toml`):
 - 2020, 4060 and 4080: the printed area is declared a source conflict (above). No single systematic cause explains the gaps of the seven
   profiles (row 1908: the groove, the lip rounds, the outer corners, the bores and the slot depth each move all seven the same way, while the
   gaps have both signs).
-- 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550: wrench access holes (refused as not modelled).
-- Wrench access hole depth (modelled through the whole section).
+- 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550: wrench access holes (refused as not modeled).
+- Wrench access hole depth (modeled through the whole section).
 - The M5 end thread is cosmetic; its designation and depth are printed (row 1905).
-- `FL` / `FR` on the 5 series (the catalogue table lists the 6 and 8 series only).
+- `FL` / `FR` on the 5 series (the catalog table lists the 6 and 8 series only).
 
 The tapped hole is the printed pilot bore, O4.2 (the ISO tap drill of M5), never the nominal thread diameter, the same
 convention as SolidCraft's own tapped hole.
@@ -308,8 +308,8 @@ convention as SolidCraft's own tapped hole.
 `src/ext.py` reads the code into what the part must be, from `data/` only; it shares nothing with the reader or the design.
 `src/check.py` measures the part SolidCraft inserted: the bounding box; slot mouth, cavity, lip, depth and core; the groove's
 two flank planes (45 degrees on the 2014 profiles, the printed 120 degrees included on the 2060 and 2080), depth and width; the bores, the corner and lip-tip rounds; each thread's designation, depth and pilot
-diameter; each wrench hole's diameter and position; on the 2040, 2060 and 2080 also the core, the leg, the cavity's width, height and wall length and the
-depth of every slot; and the section area, mass per metre and moments against the printed
+diameter; each wrench hole's diameter and position (for a crisscross `P` code, the horizontal and the vertical holes each on their own); on the 2040, 2060 and 2080 also the core, the leg, the cavity's width, height and wall length and the
+depth of every slot; and the section area, mass per meter and moments against the printed
 table (area within 0.3 %, moments within 1 %, mass within half a unit of the printed digit). SolidCraft's own inertia tensor of a plain
 bar is compared with the printed moments up to 1000 mm only: for longer bars it drifts (on 0.57.0, 2040: -0.6 % at 1000 mm, -2.1 % at
 4000 mm). `tools/check` runs it on every
@@ -317,12 +317,12 @@ code in `codes.txt` and checks that every `!CODE` is refused by both SolidCraft 
 
 ## Proof
 
-`tools/proof HFS5-2020-500 --public` compares the inserted part with the catalogue drawing on p.529. The full proof, with every
+`tools/proof HFS5-2020-500 --public` compares the inserted part with the catalog drawing on p.529. The full proof, with every
 dimension row, the spec check and our own pictures, is [PROOF-HFS5-2020-500.md](PROOF-HFS5-2020-500.md); it holds no vendor imagery. The page with MISUMI's
 drawing, the overlay and the zoom stays local: `tools/proof HFS5-2020-500` regenerates it as `.proof/HFS5-2020-500/proof.pdf`
-from the public catalogue. The summary below is what it found.
+from the public catalog. The summary below is what it found.
 
-| Check | Catalogue | This part | Difference | Band |
+| Check | Catalog | This part | Difference | Band |
 |---|---|---|---|---|
 | Outline against the p.529 drawing (both ways) | drawn, line 0.30 mm | max 0.110 mm to ours, 0.100 mm back | | half the line width (0.15 mm) |
 | Sectional area, mm² | 183 (printed) | 181.96 (exact integral of the inserted end face; **declared source conflict**, see below) | −0.57 % | 0.3 % (3 printed figures) |
@@ -337,12 +337,12 @@ are checked at every length.
 | Groove depth and the 120 degree groove | printed (2019 p.2686) | equal | 0.02 mm | |
 | Cavity wall end and floor half width (one value) | drawn, not printed: reads 2.939 | 2.94, the one series value shared by all seven profiles (ruling E) | +0.001 mm | ±0.15 mm (half the line width) |
 
-The 2014 drawing's groove is 0.3 × 0.6 (90 degrees); the 2019 US catalogue p.2686 prints 0.3 and 120 degrees for every series, which takes
+The 2014 drawing's groove is 0.3 × 0.6 (90 degrees); the 2019 US catalog p.2686 prints 0.3 and 120 degrees for every series, which takes
 0.62 mm² out of the section over the four slots. With it and the series slot floor (half width 2.94, one value for all seven profiles, `data/series-common.csv`)
 the section is 181.96 mm², 1.04 below the printed 183 and outside the 0.3 % band (lower edge 182.45). Ruling (E): the floor is shared with the
 2040 to 4080, whose areas pull it the other way, so no joint value closes the 2020 (it would need 2.920 or less; the 2060 and 2080 need 2.932 or
 more); the area is therefore a declared source conflict (`data/conflicts.csv`, shown as CONFLICT, never counted as a match). Ix = Iy and the
-mass stay in band. The catalogue prints no section modulus and no density. Density is set per stated material (`data/materials.csv`,
+mass stay in band. The catalog prints no section modulus and no density. Density is set per stated material (`data/materials.csv`,
 `src/profiles.py density`): a printed value first; else one back-solved from that material's own printed mass and printed area
 (A6063SS-T5: 2.72 g/cm³ from the 2040 row alone, the 4040 left out; A6N01SS-T5: 2.704 g/cm³ pooled from the 2040, 3030, 3060, 30120, 6060, 60120, 5050 and 50100 rows, range 2.702 to 2.705, the 2020, 4040, 3090, 6090, 100100 and 606030 left out, see their conflicts; A6N01SS-T5 or 6005A-T5, the 2060, 2080, 4060 and 4080 of the 2019 page: 2.71 g/cm³ from their own four rows, range 2.704 to 2.711, never pooled with the 2014 rows); else, when the printed
 figures are too coarse (A6063S-T5: the 2020's one-decimal mass allows 2.46 to 3.01), the alloy's published nominal value (2.70 g/cm³,
@@ -353,7 +353,7 @@ area, not independent evidence. `tools/check` passes every code in `codes.txt` o
 
 `tools/proof HFS5-2040-500` against the p.530 drawing (`.proof/HFS5-2040-500/proof.pdf`, local only):
 
-| Check | Catalogue | This part | Difference | Band |
+| Check | Catalog | This part | Difference | Band |
 |---|---|---|---|---|
 | Outline against the p.530 drawing (both ways) | drawn, line 0.35 mm | max 0.125 mm to ours, 0.100 mm back, 95 % within 0.072 mm | | half the line width (0.176 mm) |
 | Sectional area, mm² | 324 (printed) | 323.48 (exact integral of the inserted end face; 0.02 below the printed rounding) | −0.16 % | 0.3 % |
@@ -368,7 +368,7 @@ area, not independent evidence. `tools/check` passes every code in `codes.txt` o
 The 0.125 mm is the lip tips: this drawing shows them sharp, the model rounds them with R0.3 (see not guaranteed). `tools/check`
 passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 
-### HFS5-2060-500 and HFS5-2080-500 (2019 catalogue p.2688)
+### HFS5-2060-500 and HFS5-2080-500 (2019 catalog p.2688)
 
 `tools/proof HFS5-2060-500 --public` and `tools/proof HFS5-2080-500 --public` against the 2019 page's drawings
 ([PROOF-HFS5-2060-500.md](PROOF-HFS5-2060-500.md), [PROOF-HFS5-2080-500.md](PROOF-HFS5-2080-500.md); the pages with the drawing stay local):
@@ -385,10 +385,10 @@ passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 
 The 2080's smaller moment is near the band edge; the proof's note 9 and `sources.toml` row 4007 show why no conflict is declared. The
 section drawing draws the groove 0.6 wide (90 degrees) while the Slot Bottom Details print 120 degrees; the printed value is used.
-The 2019 end-tapping alteration pages are not published, so the tapping table of the 2014 catalogue (S2) is used. `tools/check`
+The 2019 end-tapping alteration pages are not published, so the tapping table of the 2014 catalog (S2) is used. `tools/check`
 passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 
-### HFS5-2525-500 and HFS5-2550-500 (2019 catalogue p.2688)
+### HFS5-2525-500 and HFS5-2550-500 (2019 catalog p.2688)
 
 `tools/proof HFS5-2525-500 --public` and `tools/proof HFS5-2550-500 --public` against the 2019 page's drawings
 ([PROOF-HFS5-2525-500.md](PROOF-HFS5-2525-500.md), [PROOF-HFS5-2550-500.md](PROOF-HFS5-2550-500.md); the pages with the drawing stay local):
@@ -410,7 +410,7 @@ half width, is back-solved from 11.2 to 11.281 (+0.081, inside u = 0.224 mm; rul
 Its moments are inside the 1 % band, beyond the printed rounding. The corner hollows, lobes and slot are shared values
 (`data/series-common.csv`). `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 
-### The other shapes (2019 catalogue p.2689): HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020
+### The other shapes (2019 catalog p.2689): HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020
 
 `tools/proof <code> --public` for each, against the page's six drawings ([PROOF-HFS30A5-20-500.md](PROOF-HFS30A5-20-500.md),
 [PROOF-HFS45A5-20-500.md](PROOF-HFS45A5-20-500.md), [PROOF-HFS60A5-20-500.md](PROOF-HFS60A5-20-500.md), [PROOF-HFS5-404020-500.md](PROOF-HFS5-404020-500.md),
@@ -433,13 +433,13 @@ groove, bore, tapping and web values from `data/series-common.csv` (ruling E); t
 (2.69 g/cm3, fitted from the 60A, 45A, 30A and R404020; the 404020 and R2020 are left out by their area conflicts). `tools/check` passes every code in `codes.txt`
 on SolidCraft 0.55.0 and 0.57.0.
 
-### The 6 series 3030 (2014 catalogue p.2-571): HFS6-3030
+### The 6 series 3030 (2014 catalog p.2-571): HFS6-3030
 
 The checker's numbers for `HFS6-3030-500` (the SolidCraft rows are added with its proof after the first build check): section area 332.35 mm2 (printed 333), Ix = Iy
 28411 mm4 (printed 2.83 x 10^4), mass 0.899 kg/m at 2.704 g/cm3 (printed 0.9); the density is the pooled
 2014 A6N01SS-T5 group (2040 and 3030).
 
-### The 6 series 3060, 3090, 30120, 6060, 6090 and 60120 (2014 catalogue p.2-573 to p.2-577)
+### The 6 series 3060, 3090, 30120, 6060, 6090 and 60120 (2014 catalog p.2-573 to p.2-577)
 
 Section areas, moments and masses are in the table of their section above. The proof sheets (`tools/proof HFS6-3090-500` and the others) overlay the model's section on
 the page's own drawing (stroke 0.567 pt, scale from the printed section size, clips in `DRAWINGS` of `src/proof.py`), print one row per printed dimension, and
@@ -475,19 +475,23 @@ The envelope, mouth, lip, core, pitch, bore diameters, outer rounds and corner-h
 | HFS30A8, HFS45A8, HFS60A8, HFS45TR8, HFSR8 | Angled or arched outlines |
 | HFSMG8, HFSFMG8, HFSMGQ8 | Bent sections |
 | HFS8-6T, HFS8-6H, HFS8-5Y | Mixed slot widths; outside the straight standard grammar |
-| Wrench holes and heli-coil tapping | Not modelled |
+| Wrench holes and heli-coil tapping | Not modeled |
 
-End tapping follows p.2-757: M12 depth 36 on 4040 (one), 4080 (two), 40160 (four), 808040 (three); M8 depth 24 on 8080 and 80160 (four per end, the outer four only on 80160). A6N01SS-T5 density is pooled with the existing 2014 material group; new rows with area conflicts are excluded, never used to choose a density that makes a model pass. The rework replaces traced PDF pieces with symmetric tangent chambers and equal bore reliefs. `src/recipe8.py` regenerates their sketches and thread picks from the exact section loops without coordinate rounding. Offline tests reconstruct the committed sketches and compare integrated area to 0.001 mm2, require named radii and continuous loops, and recognise each lobed bore's four partial walls. Catalogue outline distances are 0.024, 0.139, 0.010, 0.025, 0.006 and 0.271 mm respectively, below each drawing's half stroke. Shared-value sweeps and required shifts are recorded with the conflict declarations. SolidCraft builds all six sizes with every spec row passing (volume, bores, end tapping and inertia); the only non-passing rows are the declared conflicts.
+End tapping follows p.2-757: M12 depth 36 on 4040 (one), 4080 (two), 40160 (four), 808040 (three); M8 depth 24 on 8080 and 80160 (four per end, the outer four only on 80160). A6N01SS-T5 density is pooled with the existing 2014 material group; new rows with area conflicts are excluded, never used to choose a density that makes a model pass. The rework replaces traced PDF pieces with symmetric tangent chambers and equal bore reliefs. `src/recipe8.py` regenerates their sketches and thread picks from the exact section loops without coordinate rounding. Offline tests reconstruct the committed sketches and compare integrated area to 0.001 mm2, require named radii and continuous loops, and recognize each lobed bore's four partial walls. Catalog outline distances are 0.024, 0.139, 0.010, 0.025, 0.006 and 0.271 mm respectively, below each drawing's half stroke. Shared-value sweeps and required shifts are recorded with the conflict declarations. SolidCraft builds all six sizes with every spec row passing (volume, bores, end tapping and inertia); the only non-passing rows are the declared conflicts.
 
 
 EFS6 (0.17.0): only EFS6-30300 remains, sourced from MISUMI 2019 US p.2728
-(S41). The newest US catalogue governs a family's sizes and printed figures;
+(S41). The newest US catalog governs a family's sizes and printed figures;
 older or other-region pages supply drawings only when the US page lacks them.
 EFS6 and EFSB6 in 3030, 3060, 3090, 30120 and 606030, including K codes,
-are refused as "not sold on MISUMI US (2019 US catalogue)" (S38-S42,
+are refused as "not sold on MISUMI US (2019 US catalog)" (S38-S42,
 p.2722-2731). Configurable 30300 lengths are 50-4000 mm by 0.5 mm.
 KEFS6 is named in the type table; the fixed-length heading gives 4000 mm,
 although its product rows list KHFS6 only. No other K length is inferred.
+
+The same rule covers NFS5 and NFSB5 (0.18.0): the 2019 US catalog, p.2686 and p.2687 (S32), does not list them in 2020, 2040 or
+4040, so they and their K codes are refused, and the message names the HFS5 or HFSB5 with the same section. Parts already in a design
+keep working (`tools/rebuild-check` in CI). HFSY6-3060 comes only as KHFSY6-3060-4000 (p.2725).
 
 The US vector section agrees with 2014 p.576 within line width, so geometry
 is retained and the proof now uses the US drawing. Printed area 2962 mm2
@@ -496,3 +500,8 @@ is retained and the proof now uses the US drawing. Printed area 2962 mm2
 The pooled A6N01SS-T5 density is 2.704 g/cm3 after removing unlisted rows;
 no model area enters that calculation. Fresh SolidCraft checks and public
 proofs are required for this version; older check records are historical.
+
+Crisscross wrench holes (0.19.0): `LCP` / `LWP` / `LEP` and `RCP` / `RWP` / `REP` were refused because the p.759 text names them
+"crisscross" without saying how. The drawings on the same page settle it: each shows a hole in a horizontal and a hole in a
+vertical slot at every H / J / K position, so `P` drills both directions at the same positions. Only codes that were refused
+now build; the `H` and `V` codes keep their model and their check rows.

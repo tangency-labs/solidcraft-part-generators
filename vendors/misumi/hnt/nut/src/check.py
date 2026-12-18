@@ -1,6 +1,7 @@
 """Measure printed requirements independently of the design tables."""
 from runtime.check import Rows, run_measure, hole_cylinders
 from .nut import SIZES
+from .hnta_check import plane_gap
 
 SPEC = {s: {k: float(r[k]) for k in ('length', 'width', 'neck', 'thickness', 'shoulder')}
         for s, r in SIZES.items()}
@@ -22,7 +23,7 @@ def evaluate(part, measurement, faces, distances):
     hole = holes[0] if len(holes) == 1 else None
     rows.num('nominal thread hole M'+str(part.m), part.m, 2*hole['radius'] if hole else None, .005, src)
     for axis, expected in [(0, s['length']/2), (1, 0)]:
-        rows.num('hole centre '+str(axis), expected, hole['origin'][axis] if hole else None, .005, src+'; centred in drawing')
+        rows.num('hole center '+str(axis), expected, hole['origin'][axis] if hole else None, .005, src+'; centered in drawing')
     # Absence of a published mass is a note, never a numerical pass or invented spec.
     volume = bodies[0].get('volume_mm3') if bodies else None
     rows.gap('side outline (volume shown, not an outline measurement)', 0, volume, src, 'Side artwork conflicts with printed dimensions. Drawn-only rounds and flanks require review; no tuned values or drawing-match claim.')
@@ -31,6 +32,9 @@ def evaluate(part, measurement, faces, distances):
 
 def check(part, design, out):
     kind = getattr(part, 'kind', None)
+    if kind == 'hntu':
+        from .hntu_check import check as spring_check
+        return spring_check(part, design, out)
     if kind in ('hnst', 'shnte'):
         from .stopper_check import check as stopper_check
         return stopper_check(part, design, out)
@@ -53,4 +57,4 @@ def check(part, design, out):
             {'type': 'face', 'body': part.code, 'point': b}]}})
     result = run_measure(design, commands, out, 'hnt-nut')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
-    return evaluate(part, result[0], faces, [r.get('distance_mm') for r in result[2:]])
+    return evaluate(part, result[0], faces, [plane_gap(r, axis) for r, axis in zip(result[2:], (1, 2))])

@@ -28,11 +28,37 @@ class Lint(unittest.TestCase):
         write(self.root, f"{D}/data/rows.csv", "key,source,page,status\na,S1,p.1,labelled\n")
 
     def lint(self):
-        r = run_tool(self.root, "lint")
+        # Scratch repositories may live inside an ignored worktree directory.
+        # Do not discover the enclosing repository when the fixture has no Git.
+        r = run_tool(self.root, "lint", GIT_CEILING_DIRECTORIES=str(self.root.parent))
         return r.returncode, [l[len("LINT  "):] for l in r.stdout.splitlines() if l.startswith("LINT  ")]
 
     def has(self, problems, text):
         self.assertTrue(any(text in p for p in problems), (text, problems))
+
+    def test_invalid_codes_need_inline_reasons(self):
+        write(self.root, f"{D}/codes.txt",
+              "# section reason does not replace an inline reason\n"
+              "!A-1\n  !A-2  #   \n!A-3  # size not sold\n!A#4\n")
+        code, ps = self.lint()
+        self.assertEqual(code, 1)
+        for line in (2, 3, 5):
+            self.has(ps, f"codes.txt:{line}: invalid code needs a # comment")
+        self.assertFalse([p for p in ps if "codes.txt:4:" in p], ps)
+
+    def test_valid_comments_cannot_give_refusal_reasons(self):
+        for reason in ("not sold", "unsupported size", "invalid length", "requires a longer rail",
+                       "NO dimensions", "blocks do not fit", "length exceeds maximum"):
+            with self.subTest(reason=reason):
+                write(self.root, f"{D}/codes.txt", f"A-1  # {reason}\n")
+                _, ps = self.lint()
+                self.has(ps, "codes.txt:1: valid code comment contains refusal wording")
+
+    def test_valid_codes_allow_notes_options_and_embedded_hashes(self):
+        write(self.root, f"{D}/codes.txt",
+              "# not sold: section heading\n\nA-1\nA-2 caps # aluminum, p.12\nA#4  # screw size\n")
+        _, ps = self.lint()
+        self.assertFalse([p for p in ps if "codes.txt:" in p], ps)
 
     def test_good_csv_row_raises_no_row_problem(self):
         _, ps = self.lint()
@@ -121,6 +147,36 @@ source = ["S1", "S5"]
             self.has(ps, f"{D}: missing {n}")
         self.has(ps, f"{D}: missing checks/")
         self.has(ps, f"{D}: no design")
+
+    def prefix_manifest(self, pattern, design="d", identifier="test-part", parameters=""):
+        import json
+        write(self.root, f"{D}/parametric/{design}/generator.toml",
+              f'format = "solidcraft-generator/2"\nid = "{identifier}"\nmodel = "x.sc"\n'
+              f'[[template]]\npattern = {json.dumps(pattern)}\n' + parameters)
+
+    def test_prefix_errors_name_generator_and_each_template(self):
+        self.prefix_manifest("AB{x: int 1..9}")
+        path = self.root / D / "parametric/d/generator.toml"
+        with path.open("a") as f:
+            f.write('[[template]]\npattern = "[K:fixed]{x: int 1..9}"\n')
+        self.prefix_manifest("{x: text 1..32}", design="other")
+        code, problems = self.lint()
+        self.assertEqual(code, 1)
+        hits = [p for p in problems if "ordering-code prefixes" in p]
+        self.assertEqual(len(hits), 2, problems)
+        self.has(hits, "generator test-part template 2 '[K:fixed]{x: int 1..9}'")
+        self.has(hits, "parametric/other/generator.toml")
+
+
+    def test_large_choice_warns_without_prefix_error(self):
+        import json
+        self.prefix_manifest("{series}{x: int 1..9}", parameters=
+                             '[parameters.series]\ntype = "choice"\nvalues = ' +
+                             json.dumps([f"A{i}" for i in range(65)]) + "\n")
+        result = run_tool(self.root, "lint", GIT_CEILING_DIRECTORIES=str(self.root.parent))
+        self.assertIn("WARN  ", result.stdout)
+        self.assertIn("65 values", result.stdout)
+        self.assertNotIn("ordering-code prefixes", result.stdout)
 
     def test_missing_recipe(self):
         write(self.root, f"{D}/parametric/d/generator.toml", 'format = "solidcraft-generator/2"\nmodel = "x.sc"\n')

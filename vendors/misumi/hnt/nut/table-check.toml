@@ -1,0 +1,101 @@
+# Printed dimension tables only. Drawing labels and availability tables are
+# outside this map; see LANE-NOTES.md for coverage and extraction limits.
+
+[[table]]
+csv = "data/hnta-sizes.csv"
+source = "S4"
+page = 2799
+pdf_page = 1
+row_page = 2799
+key_template = "HNTA{key}"
+row_pattern = "HNTA8|HNTAV8|HNTAZ8|HNTASN8|HNTASS8"
+key_header = "Part Number"
+region = [610, 480, 775, 545]
+header_y = [539, 543]
+body_y = [480, 530]
+body_x = [755, 775]
+anchors = ["M"]
+[table.columns]
+thickness = "T"
+
+[[table]]
+csv = "data/hntasn-sizes.csv"
+source = "S4"
+page = 2799
+pdf_page = 1
+key_template = "HNTASN{key}"
+row_pattern = "HNTA8|HNTAV8|HNTAZ8|HNTASN8|HNTASS8"
+key_header = "Part Number"
+region = [610, 480, 775, 545]
+header_y = [539, 543]
+body_y = [480, 530]
+body_x = [755, 775]
+anchors = ["M"]
+[table.columns]
+thickness = "T"
+
+[[table]]
+csv = "data/hntu-sizes.csv"
+source = "S6"
+page = 2797
+pdf_page = 1
+row_filter = { key = "8" }
+key_template = "HNTU8"
+row_pattern = "HNTU8|HNTUV8|HNTUZ8|SHNTU8"
+key_header = "Part Number"
+region = [615, 230, 855, 272]
+header_y = [268, 270]
+body_y = [230, 265]
+body_x = [835, 855]
+anchors = ["M"]
+[table.columns]
+hole_x = "L1"
+
+[[table]]
+csv = "data/hntu-sizes.csv"
+source = "S6"
+page = 2797
+pdf_page = 1
+row_filter = { key = "s8" }
+key_template = "SHNTU8"
+row_pattern = "HNTU8|HNTUV8|HNTUZ8|SHNTU8"
+key_header = "Part Number"
+region = [615, 230, 855, 272]
+header_y = [268, 270]
+body_y = [230, 265]
+body_x = [835, 855]
+anchors = ["M"]
+[table.columns]
+hole_x = "L1"
+
+[[table]]
+csv = "data/hntu-sizes.csv"
+source = "S6"
+page = 2797
+pdf_page = 1
+row_filter = { key = "8" }
+key_template = "PACK-HNTU8"
+row_pattern = "PACK-(?:S)?HNTU8"
+key_header = "Part Number"
+region = [865, 230, 1110, 262]
+header_y = [258, 259]
+body_y = [230, 250]
+anchors = ["M"]
+[table.columns]
+hole_x = "L1"
+
+[[table]]
+csv = "data/hntu-sizes.csv"
+source = "S6"
+page = 2797
+pdf_page = 1
+row_filter = { key = "s8" }
+key_template = "PACK-SHNTU8"
+row_pattern = "PACK-(?:S)?HNTU8"
+key_header = "Part Number"
+region = [865, 230, 1110, 262]
+header_y = [258, 259]
+body_y = [230, 250]
+anchors = ["M"]
+[table.columns]
+hole_x = "L1"

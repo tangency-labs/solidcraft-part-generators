@@ -1,0 +1,39 @@
+
+[[table]]
+csv = "data/dimensions.csv"
+source = "S210"
+page = 210
+pdf_page = 213
+key_template = "{model}"
+row_pattern = "AG\\d+[CH]"
+key_header = "Model"
+header_y = [106, 108]
+body_y = [0, 105]
+anchors = ["H", "H1", "N", "L", "L1", "L2", "K1", "K2", "B", "B1", "C", "C1", "C3", "C4", "M x l", "H2", "H3", "G", "WR", "HR", "D", "h", "d", "P", "C [kN]", "C0"]
+[table.value_templates]
+"M" = "M{M}x{l}"
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"L" = "L"
+"L1" = "L1"
+"L2" = "L2"
+"K1" = "K1"
+"K2" = "K2"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"C1" = "C1"
+"C3" = "C3"
+"C4" = "C4"
+"M" = "M x l"
+"H2" = "H2"
+"H3" = "H3"
+"G" = "G"
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"

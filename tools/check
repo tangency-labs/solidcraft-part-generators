@@ -3,12 +3,13 @@
 generator.insert of the generator's package and run the generator's spec check on the inserted part. Writes
 checks/<solidcraft version>/<code>.txt in each generator folder, prints PASS/FAIL per code, exits 1 on any failure.
 `!CODE` lines must be refused by SolidCraft's generator.parse with a message (recorded in checks/<ver>/_invalid.txt), and the
-checker's own reading of the code must refuse them too."""
+checker's own reading of the code must refuse them too. A generator whose designs declare `min_solidcraft` newer than the
+release is skipped with a SKIP line: SolidCraft refuses it there, naming the version it needs."""
 import argparse, contextlib, io, re, shutil, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, sc, model
+from runtime import registry, sc, model, minimum
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("dirs", nargs="*", help="generator folders (default: all)")
@@ -23,9 +24,17 @@ if a.dirs:
     gens = [g for g in gens if g.dir.resolve() in want]
     if not gens:
         raise SystemExit("no generator folder matches " + ", ".join(a.dirs))
-SCRIPT_ERROR = re.compile(r"generator script:|script does not parse|\(line \d+, position \d+\)|[Ss]yntax error|exceeds maximum|[Ff]unction not found|[Vv]ariable not found")
+SCRIPT_ERROR = re.compile(r"generator script:|script failed:|script does not parse|\(line \d+, position \d+\)|[Ss]yntax error|exceeds maximum|[Ff]unction not found|[Vv]ariable not found")
 bad = 0
 for g in gens:
+    try:
+        need = minimum.needs_newer(g, a.ver)
+    except minimum.MinimumError as ex:
+        print(f"FAIL  {g.id}: {ex}"); bad += 1; continue
+    if need:
+        # SolidCraft refuses the design on this release, naming the version it needs: there is nothing to check or file.
+        print(f"## {g.id}\nSKIP  {g.id}: needs SolidCraft {need} or newer; nothing filed under checks/{a.ver}")
+        continue
     cdir = g.dir / "checks" / a.ver
     cdir.mkdir(parents=True, exist_ok=True)
     invalid_lines = []
@@ -43,9 +52,9 @@ for g in gens:
         if a.code and c.code != a.code:
             continue
         if not c.valid:
-            _, msg = model.parse(g, c.code)
+            _, msg = model.parse(g, c.code, c.opts)     # with its options: `!CODE caps` may refuse only the option
             try:
-                g.parse(c.code); own = None
+                g.parse(c.code, **c.opts); own = None
             except ValueError as ex:
                 own = f"{type(ex).__name__}: {ex}"
             if msg is not None and SCRIPT_ERROR.search(msg):

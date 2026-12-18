@@ -1,0 +1,67 @@
+"""Every listed valid code belongs to one generator's template namespace."""
+from pathlib import Path
+import unittest
+import tomllib
+
+from runtime import fieldtemplate, registry
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# (owner generator id, code, foreign design path relative to ROOT): reason.
+# Exceptions must describe an unavoidable overlap in valid ordering codes.
+EXPECTED_CLASHES = {}
+
+
+class CodeOwnership(unittest.TestCase):
+    def test_hfs_sibling_refusals_use_manifest_names(self):
+        base = ROOT / "vendors/misumi/hfs/extrusion/parametric"
+        for design in ("hfs-extrusion", "hfs-other-shapes"):
+            with self.subTest(design=design):
+                folder = base / design
+                manifest = tomllib.loads((folder / "generator.toml").read_text())
+                script = (folder / "generator.rhai").read_text()
+                # Match SolidCraft's no-match message, including code backticks.
+                expected = ('refuse("invalid", "`" + shown + "` is not a '
+                            + manifest["name"] + ' ordering code");')
+                refusals = [line.strip() for line in script.splitlines()
+                            if " ordering code" in line and "refuse(" in line]
+                self.assertEqual(refusals, [expected])
+
+    def test_valid_codes_have_no_foreign_design(self):
+        generators = registry.generators()
+        self.assertTrue(generators, "No generators discovered")
+        designs = [
+            (generator.id, manifest.parent, fieldtemplate.load(manifest.parent))
+            for generator in generators
+            for manifest in sorted(generator.dir.glob("parametric/*/generator.toml"))
+        ]
+        self.assertTrue(designs, "No parametric designs discovered")
+        seen = set()
+        for generator in generators:
+            own_designs = [d for owner, d, _ in designs if owner == generator.id]
+            self.assertTrue(own_designs, f"{generator.id}: no parametric designs")
+            codes = [entry.code for entry in generator.codes() if entry.valid]
+            self.assertTrue(codes, f"{generator.id}: no valid codes")
+            for code in codes:
+                matches = [(owner, design) for owner, design, templates in designs
+                           if templates.match(code) is not None]
+                with self.subTest(owner=generator.id, code=code):
+                    # Sibling designs may share templates and route in their readers.
+                    self.assertTrue(any(owner == generator.id for owner, _ in matches),
+                                    "No design of the owning generator reads this code")
+                for owner, design in matches:
+                    if owner == generator.id:
+                        continue
+                    key = (generator.id, code, design.relative_to(ROOT).as_posix())
+                    seen.add(key)
+                    with self.subTest(owner=generator.id, code=code, foreign=key[2]):
+                        self.assertIn(key, EXPECTED_CLASHES,
+                                      "Foreign design reads this valid code")
+        self.assertEqual(set(EXPECTED_CLASHES), seen,
+                         "Remove stale expected clashes; keep exceptions exact")
+        for reason in EXPECTED_CLASHES.values():
+            self.assertTrue(reason.strip(), "Expected clashes need a reason")
+
+
+if __name__ == "__main__":
+    unittest.main()

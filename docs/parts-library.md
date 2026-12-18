@@ -5,21 +5,26 @@ SolidCraft's Parts Library panel and the Workshop (workshop.solidcraft.io) list 
 file in the index (`libraries/<publisher>/<library>.json`); the Workshop reads the index every hour and lists the library under
 `/part/<publisher>/<library>`. It does not copy the zip: clients download the release asset and check its SHA-256.
 
-This repository ships such a release. The generators themselves (Python, host-side) never go in it: the index allows parts,
-pictures and notes only, never programs or scripts. What goes in is their output, every valid code of every Checked generator's
-`codes.txt`, as a native design and a STEP file, each spec-checked on the file shipped.
+This repository ships such a release. It contains every valid code of every Checked (or higher) generator's `codes.txt` as a
+native design and a STEP file, each spec-checked on the file shipped. Since v0.5.2 it also includes generator packages under
+`Catalog parts/Generators/`. On a SolidCraft release that supports library generator packages, installing the library makes
+them available to **Insert From Ordering Code** and the Parts Library panel hides the package folders. Host-side Python checkers and build scripts are not shipped.
 
 ## Make a release
 
 ```
 tools/release                 # -> dist/part-generators-<version>.zip, .zip.sha256, -card-<version>.png, dist/tangency-labs/part-generators.json
 tools/release --keep          # also keep the unpacked folder to look at
+tools/release --tag v<version> --notes dist/release-notes.md  # notes only, from committed tags
 ```
 
-- `library.toml` holds the library's id (`tangency-labs.part-generators`), name, licence, description, tags and `version`.
+- The release pull request may add `release-notes/v<version>.md`: what changed for users, in a few plain bullets (new
+  families, codes that moved, corrected catalog values). The notes open with it under "What changed", read from the tagged
+  commit; the per-generator version and code counts follow.
+- `library.toml` holds the library's id (`tangency-labs.part-generators`), name, license, description, tags and `version`.
   Bump `version` for every release; the tag is `v<version>`.
 - `tools/release` refuses when any packed code fails its spec check, when no generator is Checked, when the folder breaks the
-  index's rules (no scripts, no symbolic links, at least one part), or when the manifest does not match
+  index's rules (package files confined to package folders, no symbolic links), or when the manifest does not match
   `schema/parts-library.schema.json` (a copy of the index's schema).
 - The zip is reproducible: sorted entries, the commit time as every timestamp.
 - `min_solidcraft` is the SolidCraft release the designs were built and checked with (`SC_VER`).
@@ -35,15 +40,56 @@ tools/release --keep          # also keep the unpacked folder to look at
 Layout of the zip:
 
 ```
-part-generators-0.1.0.zip
+part-generators-<version>.zip
 └── Catalog parts/
     ├── README.md  LICENSE
-    └── <Vendor>/<series> <generator>/   <code>.sc  <code>.step  ...  README.md (its PROVENANCE.md)  preview.png
+    ├── <Vendor>/<SERIES> <generator>/
+    │   └── <code>.sc  <code>.step  ...  README.md (its PROVENANCE.md)  preview.png (optional)
+    └── Generators/<id>/
+        ├── generator.toml
+        ├── generator.rhai (when used)
+        ├── <design>.sc
+        ├── tables/*.csv
+        ├── sources.toml
+        ├── PROVENANCE.md
+        └── provenance/data/*.csv
 ```
+
+## Generator packages
+
+`tools/release` builds each eligible design from its recipe, then uses `tools/workshop`'s `package_files` to collect the
+same files as the standalone Workshop archive. There is one folder per package manifest under
+`Catalog parts/Generators/<id>/`; `<id>` is the design package's `generator.toml` id, not the host generator's dotted id.
+A host generator with several designs can ship several packages. Duplicate package ids refuse the release.
+
+The package manifest names its built `.sc` model and optional Rhai code reader; `tables/*.csv` are the design's configuration
+tables. `sources.toml`, a freshly rendered `PROVENANCE.md`, and the original cited CSV tables under `provenance/data/` provide
+source notes. Recipes, Python checkers and build scripts stay in the repository. The model is built for the release and is
+never committed.
+
+A package's ordering-code prefixes come from its `generator.toml` `[[template]]` patterns and parameter definitions, not
+from its package id or folder name. These templates and the Rhai code reader define how ordering codes are parsed; the
+host generator's declared regex patterns supply separate Workshop discovery metadata.
+
+Contributors can check eligible packages locally without SolidCraft or output assets:
+
+```
+tools/workshop --check
+```
+
+This validates source packages for Checked (or higher) generators: manifests, paths, required files, templates, tables,
+limits and unique package ids. Manifests and each configuration CSV are limited to 256 KiB; scripts to 32 KiB.
+Each package allows at most 5,000 row entries and 64 parameters, with types choice, map, int, decimal or text
+(text maximum length 128). Table names use letters, digits and underscores and start with a letter or underscore.
+Package IDs must be unique and contain 3 to 64 lowercase letters, digits or hyphens.
+Package files allow only .toml, .rhai, .csv, .sc and .md extensions and no symbolic links, including links
+within the source package or its source notes. The designated recipe JSON is checked as source but never shipped. It requires the model recipe but permits the built `.sc` model to be absent, reporting models
+that will be built during release packaging. It does not compile Rhai, evaluate geometry or replace the inserted-part spec
+checks performed by `tools/release`. See [Workshop generator releases](workshop.md) for standalone package assets.
 
 ## List it
 
-The repository is created under `raykholo` and transferred to the `tangency-labs` organisation before anything is listed.
+The repository is created under `raykholo` and transferred to the `tangency-labs` organization before anything is listed.
 The index's CI checks that `repo` is a public repository owned by `publisher`, and a library's id (`<publisher>.<library>`)
 never changes once listed, so `library.toml` already names `tangency-labs`: the id is `tangency-labs.part-generators`.
 Once the transfer is done and at least one generator is Checked:
@@ -55,17 +101,19 @@ Once the transfer is done and at least one generator is Checked:
 3. Every later release: bump `version` and tag. Once the listing tracks the latest release (tangency-labs/solidcraft-parts
    pull request #5: `"release": {"track": "latest", "asset_glob": "part-generators-*.zip"}`), that is all: the index's
    hourly Resolve workflow checks the new release exactly as a pinned one and lists it, with no pull request, and the steps
-   below only confirm it. For a pinned listing, the release workflow opens the pull request that changes `release` in
-   the manifest (`tools/release --open-index-pr`, with the repository secret `PARTS_INDEX_TOKEN`: a token that can push a
-   branch to tangency-labs/solidcraft-parts). Without that secret the step fails and prints the command to run by hand.
-   Before packing, `tools/release --check-index` refuses a new release while the index lists an older one than the newest
-   published release and no open pull request lists it.
+   below only confirm it. For a pinned listing there is ONE open listing pull request, updated in place: the release
+   workflow (`tools/release --open-index-pr`, with the repository secret `PARTS_INDEX_TOKEN`: a token that can push a
+   branch to tangency-labs/solidcraft-parts) adds a commit that changes `release` to the new manifest on the branch of the
+   open pull request that pins the listing, whatever that branch is called, so the pull request keeps its number and its
+   review. Only when none is open does it open one, on branch `<library>-listing`. Without that secret the step fails and
+   prints the command to run by hand. Before packing, `tools/release --check-index` refuses a new release while the index
+   lists an older one than the newest published release and the open listing pull request does not list it either.
 
 ## Move to tangency-labs
 
 **Who does what**
 - The repository owner starts the transfer (Settings, Transfer ownership, new owner `tangency-labs`).
-- An owner of the `tangency-labs` organisation accepts it. The organisation must allow repositories to be transferred in,
+- An owner of the `tangency-labs` organization accepts it. The organization must allow repositories to be transferred in,
   and the transferring account needs permission to create repositories there.
 
 **What changes**: nothing in the files. `library.toml` already names `tangency-labs` as publisher and
@@ -78,6 +126,14 @@ Once the transfer is done and at least one generator is Checked:
 
 **What to set up after**
 - Branch protection on `main`: require the `quick` and `privacy` checks, and turn on "Require review from Code Owners".
-- `.github/CODEOWNERS`: add the organisation's maintainers or a team.
+- `.github/CODEOWNERS`: add the organization's maintainers or a team.
 - Run the release workflow once on a test tag before the first real `v<version>` tag (it refuses while no generator is
   Checked).
+
+Release notes compare the requested tag with the nearest reachable earlier release tag
+(`vX.Y.Z`), excluding generator tags. Each changed generator lists its old and new
+versions, counts of valid code entries added and removed, and package IDs added or
+removed. Options distinguish code entries; comments, duplicates, and rejected codes
+do not affect the counts. Unchanged generators share one summary line. With no
+previous release tag, every generator is listed. Notes use committed catalog files,
+so working files and commit author information do not enter the release body.

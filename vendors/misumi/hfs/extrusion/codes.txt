@@ -6,29 +6,43 @@ HFS5-2020-1000-LTP-RTP
 HFS5-2020-120-LTP-RTP-LCH
 HFS5-2020-300-TPW-RWV
 HFS5-2020-497.5-TPW-LEV-REH
+HFS5-2020-300-LCV-FL-RCV-FR  # FL / FR: p.755 and p.760
 HFSB5-2020-750-LCH-RCH
+HFSB5-2020-470-LCP-RCP  # P crisscross: both directions at the same positions (p.759 drawings); the Voron 2.4 and Trident Z extrusion
+HFS5-2020-300-LEP-RCV-FR  # three crisscross rows on the left, one vertical row moved 3 mm on the right
 KHFS5-2020-1000
-NFSB5-2020-250
-NFS5-2020-300  # NFS on 2020: A6063S-T5 (p.529)
+KHFSB5-2020-4000
+KHFSY5-2020-4000
+!KNFS5-2020-4000  # not sold on MISUMI US (2019 US catalog); use HFS5-2020, the same section
+!KNFSB5-2020-4000  # not sold on MISUMI US (2019 US catalog); use HFSB5-2020, the same section
+KCAF5-2020-4000
+!NFSB5-2020-250  # not sold on MISUMI US (2019 US catalog); use HFSB5-2020, the same section
+!NFS5-2020-300  # not sold on MISUMI US (2019 US catalog); use HFS5-2020, the same section
 CAF5-2020-200-SC
 HFS5-2040-500
 HFS5-2040-1000-LTP-RTP
 HFS5-2040-120-TPW
 HFSB5-2040-497.5-RTP
-NFS5-2040-300
-NFSB5-2040-250-LTP
+!NFS5-2040-300  # not sold on MISUMI US (2019 US catalog); use HFS5-2040, the same section
+!NFSB5-2040-250-LTP  # not sold on MISUMI US (2019 US catalog); use HFSB5-2040, the same section
 CAF5-2040-200-SC
 KHFS5-2040-1000
 KHFS5-2040-4000
+KHFSB5-2040-4000
+!KNFSB5-2040-4000  # not sold on MISUMI US (2019 US catalog); use HFSB5-2040, the same section
+KCAF5-2040-4000
 HFS5-4040-500
 HFS5-4040-1000-LTP-RTP
 HFS5-4040-120-TPW
 HFSB5-4040-497.5-RTP
-NFS5-4040-300
-NFSB5-4040-250-LTP
+!NFS5-4040-300  # not sold on MISUMI US (2019 US catalog); use HFS5-4040, the same section
+!NFSB5-4040-250-LTP  # not sold on MISUMI US (2019 US catalog); use HFSB5-4040, the same section
 CAF5-4040-200-SC
 !KHFS5-4040-1000  # not sold: p.530's 1000 mm fixed-length table lists the 2040 only
 KHFS5-4040-4000
+!KNFS5-4040-4000  # not sold on MISUMI US (2019 US catalog); use HFS5-4040, the same section
+!KNFSB5-4040-4000  # not sold on MISUMI US (2019 US catalog); use HFSB5-4040, the same section
+KCAF5-4040-4000
 HFS5-2060-500
 HFS5-2060-1000-LTP-RTP
 HFS5-2060-120-TPW
@@ -264,23 +278,23 @@ HFS5-2550-500-TPW
 HFS5-2550-1000-TPW
 
 !HFS5-2020-49-LTP  # length 49 mm outside 50-4000 mm
-!KHFS5-2020-800  # fixed-length (K) extrusions come only in [1000, 4000] mm, not 800
+!KHFS5-2020-800  # KHFS5-2020 comes only in [1000, 4000] mm, not 800
 !HFS5-2020-100-LTP-LTP  # alteration LTP given twice
 !HFS5-2020-100-ZZZ  # unknown or unsupported alteration 'ZZZ'
 !HFS5-2020-100.3  # length 100.3 mm is not a multiple of 0.5 mm
 !HFS5-2020-100-LCH-X5  # X5/X8 is a 6 series option
 !HFS5-2020-50-LEH  # three wrench holes (10, 30, 50 mm) do not fit in 50 mm
-!HFS5-2020-100-LHP  # heli-coil tapping: valid, not modelled
+!HFS5-2020-100-LHP  # heli-coil tapping: valid, not modeled
 !HFS5-2040-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-2040-2000  # fixed-length (K) extrusions come only in [1000, 4000] mm, not 2000
 !HFS5-2040-100-RTP-TPW  # end tapping given twice for the right end
 !HFSY5-2040-300  # HFSY5 is a 1 slot type: p.530 lists no HFSY5 in 2040
-!HFS5-2040-300-LCH  # wrench access holes: valid, not modelled yet on 2040
+!HFS5-2040-300-LCH  # wrench access holes: valid, not modeled yet on 2040
 !HFS5-4040-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-4040-2000  # fixed-length (K) extrusions come only in [1000, 4000] mm, not 2000
 !HFS5-4040-100-RTP-TPW  # end tapping given twice for the right end
 !HFSY5-4040-300  # HFSY5 is a 1 slot type: p.530 lists no HFSY5 in 4040
-!HFS5-4040-300-LCH  # wrench access holes: valid, not modelled yet on 4040
+!HFS5-4040-300-LCH  # wrench access holes: valid, not modeled yet on 4040
 !HFS5-2060-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-2060-2000  # KHFS5-2060 comes only in [4000] mm (p.2688)
 !KHFS5-2060-1000  # not sold: p.2688 has no 1000 mm fixed-length table
@@ -290,8 +304,8 @@ HFS5-2550-1000-TPW
 !NFS5-2060-300  # NFS5 is not listed on p.2688 for 2060: not sold
 !CAF5-2060-300  # CAF5 is not listed on p.2688 for 2060: not sold
 !HFSY5-2060-300  # HFSY5 is a 1 slot type: not sold in 2060
-!HFS5-2060-300-LCH  # wrench access holes: valid, not modelled on 2060
-!HFS5-2060-100-LHP  # heli-coil tapping: valid, not modelled
+!HFS5-2060-300-LCH  # wrench access holes: valid, not modeled on 2060
+!HFS5-2060-100-LHP  # heli-coil tapping: valid, not modeled
 !HFS5-2080-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-2080-2000  # KHFS5-2080 comes only in [4000] mm (p.2688)
 !KHFS5-2080-1000  # not sold: p.2688 has no 1000 mm fixed-length table
@@ -301,8 +315,8 @@ HFS5-2550-1000-TPW
 !NFS5-2080-300  # NFS5 is not listed on p.2688 for 2080: not sold
 !CAF5-2080-300  # CAF5 is not listed on p.2688 for 2080: not sold
 !HFSY5-2080-300  # HFSY5 is a 1 slot type: not sold in 2080
-!HFS5-2080-300-LCH  # wrench access holes: valid, not modelled on 2080
-!HFS5-2080-100-LHP  # heli-coil tapping: valid, not modelled
+!HFS5-2080-300-LCH  # wrench access holes: valid, not modeled on 2080
+!HFS5-2080-100-LHP  # heli-coil tapping: valid, not modeled
 !HFS5-4060-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-4060-2000  # KHFS5-4060 comes only in [4000] mm (p.2688)
 !KHFS5-4060-1000  # not sold: p.2688 has no 1000 mm fixed-length table
@@ -312,8 +326,8 @@ HFS5-2550-1000-TPW
 !NFS5-4060-300  # NFS5 is not listed on p.2688 for 4060: not sold
 !CAF5-4060-300  # CAF5 is not listed on p.2688 for 4060: not sold
 !HFSY5-4060-300  # HFSY5 is a 1 slot type: not sold in 4060
-!HFS5-4060-300-LCH  # wrench access holes: valid, not modelled on 4060
-!HFS5-4060-100-LHP  # heli-coil tapping: valid, not modelled
+!HFS5-4060-300-LCH  # wrench access holes: valid, not modeled on 4060
+!HFS5-4060-100-LHP  # heli-coil tapping: valid, not modeled
 !HFS5-4080-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-4080-2000  # KHFS5-4080 comes only in [4000] mm (p.2688)
 !KHFS5-4080-1000  # not sold: p.2688 has no 1000 mm fixed-length table
@@ -323,8 +337,8 @@ HFS5-2550-1000-TPW
 !NFS5-4080-300  # NFS5 is not listed on p.2688 for 4080: not sold
 !CAF5-4080-300  # CAF5 is not listed on p.2688 for 4080: not sold
 !HFSY5-4080-300  # HFSY5 is a 1 slot type: not sold in 4080
-!HFS5-4080-300-LCH  # wrench access holes: valid, not modelled on 4080
-!HFS5-4080-100-LHP  # heli-coil tapping: valid, not modelled
+!HFS5-4080-300-LCH  # wrench access holes: valid, not modeled on 4080
+!HFS5-4080-100-LHP  # heli-coil tapping: valid, not modeled
 !HFS5-2525-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-2525-2000  # KHFS5-2525 comes only in [4000] mm (p.2688)
 !KHFS5-2525-1000  # not sold: p.2688 has no 1000 mm fixed-length table
@@ -334,8 +348,8 @@ HFS5-2550-1000-TPW
 !NFS5-2525-300  # NFS5 is not listed on p.2688 for 2525: not sold
 !CAF5-2525-300  # CAF5 is not listed on p.2688 for 2525: not sold
 !HFSY5-2525-300  # HFSY5 is a 1 slot type: not sold in 2525
-!HFS5-2525-300-LCH  # wrench access holes: valid, not modelled on 2525
-!HFS5-2525-100-LHP  # heli-coil tapping: valid, not modelled
+!HFS5-2525-300-LCH  # wrench access holes: valid, not modeled on 2525
+!HFS5-2525-100-LHP  # heli-coil tapping: valid, not modeled
 !HFS5-2550-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-2550-2000  # KHFS5-2550 comes only in [4000] mm (p.2688)
 !KHFS5-2550-1000  # not sold: p.2688 has no 1000 mm fixed-length table
@@ -345,8 +359,8 @@ HFS5-2550-1000-TPW
 !NFS5-2550-300  # NFS5 is not listed on p.2688 for 2550: not sold
 !CAF5-2550-300  # CAF5 is not listed on p.2688 for 2550: not sold
 !HFSY5-2550-300  # HFSY5 is a 1 slot type: not sold in 2550
-!HFS5-2550-300-LCH  # wrench access holes: valid, not modelled on 2550
-!HFS5-2550-100-LHP  # heli-coil tapping: valid, not modelled
+!HFS5-2550-300-LCH  # wrench access holes: valid, not modeled on 2550
+!HFS5-2550-100-LHP  # heli-coil tapping: valid, not modeled
 
 # Stock lengths, 2040 (as the 2020)
 HFS5-2040-100
@@ -442,10 +456,10 @@ HFS5-4040-1000-TPW
 !KHFSB5-2020-1000  # not sold: the 1000 mm tables list KHFS5 only
 !KCAF5-2040-1000  # not sold: the 1000 mm tables list KHFS5 only
 !KHFSY5-2040-4000  # HFSY5 is not sold in the 2040
-KNFS5-2040-4000
+!KNFS5-2040-4000  # not sold on MISUMI US (2019 US catalog); use HFS5-2040, the same section
 KHFSB5-4040-4000
 
-# the other shapes of the 2019 US catalogue p.2689 (HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020)
+# the other shapes of the 2019 US catalog p.2689 (HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020)
 HFS30A5-20-500
 HFS30A5-20-50
 HFS30A5-20-300-LTP-RTP
@@ -467,9 +481,9 @@ HFSR5-404020-300-TPW
 HFSR5-2020-500
 HFSR5-2020-50
 KHFSR5-2020-4000
-!KHFSR5-404020-4000  # not sold: the fixed length table has no KHFSR5-404020 row (p.2689)
-!HFSR5-2020-500-LTP  # end tapping not modelled on the HFSR5-2020 (the O3.3 bore: tap size unknown)
-!HFS30A5-20-500-LCH  # wrench access holes are not modelled on the other shapes
+!KHFSR5-404020-4000  # KHFSR5-404020: HFSR5 404020 is not sold as a fixed-length (K) extrusion
+!HFSR5-2020-500-LTP  # end tapping not modeled on the HFSR5-2020 (the O3.3 bore: tap size unknown)
+!HFS30A5-20-500-LCH  # wrench access holes are not modeled on the other shapes
 !HFS30A5-2020-500  # 2020 is not a size of HFS30A5 (it is HFS30A5-20)
 !HFS90A5-20-500  # no such type: 30, 45 and 60 fill the blanks of HFS__A5
 !HFSB5-404020-500  # HFSB5 is not sold in the 404020 (p.2689 lists HFS5)
@@ -500,11 +514,11 @@ KHFSY6-3030-4000
 !KHFSB6-3030-1000  # not sold: p.571's 1000 mm fixed-length table lists KHFS6 3030 only
 !KCAF6-3030-1000  # not sold: p.571's 1000 mm fixed-length table lists KHFS6 3030 only
 !KHFSY6-3030-1000  # not sold: p.571's 1000 mm fixed-length table lists KHFS6 3030 only
-!HFS6-3030-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series 3030
-!HFS6-3030-100-LHP  # heli-coil tapping: valid, not modelled
-!GFS6-3030-500  # valid 6 series type, not modelled: the high rigidity section (p.571)
-!HFSL6-3030-500  # valid 6 series type, not modelled: the light section (p.571)
-!HFS6-30300-500  # valid 6 series size, not modelled yet (the only type listed is EFS6, which is not modelled)
+!HFS6-3030-500-LCH-X5  # wrench access holes: valid, not modeled on the 6 series 3030
+!HFS6-3030-100-LHP  # heli-coil tapping: valid, not modeled
+!GFS6-3030-500  # valid 6 series type, not modeled: the high rigidity section (p.571)
+!HFSL6-3030-500  # valid 6 series type, not modeled: the light section (p.571)
+!HFS6-30300-500  # valid 6 series size, not modeled yet (the only type listed is EFS6, which is not modeled)
 !HFS6-2020-500  # 2020 is a 5 series size, not a size of HFS6
 HFS6-3060-500
 HFS6-3060-50
@@ -519,14 +533,16 @@ KHFS6-3060-1000
 KHFS6-3060-4000
 KHFSB6-3060-4000
 KCAF6-3060-4000
-!HFSY6-3060-500  # HFSY6 is not in the type table of p.573
+KHFSY6-3060-4000
+!HFSY6-3060-500  # comes only in the fixed length KHFSY6-3060-4000 (p.2725)
+!KHFSY6-3060-1000  # p.2725 prints KHFSY6 3060 in the 4000 mm row only
 !KHFSB6-3060-1000  # not sold: p.573's 1000 mm fixed-length table lists KHFS6 3060 only
 !KCAF6-3060-1000  # not sold: p.573's 1000 mm fixed-length table lists KHFS6 3060 only
 !KHFS6-3060-2000  # fixed-length (K) extrusions come only in [1000, 4000] mm for the 3060, not 2000
-!HFS6-3060-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
-!HFS6-3060-100-LHP  # heli-coil tapping: valid, not modelled
-!HFSL6-3060-500  # valid 6 series type, not modelled: the light section (p.573)
-!GFS6-3060-500  # valid 6 series type, not modelled: the high rigidity section (p.573)
+!HFS6-3060-500-LCH-X5  # wrench access holes: valid, not modeled on the 6 series
+!HFS6-3060-100-LHP  # heli-coil tapping: valid, not modeled
+!HFSL6-3060-500  # valid 6 series type, not modeled: the light section (p.573)
+!GFS6-3060-500  # valid 6 series type, not modeled: the high rigidity section (p.573)
 HFS6-3090-500
 HFS6-3090-50
 HFS6-3090-1000
@@ -548,7 +564,7 @@ KHFS6-30120-4000
 !HFS6-30120-49-LTP  # length 49 mm outside 50-4000 mm
 !HFS6-3090-100.3  # length 100.3 mm is not a multiple of 0.5 mm
 !HFS6-3090-100-LTP-TPW  # end tapping given twice for the left end
-!HFS6-3090-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
+!HFS6-3090-500-LCH-X5  # wrench access holes: valid, not modeled on the 6 series
 HFS6-6060-500
 HFS6-6060-50
 HFS6-6060-1000
@@ -564,9 +580,9 @@ KCAF6-6060-4000
 !HFSY6-6060-500  # HFSY6 is not in the type table of p.575
 !KHFS6-6060-1000  # not sold: p.575 has no 1000 mm fixed-length table for the 6060
 !KHFS6-6060-2000  # fixed-length (K) extrusions come only in [4000] mm for the 6060, not 2000
-!HFS6-6060-100-LHP  # heli-coil tapping: valid, not modelled
-!NFS6-6060-500  # valid 6 series type, not modelled (A6063S-T5, p.575)
-!HFSG6-6060-500  # valid 6 series type, not modelled: the heavy section (p.575)
+!HFS6-6060-100-LHP  # heli-coil tapping: valid, not modeled
+!NFS6-6060-500  # valid 6 series type, not modeled (A6063S-T5, p.575)
+!HFSG6-6060-500  # valid 6 series type, not modeled: the heavy section (p.575)
 HFS6-6090-500
 HFS6-6090-1000
 HFS6-6090-497.5-TPW
@@ -587,8 +603,8 @@ KHFS6-60120-4000
 !HFS6-60120-49-LTP  # length 49 mm outside 50-4000 mm
 !HFS6-6090-100.3  # length 100.3 mm is not a multiple of 0.5 mm
 !HFS6-60120-100-LTP-TPW  # end tapping given twice for the left end
-!HFS6-6090-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
-!NEFS6-6090-500  # valid 6 series type, not modelled (A6063S-T5, p.577)
+!HFS6-6090-500-LCH-X5  # wrench access holes: valid, not modeled on the 6 series
+!NEFS6-6090-500  # valid 6 series type, not modeled (A6063S-T5, p.577)
 HFS6-5050-500
 HFS6-5050-1000
 HFS6-5050-497.5-TPW
@@ -600,6 +616,7 @@ HFS6-50100-500
 HFS6-50100-1000-LTP-RTP
 HFS6-50100-300-TPW
 KHFS6-50100-4000
+KHFSB6-50100-4000
 HFSB6-50100-500
 HFS6-100100-500
 HFS6-100100-497.5-TPW
@@ -615,11 +632,11 @@ KHFS6-606030-4000
 !CAF6-5050-500  # CAF6 is not in the type table of p.579 (the 5050, 50100 and 100100 list HFS6 and HFSB6 only)
 !KHFS6-5050-1000  # not sold: p.579 has no 1000 mm fixed-length table
 !KHFS6-100100-1000  # not sold: p.579 has no 1000 mm fixed-length table
-!NFS6-5050-500  # valid 6 series type, not modelled (A6063S-T5, p.579)
-!NFSB6-50100-500  # valid 6 series type, not modelled (A6063SS-T5, p.579)
-!HFST6-5050-500  # valid 6 series type, not modelled: the 5050's other section (p.579)
+!NFS6-5050-500  # valid 6 series type, not modeled (A6063S-T5, p.579)
+!NFSB6-50100-500  # valid 6 series type, not modeled (A6063SS-T5, p.579)
+!HFST6-5050-500  # valid 6 series type, not modeled: the 5050's other section (p.579)
 !HFS6-5050-100.3  # length 100.3 mm is not a multiple of 0.5 mm
-!HFS6-100100-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
+!HFS6-100100-500-LCH-X5  # wrench access holes: valid, not modeled on the 6 series
 !HFSB6-606030-500  # HFSB6 is not in the type table of p.578 (the 606030 lists HFS6 only)
 !CAF6-606030-500  # CAF6 is not in the type table of p.578 (the 606030 lists HFS6 only)
 !KHFS6-606030-1000  # not sold: p.578 has no 1000 mm fixed-length table
@@ -657,8 +674,8 @@ HFSP5-8040-800-LTP
 !HFS5-4020-500  # 4020 is the HFSP5's size (the HFS5 sells the section as 2040)
 !HFSP5-3030-500  # 3030 is not a size of the HFSP5
 !HFSP5-2020-500-LTP-TPW  # end tapping given twice for the left end
-!HFSP5-2020-500-Z5-XA20  # counterboring: valid, not modelled (the page prints no depth)
-!HFSP5-4040-800-D7-AV100  # wrench hole drilling: valid, not modelled
+!HFSP5-2020-500-Z5-XA20  # counterboring: valid, not modeled (the page prints no depth)
+!HFSP5-4040-800-D7-AV100  # wrench hole drilling: valid, not modeled
 !HFSP5-2020-500-LCH  # the HFS5 wrench access code is not an alteration of the HFSP5 (p.2690 lists LTP, RTP, TPW, Z5 / Z6, D7)
 !HFSP5-2020-500-SC  # high precision cut is not listed for the HFSP5
 !HFSP6-2020-500  # no such type
@@ -700,11 +717,11 @@ KHFS8-808040-4000
 HFS8-808040-500-TPW
 KHFS8-4040-1000
 KHFS8-4080-1000
-!HFSL8-4040-500
-!EFS8-40120-500
-!HFSP8-4040-500
-!HFSB8-40160-500
-!HFS8-4040-50-TPW
+!HFSL8-4040-500  # HFSL8: 8 series type not drawn
+!EFS8-40120-500  # EFS8: 8 series type not drawn
+!HFSP8-4040-500  # HFSP8: 8 series type not drawn
+!HFSB8-40160-500  # 40160 type table lists HFS8 only, not HFSB8
+!HFS8-4040-50-TPW  # tapped holes overlap
 EFS6-30300-50
 EFS6-30300-497.5
 EFS6-30300-4000
@@ -714,23 +731,26 @@ EFS6-30300-500-TPW
 EFS6-30300-500-SC
 KEFS6-30300-4000
 !KEFS6-30300-1000 # EFS fixed length is 4000 only
-!EFS6-3030-500  # not sold on MISUMI US (2019 US catalogue)
-!KEFS6-3030-4000  # not sold on MISUMI US (2019 US catalogue)
-!EFSB6-3030-500  # not sold on MISUMI US (2019 US catalogue)
-!KEFSB6-3030-4000  # not sold on MISUMI US (2019 US catalogue)
-!EFS6-3060-500  # not sold on MISUMI US (2019 US catalogue)
-!KEFS6-3060-4000  # not sold on MISUMI US (2019 US catalogue)
-!EFSB6-3060-500  # not sold on MISUMI US (2019 US catalogue)
-!KEFSB6-3060-4000  # not sold on MISUMI US (2019 US catalogue)
-!EFS6-3090-500  # not sold on MISUMI US (2019 US catalogue)
-!KEFS6-3090-4000  # not sold on MISUMI US (2019 US catalogue)
-!EFSB6-3090-500  # not sold on MISUMI US (2019 US catalogue)
-!KEFSB6-3090-4000  # not sold on MISUMI US (2019 US catalogue)
-!EFS6-30120-500  # not sold on MISUMI US (2019 US catalogue)
-!KEFS6-30120-4000  # not sold on MISUMI US (2019 US catalogue)
-!EFSB6-30120-500  # not sold on MISUMI US (2019 US catalogue)
-!KEFSB6-30120-4000  # not sold on MISUMI US (2019 US catalogue)
-!EFS6-606030-500  # not sold on MISUMI US (2019 US catalogue)
-!KEFS6-606030-4000  # not sold on MISUMI US (2019 US catalogue)
-!EFSB6-606030-500  # not sold on MISUMI US (2019 US catalogue)
-!KEFSB6-606030-4000  # not sold on MISUMI US (2019 US catalogue)
+!EFS6-3030-500  # not sold on MISUMI US (2019 US catalog)
+!KEFS6-3030-4000  # not sold on MISUMI US (2019 US catalog)
+!EFSB6-3030-500  # not sold on MISUMI US (2019 US catalog)
+!KEFSB6-3030-4000  # not sold on MISUMI US (2019 US catalog)
+!EFS6-3060-500  # not sold on MISUMI US (2019 US catalog)
+!KEFS6-3060-4000  # not sold on MISUMI US (2019 US catalog)
+!EFSB6-3060-500  # not sold on MISUMI US (2019 US catalog)
+!KEFSB6-3060-4000  # not sold on MISUMI US (2019 US catalog)
+!EFS6-3090-500  # not sold on MISUMI US (2019 US catalog)
+!KEFS6-3090-4000  # not sold on MISUMI US (2019 US catalog)
+!EFSB6-3090-500  # not sold on MISUMI US (2019 US catalog)
+!KEFSB6-3090-4000  # not sold on MISUMI US (2019 US catalog)
+!EFS6-30120-500  # not sold on MISUMI US (2019 US catalog)
+!KEFS6-30120-4000  # not sold on MISUMI US (2019 US catalog)
+!EFSB6-30120-500  # not sold on MISUMI US (2019 US catalog)
+!KEFSB6-30120-4000  # not sold on MISUMI US (2019 US catalog)
+!EFS6-606030-500  # not sold on MISUMI US (2019 US catalog)
+!KEFS6-606030-4000  # not sold on MISUMI US (2019 US catalog)
+!EFSB6-606030-500  # not sold on MISUMI US (2019 US catalog)
+!KEFSB6-606030-4000  # not sold on MISUMI US (2019 US catalog)
+
+# Drawn type discovery-prefix coverage (data/types.csv and data/fixed.csv).
+HFSY5-2020-500

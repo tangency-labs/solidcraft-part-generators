@@ -47,9 +47,13 @@ fn plist(name) { nonempty(split_bar(param(name))) }          // a bar-separated 
 // ---- the type and profile -----------------------------------------------------------------------
 fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
+    let message = table("not_sold", typ + ":" + ktext(fields.profile), "message");
+    if message != () && message != "" {
+        refuse("invalid", message);
+    }
     let last = ch(typ, typ.len() - 1);
     if last != "5" && last != "6" && last != "8" {
-        let shown = code_template(fields);
+        let shown = fields.code;
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
     let types_here = sorted_list(plist("types" + last));
@@ -178,7 +182,7 @@ fn parse_one(a, r, length) {              // early returns keep the if-chain fla
     if a.len() == 2 && ch(a, 0) == "X" && (ch(a, 1) in ["5", "8"]) { r.xdia = parse_float(ch(a, 1)); return r; }
     if a == "FL" || a == "FR" { return r; }
     if a == "SC" { return high_precision(r, length); }
-    if a == "CW" { refuse("not_modelled", "CW: End face C chamfer (thread chamfer C0.2-0.3): not modelled"); }
+    if a == "CW" { refuse("not_modelled", "CW: End face C chamfer (thread chamfer C0.2-0.3): not modeled"); }
     refuse("invalid", `unknown or unsupported alteration '${a}'`);
 }
 fn tap(a, r) {
@@ -190,10 +194,9 @@ fn tap(a, r) {
 }
 fn wrench_option(a, r) {
     let side = ch(a, 0); let rows = ch(a, 1); let orient = ch(a, 2);
-    if orient == "P" { refuse("not_modelled", `${a}: crisscross (P) layout is ambiguous in the catalogue text; use H or V`); }
     if side in r.wrench { let sn = side_name(side); refuse("invalid", `two wrench-hole options for the ${sn} end`); }
-    r.wrench[side] = #{ rows: if rows == "C" { 1 } else if rows == "W" { 2 } else { 3 }, dir: if orient == "H" { 0 } else { 1 }, shift: 0.0,
-                        axis_name: if orient == "H" { "horizontal" } else { "vertical" } };
+    r.wrench[side] = #{ rows: if rows == "C" { 1 } else if rows == "W" { 2 } else { 3 }, dir: if orient == "H" { 0 } else if orient == "V" { 1 } else { 2 }, shift: 0.0,
+                        axis_name: if orient == "H" { "horizontal" } else if orient == "V" { "vertical" } else { "crisscross" } };    // P: both directions at the same positions (S3 p.759 drawings)
     r
 }
 fn high_precision(r, length) {
@@ -224,7 +227,6 @@ fn shift_one(a, r) {
     let side = ch(a, 1);
     if !(side in r.wrench) { let sn = side_name(side); refuse("invalid", `${a} shifts a wrench hole on the ${sn} end, but there is none`); }
     r.wrench[side].shift = 3.0;
-    r.notes.push(`${a}: the p.760 table lists 6 and 8 series only; availability on the 5 series is unverified`);
     r
 }
 fn hole_positions(w, side, wh, length) {
@@ -260,7 +262,7 @@ fn groove_sentence(prof, milled) {
         let drawn = if milled { "" } else { " (this page's section drawing shows it smaller)" };
         return `; the slot-floor centre groove follows the printed depth ${gg} and ${gaa} degree angle of ${whose}Slot Bottom Details${drawn}`;
     }
-    if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor centre groove is measured from the drawing, not a printed dimension"; }
+    if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor center groove is measured from the drawing, not a printed dimension"; }
     ""
 }
 
@@ -290,9 +292,10 @@ fn describe_part(ptype, tok, prof, mk, surface, material, length, r, d, tap_thre
     let groove = groove_sentence(prof, mk != "");
     let vh = table("sections", prof, "void_hw");
     let vp = table("sections", prof, "void_hw_printed");
+    let vr = table("sections", prof, "void_r");
     if vh != () && vh != "" {
         if vp == "1" { groove += "; the central cavities (their shoulder height and rounds) are measured from the drawing, not a printed dimension"; }
-        else if table("sections", prof, "void_r") != () && table("sections", prof, "void_r") != "" && num(table("sections", prof, "void_r")) == 0.0 {
+        else if vr != () && vr != "" && num(vr) == 0.0 {
             groove += "; the central cavity (its width, its shoulder height, back-solved from the printed sectional area, and its chamfers) is measured from the drawing, not a printed dimension";
         }
         else { groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"; }
@@ -309,8 +312,8 @@ fn describe_part(ptype, tok, prof, mk, surface, material, length, r, d, tap_thre
         if sc == "1" || sc == "2" { groove += "; the HFS5 section this one is cut from has a declared source conflict in its printed sectional area (see the generator's PROVENANCE)"; }
         sc = "";
     }
-    if sc == "2" { groove += "; the catalogue's printed sectional area and mass disagree with its own printed dimensions, and its moments only just agree with them, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
-    if sc == "1" { groove += "; the catalogue's printed sectional area disagrees with its own printed dimensions, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
+    if sc == "2" { groove += "; the catalog's printed sectional area and mass disagree with its own printed dimensions, and its moments only just agree with them, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
+    if sc == "1" { groove += "; the catalog's printed sectional area disagrees with its own printed dimensions, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
     desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${tok}. Not made, endorsed or checked by MISUMI.`
 }
 
@@ -330,11 +333,22 @@ fn foreign(fields) {
     has_letter(tok)
 }
 
+// the code reads the fixed-length K and the type as one choice (so every code starts with a listed prefix);
+// split them here, and keep the code as written for the part number and the messages
+fn split_k(f) {
+    let t = f.part_type.to_upper();
+    f.code = code_template(f);
+    f.fixed = t.starts_with("K");
+    f.part_type = if f.fixed { t.sub_string(1) } else { t };
+    f
+}
+
 // ---- resolve: fields -> the configuration row and the parameter values -----------------------------------------
 fn resolve(fields) {
+    let fields = split_k(fields);
     if foreign(fields) {
-        let shown = code_template(fields);
-        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 ordering code");
+        let shown = fields.code;
+        refuse("invalid", "`" + shown + "` is not a MISUMI aluminum extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 ordering code");
     }
     let typ = fields.part_type.to_upper();
     let tok = fields.profile;                              // the size as the code writes it
@@ -367,7 +381,7 @@ fn resolve(fields) {
     let params = make_parameters(typ, prof, mk, length, fields.fixed, r, d);
     let ptype = (if fields.fixed { "K" } else { "" }) + typ;
     let desc = describe_part(ptype, tok, prof, mk, surface, material, length, r, d, tap_thread, tap_depth);
-    let pn = code_template(fields);
+    let pn = fields.code;
     #{ configuration: prof, parameters: params,
        properties: #{ part_number: pn, description: desc, material: material, surface: surface, tolerance: r.tolerance, notes: r.notes, type_name: ptype } }
 }
@@ -395,7 +409,7 @@ fn wrench_letters(parameters, s) {
     let rows = parse_int(parameters[p + "_rows"]);
     if rows == 0 { return ""; }
     let n = "E"; if rows == 1 { n = "C"; } if rows == 2 { n = "W"; }
-    let o = "H"; if parameters[p + "_dir"] != "0" { o = "V"; }
+    let o = "H"; if parameters[p + "_dir"] == "1" { o = "V"; } if parameters[p + "_dir"] == "2" { o = "P"; }
     s + n + o
 }
 fn fields(configuration, parameters) {
@@ -409,7 +423,7 @@ fn fields(configuration, parameters) {
     if parameters.wr_shift != "0 mm" { alts.push("FR"); }
     let prof = configuration;
     if parameters.part_type == "HFSP5" && parameters.mill_y == "1" { prof = prof.sub_string(2) + prof.sub_string(0, 2); }     // 2040 on its side: 4020
-    let f = #{ fixed: parameters.fixed == "1", part_type: parameters.part_type, profile: prof, length: parse_float(parameters.length.split(" ")[0]), alts: () };
+    let f = #{ part_type: (if parameters.fixed == "1" { "K" } else { "" }) + parameters.part_type, profile: prof, length: parse_float(parameters.length.split(" ")[0]), alts: () };
     if alts.len() > 0 { f.alts = join(alts, "-"); }
     f
 }

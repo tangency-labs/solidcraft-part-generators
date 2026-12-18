@@ -1,0 +1,402 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog reviewer"
+author = "Generator implementation author"
+date = "2026-12-15"
+commit = "b77216b8c322534b3b8448a47eaf4841fd5035bd"
+sources_hash = "sha256:7bcf0e9a61a9ccb2640d4fa162e6bcf146d30d6748c6433f0702a0fb461e48d5"
+method = "Read cited page images and text; compared printed table cells and ordering fields; inspected parameter derivations. No geometry build. Profile coordinates remain unverified."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Compared Model number fields: block type H/L/W, size 15-65, load C/H, mounting A/C, block count, R rail, length, preload, accuracy, dust protection, cover strip against 173 (S173); printed values agree."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Compared Rail length range, mm against 174 (S174); printed values agree."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Compared CRGH H against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Compared CRGH H1 against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Compared CRGH N against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Compared CRGH W against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Compared CRGH B against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Compared CRGH B1 against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Compared CRGH C against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Compared CRGH L1 against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Compared CRGH L against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "Compared CRGH K1 against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "Compared CRGH K2 against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "Compared CRGH G against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "Compared CRGH M, nominal against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "Compared CRGH thread depth l against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "Compared CRGH T against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "Compared CRGH H2 against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "Compared CRGH H3 against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "Compared CRGH block mass, kg against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "Compared CRGL H against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "Compared CRGL H1 against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "Compared CRGL N against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "Compared CRGL W against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "Compared CRGL B against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "Compared CRGL B1 against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "Compared CRGL C against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 28
+verdict = "agree"
+note = "Compared CRGL L1 against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "Compared CRGL L against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "Compared CRGL K1 against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "Compared CRGL K2 against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "Compared CRGL G against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "Compared CRGL M, nominal against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "Compared CRGL thread depth l against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "Compared CRGL T against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "Compared CRGL H2 against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 37
+verdict = "agree"
+note = "Compared CRGL H3 against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 38
+verdict = "agree"
+note = "Compared CRGL block mass, kg against 184, table 2-10-11 (2) (S184); printed values agree."
+
+[[row]]
+id = 39
+verdict = "agree"
+note = "Compared CRGW H against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "Compared CRGW H1 against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "Compared CRGW N against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "Compared CRGW W against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "Compared CRGW B against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "Compared CRGW B1 against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "Compared CRGW C against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 46
+verdict = "agree"
+note = "Compared CRGW C1 against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 47
+verdict = "agree"
+note = "Compared CRGW L1 against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 48
+verdict = "agree"
+note = "Compared CRGW L against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 49
+verdict = "agree"
+note = "Compared CRGW K1 against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 50
+verdict = "agree"
+note = "Compared CRGW K2 against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 51
+verdict = "agree"
+note = "Compared CRGW G against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 52
+verdict = "agree"
+note = "Compared CRGW M, nominal against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 53
+verdict = "agree"
+note = "Compared CRGW T against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 54
+verdict = "agree"
+note = "Compared CRGW T1 against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 55
+verdict = "agree"
+note = "Compared CRGW H2 against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 56
+verdict = "agree"
+note = "Compared CRGW H3 against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 57
+verdict = "agree"
+note = "Compared CRGW block mass, kg against 185, table 2-10-11 (3) (S185); printed values agree."
+
+[[row]]
+id = 58
+verdict = "agree"
+note = "Compared rail WR against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 59
+verdict = "agree"
+note = "Compared rail HR against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 60
+verdict = "agree"
+note = "Compared rail HC against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 61
+verdict = "agree"
+note = "Compared rail D against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 62
+verdict = "agree"
+note = "Compared rail h against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 63
+verdict = "agree"
+note = "Compared rail d against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 64
+verdict = "agree"
+note = "Compared rail P against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 65
+verdict = "agree"
+note = "Compared rail E against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 66
+verdict = "agree"
+note = "Compared rail mass, kg/m against 183, table 2-10-11 (1) (S183); printed values agree."
+
+[[row]]
+id = 67
+verdict = "agree"
+note = "Compared SS overall length L against 179, table 2-10-17 (S179); printed values agree."
+
+[[row]]
+id = 68
+verdict = "agree"
+note = "Compared SS maximum length L against 179, table 2-10-17 (S179); printed values agree."
+
+[[row]]
+id = 69
+verdict = "agree"
+note = "Compared ZZ overall length L against 179, table 2-10-17 (S179); printed values agree."
+
+[[row]]
+id = 70
+verdict = "agree"
+note = "Compared ZZ maximum length L against 179, table 2-10-17 (S179); printed values agree."
+
+[[row]]
+id = 71
+verdict = "agree"
+note = "Compared DD overall length L against 179, table 2-10-17 (S179); printed values agree."
+
+[[row]]
+id = 72
+verdict = "agree"
+note = "Compared DD maximum length L against 179, table 2-10-17 (S179); printed values agree."
+
+[[row]]
+id = 73
+verdict = "agree"
+note = "Compared KK overall length L against 179, table 2-10-17 (S179); printed values agree."
+
+[[row]]
+id = 74
+verdict = "agree"
+note = "Compared KK maximum length L against 179, table 2-10-17 (S179); printed values agree."
+
+[[row]]
+id = 75
+verdict = "agree"
+note = "Compared end seal thickness t1 against 179, table 2-10-15 (S179); printed values agree."
+
+[[row]]
+id = 76
+verdict = "agree"
+note = "Compared scraper thickness t2 against 179, table 2-10-16 (S179); printed values agree."
+
+[[row]]
+id = 77
+verdict = "agree"
+note = "Compared installation H1 against 182, table 2-10-21 (S182); printed values agree."
+
+[[row]]
+id = 78
+verdict = "unreadable"
+note = "The p.183 end view is readable, but its schematic strokes do not establish the listed normalized coordinates to three decimals. DRAWINGS.md supplies per-axis scales, but vertex anchors for this coordinate list have not been independently recovered; all profile.csv coordinates remain unverified."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "Approximate features are explicitly excluded from catalog dimension guarantees; no printed value is claimed."

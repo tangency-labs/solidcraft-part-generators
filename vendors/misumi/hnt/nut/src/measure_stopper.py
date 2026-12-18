@@ -1,4 +1,4 @@
-"""Report the drawn-only values of the stopper designs from a local catalogue PDF, no geometry.
+"""Report the drawn-only values of the stopper designs from a local catalog PDF, no geometry.
 
 python -m vendors.misumi.hnt.nut.src.measure_stopper shnte|hnst SIZE LOCAL_PDF
 Prints CSV rows for data/shnte-outline.csv or data/hnst-outline.csv. Each value is read from the vertices of the drawing's outline

@@ -1,0 +1,19 @@
+# Codes CI builds and checks. `CODE [option ...]` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# Every type has its smallest, a middle and its largest shaft diameter, plus the Voron one; tests/test_misumi_lmu.py reads every row of data/bushings.csv.
+
+# LMU
+LMU3
+LMU8
+LMU16
+LMU50
+
+# LMUW
+LMUW3
+LMUW8
+LMUW16
+LMUW50
+
+# refused: not printed on the cited page
+!LMU7  # LMU7: 7 mm is not a listed LMU shaft diameter (2019 US catalog p.375); listed: 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50
+!LMUW14  # LMUW14: 14 mm is not a listed LMUW shaft diameter (2019 US catalog p.375); listed: 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50
+!LMU60  # LMU60: 60 mm is not a listed LMU shaft diameter (2019 US catalog p.375); listed: 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50

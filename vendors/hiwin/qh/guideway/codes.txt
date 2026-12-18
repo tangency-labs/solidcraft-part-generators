@@ -1,0 +1,169 @@
+# HIWIN QH model numbers, p.94. Block dimensions pp.103-106, rail p.103.
+# Every block row alone (CA/CB/CC/HA/HB/HC) and as a one-block assembly (N, H, H1 against the rail);
+# rails L = 2E + nP. Lines starting with ! must be refused (the comment names the rule).
+
+# blocks
+QHH15CAZAC
+QHH20CAZAC
+QHH20HAZAC
+QHH25CAZAC
+QHH25HAZAC
+QHH30CAZAC
+QHH30HAZAC
+QHH35CAZAC
+QHH35HAZAC
+QHH45CAZAC
+QHH45HAZAC
+QHW15CAZAC
+QHW15CBZAC
+QHW15CCZAC
+QHW20CAZAC
+QHW20CBZAC
+QHW20CCZAC
+QHW20HAZAC
+QHW20HBZAC
+QHW20HCZAC
+QHW25CAZAC
+QHW25CBZAC
+QHW25CCZAC
+QHW25HAZAC
+QHW25HBZAC
+QHW25HCZAC
+QHW30CAZAC
+QHW30CBZAC
+QHW30CCZAC
+QHW30HAZAC
+QHW30HBZAC
+QHW30HCZAC
+QHW35CAZAC
+QHW35CBZAC
+QHW35CCZAC
+QHW35HAZAC
+QHW35HBZAC
+QHW35HCZAC
+QHW45CAZAC
+QHW45CBZAC
+QHW45CCZAC
+QHW45HAZAC
+QHW45HBZAC
+QHW45HCZAC
+
+# rails: p.94 prints the QH rail as HGR, which hiwin.hg.guideway builds
+!QHR20R580PM  # p.94: the QH rail is ordered as HGR: insert HGR20R580PM with hiwin.hg.guideway (the same catalog rail)
+
+# rail with one block, every block row
+QHH15CA1R340ZAC
+QHH20CA1R340ZAC
+QHH20HA1R340ZAC
+QHH25CA1R340ZAC
+QHH25HA1R340ZAC
+QHH30CA1R360ZAC
+QHH30HA1R360ZAC
+QHH35CA1R360ZAC
+QHH35HA1R360ZAC
+QHH45CA1R465ZAC
+QHH45HA1R465ZAC
+QHW15CA1R340ZAC
+QHW15CB1R340ZAC
+QHW15CC1R340ZAC
+QHW20CA1R340ZAC
+QHW20CB1R340ZAC
+QHW20CC1R340ZAC
+QHW20HA1R340ZAC
+QHW20HB1R340ZAC
+QHW20HC1R340ZAC
+QHW25CA1R340ZAC
+QHW25CB1R340ZAC
+QHW25CC1R340ZAC
+QHW25HA1R340ZAC
+QHW25HB1R340ZAC
+QHW25HC1R340ZAC
+QHW30CA1R360ZAC
+QHW30CB1R360ZAC
+QHW30CC1R360ZAC
+QHW30HA1R360ZAC
+QHW30HB1R360ZAC
+QHW30HC1R360ZAC
+QHW35CA1R360ZAC
+QHW35CB1R360ZAC
+QHW35CC1R360ZAC
+QHW35HA1R360ZAC
+QHW35HB1R360ZAC
+QHW35HC1R360ZAC
+QHW45CA1R465ZAC
+QHW45CB1R465ZAC
+QHW45CC1R465ZAC
+QHW45HA1R465ZAC
+QHW45HB1R465ZAC
+QHW45HC1R465ZAC
+
+# several blocks per rail (2, 3, 4) and every preload and accuracy field
+QHH15CA2R640Z0C
+QHH25CA2R640ZBSP
+QHW30CC3R1000ZAUP
+QHW35HB2R1000ZAH
+QHH45HA4R1620ZAP
+QHW20CB4R700Z0P
+QHW15CC2R340ZAC
+
+# dust protection changes the block length (p.100 table 2-5-17), stainless M
+QHH25CAZAC+ZZ
+QHH25CAZAC+KK
+QHW25HCZAC+DD
+QHH45HA2R1620ZAC+KK
+QHW15CBZACM
+QHH20CA1R340ZACM
+
+# refused: unlisted combination, preload, material, accessories, length, design limits
+!QHW15HAZAH  # pp.103-106: this block/load/mounting combination is not listed
+!QHH25CBZAH  # pp.103-106: this block/load/mounting combination is not listed
+!QHW25CAZBP  # p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
+!QHH10CAZAH  # p.94: expected a QHH or QHW block with a listed size
+!QHW35CAZAHM  # p.94 note 4: stainless steel is available only for QH15/20/25
+!QHW25CAZAH+KK/DD  # p.94: choose one dust-protection option
+!QHR25R1600H+E2  # p.94: the QH rail is ordered as HGR: insert HGR25R1600H+E2 with hiwin.hg.guideway (the same catalog rail)
+!QHR25R1600H+ZZ  # p.94: the QH rail is ordered as HGR: insert HGR25R1600H+ZZ with hiwin.hg.guideway (the same catalog rail)
+!QHW25CAZAH+RC  # p.94: RC is a rail option, not an interchangeable block option
+!QHW25CA2R1600ZAP+KK/RC  # p.94: RC requires a separate +RC group
+!QHR25R99H  # p.94: the QH rail is ordered as HGR: insert HGR25R99H with hiwin.hg.guideway (the same catalog rail)
+!QHR25R4001H  # p.94: the QH rail is ordered as HGR: insert HGR25R4001H with hiwin.hg.guideway (the same catalog rail)
+!QHR25R101C  # p.94: the QH rail is ordered as HGR: insert HGR25R101C with hiwin.hg.guideway (the same catalog rail)
+!QHR30R1600H  # p.94: the QH rail is ordered as HGR: insert HGR30R1600H with hiwin.hg.guideway (the same catalog rail)
+!QHR25T1600H  # p.94: the QH rail is ordered as HGR: insert HGR25T1600H with hiwin.hg.guideway (the same catalog rail)
+!QHR25R1600EH  # p.94: the QH rail is ordered as HGR: insert HGR25R1600EH with hiwin.hg.guideway (the same catalog rail)
+!QHW25CAEZAPM  # p.94: special block or rail E has no printed dimensions; not modeled
+!QHW25CA2R1600ZAPII  # p.94 note 1: matched multi-rail axis sets are not modeled
+!QHW25CAZAH+E2  # p.94: E2 self-lubrication unit: chapter 2-5 prints no dimensions; not modeled
+!QHR25R1600H+RC  # p.94: the QH rail is ordered as HGR: insert HGR25R1600H+RC with hiwin.hg.guideway (the same catalog rail)
+!QHH15CA1R340ZBC  # p.101 tables 2-5-19/20: QH15 has no ZB entry
+!QHH25CA5R1600ZAC  # p.94: the design models at most 4 blocks per rail
+!QHH45HA4R465ZAC  # p.94: the ordered blocks with their grease nipples do not fit on the rail
+!QHW25CAE2R1600EZAPMII+KK/E2+RC  # p.94: special block or rail E has no printed dimensions; not modeled
+!QHH25CA0R640ZAC  # p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
+!QHH25CA2R640C  # p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
+!HGR25R640C  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R640C with hiwin.hg.guideway (the same catalog rail)
+
+# Reader/checker exact refusal regressions (pp.103-106 and p.95 table 2-5-3).
+!QHH20HBZAC # pp.103-106: this block/load/mounting combination is not listed
+!QHR20R99C  # p.94: the QH rail is ordered as HGR: insert HGR20R99C with hiwin.hg.guideway (the same catalog rail)
+
+# HGR codes QH listed before 0.1.7: QH no longer reads them; hiwin.hg.guideway does
+!HGR15R1600C  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR15R1600C with hiwin.hg.guideway (the same catalog rail)
+!HGR20R1600C  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR20R1600C with hiwin.hg.guideway (the same catalog rail)
+!HGR25R1600C  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R1600C with hiwin.hg.guideway (the same catalog rail)
+!HGR30R1640C  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR30R1640C with hiwin.hg.guideway (the same catalog rail)
+!HGR35R1640C  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR35R1640C with hiwin.hg.guideway (the same catalog rail)
+!HGR45R1620C  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR45R1620C with hiwin.hg.guideway (the same catalog rail)
+!HGR15R100C  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR15R100C with hiwin.hg.guideway (the same catalog rail)
+!HGR25R4000H  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R4000H with hiwin.hg.guideway (the same catalog rail)
+!HGR45R150C  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR45R150C with hiwin.hg.guideway (the same catalog rail)
+!HGR30R200P  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR30R200P with hiwin.hg.guideway (the same catalog rail)
+!HGR25R1600H+E2  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R1600H+E2 with hiwin.hg.guideway (the same catalog rail)
+!HGR25R1600H+ZZ  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R1600H+ZZ with hiwin.hg.guideway (the same catalog rail)
+!HGR25R99H  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R99H with hiwin.hg.guideway (the same catalog rail)
+!HGR25R4001H  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R4001H with hiwin.hg.guideway (the same catalog rail)
+!HGR25R101C  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R101C with hiwin.hg.guideway (the same catalog rail)
+!HGR30R1600H  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR30R1600H with hiwin.hg.guideway (the same catalog rail)
+!HGR25T1600H  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25T1600H with hiwin.hg.guideway (the same catalog rail)
+!HGR25R1600EH  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R1600EH with hiwin.hg.guideway (the same catalog rail)
+!HGR25R1600H+RC  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R1600H+RC with hiwin.hg.guideway (the same catalog rail)

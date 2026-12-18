@@ -47,6 +47,7 @@ class BuildIndex(unittest.TestCase):
         self.addCleanup(t.cleanup)
         self.root = Path(t.name)
         toolrepo.copy_tools(self.root, ["build-index"], runtime=True, schema=True)
+        write(self.root, "README.md", "Before\n<!-- generators:start -->\nold table\n<!-- generators:end -->\nAfter\n")
 
     def gen(self, name="g", checked=True, codes="AB-1\n", **kw):
         gid = kw.get("gid", f"t.s.{name}")
@@ -56,6 +57,8 @@ class BuildIndex(unittest.TestCase):
         write(self.root, f"{d}/codes.txt", codes)
         write(self.root, f"{d}/sources.toml", "")
         write(self.root, f"{d}/data/a.csv", "a\n1\n")
+        write(self.root, f"{d}/parametric/one/generator.toml",
+              'format = "solidcraft-generator/2"\n[[template]]\npattern = "AB-{n: int 1..9}"\n')
         if checked:
             write(self.root, f"{d}/checks/0.57.0/AB-1.txt", "PASS  x\n1/1 passed\n")
         return d
@@ -73,7 +76,55 @@ class BuildIndex(unittest.TestCase):
         cat = json.loads((self.root / "index/catalog.json").read_text())
         (e,) = cat["generators"]
         self.assertEqual((e["id"], e["level"], e["path"]), ("t.s.g", "Checked", "vendors/t/s/g"))
+        self.assertEqual(e["prefixes"], ["AB"])
         self.assertEqual(self.run_("--check").returncode, 0)
+
+    def test_readme_table_written_and_stale_check_is_read_only(self):
+        self.gen(codes="AB-1\n!ZZ-9\n")
+        self.assertEqual(self.run_().returncode, 0)
+        p = self.root / "README.md"
+        text = p.read_text()
+        self.assertTrue(text.startswith("Before\n<!-- generators:start -->"))
+        self.assertTrue(text.endswith("<!-- generators:end -->\nAfter\n"))
+        self.assertIn("[Test generator](vendors/t/s/g/) | t.s.g | 0.1.0 | Checked | 1 | AB |", text)
+        self.assertNotIn("old table", text)
+        stale = text.replace("Checked | 1", "Checked | 99")
+        p.write_text(stale)
+        result = self.run_("--check")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("STALE  README.md generator table", result.stdout)
+        self.assertEqual(p.read_text(), stale)
+        self.assertEqual(self.run_().returncode, 0)
+        self.assertEqual(p.read_text(), text)
+
+    def test_bad_readme_markers_refuse_without_writing(self):
+        self.gen()
+        for text in ("none", "<!-- generators:start -->", "<!-- generators:end -->",
+                     "<!-- generators:end --><!-- generators:start -->",
+                     "<!-- generators:start --><!-- generators:start --><!-- generators:end -->"):
+            for args in ((), ("--check",)):
+                with self.subTest(text=text, args=args):
+                    write(self.root, "README.md", text)
+                    result = self.run_(*args)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn("REFUSED  README.md", result.stdout)
+                    self.assertEqual((self.root / "README.md").read_text(), text)
+                    self.assertFalse((self.root / "index/catalog.json").exists())
+
+    def test_prefixes_union_designs_and_templates_in_order(self):
+        d = self.gen()
+        write(self.root, f"{d}/parametric/one/generator.toml",
+              'format = "solidcraft-generator/2"\n'
+              '[[template]]\npattern = "ab-{kind: c|D}{n: int 1..9}"\n'
+              '[[template]]\npattern = "AB-C{tail: rest}"\n')
+        write(self.root, f"{d}/parametric/two/generator.toml",
+              'format = "solidcraft-generator/2"\n'
+              '[[template]]\npattern = "{kind}{n: int 1..9}"\n'
+              '[parameters.kind]\ntype = "choice"\nvalues = ["ab-d", "EF"]\n')
+        result = self.run_()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        entry, = json.loads((self.root / "index/catalog.json").read_text())["generators"]
+        self.assertEqual(entry["prefixes"], ["ABC", "ABD", "AB-D", "EF"])
 
     def test_below_checked_is_refused_and_not_written(self):
         self.gen(checked=False)
@@ -190,7 +241,7 @@ class BuildIndex(unittest.TestCase):
                     write(self.root, "index/catalog.json", contents)
                 r = self.run_("--check")
                 self.assertEqual((r.returncode, r.stdout, r.stderr),
-                                 (1, "STALE  index/catalog.json\n", ""))
+                                 (1, "STALE  index/catalog.json\nSTALE  README.md generator table\n", ""))
                 self.assertEqual(p.read_text() if p.exists() else None, contents)
 
     def test_newest_incomplete_checks_refuse_both_modes_without_overwriting(self):
@@ -224,8 +275,28 @@ class BuildIndex(unittest.TestCase):
         self.assertEqual((r.returncode, r.stdout), (0, "wrote index/catalog.json: 0 generators\n"))
         self.assertEqual(json.loads((self.root / "index/catalog.json").read_text()),
                          {"schema": 1, "generators": []})
-        self.assertEqual(self.run_("--check").stdout, "index/catalog.json is up to date\n")
+        self.assertEqual(self.run_("--check").stdout, "index/catalog.json and README.md generator table are up to date\n")
 
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_only_preserves_unselected_index_entry_and_readme_row(self):
+        first = self.gen()
+        other = self.gen(name="h", pattern=r"^CD-(?P<n>\d+)$",
+                         examples=("CD-1",), negatives=("AB-1",), codes="CD-1\n")
+        write(self.root, other + '/checks/0.57.0/CD-1.txt', 'PASS x\n1/1 passed\n')
+        self.assertEqual(self.run_().returncode, 0)
+        index = self.root / 'index/catalog.json'
+        before = json.loads(index.read_text())['generators'][1]
+        row = next(line for line in (self.root / 'README.md').read_text().splitlines()
+                   if '| t.s.h |' in line)
+        for directory in (first, other):
+            path = self.root / directory / 'generator.toml'
+            path.write_text(path.read_text().replace('0.1.0', '0.1.1'))
+        result = self.run_('--only', 't.s.g')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        entries = json.loads(index.read_text())['generators']
+        self.assertEqual(entries[0]['version'], '0.1.1')
+        self.assertEqual(entries[1], before)
+        self.assertIn(row, (self.root / 'README.md').read_text())

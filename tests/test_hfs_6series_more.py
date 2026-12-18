@@ -1,4 +1,4 @@
-"""MISUMI HFS extrusion generator, the 6 series sizes 5050, 50100, 100100 and 606030 (S36, 2014 p.2-579 and p.2-578; modelled since 0.14.0): the section of
+"""MISUMI HFS extrusion generator, the 6 series sizes 5050, 50100, 100100 and 606030 (S36, 2014 p.2-579 and p.2-578; modeled since 0.14.0): the section of
 each against the printed table (and the declared conflicts exactly where it falls outside, the one ruling-D back-solve of the 5050), the tapped bores
 (four lobed bores of three notches, keyholes in two chambers, plain circles), the L-shaped outline, the density pool, the types and fixed lengths, the
 routing tables, the recipe's features, sketches and rules, the proof hook and the one size still refused. No SolidCraft needed."""
@@ -164,7 +164,7 @@ class Types(unittest.TestCase):
         for k in NEW:
             e = ext.parse(f"HFS6-{k}-400-LTP-RTP")
             with self.subTest(size=k):
-                self.assertEqual((e.profile, e.material, e.surface), (k, "A6N01SS-T5", "Clear anodize"))
+                self.assertEqual((e.profile, e.material, e.surface), (k, "A6N01SS-T5", "Clear Anodize"))
                 self.assertEqual(sorted(e.end_tap), ["L", "R"])
                 self.assertIn("end tapped M8 depth 24", e.description)
 
