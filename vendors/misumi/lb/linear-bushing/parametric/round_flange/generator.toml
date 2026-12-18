@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "round_flange"
+id = "round-flange"
 name = "MISUMI US single round flange linear bushings"
 license = "CC0-1.0"
 model = "round_flange.sc"

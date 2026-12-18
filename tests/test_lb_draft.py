@@ -1,4 +1,5 @@
 """Catalog range and refusal coverage for the incomplete straight-bushing draft."""
+import math
 import unittest
 from runtime import registry
 
@@ -130,8 +131,10 @@ class LinearBushingCheck(unittest.TestCase):
                                  max=[float(spec['length'])+axial_shift, outer, outer]))]), dict(faces=faces), dict(edges=edges or [])]
         if float(spec['groove_w']):
             if distances is None:
-                distances = [float(spec['groove_w'])] * 2 + [float(spec['groove_span']),
-                    (float(spec['length'])-float(spec['groove_span']))/2-float(spec['groove_w'])]
+                land = (float(spec['length'])-float(spec['groove_span']))/2-float(spec['groove_w'])
+                # Shortest distance between the bounded end face and groove wall (radial gap when the round is deeper than the groove).
+                gap = max(0.0, float(spec['groove_d'])/2-(float(spec['outer_d'])/2-float(spec['end_r'])))
+                distances = [float(spec['groove_w'])] * 2 + [float(spec['groove_span']), math.hypot(land, gap)]
             result.extend(dict(distance_mm=d) for d in distances)
         checker = gen.module('check')
         with patch.object(checker, 'run_measure', return_value=result):

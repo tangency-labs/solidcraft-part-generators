@@ -32,7 +32,7 @@ def old_dimension(rows, part, name, key, actual, tolerances, types):
         rows.num(name, nominal, actual, .005, "S1 p.375")
 
 
-def fake(code, length=None, outer=None, bore=None, volume=None):
+def fake(code, length=None, outer=None, bore=None, volume=None, land=None):
     g = gen()
     part = g.module('bushing').parse(code)
     spec = part.spec
@@ -50,7 +50,10 @@ def fake(code, length=None, outer=None, bore=None, volume=None):
               dict(faces=faces), dict(edges=[])]
     if float(spec['groove_w']):
         w, span = float(spec['groove_w']), float(spec['groove_span'])
-        result += [dict(distance_mm=d) for d in (w, w, span, (float(spec['length'])-span)/2-w)]
+        axial = (float(spec['length'])-span)/2-w
+        gap = max(0.0, float(spec['groove_d'])/2-(float(spec['outer_d'])/2-float(spec['end_r'])))
+        measured = math.hypot(axial, gap) if land is None else land
+        result += [dict(distance_mm=d) for d in (w, w, span, measured)]
     with patch.object(checker, 'run_measure', return_value=result):
         return part, {r[1]: r for r in checker.check(part, None, None).rows}
 
@@ -89,6 +92,47 @@ class NominalDimensionChecks(unittest.TestCase):
         _, rows = fake('LMU20G')
         self.assertIn('-0.016/+0', rows['outer_d1'][6])
         self.assertTrue(rows['outer_d1'][4].endswith('0.005'))
+
+
+class FirstEndLand(unittest.TestCase):
+    # Real CI values (run 50356848827, 0.67.1): the end face stops at D/2-R, so the face-to-face
+    # distance is the diagonal across the gap to the groove wall: sqrt(land^2 + gap^2).
+    CI = [('LMU12L', 3.5, 3.5128), ('LMU16L', 5.25, 5.2586), ('LMU25L', 9.0, 9.0139), ('LMU5L', 2.4, 2.4083),
+          ('LMU10L', 3.5, 3.5), ('LMU35L', 10.25, 10.25)]
+
+    def test_ci_measurements_pass_and_the_old_expectation_failed_them(self):
+        for code, axial, got in self.CI:
+            with self.subTest(code=code):
+                part, rows = fake(code, land=got)
+                self.assertIs(rows['groove_first_end_land'][0], True)
+                self.assertAlmostEqual(float(rows['groove_first_end_land'][2]), got, delta=.0005)
+                # The old expectation was the axial land alone.
+                old = abs(got-axial) <= .005
+                self.assertEqual(old, got == axial)
+
+    def test_wrong_land_still_fails(self):
+        for code, axial, got in self.CI:
+            for land in (got-.01, got+.01):
+                with self.subTest(code=code, land=land):
+                    _, rows = fake(code, land=land)
+                    self.assertIs(rows['groove_first_end_land'][0], False)
+
+    def test_a_model_with_the_axial_land_wrong_by_the_same_gap_is_distinguished(self):
+        # Pure 3.5 for LMU12 (round deeper than the groove) is NOT what a correct model measures.
+        _, rows = fake('LMU12L', land=3.5)
+        self.assertIs(rows['groove_first_end_land'][0], False)
+
+
+class DesignIds(unittest.TestCase):
+    def test_every_design_package_id_is_valid(self):
+        import re
+        import tomllib
+        packages = sorted((gen().dir/'parametric').glob('*/generator.toml'))
+        self.assertGreaterEqual(len(packages), 5)
+        for path in packages:
+            with self.subTest(design=path.parent.name):
+                ident = tomllib.loads(path.read_text())['id']
+                self.assertRegex(ident, r'^[a-z0-9-]{3,64}$')
 
 
 class SubCheckersGetTheBodyRenamer(unittest.TestCase):

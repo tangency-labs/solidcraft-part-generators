@@ -191,10 +191,21 @@ def check(part, design, out):
             dimension(rows, part, name, key,
                       distances[index] if index < len(distances) else None)
         expected_land = (float(part.spec['length']) - float(part.spec['groove_span']))/2 - float(part.spec['groove_w'])
-        rows.num('groove_first_end_land', expected_land,
+        # The face-to-face measurement is the shortest distance between the two
+        # BOUNDED faces. The flat end face stops at radius D/2-R (the round
+        # starts there); the groove wall starts at the root radius. When the
+        # round is deeper than the groove the two annuli do not overlap
+        # radially, so the measured distance is the diagonal across that gap.
+        # The printed axial land (L-B)/2-W is unchanged: this only states what
+        # the measurement returns for the printed dimensions.
+        gap = max(0.0, float(part.spec['groove_d'])/2 -
+                  (float(part.spec['outer_d'])/2 - float(part.spec['end_r'])))
+        rows.num('groove_first_end_land', math.hypot(expected_land, gap),
                  distances[3] if len(distances) > 3 else None, .005, 'S1 p.375',
-                 'Nominal layout consistency: centered groove pair gives (L-B)/2-W; '
-                 'derived from printed dimensions, not an additional catalog tolerance.')
+                 'Nominal layout consistency: centered groove pair gives axial land (L-B)/2-W; '
+                 'derived from printed dimensions, not an additional catalog tolerance. '
+                 'Measured as the shortest distance between the end face and the groove wall, '
+                 'so it includes the radial gap left by an end round deeper than the groove.')
     radii_at_ends = end_round_radii(result[2], float(part.spec['length']),
                                     (hi[1]-lo[1])/2 if lo and hi else None)
     for label, radius in zip(('first', 'last'), radii_at_ends):
