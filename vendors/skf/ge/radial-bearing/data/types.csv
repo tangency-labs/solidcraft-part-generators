@@ -1,0 +1,5 @@
+key,name,listed,sliding_pair,source,page,status
+E,"Radial spherical plain bearing, steel/steel, requires maintenance, d 4 to 12 mm (GE .. E)","4, 5, 6, 8, 10, 12",steel/steel,S1,104,labelled
+ES,"Radial spherical plain bearing, steel/steel, requires maintenance, d 15 to 40 mm (GE .. ES, without seals)","15, 17, 20, 25, 30, 35, 40",steel/steel,S1,104,labelled
+C,"Radial spherical plain bearing, maintenance-free, d 4 to 30 mm (GE .. C)","4, 6, 8, 10, 12, 15, 17, 20, 25, 30",steel/PTFE sintered bronze,S1,132,labelled
+CJ2,"Radial spherical plain bearing, maintenance-free, d 35 to 60 mm (GE .. CJ2)","35, 40, 45, 50, 60",steel/PTFE sintered bronze,S1,132,labelled
