@@ -1,0 +1,71 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog page (text and printed dimension tables). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD. The newest US catalog edition that serves this page as a PDF is 2019; the current misumi-ec.com product pages are rendered by script and print no table text, so a later edition may differ from the one cited here."
+
+[[source]]
+id = "S1"
+sha256 = "299ef61d477edecd69295dfe53015102bee0e40fc6d7722256bb0cc09193ef1f"
+catalogue = "MISUMI FA catalog 2019 US: High Torque Timing Pulleys, 2GT Type (GPA)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1340.pdf"
+pages = "1340 (2GT Type: the left page of the PDF; the right page 1341 is the continuation with the alterations)"
+
+[[dimension]]
+id = 1
+item = "Pitch diameter P.D., outside diameter O.D., body diameter E and flange diameter F by number of teeth (2GT, pitch 2.0 mm): 14 teeth 8.91, 8.40, 6, 13; 15 9.55, 9.04, 7, 14; 16 10.19, 9.68, 7, 14; 18 11.46, 10.95, 8, 16; 20 12.73, 12.22, 9, 17; 21 13.37, 12.86, 10, 18; 22 14.01, 13.50, 10, 18; 24 15.28, 14.77, 12, 20; 25 15.92, 15.41, 12, 20; 26 16.55, 16.04, 12, 21; 28 17.83, 17.32, 14, 23; 30 19.10, 18.59, 15, 24; 32 20.37, 19.86, 17, 25; 34 21.65, 21.14, 18, 27; 36 22.92, 22.41, 18, 27; 38 24.19, 23.68, 20, 29; 40 25.46, 24.95, 21, 30; 44 28.01, 27.50, 23, 32; 48 30.56, 30.05, 26, 35; 50 31.83, 31.32, 27, 36; 60 38.20, 37.69, 33, 42"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1340 Number of Teeth, Dimension: 2GT (P.D., O.D., D, F, E)"
+status = "labelled"
+note = "data/pulleys.csv pd, od, body_e, flange_f. The table's D is the hub of the B shape and is not modeled."
+
+[[dimension]]
+id = 2
+item = "Nominal belt width and the dimensions A, W (A + 2 x 1.65) for the three widths: GT2040 (belt 4 mm) A 5.0, W 8.3; GT2060 (6 mm) A 7.0, W 10.3; GT2090 (9 mm) A 10.0, W 13.3 (L, the overall length of the B shape, is printed too and is not modeled)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1340 Belt Nominal Width / Dimension (A, W, L) and the A shape drawing (1.65 each side of A)"
+status = "labelled"
+note = "data/widths.csv part_a, part_w, edge_gap"
+
+[[dimension]]
+id = 3
+item = "Flange thickness t1.0 mm"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1340 A shape drawing (t1.0)"
+status = "labelled"
+note = "data/widths.csv flange_t. Printed on the drawing; the flange is placed at the two ends, which the drawing shows without a dimension (appearance, approximate)."
+
+[[dimension]]
+id = 4
+item = "Shaft bore d, A shape, H round hole, in 1 mm increments by number of teeth (whole millimeters only): 14 teeth 3; 15 and 16 3, 4; 18 4, 5; 20 4 to 6; 21 and 22 4 to 6; 24, 25 and 26 5 to 8; 28 5 to 10; 30 5 to 11; 32 5 to 13; 34 and 36 6 to 14; 38 6 to 16; 40 6 to 17; 44 6 to 19; 48 8 to 22; 50 8 to 23; 60 8 to 29 (4.5 and 6.35 mm bores are also selectable and are not offered)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1340 2GT selection table, Pulley Shape A, Shaft Bore Specs. H Round Hole"
+status = "labelled"
+note = "data/pulleys.csv bores_a_h"
+
+[[dimension]]
+id = 5
+item = "Part number GPA<teeth>GT2<040, 060 or 090>-<shape>-<bore specification><d>, example GPA32GT2060-A-H8; 2000 series aluminum alloy pulley, aluminum alloy flange, clear anodize; the B shape is not selectable under 21 teeth for 2GT"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1340 header and Part Number Example (page 1341)"
+status = "published"
+note = "The code grammar; the material and the surface are stated in the part properties and are not modeled."
+
+[[dimension]]
+id = 6
+item = "Tooth shape (a plain cylinder at O.D. over A), straight flange rim, and the position of the 1.0 mm flange discs at the two ends"
+value = ""
+source = []
+page = "not printed as a dimensioned shape"
+status = "approximate"
+note = "data/appearance.csv; appearance only, never checked."

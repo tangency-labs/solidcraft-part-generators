@@ -828,6 +828,65 @@
    "sources_hash": "sha256:98b59ac25ce9f5b6a0ddffcea3fe263660d69d6cf585138daa901db0ff2b10f5"
   },
   {
+   "id": "misumi.gpa.timing-pulley",
+   "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing pulley",
+    "GT2 pulley",
+    "2GT pulley",
+    "GPA",
+    "Voron"
+   ],
+   "keywords": [
+    "timing pulley",
+    "GT2",
+    "2GT",
+    "2 mm pitch",
+    "belt pulley",
+    "flanged pulley",
+    "20 tooth",
+    "20T",
+    "5 mm bore",
+    "Voron"
+   ],
+   "prefixes": [
+    "GPA"
+   ],
+   "valid_codes": 84,
+   "matches": [
+    {
+     "id": "gpa-pulley",
+     "generator": "gpa-pulley",
+     "pattern": "^GPA(?P<teeth>\\d{2})GT2(?P<width>040|060|090)-(?P<shape>[AB])-H(?P<bore>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "teeth": "{teeth}",
+      "width": "{width}",
+      "shape": "{shape}",
+      "bore": "{bore}"
+     },
+     "examples": [
+      "GPA20GT2060-A-H5",
+      "GPA20GT2090-A-H5",
+      "GPA32GT2060-A-H8"
+     ],
+     "negative_examples": [
+      "GPA20GT2060",
+      "GPA20GT2060-A",
+      "GPA20GT2050-A-H5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gpa/timing-pulley",
+   "level": "Checked",
+   "sources_hash": "sha256:abf164cb3da38de24c0d4205ab5b7bb7adb5060ed4128c72e96d7ff9298e46bf"
+  },
+  {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
    "version": "0.1.5",
