@@ -47,9 +47,9 @@ def groove_dimensions(reply, outside_radius):
     return candidates[0]
 
 
-def check(part, design, out):
+def check(part, design, out, measure=None):
     from .check import end_round_radii
-    result = run_measure(design, [
+    result = (measure or run_measure)(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
         {'command': 'model.edges', 'params': {'body': part.code}},

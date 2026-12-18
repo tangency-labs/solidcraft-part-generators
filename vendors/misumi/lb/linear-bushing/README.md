@@ -20,7 +20,7 @@ Length, tapping and finish alterations are refused. Grease suffixes remain
 part of the inserted part number. These rules do not establish geometry
 coverage for the pending types.
 
-The independent checker uses the printed unilateral tolerance bands for shaft diameter, untreated outside diameter, length and groove spacing. `data/tolerances.csv` records the magnitude of each negative deviation; the upper deviation is zero. Groove width and root diameter have no printed tolerance on page 375 and retain the dimensional precision check. `data/ratings.csv` transcribes dynamic/static loads and the double type static moment. These ratings are physical-testing GAPs; geometry cannot establish bearing capacity. Both tables cite S1, printed page 375. Nickel-plated types use the separate printed surface-treated outside-diameter bands.
+The independent checker measures the model against the printed nominal shaft diameter, untreated outside diameter, length and groove spacing, with a 0.005 mm modeling tolerance. The printed unilateral bands are not tested against the nominal model; each row's note names them. `data/tolerances.csv` records the magnitude of each negative deviation; the upper deviation is zero. Groove width and root diameter have no printed tolerance on page 375 and retain the dimensional precision check. `data/ratings.csv` transcribes dynamic/static loads and the double type static moment. These ratings are physical-testing GAPs; geometry cannot establish bearing capacity. Both tables cite S1, printed page 375. Nickel-plated types use the separate printed surface-treated outside-diameter bands.
 
 `data/accuracy.csv` records the printed maximum eccentricity and ball-row count for every single and double size (S1, page 375). These are declared GAP rows: nominal sleeve geometry cannot establish physical bearing accuracy, and rolling elements are omitted. No synthetic measurement is substituted.
 
@@ -45,7 +45,7 @@ with SolidCraft's measured volume, to detect extra material or hidden cavities.
 The expected value is the full annular sleeve minus the two groove annuli where
 present and the revolved quarter-circle outer end corners; it uses only independently read catalog dimensions. The 0.002 mm³
 comparison precision is a geometry consistency check, not a catalog tolerance
-or a mass comparison. The first end must lie at the recipe datum X=0 so that
+or a mass comparison. The recipe builds the groove-root cylinder between the two end rounds (from X=end_r to length-end_r), so the rounds are not refilled where they are deeper than the groove, and sizes 3 and 4 also get both rounds. The first end must lie at the recipe datum X=0 so that
 groove probes select the intended faces. The radius remains a declared GAP
 where native edges do not expose both exterior round seams. The volume check includes the
 rounds and is checked offline against numerical integration for every size.

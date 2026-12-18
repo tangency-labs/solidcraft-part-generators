@@ -66,7 +66,7 @@ def end_chamfers(reply, length, outside_radius):
     return measured
 
 
-def check(part, design, out):
+def check(part, design, out, measure=None):
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}},
                 {'command':'model.edges','params':{'body':part.code}}]
@@ -90,7 +90,7 @@ def check(part, design, out):
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': part.code, 'point': [0, end_probe, 0]},
             {'type': 'face', 'body': part.code, 'point': [first-width, radial, 0]}]}})
-    result = run_measure(design, commands, out, part.design_name)
+    result = (measure or run_measure)(design, commands, out, part.design_name)
     measurement, faces = result[:2]
     faces = faces['faces'] if isinstance(faces, dict) else faces[0]['faces']
     rows = Rows()

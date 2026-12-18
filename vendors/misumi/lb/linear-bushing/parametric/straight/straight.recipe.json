@@ -90,9 +90,9 @@
       "command": "solid.cylinder",
       "params": {
         "diameter": "groove_d",
-        "height": "length",
+        "height": "length-2*end_r",
         "base": [
-          0,
+          "end_r",
           0,
           0
         ],

@@ -59,7 +59,7 @@ def evaluate(part, measurement, faces, distances):
     return rows
 
 
-def check(part, design, out):
+def check(part, design, out, measure=None):
     s = {k: float(v) for k,v in part.spec.items() if k not in ('key','source','page','status') and v}
     # Flat annular face inside the bolt circle and outside the shaft bore.
     radial = (s['shaft_d']+s['outer_d'])/4
@@ -72,7 +72,7 @@ def check(part, design, out):
             b = [b[0], s['pitch_d']/(2*math.sqrt(2))+(s['mounting_d']+s['counterbore_d'])/4, s['pitch_d']/(2*math.sqrt(2))]
         commands.append({'command':'inspect.measure','params':{'items':[
             {'type':'face','body':part.code,'point':point} for point in (a,b)]}})
-    result = run_measure(design, commands, out, part.design_name)
+    result = (measure or run_measure)(design, commands, out, part.design_name)
     faces = result[1]
     faces = faces['faces'] if isinstance(faces, dict) else faces[0]['faces']
     return evaluate(part, result[0], faces, [r.get('distance_mm') for r in result[2:]])

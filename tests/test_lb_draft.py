@@ -365,9 +365,10 @@ class LinearBushingToleranceBands(unittest.TestCase):
                 if not minus:
                     continue
                 nominal, minus = float(spec[key]), float(minus)
-                for actual, expected in ((nominal, True), (nominal-minus, True),
-                                         (nominal+.0001, False), (nominal-minus-.0001, False),
-                                         (None, False)):
+                # The model is built at the printed nominal; the band is documented, not tested.
+                for actual, expected in ((nominal, True), (nominal+.0049, True), (nominal-.0049, True),
+                                         (nominal+.0051, False), (nominal-.0051, False),
+                                         (nominal-minus, minus <= .005), (None, False)):
                     with self.subTest(size=size, key=key, actual=actual):
                         rows = Rows()
                         checker.dimension(rows, part, key, key, actual)
@@ -508,15 +509,14 @@ class LinearBushingSurfaceTreatmentOptions(unittest.TestCase):
                 part = mod.parse(typ + str(size))
                 band = .015 if size <= 5 else .018 if size <= 8 else .021 if size <= 16 else .025 if size <= 30 else .030
                 nominal = float(part.spec['outer_d'])
-                for actual, accepted in ((nominal, True), (nominal-band, True),
-                                          (nominal-band-.0001, False), (nominal+.0001, False)):
+                for actual, accepted in ((nominal, True), (nominal-.0049, True),
+                                          (nominal-.0051, False), (nominal+.0051, False)):
                     rows = Rows()
                     checker.dimension(rows, part, 'treated outside', 'outer_d', actual)
                     self.assertIs(rows.rows[0][0], accepted)
-                # A diameter allowed only by the treated band fails untreated parts.
-                plain = mod.parse(('LMUW' if shape == 'double' else 'LMU') + str(size))
+                # The treated band is not a model tolerance: a model at the band's edge fails.
                 rows = Rows()
-                checker.dimension(rows, plain, 'untreated outside', 'outer_d', nominal-band)
+                checker.dimension(rows, part, 'treated outside', 'outer_d', nominal-band)
                 self.assertIs(rows.rows[0][0], False)
 
 

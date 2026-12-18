@@ -10,17 +10,23 @@ RATINGS = {r["key"]: r for r in read("ratings")}
 
 
 def dimension(rows, part, name, key, actual):
-    """Check the printed unilateral band, including both boundary values."""
+    """Check the model against the printed NOMINAL with a small modeling tolerance.
+
+    The printed unilateral band (data/tolerances.csv, -minus/+0) describes what
+    the manufacturer may deliver; the nominal solid is built at the printed
+    nominal, so the band is named in the note and not tested.
+    """
     nominal = float(part.spec[key])
     band = key + "_minus"
     if key == "outer_d" and TYPES[part.part_type]["finish"] != "NONE":
         band = "outer_d_treated_minus"
     minus = float(TOLERANCES[part.size].get(band) or 0)
-    if minus:
-        rows.num(name, nominal - minus/2, actual, minus/2 + 1e-9,
-                 "S1 p.375", f"Printed nominal {nominal:g} mm; deviations -{minus:g}/+0 mm")
-    else:
-        rows.num(name, nominal, actual, .005, "S1 p.375")
+    note = (f"Printed nominal {nominal:g} mm; printed deviations -{minus:g}/+0 mm "
+            "describe the manufactured part and are not checked against the nominal model"
+            if minus else "")
+    rows.num(name, nominal, actual, .005, "S1 p.375", note)
+
+
 def sleeve_volume(spec):
     """Exact volume of the declared simplified sleeve, including outer end rounds.
 
@@ -94,13 +100,13 @@ def end_round_radii(reply, length, outside_radius):
 def check(part, design, out):
     if part.design_name in ("round_flange", "square_flange"):
         from .flange_check import check as flange_check
-        return flange_check(part, design, out)
+        return flange_check(part, design, out, run_measure)
     if part.design_name == "compact":
         from .compact_check import check as compact_check
-        return compact_check(part, design, out)
+        return compact_check(part, design, out, run_measure)
     if part.design_name == "short":
         from .short_check import check as short_check
-        return short_check(part, design, out)
+        return short_check(part, design, out, run_measure)
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}},
                 {'command':'model.edges','params':{'body':part.code}}]
