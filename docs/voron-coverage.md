@@ -33,7 +33,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | BOM item | Builds using it | This library |
 |---|---|---|
 | GT2 20T pulley, 5 mm bore, 6 mm wide | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
-| GT2 open belt, 6 mm wide (cut to length) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
+| GT2 open belt, 6 mm wide (cut to length) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet: MISUMI US prints 2GT only as closed GBN belts, its open-end belts are T5, T10, L, H, S5M, S8M and AT; the closed belt is `misumi.gbn.belt-2gt` (`GBN188-2GT-60`) |
 | M2x10 self-tapping screw | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
 | M3 heat-set insert (M3x5x4) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
 | 6x3 mm round neodymium magnet | V0.2, V2.4, Trident, Switchwire | not yet |
@@ -84,8 +84,8 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | GT2 20T pulley, 5 mm bore, 9 mm wide | V2.4 | not yet |
 | GT2 20T toothed idler, 5 mm bore, 9 mm wide | V2.4 | not yet |
 | GT2 80T pulley, 5 mm bore, 6 mm wide | V2.4 | not yet |
-| GT2 closed belt loop, 6 mm wide, 188 mm | V2.4 | not yet |
-| GT2 open belt, 9 mm wide (cut to length) | V2.4 | not yet |
+| GT2 closed belt loop, 6 mm wide, 188 mm | V2.4 | `misumi.gbn.belt-2gt` (`GBN188-2GT-60`) |
+| GT2 open belt, 9 mm wide (cut to length) | V2.4 | not yet: no MISUMI US open-end 2GT page; the closed 9 mm belt is `misumi.gbn.belt-2gt` (`GBN188-2GT-90`) |
 | LM8LUU Linear Bearing | Legacy | not yet |
 | M2 Nut | V0.2 | `misumi.lbnr.nut-washer-shim` (`SLBNR2`; MISUMI lists M2 hex nuts in stainless steel only) |
 | M2x6 FHCS | V0.2 | `misumi.cb.cap-screw` (PACK-SFB2-6) |

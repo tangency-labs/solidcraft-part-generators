@@ -1,0 +1,40 @@
+id = "misumi.gbn.belt-2gt"
+name = "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "GBN188-2GT-60"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Timing belt", "GT2 belt", "2GT belt", "Endless belt", "GBN", "Voron"]
+keywords = ["GT2", "2GT", "timing belt", "endless belt", "belt loop", "6 mm belt", "9 mm belt", "Voron", "MISUMI GBN"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "gbn-2gt-belt"
+generator  = "gbn-2gt"
+pattern    = '^GBN(?P<length>\d{2,4})-2GT-(?P<width>40|60|90)$'
+flags      = "i"
+confidence = "exact"
+params     = { belt_len = "{length}", width = "{width}" }
+examples          = ["GBN188-2GT-60", "GBN200-2GT-90", "GBN66-2GT-40"]
+negative_examples = ["GBN188-2GT", "GBN188-3GT-60", "GBN188-2GT-50"]
+
+[inputs]
+belt_len = { min = 66, max = 994 }
+width    = { choices = ["40", "60", "90"] }
+
+[guarantee]
+not_guaranteed = [
+  "The belt is one solid straight strip of the printed circumferential length, the printed total thickness H and the printed nominal width. The teeth, the tooth height h, the tooth profile radii and the loop around pulleys are not modeled (appearance, approximate).",
+  "The back rubber, tooth rubber, glass fiber core wire and nylon tooth fabric are stated in the part properties and are not modeled.",
+  "Only the 2GT lengths the 2019 US catalog prints (66 to 994 mm, one printed list) in the three printed nominal widths 4, 6 and 9 mm are accepted. The 3GT belts of the same page, the 2GT open-end belts of other regions and every belt not on that page are outside this generator.",
+  "The catalog prints one list of belt numbers and the three widths side by side; every listed length is accepted in every width. The catalog's own order form decides which combinations MISUMI makes.",
+  "The ordering-code spelling GBN<length>-2GT-<width code> joins the three fields the catalog prints (GBN, belt number with type, width code); MISUMI's own separators may differ.",
+  "Masses are printed per 10 mm of width and are not modeled."
+]
