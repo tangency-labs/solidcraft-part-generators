@@ -1,0 +1,306 @@
+format = "solidcraft-generator/2"
+id = "flange-bearing"
+name = "MISUMI FL and MFL double shielded flanged small deep groove ball bearings"
+license = "CC0-1.0"
+model = "flange-bearing.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FL", "MFL"] }
+series = { type = "text", min = 2, max = 4, escape = "[0-9A]" }
+
+[[template]]
+pattern = '{part_type}{series}ZZ'
+
+[rows."FL682"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL692"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL682A"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL692A"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL673"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL683"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL693"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL603"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL623"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL674"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL684"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL694"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL604"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL624"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL675"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL685"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL695"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL605"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL625"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL676"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL686"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL696"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL606"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL626"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL678"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL688"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL698"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL608"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6700"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6800"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6900"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6701"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6801"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6901"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6702"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6802"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6902"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6703"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6803"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6903"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6704"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6804"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6904"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6805"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."FL6905"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."MFL104"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."MFL105"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."MFL126"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"
+
+[rows."MFL148"]
+source = "S2"
+page = "2019 US p.1032"
+status = "needs_review"
+note = "Printed d, D, B, D1 and C; the recess on each face, the balls, the cage and the shields are appearance"

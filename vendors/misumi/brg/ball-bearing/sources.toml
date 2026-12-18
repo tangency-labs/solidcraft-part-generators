@@ -1,0 +1,79 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text and printed dimension tables). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD. The newest US catalog edition that serves these pages as PDF is 2019; the current misumi-ec.com product pages are rendered by script and print no table text, so a later edition may differ from the one cited here."
+
+[[source]]
+id = "S1"
+sha256 = "dfdfbc20070951312646505e617c75c36dd05a7ed28e0150e85a095079d48549"
+catalogue = "MISUMI FA catalog 2019 US: Deep Groove Ball Bearings, Small, Double Shielded (B, BR; the stainless SB and SBR on p.1029 are not modeled)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1028.pdf"
+pages = "1028 (left page of the PDF; the right page 1029 is the stainless steel versions)"
+
+[[source]]
+id = "S2"
+sha256 = "d69dbff2a7a550224a8647bcdadf64bdd987b25441075f7ca75edfb90366d864"
+catalogue = "MISUMI FA catalog 2019 US: Deep Groove Ball Bearings, Small, Double Shielded with Flange (FL, MFL; the stainless SFL and SMFL on p.1033 are not modeled)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1032.pdf"
+pages = "1032 (left page of the PDF; the right page 1033 is the stainless steel versions)"
+
+[[dimension]]
+id = 1
+item = "B part numbers B6__ZZ and B6__AZZ with bore d, outside diameter D and width B (mm): 682 2, 5, 2.3; 692 2, 6, 3.0; 602 2, 7, 3.5; 682A 2.5, 6, 2.6; 692A 2.5, 7, 3.5; 673 3, 6, 2.5; 683 3, 7, 3; 693 3, 8, 4; 603 3, 9, 5; 623 3, 10, 4; 633 3, 13, 5; 674 4, 7, 2.5; 684 4, 9, 4; 694 4, 11, 4; 604 4, 12, 4; 624 4, 13, 5; 634 4, 16, 5; 675 5, 8, 2.5; 685 5, 11, 5; 695 5, 13, 4; 605 5, 14, 5; 625 5, 16, 5; 635 5, 19, 6; 676 6, 10, 3; 686 6, 13, 5; 696 6, 15, 5; 606 6, 17, 6; 626 6, 19, 6; 636 6, 22, 7; 678 8, 12, 3.5; 688 8, 16, 5; 698 8, 19, 6; 608 8, 22, 7; 628 8, 24, 8; 638 8, 28, 9"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1028 first table (Part Number, d, D, B)"
+status = "labelled"
+note = "data/bearings.csv d, D, B. The merged cells of d, B and r are read within their ruled cells."
+
+[[dimension]]
+id = 2
+item = "BR part numbers (non-standard size) with d, D and B: 52 2, 5, 2.5; 62 2, 6, 2.5; 72 2, 7, 3.0; 93 3, 9, 4; 84 4, 8, 3; 104 4, 10, 4; 95 5, 9, 3; 105 5, 10, 4; 115 5, 11, 4; 126 6, 12, 4; 148 8, 14, 4"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1028 second table (Part Number, d, D, B)"
+status = "labelled"
+note = "data/bearings.csv d, D, B"
+
+[[dimension]]
+id = 3
+item = "FL part numbers FL6__ZZ and FL6__AZZ with d, D, B, flange diameter D1 and flange thickness C: 682 2, 5, 2.3, 6.1, 0.6; 692 2, 6, 3.0, 7.5, 0.8; 682A 2.5, 6, 2.6, 7.1, 0.8; 692A 2.5, 7, 3.5, 8.5, 0.9; 673 3, 6, 2.5, 7.2, 0.6; 683 3, 7, 3, 8.1, 0.8; 693 3, 8, 4, 9.5, 0.9; 603 3, 9, 5, 10.5, 1; 623 3, 10, 4, 11.5, 1; 674 4, 7, 2.5, 8.2, 0.6; 684 4, 9, 4, 10.3, 1; 694 4, 11, 4, 12.5, 1; 604 4, 12, 4, 13.5, 1; 624 4, 13, 5, 15, 1; 675 5, 8, 2.5, 9.2, 0.6; 685 5, 11, 5, 12.5, 1; 695 5, 13, 4, 15, 1; 605 5, 14, 5, 16, 1; 625 5, 16, 5, 18, 1; 676 6, 10, 3, 11.2, 0.6; 686 6, 13, 5, 15, 1.1; 696 6, 15, 5, 17, 1.2; 606 6, 17, 6, 19, 1.2; 626 6, 19, 6, 22, 1.5; 678 8, 12, 3.5, 13.6, 0.8; 688 8, 16, 5, 18, 1.1; 698 8, 19, 6, 22, 1.5; 608 8, 22, 7, 25, 1.5; 6700 10, 15, 4, 16.5, 0.8; 6800 10, 19, 5, 21, 1; 6900 10, 22, 6, 25, 1.5; 6701 12, 18, 4, 19.5, 0.8; 6801 12, 21, 5, 23, 1.1; 6901 12, 24, 6, 26.5, 1.5; 6702 15, 21, 4, 22.5, 0.8; 6802 15, 24, 5, 26, 1.1; 6902 15, 28, 7, 30.5, 1.5; 6703 17, 23, 4, 24.5, 0.8; 6803 17, 26, 5, 28, 1.1; 6903 17, 30, 7, 32.5, 1.5; 6704 20, 27, 4, 28.5, 0.8; 6804 20, 32, 7, 35, 1.5; 6904 20, 37, 9, 40, 2; 6805 25, 37, 7, 40, 1.5; 6905 25, 42, 9, 45, 2"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1032 first table (Part Number, d, D, B, D1, C)"
+status = "labelled"
+note = "data/bearings.csv d, D, B, D1, C. B is the overall width including the flange, as the installation drawing dimensions it."
+
+[[dimension]]
+id = 4
+item = "MFL part numbers (non-standard size) with d, D, B, D1 and C: 104 4, 10, 4, 11.6, 0.8; 105 5, 10, 4, 11.6, 0.8; 126 6, 12, 4, 13.6, 0.8; 148 8, 14, 4, 15.6, 0.8"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1032 second table (Part Number, d, D, B, D1, C)"
+status = "labelled"
+note = "data/bearings.csv d, D, B, D1, C"
+
+[[dimension]]
+id = 5
+item = "Material 52100 bearing steel, double shielded (ZZ), bearing accuracy JIS B 1514 Class 0"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1028 and 1032 headers"
+status = "published"
+note = "Stated in the part properties; not modeled."
+
+[[dimension]]
+id = 6
+item = "Recess on each face (stands for the shield sheet), balls and cage not drawn: ring lands of 30 percent of the ring thickness, recess depth 6 percent of the width"
+value = ""
+source = []
+source_text = "printed table"
+page = "not printed"
+status = "approximate"
+note = "data/appearance.csv; appearance only, never checked."
