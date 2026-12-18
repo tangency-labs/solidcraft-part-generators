@@ -1,0 +1,4 @@
+name,applies_to,value,note,source,page,status
+thread_bore,hex nuts,plain cylinder at the major diameter M,"the thread is not modeled: no helix, no chamfer at the bore",S1,not printed (appearance only),approximate
+corner_form,hex nuts,straight hexagonal prism with sharp corners,the printed (e) across corners and the 30 degree chamfer are not modeled; B across flats sets the size,S1,not printed (appearance only),approximate
+edge_form,washers and shim rings,plain flat ring with sharp edges,no edge rounds or burrs,S2,not printed (appearance only),approximate
