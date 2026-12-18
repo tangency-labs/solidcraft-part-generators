@@ -40,10 +40,16 @@ def evaluate(part, measurement, faces):
         if len(flats) == 1:
             f = flats[0]
             rows.num("H flat depth", part.flat_h, d / 2 - f["centroid"][1], .005, fsrc, "below the cylinder surface")
-            rows.num("FC distance from the end face to the flat", part.fc, f["centroid"][0] - part.g / 2, .005, fsrc)
-            width = 2 * math.sqrt((d / 2) ** 2 - (d / 2 - part.flat_h) ** 2)
-            rows.num("G flat length", part.g, f["area"] / width if f.get("area") else None, .01, fsrc,
-                     "area divided by the width the flat depth cuts into D")
+        # Measured from the flat's step faces (X-facing planes between the end faces), not from the flat's area or centroid:
+        # a flat that runs to x = L is trimmed by the end chamfer, which skews both.
+        steps = sorted(f["centroid"][0] for f in faces if f.get("plane_normal") and f.get("centroid")
+                       and abs(f["plane_normal"][0]) > .999 and f not in ends)
+        start = steps[0] if steps else None
+        stop = steps[1] if len(steps) > 1 else x1
+        rows.num("FC distance from the end face to the flat", part.fc, start - x0 if start is not None else None, .005, fsrc,
+                 "end face to the flat's first step face")
+        rows.num("G flat length", part.g, stop - start if start is not None and stop is not None else None, .005, fsrc,
+                 "first step face to the second, or to the end face when the flat runs off the end")
     rows.rows.append((GAP, "end chamfer angle, flat end shape", "not printed", "-", "", src, "appearance, approximate; never checked"))
     return rows
 

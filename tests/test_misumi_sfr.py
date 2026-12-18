@@ -78,12 +78,18 @@ def measurement(part):
              {'plane_normal': [1, 0, 0], 'centroid': [part.length, 0, 0], 'area': end_area}]
     if part.fc is not None:
         width = 2 * math.sqrt(r * r - top * top)
-        faces.append({'plane_normal': [0, 1, 0], 'centroid': [part.fc + part.g / 2, top, 0], 'area': width * part.g})
         # The two step faces at each end of the flat also face along X (spec run 50328759880 picked one as an end face).
         h = part.flat_h
         step = r * r * math.acos((r - h) / r) - (r - h) * math.sqrt(2 * r * h - h * h)
         faces.append({'plane_normal': [1, 0, 0], 'centroid': [part.fc, r - h / 2, 0], 'area': step})
-        faces.append({'plane_normal': [-1, 0, 0], 'centroid': [part.fc + part.g, r - h / 2, 0], 'area': step})
+        runs_off = part.fc + part.g >= part.length
+        if not runs_off:
+            faces.append({'plane_normal': [-1, 0, 0], 'centroid': [part.fc + part.g, r - h / 2, 0], 'area': step})
+        # A flat that runs off the end is trimmed by the end chamfer: its area and centroid fall short of FC..FC+G
+        # (spec run 50330877978: SFR5-60-FC30-G30 read FC 29.91 and G 29.83 that way).
+        trim = 0.17 if runs_off else 0.0
+        faces.append({'plane_normal': [0, 1, 0], 'centroid': [part.fc + (part.g - trim) / 2, top, 0],
+                      'area': width * (part.g - trim)})
     return {'bodies': [body]}, faces
 
 
@@ -140,6 +146,14 @@ class SpecCheck(unittest.TestCase):
         names = [r[1] for r in flat.rows]
         for name in ('H flat depth', 'FC distance from the end face to the flat', 'G flat length'):
             self.assertIn(name, names)
+
+    def test_a_flat_running_off_the_end_passes(self):
+        """FC + G = L: only one step face, and the flat is trimmed by the end chamfer."""
+        check = load_check()
+        for code in ('SFR5-60-FC30-G30', 'SFR5-60-FC59-G1', 'SFMR5-250-FC200-G50', 'SFR5-60-FC1-G20'):
+            part = cat.parse(code)
+            rows = check.evaluate(part, *measurement(part))
+            self.assertEqual([r for r in rows.rows if r[0] is False], [], code)
 
     def test_a_wrong_value_is_caught(self):
         """A shaft built to a deliberately wrong table value fails the check against the printed value."""
