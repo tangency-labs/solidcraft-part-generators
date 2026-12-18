@@ -1,0 +1,5 @@
+GPA16GT2060-A-H5	GPA16GT2060-A-H5: bore 5 mm is not offered for 16 teeth (A shape, H round hole, whole millimeters, 2019 US catalog p.1340); offered: 3, 4
+GPA20GT2060-A-H8	GPA20GT2060-A-H8: bore 8 mm is not offered for 20 teeth (A shape, H round hole, whole millimeters, 2019 US catalog p.1340); offered: 4, 5, 6
+GPA80GT2060-A-H5	GPA80GT2060-A-H5: 80 teeth is not offered (2019 US catalog p.1340); offered: 14, 15, 16, 18, 20, 21, 22, 24, 25, 26, 28, 30, 32, 34, 36, 38, 40, 44, 48, 50, 60
+GPA20GT2060-B-H5	GPA20GT2060-B-H5: shape B is not modeled here; only the A shape (flanged, no hub) is offered (2019 US catalog p.1340)
+GPA60GT2090-A-H5	GPA60GT2090-A-H5: bore 5 mm is not offered for 60 teeth (A shape, H round hole, whole millimeters, 2019 US catalog p.1340); offered: 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
