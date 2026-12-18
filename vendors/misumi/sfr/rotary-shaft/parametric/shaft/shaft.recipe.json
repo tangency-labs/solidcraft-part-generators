@@ -1,0 +1,13 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "size_code", "expression": "5", "unit": "text", "comment": "Shaft diameter D"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "60", "unit": "mm", "comment": "Catalog length L"}},
+{"command": "parameters.add", "params": {"name": "shank_d", "expression": "5", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "chamfer", "expression": "0.5", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
+{"command": "component.create", "params": {"name": "Rotary shaft"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "ShaftProfile"}},
+{"command": "sketch.line", "params": {"points": [[0, 0], [0, "shank_d/2-chamfer"], ["chamfer", "shank_d/2"], ["length-chamfer", "shank_d/2"], ["length", "shank_d/2-chamfer"], ["length", 0]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "ShaftProfile", "axis": "X", "angle": "360 deg", "name": "ShaftRevolve", "body_name": "Shaft"}},
+{"command": "config.configure", "params": {"params": ["size_code", "length", "shank_d", "chamfer"], "features": []}},
+{"command": "config.row", "params": {"name": "D5", "values": {"param:shank_d": "5", "param:chamfer": "0.5"}}}
+]}

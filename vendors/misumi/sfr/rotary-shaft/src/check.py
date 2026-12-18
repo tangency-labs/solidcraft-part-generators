@@ -1,0 +1,53 @@
+"""Spec check of an inserted D5 rotary shaft against the 2019 US catalog values, read from data/ on their own (never the design's tables).
+
+The shaft lies along X from x = 0 to x = L. A set screw flat is a plane on the +Y side, 0.5 mm below the surface. Printed and checked:
+D, L, the 2-C0.5 end chamfers, and for a flat its depth H, its length FC and its distance G from the end face. The tolerance band, the
+chamfer angle and the shape of the flat's ends are not checked.
+"""
+import math
+
+from runtime.check import GAP, Rows, hole_cylinders, run_measure
+
+
+def evaluate(part, measurement, faces):
+    rows = Rows()
+    src = f"{part.source} 2019 US p.{part.page}"
+    bodies = measurement.get("bodies", [])
+    rows.eq("one closed shaft body", 1, len(bodies) if all(b.get("closed") for b in bodies) else 0, src)
+    box = bodies[0].get("bbox", {}) if len(bodies) == 1 else {}
+    lo, hi = box.get("min"), box.get("max")
+    d = part.size
+    rows.num("L length", part.length, hi[0] - lo[0] if lo and hi else None, .005, src, "end face to end face")
+    rows.num("D diameter (Z)", d, hi[2] - lo[2] if lo and hi else None, .005, src, "nominal; the printed tolerance band is not checked")
+    cut = part.flat_h if part.fc is not None else 0
+    rows.num("D diameter (Y, less any flat)", d - cut, hi[1] - lo[1] if lo and hi else None, .005, src)
+    radii = sorted({round(c["radius"], 4) for c in hole_cylinders(faces) if abs(c["axis"][0]) > .999})
+    rows.num("D diameter (cylinder)", d, 2 * radii[0] if radii else None, .005, src)
+    ends = sorted((f for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) > .999),
+                  key=lambda f: f["centroid"][0])
+    rows.eq("end faces", 2, len(ends), src)
+    want = math.pi * (d / 2 - part.chamfer) ** 2
+    for name, face in zip(("start", "end"), ends):
+        rows.num(f"C{part.chamfer:g} chamfer: {name} face area", want, face.get("area"), .01, src,
+                 "flat end disc left inside the chamfer")
+    if part.fc is not None:
+        fsrc = f"{part.source} 2019 US p.{part.flat_page}"
+        flats = [f for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][1]) > .999]
+        rows.eq("one set screw flat", 1, len(flats), fsrc)
+        if len(flats) == 1:
+            f = flats[0]
+            rows.num("H flat depth", part.flat_h, d / 2 - f["centroid"][1], .005, fsrc, "below the cylinder surface")
+            rows.num("G distance from the end face to the flat", part.g, f["centroid"][0] - part.fc / 2, .005, fsrc)
+            width = 2 * math.sqrt((d / 2) ** 2 - (d / 2 - part.flat_h) ** 2)
+            rows.num("FC flat length", part.fc, f["area"] / width if f.get("area") else None, .01, fsrc,
+                     "area divided by the width the flat depth cuts into D")
+    rows.rows.append((GAP, "end chamfer angle, flat end shape", "not printed", "-", "", src, "appearance, approximate; never checked"))
+    return rows
+
+
+def check(part, design, out):
+    commands = [{"command": "inspect.measure", "params": {}},
+                {"command": "model.faces", "params": {"body": part.code}}]
+    result = run_measure(design, commands, out, "rotary-shaft")
+    faces = result[1]["faces"] if isinstance(result[1], dict) else result[1][0]["faces"]
+    return evaluate(part, result[0], faces)

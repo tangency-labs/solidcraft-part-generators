@@ -1,0 +1,13 @@
+key,name,tolerance_class,material,surface,page
+NSFMR,Rotary shaft D h9 cold-drawn,h9,1045 carbon steel or equivalent,none,854
+SFMR,Rotary shaft D h9 cold-drawn,h9,1045 carbon steel or equivalent,black oxide,854
+PSFMR,Rotary shaft D h9 cold-drawn,h9,1045 carbon steel or equivalent,electroless nickel plating,854
+SSFMR,Rotary shaft D h9 cold-drawn,h9,304 stainless steel,none,854
+NSFHR,Rotary shaft D h7 ground,h7,1045 carbon steel or equivalent,none,854
+SFHR,Rotary shaft D h7 ground,h7,1045 carbon steel or equivalent,black oxide,854
+PSFHR,Rotary shaft D h7 ground,h7,1045 carbon steel or equivalent,electroless nickel plating,854
+SSFHR,Rotary shaft D h7 ground,h7,304 stainless steel,none,854
+NSFR,Rotary shaft D g6 ground,g6,1045 carbon steel or equivalent,none,854
+SFR,Rotary shaft D g6 ground,g6,1045 carbon steel or equivalent,black oxide,854
+PSFR,Rotary shaft D g6 ground,g6,1045 carbon steel or equivalent,electroless nickel plating,854
+SSFR,Rotary shaft D g6 ground,g6,304 stainless steel,none,854

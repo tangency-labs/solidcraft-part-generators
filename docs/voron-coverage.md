@@ -70,7 +70,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | MISUMI HBLCR5-B blind joint | V2.4, Trident | not yet |
 | MISUMI HFSB5-2020 extrusion (cut to length, tapped) | V2.4, Trident | `misumi.hfs.extrusion`: HFSB5-2020 with TPW, LTP, RTP and the 2.4's Z extrusion `-LCP-RCP`; the Trident's `-AV<n>` (an added wrench hole) is not yet |
 | OpenBuilds Cube Corner Connector | V2.4, Trident | not yet |
-| Ø5 mm shaft (cut to length) | V2.4, Trident | not yet |
+| Ø5 mm shaft (cut to length) | V2.4, Trident | `misumi.sfr.rotary-shaft` (`SFR5-60`; plain D5, 15 to 250 mm) |
 | 2020 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS5-2020-340); the BOM names no vendor |
 | 3030 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS6-3030-300/360/400); the BOM names no vendor |
 | 3060 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS6-3060-520); the BOM names no vendor |
@@ -123,7 +123,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | T8x8 anti-backlash flange nut | V0.2 | not yet |
 | TR8x4 lead screw nut | Trident | not yet |
 | TR8x8 lead screw nut | Legacy | not yet |
-| Ø5x60 mm shaft, D cut | V2.4 | not yet |
+| Ø5x60 mm shaft, D cut | V2.4 | closest: `misumi.sfr.rotary-shaft` (`SFR5-60-FC20-G3`: MISUMI's set screw flat alteration, 0.5 mm deep, on one side; the catalog's own D-cut shaft starts at D6, and the BOM's flat length is not known) |
 
 ## Next families
 

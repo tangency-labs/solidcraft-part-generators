@@ -1,0 +1,89 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text and printed dimension tables). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD. The newest US catalog edition that serves these pages as PDF is 2019; a later edition may differ from the one cited here."
+
+[[source]]
+id = "S1"
+sha256 = "3f678462f462b6ce20ed0fcce3b9aeb32aead1f0fc7c133b6911af2ce6fafeea"
+catalogue = "MISUMI FA catalog 2019 US: Rotary Shafts - Straight (NSFMR, SFMR, PSFMR, SSFMR, NSFHR, SFHR, PSFHR, SSFHR, NSFR, SFR, PSFR, SSFR), with its alterations"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0854.pdf"
+pages = "854 (the left page of the PDF: part number tables) and 855 (the right page: availability table and alterations, including the set screw flat FC)"
+
+[[source]]
+id = "S2"
+sha256 = "43d1919f38643d2e0226e70d49d2073cf7d545021da35be632e558392c2b0633"
+catalogue = "MISUMI FA catalog 2019 US: Rotary Shafts - D-Cut (NSFRV, SFRV, PSFRV, SSFRV)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0894.pdf"
+pages = "894 (left page of the PDF). Read only to confirm the D-cut shaft starts at D6, so it is not offered here."
+
+[[dimension]]
+id = 1
+item = "Shaft diameter D5 in the three D tolerance classes: h9 cold-drawn 0 to -0.030 (NSFMR, SFMR, PSFMR, SSFMR), h7 ground 0 to -0.012 (NSFHR, SFHR, PSFHR, SSFHR), g6 ground -0.004 to -0.012 (NSFR, SFR, PSFR, SSFR)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "854 part number tables (Type, D, tolerance, L)"
+status = "labelled"
+note = "data/types.csv d_upper, d_lower; data/shafts.csv d. The model is drawn at the nominal D: the tolerance band is not modeled."
+
+[[dimension]]
+id = 2
+item = "Length L of D5: 15.0 to 250.0 mm in 0.1 mm increments, in every one of the three tables"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "854 part number tables (L, 0.1 mm Increment)"
+status = "labelled"
+note = "data/shafts.csv l_min, l_max. Only whole-millimeter lengths are offered here; the 0.1 mm steps are left out."
+
+[[dimension]]
+id = 3
+item = "Both ends chamfered 2-C0.5"
+value = ""
+source = ["S1"]
+source_text = "printed drawing label"
+page = "854 straight shaft drawing"
+status = "published"
+note = "data/shafts.csv chamfer: 0.5 mm. The angle is not printed (45 degrees, appearance)."
+
+[[dimension]]
+id = 4
+item = "Material and surface treatment by type: N prefix 1045 carbon steel or equivalent with no treatment; S prefix black oxide; PS prefix electroless nickel plating; SS prefix 304 stainless steel with no treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "854 type table (Type, D tolerance, Material, Surface Treatment)"
+status = "published"
+note = "data/types.csv. Stated in the part properties; not modeled."
+
+[[dimension]]
+id = 5
+item = "Availability of D5 by length: every one of the twelve types NSFMR to SSFR marks D5 for lengths up to 300 mm (the L column of the 15 to 250 range); HFR and PHFR do not list D5"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "855 Available Types"
+status = "published"
+note = "Why only the twelve types are offered."
+
+[[dimension]]
+id = 6
+item = "Set screw flat FC: depth H 0.5 mm for D3 to D5; FC (flat length) and G (distance from the end) in 1 mm increments, G at most 50; ordering code example FC10-G3"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "855 Alterations, Set Screw Flat (FC / WFC)"
+status = "labelled"
+note = "data/shafts.csv flat_h, g_max. Which of FC and G is the flat length and which the distance from the end is read from the page's small drawing (FC the flat length, G the distance from the end face); the printed text only calls both 1 mm increments."
+
+[[dimension]]
+id = 7
+item = "D-cut rotary shaft (NSFRV, SFRV, PSFRV, SSFRV) sizes: D6 to D30 only"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "894 D-Cut table"
+status = "published"
+note = "Not modeled: no D5."
