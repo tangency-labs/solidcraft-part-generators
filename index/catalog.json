@@ -645,6 +645,81 @@
    "sources_hash": "sha256:651065d25430b9d9f4ee2d72dd090da7984419b8dddee8e56e66ae6c0e0ec619"
   },
   {
+   "id": "ldo.mgn.rail-set",
+   "name": "LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "LDO Motors",
+   "labels": [
+    "Linear guide",
+    "Linear rail",
+    "Miniature guide",
+    "MGN",
+    "Carriage"
+   ],
+   "keywords": [
+    "linear rail",
+    "miniature rail",
+    "carriage",
+    "Voron",
+    "LDO SLR9H",
+    "LDO SLR12H",
+    "stainless linear rail"
+   ],
+   "prefixes": [
+    "SLR",
+    "LDO"
+   ],
+   "valid_codes": 13,
+   "matches": [
+    {
+     "id": "ldo-slr",
+     "generator": "ldo-mgn-set",
+     "pattern": "^(?:LDO-)?SLR(?P<size>9|12)H-(?:1R-)?(?P<length>\\d{2,4})(?:Z[01])?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "SLR9H-1R-450",
+      "SLR9H-1R-240Z0",
+      "LDO-SLR12H-1R-400Z1"
+     ],
+     "negative_examples": [
+      "SLR9H",
+      "MGN9H1R450",
+      "SLR7H-1R-150Z0"
+     ]
+    },
+    {
+     "id": "ldo-mgn",
+     "generator": "ldo-mgn-set",
+     "pattern": "^LDO-MGN(?P<size>9|12)(?P<block>[CH])-(?:1R-)?(?P<length>\\d{2,4})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "block": "{block}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "LDO-MGN9H-1R-300",
+      "LDO-MGN12C-1R-400"
+     ],
+     "negative_examples": [
+      "MGN9H1R300",
+      "LDO-MGN7H-1R-150"
+     ]
+    }
+   ],
+   "path": "vendors/ldo/mgn/rail-set",
+   "level": "Checked",
+   "sources_hash": "sha256:11fbd91c264ac6acbcc4804b139cf5731ab496346b77b0c7edf60eb6a50228b7"
+  },
+  {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
    "version": "0.1.5",
