@@ -1828,6 +1828,190 @@
    "sources_hash": "sha256:f738e186423640607eea3c27df469f85042fee95571951b89d072a6333fb7ac2"
   },
   {
+   "id": "misumi.lb.linear-bushing",
+   "name": "MISUMI US straight and flanged linear bushings (draft)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear bushing",
+    "LMU",
+    "LMUW"
+   ],
+   "keywords": [
+    "linear bearing",
+    "shaft",
+    "bushing"
+   ],
+   "prefixes": [
+    "LMK",
+    "LMKW",
+    "LHFR",
+    "SLHFR",
+    "LMUT",
+    "SLMUT",
+    "LHFS",
+    "SLHFS",
+    "LHBB",
+    "LHBBC",
+    "LHBBD",
+    "LHBBF",
+    "LHBBL",
+    "LHBBLN",
+    "LHBBN",
+    "LHBBS",
+    "LHBBW",
+    "LHBBWC",
+    "LHBBWF",
+    "LHBBWN",
+    "LHBLC",
+    "LHBLWC",
+    "LHCK",
+    "LHCKM",
+    "LHCKW",
+    "LHCKWM",
+    "LHFC",
+    "LHFC-N",
+    "LHFCD",
+    "LHFCF",
+    "LHFCM",
+    "LHFCMF",
+    "LHFCR",
+    "LHFCW",
+    "LHFCW-N",
+    "LHFCWF",
+    "LHFCWM",
+    "LHFCWMF",
+    "LHFCWR",
+    "LHFR-N",
+    "LHFRD",
+    "LHFRDM",
+    "LHFRF",
+    "LHFRM",
+    "LHFRR",
+    "LHFRW",
+    "LHFRW-N",
+    "LHFRWF",
+    "LHFRWM",
+    "LHFRWR",
+    "LHFS-N",
+    "LHFSD",
+    "LHFSDM",
+    "LHFSF",
+    "LHFSM",
+    "LHFSMF",
+    "LHFSR",
+    "LHFSW",
+    "LHFSW-N",
+    "LHFSWF",
+    "LHFSWM",
+    "LHFSWMF",
+    "LHFSWR",
+    "LHGS",
+    "LHGW",
+    "LHICD",
+    "LHICK",
+    "LHICKW",
+    "LHICW",
+    "LHICWF",
+    "LHICWM",
+    "LMU",
+    "LMUW",
+    "E",
+    "C"
+   ],
+   "valid_codes": 1162,
+   "matches": [
+    {
+     "id": "straight",
+     "generator": "bushing",
+     "pattern": "^(?:(?:LMUF-N|LMUW-N|LMUWR|LMUR|LMUWMF|SLMUWS|LMU-N|LMUMF|LMUWF|LMUWM|SLMUS|SLMUW|LMUF|LMUM|SLMU)[0-9]+[LGH]?|(?:LMUW|LMU)[0-9]+[LGH])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "LMU12L",
+      "LMUW12G",
+      "SLMU12",
+      "SLMUW12"
+     ],
+     "negative_examples": [
+      "E-LB12DUU",
+      "LMU",
+      "LMU12-TAP"
+     ]
+    },
+    {
+     "id": "short",
+     "generator": "bushing",
+     "pattern": "^(?:SLMUT|LMUT)[0-9]+[LGH]?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "LMUT6",
+      "SLMUT20H"
+     ],
+     "negative_examples": [
+      "LMUT",
+      "LMUT12-TAP"
+     ]
+    },
+    {
+     "id": "compact",
+     "generator": "bushing",
+     "pattern": "^(?:LMK|LMKW)[0-9]+[LGH]?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "LMK6",
+      "LMKW16H"
+     ],
+     "negative_examples": [
+      "LMK",
+      "LMK12-TAP"
+     ]
+    },
+    {
+     "id": "round_flange",
+     "generator": "bushing",
+     "pattern": "^(?:SLHFR|LHFR)[0-9]+[LGH]?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "LHFR12",
+      "SLHFR20H"
+     ],
+     "negative_examples": [
+      "LHFR",
+      "LHFR12-TAP"
+     ]
+    },
+    {
+     "id": "square_flange",
+     "generator": "bushing",
+     "pattern": "^(?:SLHFS|LHFS)[0-9]+[LGH]?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "LHFS12",
+      "SLHFS20H"
+     ],
+     "negative_examples": [
+      "LHFS",
+      "LHFS12-TAP"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lb/linear-bushing",
+   "level": "Checked",
+   "sources_hash": "sha256:c7a0fa046b9a758c1c0e7d32b8c31e6413bf8b28c405a175995edc52a709eb5e"
+  },
+  {
    "id": "misumi.lbnr.nut-washer-shim",
    "name": "MISUMI hex nuts, flat washers and shim rings",
    "version": "0.1.0",
@@ -1945,7 +2129,7 @@
   {
    "id": "misumi.lmu.linear-bushing",
    "name": "MISUMI LMU single and LMUW double standard linear bushings",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
