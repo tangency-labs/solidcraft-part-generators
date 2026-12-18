@@ -38,32 +38,32 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | M3 heat-set insert (M3x5x4) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
 | 6x3 mm round neodymium magnet | V0.2, V2.4, Trident, Switchwire | not yet |
 | F695 Bearing | V2.4, Trident, Switchwire, Legacy | not yet |
-| M3x12 SHCS | V2.4, Trident, Switchwire, Legacy | not yet |
-| M3x16 SHCS | V2.4, Trident, Switchwire, Legacy | not yet |
-| M3x20 SHCS | V2.4, Trident, Switchwire, Legacy | not yet |
-| M3x30 SHCS | V2.4, Trident, Switchwire, Legacy | not yet |
-| M3x40 SHCS | V2.4, Trident, Switchwire, Legacy | not yet |
-| M3x8 SHCS | V2.4, Trident, Switchwire, Legacy | not yet |
-| M5x10 BHCS | V2.4, Trident, Switchwire, Legacy | not yet |
-| M5x16 BHCS | V2.4, Trident, Switchwire, Legacy | not yet |
-| M5x30 BHCS | V2.4, Trident, Switchwire, Legacy | not yet |
+| M3x12 SHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (CB3-12) |
+| M3x16 SHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (CB3-16) |
+| M3x20 SHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (CB3-20) |
+| M3x30 SHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (CB3-30) |
+| M3x40 SHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (CB3-40) |
+| M3x8 SHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (CB3-8) |
+| M5x10 BHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (BCB5-10) |
+| M5x16 BHCS | V2.4, Trident, Switchwire, Legacy | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
+| M5x30 BHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (BCB5-30) |
 | Bowden coupler / fitting | V0.2, V2.4, Legacy | not yet |
 | M3 hex nut | V0.2, V2.4, Switchwire | not yet |
-| M3x25 SHCS | V2.4, Trident, Switchwire | not yet |
-| M3x50 SHCS | V2.4, Trident, Switchwire | not yet |
-| M3x6 BHCS | V0.2, V2.4, Trident | not yet |
-| M3x6 FHCS | V2.4, Trident, Switchwire | not yet |
+| M3x25 SHCS | V2.4, Trident, Switchwire | `misumi.cb.cap-screw` (CB3-25) |
+| M3x50 SHCS | V2.4, Trident, Switchwire | `misumi.cb.cap-screw` (CB3-50) |
+| M3x6 BHCS | V0.2, V2.4, Trident | `misumi.cb.cap-screw` (BCB3-6) |
+| M3x6 FHCS | V2.4, Trident, Switchwire | `misumi.cb.cap-screw` (SFB3-6) |
 | M5 1 mm shim | V2.4, Trident, Switchwire | not yet |
-| M5x40 SHCS | V2.4, Switchwire, Legacy | not yet |
+| M5x40 SHCS | V2.4, Switchwire, Legacy | `misumi.cb.cap-screw` (CB5-40) |
 | MGN12H linear rail with one carriage | V2.4, Trident, Switchwire | `hiwin.mg.rail-set` (MGN12H1R…); `ldo.mgn.rail-set` (SLR12H, LDO-MGN12H) |
 | Rubber foot | V0.2, Trident, Switchwire | not yet |
 | GT2 20T toothed idler, 5 mm bore, 6 mm wide | V2.4, Trident | not yet |
 | M3 hammer-head T-nut | V2.4, Trident | not yet |
 | M3 Washer | V2.4, Trident | not yet |
-| M3x10 FHCS | V2.4, Trident | not yet |
+| M3x10 FHCS | V2.4, Trident | `misumi.cb.cap-screw` (SFB3-10) |
 | M4 knurled nut (DIN 466-B) | V2.4, Trident | not yet |
-| M4x6 BHCS | V2.4, Trident | not yet |
-| M4x8 BHCS | Switchwire, Legacy | not yet |
+| M4x6 BHCS | V2.4, Trident | `misumi.cb.cap-screw` (BCB4-6) |
+| M4x8 BHCS | Switchwire, Legacy | `misumi.cb.cap-screw` (BCB4-8) |
 | M5 hex nut | V2.4, Legacy | not yet |
 | M5 T-nut for 2020 extrusion | Switchwire, Legacy | not yet |
 | MGN9H linear rail with one carriage | V2.4, Trident | `hiwin.mg.rail-set` (MGN9H1R…); `ldo.mgn.rail-set` (SLR9H, LDO-MGN9H) |
@@ -88,31 +88,31 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | GT2 open belt, 9 mm wide (cut to length) | V2.4 | not yet |
 | LM8LUU Linear Bearing | Legacy | not yet |
 | M2 Nut | V0.2 | not yet |
-| M2x6 FHCS | V0.2 | not yet |
-| M2x6 SHCS | V0.2 | not yet |
-| M2x8 SHCS | V0.2 | not yet |
+| M2x6 FHCS | V0.2 | `misumi.cb.cap-screw` (PACK-SFB2-6) |
+| M2x6 SHCS | V0.2 | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
+| M2x8 SHCS | V0.2 | `misumi.cb.cap-screw` (CB2-8) |
 | M3 drop-in T-nut for 2020 extrusion | Trident | not yet |
 | M3 Locknut | Trident | not yet |
 | M3 Post-install T-nut | V2.4 | not yet |
 | M3 T-nut for 2020 extrusion | Switchwire | not yet |
 | M3 T-nut for 3030 extrusion | Switchwire | not yet |
-| M3x10 BHCS | V0.2 | not yet |
-| M3x12 BHCS | V0.2 | not yet |
-| M3x12 FHCS (SS) | Switchwire | not yet |
-| M3x16 BHCS | V0.2 | not yet |
-| M3x25 BHCS | V0.2 | not yet |
-| M3x30 BHCS | V0.2 | not yet |
-| M3x35 BHCS | V0.2 | not yet |
-| M3x40 BHCS | V0.2 | not yet |
-| M3x8 BHCS | V0.2 | not yet |
-| M3x8 FHCS | V0.2 | not yet |
+| M3x10 BHCS | V0.2 | `misumi.cb.cap-screw` (BCB3-10) |
+| M3x12 BHCS | V0.2 | `misumi.cb.cap-screw` (BCB3-12) |
+| M3x12 FHCS (SS) | Switchwire | `misumi.cb.cap-screw` (SFB3-12) |
+| M3x16 BHCS | V0.2 | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
+| M3x25 BHCS | V0.2 | `misumi.cb.cap-screw` (BCB3-25) |
+| M3x30 BHCS | V0.2 | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
+| M3x35 BHCS | V0.2 | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
+| M3x40 BHCS | V0.2 | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
+| M3x8 BHCS | V0.2 | `misumi.cb.cap-screw` (BCB3-8) |
+| M3x8 FHCS | V0.2 | `misumi.cb.cap-screw` (SFB3-8) |
 | M5 drop-in T-nut for 2020 extrusion | Trident | not yet |
 | M5 heat-set insert (M5x7x6) | Trident | not yet |
 | M5 Post-install T-nut | V2.4 | not yet |
 | M5 T-nut for 3030 extrusion | Switchwire | not yet |
 | M5 Washer | Legacy | not yet |
-| M5x40 BHCS | Trident | not yet |
-| M8x16 BHCS | Switchwire | not yet |
+| M5x40 BHCS | Trident | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
+| M8x16 BHCS | Switchwire | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
 | MakerBeam XL 15x15 extrusion | V0.2 | not yet |
 | Makerbeam XL M3 t-nut | V0.2 | not yet |
 | MGN7H linear rail with one carriage (150 mm) | V0.2 | `hiwin.mg.rail-set` (MGN7H1R150); LDO SLR7H not yet (no LDO MGN7 drawing) |
