@@ -80,6 +80,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.0 | Checked | 8 | LMU, LMUW |
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.0 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
 | [MISUMI US slit, split counterbored and through-hole shaft collars](vendors/misumi/scs/collar/) | misumi.scs.collar | 0.1.0 | Checked | 200 | SCSG, PSCSG, SSCSG, SCSBN, PSCSBN, … |
+| [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.0 | Checked | 11 | GE |
 
 <!-- generators:end -->
 
