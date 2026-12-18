@@ -35,7 +35,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | GT2 20T pulley, 5 mm bore, 6 mm wide | V0.2, V2.4, Trident, Switchwire, Legacy | `misumi.gpa.timing-pulley` (GPA20GT2060-A-H5) |
 | GT2 open belt, 6 mm wide (cut to length) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
 | M2x10 self-tapping screw | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
-| M3 heat-set insert (M3x5x4) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet |
+| M3 heat-set insert (M3x5x4) | V0.2, V2.4, Trident, Switchwire, Legacy | not yet: no reachable maker table |
 | 6x3 mm round neodymium magnet | V0.2, V2.4, Trident, Switchwire | not yet |
 | F695 Bearing | V2.4, Trident, Switchwire, Legacy | `misumi.brg.ball-bearing` (`FL695ZZ`: 5 x 13 x 4, flange 15 x 1; MISUMI's name for the flanged 695) |
 | M3x12 SHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (CB3-12) |
@@ -107,7 +107,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | M3x8 BHCS | V0.2 | `misumi.cb.cap-screw` (BCB3-8) |
 | M3x8 FHCS | V0.2 | `misumi.cb.cap-screw` (SFB3-8) |
 | M5 drop-in T-nut for 2020 extrusion | Trident | `misumi.hnt.nut` (HNTA5-5, post-assembly) |
-| M5 heat-set insert (M5x7x6) | Trident | not yet |
+| M5 heat-set insert (M5x7x6) | Trident | not yet: no reachable maker table |
 | M5 Post-install T-nut | V2.4 | `misumi.hnt.nut` (HNTA5-5; slot 6, 2020) |
 | M5 T-nut for 3030 extrusion | Switchwire | `misumi.hnt.nut` (HNTT6-5; slot 8, 3030) |
 | M5 Washer | Legacy | `misumi.lbnr.nut-washer-shim` (`PWF5`) |
