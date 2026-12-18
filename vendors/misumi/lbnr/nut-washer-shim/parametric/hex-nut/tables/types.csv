@@ -1,0 +1,5 @@
+key,name,sizes_text,material,surface,grade,page
+LBNR,"Hex nut, JIS class 1, right-hand thread, carbon steel","M3, M4, M5, M6, M8, M10, M12, M16",SWCH carbon steel or equivalent,trivalent chromate plating,JIS class 1 (height T),2429
+SLBNR,"Hex nut, JIS class 1, right-hand thread, stainless steel","M2, M3, M4, M5, M6, M8, M10, M12, M16",304 stainless steel or equivalent,none printed,JIS class 1 (height T),2429
+KNTR,"Hex nut, JIS class 3, right-hand thread, carbon steel","M3, M4, M5, M6, M8, M10, M12, M16",SWCH carbon steel or equivalent,trivalent chromate plating,JIS class 3 (height T1),2429
+SKNTR,"Hex nut, JIS class 3, right-hand thread, stainless steel","M3, M4, M5, M6, M8, M10, M12, M16",304 stainless steel or equivalent,none printed,JIS class 3 (height T1),2429

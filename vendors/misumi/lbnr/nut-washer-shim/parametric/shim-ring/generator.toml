@@ -1,0 +1,356 @@
+format = "solidcraft-generator/2"
+id = "shim-ring"
+name = "MISUMI CIMRS, CIMRB and CIMR shim rings"
+license = "CC0-1.0"
+model = "shim-ring.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CIMRS", "CIMRB", "CIMR"] }
+d_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+outer_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+t_code = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{d_code}\-{outer_code}\-{t_code}'
+
+[rows."CIMRS2"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS3"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS4"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS5"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS6"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS8"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS10"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS12"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS15"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS16"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS17"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS20"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS22"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS25"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS28"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS30"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS35"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS40"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRS45"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB2"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB3"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB4"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB5"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB6"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB8"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB10"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB12"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB15"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB16"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB17"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB20"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB22"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB25"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB28"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB30"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB35"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB40"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMRB45"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR2"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR3"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR4"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR5"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR6"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR8"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR10"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR12"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR15"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR16"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR17"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR20"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR22"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR25"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR28"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR30"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR35"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR40"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"
+
+[rows."CIMR45"]
+source = "S3"
+page = "2019 US p.2346"
+status = "needs_review"
+note = "Printed d, D and T lists; edges and tolerances are not modeled"

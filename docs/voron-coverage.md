@@ -48,23 +48,23 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | M5x16 BHCS | V2.4, Trident, Switchwire, Legacy | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
 | M5x30 BHCS | V2.4, Trident, Switchwire, Legacy | `misumi.cb.cap-screw` (BCB5-30) |
 | Bowden coupler / fitting | V0.2, V2.4, Legacy | not yet |
-| M3 hex nut | V0.2, V2.4, Switchwire | not yet |
+| M3 hex nut | V0.2, V2.4, Switchwire | `misumi.lbnr.nut-washer-shim` (`LBNR3`) |
 | M3x25 SHCS | V2.4, Trident, Switchwire | `misumi.cb.cap-screw` (CB3-25) |
 | M3x50 SHCS | V2.4, Trident, Switchwire | `misumi.cb.cap-screw` (CB3-50) |
 | M3x6 BHCS | V0.2, V2.4, Trident | `misumi.cb.cap-screw` (BCB3-6) |
 | M3x6 FHCS | V2.4, Trident, Switchwire | `misumi.cb.cap-screw` (SFB3-6) |
-| M5 1 mm shim | V2.4, Trident, Switchwire | not yet |
+| M5 1 mm shim | V2.4, Trident, Switchwire | `misumi.lbnr.nut-washer-shim` (`CIMRS5-10-1.0`; the BOM names no outer diameter) |
 | M5x40 SHCS | V2.4, Switchwire, Legacy | `misumi.cb.cap-screw` (CB5-40) |
 | MGN12H linear rail with one carriage | V2.4, Trident, Switchwire | `hiwin.mg.rail-set` (MGN12H1R…); `ldo.mgn.rail-set` (SLR12H, LDO-MGN12H) |
 | Rubber foot | V0.2, Trident, Switchwire | not yet |
 | GT2 20T toothed idler, 5 mm bore, 6 mm wide | V2.4, Trident | not yet: the MISUMI US page prints 2GT idlers with a 5 mm bore only for 30 teeth |
 | M3 hammer-head T-nut | V2.4, Trident | not yet |
-| M3 Washer | V2.4, Trident | not yet |
+| M3 Washer | V2.4, Trident | `misumi.lbnr.nut-washer-shim` (`PWF3`) |
 | M3x10 FHCS | V2.4, Trident | `misumi.cb.cap-screw` (SFB3-10) |
-| M4 knurled nut (DIN 466-B) | V2.4, Trident | not yet |
+| M4 knurled nut (DIN 466-B) | V2.4, Trident | not yet: MISUMI's knurled nut FRNT4 (D 16, T 4) does not name DIN 466, and no maker's DIN 466 catalog table is in hand |
 | M4x6 BHCS | V2.4, Trident | `misumi.cb.cap-screw` (BCB4-6) |
 | M4x8 BHCS | Switchwire, Legacy | `misumi.cb.cap-screw` (BCB4-8) |
-| M5 hex nut | V2.4, Legacy | not yet |
+| M5 hex nut | V2.4, Legacy | `misumi.lbnr.nut-washer-shim` (`LBNR5`) |
 | M5 T-nut for 2020 extrusion | Switchwire, Legacy | not yet |
 | MGN9H linear rail with one carriage | V2.4, Trident | `hiwin.mg.rail-set` (MGN9H1R…); `ldo.mgn.rail-set` (SLR9H, LDO-MGN9H) |
 | MISUMI HBLCR5-B blind joint | V2.4, Trident | not yet |
@@ -74,7 +74,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | 2020 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS5-2020-340); the BOM names no vendor |
 | 3030 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS6-3030-300/360/400); the BOM names no vendor |
 | 3060 extrusion (vendor not named) | Switchwire | closest: `misumi.hfs.extrusion` (HFS6-3060-520); the BOM names no vendor |
-| 3x6x0.5 Shim Washer | V0.2 | not yet |
+| 3x6x0.5 Shim Washer | V0.2 | `misumi.lbnr.nut-washer-shim` (`CIMRS3-6-0.5`) |
 | 625 Bearing | V2.4 | not yet |
 | 6x6x3mm Spacer (SS) | Switchwire | not yet |
 | Die spring 8x4x20 mm | V0.2 | not yet |
@@ -87,12 +87,12 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | GT2 closed belt loop, 6 mm wide, 188 mm | V2.4 | not yet |
 | GT2 open belt, 9 mm wide (cut to length) | V2.4 | not yet |
 | LM8LUU Linear Bearing | Legacy | not yet |
-| M2 Nut | V0.2 | not yet |
+| M2 Nut | V0.2 | `misumi.lbnr.nut-washer-shim` (`SLBNR2`; MISUMI lists M2 hex nuts in stainless steel only) |
 | M2x6 FHCS | V0.2 | `misumi.cb.cap-screw` (PACK-SFB2-6) |
 | M2x6 SHCS | V0.2 | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
 | M2x8 SHCS | V0.2 | `misumi.cb.cap-screw` (CB2-8) |
 | M3 drop-in T-nut for 2020 extrusion | Trident | not yet |
-| M3 Locknut | Trident | not yet |
+| M3 Locknut | Trident | not yet: the 2019 US catalog pages read print no nylon insert nut table |
 | M3 Post-install T-nut | V2.4 | not yet |
 | M3 T-nut for 2020 extrusion | Switchwire | not yet |
 | M3 T-nut for 3030 extrusion | Switchwire | not yet |
@@ -110,7 +110,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | M5 heat-set insert (M5x7x6) | Trident | not yet |
 | M5 Post-install T-nut | V2.4 | not yet |
 | M5 T-nut for 3030 extrusion | Switchwire | not yet |
-| M5 Washer | Legacy | not yet |
+| M5 Washer | Legacy | `misumi.lbnr.nut-washer-shim` (`PWF5`) |
 | M5x40 BHCS | Trident | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
 | M8x16 BHCS | Switchwire | not yet: not a length on the MISUMI US page of `misumi.cb.cap-screw` |
 | MakerBeam XL 15x15 extrusion | V0.2 | not yet |
