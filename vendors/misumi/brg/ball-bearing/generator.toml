@@ -1,0 +1,49 @@
+id = "misumi.brg.ball-bearing"
+name = "MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "B625ZZ"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Deep groove ball bearing", "Small ball bearing", "Flanged ball bearing", "B", "BR", "FL", "MFL", "Voron"]
+keywords = ["ball bearing", "deep groove", "MR85", "F695", "F623", "flanged bearing", "miniature bearing", "Voron"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "ball-bearing"
+generator  = "ball-bearing"
+pattern    = '^(?P<type>B|BR)(?P<series>\d{2,3}A|\d{2,3})ZZ$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", series = "{series}" }
+examples          = ["B625ZZ", "B682AZZ", "BR148ZZ"]
+negative_examples = ["B625", "FL625ZZ", "BCB3-8"]
+
+[[declares.matches]]
+id         = "flange-bearing"
+generator  = "flange-bearing"
+pattern    = '^(?P<type>FL|MFL)(?P<series>\d{3,4}A|\d{3,4})ZZ$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", series = "{series}" }
+examples          = ["FL695ZZ", "FL623ZZ", "MFL104ZZ"]
+negative_examples = ["FL695", "B695ZZ", "MFL"]
+
+[inputs]
+part_type = { choices = ["B", "BR", "FL", "MFL"] }
+series = { choices = ["682", "692", "602", "682A", "692A", "673", "683", "693", "603", "623", "633", "674", "684", "694", "604", "624", "634", "675", "685", "695", "605", "625", "635", "676", "686", "696", "606", "626", "636", "678", "688", "698", "608", "628", "638", "52", "62", "72", "93", "84", "104", "95", "105", "115", "126", "148", "6700", "6800", "6900", "6701", "6801", "6901", "6702", "6802", "6902", "6703", "6803", "6903", "6704", "6804", "6904", "6805", "6905"] }
+
+[guarantee]
+not_guaranteed = [
+  "The part is one solid ring: the balls, the cage, the shield sheets and the split between inner and outer ring are not modeled. A shallow recess on each face (appearance, approximate) only suggests the shields; its depth and position are not printed and never dimension-checked.",
+  "Only d, D and B (and D1 and C for the flanged types) are printed here and checked. The corner radius r (min), the load ratings, the allowable speed, the relative dimensions Ds, dh and R and the mass are printed but not modeled; the radius r is not drawn at all.",
+  "FL and MFL: B is the overall width with the flange included, as the catalog's installation drawing dimensions it. The flange is a plain disk of diameter D1 and thickness C at one face.",
+  "Only the parts the 2019 US catalog prints in these tables are accepted. The stainless SB, SBR, SFL and SMFL types on the next page, the single shielded, rubber sealed and open types, the retaining ring types and the larger bearings are outside this generator.",
+  "Material (52100 bearing steel), the double shield and the JIS B 1514 Class 0 accuracy are stated in the part properties and are not modeled."
+]

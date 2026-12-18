@@ -1,0 +1,192 @@
+format = "solidcraft-generator/2"
+id = "linear-bushing"
+name = "MISUMI LMU and LMUW standard single and double linear bushings"
+license = "CC0-1.0"
+model = "linear-bushing.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LMU", "LMUW"] }
+shaft_dia = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{shaft_dia}'
+
+[rows."LMU3"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU4"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU5"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU6"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU8"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU10"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU12"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU13"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU16"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU20"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU25"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU30"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU35"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU40"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMU50"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW3"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW4"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW5"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW6"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW8"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW10"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW12"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW13"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW16"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW20"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW25"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW30"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW35"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW40"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"
+
+[rows."LMUW50"]
+source = "S1"
+page = "2019 US p.375"
+status = "needs_review"
+note = "Printed dr, D and L; the balls, the retainer, the seals and the retaining ring grooves are appearance"

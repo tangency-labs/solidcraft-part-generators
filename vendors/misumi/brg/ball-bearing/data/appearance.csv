@@ -1,0 +1,4 @@
+name,applies_to,value,note,source,page,status
+land_ratio,all types,0.3,shield recess on both faces: the recess starts this fraction of the ring thickness (D-d)/2 away from the bore and from the outside; the ring lands and the recess are not printed,S1,not printed (appearance only),approximate
+recess_depth_ratio,all types,0.06,shield recess depth as a fraction of the width B; no depth is printed,S1,not printed (appearance only),approximate
+balls_cage_shields,all types,not modeled,"the balls, the cage and the shield sheet are not drawn; the part is one solid ring with a shallow recess on each face",S1,not printed (appearance only),approximate
