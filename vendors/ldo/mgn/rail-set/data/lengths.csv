@@ -1,0 +1,7 @@
+series,size,block,length,preload,source,page,status
+SLR,9,H,300,Z0,S3,Voron Trident 250 BOM Rev D,published
+SLR,9,H,350,Z0,S3,Voron Trident 300 BOM Rev D; Voron 2.4 300 BOM Rev D,published
+SLR,9,H,400,Z0,S3,Voron 2.4 350 BOM Rev D,published
+SLR,12,H,300,Z1,S3,Voron Trident 250 BOM Rev D; Switchwire BOM Rev C (no preload printed),published
+SLR,12,H,350,Z1,S3,Voron Trident 300 BOM Rev D; Voron 2.4 300 BOM Rev D,published
+SLR,12,H,400,Z1,S3,Voron 2.4 350 BOM Rev D,published

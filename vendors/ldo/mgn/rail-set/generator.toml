@@ -1,0 +1,52 @@
+id = "ldo.mgn.rail-set"
+name = "LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SLR9H-1R-450"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear guide", "Linear rail", "Miniature guide", "MGN", "Carriage"]
+keywords = ["linear rail", "miniature rail", "carriage", "Voron", "LDO SLR9H", "LDO SLR12H", "stainless linear rail"]
+vendor   = "LDO Motors"
+
+[[declares.matches]]
+id         = "ldo-slr"
+generator  = "ldo-mgn-set"
+pattern    = '^(?:LDO-)?SLR(?P<size>9|12)H-(?:1R-)?(?P<length>\d{2,4})(?:Z[01])?$'
+flags      = "i"
+confidence = "exact"
+params     = { size = "{size}", length_mm = "{length}" }
+examples          = ["SLR9H-1R-450", "SLR9H-1R-240Z0", "LDO-SLR12H-1R-400Z1"]
+negative_examples = ["SLR9H", "MGN9H1R450", "SLR7H-1R-150Z0"]
+
+[[declares.matches]]
+id         = "ldo-mgn"
+generator  = "ldo-mgn-set"
+pattern    = '^LDO-MGN(?P<size>9|12)(?P<block>[CH])-(?:1R-)?(?P<length>\d{2,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { size = "{size}", block = "{block}", length_mm = "{length}" }
+examples          = ["LDO-MGN9H-1R-300", "LDO-MGN12C-1R-400"]
+negative_examples = ["MGN9H1R300", "LDO-MGN7H-1R-150"]
+
+[inputs]
+size  = { choices = ["9", "12"] }
+block = { choices = ["C", "H"] }
+length_mm = { min = 40, max = 2000 }
+
+[guarantee]
+not_guaranteed = [
+  "LDO prints no drawing of its stainless SLR rails: an SLR code is built from the LDO MGN drawing of the same size (rev. A), which LDO's distributor gives as the SLR datasheet. Stainless steel and the Z0/Z1 preload come from LDO's kit BOM names and are not drawn or modeled.",
+  "The drawings print the rail end distance E without a value: the holes are placed symmetrically at the printed pitch with E of at least a quarter pitch (appearance, approximate).",
+  "Block clearance above the mounting surface (H1), lubrication ports, seal lips (0.5 mm each, inside the printed overall length L) and the end-region cross sections are appearance, approximate.",
+  "The longest rail built (1200 mm for size 9, 2000 mm for size 12) is a limit of this generator: LDO prints no maximum length.",
+  "Ball raceways, chamfers, screws, the rail profile grooves and recirculation are not modeled. Thread holes are nominal cylinders without helices.",
+  "Masses are not printed and are not modeled.",
+  "LDO's MGN7, MGN15 and SLR7 rails, two or more carriages, C carriages on SLR rails and accessories are outside this design."
+]

@@ -1,0 +1,177 @@
+"""Independent catalog checks of inserted recipe geometry."""
+from runtime.check import Rows, run_measure, cyl_groups, uniq, hole_cylinders
+from runtime.sc import slug
+from pathlib import Path
+
+DESIGN = Path(__file__).resolve().parents[1]/'parametric/ldo-mgn-set'
+
+
+def floor_depth(faces, top, centres):
+    """Depths from horizontal planar floors at measured cylinder axes.
+
+    A missing floor stays missing; the expected catalog depth never selects
+    the face. Counterbore annuli and blind-hole disks have their centroid on
+    the axis. The outside top face is excluded by its height.
+    """
+    floors = [f['centroid'] for f in faces
+              if f.get('plane_normal') and abs(f['plane_normal'][2]) > .999
+              and f.get('centroid') and f['centroid'][2] < top-.005]
+    return [top-max(c[2] for c in matches) if matches else None
+            for x,y in centres
+            for matches in [[c for c in floors
+                             if abs(c[0]-x) < .005 and abs(c[1]-y) < .005]]]
+
+def check(part, design, out):
+    """Check what the LDO drawing prints, and values derived from printed ones only.
+
+    E, H1, the lubrication ports, the seal lips and the end-region lengths are appearance and are never checked.
+    """
+    commands = [{'command':'inspect.measure','params':{}},
+                {'command':'model.faces','params':{'body':'Rail'}}]
+    commands += [{'command':'model.faces','params':{'body':name}}
+                 for i in range(part.n_blocks)
+                 for name in (f'Block {i+1}', f'End region {i+1} start', f'End region {i+1} end')]
+    result = run_measure(design, commands, out, slug(part.code))
+    bodies = {b['name']:b for b in result[0]['bodies']}
+    rows = Rows()
+    src = {'9': 'S1', '12': 'S2'}[part.size] + ' LDO-MGN' + part.size + 'H/C rev. A'
+    derived = src + '; derived: block and holes centered on the rail'
+    rows.eq('body count', 5*part.n_blocks+1, len(bodies), src)
+    # Central and end-region solids retain separate measurable L1 faces.
+    envelopes = dict(bodies)
+    for i in range(part.n_blocks):
+        names = (f'Block {i+1}', f'End region {i+1} start', f'End region {i+1} end')
+        boxes = [bodies.get(n, {}).get('bbox') for n in names]
+        if all(boxes):
+            envelopes[names[0]] = dict(bbox={
+                'min':[min(b['min'][a] for b in boxes) for a in range(3)],
+                'max':[max(b['max'][a] for b in boxes) for a in range(3)]})
+        else:
+            envelopes[names[0]] = {}
+    extents = [('Rail', ('length', 'WR', 'HR'),
+                (part.rail_length, part.rail['WR'], part.rail['HR']))]
+    extents += [(f'Block {i+1}', (None, 'W', None), (None, part.block['W'], None))
+                for i in range(part.n_blocks)]
+    for name, labels, expected in extents:
+        box = envelopes.get(name,{}).get('bbox')
+        for axis, (label, value) in enumerate(zip(labels, expected)):
+            if label is None:
+                continue
+            got = box['max'][axis]-box['min'][axis] if box else None
+            rows.num(name+' '+label, value, got, .005, src)
+    rail_box = bodies.get('Rail', {}).get('bbox')
+    for axis, label, expected in [(0, 'start', 0), (1, 'left', -part.rail['WR']/2),
+                                  (2, 'base', 0)]:
+        rows.num('rail '+label, expected,
+                 rail_box['min'][axis] if rail_box else None, .005, src)
+    rail_faces = result[1]['faces']
+    groups = cyl_groups(rail_faces)
+    # Classify the two rail bore diameters by measured size, independently
+    # of the expected values. Selecting by the catalog radius would hide a
+    # wrong diameter behind a missing-hole count instead of measuring it.
+    measured_radii = sorted(radius for radius, axes in groups.items()
+                            if any(abs(axis[2]) > .999 for _, axis in axes))
+    rows.eq('rail bore diameter groups', 2, len(measured_radii), src)
+    for index, label in enumerate(('d', 'D')):
+        actual = 2*measured_radii[index] if len(measured_radii) == 2 else None
+        rows.num('rail '+label+' diameter', part.rail[label], actual, .005, src)
+    for key in ('d','D'):
+        holes = groups.get(round(part.rail[key]/2,3),[])
+        vertical = [o for o,a in holes if abs(a[2]) > .999]
+        xs = uniq([o[0] for o in vertical])
+        for j, origin in enumerate(vertical):
+            rows.num('rail '+key+' transverse center '+str(j),0,origin[1],.005,src)
+        # The hole count follows this generator's appearance rule for E; only the printed pitch is a dimension check.
+        rows.eq('rail '+key+' hole count (appearance E rule)',part.holes,len(xs),src)
+        if part.holes > 1:
+            for j in range(max(1, len(xs)-1)):
+                pitch = xs[j+1]-xs[j] if j+1 < len(xs) else None
+                rows.num('rail '+key+' P '+str(j),part.rail['P'],pitch,.005,src)
+    rail_axes = hole_cylinders(rail_faces)
+    cb_axes = [h['origin'][:2] for h in rail_axes
+               if abs(h['axis'][2]) > .999 and abs(2*h['radius']-part.rail['D']) < .005]
+    depths = floor_depth(rail_faces,part.rail['HR'],cb_axes)
+    rows.eq('rail counterbore floor count',part.holes,len(depths),src)
+    for j,depth in enumerate(depths + [None]*max(0, part.holes-len(depths))):
+        rows.num('rail h '+str(j),part.rail['h'],depth,.005,src)
+    # Measure mounting axes from each body's surfaces, never design parameters.
+    for i in range(part.n_blocks):
+        name = f'Block {i+1}'
+        box = bodies.get(name, {}).get('bbox')
+        lo, hi = (box['min'], box['max']) if box else ([None]*3, [None]*3)
+        rows.num(name+' H',part.block['H'],hi[2],.005,src)
+        rows.num(name+' L1', part.block['L1'],
+                 hi[0]-lo[0] if box else None, .005, src)
+        # Each end region must independently retain the printed assembly
+        # width and height; their union can hide an undersized end region.
+        for side in ('start', 'end'):
+            end_box = bodies.get(f'End region {i+1} {side}', {}).get('bbox')
+            for label, expected, actual in [
+                ('W', part.block['W'], end_box['max'][1]-end_box['min'][1] if end_box else None),
+                ('H', part.block['H'], end_box['max'][2] if end_box else None),
+                ]:
+                rows.num(name+' end '+side+' '+label, expected, actual, .005, src)
+            boundary = end_box['max'][0] if end_box and side == 'start' else end_box['min'][0] if end_box else None
+            join = lo[0] if side == 'start' else hi[0]
+            rows.num(name+' end '+side+' join', 0,
+                     boundary-join if boundary is not None and join is not None else None, .005, src)
+        holes = [h for h in hole_cylinders(result[3*i+2]['faces']) if abs(h['axis'][2]) > .999]
+        rows.eq(name+' mounting hole count',4,len(holes),src)
+        xs = uniq([h['origin'][0] for h in holes])
+        ys = uniq([h['origin'][1] for h in holes])
+        for label, expected, values in [('B',part.block['B'],ys),('C',part.block['C'],xs)]:
+            rows.num(name+' '+label,expected,values[-1]-values[0] if len(values)==2 else None,.005,src)
+        # Axis projections alone cannot prove a rectangular four-hole pattern:
+        # check every corner, including multiplicity, against the measured body.
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                matches = []
+                if box:
+                    x = (lo[0]+hi[0])/2 + sx*part.block['C']/2
+                    y = (lo[1]+hi[1])/2 + sy*part.block['B']/2
+                    matches = [h for h in holes
+                               if abs(h['origin'][0]-x) <= .005
+                               and abs(h['origin'][1]-y) <= .005]
+                rows.eq(name+' mounting corner '+str(sx)+','+str(sy),
+                        1,len(matches),derived)
+        # Both margins are printed B1. Checking only the left margin and
+        # pitch can miss a mounting pattern displaced along the rail.
+        for side, actual in [
+            ('start', xs[0]-lo[0] if xs and box else None),
+            ('end', hi[0]-xs[-1] if xs and box else None)]:
+            rows.num(name+' C margin '+side,(part.block['L1']-part.block['C'])/2,
+                     actual,.005,derived)
+        for side, actual in [
+            ('left', ys[0]-lo[1] if ys and box else None),
+            ('right', hi[1]-ys[-1] if ys and box else None)]:
+            rows.num(name+' B1 '+side,part.block['B1'],actual,.005,derived)
+        rows.num(name+' N',part.block['N'],
+                 (-part.rail['WR']/2-lo[1]) if lo[1] is not None else None,.005,derived)
+        for j,hole in enumerate(holes + [None]*max(0, 4-len(holes))):
+            diameter = 2*hole['radius'] if hole else None
+            rows.num(name+' M nominal '+str(j),float(part.block['M'][1:]),diameter,.005,src)
+        depths = floor_depth(result[3*i+2]['faces'],part.block['H'],
+                             [h['origin'][:2] for h in holes])
+        for j,depth in enumerate(depths + [None]*max(0, 4-len(depths))):
+            rows.num(name+' M depth '+str(j),part.block['M_depth'],depth,.005,src)
+        # Deduplicate within each body: opposite end bores are coaxial but
+        # belong to separate solids and must each be checked.
+        lube = []
+        for side, measured in zip(('start', 'end'), result[3*i+3:3*i+5]):
+            end_bores = [h for h in hole_cylinders(measured['faces'])
+                         if abs(h['axis'][0]) > .999]
+            rows.eq(name+' lubrication '+side+' axis count', 1, len(end_bores), 'appearance port present (not printed)')
+            lube.extend(end_bores)
+        rows.eq(name+' lubrication axis count',2,len(lube),'appearance ports present (not printed)')
+        # The printed overall length L is measured over the two seal lip bodies (appearance, inside L).
+        lips = [bodies.get(f'Seal lip {i+1} {side}', {}).get('bbox') for side in ('start','end')]
+        rows.num(name+' L', part.block['L'],
+                 lips[1]['max'][0]-lips[0]['min'][0] if all(lips) else None, .005, src)
+        whole = envelopes.get(name, {}).get('bbox')
+        for side, lip in zip(('start', 'end'), lips):
+            boundary = lip['max'][0] if lip and side == 'start' else lip['min'][0] if lip else None
+            join = whole['min'][0] if whole and side == 'start' else whole['max'][0] if whole else None
+            rows.num(name+' seal lip '+side+' join', 0,
+                     boundary-join if boundary is not None and join is not None else None, .005,
+                     src+'; lip adjoining the end region')
+    return rows
