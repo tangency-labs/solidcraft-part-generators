@@ -8,6 +8,9 @@ DRAWINGS = {
     '8': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf',
               page=0, clip=[334, 154, 354, 197], stroke_pt=.567,
               size_mm=(9, 17), origin_mm=(-4.5, 8.5)),
+    '5': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2710.pdf',
+              page=0, clip=[371, 106, 390, 146], stroke_pt=.567,
+              size_mm=(4.1, 10), origin_mm=(-2.05, 5)),
 }
 
 

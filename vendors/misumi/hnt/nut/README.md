@@ -113,3 +113,24 @@ the diagnostic outline is a GAP. SHNTU8 has a material CONFLICT (316 in the
 ordering table versus 304 in the material table). No material grade guarantee
 is made for it. No mass or density is printed. CI builds and public proofs
 remain required; version 0.4.0 remains unreleased.
+
+Version 0.5.0 adds the 5 series (slot 6, for HFS5 20, 25 and 40 mm extrusion) of two existing designs: the pre-assembly
+insertion nut HNTT (2019 US p.2710) in `hnt-nut` and the post-assembly insertion nut HNTA (2019 US p.2714) in `hnta-nut`.
+Both are new rows keyed `5` in the existing tables; every code of the 6 and 8 series, every row and every recipe row is
+unchanged (`tests/test_hnt_5series.py` pins them).
+
+| Codes | Threads (M) | Printed size (L x W, neck, T, E) |
+|---|---|---|
+| `HNTT5-M`, `PACK-HNTT5-M` (quantity 100) | 3, 4, 5; a bare `HNTT5` means `HNTT5-5` | 10 x 10, 5.8, 4.1, 3.3 |
+| `HNTTSS5-5`, `HNTTZ5-5` | 5 only | same |
+| `HNTA5-M`, `PACK-HNTA5-M` (quantity 100), `HNTASN5-M`, `PACK-HNTASN5-M` | 3, 4, 5 (no default: a bare code is refused) | 15 x 8, 5.8, 3.2, 2.5 |
+| `HNTAV5-5`, `HNTAZ5-5`, `HNTASS5-5` | 5 only | same |
+
+The 5 series slot values (mouth 6, cavity 12, depth 6) are read from the HFS extrusion table, profile 2020, never copied.
+Flank positions and rounds are drawn-only, measured from the vector side view like the 6 and 8 series; the HNTT5 tip round
+(0.12 from 0.195), the HNTA5 tip round (0.105 from 0.155) and the HNTA5 crest round (0.75 from 0.770) are derived, each inside
+its half-stroke uncertainty, so that the rounds fit between the flank and the printed shoulder.
+
+Left out, with the reason: HNTTV5 and HNTTSN5/PACK-HNTTSN5 (the 6 and 8 series do not offer them either; HNTTSN5 prints a
+different E and T), HNTTBS5 (sheet-metal type, not modeled), HNTF5, HNTAT5, HNTBT5 and the stoppers HNAST5, HNBST5,
+HNST5, SHNST5 (stopper or set types), HNTAJ5 and the other siblings. HNTA5-5 has a thin wall near the tap (printed note).

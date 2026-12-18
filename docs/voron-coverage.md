@@ -58,14 +58,14 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | MGN12H linear rail with one carriage | V2.4, Trident, Switchwire | `hiwin.mg.rail-set` (MGN12H1R…); `ldo.mgn.rail-set` (SLR12H, LDO-MGN12H) |
 | Rubber foot | V0.2, Trident, Switchwire | not yet |
 | GT2 20T toothed idler, 5 mm bore, 6 mm wide | V2.4, Trident | not yet |
-| M3 hammer-head T-nut | V2.4, Trident | not yet |
+| M3 hammer-head T-nut | V2.4, Trident | `misumi.hnt.nut` (HNTT5-3; slot 6, 2020) |
 | M3 Washer | V2.4, Trident | not yet |
 | M3x10 FHCS | V2.4, Trident | not yet |
 | M4 knurled nut (DIN 466-B) | V2.4, Trident | not yet |
 | M4x6 BHCS | V2.4, Trident | not yet |
 | M4x8 BHCS | Switchwire, Legacy | not yet |
 | M5 hex nut | V2.4, Legacy | not yet |
-| M5 T-nut for 2020 extrusion | Switchwire, Legacy | not yet |
+| M5 T-nut for 2020 extrusion | Switchwire, Legacy | `misumi.hnt.nut` (HNTT5-5, pre-assembly) |
 | MGN9H linear rail with one carriage | V2.4, Trident | `hiwin.mg.rail-set` (MGN9H1R…); `ldo.mgn.rail-set` (SLR9H, LDO-MGN9H) |
 | MISUMI HBLCR5-B blind joint | V2.4, Trident | not yet |
 | MISUMI HFSB5-2020 extrusion (cut to length, tapped) | V2.4, Trident | partly: `misumi.hfs.extrusion` builds HFSB5-2020 with TPW, LTP and RTP; the Z extrusions' `-LCP-RCP` is refused (the catalog text leaves the crisscross layout open) |
@@ -91,11 +91,11 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | M2x6 FHCS | V0.2 | not yet |
 | M2x6 SHCS | V0.2 | not yet |
 | M2x8 SHCS | V0.2 | not yet |
-| M3 drop-in T-nut for 2020 extrusion | Trident | not yet |
+| M3 drop-in T-nut for 2020 extrusion | Trident | `misumi.hnt.nut` (HNTA5-3, post-assembly) |
 | M3 Locknut | Trident | not yet |
-| M3 Post-install T-nut | V2.4 | not yet |
-| M3 T-nut for 2020 extrusion | Switchwire | not yet |
-| M3 T-nut for 3030 extrusion | Switchwire | not yet |
+| M3 Post-install T-nut | V2.4 | `misumi.hnt.nut` (HNTA5-3; slot 6, 2020) |
+| M3 T-nut for 2020 extrusion | Switchwire | `misumi.hnt.nut` (HNTT5-3, pre-assembly) |
+| M3 T-nut for 3030 extrusion | Switchwire | `misumi.hnt.nut` (HNTT6-3; slot 8, 3030) |
 | M3x10 BHCS | V0.2 | not yet |
 | M3x12 BHCS | V0.2 | not yet |
 | M3x12 FHCS (SS) | Switchwire | not yet |
@@ -106,15 +106,15 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | M3x40 BHCS | V0.2 | not yet |
 | M3x8 BHCS | V0.2 | not yet |
 | M3x8 FHCS | V0.2 | not yet |
-| M5 drop-in T-nut for 2020 extrusion | Trident | not yet |
+| M5 drop-in T-nut for 2020 extrusion | Trident | `misumi.hnt.nut` (HNTA5-5, post-assembly) |
 | M5 heat-set insert (M5x7x6) | Trident | not yet |
-| M5 Post-install T-nut | V2.4 | not yet |
-| M5 T-nut for 3030 extrusion | Switchwire | not yet |
+| M5 Post-install T-nut | V2.4 | `misumi.hnt.nut` (HNTA5-5; slot 6, 2020) |
+| M5 T-nut for 3030 extrusion | Switchwire | `misumi.hnt.nut` (HNTT6-5; slot 8, 3030) |
 | M5 Washer | Legacy | not yet |
 | M5x40 BHCS | Trident | not yet |
 | M8x16 BHCS | Switchwire | not yet |
 | MakerBeam XL 15x15 extrusion | V0.2 | not yet |
-| Makerbeam XL M3 t-nut | V0.2 | not yet |
+| Makerbeam XL M3 t-nut | V0.2 | not yet: MakerBeam XL is not a MISUMI slot; no catalog page in this lane |
 | MGN7H linear rail with one carriage (150 mm) | V0.2 | `hiwin.mg.rail-set` (MGN7H1R150); LDO SLR7H not yet (no LDO MGN7 drawing) |
 | MR85 Bearing | V0.2 | not yet |
 | NEMA17 stepper with integrated TR8x4 lead screw | Trident | not yet |

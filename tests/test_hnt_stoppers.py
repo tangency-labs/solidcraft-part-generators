@@ -202,7 +202,11 @@ class Geometry(unittest.TestCase):
     def test_back_solves_stay_inside_their_uncertainty(self):
         for r in hnta.read(hnta.DATA/'hnta-outline.csv'):
             if r['status'] == 'derived':
-                self.assertEqual((r['size'], r['name']), ('8', 'tip_round'))
+                # HNTA8's tip round, and the two 5-series rounds derived (inside their uncertainty) to fit the rounds on the flank step.
+                measured = {('8', 'tip_round'): None, ('5', 'tip_round'): 0.154525, ('5', 'crest_round'): 0.770012}
+                self.assertIn((r['size'], r['name']), measured)
+                if measured[(r['size'], r['name'])] is not None:
+                    self.assertLessEqual(abs(float(r['value'])-measured[(r['size'], r['name'])]), float(r['uncertainty']))
         for name in ('hnst-outline.csv', 'shnte-outline.csv'):
             self.assertTrue(all(r['status'] == 'measured' for r in hnta.read(nut.DATA/name)), name)   # nothing back-solved here
 
