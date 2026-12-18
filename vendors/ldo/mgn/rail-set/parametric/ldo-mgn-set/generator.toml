@@ -21,23 +21,23 @@ pattern = '{prefix}\-{series: MGN}{size}{block_type}\-[{blocks}R\-]{rail_mm}[{pr
 [rows."9C"]
 source = "S1"
 page = "MGN9C carriage views"
-status = "labelled"
+status = "needs_review"
 note = "LDO drawing dimensions"
 
 [rows."9H"]
 source = "S1"
 page = "MGN9H carriage views"
-status = "labelled"
+status = "needs_review"
 note = "LDO drawing dimensions"
 
 [rows."12C"]
 source = "S2"
 page = "MGN12C carriage views"
-status = "labelled"
+status = "needs_review"
 note = "LDO drawing dimensions"
 
 [rows."12H"]
 source = "S2"
 page = "MGN12H carriage views"
-status = "labelled"
+status = "needs_review"
 note = "LDO drawing dimensions"
