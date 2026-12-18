@@ -79,7 +79,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | 6x6x3mm Spacer (SS) | Switchwire | not yet |
 | Die spring 8x4x20 mm | V0.2 | not yet |
 | F623-RS Bearing | V0.2 | `misumi.brg.ball-bearing` (`FL623ZZ`: 3 x 10 x 4, flange 11.5 x 1; MISUMI prints metal shields, not the rubber seal of the RS) |
-| GE5C Spherical Bearing | Trident | not yet: the 2019 US catalog prints no spherical plain bearing table |
+| GE5C Spherical Bearing | Trident | closest: `skf.ge.radial-bearing` (`GE5E`: 5 x 14 x 6, outer ring 4); SKF prints no GE 5 C, so this is the steel/steel size with the same outline, not the maintenance-free PTFE kind |
 | GT2 16T pulley, 5 mm bore, 6 mm wide | V2.4 | not yet: the MISUMI US page prints only 3 and 4 mm bores for 16 teeth Second pass (SDP/SI): the metric GT2 pages and catalog PDFs on sdp-si.com are behind a bot challenge and cannot be fetched without a browser; the only reachable SDP/SI page is the inch catalog sheet, which prints 3/16 in bores up to 40 grooves, so no 5 mm bore row. |
 | GT2 20T pulley, 5 mm bore, 9 mm wide | V2.4 | `misumi.gpa.timing-pulley` (GPA20GT2090-A-H5) |
 | GT2 20T toothed idler, 5 mm bore, 9 mm wide | V2.4 | not yet: the MISUMI US page prints 2GT idlers with a 5 mm bore only for 30 teeth Second pass (SDP/SI): the metric GT2 pages and catalog PDFs on sdp-si.com are behind a bot challenge and cannot be fetched without a browser; the only reachable SDP/SI page is the inch catalog sheet, which prints 3/16 in bores up to 40 grooves, so no 5 mm bore row. |

@@ -1,0 +1,30 @@
+# Codes CI builds and checks. `CODE [option ...]` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# Each suffix has its smallest, a middle and its largest size, plus the Voron size GE5E; tests/test_skf_ge.py reads every row of data/bearings.csv.
+
+# GE .. E (d 4 to 12 mm)
+GE4E
+GE5E
+GE12E
+
+# GE .. ES (d 15 to 40 mm)
+GE15ES
+GE25ES
+GE40ES
+
+# GE .. C, maintenance-free (d 4 to 30 mm)
+GE4C
+GE6C
+GE30C
+
+# GE .. CJ2, maintenance-free (d 35 to 60 mm)
+GE35CJ2
+GE60CJ2
+
+# Not printed
+!GE5C        # the catalog prints no GE 5 C; the 5 mm bore is printed only as GE 5 E
+!GE7E        # 7 is not a printed E size
+!GE15E       # 15 mm and up are printed as ES, not E
+!GE4ES       # ES is printed from 15 mm
+!GE35C       # 35 mm and up are printed as CJ2, not C
+!GE65CJ2     # the table stops at 60 mm
+!GEH10C      # the heavy-duty GEH series is not modeled

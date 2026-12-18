@@ -1,0 +1,72 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by SKF.
+
+[meta]
+clean_room = "Clean-room: only SKF's public catalog Spherical plain bearings and rod ends (text and printed product tables). No SKF CAD, logos or photos were used and nothing was compared against SKF CAD. The product pages on skf.com are rendered by script and print no table text, so the catalog PDF is the source. The product tables print no sphere diameter dk, so the sphere is appearance."
+
+[[source]]
+id = "S1"
+sha256 = "df51e55192dc9ce138e371e2f5047cfbceeba7f2ac6246f92e5bd3d7f24930cb"
+catalogue = "SKF catalogue: Spherical plain bearings and rod ends (copyright SKF Group 2013): Radial spherical plain bearings, steel/steel, metric sizes d 4 - 40 mm (GE .. E, GE .. ES) and Maintenance-free radial spherical plain bearings, steel/PTFE sintered bronze, metric sizes d 4 - 60 mm (GE .. C, GE .. CJ2)"
+url = "https://cdn.skfmediahub.skf.com/api/public/0901d19680154a05/pdf_preview_medium/0901d19680154a05_pdf_preview_medium.pdf"
+pages = "printed p.104 (PDF page 106: GE .. E and GE .. ES) and printed p.132 (PDF page 134: GE .. C and GE .. CJ2)"
+
+[[dimension]]
+id = 1
+item = "GE .. E and GE .. ES without seals, bore d, outside diameter D, inner ring width B and outer ring width C (mm): GE4E 4, 12, 5, 3; GE5E 5, 14, 6, 4; GE6E 6, 14, 6, 4; GE8E 8, 16, 8, 5; GE10E 10, 19, 9, 6; GE12E 12, 22, 10, 7; GE15ES 15, 26, 12, 9; GE17ES 17, 30, 14, 10; GE20ES 20, 35, 16, 12; GE25ES 25, 42, 20, 16; GE30ES 30, 47, 22, 18; GE35ES 35, 55, 25, 20; GE40ES 40, 62, 28, 22"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "104 table Radial spherical plain bearings, steel/steel (d, D, B, C)"
+status = "labelled"
+note = "data/bearings.csv d, D, B, C for the rows GE .. E and GE .. ES; the sealed ES-2RS, ES-2LS and the heavy-duty GEH rows are not modeled."
+
+[[dimension]]
+id = 2
+item = "GE .. C and GE .. CJ2, bore d, outside diameter D, inner ring width B and outer ring width C (mm): GE4C 4, 12, 5, 3; GE6C 6, 14, 6, 4; GE8C 8, 16, 8, 5; GE10C 10, 19, 9, 6; GE12C 12, 22, 10, 7; GE15C 15, 26, 12, 9; GE17C 17, 30, 14, 10; GE20C 20, 35, 16, 12; GE25C 25, 42, 20, 16; GE30C 30, 47, 22, 18; GE35CJ2 35, 55, 25, 20; GE40CJ2 40, 62, 28, 22; GE45CJ2 45, 68, 32, 25; GE50CJ2 50, 75, 35, 28; GE60CJ2 60, 90, 44, 36"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "132 table Maintenance-free radial spherical plain bearings, steel/PTFE sintered bronze (d, D, B, C)"
+status = "labelled"
+note = "data/bearings.csv d, D, B, C for the rows GE .. C and GE .. CJ2; the GEH rows are not modeled."
+
+[[dimension]]
+id = 3
+item = "Angle of tilt, basic dynamic load rating C, basic static load rating C0 and mass of the GE .. E and GE .. ES rows: GE4E 16 deg, 2.04 kN, 10.2 kN, 0.003 kg; GE5E 13 deg, 3.4 kN, 17 kN, 0.004 kg; GE6E 13 deg, 3.4 kN, 17 kN, 0.004 kg; GE8E 15 deg, 5.5 kN, 27.5 kN, 0.008 kg; GE10E 12 deg, 8.15 kN, 40.5 kN, 0.012 kg; GE12E 10 deg, 10.8 kN, 54 kN, 0.017 kg; GE15ES 8 deg, 17 kN, 85 kN, 0.032 kg; GE17ES 10 deg, 21.2 kN, 106 kN, 0.050 kg; GE20ES 9 deg, 30 kN, 146 kN, 0.065 kg; GE25ES 7 deg, 48 kN, 240 kN, 0.12 kg; GE30ES 6 deg, 62 kN, 310 kN, 0.16 kg; GE35ES 6 deg, 80 kN, 400 kN, 0.23 kg; GE40ES 7 deg, 100 kN, 500 kN, 0.32 kg"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "104 table (a, C, C0, mass)"
+status = "labelled"
+note = "data/bearings.csv a, dyn, stat, mass; stored as printed, not modeled and not checked."
+
+[[dimension]]
+id = 4
+item = "Angle of tilt, basic dynamic load rating C, basic static load rating C0 and mass of the GE .. C and GE .. CJ2 rows: GE4C 16 deg, 2.16 kN, 5.4 kN, 0.003 kg; GE6C 13 deg, 3.6 kN, 9 kN, 0.004 kg; GE8C 15 deg, 5.85 kN, 14.6 kN, 0.008 kg; GE10C 12 deg, 8.65 kN, 21.6 kN, 0.012 kg; GE12C 10 deg, 11.4 kN, 28.5 kN, 0.017 kg; GE15C 8 deg, 18 kN, 45 kN, 0.032 kg; GE17C 10 deg, 22.4 kN, 56 kN, 0.050 kg; GE20C 9 deg, 31.5 kN, 78 kN, 0.065 kg; GE25C 7 deg, 51 kN, 127 kN, 0.12 kg; GE30C 6 deg, 65.5 kN, 166 kN, 0.16 kg; GE35CJ2 6 deg, 80 kN, 200 kN, 0.23 kg; GE40CJ2 7 deg, 100 kN, 250 kN, 0.32 kg; GE45CJ2 7 deg, 127 kN, 320 kN, 0.46 kg; GE50CJ2 6 deg, 156 kN, 390 kN, 0.56 kg; GE60CJ2 6 deg, 245 kN, 610 kN, 1.10 kg"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "132 table (a, C, C0, mass)"
+status = "labelled"
+note = "data/bearings.csv a, dyn, stat, mass; stored as printed, not modeled and not checked."
+
+[[dimension]]
+id = 5
+item = "Designations GE 4 E to GE 12 E, GE 15 ES to GE 40 ES, GE 4 C to GE 30 C, GE 35 CJ2 to GE 60 CJ2 (spaces dropped in the ordering code: GE5E, GE15ES, GE6C, GE35CJ2); steel/steel and steel/PTFE sintered bronze sliding pairs"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "104 and 132 headers and Designation column"
+status = "published"
+note = "Stated in the part properties; not modeled. The catalog prints no GE 5 C: the 5 mm bore is printed only as GE 5 E (d 5, D 14, B 6, C 4)."
+
+[[dimension]]
+id = 6
+item = "Sphere diameter dk of the inner ring (not printed in either product table): the model sizes the sphere so the inner ring is 35 percent of the ring thickness (D - d) / 2 thick at its faces and cuts the outer ring to the same sphere"
+value = ""
+source = []
+source_text = "printed table"
+page = "not printed"
+status = "approximate"
+note = "data/appearance.csv; appearance only, never checked. Lubrication groove, seals, chamfers and radii r1, r2 are not modeled."
