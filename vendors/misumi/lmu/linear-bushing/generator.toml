@@ -1,6 +1,6 @@
 id = "misumi.lmu.linear-bushing"
 name = "MISUMI LMU single and LMUW double standard linear bushings"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "LMUW8"
@@ -14,6 +14,7 @@ shots  = "shots"
 labels   = ["Linear bushing", "Linear ball bushing", "LMU", "LMUW", "Voron"]
 keywords = ["linear bushing", "linear bearing", "ball bushing", "LM8LUU", "LM8UU", "shaft", "Voron"]
 vendor   = "MISUMI"
+coexists = ["misumi.lb.linear-bushing"]
 
 [[declares.matches]]
 id         = "linear-bushing"
