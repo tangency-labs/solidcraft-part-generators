@@ -364,6 +364,13 @@ class LooseningRulesStillFail(unittest.TestCase):
         self.assertTrue(compare([{'model': 'A', 'H': '5'}], {}, spec, 'example'))
 
 class GlyphStreamTests(unittest.TestCase):
+    def need_pypdf(self):
+        # pypdf is optional (the quick CI job runs without it); patching pypdf._cmap needs it importable.
+        try:
+            import pypdf._cmap  # noqa: F401
+        except ImportError:
+            self.skipTest('pypdf is optional')
+
     def extract_stream(self, stream):
         try:
             from pypdf import PageObject
@@ -500,6 +507,7 @@ class GlyphStreamTests(unittest.TestCase):
         self.assertEqual(cells, [(50, 90, 'x'), (50, 90, 'Description')])
 
     def test_in_order_header_keeps_visitor_decoding(self):
+        self.need_pypdf()
         from unittest.mock import patch
         encoding = {i: chr(i) for i in range(256)}
         with patch('pypdf._cmap.get_encoding', return_value=(encoding, {'a': 'ℓ'})):
@@ -516,6 +524,7 @@ class GlyphStreamTests(unittest.TestCase):
         self.assertEqual(cells, [(50, 90, 'AB'), (60, 90, 'CD'), (90, 90, 'EF')])
 
     def test_fragment_positions_preserve_visitor_decoding(self):
+        self.need_pypdf()
         from unittest.mock import patch
         # A font's glyph mapping can differ from the visitor's string decoding.
         # Positions must use raw widths while text keeps the visitor's spelling.
