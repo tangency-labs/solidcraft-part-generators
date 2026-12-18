@@ -910,6 +910,63 @@
    "sources_hash": "sha256:98b59ac25ce9f5b6a0ddffcea3fe263660d69d6cf585138daa901db0ff2b10f5"
   },
   {
+   "id": "misumi.gbn.belt-2gt",
+   "name": "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt",
+    "GT2 belt",
+    "2GT belt",
+    "Endless belt",
+    "GBN",
+    "Voron"
+   ],
+   "keywords": [
+    "GT2",
+    "2GT",
+    "timing belt",
+    "endless belt",
+    "belt loop",
+    "6 mm belt",
+    "9 mm belt",
+    "Voron",
+    "MISUMI GBN"
+   ],
+   "prefixes": [
+    "GBN"
+   ],
+   "valid_codes": 10,
+   "matches": [
+    {
+     "id": "gbn-2gt-belt",
+     "generator": "gbn-2gt",
+     "pattern": "^GBN(?P<length>\\d{2,4})-2GT-(?P<width>40|60|90)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "belt_len": "{length}",
+      "width": "{width}"
+     },
+     "examples": [
+      "GBN188-2GT-60",
+      "GBN200-2GT-90",
+      "GBN66-2GT-40"
+     ],
+     "negative_examples": [
+      "GBN188-2GT",
+      "GBN188-3GT-60",
+      "GBN188-2GT-50"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gbn/belt-2gt",
+   "level": "Checked",
+   "sources_hash": "sha256:a7b9a7f60ff43319165b547a66f2362537edf292a34000775e6810345c1e4d65"
+  },
+  {
    "id": "misumi.gpa.timing-pulley",
    "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
    "version": "0.1.0",
