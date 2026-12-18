@@ -1,0 +1,50 @@
+# Codes CI builds and checks. `CODE [option ...]` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# Every nut type has its shortest, a middle and its longest size, washers and shim rings their extremes, plus each part a Voron printer uses;
+# tests/test_misumi_nut_washer_shim.py reads every offered size, D and T.
+
+# Hex nuts
+SLBNR2
+SLBNR3
+SLBNR5
+SLBNR16
+LBNR3
+LBNR5
+LBNR8
+LBNR16
+KNTR3
+KNTR5
+KNTR16
+SKNTR3
+SKNTR5
+SKNTR16
+# Flat washers
+PWF2
+PWF2.5
+PWF3
+PWF5
+PWF24
+SPWF3
+SPWF5
+SPWF24
+# Shim rings
+CIMRS2-3-0.01
+CIMRS3-6-0.5
+CIMRS5-10-1.0
+CIMRS5-12-0.1
+CIMRS45-55-1.0
+CIMRB3-5-0.05
+CIMRB5-16-1.0
+CIMR3-10-0.5
+CIMR45-55-0.1
+
+# Rejected
+!LBNR2  # LBNR2: not offered here; this generator models LBNR in M3, M4, M5, M6, M8, M10, M12, M16 (2019 US catalog p.2429)
+!SLBNR20  # SLBNR20: not offered here; this generator models SLBNR in M2, M3, M4, M5, M6, M8, M10, M12, M16 (2019 US catalog p.2429)
+!KNTR24  # KNTR24: not offered here; this generator models KNTR in M3, M4, M5, M6, M8, M10, M12, M16 (2019 US catalog p.2429)
+!PWF7  # PWF7: not offered here; this generator models PWF in M2, M2.5, M2.6, M3, M4, M5, M6, M8, M10, M12, M16, M20, M24 (2019 US catalog p.2434)
+!SPWF30  # SPWF30: not offered here; this generator models SPWF in M2, M2.5, M2.6, M3, M4, M5, M6, M8, M10, M12, M16, M20, M24 (2019 US catalog p.2434)
+!CIMRS3-11-0.5  # CIMRS3-11: D 11 mm is not listed for d 3 mm (2019 US catalog p.2346); listed: 4, 5, 6, 7, 8, 9, 10
+!CIMRS5-10-0.4  # CIMRS5-10-0.4: thickness 0.4 mm is not listed (2019 US catalog p.2346); listed: 0.01, 0.02, 0.03, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0
+!CIMRS6-5-0.5  # CIMRS6-5: D 5 mm is not listed for d 6 mm (2019 US catalog p.2346); listed: 8, 9, 10, 12, 13, 14, 15, 16, 18
+!CIMR3-6-0.05  # CIMR3-6-0.05: thickness 0.05 mm is not listed (2019 US catalog p.2346); listed: 0.1, 0.2, 0.3, 0.5, 1.0
+!CIMRS7-10-0.5  # CIMRS7: not offered here; this generator models CIMRS in d 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 22, 25, 28, 30, 35, 40 or 45 mm (2019 US catalog p.2346)

@@ -57,7 +57,6 @@ HNTASS8-8
 !HNTAV6-4  # not sold on MISUMI US (2019 US catalog)
 !HNTAZ8-6  # not sold on MISUMI US (2019 US catalog)
 !HNTASS8-4  # not sold on MISUMI US (2019 US catalog)
-!HNTA5-5  # not sold on MISUMI US (2019 US catalog)
 HNTASN6-3
 HNTASN6-4
 HNTASN6-5
@@ -156,3 +155,39 @@ PACK-SHNTU8-8
 !PACK-HNTU8-3  # not sold on MISUMI US (2019 US catalog)
 !PACK-HNTUV6-6  # not sold on MISUMI US (2019 US catalog)
 !SHNTU8-3  # not sold on MISUMI US (2019 US catalog)
+
+# 5 series (slot 6, 2020 extrusion): 2019 US pp.2710 (HNTT) and 2714 (HNTA)
+HNTT5-3
+HNTT5-4
+HNTT5-5
+PACK-HNTT5-3
+PACK-HNTT5-4
+PACK-HNTT5-5
+HNTT5
+HNTTSS5-5
+HNTTZ5-5
+HNTA5-3
+HNTA5-4
+HNTA5-5
+PACK-HNTA5-3
+PACK-HNTA5-4
+PACK-HNTA5-5
+HNTAV5-5
+HNTAZ5-5
+HNTASS5-5
+HNTASN5-3
+HNTASN5-4
+HNTASN5-5
+PACK-HNTASN5-3
+PACK-HNTASN5-4
+PACK-HNTASN5-5
+!HNTT5-6  # not sold on MISUMI US (2019 US catalog)
+!HNTT5-2  # not sold on MISUMI US (2019 US catalog)
+!PACK-HNTT5  # not sold on MISUMI US (2019 US catalog)
+!HNTTSS5-3  # not sold on MISUMI US (2019 US catalog)
+!HNTTZ5-4  # not sold on MISUMI US (2019 US catalog)
+!HNTA5  # not sold on MISUMI US (2019 US catalog)
+!HNTA5-6  # not sold on MISUMI US (2019 US catalog)
+!HNTAV5-3  # not sold on MISUMI US (2019 US catalog)
+!HNTASS5-4  # not sold on MISUMI US (2019 US catalog)
+!PACK-HNTASN5  # not sold on MISUMI US (2019 US catalog)

@@ -1,0 +1,168 @@
+format = "solidcraft-generator/2"
+id = "flat-washer"
+name = "MISUMI PWF and SPWF flat washers"
+license = "CC0-1.0"
+model = "flat-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["PWF", "SPWF"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."PWF2"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF2.5"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF2.6"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF3"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF4"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF5"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF6"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF8"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF10"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF12"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF16"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF20"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."PWF24"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF2"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF2.5"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF2.6"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF3"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF4"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF5"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF6"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF8"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF10"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF12"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF16"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF20"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"
+
+[rows."SPWF24"]
+source = "S2"
+page = "2019 US p.2434"
+status = "needs_review"
+note = "Printed d, D and t; edges are appearance"

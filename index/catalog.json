@@ -720,6 +720,88 @@
    "sources_hash": "sha256:11fbd91c264ac6acbcc4804b139cf5731ab496346b77b0c7edf60eb6a50228b7"
   },
   {
+   "id": "misumi.brg.ball-bearing",
+   "name": "MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Deep groove ball bearing",
+    "Small ball bearing",
+    "Flanged ball bearing",
+    "B",
+    "BR",
+    "FL",
+    "MFL",
+    "Voron"
+   ],
+   "keywords": [
+    "ball bearing",
+    "deep groove",
+    "MR85",
+    "F695",
+    "F623",
+    "flanged bearing",
+    "miniature bearing",
+    "Voron"
+   ],
+   "prefixes": [
+    "B",
+    "BR",
+    "FL",
+    "MFL"
+   ],
+   "valid_codes": 15,
+   "matches": [
+    {
+     "id": "ball-bearing",
+     "generator": "ball-bearing",
+     "pattern": "^(?P<type>B|BR)(?P<series>\\d{2,3}A|\\d{2,3})ZZ$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "series": "{series}"
+     },
+     "examples": [
+      "B625ZZ",
+      "B682AZZ",
+      "BR148ZZ"
+     ],
+     "negative_examples": [
+      "B625",
+      "FL625ZZ",
+      "BCB3-8"
+     ]
+    },
+    {
+     "id": "flange-bearing",
+     "generator": "flange-bearing",
+     "pattern": "^(?P<type>FL|MFL)(?P<series>\\d{3,4}A|\\d{3,4})ZZ$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "series": "{series}"
+     },
+     "examples": [
+      "FL695ZZ",
+      "FL623ZZ",
+      "MFL104ZZ"
+     ],
+     "negative_examples": [
+      "FL695",
+      "B695ZZ",
+      "MFL"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/brg/ball-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49348f6e"
+  },
+  {
    "id": "misumi.cb.cap-screw",
    "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
    "version": "0.1.0",
@@ -1359,7 +1441,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.4.5",
+   "version": "0.5.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1368,6 +1450,8 @@
     "Stopper",
     "HNTT6",
     "HNTT8",
+    "HNTT5",
+    "HNTA5",
     "HNST6",
     "HNST8",
     "SHNTE6",
@@ -1379,6 +1463,7 @@
    "keywords": [
     "nut",
     "aluminum frame",
+    "slot 6",
     "slot 8",
     "slot 10"
    ],
@@ -1393,6 +1478,10 @@
     "HNTTSS8",
     "HNTTZ6",
     "HNTTZ8",
+    "HNTT5",
+    "PACK-HNTT5",
+    "HNTTSS5",
+    "HNTTZ5",
     "HNTA6",
     "HNTA8",
     "PACK-HNTA6",
@@ -1405,6 +1494,13 @@
     "HNTAV8",
     "HNTASN6",
     "PACK-HNTASN6",
+    "HNTA5",
+    "PACK-HNTA5",
+    "HNTAV5",
+    "HNTAZ5",
+    "HNTASS5",
+    "HNTASN5",
+    "PACK-HNTASN5",
     "HNTASN8",
     "PACK-HNTASN8",
     "HNTU6",
@@ -1424,12 +1520,12 @@
     "SHNTU8",
     "PACK-SHNTU8"
    ],
-   "valid_codes": 112,
+   "valid_codes": 136,
    "matches": [
     {
      "id": "hnt-nut",
      "generator": "nut",
-     "pattern": "^(?:PACK-)?HNTT(?:SS|Z)?[68](?:-[0-9]+)?$",
+     "pattern": "^(?:PACK-)?HNTT(?:SS|Z)?[568](?:-[0-9]+)?$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
@@ -1437,30 +1533,38 @@
       "HNTT6-3",
       "HNTT6-6",
       "HNTT8-4",
-      "PACK-HNTT8-8"
+      "PACK-HNTT8-8",
+      "HNTT5-3",
+      "HNTT5-5",
+      "PACK-HNTT5-4"
      ],
      "negative_examples": [
       "HNTU6-6",
       "HNTTSN8-8",
       "HNTTV6-6",
-      "HNTT5-5"
+      "HNTT7-7",
+      "HNTTV5-5"
      ]
     },
     {
      "id": "hnta-nut",
      "generator": "hnta",
-     "pattern": "^(?:PACK-)?HNTA(?:(?:SS|V|Z)?[68]|SN6)(?:-[0-9]+)?$",
+     "pattern": "^(?:PACK-)?HNTA(?:(?:SS|V|Z)?[568]|SN[56])(?:-[0-9]+)?$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
      "examples": [
       "HNTA6-3",
       "HNTA8-8",
-      "PACK-HNTA8-4"
+      "PACK-HNTA8-4",
+      "HNTA5-3",
+      "HNTA5-5",
+      "PACK-HNTASN5-4"
      ],
      "negative_examples": [
-      "HNTA5-5",
-      "HNTASN8-8"
+      "HNTA7-7",
+      "HNTASN8-8",
+      "HNTAJ5-5"
      ]
     },
     {
@@ -1552,7 +1656,177 @@
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
-   "sources_hash": "sha256:8ca8ca92d3da3a5512afaf43092d170604af820d369f1f1afa01fab1f3b01924"
+   "sources_hash": "sha256:f738e186423640607eea3c27df469f85042fee95571951b89d072a6333fb7ac2"
+  },
+  {
+   "id": "misumi.lbnr.nut-washer-shim",
+   "name": "MISUMI hex nuts, flat washers and shim rings",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Hex nut",
+    "Flat washer",
+    "Shim ring",
+    "LBNR",
+    "SLBNR",
+    "KNTR",
+    "SKNTR",
+    "PWF",
+    "SPWF",
+    "CIMRS",
+    "Voron"
+   ],
+   "keywords": [
+    "hex nut",
+    "nut",
+    "washer",
+    "flat washer",
+    "shim",
+    "shim ring",
+    "M2",
+    "M3",
+    "M5",
+    "Voron"
+   ],
+   "prefixes": [
+    "PWF",
+    "SPWF",
+    "LBNR",
+    "SLBNR",
+    "KNTR",
+    "SKNTR",
+    "CIMRS",
+    "CIMRB",
+    "CIMR"
+   ],
+   "valid_codes": 31,
+   "matches": [
+    {
+     "id": "hex-nut",
+     "generator": "hex-nut",
+     "pattern": "^(?P<type>LBNR|SLBNR|KNTR|SKNTR)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "SLBNR3",
+      "LBNR5",
+      "KNTR4"
+     ],
+     "negative_examples": [
+      "SLBNR",
+      "LBNR-5",
+      "HNT5"
+     ]
+    },
+    {
+     "id": "flat-washer",
+     "generator": "flat-washer",
+     "pattern": "^(?P<type>SPWF|PWF)(?P<size>\\d{1,2}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "PWF3",
+      "SPWF5",
+      "PWF2.5"
+     ],
+     "negative_examples": [
+      "PWF",
+      "PACK-PWFN3",
+      "PWF3-"
+     ]
+    },
+    {
+     "id": "shim-ring",
+     "generator": "shim-ring",
+     "pattern": "^(?P<type>CIMRS|CIMRB|CIMR)(?P<d>\\d{1,2})-(?P<outer>\\d{1,2})-(?P<t>\\d(?:\\.\\d{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "outer_code": "{outer}",
+      "t_code": "{t}"
+     },
+     "examples": [
+      "CIMRS3-6-0.5",
+      "CIMRS5-10-1.0",
+      "CIMRB4-8-0.1"
+     ],
+     "negative_examples": [
+      "CIMRS3",
+      "CIMRS3-6",
+      "PCIMRS3-6-0.5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lbnr/nut-washer-shim",
+   "level": "Checked",
+   "sources_hash": "sha256:40def76985b9ba983f22da65fdbcd5886c5a06fab5056b5fec1dd231d374ba55"
+  },
+  {
+   "id": "misumi.lmu.linear-bushing",
+   "name": "MISUMI LMU single and LMUW double standard linear bushings",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear bushing",
+    "Linear ball bushing",
+    "LMU",
+    "LMUW",
+    "Voron"
+   ],
+   "keywords": [
+    "linear bushing",
+    "linear bearing",
+    "ball bushing",
+    "LM8LUU",
+    "LM8UU",
+    "shaft",
+    "Voron"
+   ],
+   "prefixes": [
+    "LMU",
+    "LMUW"
+   ],
+   "valid_codes": 8,
+   "matches": [
+    {
+     "id": "linear-bushing",
+     "generator": "linear-bushing",
+     "pattern": "^(?P<type>LMUW|LMU)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "shaft_dia": "{size}"
+     },
+     "examples": [
+      "LMU8",
+      "LMUW8",
+      "LMUW12"
+     ],
+     "negative_examples": [
+      "LMU",
+      "LMUW",
+      "LM8LUU"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lmu/linear-bushing",
+   "level": "Checked",
+   "sources_hash": "sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045b71ce2"
   },
   {
    "id": "misumi.ofb.oil-free-bushing",
