@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.64.0.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
 
 **Declared source conflicts** (8 codes): the source's own printed values contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:
 
@@ -210,21 +210,21 @@ Sources hash: `sha256:5caea40d849942123e79d5196ccb7f6420bc987dc61ed3383654818cbb
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.64.0: 6005 of 6005 dimension rows match, over 10 codes.
+   - SolidCraft 0.67.1: 6005 of 6005 dimension rows match, over 10 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `AG20H2R1000/R1000Z0PII` | - | 1076/1076 | `checks/0.64.0/AG20H2R1000_R1000Z0PII.txt` |
-   | `AG25C2R1000/R1000ZAPII` | - | 956/956 + 16 conflicts | `checks/0.64.0/AG25C2R1000_R1000ZAPII.txt` |
-   | `AG25H2R1000/R1000ZBPII` | - | 1060/1060 + 16 conflicts | `checks/0.64.0/AG25H2R1000_R1000ZBPII.txt` |
-   | `AG30C2R1000/R1000Z0PII` | - | 796/796 + 16 conflicts | `checks/0.64.0/AG30C2R1000_R1000Z0PII.txt` |
-   | `AG30H2R1000/R1000Z0PII` | - | 900/900 + 16 conflicts | `checks/0.64.0/AG30H2R1000_R1000Z0PII.txt` |
-   | `AG20H1R220/R280Z0P` | - | 199/199 | `checks/0.64.0/AG20H1R220_R280Z0P.txt` |
-   | `AG25C1R340/R340ZAP` | - | 199/199 + 4 conflicts | `checks/0.64.0/AG25C1R340_R340ZAP.txt` |
-   | `AG25H1R640/R460ZBP` | - | 295/295 + 4 conflicts | `checks/0.64.0/AG25H1R640_R460ZBP.txt` |
-   | `AG30C1R440/R600Z0P` | - | 219/219 + 4 conflicts | `checks/0.64.0/AG30C1R440_R600Z0P.txt` |
-   | `AG30H1R760/R760Z0P` | - | 305/305 + 4 conflicts | `checks/0.64.0/AG30H1R760_R760Z0P.txt` |
+   | `AG20H2R1000/R1000Z0PII` | - | 1076/1076 | `checks/0.67.1/AG20H2R1000_R1000Z0PII.txt` |
+   | `AG25C2R1000/R1000ZAPII` | - | 956/956 + 16 conflicts | `checks/0.67.1/AG25C2R1000_R1000ZAPII.txt` |
+   | `AG25H2R1000/R1000ZBPII` | - | 1060/1060 + 16 conflicts | `checks/0.67.1/AG25H2R1000_R1000ZBPII.txt` |
+   | `AG30C2R1000/R1000Z0PII` | - | 796/796 + 16 conflicts | `checks/0.67.1/AG30C2R1000_R1000Z0PII.txt` |
+   | `AG30H2R1000/R1000Z0PII` | - | 900/900 + 16 conflicts | `checks/0.67.1/AG30H2R1000_R1000Z0PII.txt` |
+   | `AG20H1R220/R280Z0P` | - | 199/199 | `checks/0.67.1/AG20H1R220_R280Z0P.txt` |
+   | `AG25C1R340/R340ZAP` | - | 199/199 + 4 conflicts | `checks/0.67.1/AG25C1R340_R340ZAP.txt` |
+   | `AG25H1R640/R460ZBP` | - | 295/295 + 4 conflicts | `checks/0.67.1/AG25H1R640_R460ZBP.txt` |
+   | `AG30C1R440/R600Z0P` | - | 219/219 + 4 conflicts | `checks/0.67.1/AG30C1R440_R600Z0P.txt` |
+   | `AG30H1R760/R760Z0P` | - | 305/305 + 4 conflicts | `checks/0.67.1/AG30H1R760_R760Z0P.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 34.
 
