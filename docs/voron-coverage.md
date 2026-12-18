@@ -123,7 +123,7 @@ The generic BOM rows for the same rails are in the table below, together with HI
 | T8x8 anti-backlash flange nut | V0.2 | not yet |
 | TR8x4 lead screw nut | Trident | not yet |
 | TR8x8 lead screw nut | Legacy | not yet |
-| Ø5x60 mm shaft, D cut | V2.4 | closest: `misumi.sfr.rotary-shaft` (`SFR5-60-FC20-G3`: MISUMI's set screw flat alteration, 0.5 mm deep, on one side; the catalog's own D-cut shaft starts at D6, and the BOM's flat length is not known) |
+| Ø5x60 mm shaft, D cut | V2.4 | closest: `misumi.sfr.rotary-shaft` (`SFR5-60-FC1-G20`: MISUMI's set screw flat alteration, 0.5 mm deep, on one side; the catalog's own D-cut shaft starts at D6, and the BOM's flat length is not known) |
 
 ## Next families
 

@@ -31,7 +31,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 3 | Both ends chamfered 2-C0.5 |  | S1 | 854 straight shaft drawing | published |
 | 4 | Material and surface treatment by type: N prefix 1045 carbon steel or equivalent with no treatment; S prefix black oxide; PS prefix electroless nickel plating; SS prefix 304 stainless steel with no treatment |  | S1 | 854 type table (Type, D tolerance, Material, Surface Treatment) | published |
 | 5 | Availability of D5 by length: every one of the twelve types NSFMR to SSFR marks D5 for lengths up to 300 mm (the L column of the 15 to 250 range); HFR and PHFR do not list D5 |  | S1 | 855 Available Types | published |
-| 6 | Set screw flat FC: depth H 0.5 mm for D3 to D5; FC (flat length) and G (distance from the end) in 1 mm increments, G at most 50; ordering code example FC10-G3 |  | S1 | 855 Alterations, Set Screw Flat (FC / WFC) | labelled |
+| 6 | Set screw flat FC: depth H 0.5 mm for D3 to D5; FC (distance from the end face to the start of the flat) and G (flat length) in 1 mm increments, G at most 50; ordering code example FC10-G3 (a 3 mm flat starting 10 mm from the end) |  | S1 | 855 Alterations, Set Screw Flat (FC / WFC) | labelled |
 | 7 | D-cut rotary shaft (NSFRV, SFRV, PSFRV, SSFRV) sizes: D6 to D30 only |  | S2 | 894 D-Cut table | published |
 
 Data tables (every row cites a source id and page):
@@ -40,7 +40,7 @@ Data tables (every row cites a source id and page):
 - `data/shafts.csv`: 1 rows
 - `data/types.csv`: 12 rows
 
-Sources hash: `sha256:7ed6605b56623319bd9222987b4eef5e85cc41b166d270f9e69e064e14f43126` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:0fd9a3d468bb63ac5c6b25ca86c6c22daedee0bb7a39e8e649700be88f457c40` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -58,7 +58,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The shaft is drawn at its nominal diameter D5: the printed h9, h7 and g6 tolerance bands, circularity, straightness and surface roughness are not modeled and never dimension-checked.
 - Both ends carry the printed 0.5 mm chamfer (2-C0.5); its 45 degree angle is not printed (appearance, approximate) and is not dimension-checked.
-- The set screw flat (FC and G) is a plane cut 0.5 mm deep (the printed H for D3 to D5) with square ends, on the +Y side of the shaft; the shape of the flat's ends is not printed (appearance, approximate). Which of FC and G is the flat length and which the distance from the end is read from the catalog's small drawing, not from its text. The lower limits of FC and G are not printed: FC is at least 1 mm, G at least 1 mm (so the flat clears the end chamfer), and FC plus G never exceeds L.
+- The set screw flat (FC and G) is a plane cut 0.5 mm deep (the printed H for D3 to D5) with square ends, on the +Y side of the shaft; the shape of the flat's ends is not printed (appearance, approximate). FC is the distance from the end face to the start of the flat and G is the flat length (G at most 50 is printed). Not printed, and my own limits: FC is at least 1 mm (a flat starting at the end face would touch the 0.5 mm end chamfer tangentially), G is at least 1 mm, and FC plus G never exceeds L (a flat cannot run past the end).
 - Only D5 and only the twelve types NSFMR, SFMR, PSFMR, SSFMR, NSFHR, SFHR, PSFHR, SSFHR, NSFR, SFR, PSFR and SSFR are offered, with whole-millimeter lengths 15 to 250; the printed 0.1 mm length steps, the other sizes, HFR and PHFR, and every other alteration (keyways, two flats, angled flat, slit cam groove, wrench flats, retaining ring grooves, chamfer changes) are outside this generator.
 - Material, surface treatment and the other alteration options are stated in the part properties as printed and are not modeled.
 
@@ -69,7 +69,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfr.rotary-shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:7ed6605b56623319bd9222987b4eef5e85cc41b166d270f9e69e064e14f43126"
+  "sources_hash": "sha256:0fd9a3d468bb63ac5c6b25ca86c6c22daedee0bb7a39e8e649700be88f457c40"
 }
 ```
 

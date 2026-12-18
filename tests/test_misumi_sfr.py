@@ -77,7 +77,7 @@ def measurement(part):
              {'plane_normal': [1, 0, 0], 'centroid': [part.length, 0, 0], 'area': end_area}]
     if part.fc is not None:
         width = 2 * math.sqrt(r * r - top * top)
-        faces.append({'plane_normal': [0, 1, 0], 'centroid': [part.g + part.fc / 2, top, 0], 'area': width * part.fc})
+        faces.append({'plane_normal': [0, 1, 0], 'centroid': [part.fc + part.g / 2, top, 0], 'area': width * part.g})
     return {'bodies': [body]}, faces
 
 
@@ -104,8 +104,8 @@ class PrintedValues(unittest.TestCase):
         """The Voron 5 mm shaft (cut to length) and the 5x60 mm shaft with a set screw flat."""
         plain = cat.parse('SFR5-60')
         self.assertEqual((plain.length, plain.fc, plain.g), (60, None, None))
-        flat = cat.parse('SFR5-60-FC20-G3')
-        self.assertEqual((flat.length, flat.fc, flat.g, flat.flat_h), (60, 20, 3, 0.5))
+        flat = cat.parse('SFR5-60-FC1-G20')
+        self.assertEqual((flat.length, flat.fc, flat.g, flat.flat_h), (60, 1, 20, 0.5))
 
     def test_refusals(self):
         for code in ('SFR6-60', 'SFR5-14', 'SFR5-251', 'SFR5-60-FC20-G0', 'SFR5-60-FC20-G51', 'SFR5-60-FC0-G3',
@@ -125,20 +125,20 @@ class PrintedValues(unittest.TestCase):
 class SpecCheck(unittest.TestCase):
     def test_a_built_shaft_passes(self):
         check = load_check()
-        for code in ('SFR5-60', 'PSFMR5-15', 'SSFHR5-250', 'SFR5-60-FC20-G3', 'NSFR5-250-FC10-G50', 'SFMR5-15-FC1-G1'):
+        for code in ('SFR5-60', 'PSFMR5-15', 'SSFHR5-250', 'SFR5-60-FC1-G20', 'NSFR5-250-FC10-G50', 'SFMR5-15-FC1-G1'):
             part = cat.parse(code)
             rows = check.evaluate(part, *measurement(part))
             failed = [r for r in rows.rows if r[0] is False]
             self.assertEqual(failed, [], code)
-        flat = check.evaluate(cat.parse('SFR5-60-FC20-G3'), *measurement(cat.parse('SFR5-60-FC20-G3')))
+        flat = check.evaluate(cat.parse('SFR5-60-FC1-G20'), *measurement(cat.parse('SFR5-60-FC1-G20')))
         names = [r[1] for r in flat.rows]
-        for name in ('H flat depth', 'FC flat length', 'G distance from the end face to the flat'):
+        for name in ('H flat depth', 'FC distance from the end face to the flat', 'G flat length'):
             self.assertIn(name, names)
 
     def test_a_wrong_value_is_caught(self):
         """A shaft built to a deliberately wrong table value fails the check against the printed value."""
         check = load_check()
-        part = cat.parse('SFR5-60-FC20-G3')
+        part = cat.parse('SFR5-60-FC1-G20')
         for field, wrong in (('length', 62), ('size', 6), ('chamfer', 0.8), ('flat_h', 0.8), ('fc', 24), ('g', 6)):
             bad = dataclasses.replace(part, **{field: wrong})
             rows = check.evaluate(part, *measurement(bad))
@@ -219,12 +219,12 @@ class Reader(unittest.TestCase):
 
     def test_codes_stay_ours(self):
         from runtime import registry
-        for code in ('SFR5-60', 'SFMR5-100', 'SFR5-60-FC20-G3', 'PSFHR5-250-FC10-G5'):
+        for code in ('SFR5-60', 'SFMR5-100', 'SFR5-60-FC1-G20', 'PSFHR5-250-FC10-G5'):
             self.assertEqual(registry.find(code).id, 'misumi.sfr.rotary-shaft', code)
 
     def test_voron_rows_have_codes(self):
         lines = {l.split('#')[0].strip() for l in (GEN / 'codes.txt').read_text().splitlines()}
-        for code in ('SFR5-60', 'SFR5-60-FC20-G3', 'SFMR5-60', 'SFMR5-60-FC20-G3'):
+        for code in ('SFR5-60', 'SFR5-60-FC1-G20', 'SFMR5-60', 'SFMR5-60-FC1-G20'):
             self.assertIn(code, lines)
 
 

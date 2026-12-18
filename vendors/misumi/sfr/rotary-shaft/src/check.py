@@ -1,7 +1,7 @@
 """Spec check of an inserted D5 rotary shaft against the 2019 US catalog values, read from data/ on their own (never the design's tables).
 
 The shaft lies along X from x = 0 to x = L. A set screw flat is a plane on the +Y side, 0.5 mm below the surface. Printed and checked:
-D, L, the 2-C0.5 end chamfers, and for a flat its depth H, its length FC and its distance G from the end face. The tolerance band, the
+D, L, the 2-C0.5 end chamfers, and for a flat its depth H, its distance FC from the end face and its length G. The tolerance band, the
 chamfer angle and the shape of the flat's ends are not checked.
 """
 import math
@@ -37,9 +37,9 @@ def evaluate(part, measurement, faces):
         if len(flats) == 1:
             f = flats[0]
             rows.num("H flat depth", part.flat_h, d / 2 - f["centroid"][1], .005, fsrc, "below the cylinder surface")
-            rows.num("G distance from the end face to the flat", part.g, f["centroid"][0] - part.fc / 2, .005, fsrc)
+            rows.num("FC distance from the end face to the flat", part.fc, f["centroid"][0] - part.g / 2, .005, fsrc)
             width = 2 * math.sqrt((d / 2) ** 2 - (d / 2 - part.flat_h) ** 2)
-            rows.num("FC flat length", part.fc, f["area"] / width if f.get("area") else None, .01, fsrc,
+            rows.num("G flat length", part.g, f["area"] / width if f.get("area") else None, .01, fsrc,
                      "area divided by the width the flat depth cuts into D")
     rows.rows.append((GAP, "end chamfer angle, flat end shape", "not printed", "-", "", src, "appearance, approximate; never checked"))
     return rows

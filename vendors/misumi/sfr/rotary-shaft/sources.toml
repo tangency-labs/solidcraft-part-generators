@@ -70,13 +70,13 @@ note = "Why only the twelve types are offered."
 
 [[dimension]]
 id = 6
-item = "Set screw flat FC: depth H 0.5 mm for D3 to D5; FC (flat length) and G (distance from the end) in 1 mm increments, G at most 50; ordering code example FC10-G3"
+item = "Set screw flat FC: depth H 0.5 mm for D3 to D5; FC (distance from the end face to the start of the flat) and G (flat length) in 1 mm increments, G at most 50; ordering code example FC10-G3 (a 3 mm flat starting 10 mm from the end)"
 value = ""
 source = ["S1"]
 source_text = "printed table and drawing"
 page = "855 Alterations, Set Screw Flat (FC / WFC)"
 status = "labelled"
-note = "data/shafts.csv flat_h, g_max. Which of FC and G is the flat length and which the distance from the end is read from the page's small drawing (FC the flat length, G the distance from the end face); the printed text only calls both 1 mm increments."
+note = "data/shafts.csv flat_h, g_max. FC is the distance from the end face to the start of the flat and G is the flat length, as the coordinator read the page drawing; the printed text only calls both 1 mm increments."
 
 [[dimension]]
 id = 7

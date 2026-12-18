@@ -32,7 +32,7 @@ pattern    = '^(?P<type>NSFMR|SFMR|PSFMR|SSFMR|NSFHR|SFHR|PSFHR|SSFHR|NSFR|SFR|P
 flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", size_code = "{size}", length = "{length}", fc = "{fc}", g = "{g}" }
-examples          = ["SFR5-60-FC20-G3", "SFMR5-60-FC25-G5"]
+examples          = ["SFR5-60-FC1-G20", "SFMR5-60-FC5-G25"]
 negative_examples = ["SFR5-60-FC20", "SFR5-60-G3", "SFR5-60-FC-G3"]
 
 [inputs]
@@ -46,7 +46,7 @@ g = { min = 1, max = 50 }
 not_guaranteed = [
   "The shaft is drawn at its nominal diameter D5: the printed h9, h7 and g6 tolerance bands, circularity, straightness and surface roughness are not modeled and never dimension-checked.",
   "Both ends carry the printed 0.5 mm chamfer (2-C0.5); its 45 degree angle is not printed (appearance, approximate) and is not dimension-checked.",
-  "The set screw flat (FC and G) is a plane cut 0.5 mm deep (the printed H for D3 to D5) with square ends, on the +Y side of the shaft; the shape of the flat's ends is not printed (appearance, approximate). Which of FC and G is the flat length and which the distance from the end is read from the catalog's small drawing, not from its text. The lower limits of FC and G are not printed: FC is at least 1 mm, G at least 1 mm (so the flat clears the end chamfer), and FC plus G never exceeds L.",
+  "The set screw flat (FC and G) is a plane cut 0.5 mm deep (the printed H for D3 to D5) with square ends, on the +Y side of the shaft; the shape of the flat's ends is not printed (appearance, approximate). FC is the distance from the end face to the start of the flat and G is the flat length (G at most 50 is printed). Not printed, and my own limits: FC is at least 1 mm (a flat starting at the end face would touch the 0.5 mm end chamfer tangentially), G is at least 1 mm, and FC plus G never exceeds L (a flat cannot run past the end).",
   "Only D5 and only the twelve types NSFMR, SFMR, PSFMR, SSFMR, NSFHR, SFHR, PSFHR, SSFHR, NSFR, SFR, PSFR and SSFR are offered, with whole-millimeter lengths 15 to 250; the printed 0.1 mm length steps, the other sizes, HFR and PHFR, and every other alteration (keyways, two flats, angled flat, slit cam groove, wrench flats, retaining ring grooves, chamfer changes) are outside this generator.",
   "Material, surface treatment and the other alteration options are stated in the part properties as printed and are not modeled."
 ]

@@ -51,7 +51,7 @@ def parse(code: str, **opts) -> Shaft:
         raise ValueError("MISUMI rotary shafts have no order options")
     m = CODE.match(code.strip())
     if not m:
-        raise ValueError(f"MISUMI rotary shaft: invalid code {code!r}; expected e.g. SFR5-60 or SFR5-60-FC20-G3")
+        raise ValueError(f"MISUMI rotary shaft: invalid code {code!r}; expected e.g. SFR5-60 or SFR5-60-FC1-G20")
     typ, size, length = m[1].upper(), m[2], int(m[3])
     fc = int(m[4]) if m[4] is not None else None
     g = int(m[5]) if m[5] is not None else None
@@ -80,5 +80,5 @@ def parse(code: str, **opts) -> Shaft:
 
 if __name__ == "__main__":
     import sys
-    for c in sys.argv[1:] or ["SFR5-60", "SFR5-60-FC20-G3"]:
+    for c in sys.argv[1:] or ["SFR5-60", "SFR5-60-FC1-G20"]:
         print(parse(c))
