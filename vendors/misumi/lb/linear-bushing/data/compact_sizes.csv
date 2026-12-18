@@ -1,0 +1,11 @@
+key,shaft_d,outer_d,length,groove_span,groove_w,groove_d,end_c,eccentricity_max,ball_rows,dynamic_n,static_n,static_moment_nm,mass_g,shaft_d_minus,outer_d_minus,length_minus,groove_span_minus,source,page,status
+compact_single6,6,10,19,11.3,1.15,9.6,0.1,0.012,6,131,155,,6,0.009,0.009,0.2,0.4,S3,376,needs_review
+compact_single8,8,13,24,15.3,1.15,12.4,0.2,0.012,6,235,277,,12,0.009,0.011,0.2,0.4,S3,376,needs_review
+compact_single10,10,17,29,19.4,1.15,16.2,0.2,0.012,6,368,433,,26,0.009,0.011,0.2,0.4,S3,376,needs_review
+compact_single12,12,19,30,20.4,1.35,18,0.2,0.012,6,381,449,,32,0.009,0.013,0.2,0.4,S3,376,needs_review
+compact_single16,16,26,37,23.3,1.35,24.9,0.3,0.012,6,608,716,,58,0.009,0.013,0.2,0.4,S3,376,needs_review
+compact_double6,6,10,35,24.8,1.15,9.6,0.1,0.015,6,206,309,2.46,12,0.01,0.009,0.3,0.5,S3,376,needs_review
+compact_double8,8,13,45,32.8,1.15,12.4,0.2,0.015,6,383,555,5.76,24,0.01,0.011,0.3,0.5,S3,376,needs_review
+compact_double10,10,17,55,41.4,1.15,16.2,0.2,0.015,6,585,867,10.99,52,0.01,0.011,0.3,0.5,S3,376,needs_review
+compact_double12,12,19,57,43.4,1.35,18,0.2,0.015,6,608,899,11.85,64,0.01,0.013,0.3,0.5,S3,376,needs_review
+compact_double16,16,26,70,49.8,1.35,24.9,0.3,0.015,6,965,1431,23.48,116,0.01,0.013,0.3,0.5,S3,376,needs_review

@@ -1,0 +1,16 @@
+key,shaft_d_minus,outer_d_minus,outer_d_treated_minus,length_tolerance,eccentricity_max,ball_rows,perpendicularity_max,dynamic_n,static_n,round_mass_g,square_mass_g,compact_mass_g,source,page,status
+flange_single3,0.008,0.011,0.015,0.3,0.008,4,0.008,69,105,7,5.1,6,S10,379,needs_review
+flange_single4,0.008,0.011,0.015,0.3,0.008,4,0.008,88,127,8,6.2,7,S10,379,needs_review
+flange_single5,0.008,0.011,0.015,0.3,0.008,4,0.008,167,206,17,13,14,S10,379,needs_review
+flange_single6,0.009,0.013,0.018,0.3,0.012,4,0.012,206,265,24,18,21,S10,379,needs_review
+flange_single8,0.009,0.013,0.018,0.3,0.012,4,0.012,265,380,37,29,33,S10,379,needs_review
+flange_single10,0.009,0.016,0.021,0.3,0.012,4,0.012,372,549,72,52,64,S10,379,needs_review
+flange_single12,0.009,0.016,0.021,0.3,0.012,4,0.012,412,598,76,57,68,S10,379,needs_review
+flange_single13,0.009,0.016,0.021,0.3,0.012,4,0.012,510,784,88,72,81,S10,379,needs_review
+flange_single16,0.009,0.016,0.021,0.3,0.012,4,0.012,775,1180,120,104,112,S10,379,needs_review
+flange_single20,0.01,0.019,0.025,0.3,0.015,5,0.015,882,1370,180,145,167,S10,379,needs_review
+flange_single25,0.01,0.019,0.025,0.3,0.015,6,0.015,980,1570,340,300,325,S10,379,needs_review
+flange_single30,0.01,0.019,0.025,0.3,0.015,6,0.015,1570,2740,470,375,388,S10,379,needs_review
+flange_single35,0.012,0.019,0.025,0.3,0.02,6,0.02,1670,3140,650,560,575,S10,379,needs_review
+flange_single40,0.012,0.022,0.03,0.3,0.02,6,0.02,2160,4020,1060,880,913,S10,379,needs_review
+flange_single50,0.012,0.022,0.03,0.3,0.02,6,0.02,3820,7940,2200,2000,2037,S10,379,needs_review

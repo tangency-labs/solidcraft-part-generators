@@ -1,0 +1,101 @@
+format = "solidcraft-generator/2"
+id = "round-flange"
+name = "MISUMI US single round flange linear bushings"
+license = "CC0-1.0"
+model = "round_flange.sc"
+[parameters]
+part_type = { type = "choice", values = ["LHFR", "SLHFR"] }
+size = { type = "int", min = 3, max = 50 }
+grease = { type = "text", min = 1, max = 1, escape = "[LGH]" }
+[[template]]
+pattern = '{part_type}{size}[{grease}]'
+
+[rows."flange_single3"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single4"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single5"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single6"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single8"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single10"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single12"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single13"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single16"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single20"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single25"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single30"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single35"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single40"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"
+
+[rows."flange_single50"]
+source = "S10"
+page = "379"
+status = "needs_review"
+note = "Nominal round flange; internal components and undimensioned rounds omitted"

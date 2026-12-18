@@ -85,7 +85,7 @@ jobs:
         run: |
           base=$(git merge-base "origin/${{ github.base_ref || 'main' }}" HEAD)
           changed=$(git diff --name-only "$base" HEAD)   # on its own so bash -e stops the job if it fails
-          dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.argv[1].splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' "$changed")
+          dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.stdin.read().splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' <<<"$changed")
           echo "dirs=$dirs" >> "$GITHUB_OUTPUT"
       - name: SolidCraft CLI
         if: steps.changed.outputs.dirs != ''

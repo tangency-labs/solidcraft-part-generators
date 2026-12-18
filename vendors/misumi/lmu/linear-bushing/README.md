@@ -32,4 +32,9 @@ The 8 mm long bearing the Voron printers call LM8LUU (8 x 15 x 45) is MISUMI's d
 The no-seal LMU-N and LMUW-N, the flanged, black chrome, resin and stainless versions, the greased, short, compact, medium,
 long and housed bushings and the ball splines. The 2019 US catalog is the newest edition MISUMI serves as a text PDF.
 
+## Changes
+
+- **0.1.1, changed:** codes with an L, G or H suffix (for example `LMU12L`) moved to `misumi.lb.linear-bushing`;
+  the plain `LMU<d>` and `LMUW<d>` codes stay here and build unchanged.
+
 Not made, endorsed or checked by MISUMI.

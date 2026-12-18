@@ -54,7 +54,7 @@ jobs:
           base=$(git merge-base origin/${{ github.base_ref }} HEAD)
           changed=$(git diff --name-only "$base" HEAD)   # on its own so bash -e stops the job if it fails
           if grep -qE '^(runtime|schema|tools)/|^\.github/workflows/generator\.yml$' <<<"$changed"; then dirs=$(find vendors -mindepth 3 -maxdepth 3 -type d | sort); else
-            dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.argv[1].splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' "$changed"); fi
+            dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.stdin.read().splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' <<<"$changed"); fi
           # a file shared by a series (vendors/<vendor>/<series>/<file>) re-checks every generator of that series
           for series in $(grep -oE '^vendors/[^/]+/[^/]+/[^/]+$' <<<"$changed" | xargs -r -n1 dirname | sort -u); do
             for manifest in "$series"/*/generator.toml; do [ -f "$manifest" ] && dirs="$dirs ${manifest%/generator.toml}"; done

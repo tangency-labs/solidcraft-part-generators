@@ -30,6 +30,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'hiwin.ag.guideway':
         # AG20C has no dimension row in catalog p.210 and the reader refuses it.
         return prefixes - {'AG20C'}
+    if generator.id == 'misumi.lb.linear-bushing':
+        # Economy (E-, C-) and the pending US types are claimed only so that they reach an explicit
+        # refusal; the reader rejects them as not modeled, so they have no valid example.
+        return prefixes - {'C', 'E'} - set(generator.module('bushing').UNMODELLED)
     return prefixes
 
 
