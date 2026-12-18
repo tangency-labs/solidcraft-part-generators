@@ -7,7 +7,7 @@ class LinearBushingDraft(unittest.TestCase):
     def test_sample_codes_and_sizes(self):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         hook = gen.module('bushing')
-        for line in (gen.dir / 'codes.txt').read_text().splitlines():
+        for line in [l.split('#')[0].strip() for l in (gen.dir / 'codes.txt').read_text().splitlines()]:
             if line.startswith('!'):
                 with self.assertRaises(ValueError, msg=line):
                     hook.parse(line[1:])
@@ -32,7 +32,7 @@ class LinearBushingDraft(unittest.TestCase):
         self.assertEqual(len(templates), 2)
         # All supplied Economy samples must reach the refusal resolver, without
         # accidentally accepting a US standard ordering code in these templates.
-        codes = [line[1:] for line in (gen.dir / 'codes.txt').read_text().splitlines()
+        codes = [line[1:] for line in [l.split('#')[0].strip() for l in (gen.dir / 'codes.txt').read_text().splitlines()]
                  if line.startswith(('!E-', '!C-'))]
         self.assertTrue(codes)
         for code in codes:
@@ -165,7 +165,7 @@ class LinearBushingCheck(unittest.TestCase):
         gen = next(g for g in registry.generators()
                    if g.id == 'misumi.lb.linear-bushing')
         reader = gen.module('bushing')
-        for code in (gen.dir / 'codes.txt').read_text().splitlines():
+        for code in [l.split('#')[0].strip() for l in (gen.dir / 'codes.txt').read_text().splitlines()]:
             if not code or code.startswith(('!', '#')):
                 continue
             part = reader.parse(code)

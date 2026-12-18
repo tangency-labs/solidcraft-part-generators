@@ -141,3 +141,8 @@ edge rounds are omitted. The shared end-view proof compares the flange rim
 at X=0; it does not prove the axial profile or mounting-hole outlines.
 
 Single square flanges LHFS and SLHFS use the page 379 dimensions and a separate recipe. The four mounting holes lie on the printed pitch circle at 45 degrees to the flange edges. Undimensioned corner rounds are omitted; square flange overlays remain outstanding.
+
+Code ownership: unsuffixed `LMU<n>` and `LMUW<n>` codes are read by
+`misumi.lmu.linear-bushing`, so this generator's manifest and templates claim
+only the greased forms (`LMU12L`, `LMUW12G`) of those two types. Its reader
+still parses the unsuffixed form for the offline tests.

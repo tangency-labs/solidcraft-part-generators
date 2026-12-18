@@ -3,7 +3,7 @@ name = "MISUMI US straight and flanged linear bushings (draft)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
-preview_code = "LMU12"
+preview_code = "SLMU12"
 [entry]
 parse = "bushing:parse"
 check = "check:check"
@@ -12,15 +12,14 @@ shots = "shots"
 labels = ["Linear bushing", "LMU", "LMUW"]
 keywords = ["linear bearing", "shaft", "bushing"]
 vendor = "MISUMI"
-coexists = ["misumi.lmu.linear-bushing"]
 [[declares.matches]]
 id = "straight"
 generator = "bushing"
-pattern = '^(?:LMUF-N|LMUW-N|LMUWR|LMUR|LMUWMF|SLMUWS|LMU-N|LMUMF|LMUWF|LMUWM|SLMUS|SLMUW|LMUF|LMUM|LMUW|SLMU|LMU)[0-9]+[LGH]?$'
+pattern = '^(?:(?:LMUF-N|LMUW-N|LMUWR|LMUR|LMUWMF|SLMUWS|LMU-N|LMUMF|LMUWF|LMUWM|SLMUS|SLMUW|LMUF|LMUM|SLMU)[0-9]+[LGH]?|(?:LMUW|LMU)[0-9]+[LGH])$'
 flags = "i"
 confidence = "exact"
 params = {}
-examples = ["LMU12", "LMUW12", "SLMU12", "SLMUW12"]
+examples = ["LMU12L", "LMUW12G", "SLMU12", "SLMUW12"]
 negative_examples = ["E-LB12DUU", "LMU", "LMU12-TAP"]
 [inputs]
 type = { choices = ["LHFS", "SLHFS", "LHFR", "SLHFR", "LMK", "LMKW", "LMUT", "SLMUT", "LMU", "LMUW", "SLMU", "SLMUW", "LMU-N", "LMUF-N", "LMUF", "LMUW-N", "LMUWF", "SLMUS", "SLMUWS", "LMUM", "LMUMF", "LMUWM", "LMUWMF", "LMUR", "LMUWR"] }

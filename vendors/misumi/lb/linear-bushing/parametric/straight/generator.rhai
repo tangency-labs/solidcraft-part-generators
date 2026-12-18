@@ -3,7 +3,8 @@ fn resolve(fields) {
     if fields.economy != () {
         refuse("invalid", "not sold on MISUMI US (2019 US catalog)");
     }
-    let typ = fields.part_type.to_upper();
+    let typ = "";
+    if fields.part_type != () { typ = fields.part_type.to_upper(); } else { typ = fields.plain_type.to_upper(); }
     let shape = table("types", typ, "shape");
     if shape == () {
         let pending = ["LHBB", "LHBBC", "LHBBD", "LHBBF", "LHBBL", "LHBBLN", "LHBBN", "LHBBS", "LHBBW", "LHBBWC", "LHBBWF", "LHBBWN", "LHBLC", "LHBLWC", "LHCK", "LHCKM", "LHCKW", "LHCKWM", "LHFC", "LHFC-N", "LHFCD", "LHFCF", "LHFCM", "LHFCMF", "LHFCR", "LHFCW", "LHFCW-N", "LHFCWF", "LHFCWM", "LHFCWMF", "LHFCWR", "LHFR-N", "LHFRD", "LHFRDM", "LHFRF", "LHFRM", "LHFRR", "LHFRW", "LHFRW-N", "LHFRWF", "LHFRWM", "LHFRWR", "LHFS-N", "LHFSD", "LHFSDM", "LHFSF", "LHFSM", "LHFSMF", "LHFSR", "LHFSW", "LHFSW-N", "LHFSWF", "LHFSWM", "LHFSWMF", "LHFSWR", "LHGS", "LHGW", "LHICD", "LHICK", "LHICKW", "LHICW", "LHICWF", "LHICWM", "LHICWMF", "LHIFC", "LHIFCF", "LHIFCM", "LHIFCMF", "LHIFR", "LHIFRF", "LHIFRM", "LHIFRMF", "LHIFS", "LHIFSF", "LHIFSM", "LHIFSMF", "LHIRD", "LHIRK", "LHIRKW", "LHIRW", "LHIRWF", "LHIRWM", "LHIRWMF", "LHISD", "LHISK", "LHISKW", "LHISW", "LHISWF", "LHISWM", "LHISWMF", "LHITC", "LHITR", "LHITS", "LHKCL", "LHKCNL", "LHKICL", "LHKICNL", "LHKIRL", "LHKIRLF", "LHKIRNL", "LHKIRNLF", "LHKISL", "LHKISLF", "LHKISNL", "LHKISNLF", "LHKMCL", "LHKMCNL", "LHKMRL", "LHKMRLF", "LHKMRNL", "LHKMRNLF", "LHKMSL", "LHKMSLF", "LHKMSNL", "LHKMSNLF", "LHKRL", "LHKRLF", "LHKRNL", "LHKRNLF", "LHKSL", "LHKSLF", "LHKSNL", "LHKSNLF", "LHMCD", "LHMCKW", "LHMCW", "LHMCWF", "LHMCWM", "LHMCWMF", "LHMRD", "LHMRKW", "LHMRW", "LHMRWF", "LHMRWM", "LHMRWMF", "LHMSD", "LHMSKW", "LHMSW", "LHMSWF", "LHMSWM", "LHMSWMF", "LHQCW", "LHQRW", "LHRC", "LHRCM", "LHRCW", "LHRCWM", "LHRK", "LHRKM", "LHRKW", "LHRKWM", "LHRLC", "LHRLCM", "LHRLCW", "LHRLCWM", "LHSK", "LHSKM", "LHSKW", "LHSKWM", "LHSLC", "LHSLWC", "LHSS", "LHSSC", "LHSSD", "LHSSF", "LHSSK", "LHSSKW", "LHSSL", "LHSSLN", "LHSSN", "LHSSS", "LHSSW", "LHSSWC", "LHSSWF", "LHSSWN", "LHTC", "LHTCF", "LHTR", "LHTRF", "LHTS", "LHTSF", "LHZC", "LHZCW", "LHZR", "LHZRW", "LHZS", "LHZSW", "LMUD", "LMUDM", "SLHBB", "SLHBBF", "SLHBBW", "SLHBBWF", "SLHFC", "SLHFCS", "SLHFCW", "SLHFCWS", "SLHFRS", "SLHFRW", "SLHFRWS", "SLHFSS", "SLHFSW", "SLHFSWS", "SLHICW", "SLHICWS", "SLHIFC", "SLHIFCS", "SLHIFR", "SLHIFRS", "SLHIFS", "SLHIFSS", "SLHIRW", "SLHIRWS", "SLHISW", "SLHISWS", "SLHKIRLFS", "SLHKISLFS", "SLHKMRLFS", "SLHKMSLFS", "SLHKRLFS", "SLHKSLFS", "SLHMCW", "SLHMCWS", "SLHMRW", "SLHMRWS", "SLHMSW", "SLHMSWS", "SLHSS", "SLHSSF", "SLHSSW", "SLHSSWF"];
@@ -23,9 +24,13 @@ fn resolve(fields) {
     if fields.size > limit { refuse("invalid", "size not sold for this type"); }
     let grease = "NONE";
     if fields.grease != () { grease = fields.grease.to_upper(); }
+    if fields.plain_grease != () { grease = fields.plain_grease.to_upper(); }
     let pn = typ + size;
     if grease != "NONE" { pn += grease; }
     let desc = "MISUMI US 2019 catalog p.375. Straight draft; retaining grooves awaiting CI validation; outer end rounds awaiting CI validation; balls and retainer not modeled. Not made, endorsed or checked by MISUMI.";
     #{ configuration: key.to_string(), parameters: #{part_type: typ, size: size, grease: grease}, properties: #{part_number: pn, material: table("types", typ, "material"), surface: table("types", typ, "finish"), grease: grease, description: desc} }
 }
-fn fields(configuration, parameters) { #{part_type: parameters.part_type, size: parameters.size, grease: parameters.grease} }
+fn fields(configuration, parameters) {
+    if parameters.part_type == "LMU" || parameters.part_type == "LMUW" { return #{plain_type: parameters.part_type, size: parameters.size, plain_grease: parameters.grease}; }
+    #{part_type: parameters.part_type, size: parameters.size, grease: parameters.grease}
+}

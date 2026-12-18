@@ -53,7 +53,7 @@ class LinearBushingPackage(unittest.TestCase):
                 continue
             templates = [Template.parse(t['pattern'], choices={k: v['values'] for k, v in manifest['parameters'].items() if v['type'] == 'choice'}, parameters=manifest['parameters'])
                          for t in manifest['template']]
-            for line in (self.gen.dir / 'codes.txt').read_text().splitlines():
+            for line in [l.split('#')[0].strip() for l in (self.gen.dir / 'codes.txt').read_text().splitlines()]:
                 if not line or line.startswith('!'):
                     continue
                 if self.gen.module('bushing').parse(line).design_name != path.parent.name:
@@ -65,8 +65,9 @@ class LinearBushingPackage(unittest.TestCase):
         import csv
         design = self.gen.dir / 'parametric' / 'straight'
         manifest = tomllib.loads((design / 'generator.toml').read_text())
-        template = Template.parse(manifest['template'][0]['pattern'],
-                                  choices={k: v['values'] for k, v in manifest['parameters'].items() if v['type'] == 'choice'}, parameters=manifest['parameters'])
+        templates = [Template.parse(t['pattern'],
+                                    choices={k: v['values'] for k, v in manifest['parameters'].items() if v['type'] == 'choice'}, parameters=manifest['parameters'])
+                     for t in manifest['template']]
         commands = json.loads((design / 'straight.recipe.json').read_text())['commands']
         configurations = {c['params']['name'] for c in commands
                           if c['command'] == 'config.row'}
@@ -85,9 +86,15 @@ class LinearBushingPackage(unittest.TestCase):
                     code = typ + str(size) + grease
                     with self.subTest(code=code):
                         part = self.gen.parse(code)
-                        fields = template.match(code)
+                        # Unsuffixed LMU and LMUW codes belong to misumi.lmu.linear-bushing.
+                        plain = typ in ('LMU', 'LMUW') and not grease
+                        fields = next((m for m in (t.match(code) for t in templates) if m), None)
+                        if plain:
+                            self.assertIsNone(fields)
+                            checked += 1
+                            continue
                         self.assertIsNotNone(fields)
-                        self.assertEqual(fields['part_type'], typ)
+                        self.assertEqual(fields.get('part_type', fields.get('plain_type')), typ)
                         self.assertEqual(str(fields['size']), str(size))
                         self.assertEqual(part.size, record['shape'] + str(size))
                         self.assertIn(code, samples)
@@ -131,7 +138,7 @@ class LinearBushingPackage(unittest.TestCase):
         module = self.gen.module('bushing')
         sources = {row['id']: row for row in tomllib.loads(
             (self.gen.dir / 'sources.toml').read_text())['source']}
-        samples = (self.gen.dir / 'codes.txt').read_text().splitlines()
+        samples = [l.split('#')[0].strip() for l in (self.gen.dir / 'codes.txt').read_text().splitlines()]
         inventory = module.read('out_of_scope_types')
         self.assertEqual(len(inventory), len({row['key'] for row in inventory}))
         for row in inventory:
