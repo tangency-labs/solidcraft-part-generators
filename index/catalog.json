@@ -1555,6 +1555,121 @@
    "sources_hash": "sha256:8ca8ca92d3da3a5512afaf43092d170604af820d369f1f1afa01fab1f3b01924"
   },
   {
+   "id": "misumi.lbnr.nut-washer-shim",
+   "name": "MISUMI hex nuts, flat washers and shim rings",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Hex nut",
+    "Flat washer",
+    "Shim ring",
+    "LBNR",
+    "SLBNR",
+    "KNTR",
+    "SKNTR",
+    "PWF",
+    "SPWF",
+    "CIMRS",
+    "Voron"
+   ],
+   "keywords": [
+    "hex nut",
+    "nut",
+    "washer",
+    "flat washer",
+    "shim",
+    "shim ring",
+    "M2",
+    "M3",
+    "M5",
+    "Voron"
+   ],
+   "prefixes": [
+    "PWF",
+    "SPWF",
+    "LBNR",
+    "SLBNR",
+    "KNTR",
+    "SKNTR",
+    "CIMRS",
+    "CIMRB",
+    "CIMR"
+   ],
+   "valid_codes": 31,
+   "matches": [
+    {
+     "id": "hex-nut",
+     "generator": "hex-nut",
+     "pattern": "^(?P<type>LBNR|SLBNR|KNTR|SKNTR)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "SLBNR3",
+      "LBNR5",
+      "KNTR4"
+     ],
+     "negative_examples": [
+      "SLBNR",
+      "LBNR-5",
+      "HNT5"
+     ]
+    },
+    {
+     "id": "flat-washer",
+     "generator": "flat-washer",
+     "pattern": "^(?P<type>SPWF|PWF)(?P<size>\\d{1,2}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "PWF3",
+      "SPWF5",
+      "PWF2.5"
+     ],
+     "negative_examples": [
+      "PWF",
+      "PACK-PWFN3",
+      "PWF3-"
+     ]
+    },
+    {
+     "id": "shim-ring",
+     "generator": "shim-ring",
+     "pattern": "^(?P<type>CIMRS|CIMRB|CIMR)(?P<d>\\d{1,2})-(?P<outer>\\d{1,2})-(?P<t>\\d(?:\\.\\d{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "outer_code": "{outer}",
+      "t_code": "{t}"
+     },
+     "examples": [
+      "CIMRS3-6-0.5",
+      "CIMRS5-10-1.0",
+      "CIMRB4-8-0.1"
+     ],
+     "negative_examples": [
+      "CIMRS3",
+      "CIMRS3-6",
+      "PCIMRS3-6-0.5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lbnr/nut-washer-shim",
+   "level": "Checked",
+   "sources_hash": "sha256:40def76985b9ba983f22da65fdbcd5886c5a06fab5056b5fec1dd231d374ba55"
+  },
+  {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI US oil-free bushings",
    "version": "0.1.0",

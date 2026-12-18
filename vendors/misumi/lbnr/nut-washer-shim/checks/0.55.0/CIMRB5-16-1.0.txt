@@ -1,0 +1,8 @@
+== CIMRB5-16-1.0
+PASS      one closed body                                     spec         1  got          1           [S3 2019 US p.2346]
+PASS      D outer diameter (X)                                spec        16  got    16.0000  +-0.005  [S3 2019 US p.2346]
+PASS      D outer diameter (Y)                                spec        16  got    16.0000  +-0.005  [S3 2019 US p.2346]
+PASS      T thickness                                         spec         1  got     1.0000  +-0.0005 [S3 2019 US p.2346]
+PASS      d inner diameter                                    spec         5  got     5.0000  +-0.005  [S3 2019 US p.2346]
+GAP       thread helix, chamfers, edge rounds and tolerances  spec not printed  got          -           [S3 2019 US p.2346] appearance, approximate; never checked
+5/5 passed, 1 declared gap (GAP rows: shown, not counted)
