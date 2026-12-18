@@ -67,11 +67,15 @@ class HNT(unittest.TestCase):
                     sold = ['6']
                 if typ in ('HNTTSS8', 'HNTTZ8'):
                     sold = ['8']
+                if typ in ('HNTTSS5', 'HNTTZ5'):
+                    sold = ['5']
             if name == 'hnta-nut':
                 if typ in ('HNTASS6', 'HNTAZ6', 'HNTAV6'):
                     sold = ['6']
                 if typ in ('HNTASS8', 'HNTAZ8', 'HNTAV8'):
                     sold = ['8']
+                if typ in ('HNTASS5', 'HNTAZ5', 'HNTAV5'):
+                    sold = ['5']
             if m not in sold or (name == 'shnte-nut' and typ == 'HNTE8' and m == '3'):
                 raise ValueError(n.REFUSAL)
             return typ + ('-' + m if explicit else ''), size, typ, int(m)
@@ -135,7 +139,7 @@ class HNT(unittest.TestCase):
                     continue
                 with self.assertRaisesRegex(ValueError, 'not sold on MISUMI US'):
                     n.parse('HNTT'+s+'-'+str(m))
-        for code in ['HNTT5-5', 'HNTT6-03', 'PACK-HNTT6', 'PACK-HNTT8']:
+        for code in ['HNTT7-7', 'HNTT6-03', 'PACK-HNTT6', 'PACK-HNTT8']:
             with self.assertRaisesRegex(ValueError, 'not sold on MISUMI US'):
                 n.parse(code)
 

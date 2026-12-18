@@ -284,6 +284,25 @@
           "param:tip_round": "0.19"
         }
       }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "5",
+        "values": {
+          "param:length": "15",
+          "param:width": "8",
+          "param:neck": "5.8",
+          "param:thickness": "3.2",
+          "param:shoulder": "2.5",
+          "param:thread_d": "5",
+          "param:bottom_half": "2.319864",
+          "param:bevel_inset": "0.371854",
+          "param:back_round": "0.232611",
+          "param:crest_round": "0.75",
+          "param:tip_round": "0.105"
+        }
+      }
     }
   ]
 }

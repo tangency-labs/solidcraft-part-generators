@@ -30,6 +30,20 @@ catalogue = "MISUMI FA catalogue 2019 US: HNTE and SHNTE stopper integrated nuts
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf"
 pages = "2797; PDF page index 0, right page"
 
+[[source]]
+id = "S7"
+sha256 = "73feb0146e31afba1fe0436dfe583a718295ab41add10efde512b90c5a6704e2"
+catalogue = "MISUMI FA catalogue 2019 US: HFS5 series pre-assembly insertion nuts (HNTT5 types), drawing, M/E/T table and bulk packages"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2710.pdf"
+pages = "2710; PDF page index 0, left page"
+
+[[source]]
+id = "S8"
+sha256 = "95fdc4fa3aa4c3982783a53bc551ef5477f537c709b0327da389b535575ffa41"
+catalogue = "MISUMI FA catalogue 2019 US: HFS5 series post-assembly insertion nuts (HNTA5 types), drawing, M table and bulk packages"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2714.pdf"
+pages = "2714; PDF page index 0, left page"
+
 [[dimension]]
 id = 1
 item = "HNTT6 length"
@@ -799,6 +813,186 @@ status = "derived"
 source = ["S4"]
 page = "2019 US p.2799 HNTA side drawing"
 note = "Same artwork and value as HNTA8 (the page draws one HNTA side view for all HNTA types); two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only; no drawing-match claim. Back-solved within uncertainty as for HNTA8."
+
+[[dimension]]
+id = 85
+item = "HNTT5 length"
+value = 10
+status = "labelled"
+source = ["S7"]
+page = "2019 US p.2710 HNTT drawing and M/E/T table"
+note = "Printed requirement (E is the shoulder, T the total thickness); validation pending CI."
+
+[[dimension]]
+id = 86
+item = "HNTT5 width"
+value = 10
+status = "labelled"
+source = ["S7"]
+page = "2019 US p.2710 HNTT drawing and M/E/T table"
+note = "Printed requirement (E is the shoulder, T the total thickness); validation pending CI."
+
+[[dimension]]
+id = 87
+item = "HNTT5 neck"
+value = 5.8
+status = "labelled"
+source = ["S7"]
+page = "2019 US p.2710 HNTT drawing and M/E/T table"
+note = "Printed requirement (E is the shoulder, T the total thickness); validation pending CI."
+
+[[dimension]]
+id = 88
+item = "HNTT5 thickness"
+value = 4.1
+status = "labelled"
+source = ["S7"]
+page = "2019 US p.2710 HNTT drawing and M/E/T table"
+note = "Printed requirement (E is the shoulder, T the total thickness); validation pending CI."
+
+[[dimension]]
+id = 89
+item = "HNTT5 shoulder"
+value = 3.3
+status = "labelled"
+source = ["S7"]
+page = "2019 US p.2710 HNTT drawing and M/E/T table"
+note = "Printed requirement (E is the shoulder, T the total thickness); validation pending CI."
+
+[[dimension]]
+id = 90
+item = "HNTT5 bottom_half"
+value = 2.900186
+status = "measured"
+source = ["S7"]
+page = "2019 US p.2710 HNTT side drawing"
+note = "Two-axis scales 3.805366, 3.62831 pt/mm; half-stroke uncertainty 0.078136 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 91
+item = "HNTT5 bevel_inset"
+value = 0.477108
+status = "measured"
+source = ["S7"]
+page = "2019 US p.2710 HNTT side drawing"
+note = "Two-axis scales 3.805366, 3.62831 pt/mm; half-stroke uncertainty 0.078136 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 92
+item = "HNTT5 back_round"
+value = 0.293087
+status = "measured"
+source = ["S7"]
+page = "2019 US p.2710 HNTT side drawing"
+note = "Two-axis scales 3.805366, 3.62831 pt/mm; half-stroke uncertainty 0.078136 mm. Drawn-only, anisotropic artwork; no drawing-match claim. Radius of the circle through the drawn arc ends and midpoint, divided by the mean of the two scales."
+
+[[dimension]]
+id = 93
+item = "HNTT5 crest_round"
+value = 0.977458
+status = "measured"
+source = ["S7"]
+page = "2019 US p.2710 HNTT side drawing"
+note = "Two-axis scales 3.805366, 3.62831 pt/mm; half-stroke uncertainty 0.078136 mm. Drawn-only, anisotropic artwork; no drawing-match claim. Radius of the circle through the drawn arc ends and midpoint, divided by the mean of the two scales."
+
+[[dimension]]
+id = 94
+item = "HNTT5 tip_round"
+value = 0.12
+status = "derived"
+source = ["S7"]
+page = "2019 US p.2710 HNTT side drawing"
+note = "Two-axis scales 3.805366, 3.62831 pt/mm; half-stroke uncertainty 0.078136 mm. Drawn-only, anisotropic artwork; no drawing-match claim. Measured 0.195084 mm; derived 0.12 so the crest round (0.977458) and the tip round fit on the 0.477108 flank-to-shoulder step."
+
+[[dimension]]
+id = 95
+item = "HNTA5 length"
+value = 15
+status = "labelled"
+source = ["S8"]
+page = "2019 US p.2714 HNTA drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 96
+item = "HNTA5 width"
+value = 8
+status = "labelled"
+source = ["S8"]
+page = "2019 US p.2714 HNTA drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 97
+item = "HNTA5 neck"
+value = 5.8
+status = "labelled"
+source = ["S8"]
+page = "2019 US p.2714 HNTA drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 98
+item = "HNTA5 thickness"
+value = 3.2
+status = "labelled"
+source = ["S8"]
+page = "2019 US p.2714 HNTA drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 99
+item = "HNTA5 shoulder"
+value = 2.5
+status = "labelled"
+source = ["S8"]
+page = "2019 US p.2714 HNTA drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 100
+item = "HNTA5 bottom_half"
+value = 2.319864
+status = "measured"
+source = ["S8"]
+page = "2019 US p.2714 HNTA side drawing"
+note = "Two-axis scales 6.106813, 5.680837 pt/mm; half-stroke uncertainty 0.049905 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 101
+item = "HNTA5 bevel_inset"
+value = 0.371854
+status = "measured"
+source = ["S8"]
+page = "2019 US p.2714 HNTA side drawing"
+note = "Two-axis scales 6.106813, 5.680837 pt/mm; half-stroke uncertainty 0.049905 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 102
+item = "HNTA5 back_round"
+value = 0.232611
+status = "measured"
+source = ["S8"]
+page = "2019 US p.2714 HNTA side drawing"
+note = "Two-axis scales 6.106813, 5.680837 pt/mm; half-stroke uncertainty 0.049905 mm. Drawn-only, anisotropic artwork; no drawing-match claim. Radius of the circle through the drawn arc ends and midpoint, divided by the mean of the two scales."
+
+[[dimension]]
+id = 103
+item = "HNTA5 crest_round"
+value = 0.75
+status = "derived"
+source = ["S8"]
+page = "2019 US p.2714 HNTA side drawing"
+note = "Two-axis scales 6.106813, 5.680837 pt/mm; half-stroke uncertainty 0.049905 mm. Drawn-only, anisotropic artwork; no drawing-match claim. Measured 0.770012 mm; derived 0.75 (inside the uncertainty) so the crest round and the tip round fit on the 0.371854 flank-to-shoulder step."
+
+[[dimension]]
+id = 104
+item = "HNTA5 tip_round"
+value = 0.105
+status = "derived"
+source = ["S8"]
+page = "2019 US p.2714 HNTA side drawing"
+note = "Two-axis scales 6.106813, 5.680837 pt/mm; half-stroke uncertainty 0.049905 mm. Drawn-only, anisotropic artwork; no drawing-match claim. Measured 0.154525 mm; derived 0.105 (inside the uncertainty) so the crest round (0.75) and the tip round fit on the 0.371854 flank-to-shoulder step."
 
 [[dimensions]]
 source = "S5"

@@ -1418,7 +1418,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.4.5",
+   "version": "0.5.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1427,6 +1427,8 @@
     "Stopper",
     "HNTT6",
     "HNTT8",
+    "HNTT5",
+    "HNTA5",
     "HNST6",
     "HNST8",
     "SHNTE6",
@@ -1438,6 +1440,7 @@
    "keywords": [
     "nut",
     "aluminum frame",
+    "slot 6",
     "slot 8",
     "slot 10"
    ],
@@ -1452,6 +1455,10 @@
     "HNTTSS8",
     "HNTTZ6",
     "HNTTZ8",
+    "HNTT5",
+    "PACK-HNTT5",
+    "HNTTSS5",
+    "HNTTZ5",
     "HNTA6",
     "HNTA8",
     "PACK-HNTA6",
@@ -1464,6 +1471,13 @@
     "HNTAV8",
     "HNTASN6",
     "PACK-HNTASN6",
+    "HNTA5",
+    "PACK-HNTA5",
+    "HNTAV5",
+    "HNTAZ5",
+    "HNTASS5",
+    "HNTASN5",
+    "PACK-HNTASN5",
     "HNTASN8",
     "PACK-HNTASN8",
     "HNTU6",
@@ -1483,12 +1497,12 @@
     "SHNTU8",
     "PACK-SHNTU8"
    ],
-   "valid_codes": 112,
+   "valid_codes": 136,
    "matches": [
     {
      "id": "hnt-nut",
      "generator": "nut",
-     "pattern": "^(?:PACK-)?HNTT(?:SS|Z)?[68](?:-[0-9]+)?$",
+     "pattern": "^(?:PACK-)?HNTT(?:SS|Z)?[568](?:-[0-9]+)?$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
@@ -1496,30 +1510,38 @@
       "HNTT6-3",
       "HNTT6-6",
       "HNTT8-4",
-      "PACK-HNTT8-8"
+      "PACK-HNTT8-8",
+      "HNTT5-3",
+      "HNTT5-5",
+      "PACK-HNTT5-4"
      ],
      "negative_examples": [
       "HNTU6-6",
       "HNTTSN8-8",
       "HNTTV6-6",
-      "HNTT5-5"
+      "HNTT7-7",
+      "HNTTV5-5"
      ]
     },
     {
      "id": "hnta-nut",
      "generator": "hnta",
-     "pattern": "^(?:PACK-)?HNTA(?:(?:SS|V|Z)?[68]|SN6)(?:-[0-9]+)?$",
+     "pattern": "^(?:PACK-)?HNTA(?:(?:SS|V|Z)?[568]|SN[56])(?:-[0-9]+)?$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
      "examples": [
       "HNTA6-3",
       "HNTA8-8",
-      "PACK-HNTA8-4"
+      "PACK-HNTA8-4",
+      "HNTA5-3",
+      "HNTA5-5",
+      "PACK-HNTASN5-4"
      ],
      "negative_examples": [
-      "HNTA5-5",
-      "HNTASN8-8"
+      "HNTA7-7",
+      "HNTASN8-8",
+      "HNTAJ5-5"
      ]
     },
     {
@@ -1611,7 +1633,7 @@
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
-   "sources_hash": "sha256:8ca8ca92d3da3a5512afaf43092d170604af820d369f1f1afa01fab1f3b01924"
+   "sources_hash": "sha256:f738e186423640607eea3c27df469f85042fee95571951b89d072a6333fb7ac2"
   },
   {
    "id": "misumi.lbnr.nut-washer-shim",
