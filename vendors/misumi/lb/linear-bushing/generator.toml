@@ -12,6 +12,7 @@ shots = "shots"
 labels = ["Linear bushing", "LMU", "LMUW"]
 keywords = ["linear bearing", "shaft", "bushing"]
 vendor = "MISUMI"
+coexists = ["misumi.lmu.linear-bushing"]
 [[declares.matches]]
 id = "straight"
 generator = "bushing"
@@ -20,7 +21,7 @@ flags = "i"
 confidence = "exact"
 params = {}
 examples = ["LMU12", "LMUW12", "SLMU12", "SLMUW12"]
-negative_examples = ["E-LB12DUU", "LMU7", "SLMU50"]
+negative_examples = ["E-LB12DUU", "LMU", "LMU12-TAP"]
 [inputs]
 type = { choices = ["LHFS", "SLHFS", "LHFR", "SLHFR", "LMK", "LMKW", "LMUT", "SLMUT", "LMU", "LMUW", "SLMU", "SLMUW", "LMU-N", "LMUF-N", "LMUF", "LMUW-N", "LMUWF", "SLMUS", "SLMUWS", "LMUM", "LMUMF", "LMUWM", "LMUWMF", "LMUR", "LMUWR"] }
 [guarantee]
@@ -34,7 +35,7 @@ flags = "i"
 confidence = "exact"
 params = {}
 examples = ["LMUT6", "SLMUT20H"]
-negative_examples = ["LMUT7", "LMUT25"]
+negative_examples = ["LMUT", "LMUT12-TAP"]
 
 [[declares.matches]]
 id = "compact"
@@ -44,7 +45,7 @@ flags = "i"
 confidence = "exact"
 params = {}
 examples = ["LMK6", "LMKW16H"]
-negative_examples = ["LMK7", "LMKW20"]
+negative_examples = ["LMK", "LMK12-TAP"]
 
 [[declares.matches]]
 id = "round_flange"
@@ -54,7 +55,7 @@ flags = "i"
 confidence = "exact"
 params = {}
 examples = ["LHFR12", "SLHFR20H"]
-negative_examples = ["LHFR7", "LHFR12-TAP"]
+negative_examples = ["LHFR", "LHFR12-TAP"]
 
 [[declares.matches]]
 id = "square_flange"
@@ -64,4 +65,4 @@ flags = "i"
 confidence = "exact"
 params = {}
 examples = ["LHFS12", "SLHFS20H"]
-negative_examples = ["LHFS7", "LHFS12-TAP"]
+negative_examples = ["LHFS", "LHFS12-TAP"]

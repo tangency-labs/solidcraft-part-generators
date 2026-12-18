@@ -31,7 +31,7 @@ class Bushing:
 def parse(code, **opts):
     code = code.strip().upper()
     if code.startswith(('E-', 'C-')):
-        raise ValueError('not sold on MISUMI US (2019 US catalogue)')
+        raise ValueError('not sold on MISUMI US (2019 US catalog)')
     # Split syntax from the cited type/size inventory. Adding a catalog type
     # must not require a second, independently maintained regex alternative.
     match = re.fullmatch(r'([A-Z-]+)([1-9][0-9]*)([LGH]?)', code)
@@ -56,12 +56,12 @@ def parse(code, **opts):
             raise ValueError('ordering rule: shaft size must appear in the page 379 single flange table')
         return Bushing(code, typ, key, grease or 'NONE', 'square_flange' if typ.endswith('S') else 'round_flange')
     if typ in UNMODELLED:
-        raise ValueError('valid type, not modelled')
+        raise ValueError('valid type, not modeled')
     if typ not in TYPES:
         raise ValueError('invalid US linear-bushing type or ordering code')
     key = TYPES[typ]['shape'] + size
     if typ == 'LMUWR' and int(size) < 5:
         raise ValueError('ordering rule: page 374 black chrome double shaft sizes are 5–30 mm')
     if key not in SIZES or int(size) > int(TYPES[typ]['max_size']):
-        raise ValueError('not sold on MISUMI US (2019 US catalogue): size not in type table')
+        raise ValueError('not sold on MISUMI US (2019 US catalog): size not in type table')
     return Bushing(code, typ, key, grease or 'NONE')

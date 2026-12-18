@@ -39,12 +39,12 @@ class LinearBushingDraft(unittest.TestCase):
             with self.subTest(code=code):
                 self.assertEqual(sum(t.match(code) is not None for t in templates), 1)
                 with self.assertRaisesRegex(ValueError,
-                        r'^not sold on MISUMI US \(2019 US catalogue\)$'):
+                        r'^not sold on MISUMI US \(2019 US catalog\)$'):
                     gen.module('bushing').parse(code)
         for code in ('LMU12', 'SLMUW30H', 'LHFR12', 'GARBAGE12'):
             self.assertFalse(any(t.match(code) is not None for t in templates))
         reader = (design / 'generator.rhai').read_text()
-        refusal = reader.index('not sold on MISUMI US (2019 US catalogue)')
+        refusal = reader.index('not sold on MISUMI US (2019 US catalog)')
         self.assertLess(refusal, reader.index('fields.part_type'))
         self.assertLess(refusal, reader.index('table('))
 
@@ -52,7 +52,7 @@ class LinearBushingDraft(unittest.TestCase):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         parse = gen.module('bushing').parse
         for code in ('LHFRD12', 'LHICD12'):
-            with self.assertRaisesRegex(ValueError, '^valid type, not modelled$'):
+            with self.assertRaisesRegex(ValueError, '^valid type, not modeled$'):
                 parse(code)
         for code in ('GARBAGE12', 'LMU', 'LHUNKNOWN12'):
             with self.assertRaisesRegex(ValueError, 'invalid US'):
@@ -74,7 +74,7 @@ class LinearBushingDraft(unittest.TestCase):
         for typ in mod.UNMODELLED:
             code = typ + '12'
             with self.subTest(code=code):
-                with self.assertRaisesRegex(ValueError, '^valid type, not modelled$'):
+                with self.assertRaisesRegex(ValueError, '^valid type, not modeled$'):
                     mod.parse(code)
                 self.assertIsNotNone(templates.match(code))
         self.assertNotIn('LMST', mod.UNMODELLED)  # Shaft accessory reference.
@@ -557,5 +557,5 @@ class LinearBushingSingleFlangeInventory(unittest.TestCase):
     def test_inventory_does_not_claim_insertion_coverage(self):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         for typ in ('LHFC', 'SLHFC'):
-            with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
+            with self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
                 gen.module('bushing').parse(typ + '12')

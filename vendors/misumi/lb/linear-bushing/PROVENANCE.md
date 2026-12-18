@@ -8,6 +8,18 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `compact`: `{part_type}{size}[{grease}]`; prefixes: `LMK`, `LMKW`.
+- `round_flange`: `{part_type}{size}[{grease}]`; prefixes: `LHFR`, `SLHFR`.
+- `short`: `{part_type}{size}[{grease}]`; prefixes: `LMUT`, `SLMUT`.
+- `square_flange`: `{part_type}{size}[{grease}]`; prefixes: `LHFS`, `SLHFS`.
+- `straight`: `{part_type}{size}[{grease}]`; prefixes: `LHBB`, `LHBBC`, `LHBBD`, `LHBBF`, `LHBBL`, `LHBBLN`, `LHBBN`, `LHBBS`, `LHBBW`, `LHBBWC`, `LHBBWF`, `LHBBWN`, `LHBLC`, `LHBLWC`, `LHCK`, `LHCKM`, `LHCKW`, `LHCKWM`, `LHFC`, `LHFC-N`, `LHFCD`, `LHFCF`, `LHFCM`, `LHFCMF`, `LHFCR`, `LHFCW`, `LHFCW-N`, `LHFCWF`, `LHFCWM`, `LHFCWMF`, `LHFCWR`, `LHFR-N`, `LHFRD`, `LHFRDM`, `LHFRF`, `LHFRM`, `LHFRR`, `LHFRW`, `LHFRW-N`, `LHFRWF`, `LHFRWM`, `LHFRWR`, `LHFS`, `LHFS-N`, `LHFSD`, `LHFSDM`, `LHFSF`, `LHFSM`, `LHFSMF`, `LHFSR`, `LHFSW`, `LHFSW-N`, `LHFSWF`, `LHFSWM`, `LHFSWMF`, `LHFSWR`, `LHGS`, `LHGW`, `LHICD`, `LHICK`, `LHICKW`, `LHICW`, `LHICWF`, `LHICWM` (first 64 of 250 choices).
+- `straight`: `E-{economy}`; prefixes: `E`.
+- `straight`: `C-{economy}`; prefixes: `C`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |
@@ -23,7 +35,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S9 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0402.pdf | 402–403 |
 | S10 | MISUMI FA 2019 US standard single flanged dimension table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0378.pdf | 379 |
 
-1324 cited rows (26 derived, 1298 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+1324 cited rows (26 derived, 1298 labelled). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|

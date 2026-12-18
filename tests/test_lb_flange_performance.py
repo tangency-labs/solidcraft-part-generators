@@ -57,5 +57,5 @@ class FlangePerformance(unittest.TestCase):
             for row in self.rows:
                 size = row['key'].removeprefix('flange_single')
                 with self.subTest(code=typ + size):
-                    with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
+                    with self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
                         self.reader.parse(typ + size)

@@ -214,221 +214,221 @@ SLMUW30
 SLMUW30L
 SLMUW30G
 SLMUW30H
-!LMU7
-!SLMU50
-!LMU12-STEP
-!E-LB6TUU
-!E-LB20TUU
-!E-LB12DUU
-!E-LB30DMUU
-!E-LBF20LUU
-!E-LBFZ10UU
-!E-LBFM50UU
-!E-LBK16LUU
-!E-LBKZ6UU
-!E-LBKM35LUU
-!E-LBF25DUU
-!E-LBF20DUU
-!E-LBK12DMUU
-!E-LB25TUU
-!E-LB10UU
-!E-LBFZ40UU
-!E-LBF10TUU
-!E-LBFM20DUU
-!E-LBK35DUU
-!E-LBH5UU
-!E-LBH10LUU
-!E-LBHZ20UU
-!E-LBHM50LUU
-!E-LBH16DUU
-!E-LBH30DMUU
-!E-LBFP20LUU
-!E-LBFPM10UU
-!E-LBFP30DMUU
-!E-LBKP6UU
-!E-LBKPM40LUU
-!E-LBKP12DMUU
-!E-LBHP16LUU
-!E-LBHPM8UU
-!E-LBHP25DMUU
-!E-LBFC20LUU
-!E-LBFCM40LUU
-!E-LBFC30DMUU
-!E-LBKC12LUU
-!E-LBKCM16LUU
-!E-LBKC25DMUU
-!E-LBHC10LUU
-!E-LBHCM40LUU
-!E-LBHC6DMUU
-!E-LBH5LUU
-!E-LBHM5UU
-!E-LBHZ35UU
-!E-LBH13DUU
-!E-LBHM20DUU
-!E-LBH20TUU
-!E-LBFP35UU
-!E-LBFPM20DMUU
-!E-LBKP20DUU
-!E-LBFC20UU
-!E-LBKCM20DMUU
-!E-LBHC50LUU
-!E-LBHS20UU
-!E-LBFP13LUU
-!LHCK12
-!LHCKM12
-!LHCKW12
-!LHCKWM12
-!LHFC12
-!LHFC-N12
-!LHFCD12
-!LHFCF12
-!LHFCM12
-!LHFCMF12
-!LHFCR12
-!LHFCW12
-!LHFCW-N12
-!LHFCWF12
-!LHFCWM12
-!LHFCWMF12
-!LHFCWR12
-!LHFR-N12
-!LHFRD12
-!LHFRDM12
-!LHFRF12
-!LHFRM12
-!LHFRR12
-!LHFRW12
-!LHFRW-N12
-!LHFRWF12
-!LHFRWM12
-!LHFRWR12
-!LHICD12
-!LHICK12
-!LHICKW12
-!LHICW12
-!LHICWF12
-!LHICWM12
-!LHICWMF12
-!LHIFC12
-!LHIFCF12
-!LHIFCM12
-!LHIFCMF12
-!LHIFR12
-!LHIFRF12
-!LHIFRM12
-!LHIFRMF12
-!LHIFS12
-!LHIFSF12
-!LHIFSM12
-!LHIFSMF12
-!LHIRD12
-!LHIRK12
-!LHIRKW12
-!LHIRW12
-!LHIRWF12
-!LHIRWM12
-!LHIRWMF12
-!LHISD12
-!LHISK12
-!LHISKW12
-!LHISW12
-!LHISWF12
-!LHISWM12
-!LHISWMF12
-!LHITC12
-!LHITR12
-!LHITS12
-!LHKCL12
-!LHKCNL12
-!LHKICL12
-!LHKICNL12
-!LHKIRL12
-!LHKIRLF12
-!LHKIRNL12
-!LHKIRNLF12
-!LHKISL12
-!LHKISLF12
-!LHKISNL12
-!LHKISNLF12
-!LHKRL12
-!LHKRLF12
-!LHKRNL12
-!LHKRNLF12
-!LHKSL12
-!LHKSLF12
-!LHKSNL12
-!LHKSNLF12
-!LHMCD12
-!LHMCKW12
-!LHMCW12
-!LHMCWF12
-!LHMCWM12
-!LHMCWMF12
-!LHMRD12
-!LHMRKW12
-!LHMRW12
-!LHMRWF12
-!LHMRWM12
-!LHMRWMF12
-!LHMSD12
-!LHMSKW12
-!LHMSW12
-!LHMSWF12
-!LHMSWM12
-!LHMSWMF12
-!LHQCW12
-!LHQRW12
-!LHRK12
-!LHRKM12
-!LHRKW12
-!LHRKWM12
-!LHSK12
-!LHSKM12
-!LHSKW12
-!LHSKWM12
-!LHTC12
-!LHTCF12
-!LHTR12
-!LHTRF12
-!LHTS12
-!LHTSF12
-!LHZC12
-!LHZCW12
-!LHZR12
-!LHZRW12
-!LHZS12
-!LHZSW12
-!LMUD12
-!LMUDM12
-!SLHFC12
-!SLHFCS12
-!SLHFCW12
-!SLHFCWS12
-!SLHFRS12
-!SLHFRW12
-!SLHFRWS12
-!SLHICW12
-!SLHICWS12
-!SLHIFC12
-!SLHIFCS12
-!SLHIFR12
-!SLHIFRS12
-!SLHIFS12
-!SLHIFSS12
-!SLHIRW12
-!SLHIRWS12
-!SLHISW12
-!SLHISWS12
-!SLHKIRLFS12
-!SLHKISLFS12
-!SLHKRLFS12
-!SLHKSLFS12
-!SLHMCW12
-!SLHMCWS12
-!SLHMRW12
-!SLHMRWS12
-!SLHMSW12
-!SLHMSWS12
+!LMU7  # not sold on MISUMI US (2019 US catalog): size not in type table
+!SLMU50  # not sold on MISUMI US (2019 US catalog): size not in type table
+!LMU12-STEP  # ordering rule: unpadded shaft size followed only by optional L, G or H grease; length, tapping and finish alterations are not supported
+!E-LB6TUU  # not sold on MISUMI US (2019 US catalog)
+!E-LB20TUU  # not sold on MISUMI US (2019 US catalog)
+!E-LB12DUU  # not sold on MISUMI US (2019 US catalog)
+!E-LB30DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBF20LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFZ10UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFM50UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBK16LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBKZ6UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBKM35LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBF25DUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBF20DUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBK12DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LB25TUU  # not sold on MISUMI US (2019 US catalog)
+!E-LB10UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFZ40UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBF10TUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFM20DUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBK35DUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBH5UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBH10LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHZ20UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHM50LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBH16DUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBH30DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFP20LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFPM10UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFP30DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBKP6UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBKPM40LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBKP12DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHP16LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHPM8UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHP25DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFC20LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFCM40LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFC30DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBKC12LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBKCM16LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBKC25DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHC10LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHCM40LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHC6DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBH5LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHM5UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHZ35UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBH13DUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHM20DUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBH20TUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFP35UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFPM20DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBKP20DUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFC20UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBKCM20DMUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHC50LUU  # not sold on MISUMI US (2019 US catalog)
+!E-LBHS20UU  # not sold on MISUMI US (2019 US catalog)
+!E-LBFP13LUU  # not sold on MISUMI US (2019 US catalog)
+!LHCK12  # valid type, not modeled
+!LHCKM12  # valid type, not modeled
+!LHCKW12  # valid type, not modeled
+!LHCKWM12  # valid type, not modeled
+!LHFC12  # valid type, not modeled
+!LHFC-N12  # valid type, not modeled
+!LHFCD12  # valid type, not modeled
+!LHFCF12  # valid type, not modeled
+!LHFCM12  # valid type, not modeled
+!LHFCMF12  # valid type, not modeled
+!LHFCR12  # valid type, not modeled
+!LHFCW12  # valid type, not modeled
+!LHFCW-N12  # valid type, not modeled
+!LHFCWF12  # valid type, not modeled
+!LHFCWM12  # valid type, not modeled
+!LHFCWMF12  # valid type, not modeled
+!LHFCWR12  # valid type, not modeled
+!LHFR-N12  # valid type, not modeled
+!LHFRD12  # valid type, not modeled
+!LHFRDM12  # valid type, not modeled
+!LHFRF12  # valid type, not modeled
+!LHFRM12  # valid type, not modeled
+!LHFRR12  # valid type, not modeled
+!LHFRW12  # valid type, not modeled
+!LHFRW-N12  # valid type, not modeled
+!LHFRWF12  # valid type, not modeled
+!LHFRWM12  # valid type, not modeled
+!LHFRWR12  # valid type, not modeled
+!LHICD12  # valid type, not modeled
+!LHICK12  # valid type, not modeled
+!LHICKW12  # valid type, not modeled
+!LHICW12  # valid type, not modeled
+!LHICWF12  # valid type, not modeled
+!LHICWM12  # valid type, not modeled
+!LHICWMF12  # valid type, not modeled
+!LHIFC12  # valid type, not modeled
+!LHIFCF12  # valid type, not modeled
+!LHIFCM12  # valid type, not modeled
+!LHIFCMF12  # valid type, not modeled
+!LHIFR12  # valid type, not modeled
+!LHIFRF12  # valid type, not modeled
+!LHIFRM12  # valid type, not modeled
+!LHIFRMF12  # valid type, not modeled
+!LHIFS12  # valid type, not modeled
+!LHIFSF12  # valid type, not modeled
+!LHIFSM12  # valid type, not modeled
+!LHIFSMF12  # valid type, not modeled
+!LHIRD12  # valid type, not modeled
+!LHIRK12  # valid type, not modeled
+!LHIRKW12  # valid type, not modeled
+!LHIRW12  # valid type, not modeled
+!LHIRWF12  # valid type, not modeled
+!LHIRWM12  # valid type, not modeled
+!LHIRWMF12  # valid type, not modeled
+!LHISD12  # valid type, not modeled
+!LHISK12  # valid type, not modeled
+!LHISKW12  # valid type, not modeled
+!LHISW12  # valid type, not modeled
+!LHISWF12  # valid type, not modeled
+!LHISWM12  # valid type, not modeled
+!LHISWMF12  # valid type, not modeled
+!LHITC12  # valid type, not modeled
+!LHITR12  # valid type, not modeled
+!LHITS12  # valid type, not modeled
+!LHKCL12  # valid type, not modeled
+!LHKCNL12  # valid type, not modeled
+!LHKICL12  # valid type, not modeled
+!LHKICNL12  # valid type, not modeled
+!LHKIRL12  # valid type, not modeled
+!LHKIRLF12  # valid type, not modeled
+!LHKIRNL12  # valid type, not modeled
+!LHKIRNLF12  # valid type, not modeled
+!LHKISL12  # valid type, not modeled
+!LHKISLF12  # valid type, not modeled
+!LHKISNL12  # valid type, not modeled
+!LHKISNLF12  # valid type, not modeled
+!LHKRL12  # valid type, not modeled
+!LHKRLF12  # valid type, not modeled
+!LHKRNL12  # valid type, not modeled
+!LHKRNLF12  # valid type, not modeled
+!LHKSL12  # valid type, not modeled
+!LHKSLF12  # valid type, not modeled
+!LHKSNL12  # valid type, not modeled
+!LHKSNLF12  # valid type, not modeled
+!LHMCD12  # valid type, not modeled
+!LHMCKW12  # valid type, not modeled
+!LHMCW12  # valid type, not modeled
+!LHMCWF12  # valid type, not modeled
+!LHMCWM12  # valid type, not modeled
+!LHMCWMF12  # valid type, not modeled
+!LHMRD12  # valid type, not modeled
+!LHMRKW12  # valid type, not modeled
+!LHMRW12  # valid type, not modeled
+!LHMRWF12  # valid type, not modeled
+!LHMRWM12  # valid type, not modeled
+!LHMRWMF12  # valid type, not modeled
+!LHMSD12  # valid type, not modeled
+!LHMSKW12  # valid type, not modeled
+!LHMSW12  # valid type, not modeled
+!LHMSWF12  # valid type, not modeled
+!LHMSWM12  # valid type, not modeled
+!LHMSWMF12  # valid type, not modeled
+!LHQCW12  # valid type, not modeled
+!LHQRW12  # valid type, not modeled
+!LHRK12  # valid type, not modeled
+!LHRKM12  # valid type, not modeled
+!LHRKW12  # valid type, not modeled
+!LHRKWM12  # valid type, not modeled
+!LHSK12  # valid type, not modeled
+!LHSKM12  # valid type, not modeled
+!LHSKW12  # valid type, not modeled
+!LHSKWM12  # valid type, not modeled
+!LHTC12  # valid type, not modeled
+!LHTCF12  # valid type, not modeled
+!LHTR12  # valid type, not modeled
+!LHTRF12  # valid type, not modeled
+!LHTS12  # valid type, not modeled
+!LHTSF12  # valid type, not modeled
+!LHZC12  # valid type, not modeled
+!LHZCW12  # valid type, not modeled
+!LHZR12  # valid type, not modeled
+!LHZRW12  # valid type, not modeled
+!LHZS12  # valid type, not modeled
+!LHZSW12  # valid type, not modeled
+!LMUD12  # valid type, not modeled
+!LMUDM12  # valid type, not modeled
+!SLHFC12  # valid type, not modeled
+!SLHFCS12  # valid type, not modeled
+!SLHFCW12  # valid type, not modeled
+!SLHFCWS12  # valid type, not modeled
+!SLHFRS12  # valid type, not modeled
+!SLHFRW12  # valid type, not modeled
+!SLHFRWS12  # valid type, not modeled
+!SLHICW12  # valid type, not modeled
+!SLHICWS12  # valid type, not modeled
+!SLHIFC12  # valid type, not modeled
+!SLHIFCS12  # valid type, not modeled
+!SLHIFR12  # valid type, not modeled
+!SLHIFRS12  # valid type, not modeled
+!SLHIFS12  # valid type, not modeled
+!SLHIFSS12  # valid type, not modeled
+!SLHIRW12  # valid type, not modeled
+!SLHIRWS12  # valid type, not modeled
+!SLHISW12  # valid type, not modeled
+!SLHISWS12  # valid type, not modeled
+!SLHKIRLFS12  # valid type, not modeled
+!SLHKISLFS12  # valid type, not modeled
+!SLHKRLFS12  # valid type, not modeled
+!SLHKSLFS12  # valid type, not modeled
+!SLHMCW12  # valid type, not modeled
+!SLHMCWS12  # valid type, not modeled
+!SLHMRW12  # valid type, not modeled
+!SLHMRWS12  # valid type, not modeled
+!SLHMSW12  # valid type, not modeled
+!SLHMSWS12  # valid type, not modeled
 LMU-N3
 LMU-N3L
 LMU-N3G
@@ -477,7 +477,7 @@ LMU-N30
 LMU-N30L
 LMU-N30G
 LMU-N30H
-!LMU-N35
+!LMU-N35  # not sold on MISUMI US (2019 US catalog): size not in type table
 LMUF-N3
 LMUF-N3L
 LMUF-N3G
@@ -526,7 +526,7 @@ LMUF-N30
 LMUF-N30L
 LMUF-N30G
 LMUF-N30H
-!LMUF-N35
+!LMUF-N35  # not sold on MISUMI US (2019 US catalog): size not in type table
 LMUF3
 LMUF3L
 LMUF3G
@@ -575,7 +575,7 @@ LMUF30
 LMUF30L
 LMUF30G
 LMUF30H
-!LMUF35
+!LMUF35  # not sold on MISUMI US (2019 US catalog): size not in type table
 LMUW-N3
 LMUW-N3L
 LMUW-N3G
@@ -624,7 +624,7 @@ LMUW-N30
 LMUW-N30L
 LMUW-N30G
 LMUW-N30H
-!LMUW-N35
+!LMUW-N35  # not sold on MISUMI US (2019 US catalog): size not in type table
 LMUWF3
 LMUWF3L
 LMUWF3G
@@ -673,7 +673,7 @@ LMUWF30
 LMUWF30L
 LMUWF30G
 LMUWF30H
-!LMUWF35
+!LMUWF35  # not sold on MISUMI US (2019 US catalog): size not in type table
 SLMUS3
 SLMUS3L
 SLMUS3G
@@ -722,7 +722,7 @@ SLMUS30
 SLMUS30L
 SLMUS30G
 SLMUS30H
-!SLMUS35
+!SLMUS35  # not sold on MISUMI US (2019 US catalog): size not in type table
 SLMUWS3
 SLMUWS3L
 SLMUWS3G
@@ -771,7 +771,7 @@ SLMUWS30
 SLMUWS30L
 SLMUWS30G
 SLMUWS30H
-!SLMUWS35
+!SLMUWS35  # not sold on MISUMI US (2019 US catalog): size not in type table
 LMUM3
 LMUM3L
 LMUM3G
@@ -988,9 +988,9 @@ LMUWMF30
 LMUWMF30L
 LMUWMF30G
 LMUWMF30H
-!LMUMF35
-!LMUWMF50
-!LMUM12-TAP
+!LMUMF35  # not sold on MISUMI US (2019 US catalog): size not in type table
+!LMUWMF50  # not sold on MISUMI US (2019 US catalog): size not in type table
+!LMUM12-TAP  # ordering rule: unpadded shaft size followed only by optional L, G or H grease; length, tapping and finish alterations are not supported
 LMUR3
 LMUR3L
 LMUR3G
@@ -1079,71 +1079,71 @@ LMUWR30
 LMUWR30L
 LMUWR30G
 LMUWR30H
-! LMUR35
-! LMUWR50
-! LMUR12-TAP
-! LMUWR3
-! LMUWR4
-!LHKMCL12
-!LHKMCNL12
-!LHKMRL12
-!LHKMRLF12
-!LHKMRNL12
-!LHKMRNLF12
-!LHKMSL12
-!LHKMSLF12
-!LHKMSNL12
-!LHKMSNLF12
-!SLHKMRLFS12
-!SLHKMSLFS12
-!LHSS12
-!LHSSF12
-!LHSSK12
-!SLHSS12
-!SLHSSF12
-!LHSSKW12
-!LHSSW12
-!LHSSWF12
-!SLHSSW12
-!SLHSSWF12
-!LHSSD12
-!LHSSL12
-!LHSSS12
-!LHGS12
-!LHGW12
-!LHSSLN12
-!LHSSN12
-!LHSSWN12
-!LHBBLN12
-!LHBBN12
-!LHBBWN12
-!LHBB12
-!LHBBD12
-!LHBBF12
-!SLHBB12
-!SLHBBF12
-!LHBBL12
-!LHBBS12
-!LHBBW12
-!LHBBWF12
-!SLHBBW12
-!SLHBBWF12
-!LHSLC12
-!LHSLWC12
-!LHSSC12
-!LHSSWC12
-!LHBBC12
-!LHBBWC12
-!LHBLC12
-!LHBLWC12
-!LHRC12
-!LHRCM12
-!LHRCW12
-!LHRCWM12
-!LHRLC12
-!LHRLCM12
-!LHRLCW12
-!LHRLCWM12
+! LMUR35  # not sold on MISUMI US (2019 US catalog): size not in type table
+! LMUWR50  # not sold on MISUMI US (2019 US catalog): size not in type table
+! LMUR12-TAP  # ordering rule: unpadded shaft size followed only by optional L, G or H grease; length, tapping and finish alterations are not supported
+! LMUWR3  # ordering rule: page 374 black chrome double shaft sizes are 5–30 mm
+! LMUWR4  # ordering rule: page 374 black chrome double shaft sizes are 5–30 mm
+!LHKMCL12  # valid type, not modeled
+!LHKMCNL12  # valid type, not modeled
+!LHKMRL12  # valid type, not modeled
+!LHKMRLF12  # valid type, not modeled
+!LHKMRNL12  # valid type, not modeled
+!LHKMRNLF12  # valid type, not modeled
+!LHKMSL12  # valid type, not modeled
+!LHKMSLF12  # valid type, not modeled
+!LHKMSNL12  # valid type, not modeled
+!LHKMSNLF12  # valid type, not modeled
+!SLHKMRLFS12  # valid type, not modeled
+!SLHKMSLFS12  # valid type, not modeled
+!LHSS12  # valid type, not modeled
+!LHSSF12  # valid type, not modeled
+!LHSSK12  # valid type, not modeled
+!SLHSS12  # valid type, not modeled
+!SLHSSF12  # valid type, not modeled
+!LHSSKW12  # valid type, not modeled
+!LHSSW12  # valid type, not modeled
+!LHSSWF12  # valid type, not modeled
+!SLHSSW12  # valid type, not modeled
+!SLHSSWF12  # valid type, not modeled
+!LHSSD12  # valid type, not modeled
+!LHSSL12  # valid type, not modeled
+!LHSSS12  # valid type, not modeled
+!LHGS12  # valid type, not modeled
+!LHGW12  # valid type, not modeled
+!LHSSLN12  # valid type, not modeled
+!LHSSN12  # valid type, not modeled
+!LHSSWN12  # valid type, not modeled
+!LHBBLN12  # valid type, not modeled
+!LHBBN12  # valid type, not modeled
+!LHBBWN12  # valid type, not modeled
+!LHBB12  # valid type, not modeled
+!LHBBD12  # valid type, not modeled
+!LHBBF12  # valid type, not modeled
+!SLHBB12  # valid type, not modeled
+!SLHBBF12  # valid type, not modeled
+!LHBBL12  # valid type, not modeled
+!LHBBS12  # valid type, not modeled
+!LHBBW12  # valid type, not modeled
+!LHBBWF12  # valid type, not modeled
+!SLHBBW12  # valid type, not modeled
+!SLHBBWF12  # valid type, not modeled
+!LHSLC12  # valid type, not modeled
+!LHSLWC12  # valid type, not modeled
+!LHSSC12  # valid type, not modeled
+!LHSSWC12  # valid type, not modeled
+!LHBBC12  # valid type, not modeled
+!LHBBWC12  # valid type, not modeled
+!LHBLC12  # valid type, not modeled
+!LHBLWC12  # valid type, not modeled
+!LHRC12  # valid type, not modeled
+!LHRCM12  # valid type, not modeled
+!LHRCW12  # valid type, not modeled
+!LHRCWM12  # valid type, not modeled
+!LHRLC12  # valid type, not modeled
+!LHRLCM12  # valid type, not modeled
+!LHRLCW12  # valid type, not modeled
+!LHRLCWM12  # valid type, not modeled
 LMUT6
 LMUT6L
 LMUT6G
@@ -1200,9 +1200,9 @@ SLMUT20
 SLMUT20L
 SLMUT20G
 SLMUT20H
-!LMUT7
-!SLMUT25
-!LMUT12-TAP
+!LMUT7  # ordering rule: short shaft sizes are 6, 8, 10, 12, 13, 16 and 20 mm
+!SLMUT25  # ordering rule: short shaft sizes are 6, 8, 10, 12, 13, 16 and 20 mm
+!LMUT12-TAP  # ordering rule: unpadded shaft size followed only by optional L, G or H grease; length, tapping and finish alterations are not supported
 LMK6
 LMK6L
 LMK6G
@@ -1243,8 +1243,8 @@ LMKW16
 LMKW16L
 LMKW16G
 LMKW16H
-!LMK7
-!LMKW20
+!LMK7  # ordering rule: compact shaft sizes are 6, 8, 10, 12 and 16 mm
+!LMKW20  # ordering rule: compact shaft sizes are 6, 8, 10, 12 and 16 mm
 LHFR3
 LHFR3L
 LHFR3G
@@ -1365,8 +1365,8 @@ SLHFR50
 SLHFR50L
 SLHFR50G
 SLHFR50H
-!LHFR7
-!LHFR12-TAP
+!LHFR7  # ordering rule: shaft size must appear in the page 379 single flange table
+!LHFR12-TAP  # ordering rule: unpadded shaft size followed only by optional L, G or H grease; length, tapping and finish alterations are not supported
 LHFS3
 LHFS3L
 LHFS3G
@@ -1487,19 +1487,19 @@ SLHFS50
 SLHFS50L
 SLHFS50G
 SLHFS50H
-!LHFS-N12
-!LHFSD12
-!LHFSDM12
-!LHFSF12
-!LHFSM12
-!LHFSMF12
-!LHFSR12
-!LHFSW12
-!LHFSW-N12
-!LHFSWF12
-!LHFSWM12
-!LHFSWMF12
-!LHFSWR12
-!SLHFSS12
-!SLHFSW12
-!SLHFSWS12
+!LHFS-N12  # valid type, not modeled
+!LHFSD12  # valid type, not modeled
+!LHFSDM12  # valid type, not modeled
+!LHFSF12  # valid type, not modeled
+!LHFSM12  # valid type, not modeled
+!LHFSMF12  # valid type, not modeled
+!LHFSR12  # valid type, not modeled
+!LHFSW12  # valid type, not modeled
+!LHFSW-N12  # valid type, not modeled
+!LHFSWF12  # valid type, not modeled
+!LHFSWM12  # valid type, not modeled
+!LHFSWMF12  # valid type, not modeled
+!LHFSWR12  # valid type, not modeled
+!SLHFSS12  # valid type, not modeled
+!SLHFSW12  # valid type, not modeled
+!SLHFSWS12  # valid type, not modeled

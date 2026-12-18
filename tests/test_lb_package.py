@@ -143,7 +143,7 @@ class LinearBushingPackage(unittest.TestCase):
                 self.assertLessEqual(int(row['page']), last)
                 self.assertEqual(row['status'], 'not_modelled')
                 self.assertIn('!' + row['key'] + '12', samples)
-                with self.assertRaisesRegex(ValueError, '^valid type, not modelled$'):
+                with self.assertRaisesRegex(ValueError, '^valid type, not modeled$'):
                     module.parse(row['key'] + '12')
 
     def test_recipe_parameter_and_configuration_targets(self):
