@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sc_ver: ["0.55.0", "0.57.0", "0.64.0"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.64.0: the current release
+        sc_ver: ["0.55.0", "0.57.0", "0.67.1"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.67.1: the current release
     env:
       SC_VER: ${{ matrix.sc_ver }}
     steps:
@@ -112,10 +112,10 @@ jobs:
     # AG 0.1.8 refuses new single-rail codes that end in the numeral I; a set inserted with 0.1.7 must still rebuild the same.
     # WE 0.1.5 refuses the letter M after the accuracy code; a set inserted with it in 0.1.4 must still rebuild the same.
     # QH 0.1.8 refuses new QHR inserts; a QHR rail inserted with 0.1.7 must still open and rebuild the same.
-    name: held part rebuild (SC 0.64.0)
+    name: held part rebuild (SC 0.67.1)
     runs-on: ubuntu-latest
     env:
-      SC_VER: "0.64.0"
+      SC_VER: "0.67.1"
       QH_016: 3cdb05a69706112c06f042b646fbc11c4b687444   # main with hiwin.qh.guideway 0.1.6
       HFS_0179: 6c07785354bccd76f9edc79b6619668642376d9c   # v0.5.6, with misumi.hfs.extrusion 0.17.9
     steps:

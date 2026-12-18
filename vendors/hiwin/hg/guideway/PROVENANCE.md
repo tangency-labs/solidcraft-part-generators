@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.64.0.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
 
 ## Ordering codes
 
@@ -58,108 +58,108 @@ Sources hash: `sha256:4b47db3d2185630356791c0cbabccf18654dbd67f837c37316644b9922
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.64.0: 20577 of 20577 dimension rows match, over 97 codes.
+   - SolidCraft 0.67.1: 20577 of 20577 dimension rows match, over 97 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HGH15CA2R820Z0C+ZZ` | - | 351/351 | `checks/0.64.0/HGH15CA2R820Z0C_ZZ.txt` |
-   | `HGH15CA4T940ZBPM+DD` | - | 446/446 | `checks/0.64.0/HGH15CA4T940ZBPM_DD.txt` |
-   | `HGH15CA56R4000Z0C` | - | 5577/5577 | `checks/0.64.0/HGH15CA56R4000Z0C.txt` |
-   | `HGH15CAZ0+E2` | - | 84/84 | `checks/0.64.0/HGH15CAZ0_E2.txt` |
-   | `HGH20CA` | - | 86/86 | `checks/0.64.0/HGH20CA.txt` |
-   | `HGH20CA1R1000ZBSP` | - | 304/304 | `checks/0.64.0/HGH20CA1R1000ZBSP.txt` |
-   | `HGH20CA1T1000ZAUP` | - | 199/199 | `checks/0.64.0/HGH20CA1T1000ZAUP.txt` |
-   | `HGH20HA2R820Z0C+ZZ` | - | 355/355 | `checks/0.64.0/HGH20HA2R820Z0C_ZZ.txt` |
-   | `HGH20HA4T940ZBP+DD` | - | 454/454 | `checks/0.64.0/HGH20HA4T940ZBP_DD.txt` |
-   | `HGH20HAZA+KK` | - | 86/86 | `checks/0.64.0/HGH20HAZA_KK.txt` |
-   | `HGH25CA` | - | 86/86 | `checks/0.64.0/HGH25CA.txt` |
-   | `HGH25CA2R1060Z0UP+SE` | - | 403/403 | `checks/0.64.0/HGH25CA2R1060Z0UP_SE.txt` |
-   | `HGH25CA4T1180ZBC+ZZ` | - | 478/478 | `checks/0.64.0/HGH25CA4T1180ZBC_ZZ.txt` |
-   | `HGH25HA` | - | 86/86 | `checks/0.64.0/HGH25HA.txt` |
-   | `HGH25HA2R1060Z0UP+SE` | - | 403/403 | `checks/0.64.0/HGH25HA2R1060Z0UP_SE.txt` |
-   | `HGH25HA4T1180ZBC+ZZ` | - | 478/478 | `checks/0.64.0/HGH25HA4T1180ZBC_ZZ.txt` |
-   | `HGH30CA` | - | 86/86 | `checks/0.64.0/HGH30CA.txt` |
-   | `HGH30CA2R1080Z0C+ZZ` | - | 355/355 | `checks/0.64.0/HGH30CA2R1080Z0C_ZZ.txt` |
-   | `HGH30CA4T2840ZBUP+SE` | - | 574/574 | `checks/0.64.0/HGH30CA4T2840ZBUP_SE.txt` |
-   | `HGH30HA` | - | 86/86 | `checks/0.64.0/HGH30HA.txt` |
-   | `HGH30HA2R2680Z0P+DD` | - | 595/595 | `checks/0.64.0/HGH30HA2R2680Z0P_DD.txt` |
-   | `HGH30HA4T2840ZBUP+SE` | - | 574/574 | `checks/0.64.0/HGH30HA4T2840ZBUP_SE.txt` |
-   | `HGH35CA` | - | 86/86 | `checks/0.64.0/HGH35CA.txt` |
-   | `HGH35CA2R1080Z0C+ZZ` | - | 355/355 | `checks/0.64.0/HGH35CA2R1080Z0C_ZZ.txt` |
-   | `HGH35CA4T1240ZBP+DD` | - | 454/454 | `checks/0.64.0/HGH35CA4T1240ZBP_DD.txt` |
-   | `HGH35HA` | - | 86/86 | `checks/0.64.0/HGH35HA.txt` |
-   | `HGH35HA2R1080Z0C+ZZ` | - | 355/355 | `checks/0.64.0/HGH35HA2R1080Z0C_ZZ.txt` |
-   | `HGH35HA4T1240ZBP+DD` | - | 454/454 | `checks/0.64.0/HGH35HA4T1240ZBP_DD.txt` |
-   | `HGH45CA` | - | 86/86 | `checks/0.64.0/HGH45CA.txt` |
-   | `HGH45HA` | - | 86/86 | `checks/0.64.0/HGH45HA.txt` |
-   | `HGH55CA` | - | 84/84 | `checks/0.64.0/HGH55CA.txt` |
-   | `HGH55HA` | - | 84/84 | `checks/0.64.0/HGH55HA.txt` |
-   | `HGH65CA` | - | 84/84 | `checks/0.64.0/HGH65CA.txt` |
-   | `HGH65HA` | - | 84/84 | `checks/0.64.0/HGH65HA.txt` |
-   | `HGH65HA1R1270` | - | 206/206 | `checks/0.64.0/HGH65HA1R1270.txt` |
-   | `HGL15CA` | - | 84/84 | `checks/0.64.0/HGL15CA.txt` |
-   | `HGL25CA` | - | 86/86 | `checks/0.64.0/HGL25CA.txt` |
-   | `HGL25HA` | - | 86/86 | `checks/0.64.0/HGL25HA.txt` |
-   | `HGL30CA` | - | 86/86 | `checks/0.64.0/HGL30CA.txt` |
-   | `HGL30HA` | - | 86/86 | `checks/0.64.0/HGL30HA.txt` |
-   | `HGL35CA` | - | 86/86 | `checks/0.64.0/HGL35CA.txt` |
-   | `HGL35HA` | - | 86/86 | `checks/0.64.0/HGL35HA.txt` |
-   | `HGL45CA` | - | 86/86 | `checks/0.64.0/HGL45CA.txt` |
-   | `HGL45HA` | - | 86/86 | `checks/0.64.0/HGL45HA.txt` |
-   | `HGL55CA` | - | 84/84 | `checks/0.64.0/HGL55CA.txt` |
-   | `HGL55HA` | - | 84/84 | `checks/0.64.0/HGL55HA.txt` |
-   | `HGR15R160M` | - | 48/48 | `checks/0.64.0/HGR15R160M.txt` |
-   | `HGR20R1000` | - | 216/216 | `checks/0.64.0/HGR20R1000.txt` |
-   | `HGR25T640` | - | 75/75 | `checks/0.64.0/HGR25T640.txt` |
-   | `HGW15CA` | - | 85/85 | `checks/0.64.0/HGW15CA.txt` |
-   | `HGW15CB` | - | 85/85 | `checks/0.64.0/HGW15CB.txt` |
-   | `HGW15CC` | - | 85/85 | `checks/0.64.0/HGW15CC.txt` |
-   | `HGW20CA` | - | 87/87 | `checks/0.64.0/HGW20CA.txt` |
-   | `HGW20CB` | - | 87/87 | `checks/0.64.0/HGW20CB.txt` |
-   | `HGW20CC` | - | 87/87 | `checks/0.64.0/HGW20CC.txt` |
-   | `HGW20HA` | - | 87/87 | `checks/0.64.0/HGW20HA.txt` |
-   | `HGW20HB` | - | 87/87 | `checks/0.64.0/HGW20HB.txt` |
-   | `HGW20HB2R820ZBC` | - | 357/357 | `checks/0.64.0/HGW20HB2R820ZBC.txt` |
-   | `HGW20HC` | - | 87/87 | `checks/0.64.0/HGW20HC.txt` |
-   | `HGW25CA` | - | 87/87 | `checks/0.64.0/HGW25CA.txt` |
-   | `HGW25CB` | - | 87/87 | `checks/0.64.0/HGW25CB.txt` |
-   | `HGW25CC` | - | 87/87 | `checks/0.64.0/HGW25CC.txt` |
-   | `HGW25CC1R640ZAP` | - | 233/233 | `checks/0.64.0/HGW25CC1R640ZAP.txt` |
-   | `HGW25HA` | - | 87/87 | `checks/0.64.0/HGW25HA.txt` |
-   | `HGW25HB` | - | 87/87 | `checks/0.64.0/HGW25HB.txt` |
-   | `HGW25HC` | - | 87/87 | `checks/0.64.0/HGW25HC.txt` |
-   | `HGW30CA` | - | 87/87 | `checks/0.64.0/HGW30CA.txt` |
-   | `HGW30CA1R445ZAH` | - | 173/173 | `checks/0.64.0/HGW30CA1R445ZAH.txt` |
-   | `HGW30CB` | - | 87/87 | `checks/0.64.0/HGW30CB.txt` |
-   | `HGW30CC` | - | 87/87 | `checks/0.64.0/HGW30CC.txt` |
-   | `HGW30HA` | - | 87/87 | `checks/0.64.0/HGW30HA.txt` |
-   | `HGW30HB` | - | 87/87 | `checks/0.64.0/HGW30HB.txt` |
-   | `HGW30HC` | - | 87/87 | `checks/0.64.0/HGW30HC.txt` |
-   | `HGW35CA` | - | 87/87 | `checks/0.64.0/HGW35CA.txt` |
-   | `HGW35CB` | - | 87/87 | `checks/0.64.0/HGW35CB.txt` |
-   | `HGW35CC` | - | 87/87 | `checks/0.64.0/HGW35CC.txt` |
-   | `HGW35HA` | - | 87/87 | `checks/0.64.0/HGW35HA.txt` |
-   | `HGW35HB` | - | 87/87 | `checks/0.64.0/HGW35HB.txt` |
-   | `HGW35HC` | - | 87/87 | `checks/0.64.0/HGW35HC.txt` |
-   | `HGW45CA` | - | 87/87 | `checks/0.64.0/HGW45CA.txt` |
-   | `HGW45CB` | - | 87/87 | `checks/0.64.0/HGW45CB.txt` |
-   | `HGW45CC` | - | 87/87 | `checks/0.64.0/HGW45CC.txt` |
-   | `HGW45HA` | - | 87/87 | `checks/0.64.0/HGW45HA.txt` |
-   | `HGW45HB` | - | 87/87 | `checks/0.64.0/HGW45HB.txt` |
-   | `HGW45HC` | - | 87/87 | `checks/0.64.0/HGW45HC.txt` |
-   | `HGW55CA` | - | 85/85 | `checks/0.64.0/HGW55CA.txt` |
-   | `HGW55CB` | - | 85/85 | `checks/0.64.0/HGW55CB.txt` |
-   | `HGW55CC` | - | 85/85 | `checks/0.64.0/HGW55CC.txt` |
-   | `HGW55HA` | - | 85/85 | `checks/0.64.0/HGW55HA.txt` |
-   | `HGW55HB` | - | 85/85 | `checks/0.64.0/HGW55HB.txt` |
-   | `HGW55HC` | - | 85/85 | `checks/0.64.0/HGW55HC.txt` |
-   | `HGW65CA` | - | 85/85 | `checks/0.64.0/HGW65CA.txt` |
-   | `HGW65CB` | - | 85/85 | `checks/0.64.0/HGW65CB.txt` |
-   | `HGW65CC` | - | 85/85 | `checks/0.64.0/HGW65CC.txt` |
-   | `HGW65HA` | - | 85/85 | `checks/0.64.0/HGW65HA.txt` |
-   | `HGW65HB` | - | 85/85 | `checks/0.64.0/HGW65HB.txt` |
-   | `HGW65HC` | - | 85/85 | `checks/0.64.0/HGW65HC.txt` |
+   | `HGH15CA2R820Z0C+ZZ` | - | 351/351 | `checks/0.67.1/HGH15CA2R820Z0C_ZZ.txt` |
+   | `HGH15CA4T940ZBPM+DD` | - | 446/446 | `checks/0.67.1/HGH15CA4T940ZBPM_DD.txt` |
+   | `HGH15CA56R4000Z0C` | - | 5577/5577 | `checks/0.67.1/HGH15CA56R4000Z0C.txt` |
+   | `HGH15CAZ0+E2` | - | 84/84 | `checks/0.67.1/HGH15CAZ0_E2.txt` |
+   | `HGH20CA` | - | 86/86 | `checks/0.67.1/HGH20CA.txt` |
+   | `HGH20CA1R1000ZBSP` | - | 304/304 | `checks/0.67.1/HGH20CA1R1000ZBSP.txt` |
+   | `HGH20CA1T1000ZAUP` | - | 199/199 | `checks/0.67.1/HGH20CA1T1000ZAUP.txt` |
+   | `HGH20HA2R820Z0C+ZZ` | - | 355/355 | `checks/0.67.1/HGH20HA2R820Z0C_ZZ.txt` |
+   | `HGH20HA4T940ZBP+DD` | - | 454/454 | `checks/0.67.1/HGH20HA4T940ZBP_DD.txt` |
+   | `HGH20HAZA+KK` | - | 86/86 | `checks/0.67.1/HGH20HAZA_KK.txt` |
+   | `HGH25CA` | - | 86/86 | `checks/0.67.1/HGH25CA.txt` |
+   | `HGH25CA2R1060Z0UP+SE` | - | 403/403 | `checks/0.67.1/HGH25CA2R1060Z0UP_SE.txt` |
+   | `HGH25CA4T1180ZBC+ZZ` | - | 478/478 | `checks/0.67.1/HGH25CA4T1180ZBC_ZZ.txt` |
+   | `HGH25HA` | - | 86/86 | `checks/0.67.1/HGH25HA.txt` |
+   | `HGH25HA2R1060Z0UP+SE` | - | 403/403 | `checks/0.67.1/HGH25HA2R1060Z0UP_SE.txt` |
+   | `HGH25HA4T1180ZBC+ZZ` | - | 478/478 | `checks/0.67.1/HGH25HA4T1180ZBC_ZZ.txt` |
+   | `HGH30CA` | - | 86/86 | `checks/0.67.1/HGH30CA.txt` |
+   | `HGH30CA2R1080Z0C+ZZ` | - | 355/355 | `checks/0.67.1/HGH30CA2R1080Z0C_ZZ.txt` |
+   | `HGH30CA4T2840ZBUP+SE` | - | 574/574 | `checks/0.67.1/HGH30CA4T2840ZBUP_SE.txt` |
+   | `HGH30HA` | - | 86/86 | `checks/0.67.1/HGH30HA.txt` |
+   | `HGH30HA2R2680Z0P+DD` | - | 595/595 | `checks/0.67.1/HGH30HA2R2680Z0P_DD.txt` |
+   | `HGH30HA4T2840ZBUP+SE` | - | 574/574 | `checks/0.67.1/HGH30HA4T2840ZBUP_SE.txt` |
+   | `HGH35CA` | - | 86/86 | `checks/0.67.1/HGH35CA.txt` |
+   | `HGH35CA2R1080Z0C+ZZ` | - | 355/355 | `checks/0.67.1/HGH35CA2R1080Z0C_ZZ.txt` |
+   | `HGH35CA4T1240ZBP+DD` | - | 454/454 | `checks/0.67.1/HGH35CA4T1240ZBP_DD.txt` |
+   | `HGH35HA` | - | 86/86 | `checks/0.67.1/HGH35HA.txt` |
+   | `HGH35HA2R1080Z0C+ZZ` | - | 355/355 | `checks/0.67.1/HGH35HA2R1080Z0C_ZZ.txt` |
+   | `HGH35HA4T1240ZBP+DD` | - | 454/454 | `checks/0.67.1/HGH35HA4T1240ZBP_DD.txt` |
+   | `HGH45CA` | - | 86/86 | `checks/0.67.1/HGH45CA.txt` |
+   | `HGH45HA` | - | 86/86 | `checks/0.67.1/HGH45HA.txt` |
+   | `HGH55CA` | - | 84/84 | `checks/0.67.1/HGH55CA.txt` |
+   | `HGH55HA` | - | 84/84 | `checks/0.67.1/HGH55HA.txt` |
+   | `HGH65CA` | - | 84/84 | `checks/0.67.1/HGH65CA.txt` |
+   | `HGH65HA` | - | 84/84 | `checks/0.67.1/HGH65HA.txt` |
+   | `HGH65HA1R1270` | - | 206/206 | `checks/0.67.1/HGH65HA1R1270.txt` |
+   | `HGL15CA` | - | 84/84 | `checks/0.67.1/HGL15CA.txt` |
+   | `HGL25CA` | - | 86/86 | `checks/0.67.1/HGL25CA.txt` |
+   | `HGL25HA` | - | 86/86 | `checks/0.67.1/HGL25HA.txt` |
+   | `HGL30CA` | - | 86/86 | `checks/0.67.1/HGL30CA.txt` |
+   | `HGL30HA` | - | 86/86 | `checks/0.67.1/HGL30HA.txt` |
+   | `HGL35CA` | - | 86/86 | `checks/0.67.1/HGL35CA.txt` |
+   | `HGL35HA` | - | 86/86 | `checks/0.67.1/HGL35HA.txt` |
+   | `HGL45CA` | - | 86/86 | `checks/0.67.1/HGL45CA.txt` |
+   | `HGL45HA` | - | 86/86 | `checks/0.67.1/HGL45HA.txt` |
+   | `HGL55CA` | - | 84/84 | `checks/0.67.1/HGL55CA.txt` |
+   | `HGL55HA` | - | 84/84 | `checks/0.67.1/HGL55HA.txt` |
+   | `HGR15R160M` | - | 48/48 | `checks/0.67.1/HGR15R160M.txt` |
+   | `HGR20R1000` | - | 216/216 | `checks/0.67.1/HGR20R1000.txt` |
+   | `HGR25T640` | - | 75/75 | `checks/0.67.1/HGR25T640.txt` |
+   | `HGW15CA` | - | 85/85 | `checks/0.67.1/HGW15CA.txt` |
+   | `HGW15CB` | - | 85/85 | `checks/0.67.1/HGW15CB.txt` |
+   | `HGW15CC` | - | 85/85 | `checks/0.67.1/HGW15CC.txt` |
+   | `HGW20CA` | - | 87/87 | `checks/0.67.1/HGW20CA.txt` |
+   | `HGW20CB` | - | 87/87 | `checks/0.67.1/HGW20CB.txt` |
+   | `HGW20CC` | - | 87/87 | `checks/0.67.1/HGW20CC.txt` |
+   | `HGW20HA` | - | 87/87 | `checks/0.67.1/HGW20HA.txt` |
+   | `HGW20HB` | - | 87/87 | `checks/0.67.1/HGW20HB.txt` |
+   | `HGW20HB2R820ZBC` | - | 357/357 | `checks/0.67.1/HGW20HB2R820ZBC.txt` |
+   | `HGW20HC` | - | 87/87 | `checks/0.67.1/HGW20HC.txt` |
+   | `HGW25CA` | - | 87/87 | `checks/0.67.1/HGW25CA.txt` |
+   | `HGW25CB` | - | 87/87 | `checks/0.67.1/HGW25CB.txt` |
+   | `HGW25CC` | - | 87/87 | `checks/0.67.1/HGW25CC.txt` |
+   | `HGW25CC1R640ZAP` | - | 233/233 | `checks/0.67.1/HGW25CC1R640ZAP.txt` |
+   | `HGW25HA` | - | 87/87 | `checks/0.67.1/HGW25HA.txt` |
+   | `HGW25HB` | - | 87/87 | `checks/0.67.1/HGW25HB.txt` |
+   | `HGW25HC` | - | 87/87 | `checks/0.67.1/HGW25HC.txt` |
+   | `HGW30CA` | - | 87/87 | `checks/0.67.1/HGW30CA.txt` |
+   | `HGW30CA1R445ZAH` | - | 173/173 | `checks/0.67.1/HGW30CA1R445ZAH.txt` |
+   | `HGW30CB` | - | 87/87 | `checks/0.67.1/HGW30CB.txt` |
+   | `HGW30CC` | - | 87/87 | `checks/0.67.1/HGW30CC.txt` |
+   | `HGW30HA` | - | 87/87 | `checks/0.67.1/HGW30HA.txt` |
+   | `HGW30HB` | - | 87/87 | `checks/0.67.1/HGW30HB.txt` |
+   | `HGW30HC` | - | 87/87 | `checks/0.67.1/HGW30HC.txt` |
+   | `HGW35CA` | - | 87/87 | `checks/0.67.1/HGW35CA.txt` |
+   | `HGW35CB` | - | 87/87 | `checks/0.67.1/HGW35CB.txt` |
+   | `HGW35CC` | - | 87/87 | `checks/0.67.1/HGW35CC.txt` |
+   | `HGW35HA` | - | 87/87 | `checks/0.67.1/HGW35HA.txt` |
+   | `HGW35HB` | - | 87/87 | `checks/0.67.1/HGW35HB.txt` |
+   | `HGW35HC` | - | 87/87 | `checks/0.67.1/HGW35HC.txt` |
+   | `HGW45CA` | - | 87/87 | `checks/0.67.1/HGW45CA.txt` |
+   | `HGW45CB` | - | 87/87 | `checks/0.67.1/HGW45CB.txt` |
+   | `HGW45CC` | - | 87/87 | `checks/0.67.1/HGW45CC.txt` |
+   | `HGW45HA` | - | 87/87 | `checks/0.67.1/HGW45HA.txt` |
+   | `HGW45HB` | - | 87/87 | `checks/0.67.1/HGW45HB.txt` |
+   | `HGW45HC` | - | 87/87 | `checks/0.67.1/HGW45HC.txt` |
+   | `HGW55CA` | - | 85/85 | `checks/0.67.1/HGW55CA.txt` |
+   | `HGW55CB` | - | 85/85 | `checks/0.67.1/HGW55CB.txt` |
+   | `HGW55CC` | - | 85/85 | `checks/0.67.1/HGW55CC.txt` |
+   | `HGW55HA` | - | 85/85 | `checks/0.67.1/HGW55HA.txt` |
+   | `HGW55HB` | - | 85/85 | `checks/0.67.1/HGW55HB.txt` |
+   | `HGW55HC` | - | 85/85 | `checks/0.67.1/HGW55HC.txt` |
+   | `HGW65CA` | - | 85/85 | `checks/0.67.1/HGW65CA.txt` |
+   | `HGW65CB` | - | 85/85 | `checks/0.67.1/HGW65CB.txt` |
+   | `HGW65CC` | - | 85/85 | `checks/0.67.1/HGW65CC.txt` |
+   | `HGW65HA` | - | 85/85 | `checks/0.67.1/HGW65HA.txt` |
+   | `HGW65HB` | - | 85/85 | `checks/0.67.1/HGW65HB.txt` |
+   | `HGW65HC` | - | 85/85 | `checks/0.67.1/HGW65HC.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
