@@ -87,3 +87,16 @@ p.1340 (High Torque Timing Pulleys, 2GT Type).
 
 Refused: any tooth count, belt or bore the page does not print (the refusal names the printed list), the B shape, and every other
 bore specification (P, N, C, V, F, Y).
+
+## skf.ge.radial-bearing
+
+`GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped. Source: SKF
+catalog "Spherical plain bearings and rod ends", printed pp.104 (GE .. E, GE .. ES) and 132 (GE .. C, GE .. CJ2).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| d | the bore in mm, only the sizes the catalog prints for the suffix: E 4, 5, 6, 8, 10, 12; ES 15, 17, 20, 25, 30, 35, 40; C 4, 6, 8, 10, 12, 15, 17, 20, 25, 30; CJ2 35, 40, 45, 50, 60 | the product tables |
+| suffix | E and ES (steel/steel), C and CJ2 (maintenance-free, steel/PTFE sintered bronze) | pp.104, 132 |
+
+Refused: any size the catalog does not print for that suffix (the refusal names the printed list), including `GE5C`, the heavy-duty
+GEH series and the sealed versions.

@@ -1,0 +1,11 @@
+== GE15ES
+PASS      two closed bodies (inner ring, outer ring)                  spec         2  got          2           [S1 SKF catalog p.104]
+PASS      D outside diameter (Y)                                      spec        26  got    26.0000  +-0.005  [S1 SKF catalog p.104] outer ring
+PASS      D outside diameter (Z)                                      spec        26  got    26.0000  +-0.005  [S1 SKF catalog p.104] outer ring
+PASS      B inner ring width                                          spec        12  got    12.0000  +-0.005  [S1 SKF catalog p.104] inner ring is the widest part
+PASS      d bore                                                      spec        15  got    15.0000  +-0.005  [S1 SKF catalog p.104] smallest cylinder
+PASS      D outside cylinder present                                  spec       yes  got        yes           [S1 SKF catalog p.104] printed 26; cylinders found at diameters 15, 26
+PASS      C outer ring face                                           spec       yes  got        yes           [S1 SKF catalog p.104] printed C 9, ring centered on B 12; 1 planar face(s) at x = 1.5
+PASS      C outer ring other face                                     spec       yes  got        yes           [S1 SKF catalog p.104] printed C 9, ring centered on B 12; 1 planar face(s) at x = 10.5
+GAP       sphere diameter dk, edge chamfers, radii, groove and seals  spec not printed  got          -           [S1 SKF catalog p.104] appearance, approximate; never checked
+8/8 passed, 1 declared gap (GAP rows: shown, not counted)

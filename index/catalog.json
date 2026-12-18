@@ -2126,6 +2126,63 @@
    "path": "vendors/misumi/scs/collar",
    "level": "Checked",
    "sources_hash": "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
+  },
+  {
+   "id": "skf.ge.radial-bearing",
+   "name": "SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Radial spherical plain bearing",
+    "Spherical bearing",
+    "Rod end bearing",
+    "GE",
+    "Voron"
+   ],
+   "keywords": [
+    "spherical plain bearing",
+    "spherical bearing",
+    "radial spherical",
+    "GE5C",
+    "GE5E",
+    "GE 5 E",
+    "ball joint bearing",
+    "Voron"
+   ],
+   "prefixes": [
+    "GE"
+   ],
+   "valid_codes": 11,
+   "matches": [
+    {
+     "id": "radial-bearing",
+     "generator": "radial-bearing",
+     "pattern": "^GE(?P<size>\\d{1,2})(?P<suffix>ES|E|CJ2|C)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "suffix": "{suffix}"
+     },
+     "examples": [
+      "GE5E",
+      "GE15ES",
+      "GE6C",
+      "GE35CJ2"
+     ],
+     "negative_examples": [
+      "GE5",
+      "GEH10C",
+      "GE5X",
+      "B625ZZ"
+     ]
+    }
+   ],
+   "path": "vendors/skf/ge/radial-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:f91f9d422605e80d7db33d226bc13e2283a494a70625becb6f42416603f80a6b"
   }
  ]
 }
