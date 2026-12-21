@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sc_ver: ["0.55.0", "0.57.0", "0.64.0"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.64.0: the current release
+        sc_ver: ["0.55.0", "0.57.0", "0.67.1"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.67.1: the current release
     env:
       SC_VER: ${{ matrix.sc_ver }}
     steps:
@@ -54,7 +54,7 @@ jobs:
           base=$(git merge-base origin/${{ github.base_ref }} HEAD)
           changed=$(git diff --name-only "$base" HEAD)   # on its own so bash -e stops the job if it fails
           if grep -qE '^(runtime|schema|tools)/|^\.github/workflows/generator\.yml$' <<<"$changed"; then dirs=$(find vendors -mindepth 3 -maxdepth 3 -type d | sort); else
-            dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.argv[1].splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' "$changed"); fi
+            dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.stdin.read().splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' <<<"$changed"); fi
           # a file shared by a series (vendors/<vendor>/<series>/<file>) re-checks every generator of that series
           for series in $(grep -oE '^vendors/[^/]+/[^/]+/[^/]+$' <<<"$changed" | xargs -r -n1 dirname | sort -u); do
             for manifest in "$series"/*/generator.toml; do [ -f "$manifest" ] && dirs="$dirs ${manifest%/generator.toml}"; done
@@ -108,11 +108,16 @@ jobs:
   rebuild:
     # A part a design already holds must rebuild unchanged when its generator's design changes (tools/rebuild-check).
     # QH 0.1.7 moved new HGR inserts to hiwin.hg.guideway; an HGR rail inserted with QH 0.1.6 must still rebuild the same.
-    name: held part rebuild (SC 0.64.0)
+    # HFS 0.18.0 refuses new NFS5 inserts; an NFS5 extrusion inserted with HFS 0.17.9 must still open and rebuild the same.
+    # AG 0.1.8 refuses new single-rail codes that end in the numeral I; a set inserted with 0.1.7 must still rebuild the same.
+    # WE 0.1.5 refuses the letter M after the accuracy code; a set inserted with it in 0.1.4 must still rebuild the same.
+    # QH 0.1.8 refuses new QHR inserts; a QHR rail inserted with 0.1.7 must still open and rebuild the same.
+    name: held part rebuild (SC 0.67.1)
     runs-on: ubuntu-latest
     env:
-      SC_VER: "0.64.0"
+      SC_VER: "0.67.1"
       QH_016: 3cdb05a69706112c06f042b646fbc11c4b687444   # main with hiwin.qh.guideway 0.1.6
+      HFS_0179: 6c07785354bccd76f9edc79b6619668642376d9c   # v0.5.6, with misumi.hfs.extrusion 0.17.9
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -128,3 +133,21 @@ jobs:
         run: tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_016" --code HGR25R1600C
       - name: Control (an altered rail profile must change the rebuilt part)
         run: tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_016" --code HGR25R1600C --control "11.5*rail_w/23=11.4*rail_w/23"
+      - name: HFS 0.17.9 NFS5 extrusions rebuild unchanged
+        run: |
+          tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-extrusion --old-ref "$HFS_0179" --code NFS5-2040-300
+          tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-extrusion --old-ref "$HFS_0179" --code KNFSB5-4040-4000
+      - name: Control (a different extrusion length in the new design must change the rebuilt part)
+        run: |
+          tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-extrusion --old-ref "$HFS_0179" --code NFS5-2040-300 --control '"distance": "length", "name": "Extrusion2040"="distance": "length/2 + 500", "name": "Extrusion2040"'
+      - name: AG 0.1.7 single-rail sets rebuild unchanged
+        env: { AG_017: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
+        run: |
+          tools/rebuild-check vendors/hiwin/ag/guideway/parametric/ag-25c --old-ref "$AG_017" --code AG25C1R340/R340ZAPI
+          tools/rebuild-check vendors/hiwin/ag/guideway/parametric/ag-20h --old-ref "$AG_017" --code AG20H1R220/R280Z0PI
+      - name: WE 0.1.4 set with the letter M rebuilds unchanged
+        env: { WE_014: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
+        run: tools/rebuild-check vendors/hiwin/we/guideway/parametric/we-carriage --old-ref "$WE_014" --code WEH17CA1R1000Z0CM
+      - name: QH 0.1.7 QHR rail rebuilds unchanged
+        env: { QH_017: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
+        run: tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_017" --code QHR25R640C

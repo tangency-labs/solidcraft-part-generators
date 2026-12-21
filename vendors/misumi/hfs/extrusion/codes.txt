@@ -6,39 +6,42 @@ HFS5-2020-1000-LTP-RTP
 HFS5-2020-120-LTP-RTP-LCH
 HFS5-2020-300-TPW-RWV
 HFS5-2020-497.5-TPW-LEV-REH
+HFS5-2020-300-LCV-FL-RCV-FR  # FL / FR: p.755 and p.760
 HFSB5-2020-750-LCH-RCH
+HFSB5-2020-470-LCP-RCP  # P crisscross: both directions at the same positions (p.759 drawings); the Voron 2.4 and Trident Z extrusion
+HFS5-2020-300-LEP-RCV-FR  # three crisscross rows on the left, one vertical row moved 3 mm on the right
 KHFS5-2020-1000
 KHFSB5-2020-4000
 KHFSY5-2020-4000
-KNFS5-2020-4000
-KNFSB5-2020-4000
+!KNFS5-2020-4000  # not sold on MISUMI US (2019 US catalog); use HFS5-2020, the same section
+!KNFSB5-2020-4000  # not sold on MISUMI US (2019 US catalog); use HFSB5-2020, the same section
 KCAF5-2020-4000
-NFSB5-2020-250
-NFS5-2020-300  # NFS on 2020: A6063S-T5 (p.529)
+!NFSB5-2020-250  # not sold on MISUMI US (2019 US catalog); use HFSB5-2020, the same section
+!NFS5-2020-300  # not sold on MISUMI US (2019 US catalog); use HFS5-2020, the same section
 CAF5-2020-200-SC
 HFS5-2040-500
 HFS5-2040-1000-LTP-RTP
 HFS5-2040-120-TPW
 HFSB5-2040-497.5-RTP
-NFS5-2040-300
-NFSB5-2040-250-LTP
+!NFS5-2040-300  # not sold on MISUMI US (2019 US catalog); use HFS5-2040, the same section
+!NFSB5-2040-250-LTP  # not sold on MISUMI US (2019 US catalog); use HFSB5-2040, the same section
 CAF5-2040-200-SC
 KHFS5-2040-1000
 KHFS5-2040-4000
 KHFSB5-2040-4000
-KNFSB5-2040-4000
+!KNFSB5-2040-4000  # not sold on MISUMI US (2019 US catalog); use HFSB5-2040, the same section
 KCAF5-2040-4000
 HFS5-4040-500
 HFS5-4040-1000-LTP-RTP
 HFS5-4040-120-TPW
 HFSB5-4040-497.5-RTP
-NFS5-4040-300
-NFSB5-4040-250-LTP
+!NFS5-4040-300  # not sold on MISUMI US (2019 US catalog); use HFS5-4040, the same section
+!NFSB5-4040-250-LTP  # not sold on MISUMI US (2019 US catalog); use HFSB5-4040, the same section
 CAF5-4040-200-SC
 !KHFS5-4040-1000  # not sold: p.530's 1000 mm fixed-length table lists the 2040 only
 KHFS5-4040-4000
-KNFS5-4040-4000
-KNFSB5-4040-4000
+!KNFS5-4040-4000  # not sold on MISUMI US (2019 US catalog); use HFS5-4040, the same section
+!KNFSB5-4040-4000  # not sold on MISUMI US (2019 US catalog); use HFSB5-4040, the same section
 KCAF5-4040-4000
 HFS5-2060-500
 HFS5-2060-1000-LTP-RTP
@@ -453,7 +456,7 @@ HFS5-4040-1000-TPW
 !KHFSB5-2020-1000  # not sold: the 1000 mm tables list KHFS5 only
 !KCAF5-2040-1000  # not sold: the 1000 mm tables list KHFS5 only
 !KHFSY5-2040-4000  # HFSY5 is not sold in the 2040
-KNFS5-2040-4000
+!KNFS5-2040-4000  # not sold on MISUMI US (2019 US catalog); use HFS5-2040, the same section
 KHFSB5-4040-4000
 
 # the other shapes of the 2019 US catalog p.2689 (HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020)
@@ -530,7 +533,9 @@ KHFS6-3060-1000
 KHFS6-3060-4000
 KHFSB6-3060-4000
 KCAF6-3060-4000
-!HFSY6-3060-500  # HFSY6 is not in the type table of p.573
+KHFSY6-3060-4000
+!HFSY6-3060-500  # comes only in the fixed length KHFSY6-3060-4000 (p.2725)
+!KHFSY6-3060-1000  # p.2725 prints KHFSY6 3060 in the 4000 mm row only
 !KHFSB6-3060-1000  # not sold: p.573's 1000 mm fixed-length table lists KHFS6 3060 only
 !KCAF6-3060-1000  # not sold: p.573's 1000 mm fixed-length table lists KHFS6 3060 only
 !KHFS6-3060-2000  # fixed-length (K) extrusions come only in [1000, 4000] mm for the 3060, not 2000

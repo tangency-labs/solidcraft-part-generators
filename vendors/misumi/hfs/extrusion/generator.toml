@@ -1,6 +1,6 @@
 id = "misumi.hfs.extrusion"
 name = "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10"
-version = "0.17.9"
+version = "0.19.0"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HFS5-2020-120-LTP-RTP-LCH"
@@ -22,7 +22,7 @@ pattern    = '^K?(?:NFS|NFSB|HFS|HFSB|CAF|HFSY)5-(?P<profile>2020|2040|4040|2060
 flags      = "i"
 confidence = "exact"
 params     = { profile = "{profile}", length_mm = "{length}" }
-examples          = ["HFS5-2020-120-LTP-RTP-LCH", "KHFS5-2020-1000", "NFSB5-2020-250", "HFS5-2020-497.5-TPW-LEV-REH", "HFS5-2040-500-TPW", "KHFS5-2040-4000", "HFS5-4040-500-TPW", "KHFS5-4040-4000", "HFS5-2060-500", "HFS5-2080-1000-LTP-RTP", "KHFS5-2060-4000", "HFS5-4060-500-TPW", "HFS5-4080-1000-LTP-RTP", "KHFS5-4080-4000", "HFS5-2525-500-TPW", "KHFS5-2525-4000", "HFSB5-2550-1000-LTP", "KHFSB5-2550-4000"]
+examples          = ["HFS5-2020-120-LTP-RTP-LCH", "KHFS5-2020-1000", "HFSB5-2020-250", "HFS5-2020-497.5-TPW-LEV-REH", "HFS5-2040-500-TPW", "KHFS5-2040-4000", "HFS5-4040-500-TPW", "KHFS5-4040-4000", "HFS5-2060-500", "HFS5-2080-1000-LTP-RTP", "KHFS5-2060-4000", "HFS5-4060-500-TPW", "HFS5-4080-1000-LTP-RTP", "KHFS5-4080-4000", "HFS5-2525-500-TPW", "KHFS5-2525-4000", "HFSB5-2550-1000-LTP", "KHFSB5-2550-4000"]
 negative_examples = ["HFS5-2020", "HFS5-4040", "HFS5-3030-100", "HFS6-2020-100", "MGN12H2R300Z0C"]
 
 [[declares.matches]]
@@ -78,11 +78,11 @@ negative_examples = ["HFS6-3030", "HFS6-3030-", "HFS6-3060-100", "HFS5-3030-100"
 [[declares.matches]]
 id         = "hfs6-3060"
 generator  = "extrusion"
-pattern    = '^K?(?:HFS|HFSB|CAF)6-(?P<profile>3060)-(?P<length>\d+(?:\.\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$'
+pattern    = '^(?:K?(?:HFS|HFSB|CAF)|KHFSY)6-(?P<profile>3060)-(?P<length>\d+(?:\.\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$'
 flags      = "i"
 confidence = "exact"
 params     = { profile = "{profile}", length_mm = "{length}" }
-examples          = ["HFS6-3060-500", "HFSB6-3060-1000-LTP-RTP", "KHFS6-3060-1000", "KCAF6-3060-4000", "HFS6-3060-497.5-TPW"]
+examples          = ["HFS6-3060-500", "HFSB6-3060-1000-LTP-RTP", "KHFS6-3060-1000", "KCAF6-3060-4000", "KHFSY6-3060-4000", "HFS6-3060-497.5-TPW"]
 negative_examples = ["HFS6-3060", "HFS6-3060-", "HFSY6-3060-100", "HFS5-3060-100"]
 
 [[declares.matches]]
@@ -136,7 +136,7 @@ examples          = ["HFS6-606030-500", "HFS6-606030-1000-LTP-RTP", "KHFS6-60603
 negative_examples = ["HFS6-606030", "HFS6-606030-", "HFSB6-606030-100", "CAF6-606030-100", "HFS5-606030-100"]
 
 [inputs]
-type = { choices = ["NFS5", "NFSB5", "HFS5", "HFSB5", "CAF5", "HFSY5", "HFSR5", "HFS30A5", "HFS45A5", "HFS60A5", "HFSP5", "HFS6", "HFSB6", "CAF6", "HFSY6", "EFS6", "EFSB6"] }
+type = { choices = ["HFS5", "HFSB5", "CAF5", "HFSY5", "HFSR5", "HFS30A5", "HFS45A5", "HFS60A5", "HFSP5", "HFS6", "HFSB6", "CAF6", "HFSY6", "EFS6", "EFSB6"] }
 profile = { choices = ["2020", "2040", "4040", "2060", "2080", "4060", "4080", "2525", "2550", "404020", "4020", "5025", "6020", "8020", "6040", "8040", "20", "3030", "3060", "3090", "30120", "6060", "6090", "60120", "5050", "50100", "100100", "606030"] }
 length_mm = { min = 50, max = 4000 }
 

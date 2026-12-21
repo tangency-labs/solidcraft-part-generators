@@ -1,0 +1,114 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = computed from printed numbers; approximate = appearance or a limit of
+# this generator, not printed by LDO.
+
+[meta]
+clean_room = "Clean-room: only LDO Motors' public drawings and its public kit bills of materials. No LDO CAD was used. The drawings have no text layer; every value was read from a printed dimension label. A later revision may differ from the one cited here."
+
+[[source]]
+id = "S1"
+sha256 = "57577c591ad74b3572e00667231d7ea3158129b336d045e3f35472d01a977e2b"
+catalogue = "LDO Motors Co., Ltd. drawing \"MGN LINEAR RAIL LDO-MGN9H/C\", rev. A (new release), 9/12/20, one sheet"
+url = "https://cdn.shopify.com/s/files/1/0541/6638/8905/files/LDO-MGN9_Linear_Rail_RevA.pdf"
+pages = "one sheet: rail views, MGN9H carriage views, MGN9C carriage views, notes 1-8"
+
+[[source]]
+id = "S2"
+sha256 = "c36a29cf947285fb2251e85668983b8d94d0cafa762602bde596a0fdc407e1fe"
+catalogue = "LDO Motors Co., Ltd. drawing \"MGN LINEAR RAIL LDO-MGN12H/C\", rev. A (new release), 9/12/20, one sheet"
+url = "https://cdn.shopify.com/s/files/1/0541/6638/8905/files/LDO-MGN12_Linear_Rail_RevA.pdf"
+pages = "one sheet: rail views, MGN12H carriage views, MGN12C carriage views, notes 1-8"
+
+[[source]]
+id = "S3"
+catalogue = "LDO Motors documentation, Voron kit bills of materials: Voron 2.4 300 and 350 Rev D, Voron Trident 250 and 300 Rev D, Voron Switchwire Rev C, Voron 0.2 Rev A+"
+url = "https://docs.ldomotors.com/en/voron/voron2/300_BOM/Rev_D"
+pages = "Linear Rail Kit rows: \"Linear Rail Stainless Steel, LDO-SLR9H-350Z0\", \"LDO-SLR12H-350Z1\", \"LDO Stainless Steel Linear Rail (LDO-SLR7H-1R-150Z0)\", \"Linear Rail 12H 300mm, Stainless Steel LDO-SLR12H-300\""
+
+[[dimension]]
+id = 1
+item = "Rail width and height: 9 x 6.5 (MGN9), 12 x 8 (MGN12)"
+value = ""
+source = ["S1", "S2"]
+source_text = "rail end view labels"
+page = "rail views"
+status = "labelled"
+note = "data/rails.csv WR, HR"
+
+[[dimension]]
+id = 2
+item = "Rail mounting holes: n-O3.5 THRU, O6 x 3.5 DP C-Bore (MGN9), O6 x 4.5 DP C-Bore (MGN12); pitch 20 (MGN9), 25 (MGN12)"
+value = ""
+source = ["S1", "S2"]
+source_text = "rail side and top view labels"
+page = "rail views"
+status = "labelled"
+note = "data/rails.csv d, D, h, P"
+
+[[dimension]]
+id = 3
+item = "Order length XXX, tolerance 0/-2; end distance printed as E without a value"
+value = ""
+source = ["S1", "S2"]
+source_text = "rail top view"
+page = "rail views"
+status = "labelled"
+note = "Any length is an order length. E is not printed, so the generator places the holes symmetrically with E at least a quarter pitch (data/limits.csv Es, approximate)."
+
+[[dimension]]
+id = 4
+item = "Carriage overall length L, body length L1, hole pitch C along the rail, hole spacing B across it, width W, height H, 4-M3 x depth: MGN9H 39.9, 30.8, 16, 15, 20, 10, M3x3; MGN9C 28.9, 20.7, 10, 15, 20, 10, M3x3; MGN12H 45.4, 31.8, 20, 20, 27, 13, M3x3.5; MGN12C 34.7, 21.3, 15, 20, 27, 13, M3x3.5"
+value = ""
+source = ["S1", "S2"]
+source_text = "carriage top and end view labels"
+page = "carriage views"
+status = "labelled"
+note = "data/blocks.csv. In the end view the horizontal label is the height H and the vertical one the width W."
+
+[[dimension]]
+id = 5
+item = "N (rail edge to carriage edge) = (W - WR)/2 and B1 (hole to carriage edge) = (W - B)/2"
+value = ""
+source = ["S1", "S2"]
+source_text = "the drawing's centerlines put the carriage and its holes on the rail axis"
+page = "carriage views"
+status = "derived"
+note = "Computed by the reader; not a column of data/."
+
+[[dimension]]
+id = 6
+item = "Accuracy class C, preload Light Clearance (4 um max), rail material Gr15 bearing steel, ball size 2.000 mm (MGN9) and 2.387 mm (MGN12)"
+value = ""
+source = ["S1", "S2"]
+source_text = "notes 3, 4 and 8"
+page = "notes"
+status = "published"
+note = "Stated in the part description; not modeled."
+
+[[dimension]]
+id = 7
+item = "Stainless rail names and lengths: LDO-SLR9H-300Z0, -350Z0, -400Z0; LDO-SLR12H-300Z1, -350Z1, -400Z1; LDO-SLR12H-300; LDO-SLR7H-1R-150Z0"
+value = ""
+source = ["S3"]
+source_text = "Linear Rail Kit rows"
+page = "Voron 2.4 300/350 Rev D, Trident 250/300 Rev D, Switchwire Rev C, Voron 0.2 Rev A+"
+status = "published"
+note = "data/lengths.csv. LDO prints no SLR drawing; an SLR code is built from S1 or S2 of the same size. SLR7H has no LDO drawing and is refused."
+
+[[dimension]]
+id = 8
+item = "Block clearance H1, seal lip 0.5, lubrication port diameter and drop, end-region cross sections"
+value = ""
+source = []
+page = "not printed"
+status = "approximate"
+note = "data/appearance.csv; appearance only, never checked."
+
+[[dimension]]
+id = 9
+item = "Longest rail built: 1200 mm (size 9), 2000 mm (size 12)"
+value = ""
+source = []
+page = "not printed"
+status = "approximate"
+note = "data/limits.csv max_len; a limit of this generator, not an LDO value."

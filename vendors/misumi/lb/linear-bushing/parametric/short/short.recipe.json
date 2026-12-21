@@ -1,0 +1,290 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "LMUT",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size",
+        "expression": "12",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "grease",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shaft_d",
+        "expression": "12",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "21",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "25",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "printed_r",
+        "expression": "1.2",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "printed_f",
+        "expression": "0.4",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "end_r",
+        "expression": "0.8",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Bushing"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "SleeveProfile"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "length",
+            0
+          ],
+          [
+            "length",
+            "outer_d/2"
+          ],
+          [
+            0,
+            "outer_d/2"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": [
+          "l2.end",
+          "l3.end"
+        ],
+        "radius": "end_r"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "axis": "x",
+        "name": "RoundedSleeve"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "shaft_d",
+        "height": "length+2",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ShaftBore"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "CenterGrooveProfile"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "length/2",
+          "outer_d/2+printed_r-printed_f"
+        ],
+        "diameter": "2*printed_r"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "axis": "x",
+        "operation": "cut",
+        "name": "CenterGroove"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "shaft_d",
+          "outer_d",
+          "length",
+          "printed_r",
+          "printed_f",
+          "end_r"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "short6",
+        "values": {
+          "param:shaft_d": "6",
+          "param:outer_d": "12",
+          "param:length": "16",
+          "param:printed_r": "1",
+          "param:printed_f": "0.3",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "short8",
+        "values": {
+          "param:shaft_d": "8",
+          "param:outer_d": "15",
+          "param:length": "20",
+          "param:printed_r": "1",
+          "param:printed_f": "0.3",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "short10",
+        "values": {
+          "param:shaft_d": "10",
+          "param:outer_d": "19",
+          "param:length": "25",
+          "param:printed_r": "1.2",
+          "param:printed_f": "0.4",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "short12",
+        "values": {
+          "param:shaft_d": "12",
+          "param:outer_d": "21",
+          "param:length": "25",
+          "param:printed_r": "1.2",
+          "param:printed_f": "0.4",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "short13",
+        "values": {
+          "param:shaft_d": "13",
+          "param:outer_d": "23",
+          "param:length": "25",
+          "param:printed_r": "1.2",
+          "param:printed_f": "0.4",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "short16",
+        "values": {
+          "param:shaft_d": "16",
+          "param:outer_d": "28",
+          "param:length": "30",
+          "param:printed_r": "1.5",
+          "param:printed_f": "0.5",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "short20",
+        "values": {
+          "param:shaft_d": "20",
+          "param:outer_d": "32",
+          "param:length": "35",
+          "param:printed_r": "1.5",
+          "param:printed_f": "0.5",
+          "param:end_r": "0.8"
+        }
+      }
+    }
+  ]
+}

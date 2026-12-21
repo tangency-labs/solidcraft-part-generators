@@ -31,9 +31,9 @@ class CatalogueCode:
 
 def parse_catalogue(code):
     code = code.strip().upper()
-    match = re.fullmatch(r'AG(20|25|30)(C|H)(E?)([0-9]+)(R|T)([0-9]+)(E?)/(R|T)([0-9]+)(E?)(Z0|ZA|ZB)P([IVXLCDM]+)(?:\+([A-Z0-9/+]+))?', code)
+    match = re.fullmatch(r'AG(20|25|30)(C|H)(E?)([0-9]+)(R|T)([0-9]+)(E?)/(R|T)([0-9]+)(E?)(Z0|ZA|ZB)P([IVXLCDM]+)?(?:\+([A-Z0-9/+]+))?', code)
     if not match:
-        raise ValueError('p.203: AG requires size, load, block count, two rail mounting types and lengths, preload Z0/ZA/ZB, precision P and matched-set Roman numeral')
+        raise ValueError('p.203: AG requires size, load, block count, two rail mounting types and lengths, preload Z0/ZA/ZB, precision P and, for two rails per axis, the numeral II')
     size, load, special, count, xm, xl, xe, ym, yl, ye, preload, rails, opts = match.groups()
     model = 'AG' + size + load
     if model not in SIZES:
@@ -46,6 +46,10 @@ def parse_catalogue(code):
         raise ValueError('p.204: bottom-mounted (T) rail dimensions are in the HG chapter; not modeled')
     if not 1 <= int(count) <= 2:
         raise ValueError('p.203: this generator models 1 or 2 blocks per rail')
+    if int(count) == 1 and rails == 'I':
+        # p.203 does not define the single-rail form; pp.45, 62, 78, 94 and 120 (EG, WE, MG, QH, QW) print no symbol for it.
+        raise ValueError(f'p.203: a single rail per axis has no numeral, as in the other HIWIN series: order {code[:-1]}')
+    rails = rails or 'I'
     if not re.fullmatch(r'M*(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})', rails):
         raise ValueError('p.203: the number of rails per axis is a canonical Roman numeral')
     roman_values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}

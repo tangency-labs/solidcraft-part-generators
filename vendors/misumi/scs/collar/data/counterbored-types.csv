@@ -1,0 +1,7 @@
+type,material,finish,screw_material,holes,source,page,status
+SCSG,1045 carbon steel or equivalent,Black oxide coating,4137 alloy steel or equivalent,2,US337,2019 US p.337,labelled
+PSCSG,1045 carbon steel or equivalent,Electroless nickel plating,304 stainless steel or equivalent,2,US337,2019 US p.337,labelled
+SSCSG,304 stainless steel or equivalent,NONE,304 stainless steel or equivalent,2,US337,2019 US p.337,labelled
+SCSGT,1045 carbon steel or equivalent,Black oxide coating,4137 alloy steel or equivalent,3,US337,2019 US p.337,labelled
+PSCSGT,1045 carbon steel or equivalent,Electroless nickel plating,304 stainless steel or equivalent,3,US337,2019 US p.337,labelled
+SSCSGT,304 stainless steel or equivalent,NONE,304 stainless steel or equivalent,3,US337,2019 US p.337,labelled

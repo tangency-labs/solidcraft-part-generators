@@ -146,7 +146,7 @@ tools/commit-scope origin/main..HEAD
 ```
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
-The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.67.1.
 A hand run checks every generator unless its `generators` input names folders
 (`gh workflow run generator.yml --ref <branch> -f generators="vendors/hiwin/crg/guideway"`); then
 import its records with `tools/take-records --only <id>`.

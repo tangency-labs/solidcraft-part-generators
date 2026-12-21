@@ -656,7 +656,7 @@ class ReaderTests(unittest.TestCase):
         parts = [guideway.parse(c) for c in VALID]
         for kind in ('block', 'assembly'):
             self.assertEqual({p.block for p in parts if p.kind == kind}, set(catalogue.BLOCKS))
-        self.assertEqual({p.size for p in parts if p.kind == 'rail'}, {'20'})
+        self.assertEqual({p.kind for p in parts}, {'block', 'assembly'})        # a rail alone is ordered as HGR
         self.assertEqual({p.size for p in parts if p.kind == 'assembly'}, set(catalogue.RAILS))
 
     def test_dust_protection_sets_the_length(self):

@@ -1,0 +1,180 @@
+format = "solidcraft-generator/2"
+id = "radial-bearing"
+name = "SKF GE radial spherical plain bearings"
+license = "CC0-1.0"
+model = "radial-bearing.sc"
+
+[parameters]
+suffix = { type = "choice", values = ["E", "ES", "C", "CJ2"] }
+size = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+
+[[template]]
+pattern = 'GE{size}{suffix}'
+
+[rows."GE4E"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE5E"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE6E"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE8E"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE10E"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE12E"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE15ES"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE17ES"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE20ES"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE25ES"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE30ES"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE35ES"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE40ES"]
+source = "S1"
+page = "SKF catalogue p.104"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE4C"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE6C"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE8C"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE10C"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE12C"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE15C"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE17C"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE20C"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE25C"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE30C"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE35CJ2"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE40CJ2"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE45CJ2"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE50CJ2"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"
+
+[rows."GE60CJ2"]
+source = "S1"
+page = "SKF catalogue p.132"
+status = "needs_review"
+note = "Printed d, D, B and C; the ball diameter dk is not printed in the table, so the sphere is appearance"

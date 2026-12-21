@@ -1,0 +1,7 @@
+type,material,finish,screw_material,mounting,source,page,status
+SCSM,1045 carbon steel or equivalent,Black oxide coating,4137 alloy steel or equivalent,2 through holes,US338,2019 US p.338,labelled
+PSCSM,1045 carbon steel or equivalent,Electroless nickel plating,304 stainless steel or equivalent,2 through holes,US338,2019 US p.338,labelled
+SSCSM,304 stainless steel or equivalent,NONE,304 stainless steel or equivalent,2 through holes,US338,2019 US p.338,labelled
+SCSW,1045 carbon steel or equivalent,Black oxide coating,4137 alloy steel or equivalent,2 coarse tapped holes,US338,2019 US p.338,labelled
+PSCSW,1045 carbon steel or equivalent,Electroless nickel plating,304 stainless steel or equivalent,2 coarse tapped holes,US338,2019 US p.338,labelled
+SSCSW,304 stainless steel or equivalent,NONE,304 stainless steel or equivalent,2 coarse tapped holes,US338,2019 US p.338,labelled

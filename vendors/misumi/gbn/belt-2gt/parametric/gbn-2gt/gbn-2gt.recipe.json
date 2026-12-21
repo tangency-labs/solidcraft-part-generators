@@ -1,0 +1,17 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "belt_len", "expression": "188", "unit": "mm", "comment": "Printed circumferential length of the belt"}},
+    {"command": "parameters.add", "params": {"name": "width", "expression": "60", "unit": "text", "comment": "Catalog width code (40, 60 or 90)"}},
+    {"command": "parameters.add", "params": {"name": "belt_w", "expression": "6", "unit": "mm", "comment": "Printed catalog value (nominal width); see sources.toml"}},
+    {"command": "parameters.add", "params": {"name": "belt_h", "expression": "1.38", "unit": "mm", "comment": "Printed catalog value (total thickness H); see sources.toml"}},
+    {"command": "component.create", "params": {"name": "Timing belt"}},
+    {"command": "sketch.create", "params": {"plane": "XY", "name": "BeltProfile"}},
+    {"command": "sketch.line", "params": {"points": [[0, 0], ["belt_len", 0], ["belt_len", "belt_h"], [0, "belt_h"]], "closed": true}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": "belt_w", "name": "BeltStrip", "body_name": "Belt"}},
+    {"command": "config.configure", "params": {"params": ["belt_len", "width", "belt_w", "belt_h"], "features": []}},
+    {"command": "config.row", "params": {"name": "W40", "values": {"param:belt_w": "4", "param:belt_h": "1.38"}}},
+    {"command": "config.row", "params": {"name": "W60", "values": {"param:belt_w": "6", "param:belt_h": "1.38"}}},
+    {"command": "config.row", "params": {"name": "W90", "values": {"param:belt_w": "9", "param:belt_h": "1.38"}}}
+  ]
+}

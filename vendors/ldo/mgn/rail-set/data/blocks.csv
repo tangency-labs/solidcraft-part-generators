@@ -1,0 +1,5 @@
+size,block,H,W,B,C,L1,L,M,M_depth,source,page,status
+9,C,10,20,15,10,20.7,28.9,M3,3,S1,MGN9C carriage views,labelled
+9,H,10,20,15,16,30.8,39.9,M3,3,S1,MGN9H carriage views,labelled
+12,C,13,27,20,15,21.3,34.7,M3,3.5,S2,MGN12C carriage views,labelled
+12,H,13,27,20,20,31.8,45.4,M3,3.5,S2,MGN12H carriage views,labelled

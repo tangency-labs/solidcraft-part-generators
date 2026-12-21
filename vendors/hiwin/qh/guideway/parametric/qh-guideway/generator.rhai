@@ -27,6 +27,9 @@ fn not_modeled(rule) {
 fn resolve(fields) {
     let code = (fields.series + fields.ordering_code).to_upper();
     code.trim();
+    if code.starts_with("QHR") {
+        invalid("p.94: the QH rail is ordered as HGR: insert HGR" + code.sub_string(3) + " with hiwin.hg.guideway (the same catalog rail)");
+    };
     let groups = code.split("+");
     let options = read_options(groups);
     let order = read_base(groups[0]);
@@ -39,9 +42,11 @@ fn resolve(fields) {
 // Since 0.1.7 new HGR rails are inserted with hiwin.hg.guideway (same catalog rail): the template reads only QH.
 // An HGR rail a design already holds keeps building exactly as in 0.1.6: its link rebuilds from the stored
 // row and parameters, and the series parameter and read_base still read HGR the 0.1.6 way.
+// Since 0.1.8 new QHR rails are refused: p.94 prints the QH rail as HGR. A QHR rail a design already holds
+// rebuilds unchanged, and its code is read as the HGR code of the same rail when the part is edited.
 fn fields(configuration, parameters) {
     let code = parameters.ordering_code.to_upper();
-    if code.starts_with("HGR") {
+    if code.starts_with("HGR") || code.starts_with("QHR") {
         #{ series: "HGR", ordering_code: code.sub_string(3) }
     } else {
         #{ series: "QH", ordering_code: code.sub_string(2) }
@@ -136,7 +141,7 @@ fn read_rail(base) {
 
 fn read_block(base) {
     let order = empty_order();
-    let grammar = "p.94: expected QHH/QHW block or QHR rail with a listed size";
+    let grammar = "p.94: expected a QHH or QHW block with a listed size";
     order.block = base.sub_string(0, 7);
     let series = base.sub_string(0, 3);
     order.size = base.sub_string(3, 2);

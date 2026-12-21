@@ -1,0 +1,71 @@
+format = "solidcraft-generator/2"
+id = "compact"
+name = "MISUMI US compact straight linear bushings"
+license = "CC0-1.0"
+model = "compact.sc"
+[parameters]
+part_type = { type = "choice", values = ["LMK", "LMKW"] }
+size = { type = "int", min = 6, max = 16 }
+grease = { type = "text", min = 1, max = 1, escape = "[LGH]" }
+[[template]]
+pattern = '{part_type}{size}[{grease}]'
+
+[rows."compact_single6"]
+source = "S3"
+page = "376"
+status = "needs_review"
+note = "Compact sleeve; internal rolling elements omitted"
+
+[rows."compact_single8"]
+source = "S3"
+page = "376"
+status = "needs_review"
+note = "Compact sleeve; internal rolling elements omitted"
+
+[rows."compact_single10"]
+source = "S3"
+page = "376"
+status = "needs_review"
+note = "Compact sleeve; internal rolling elements omitted"
+
+[rows."compact_single12"]
+source = "S3"
+page = "376"
+status = "needs_review"
+note = "Compact sleeve; internal rolling elements omitted"
+
+[rows."compact_single16"]
+source = "S3"
+page = "376"
+status = "needs_review"
+note = "Compact sleeve; internal rolling elements omitted"
+
+[rows."compact_double6"]
+source = "S3"
+page = "376"
+status = "needs_review"
+note = "Compact sleeve; internal rolling elements omitted"
+
+[rows."compact_double8"]
+source = "S3"
+page = "376"
+status = "needs_review"
+note = "Compact sleeve; internal rolling elements omitted"
+
+[rows."compact_double10"]
+source = "S3"
+page = "376"
+status = "needs_review"
+note = "Compact sleeve; internal rolling elements omitted"
+
+[rows."compact_double12"]
+source = "S3"
+page = "376"
+status = "needs_review"
+note = "Compact sleeve; internal rolling elements omitted"
+
+[rows."compact_double16"]
+source = "S3"
+page = "376"
+status = "needs_review"
+note = "Compact sleeve; internal rolling elements omitted"

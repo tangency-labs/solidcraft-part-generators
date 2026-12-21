@@ -1,0 +1,11 @@
+== MFL104ZZ
+PASS      one closed bearing body                                     spec         1  got          1           [S2 2019 US p.1032]
+PASS      widest diameter (Y)                                         spec      11.6  got    11.6000  +-0.005  [S2 2019 US p.1032] flange diameter D1
+PASS      widest diameter (Z)                                         spec      11.6  got    11.6000  +-0.005  [S2 2019 US p.1032] flange diameter D1
+PASS      B overall width                                             spec         4  got     4.0000  +-0.005  [S2 2019 US p.1032] face to face, flange included
+PASS      d bore                                                      spec         4  got     4.0000  +-0.005  [S2 2019 US p.1032] smallest cylinder
+PASS      D outside diameter of the ring present                      spec       yes  got        yes           [S2 2019 US p.1032] printed 10; cylinders found at diameters 4, 5.8, 8.2, 10, 11.6
+PASS      D1 flange diameter                                          spec      11.6  got    11.6000  +-0.005  [S2 2019 US p.1032] largest cylinder
+PASS      C flange thickness (step face at B - C from the ring face)  spec       yes  got        yes           [S2 2019 US p.1032] printed 0.8; 1 planar face(s) found there
+GAP       balls, cage, shield sheets and the recess on each face      spec not printed  got          -           [S2 2019 US p.1032] appearance, approximate; never checked
+8/8 passed, 1 declared gap (GAP rows: shown, not counted)

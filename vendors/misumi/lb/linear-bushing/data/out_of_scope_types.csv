@@ -1,0 +1,61 @@
+key,family,source,page,status
+LHKMCL,long pilot long,S4,392,not_modelled
+LHKMCNL,long pilot long,S4,392,not_modelled
+LHKMRL,long pilot long,S4,392,not_modelled
+LHKMRLF,long pilot long,S4,392,not_modelled
+LHKMRNL,long pilot long,S4,392,not_modelled
+LHKMRNLF,long pilot long,S4,392,not_modelled
+LHKMSL,long pilot long,S4,392,not_modelled
+LHKMSLF,long pilot long,S4,392,not_modelled
+LHKMSNL,long pilot long,S4,392,not_modelled
+LHKMSNLF,long pilot long,S4,392,not_modelled
+SLHKMRLFS,long pilot long,S4,392,not_modelled
+SLHKMSLFS,long pilot long,S4,392,not_modelled
+LHSS,housing single,S4,393,not_modelled
+LHSSF,housing single,S4,393,not_modelled
+LHSSK,housing single,S4,393,not_modelled
+SLHSS,housing single,S4,393,not_modelled
+SLHSSF,housing single,S4,393,not_modelled
+LHSSKW,housing double,S5,394,not_modelled
+LHSSW,housing double,S5,394,not_modelled
+LHSSWF,housing double,S5,394,not_modelled
+SLHSSW,housing double,S5,394,not_modelled
+SLHSSWF,housing double,S5,394,not_modelled
+LHSSD,housing short and long,S5,395,not_modelled
+LHSSL,housing short and long,S5,395,not_modelled
+LHSSS,housing short and long,S5,395,not_modelled
+LHGS,housing slotted,S6,396,not_modelled
+LHGW,housing slotted,S6,396,not_modelled
+LHSSLN,housing standard,S6,397,not_modelled
+LHSSN,housing standard,S6,397,not_modelled
+LHSSWN,housing standard,S6,397,not_modelled
+LHBBLN,wide housing standard,S7,398,not_modelled
+LHBBN,wide housing standard,S7,398,not_modelled
+LHBBWN,wide housing standard,S7,398,not_modelled
+LHBB,wide housing single,S7,399,not_modelled
+LHBBD,wide housing single,S7,399,not_modelled
+LHBBF,wide housing single,S7,399,not_modelled
+SLHBB,wide housing single,S7,399,not_modelled
+SLHBBF,wide housing single,S7,399,not_modelled
+LHBBL,wide housing double short and long,S8,400,not_modelled
+LHBBS,wide housing double short and long,S8,400,not_modelled
+LHBBW,wide housing double short and long,S8,400,not_modelled
+LHBBWF,wide housing double short and long,S8,400,not_modelled
+SLHBBW,wide housing double short and long,S8,400,not_modelled
+SLHBBWF,wide housing double short and long,S8,400,not_modelled
+LHSLC,housing clamp,S8,401,not_modelled
+LHSLWC,housing clamp,S8,401,not_modelled
+LHSSC,housing clamp,S8,401,not_modelled
+LHSSWC,housing clamp,S8,401,not_modelled
+LHBBC,wide housing clamp,S9,402,not_modelled
+LHBBWC,wide housing clamp,S9,402,not_modelled
+LHBLC,wide housing clamp,S9,402,not_modelled
+LHBLWC,wide housing clamp,S9,402,not_modelled
+LHRC,steel housing,S9,403,not_modelled
+LHRCM,steel housing,S9,403,not_modelled
+LHRCW,steel housing,S9,403,not_modelled
+LHRCWM,steel housing,S9,403,not_modelled
+LHRLC,steel housing,S9,403,not_modelled
+LHRLCM,steel housing,S9,403,not_modelled
+LHRLCW,steel housing,S9,403,not_modelled
+LHRLCWM,steel housing,S9,403,not_modelled

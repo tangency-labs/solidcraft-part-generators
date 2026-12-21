@@ -1,0 +1,12 @@
+key,value,unit,applies,source,page,status
+bore_lower_deviation,0.01,mm,all,US338,2019 US p.338,labelled
+bore_upper_deviation,0.05,mm,all,US338,2019 US p.338,labelled
+outer_diameter_tolerance,0.1,mm,all,US338,2019 US p.338,labelled
+width_tolerance,0.1,mm,all,US338,2019 US p.338,labelled
+perpendicularity_to_A,0.02,mm,all,US338,2019 US p.338,labelled
+screw_position,B/2,mm,all,US338,2019 US p.338,labelled
+counterbore_diameter,2*R,mm,all,US338,2019 US p.338,labelled
+chamfer,0.5,mm,D6:D25,US338,2019 US p.338,labelled
+chamfer,1,mm,D30:D50,US338,2019 US p.338,labelled
+included_screws,1,count,all,US338,2019 US p.338,labelled
+mounting_holes,2,count,all,US338,2019 US p.338,labelled

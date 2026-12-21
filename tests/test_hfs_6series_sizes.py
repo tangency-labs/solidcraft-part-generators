@@ -158,7 +158,7 @@ class Taps(unittest.TestCase):
 
 class Codes(unittest.TestCase):
     def test_types_and_fixed_lengths(self):
-        self.assertEqual(ext.types_for("3060"), ["CAF6", "HFS6", "HFSB6"])
+        self.assertEqual(ext.types_for("3060"), ["CAF6", "HFS6", "HFSB6", "HFSY6"])        # HFSY6 as KHFSY6-3060-4000 only
         self.assertEqual(ext.types_for("6060"), ["CAF6", "HFS6", "HFSB6"])
         for k in ("3090", "30120", "6090", "60120"):
             self.assertEqual(ext.types_for(k), ["HFS6"])

@@ -1,0 +1,210 @@
+format = "solidcraft-generator/2"
+id = "hex-nut"
+name = "MISUMI LBNR, SLBNR, KNTR and SKNTR hex nuts"
+license = "CC0-1.0"
+model = "hex-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LBNR", "SLBNR", "KNTR", "SKNTR"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."LBNR3"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."LBNR4"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."LBNR5"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."LBNR6"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."LBNR8"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."LBNR10"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."LBNR12"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."LBNR16"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SLBNR2"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SLBNR3"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SLBNR4"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SLBNR5"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SLBNR6"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SLBNR8"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SLBNR10"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SLBNR12"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SLBNR16"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."KNTR3"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."KNTR4"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."KNTR5"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."KNTR6"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."KNTR8"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."KNTR10"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."KNTR12"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."KNTR16"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SKNTR3"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SKNTR4"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SKNTR5"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SKNTR6"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SKNTR8"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SKNTR10"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SKNTR12"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"
+
+[rows."SKNTR16"]
+source = "S1"
+page = "2019 US p.2429"
+status = "needs_review"
+note = "Printed B across flats and height T or T1; thread and chamfers are appearance"

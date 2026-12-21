@@ -20,3 +20,83 @@ G99TE24-2410 (2024), printed page numbers.
 
 Refused: special block or rail (`E`), any rails-per-axis symbol (a single rail has none), `+` accessories and MGW. Bolt
 caps (p.82, sizes 12 and 15) are the `caps` insert option, not part of the code.
+
+## misumi.gbn.belt-2gt
+
+`GBN{L}-2GT-{W}`, for example `GBN188-2GT-60`. Source: MISUMI FA catalog 2019 US, p.1430 (High Torque Timing Belts, 2GT type).
+The catalog prints the three fields of its part-number example (`GBN 200 2GT 60`); this generator joins them with hyphens.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| L | the circumferential length in mm (also the belt number): only the 197 lengths printed for 2GT, 66 to 994 | p.1430 Type 2GT table |
+| W | the width code: 40 (4 mm), 60 (6 mm) or 90 (9 mm) | p.1430 Belt Nom. Width |
+
+Refused: any length or width code the page does not print (the refusal names the printed list) and the 3GT belts.
+
+## misumi.cb.cap-screw
+
+`{type}{M}-{L}`, for example `CB3-12`, `BCB4-8`, `FB4-10`, `SFB3-6` or `PACK-SFB2-6`. Source: MISUMI FA catalog 2019 US,
+pp.2378 (CB), 2388 (BCB), 2389 (FB) and 2390 (SFB, PACK-SFB).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | CB (socket head), BCB (button head), FB (flat head, steel), SFB (flat head, stainless steel), PACK-SFB (SFB in packs of 100) | pp.2378, 2388, 2389, 2390 |
+| M | CB 2, 3, 4, 5, 6, 8; BCB 3, 4, 5, 6, 8; FB 4, 5; SFB 3, 4, 5; PACK-SFB 2 | the dimension tables |
+| L | only the lengths the catalog prints for that type and size (CB 4 to 95, BCB 4 to 50, FB 10 to 40, SFB 5 to 30, PACK-SFB 4 to 6) | the Part Number tables |
+
+L is the length under the head for CB and BCB and the overall length for the flat heads. Refused: any size or length the
+catalog does not print (the refusal names the printed list), the stainless SCB and SBCB, the flanged BCBFB and BCBFS and
+sizes above M8 (M10 and up).
+
+## misumi.brg.ball-bearing
+
+`{type}{series}ZZ`, for example `B625ZZ`, `B682AZZ`, `BR148ZZ`, `FL695ZZ` or `MFL104ZZ`. Source: MISUMI FA catalog 2019 US,
+pp.1028 (B, BR) and 1032 (FL, MFL).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | B (double shielded), BR (double shielded, non-standard size), FL (double shielded with flange), MFL (the same, non-standard size) | pp.1028, 1032 |
+| series | only the series the catalog prints for that type: the digits of the part number, with a trailing A where printed (B 682 to 638, BR 52 to 148, FL 682 to 6905, MFL 104, 105, 126, 148) | the Part Number tables |
+
+`ZZ` is the double shield and is required. Refused: any series the catalog does not print for that type (the refusal names
+the printed list), the stainless SB, SBR, SFL and SMFL, single shielded, rubber sealed and open types.
+
+## misumi.lmu.linear-bushing
+
+`{type}{dr}`, for example `LMU8` or `LMUW8`. Source: MISUMI FA catalog 2019 US, p.375 (the right page of the 374-375 PDF).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | LMU (single), LMUW (double) | p.375 |
+| dr | shaft diameter in mm: 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50 | the Single and Double tables |
+
+Refused: any other shaft diameter (the refusal names the printed list), and every suffixed or flanged version (LMU-N, LMUF,
+LMUR, LMUM, SLMU and the rest).
+
+## misumi.gpa.timing-pulley
+
+`GPA{teeth}GT2{belt}-{shape}-H{d}`, for example `GPA20GT2060-A-H5` or `GPA32GT2060-A-H8`. Source: MISUMI FA catalog 2019 US,
+p.1340 (High Torque Timing Pulleys, 2GT Type).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| teeth | 14, 15, 16, 18, 20, 21, 22, 24, 25, 26, 28, 30, 32, 34, 36, 38, 40, 44, 48, 50, 60 | the 2GT dimension table |
+| belt | 040, 060, 090 (GT2040, GT2060, GT2090: 4, 6 and 9 mm belts) | Belt Nominal Width table |
+| shape | A (B is read and refused as not modeled) | the shape drawings |
+| d | the whole-millimeter bores of the A shape, H round hole selection list for that tooth count | the 2GT selection table |
+
+Refused: any tooth count, belt or bore the page does not print (the refusal names the printed list), the B shape, and every other
+bore specification (P, N, C, V, F, Y).
+
+## skf.ge.radial-bearing
+
+`GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped. Source: SKF
+catalog "Spherical plain bearings and rod ends", printed pp.104 (GE .. E, GE .. ES) and 132 (GE .. C, GE .. CJ2).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| d | the bore in mm, only the sizes the catalog prints for the suffix: E 4, 5, 6, 8, 10, 12; ES 15, 17, 20, 25, 30, 35, 40; C 4, 6, 8, 10, 12, 15, 17, 20, 25, 30; CJ2 35, 40, 45, 50, 60 | the product tables |
+| suffix | E and ES (steel/steel), C and CJ2 (maintenance-free, steel/PTFE sintered bronze) | pp.104, 132 |
+
+Refused: any size the catalog does not print for that suffix (the refusal names the printed list), including `GE5C`, the heavy-duty
+GEH series and the sealed versions.

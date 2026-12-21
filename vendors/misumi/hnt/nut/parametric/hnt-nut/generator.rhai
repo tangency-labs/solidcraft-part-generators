@@ -14,6 +14,7 @@ fn resolve(fields) {
     let sold = table("sizes", size, "threads").split("|");
     if typ == "HNTTSS6" || typ == "HNTTZ6" { sold = ["6"]; }
     if typ == "HNTTSS8" || typ == "HNTTZ8" { sold = ["8"]; }
+    if typ == "HNTTSS5" || typ == "HNTTZ5" { sold = ["5"]; }
     let found = false;
     for value in sold { if value == m { found = true; } }
     if !found { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }

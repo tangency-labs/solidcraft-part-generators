@@ -1,0 +1,145 @@
+format = "solidcraft-generator/2"
+id = "ofb-bronze-straight"
+name = "MISUMI US bronze oil-free bushings"
+license = "CC0-1.0"
+model = "ofb-bronze-straight.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHBZ", "SHBR"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9]" }
+length = { type = "int", min = 1, max = 200 }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}'
+
+[rows."SHBZ5"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBZ6"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBZ8"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBZ10"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBZ12"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBZ13"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBZ15"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBZ16"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBZ20"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBZ25"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBZ30"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR5"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR6"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR8"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR10"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR12"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR13"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR15"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR16"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR20"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR25"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"
+
+[rows."SHBR30"]
+source = "S449"
+page = "2019 US p.449"
+status = "needs_review"
+note = "Mid-band fits; end treatments and lubrication omitted"

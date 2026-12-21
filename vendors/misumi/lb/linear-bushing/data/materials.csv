@@ -1,0 +1,18 @@
+key,outer_material,hardness_min_hrc,balls_material,retainer_material,ambient_min_c,ambient_max_c,seal_material,seal_min_c,seal_max_c,source,page,status
+LMU,52100 bearing steel,58,52100 bearing steel,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+LMUW,52100 bearing steel,58,52100 bearing steel,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+SLMU,440C stainless steel equivalent,56,440C stainless steel equivalent,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+SLMUW,440C stainless steel equivalent,56,440C stainless steel equivalent,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+LMU-N,52100 bearing steel,58,52100 bearing steel,Plastic (Duracon M90 equivalent),-20,80,NONE,,,S1,375,labelled
+LMUF-N,52100 bearing steel,58,52100 bearing steel,Stainless steel (JIS SUS),-20,110,NONE,,,S1,375,labelled
+LMUF,52100 bearing steel,58,52100 bearing steel,Stainless steel (JIS SUS),-20,110,Nitrile rubber,-20,120,S1,375,labelled
+LMUW-N,52100 bearing steel,58,52100 bearing steel,Plastic (Duracon M90 equivalent),-20,80,NONE,,,S1,375,labelled
+LMUWF,52100 bearing steel,58,52100 bearing steel,Stainless steel (JIS SUS),-20,110,Nitrile rubber,-20,120,S1,375,labelled
+SLMUS,440C stainless steel equivalent,56,440C stainless steel equivalent,Stainless steel (JIS SUS),-20,120,Nitrile rubber,-20,120,S1,375,labelled
+SLMUWS,440C stainless steel equivalent,56,440C stainless steel equivalent,Stainless steel (JIS SUS),-20,120,Nitrile rubber,-20,120,S1,375,labelled
+LMUM,52100 bearing steel,58,440C stainless steel equivalent,Plastic (Duracon M9 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+LMUMF,52100 bearing steel,58,440C stainless steel equivalent,Stainless steel (JIS SUS),-20,110,Nitrile rubber,-20,120,S1,375,labelled
+LMUWM,52100 bearing steel,58,440C stainless steel equivalent,Plastic (Duracon M9 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+LMUWMF,52100 bearing steel,58,440C stainless steel equivalent,Stainless steel (JIS SUS),-20,110,Nitrile rubber,-20,120,S1,375,labelled
+LMUR,52100 bearing steel,58,440C stainless steel equivalent,Plastic (Duracon M9 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+LMUWR,52100 bearing steel,58,440C stainless steel equivalent,Plastic (Duracon M9 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled

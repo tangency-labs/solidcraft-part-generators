@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "cb-screw"
+name = "MISUMI CB hexagon socket head cap screws"
+license = "CC0-1.0"
+model = "cb-screw.sc"
+
+[parameters]
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+length = { type = "int", min = 1, max = 999 }
+
+[[template]]
+pattern = 'CB{size_code}\-{length}'
+
+[rows."CB2"]
+source = "S1"
+page = "2019 US p.2378"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."CB3"]
+source = "S1"
+page = "2019 US p.2378"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."CB4"]
+source = "S1"
+page = "2019 US p.2378"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."CB5"]
+source = "S1"
+page = "2019 US p.2378"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."CB6"]
+source = "S1"
+page = "2019 US p.2378"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+
+[rows."CB8"]
+source = "S1"
+page = "2019 US p.2378"
+status = "needs_review"
+note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"

@@ -1,0 +1,23 @@
+key,bore,outside,lengths,source,page,end_r,end_c,guide_l,note
+SHBZ5,5,9,8|10|12|15,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBZ6,6,10,8|10|12|15|20,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBZ8,8,12,8|10|12|15|20|25,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBZ10,10,14,8|10|12|15|20|25,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBZ12,12,18,10|12|15|20|25,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBZ13,13,19,15|20,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBZ15,15,21,10|12|15|20|25,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBZ16,16,22,10|12|15|20|25|30|40,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBZ20,20,28,15|20|25|30|40|50,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBZ25,25,33,20|25|30|40|50,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBZ30,30,38,25|30|40|50|60,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR5,5,9,8|10|12|15,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR6,6,10,8|10|12|15|20,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR8,8,12,8|10|12|15|20|25,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR10,10,14,8|10|12|15|20|25,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR12,12,18,10|12|15|20|25,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR13,13,19,15|20,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR15,15,21,10|12|15|20|25,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR16,16,22,10|12|15|20|25|30|40,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR20,20,28,15|20|25|30|40|50,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR25,25,33,20|25|30|40|50,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg
+SHBR30,30,38,25|30|40|50|60,S449,449,1.25,0.4,1.75,S449 section view: midpoint printed end ranges; right outside guide 15 deg

@@ -74,6 +74,8 @@ def clip_png(pdf: Path, page: int, clip, out_png: Path, dpi: int = 864) -> bool:
     pdfium = _pdfium()
     if pdfium is not None:
         pg = pdfium.PdfDocument(str(pdf))[page]
+        # The clip is in the unrotated page frame, as pdfvec reads the vector paths: render a stored /Rotate page unrotated.
+        pg.set_rotation(0)
         w, h = pg.get_size()
         x0, y0, x1, y1 = clip
         img = pg.render(scale=dpi / 72, crop=(x0, h - y1, w - x1, y0)).to_pil()
