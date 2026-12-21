@@ -1,0 +1,1251 @@
+# PDF coordinates are points; merged cells are bounded by the drawn rules.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [254.56, 268.56]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["wall"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+wall = "position"
+[table.header_x]
+wall = [255.36, 255.76]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [284.97, 298.97]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["length"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+length = "position"
+[table.header_x]
+length = [290.77000000000004, 291.17]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [300.04, 314.04]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["long_length"]
+row_filter = {key = ["12", "16", "20", "25", "30"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+long_length = "position"
+[table.header_x]
+long_length = [305.84000000000003, 306.24]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [315.63, 329.63]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["sleeve_d"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+sleeve_d = "position"
+[table.header_x]
+sleeve_d = [321.43, 321.83]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [332.47, 346.47]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["flange_d"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+flange_d = "position"
+[table.header_x]
+flange_d = [338.27000000000004, 338.67]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [348.63, 362.63]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["flange_t"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+flange_t = "position"
+[table.header_x]
+flange_t = [354.43, 354.83]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [364.65, 378.65]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["screw_at"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+screw_at = "position"
+[table.header_x]
+screw_at = [370.45, 370.84999999999997]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [379.72, 393.72]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["long_screw_at"]
+row_filter = {key = ["12", "16", "20", "25", "30"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+long_screw_at = "position"
+[table.header_x]
+long_screw_at = [385.52000000000004, 385.92]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [400.76, 414.76]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["thread_d"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+"@thread_d" = [387.7, 388.1]
+D = [350, 381]
+[table.columns]
+thread_d = "position"
+[table.header_x]
+thread_d = [406.56, 406.96]
+[table.rules.thread_d]
+thread = "M"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [422.04, 436.04]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["pitch"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+pitch = "position"
+[table.header_x]
+pitch = [427.84000000000003, 428.24]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [496.54, 510.54]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["hole_d"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+hole_d = "position"
+[table.header_x]
+hole_d = [502.34000000000003, 502.74]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [254.56, 268.56]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["wall"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+wall = "position"
+[table.header_x]
+wall = [255.36, 255.76]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [284.97, 298.97]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["length"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+length = "position"
+[table.header_x]
+length = [290.77000000000004, 291.17]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [300.04, 314.04]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["long_length"]
+row_filter = {key = ["12", "16", "20", "25", "30"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+long_length = "position"
+[table.header_x]
+long_length = [305.84000000000003, 306.24]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [315.63, 329.63]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["sleeve_d"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+sleeve_d = "position"
+[table.header_x]
+sleeve_d = [321.43, 321.83]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [332.47, 346.47]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["flange_d"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+flange_d = "position"
+[table.header_x]
+flange_d = [338.27000000000004, 338.67]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [348.63, 362.63]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["flange_t"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+flange_t = "position"
+[table.header_x]
+flange_t = [354.43, 354.83]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [364.65, 378.65]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["screw_at"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+screw_at = "position"
+[table.header_x]
+screw_at = [370.45, 370.84999999999997]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [379.72, 393.72]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["long_screw_at"]
+row_filter = {key = ["12", "16", "20", "25", "30"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+long_screw_at = "position"
+[table.header_x]
+long_screw_at = [385.52000000000004, 385.92]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [400.76, 414.76]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["thread_d"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+"@thread_d" = [387.7, 388.1]
+D = [350, 381]
+[table.columns]
+thread_d = "position"
+[table.header_x]
+thread_d = [406.56, 406.96]
+[table.rules.thread_d]
+thread = "M"
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [422.04, 436.04]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["pitch"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+pitch = "position"
+[table.header_x]
+pitch = [427.84000000000003, 428.24]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [437.05, 451.05]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["square_width"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+square_width = "position"
+[table.header_x]
+square_width = [442.85, 443.25]
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [496.54, 510.54]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["hole_d"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+hole_d = "position"
+[table.header_x]
+hole_d = [502.34000000000003, 502.74]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [242.94, 256.94]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["wall"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+wall = "position"
+[table.header_x]
+wall = [243.74, 244.14]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [273.7, 287.7]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["length"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+length = "position"
+[table.header_x]
+length = [279.5, 279.9]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [291.62, 305.62]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["long_length"]
+row_filter = {key = ["12", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+long_length = "position"
+[table.header_x]
+long_length = [297.42, 297.82]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [310.07, 324.07]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["sleeve_d"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+sleeve_d = "position"
+[table.header_x]
+sleeve_d = [315.87, 316.27]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [329.77, 343.77]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["flange_d"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+flange_d = "position"
+[table.header_x]
+flange_d = [335.57, 335.96999999999997]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [348.78, 362.78]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["flange_t"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+flange_t = "position"
+[table.header_x]
+flange_t = [354.58, 354.97999999999996]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [367.66, 381.66]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["screw_at"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+screw_at = "position"
+[table.header_x]
+screw_at = [373.46000000000004, 373.86]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [385.58, 399.58]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["long_screw_at"]
+row_filter = {key = ["12", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+long_screw_at = "position"
+[table.header_x]
+long_screw_at = [391.38, 391.78]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [406.89, 420.89]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["thread_d"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+"@thread_d" = [364.6, 365.1]
+D = [350, 381]
+[table.columns]
+thread_d = "position"
+[table.header_x]
+thread_d = [412.69, 413.09]
+[table.rules.thread_d]
+thread = "M"
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [428.88, 442.88]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["pitch"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+pitch = "position"
+[table.header_x]
+pitch = [434.68, 435.08]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [521.99, 535.99]
+header_y = [358.67, 359.07]
+body_y = [333, 345]
+shared_distance = 100
+merged_columns = ["hole_d"] # d1-gap: blank merged cell for 10/12/13 is unchecked; see data/conflicts.csv (S296 p.296).
+row_filter = {key = ["8"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+hole_d = "position"
+[table.header_x]
+hole_d = [527.79, 528.19]
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [521.99, 535.99]
+header_y = [358.67, 359.07]
+body_y = [210, 300]
+shared_distance = 100
+merged_columns = ["hole_d"] # d1-gap: blank merged cell for 10/12/13 is unchecked; see data/conflicts.csv (S296 p.296).
+row_filter = {key = ["15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+hole_d = "position"
+[table.header_x]
+hole_d = [527.79, 528.19]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [242.94, 256.94]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["wall"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+wall = "position"
+[table.header_x]
+wall = [243.74, 244.14]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [273.7, 287.7]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["length"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+length = "position"
+[table.header_x]
+length = [279.5, 279.9]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [291.62, 305.62]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["long_length"]
+row_filter = {key = ["12", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+long_length = "position"
+[table.header_x]
+long_length = [297.42, 297.82]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [310.07, 324.07]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["sleeve_d"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+sleeve_d = "position"
+[table.header_x]
+sleeve_d = [315.87, 316.27]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [329.77, 343.77]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["flange_d"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+flange_d = "position"
+[table.header_x]
+flange_d = [335.57, 335.96999999999997]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [348.78, 362.78]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["flange_t"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+flange_t = "position"
+[table.header_x]
+flange_t = [354.58, 354.97999999999996]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [367.66, 381.66]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["screw_at"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+screw_at = "position"
+[table.header_x]
+screw_at = [373.46000000000004, 373.86]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [385.58, 399.58]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["long_screw_at"]
+row_filter = {key = ["12", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+long_screw_at = "position"
+[table.header_x]
+long_screw_at = [391.38, 391.78]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [406.89, 420.89]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["thread_d"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+"@thread_d" = [364.6, 365.1]
+D = [350, 381]
+[table.columns]
+thread_d = "position"
+[table.header_x]
+thread_d = [412.69, 413.09]
+[table.rules.thread_d]
+thread = "M"
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [428.88, 442.88]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["pitch"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+pitch = "position"
+[table.header_x]
+pitch = [434.68, 435.08]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [447.61, 461.61]
+header_y = [358.67, 359.07]
+body_y = [140, 345]
+shared_distance = 100
+merged_columns = ["square_width"]
+row_filter = {key = ["8", "10", "12", "13", "15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+square_width = "position"
+[table.header_x]
+square_width = [453.41, 453.81]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [521.99, 535.99]
+header_y = [358.67, 359.07]
+body_y = [333, 345]
+shared_distance = 100
+merged_columns = ["hole_d"] # d1-gap: blank merged cell for 10/12/13 is unchecked; see data/conflicts.csv (S296 p.296).
+row_filter = {key = ["8"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+hole_d = "position"
+[table.header_x]
+hole_d = [527.79, 528.19]
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 140, 540, 395]
+body_x = [521.99, 535.99]
+header_y = [358.67, 359.07]
+body_y = [210, 300]
+shared_distance = 100
+merged_columns = ["hole_d"] # d1-gap: blank merged cell for 10/12/13 is unchecked; see data/conflicts.csv (S296 p.296).
+row_filter = {key = ["15", "16", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+hole_d = "position"
+[table.header_x]
+hole_d = [527.79, 528.19]
+
+# The alteration prints each complete screw designation in a single cell.
+[[table]]
+csv = "data/accessories.csv"
+source = "S295"
+page = 295
+pdf_page = 1
+key_template = "M{thread_d}x{length}"
+row_pattern = 'M[0-9]+x[0-9]+'
+key_header = "M x Length"
+region = [1040, 30, 1110, 78]
+header_y = [76, 77]
+body_y = [30, 75]
+body_x = [1050, 1100]
+[table.columns]
+thread_d = "M x Length"
+[table.value_templates]
+thread_d = "M{thread_d} x {length}"
+
+[[table]]
+csv = "data/mounting-taps.csv"
+source = "S294"
+page = 294
+row_page = "294: Standard tapped mounting holes M1 and starred sizes"
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 140, 540, 395]
+body_x = [520, 525]
+header_y = [384.7, 385.09999999999997]
+body_y = [140, 370]
+shared_distance = 100
+merged_columns = ["thread_d"]
+row_filter = {key = ["3", "4", "5", "6", "8", "8M", "10", "10M", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"]}
+[table.header_bands]
+"@thread_d" = [387.7, 388.1]
+D = [350, 381]
+[table.columns]
+thread_d = "position"
+[table.header_x]
+thread_d = [522.9, 523.3]
+[table.rules.thread_d]
+thread = "M"
+
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 210, 245, 395]
+header_y = [379.64, 379.84000000000003]
+body_y = [210, 378]
+body_x = [230.7, 231.3]
+shared_distance = 100
+merged_columns = ["bore_tol"]
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+bore_tol = "H7"
+[table.rules.bore_tol]
+literal_prefix = "+"
+
+[[table]]
+csv = "data/square-sizes.csv"
+source = "S294"
+page = 294
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [205, 218]
+region = [185, 210, 245, 395]
+header_y = [379.64, 379.84000000000003]
+body_y = [210, 378]
+body_x = [230.7, 231.3]
+shared_distance = 100
+merged_columns = ["bore_tol"]
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+bore_tol = "H7"
+[table.rules.bore_tol]
+literal_prefix = "+"
+
+[[table]]
+csv = "data/thick-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 210, 245, 395]
+header_y = [351.54999999999995, 351.75]
+body_y = [210, 345]
+body_x = [218.7, 219.3]
+shared_distance = 100
+merged_columns = ["bore_tol"]
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+bore_tol = "H7"
+[table.rules.bore_tol]
+literal_prefix = "+"
+
+[[table]]
+csv = "data/thick-square-sizes.csv"
+source = "S296"
+page = 296
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+M?'
+key_header = "D"
+key_x = [190, 200]
+region = [185, 210, 245, 395]
+header_y = [351.54999999999995, 351.75]
+body_y = [210, 345]
+body_x = [218.7, 219.3]
+shared_distance = 100
+merged_columns = ["bore_tol"]
+[table.header_bands]
+D = [350, 381]
+[table.columns]
+bore_tol = "H7"
+[table.rules.bore_tol]
+literal_prefix = "+"

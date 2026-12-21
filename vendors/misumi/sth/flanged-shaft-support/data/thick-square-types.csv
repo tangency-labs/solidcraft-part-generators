@@ -1,0 +1,7 @@
+key,material,surface,long_sleeve,source,page,status
+STHSBN,1018 carbon steel or equivalent,Black oxide,false,S296,296,needs_review
+STHSN,1018 carbon steel or equivalent,Electroless nickel plating,false,S296,296,needs_review
+SSTHSN,304 stainless steel,NONE,false,S296,296,needs_review
+STHSBNL,1018 carbon steel or equivalent,Black oxide,true,S296,296,needs_review
+STHSNL,1018 carbon steel or equivalent,Electroless nickel plating,true,S296,296,needs_review
+SSTHSNL,304 stainless steel,NONE,true,S296,296,needs_review
