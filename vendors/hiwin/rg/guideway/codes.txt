@@ -1,5 +1,6 @@
 # Deterministic selection: all 120 block configuration rows, existing option/count examples,
-# every rail size, and 100/4000 mm endpoints for RGR, RGH and RGW. Sorted and deduplicated.
+# every rail size, and 100/4000 mm endpoints for RGR, RGH and RGW (fit of the blocks on the rail permitting). Sorted and deduplicated.
+# Valid codes cover every design: rg-block-1, rg-rail-0 and rg-set-1 to rg-set-4 (1 to 4 blocks).
 # Refusals retain at most two examples per exact checker message. No material/finish variants are offered.
 
 RGH15CA
@@ -7,6 +8,7 @@ RGH15CA+DD
 RGH15CA+KK
 RGH15CA+ZZ
 RGH15CA1R340ZAP
+RGH15CA3R340ZAP
 RGH20CA
 RGH20CA+DD
 RGH20CA+KK
@@ -17,25 +19,27 @@ RGH20HA+DD
 RGH20HA+KK
 RGH20HA+ZZ
 RGH20HA2R1000ZAH
+RGH20HA3R1000ZAHV
 RGH25CA
 RGH25CA+DD
 RGH25CA+DD/E2
 RGH25CA+E2
 RGH25CA+KK
 RGH25CA+ZZ
-RGH25CA1R100
+RGH25CA1R1035.5Z0+ZZ/E2+RC
+RGH25CA1R1063.5Z0UPIV+ZZ/E2+RC
+RGH25CA1R1105.5ZB+KK/E2+RC
+RGH25CA1R160
 RGH25CA1R4000
 RGH25CA1R640Z0H
-RGH25CAE100R1063.5Z0UPIV+ZZ/E2+RC
-RGH25CAE100R1133.5EZBUPIV+KK/E2+RC
-RGH25CAE1R1035.5EZ0+ZZ/E2+RC
-RGH25CAE1R1105.5ZB+KK/E2+RC
-RGH25CAE2R1007.5EZ0HI+ZZ/E2+RC
-RGH25CAE2R1077.5EZBHI+KK/E2+RC
-RGH25CAE3R1049.5EZBPII+KK/E2+RC
-RGH25CAE3R1119.5EZ0PII+ZZ/E2+RC
-RGH25CAE7R1021.5ZBSPIII+KK/E2+RC
-RGH25CAE7R1091.5EZ0SPIII+ZZ/E2+RC
+RGH25CA2R1007.5Z0HII+ZZ/E2+RC
+RGH25CA2R1077.5ZBHII+KK/E2+RC
+RGH25CA3R1000ZBPII
+RGH25CA3R1049.5ZBPII+KK/E2+RC
+RGH25CA3R1119.5Z0PII+ZZ/E2+RC
+RGH25CA4R1021.5ZBSPIII+KK/E2+RC
+RGH25CA4R1091.5Z0SPIV+ZZ/E2+RC
+RGH25CA4R4000ZAP
 RGH25CAZ0H+DD/E2
 RGH25CAZ0H+E2
 RGH25CAZAP+DD/E2
@@ -53,6 +57,7 @@ RGH30HA+DD
 RGH30HA+KK
 RGH30HA+ZZ
 RGH30HA1R1000ZBP
+RGH30HA4R2000ZBPX
 RGH35CA
 RGH35CA+DD
 RGH35CA+KK
@@ -67,6 +72,7 @@ RGH45CA+DD
 RGH45CA+KK
 RGH45CA+ZZ
 RGH45CA1R570ZAP+KK/E2+RC
+RGH45CA4R1500ZBP
 RGH45HA
 RGH45HA+DD
 RGH45HA+KK
@@ -93,7 +99,7 @@ RGH65HA1R1270ZAP
 RGR15R1000
 RGR15R160
 RGR20R1000
-RGR20R640EH+RC
+RGR20R640H+RC
 RGR25R100
 RGR25R1000
 RGR25R1010
@@ -105,6 +111,7 @@ RGR30R1020
 RGR35R1000
 RGR35R1000H
 RGR45R1000
+RGR45R3982.5
 RGR45R570P
 RGR55R1000
 RGR55R780
@@ -128,11 +135,11 @@ RGW25CC
 RGW25CC+DD
 RGW25CC+KK
 RGW25CC+ZZ
-RGW25CC1R100
+RGW25CC1R160
 RGW25CC1R4000
 RGW25CC1R640ZAP+DD
 RGW25CC2R640ZAH
-RGW25CCEZAP+ZZ
+RGW25CC3R1000ZAPII
 RGW25HC
 RGW25HC+DD
 RGW25HC+KK
@@ -151,7 +158,8 @@ RGW35CC+DD
 RGW35CC+KK
 RGW35CC+ZZ
 RGW35CC1R840ZAP
-RGW35CC2R240
+RGW35CC2R400
+RGW35CC3R1000ZAP+DD
 RGW35HC
 RGW35HC+DD
 RGW35HC+KK
@@ -183,6 +191,8 @@ RGW65HC+DD
 RGW65HC+KK
 RGW65HC+ZZ
 RGW65HC1R1270ZAP
+RGW65HC4R1270ZAP
+RGW65HC4R2000ZBP
 
 !RGH20CC  # RGH is mounted from the top only: RGH20CA (p.166 lists RGH-CA / RGH-HA)
 !RGW20CA  # RGW has mounting code C (top or bottom): RGW20CC (p.168 lists RGW-CC / RGW-HC)
@@ -206,3 +216,15 @@ RGW65HC1R1270ZAP
 !RGH25CA+ZZ/KK  # choose one dust-protection code, without repeated accessories (p.152)
 !RGH25CA+E2/E2  # choose one dust-protection code, without repeated accessories (p.152)
 !RGH25CA1R640+UNKNOWN  # accessories must be ZZ, DD, KK, E2 or RC (model number p.152-153)
+!RGH25CAE1R640  # special block E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard block without E
+!RGW25CCEZAP+ZZ  # special block E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard block without E
+!RGR20R640EH  # special rail E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard rail without E
+!RGH25CA1R640EZAP  # special rail E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard rail without E
+!RGH25CA5R2000  # 5 blocks on one rail is not modeled: the designs cover 1 to 4 blocks
+!RGH25CA100R1063.5  # 100 blocks on one rail is not modeled: the designs cover 1 to 4 blocks
+!RGH25CA4R400  # the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: order fewer blocks or a longer rail (grease fitting G, p.166, 168)
+!RGW65HC4R700ZAP  # the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: order fewer blocks or a longer rail (grease fitting G, p.166, 168)
+!RGH25CA1R640ZAPI  # a single rail has no numeral: order RGH25CA1R640ZAP (p.152)
+!RGH25CA1R640ZAPI+ZZ  # a single rail has no numeral: order RGH25CA1R640ZAP+ZZ (p.152)
+!RGH25CA2R640ZAPM  # the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)
+!RGH25CA2R640ZAPD  # the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)

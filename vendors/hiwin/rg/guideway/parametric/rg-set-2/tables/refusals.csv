@@ -21,3 +21,15 @@ RGH25CA1R640HIIII,matched rails require canonical Roman numerals (p.152)
 RGH25CA+ZZ/KK,"choose one dust-protection code, without repeated accessories (p.152)"
 RGH25CA+E2/E2,"choose one dust-protection code, without repeated accessories (p.152)"
 RGH25CA1R640+UNKNOWN,"accessories must be ZZ, DD, KK, E2 or RC (model number p.152-153)"
+RGH25CAE1R640,"special block E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard block without E"
+RGW25CCEZAP+ZZ,"special block E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard block without E"
+RGR20R640EH,"special rail E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard rail without E"
+RGH25CA1R640EZAP,"special rail E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard rail without E"
+RGH25CA5R2000,5 blocks on one rail is not modeled: the designs cover 1 to 4 blocks (p.152)
+RGH25CA100R1063.5,100 blocks on one rail is not modeled: the designs cover 1 to 4 blocks (p.152)
+RGH25CA4R400,"the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: order fewer blocks or a longer rail (p.152; grease fitting G, p.166, 168)"
+RGW65HC4R700ZAP,"the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: order fewer blocks or a longer rail (p.152; grease fitting G, p.166, 168)"
+RGH25CA1R640ZAPI,a single rail has no numeral: order RGH25CA1R640ZAP (p.152)
+RGH25CA1R640ZAPI+ZZ,a single rail has no numeral: order RGH25CA1R640ZAP+ZZ (p.152)
+RGH25CA2R640ZAPM,"the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)"
+RGH25CA2R640ZAPD,"the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)"

@@ -35,8 +35,6 @@ def bore_rim_height(part, body, y, center=False):
     Taking the line from the recipe avoids duplicating its slope/run formula.
     """
     commands, env = configured(part)
-    if part.n_blocks == 100:
-        body = 'Block 1'  # Pattern instances share the seed profile.
     side = 'left' if y < 0 else 'right'
     name = (body+' rail channel drawn clearance' if center else
             body+' '+side+' flange underside drawn slope')

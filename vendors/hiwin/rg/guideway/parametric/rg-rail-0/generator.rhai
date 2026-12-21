@@ -57,7 +57,8 @@ fn resolve(fields) {
  require_valid(!rejected, "Rail length must be 100 through 4000 mm (pp.153,165)");
  let consumed = digits.len();
  let suffix = tail.sub_string(consumed);
- if suffix.starts_with("E") { suffix = suffix.sub_string(1); }
+ let special_rail = suffix.starts_with("E");
+ require_modeled(!special_rail, "special rail E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard rail without E");
  if suffix.starts_with("H") || suffix.starts_with("P") { suffix = suffix.sub_string(1); }
  let rejected = suffix != "" && suffix != "+RC";
  require_valid(!rejected, "Rail accuracy is H or P; accessory is RC only (p.153)");

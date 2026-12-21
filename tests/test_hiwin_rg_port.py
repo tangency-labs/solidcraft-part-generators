@@ -536,8 +536,17 @@ class RGRailGrammarProperties(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'maximum.*p.165'):
                 rg.parse(f'RGR25R{length}')
 
-    def test_block_count_is_not_limited_by_illustration_spacing(self):
-        self.assertEqual(rg.parse('RGH15CA100R160').n_blocks, 100)
+    def test_one_to_four_blocks_are_modeled_and_more_are_refused(self):
+        for count in (1, 2, 3, 4):
+            self.assertEqual(rg.parse(f'RGH25CA{count}R1000').n_blocks, count)
+            self.assertTrue((DIRECTORY/'parametric'/f'rg-set-{count}'/f'rg-set-{count}.recipe.json').is_file())
+        for count in (5, 7, 100):
+            with self.assertRaises(rg.NotModelled) as raised:
+                rg.parse(f'RGH25CA{count}R4000')
+            self.assertEqual(str(raised.exception),
+                             f'{count} blocks on one rail is not modeled: the designs cover 1 to 4 blocks (p.152)')
+        for gone in ('rg-set-7', 'rg-set-100'):
+            self.assertFalse((DIRECTORY/'parametric'/gone).exists())
 
 class RGBlockAssemblyProperties(unittest.TestCase):
     def test_fixture_contract(self):
@@ -627,8 +636,8 @@ class RGSampleFieldCoverage(unittest.TestCase):
             ('mount', {None, 'A', 'C'}), ('load', {None, 'C', 'H'})):
             with self.subTest(field=field):
                 self.assertEqual({getattr(p, field) for p in parts}, expected)
-        for marker in ('special block', 'special rail'):
-            self.assertTrue(any(any(marker in note for note in p.notes) for p in parts))
+        self.assertEqual({p.n_blocks for p in parts if p.kind == 'set'}, {1, 2, 3, 4})
+        self.assertTrue(any(p.rail_length % 1 for p in parts))
         options = {t for p in parts for t in (p.options or '').replace('/', '+').split('+')}
         self.assertTrue({'ZZ', 'DD', 'KK', 'E2', 'RC'} <= options)
 
@@ -675,18 +684,9 @@ class RGAssemblyBodyNames(unittest.TestCase):
             commands = json.loads(recipe.read_text())['commands']
             names = {c['params'].get('body_name') for c in commands
                      if c['command'] == 'solid.box'}
-            if count == 100:
-                patterns = [c['params'] for c in commands
-                            if c['command'] == 'solid.pattern.rectangular'
-                            and 'bodies' in c['params']]
-                self.assertEqual(len(patterns), 4)
-                self.assertTrue(all(p['count1'] == '100' for p in patterns))
-                self.assertTrue(all(p['spacing1'] == 'block_length+10' for p in patterns))
-                self.assertTrue(all(p['bodies'][0] in {
-                    c['params'].get('body_name') for c in commands} for p in patterns))
-                self.assertLess(recipe.stat().st_size, 200*1024)
-            else:
-                self.assertTrue({f'Block {i+1}' for i in range(count)} <= names)
+            self.assertTrue({f'Block {i+1}' for i in range(count)} <= names)
+            self.assertNotIn('Block %d' % (count+1), names)
+            self.assertNotIn('block_length+10', recipe.read_text())
 
     def test_accuracy_c_is_rejected_before_roman_suffix(self):
         for path in (DIRECTORY/'parametric').glob('rg-set-*/generator.rhai'):
@@ -844,7 +844,7 @@ class RGFittingDatum(unittest.TestCase):
                 part = rg.parse(code if count == 1 else code+'2R1000')
                 bodies = []
                 for i in range(count):
-                    center = 0 if count == 1 else 500+(i-.5)*(b['L']+10)
+                    center = 0 if count == 1 else 500+(i-.5)*(b['L']+rg.block_gap(part.series, part.size, part.load))
                     bodies += [dict(name=f'Block {i+1}', bbox=dict(
                         min=[center-b['L1']/2, -b['W']/2, b['H1']],
                         max=[center+b['L1']/2, b['W']/2, b['H']])),
@@ -1033,27 +1033,6 @@ class RGEntryAudit(unittest.TestCase):
                     self.assertEqual(entry_errors(root) == [], valid)
             (root/'src/verify.py').unlink()
             self.assertEqual(entry_errors(root), ['Missing entry verify:check'])
-
-
-class RGPatternInstanceNames(unittest.TestCase):
-    def test_opaque_names_are_sorted_by_measured_position(self):
-        RGIndependentRows.setUpClass()
-        check = RGIndependentRows.check
-        suffixes = ('', ' front end envelope (appearance, approximate)',
-                    ' rear end envelope (appearance, approximate)',
-                    ' grease fitting (appearance, approximate)')
-        bodies = [dict(name='Rail')]
-        for suffix in suffixes:
-            for i in (2, 0, 1):
-                bodies.append(dict(name=f'Block 1{suffix} copy {i}',
-                                   bbox=dict(min=[i*100, 0, 0], max=[i*100+20, 1, 1])))
-        aliases = check.patterned_names(dict(bodies=bodies), 3)
-        for suffix in suffixes:
-            for i in range(3):
-                self.assertEqual(aliases[f'Block {i+1}'+suffix],
-                                 f'Block 1{suffix} copy {i}')
-        with self.assertRaises(ValueError):
-            check.patterned_names(dict(bodies=bodies[:-1]), 3)
 
 
 class RGPackageLimits(unittest.TestCase):
@@ -1362,3 +1341,77 @@ class RGRealReplySelection(unittest.TestCase):
                     ledge['centroid'][2] += .5
                     split['centroid'][2] += .5
                     self.assertEqual(check.side_depths(box, faces, side)[0], t-.5)
+
+
+class RGOfferedCodes(unittest.TestCase):
+    """Codes the catalog does not sell, or that cannot exist, are refused (S17 pp.152-153, 165-168)."""
+
+    def refused(self, code, exception=ValueError):
+        with self.assertRaises(exception) as raised:
+            rg.parse(code)
+        return str(raised.exception)
+
+    def test_special_block_and_rail_are_refused(self):
+        for code in ('RGH25CAE', 'RGH25CAE1R640', 'RGW25CCEZAP+ZZ', 'RGH25CAE1R1035.5EZ0+ZZ/E2+RC'):
+            self.assertEqual(self.refused(code, rg.NotModelled), rg.SPECIAL_BLOCK)
+        for code in ('RGR20R640EH+RC', 'RGR20R640E', 'RGH25CA1R640EZAP', 'RGW25CC2R1000EZAP'):
+            self.assertEqual(self.refused(code, rg.NotModelled), rg.SPECIAL_RAIL)
+        self.assertIn('special block E', rg.SPECIAL_BLOCK)
+        self.assertIn('special rail E', rg.SPECIAL_RAIL)
+
+    def test_blocks_must_fit_the_rail_with_their_fittings(self):
+        import math
+        for key, G in rg._GREASE.items():
+            series, size, load = key
+            mount = 'A' if series == 'RGH' else 'C'
+            base = f'{series}{size}{load}{mount}'
+            L = rg.block_dims(series[2], size, load, mount)['L']
+            gap = rg.block_gap(*key)
+            self.assertGreaterEqual(gap, G + 5)          # a fitting never reaches the next block
+            for count in (1, 2, 3, 4):
+                need = math.ceil((count*L + (count-1)*gap + 2*G)*10 + 1e-6)/10     # shortest rail in 0.1 mm steps
+                if need >= rg.MIN_LEN and need + .5 <= rg.MAX_LEN:
+                    exact = f'{base}{count}R{need:.1f}'.replace('.0', '')
+                    self.assertEqual(rg.parse(exact).n_blocks, count)
+                if need - .5 >= rg.MIN_LEN and need - .5 < count*L + (count-1)*gap + 2*G:
+                    short = f'{base}{count}R{need - .5:.1f}'.replace('.0', '')
+                    self.assertTrue(self.refused(short).startswith(
+                        'the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail'))
+
+    def test_the_100_blocks_example_does_not_fit(self):
+        self.assertIn('do not fit on the rail', self.refused('RGH25CA4R400'))
+        self.assertIn('not modeled', self.refused('RGH25CA100R1063.5Z0UPIV+ZZ/E2+RC'))
+
+    def test_single_rail_has_no_numeral(self):
+        self.assertEqual(self.refused('RGH25CA1R640ZAPI'),
+                         'a single rail has no numeral: order RGH25CA1R640ZAP (p.152)')
+        self.assertEqual(self.refused('RGW25CC2R1000ZBPI+ZZ'),
+                         'a single rail has no numeral: order RGW25CC2R1000ZBP+ZZ (p.152)')
+        self.assertEqual(self.refused('RGH25CA1R640I'), 'a single rail has no numeral: order RGH25CA1R640 (p.152)')
+
+    def test_rg_has_no_material_letter_in_the_numeral(self):
+        for letter in 'MLCD':
+            self.assertEqual(self.refused(f'RGH25CA2R1000ZAP{letter}'),
+                             'the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)')
+        for numeral in ('II', 'III', 'IV', 'V', 'VI', 'IX', 'X'):
+            self.assertEqual(rg.parse(f'RGH25CA2R1000ZAP{numeral}').n_blocks, 2)
+
+    def test_decimal_lengths_stay(self):
+        self.assertEqual(rg.parse('RGR45R3982.5').rail_length, 3982.5)
+
+    def test_readers_carry_the_same_messages(self):
+        sets = [p for p in (DIRECTORY/'parametric').glob('rg-set-*/generator.rhai')]
+        self.assertEqual(len(sets), 4)
+        for path in sets:
+            source = path.read_text()
+            for message in (rg.SPECIAL_BLOCK, rg.SPECIAL_RAIL,
+                            'the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)',
+                            'a single rail has no numeral: order ',
+                            'blocks on one rail is not modeled: the designs cover 1 to 4 blocks (p.152)',
+                            'the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: '
+                            'order fewer blocks or a longer rail (p.152; grease fitting G, p.166, 168)'):
+                self.assertIn(message, source, path.parent.name)
+        self.assertIn(rg.SPECIAL_RAIL, (DIRECTORY/'parametric/rg-rail-0/generator.rhai').read_text())
+        self.assertIn(rg.SPECIAL_BLOCK, (DIRECTORY/'parametric/rg-block-1/generator.rhai').read_text())
+        for path in sets:
+            self.assertIn('(grease + 5.0)', path.read_text())

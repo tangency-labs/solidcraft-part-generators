@@ -90,6 +90,7 @@ fn resolve(fields) {
  let tail = code.sub_string(7);
  let special_block = "NONE";
  if tail.starts_with("E") { special_block = "E"; tail = tail.sub_string(1); }
+ require_modeled(special_block == "NONE", "special block E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard block without E");
  let digits = "";
  for ch in tail.chars() {
  let digit = ch.to_string();
@@ -128,6 +129,7 @@ fn resolve(fields) {
  let consumed = number.len();
  tail = tail.sub_string(consumed);
  if tail.starts_with("E") { special_rail = "E"; tail = tail.sub_string(1); }
+ require_modeled(special_rail == "NONE", "special rail E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard rail without E");
  }
  let preload = "NONE";
  for candidate in ["Z0","ZA","ZB"] {
@@ -145,6 +147,8 @@ fn resolve(fields) {
  require_valid(!rejected, "accuracy class C does not exist for RG; use H, P, SP or UP (p.152)");
  let matched = "NONE";
  if assembly && tail != "" && is_roman_head(tail) {
+ let kept = code.len() - tail.len();
+ let prefix = code.sub_string(0, kept);
  matched = "";
  let roman = is_roman_head(tail);
  while roman {
@@ -154,6 +158,10 @@ fn resolve(fields) {
  roman = is_roman_head(tail);
  }
  canonical_matched(matched);
+ let letters = matched.contains("M") || matched.contains("L") || matched.contains("C") || matched.contains("D");
+ require_valid(!letters, "the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)");
+ let single = matched == "I";
+ require_valid(!single, "a single rail has no numeral: order " + prefix + tail + " (p.152)");
  }
  let dust = "NONE";
  let accessory = "NONE";

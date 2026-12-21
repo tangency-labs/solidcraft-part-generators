@@ -33,9 +33,9 @@ def block_suffixes():
                 for sep, token in zip(separators, group[1:]):
                     tail += sep+token
                 accessories['+'+tail] = dust if dust in group else ''
-    for special, preload, precision in product(('', 'E'), ('', 'Z0', 'ZA'), ('', 'H', 'P')):
+    for preload, precision in product(('', 'Z0', 'ZA'), ('', 'H', 'P')):
         for accessory, dust in sorted(accessories.items()):
-            suffix = special+preload+precision+accessory
+            suffix = preload+precision+accessory
             yield [suffix or 'NONE', dust or 'NONE']
 
 

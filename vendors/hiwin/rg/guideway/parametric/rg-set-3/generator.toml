@@ -12,7 +12,7 @@ ordering_code = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9+/.]" }
 [[template]]
 pattern = "{series}{ordering_code}"
 
-[rows."RGH25CAE3R1049.5EZBPII+KK/E2+RC"]
+[rows."RGH25CA3R1000ZBPII"]
 source = "S17"
 page = "152-168"
 status = "needs_review"

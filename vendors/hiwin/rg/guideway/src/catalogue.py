@@ -45,6 +45,7 @@ RAILS = {}
 for _r in read_csv(DATA / "rails.csv"):
     RAILS[_r["size"]] = dict(WR=num(_r["WR"]), HR=num(_r["HR"]), D=num(_r["D"]), h=num(_r["h"]), d=num(_r["d"]), P=num(_r["P"]),
                              Es=num(_r["Es"]), bolt=_r["bolt"])
+_GREASE = {(_r["series"], _r["size"], _r["load"]): num(_r["G"]) for _r in read_csv(DATA / "supplement.csv")}   # grease fitting G, p.166 / p.168
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 MAX_LEN = num(_PARAMS["max_len"])      # Table 2-9-29
 MIN_LEN = num(_PARAMS["min_len"])      # Table 2-9-2: rail length 100 ~ 4000
@@ -127,6 +128,35 @@ def _size(size):
     if size not in RAILS:
         raise CodeError(f"RG size {size}: catalog sizes are {', '.join(SIZES)} (p.152-153)")
 
+MAX_BLOCKS = 4          # the designs model 1, 2, 3 and 4 blocks on one rail
+GAP_BEYOND_G = 5.0      # mm: the gap between neighboring blocks is the fitting length G plus this; a drawing choice, not a catalog value
+SPECIAL_BLOCK = ("special block E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, "
+                 "so it is not modeled; order the standard block without E")
+SPECIAL_RAIL = ("special rail E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, "
+                "so it is not modeled; order the standard rail without E")
+
+def block_gap(series, size, load):
+    """Gap between neighboring blocks: the grease fitting length G of the block plus GAP_BEYOND_G, so a fitting never reaches the next block."""
+    return _GREASE[(series, size, load)] + GAP_BEYOND_G
+
+def _fit(series, size, load, count, block_length, rail_length):
+    """The ordered blocks, the gap between them and a grease fitting G beyond each outer block must fit the rail."""
+    G = _GREASE[(series, size, load)]
+    if count * block_length + (count - 1) * (G + GAP_BEYOND_G) + 2 * G > rail_length:
+        raise CodeError("the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: "
+                        "order fewer blocks or a longer rail (p.152; grease fitting G, p.166, 168)")
+
+def _numeral(m, c):
+    """Matched-rail numeral (p.152): a single rail has none; RG has no material letter, so only I, V and X occur."""
+    roman = m['rails'].upper()
+    if not re.fullmatch(r'M*(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})', roman):
+        raise CodeError('matched rails require canonical Roman numerals (p.152)')
+    if any(ch in 'MLCD' for ch in roman):
+        raise CodeError('the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)')
+    if roman == 'I':
+        fixed = re.sub(r"\s+", "", (c[:m.start('rails')] + c[m.end('rails'):]).upper())
+        raise CodeError(f'a single rail has no numeral: order {fixed} (p.152)')
+
 def _rail_mount(rm):
     if rm.upper() == "T":
         raise NotModelled("RGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalog prints no tapped-hole "
@@ -181,10 +211,12 @@ def parse(code: str) -> RgSet:
             raise CodeError('a rail ordered alone allows RC only after + (model number p.153)')
         _size(size)
         _rail_checks(size, length)
+        if m["erail"]:
+            raise NotModelled(SPECIAL_RAIL)
         prec = _precision(m["prec"], ("H", "P"), "a rail ordered alone (interchangeable rail)")
         r = RAILS[size]
         n, E = holes_for(length, r["P"], r["Es"])
-        notes = ["E: special rail (non-standard), modeled as standard"] if m["erail"] else []
+        notes = []
         return RgSet(code=code, kind="rail", series="RGR", size=size, load=None, mount=None, rail_mount=rm, n_blocks=0,
                      rail_length=length, holes=n, end_distance=E, preload=None, precision=prec, dust=None,
                      options=m["opt"], block=None, rail=r, notes=notes)
@@ -193,21 +225,24 @@ def parse(code: str) -> RgSet:
         size = m["size"]
         _size(size)
         b, dust = _block(m, size)
+        if m["eblock"]:
+            raise NotModelled(SPECIAL_BLOCK)
         length = float(m["length"]); rm = _rail_mount(m["rm"])
         _rail_checks(size, length)
+        if m["erail"]:
+            raise NotModelled(SPECIAL_RAIL)
         prec = _precision(m["prec"], ("H", "P", "SP", "UP"), "a rail with blocks (non-interchangeable set)")
         r = RAILS[size]
         n, E = holes_for(length, r["P"], r["Es"])
         if m['rails']:
-            roman = m['rails'].upper()
-            if not re.fullmatch(r'M*(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})', roman):
-                raise CodeError('matched rails require canonical Roman numerals (p.152)')
+            _numeral(m, c)
         nb = int(m["n"])
         if nb < 1:
             raise CodeError("a set has at least one block (the digit before R is the number of blocks per rail; p.152)")
+        if nb > MAX_BLOCKS:
+            raise NotModelled(f"{nb} blocks on one rail is not modeled: the designs cover 1 to {MAX_BLOCKS} blocks (p.152)")
+        _fit("RG" + m["kind"].upper(), size, m["load"].upper(), nb, b["L"], length)
         notes = []
-        if m["erail"]: notes.append("E: special rail (non-standard), modeled as standard")
-        if m["eblock"]: notes.append("E: special block, modeled as standard")
         return RgSet(code=code, kind="set", series="RG" + m["kind"].upper(), size=size, load=m["load"].upper(),
                      mount=m["mount"].upper(), rail_mount=rm, n_blocks=nb, rail_length=length, holes=n, end_distance=E,
                      preload=(m["preload"] or "").upper() or None, precision=prec, dust=dust,
@@ -217,12 +252,14 @@ def parse(code: str) -> RgSet:
         size = m["size"]
         _size(size)
         b, dust = _block(m, size)
+        if m["eblock"]:
+            raise NotModelled(SPECIAL_BLOCK)
         pre = (m["preload"] or "").upper() or None
         if pre == "ZB":
             raise CodeError("the interchangeable block form has preload Z0 or ZA only (model number, p.152); ZB belongs to a set "
                             "(non-interchangeable)")
         prec = _precision(m["prec"], ("H", "P"), "an interchangeable block")
-        notes = ["E: special block, modeled as standard"] if m["eblock"] else []
+        notes = []
         return RgSet(code=code, kind="block", series="RG" + m["kind"].upper(), size=size, load=m["load"].upper(),
                      mount=m["mount"].upper(), rail_mount=None, n_blocks=1, rail_length=0.0, holes=0, end_distance=0.0,
                      preload=pre, precision=prec, dust=dust, options=m["opt"], block=b, rail=RAILS[size], notes=notes)
@@ -241,4 +278,3 @@ def parse(code: str) -> RgSet:
     raise CodeError(f"{code!r}: expected a set RG<H|W><size><C|H><A|C><n>R<length>[Z0|ZA|ZB][H|P|SP|UP], e.g. RGH20CA2R1000ZAH, "
                     "a rail RGR<size>R<length>, e.g. RGR25R1240, or a block RGW25CC")
 
-BLOCK_GAP = 10.0    # mm between neighbouring blocks on one rail: an illustration choice, not a catalog value

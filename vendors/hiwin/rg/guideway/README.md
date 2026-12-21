@@ -9,9 +9,14 @@ Status: needs review. Not made, endorsed or checked by HIWIN.
 
 All 30 printed block rows and SS (default), ZZ, DD and KK lengths are
 represented by 120 configuration rows. Rail lengths span 100-4000 mm;
-nonstandard end distances follow p.165. Assemblies support explicit counts
-1, 2, 3, 7 and 100. E, E2, RC, preload, precision and matched-rail suffixes
-carry metadata; only dust options change the block envelope.
+nonstandard end distances follow p.165 (decimal lengths such as 3,982.5 mm
+stay). Assemblies support 1, 2, 3 and 4 blocks per rail. The ordered blocks,
+the gap between them (the grease fitting length G plus 5 mm, so a fitting never
+reaches the next block) and a fitting G beyond each outer block must fit the
+rail, or the code is refused. E2, RC, preload, precision and matched-rail
+numerals carry metadata; only dust options change the block envelope. A single
+rail has no numeral (RGH25CA1R640ZAP, not RGH25CA1R640ZAPI); II and above use I, V
+and X only.
 
 `codes.txt` selects configuration rows, every rail size, length endpoints and
 option examples. Python tests exercise the full suffix grammar and computed
@@ -36,16 +41,17 @@ step, not a hole. RGH p.166 instead labels all six blind holes 6-M×l;
 all six retain printed l depth.
 
 End-component transverse envelopes, grease fitting shapes, port diameters and
-depths and 10 mm block spacing are appearance, approximate. Seals, roller
+depths and the block spacing are appearance, approximate. Seals, roller
 block raceways and thread helices are not modeled.
 
 ## Out of scope
 
 RGL, RGS and RGF body types and bottom-mounted T rails are refused. Stainless
 codes, unsupported precision/preload combinations, unknown accessories and
-counts outside the explicit recipes are refused with catalog-specific rules.
-E, E2 and RC special geometry is not modeled. No additional part types are
-claimed by the design templates.
+more than 4 blocks per rail are refused with catalog-specific rules.
+The special block or rail E has no printed dimensions and is refused. E2 and RC
+special geometry is not modeled. No additional part types are claimed by the
+design templates.
 
 T is checked at both RGH side steps and at the full-width intercepts of the
 RGW outer ledges. RGW T1 nominal thread depth remains a GAP. Side setback (1% of W) and RGW land span (0.125 W before the side setback) and slope run (0.125 W) are appearance, approximate from the catalog outline. W is the

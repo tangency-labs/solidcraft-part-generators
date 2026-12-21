@@ -90,6 +90,7 @@ fn resolve(fields) {
  let tail = code.sub_string(7);
  let special_block = "NONE";
  if tail.starts_with("E") { special_block = "E"; tail = tail.sub_string(1); }
+ require_modeled(special_block == "NONE", "special block E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard block without E");
  let digits = "";
  for ch in tail.chars() {
  let digit = ch.to_string();
@@ -128,6 +129,7 @@ fn resolve(fields) {
  let consumed = number.len();
  tail = tail.sub_string(consumed);
  if tail.starts_with("E") { special_rail = "E"; tail = tail.sub_string(1); }
+ require_modeled(special_rail == "NONE", "special rail E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard rail without E");
  }
  let preload = "NONE";
  for candidate in ["Z0","ZA","ZB"] {
@@ -145,6 +147,8 @@ fn resolve(fields) {
  require_valid(!rejected, "accuracy class C does not exist for RG; use H, P, SP or UP (p.152)");
  let matched = "NONE";
  if assembly && tail != "" && is_roman_head(tail) {
+ let kept = code.len() - tail.len();
+ let prefix = code.sub_string(0, kept);
  matched = "";
  let roman = is_roman_head(tail);
  while roman {
@@ -154,6 +158,10 @@ fn resolve(fields) {
  roman = is_roman_head(tail);
  }
  canonical_matched(matched);
+ let letters = matched.contains("M") || matched.contains("L") || matched.contains("C") || matched.contains("D");
+ require_valid(!letters, "the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)");
+ let single = matched == "I";
+ require_valid(!single, "a single rail has no numeral: order " + prefix + tail + " (p.152)");
  }
  let dust = "NONE";
  let accessory = "NONE";
@@ -236,12 +244,21 @@ fn resolve(fields) {
  let center_depth = height-rail_height;
  values["center_depth"] = center_depth.to_string();
  }
+ if assembly {
+ let too_many = count > 4;
+ require_modeled(!too_many, count.to_string() + " blocks on one rail is not modeled: the designs cover 1 to 4 blocks (p.152)");
+ let block_len = tnum("dimensions", key, "block_length");
+ let grease = tnum("dimensions", key, "aux_g");
+ let needed = count.to_float() * block_len + (count.to_float() - 1.0) * (grease + 5.0) + 2.0 * grease;
+ let rejected = needed > length;
+ require_valid(!rejected, "the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: order fewer blocks or a longer rail (p.152; grease fitting G, p.166, 168)");
+ }
  let metadata = #{ part_number: code, preload: preload, accuracy: accuracy,
  dust: dust, accessories: accessory, special_block: special_block, special_rail: special_rail,
  matched_rails: matched, block_count: count.to_string(), block_type: kind, load_class: load };
- let rejected = !assembly || count != 7;
+ let rejected = !assembly || count != 4;
  require_modeled(!rejected, "code belongs to another design (p.152)");
- #{ configuration: "RGH25CAE7R1049.5EZBPII+KK/E2+RC", parameters: values, properties: metadata }
+ #{ configuration: "RGH25CA4R1021.5ZBSPIII+KK/E2+RC", parameters: values, properties: metadata }
 }
 fn fields(configuration, parameters) {
  let code = configuration.to_string();
