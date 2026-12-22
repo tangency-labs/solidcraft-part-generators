@@ -270,6 +270,12 @@ Most parts after the first are a new row in a design that already exists. The de
     The overlay becomes informational; dimension and spec checks still apply.
   - `dimensions(code, section, drawing)`: one row per dimension, with its tier, the printed value, the value measured on the
     drawing, ours, and the tolerance.
+  - `views(code, build)`, optional: the views the catalog page draws, made from the measured faces and edges of the built part with
+    `runtime/proof/views.py` (the MISUMI stepped shaft's is the example), with a dimension line for every printed letter at the feature it
+    ends at on the page. `views.rows` turns the same measured points into the rows of `dimensions`. Pick each feature by its place among the
+    measured faces, never as the one nearest to the printed value, and test that moving any dimensioned face by 0.1 mm fails a row.
+  - `records(code)`, optional: `{name: command}` for replies that `build.json` lacks (another body's faces and edges, `model.threads`);
+    they are read back as `build["records"][name]`.
   - `independent(code, section, build)`: values the source publishes that the design was **not built from**. Examples:
     - extrusions: area, mass per metre, second moments of area;
     - bearings: the published mass, or the envelope against a second table;

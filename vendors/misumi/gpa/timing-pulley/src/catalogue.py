@@ -2,7 +2,7 @@
 
 Source (every number is in data/*.csv, each row citing sources.toml):
   - S1: MISUMI FA catalog 2019 US, p.1340 "High Torque Timing Pulleys, 2GT Type" (GPA)
-Printed and modeled: number of teeth, pitch diameter P.D., outside diameter O.D., body diameter E, flange diameter F, the nominal belt
+Printed and modeled: number of teeth, pitch diameter P.D., outside diameter O.D., flange shoulder diameter E, flange diameter F, the nominal belt
 width (the table's A, and W = A + 2 x 1.65), the flange thickness t1.0 and the shaft bore d for the A shape with the H (round hole)
 specification. Not printed as a dimensioned shape, so appearance only (data/appearance.csv, never checked): the tooth profile (a plain
 cylinder at O.D.) and the slanted flange rim. The B shape (with a hub), the tapped, keyed, stepped and counterbored bores, the inch

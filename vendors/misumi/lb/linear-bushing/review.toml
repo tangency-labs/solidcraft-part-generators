@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+commit = "ba02406a6b30cbda3373a45eedc87780a6512c44"
 sources_hash = "sha256:52362531c2feec1243839d2da8eb20d160318538ae33af98a14635a272fa6251"
-method = "Rendered pp.374, 375, 376 and 379 from the manufacturer's PDFs and read the page images at up to 7x scale. Typed every table cell from the images before comparing, then compared that transcription by script with all 1409 value cells of the dimension, rating, tolerance, accuracy, material and type tables and with every dimension row; checked the typed numbers against the PDF text. Read each drawing to see which feature each letter ends at. Read pp.392-403 for the 60 names in out_of_scope_types.csv. Recomputed the 26 derived groove positions. Four rows were wrong and are corrected. No geometry was built and no design was run."
+method = "Rendered pp.374, 375, 376 and 379 from the manufacturer's PDFs and read the page images at up to 7x scale. Typed every table cell from the images before comparing, then compared that transcription by script with all 1409 value cells of the dimension, rating, tolerance, accuracy, material and type tables and with every dimension row; checked the typed numbers against the PDF text. Read each drawing to see which feature each letter ends at. Read pp.392-403 for the 60 names in out_of_scope_types.csv. Recomputed the 26 derived groove positions. Four rows were wrong and are corrected. No geometry was built and no design was run. Second look at 0.1.3 (not by the corrector): wrote the letter-to-feature list from the p.379 image first, read H and W of all 15 sizes from the page, and measured the square flange view on the page vectors: flats at 24.82 pt and corner arcs at about 29.2 to 30.5 pt from the center, a generic drawing whose H, W, P.C.D. and D agree with the dr 25 row within 5 %. Read the recipe, reader and checker. No geometry was built."
 
 [[row]]
 id = 1
@@ -4783,8 +4783,8 @@ note = "p.379 single flange table, dr 3, L (overall length): page reads 10 mm."
 
 [[row]]
 id = 1728
-verdict = "agree"
-note = "p.379 single flange table, dr 3, H (flange diameter): page reads 19 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 19 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1729
@@ -4838,8 +4838,8 @@ note = "p.379 single flange table, dr 4, L (overall length): page reads 12 mm."
 
 [[row]]
 id = 1739
-verdict = "agree"
-note = "p.379 single flange table, dr 4, H (flange diameter): page reads 20 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 20 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1740
@@ -4893,8 +4893,8 @@ note = "p.379 single flange table, dr 5, L (overall length): page reads 15 mm."
 
 [[row]]
 id = 1750
-verdict = "agree"
-note = "p.379 single flange table, dr 5, H (flange diameter): page reads 25 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 25 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1751
@@ -4948,8 +4948,8 @@ note = "p.379 single flange table, dr 6, L (overall length): page reads 19 mm."
 
 [[row]]
 id = 1761
-verdict = "agree"
-note = "p.379 single flange table, dr 6, H (flange diameter): page reads 28 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 28 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1762
@@ -5003,8 +5003,8 @@ note = "p.379 single flange table, dr 8, L (overall length): page reads 24 mm."
 
 [[row]]
 id = 1772
-verdict = "agree"
-note = "p.379 single flange table, dr 8, H (flange diameter): page reads 32 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 32 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1773
@@ -5058,8 +5058,8 @@ note = "p.379 single flange table, dr 10, L (overall length): page reads 29 mm."
 
 [[row]]
 id = 1783
-verdict = "agree"
-note = "p.379 single flange table, dr 10, H (flange diameter): page reads 40 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 40 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1784
@@ -5113,8 +5113,8 @@ note = "p.379 single flange table, dr 12, L (overall length): page reads 30 mm."
 
 [[row]]
 id = 1794
-verdict = "agree"
-note = "p.379 single flange table, dr 12, H (flange diameter): page reads 42 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 42 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1795
@@ -5168,8 +5168,8 @@ note = "p.379 single flange table, dr 13, L (overall length): page reads 32 mm."
 
 [[row]]
 id = 1805
-verdict = "agree"
-note = "p.379 single flange table, dr 13, H (flange diameter): page reads 43 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 43 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1806
@@ -5223,8 +5223,8 @@ note = "p.379 single flange table, dr 16, L (overall length): page reads 37 mm."
 
 [[row]]
 id = 1816
-verdict = "agree"
-note = "p.379 single flange table, dr 16, H (flange diameter): page reads 48 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 48 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1817
@@ -5283,8 +5283,8 @@ note = "p.379 single flange table, dr 20, L (overall length): page reads 42 mm."
 
 [[row]]
 id = 1828
-verdict = "agree"
-note = "p.379 single flange table, dr 20, H (flange diameter): page reads 54 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 54 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1829
@@ -5343,8 +5343,8 @@ note = "p.379 single flange table, dr 25, L (overall length): page reads 59 mm."
 
 [[row]]
 id = 1840
-verdict = "agree"
-note = "p.379 single flange table, dr 25, H (flange diameter): page reads 62 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 62 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1841
@@ -5403,8 +5403,8 @@ note = "p.379 single flange table, dr 30, L (overall length): page reads 64 mm."
 
 [[row]]
 id = 1852
-verdict = "agree"
-note = "p.379 single flange table, dr 30, H (flange diameter): page reads 74 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 74 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1853
@@ -5463,8 +5463,8 @@ note = "p.379 single flange table, dr 35, L (overall length): page reads 70 mm."
 
 [[row]]
 id = 1864
-verdict = "agree"
-note = "p.379 single flange table, dr 35, H (flange diameter): page reads 82 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 82 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1865
@@ -5523,8 +5523,8 @@ note = "p.379 single flange table, dr 40, L (overall length): page reads 80 mm."
 
 [[row]]
 id = 1876
-verdict = "agree"
-note = "p.379 single flange table, dr 40, H (flange diameter): page reads 96 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 96 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1877
@@ -5583,8 +5583,8 @@ note = "p.379 single flange table, dr 50, L (overall length): page reads 100 mm.
 
 [[row]]
 id = 1888
-verdict = "agree"
-note = "p.379 single flange table, dr 50, H (flange diameter): page reads 116 mm."
+verdict = "corrected"
+note = "p.379 H, page reads 116 mm: agrees with data/flange_single_sizes.csv. H is the diameter across the flange, and on the square flange view the four corners are arcs of that diameter, outside flats W apart. 0.1.3 cuts the corners so; the checker measures the corner cylinder's diameter."
 
 [[row]]
 id = 1889

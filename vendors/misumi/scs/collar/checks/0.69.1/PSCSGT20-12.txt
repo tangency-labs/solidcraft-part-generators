@@ -21,6 +21,12 @@ PASS      counterbore diameter               spec         9  got     9.0000  +-1
 PASS      d1 top                             spec       5.5  got     5.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 5.5 to 5.5 mm
 PASS      d2 top                             spec       9.5  got     9.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 9.5 to 9.5 mm
 PASS      t top                              spec       5.4  got     5.4000  +-1e-07  [US337 2019 US p.337] Printed bounds 5.4 to 5.4 mm
+PASS      d2 seat walls left                 spec       9.5  got     9.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 9.5 to 9.5 mm
+PASS      d2 seat mouth left                 spec       9.5  got     9.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 9.5 to 9.5 mm
+PASS      d2 seat walls right                spec       9.5  got     9.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 9.5 to 9.5 mm
+PASS      d2 seat mouth right                spec       9.5  got     9.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 9.5 to 9.5 mm
+PASS      d2 seat walls top                  spec       9.5  got     9.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 9.5 to 9.5 mm
+PASS      d2 seat mouth top                  spec       9.5  got     9.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 9.5 to 9.5 mm
 PASS      third hole offset                  spec        16  got    16.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 16.0 to 16.0 mm
 PASS      chamfer outer bottom radial        spec       0.5  got     0.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 0.5 to 0.5 mm
 PASS      chamfer outer bottom axial         spec       0.5  got     0.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 0.5 to 0.5 mm
@@ -38,4 +44,4 @@ GAP       surface roughness, unmarked faces  spec     25 um  got          -     
 PASS      inserted closed bodies             spec         1  got          1           [US337 2019 US p.337]
 PASS      slit walls clamp side              spec       yes  got        yes           [US337 2019 US p.337]
 PASS      no slit walls third-hole side      spec       yes  got        yes           [US337 2019 US p.337]
-35/35 passed, 4 declared gaps (GAP rows: shown, not counted)
+41/41 passed, 4 declared gaps (GAP rows: shown, not counted)

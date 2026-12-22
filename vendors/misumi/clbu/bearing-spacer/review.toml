@@ -1,0 +1,43 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog reviewer"
+author = "Ray"
+date = "2026-12-22"
+commit = "b4f5da804e56b415d0f874396d386dfa45dc96d7"
+sources_hash = "sha256:eac61aeaebd8213a38a2f3b1d43704956edd3a198013036feeafc2c9dd8d2a06"
+method = "Independent page image reading recorded locally before implementation inspection; scripted PDF table and availability comparison; static reader-to-profile trace; synthetic measurement regression tests. No SolidCraft build or person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1064: all 49 rows compared by positioned PDF text with tools/table-check: d, D, merged L minimum/maximum, Ds and bearing row keys agree. Ds is a parenthesized reference end-face diameter, not a shaft diameter."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1064: d ends at bore walls (+0.1 to +0.3); D at outside cylinder (-0.3 to -0.1); L at axial end planes (negative -0.1 to 0, positive 0 to +0.1). Recipe rows use d+0.2 and D-0.2; nominal L is permitted, including altered tolerance. Checker reads cylinder radii and body bounds, not recipe parameters. Swapped diameter regression rejects both small and large cases."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1064: C0.5 leader ends at outer rim bevel, on both ends. Six-point profile revolves about X: bore radius inner_d/2, outside outer_d/2, rim outer_d/2-C, axial bevel legs C. Checker measures both legs from circular edges and requires bore edges at both end planes. No bore chamfer. Surface roughness remains an explicit gap."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1064: all 588 material/length availability cells compared with PDF text; two stainless 25-31 cells are blank and conservatively refused. All yes bands are contiguous; longest-band reader therefore preserves every printed acceptance interval. Tests exercise all 49 sizes and eight types at acceptance boundaries with equal Python/Rhai messages."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1064: eight inner-ring types agree with material and surface treatment table; outer-ring types are explicitly refused. No finish thickness inferred."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1065: example CLBU10-17-33.5 and alteration CLBU10-17-26.3-LKC agree. LKC length limits -0.02 to 0; UKC 0 to +0.02. Opposite tolerance sides refused by both readers. B and T in alteration example headings do not supply extra geometric dimensions."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1064: short-length note permits C0.2 or less for L below 3; choice 0.2 is disclosed. Checker accepts positive chamfer up to 0.2 and rejects zero or oversized chamfers."
+

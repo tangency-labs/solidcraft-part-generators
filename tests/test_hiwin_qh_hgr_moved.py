@@ -71,7 +71,10 @@ class MovedHgrRailTests(unittest.TestCase):
         self.assertEqual((manifest['parameters']['relief_extension']['min'],
                           manifest['parameters']['relief_extension']['max']), (1, 1))
         at_default = '\n'.join(line for line in recipe.split('\n')
-                               if '"name": "relief_extension"' not in line)
+                               if '"name": "relief_extension"' not in line
+                               and '"name": "shape_revision"' not in line)
+        # 0.2.0: a held rail keeps shape revision 1 (it has no block ports either way).
+        at_default = at_default.replace('if(ge(shape_revision, 2), -cap_half-2 mm, cap_half-2)', 'cap_half-2')
         at_default = at_default.replace('h1-relief_extension', 'h1-1').replace(
             '(body_top-body_bot)*relief_extension/', '(body_top-body_bot)/')
         self.assertEqual(hashlib.sha256(at_default.encode()).hexdigest(), QH_016_RECIPE_SHA256)
@@ -88,6 +91,10 @@ class MovedHgrRailTests(unittest.TestCase):
                 if name in ('square_params', 'flange_params'):
                     # Block reliefs only: the parameter set to 1, the literal 0.1.6 used.
                     self.assertEqual(new[name].replace('    params.relief_extension = "1";\n', ''), old[name])
+                elif name == 'build':
+                    # 0.2.0 passes the newest shape revision for blocks only, never for a rail.
+                    block = new[name][new[name].index('        params.shape_revision'):new[name].index('        if order.kind == "block"')]
+                    self.assertEqual(new[name].replace(block, ''), old[name])
                 elif name == 'resolve':
                     # 0.1.8 refuses new QHR codes before anything else is read.
                     refusal = new[name][new[name].index('    if code.starts_with("QHR")'):new[name].index('    let groups')]

@@ -1,7 +1,7 @@
 """Drawing-free Markdown from hand-made proof rows, with no PDF or browser."""
 import os, sys, tempfile, unittest
 from pathlib import Path
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 from unittest.mock import patch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 pdfvec = ModuleType('runtime.proof.pdfvec')
@@ -32,6 +32,15 @@ class PublicProof(unittest.TestCase):
                              meta or {}, 'tools/proof TEST-20 --public')
         self.assertEqual(p, self.gen / 'PROOF-TEST-20.md')
         return p.read_text()
+
+    def test_views_are_committed_without_the_source_picture(self):
+        (self.proof / 'source-side.png').write_bytes(b'vendor drawing')
+        view = SimpleNamespace(name='side', source='source-side.png', svg=lambda: ('<svg/>', 560, 100))
+        with patch.object(public.render, 'svg_png', side_effect=lambda svg, path, *a: (path.write_bytes(b'ours'), path)[1]):
+            text = public.write(self.gen, self.proof, self.b, self.props, None, [], [], [], {}, 'cmd', [view]).read_text()
+        self.assertIn('shots/proof-test-20-view-side.png', text)
+        self.assertEqual(sorted(p.name for p in (self.gen / 'shots').iterdir()), ['proof-test-20-section.png', 'proof-test-20-view-side.png'])
+        self.assertTrue(all(p.read_bytes() == b'ours' for p in (self.gen / 'shots').iterdir()))
 
     def test_dimensions_formatting_escaping_and_unknown(self):
         text = self.write(rows=[dict(item='width|depth', tier=1, printed=2, drawing=9, ours=2.125,

@@ -61,6 +61,24 @@ pp.1028 (B, BR) and 1032 (FL, MFL).
 `ZZ` is the double shield and is required. Refused: any series the catalog does not print for that type (the refusal names
 the printed list), the stainless SB, SBR, SFL and SMFL, single shielded, rubber sealed and open types.
 
+## misumi.bgb.bearing-housing
+
+`{type}{bearing}{seal}-{h}[-{alteration}]` with one bearing and `{type}{bearing}{seal}-{T}-{h}[-{alteration}]` with two, for example
+`BGBK6000ZZ-30`, `BGBW6000ZZ-25-30` or `BGLF6000ZZ-30-KKC`. Source: MISUMI FA catalog 2019 US, pp.1004 (BGBK, BGBF), 1005 (BGBW, BGBWF, BGBWT)
+and 991 (BGLK, BGLF).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BGBK, BGBF, BGBW, BGLK and BGLF, each with B, nothing, A, SA or S; BGBWF with B or nothing; BGBWT with B, nothing or A | the type tables |
+| bearing | 27 numbers, 623 to 6206, where the Available Types table has a dot for the type | the Available Types tables |
+| seal | ZZ, VV or DD; VV not for 623, 624, 605 and 606 | the Part Number tables |
+| T | BGBW and BGBWF: two listed values per bearing; BGBWT: whole mm in Range(1) or Range(2) | p.1005 |
+| h | BGBK, BGBW and BGLK: listed values; the others: whole mm in the printed range | the Part Number tables |
+| alteration | none, KKC (BGBF, BGBWF and BGLF types) or NA | Alterations |
+
+Refused: KCC (the page does not show the edges), KKC on the h selectable and BGBWT types, two alterations on one code. Numbers are written as
+printed, without leading zeros.
+
 ## misumi.lmu.linear-bushing
 
 `{type}{dr}`, for example `LMU8` or `LMUW8`. Source: MISUMI FA catalog 2019 US, p.375 (the right page of the 374-375 PDF).
@@ -128,3 +146,22 @@ Refused as not modeled, with the page: GE .. ES above d 40, ES-2RS, ES-2LS, ESL 
 
 Refused: any size the catalog does not print for that suffix (the refusal names the printed list), including `GE5C`, the heavy-duty
 GEH series and the sealed versions.
+
+## misumi.sfa.stepped-shaft
+
+`{type}{D}-{L}-F{F}-P{P}[-M{M}][-T{T}][-N{N}][-LKC]` for a stepped shaft, for example `SFAH20-400-F25-P16-M10-T20`, and `{type}{D}-{L}[-NWC]` for a
+shaft with retaining ring grooves, for example `SFAR20-300`. Source: MISUMI FA catalog 2019 US, pp.246 (one end stepped), 250 (both ends
+stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). The type decides which letters follow; none is optional.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | the 77 types in the generator's README | pp.246, 250, 254, 272 |
+| D | stepped 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40, 50 (black chrome up to 30); grooves 3, 4, 5, 6, 8, 10, 12, 13, 15, 16, 18, 20, 25, 30 (f8 types from 6) | ordering tables |
+| L | whole mm in the range of D; 0.1 mm steps with LKC; black chrome up to 500. Stepped: shoulder to shoulder or end. Grooves: between the inner groove walls | ordering tables, pp.247, 251, 255 |
+| F, T | whole mm, 2 to P x 5 (g6, D up to 30) or P x 4; F + L + T at most the printed Y | pp.246, 250, 254 |
+| P | whole mm in the range of D and tolerance class; M + 3 at most P | pp.246, 250, 254 |
+| M, N | the coarse threads printed for D; N3 at D12, D13 and D15 for g6 types only; N x 3 at most L when only the plain end is tapped | pp.246, 250, 254 |
+| LKC | stepped shafts with D - P above 2 | pp.247, 251, 255 |
+| NWC | no groove at the right end | p.272 |
+
+Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.

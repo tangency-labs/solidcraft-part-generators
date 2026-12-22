@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+commit = "ba02406a6b30cbda3373a45eedc87780a6512c44"
 sources_hash = "sha256:77c102e8e761dc1434ad23a94744901eb79a4d73450d2575ff1049b0cc18cbfb"
-method = "Rendered the vector pages 307 and 308 and read the page images: all five size tables, the type tables, the notes and the drawings. Typed the readings into a separate table and compared every value in data/ and every dimension row with it by script. Followed each dimension letter to its feature on the drawing. Checked the type names in not_modeled_types.csv against pp.302-306, 309 and 312: the three clamp lever types are on p.312, not p.313, and that citation was corrected. No dimension changed. Not verified: the ordering-code lookups in refused.csv (no page is cited). No geometry was built."
+method = "Rendered the vector pages 307 and 308 and read the page images: all five size tables, the type tables, the notes and the drawings. Typed the readings into a separate table and compared every value in data/ and every dimension row with it by script. Followed each dimension letter to its feature on the drawing. Checked the type names in not_modeled_types.csv against pp.302-306, 309 and 312: the three clamp lever types are on p.312, not p.313, and that citation was corrected. No dimension changed. Not verified: the ordering-code lookups in refused.csv (no page is cited). No geometry was built. Second look at 0.1.2 (not by the corrector): wrote the letter-to-feature list from the p.307 image first, re-read the C column of the three size tables, and measured the standard drawing on the page vectors: the slit walls stop on the bore circle; W, L and S agree with the D 16 row at 0.746 pt/mm (D within 4 %) and the slit width is 2.0 mm at that scale. The wide drawing was compared as an image. Read the recipe, reader and checker. No geometry was built."
 
 [[row]]
 id = 1
@@ -213,8 +213,8 @@ note = "p.307, SHST D5: column counterbore depth l reads 3.5."
 
 [[row]]
 id = 42
-verdict = "agree"
-note = "p.307, SHST D5: column C reads 1.5."
+verdict = "corrected"
+note = "p.307: column C reads 1.5. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 43
@@ -283,8 +283,8 @@ note = "p.307, SHST D6: column counterbore depth l reads 3.5."
 
 [[row]]
 id = 56
-verdict = "agree"
-note = "p.307, SHST D6: column C reads 1.5."
+verdict = "corrected"
+note = "p.307: column C reads 1.5. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 57
@@ -353,8 +353,8 @@ note = "p.307, SHST D8: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 70
-verdict = "agree"
-note = "p.307, SHST D8: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 71
@@ -423,8 +423,8 @@ note = "p.307, SHST D10: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 84
-verdict = "agree"
-note = "p.307, SHST D10: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 85
@@ -493,8 +493,8 @@ note = "p.307, SHST D12: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 98
-verdict = "agree"
-note = "p.307, SHST D12: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 99
@@ -563,8 +563,8 @@ note = "p.307, SHST D13: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 112
-verdict = "agree"
-note = "p.307, SHST D13: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 113
@@ -633,8 +633,8 @@ note = "p.307, SHST D15: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 126
-verdict = "agree"
-note = "p.307, SHST D15: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 127
@@ -703,8 +703,8 @@ note = "p.307, SHST D16: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 140
-verdict = "agree"
-note = "p.307, SHST D16: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 141
@@ -773,8 +773,8 @@ note = "p.307, SHST D18: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 154
-verdict = "agree"
-note = "p.307, SHST D18: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 155
@@ -843,8 +843,8 @@ note = "p.307, SHST D20: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 168
-verdict = "agree"
-note = "p.307, SHST D20: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 169
@@ -913,8 +913,8 @@ note = "p.307, SHST D25: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 182
-verdict = "agree"
-note = "p.307, SHST D25: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 183
@@ -983,8 +983,8 @@ note = "p.307, SHST D30: column counterbore depth l reads 9."
 
 [[row]]
 id = 196
-verdict = "agree"
-note = "p.307, SHST D30: column C reads 3."
+verdict = "corrected"
+note = "p.307: column C reads 3. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 197
@@ -1053,8 +1053,8 @@ note = "p.307, SHST D35: column counterbore depth l reads 9."
 
 [[row]]
 id = 210
-verdict = "agree"
-note = "p.307, SHST D35: column C reads 3."
+verdict = "corrected"
+note = "p.307: column C reads 3. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 211
@@ -1123,8 +1123,8 @@ note = "p.307, SHST D40: column counterbore depth l reads 9."
 
 [[row]]
 id = 224
-verdict = "agree"
-note = "p.307, SHST D40: column C reads 3."
+verdict = "corrected"
+note = "p.307: column C reads 3. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 225
@@ -1193,8 +1193,8 @@ note = "p.307, SHST D50: column counterbore depth l reads 13."
 
 [[row]]
 id = 238
-verdict = "agree"
-note = "p.307, SHST D50: column C reads 3."
+verdict = "corrected"
+note = "p.307: column C reads 3. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 256
@@ -1383,8 +1383,8 @@ note = "p.307, Wide SHST D8: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 293
-verdict = "agree"
-note = "p.307, Wide SHST D8: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 295
@@ -1483,8 +1483,8 @@ note = "p.307, Wide SHST D10: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 314
-verdict = "agree"
-note = "p.307, Wide SHST D10: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 316
@@ -1593,8 +1593,8 @@ note = "p.307, Wide SHST D12: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 337
-verdict = "agree"
-note = "p.307, Wide SHST D12: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 339
@@ -1703,8 +1703,8 @@ note = "p.307, Wide SHST D13: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 360
-verdict = "agree"
-note = "p.307, Wide SHST D13: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 362
@@ -1808,8 +1808,8 @@ note = "p.307, Wide SHST D15: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 382
-verdict = "agree"
-note = "p.307, Wide SHST D15: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 384
@@ -1913,8 +1913,8 @@ note = "p.307, Wide SHST D16: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 404
-verdict = "agree"
-note = "p.307, Wide SHST D16: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 406
@@ -2018,8 +2018,8 @@ note = "p.307, Wide SHST D20: column counterbore depth l reads 9."
 
 [[row]]
 id = 426
-verdict = "agree"
-note = "p.307, Wide SHST D20: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 428
@@ -2123,8 +2123,8 @@ note = "p.307, Wide SHST D25: column counterbore depth l reads 9."
 
 [[row]]
 id = 448
-verdict = "agree"
-note = "p.307, Wide SHST D25: column C reads 2."
+verdict = "corrected"
+note = "p.307: column C reads 2. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 450
@@ -2228,8 +2228,8 @@ note = "p.307, Wide SHST D30: column counterbore depth l reads 9."
 
 [[row]]
 id = 470
-verdict = "agree"
-note = "p.307, Wide SHST D30: column C reads 3."
+verdict = "corrected"
+note = "p.307: column C reads 3. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 472
@@ -2328,8 +2328,8 @@ note = "p.307, Wide SHST D35: column counterbore depth l reads 9."
 
 [[row]]
 id = 491
-verdict = "agree"
-note = "p.307, Wide SHST D35: column C reads 3."
+verdict = "corrected"
+note = "p.307: column C reads 3. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 493
@@ -2428,8 +2428,8 @@ note = "p.307, Wide SHST D40: column counterbore depth l reads 9."
 
 [[row]]
 id = 512
-verdict = "agree"
-note = "p.307, Wide SHST D40: column C reads 3."
+verdict = "corrected"
+note = "p.307: column C reads 3. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 513
@@ -2528,8 +2528,8 @@ note = "p.307, Wide SHST D50: column counterbore depth l reads 13."
 
 [[row]]
 id = 532
-verdict = "agree"
-note = "p.307, Wide SHST D50: column C reads 3."
+verdict = "corrected"
+note = "p.307: column C reads 3. Agrees with data/. The slit walls end on the bore circle in the drawing, with no notch below the bore (D 3 and D 4 alone have the deeper slit). 0.1.2 draws it so; the checker finds floor faces below the bore center itself and expects none for this size."
 
 [[row]]
 id = 533
