@@ -2,14 +2,14 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "aa1eac7d129c967ba7cbc042068bec94dbf0939e"
-sources_hash = "sha256:514533df405d50a33afcacef8a6e3e7c27e68f2a18c6aefad3a1cd29501341b1"
-method = "Rendered pages 2378, 2388, 2389 and 2390 (three cited PDFs, pinned sha256 match) and enlarged the CB, BCB and FB drawings; the SFB drawing was read on the page render. Read every cell of data/screws.csv, data/types.csv and data/appearance.csv and all length lists as images, then compared the drawing letters with the recipes and the checker. No geometry was built."
+commit = "f0edb1c011479a41807f94eaf408d2d7fb609051"
+sources_hash = "sha256:a03cca2d291d052d723ae030ae046b6908688369107c2693cd56dbe56fb1c5ef"
+method = "Second read, of rows 1, 4, 7, 10 and 14 as corrected in version 0.1.4. Rendered pages 2378, 2388, 2389 and 2390 from the cited PDFs (sha256 equal to sources.toml), enlarged the four drawings and the four dimension tables, and followed each extension line to the feature it ends at. Transcribed the tables from the images and compared them by script with data/screws.csv, the 17 recipe rows and the parameter defaults; read the recipe sketches and src/check.py for the feature each value drives or measures. The drawings are schematic, so their proportions were measured only to judge the shape. Rows 2, 3, 5, 6, 8, 9, 11, 12 and 13 keep the verdict and note of the first read of the same day: their items, data/types.csv and every older column of data/screws.csv are byte-identical to that read, and the length lists and headers were looked at again on the same renders. No geometry was built."
 
 [[row]]
 id = 1
-verdict = "disagree"
-note = "p.2378: all A, E and B numbers for M2 to M8 match. The letters were assigned to the wrong features: E ends at the head top and the seat (head height), B at two opposite flats of the hexagon (socket). The item text is corrected, but the cb-screw recipe still takes head_h from B and socket_af from E, and src/check.py checks it the same way, so every CB code is wrong (CB3-12: head 2.5 and socket 3, printed 3 and 2.5). Fix: head_h = E, socket_af = B in the six config rows, the parameter defaults and the checker. Version 0.1.4 makes this correction; the row needs a new independent look."
+verdict = "agree"
+note = "p.2378, all 18 values for M2 to M8 match. On the enlarged drawing the E lines end at the head top and at the bearing face under the head, B at two opposite vertical flats of the hexagon in the end view, A at the outside of the head. In the recipe head_h = E sets the head top at x = -E with the seat at x = 0, and socket_af = B is the distance between two opposite sides of the hexagon; all six rows and the defaults (CB2) agree. src/check.py measures E from the head top to x = 0, where it also requires the seat face, and B between the flats. The drawn chamfer on the head's top edge has no size and is not modeled."
 
 [[row]]
 id = 2
@@ -23,8 +23,8 @@ note = "p.2378 prints 4137 Alloy Steel (M2-M12), Black Oxide, 38~43 HRC min. (M2
 
 [[row]]
 id = 4
-verdict = "disagree"
-note = "p.2388: all A, E and B numbers for M3 to M8 match. On the enlarged drawing E is the head height and B the hexagon in the end view; the item text is corrected. The bcb-screw recipe and src/check.py still swap them, so every BCB code is wrong (BCB3: head 2 and socket 1.65, printed 1.65 and 2). Same fix as row 1. The printed minimum socket depth C is then missed at M3 and M6 by the 0.6 ratio (0.99 against 1.04, 1.98 against 2.08). Version 0.1.4 makes this correction; the row needs a new independent look."
+verdict = "agree"
+note = "p.2388, all 20 values A, E, B and C (Min.) for M3 to M8 match; the BCB table was read, not the SBCB table beside it. E ends at the flat head top and the bearing face, B at two opposite flats in the end view, C at the head top and the end of the straight hexagon, before the drill point. In the recipe head_h = E, socket_af = B and the cut depth socket_depth = C, taken from the head top; all five rows and the defaults (BCB3) agree. src/check.py measures E, B and the socket floor against C as a minimum. The neck d and its length e are printed and stated as not modeled."
 
 [[row]]
 id = 5
@@ -38,8 +38,8 @@ note = "p.2388 BCB table: 4137 Alloy Steel, 34~44 HRC min., Black Oxide, 10.9. d
 
 [[row]]
 id = 7
-verdict = "disagree"
-note = "p.2389: A, E and B numbers for M4 and M5 match. On the enlarged drawing E is the cone height and B the hexagon; the item text is corrected. The flat-screw recipe and src/check.py still swap them, so FB4 and FB5 codes are wrong. Same fix as row 1. Version 0.1.4 makes this correction; the row needs a new independent look."
+verdict = "agree"
+note = "p.2389, all 6 values for M4 and M5 match; the FB table was read, not the flanged BCBFB table beside it. E ends at the head top and at the corner where the cone meets the shank, B at two opposite flats, A at the sharp top edge. In the recipe the cone runs from A/2 at x = -E to the shank at x = 0 and socket_af = B; both rows and the defaults (FB4) agree. src/check.py measures E, B and A. The printed 45 degrees is not met by a straight cone through the printed A, E and M: it gives 41.0 degrees (FB4) and 41.8 (FB5). The drawing shows no cylindrical land, and the angle is stated as not modeled."
 
 [[row]]
 id = 8
@@ -53,8 +53,8 @@ note = "p.2389 FB table: 4137 Alloy Steel, 32~39 HRC min., Black Oxide, 10.9 Equ
 
 [[row]]
 id = 10
-verdict = "disagree"
-note = "p.2390: A min., A max., E (Max.) and B (Nominal) for M2 to M5 match. E is the cone height and B the hexagon; the item text is corrected. With E as the height the maximum head gives the printed 45 degrees exactly, (6.72 - 3)/2 = 1.86. The recipe and src/check.py still swap E and B, and E_kind max then belongs to the head height, so SFB and PACK-SFB codes are wrong. Same fix as row 1. Version 0.1.4 makes this correction; the row needs a new independent look."
+verdict = "agree"
+note = "p.2390, all 16 values A min., A max., E (Max.) and B (Nominal) for M2, M3, M4 and M5 match. E ends at the head top and at the corner where the cone meets the shank, B at two opposite flats. The recipe has head_d = A max., head_h = E and socket_af = B in all four rows, and src/check.py measures the same features, A within the printed range. The cone is 45.0 degrees at M3, M4 and M5 as printed, but 39.8 degrees at M2 (PACK-SFB2), where (4.0 - 2)/2 = 1.0 and E is 1.2; the angle is stated as not modeled."
 
 [[row]]
 id = 11
@@ -73,5 +73,5 @@ note = "p.2390: 304 Stainless Steel or Equivalent and A2-50 Equivalent for SFB a
 
 [[row]]
 id = 14
-verdict = "corrected"
-note = "Appearance. The row said that no socket depth is printed; p.2388 prints C (Min.) for BCB, which the drawing dimensions from the head top to the end of the straight socket. The row and data/appearance.csv now say so. The other shapes have no printed size; the 45 degree cone angle is printed and stated as not modeled. Version 0.1.4 makes this correction; the row needs a new independent look."
+verdict = "agree"
+note = "Appearance. No page dimensions a socket depth for CB, FB, SFB or PACK-SFB; C on p.2388 is the only one, and BCB is drawn to it (row 4). The recipes use 0.6 of the head height, which the drawings support in kind (about 0.57 of E on the CB drawing, 0.78 on the FB drawing). Dome: on the drawing the flat top is about 0.65 of the head radius and the curve stands at about 0.95 of it at half the head height; the model has 0.6 and 1.0. The cone is straight from A to the shank, as drawn. All are stated as approximate and none is checked."
