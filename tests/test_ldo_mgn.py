@@ -2,12 +2,14 @@
 import importlib.util
 import itertools
 import json
-import math
 from pathlib import Path
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
+import rhai_reader
+
 GEN = ROOT / 'vendors/ldo/mgn/rail-set'
 DESIGN = GEN / 'parametric/ldo-mgn-set'
 spec = importlib.util.spec_from_file_location('ldo_mgn_catalogue', GEN / 'src/catalogue.py')
@@ -17,39 +19,18 @@ spec.loader.exec_module(ldo)
 
 
 def reader(code, caps=False):
-    """Mirror generator.rhai from its generated tables only."""
-    from runtime import fieldtemplate
-    from runtime.table import read_csv
-    rails = {r['size']: r for r in read_csv(DESIGN / 'tables/rails.csv')}
-    blocks = {r['key']: r for r in read_csv(DESIGN / 'tables/blocks.csv')}
-    match = fieldtemplate.load(DESIGN).match(code)
-    if match is None:
+    """Run the design's own generator.rhai (tests/rhai_reader.py)."""
+    design = rhai_reader.readers(GEN)['ldo-mgn-set']
+    found = design.templates.match(code)
+    if found is None:
         raise ValueError('no template matches')
-    f = match[1]
-    series, size, block = f['series'], f['size'], f['block_type']
-    if caps:
-        raise ValueError("the LDO drawings show no bolt caps")
-    if size not in ('9', '12'):
-        raise ValueError(f"{series}{size}{block}: LDO publishes drawings for MGN9 and MGN12, C and H carriages only")
-    if series == 'SLR' and block != 'H':
-        raise ValueError("LDO lists its stainless SLR rails with H carriages only")
-    preload = f.get('preload') or ''
-    if preload and (series != 'SLR' or preload not in ('Z0', 'Z1')):
-        raise ValueError("LDO names preload Z0 or Z1 on SLR rails only; the MGN drawings print one light-clearance preload")
-    if f.get('blocks', 1) != 1:
-        raise ValueError("LDO lists one carriage per rail (1R)")
-    length = float(f['rail_mm'])
-    rail = rails[size]
-    if length > float(rail['max_len']):
-        raise ValueError(f"this generator builds {series}{size} rails up to {int(float(rail['max_len']))} mm; LDO prints no maximum")
-    holes = math.floor((length - 2 * float(rail['Es'])) / float(rail['P'])) + 1
-    if holes < 1:
-        raise ValueError("the rail must hold at least one mounting hole")
-    if float(blocks[size + block]['L']) > length:
-        raise ValueError("the carriage is longer than the rail")
-    end = (length - (holes - 1) * float(rail['P'])) / 2
-    number = ('LDO-' if series == 'MGN' else '') + f"{series}{size}{block}-1R-{f['rail_mm']}{preload}"
-    return number, size + block, length, holes, end
+    design.operations, design.matched = 0, found[0]
+    try:
+        reply = design.call('resolve', {**found[1], 'options': {'caps': caps}})
+    except rhai_reader.Refused as refusal:
+        raise ValueError(refusal.message) from None
+    p = reply['parameters']
+    return reply['properties']['part_number'], reply['configuration'], p['rail_length'], p['hole_count'], p['end_distance']
 
 
 def python(code, caps=False):
@@ -104,9 +85,9 @@ class LdoMgn(unittest.TestCase):
     def test_reader_matches_parser(self):
         """Every grammar combination over the boundary lengths: same result, or the same refusal."""
         prefixes = ('', 'LDO-')
-        lengths = (1, 9, 10, 28, 29, 34, 35, 39, 40, 45, 46, 240, 300, 450, 1200, 1201, 2000, 2001)
+        lengths = (1, 28, 29, 34, 35, 39, 40, 45, 46, 227, 300, 1200, 1201, 2000, 2001, 10000)
         for prefix, series, size, block, count, length, preload, caps in itertools.product(
-                prefixes, ('SLR', 'MGN'), ('7', '9', '12', '15'), 'CH', ('', '1R-', '2R-'), lengths,
+                prefixes, ('SLR', 'SLRW', 'MGN'), ('7', '9', '12', '15'), 'CH', ('', '1R-', '2R-'), lengths,
                 ('', 'Z0', 'Z1', 'Z2'), (False, True)):
             code = f'{prefix}{series}{size}{block}-{count}{length}{preload}'
             try:
@@ -145,6 +126,32 @@ class LdoMgn(unittest.TestCase):
                     reader(words[0], caps)
             else:
                 self.assertEqual(python(words[0])[:4], reader(words[0])[:4], text)
+
+    def test_printed_stainless_names(self):
+        """Every size 9 and 12 name in LDO's bills of materials is accepted, C carriages included (S3, S4)."""
+        for code, key in (('SLR9C-1R-227Z1', '9C'), ('SLR12C-1R-235Z1', '12C'), ('LDO-SLR12H-350Z0', '12H'),
+                          ('LDO-SLR12H-400Z1', '12H'), ('LDO-SLR9H-350Z0', '9H'), ('LDO-SLR12H-300', '12H')):
+            self.assertEqual(python(code), reader(code), code)
+            self.assertEqual(python(code)[1], key)
+        a = ldo.parse('SLR9C-1R-227Z1')
+        self.assertEqual((a.code, a.holes, a.end_distance, a.block['L']), ('SLR9C-1R-227Z1', 11, 13.5, 28.9))
+
+    def test_printed_names_that_are_not_modeled(self):
+        for code in ('LDO-SLR7H-1R-150Z0', 'LDO-SLR15C-2R-250Z1', 'SLRW9C-1R-257Z1'):
+            for read in (python, reader):
+                with self.assertRaisesRegex(ValueError, 'not modeled', msg=code):
+                    read(code)
+
+    def test_spelling(self):
+        """The checker reads and refuses the same spellings as the design: no leading zeros, ASCII only, one separator."""
+        for code in ('SLR9H-1R-0450', 'SLR9H-01R-450', 'SLR09H-1R-450', '\u017fLR9H-1R-450', 'SLR9H-1R-\u0664\u0665\u0660',
+                     'SLR9H-1R450', 'SLR9H--450', 'LDO-MGNW9C-1R-257', 'SLR9H-1R-450  Z0', 'SLR9H-1R-100000'):
+            for read in (python, reader):
+                with self.assertRaises(ValueError, msg=code):
+                    read(code)
+        for code in ('slr9h-1r-450z0', ' SLR9H-1R-450Z0 ', 'SLR9H-1R-450 Z0', 'SLR 9 H-1R-450-Z0'):
+            self.assertEqual(python(code), reader(code), code)
+            self.assertEqual(python(code)[0], 'SLR9H-1R-450Z0')
 
     def test_rays_codes(self):
         a = ldo.parse('SLR9H-1R-450')
