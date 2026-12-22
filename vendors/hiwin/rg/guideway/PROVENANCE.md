@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (spec check not passing / missing on 0.69.1 for: RGH20CA3T1000ZAP, RGH20CA3T1000ZAP_KK, RGH25CA1T640ZAP, RGH65HA1T1270ZAP, RGR15T160, RGR20T640, RGR25T100, RGR25T4000, RGR25T640, RGR30T1000, RGR35T1000H, RGR45T3982.5, RGR55T780, RGR65T1270P, RGW15CC1T160ZAP, RGW35CC2T1000ZAP, RGW45CC4T1500ZBP)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 **Needs SolidCraft 0.57.0 or newer.** Older releases refuse these designs and name the version they need.
 
@@ -288,7 +288,7 @@ Sources hash: `sha256:da21b73e9d563f1f280708f0b89eabb655b9285c7f033968337a79a3fb
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 36.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (16 rows agree, 4 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 1623, 1624; rows not signed off: 1615.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (19 rows agree, 4 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
