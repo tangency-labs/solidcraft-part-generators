@@ -287,3 +287,13 @@ source_text = "printed table or drawing"
 page = "246, 250 and 254, the notes on bores that may go through"
 status = "approximate"
 note = "data/rules.csv pilot_depth, pilot_margin. The page uses M x 2.5 + 4 only as a warning; the depth of the bore is not printed."
+
+[[dimension]]
+id = 16
+item = "Stepped section chamfer C of 0.2 or less when D - P is 4 or less"
+value = ""
+source = ["S254"]
+source_text = "printed note"
+page = "254, note under the standard ordering table"
+status = "published"
+note = "data/rules.csv step_chamfer, step_chamfer_gap. An upper limit only; not modeled."
