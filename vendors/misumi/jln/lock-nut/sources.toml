@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "185e33e465cc1ae3eb1c6d5667a1806b94e67be23e87963238e054b61ed351a8"
+catalogue = "MISUMI FA catalog 2019 US: Lock Nuts / Toothed Lock Washers for Bearings"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1060.pdf"
+pages = "1060 (left page of the PDF); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "Thread M x pitch, D1, D2, B, d, S and T of the 11 sizes, No. 10 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1060 table, (1) Bearing Nut"
+status = "published"
+note = "data/sizes.csv; B, S and T are merged over several rows, read by the painted cell lines. d = D1 - 2 T in every row."
+
+[[dimension]]
+id = 2
+item = "Outer chamfer: 30 degrees from the end face, down to D2, on one end face only"
+value = "30"
+source = ["S1"]
+source_text = "drawing label"
+page = "1060 drawing (1) Bearing Nut, side view"
+status = "labelled"
+note = "data/drawing.csv; the axial leg is (D1 - D2)/2 x tan 30 degrees."
+
+[[dimension]]
+id = 3
+item = "Four slots, 90 degrees apart, through the whole thickness"
+value = "4"
+source = ["S1"]
+source_text = "drawing"
+page = "1060 drawing (1) Bearing Nut, front and side view"
+status = "labelled"
+note = "data/drawing.csv; S is the width of a slot, T its depth from D1, d the distance between opposite slot floors."
+
+[[dimension]]
+id = 4
+item = "Types and materials: JLN 1018 carbon steel or equivalent; JLNS 303 (No. 10 to 20) or 304 (No. 25 to 50) stainless steel"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1060 table above the drawings"
+status = "published"
+note = "data/types.csv, data/not_modeled.csv"
+
+[[dimension]]
+id = 5
+item = "Offered sizes and reference weight of the nut alone"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1060 table, Reference Weight (g), 1 Pcs. (1) Only"
+status = "published"
+note = "data/sizes.csv. The page has no availability dots: a size is offered in a material when its No. is listed and the type's own column prints a value. All 22 cells are filled."
+
+[[dimension]]
+id = 6
+item = "Part number form <type><No.>, for example JLN25; thread class JIS B 0211 6H (Class 2)"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "1060 Part Number Example and the note below the drawings"
+status = "published"
+note = "Read by the code reader."
+
+[[dimension]]
+id = 7
+item = "Thread drawn as a plain bore of diameter M"
+value = ""
+source = ["S1"]
+source_text = "appearance"
+page = "1060 table, M x Pitch"
+status = "approximate"
+note = "The core diameter is drawn but not printed. The bore chamfers, also drawn without a size, are left out."

@@ -76,7 +76,7 @@ class ReaderCoverage(unittest.TestCase):
                 self.assertEqual(str(error.exception), reason.strip())
             else:
                 valid.append(code)
-        self.assertLessEqual(len(valid), 200)
+        self.assertLessEqual(len(valid), 219)      # 200 of the cover and every through mounting row
         self.assertLessEqual(len(refused), 60)
         self.assertEqual(len(valid), len(set(valid)))
         printed = (slit_samples() + split_samples() + counterbored_samples() +
