@@ -8,7 +8,7 @@ jobs:
   tables:
     outputs:
       unavailable: ${{ steps.compare.outputs.unavailable }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,6 +64,6 @@ jobs:
     name: Catalog comparison
     needs: tables
     if: needs.tables.outputs.unavailable != 'true'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - run: echo "Catalog comparison completed."
