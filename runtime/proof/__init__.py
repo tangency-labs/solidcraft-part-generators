@@ -4,6 +4,7 @@ build.py    builds the code in SolidCraft through the generator's own package (g
             on the inserted part, reads the exact edges of a section face, takes screenshots
 section.py  exact section properties (area, centroid, second moments, section moduli) of a planar face from its edges
 drawing.py  the source drawing: fetches the vendor PDF into the local proof folder, reads one drawing's vector paths, scales them
+views.py    the catalog page's views of the built part, with a dimension line for every printed letter (hooks that define views())
 compare.py  outline distance between the drawing and the built section
 page.py     the proof page (one HTML file, local only: it shows the vendor's drawing)
 

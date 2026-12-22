@@ -7,6 +7,7 @@ PASS      seat face at x = 0                                    spec       yes  
 PASS      L length under the head                               spec        10  got    10.0000  +-0.005  [S2 2019 US p.2388] seat plane to tip
 PASS      M thread size (plain cylinder at the major diameter)  spec         8  got     8.0000  +-0.005  [S2 2019 US p.2388]
 PASS      hex socket flats                                      spec         6  got          6           [S2 2019 US p.2388]
+PASS      hex socket opens at the head top face                 spec       yes  got        yes           [S2 2019 US p.2388] the socket is in the head, not at the tip
 PASS      B across flats 0                                      spec         5  got     5.0000  +-0.005  [S2 2019 US p.2388]
 PASS      B across flats 1                                      spec         5  got     5.0000  +-0.005  [S2 2019 US p.2388]
 PASS      B across flats 2                                      spec         5  got     5.0000  +-0.005  [S2 2019 US p.2388]
@@ -14,5 +15,5 @@ PASS      B across flats 3                                      spec         5  
 PASS      B across flats 4                                      spec         5  got     5.0000  +-0.005  [S2 2019 US p.2388]
 PASS      B across flats 5                                      spec         5  got     5.0000  +-0.005  [S2 2019 US p.2388]
 PASS      C socket depth at least the printed minimum           spec       yes  got        yes           [S2 2019 US p.2388] measured 2.6000000000000005, printed minimum 2.6
-GAP       thread helix, chamfers, dome and cone shape           spec not printed  got          -           [S2 2019 US p.2388] appearance, approximate; never checked
-15/15 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       thread helix, chamfers and dome shape                 spec not printed  got          -           [S2 2019 US p.2388] appearance, approximate; never checked
+16/16 passed, 1 declared gap (GAP rows: shown, not counted)

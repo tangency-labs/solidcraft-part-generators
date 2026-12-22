@@ -1,6 +1,6 @@
 # HIWIN MG miniature rail sets
 
-Version 0.1.8 draft: MGN7/9/12/15 rails with one to four C or H blocks.
+Version 0.1.9: MGN7/9/12/15 rails with one to four C or H blocks.
 Source: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.78, 79, 81, 82, 85 and 88.
 Every data row in `data/` cites its page. No manufacturer CAD or images are included.
 
@@ -47,4 +47,4 @@ threads. Printed block and rail masses are declared gaps for that reason. Specia
 blocks and rails, multiple rails, accessories and MGW are refused. MGN2 and MGN3,
 also listed in the p.88 table, are not part of this version.
 
-This draft is not Checked. CI must generate the versioned checks and preview.
+CI builds and checks every code; see [PROVENANCE.md](PROVENANCE.md) for the level.

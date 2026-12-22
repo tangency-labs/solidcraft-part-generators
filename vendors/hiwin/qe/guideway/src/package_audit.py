@@ -73,6 +73,8 @@ def expression_errors(value, names):
         return []
     # A unit straight after a number, as in (1 mm), is not a parameter.
     value = re.sub(r'(?<=\d)\s+mm\b', '', value)
+    # The one conditional form there is: a shape revision (docs/designs.md).
+    value = value.replace('if(ge(shape_revision, ', 'shape_revision*(')
     return sorted(set(IDENTIFIER.findall(value)) - names)
 
 

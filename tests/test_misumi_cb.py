@@ -62,7 +62,7 @@ def python(code):
 
 
 def measurement(part):
-    """What inspect.measure and model.faces report for a screw built to `part`'s numbers."""
+    """What inspect.measure, model.faces and model.edges report for a screw built to `part`'s numbers."""
     a = part.A_max
     flat = part.part_type in ('FB', 'SFB', 'PACK-SFB')
     tip = part.length - part.E if flat else part.length
@@ -75,7 +75,19 @@ def measurement(part):
     for x in [-part.E, -part.E + depth, tip] + ([] if flat else [0]):      # head top, socket floor, tip, seat
         faces.append({'plane_normal': [1, 0, 0], 'centroid': [x, 0, 0]})
     body = {'closed': True, 'bbox': {'min': [-part.E, -a / 2, -a / 2], 'max': [tip, a / 2, a / 2]}}
-    return {'bodies': [body]}, faces
+    if not flat:
+        return {'bodies': [body]}, faces, [circle(a / 2, -part.E), circle(a / 2, 0), circle(part.size / 2, 0), circle(part.size / 2, tip)]
+    faces.append({'plane_normal': None, 'surface_type': 'cone', 'centroid': [-part.E / 2, 0, 0]})
+    top = -(a - part.size) / 2                    # 45 degrees to the axis: as long as it is wide
+    return {'bodies': [body]}, faces, [circle(a / 2, -part.E), circle(a / 2, top), circle(part.size / 2, 0), circle(part.size / 2, tip)]
+
+
+def circle(radius, x):
+    return {'start': [x, radius, 0], 'mid': [x, -radius, 0], 'end': [x, radius, 0]}
+
+
+def failures(check, part, reply):
+    return [r[1] for r in check.evaluate(part, *reply).rows if r[0] is False]
 
 
 class PrintedValues(unittest.TestCase):
@@ -194,6 +206,58 @@ class SpecCheck(unittest.TestCase):
         self.assertTrue([r for r in check.evaluate(flat, *measurement(bad)).rows if r[0] is False])
 
 
+class FlatHeadAndSocket(unittest.TestCase):
+    ANGLE = 'countersink included angle (degrees)'
+    OPENS = 'hex socket opens at the head top face'
+
+    def test_the_cone_is_measured_at_90_degrees(self):
+        check = load_check()
+        for code, rim in (('FB4-10', .3), ('FB5-10', .3), ('SFB3-6', 0), ('SFB4-10', 0), ('SFB5-10', 0), ('PACK-SFB2-6', .2)):
+            part = cat.parse(code)
+            rows = {r[1]: r for r in check.evaluate(part, *measurement(part)).rows}
+            with self.subTest(code=code):
+                self.assertTrue(rows[self.ANGLE][0])
+                self.assertAlmostEqual(part.E - (part.A_max - part.size) / 2, rim, 9)
+
+    def test_one_cone_from_a_to_the_shank_over_e_fails_where_a_rim_is_needed(self):
+        """The shape up to 0.1.4: 82 degrees on FB4, 84 on FB5, 80 on PACK-SFB2."""
+        check = load_check()
+        for code, angle in (('FB4-10', 82), ('FB5-10', 84), ('PACK-SFB2-6', 80)):
+            part = cat.parse(code)
+            body, faces, edges = measurement(part)
+            edges[1] = edges[0]
+            with self.subTest(code=code):
+                self.assertAlmostEqual(check.countersink(part, edges)[2], angle, delta=.6)
+                self.assertIn(self.ANGLE, failures(check, part, (body, faces, edges)))
+
+    def test_a_cylindrical_head_on_a_flat_screw_fails(self):
+        check = load_check()
+        for code in ('FB4-10', 'SFB3-6', 'PACK-SFB2-6'):
+            part = cat.parse(code)
+            body, faces, edges = measurement(part)
+            faces = [f for f in faces if f.get('surface_type') != 'cone']
+            edges[1] = circle(part.A_max / 2, 0)
+            with self.subTest(code=code):
+                failed = failures(check, part, (body, faces, edges))
+                self.assertIn('one conical face', failed)
+                self.assertIn(self.ANGLE, failed)
+
+    def test_a_socket_cut_at_the_tip_fails(self):
+        check = load_check()
+        for code in ('CB3-12', 'BCB4-8', 'FB4-10', 'SFB3-6', 'PACK-SFB2-6'):
+            part = cat.parse(code)
+            body, faces, edges = measurement(part)
+            tip, depth = body['bodies'][0]['bbox']['max'][0], part.C_min or .6 * part.E
+            for face in faces:
+                normal, centroid = face.get('plane_normal'), face.get('centroid')
+                if normal and abs(normal[0]) < .01:
+                    centroid[0] = tip - depth / 2
+                elif normal and abs(centroid[0] - (depth - part.E)) < 1e-9:
+                    centroid[0] = tip - depth
+            with self.subTest(code=code):
+                self.assertIn(self.OPENS, failures(check, part, (body, faces, edges)))
+
+
 class Recipes(unittest.TestCase):
     @staticmethod
     def g(value):
@@ -229,9 +293,26 @@ class Recipes(unittest.TestCase):
                 corner = socket / math.sqrt(3)
                 self.assertLess(depth, head_h, key)
                 top = .6 * head_d / 2 if design == 'bcb-screw' else head_d / 2
-                floor = head_d / 2 - (head_d - shank) / 2 * depth / head_h if design == 'flat-screw' else head_d / 2
+                rim = head_h - (head_d - shank) / 2
+                floor = head_d / 2 - max(depth - rim, 0) if design == 'flat-screw' else head_d / 2
                 self.assertLess(corner, top, key)
                 self.assertLess(corner, floor, key)
+
+    def test_the_flat_head_has_a_90_degree_cone_and_the_rim_e_leaves(self):
+        commands = json.loads((GEN / 'parametric/flat-screw/flat-screw.recipe.json').read_text())['commands']
+        of = lambda name: [c['params'] for c in commands if c['command'] == name]
+        profile = of('sketch.line')[0]['points']
+        self.assertEqual(profile[:3], [['-(head_d-shank_d)/2', 0], ['-(head_d-shank_d)/2', 'head_d/2'], [0, 'shank_d/2']])
+        rim = [p for p in of('solid.cylinder') if p['name'] == 'HeadRim']
+        self.assertEqual([(p['diameter'], p['base'][0], p['operation']) for p in rim], [('head_d', '-head_h', 'join')])
+        self.assertEqual([p['expression'] for p in of('parameters.add') if p['name'] == 'rim_h'], ['head_h-(head_d-shank_d)/2'])
+        rules = of('config.rule')[0]['rules']
+        self.assertEqual([r['effect'] for r in rules],
+                         [{'type': 'drive_suppression', 'feature': 'HeadRim', 'value': v} for v in (False, True)])
+        heights = {key: float(r['param:head_h']) - (float(r['param:head_d']) - float(r['param:shank_d'])) / 2
+                   for key, r in self.rows('flat-screw').items()}
+        self.assertEqual({key for key, h in heights.items() if h >= .01}, {'FB4', 'FB5', 'PACKSFB2'})
+        self.assertTrue(all(abs(h) < 1e-9 or h >= .2 - 1e-9 for h in heights.values()), heights)
 
     def test_a_wrong_recipe_value_differs(self):
         rows = self.rows('cb-screw')

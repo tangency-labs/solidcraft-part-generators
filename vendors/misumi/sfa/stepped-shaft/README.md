@@ -1,6 +1,6 @@
 # MISUMI US stepped shafts and shafts with retaining ring grooves
 
-Version 0.1.0: precision linear shafts from MISUMI's 2019 US catalog with a turned-down step at one or both ends, with or without
+Version 0.1.1: precision linear shafts from MISUMI's 2019 US catalog with a turned-down step at one or both ends, with or without
 threads (pp.246, 250 and 254), and straight shafts with grooves for retaining rings (p.272). Type the ordering code, get the shaft.
 Every data row in `data/` cites its page in `sources.toml`. No MISUMI CAD or images are included.
 
@@ -67,5 +67,8 @@ refuses any other combination and names the printed limit.
 - MISUMI serves an older file of each page (without `_001` in its name) with shorter length ranges. The newer files are used.
 
 Wrench flats on stepped shafts (`SFPG`, `SFPH` and others) and shafts without steps are in [`misumi.sfj.shaft`](../../sfj/shaft/).
+
+0.1.1 adds the proof page (`tools/proof SFAA35-60-F44-P11-M8-N20`) for the one end stepped, both ends tapped shafts of p.254, with a
+dimension line for every letter of that drawing. No part changed.
 
 Not made, endorsed or checked by MISUMI.

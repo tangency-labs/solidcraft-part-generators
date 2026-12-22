@@ -1,0 +1,250 @@
+# Diameters and flange thickness are the middle of the printed limits. p.442-450.
+
+[[rows]]
+designs = ["ofb-round-2"]
+data = ["flange-sizes.csv", "compact-flange-sizes.csv", "bronze-flange-sizes.csv", "thrust-flange-sizes.csv", "g6-flange-sizes.csv"]
+key = "{type}{size}"
+[rows.join.ends]                           # the end rounds the reader table holds: chosen inside the printed ranges by src/tables.py
+data = "/misumi/ofb/oil-free-bushing/parametric/{design}/tables/sizes.csv"
+find = "{type}{size}"
+[rows.values]
+bore_d = "size + mid(bore_lower_mm, bore_upper_mm)"
+outer_d = "outer_mm + mid(outer_lower_mm, outer_upper_mm)"
+flange_d = "flange_d_mm"
+flange_t = "flange_t_mm + mid(flange_t_lower_mm, flange_t_upper_mm)"
+mount_d = "hole_d_mm"
+recess_d = "counterbore_d_mm"
+recess_depth = "counterbore_depth_mm"
+mount_pcd = "pcd_mm"
+guide_l = "ends.guide_l"
+front_r = "ends.front_r"
+front_e = "ends.front_e"
+front_rc = "size/2 + mid(bore_lower_mm, bore_upper_mm)/2 + (ends.front_r if ends.front_e == ends.front_r else (ends.front_e - ends.front_r)*tan(10) + ends.front_r/cos(10))"
+back_r = "ends.back_r"
+back_e = "ends.back_e"
+back_rc = "size/2 + mid(bore_lower_mm, bore_upper_mm)/2 + (ends.back_r if ends.back_e == ends.back_r else (ends.back_e - ends.back_r)*tan(10) + ends.back_r/cos(10))"
+# printed for MPKZ (p.446); the types that print neither are drawn alike
+rim_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", "MPKZ", "dimension", "flange rim radius"), cell("copper-shoulder-end-details.csv", "upper", "type", "MPKZ", "dimension", "flange rim radius"))'
+root_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", "MPKZ", "dimension", "shoulder root radius"), cell("copper-shoulder-end-details.csv", "upper", "type", "MPKZ", "dimension", "shoulder root radius"))'
+
+[[rows]]
+designs = ["ofb-round-4"]
+data = ["flange-sizes.csv", "compact-flange-sizes.csv", "bronze-flange-sizes.csv", "thrust-flange-sizes.csv", "g6-flange-sizes.csv"]
+key = "{type}{size}"
+[rows.join.ends]                           # the end rounds the reader table holds: chosen inside the printed ranges by src/tables.py
+data = "/misumi/ofb/oil-free-bushing/parametric/{design}/tables/sizes.csv"
+find = "{type}{size}"
+[rows.values]
+bore_d = "size + mid(bore_lower_mm, bore_upper_mm)"
+outer_d = "outer_mm + mid(outer_lower_mm, outer_upper_mm)"
+flange_d = "flange_d_mm"
+flange_t = "flange_t_mm + mid(flange_t_lower_mm, flange_t_upper_mm)"
+mount_d = "hole_d_mm"
+recess_d = "counterbore_d_mm"
+recess_depth = "counterbore_depth_mm"
+mount_pcd = "pcd_mm"
+guide_l = "ends.guide_l"
+front_r = "ends.front_r"
+front_e = "ends.front_e"
+front_rc = "size/2 + mid(bore_lower_mm, bore_upper_mm)/2 + (ends.front_r if ends.front_e == ends.front_r else (ends.front_e - ends.front_r)*tan(10) + ends.front_r/cos(10))"
+back_r = "ends.back_r"
+back_e = "ends.back_e"
+back_rc = "size/2 + mid(bore_lower_mm, bore_upper_mm)/2 + (ends.back_r if ends.back_e == ends.back_r else (ends.back_e - ends.back_r)*tan(10) + ends.back_r/cos(10))"
+# printed for MPKZ (p.446); the types that print neither are drawn alike
+rim_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", "MPKZ", "dimension", "flange rim radius"), cell("copper-shoulder-end-details.csv", "upper", "type", "MPKZ", "dimension", "flange rim radius"))'
+root_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", "MPKZ", "dimension", "shoulder root radius"), cell("copper-shoulder-end-details.csv", "upper", "type", "MPKZ", "dimension", "shoulder root radius"))'
+
+[[rows]]
+designs = ["ofb-compact-2"]
+data = ["flange-sizes.csv", "compact-flange-sizes.csv", "bronze-flange-sizes.csv", "thrust-flange-sizes.csv", "g6-flange-sizes.csv"]
+key = "{type}{size}"
+[rows.join.ends]                           # the end rounds the reader table holds: chosen inside the printed ranges by src/tables.py
+data = "/misumi/ofb/oil-free-bushing/parametric/{design}/tables/sizes.csv"
+find = "{type}{size}"
+[rows.values]
+bore_d = "size + mid(bore_lower_mm, bore_upper_mm)"
+outer_d = "outer_mm + mid(outer_lower_mm, outer_upper_mm)"
+flange_d = "flange_d_mm"
+flange_t = "flange_t_mm + mid(flange_t_lower_mm, flange_t_upper_mm)"
+mount_d = "hole_d_mm"
+recess_d = "counterbore_d_mm"
+recess_depth = "counterbore_depth_mm"
+mount_pcd = "pcd_mm"
+flat_width = "outer_mm + 6"
+mount_f = 'flat_spacing_mm if flat_spacing_mm != "" else 0'
+mount_a = "compact_height_mm"
+guide_l = "ends.guide_l"
+front_r = "ends.front_r"
+front_e = "ends.front_e"
+front_rc = "size/2 + mid(bore_lower_mm, bore_upper_mm)/2 + (ends.front_r if ends.front_e == ends.front_r else (ends.front_e - ends.front_r)*tan(10) + ends.front_r/cos(10))"
+back_r = "ends.back_r"
+back_e = "ends.back_e"
+back_rc = "size/2 + mid(bore_lower_mm, bore_upper_mm)/2 + (ends.back_r if ends.back_e == ends.back_r else (ends.back_e - ends.back_r)*tan(10) + ends.back_r/cos(10))"
+# printed for MPKZ (p.446); the types that print neither are drawn alike
+rim_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", "MPKZ", "dimension", "flange rim radius"), cell("copper-shoulder-end-details.csv", "upper", "type", "MPKZ", "dimension", "flange rim radius"))'
+root_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", "MPKZ", "dimension", "shoulder root radius"), cell("copper-shoulder-end-details.csv", "upper", "type", "MPKZ", "dimension", "shoulder root radius"))'
+
+[[rows]]
+designs = ["ofb-compact-4"]
+data = ["flange-sizes.csv", "compact-flange-sizes.csv", "bronze-flange-sizes.csv", "thrust-flange-sizes.csv", "g6-flange-sizes.csv"]
+key = "{type}{size}"
+[rows.join.ends]                           # the end rounds the reader table holds: chosen inside the printed ranges by src/tables.py
+data = "/misumi/ofb/oil-free-bushing/parametric/{design}/tables/sizes.csv"
+find = "{type}{size}"
+[rows.values]
+bore_d = "size + mid(bore_lower_mm, bore_upper_mm)"
+outer_d = "outer_mm + mid(outer_lower_mm, outer_upper_mm)"
+flange_d = "flange_d_mm"
+flange_t = "flange_t_mm + mid(flange_t_lower_mm, flange_t_upper_mm)"
+mount_d = "hole_d_mm"
+recess_d = "counterbore_d_mm"
+recess_depth = "counterbore_depth_mm"
+mount_pcd = "pcd_mm"
+flat_width = "outer_mm + 6"
+mount_f = 'flat_spacing_mm if flat_spacing_mm != "" else 0'
+mount_a = "compact_height_mm"
+guide_l = "ends.guide_l"
+front_r = "ends.front_r"
+front_e = "ends.front_e"
+front_rc = "size/2 + mid(bore_lower_mm, bore_upper_mm)/2 + (ends.front_r if ends.front_e == ends.front_r else (ends.front_e - ends.front_r)*tan(10) + ends.front_r/cos(10))"
+back_r = "ends.back_r"
+back_e = "ends.back_e"
+back_rc = "size/2 + mid(bore_lower_mm, bore_upper_mm)/2 + (ends.back_r if ends.back_e == ends.back_r else (ends.back_e - ends.back_r)*tan(10) + ends.back_r/cos(10))"
+# printed for MPKZ (p.446); the types that print neither are drawn alike
+rim_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", "MPKZ", "dimension", "flange rim radius"), cell("copper-shoulder-end-details.csv", "upper", "type", "MPKZ", "dimension", "flange rim radius"))'
+root_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", "MPKZ", "dimension", "shoulder root radius"), cell("copper-shoulder-end-details.csv", "upper", "type", "MPKZ", "dimension", "shoulder root radius"))'
+
+[[rows]]
+designs = ["ofb-square"]
+data = ["flange-sizes.csv", "compact-flange-sizes.csv", "bronze-flange-sizes.csv", "thrust-flange-sizes.csv", "g6-flange-sizes.csv"]
+key = "{type}{size}"
+[rows.join.ends]                           # the end rounds the reader table holds: chosen inside the printed ranges by src/tables.py
+data = "/misumi/ofb/oil-free-bushing/parametric/{design}/tables/sizes.csv"
+find = "{type}{size}"
+[rows.values]
+bore_d = "size + mid(bore_lower_mm, bore_upper_mm)"
+outer_d = "outer_mm + mid(outer_lower_mm, outer_upper_mm)"
+flange_d = "flange_d_mm"
+flange_t = "flange_t_mm + mid(flange_t_lower_mm, flange_t_upper_mm)"
+mount_d = "hole_d_mm"
+recess_d = "counterbore_d_mm"
+recess_depth = "counterbore_depth_mm"
+mount_pcd = "pcd_mm"
+square_w = "square_width_mm"
+guide_l = "ends.guide_l"
+front_r = "ends.front_r"
+front_e = "ends.front_e"
+front_rc = "size/2 + mid(bore_lower_mm, bore_upper_mm)/2 + (ends.front_r if ends.front_e == ends.front_r else (ends.front_e - ends.front_r)*tan(10) + ends.front_r/cos(10))"
+back_r = "ends.back_r"
+back_e = "ends.back_e"
+back_rc = "size/2 + mid(bore_lower_mm, bore_upper_mm)/2 + (ends.back_r if ends.back_e == ends.back_r else (ends.back_e - ends.back_r)*tan(10) + ends.back_r/cos(10))"
+# printed for MPKZ (p.446); the types that print neither are drawn alike
+rim_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", "MPKZ", "dimension", "flange rim radius"), cell("copper-shoulder-end-details.csv", "upper", "type", "MPKZ", "dimension", "flange rim radius"))'
+root_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", "MPKZ", "dimension", "shoulder root radius"), cell("copper-shoulder-end-details.csv", "upper", "type", "MPKZ", "dimension", "shoulder root radius"))'
+
+[[rows]]
+designs = ["ofb-straight"]
+match = "MPBZ\\d.*"
+data = "straight-sizes.csv"
+key = "{type}{size}"
+[rows.join.ends]
+data = "end-profile-values.csv"
+find = "{type}{size}"
+[rows.values]
+bore_d = "bore_mm + mid(bore_lower_mm, bore_upper_mm)"
+outer_d = "outer_mm + mid(outer_lower_mm, outer_upper_mm)"
+guide_d = 'outer_mm + mid(outer_lower_mm, outer_upper_mm)'
+ri = '0'
+ro = '0'
+rr = 'ends.end_inner_r'
+blend = 'ends.end_detail_r'
+extent = 'mid(cell("straight-end-details.csv", "lower", "type", type, "dimension", "end axial extent"), cell("straight-end-details.csv", "upper", "type", type, "dimension", "end axial extent"))'
+right_extent = 'mid(cell("straight-end-details.csv", "lower", "type", type, "dimension", "end axial extent"), cell("straight-end-details.csv", "upper", "type", type, "dimension", "end axial extent"))'
+guide_l = 'mid(cell("straight-end-details.csv", "lower", "type", type, "dimension", "inlet axial extent"), cell("straight-end-details.csv", "upper", "type", type, "dimension", "inlet axial extent"))'
+chamfer = 'mid(cell("straight-end-details.csv", "lower", "type", type, "dimension", "outer edge chamfer C"), cell("straight-end-details.csv", "upper", "type", type, "dimension", "outer edge chamfer C"))'
+root_r = '0'
+a = 'mid(cell("straight-end-details.csv", "lower", "type", type, "dimension", "end angle"), cell("straight-end-details.csv", "upper", "type", type, "dimension", "end angle"))'
+right_a = 'mid(cell("straight-end-details.csv", "lower", "type", type, "dimension", "end angle"), cell("straight-end-details.csv", "upper", "type", type, "dimension", "end angle"))'
+
+[[rows]]
+designs = ["ofb-straight"]
+match = "MPBZU.*"
+data = "straight-sizes.csv"
+key = "{type}{size}"
+[rows.join.ends]
+data = "end-profile-values.csv"
+find = "{type}{size}"
+[rows.values]
+bore_d = "bore_mm + mid(bore_lower_mm, bore_upper_mm)"
+outer_d = "outer_mm + mid(outer_lower_mm, outer_upper_mm)"
+guide_d = 'outer_mm + mid(cell("straight-end-details.csv", "lower", "type", type, "dimension", "inlet guide diameter deviation from nominal D"), cell("straight-end-details.csv", "upper", "type", type, "dimension", "inlet guide diameter deviation from nominal D"))'
+ri = 'mid(cell("straight-end-details.csv", "lower", "type", type, "dimension", "inner end radius (two places)"), cell("straight-end-details.csv", "upper", "type", type, "dimension", "inner end radius (two places)"))'
+ro = 'ends.end_outer_r'
+rr = 'ends.end_inner_r'
+extent = 'ends.end_inner_r'
+blend = 'ends.end_detail_r'
+right_extent = 'ends.end_inner_r'
+chamfer = '0'
+root_r = '0'
+a = '0'
+right_a = '0'
+[rows.unchecked]
+guide_l = "length of the relieved end; not printed, 0.5 mm in every row"
+
+[[rows]]
+designs = ["ofb-bronze-straight"]
+data = "bronze-sizes.csv"
+key = "{type}{size}"
+[rows.values]
+bore_d = "bore_mm + mid(bore_lower_mm, bore_upper_mm)"
+outer_d = "outer_mm + mid(outer_lower_mm, outer_upper_mm)"
+
+[[rows]]
+designs = ["ofb-bronze-shoulder"]
+match = "SHFZ.*"
+data = "bronze-sizes.csv"
+key = "{type}{size}"
+[rows.join.ends]
+data = "end-profile-values.csv"
+find = "{type}{size}"
+[rows.values]
+bore_d = "bore_mm + mid(bore_lower_mm, bore_upper_mm)"
+outer_d = "outer_mm + mid(outer_lower_mm, outer_upper_mm)"
+flange_d = 'flange_d_mm'
+flange_t = 'flange_t_mm + mid(flange_t_lower_mm, flange_t_upper_mm)'
+ri = '0'
+ro = 'ends.end_outer_r'
+rr = 'ends.end_inner_r'
+extent = 'ends.end_inner_r'
+blend = 'ends.end_detail_r'
+right_extent = 'ends.end_inner_r'
+guide_l = 'mid(cell("bronze-end-details.csv", "lower", "type", type, "dimension", "inlet guide axial length"), cell("bronze-end-details.csv", "upper", "type", type, "dimension", "inlet guide axial length"))'
+chamfer = 'mid(cell("bronze-end-details.csv", "lower", "type", type, "dimension", "flange outer chamfers (2)"), cell("bronze-end-details.csv", "upper", "type", type, "dimension", "flange outer chamfers (2)"))'
+root_r = 'mid(cell("bronze-end-details.csv", "lower", "type", type, "dimension", "shoulder root round"), cell("bronze-end-details.csv", "upper", "type", type, "dimension", "shoulder root round"))'
+a = '0'
+right_a = '0'
+
+[[rows]]
+designs = ["ofb-bronze-shoulder"]
+match = "MPGZ.*"
+data = "copper-shoulder-sizes.csv"
+key = "{type}{size}"
+[rows.join.ends]
+data = "end-profile-values.csv"
+find = "{type}{size}"
+[rows.values]
+bore_d = "bore_mm + mid(bore_lower_mm, bore_upper_mm)"
+outer_d = "outer_mm + mid(outer_lower_mm, outer_upper_mm)"
+flange_d = 'flange_d_mm'
+flange_t = 'flange_t_mm + mid(flange_t_lower_mm, flange_t_upper_mm)'
+ri = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", type, "dimension", "flange rim radius"), cell("copper-shoulder-end-details.csv", "upper", "type", type, "dimension", "flange rim radius"))'
+ro = 'ends.end_outer_r'
+rr = 'ends.end_inner_r'
+blend = 'ends.end_detail_r'
+extent = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", type, "dimension", "detail A extent"), cell("copper-shoulder-end-details.csv", "upper", "type", type, "dimension", "detail A extent"))'
+right_extent = 'ends.end_inner_r'
+guide_l = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", type, "dimension", "inlet guide axial length"), cell("copper-shoulder-end-details.csv", "upper", "type", type, "dimension", "inlet guide axial length"))'
+chamfer = '0'
+root_r = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", type, "dimension", "shoulder root radius"), cell("copper-shoulder-end-details.csv", "upper", "type", type, "dimension", "shoulder root radius"))'
+a = 'mid(cell("copper-shoulder-end-details.csv", "lower", "type", type, "dimension", "detail A angle"), cell("copper-shoulder-end-details.csv", "upper", "type", type, "dimension", "detail A angle"))'
+right_a = '0'

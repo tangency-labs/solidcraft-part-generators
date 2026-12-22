@@ -29,8 +29,8 @@ PASS      block 1 nominal_hole                                                sp
 PASS      block 2 nominal_hole                                                spec         4  got     4.0000  +-0.005  [S103 p.103]
 PASS      block 1 thread_depth                                                spec         5  got     5.0000  +-0.005  [S103 p.103]
 PASS      block 2 thread_depth                                                spec         5  got     5.0000  +-0.005  [S103 p.103]
-PASS      block 1 T                                                           spec         6  got     6.0000  +-0.005  [S103 p.103]
-PASS      block 2 T                                                           spec         6  got     6.0000  +-0.005  [S103 p.103]
+PASS      block 1 T, left side seen from the nipple end (+Y)                  spec         6  got     6.0000  +-0.005  [S103 p.103]
+PASS      block 2 T, left side seen from the nipple end (+Y)                  spec         6  got     6.0000  +-0.005  [S103 p.103]
 PASS      block 1 H2                                                          spec      7.95  got     7.9500  +-0.005  [S103 p.103]
 PASS      block 2 H2                                                          spec      7.95  got     7.9500  +-0.005  [S103 p.103]
 PASS      block 1 H3                                                          spec       8.2  got     8.2000  +-0.005  [S103 p.103]
@@ -49,9 +49,11 @@ PASS      block 1 end_seal_t                                                  sp
 PASS      block 2 end_seal_t                                                  spec         3  got     3.0000  +-0.005  [S100 p.100 table 2-5-15]
 PASS      block 1 mounting pattern centered along L1                          spec         0  got     0.0000  +-0.005  [S103 p.103] Symmetric mounting pattern in the catalog top view; not an additional printed dimension.
 PASS      block 2 mounting pattern centered along L1                          spec         0  got     0.0000  +-0.005  [S103 p.103] Symmetric mounting pattern in the catalog top view; not an additional printed dimension.
+PASS      block 1 steps on the right side seen from the nipple end (-Y)       spec         0  got          0           [S103 p.103]
+PASS      block 2 steps on the right side seen from the nipple end (-Y)       spec         0  got          0           [S103 p.103]
 PASS      block 1 side ports on the right face seen from the nipple end (-Y)  spec        -Y  got         -Y           [S103 p.103]
 PASS      block 2 side ports on the right face seen from the nipple end (-Y)  spec        -Y  got         -Y           [S103 p.103]
 PASS      rail ordered length                                                 spec       640  got   640.0000  +-0.005  [S94 p.94 ordering length; S95 p.95 table 2-5-3 range]
 PASS      rail mounting holes                                                 spec        11  got         11           [S103 p.103; L = 2E + (n-1)P]
 PASS      blocks within the rail and apart                                    spec       yes  got        yes           [S94 p.94]
-52/52 passed, 3 declared gaps (GAP rows: shown, not counted)
+54/54 passed, 3 declared gaps (GAP rows: shown, not counted)

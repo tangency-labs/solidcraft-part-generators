@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""tools/row-check [GENERATOR_DIR ...] [--release TAG] [--all] [--unbuilt]: compare every configuration row of every recipe, and every
+table of every code reader, with the data/*.csv cells they stand for (runtime/row_maps/<generator id>.toml says which), and list the rows
+that no code of codes.txt builds, each with a code that would. No SolidCraft and no network. Exits 1 on a difference that
+tools/row-check-allow.toml does not list, on an entry there that is no longer needed, and on a parameter or table in no map."""
+import argparse, subprocess, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from runtime import registry, row_check, row_reader
+
+ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ap.add_argument("dirs", nargs="*", help="generator folders (default: all)")
+ap.add_argument("--release", metavar="TAG", help="say for each difference whether the release TAG has the same design value")
+ap.add_argument("--all", action="store_true", help="also list what is mapped to no data value (with its reason) and which file each unlisted table came from")
+ap.add_argument("--unbuilt", action="store_true", help="list every row no code builds; without it, the first of each design and a count")
+a = ap.parse_args()
+gens = registry.generators()
+if a.dirs:
+    want = {Path(d).resolve() for d in a.dirs}
+    if unknown := want - {g.dir.resolve() for g in gens}:
+        ap.error(f"no generator folder {sorted(map(str, unknown))[0]}")
+    gens = [g for g in gens if g.dir.resolve() in want]
+if a.release and subprocess.run(["git", "-C", str(ROOT), "rev-parse", "-q", "--verify", a.release + "^{commit}"], capture_output=True).returncode:
+    ap.error(f"no such release: {a.release} (git fetch --tags)")
+
+def released(finding):
+    """Whether the release holds the same wrong value: its recipe and tables, read with the same rules."""
+    g = next(g for g in gens if g.id == finding.generator)
+    have = row_check.design_value_at(ROOT, a.release, g.dir.relative_to(ROOT), finding)
+    return f"not in {a.release}" if have is None else f"in {a.release}" if have == finding.design_value else f"{a.release} has {have}"
+
+try:
+    allow = row_check.load_allow()
+    results = []
+    for g in gens:
+        try:
+            results.append(row_check.check(g, reader=row_reader.read))
+        except row_check.MapError as ex:
+            raise row_check.MapError(ex if g.id in str(ex) else f"{g.id}: {ex}") from None
+except row_check.MapError as ex:
+    raise SystemExit(f"FAIL  {ex}")
+
+findings = [f for r in results for f in r.findings]
+open_, known, stale = row_check.judge(findings, allow, {g.id for g in gens})
+bad = 0
+for f in open_:
+    bad += 1; print(f"FAIL  {f}" + (f"; {released(f)}" if a.release else ""))
+for f in known:
+    print(f"known {f}; open since {allow[f.key]['since']}: {allow[f.key]['reason']}" + (f"; {released(f)}" if a.release else ""))
+for e in stale:
+    bad += 1; print(f"FAIL  {row_check.ALLOW.name}: no longer needed, delete it: {e['generator']} {e['design']}, {e['where']}, {e['name']}")
+for r in results:
+    for code in r.unread:
+        bad += 1; print(f"FAIL  {r.generator}: no design's code reader accepts {code}, a valid code of codes.txt")
+    groups = defaultdict(list)
+    for design, where, name, count in r.unmapped:
+        groups[design, where].append(name)
+    for (design, where), names in groups.items():
+        bad += len(names); print(f"FAIL  {r.generator} {design}, {where}: in no map, add to runtime/row_maps/{r.generator}.toml: {', '.join(names)}")
+if a.all:
+    for r in results:
+        for design, where, name, reason in r.unchecked:
+            print(f"unchecked  {r.generator} {design}, {where}, {name}: {reason}")
+        for design, name in r.start:
+            print(f"start value  {r.generator} {design}, {name}: the code reader sends it for every code")
+        for design, table, source in r.derived:
+            print(f"derived  {r.generator} {design}, {table}: {'written by src/tables.py' if source.endswith('.py') else 'same columns and rows as data/' + source}")
+        for design, count in r.switches:
+            print(f"switches  {r.generator} {design}: {count} suppress: columns turn features on and off, no value to compare")
+for r in results:
+    rows = defaultdict(list)
+    for design, row, code, why in r.unbuilt:
+        rows[design].append(f"{row} ({code or why})")
+    for design, names in rows.items():
+        shown = names if a.unbuilt else names[:1]
+        print(f"unbuilt  {r.generator} {design}: {len(names)} rows no code of codes.txt builds: {', '.join(shown)}" + (" ..." if len(shown) < len(names) else ""))
+total = Counter(compared=sum(r.compared for r in results), rows=sum(r.rows for r in results), unbuilt=sum(len(r.unbuilt) for r in results))
+print(f"{len(gens)} generators, {total['rows']} configuration rows, {total['compared']} values compared: {len(open_)} differences, {len(known)} known; "
+      f"{total['unbuilt']} rows no code of codes.txt builds")
+sys.exit(1 if bad else 0)

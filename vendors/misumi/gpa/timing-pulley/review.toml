@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "ba02406a6b30cbda3373a45eedc87780a6512c44"
+commit = "898d9b561775ba0cba46fa017ac7fc15b0e3ef72"
 sources_hash = "sha256:905b0172b039d5ffa6f3ede550ce2d4a0ef572f22a2cdb67476c8438d531f536"
-method = "Rendered pages 1340 and 1341 (cited PDF, pinned sha256 matches) and enlarged the A shape drawing, the dimension tables and the 2GT selection table. Read every cell of data/pulleys.csv, data/widths.csv and data/appearance.csv against the images and followed the extension lines of each letter. No geometry was built. Second look at 0.1.3 (not by the corrector): wrote the letter-to-feature list from the p.1340 image first, re-read all 84 table values and A, W, and measured the A shape drawing on the page vectors: flange inner faces on the ends of the tooth zone (the A extension lines); O.D., E and F agree at 1.8 pt/mm with the 44 tooth column, A, W and 1.65 within 6 % of the GT2090 values at about 1.5 pt/mm. Read the recipe, reader and checker. No geometry was built."
+method = "Rendered pages 1340 and 1341 (cited PDF, pinned sha256 matches) and enlarged the A shape drawing, the dimension tables and the 2GT selection table. Read every cell of data/pulleys.csv, data/widths.csv and data/appearance.csv against the images and followed the extension lines of each letter. No geometry was built. Second look at 0.1.3 (not by the corrector): wrote the letter-to-feature list from the p.1340 image first, re-read all 84 table values and A, W, and measured the A shape drawing on the page vectors: flange inner faces on the ends of the tooth zone (the A extension lines); O.D., E and F agree at 1.8 pt/mm with the 44 tooth column, A, W and 1.65 within 6 % of the GT2090 values at about 1.5 pt/mm. Read the recipe, reader and checker. No geometry was built. A further look before the first release read the newer 2019_US_1340_001 edition of pp.1340-1341 (dimension tables as in the cited one): 126 table cells and 441 config-row values agree with data/ by script, and the A shape with H bore has no tapped hole or set screw."
 
 [[row]]
 id = 1

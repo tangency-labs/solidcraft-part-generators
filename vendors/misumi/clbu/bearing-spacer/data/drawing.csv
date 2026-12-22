@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+d_upper,0.3,upper deviation of the bore d,S1,1064,labelled
+d_lower,0.1,lower deviation of the bore d,S1,1064,labelled
+D_upper,-0.1,upper deviation of the outer diameter D,S1,1064,labelled
+D_lower,-0.3,lower deviation of the outer diameter D,S1,1064,labelled
+chamfer,0.5,chamfer C on both outer edges for L 3 mm and longer,S1,1064,labelled
+chamfer_short,0.2,largest chamfer C on both outer edges for L less than 3 mm (printed C0.2 or less),S1,1064,labelled
+short_below,3,L below which the short chamfer applies,S1,1064,labelled

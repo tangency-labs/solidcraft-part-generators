@@ -1,0 +1,466 @@
+# Row names: block model, layout (block alone; R or T rail with one or more blocks), end scrapers. pp.68-75.
+
+[[rows]]
+designs = ["we-carriage"]
+match = '(?P<block>WEH(?P<num>\d\d)CA)_(?P<layout>block|R1|Rn)(?P<scraper>(?:_scraper)?)'
+data = "square.csv"
+key = '{model}'
+find = '{block}'
+codes = ['{block}{"" if layout == "block" else join("", "2" if layout in ("Rn", "Tn") else "1", "R" if layout in ("R1", "Rn") else "T", "1000")}ZAP{"+ZZ" if scraper != "" else ""}']
+[rows.join.sq]
+data = 'square.csv'
+key = '{model}'
+find = 'WEH{num}CA'
+[rows.join.seal]
+data = 'seals.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.end]
+data = 'protection.csv'
+key = '{size}'
+find = '{num}'
+[rows.values]
+block_w = 'W'
+body_w = 'sq.W'
+block_h = 'H'
+under_h = 'H1'
+steel_l = 'L1'
+rail_w = 'WR'
+rail_h = 'HR'
+row_b = 'B'
+row_c = 'C'
+nipple_g = 'G'
+nipple_drop = 'H2'
+side_off = 'K2'
+side_drop = 'H3'
+side_t = 'T'
+side_setback = 'W*0.006'
+port_off = 'K1 if K1 != "-" else 0'
+seal_t = 'seal.seal_t1'
+lower_d = 'thread(Mxl)*0.8'
+steel_w = 'sq.W'
+flange_t = 'T'
+thread_d = 'thread(Mxl)'
+thread_len = 'item(Mxl, 1, "x")'
+lower_len = 'min(thread(Mxl)*0.3, (H - HR - item(Mxl, 1, "x"))/2)'
+rail_row = 'WB'
+hole_d = 'd'
+hole_h = 'HR'
+cb_d = 'D'
+cb_h = 'h'
+hole_pitch = 'P'
+scraper_t = 'end.scraper_t2 if scraper != "" else 0'
+bolt_cap_d = 'end.cap_D'
+bolt_cap_h = 'end.cap_H'
+[rows.unchecked]
+"nipple_d" = "approximate, not printed: 5 mm for every size"
+"side_d" = "approximate, not printed: 3 mm for every size"
+"port_d" = "approximate, not printed: 4 mm for every size"
+
+[[rows]]
+designs = ["we-carriage"]
+match = '(?P<block>WEH(?P<num>\d\d)CA)_(?P<layout>T1|Tn)(?P<scraper>(?:_scraper)?)'
+data = "square.csv"
+key = '{model}'
+find = '{block}'
+codes = ['{block}{"" if layout == "block" else join("", "2" if layout in ("Rn", "Tn") else "1", "R" if layout in ("R1", "Rn") else "T", "1000")}ZAP{"+ZZ" if scraper != "" else ""}']
+[rows.join.sq]
+data = 'square.csv'
+key = '{model}'
+find = 'WEH{num}CA'
+[rows.join.seal]
+data = 'seals.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.end]
+data = 'protection.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.bottom]
+data = 'bottom.csv'
+key = '{model}'
+find = 'WER{num}T'
+[rows.values]
+block_w = 'W'
+body_w = 'sq.W'
+block_h = 'H'
+under_h = 'H1'
+steel_l = 'L1'
+rail_w = 'WR'
+rail_h = 'HR'
+row_b = 'B'
+row_c = 'C'
+nipple_g = 'G'
+nipple_drop = 'H2'
+side_off = 'K2'
+side_drop = 'H3'
+side_t = 'T'
+side_setback = 'W*0.006'
+port_off = 'K1 if K1 != "-" else 0'
+seal_t = 'seal.seal_t1'
+lower_d = 'thread(Mxl)*0.8'
+steel_w = 'sq.W'
+flange_t = 'T'
+thread_d = 'thread(Mxl)'
+thread_len = 'item(Mxl, 1, "x")'
+lower_len = 'min(thread(Mxl)*0.3, (H - HR - item(Mxl, 1, "x"))/2)'
+rail_row = 'bottom.WB'
+hole_d = 'thread(item(bottom.S, 0, "x"))'
+hole_h = 'bottom.h'
+cb_d = 'D'
+cb_h = 'h'
+hole_pitch = 'bottom.P'
+scraper_t = 'end.scraper_t2 if scraper != "" else 0'
+bolt_cap_d = 'end.cap_D'
+bolt_cap_h = 'end.cap_H'
+[rows.unchecked]
+"nipple_d" = "approximate, not printed: 5 mm for every size"
+"side_d" = "approximate, not printed: 3 mm for every size"
+"port_d" = "approximate, not printed: 4 mm for every size"
+
+[[rows]]
+designs = ["we-carriage"]
+match = '(?P<block>WEW(?P<num>\d\d)CC)_(?P<layout>block|R1|Rn)(?P<scraper>(?:_scraper)?)'
+data = "flange.csv"
+key = '{model}'
+find = '{block}'
+codes = ['{block}{"" if layout == "block" else join("", "2" if layout in ("Rn", "Tn") else "1", "R" if layout in ("R1", "Rn") else "T", "1000")}ZAP{"+ZZ" if scraper != "" else ""}']
+[rows.join.sq]
+data = 'square.csv'
+key = '{model}'
+find = 'WEH{num}CA'
+[rows.join.seal]
+data = 'seals.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.end]
+data = 'protection.csv'
+key = '{size}'
+find = '{num}'
+[rows.values]
+block_w = 'W'
+body_w = 'sq.W'
+block_h = 'H'
+under_h = 'H1'
+steel_l = 'L1'
+rail_w = 'WR'
+rail_h = 'HR'
+row_b = 'B'
+row_c = 'C'
+nipple_g = 'G'
+nipple_drop = 'H2'
+side_off = 'K2'
+side_drop = 'H3'
+side_t = 'T'
+side_setback = 'W*0.006'
+port_off = 'K1 if K1 != "-" else 0'
+seal_t = 'seal.seal_t1'
+lower_d = 'thread(M)*0.8'
+steel_w = 'min(sq.W, B - thread(M) - 1)'
+flange_t = 'T1'
+thread_d = 'thread(M)'
+thread_len = 'T1'
+lower_len = 'min(thread(M)*0.15, (H - HR - T1)/2)'
+rail_row = 'WB'
+hole_d = 'd'
+hole_h = 'HR'
+cb_d = 'D'
+cb_h = 'h'
+hole_pitch = 'P'
+scraper_t = 'end.scraper_t2 if scraper != "" else 0'
+bolt_cap_d = 'end.cap_D'
+bolt_cap_h = 'end.cap_H'
+[rows.unchecked]
+"nipple_d" = "approximate, not printed: 5 mm for every size"
+"side_d" = "approximate, not printed: 3 mm for every size"
+"port_d" = "approximate, not printed: 4 mm for every size"
+
+[[rows]]
+designs = ["we-carriage"]
+match = '(?P<block>WEW(?P<num>\d\d)CC)_(?P<layout>T1|Tn)(?P<scraper>(?:_scraper)?)'
+data = "flange.csv"
+key = '{model}'
+find = '{block}'
+codes = ['{block}{"" if layout == "block" else join("", "2" if layout in ("Rn", "Tn") else "1", "R" if layout in ("R1", "Rn") else "T", "1000")}ZAP{"+ZZ" if scraper != "" else ""}']
+[rows.join.sq]
+data = 'square.csv'
+key = '{model}'
+find = 'WEH{num}CA'
+[rows.join.seal]
+data = 'seals.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.end]
+data = 'protection.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.bottom]
+data = 'bottom.csv'
+key = '{model}'
+find = 'WER{num}T'
+[rows.values]
+block_w = 'W'
+body_w = 'sq.W'
+block_h = 'H'
+under_h = 'H1'
+steel_l = 'L1'
+rail_w = 'WR'
+rail_h = 'HR'
+row_b = 'B'
+row_c = 'C'
+nipple_g = 'G'
+nipple_drop = 'H2'
+side_off = 'K2'
+side_drop = 'H3'
+side_t = 'T'
+side_setback = 'W*0.006'
+port_off = 'K1 if K1 != "-" else 0'
+seal_t = 'seal.seal_t1'
+lower_d = 'thread(M)*0.8'
+steel_w = 'min(sq.W, B - thread(M) - 1)'
+flange_t = 'T1'
+thread_d = 'thread(M)'
+thread_len = 'T1'
+lower_len = 'min(thread(M)*0.15, (H - HR - T1)/2)'
+rail_row = 'bottom.WB'
+hole_d = 'thread(item(bottom.S, 0, "x"))'
+hole_h = 'bottom.h'
+cb_d = 'D'
+cb_h = 'h'
+hole_pitch = 'bottom.P'
+scraper_t = 'end.scraper_t2 if scraper != "" else 0'
+bolt_cap_d = 'end.cap_D'
+bolt_cap_h = 'end.cap_H'
+[rows.unchecked]
+"nipple_d" = "approximate, not printed: 5 mm for every size"
+"side_d" = "approximate, not printed: 3 mm for every size"
+"port_d" = "approximate, not printed: 4 mm for every size"
+
+[[rows]]
+designs = ["we-rail"]
+match = '(?P<num>\d+)'
+data = "square.csv"
+key = '{model}'
+find = 'WEH{num}CA'
+[rows.join.end]
+data = 'protection.csv'
+key = '{size}'
+find = '{num}'
+[rows.values]
+rail_w = 'WR'
+rail_h = 'HR'
+hole_pitch = 'P'
+row_spacing = 'WB'
+hole_d = 'd'
+counterbore_d = 'D'
+counterbore_depth = 'h'
+bolt_cap_d = 'end.cap_D'
+bolt_cap_h = 'end.cap_H'
+
+[[rows]]
+designs = ["we-bottom-rail"]
+match = '(?P<num>\d+)'
+data = "bottom.csv"
+key = '{model}'
+find = 'WER{num}T'
+[rows.values]
+rail_w = 'WR'
+rail_h = 'HR'
+hole_pitch = 'P'
+row_spacing = 'WB'
+hole_d = 'thread(item(S, 0, "x"))'
+hole_depth = 'h'
+
+[[tables]]
+designs = ["we-carriage"]
+match = '(?:WEH.*)'
+table = "blocks.csv"
+data = "square.csv"
+key = '{model}'
+find = '{model}'
+[tables.join.sq]
+data = 'square.csv'
+key = '{model}'
+find = 'WEH{item(replace(replace(model, "WEH", ""), "WEW", ""), 0, "C")}CA'
+[tables.join.seal]
+data = 'seals.csv'
+key = '{size}'
+find = '{item(replace(replace(model, "WEH", ""), "WEW", ""), 0, "C")}'
+[tables.values]
+model = 'model'
+block_w = 'W'
+body_w = 'sq.W'
+block_h = 'H'
+under_h = 'H1'
+steel_l = 'L1'
+rail_w = 'WR'
+rail_h = 'HR'
+row_b = 'B'
+row_c = 'C'
+nipple_g = 'G'
+nipple_drop = 'H2'
+side_off = 'K2'
+side_drop = 'H3'
+side_t = 'T'
+side_setback = 'W*0.006'
+port_off = 'K1 if K1 != "-" else 0'
+seal_t = 'seal.seal_t1'
+lower_d = 'thread(Mxl)*0.8'
+steel_w = 'sq.W'
+flange_t = 'T'
+thread_d = 'thread(Mxl)'
+thread_len = 'item(Mxl, 1, "x")'
+lower_len = 'min(thread(Mxl)*0.3, (H - HR - item(Mxl, 1, "x"))/2)'
+source = 'source'
+page = 'join(",", page, "68")'
+[tables.unchecked]
+"nipple_d" = "approximate, not printed: 5 mm for every size"
+"side_d" = "approximate, not printed: 3 mm for every size"
+"port_d" = "approximate, not printed: 4 mm for every size"
+
+[[tables]]
+designs = ["we-carriage"]
+match = '(?:WEW.*)'
+table = "blocks.csv"
+data = "flange.csv"
+key = '{model}'
+find = '{model}'
+[tables.join.sq]
+data = 'square.csv'
+key = '{model}'
+find = 'WEH{item(replace(replace(model, "WEH", ""), "WEW", ""), 0, "C")}CA'
+[tables.join.seal]
+data = 'seals.csv'
+key = '{size}'
+find = '{item(replace(replace(model, "WEH", ""), "WEW", ""), 0, "C")}'
+[tables.values]
+model = 'model'
+block_w = 'W'
+body_w = 'sq.W'
+block_h = 'H'
+under_h = 'H1'
+steel_l = 'L1'
+rail_w = 'WR'
+rail_h = 'HR'
+row_b = 'B'
+row_c = 'C'
+nipple_g = 'G'
+nipple_drop = 'H2'
+side_off = 'K2'
+side_drop = 'H3'
+side_t = 'T'
+side_setback = 'W*0.006'
+port_off = 'K1 if K1 != "-" else 0'
+seal_t = 'seal.seal_t1'
+lower_d = 'thread(M)*0.8'
+steel_w = 'min(sq.W, B - thread(M) - 1)'
+flange_t = 'T1'
+thread_d = 'thread(M)'
+thread_len = 'T1'
+lower_len = 'min(thread(M)*0.15, (H - HR - T1)/2)'
+source = 'source'
+page = 'join(",", page, "68")'
+[tables.unchecked]
+"nipple_d" = "approximate, not printed: 5 mm for every size"
+"side_d" = "approximate, not printed: 3 mm for every size"
+"port_d" = "approximate, not printed: 4 mm for every size"
+
+[[tables]]
+designs = ["we-carriage"]
+match = '\d+-R'
+table = "rails.csv"
+data = "square.csv"
+key = '{model}'
+find = 'WEH{item(key, 0, "-")}CA'
+[tables.values]
+key = 'own.key'
+rail_row = 'WB'
+hole_d = 'd'
+hole_h = 'HR'
+cb_d = 'D'
+cb_h = 'h'
+hole_pitch = 'P'
+fit_d = 'D'
+source = 'source'
+page = 'page'
+standard_end = 'E'
+
+[[tables]]
+designs = ["we-carriage"]
+match = '\d+-T'
+table = "rails.csv"
+data = "square.csv"
+key = '{model}'
+find = 'WEH{item(key, 0, "-")}CA'
+[tables.join.bottom]
+data = 'bottom.csv'
+key = '{model}'
+find = 'WER{item(own.key, 0, "-")}T'
+[tables.values]
+key = 'own.key'
+rail_row = 'bottom.WB'
+hole_d = 'thread(item(bottom.S, 0, "x"))'
+hole_h = 'bottom.h'
+cb_d = 'D'
+cb_h = 'h'
+hole_pitch = 'bottom.P'
+fit_d = 'thread(item(bottom.S, 0, "x"))'
+source = 'bottom.source'
+page = 'bottom.page'
+standard_end = 'bottom.E'
+
+[[tables]]
+designs = ["we-carriage"]
+match = '\d+-SS'
+table = "protection.csv"
+data = "protection.csv"
+key = '{size}'
+find = '{item(key, 0, "-")}'
+[tables.values]
+key = 'own.key'
+total_l = 'SS'
+total_max = 'SS_max'
+source = 'source'
+page = 'page'
+
+[[tables]]
+designs = ["we-carriage"]
+match = '\d+-ZZ'
+table = "protection.csv"
+data = "protection.csv"
+key = '{size}'
+find = '{item(key, 0, "-")}'
+[tables.values]
+key = 'own.key'
+total_l = 'ZZ'
+total_max = 'ZZ_max'
+source = 'source'
+page = 'page'
+
+[[tables]]
+designs = ["we-carriage"]
+match = '\d+-DD'
+table = "protection.csv"
+data = "protection.csv"
+key = '{size}'
+find = '{item(key, 0, "-")}'
+[tables.values]
+key = 'own.key'
+total_l = 'DD'
+total_max = 'DD_max'
+source = 'source'
+page = 'page'
+
+[[tables]]
+designs = ["we-carriage"]
+match = '\d+-KK'
+table = "protection.csv"
+data = "protection.csv"
+key = '{size}'
+find = '{item(key, 0, "-")}'
+[tables.values]
+key = 'own.key'
+total_l = 'KK'
+total_max = 'KK_max'
+source = 'source'
+page = 'page'
