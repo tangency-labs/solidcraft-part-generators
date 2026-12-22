@@ -44,9 +44,9 @@ def independent(code, props, build):
 def notes(code, props, drw):
     part = catalogue(code)
     casting = next(r for r in read(DATA/'casting.csv') if r['key'] == part.size)
-    return [f'Drawn-only ribs, tabs and curved boundary. Side scales {casting["scale_x"]} and {casting["scale_y"]} pt/mm; half-stroke uncertainty {casting["uncertainty"]} mm. No back-solving.',
+    return [f'Drawn-only ribs, tabs and curved boundary. Side scales {casting["scale_x"]} and {casting["scale_y"]} pt/mm; half-stroke uncertainty {casting["uncertainty"]} mm. No back-solving. Rib {casting["rib"]} mm, measured from the isometric view, uncertainty {casting["rib_uncertainty"]} mm; the side view cannot show it.',
             'Optional M5 cover taps at 12 from heel are not modeled: depth and pitch are not printed. Set accessories are metadata.',
-            'Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. Backside reliefs: not modeled (no drawing on the US page). Mass is a declared gap: the casting omits these reliefs and is expected heavier. HBLFS6 outer diagonal uses a separate drawn intercept, not the printed plate thickness; new CI geometry validation is pending.']
+            'Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. Backside reliefs: not modeled (no drawing on the US page). Mass is a declared gap: the casting omits these reliefs and is expected heavier. HBLFS6 outer diagonal uses a separate drawn intercept, not the printed plate thickness.']
 
 
 def outline(code, pdf, spec):

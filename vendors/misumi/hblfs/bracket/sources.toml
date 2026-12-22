@@ -260,15 +260,6 @@ page = "2019 US p.2735: vector side and isometric drawings"
 note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
 
 [[dimension]]
-id = 25
-item = "HBLFS6 curve_mid, drawn-only"
-value = 14
-status = "measured"
-source = ["S1"]
-page = "2019 US p.2735: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
-
-[[dimension]]
 id = 26
 item = "HBLFS6 outer_round, drawn-only"
 value = 1.4
@@ -289,11 +280,11 @@ note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 an
 [[dimension]]
 id = 28
 item = "HBLFS8 rib, drawn-only"
-value = 5.5
+value = 4.4
 status = "measured"
 source = ["S3"]
-page = "2019 US p.2777: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty .426 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+page = "2019 US p.2777: isometric drawing (the side view looks along the width and cannot show the rib)"
+note = "Measured from the drawing; not a printed dimension. Half-stroke uncertainty .615 mm. Scale .4607 pt/mm along the printed width 30; the other printed dimensions give .4568 (30, extension lines), .4572 (15), .4636 and .4577 (12, base and upright), .4645 and .4636 (43, base and upright). The upright 30 to the hole reads .518: its extension line is not drawn to scale and is not used. Readings: 4.52 across the near rib (4.41 to 4.64 along the curve), 4.20 across the far rib (4.14 to 4.25), 4.30 and 4.46 as half of what the base and upright pocket openings leave of the width. They differ by less than the uncertainty, so the value is their mean 4.37, taken as 4.4. Cross-check: 3.83 at the inner heel corner, which also carries the error of the plate thickness (.87 together). The same method gives 2.96 for the HBLFS6 (2.9). A part saved before version 0.2.0 keeps 5.5 (shape revision 1, README). Reproduce with src/measure_rib.py. No back-solving."
 
 [[dimension]]
 id = 29
