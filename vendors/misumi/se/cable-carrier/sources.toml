@@ -69,7 +69,7 @@ source = ["S1"]
 source_text = "17 / 14 / 7; 6.5 / 4"
 page = "740 flange diagram"
 status = "published"
-note = "F is between the slot middles. In the straight frame the nearer slot is at -y on both brackets (from the two plan views and the side view)."
+note = "F is between the slot middles. Both plan views are seen from the countersunk face, which is the cable space, with the comb outward: the nearer slot is on the right of the comb direction in both. With the fixed plate at z = 0 and the moving plate at z = B that puts the nearer slot at +y on both brackets."
 
 [[dimension]]
 id = 7

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -45,7 +45,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 12 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:0262d1ef409290827a45d81ec8139b49296cf904f571a3288c953adb733899c2` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:4172f45821bcb94feaf14be674fa20b698cb5ff424f5f17113523984c078730c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -54,7 +54,7 @@ Sources hash: `sha256:0262d1ef409290827a45d81ec8139b49296cf904f571a3288c953adb73
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 21.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (9 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -75,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.se.cable-carrier",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:0262d1ef409290827a45d81ec8139b49296cf904f571a3288c953adb733899c2"
+  "sources_hash": "sha256:4172f45821bcb94feaf14be674fa20b698cb5ff424f5f17113523984c078730c"
 }
 ```
 

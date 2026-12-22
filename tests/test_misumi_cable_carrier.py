@@ -79,6 +79,15 @@ class Codes(unittest.TestCase):
                 catalogue.parse(code)
             self.assertEqual(read(code), (None, str(caught.exception)), code)
 
+    def test_the_nearer_14F_slot_is_right_of_the_comb_in_both_brackets(self):
+        """p.740 draws both brackets from the countersunk (cable) face with the comb outward, the nearer slot on the right."""
+        part = catalogue.parse('SE14F-3-048-8')
+        (near, near_y), (far, far_y) = part.slots
+        self.assertEqual((near, far), (17, 31))
+        for outward, up in ((-1, 1), (1, -1)):              # fixed: comb -x, cavity +z; moving: comb +x, cavity -z
+            right = -outward * up                           # y of (outward, 0, 0) x (0, 0, up)
+            self.assertEqual((near_y * right > 0, far_y * right < 0), (True, True), (outward, up))
+
     def test_the_brackets_match_the_recipe_places(self):
         """Every round hole and slot the recipe cuts in the starting row is one the checker expects."""
         for path in sorted(GEN.glob('parametric/*/*.recipe.json')):

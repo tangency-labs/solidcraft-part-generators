@@ -105,7 +105,7 @@ def _places(series, row, flange):
     F = float(row["F"]) if row["F"] else None
     if series == "14F":
         far = first + float(flange["gap"])
-        return [], [], [(first, -F / 2), (far, F / 2)]
+        return [], [], [(first, F / 2), (far, -F / 2)]
     if series == "16F":
         holes = [(first, -F / 2), (first, F / 2)]
         return holes, holes, []

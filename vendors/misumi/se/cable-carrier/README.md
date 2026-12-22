@@ -17,6 +17,7 @@ Code: `<type>-<No.>-<bending radius>-<links>`, for example `SE14F-3-048-20`. SE 
   their end faces is links x P + 2 x l; the comb teeth add 17 at each end (none on 045F). The bending radius does not change the solid.
 - z = 0 is the outer circumference face, z = B the inner one. The fixed bracket has its plate at z = 0, the moving bracket its plate at
   z = B, as the catalog's side view mounts them. The countersinks face into the cable space.
+- The nearer 14F slot is at +y on both brackets: seen from the cable space with the comb outward it is on the right, as p.740 draws it.
 - Printed and checked: P, A, B, C, W, G, l, the holes and slots, countersinks and the number and pitch of the comb teeth.
 - **Appearance only:** the link and bracket shapes, the slit width, the pivot marks, and the plate thickness of 045F and 14F.
 
