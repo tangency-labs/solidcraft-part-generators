@@ -27,8 +27,8 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1 | Thread M x pitch, D, d, B, S and T of the 14 sizes, M8 to M60 |  | S1 | 1062 table, Precision Lock Nuts | published |
 | 2 | Set screws: number and thread size m, and the maximum tightening torque |  | S1 | 1062 table, m and Max. Tightening Torque, Set Screw | published |
 | 3 | Raised end face: 0.5 mm from the end face to the shoulder, on the bearing side only | 0.5 | S1 | 1062 drawing, side view | labelled |
-| 4 | Slot depth T counted from the outside diameter D |  | S1 | 1062 drawing, front view, and the table | derived |
-| 5 | Four slots, 90 degrees apart, at 45 degrees to the first set screw, from the shoulder to the far end | 4 | S1 | 1062 drawing, front view | measured |
+| 4 | Slot depth T counted from the line between the two corners of a slot: the floor is sqrt(D^2 - S^2)/2 - T from the axis |  | S1 | 1062 drawing, front view, and the table | derived |
+| 5 | Four slots, 90 degrees apart, at 45 degrees to the first set screw, from the shoulder to the far end; in M12 and M15 also through the raised face | 4 | S1 | 1062 drawing, front view | measured |
 | 6 | Set-screw holes: axis in the middle of the outside wall, between the shoulder and the far end face |  | S1 | 1062 drawing, side view | measured |
 | 7 | Three set screws: 110 degrees from the first to each of the others | 110 | S1 | 1062 drawing, front view | measured |
 | 8 | Two set screws (M8 to M17): opposite each other | 180 | S1 | 1062 table, m | approximate |
@@ -42,7 +42,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 14 rows
 - `data/types.csv`: 2 rows
 
-Sources hash: `sha256:49f1a0ae35bef1c3283c44ac37b28b5ebd12858a85f0cde824ab3407971e2119` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8156c21ac69818124d5ec5747afb9dc70a5e0be196c4b96197d405dc5971ceb3` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -64,7 +64,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Angle between the set-screw holes, M8 to M17 (two screws; appearance, approximate): the page does not draw a nut with two. They are drawn opposite each other, halfway between slots; a real nut may have them elsewhere.
 - The set screws and the phosphor bronze locking metal at their tips are left out: the page prints no length for them. The thread size, the number and the maximum tightening torque are stated in the part properties.
 - The chamfer on the outer edge of the far end face is drawn on the page without a size and is left out: that edge is sharp here.
-- T is taken from the outside diameter D to the slot floor. The page's extension line starts at the line between the two corners of the slot, at most 0.17 mm nearer to the axis; from there the slots of M12 and M15 would cut into the raised end face, which the page draws whole.
+- T is taken from the line between the two corners of a slot to its floor, as the page's extension lines end. In M12 and M15 the printed numbers then put the slot floors 0.11 and 0.09 mm inside the edge of the raised end face, so the slots are cut through it, although the one drawing (M20 proportions) shows that face whole.
 - The catalog prints no tolerances for D, d, B, S, T and the 0.5 mm raised face, so the nominal values are drawn.
 - PLN and PLNY of one size have the same shape. The perpendicularity of the end face (0.002 or 0.005 max), material, hardness and surface treatment are stated as printed and never checked. The catalog prints no weight, so there is no mass check.
 
@@ -75,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.pln.precision-lock-nut",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:49f1a0ae35bef1c3283c44ac37b28b5ebd12858a85f0cde824ab3407971e2119"
+  "sources_hash": "sha256:8156c21ac69818124d5ec5747afb9dc70a5e0be196c4b96197d405dc5971ceb3"
 }
 ```
 

@@ -28,6 +28,7 @@ PRINTED = {8: (.75, 16, 11, 8, 3, 2, 2, 4, 3.5), 10: (1, 18, 13, 8, 3, 2, 2, 4, 
 COLUMNS = ('pitch', 'D', 'd', 'B', 'S', 'T', 'screws', 'm', 'torque')
 SLOTS = {'SlotUpperPlusY': 45, 'SlotUpperMinusY': 135, 'SlotLowerMinusY': 225, 'SlotLowerPlusY': 315}
 LISTED = ', '.join(map(str, PRINTED))
+RUNS = 'slot at 45 degrees runs to the far end, from the shoulder or through the raised face'
 
 
 def python(code):
@@ -101,11 +102,16 @@ def measured(profile, slots, holes):
     volume = math.pi * ((boss**2 - bore**2) * (step - x0) + (outer**2 - bore**2) * (x1 - step))
     for name, (floor, low, high, start, stop) in slots.items():
         degrees, start, stop = SLOTS[name], max(start, x0), min(stop, x1)
-        middle = (start + stop) / 2
+        ring = max(start, step)                                             # where the cutter meets the outer ring
+        middle = (ring + stop) / 2
+        if floor < boss and start < step:                                   # the floor's flat on the raised face
+            for side in (-1, 1):
+                across = (low + high) / 2 + side * math.sqrt(boss**2 - floor**2)
+                edges.append({k: [x, *unit(floor, across, degrees)] for k, x in (('start', start), ('mid', (start + step) / 2), ('end', step))})
         faces.append({'plane_normal': [0, *unit(1, 0, degrees)], 'centroid': [middle, *unit(floor, (low + high) / 2, degrees)]})
         for side in (low, high):
             faces.append({'plane_normal': [0, *unit(0, 1, degrees)], 'centroid': [middle, *unit((floor + outer) / 2, side, degrees)]})
-            edges.append({k: [x, *unit(floor, side, degrees)] for k, x in (('start', start), ('mid', middle), ('end', stop))})
+            edges.append({k: [x, *unit(floor, side, degrees)] for k, x in (('start', ring), ('mid', middle), ('end', stop))})
         n = 400                                           # midpoint rule: independent of the checker's closed form
         for i in range(n):
             c = low + (i + .5) * (high - low) / n
@@ -146,10 +152,10 @@ class Printed(unittest.TestCase):
         status = {r['key']: r['status'] for r in cat._load('drawing.csv').values()}
         self.assertEqual(status, {'boss_height': 'labelled', 'slots': 'measured', 'screw_angle': 'measured', 'screw_angle_two': 'approximate'})
 
-    def test_the_slots_miss_the_raised_face(self):
-        """The page draws the raised face whole. Only M12 and M15 have it as wide as the slot floors."""
-        self.assertEqual([m for m, (_, D, d, _, _, T, *_) in PRINTED.items() if D - 2 * T == d], [12, 15])
-        self.assertEqual([m for m, (_, D, d, _, _, T, *_) in PRINTED.items() if D - 2 * T < d], [])
+    def test_only_m12_and_m15_slots_reach_into_the_raised_face(self):
+        cut = {m: round(d / 2 - (math.sqrt(D * D - S * S) / 2 - T), 2) for m, (_, D, d, _, S, T, *_) in PRINTED.items()
+               if math.sqrt(D * D - S * S) / 2 - T < d / 2}
+        self.assertEqual(cut, {12: .11, 15: .09})
 
     def test_properties_follow_the_page(self):
         for m, (pitch, *_, screws, size, torque) in PRINTED.items():
@@ -181,14 +187,14 @@ class Shape(unittest.TestCase):
                     self.assertEqual(failed(line.code), set())
 
     def test_a_small_and_a_large_nut_followed_by_hand(self):
-        for code, points, floor, half, middle, stop in (('PLN8', [(0, 4), (0, 5.5), (.5, 5.5), (.5, 8), (8, 8), (8, 4)], 6, 1.5, 4.25, 9),
-                                                        ('PLNY60', [(0, 30), (0, 36.5), (.5, 36.5), (.5, 40), (16, 40), (16, 30)], 37, 3.5, 8.25, 41)):
+        for code, points, floor, half, middle, stop in (('PLN8', [(0, 4), (0, 5.5), (.5, 5.5), (.5, 8), (8, 8), (8, 4)], math.sqrt(247) / 2 - 2, 1.5, 4.25, 9),
+                                                        ('PLNY60', [(0, 30), (0, 36.5), (.5, 36.5), (.5, 40), (16, 40), (16, 30)], math.sqrt(6351) / 2 - 3, 3.5, 8.25, 41)):
             profile, slots, holes = built(code)
             for got, point in zip(profile, points, strict=True):
                 self.assertAlmostEqual(math.dist(got, point), 0)
             self.assertEqual(set(slots), set(SLOTS))
             for got in slots.values():
-                self.assertAlmostEqual(math.dist(got[:4], (floor, -half, half, .5)), 0)
+                self.assertAlmostEqual(math.dist(got[:4], (floor, -half, half, 0)), 0)
                 self.assertGreater(got[4], points[4][0])                       # the cutters end past the far end face
             self.assertEqual(sorted(round(h[1], 9) for h in holes.values()), [90, 270] if code == 'PLN8' else [90, 200, 340])
             for x, _, radius, start, end in holes.values():
@@ -234,13 +240,28 @@ class Shape(unittest.TestCase):
             def change(profile, slots, holes):
                 slots['SlotUpperPlusY'][index] += by
             return change
-        self.assertIn('T depth of the slot at 45 degrees, from D', failed('PLNY20', edit(0, -.125)))       # T from the slot corners instead of D
+        floor = 'T floor of the slot at 45 degrees, from the axis'
+        self.assertIn(floor, failed('PLNY20', edit(0, 14 - built('PLNY20')[1]['SlotUpperPlusY'][0])))             # D/2 - T
         self.assertIn('S width of the slot at 45 degrees', failed('PLNY20', edit(2, .1)))
         self.assertIn('slot at 45 degrees, centered', failed('PLNY20', edit(1, .1)))
-        self.assertIn('slot at 45 degrees runs from the shoulder to the far end', failed('PLNY20', edit(4, -4)))
-        self.assertIn('slot at 45 degrees runs from the shoulder to the far end', failed('PLNY20', edit(3, 1)))
+        self.assertIn(RUNS, failed('PLNY20', edit(4, -4)))
+        self.assertIn(RUNS, failed('PLNY20', edit(3, 1)))
         missing = failed('PLNY20', lambda profile, slots, holes: slots.pop('SlotLowerMinusY'))
         self.assertLessEqual({'S width of the slot at 225 degrees', 'volume of the nominal shape'}, missing)
+
+    def test_floors_at_d_half_less_t_fail(self):
+        for m, (_, D, _, _, _, T, *_) in PRINTED.items():
+            def change(profile, slots, holes):
+                for slot in slots.values():
+                    slot[0] = D / 2 - T
+            bad = failed(f'PLN{m}', change)
+            self.assertLessEqual({f'T floor of the slot at {a} degrees, from the axis' for a in SLOTS.values()}, bad, m)
+
+    def test_a_slot_that_leaves_a_ledge_on_the_raised_face_fails(self):
+        def change(profile, slots, holes):
+            slots['SlotUpperPlusY'][3] = .5
+        for code in ('PLN12', 'PLNY15'):
+            self.assertIn(RUNS, failed(code, change))
 
     def test_a_wrong_set_screw_hole_fails(self):
         def edit(name, index, by):

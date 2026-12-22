@@ -40,17 +40,17 @@ note = "data/drawing.csv. The left line of 0.5 is the left line of B, so B inclu
 
 [[dimension]]
 id = 4
-item = "Slot depth T counted from the outside diameter D"
+item = "Slot depth T counted from the line between the two corners of a slot: the floor is sqrt(D^2 - S^2)/2 - T from the axis"
 value = ""
 source = ["S1"]
 source_text = "a reading of the drawing"
 page = "1062 drawing, front view, and the table"
 status = "derived"
-note = "The outer extension line of T starts at the middle of the line between the two corners of the slot, 0.09 to 0.17 mm nearer to the axis than the round outside. T from D is used: the drawn depth is 1.94 mm from D and 1.81 mm from the corners for the printed 2, and from the corners the slots of M12 and M15 would cut into the raised face, where D - 2 T is exactly d."
+note = "The extension lines of T end at the slot floor and at the line between the two corners of the slot, which lie on D (page vectors at M20 scale: corners 27.078 pt and floor 23.986 pt from the axis along the slot, D radius 27.29 pt). The drawn depth is 1.81 mm for the printed 2. With the printed numbers the floors of M12 and M15 are 0.11 and 0.09 mm inside the edge of the raised face (d/2), so those slots run through it."
 
 [[dimension]]
 id = 5
-item = "Four slots, 90 degrees apart, at 45 degrees to the first set screw, from the shoulder to the far end"
+item = "Four slots, 90 degrees apart, at 45 degrees to the first set screw, from the shoulder to the far end; in M12 and M15 also through the raised face"
 value = "4"
 source = ["S1"]
 source_text = "drawing"

@@ -65,6 +65,9 @@ fn resolve(fields) {
     let desc = "MISUMI " + number + " precision lock nut, " + table("types", typ, "grade").to_string();
     desc += ", 2019 US catalog p." + table("types", typ, "page").to_string();
     desc += ". The raised end face (bearing side) is at the start. The thread is a plain bore at the nominal diameter (appearance, approximate).";
+    desc += " The slot depth T is counted from the line between the two corners of a slot.";
+    if size == "12" { desc += " The slot floors cut 0.11 mm into the raised end face."; }
+    if size == "15" { desc += " The slot floors cut 0.09 mm into the raised end face."; }
     desc += " Set-screw holes: " + screws + ", plain, in the middle of the outside wall, measured from the drawing; not a printed dimension.";
     desc += " The angle between them is " + table("sizes", size, "screw_places").to_string();
     desc += ". The set screws and the chamfer on the outer edge of the far end, drawn without a size, are left out.";

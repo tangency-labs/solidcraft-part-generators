@@ -24,7 +24,8 @@ and the checker give the same words.
 A nut along the X axis: the raised end face, the bearing side, at x = 0 and the far end face at x = B. The first set screw points to +Z.
 
 - **Printed and checked:** B, D, M, the raised end face (d, 0.5 mm high, inside B, on the bearing side only), for each of the four slots its width S
-  and its depth T from D, and the number and size m of the set-screw holes.
+  and its depth T from the line between the two corners of the slot (the floor
+  is sqrt(D^2 - S^2)/2 - T from the axis), and the number and size m of the set-screw holes.
 - **Measured from the drawing, not a printed dimension:** the set-screw holes sit in the middle of the outside wall; in the nuts with three, the
   others are 110 degrees from the first. The slots are at 45 degrees to the first set screw.
 - **Appearance, approximate:** the thread is a plain bore at the nominal diameter M, and the set-screw threads are plain holes at m. In the nuts
@@ -34,4 +35,5 @@ A nut along the X axis: the raised end face, the bearing side, at x = 0 and the 
 - **Not checked:** perpendicularity, thread accuracy (ISO class 4H), material, hardness, surface treatment and the maximum tightening torque of the
   set screws; all are in the part properties. The page prints no tolerances for the sizes, and the nominal values are drawn.
 
-In M12 and M15 the slot floors are exactly as far from the axis as the edge of the raised face: D - 2 T = d.
+In M12 and M15 the slot floors are 0.11 and 0.09 mm nearer to the axis than the edge of the raised face, so each slot cuts a small flat into it.
+That is what the printed D, S, T and d give; the page's one drawing has other proportions and shows the raised face whole.

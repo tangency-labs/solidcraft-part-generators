@@ -4,7 +4,7 @@ Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI
 materials, drawing and the size table). Code: <type><M>, for example PLNY8. Public catalog page only; no MISUMI CAD.
 
 Letters, as the page draws them: B runs from the raised end face to the far end face, so the raised 0.5 mm are inside B. d is the diameter of
-the raised end face, on the bearing side only. T is the depth of a slot from the outside diameter D.
+the raised end face, on the bearing side only. T is the depth of a slot from the line between its two corners to its floor.
 """
 from __future__ import annotations
 import re
@@ -43,7 +43,7 @@ class LockNut:
     boss_h: float          # 0.5, inside B
     width: float           # B
     slot_w: float          # S
-    slot_t: float          # T, from the outside diameter D
+    slot_t: float          # T, from the line between the corners of a slot
     slots: int
     screw_d: float         # m
     screw_angles: tuple    # degrees from +Y toward +Z

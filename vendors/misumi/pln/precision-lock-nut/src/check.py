@@ -2,8 +2,10 @@
 
 The nut lies along X: the raised end face (bearing side) at x = 0, the far end face at x = B, the first set screw toward +Z, the slots halfway
 between the Y and Z axes. Every letter is measured on the feature its extension lines end at: B between the two end faces, 0.5 from the raised
-face to the shoulder, d on the raised face, D on the outside wall, S between the two walls of a slot, T from D to a slot floor, M on the bore,
-m on the set-screw holes. The volume ties them together: a slot or a hole that stops short changes it.
+face to the shoulder, d on the raised face, D on the outside wall, S between the two walls of a slot, T from the line between the two corners of a
+slot to its floor (so the floor is sqrt(D^2 - S^2)/2 - T from the axis), M on the bore, m on the set-screw holes. Where that floor is nearer to the
+axis than the raised face (M12, M15) the slot runs through the raised face too. The volume ties them together: a slot or a hole that stops short
+changes it.
 """
 import math
 
@@ -43,7 +45,7 @@ def turned(p, degrees):
 
 
 def slot(faces, edges, degrees):
-    """(floor distance from the axis, positions of the two walls, x of the floor's corners) of the slot on one side."""
+    """(floor distance from the axis, positions of the two walls, x of both ends of the floor) of the slot on one side."""
     floors, walls = [], []
     for face in faces:
         if not face.get("plane_normal") or not face.get("centroid"):
@@ -53,16 +55,22 @@ def slot(faces, edges, degrees):
             floors.append(at[0])
         if abs(normal[1]) > 1 - TOL and at[0] > abs(at[1]):
             walls.append(at[1])
-    floor, walls = _single(floors), uniq(walls, tol=TOL)
+    floor, walls = _single(floors), sorted(uniq(walls, tol=TOL))
     if floor is None or not walls:
         return floor, walls, []
     ends = []
     for edge in edges:
         for p in points(edge)[::2]:
             along, across = turned(p, degrees)
-            if abs(along - floor) < 1e-5 and min(abs(across - w) for w in walls) < 1e-5:
+            if abs(along - floor) < 1e-5 and walls[0] - 1e-5 <= across <= walls[-1] + 1e-5:
                 ends.append(p[0])
-    return floor, walls, uniq(ends, tol=1e-5)
+    ends = sorted(ends)
+    return floor, walls, [ends[0], ends[-1]] if ends else []
+
+
+def floor_from_axis(part):
+    """T is printed from the line between the two corners of a slot, which lie on D: that line is sqrt(D^2 - S^2)/2 from the axis."""
+    return math.sqrt(part.outer_d**2 - part.slot_w**2) / 2 - part.slot_t
 
 
 def screw_holes(faces):
@@ -88,14 +96,15 @@ def volume(part):
     """The nominal volume in mm3: the ring and its raised face, less the slots, less the set-screw holes."""
     outer, bore, deep = part.outer_d / 2, part.thread_d / 2, part.width - part.boss_h
     ring = math.pi * ((outer**2 - bore**2) * deep + ((part.boss_d / 2)**2 - bore**2) * part.boss_h)
-    half, floor = part.slot_w / 2, outer - part.slot_t
+    half, floor, boss = part.slot_w / 2, floor_from_axis(part), part.boss_d / 2
     segment = half * math.sqrt(outer**2 - half**2) + outer**2 * math.asin(half / outer) - 2 * half * floor      # over the slot floor, inside D
+    notch = boss**2 * math.acos(floor / boss) - floor * math.sqrt(boss**2 - floor**2) if floor < boss else 0     # off the raised face
     r, n = part.screw_d / 2, 200
     hole = 0                                                            # chords of the round hole, each from the bore wall to the outside wall
     for i in range(n):
         t = math.pi * ((i + .5) / n - .5)
         hole += 2 * (r * math.cos(t))**2 * (math.sqrt(outer**2 - (r * math.sin(t))**2) - math.sqrt(bore**2 - (r * math.sin(t))**2)) * math.pi / n
-    return ring - part.slots * segment * deep - len(part.screw_angles) * hole
+    return ring - part.slots * (segment * deep + notch * part.boss_h) - len(part.screw_angles) * hole
 
 
 def evaluate(part, measurement, faces, edges):
@@ -126,15 +135,17 @@ def evaluate(part, measurement, faces, edges):
     shoulder = steps[0] if len(steps) == 1 else None
     rows.num("0.5 raised face to shoulder", part.boss_h, shoulder - lo[0] if shoulder is not None else None, .002, src)
 
+    want_floor = floor_from_axis(part)
     for degrees in SLOTS:
         floor, walls, ends = slot(faces, edges, degrees)
         name = f"slot at {degrees} degrees"
-        rows.num(f"T depth of the {name}, from D", part.slot_t, outside - floor if outside and floor else None, .002, src)
+        rows.num(f"T floor of the {name}, from the axis", want_floor, floor, .002, src, "sqrt(D^2 - S^2)/2 - T")
         pair = walls if len(walls) == 2 else None
         rows.num(f"S width of the {name}", part.slot_w, pair[1] - pair[0] if pair else None, .002, src)
         rows.num(f"{name}, centered", 0, (pair[0] + pair[1]) / 2 if pair else None, .002, src)
-        rows.true(f"{name} runs from the shoulder to the far end", shoulder is not None and len(ends) == 2 and abs(ends[0] - shoulder) < .002
-                  and abs(ends[1] - hi[0]) < .002, src)
+        start = lo[0] if lo and want_floor < part.boss_d / 2 else shoulder
+        rows.true(f"{name} runs to the far end, from the shoulder or through the raised face", start is not None and len(ends) == 2
+                  and abs(ends[0] - start) < .002 and abs(ends[1] - hi[0]) < .002, src)
 
     holes = screw_holes(faces)
     want = part.screw_angles

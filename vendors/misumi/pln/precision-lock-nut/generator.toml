@@ -37,7 +37,7 @@ not_guaranteed = [
   "Angle between the set-screw holes, M8 to M17 (two screws; appearance, approximate): the page does not draw a nut with two. They are drawn opposite each other, halfway between slots; a real nut may have them elsewhere.",
   "The set screws and the phosphor bronze locking metal at their tips are left out: the page prints no length for them. The thread size, the number and the maximum tightening torque are stated in the part properties.",
   "The chamfer on the outer edge of the far end face is drawn on the page without a size and is left out: that edge is sharp here.",
-  "T is taken from the outside diameter D to the slot floor. The page's extension line starts at the line between the two corners of the slot, at most 0.17 mm nearer to the axis; from there the slots of M12 and M15 would cut into the raised end face, which the page draws whole.",
+  "T is taken from the line between the two corners of a slot to its floor, as the page's extension lines end. In M12 and M15 the printed numbers then put the slot floors 0.11 and 0.09 mm inside the edge of the raised end face, so the slots are cut through it, although the one drawing (M20 proportions) shows that face whole.",
   "The catalog prints no tolerances for D, d, B, S, T and the 0.5 mm raised face, so the nominal values are drawn.",
   "PLN and PLNY of one size have the same shape. The perpendicularity of the end face (0.002 or 0.005 max), material, hardness and surface treatment are stated as printed and never checked. The catalog prints no weight, so there is no mass check."
 ]
