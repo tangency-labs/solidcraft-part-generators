@@ -166,3 +166,18 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.fxca.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-G<G>[-N<N>][-YKC][-WSC]`, for example `FXCA12-12-F15-G6` or `LXNCA20-25-F30-G10-N40`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXCA, PFXCA, SFXCA, HFXCA (D from 6), FXNCA, PFXNCA, SFXNCA; stepped FXDA, PFXDA, SFXDA; hex LXCA, PLXCA, SLXCA, LXNCA, PLXNCA (No. 3 to 15), SLXNCA | pp.920-921 |
+| No. | 3 to 30; `A` sizes of the printed list (hex only 20A to 30A) | tables |
+| Y, F, G | whole mm in the range of the No. and collar | tables |
+| N | whole mm; required by the thread length configurable types and refused by the others | tables |
+| YKC | Y tolerance only, same shape | p.921 |
+| WSC | four wrench flats, standard and stepped | p.921 |
+
+Refused: SET (the ring has no printed dimensions), every other alteration, SLXNC and HFXNCA.

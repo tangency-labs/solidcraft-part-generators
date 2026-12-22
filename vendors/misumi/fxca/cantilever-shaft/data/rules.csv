@@ -1,0 +1,5 @@
+key,value,note,source,page,status
+thread_factor,1.5,"fixed thread length = 1.5 x M, printed Mx1.5",S1,920,labelled
+flats_from,17,from this Y the flats have a fixed length,S1,920,labelled
+flats_length,15,length of the flats from the thread-side collar face,S1,920,labelled
+step_collar,5,stepped shape: length of the diameter-H part of Y,S1,920,labelled
