@@ -9,7 +9,7 @@ id = "S1"
 sha256 = "b7b5ca38958d5850f8a31f6b4a7b39270d5e3ed70c0ddef1ad20d6fefb9f3969"
 catalogue = "MISUMI FA catalog 2019 US: High Torque Timing Belts, 2GT, 3GT Type (GBN, chloroprene rubber)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1430.pdf"
-pages = "1430 (left page of the PDF: the 2GT table; the right page 1431 holds the 3GT table, not modeled)"
+pages = "1430 (left page of the PDF: the 2GT table; the right page 1431 holds the part number example and the 3GT table, which is not modeled)"
 
 [[dimension]]
 id = 1
@@ -27,7 +27,7 @@ item = "2GT belt circumferential lengths (the belt number is the same number, th
 value = ""
 source = ["S1"]
 source_text = "printed table"
-page = "1430 Type 2GT Pitch: 2 mm table (Belt No., Teeth, Belt Circum. Length)"
+page = "1430 Type 2GT Pitch: 2 mm table (Belt No., Teeth, Belt Circum. Length); part number example on 1431"
 status = "labelled"
 note = "data/belts.csv lengths; tests/test_misumi_gbn.py pins the list and checks teeth x pitch = length"
 
