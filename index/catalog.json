@@ -4,7 +4,7 @@
   {
    "id": "hiwin.ag.guideway",
    "name": "HIWIN AG angle linear guideway",
-   "version": "0.1.9",
+   "version": "0.1.10",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -48,7 +48,7 @@
    ],
    "path": "vendors/hiwin/ag/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:1c5d13a9664bcb980a7e3c1db6c1995cc5c13005ee02b218b7c53d129f75e24a"
+   "sources_hash": "sha256:34239d4cbba3e38c389a8a60078c68fac20bce86ca8561915e12bf607208df1d"
   },
   {
    "id": "hiwin.crg.guideway",

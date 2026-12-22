@@ -50,3 +50,12 @@ AG30C and AG30H use H - H3 = 50.8 mm as an inference from AG25, not a measuremen
 Table 2-12-15 (p.209) prints 19 holes for the 1180 mm AG20 and AG25 rails and 14 for the 1160 mm AG30 rail. Its own equation, L = (n-1)P + 2E, gives 20 and 15, and the model follows the equation.
 
 Seals, balls and retainers are not modeled. See `not_guaranteed` in `generator.toml`.
+
+## Omitted side details
+
+The two half-round notches on the right block side wall in each p.210 2x2-hole view are omitted; each measures about 0.55 mm deep and 1.45 mm high, with 5.0 mm center spacing. They are not shown in the 2x5-hole views. Measured from the drawing; not printed dimensions. No separate AG30 drawing establishes their size.
+
+These small asymmetric features may help distinguish the two sides, but the dimension page
+does not identify them as reference-side marks. For mounting, p.16 section 1-11-5
+identifies the block datum as the smooth ground surface D and the rail datum as
+the side indicated by the arrow on the rail top. Do not select a datum from these omissions alone.
