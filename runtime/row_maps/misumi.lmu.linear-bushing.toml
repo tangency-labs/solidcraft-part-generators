@@ -1,0 +1,8 @@
+[[rows]]
+designs = ["linear-bushing"]
+data = "bushings.csv"
+codes = ["{key}"]
+[rows.values]
+bore_d = "dr"
+outer_d = "D"
+length = "L"

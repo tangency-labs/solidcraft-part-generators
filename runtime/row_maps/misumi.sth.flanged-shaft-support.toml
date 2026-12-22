@@ -1,0 +1,86 @@
+# Row names: the size, then L for the long sleeve and T for the mounting tap (tapped flange holes, p.294).
+
+[[rows]]
+designs = ["sth-round"]
+match = "(?P<number>\\d+M?)(?P<long>L?)"
+data = "sizes.csv"
+find = "{number}"
+[rows.values]
+sleeve_d = "sleeve_d"
+flange_d = "flange_d"
+flange_t = "flange_t"
+pitch = "pitch"
+hole_d = "hole_d"
+bore_d = 'replace(number, "M", "")'
+length = 'long_length if long == "L" else length'
+tap_d = "thread_d"
+tap_at = 'long_screw_at if long == "L" else screw_at'
+
+[[rows]]
+designs = ["sth-round"]
+match = "(?P<number>\\d+M?)(?P<long>L?)T"
+data = "sizes.csv"
+find = "{number}"
+[rows.join.tap]
+data = "mounting-taps.csv"
+find = "{number}"
+[rows.values]
+sleeve_d = "sleeve_d"
+flange_d = "flange_d"
+flange_t = "flange_t"
+pitch = "pitch"
+hole_d = "tap.thread_d"
+bore_d = 'replace(number, "M", "")'
+length = 'long_length if long == "L" else length'
+tap_d = "thread_d"
+tap_at = 'long_screw_at if long == "L" else screw_at'
+
+[[rows]]
+designs = ["sth-square"]
+match = "(?P<number>\\d+M?)(?P<long>L?)"
+data = "square-sizes.csv"
+find = "{number}"
+[rows.values]
+sleeve_d = "sleeve_d"
+flange_d = "flange_d"
+flange_t = "flange_t"
+square_width = "square_width"
+pitch = "pitch"
+hole_d = "hole_d"
+bore_d = 'replace(number, "M", "")'
+length = 'long_length if long == "L" else length'
+tap_d = "thread_d"
+tap_at = 'long_screw_at if long == "L" else screw_at'
+
+[[rows]]
+designs = ["sth-thick-round"]
+match = "(?P<number>\\d+M?)(?P<long>L?)"
+data = "thick-sizes.csv"
+find = "{number}"
+[rows.values]
+sleeve_d = "sleeve_d"
+flange_d = "flange_d"
+flange_t = "flange_t"
+pitch = "pitch"
+hole_d = "hole_d"
+bore_d = 'replace(number, "M", "")'
+length = 'long_length if long == "L" else length'
+tap_d = "thread_d"
+tap_at = 'long_screw_at if long == "L" else screw_at'
+
+[[rows]]
+designs = ["sth-thick-square"]
+match = "(?P<number>\\d+M?)(?P<long>L?)"
+data = "thick-square-sizes.csv"
+find = "{number}"
+[rows.values]
+sleeve_d = "sleeve_d"
+flange_d = "flange_d"
+flange_t = "flange_t"
+square_width = "square_width"
+pitch = "pitch"
+hole_d = "hole_d"
+bore_d = 'replace(number, "M", "")'
+length = 'long_length if long == "L" else length'
+tap_d = "thread_d"
+tap_at = 'long_screw_at if long == "L" else screw_at'

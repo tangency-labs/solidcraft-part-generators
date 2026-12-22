@@ -1,0 +1,125 @@
+# data/profiles.csv with the shared values of data/series-common.csv filled in, as the checker merges them (src/profiles.py).
+
+[[rows]]
+designs = ["hfs-extrusion"]
+match = '(?!25)\d+'
+data = "python:profiles.ROWS"
+key = '{key}'
+find = '{row}'
+[rows.values]
+w = 'w'
+h = 'h'
+corner_r = 'corner_r'
+tip_r = 'tip_r'
+mouth = 'mouth'
+lip = 'lip'
+cavity = 'cavity'
+d0 = 'd0'
+floor_half = 'floor_half'
+depth = 'depth'
+groove_d = 'groove_d'
+groove_w = 'groove_w'
+wh_h = 'wrench_h'
+wh_j = 'wrench_j'
+wh_k = 'wrench_k'
+wh_d = 'wrench_d'
+bore_d = 'item(item(bores, 0), 2, ":")'
+mill = 'mill_d'
+core = 'core'
+pitch = 'pitch'
+void_hw = 'void_hw'
+void_hh = 'void_hh'
+void_sh = 'void_sh'
+void_r = 'void_r'
+web = 'cross_web'
+arm_hw = 'cross_arm_hw if cross_arm_hw != "" else arm_hw'
+arm_r = 'cross_arm_r if cross_arm_r != "" else arm_r'
+notch_a = 'cross_notch_deg if cross_notch_deg != "" else notch_deg'
+notch_r = 'cross_notch_r if cross_notch_r != "" else notch_r'
+fweb = 'fweb'
+mweb = 'mweb'
+core_r = 'core_r'
+cav_r = 'cav_r'
+cham = 'cham'
+leg = 'leg'
+[rows.blank]
+"pitch" = "the profile has no such feature: the row keeps the start value"
+"void_*" = "the profile has no such feature: the row keeps the start value"
+"web" = "the profile has no such feature: the row keeps the start value"
+"arm_*" = "the profile has no such feature: the row keeps the start value"
+"notch_*" = "the profile has no such feature: the row keeps the start value"
+"fweb" = "the profile has no such feature: the row keeps the start value"
+"mweb" = "the profile has no such feature: the row keeps the start value"
+"core_r" = "the profile has no such feature: the row keeps the start value"
+"cav_r" = "the profile has no such feature: the row keeps the start value"
+"cham" = "the profile has no such feature: the row keeps the start value"
+"leg" = "the profile has no such feature: the row keeps the start value"
+"bore_d" = "the profile has no such feature: the row keeps the start value"
+[rows.unchecked]
+"mill_o" = "how far the milling boxes reach past the section; no size of the part"
+"*25" = "only the 25 square profiles draw it: start value"
+"void25_*" = "only the 25 square profiles draw it: start value"
+
+[[rows]]
+designs = ["hfs-extrusion"]
+match = '25\d+'
+data = "python:profiles.ROWS"
+key = '{key}'
+find = '{row}'
+[rows.values]
+w = 'w'
+h = 'h'
+corner_r = 'corner_r'
+tip_r = 'tip_r'
+mouth = 'mouth'
+lip = 'lip'
+cavity = 'cavity'
+d0 = 'd0'
+floor_half = 'floor_half'
+depth = 'depth'
+groove_d = 'groove_d'
+groove_w = 'groove_w'
+wh_h = 'wrench_h'
+wh_j = 'wrench_j'
+wh_k = 'wrench_k'
+wh_d = 'wrench_d'
+mill = 'mill_d'
+core25 = 'core'
+pitch25 = 'pitch'
+void25_hw = 'void_hw'
+void25_sh = 'void_sh'
+void25_fh = 'void_fh'
+[rows.blank]
+"pitch25" = "the profile has no such feature: the row keeps the start value"
+"void25_*" = "the profile has no such feature: the row keeps the start value"
+[rows.unchecked]
+"mill_o" = "how far the milling boxes reach past the section; no size of the part"
+"bore_d" = "the sketch of these profiles holds its own printed bore: start value"
+"core" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"pitch" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"void_*" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"web" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"arm_hw" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"arm_r" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"notch_a" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"notch_r" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"fweb" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"mweb" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"core_r" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"cav_r" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"cham" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+"leg" = "the 25 square profiles draw core25, pitch25 and void25_* instead: start value"
+
+[[rows]]
+designs = ["hfs-other-shapes"]
+data = "python:profiles.ROWS"
+key = '{key}'
+find = '{row}'
+[rows.values]
+mill = 'mill_d'
+[rows.blank]
+"mill" = "the profile has no such feature: the row keeps the start value"
+[rows.unchecked]
+"mill_o" = "how far the milling boxes reach past the section; no size of the part"
+"shape_no" = "which sketch the row draws; no size"
+"half_t" = "half the printed 40 (S33 p.2689) of the 404020, the only shape here with milled faces; the same in every row"
