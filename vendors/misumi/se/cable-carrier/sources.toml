@@ -1,0 +1,112 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. The _001 edition is used: it adds the SE08F bracket footnote."
+
+[[source]]
+id = "S1"
+sha256 = "9b2a12c1f8bb504957898d377b475caaf912bc6e77de85f057f0e22e9cc97899"
+catalogue = "MISUMI FA catalog 2019 US: Cable Carriers, With Slit (SE and SZ)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0740_001.pdf"
+pages = "740 (left page of the PDF) and 741 (right page)"
+
+[[dimension]]
+id = 1
+item = "Link pitch P, link height B and end length l by series"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "741 upper table"
+status = "published"
+note = "data/sizes.csv (P, B, end_len)."
+
+[[dimension]]
+id = 2
+item = "Bending radii and the largest number of links of each"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "741 upper table"
+status = "published"
+note = "data/radii.csv. The radius is part of the code and does not change the straight solid."
+
+[[dimension]]
+id = 3
+item = "A, C, W, F, G and the number of comb teeth by series and No."
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "741 lower table"
+status = "published"
+note = "data/sizes.csv. G is the bracket width, W the link width, C the cavity width, A the cavity height."
+
+[[dimension]]
+id = 4
+item = "045F bracket: hole places 10.3, 8, 4 from the pivot and hole diameter 3"
+value = ""
+source = ["S1"]
+source_text = "10.3 / 8 / 4 / 3"
+page = "740 flange diagram"
+status = "published"
+note = "data/flanges.csv."
+
+[[dimension]]
+id = 5
+item = "08F bracket: hole places 15, 8, 5, countersink 3.2 / 5.8 x 1.3 in a 3.0 plate"
+value = ""
+source = ["S1"]
+source_text = "15 / 8 / 5; 3.2 / 5.8 / 1.3 / 3.0"
+page = "740 flange diagram and countersink detail"
+status = "published"
+note = "No. 16 and 20 have only the two holes on the centerline (footnote). No. 30 to 50 have those two and two at F, as drawn."
+
+[[dimension]]
+id = 6
+item = "14F bracket: slot places 17, 14, 7, slot 6.5 wide and 4 straight"
+value = ""
+source = ["S1"]
+source_text = "17 / 14 / 7; 6.5 / 4"
+page = "740 flange diagram"
+status = "published"
+note = "F is between the slot middles. In the straight frame the nearer slot is at -y on both brackets (from the two plan views and the side view)."
+
+[[dimension]]
+id = 7
+item = "16F bracket: holes 17 from the pivot, 21 to the end, countersink 5.2 / 10 x 2.6 in a 3.0 plate"
+value = ""
+source = ["S1"]
+source_text = "17 / 21; 5.2 / 10 / 2.6 / 3.0"
+page = "740 flange diagram and countersink detail"
+status = "published"
+note = "F is between the two holes."
+
+[[dimension]]
+id = 8
+item = "Comb: 17 long beyond the end face, teeth at 10 pitch"
+value = ""
+source = ["S1"]
+source_text = "17 / 10"
+page = "740 flange diagram"
+status = "published"
+note = "The drawing also prints a 2 gap between tooth tips; the stems have no size, so the teeth are plain 8 wide bars (dimension 10)."
+
+[[dimension]]
+id = 9
+item = "Which face carries what: fixed bracket below, moving bracket above, slit outside (SE) or inside (SZ)"
+value = ""
+source = ["S1"]
+source_text = "external dimension diagram, cross-sections"
+page = "740"
+status = "published"
+note = "The moving bracket is drawn on the upper run with its plate on the inner circumference; 045F can only be mounted so."
+
+[[dimension]]
+id = 10
+item = "Plate thickness of 045F and 14F, slit width, pivot marks, tooth width, link and bracket outlines"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "740"
+status = "approximate"
+note = "Appearance: plate = (B - A) / 2 (the link wall), slit 2 mm, marks 0.4 x B, teeth 8 wide, plain boxes."

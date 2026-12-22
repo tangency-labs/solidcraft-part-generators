@@ -166,3 +166,16 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.se.cable-carrier
+
+`<type>-<No.>-<bending radius>-<links>`, for example `SE14F-3-048-20`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SE (slit on the outer circumference) or SZ (inner) with 045F, 08F, 14F or 16F | p.740 |
+| No. | 045F: 16; 08F: 16, 20, 30, 40, 50; 14F: 2, 3, 4; 16F: 2, 3, 4 | p.741 |
+| bending radius | three digits, the list of the series; it does not change the straight solid | p.741 |
+| links | 1 to the printed number for the series and radius, no leading zero | p.741 |
+
+Refused: SE200F, SZ200F, SE300F and SZ300F (two bracket holes have no printed places), and SE14F-1 and SZ14F-1 (no F is printed).

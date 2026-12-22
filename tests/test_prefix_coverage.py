@@ -18,6 +18,9 @@ def missing_prefixes(prefixes, codes):
 
 
 def drawn_prefixes(generator, prefixes):
+    if generator.id == 'misumi.se.cable-carrier':
+        # SE200F to SZ300F are read only to be refused: two of their bracket holes have no printed places.
+        return prefixes - set(generator.module('catalogue').NOT_MADE)
     if generator.id == 'misumi.hfs.extrusion':
         # types.csv lists drawn types; fixed.csv lists their sold K variants; not_sold.csv names the (type, size) pairs refused.
         refused = {(r['type'], r['size']) for r in read_csv(generator.dir / 'data/not_sold.csv')}
