@@ -278,7 +278,7 @@ Data tables (every row cites a source id and page):
 - `data/shape.csv`: 638 rows
 - `data/types.csv`: 37 rows
 
-Sources hash: `sha256:8e8914e05b841263f5c5fb7ca97ad328c5a9e00f62096ab67a29e5ba035c5cb3` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:2a0b4ee6c1cca616d16ae4b829ac4db293a8eb6eebe8a8abaa86e444a9b6d24b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -833,7 +833,7 @@ Sources hash: `sha256:8e8914e05b841263f5c5fb7ca97ad328c5a9e00f62096ab67a29e5ba03
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 213.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (122 rows agree, 19 corrected). NOT counted: rows not signed off: 7013, 7018.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (122 rows agree, 19 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: 7013, 7018.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -879,7 +879,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hfs.extrusion",
   "version": "0.20.2",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:8e8914e05b841263f5c5fb7ca97ad328c5a9e00f62096ab67a29e5ba035c5cb3"
+  "sources_hash": "sha256:2a0b4ee6c1cca616d16ae4b829ac4db293a8eb6eebe8a8abaa86e444a9b6d24b"
 }
 ```
 
