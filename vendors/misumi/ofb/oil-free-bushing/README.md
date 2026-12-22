@@ -1,6 +1,6 @@
 # MISUMI US oil-free bushings
 
-Generator `misumi.ofb.oil-free-bushing`, version `0.1.2`, uses the cited
+Generator `misumi.ofb.oil-free-bushing`, version `0.1.3`, uses the cited
 2019 MISUMI US catalog tables, without manufacturer CAD.
 
 ## Coverage
@@ -70,6 +70,8 @@ Version 0.1.1 corrects refusal texts and a source note; no accepted code changes
 the size, the printed lengths and the page (`MPTP6: L must be one of ... mm (2019 US p.447)`), in the same words from SolidCraft and
 the checker. The source note for p.446 no longer names
 MPSZ end-detail rows or checks, which do not exist, and no longer calls the measured MPGZ and MPKZ end details gaps.
+
+Version 0.1.3: the check says at which end the inlet guide of MPBZU lies (right, as drawn on p.443), so a mirrored bushing fails. The part itself and the accepted codes did not change.
 
 Version 0.1.2: a code that lacks one hyphen is refused with the code it stands for (`MPTZ1020: did you mean MPTZ10-20?`), in the same
 words from SolidCraft and the checker. No accepted code changed.

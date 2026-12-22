@@ -8,6 +8,11 @@ from .bushing import read
 PERFORMANCE = {r['key']: r for r in read('flange_single_performance')}
 
 
+def farthest(values, expected):
+    """The value farthest from where it belongs, so one right face never hides another on the wrong side."""
+    return max(values, key=lambda x: abs(x-expected), default=None)
+
+
 def evaluate(part, measurement, faces, distances):
     rows = Rows()
     source = 'S10 p.379'
@@ -57,6 +62,18 @@ def evaluate(part, measurement, faces, distances):
         rows.num(f'hole axis pattern {i+1}', 0, offset, .005, source)
     for i, key in enumerate(('flange_t', 'counterbore_depth')):
         dim(key, key, distances[i] if i < len(distances) else None)
+    # Page 379 draws the flange at the left end, X = 0, with the counterbores open on that end face.
+    flange, bore = float(spec['flange_t']), float(spec['counterbore_depth'])/2
+    end = hi[0]-.005 if hi else math.inf
+    rows.num('flange on the left end: its back face from that end', flange,
+             farthest([f['centroid'][0] for f in faces if f.get('plane_normal') and f.get('centroid')
+                       and f['plane_normal'][0] > .999 and f['centroid'][0] < end], flange), .005, source,
+             'the faces that look to the right, short of the right end')
+    rows.num('counterbores open on the left end: middle from that end', bore,
+             farthest([f['centroid'][0] for f in faces if f.get('cylinder') and f.get('centroid')
+                       and abs(2*f['cylinder']['radius']-float(spec['counterbore_d'])) < .005
+                       and math.hypot(*f['cylinder']['origin'][1:]) > .005], bore), .05, source,
+             'larger: a counterbore opens on the sleeve side of the flange')
     for key in ('eccentricity_max', 'perpendicularity_max', 'ball_rows', 'dynamic_n', 'static_n', ('square_mass_g' if square else 'round_mass_g')):
         rows.rows.append(('GAP', key, perf[key], '-', '', source,
                           'DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.'))

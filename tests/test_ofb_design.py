@@ -77,7 +77,8 @@ class StraightDesign(unittest.TestCase):
                          for r in (bore/2, outer/2)]
                 if kind == 'MPBZU':
                     faces.append({'cylinder': {'axis': [1, 0, 0], 'origin': [length-.5, 0, 0],
-                                               'radius': (float(spec['outer_mm'])-.04)/2}})
+                                               'radius': (float(spec['outer_mm'])-.04)/2},
+                                  'centroid': [length-.25, 0, 0]})
                 self.assertFalse(any(r[0] is False for r in evaluate(code, measurement, faces, edges=__import__('test_ofb_end_straight').edge_fixture(code)).rows))
 
     def test_fit_table_boundary_examples(self):

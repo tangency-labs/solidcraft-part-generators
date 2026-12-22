@@ -28,6 +28,17 @@ def facing(sp, off):
     assert -off in sp.slots["B"], f"no bottom slot faces the top slot at {off}"
     return -off
 
+def on_shaft(thread):
+    """The thread with start and end as X positions on the extrusion, from its left end, whichever way its axis points.
+
+    SolidCraft counts both along the thread's axis from its axis point, so a tap in the wrong end can carry the numbers of a right one."""
+    axis, at = thread.get("axis"), thread.get("axis_point")
+    if axis is None or at is None:
+        return thread
+    start, end = sorted(at[0] + axis[0] * thread[key] for key in ("start", "end"))
+    return dict(thread, start=start, end=end)
+
+
 def _dist(B, p, q):
     return {"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": p}, {"type": "face", "body": B, "point": q}]}}
 
@@ -316,7 +327,7 @@ def check(e, sc, out):
     r = run_measure(sc, cmds, out, slug(e.code))
     m = r[0]
     faces = r[1]["faces"] if isinstance(r[1], dict) else r[1][0]["faces"]
-    th = r[2]["threads"]
+    th = [on_shaft(t) for t in r[2]["threads"]]
     endface = r[3]["items"][0]["area_mm2"]
     cm, dm = r[4], r[5]
     R = Rows()

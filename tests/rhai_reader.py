@@ -175,7 +175,7 @@ class Parser:
             node = ('continue',)
         else:
             value = self.expression()
-            if self.peek('=', '+='):
+            if self.peek('=', '+=', '*='):
                 node = ('set', value, self.take(), self.expression())
             elif self.peek('}'):
                 return ('value', value)
@@ -349,7 +349,7 @@ class Reader:
             holder, key = self.value(target[1], scope), self.value(target[2], scope)
         else:
             raise SyntaxError(f'cannot assign to {target[0]}')
-        holder[key] = add(holder[key], new) if how == '+=' else new
+        holder[key] = add(holder[key], new) if how == '+=' else holder[key] * new if how == '*=' else new
 
     def value(self, node, scope):
         self.operations += 1

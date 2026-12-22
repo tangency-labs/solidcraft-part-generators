@@ -63,6 +63,7 @@ catalog is the newest edition MISUMI serves as a text PDF; its current product p
 
 - **0.1.3, changed:** `sources.toml` names E and B as the drawings do, and the CB strength class carries the printed range (12.9 for
   M3 to M12; the page gives no class for M2). No shape or accepted code changed.
+- **0.1.5, checker:** a flat head screw with its hex socket at the tip fails. The part itself and the accepted codes did not change.
 - **0.1.4, corrected:** the head height and the hex socket were swapped in every screw. The head is now as high as the printed E and the
   socket as wide as the printed B: an M8 `CB` has an 8 mm head and a 6 mm socket. The socket of `BCB` is as deep as the printed minimum C.
   No accepted code changed.

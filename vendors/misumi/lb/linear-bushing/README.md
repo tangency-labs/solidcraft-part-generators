@@ -156,3 +156,5 @@ outside diameter bands of 0/-0.022 mm untreated and 0/-0.030 mm treated, not 0/-
 
 Version 0.1.3 corrects the square flange (`LHFS`, `SLHFS`): its four corners are cut by the printed diameter H, as drawn on p.379.
 Before, it was a plain square W x W, 2.2 to 14.1 mm too large across the diagonal. No accepted code changed.
+
+Version 0.1.4 checks that the flange and the mouths of its counterbores lie at the left end, as drawn on p.379, so a mirrored bushing fails. The part itself and the accepted codes did not change.

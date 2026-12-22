@@ -1,6 +1,6 @@
 """Run the HIWIN code readers (generator.rhai) without SolidCraft, at the current files or at a released commit.
 
-tests/rhai_reader.py plus what the HIWIN readers use on top of it: while, break, -=, replace() on a variable, ceil() and a few conversions.
+tests/rhai_reader.py plus what the HIWIN readers use on top of it: while, break, -=, replace() and make_upper() on a variable, ceil() and a few conversions.
 Anything else still is an error. SolidCraft stays the authority; its spec check reads the codes.txt codes.
 """
 import io
@@ -83,6 +83,9 @@ class Reader(base.Reader):
             if name == 'replace':           # Rhai changes the variable and returns ()
                 old, new = (self.value(item, scope) for item in node[3])
                 self.assign(target, '=', self.value(target, scope).replace(old, new), scope)
+                return None
+            if name in ('make_upper', 'make_lower'):        # these change the variable too
+                self.assign(target, '=', getattr(self.value(target, scope), name[5:])(), scope)
                 return None
             if name in METHODS and name not in base.METHODS:
                 self.operations += 1

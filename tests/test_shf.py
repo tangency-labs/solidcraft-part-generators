@@ -12,6 +12,16 @@ holder = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = holder
 spec.loader.exec_module(holder)
 
+def clamp_middle(spec, key):
+    """Y of the middle of a clamp hole as page 307 draws it: the head's counterbore and clearance on the right, the tapped jaw on the left."""
+    s = {k: float(spec[k]) for k in ('W', 'slit', 'counter_depth')}
+    if key == 'd1':
+        return (s['W']-s['counter_depth'])/2
+    if key == 'd2':
+        return (s['slit']/2+s['W']/2-s['counter_depth'])/2
+    return -(s['slit']+(float(spec['tap_depth']) if spec['tap_mode'] == 'blind' else (s['W']-s['slit'])/2))/2
+
+
 class ShaftSupportTests(unittest.TestCase):
     def test_samples(self):
         for code in (GEN/'codes.txt').read_text().splitlines():
@@ -70,7 +80,8 @@ class ShaftSupportTests(unittest.TestCase):
                     'axis': [0, 0, 1], 'origin': [depth/2, sign*float(s['L1'])/2, 0]}})
             for key in ('d2', 'd1', 'screw_d'):
                 faces.append({'cylinder': {'radius': float(s[key])/2,
-                    'axis': [0, 1, 0], 'origin': [depth/2, 0, h+float(s['E'])]}})
+                    'axis': [0, 1, 0], 'origin': [depth/2, 0, h+float(s['E'])]},
+                    'centroid': [depth/2, clamp_middle(part.spec, key), h+float(s['E'])]})
             measurement = {'bodies': [{'closed': True, 'bbox': {
                 'min': [0, -length/2, 0], 'max': [depth, length/2, h+float(s['top_extra'])]}}]}
             with self.subTest(size=size):
@@ -372,7 +383,8 @@ class WideSupportTests(unittest.TestCase):
                 for sign in (-1,1):
                     faces.append({'cylinder':{'radius':float(s['mount_d'])/2,'axis':[0,0,1], 'origin':[x,sign*float(s['L1'])/2,0]}})
                 for key in ('d1','d2','screw_d'):
-                    faces.append({'cylinder':{'radius':float(s[key])/2,'axis':[0,1,0], 'origin':[x,0,part.height+float(s['E'])]}})
+                    faces.append({'cylinder':{'radius':float(s[key])/2,'axis':[0,1,0], 'origin':[x,0,part.height+float(s['E'])]},
+                                  'centroid':[x,clamp_middle(part.spec,key),part.height+float(s['E'])]})
             with self.subTest(size=size):
                 rows = checker.evaluate(part, measurement, faces).rows
                 self.assertFalse([r for r in rows if r[0] is False])

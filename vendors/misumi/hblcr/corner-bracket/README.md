@@ -21,6 +21,8 @@ Left out, with the reason:
 | Cap for corner brackets and BCB5-15 screws | separate catalog items; printed values only recorded |
 | OpenBuilds cube and billet angle corner connectors | no MISUMI US table; this lane uses no other maker's pages |
 
+Version 0.1.2 checks on which sides the access holes and the screw holes open (back-side view of p.2703), so a mirrored bracket fails. The part itself and the accepted codes did not change.
+
 Version 0.1.1 lists every catalog item as a row of `sources.toml` and records the cap's 30 as what the drawing dimensions, an edge,
 not a distance across the corners. No part or accepted code changed.
 

@@ -520,6 +520,8 @@ and 2730). The web between a slot flank and the cavity flank and the R0.3 lip ti
 is the rib between two neighboring slots, and the printed R0.3 is the inside corner of the L sections. The 8 series side walls (3, 2.5
 and 5) and the 6 series web 2 are printed.
 
+Checker (0.20.1): the end taps are located on the extrusion itself, so a tap in the wrong end fails. The part itself and the accepted codes did not change.
+
 Shape corrections (0.20.0): new 6 series parts have the slot-floor groove the 2019 US pages print and the printed inner walls of the 60120, 50100, 606030 and
 30300 (revision 2 below). `HFSR5-2020` takes end tapping: M4 depth 12 in its O3.3 bore (2014 p.2-757). The wrench hole table's 25 mm row is 12.5 / 25 / 25
 (2014 p.2-759); those holes are not offered, so no part changes.

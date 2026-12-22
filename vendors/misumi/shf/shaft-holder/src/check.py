@@ -13,6 +13,16 @@ def slit_floors(faces, bore, base):
     return sorted(c[2]-base for c in upward if c[2] < z and abs(c[1]-y) < bore['radius'])
 
 
+def farthest(faces, radius, station, along, expected):
+    """The middle (`along`: 1 = Y, 2 = Z) of the round faces of this radius at this station, the one farthest from where it belongs.
+
+    A hole on the wrong side, or a second one on the other side of the part, is therefore never hidden by a right one."""
+    middles = [f['centroid'][along] for f in faces if f.get('cylinder') and f.get('centroid')
+               and abs(f['cylinder']['radius']-radius) < .005 and abs(f['cylinder']['axis'][along]) > .999
+               and abs(f['cylinder']['origin'][0]-station) < .005]
+    return max(middles, key=lambda y: abs(y-expected), default=None)
+
+
 def evaluate(part, measurement, faces, planar=None):
     if part.part_type.startswith("SHWT"):
         from .side_check import evaluate as side_evaluate
@@ -96,6 +106,15 @@ def evaluate(part, measurement, faces, planar=None):
             rows.num(prefix+key, s[key], 2*cylinder['radius'] if cylinder else None, .005, source)
             rows.num(prefix+key+' center T/2', x, cylinder['origin'][0] if cylinder else None, .005, source)
             rows.num(prefix+key+' E', s['E'], cylinder['origin'][2]-part.height if cylinder else None, .005, source)
+        # Page 307 draws the screw head's counterbore on the right and the tapped jaw on the left. The support is the same front to back,
+        # so "right" is +Y for a viewer at the X = T end. Half a slit, jaw or depth is the middle of each hole.
+        right = (s['W']-s['counter_depth'])/2
+        rows.num(prefix+'d1 counterbore, seen from the X = T end: right of center', right,
+                 farthest(faces, s['d1']/2, x, 1, right), .05, source, 'negative: the counterbore is on the left')
+        deep = float(part.spec['tap_depth']) if part.spec['tap_mode'] == 'blind' else (s['W']-s['slit'])/2
+        left = -(s['slit']+deep)/2
+        rows.num(prefix+'tapped jaw, seen from the X = T end: left of center', left,
+                 farthest(faces, s['screw_d']/2, x, 1, left), .05, source, 'positive: the tapped jaw is on the right')
     # A nominal major-diameter envelope does not claim a thread helix or
     # tapping drill diameter. Check the printed axial extent independently.
     if part.spec['tap_mode'] == 'blind':

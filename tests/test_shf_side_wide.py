@@ -70,6 +70,9 @@ class WideSideTests(unittest.TestCase):
             planar = {k:s[v] for k,v in [('S','S'),('W','W'),('slit','slit'),
                 ('counter_depth','counter_depth'),('tap_depth','tap_depth'),
                 ('counter_depth second','counter_depth'),('tap_depth second','tap_depth')]}
+            # The head's counterbore opens at the top of the support; its middle is half its depth below.
+            placed = [{'cylinder':h, 'centroid':[*h['origin'][:2], 40+s['top_extra']-s['counter_depth']/2]}
+                      for h in holes if h['radius'] == s['d1']/2 and h['axis'][2]]
             # Each physical station retains a row even without planar evidence.
             for height in (40, float(part.spec['heights'].split('|')[0])):
                 order = holder.parse(f'SHWTMN{size}-{height:g}')
@@ -88,7 +91,7 @@ class WideSideTests(unittest.TestCase):
                                             if r[1].startswith('tap_depth')))
             def failures():
                 with patch.object(checker,'hole_cylinders',return_value=holes):
-                    return [r[1] for r in checker.evaluate(part,measure,[],planar).rows if r[0] is False]
+                    return [r[1] for r in checker.evaluate(part,measure,placed,planar).rows if r[0] is False]
             with self.subTest(size=size):
                 self.assertEqual(failures(),[])
                 holes[-1]['origin'][0] += 1

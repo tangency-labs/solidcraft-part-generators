@@ -25,6 +25,9 @@ def evaluate(part, measurement, faces):
     if part.part_type in ("FB", "SFB", "PACK-SFB"):
         rows.num("L overall length including the head", part.length, hi[0] - lo[0] if lo and hi else None, .005, src,
                  "flat heads: top face to tip")
+        sockets = [f["centroid"][0] for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) < .01]
+        rows.true("hex socket in the head (left end as drawn), not in the tip", bool(sockets) and -part.E < min(sockets) and max(sockets) < 0,
+                  src, "the middle of each socket flat lies between the head's top face and its seat")
     else:
         rows.true("seat face at x = 0", any(abs(x) <= .005 for x in ends), src, "the plane that E and L are measured from")
         rows.num("L length under the head", part.length, hi[0] if hi else None, .005, src, "seat plane to tip")

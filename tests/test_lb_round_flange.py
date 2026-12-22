@@ -31,8 +31,9 @@ class RoundFlange(unittest.TestCase):
         part = gen.parse('LHFR12')
         evaluate = gen.module('flange_check').evaluate
         def face(radius, y=0, z=0):
-            return {'cylinder': {'axis':[1,0,0], 'origin':[0,y,z], 'radius':radius}}
-        faces = [face(6), face(10.5), face(21)]
+            return {'cylinder': {'axis':[1,0,0], 'origin':[0,y,z], 'radius':radius}, 'centroid':[2.05,y,z]}
+        back = {'plane_normal':[1,0,0], 'centroid':[6,0,0]}     # the flange's sleeve side; the counterbores are 4.1 deep from X = 0
+        faces = [face(6), face(10.5), face(21), back]
         for y,z in ((16,0),(-16,0),(0,16),(0,-16)):
             faces += [face(2.25,y,z), face(3.75,y,z)]
         measurement = {'bodies':[{'closed':True, 'bbox':{'min':[0,-21,-21], 'max':[30,21,21]}}]}
@@ -50,8 +51,9 @@ class RoundFlange(unittest.TestCase):
                     self.assertEqual(reader.parse(typ+row['shaft_d']+suffix).design_name, 'square_flange')
         part = reader.parse('LHFS12')
         def face(radius,y=0,z=0):
-            return {'cylinder':{'axis':[1,0,0],'origin':[0,y,z],'radius':radius}}
-        faces = [face(6),face(10.5),face(21)]   # H = 42 cuts the four corners
+            return {'cylinder':{'axis':[1,0,0],'origin':[0,y,z],'radius':radius},'centroid':[2.05,y,z]}
+        back = {'plane_normal':[1,0,0],'centroid':[6,0,0]}
+        faces = [face(6),face(10.5),face(21),back]   # H = 42 cuts the four corners
         pitch = 16/math.sqrt(2)
         for y,z in ((pitch,pitch),(pitch,-pitch),(-pitch,-pitch),(-pitch,pitch)):
             faces += [face(2.25,y,z),face(3.75,y,z)]

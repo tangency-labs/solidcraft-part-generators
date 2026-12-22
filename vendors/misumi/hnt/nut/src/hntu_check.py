@@ -1,5 +1,6 @@
 """Measure printed requirements independently of the design tables."""
 from runtime.check import Rows, hole_cylinders
+from .hnta_check import wing_tops
 from .hntu import SIZES
 
 SPEC = {s: {k: float(r[k]) for k in ('length', 'width', 'neck', 'thickness', 'shoulder', 'hole_x')}
@@ -19,6 +20,8 @@ def evaluate(part, measurement, faces, distances):
         rows.num(key, s[key], hi[axis]-lo[axis] if lo and hi else None, .005, src)
     for key, actual in zip(('neck', 'shoulder'), distances):
         rows.num(key, s[key], actual, .005, src)
+    rows.num('neck above the wings, seen from the end: height of the wing tops', s['shoulder'],
+             wing_tops(faces, s['thickness'], s['shoulder']), .005, src, 'no upward wing top: the nut is upside down')
     holes = [h for h in hole_cylinders(faces) if abs(h['axis'][2]) > .999]
     hole = holes[0] if len(holes) == 1 else None
     rows.num('nominal thread hole M'+str(part.m), part.m, 2*hole['radius'] if hole else None, .005, src)

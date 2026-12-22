@@ -19,6 +19,8 @@ def evaluate(part, measurement, faces, distances):
         rows.num(key, s[key], hi[axis]-lo[axis] if lo and hi else None, .005, src)
     for key, actual in zip(('neck', 'shoulder'), distances):
         rows.num(key, s[key], actual, .005, src)
+    rows.num('neck above the wings, seen from the end: height of the wing tops', s['shoulder'],
+             wing_tops(faces, s['thickness'], s['shoulder']), .005, src, 'no upward wing top: the nut is upside down')
     holes = [h for h in hole_cylinders(faces) if abs(h['axis'][2]) > .999]
     hole = holes[0] if len(holes) == 1 else None
     rows.num('nominal thread hole M'+str(part.m), part.m, 2*hole['radius'] if hole else None, .005, src)
@@ -28,6 +30,13 @@ def evaluate(part, measurement, faces, distances):
     volume = bodies[0].get('volume_mm3') if bodies else None
     rows.gap('side outline (volume shown, not an outline measurement)', 0, volume, src, 'Side artwork conflicts with printed dimensions. Drawn-only rounds and flanks require review; no tuned values or drawing-match claim.')
     return rows
+
+
+def wing_tops(faces, thickness, shoulder):
+    """Height of the upward faces below the top of the neck, the one farthest from `shoulder`. None when none looks up: the neck is below."""
+    heights = [f['centroid'][2] for f in faces if f.get('plane_normal') and f.get('centroid')
+               and f['plane_normal'][2] > .999 and f['centroid'][2] < thickness-.005]
+    return max(heights, key=lambda z: abs(z-shoulder), default=None)
 
 
 def plane_gap(reply, axis):

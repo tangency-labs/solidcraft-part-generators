@@ -40,11 +40,16 @@ def reader(code):
 
 def measurement(part):
     """What inspect.measure and model.faces report for a bracket built to `part`'s numbers."""
-    faces = []
+    size, faces = [part.width_x, part.depth_y, part.height_z], []
+
+    def middle(axis, share):
+        return [size[i] * (share if axis[i] else .5) for i in range(3)]
     for axis in ([1, 0, 0], [0, 0, 1])[:part.access_hole_qty]:
-        faces.append({'cylinder': {'radius': part.access_hole_d / 2, 'origin': [0, 0, 0], 'axis': axis}})
+        faces.append({'cylinder': {'radius': part.access_hole_d / 2, 'origin': [0, 0, 0], 'axis': axis},
+                      'centroid': middle(axis, .9)})
     for axis in ([1, 0, 0], [0, 1, 0], [0, 0, 1])[:part.screw_hole_qty]:
-        faces.append({'cylinder': {'radius': part.screw_hole_d / 2, 'origin': [0, 0, 0], 'axis': axis}})
+        faces.append({'cylinder': {'radius': part.screw_hole_d / 2, 'origin': [0, 0, 0], 'axis': axis},
+                      'centroid': middle(axis, .25)})
     body = {'closed': True, 'bbox': {'min': [0, 0, 0], 'max': [part.width_x, part.depth_y, part.height_z]}}
     return {'bodies': [body]}, faces
 

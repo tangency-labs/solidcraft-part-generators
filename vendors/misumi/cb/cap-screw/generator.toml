@@ -1,6 +1,6 @@
 id = "misumi.cb.cap-screw"
 name = "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws"
-version = "0.1.4"
+version = "0.1.5"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "CB3-12"

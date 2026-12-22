@@ -1,6 +1,6 @@
 id = "misumi.hblcr.corner-bracket"
 name = "MISUMI HBLCR5 three-way corner bracket (HFS5 series)"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HBLCR5-B"

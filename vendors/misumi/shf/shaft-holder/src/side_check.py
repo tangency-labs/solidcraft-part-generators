@@ -1,5 +1,6 @@
 """Independent checks for the US p.308 standard side-slit support."""
 from runtime.check import Rows, hole_cylinders, run_measure
+from .check import farthest
 
 def evaluate(part, measurement, faces, planar=None):
     source = part.spec["source"] + " 2019 US p.308 side slit table"
@@ -51,6 +52,9 @@ def evaluate(part, measurement, faces, planar=None):
             rows.num(key+' '+str(station), num(key), 2*h['radius'] if h else None, .005, source)
             rows.num(key+' E '+str(station), num('E'), h['origin'][1] if h else None, .005, source)
             rows.num(key+' depth station '+str(station), x, h['origin'][0] if h else None, .005, source)
+        middle = part.height+num('top_extra')-num('counter_depth')/2
+        rows.num('d1 counterbore opens at the top, height of its middle '+str(station), middle,
+                 farthest(faces, num('d1')/2, x, 2, middle), .05, source, 'too low: the counterbore is in the lower jaw')
     if len(stations) == 2:
         rows.num('T/2 station pitch', num('T')/2, max(h['origin'][0] for h in mounts)-min(h['origin'][0] for h in mounts) if len(mounts)==4 else None, .005, source)
     for key in ('S', 'W', 'slit', 'counter_depth', 'tap_depth'):

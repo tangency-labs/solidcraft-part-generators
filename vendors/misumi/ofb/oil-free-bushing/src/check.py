@@ -60,6 +60,12 @@ def evaluate(code, measurement, faces, edges=()):
                  2*guide[0]-float(spec['outer_mm']) if len(guide) == 1 else None,
                  .01, 'S443 2019 US p.443',
                  'Measured coaxial guide cylinder; axial depth is appearance, approximate.')
+        ends = [f['centroid'][0] for f in faces if f.get('cylinder') and f.get('centroid')
+                and abs(f['cylinder']['axis'][0]) > .999
+                and bore/2 + .05 < f['cylinder']['radius'] < float(spec['outer_mm'])/2]
+        rows.true('inlet guide on the right end as drawn, not on the left',
+                  bool(ends) and bool(low) and min(ends) > (low[0]+high[0])/2, 'S443 2019 US p.443',
+                  'The middle of the guide cylinder lies beyond the middle of the bushing.')
     from .end_measure_straight import measure_ends
     measure_ends(rows, spec, edges, actual_bore, actual_outer, spans[0])
     if spec['type'] == 'MPBZU':

@@ -145,6 +145,8 @@ Version 0.5.2 records the catalog re-read (`review.toml`); no part changes. The 
 axis, which gave the right back round only for the 45 degree flank of the SHNTE8. With the angle corrected, the SHNTE6 back round reads
 1.000 mm, not the 0.721 mm in the table and the design.
 
+Version 0.6.1 checks that the neck lies above the wings (HNTT, HNTA, HNTASN, HNTU, SHNTU), so an upside-down nut fails. The part itself and the accepted codes did not change.
+
 Version 0.6.0 gives new `SHNTE6` and `HNTE6` parts that 1.0 mm back round.
 
 ## Shape revisions

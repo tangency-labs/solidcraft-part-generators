@@ -97,3 +97,6 @@ A missing pilot still fails the diameter row.
 
 Version 0.1.2: a code that lacks one hyphen is refused with the code it stands for (`SFJ20300: did you mean SFJ20-300?`), in the same
 words from SolidCraft and the checker. No accepted code changed.
+
+Version 0.1.4: the check says where each SC, FC and WFC flat lies from the left end and on which side it is cut, as drawn on p.203, so a
+mirrored shaft fails. The part itself and the accepted codes did not change.

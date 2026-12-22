@@ -51,6 +51,25 @@ def along_shaft(threads):
     return placed
 
 
+def flats(faces):
+    """(middle X, side) of each flat cut along the shaft: side +1 when it was cut from above (+Z), -1 from below."""
+    return sorted((f['centroid'][0], 1 if f['plane_normal'][2] > 0 else -1) for f in faces
+                  if f.get('plane_normal') and f.get('centroid') and abs(f['plane_normal'][2]) > 1-1e-6)
+
+
+def flat_places(rows, name, expected, found, side, src):
+    """Where the flats lie as drawn: from the left end, and on which side. `found` is flats(), or None when the reply has no face planes."""
+    if found is None:
+        rows.rows.append(('GAP', name + ' flats, seen as drawn', side, '-', '', src, 'DECLARED GAP: face planes unavailable'))
+        return
+    for index, middle in enumerate(expected):
+        rows.num(f'{name} flat {index+1}, seen as drawn: middle from the left end', middle,
+                 found[index][0] if len(found) == len(expected) else None, .002, src,
+                 'A flat at the wrong end, or one more or less than drawn, fails.')
+    rows.eq(name + ' flats, seen as drawn: cut from', side,
+            ' and '.join(word for word, sign in (('above', 1), ('below', -1)) if any(s == sign for _, s in found)), src)
+
+
 def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_width=None, sc_distance=None, flat_area=None,
                     steps=None, opposite_flat_area=None):
     """Rows of a tapped shaft. `walls` are the measured wall areas of the pilot bores, left end first."""
@@ -171,6 +190,8 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
                      None if measured_area is None else measured_area/chord_width,
                      .002, src + ' wrench flats table',
                      'Each flat face area divided by chord width; W measured separately.')
+        planes = flats(faces) if any('plane_normal' in f for f in faces) else None
+        flat_places(rows, 'SC', [part.flat_at + axial/2]*2, planes, 'above and below', src + ' wrench flats')
         if part.flat_at:
             rows.num('SC axial position', part.flat_at, sc_distance, .002, src)
         else:
@@ -250,7 +271,8 @@ def check_tapped(part, design, out):
     return evaluate_tapped(part, result[0], faces, result[2]['threads'], walls, width, distance, area, steps, opposite_area)
 
 
-def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=None, positions=None, flat_areas=()):
+def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=None, positions=None, flat_areas=(), *, places=None):
+    """`places` is flats() of the measured faces, None when they were not asked for."""
     positions = positions or {}
     rows = Rows()
     bodies = measurement.get('bodies', [])
@@ -294,6 +316,7 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
                      f"{flat['source']} p.{flat['page']} wrench flats table",
                      'Each flat face area divided by chord width; W measured separately.')
         position(rows, 'SC axial position', part.flat_at, positions.get('SC'))
+        flat_places(rows, 'SC', [part.flat_at + axial/2]*2, places, 'above and below', 'S203 p.203 SC alteration')
     if part.flat_length is not None:
         radius = diameter/2
         depth = float(DEPTHS[part.size]['depth'])
@@ -327,6 +350,10 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
             rows.rows.append(('GAP', 'WFC relative orientation', 'random', '-', '',
                               'S203 p.203', 'DECLARED GAP: coplanar depiction is appearance only.'))
         position(rows, prefix + ' position A', part.flat_start, positions.get('A'))
+        middles = [part.flat_start + part.flat_length/2]
+        if part.flat_end is not None:
+            middles.append(part.length - part.flat_end - part.flat_length/2)
+        flat_places(rows, prefix, middles, places, 'above', f'S203 p.203 {prefix} alteration')
     rows.num('nominal shaft volume' , volume, body.get('volume_mm3'),
              volume * 1e-6, 'Derived from D and L, S202 p.202',
              'Numerical integration allowance 1 ppm; end chamfers explicitly omitted.')
@@ -455,11 +482,12 @@ def check(part, design, out):
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'face', 'body': part.code, 'point': [x, 0, z]}]}})
             area_count += 1
-    if part.flat_length is not None:
+    cut = part.flat_length is not None or part.flat_at is not None
+    if cut:
         commands.append({'command': 'model.faces', 'params': {'body': part.code}})
     result = run_measure(design, commands, out, 'shaft-stock')
     faces = []
-    if part.flat_length is not None:
+    if cut:
         face_result = result[-1]
         faces = face_result['faces'] if isinstance(face_result, dict) else face_result[0]['faces']
         result = result[:-1]
@@ -475,4 +503,4 @@ def check(part, design, out):
     depths = [planar_depth(float(part.size), start, part.flat_length, faces) for start in starts]
     depth = depths[0] if depths else None
     second = depths[1] if len(depths) > 1 else None
-    return evaluate(part, result[0], width, depth, second, positions, areas)
+    return evaluate(part, result[0], width, depth, second, positions, areas, places=flats(faces) if cut else None)

@@ -86,6 +86,8 @@ deep as the outer ones, end caps as wide as the flange. The checker had the reci
    across flats against across corners, height above the seat against total height, seats that are open to one side.
 5. A letter that a feature needs but the page does not give for it is not borrowed from a neighbor. Measure it from the drawing at
    a checked scale and mark it measured, or leave it out and say so.
+6. **The side counts.** A mirrored part has every distance right: turn the family's replies into the mirror image with `mirrored()` (or `two_sided()`)
+   of `tests/mirror.py` and name the row that must fail in `tests/test_mirror.py`; `python3 tests/recipe_mirror.py <design>` lists what has a side.
 
 **A printed dimension stops the work.** A conflict in a printed-dimensioned feature, not just a printed total, is not declared
 on your own. Stop and report it to the reviewer; it becomes a declared source conflict only when the reviewer agrees.

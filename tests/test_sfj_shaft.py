@@ -660,13 +660,15 @@ class WrenchFlatTests(unittest.TestCase):
         from sfj_test.check import check
         part = parse('SFJ20-100-SC5')
         result = [{}, {'distance_mm': 17}, {'distance_mm': 5},
-                  {'items': [{'area_mm2': 60}]}, {'items': [{'area_mm2': 61}]}]
+                  {'items': [{'area_mm2': 60}]}, {'items': [{'area_mm2': 61}]},
+                  {'faces': [{'plane_normal': [0, 0, z], 'centroid': [10, 0, 8.5*z]} for z in (-1, 1)]}]
         with patch('sfj_test.check.run_measure', return_value=result) as measure, \
                 patch('sfj_test.check.evaluate') as evaluate_mock:
             check(part, 'design', 'out')
         commands = measure.call_args.args[1]
-        self.assertEqual(len(commands), 5)
-        points = [c['params']['items'][0]['point'] for c in commands[-2:]]
+        self.assertEqual([c['command'] for c in commands], ['inspect.measure']*5 + ['model.faces'])
+        self.assertEqual(evaluate_mock.call_args.kwargs, {'places': [(10, -1), (10, 1)]})
+        points = [c['params']['items'][0]['point'] for c in commands[-3:-1]]
         axial = float(FLATS['20']['flat_length'])
         half = float(FLATS['20']['width'])/2
         self.assertEqual(points, [[5+axial/2, 0, -half], [5+axial/2, 0, half]])
@@ -828,7 +830,8 @@ class TwoSetFlatTests(unittest.TestCase):
             body = {'closed': True, 'volume_mm3': pi*radius**2*100-10*segment,
                     'bbox': {'min': [0,-radius,-radius], 'max': [100,radius,radius]}}
             rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, second_depth=depth,
-                            positions={'E': 2}, flat_areas=[10*sqrt(radius**2-chord**2)]*2).rows
+                            positions={'E': 2}, flat_areas=[10*sqrt(radius**2-chord**2)]*2,
+                            places=[(2.5, 1), (95.5, 1)]).rows
             self.assertFalse(any(r[0] is False for r in rows))
             gaps = [r for r in rows if r[0] == 'GAP' and r[1].startswith('WFC')]
             self.assertEqual(len(gaps), 2)
