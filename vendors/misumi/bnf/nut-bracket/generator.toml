@@ -1,0 +1,40 @@
+id = "misumi.bnf.nut-bracket"
+name = "MISUMI ball screw nut brackets, block type (BNFB, BNFM, BNFR, BNFA)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BNFA1505S-30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Ball screw nut bracket", "Nut bracket", "Nut housing block", "BNFB", "BNFM", "BNFR", "BNFA"]
+keywords = ["ball screw", "nut bracket", "nut housing", "ball screw nut", "bracket block", "lead screw table"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "nut-bracket"
+generator  = "nut-bracket"
+pattern    = '^(?P<type>BNF[BMRA])(?P<size>\d{3,4}[CRSX])-(?P<height>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{size}-{height}" }
+examples          = ["BNFB802S-20", "BNFA1505C-45", "BNFM3210R-40"]
+negative_examples = ["BNFB802S", "BNF802S-20", "BJS8A"]
+
+[inputs]
+part_type = { choices = ["BNFB", "BNFM", "BNFR", "BNFA"] }
+
+[guarantee]
+not_guaranteed = [
+  "The mounting threads are drawn with the ISO coarse pitch on a tap drill that the page does not print; the thread ell and the hole end flat, without the drill point or run-out the drawing shows below the M2 threads (appearance, approximate).",
+  "The bore D and the slot F run through the whole length L; the page draws no hidden line for them in the side view.",
+  "Edge chamfers and countersinks, which the page does not give, are not drawn.",
+  "The tolerance H ±0.1, the perpendicularity 0.02 to datum face A and the surface finishes are not geometry: the nominal values are drawn and checked. The page prints no tolerance for D.",
+  "The page's part number example shows no H (BNFB802S). The code writes it after a hyphen, as other MISUMI part numbers do (BNFB802S-20).",
+  "Material and surface treatment are stated as printed and are never checked; the four types have the same shape.",
+  "Not modeled: No. 2505C (the page prints no L and no l3 for it) and the motor joint units BJS and BJSM on the facing page."
+]

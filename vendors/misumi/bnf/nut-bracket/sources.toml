@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "3622eee7df440c1dcfc25281c5cee96ce4a85a899d1a2bc50e45923b115a5f2e"
+catalogue = "MISUMI FA catalog 2019 US: Brackets for Ball Screws, Block Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0810_001.pdf"
+pages = "810 (the left page of the PDF; 811 holds the motor joint units, not modeled). The later edition _001 is used; its bracket table reads the same as the earlier one."
+
+[[dimension]]
+id = 1
+item = "Sizes by No.: listed H, A, B, P.C.D., K, M1 x ell, D, l1, F, L, l2, l3 and M2 x ell"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "810 size table"
+status = "published"
+note = "data/sizes.csv; merged cells read by their painted lines. B is printed as H+n. The cells L and l3 of No. 2505C are empty."
+
+[[dimension]]
+id = 2
+item = "H runs from the mounting face (the top face) to the bore axis; B from the same face to the bottom face; A/2 from the side face to the bore axis"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "810 end view"
+status = "labelled"
+note = "The finish mark and the perpendicularity are on the top face."
+
+[[dimension]]
+id = 3
+item = "D is the bore on the axis, open downward through the slot F to the bottom face"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "810 end view"
+status = "labelled"
+note = "The side view draws no hidden line for bore or slot; both run through L."
+
+[[dimension]]
+id = 4
+item = "Four M1 holes on the circle P.C.D. at K above and below the horizontal through the bore axis, tapped ell deep into datum face A; No. 802R (K 0) has two"
+value = ""
+source = ["S1"]
+source_text = "drawing label and note"
+page = "810 end view and note below the table"
+status = "labelled"
+note = "Datum face A is the left face of the side view, the face the end view shows."
+
+[[dimension]]
+id = 5
+item = "Four M2 holes tapped ell deep from the mounting face, l1 apart and centered on the bore axis; the first row l2 from datum face A, the second l3 further"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "810 end view and side view"
+status = "labelled"
+note = "The rows are not always centered on L."
+
+[[dimension]]
+id = 6
+item = "Types, material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "810 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 7
+item = "Part number form <type><No.>-<H>"
+value = ""
+source = ["S1"]
+source_text = "part number example"
+page = "810 Part Number Example"
+status = "labelled"
+note = "The example prints BNFB802S without an H. H is written after a hyphen, as other MISUMI part numbers write a selected length."
