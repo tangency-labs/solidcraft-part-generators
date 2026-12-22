@@ -1,0 +1,14 @@
+== PSFJ4-20
+PASS      one closed shaft       spec         1  got          1           [S202 p.202]
+PASS      Y diameter             spec         4  got     4.0000  +-0.002  [S202 p.202] Manufactured g6 bounds -0.012 to -0.004 mm; nominal model
+PASS      Z diameter             spec         4  got     4.0000  +-0.002  [S202 p.202] Manufactured g6 bounds -0.012 to -0.004 mm; nominal model
+PASS      nominal shaft volume   spec     251.3  got   251.3274  +-0.000251327 [Derived from D and L, S202 p.202] Numerical integration allowance 1 ppm; end chamfers explicitly omitted.
+PASS      stock datum X          spec         0  got     0.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+PASS      stock datum Y          spec        -2  got    -2.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+PASS      stock datum Z          spec        -2  got    -2.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+GAP       D g6 lower limit       spec     3.988  got     4.0000           [S202 p.202] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+GAP       D g6 upper limit       spec     3.996  got     4.0000           [S202 p.202] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+PASS      L nominal geometry     spec        20  got    20.0000  +-0.002  [S202 p.202]
+GAP       general L tolerance    spec        20  got    20.0000           [S202 p.202 referring to p.198] DECLARED GAP: General tolerance page is outside the supplied source set.
+GAP       end chamfer C maximum  spec       0.2  got     0.0000           [S202 p.202] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
+8/8 passed, 4 declared gaps (GAP rows: shown, not counted)
