@@ -2447,6 +2447,247 @@
    "sources_hash": "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
   },
   {
+   "id": "misumi.sfj.shaft",
+   "name": "MISUMI US precision linear shafts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear shaft",
+    "SFJ"
+   ],
+   "keywords": [
+    "shaft",
+    "linear motion"
+   ],
+   "prefixes": [
+    "SFPG",
+    "SFPH",
+    "SSFPG",
+    "SSFPH",
+    "PSFPG",
+    "PSFPH",
+    "PSSFPG",
+    "PSSFPH",
+    "RSFPG",
+    "RSFPH",
+    "SFPU",
+    "SFHU",
+    "SSFPU",
+    "SSFHU",
+    "PSFPU",
+    "PSFHU",
+    "PSSFPU",
+    "PSSFHU",
+    "SFJT",
+    "SFJC",
+    "SFJW",
+    "SFJZ",
+    "SSFJT",
+    "SSFJC",
+    "SSFJW",
+    "SSFJZ",
+    "PSFJT",
+    "PSFJC",
+    "PSFJW",
+    "PSFJZ",
+    "PSSFJT",
+    "PSSFJC",
+    "PSSFJW",
+    "PSSFJZ",
+    "SFUT",
+    "SFUC",
+    "SFUW",
+    "SFUZ",
+    "SSFUT",
+    "SSFUC",
+    "SSFUW",
+    "SSFUZ",
+    "PSFUT",
+    "PSFUC",
+    "PSFUW",
+    "PSFUZ",
+    "PSSFUT",
+    "PSSFUC",
+    "PSSFUW",
+    "PSSFUZ",
+    "RSFJT",
+    "RSFJC",
+    "RSFJW",
+    "RSFJZ",
+    "SFJ",
+    "SSFJ",
+    "PSFJ",
+    "PSSFJ",
+    "SFU",
+    "SSFU",
+    "PSFU",
+    "PSSFU",
+    "RSFJ",
+    "ZSFJ",
+    "VFJT",
+    "VSFJT",
+    "VPFJT",
+    "VPSFJT",
+    "VRJT",
+    "PSFGT",
+    "PSSFGT",
+    "VFJC",
+    "VSFJC",
+    "VPFJC",
+    "VPSFJC",
+    "VRJC",
+    "PSFGC",
+    "PSSFGC",
+    "SFHC",
+    "SSFHC",
+    "PSFHC",
+    "PSSFHC",
+    "RSFHC",
+    "PSGHC",
+    "VFJW",
+    "VSFJW",
+    "VPFJW",
+    "VPSFJW",
+    "VRJW",
+    "PSFGW",
+    "PSSFGW",
+    "VFJZ",
+    "VSFJZ",
+    "VPFJZ",
+    "VPSFJZ",
+    "VRJZ",
+    "PSFGZ",
+    "PSSFGZ",
+    "SFHZ",
+    "SSFHZ",
+    "PSFHZ",
+    "PSSFHZ",
+    "RSFHZ",
+    "PSGHZ",
+    "VFPG",
+    "VSFPG",
+    "VPFPG",
+    "VPSFPG",
+    "VRPG",
+    "VSRPG",
+    "PFPGG",
+    "PSFPGG",
+    "VFPH",
+    "VSFPH",
+    "VPFPH",
+    "VPSFPH",
+    "VRPH",
+    "VSRPH",
+    "PFPGH",
+    "PSFPGH",
+    "PSFG",
+    "PSSFG",
+    "E",
+    "C"
+   ],
+   "valid_codes": 196,
+   "matches": [
+    {
+     "id": "straight-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ|ZSFJ)[0-9]+-[0-9.]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "PSFJ6-20",
+      "SFJ20-300"
+     ],
+     "negative_examples": [
+      "SFK6-20",
+      "PSFJ6"
+     ]
+    },
+    {
+     "id": "end-tapped-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[TCWZ][0-9]+-[0-9.]+-M[0-9.]+(?:-.*)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFJT12-60-M6",
+      "SFJZ30-500-M8-N10-SC10-LKC"
+     ],
+     "negative_examples": [
+      "SFJT12-60",
+      "PSFGT12-60-M6"
+     ]
+    },
+    {
+     "id": "end-stepped-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:P?S?SF(?:PG|PU|PH|HU)|RSFP[GH])[0-9]+-[0-9.]+-F[0-9]+-P[0-9]+-M[0-9.]+(?:-T[0-9]+)?-SC[0-9]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFPG20-500-F25-P16-M10-SC10",
+      "SFPH20-400-F25-P16-M10-T20-SC10-LKC"
+     ],
+     "negative_examples": [
+      "SFPG20-500",
+      "PFPGG20-500-F25-P16-M10-SC10"
+     ]
+    },
+    {
+     "id": "wrench-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[0-9]+-[0-9.]+-(?:LKC-)?SC[0-9]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFJ20-300-SC5"
+     ],
+     "negative_examples": [
+      "SFJ20-300",
+      "ZSFJ10-100-SC5"
+     ]
+    },
+    {
+     "id": "set-flat-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[0-9]+-[0-9.]+-.*FC[0-9]+.*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFJ6-100-FC10-A8"
+     ],
+     "negative_examples": [
+      "SFJ6-100",
+      "SFJ6-100-SC5"
+     ]
+    },
+    {
+     "id": "two-set-flat-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[0-9]+-[0-9.]+-.*WFC[0-9]+.*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFJ6-100-WFC10-A8-E20"
+     ],
+     "negative_examples": [
+      "SFJ6-100-FC10-A8",
+      "SFJ6-100"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfj/shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:0fda1c4679ca992e9f00bf2163b9c30480a36b140f627f72c618f0766e9ddc23"
+  },
+  {
    "id": "misumi.sfr.rotary-shaft",
    "name": "MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat",
    "version": "0.1.1",

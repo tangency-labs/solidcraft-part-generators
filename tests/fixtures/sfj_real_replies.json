@@ -1,0 +1,937 @@
+{
+  "PSFPG20-100-F12-P12-M6-SC0": {
+    "requests": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "PSFPG20-100-F12-P12-M6-SC0"
+        }
+      },
+      {
+        "command": "model.threads",
+        "params": {}
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "PSFPG20-100-F12-P12-M6-SC0",
+              "point": [
+                -4.5,
+                2.5,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "PSFPG20-100-F12-P12-M6-SC0",
+              "point": [
+                5.0,
+                0,
+                -8.5
+              ]
+            },
+            {
+              "type": "face",
+              "body": "PSFPG20-100-F12-P12-M6-SC0",
+              "point": [
+                5.0,
+                0,
+                8.5
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "PSFPG20-100-F12-P12-M6-SC0",
+              "point": [
+                5.0,
+                0,
+                8.5
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "PSFPG20-100-F12-P12-M6-SC0",
+              "point": [
+                5.0,
+                0,
+                -8.5
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "PSFPG20-100-F12-P12-M6-SC0",
+              "point": [
+                -12,
+                4.25,
+                0
+              ]
+            },
+            {
+              "type": "face",
+              "body": "PSFPG20-100-F12-P12-M6-SC0",
+              "point": [
+                0,
+                8.0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "PSFPG20-100-F12-P12-M6-SC0",
+              "point": [
+                0,
+                8.0,
+                0
+              ]
+            },
+            {
+              "type": "face",
+              "body": "PSFPG20-100-F12-P12-M6-SC0",
+              "point": [
+                100.0,
+                5.0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "PSFPG20-100-F12-P12-M6-SC0",
+              "point": [
+                -6.0,
+                6.0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "area_mm2": 7588.301290899,
+            "bbox": {
+              "max": [
+                100.0,
+                10.0,
+                10.0
+              ],
+              "min": [
+                -12.0,
+                -10.0,
+                -10.0
+              ]
+            },
+            "closed": true,
+            "faces": 11,
+            "volume_mm3": 32264.478754007
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {
+            "cylinder": {
+              "origin": [
+                -12.0,
+                0.0,
+                0.0
+              ],
+              "radius": 6.0
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 10.0
+            }
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "origin": [
+                -13.0,
+                0.0,
+                0.0
+              ],
+              "radius": 2.5
+            }
+          }
+        ]
+      },
+      {
+        "threads": [
+          {
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_point": [
+              -13.0,
+              0.0,
+              0.0
+            ],
+            "designation": "M6",
+            "end": 13.0,
+            "radius": 2.5,
+            "start": 1.0
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 235.619449019,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radius": 2.5
+          }
+        ],
+        "radius": 2.5
+      },
+      {
+        "distance_mm": 17.0,
+        "items": [
+          {
+            "area_mm2": 105.356537529
+          },
+          {
+            "area_mm2": 105.356537529
+          }
+        ],
+        "max": 22.360679775,
+        "min": 17.0
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 105.356537529
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 105.356537529
+          }
+        ]
+      },
+      {
+        "distance_mm": 12.0,
+        "items": [
+          {
+            "area_mm2": 93.462381444
+          },
+          {
+            "area_mm2": 179.652780133
+          }
+        ],
+        "max": 19.999999992,
+        "min": 12.0
+      },
+      {
+        "distance_mm": 100.0,
+        "items": [
+          {
+            "area_mm2": 179.652780133
+          },
+          {
+            "area_mm2": 314.159265359
+          }
+        ],
+        "max": 101.980390272,
+        "min": 100.0
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 452.389342117,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radius": 6.0
+          }
+        ],
+        "radius": 6.0
+      }
+    ]
+  },
+  "SFHU20-100-F12-P12-M6-T12-SC0": {
+    "requests": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "SFHU20-100-F12-P12-M6-T12-SC0"
+        }
+      },
+      {
+        "command": "model.threads",
+        "params": {}
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                -4.5,
+                2.5,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                104.5,
+                2.5,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                5.0,
+                0,
+                -8.5
+              ]
+            },
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                5.0,
+                0,
+                8.5
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                5.0,
+                0,
+                8.5
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                5.0,
+                0,
+                -8.5
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                -12,
+                4.25,
+                0
+              ]
+            },
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                0,
+                8.0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                112.0,
+                4.25,
+                0
+              ]
+            },
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                100.0,
+                8.0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                0,
+                8.0,
+                0
+              ]
+            },
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                100.0,
+                8.0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                -6.0,
+                6.0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFHU20-100-F12-P12-M6-T12-SC0",
+              "point": [
+                106.0,
+                6.0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "area_mm2": 8276.310082035,
+            "bbox": {
+              "max": [
+                112.0,
+                10.0,
+                10.0
+              ],
+              "min": [
+                -12.0,
+                -10.0,
+                -10.0
+              ]
+            },
+            "closed": true,
+            "faces": 15,
+            "volume_mm3": 33327.122469084
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {
+            "cylinder": {
+              "origin": [
+                -12.0,
+                0.0,
+                0.0
+              ],
+              "radius": 6.0
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "origin": [
+                100.0,
+                0.0,
+                0.0
+              ],
+              "radius": 6.0
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 10.0
+            }
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "origin": [
+                -13.0,
+                0.0,
+                0.0
+              ],
+              "radius": 2.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "origin": [
+                97.0,
+                0.0,
+                0.0
+              ],
+              "radius": 2.5
+            }
+          }
+        ]
+      },
+      {
+        "threads": [
+          {
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_point": [
+              -13.0,
+              0.0,
+              0.0
+            ],
+            "designation": "M6",
+            "end": 13.0,
+            "radius": 2.5,
+            "start": 1.0
+          },
+          {
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_point": [
+              97.0,
+              0.0,
+              0.0
+            ],
+            "designation": "M6",
+            "end": 15.0,
+            "radius": 2.5,
+            "start": 3.0
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 235.619449019,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radius": 2.5
+          }
+        ],
+        "radius": 2.5
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 235.619449019,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radius": 2.5
+          }
+        ],
+        "radius": 2.5
+      },
+      {
+        "distance_mm": 17.0,
+        "items": [
+          {
+            "area_mm2": 105.356537529
+          },
+          {
+            "area_mm2": 105.356537529
+          }
+        ],
+        "max": 22.360679775,
+        "min": 17.0
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 105.356537529
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 105.356537529
+          }
+        ]
+      },
+      {
+        "distance_mm": 12.0,
+        "items": [
+          {
+            "area_mm2": 93.462381444
+          },
+          {
+            "area_mm2": 179.652780133
+          }
+        ],
+        "max": 19.999999992,
+        "min": 12.0
+      },
+      {
+        "distance_mm": 12.0,
+        "items": [
+          {
+            "area_mm2": 93.462381444
+          },
+          {
+            "area_mm2": 201.06192983
+          }
+        ],
+        "max": 19.999995612,
+        "min": 12.0
+      },
+      {
+        "distance_mm": 100.0,
+        "items": [
+          {
+            "area_mm2": 179.652780133
+          },
+          {
+            "area_mm2": 201.06192983
+          }
+        ],
+        "max": 101.980390272,
+        "min": 100.0
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 452.389342117,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radius": 6.0
+          }
+        ],
+        "radius": 6.0
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 452.389342117,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radius": 6.0
+          }
+        ],
+        "radius": 6.0
+      }
+    ]
+  },
+  "SFJ20-300": {
+    "requests": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "area_mm2": 19477.874452257,
+            "bbox": {
+              "max": [
+                300.0,
+                10.0,
+                10.0
+              ],
+              "min": [
+                0.0,
+                -10.0,
+                -10.0
+              ]
+            },
+            "closed": true,
+            "faces": 3,
+            "volume_mm3": 94247.779607694
+          }
+        ]
+      }
+    ]
+  },
+  "SFJT30-200-M10": {
+    "requests": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "SFJT30-200-M10"
+        }
+      },
+      {
+        "command": "model.threads",
+        "params": {}
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "SFJT30-200-M10",
+              "point": [
+                12.5,
+                4.25,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "area_mm2": 20930.861054542,
+            "bbox": {
+              "max": [
+                200.0,
+                15.0,
+                15.0
+              ],
+              "min": [
+                0.0,
+                -15.0,
+                -15.0
+              ]
+            },
+            "closed": true,
+            "faces": 5,
+            "volume_mm3": 139953.043978904
+          }
+        ]
+      },
+      {
+        "faces": [
+          {
+            "cylinder": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 15.0
+            }
+          },
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "origin": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "radius": 4.25
+            }
+          }
+        ]
+      },
+      {
+        "threads": [
+          {
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_point": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "designation": "M10",
+            "end": 21.0,
+            "radius": 4.25,
+            "start": 1.0
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "area_mm2": 667.588438888,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "radius": 4.25
+          }
+        ],
+        "radius": 4.25
+      }
+    ]
+  }
+}
