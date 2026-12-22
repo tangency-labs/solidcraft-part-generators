@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (spec check not passing / missing on 0.69.1 for: SFAG50-400-F112-P40-M10, SFAG50-400-F150-P40-M10, SFAG50-400-F188-P47-M10)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -63,7 +63,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 22 | Pitch of the coarse threads M3 to M30 |  | S2409;S2431 | 2409 and 2431 | published |
 | 23 | Pilot bore diameter: thread size less pitch, as a drill size |  | S2409;S2431 | 2409 and 2431 | derived |
 | 24 | Pilot bore depth: 2.5 times the thread size, flat bottom |  | S246;S250;S254 | 246, 250 and 254, the notes on bores that may go through | approximate |
-| 16 | Stepped section chamfer C of 0.2 or less when D - P is 4 or less |  | S254 | 254, note under the standard ordering table | published |
+| 25 | Stepped section chamfer C of 0.2 or less when D - P is 4 or less |  | S254 | 254, note under the standard ordering table | published |
 
 Data tables (every row cites a source id and page):
 
@@ -74,7 +74,7 @@ Data tables (every row cites a source id and page):
 - `data/tolerances.csv`: 17 rows
 - `data/types.csv`: 95 rows
 
-Sources hash: `sha256:0d57da21fcd7fa79fe783be5ba508ead28670155ebd394e17fc8230a94a913dd` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b256db9af9fd7ea96a04eb05b3f61016aa525cbc540f4ce7d6f8fb2754e6011c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -284,7 +284,7 @@ Sources hash: `sha256:0d57da21fcd7fa79fe783be5ba508ead28670155ebd394e17fc8230a94
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 42.
 
-2. **Independent review:** `review.toml`, by Second independent catalog AI reviewer on 2026-12-22 (22 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 9, 13.
+2. **Independent review:** `review.toml`, by Second independent catalog AI reviewer on 2026-12-22 (23 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -307,7 +307,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfa.stepped-shaft",
   "version": "0.1.2",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:0d57da21fcd7fa79fe783be5ba508ead28670155ebd394e17fc8230a94a913dd"
+  "sources_hash": "sha256:b256db9af9fd7ea96a04eb05b3f61016aa525cbc540f4ce7d6f8fb2754e6011c"
 }
 ```
 

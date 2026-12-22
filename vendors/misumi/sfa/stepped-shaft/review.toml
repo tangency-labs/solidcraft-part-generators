@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Second independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "1d44e3cd82b9b8aecf166bde30dd3e7bfa53b76c"
-sources_hash = "sha256:1ce1a2498bbc7cac0dc59f4ea675caff144e575c768982b93c34ba118aec10da"
-method = "Read pages 246, 250, 254, 272, 2409 and 2431 as rendered images and wrote down the two faces of every letter before opening the recipe, the readers or the checker. Then compared every cell of data/ by script with the text of the page (merged cells with the page image), followed the smallest, a middle and the largest size of all 77 modeled types through the reader and the recipe to x positions and diameters (528 codes), and fed the checker eleven swapped or mirrored shapes, which all failed. No model was built. Rows 9 and 13 are left open on purpose. Row 9: the recipes start the left thread from a fixed point at x = -100, while F may be up to 188; no built code has F above 70, so the thread position of longer steps is not proven. Row 13: page 254 also prints that the chamfer of the stepped section is 0.2 or less when D - P is 4 or less; data/, the sources and the check do not have it."
+commit = "d52ac9b082550366fb9cd8b4c4baddabd9eaedd5"
+sources_hash = "sha256:b256db9af9fd7ea96a04eb05b3f61016aa525cbc540f4ce7d6f8fb2754e6011c"
+method = "Read pages 246, 250, 254, 272, 2409 and 2431 as rendered images and wrote down the two faces of every letter before opening the recipe, the readers or the checker. Then compared every cell of data/ by script with the text of the page (merged cells with the page image), followed the smallest, a middle and the largest size of all 77 modeled types through the reader and the recipe to x positions and diameters (528 codes), and fed the checker eleven swapped or mirrored shapes, which all failed. No model was built. Rows 9 and 13 are left open on purpose. Row 9: the recipes start the left thread from a fixed point at x = -100, while F may be up to 188; no built code has F above 70, so the thread position of longer steps is not proven. Row 13: page 254 also prints that the chamfer of the stepped section is 0.2 or less when D - P is 4 or less; data/, the sources and the check do not have it. Later the same day rows 9, 13 and 25 were read again after the corrections; the chamfer note had been entered as a second row 16 and is row 25 now."
 
 [[row]]
 id = 1
@@ -115,3 +115,18 @@ note = "Each value is the size less the pitch, rounded to 0.1 or less (M4 3.3, M
 id = 24
 verdict = "agree"
 note = "The drawings show the bore deeper than the thread, with a drill cone, and print no depth. Marked approximate, as it must be."
+
+[[row]]
+id = 9
+verdict = "corrected"
+note = "pp.246, 250 and 254: M x 2 and N x 2 are drawn from the end faces. Every left thread in the three tapping recipes now starts from x = -1700 and every right one from x = 1700 or 1600, beyond any printed F, T or length, so each thread starts at its end face."
+
+[[row]]
+id = 13
+verdict = "corrected"
+note = "pp.246, 250, 254 and 272: C and R are upper limits only and are not modeled. The p.254 chamfer of the stepped section, missing before, is row 25."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "p.254, note under the standard table: when D - P is 4 or less the stepped section chamfer C is 0.2 or less. data/rules.csv step_chamfer and step_chamfer_gap carry it; an upper limit, not modeled."
