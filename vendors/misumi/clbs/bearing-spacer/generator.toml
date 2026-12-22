@@ -12,7 +12,7 @@ shots  = "shots"
 
 [declares]
 labels   = ["Bearing spacer", "Outer ring spacer", "Spacer sleeve", "CLBS", "CLBT"]
-keywords = ["spacer", "bearing spacer", "outer ring spacer", "collar", "sleeve", "bearing", "CLBS", "CLBSB", "CLBSM", "CLBSS", "CLBT", "CLBTB", "CLBTM", "CLBTS"]
+keywords = ["spacer", "bearing spacer", "outer ring spacer", "collar", "sleeve", "bearing"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
