@@ -63,6 +63,18 @@ class ProofPage(unittest.TestCase):
                         self.assertIn('x="-1.0000" y="-3.0000" width="3.0000" height="4.0000"', text)
                         self.assertIn('transform="matrix(0.000000 -1.000000 -1.000000 0.000000 0.000000 0.000000)"', text)
 
+    def test_views_show_the_source_beside_ours_with_their_letters(self):
+        view = types.SimpleNamespace(name="side", caption="side <view>", source="source-side.png", svg=lambda w=560: ("<svg>L = 60</svg>", w, 100))
+        props = dict(area=12, Iu=3, Iv=4, Zu=5, Zv=6, lines=4, arcs=0, centroid=(0, 0))
+        b = dict(code="A", generator="example", generator_version="1", solidcraft="v1", inserted_by="reader", spec_rows=[])
+        def no_browser(*a, **k): raise RuntimeError("no browser")
+        with tempfile.TemporaryDirectory() as folder, patch.object(page.render, "svg_png", no_browser):
+            out = Path(folder); (out / "source-side.png").write_bytes(b"png")
+            text = page.write(out, b, props, None, None, [], [], [], {}, None, [], None, [view]).read_text()
+        for words in ("L = 60", "side &lt;view&gt;", "Source: the same view"):
+            self.assertIn(words, text)
+        self.assertNotIn("2a.", self.write())
+
     def test_evaluate_reference_precedence_and_missing_values(self):
         cases = [({"printed": 10, "drawing": 99, "ours": 10.005}, True),
                  ({"printed": "approx", "drawing": 3, "ours": 2.9, "tol": .1}, True),
