@@ -121,6 +121,10 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - MGW: L ends at the screw heads in the MGW2, MGW9 and MGW15 side views; the end region is modeled as one box out to L.
 - MGW: the recess in the block top (MGW14, MGW15), the 0.2 mm side steps (MGW14, MGW15), the bottom recess of the MGW15 rail and the mark on the rail underside are drawn without a dimension and not modeled.
 - The MGW14 and MGW15 grease nipple is a 4 mm cylinder: 4 mm is the drawn width across flats of its hexagon, not a printed dimension.
+- MGN: the notch in the rail base (about 1 mm wide, 0.4 mm deep, p.88) is not modeled.
+- MGN: the shallow recess of about 0.3 mm in the middle of the block top and the slightly lower end caps (p.88) are not modeled.
+- MGW7, MGW9 and MGW12: the U-shaped slot drawn from the top around the lubrication port is not modeled.
+- MGW2: the two small round features near the center of the end face are not modeled.
 
 ## Stamp stored on a placed part
 
