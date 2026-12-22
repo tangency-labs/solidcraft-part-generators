@@ -931,9 +931,7 @@ class RGPackageMetadata(unittest.TestCase):
         import tempfile
         from vendors.hiwin.rg.guideway.src.package_audit import package_metadata_errors
         self.assertEqual(package_metadata_errors(DIRECTORY), [])
-        scratch = ROOT/'.lane'
-        scratch.mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=scratch) as temporary:
+        with tempfile.TemporaryDirectory() as temporary:
             root = pathlib.Path(temporary)
             design = root/'parametric'/'test'
             (design/'tables').mkdir(parents=True)
@@ -1113,7 +1111,7 @@ class RGMapExpressionAudit(unittest.TestCase):
     def test_size_limit_applies_only_to_inserted_package(self):
         import tempfile
         from vendors.hiwin.rg.guideway.src.package_audit import package_file_errors
-        with tempfile.TemporaryDirectory(dir=ROOT/'.lane') as temporary:
+        with tempfile.TemporaryDirectory() as temporary:
             root = pathlib.Path(temporary)
             for directory in ('parametric/design', 'shots', 'checks/0.1.0'):
                 (root/directory).mkdir(parents=True)

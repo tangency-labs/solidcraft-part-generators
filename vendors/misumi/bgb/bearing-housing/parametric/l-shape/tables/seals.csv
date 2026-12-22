@@ -1,0 +1,4 @@
+key,name,not_for,bearing_material
+ZZ,double shielded,,
+VV,non-contact sealed (rubber),623|624|605|606,steel
+DD,contact sealed (rubber),,steel

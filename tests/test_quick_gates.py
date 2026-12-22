@@ -42,7 +42,7 @@ class QuickGates(unittest.TestCase):
         mappings = sorted((ROOT / "vendors").glob("*/*/*/table-check.toml"))
         self.assertTrue(mappings)
         for error in (False, True):
-            with self.subTest(error=error), tempfile.TemporaryDirectory(dir=ROOT / ".lane") as scratch:
+            with self.subTest(error=error), tempfile.TemporaryDirectory() as scratch:
                 summary = Path(scratch) / "summary.md"
                 def report(command, **kwargs):
                     self.assertEqual(command[:2], ["tools/table-check", "--coverage"])

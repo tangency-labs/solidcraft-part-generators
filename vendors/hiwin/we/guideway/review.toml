@@ -1,2247 +1,2247 @@
 reviewer_kind = "ai"
-reviewer = "Independent catalog review"
-author = "Generator implementation author"
-date = "2026-12-15"
-commit = "7b6a52b37a26e583bdfdcb9d63a2e8bf76ed786b"
-sources_hash = "sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7edd0a6b"
-method = "Read PNG cells and checked supplied PDF text and text sidecars; compared every CSV value and citation; re-derived rail layouts and construction dimensions. No SolidCraft build in this review."
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "005a1eab39d2d9f3613f10f4ecf815a7961462d1"
+sources_hash = "sha256:651065d25430b9d9f4ee2d72dd090da7984419b8dddee8e56e66ae6c0e0ec619"
+method = "Rendered printed pp.68, 69 and 72-75 of the pinned PDF and read every table cell on the page images. Typed the values from the images into a separate list first, then compared that list by script with every sources.toml row (value, page, source) and every data/*.csv cell. Judged from the drawings which feature each letter ends at. Measured the end views of WEH17, WEH21, WEH27, WEW17, WEW27 and WER-T on the vector drawing, and the side views of size 17 and 27. The rail base and head are both drawn at WR, so the model's box has the right width; the waist (37.0 of 42 mm at size 27) and the raceways are not modeled, as declared. Sizes 35 and 50 (and WEW21) share a drawing made to size 27, so their values rest on the printed cells and on WR + 2N = W, B + 2 B1 = W and the p.69 length sums. No model was built in this review."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column WR: 33; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER17T: 33. Rail sides at the base. Head and base are drawn equally wide."
 
 [[row]]
 id = 2
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column WB: 18; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER17T: 18. Centerlines of the two rail hole rows."
 
 [[row]]
 id = 3
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column HR: 9.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER17T: 9.3. Rail underside to rail top."
 
 [[row]]
 id = 4
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column S: M4x0.7P; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER17T: M4x0.7P. Thread in the rail underside."
 
 [[row]]
 id = 5
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column h: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER17T: 6. Rail top to the counterbore floor."
 
 [[row]]
 id = 6
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column P: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER17T: 40. Neighboring rail hole centerlines."
 
 [[row]]
 id = 7
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER17T: 15. Rail end to the last hole centerline."
 
 [[row]]
 id = 8
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER17T, column rail_kg_m: 2.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER17T: 2.3. Rail weight, kg/m."
 
 [[row]]
 id = 9
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column WR: 37; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER21T: 37. Rail sides at the base. Head and base are drawn equally wide."
 
 [[row]]
 id = 10
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column WB: 22; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER21T: 22. Centerlines of the two rail hole rows."
 
 [[row]]
 id = 11
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column HR: 11; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER21T: 11. Rail underside to rail top."
 
 [[row]]
 id = 12
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column S: M4x0.7P; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER21T: M4x0.7P. Thread in the rail underside."
 
 [[row]]
 id = 13
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column h: 7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER21T: 7. Rail top to the counterbore floor."
 
 [[row]]
 id = 14
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column P: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER21T: 50. Neighboring rail hole centerlines."
 
 [[row]]
 id = 15
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER21T: 15. Rail end to the last hole centerline."
 
 [[row]]
 id = 16
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER21T, column rail_kg_m: 3.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER21T: 3.1. Rail weight, kg/m."
 
 [[row]]
 id = 17
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column WR: 42; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER27T: 42. Rail sides at the base. This value sets the scale of the drawing measurement. Head and base are drawn equally wide."
 
 [[row]]
 id = 18
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column WB: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER27T: 24. Centerlines of the two rail hole rows. Measured on the drawing: 24 mm."
 
 [[row]]
 id = 19
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column HR: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER27T: 15. Rail underside to rail top. Measured on the drawing: 15 mm."
 
 [[row]]
 id = 20
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column S: M5x0.8P; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER27T: M5x0.8P. Thread in the rail underside."
 
 [[row]]
 id = 21
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column h: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER27T: 7.5. Rail top to the counterbore floor. Measured on the drawing: 7.5 mm."
 
 [[row]]
 id = 22
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column P: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER27T: 60. Neighboring rail hole centerlines."
 
 [[row]]
 id = 23
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER27T: 20. Rail end to the last hole centerline."
 
 [[row]]
 id = 24
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER27T, column rail_kg_m: 4.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER27T: 4.8. Rail weight, kg/m."
 
 [[row]]
 id = 25
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column WR: 69; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER35T: 69. Rail sides at the base. Head and base are drawn equally wide."
 
 [[row]]
 id = 26
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column WB: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER35T: 40. Centerlines of the two rail hole rows."
 
 [[row]]
 id = 27
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column HR: 19; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER35T: 19. Rail underside to rail top."
 
 [[row]]
 id = 28
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column S: M6x1P; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER35T: M6x1P. Thread in the rail underside."
 
 [[row]]
 id = 29
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column h: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER35T: 12. Rail top to the counterbore floor."
 
 [[row]]
 id = 30
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER35T: 80. Neighboring rail hole centerlines."
 
 [[row]]
 id = 31
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER35T: 20. Rail end to the last hole centerline."
 
 [[row]]
 id = 32
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER35T, column rail_kg_m: 9.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER35T: 9.9. Rail weight, kg/m."
 
 [[row]]
 id = 33
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column WR: 90; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER50T: 90. Rail sides at the base. Head and base are drawn equally wide."
 
 [[row]]
 id = 34
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column WB: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER50T: 60. Centerlines of the two rail hole rows."
 
 [[row]]
 id = 35
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column HR: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER50T: 24. Rail underside to rail top."
 
 [[row]]
 id = 36
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column S: M8x1.25P; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER50T: M8x1.25P. Thread in the rail underside."
 
 [[row]]
 id = 37
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column h: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER50T: 15. Rail top to the counterbore floor."
 
 [[row]]
 id = 38
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER50T: 80. Neighboring rail hole centerlines."
 
 [[row]]
 id = 39
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER50T: 20. Rail end to the last hole centerline."
 
 [[row]]
 id = 40
 verdict = "agree"
-note = "S1 Printed p.75, section 2-3-13, WER-T, row WER50T, column rail_kg_m: 15.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.75 table (3) WER-T, row WER50T: 15.9. Rail weight, kg/m."
 
 [[row]]
 id = 41
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column H: 17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 17. Rail underside to the block top face. Measured on the drawing: 17 mm."
 
 [[row]]
 id = 42
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column H1: 2.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 2.5. Rail underside to the block underside. Measured on the drawing: 2.5 mm."
 
 [[row]]
 id = 43
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column N: 13.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 13.5. Outer side of the block to the rail side. Measured on the drawing: 13.5 mm."
 
 [[row]]
 id = 44
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column W: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 60. Outer sides of the block. This value sets the scale of the drawing measurement."
 
 [[row]]
 id = 45
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column B: 53; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 53. Transverse centerlines of the outer mounting holes. Measured on the drawing: 53 mm."
 
 [[row]]
 id = 46
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column B1: 3.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 3.5. Block side to the centerline of the outer mounting hole. B + 2 x B1 = W."
 
 [[row]]
 id = 47
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column C: 26; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 26. Mounting hole centerlines along the rail. Measured on the drawing: 26 mm."
 
 [[row]]
 id = 48
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column L1: 35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 35. End faces of the steel body."
 
 [[row]]
 id = 49
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column L: 50.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 50.6. Outer end faces with the standard end seals; equals SS on p.69. Measured on the drawing: 50.6 mm."
 
 [[row]]
 id = 50
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column K2: 3.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 3.1. End of the steel body to the screw in the side of the end cap. Measured on the drawing: 3.1 mm."
 
 [[row]]
 id = 51
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column G: 4.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 4.9. End face of the block to the tip of the grease nipple. Measured on the drawing: 4.9 mm."
 
 [[row]]
 id = 52
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column M: M4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: M4. Mounting thread size, no depth printed."
 
 [[row]]
 id = 53
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column T: 5.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 5.1. Block top to the small step on its side, not a hole depth. Measured on the drawing: 5.1 mm."
 
 [[row]]
 id = 54
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column T1: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 6. Block top to the underside of the flange. Measured on the drawing: 6 mm."
 
 [[row]]
 id = 55
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column H2: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 4. Block top to the grease nipple axis (end view). Measured on the drawing: 4 mm."
 
 [[row]]
 id = 56
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column H3: 3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 3. Block top to the side screw axis (side view). Measured on the drawing: 3 mm."
 
 [[row]]
 id = 57
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column WR: 33; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 33. Rail sides at the base. Measured on the drawing: 33 mm. WR + 2N = W."
 
 [[row]]
 id = 58
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column WB: 18; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 18. Centerlines of the two rail hole rows. Measured on the drawing: 18 mm."
 
 [[row]]
 id = 59
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column HR: 9.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 9.3. Rail underside to rail top. Measured on the drawing: 9.3 mm."
 
 [[row]]
 id = 60
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 7.5. Counterbore diameter. Measured on the drawing: 7.5 mm."
 
 [[row]]
 id = 61
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 5.3. Rail top to the counterbore floor. Measured on the drawing: 5.3 mm."
 
 [[row]]
 id = 62
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 4.5. Through hole diameter. Measured on the drawing: 4.5 mm."
 
 [[row]]
 id = 63
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column P: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 40. Neighboring rail hole centerlines. Measured on the drawing: 40 mm."
 
 [[row]]
 id = 64
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 15. Rail end to the last hole centerline. The side view is drawn with 20 mm at this end; the printed value and the p.72 lengths, 110 (3 holes) = 2 x 40 + 2 x 15, both give 15."
 
 [[row]]
 id = 65
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column bolt: M4x12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: M4x12. Mounting Bolt for Rail column."
 
 [[row]]
 id = 66
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column load_dynamic: 5.23; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 5.23. Basic dynamic load C, kN."
 
 [[row]]
 id = 67
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column load_static: 9.64; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 9.64. Basic static load C0, kN."
 
 [[row]]
 id = 68
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column MR: 0.15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 0.15. Static moment MR, kN-m."
 
 [[row]]
 id = 69
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column MP: 0.062; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 0.062. Static moment MP, kN-m."
 
 [[row]]
 id = 70
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column MY: 0.062; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 0.062. Static moment MY, kN-m."
 
 [[row]]
 id = 71
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column block_kg: 0.13; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 0.13. Block weight, kg."
 
 [[row]]
 id = 72
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column rail_kg_m: 2.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW17CC: 2.2. Rail weight, kg/m."
 
 [[row]]
 id = 73
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column H: 21; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 21. Rail underside to the block top face."
 
 [[row]]
 id = 74
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column H1: 3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 3. Rail underside to the block underside."
 
 [[row]]
 id = 75
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column N: 15.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 15.5. Outer side of the block to the rail side."
 
 [[row]]
 id = 76
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column W: 68; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 68. Outer sides of the block."
 
 [[row]]
 id = 77
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column B: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 60. Transverse centerlines of the outer mounting holes."
 
 [[row]]
 id = 78
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column B1: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 4. Block side to the centerline of the outer mounting hole. B + 2 x B1 = W."
 
 [[row]]
 id = 79
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column C: 29; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 29. Mounting hole centerlines along the rail."
 
 [[row]]
 id = 80
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column L1: 41.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 41.7. End faces of the steel body."
 
 [[row]]
 id = 81
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column L: 59; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 59. Outer end faces with the standard end seals; equals SS on p.69."
 
 [[row]]
 id = 82
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column K1: 9.68; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 9.68. Mounting hole centerline to the round port in the top of the end cap (top view)."
 
 [[row]]
 id = 83
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column K2: 3.65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 3.65. End of the steel body to the screw in the side of the end cap."
 
 [[row]]
 id = 84
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 12. End face of the block to the tip of the grease nipple."
 
 [[row]]
 id = 85
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column M: M5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: M5. Mounting thread size, no depth printed."
 
 [[row]]
 id = 86
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column T: 7.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 7.3. Block top to the small step on its side, not a hole depth."
 
 [[row]]
 id = 87
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column T1: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 8. Block top to the underside of the flange."
 
 [[row]]
 id = 88
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column H2: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 4.5. Block top to the grease nipple axis (end view)."
 
 [[row]]
 id = 89
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column H3: 4.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 4.2. Block top to the side screw axis (side view)."
 
 [[row]]
 id = 90
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column WR: 37; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 37. Rail sides at the base. WR + 2N = W."
 
 [[row]]
 id = 91
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column WB: 22; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 22. Centerlines of the two rail hole rows."
 
 [[row]]
 id = 92
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column HR: 11; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 11. Rail underside to rail top."
 
 [[row]]
 id = 93
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 7.5. Counterbore diameter."
 
 [[row]]
 id = 94
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 5.3. Rail top to the counterbore floor."
 
 [[row]]
 id = 95
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 4.5. Through hole diameter."
 
 [[row]]
 id = 96
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column P: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 50. Neighboring rail hole centerlines."
 
 [[row]]
 id = 97
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 15. Rail end to the last hole centerline."
 
 [[row]]
 id = 98
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column bolt: M4x12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: M4x12. Mounting Bolt for Rail column."
 
 [[row]]
 id = 99
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column load_dynamic: 7.21; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 7.21. Basic dynamic load C, kN."
 
 [[row]]
 id = 100
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column load_static: 13.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 13.7. Basic static load C0, kN."
 
 [[row]]
 id = 101
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column MR: 0.23; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 0.23. Static moment MR, kN-m."
 
 [[row]]
 id = 102
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column MP: 0.10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 0.10. Static moment MP, kN-m."
 
 [[row]]
 id = 103
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column MY: 0.10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 0.10. Static moment MY, kN-m."
 
 [[row]]
 id = 104
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column block_kg: 0.23; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 0.23. Block weight, kg."
 
 [[row]]
 id = 105
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column rail_kg_m: 3.0; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW21CC: 3.0. Rail weight, kg/m."
 
 [[row]]
 id = 106
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column H: 27; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 27. Rail underside to the block top face. Measured on the drawing: 27 mm."
 
 [[row]]
 id = 107
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column H1: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 4. Rail underside to the block underside. Measured on the drawing: 4 mm."
 
 [[row]]
 id = 108
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column N: 19; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 19. Outer side of the block to the rail side. Measured on the drawing: 19 mm."
 
 [[row]]
 id = 109
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column W: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 80. Outer sides of the block. This value sets the scale of the drawing measurement."
 
 [[row]]
 id = 110
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column B: 70; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 70. Transverse centerlines of the outer mounting holes. Measured on the drawing: 70 mm."
 
 [[row]]
 id = 111
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column B1: 5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 5. Block side to the centerline of the outer mounting hole. B + 2 x B1 = W."
 
 [[row]]
 id = 112
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column C: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 40. Mounting hole centerlines along the rail. Measured on the drawing: 40 mm."
 
 [[row]]
 id = 113
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column L1: 51.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 51.8. End faces of the steel body."
 
 [[row]]
 id = 114
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column L: 72.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 72.8. Outer end faces with the standard end seals; equals SS on p.69. Measured on the drawing: 72.8 mm."
 
 [[row]]
 id = 115
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column K1: 10.15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 10.15. Mounting hole centerline to the round port in the top of the end cap (top view)."
 
 [[row]]
 id = 116
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column K2: 3.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 3.5. End of the steel body to the screw in the side of the end cap. Measured on the drawing: 3.5 mm."
 
 [[row]]
 id = 117
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 12. End face of the block to the tip of the grease nipple. Measured on the drawing: 12 mm."
 
 [[row]]
 id = 118
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column M: M6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: M6. Mounting thread size, no depth printed."
 
 [[row]]
 id = 119
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column T: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 8. Block top to the small step on its side, not a hole depth. Measured on the drawing: 8 mm."
 
 [[row]]
 id = 120
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column T1: 10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 10. Block top to the underside of the flange. Measured on the drawing: 10 mm."
 
 [[row]]
 id = 121
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column H2: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 6. Block top to the grease nipple axis (end view). Measured on the drawing: 6 mm."
 
 [[row]]
 id = 122
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column H3: 5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 5. Block top to the side screw axis (side view). Measured on the drawing: 5 mm."
 
 [[row]]
 id = 123
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column WR: 42; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 42. Rail sides at the base. Measured on the drawing: 42 mm. WR + 2N = W."
 
 [[row]]
 id = 124
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column WB: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 24. Centerlines of the two rail hole rows. Measured on the drawing: 24 mm."
 
 [[row]]
 id = 125
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column HR: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 15. Rail underside to rail top. Measured on the drawing: 15 mm."
 
 [[row]]
 id = 126
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 7.5. Counterbore diameter. Measured on the drawing: 7.5 mm."
 
 [[row]]
 id = 127
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 5.3. Rail top to the counterbore floor. Measured on the drawing: 5.3 mm."
 
 [[row]]
 id = 128
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 4.5. Through hole diameter. Measured on the drawing: 4.5 mm."
 
 [[row]]
 id = 129
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column P: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 60. Neighboring rail hole centerlines. Measured on the drawing: 60 mm."
 
 [[row]]
 id = 130
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 20. Rail end to the last hole centerline. Measured on the drawing: 20 mm."
 
 [[row]]
 id = 131
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column bolt: M4x16; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: M4x16. Mounting Bolt for Rail column."
 
 [[row]]
 id = 132
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column load_dynamic: 12.4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 12.4. Basic dynamic load C, kN."
 
 [[row]]
 id = 133
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column load_static: 21.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 21.6. Basic static load C0, kN."
 
 [[row]]
 id = 134
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column MR: 0.42; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 0.42. Static moment MR, kN-m."
 
 [[row]]
 id = 135
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column MP: 0.17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 0.17. Static moment MP, kN-m."
 
 [[row]]
 id = 136
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column MY: 0.17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 0.17. Static moment MY, kN-m."
 
 [[row]]
 id = 137
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column block_kg: 0.43; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 0.43. Block weight, kg."
 
 [[row]]
 id = 138
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column rail_kg_m: 4.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW27CC: 4.7. Rail weight, kg/m."
 
 [[row]]
 id = 139
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column H: 35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 35. Rail underside to the block top face."
 
 [[row]]
 id = 140
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column H1: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 4. Rail underside to the block underside."
 
 [[row]]
 id = 141
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column N: 25.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 25.5. Outer side of the block to the rail side."
 
 [[row]]
 id = 142
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column W: 120; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 120. Outer sides of the block."
 
 [[row]]
 id = 143
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column B: 107; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 107. Transverse centerlines of the outer mounting holes."
 
 [[row]]
 id = 144
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column B1: 6.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 6.5. Block side to the centerline of the outer mounting hole. B + 2 x B1 = W."
 
 [[row]]
 id = 145
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column C: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 60. Mounting hole centerlines along the rail."
 
 [[row]]
 id = 146
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column L1: 77.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 77.6. End faces of the steel body."
 
 [[row]]
 id = 147
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column L: 102.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 102.6. Outer end faces with the standard end seals; equals SS on p.69."
 
 [[row]]
 id = 148
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column K1: 13.35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 13.35. Mounting hole centerline to the round port in the top of the end cap (top view)."
 
 [[row]]
 id = 149
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column K2: 5.25; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 5.25. End of the steel body to the screw in the side of the end cap."
 
 [[row]]
 id = 150
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 12. End face of the block to the tip of the grease nipple."
 
 [[row]]
 id = 151
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column M: M8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: M8. Mounting thread size, no depth printed."
 
 [[row]]
 id = 152
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column T: 11.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 11.2. Block top to the small step on its side, not a hole depth."
 
 [[row]]
 id = 153
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column T1: 14; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 14. Block top to the underside of the flange."
 
 [[row]]
 id = 154
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column H2: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 8. Block top to the grease nipple axis (end view)."
 
 [[row]]
 id = 155
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column H3: 6.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 6.5. Block top to the side screw axis (side view)."
 
 [[row]]
 id = 156
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column WR: 69; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 69. Rail sides at the base. WR + 2N = W."
 
 [[row]]
 id = 157
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column WB: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 40. Centerlines of the two rail hole rows."
 
 [[row]]
 id = 158
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column HR: 19; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 19. Rail underside to rail top."
 
 [[row]]
 id = 159
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column D: 11; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 11. Counterbore diameter."
 
 [[row]]
 id = 160
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column h: 9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 9. Rail top to the counterbore floor."
 
 [[row]]
 id = 161
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column d: 7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 7. Through hole diameter."
 
 [[row]]
 id = 162
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 80. Neighboring rail hole centerlines."
 
 [[row]]
 id = 163
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 20. Rail end to the last hole centerline."
 
 [[row]]
 id = 164
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column bolt: M6x20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: M6x20. Mounting Bolt for Rail column."
 
 [[row]]
 id = 165
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column load_dynamic: 29.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 29.8. Basic dynamic load C, kN."
 
 [[row]]
 id = 166
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column load_static: 49.4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 49.4. Basic static load C0, kN."
 
 [[row]]
 id = 167
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column MR: 1.48; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 1.48. Static moment MR, kN-m."
 
 [[row]]
 id = 168
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column MP: 0.67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 0.67. Static moment MP, kN-m."
 
 [[row]]
 id = 169
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column MY: 0.67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 0.67. Static moment MY, kN-m."
 
 [[row]]
 id = 170
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column block_kg: 1.26; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 1.26. Block weight, kg."
 
 [[row]]
 id = 171
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column rail_kg_m: 9.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW35CC: 9.7. Rail weight, kg/m."
 
 [[row]]
 id = 172
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column H: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 50. Rail underside to the block top face."
 
 [[row]]
 id = 173
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column H1: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 7.5. Rail underside to the block underside."
 
 [[row]]
 id = 174
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column N: 36; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 36. Outer side of the block to the rail side."
 
 [[row]]
 id = 175
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column W: 162; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 162. Outer sides of the block."
 
 [[row]]
 id = 176
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column B: 144; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 144. Transverse centerlines of the outer mounting holes."
 
 [[row]]
 id = 177
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column B1: 9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 9. Block side to the centerline of the outer mounting hole. B + 2 x B1 = W."
 
 [[row]]
 id = 178
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column C: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 80. Mounting hole centerlines along the rail."
 
 [[row]]
 id = 179
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column L1: 112; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 112. End faces of the steel body."
 
 [[row]]
 id = 180
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column L: 140; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 140. Outer end faces with the standard end seals; equals SS on p.69."
 
 [[row]]
 id = 181
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column K1: 20.55; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 20.55. Mounting hole centerline to the round port in the top of the end cap (top view)."
 
 [[row]]
 id = 182
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column K2: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 6. End of the steel body to the screw in the side of the end cap."
 
 [[row]]
 id = 183
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column G: 12.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 12.9. End face of the block to the tip of the grease nipple."
 
 [[row]]
 id = 184
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column M: M10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: M10. Mounting thread size, no depth printed."
 
 [[row]]
 id = 185
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column T: 14; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 14. Block top to the small step on its side, not a hole depth."
 
 [[row]]
 id = 186
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column T1: 18; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 18. Block top to the underside of the flange."
 
 [[row]]
 id = 187
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column H2: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 12. Block top to the grease nipple axis (end view)."
 
 [[row]]
 id = 188
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column H3: 10.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 10.5. Block top to the side screw axis (side view)."
 
 [[row]]
 id = 189
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column WR: 90; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 90. Rail sides at the base. WR + 2N = W."
 
 [[row]]
 id = 190
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column WB: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 60. Centerlines of the two rail hole rows."
 
 [[row]]
 id = 191
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column HR: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 24. Rail underside to rail top."
 
 [[row]]
 id = 192
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column D: 14; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 14. Counterbore diameter."
 
 [[row]]
 id = 193
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column h: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 12. Rail top to the counterbore floor."
 
 [[row]]
 id = 194
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column d: 9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 9. Through hole diameter."
 
 [[row]]
 id = 195
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 80. Neighboring rail hole centerlines."
 
 [[row]]
 id = 196
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 20. Rail end to the last hole centerline."
 
 [[row]]
 id = 197
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column bolt: M8x25; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: M8x25. Mounting Bolt for Rail column."
 
 [[row]]
 id = 198
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column load_dynamic: 61.52; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 61.52. Basic dynamic load C, kN."
 
 [[row]]
 id = 199
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column load_static: 97.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 97.1. Basic static load C0, kN."
 
 [[row]]
 id = 200
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column MR: 4.03; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 4.03. Static moment MR, kN-m."
 
 [[row]]
 id = 201
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column MP: 1.96; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 1.96. Static moment MP, kN-m."
 
 [[row]]
 id = 202
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column MY: 1.96; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 1.96. Static moment MY, kN-m."
 
 [[row]]
 id = 203
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column block_kg: 3.71; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 3.71. Block weight, kg."
 
 [[row]]
 id = 204
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column rail_kg_m: 15.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.74 table (2) WEW-CC, row WEW50CC: 15.5. Rail weight, kg/m."
 
 [[row]]
 id = 205
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 17, column standard_lengths: 110|190|310|390|470|550; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER17: 110, 190, 310, 390, 470, 550. every printed length obeys L = (n-1)P + 2E with its printed hole count n."
 
 [[row]]
 id = 206
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 17, column P: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER17: 40. Pitch row."
 
 [[row]]
 id = 207
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 17, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER17: 15. Distance to End (Es) row; the E of the p.73-75 tables is the same."
 
 [[row]]
 id = 208
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 17, column max_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER17: 4000. Max. Length row."
 
 [[row]]
 id = 209
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 17, column max_standard_length: 3990; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER17: 3990. Max. Standard Length row; obeys Eq.2.3 with its printed hole count."
 
 [[row]]
 id = 210
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 21, column standard_lengths: 130|230|380|480|580|780; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER21: 130, 230, 380, 480, 580, 780. every printed length obeys L = (n-1)P + 2E with its printed hole count n."
 
 [[row]]
 id = 211
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 21, column P: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER21: 50. Pitch row."
 
 [[row]]
 id = 212
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 21, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER21: 15. Distance to End (Es) row; the E of the p.73-75 tables is the same."
 
 [[row]]
 id = 213
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 21, column max_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER21: 4000. Max. Length row."
 
 [[row]]
 id = 214
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 21, column max_standard_length: 3980; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER21: 3980. Max. Standard Length row; obeys Eq.2.3 with its printed hole count."
 
 [[row]]
 id = 215
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 27, column standard_lengths: 220|280|340|460|640|820|1000|1240|1600; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER27: 220, 280, 340, 460, 640, 820, 1000, 1240, 1600. every printed length obeys L = (n-1)P + 2E with its printed hole count n."
 
 [[row]]
 id = 216
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 27, column P: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER27: 60. Pitch row."
 
 [[row]]
 id = 217
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 27, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER27: 20. Distance to End (Es) row; the E of the p.73-75 tables is the same."
 
 [[row]]
 id = 218
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 27, column max_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER27: 4000. Max. Length row."
 
 [[row]]
 id = 219
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 27, column max_standard_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER27: 4000. Max. Standard Length row; obeys Eq.2.3 with its printed hole count."
 
 [[row]]
 id = 220
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 35, column standard_lengths: 280|440|600|760|1000|1640|2040|2520|3000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER35: 280, 440, 600, 760, 1000, 1640, 2040, 2520, 3000. every printed length obeys L = (n-1)P + 2E with its printed hole count n."
 
 [[row]]
 id = 221
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 35, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER35: 80. Pitch row."
 
 [[row]]
 id = 222
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 35, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER35: 20. Distance to End (Es) row; the E of the p.73-75 tables is the same."
 
 [[row]]
 id = 223
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 35, column max_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER35: 4000. Max. Length row."
 
 [[row]]
 id = 224
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 35, column max_standard_length: 3960; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER35: 3960. Max. Standard Length row; obeys Eq.2.3 with its printed hole count."
 
 [[row]]
 id = 225
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 50, column standard_lengths: 280|440|600|760|1000|1640|2040|2520|3000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER50: 280, 440, 600, 760, 1000, 1640, 2040, 2520, 3000. every printed length obeys L = (n-1)P + 2E with its printed hole count n."
 
 [[row]]
 id = 226
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 50, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER50: 80. Pitch row."
 
 [[row]]
 id = 227
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 50, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER50: 20. Distance to End (Es) row; the E of the p.73-75 tables is the same."
 
 [[row]]
 id = 228
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 50, column max_length: 4000; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER50: 4000. Max. Length row."
 
 [[row]]
 id = 229
 verdict = "agree"
-note = "S1 Printed p.72, Table 2-3-20, row 50, column max_standard_length: 3960; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.72 Table 2-3-20, column WER50: 3960. Max. Standard Length row; obeys Eq.2.3 with its printed hole count."
 
 [[row]]
 id = 230
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 17, column SS: 50.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE17C, SS column: 50.6. Overall length L, no protection symbol."
 
 [[row]]
 id = 231
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 17, column SS_max: 51.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE17C, SS column in parentheses: 51.5. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 232
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 17, column ZZ: 52.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE17C, ZZ column: 52.6. Overall length L with ZZ; equals SS + 2 x t2."
 
 [[row]]
 id = 233
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 17, column ZZ_max: 55.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE17C, ZZ column in parentheses: 55.6. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 234
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 17, column DD: 53.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE17C, DD column: 53.8. Overall length L with DD; equals SS + 2 x t1."
 
 [[row]]
 id = 235
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 17, column DD_max: 55; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE17C, DD column in parentheses: 55. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 236
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 17, column KK: 55.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE17C, KK column: 55.8. Overall length L with KK; equals SS + 2 x t1 + 2 x t2."
 
 [[row]]
 id = 237
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 17, column KK_max: 58.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE17C, KK column in parentheses: 58.8. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 238
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-12, row 17, column scraper_t2: 1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-12, WE 17 SC: thickness t2 = 1."
 
 [[row]]
 id = 239
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-13, row 17, column cap_D: 7.65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-13, WER17R: diameter D = 7.65, the widest point of the drawn cap."
 
 [[row]]
 id = 240
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-13, row 17, column cap_H: 1.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-13, WER17R: thickness H = 1.1, bottom to top of the drawn cap."
 
 [[row]]
 id = 241
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 21, column SS: 59; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE21C, SS column: 59. Overall length L, no protection symbol."
 
 [[row]]
 id = 242
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 21, column SS_max: 63; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE21C, SS column in parentheses: 63. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 243
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 21, column ZZ: 61; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE21C, ZZ column: 61. Overall length L with ZZ; equals SS + 2 x t2."
 
 [[row]]
 id = 244
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 21, column ZZ_max: 67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE21C, ZZ column in parentheses: 67. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 245
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 21, column DD: 63; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE21C, DD column: 63. Overall length L with DD; equals SS + 2 x t1."
 
 [[row]]
 id = 246
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 21, column DD_max: 67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE21C, DD column in parentheses: 67. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 247
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 21, column KK: 65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE21C, KK column: 65. Overall length L with KK; equals SS + 2 x t1 + 2 x t2."
 
 [[row]]
 id = 248
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 21, column KK_max: 71; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE21C, KK column in parentheses: 71. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 249
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-12, row 21, column scraper_t2: 1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-12, WE 21 SC: thickness t2 = 1."
 
 [[row]]
 id = 250
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-13, row 21, column cap_D: 7.65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-13, WER21R: diameter D = 7.65, the widest point of the drawn cap."
 
 [[row]]
 id = 251
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-13, row 21, column cap_H: 1.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-13, WER21R: thickness H = 1.1, bottom to top of the drawn cap."
 
 [[row]]
 id = 252
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 27, column SS: 72.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE27C, SS column: 72.8. Overall length L, no protection symbol."
 
 [[row]]
 id = 253
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 27, column SS_max: 77.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE27C, SS column in parentheses: 77.2. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 254
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 27, column ZZ: 74.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE27C, ZZ column: 74.8. Overall length L with ZZ; equals SS + 2 x t2."
 
 [[row]]
 id = 255
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 27, column ZZ_max: 80.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE27C, ZZ column in parentheses: 80.8. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 256
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 27, column DD: 76.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE27C, DD column: 76.8. Overall length L with DD; equals SS + 2 x t1."
 
 [[row]]
 id = 257
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 27, column DD_max: 81.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE27C, DD column in parentheses: 81.2. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 258
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 27, column KK: 78.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE27C, KK column: 78.8. Overall length L with KK; equals SS + 2 x t1 + 2 x t2."
 
 [[row]]
 id = 259
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 27, column KK_max: 84.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE27C, KK column in parentheses: 84.8. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 260
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-12, row 27, column scraper_t2: 1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-12, WE 27 SC: thickness t2 = 1."
 
 [[row]]
 id = 261
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-13, row 27, column cap_D: 7.65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-13, WER27R: diameter D = 7.65, the widest point of the drawn cap."
 
 [[row]]
 id = 262
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-13, row 27, column cap_H: 1.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-13, WER27R: thickness H = 1.1, bottom to top of the drawn cap."
 
 [[row]]
 id = 263
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 35, column SS: 102.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE35C, SS column: 102.6. Overall length L, no protection symbol."
 
 [[row]]
 id = 264
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 35, column SS_max: 106.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE35C, SS column in parentheses: 106.6. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 265
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 35, column ZZ: 105.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE35C, ZZ column: 105.6. Overall length L with ZZ; equals SS + 2 x t2."
 
 [[row]]
 id = 266
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 35, column ZZ_max: 111.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE35C, ZZ column in parentheses: 111.6. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 267
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 35, column DD: 106.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE35C, DD column: 106.6. Overall length L with DD; equals SS + 2 x t1."
 
 [[row]]
 id = 268
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 35, column DD_max: 110.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE35C, DD column in parentheses: 110.6. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 269
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 35, column KK: 109.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE35C, KK column: 109.6. Overall length L with KK; equals SS + 2 x t1 + 2 x t2."
 
 [[row]]
 id = 270
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 35, column KK_max: 115.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE35C, KK column in parentheses: 115.6. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 271
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-12, row 35, column scraper_t2: 1.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-12, WE 35 SC: thickness t2 = 1.5."
 
 [[row]]
 id = 272
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-13, row 35, column cap_D: 11.15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-13, WER35R: diameter D = 11.15, the widest point of the drawn cap."
 
 [[row]]
 id = 273
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-13, row 35, column cap_H: 2.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-13, WER35R: thickness H = 2.5, bottom to top of the drawn cap."
 
 [[row]]
 id = 274
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 50, column SS: 140; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE50C, SS column: 140. Overall length L, no protection symbol."
 
 [[row]]
 id = 275
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 50, column SS_max: 141.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE50C, SS column in parentheses: 141.6. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 276
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 50, column ZZ: 142; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE50C, ZZ column: 142. Overall length L with ZZ; equals SS + 2 x t2."
 
 [[row]]
 id = 277
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 50, column ZZ_max: 146.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE50C, ZZ column in parentheses: 146.2. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 278
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 50, column DD: 145; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE50C, DD column: 145. Overall length L with DD; equals SS + 2 x t1."
 
 [[row]]
 id = 279
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 50, column DD_max: 146.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE50C, DD column in parentheses: 146.6. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 280
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 50, column KK: 147; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE50C, KK column: 147. Overall length L with KK; equals SS + 2 x t1 + 2 x t2."
 
 [[row]]
 id = 281
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-14, row 50, column KK_max: 151.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-14, WE50C, KK column in parentheses: 151.2. Maximum length with screws and seal lips (note)."
 
 [[row]]
 id = 282
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-12, row 50, column scraper_t2: 1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-12, WE 50 SC: thickness t2 = 1."
 
 [[row]]
 id = 283
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-13, row 50, column cap_D: 14.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-13, WER50R: diameter D = 14.2, the widest point of the drawn cap."
 
 [[row]]
 id = 284
 verdict = "agree"
-note = "S1 Printed p.69, Table 2-3-13, row 50, column cap_H: 3.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.69 Table 2-3-13, WER50R: thickness H = 3.5, bottom to top of the drawn cap."
 
 [[row]]
 id = 285
 verdict = "agree"
-note = "S1 Printed p.68, Table 2-3-11, row 17, column seal_t1: 1.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.68 Table 2-3-11, WE 17 ES: thickness t1 = 1.6, the end seal thickness marked in the DD view."
 
 [[row]]
 id = 286
 verdict = "agree"
-note = "S1 Printed p.68, Table 2-3-11, row 21, column seal_t1: 2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.68 Table 2-3-11, WE 21 ES: thickness t1 = 2, the end seal thickness marked in the DD view."
 
 [[row]]
 id = 287
 verdict = "agree"
-note = "S1 Printed p.68, Table 2-3-11, row 27, column seal_t1: 2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.68 Table 2-3-11, WE 27 ES: thickness t1 = 2, the end seal thickness marked in the DD view."
 
 [[row]]
 id = 288
 verdict = "agree"
-note = "S1 Printed p.68, Table 2-3-11, row 35, column seal_t1: 2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.68 Table 2-3-11, WE 35 ES: thickness t1 = 2, the end seal thickness marked in the DD view."
 
 [[row]]
 id = 289
 verdict = "agree"
-note = "S1 Printed p.68, Table 2-3-11, row 50, column seal_t1: 2.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.68 Table 2-3-11, WE 50 ES: thickness t1 = 2.5, the end seal thickness marked in the DD view."
 
 [[row]]
 id = 290
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column H: 17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 17. Rail underside to the block top face. Measured on the drawing: 17 mm."
 
 [[row]]
 id = 291
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column H1: 2.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 2.5. Rail underside to the block underside. Measured on the drawing: 2.5 mm."
 
 [[row]]
 id = 292
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column N: 8.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 8.5. Outer side of the block to the rail side. Measured on the drawing: 8.5 mm."
 
 [[row]]
 id = 293
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column W: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 50. Outer sides of the block. This value sets the scale of the drawing measurement."
 
 [[row]]
 id = 294
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column B: 29; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 29. Transverse centerlines of the outer mounting holes. Measured on the drawing: 29 mm."
 
 [[row]]
 id = 295
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column B1: 10.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 10.5. Block side to the centerline of the outer mounting hole. B + 2 x B1 = W."
 
 [[row]]
 id = 296
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column C: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 15. Mounting hole centerlines along the rail. Measured on the drawing: 15 mm."
 
 [[row]]
 id = 297
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column L1: 35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 35. End faces of the steel body."
 
 [[row]]
 id = 298
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column L: 50.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 50.6. Outer end faces with the standard end seals; equals SS on p.69. Measured on the drawing: 50.6 mm."
 
 [[row]]
 id = 299
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column K2: 3.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 3.1. End of the steel body to the screw in the side of the end cap. Measured on the drawing: 3.1 mm."
 
 [[row]]
 id = 300
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column G: 4.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 4.9. End face of the block to the tip of the grease nipple. Measured on the drawing: 4.9 mm."
 
 [[row]]
 id = 301
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column Mxl: M4x5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: M4x5. Mounting thread size and depth from the block top."
 
 [[row]]
 id = 302
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column T: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 6. Block top to the small step on its side, not a hole depth. Measured on the drawing: 6 mm."
 
 [[row]]
 id = 303
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column H2: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 4. Block top to the grease nipple axis (end view). Measured on the drawing: 4 mm."
 
 [[row]]
 id = 304
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column H3: 3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 3. Block top to the side screw axis (side view). Measured on the drawing: 3 mm."
 
 [[row]]
 id = 305
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column WR: 33; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 33. Rail sides at the base. Measured on the drawing: 33 mm. WR + 2N = W."
 
 [[row]]
 id = 306
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column WB: 18; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 18. Centerlines of the two rail hole rows. Measured on the drawing: 18 mm."
 
 [[row]]
 id = 307
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column HR: 9.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 9.3. Rail underside to rail top. Measured on the drawing: 9.3 mm."
 
 [[row]]
 id = 308
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 7.5. Counterbore diameter. Measured on the drawing: 7.5 mm."
 
 [[row]]
 id = 309
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 5.3. Rail top to the counterbore floor. Measured on the drawing: 5.3 mm."
 
 [[row]]
 id = 310
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 4.5. Through hole diameter. Measured on the drawing: 4.5 mm."
 
 [[row]]
 id = 311
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column P: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 40. Neighboring rail hole centerlines. Measured on the drawing: 40 mm."
 
 [[row]]
 id = 312
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 15. Rail end to the last hole centerline. The side view is drawn with 20 mm at this end; the printed value and the p.72 lengths, 110 (3 holes) = 2 x 40 + 2 x 15, both give 15."
 
 [[row]]
 id = 313
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column bolt: M4x12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: M4x12. Mounting Bolt for Rail column."
 
 [[row]]
 id = 314
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column load_dynamic: 5.23; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 5.23. Basic dynamic load C, kN."
 
 [[row]]
 id = 315
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column load_static: 9.64; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 9.64. Basic static load C0, kN."
 
 [[row]]
 id = 316
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column MR: 0.15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 0.15. Static moment MR, kN-m."
 
 [[row]]
 id = 317
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column MP: 0.062; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 0.062. Static moment MP, kN-m."
 
 [[row]]
 id = 318
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column MY: 0.062; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 0.062. Static moment MY, kN-m."
 
 [[row]]
 id = 319
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column block_kg: 0.12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 0.12. Block weight, kg."
 
 [[row]]
 id = 320
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column rail_kg_m: 2.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH17CA: 2.2. Rail weight, kg/m."
 
 [[row]]
 id = 321
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column H: 21; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 21. Rail underside to the block top face. Measured on the drawing: 21 mm."
 
 [[row]]
 id = 322
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column H1: 3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 3. Rail underside to the block underside. Measured on the drawing: 3 mm."
 
 [[row]]
 id = 323
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column N: 8.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 8.5. Outer side of the block to the rail side. Measured on the drawing: 8.5 mm."
 
 [[row]]
 id = 324
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column W: 54; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 54. Outer sides of the block. This value sets the scale of the drawing measurement."
 
 [[row]]
 id = 325
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column B: 31; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 31. Transverse centerlines of the outer mounting holes. Measured on the drawing: 31 mm."
 
 [[row]]
 id = 326
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column B1: 11.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 11.5. Block side to the centerline of the outer mounting hole. B + 2 x B1 = W."
 
 [[row]]
 id = 327
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column C: 19; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 19. Mounting hole centerlines along the rail."
 
 [[row]]
 id = 328
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column L1: 41.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 41.7. End faces of the steel body."
 
 [[row]]
 id = 329
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column L: 59; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 59. Outer end faces with the standard end seals; equals SS on p.69."
 
 [[row]]
 id = 330
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column K1: 14.68; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 14.68. Mounting hole centerline to the round port in the top of the end cap (top view)."
 
 [[row]]
 id = 331
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column K2: 3.65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 3.65. End of the steel body to the screw in the side of the end cap."
 
 [[row]]
 id = 332
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 12. End face of the block to the tip of the grease nipple."
 
 [[row]]
 id = 333
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column Mxl: M5x6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: M5x6. Mounting thread size and depth from the block top."
 
 [[row]]
 id = 334
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column T: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 8. Block top to the small step on its side, not a hole depth. Measured on the drawing: 8 mm."
 
 [[row]]
 id = 335
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column H2: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 4.5. Block top to the grease nipple axis (end view). Measured on the drawing: 4.5 mm."
 
 [[row]]
 id = 336
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column H3: 4.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 4.2. Block top to the side screw axis (side view)."
 
 [[row]]
 id = 337
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column WR: 37; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 37. Rail sides at the base. Measured on the drawing: 37 mm. WR + 2N = W."
 
 [[row]]
 id = 338
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column WB: 22; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 22. Centerlines of the two rail hole rows. Measured on the drawing: 22 mm."
 
 [[row]]
 id = 339
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column HR: 11; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 11. Rail underside to rail top. Measured on the drawing: 11 mm."
 
 [[row]]
 id = 340
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 7.5. Counterbore diameter."
 
 [[row]]
 id = 341
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 5.3. Rail top to the counterbore floor."
 
 [[row]]
 id = 342
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 4.5. Through hole diameter."
 
 [[row]]
 id = 343
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column P: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 50. Neighboring rail hole centerlines."
 
 [[row]]
 id = 344
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column E: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 15. Rail end to the last hole centerline."
 
 [[row]]
 id = 345
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column bolt: M4x12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: M4x12. Mounting Bolt for Rail column."
 
 [[row]]
 id = 346
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column load_dynamic: 7.21; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 7.21. Basic dynamic load C, kN."
 
 [[row]]
 id = 347
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column load_static: 13.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 13.7. Basic static load C0, kN."
 
 [[row]]
 id = 348
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column MR: 0.23; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 0.23. Static moment MR, kN-m."
 
 [[row]]
 id = 349
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column MP: 0.10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 0.10. Static moment MP, kN-m."
 
 [[row]]
 id = 350
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column MY: 0.10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 0.10. Static moment MY, kN-m."
 
 [[row]]
 id = 351
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column block_kg: 0.20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 0.20. Block weight, kg."
 
 [[row]]
 id = 352
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column rail_kg_m: 3.0; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH21CA: 3.0. Rail weight, kg/m."
 
 [[row]]
 id = 353
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column H: 27; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 27. Rail underside to the block top face. Measured on the drawing: 27 mm."
 
 [[row]]
 id = 354
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column H1: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 4. Rail underside to the block underside. Measured on the drawing: 4 mm."
 
 [[row]]
 id = 355
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column N: 10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 10. Outer side of the block to the rail side. Measured on the drawing: 10 mm."
 
 [[row]]
 id = 356
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column W: 62; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 62. Outer sides of the block. This value sets the scale of the drawing measurement."
 
 [[row]]
 id = 357
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column B: 46; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 46. Transverse centerlines of the outer mounting holes. Measured on the drawing: 46 mm."
 
 [[row]]
 id = 358
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column B1: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 8. Block side to the centerline of the outer mounting hole. B + 2 x B1 = W."
 
 [[row]]
 id = 359
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column C: 32; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 32. Mounting hole centerlines along the rail. Measured on the drawing: 32 mm."
 
 [[row]]
 id = 360
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column L1: 51.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 51.8. End faces of the steel body."
 
 [[row]]
 id = 361
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column L: 72.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 72.8. Outer end faces with the standard end seals; equals SS on p.69. Measured on the drawing: 72.8 mm."
 
 [[row]]
 id = 362
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column K1: 14.15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 14.15. Mounting hole centerline to the round port in the top of the end cap (top view)."
 
 [[row]]
 id = 363
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column K2: 3.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 3.5. End of the steel body to the screw in the side of the end cap. Measured on the drawing: 3.5 mm."
 
 [[row]]
 id = 364
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 12. End face of the block to the tip of the grease nipple. Measured on the drawing: 12 mm."
 
 [[row]]
 id = 365
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column Mxl: M6x6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: M6x6. Mounting thread size and depth from the block top."
 
 [[row]]
 id = 366
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column T: 10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 10. Block top to the small step on its side, not a hole depth. Measured on the drawing: 10 mm."
 
 [[row]]
 id = 367
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column H2: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 6. Block top to the grease nipple axis (end view). Measured on the drawing: 6 mm."
 
 [[row]]
 id = 368
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column H3: 5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 5. Block top to the side screw axis (side view). Measured on the drawing: 5 mm."
 
 [[row]]
 id = 369
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column WR: 42; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 42. Rail sides at the base. Measured on the drawing: 42 mm. WR + 2N = W."
 
 [[row]]
 id = 370
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column WB: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 24. Centerlines of the two rail hole rows. Measured on the drawing: 24 mm."
 
 [[row]]
 id = 371
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column HR: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 15. Rail underside to rail top. Measured on the drawing: 15 mm."
 
 [[row]]
 id = 372
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column D: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 7.5. Counterbore diameter. Measured on the drawing: 7.5 mm."
 
 [[row]]
 id = 373
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column h: 5.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 5.3. Rail top to the counterbore floor. Measured on the drawing: 5.3 mm."
 
 [[row]]
 id = 374
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column d: 4.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 4.5. Through hole diameter. Measured on the drawing: 4.5 mm."
 
 [[row]]
 id = 375
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column P: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 60. Neighboring rail hole centerlines. Measured on the drawing: 60 mm."
 
 [[row]]
 id = 376
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 20. Rail end to the last hole centerline. Measured on the drawing: 20 mm."
 
 [[row]]
 id = 377
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column bolt: M4x16; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: M4x16. Mounting Bolt for Rail column."
 
 [[row]]
 id = 378
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column load_dynamic: 12.4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 12.4. Basic dynamic load C, kN."
 
 [[row]]
 id = 379
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column load_static: 21.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 21.6. Basic static load C0, kN."
 
 [[row]]
 id = 380
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column MR: 0.42; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 0.42. Static moment MR, kN-m."
 
 [[row]]
 id = 381
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column MP: 0.17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 0.17. Static moment MP, kN-m."
 
 [[row]]
 id = 382
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column MY: 0.17; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 0.17. Static moment MY, kN-m."
 
 [[row]]
 id = 383
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column block_kg: 0.35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 0.35. Block weight, kg."
 
 [[row]]
 id = 384
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column rail_kg_m: 4.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH27CA: 4.7. Rail weight, kg/m."
 
 [[row]]
 id = 385
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column H: 35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 35. Rail underside to the block top face."
 
 [[row]]
 id = 386
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column H1: 4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 4. Rail underside to the block underside."
 
 [[row]]
 id = 387
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column N: 15.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 15.5. Outer side of the block to the rail side."
 
 [[row]]
 id = 388
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column W: 100; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 100. Outer sides of the block."
 
 [[row]]
 id = 389
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column B: 76; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 76. Transverse centerlines of the outer mounting holes."
 
 [[row]]
 id = 390
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column B1: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 12. Block side to the centerline of the outer mounting hole. B + 2 x B1 = W."
 
 [[row]]
 id = 391
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column C: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 50. Mounting hole centerlines along the rail."
 
 [[row]]
 id = 392
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column L1: 77.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 77.6. End faces of the steel body."
 
 [[row]]
 id = 393
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column L: 102.6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 102.6. Outer end faces with the standard end seals; equals SS on p.69."
 
 [[row]]
 id = 394
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column K1: 18.35; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 18.35. Mounting hole centerline to the round port in the top of the end cap (top view)."
 
 [[row]]
 id = 395
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column K2: 5.25; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 5.25. End of the steel body to the screw in the side of the end cap."
 
 [[row]]
 id = 396
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column G: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 12. End face of the block to the tip of the grease nipple."
 
 [[row]]
 id = 397
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column Mxl: M8x8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: M8x8. Mounting thread size and depth from the block top."
 
 [[row]]
 id = 398
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column T: 13; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 13. Block top to the small step on its side, not a hole depth."
 
 [[row]]
 id = 399
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column H2: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 8. Block top to the grease nipple axis (end view)."
 
 [[row]]
 id = 400
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column H3: 6.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 6.5. Block top to the side screw axis (side view)."
 
 [[row]]
 id = 401
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column WR: 69; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 69. Rail sides at the base. WR + 2N = W."
 
 [[row]]
 id = 402
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column WB: 40; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 40. Centerlines of the two rail hole rows."
 
 [[row]]
 id = 403
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column HR: 19; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 19. Rail underside to rail top."
 
 [[row]]
 id = 404
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column D: 11; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 11. Counterbore diameter."
 
 [[row]]
 id = 405
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column h: 9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 9. Rail top to the counterbore floor."
 
 [[row]]
 id = 406
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column d: 7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 7. Through hole diameter."
 
 [[row]]
 id = 407
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 80. Neighboring rail hole centerlines."
 
 [[row]]
 id = 408
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 20. Rail end to the last hole centerline."
 
 [[row]]
 id = 409
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column bolt: M6x20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: M6x20. Mounting Bolt for Rail column."
 
 [[row]]
 id = 410
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column load_dynamic: 29.8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 29.8. Basic dynamic load C, kN."
 
 [[row]]
 id = 411
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column load_static: 49.4; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 49.4. Basic static load C0, kN."
 
 [[row]]
 id = 412
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column MR: 1.48; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 1.48. Static moment MR, kN-m."
 
 [[row]]
 id = 413
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column MP: 0.67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 0.67. Static moment MP, kN-m."
 
 [[row]]
 id = 414
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column MY: 0.67; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 0.67. Static moment MY, kN-m."
 
 [[row]]
 id = 415
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column block_kg: 1.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 1.1. Block weight, kg."
 
 [[row]]
 id = 416
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column rail_kg_m: 9.7; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH35CA: 9.7. Rail weight, kg/m."
 
 [[row]]
 id = 417
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column H: 50; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 50. Rail underside to the block top face."
 
 [[row]]
 id = 418
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column H1: 7.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 7.5. Rail underside to the block underside."
 
 [[row]]
 id = 419
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column N: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 20. Outer side of the block to the rail side."
 
 [[row]]
 id = 420
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column W: 130; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 130. Outer sides of the block."
 
 [[row]]
 id = 421
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column B: 100; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 100. Transverse centerlines of the outer mounting holes."
 
 [[row]]
 id = 422
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column B1: 15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 15. Block side to the centerline of the outer mounting hole. B + 2 x B1 = W."
 
 [[row]]
 id = 423
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column C: 65; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 65. Mounting hole centerlines along the rail."
 
 [[row]]
 id = 424
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column L1: 112; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 112. End faces of the steel body."
 
 [[row]]
 id = 425
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column L: 140; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 140. Outer end faces with the standard end seals; equals SS on p.69."
 
 [[row]]
 id = 426
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column K1: 28.05; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 28.05. Mounting hole centerline to the round port in the top of the end cap (top view)."
 
 [[row]]
 id = 427
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column K2: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 6. End of the steel body to the screw in the side of the end cap."
 
 [[row]]
 id = 428
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column G: 12.9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 12.9. End face of the block to the tip of the grease nipple."
 
 [[row]]
 id = 429
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column Mxl: M10x15; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: M10x15. Mounting thread size and depth from the block top."
 
 [[row]]
 id = 430
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column T: 19.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 19.5. Block top to the small step on its side, not a hole depth."
 
 [[row]]
 id = 431
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column H2: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 12. Block top to the grease nipple axis (end view)."
 
 [[row]]
 id = 432
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column H3: 10.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 10.5. Block top to the side screw axis (side view)."
 
 [[row]]
 id = 433
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column WR: 90; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 90. Rail sides at the base. WR + 2N = W."
 
 [[row]]
 id = 434
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column WB: 60; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 60. Centerlines of the two rail hole rows."
 
 [[row]]
 id = 435
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column HR: 24; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 24. Rail underside to rail top."
 
 [[row]]
 id = 436
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column D: 14; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 14. Counterbore diameter."
 
 [[row]]
 id = 437
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column h: 12; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 12. Rail top to the counterbore floor."
 
 [[row]]
 id = 438
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column d: 9; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 9. Through hole diameter."
 
 [[row]]
 id = 439
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column P: 80; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 80. Neighboring rail hole centerlines."
 
 [[row]]
 id = 440
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column E: 20; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 20. Rail end to the last hole centerline."
 
 [[row]]
 id = 441
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column bolt: M8x25; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: M8x25. Mounting Bolt for Rail column."
 
 [[row]]
 id = 442
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column load_dynamic: 61.52; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 61.52. Basic dynamic load C, kN."
 
 [[row]]
 id = 443
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column load_static: 97.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 97.1. Basic static load C0, kN."
 
 [[row]]
 id = 444
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column MR: 4.03; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 4.03. Static moment MR, kN-m."
 
 [[row]]
 id = 445
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column MP: 1.96; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 1.96. Static moment MP, kN-m."
 
 [[row]]
 id = 446
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column MY: 1.96; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 1.96. Static moment MY, kN-m."
 
 [[row]]
 id = 447
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column block_kg: 3.16; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 3.16. Block weight, kg."
 
 [[row]]
 id = 448
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column rail_kg_m: 15.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "p.73 table (1) WEH-CA, row WEH50CA: 15.5. Rail weight, kg/m."

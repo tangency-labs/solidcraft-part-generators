@@ -51,7 +51,7 @@ source = ["S17"]
 source_text = "S17 p.166 'Mxl', 'T'"
 page = "p.166 \"Mxl\", \"T\""
 status = "published"
-note = "published; the tapped depth is l of Mxl; T runs from the top face to the small step on the side face (p.166 end view), not to the bottom of a hole; its values are in data/supplement.csv (row 1620)"
+note = "published; the tapped depth is l of Mxl; T runs from the top face to the small step on the side face (p.166 end view), not to the bottom of a hole; its values are in data/supplement.csv (row 1620). The step is not drawn to scale: it lies 17.0 mm below the top at the size 35 scale of the view, where 12 is printed; the printed value is used"
 
 [[dimension]]
 id = 1604
@@ -71,7 +71,7 @@ source = ["S17"]
 source_text = "S17 p.168 'M', 'T', 'T1'"
 page = "p.168 \"M\", \"T\", \"T1\""
 status = "published"
-note = "RGW p.168 end view: T runs from the top face to the small step on the outer side face; it is not a flange thickness and does not locate the underside slope, which starts lower on that face (row 1699). T1 runs from the top face to the hidden line at the bottom of the thread of the four outer holes; in the side view that line is the roof of the open pocket below each of those holes (row 1622). The outer bores are modeled from the top face to that roof. The step at T is drawn on one side of the block only and modeled on both, 0.01 W deep (approximate). Two center nominal M bores open into the rail channel; center thread depth and wider lower bore diameter are not printed. The wider lower bore is omitted and declared a GAP. RGH p.166 labels all six blind holes 6-Mxl; these retain l depth."
+note = "RGW p.168 end view: T runs from the top face to the small step on the outer side face; it is not a flange thickness and does not locate the underside slope, which starts lower on that face (row 1699). T1 runs from the top face to the hidden line at the bottom of the thread of the four outer holes; in the side view that line is the roof of the open pocket below each of those holes (row 1622). The outer bores are modeled from the top face to that roof. T and T1 are not drawn to scale: at the size 35 scale of the view they measure 10.0 and 12.0 mm, where 12 and 13 are printed; the printed values are used. The step at T is drawn on one side of the block only and modeled on both, 0.01 W deep (approximate). Two center nominal M bores open into the rail channel; center thread depth and wider lower bore diameter are not printed. The wider lower bore is omitted and declared a GAP. RGH p.166 labels all six blind holes 6-Mxl; these retain l depth."
 
 [[dimension]]
 id = 1606
@@ -203,10 +203,10 @@ source = ["S17"]
 source_text = "S17 p.166 table (1), p.168 table (3), Dimensions of Block and Weight columns"
 page = "p.166 table (1); p.168 table (3)"
 status = "labelled"
-note = "Supplement to unchanged workbench tables. Shared cells repeated for each load class. Printed masses transcribed; omitted roller tracks, internal reliefs and approximate end envelopes prevent a mass-match claim. Mass GAPs display body volume explicitly, not kilograms; a cited density and mass comparison remain outstanding. K1 locates the top end port from the outer mounting row (C/2); K2 locates the side port from the steel end (L1/2). H3 drops from the top to the side-port axis; H2 drops from the top to the grease fitting axis; G projects from the front end face. Each has a separate measured check per block. Port diameters/depths and fitting shape are appearance, approximate. T ends at the small step on the side face of the block in both end views and is checked at that step on both sides. The four outer RGW nominal mounting bores pass through the sloped underside; printed T1 thread depth remains unmodeled; the two center bores open into the rail channel and their thread depth is not printed. Thread helices remain unmodeled. Diagnostic end-view clips use 0.5 pt vector strokes; no drawn-only dimension or scale-correct outline claim."
+note = "Supplement to unchanged workbench tables. Shared cells repeated for each load class. Printed masses transcribed; omitted roller tracks, internal reliefs and approximate end envelopes prevent a mass-match claim. Mass GAPs display body volume explicitly, not kilograms; a cited density and mass comparison remain outstanding. K1 locates the top end port from the outer mounting row (C/2); K2 locates the side port from the steel end (L1/2). H3 drops from the top to the side-port axis; H2 drops from the top to the grease fitting axis; G projects from the front end face. Each has a separate measured check per block. Port diameters/depths and fitting shape are appearance, approximate. T ends at the small step on the side face of the block in both end views and is checked at that step on both sides. The four outer RGW nominal mounting bores end at the roof of the pocket below them, at the printed T1 (rows 1605 and 1622); the two center bores open into the rail channel and their thread depth is not printed. Thread helices remain unmodeled. Diagnostic end-view clips use 0.5 pt vector strokes; no drawn-only dimension or scale-correct outline claim."
 
 [[note]]
-text = "Diagnostic end-view scales are measured independently from printed W and H for every size using the 0.5 pt strokes in the p.166/p.168 clips. Half-stroke uncertainties are reported separately for each axis. The end views are to scale as size 35 (rows 1621, 1622 and 1699 are read at that size); against another size the two axes differ, and the proof notes print the ratio and its uncertainty."
+text = "Diagnostic end-view scales are measured independently from printed W and H for every size using the 0.5 pt strokes in the p.166/p.168 clips. Half-stroke uncertainties are reported separately for each axis. The end views are to scale as size 35 except for T and T1 (rows 1603 and 1605), and rows 1621, 1622 and 1699 are read at that size; against another size the two axes differ, and the proof notes print the ratio and its uncertainty."
 
 [[dimension]]
 id = 1621
@@ -226,7 +226,7 @@ source = ["S17"]
 source_text = "S17 p.168 end and side views, 0.5 pt vector strokes"
 page = "p.168"
 status = "measured"
-note = "The roof is the printed T1 (row 1605). The side view shows each pocket 14.00 mm wide at the size 35 hole M10, centered on the hole: 1.4 times the nominal diameter, to 0.27 mm (half a stroke). The end view shows the pocket open through the side face and through the underside; its inner end is round, coaxial with the hole, and reaches 0.7 M past the axis. The same ratio is used for every size."
+note = "The roof is the printed T1 (row 1605); it is drawn 12.0 mm below the top at the size 35 scale, where 13 is printed, and the printed value is used. The side view shows each pocket 14.00 mm wide at the size 35 hole M10, centered on the hole: 1.4 times the nominal diameter, to 0.27 mm (half a stroke). The end view shows the pocket open through the side face and through the underside; its inner end is round, coaxial with the hole, and reaches 0.7 M past the axis. The same ratio is used for every size."
 
 [[dimension]]
 id = 1699
