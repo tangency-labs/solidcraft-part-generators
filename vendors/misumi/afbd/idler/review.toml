@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "31dd5dbd71ac59eaf96dffe9d6ce09cb64e5c8ca"
+sources_hash = "sha256:5aa55646c738fcbdab80e32e2828b9fad99f63a0e95f5faae224b462d75ba82e"
+method = "Rendered pages 1428, 1028 and 1025 (pinned sha256 match, no later edition of these files is published) and wrote the letter and availability notes from p.1428 before opening the generator. Compared 464 table cells and 1600 config-row values by script and read the recipe, reader and checker. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1428: all 16 center rows re-typed from the enlarged table and compared by script; no difference; W = S + B + S in each."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1428: all 24 both-sides rows re-typed and compared by script; no difference, the W suffixes included."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1428 dots, enlarged: AFBD/AFDF in all 16, the other six types in the nine listed sizes; 134 codes in all. The flanged aluminum column is headed AFBD on the page."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1428 type table and Retaining Ring columns: match data/types.csv."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1428 Part Number Example: AFBD9-20 and AFBD11-15."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.1428 drawings, enlarged: letters end at the faces the recipe and checker use; shoulder left, ring groove right; both-sides bearings flush with the end faces; no step or spacer on the inner ring."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.1028: D and dh max. of the eight small bearings match data/bearings.csv; d and B agree with p.1428."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.1025 (in 2019_US_1024.pdf): 6000, 6200, 6201, 6202 D and dh max. match."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Not printed. The drawing shows a slanted flange sheet on a shoulder below D; the values were not re-measured. Marked approximate and never checked."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Not printed; a choice at dh max., marked approximate and checked only as narrower than the bearing on the shoulder side."
