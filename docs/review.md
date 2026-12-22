@@ -69,5 +69,23 @@ the top of the end cap, K2 from the end of the steel body to the screw in its si
 equal (L1 - C)/2 + K2. In the same way H2 locates the end port and H3 the side screw. T ends at the small step on the side of the block, not at the
 bottom of a hole. Model and checker share a misreading easily, so judge each letter from the drawing before reading the code. Model each feature at its own dimension.
 
+### Letters and features
+
+Comparing numbers does not find a right number on the wrong feature. In December 2026 a dozen such errors turned up that
+every spec check had passed: head height and hex socket swapped, a thread that stopped at a side step, a center hole as
+deep as the outer ones, end caps as wide as the flange. The checker had the recipe's misreading built in each time.
+
+1. **Two readings.** Before looking at the recipe, the reader and the checker, write down for every printed letter the feature its
+   extension lines end at, with the page. Whoever wrote the recipe does not write this list.
+2. **Follow the number.** Take each value from `data/` through the code reader and the recipe to the face, edge or depth it drives,
+   by calculation, for one small and one large size. Labels, row texts and the checker are not evidence.
+3. **The checker measures the feature**: the depth of the hole, the width of the cap, the corner of the flange. A row that repeats
+   the parameter given to the recipe proves nothing. Read a depth from flat faces; the centroid of a curved wall is only good to
+   about 0.004 mm.
+4. **Look hardest at**: thread depth against through holes, center holes against outer holes, steel body against overall length,
+   across flats against across corners, height above the seat against total height, seats that are open to one side.
+5. A letter that a feature needs but the page does not give for it is not borrowed from a neighbor. Measure it from the drawing at
+   a checked scale and mark it measured, or leave it out and say so.
+
 **A printed dimension stops the work.** A conflict in a printed-dimensioned feature, not just a printed total, is not declared
 on your own. Stop and report it to the reviewer; it becomes a declared source conflict only when the reviewer agrees.
