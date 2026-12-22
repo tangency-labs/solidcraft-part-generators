@@ -102,10 +102,10 @@ def independent(code, props, build):
 def notes(code, props, drw):
     if parse(code).design_name == 'round_flange':
         return ['Page 379 shared round flange outer rim scaled by H on both axes; mounting holes require independent spec measurements.',
-                'Axial overlay, undimensioned edge rounds and internal bearing components remain pending. No drawn-only values inferred.',
+                'The axial view is not compared; undimensioned edge rounds and internal bearing components are not modeled. No drawn-only values inferred.',
                 f"End-view x/y scale ratio: {drw.get('scale_x_vs_y', 1):.6f}; half-stroke uncertainty {drw.get('stroke_mm', 0)/2:.6f} mm."]
     if parse(code).design_name == 'compact':
-        return ['Page 376 shared end view; outer rim only, scaled by D on both axes. Axial overlay pending.',
+        return ['Page 376 shared end view; outer rim only, scaled by D on both axes. The axial view is not compared.',
                 'Chamfer legs use native straight seams when available; missing or ambiguous seams remain declared GAPs. Internal rolling elements and mass remain declared GAPs. No drawn-only dimensions inferred.']
     if parse(code).design_name == 'short':
         return ['Short outer-rim overlay only, scaled by D on both axes; no axial drawing match claimed.',
