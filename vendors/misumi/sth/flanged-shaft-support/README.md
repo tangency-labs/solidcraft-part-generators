@@ -38,8 +38,8 @@ finish thickness are not modeled.
 
 Front proof hooks use the shared catalog schematics and independent H/P
 calibration. Schematic distortion and hidden sleeve edges remain diagnostic
-GAPs; side overlays are absent. Geometry verification, fresh check records,
-preview and public proof artifacts must be produced on a SolidCraft worker.
+GAPs; side overlays are absent. `checks/` holds the spec check of every code in
+`codes.txt` for each tested SolidCraft version.
 
 ## Out of scope
 
