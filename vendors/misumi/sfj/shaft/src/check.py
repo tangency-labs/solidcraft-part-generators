@@ -1,7 +1,7 @@
 """Measure the inserted stock independently of the design tables."""
 from math import pi, acos, sqrt
 from runtime.check import Rows, run_measure
-from .shaft import TYPES, FLATS, DEPTHS, STEP, read
+from .shaft import TYPES, FLATS, DEPTHS, STEP, THREADS, read
 
 STEP_TOLERANCES = {r["key"]: r for r in read("step-tolerances.csv")}
 
@@ -133,8 +133,9 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
                       and abs(c['origin'][0] - start) < .002
                       and abs(c['origin'][1]) < .002 and abs(c['origin'][2]) < .002]
         nearest = 2*min(c['radius'] for c in candidates) if candidates else None
-        rows.num(f'{end}{thread} pilot bore diameter (tap drill)', hole, nearest, .002, 'S261 ISO 261 coarse pitch',
-                 'Derived: nominal diameter minus pitch.')
+        rows.num(f'{end}{thread} pilot bore diameter (tap drill)', hole, nearest, .002,
+                 f"{THREADS[thread]['source']} p.{THREADS[thread]['page']} coarse pitch",
+                 'Derived: nominal diameter minus pitch, as a drill size; the pilot diameter is not printed.')
         area = walls[index] if index < len(walls) else None
         declared_gap(rows, f'{end}{thread} pilot bore depth and point', depth, None if area is None else area/(pi*hole), src,
                  'Depth is not dimensioned; drill point is modeled flat. Appearance only.')
@@ -284,13 +285,13 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
         actual_volume = body.get('volume_mm3')
         inferred = None if actual_volume is None else (pi*radius**2*part.length-actual_volume)/(2*segment)
         rows.num('SC axial length l1 (from removed volume)', axial, inferred, .002,
-                 'S203 p.203 wrench flats table', 'Two circular segments; W separately measured between planar faces.')
+                 f"{flat['source']} p.{flat['page']} wrench flats table", 'Two circular segments; W separately measured between planar faces.')
         chord_width = 2 * sqrt(radius**2-half**2)
         for index, side in enumerate(('negative Z', 'positive Z')):
             area = flat_areas[index] if index < len(flat_areas) else None
             rows.num('SC ' + side + ' individual axial length l1', axial,
                      None if area is None else area/chord_width, .002,
-                     'S203 p.203 wrench flats table',
+                     f"{flat['source']} p.{flat['page']} wrench flats table",
                      'Each flat face area divided by chord width; W measured separately.')
         position(rows, 'SC axial position', part.flat_at, positions.get('SC'))
     if part.flat_length is not None:

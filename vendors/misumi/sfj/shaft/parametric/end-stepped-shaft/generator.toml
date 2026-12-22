@@ -18,12 +18,19 @@ sc = { type = "int", min = 0, max = 9999 }
 alts = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
 # What follows L in a code that is not ordered F-P-M[-T]-SC.
 tail = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9.-]" }
+# A code with a missing hyphen: the digits up to the first hyphen, a tenth, and what follows. Read only to be refused.
+run = { type = "int", min = 1, max = 99999999 }
+tenth = { type = "int", min = 0, max = 9 }
+joined = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
 
 [[template]]
 pattern = '{part_type}{size}\-{length}\-F{step_f}\-P{step_p}\-M{thread_m}[\-T{step_t}]\-SC{sc}[\-{alts}]'
 
 [[template]]
 pattern = '{part_type}{size}\-{length}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{run}[\.{tenth}][\-{joined}]'
 
 [rows."8"]
 source = "S1248"

@@ -26,10 +26,13 @@ def load_check():
 def reader(code):
     """Mirror generator.rhai from its generated tables only: (part number, configuration, bore)."""
     from runtime import fieldtemplate
+    from tests import rhai_reader
     from runtime.table import read_csv
     match = fieldtemplate.load(DESIGN).match(code)
     if match is None:
         raise ValueError('no template matches')
+    if match[0] > 0:             # a hyphen is missing: the refusal of the real generator.rhai
+        raise ValueError(rhai_reader.read(GEN, code)[1])
     f = match[1]
     pulleys = {r['key']: r for r in read_csv(DESIGN / 'tables/pulleys.csv')}
     teeth, width, shape, bore = str(f['teeth']), str(f['width']), str(f['shape']), str(f['bore'])

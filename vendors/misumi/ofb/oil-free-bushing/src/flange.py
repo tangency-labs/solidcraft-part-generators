@@ -16,7 +16,7 @@ with (Path(__file__).resolve().parent.parent / 'data/thrust-flange-sizes.csv').o
 
 def catalogue(code):
     """Return an independently cited ordering row; reject unlisted alterations."""
-    from .refusals import refuse_economy
+    from .refusals import NotPrinted, refuse_economy
     normal = code.strip().upper()
     if normal.startswith(('MPTP', 'MPTNP')):
         from .g6_flange import catalogue as g6_catalogue
@@ -27,7 +27,7 @@ def catalogue(code):
     refuse_economy(normal)
     match = re.fullmatch(r'(MPTZ|MPTSZ|MPTNZ|MPKZ)([0-9][0-9A-Z]*)-([1-9][0-9]*)', normal)
     if not match:
-        raise ValueError('expected MPTZ, MPTSZ or MPTNZ<size>-<L>; no alterations listed on 2019 US p.447')
+        raise NotPrinted('expected MPTZ, MPTSZ or MPTNZ<size>-<L>; no alterations listed on 2019 US p.447')
     kind, size, length = match.groups()
     page = '446' if kind == 'MPKZ' else '447'
     row = SIZES.get((kind, size))

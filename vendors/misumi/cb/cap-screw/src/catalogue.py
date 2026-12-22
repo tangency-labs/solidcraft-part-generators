@@ -13,12 +13,17 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from runtime import hyphen
 from runtime.table import read_csv, num
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 SCREWS = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "screws.csv")}
 TYPES = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "types.csv")}
 CODE = re.compile(r"^(PACK-SFB|SFB|BCB|CB|FB)(\d+)-([1-9]\d*)$", re.I)
+
+
+class NotPrinted(ValueError):
+    """The code is not written as the catalog prints it; one more hyphen may make it a real code."""
 
 
 @dataclass
@@ -48,9 +53,13 @@ def key_of(part_type: str, size: str) -> str:
 def parse(code: str, **opts) -> CapScrew:
     if opts:
         raise ValueError("MISUMI cap screws have no order options")
+    return hyphen.parse(code, read_code, NotPrinted)
+
+
+def read_code(code: str) -> CapScrew:
     m = CODE.match(code.strip())
     if not m:
-        raise ValueError(f"MISUMI cap screw: invalid code {code!r}; expected e.g. CB3-12, BCB4-8, FB4-10, SFB3-6 or PACK-SFB2-6")
+        raise NotPrinted(f"MISUMI cap screw: invalid code {code!r}; expected e.g. CB3-12, BCB4-8, FB4-10, SFB3-6 or PACK-SFB2-6")
     typ, size, length = m[1].upper(), m[2], int(m[3])
     kind = TYPES[typ]
     row = SCREWS.get(key_of(typ, size))

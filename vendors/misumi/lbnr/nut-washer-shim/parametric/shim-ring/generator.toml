@@ -9,9 +9,13 @@ part_type = { type = "choice", values = ["CIMRS", "CIMRB", "CIMR"] }
 d_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
 outer_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
 t_code = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
+joined = { type = "text", min = 5, max = 9, escape = "[0-9.-]" }
 
 [[template]]
 pattern = '{part_type}{d_code}\-{outer_code}\-{t_code}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
 
 [rows."CIMRS2"]
 source = "S3"

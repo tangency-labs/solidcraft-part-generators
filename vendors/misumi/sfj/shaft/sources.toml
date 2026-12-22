@@ -1402,8 +1402,8 @@ status = "published"
 id = 173
 item = "D18 SC axial length l1"
 value = "10"
-source = ["S203"]
-page = "203, wrench flats table"
+source = ["S1206"]
+page = "206, standard type table, wrench flats dimensions"
 status = "published"
 
 [[dimension]]
@@ -1418,8 +1418,8 @@ status = "published"
 id = 175
 item = "D20 SC axial length l1"
 value = "10"
-source = ["S203"]
-page = "203, wrench flats table"
+source = ["S1206"]
+page = "206, standard type table, wrench flats dimensions"
 status = "published"
 
 [[dimension]]
@@ -1434,8 +1434,8 @@ status = "published"
 id = 177
 item = "D25 SC axial length l1"
 value = "10"
-source = ["S203"]
-page = "203, wrench flats table"
+source = ["S1206"]
+page = "206, standard type table, wrench flats dimensions"
 status = "published"
 
 [[dimension]]
@@ -1713,10 +1713,18 @@ url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf"
 pages = "202"
 
 [[source]]
-id = "S261"
-catalogue = "ISO 261 metric coarse pitch series; tap drill = nominal diameter minus pitch"
-url = "https://www.iso.org/standard/4165.html"
-pages = "coarse pitch series"
+id = "S2409"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[source]]
+id = "S2431"
+sha256 = "feeb89413f48f2c2f50127218654d6cf58d35e1a8f33513b20c8a4bb6692bfb5"
+catalogue = "MISUMI FA 2019 US round nuts with side holes: M x pitch coarse, M10 to M30"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2430.pdf"
+pages = "2431"
 
 [[dimension]]
 id = 206
@@ -3738,208 +3746,208 @@ status = "published"
 id = 458
 item = "M2 pitch"
 value = "0.4"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2409"]
+page = "2409, M x P (Coarse) table"
 status = "published"
 
 [[dimension]]
 id = 459
 item = "M2 tap drill"
 value = "1.6"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
 status = "derived"
 
 [[dimension]]
 id = 460
 item = "M2.6 pitch"
 value = "0.45"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2409"]
+page = "2409, M x P (Coarse) table"
 status = "published"
 
 [[dimension]]
 id = 461
 item = "M2.6 tap drill"
 value = "2.1"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch is 2.15; modeled as 2.1, a drill size within 0.05 that is not printed"
 status = "derived"
 
 [[dimension]]
 id = 462
 item = "M3 pitch"
 value = "0.5"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2409"]
+page = "2409, M x P (Coarse) table"
 status = "published"
 
 [[dimension]]
 id = 463
 item = "M3 tap drill"
 value = "2.5"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
 status = "derived"
 
 [[dimension]]
 id = 464
 item = "M4 pitch"
 value = "0.7"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2409"]
+page = "2409, M x P (Coarse) table"
 status = "published"
 
 [[dimension]]
 id = 465
 item = "M4 tap drill"
 value = "3.3"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
 status = "derived"
 
 [[dimension]]
 id = 466
 item = "M5 pitch"
 value = "0.8"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2409"]
+page = "2409, M x P (Coarse) table"
 status = "published"
 
 [[dimension]]
 id = 467
 item = "M5 tap drill"
 value = "4.2"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
 status = "derived"
 
 [[dimension]]
 id = 468
 item = "M6 pitch"
 value = "1"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2409"]
+page = "2409, M x P (Coarse) table"
 status = "published"
 
 [[dimension]]
 id = 469
 item = "M6 tap drill"
 value = "5"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
 status = "derived"
 
 [[dimension]]
 id = 470
 item = "M8 pitch"
 value = "1.25"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2409"]
+page = "2409, M x P (Coarse) table"
 status = "published"
 
 [[dimension]]
 id = 471
 item = "M8 tap drill"
 value = "6.8"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch is 6.75; modeled as 6.8, a drill size within 0.05 that is not printed"
 status = "derived"
 
 [[dimension]]
 id = 472
 item = "M10 pitch"
 value = "1.5"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2409"]
+page = "2409, M x P (Coarse) table"
 status = "published"
 
 [[dimension]]
 id = 473
 item = "M10 tap drill"
 value = "8.5"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
 status = "derived"
 
 [[dimension]]
 id = 474
 item = "M12 pitch"
 value = "1.75"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2409"]
+page = "2409, M x P (Coarse) table"
 status = "published"
 
 [[dimension]]
 id = 475
 item = "M12 tap drill"
 value = "10.2"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch is 10.25; modeled as 10.2, a drill size within 0.05 that is not printed"
 status = "derived"
 
 [[dimension]]
 id = 476
 item = "M16 pitch"
 value = "2"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2431"]
+page = "2431, M x Pitch Coarse column"
 status = "published"
 
 [[dimension]]
 id = 477
 item = "M16 tap drill"
 value = "14"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2431"]
+page = "2431, nominal diameter minus the printed coarse pitch"
 status = "derived"
 
 [[dimension]]
 id = 478
 item = "M20 pitch"
 value = "2.5"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2431"]
+page = "2431, M x Pitch Coarse column"
 status = "published"
 
 [[dimension]]
 id = 479
 item = "M20 tap drill"
 value = "17.5"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2431"]
+page = "2431, nominal diameter minus the printed coarse pitch"
 status = "derived"
 
 [[dimension]]
 id = 480
 item = "M24 pitch"
 value = "3"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2431"]
+page = "2431, M x Pitch Coarse column"
 status = "published"
 
 [[dimension]]
 id = 481
 item = "M24 tap drill"
 value = "21"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2431"]
+page = "2431, nominal diameter minus the printed coarse pitch"
 status = "derived"
 
 [[dimension]]
 id = 482
 item = "M30 pitch"
 value = "3.5"
-source = ["S261"]
-page = "ISO 261 coarse series"
+source = ["S2431"]
+page = "2431, M x Pitch Coarse column"
 status = "published"
 
 [[dimension]]
 id = 483
 item = "M30 tap drill"
 value = "26.5"
-source = ["S261"]
-page = "nominal diameter minus pitch; 2.1 for M2.6"
+source = ["S2431"]
+page = "2431, nominal diameter minus the printed coarse pitch"
 status = "derived"
 
 [[dimension]]

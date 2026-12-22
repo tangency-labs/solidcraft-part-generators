@@ -1,6 +1,30 @@
 // Mid-band round flange geometry; inlet guide modeled; other end treatments omitted.
+fn is_code(kind, rest) {                // rest: <size>-<length>, exactly as printed
+    let parts = rest.split("-");
+    if parts.len() != 2 { return false; }
+    let lengths = table("sizes", kind + parts[0], "lengths");
+    if lengths == () { return false; }
+    let listed = lengths.to_string().split("|");
+    listed.contains(parts[1])
+}
+fn suggest(kind, rest) {                // the code lacks a hyphen: names every real code with one more; always refuses
+    let names = "";
+    let last = "";
+    for i in 1..rest.len() {
+        let code = rest.sub_string(0, i);
+        code += "-" + rest.sub_string(i);
+        if !is_code(kind, code) { continue; }
+        if names != "" { names += ", "; }
+        names += last;
+        last = kind + code;
+    }
+    if last == "" { refuse("invalid", "`" + kind + rest + "` is not a MISUMI US round flange oil-free bushings ordering code"); }
+    if names != "" { names += " or "; }
+    refuse("invalid", kind + rest + ": did you mean " + names + last + "?");
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
+    if fields.joined != () { suggest(typ, fields.joined.to_upper()); }
     let size = fields.size_code.to_upper();
     let key = typ + size;
     let requested = fields.length.to_string();

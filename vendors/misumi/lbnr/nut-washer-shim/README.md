@@ -55,5 +55,7 @@ MISUMI serves as a text PDF; its current product pages are script-rendered witho
 
 - **0.1.1, changed:** `LBNR2.5` and the other M2.5 and M2.6 nut codes are refused with the list of modeled sizes, and the notes on p.2429
   give its availability dots as printed. No accepted code changed.
+- **0.1.2, changed:** a code that lacks one hyphen is refused with the code it stands for (`CIMRS36-0.5: did you mean CIMRS3-6-0.5?`), in the same
+  words from SolidCraft and the checker. No accepted code changed.
 
 Not made, endorsed or checked by MISUMI.

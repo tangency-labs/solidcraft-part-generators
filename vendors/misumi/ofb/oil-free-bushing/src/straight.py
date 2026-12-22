@@ -14,12 +14,12 @@ def catalogue(code):
     This independent parser is not registered with SolidCraft. A returned row
     establishes ordering-table membership only, not a complete dimensional spec.
     """
-    from .refusals import refuse_economy
+    from .refusals import NotPrinted, refuse_economy
     normal = code.strip().upper()
     refuse_economy(normal)
     match = re.fullmatch(r'(MPBZU?)([0-9][0-9A-Z]*)-([1-9][0-9]*)', normal)
     if not match:
-        raise ValueError('expected MPBZ<size>-<L> or MPBZU<size>-<L>; no alterations listed in the US straight ordering tables')
+        raise NotPrinted('expected MPBZ<size>-<L> or MPBZU<size>-<L>; no alterations listed in the US straight ordering tables')
     kind, size, length = match.groups()
     row = SIZES.get((kind, size))
     if row is None:

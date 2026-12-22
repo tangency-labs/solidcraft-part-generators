@@ -13,9 +13,16 @@ thread_m = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
 thread_n = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
 # Every alteration is read here; the code reader enforces the token grammar, exclusions and spacing of US pp.203-211.
 alts = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
+# A code with a missing hyphen: the digits up to the first hyphen, a tenth, and what follows. Read only to be refused.
+run = { type = "int", min = 1, max = 99999999 }
+tenth = { type = "int", min = 0, max = 9 }
+joined = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
 
 [[template]]
 pattern = '{part_type}{size}\-{length}[\-M{thread_m}][\-N{thread_n}][\-{alts}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{run}[\.{tenth}][\-{joined}]'
 
 [rows."4"]
 source = "S1204"
