@@ -37,6 +37,6 @@ class OrderingMatrix(unittest.TestCase):
 
     def test_unmodeled_types_are_refused(self):
         for typ in ('SHA', 'SHAT', 'SHAM', 'SHASS', 'SHAKD', 'SHAD',
-                    'SHAN', 'SHATN', 'SHAMN', 'SHASSN', 'SHF', 'SHT', 'SHPT'):
+                    'SHAN', 'SHATN', 'SHAMN', 'SHASSN', 'SHF', 'SHTB', 'SHPTB', 'SHSTBCL'):
             with self.subTest(typ=typ), self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
                 holder.parse(typ+'10')

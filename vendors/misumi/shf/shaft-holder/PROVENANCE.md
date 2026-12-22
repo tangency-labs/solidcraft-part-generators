@@ -26,6 +26,9 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S307 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf | 307 |
 | S308 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/ | US product availability |
+| S302 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0302.pdf | 302-303, type names only |
+| S304 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0304.pdf | 304-305, type names only |
+| S312 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0312.pdf | 313, type names only |
 | S308_SIDE | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf | 308 |
 | S308_WIDE | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf | 308 |
 
@@ -1020,6 +1023,7 @@ Data tables (every row cites a source id and page):
 
 - `data/dowel_sizes.csv`: 13 rows
 - `data/dowel_types.csv`: 3 rows
+- `data/not_modeled_types.csv`: 64 rows
 - `data/refused.csv`: 16 rows
 - `data/side_sizes.csv`: 10 rows
 - `data/side_types.csv`: 8 rows
@@ -1030,7 +1034,7 @@ Data tables (every row cites a source id and page):
 - `data/wide_sizes.csv`: 12 rows
 - `data/wide_types.csv`: 4 rows
 
-Sources hash: `sha256:927b3cbc4f5a053c503e6ddc95dde5ac2a75437fa71b9e5cac4ef2fc747c5aeb` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8c1d0972ff1129948cb408bf9a33996cd4f330ca35d24ec6635e7228895825f3` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -1130,7 +1134,7 @@ Sources hash: `sha256:927b3cbc4f5a053c503e6ddc95dde5ac2a75437fa71b9e5cac4ef2fc74
    | `SHWTSN10-10` | - | 32/32 | `checks/0.57.0/SHWTSN10-10.txt` |
    | `SHWTSN25-80` | - | 33/33 | `checks/0.57.0/SHWTSN25-80.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 7.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 17.
 
 2. **Independent review:** `review.toml`, by Independent catalog review on 2026-12-16 (982 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -1153,7 +1157,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:927b3cbc4f5a053c503e6ddc95dde5ac2a75437fa71b9e5cac4ef2fc747c5aeb"
+  "sources_hash": "sha256:8c1d0972ff1129948cb408bf9a33996cd4f330ca35d24ec6635e7228895825f3"
 }
 ```
 

@@ -2538,7 +2538,7 @@
     {
      "id": "shst-standard",
      "generator": "holder",
-     "pattern": "^SHST[BMSAD]H?[0-9]+-[0-9]+(?:\\.[0-9])?$",
+     "pattern": "^(?:SHST[BMSAD][1-9][0-9]*-[1-9][0-9]*|SHST[BMSAD]H[1-9][0-9]*-[1-9][0-9]*(?:\\.[0-9])?)$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
@@ -2553,7 +2553,7 @@
     {
      "id": "shst-wide",
      "generator": "holder",
-     "pattern": "^SHST[BMSA]N[0-9]+-[0-9]+(?:\\.[0-9])?$",
+     "pattern": "^SHST[BMSA]N[1-9][0-9]*-[1-9][0-9]*$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
@@ -2568,7 +2568,7 @@
     {
      "id": "shst-dowel",
      "generator": "holder",
-     "pattern": "^SHST[BMS]K[0-9]+-[0-9]+(?:\\.[0-9])?$",
+     "pattern": "^SHST[BMS]K[1-9][0-9]*-[1-9][0-9]*$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
@@ -2583,7 +2583,7 @@
     {
      "id": "shwt-standard",
      "generator": "holder",
-     "pattern": "^SHWT[BMSA]H?[0-9]+-[0-9]+(?:\\.[0-9])?$",
+     "pattern": "^(?:SHWT[BMSA][1-9][0-9]*-[1-9][0-9]*|SHWT[BMSA]H[1-9][0-9]*-[1-9][0-9]*(?:\\.[0-9])?)$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
@@ -2598,7 +2598,7 @@
     {
      "id": "shwt-wide",
      "generator": "holder",
-     "pattern": "^SHWT[BMSA]N[0-9]+-[0-9]+$",
+     "pattern": "^SHWT[BMSA]N[1-9][0-9]*-[1-9][0-9]*$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
@@ -2612,7 +2612,7 @@
    ],
    "path": "vendors/misumi/shf/shaft-holder",
    "level": "Checked",
-   "sources_hash": "sha256:927b3cbc4f5a053c503e6ddc95dde5ac2a75437fa71b9e5cac4ef2fc747c5aeb"
+   "sources_hash": "sha256:8c1d0972ff1129948cb408bf9a33996cd4f330ca35d24ec6635e7228895825f3"
   },
   {
    "id": "misumi.sth.flanged-shaft-support",

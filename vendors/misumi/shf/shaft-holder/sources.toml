@@ -9,6 +9,24 @@ id="S308"
 catalogue="MISUMI 2019 US Shaft Supports"
 url="https://us.misumi-ec.com/"
 pages="US product availability"
+[[source]]
+id="S302"
+sha256="80b90b4be6fef1f8668fa19bed821ae5d1261f6668c091cbd22419f7749f8dc4"
+catalogue="MISUMI 2019 US Shaft Supports"
+url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0302.pdf"
+pages="302-303, type names only"
+[[source]]
+id="S304"
+sha256="d077a6102bfee9feba8dadf557e00b486ceb49af554eac5a9912a8f381010da0"
+catalogue="MISUMI 2019 US Shaft Supports"
+url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0304.pdf"
+pages="304-305, type names only"
+[[source]]
+id="S312"
+sha256="b18b32baddd6c717b910ff43e440bcd779d0242e2e220cda8f59eb8004cc617c"
+catalogue="MISUMI 2019 US Shaft Supports"
+url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0312.pdf"
+pages="313, type names only"
 [[dimension]]
 id=1
 item="SHST D3 D"

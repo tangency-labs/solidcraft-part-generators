@@ -279,6 +279,10 @@ class ShaftSupportHeightMatrixTests(unittest.TestCase):
                 # Integer tenths avoid accumulating floating-point step errors.
                 for tenth in range(lower-1, upper+2):
                     code = f'{typ}{size}-{tenth//10}.{tenth%10}'
+                    if metadata['mode'] != 'H' and tenth % 10 == 0:
+                        with self.assertRaises(ValueError):     # the selectable heights are printed without a decimal
+                            holder.parse(code)
+                        code = f'{typ}{size}-{tenth//10}'
                     allowed = (lower <= tenth <= upper if metadata['mode'] == 'H'
                                else tenth in printed)
                     with self.subTest(code=code):

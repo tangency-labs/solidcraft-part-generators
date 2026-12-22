@@ -12,11 +12,49 @@ fn digits(text) {
     }
     true
 }
+fn plain(text) { digits(text) && !text.starts_with("0") }
 fn height_text(text) {
     let pieces = text.split(".");
-    if pieces.len() == 1 { return digits(pieces[0]); }
+    if pieces.len() == 1 { return plain(pieces[0]); }
     if pieces.len() != 2 { return false; }
-    digits(pieces[0]) && pieces[1].len() == 1 && digits(pieces[1])
+    plain(pieces[0]) && pieces[1].len() == 1 && digits(pieces[1])
+}
+fn type_letters(code) {
+    let pos = 0;
+    for ch in code.chars() {
+        if "-0123456789".contains(ch.to_string()) { break; }
+        pos += 1;
+    }
+    code.sub_string(0, pos)
+}
+// Every SHWT design refuses with the same reason: the offered_* tables list the printed types and heights of all of them.
+fn offered_type(code) {
+    let typ = type_letters(code);
+    let mode = table("offered_types", typ, "mode");
+    if mode == () { refuse("invalid", typ + " is not a type in the 2019 US p.308 table"); }
+    if mode.to_string() == "not_modeled" {
+        let page = table("offered_types", typ, "page").to_string();
+        refuse("not_modelled", code + ": valid type, not modeled (2019 US p." + page + ")");
+    }
+    typ
+}
+fn check_height(typ, size, height) {
+    let series = table("offered_types", typ, "series").to_string();
+    let values = table("offered_heights", series + "-" + size, "heights");
+    if values == () { refuse("invalid", "D must be a size in the 2019 US p.308 table for " + typ); }
+    let hs = values.to_string().split("|");
+    let mode = table("offered_types", typ, "mode").to_string();
+    if mode == "H" {
+        let h = parse_float(height);
+        let last_index = hs.len()-1;
+        let lowest = parse_float(hs[0]);
+        let highest = parse_float(hs[last_index]);
+        if h < lowest || h > highest {
+            refuse("invalid", "H outside the printed configurable range (0.1 mm increments)");
+        }
+    } else if !hs.contains(height) {
+        refuse("invalid", "H must be a printed selectable height for " + typ + size + " in the 2019 US p.308 table");
+    }
 }
 // US p.308: standard slit supports only.
 fn resolve(fields) {
@@ -30,40 +68,17 @@ fn resolve(fields) {
         if standard != () { why += "; US standard code: " + standard.to_string(); }
         refuse("invalid", why);
     }
-    for other in ["SHA", "SHF", "SHT", "SHPT", "SHWTBN", "SHWTMN", "SHWTSN", "SHWTAN", "SHWTBK", "SHWTMK", "SHWTSK"] {
-        if code.starts_with(other) { refuse("not_modelled", code + ": valid type, not modeled"); }
-    }
+    let typ = offered_type(code);
     let chunks = code.split("-");
-    if chunks.len() != 2 { refuse("invalid", "Use type+D-H; no alterations supported"); }
-    let typ = "";
-    for candidate in ["SHWTBH","SHWTMH","SHWTSH","SHWTAH","SHWTB","SHWTM","SHWTS","SHWTA"] {
-        if chunks[0].starts_with(candidate) { typ = candidate; break; }
-    }
-    if typ == "" { refuse("not_modelled", code + ": valid type, not modeled"); }
+    if chunks.len() != 2 { refuse("invalid", "Order SHST or SHWT type and D, then -H; alterations are not supported"); }
     let size = chunks[0].sub_string(typ.len());
-    if !digits(size) || !height_text(chunks[1]) {
-        refuse("invalid", "Use integer D and H with at most one decimal digit; no signs or exponents");
+    if !plain(size) || !height_text(chunks[1]) {
+        refuse("invalid", "D and H must be plain numbers without signs, exponents or leading zeros; H has at most one decimal digit");
     }
-    let values = table("sizes", size, "heights");
-    if values == () { refuse("invalid", "D must be a size in the 2019 US p.308 table"); }
-    let h = parse_float(chunks[1]);
-    let hs = values.to_string().split("|");
-    let mode = table("types", typ, "mode");
-    if mode.to_string() == "H" {
-        let first_height = parse_float(hs[0]);
-        let last_index = hs.len()-1;
-        let last_height = parse_float(hs[last_index]);
-        let tenths = h*10.0;
-        let rounded = round(tenths);
-        let fraction = abs(tenths-rounded);
-        let outside = h < first_height || h > last_height;
-        if outside || fraction > 0.000001 {
-            refuse("invalid", "H outside printed range or 0.1 mm increments");
-        }
-    } else {
-        let valid = false;
-        for value in hs { if h == parse_float(value) { valid = true; } }
-        if !valid { refuse("invalid", "H must be a printed selectable height"); }
+    check_height(typ, size, chunks[1]);
+    // The code is offered; exactly one design of this generator draws it.
+    if table("types", typ, "mode") == () {
+        refuse("not_modelled", code + ": drawn by another design of this generator");
     }
     let params = #{ code: code, shaft_height: chunks[1] };
     params.shaft_d = num(table("sizes", size, "D")).to_string();
@@ -90,4 +105,8 @@ fn resolve(fields) {
     let props = #{ part_number: code, material: table("types",typ,"material"), surface: table("types",typ,"finish"), description: "MISUMI 2019 US p.308. Clamp hardware omitted. https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf Not made, endorsed or checked by MISUMI." };
     #{ configuration: size.to_string(), parameters: params, properties: props }
 }
-fn fields(configuration, parameters) { #{ code: parameters.code } }
+// The template prints SHWT itself.
+fn fields(configuration, parameters) {
+    let code = parameters.code;
+    #{ code: code.sub_string(4) }
+}
