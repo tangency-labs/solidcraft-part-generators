@@ -15,11 +15,12 @@ PASS      block 1 K2                                                          sp
 PASS      block 1 G                                                           spec        12  got    12.0000  +-0.005  [S103 p.103]
 PASS      block 1 nominal_hole                                                spec         8  got     8.0000  +-0.005  [S103 p.103]
 PASS      block 1 thread_depth                                                spec        12  got    12.0000  +-0.005  [S103 p.103]
-PASS      block 1 T                                                           spec      10.2  got    10.2000  +-0.005  [S103 p.103]
+PASS      block 1 T, left side seen from the nipple end (+Y)                  spec      10.2  got    10.2000  +-0.005  [S103 p.103]
 PASS      block 1 H2                                                          spec      15.5  got    15.5000  +-0.005  [S103 p.103]
 PASS      block 1 H3                                                          spec      13.5  got    13.5000  +-0.005  [S103 p.103]
 GAP       block 1 block_kg                                                    spec      1.44  got          -           [S103 p.103] DECLARED GAP: chapter 2-5 states no material density; no mass comparison and no density fitting.
 PASS      block 1 end_seal_t                                                  spec       2.5  got     2.5000  +-0.005  [S100 p.100 table 2-5-15]
 PASS      block 1 mounting pattern centered along L1                          spec         0  got    -0.0000  +-0.005  [S103 p.103] Symmetric mounting pattern in the catalog top view; not an additional printed dimension.
+PASS      block 1 steps on the right side seen from the nipple end (-Y)       spec         0  got          0           [S103 p.103]
 PASS      block 1 side ports on the right face seen from the nipple end (-Y)  spec        -Y  got         -Y           [S103 p.103]
-21/21 passed, 2 declared gaps (GAP rows: shown, not counted)
+22/22 passed, 2 declared gaps (GAP rows: shown, not counted)
