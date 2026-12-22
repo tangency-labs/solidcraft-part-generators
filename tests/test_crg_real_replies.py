@@ -15,6 +15,14 @@ package.__path__ = [str(ROOT / 'vendors/hiwin/crg/guideway/src')]
 sys.modules[package.__name__] = package
 checker = importlib.import_module(package.__name__ + '.check')
 reader = importlib.import_module(package.__name__ + '.guideway')
+# The replies were measured on a CRGW35CC of an older design: both side walls 0.35 mm in, and the center holes drilled to T (12 mm) without the
+# pocket. They stay as a real record of what the checker must refuse; every other row must pass. The same walls and
+# chamfers on both sides are wrong on either side, so the recording reads the same after 0.2.0 put the sides right.
+OLD_SHAPE = {f'block {i} {row}' for i in (1, 2) for row in (
+    'block cylindrical surface count', 'right side wall from the center plane, seen from the nipple end (-Y)', 'left side wall inset below T, seen from the nipple end (+Y)',
+    'left step slope, distance from the drawn line (+Y)',
+    'left (+Y) bottom chamfer, distance from the drawn line', 'right (-Y) bottom chamfer, distance from the drawn line', 'center holes with a pocket',
+    'center holes with a floor above the channel', 'center thread depth', 'center pocket diameter')}
 FIXTURES = json.loads((ROOT / 'tests/fixtures/crg_real_replies.json').read_text())
 
 
@@ -50,7 +58,7 @@ class RealReplies(unittest.TestCase):
     def test_real_parts(self):
         for code, calls in FIXTURES.items():
             with self.subTest(code=code):
-                self.assertEqual([], [r[1] for r in replay(code, calls) if r[0] is False])
+                self.assertEqual(OLD_SHAPE, {r[1] for r in replay(code, calls) if r[0] is False})
 
     def test_request_drift(self):
         for code, calls in FIXTURES.items():
@@ -63,7 +71,7 @@ class RealReplies(unittest.TestCase):
         cases = json.loads((ROOT / 'tests/fixtures/crg_real_mutations.json').read_text())
         for code, calls in FIXTURES.items():
             checked = {r[1] for r in replay(code, calls) if r[0] is True}
-            self.assertEqual(checked, set(cases[code]))
+            self.assertEqual(checked, set(cases[code]) - OLD_SHAPE)
             for row, edits in cases[code].items():
                 with self.subTest(code=code, row=row):
                     result = dict((r[1], r[0]) for r in replay(code, corrupt(calls, edits)))

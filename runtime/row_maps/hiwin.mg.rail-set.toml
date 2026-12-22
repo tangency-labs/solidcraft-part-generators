@@ -1,0 +1,28 @@
+[[rows]]
+designs = ["mg-set"]
+data = "blocks.csv"
+key = "{size}{block}"
+[rows.join.rail]
+data = "rails.csv"
+key = "{size}"
+find = "{size}"
+[rows.values]
+rail_width = "rail.WR"
+rail_height = "rail.HR"
+hole_d = "rail.d"
+cb_d = "rail.D"
+cb_depth = "rail.h"
+pitch = "rail.P"
+block_width = "W"
+top_height = "H"
+spacing_b = "B"
+spacing_c = "C"
+thread_d = "thread(M)"
+thread_depth = "M_depth"
+central_length = "L1"
+block_length = "L"
+bottom_height = "H1"
+lube_d = "Gn"
+lube_drop = "H2"
+max_length = "Lmax"
+nipple_fitted = '1 if G != "" else 0'

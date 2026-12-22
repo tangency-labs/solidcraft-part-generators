@@ -205,6 +205,10 @@ SFPG20-1375-F25-P16-M10-SC0
 SFPH20-1350-F25-P16-M10-T25-SC0
 SFPG20-1100-F25-P16-M10-SC10
 SFPH30-1000-F25-P16-M10-T20-SC10
+# A long F step: the left thread still starts at the shaft end (below, above and far above F = 100 + M x 1.25)
+SFPG50-400-F112-P40-M10-SC10
+SFPG50-400-F150-P40-M10-SC10
+SFPG50-400-F188-P47-M10-SC10
 !E-PSFG16-250-FC20-A10  # not sold on MISUMI US (2019 US catalog); US standard code: PSFG16-250-FC20-A10
 !E-PSFJ3-10  # not sold on MISUMI US (2019 US catalog); US standard code: PSFJ3-10
 !E-PSFJ6-20  # not sold on MISUMI US (2019 US catalog); US standard code: PSFJ6-20

@@ -14,6 +14,12 @@ with (DATA / 'protection-lengths.csv').open() as stream:
     PROTECTION_LENGTHS = {(row['model'], row['protection']): row for row in csv.DictReader(stream)}
 with (DATA / 'protection-thickness.csv').open() as stream:
     PROTECTION_THICKNESS = {row['size']: row for row in csv.DictReader(stream)}
+with (DATA / 'corners.csv').open() as stream:
+    CORNERS = {row['family']: row for row in csv.DictReader(stream)}
+with (DATA / 'left-step.csv').open() as stream:
+    LEFT_STEPS = {row['family']: row for row in csv.DictReader(stream)}
+with (DATA / 'center-holes.csv').open() as stream:
+    CENTER_HOLES = {row['model']: row for row in csv.DictReader(stream)}
 @dataclass(frozen=True)
 class Ordering:
     """Printed p.173 fields, before model availability is considered."""

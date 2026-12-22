@@ -13,6 +13,8 @@ from runtime.check import run_measure
 from .catalogue import BLOCKS, BOTTOM, read
 
 TOL = .005
+# Drawn, not printed: measured on the vector end views of p.74, each value with its own uncertainty.
+CENTER = {(r['model'], r['name']): r for r in read('center-holes')}
 
 
 def on_axis_depths(faces, points):
@@ -347,15 +349,20 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
                and abs(f['centroid'][1] - center) < TOL and f['centroid'][2] < z1 - TOL]
     num('channel ceiling (HR)', spec['HR'], ceiling[0] if len(ceiling) == 1 else None)
 
-    # T belongs to the full-width side face, independently on both sides.
-    for side, edge in (('left', x0), ('right', x1)):
+    # Left and right are as seen from the grease nipple end. The nipple is at -Y, so the viewer's left is -X and the right is +X.
+    # Only the left wall steps in below T. The right one stays at W/2 down to the underside (square) or the flange underside (p.74).
+    right_depth = float(spec['T1']) if flange else float(spec['H']) - float(spec['H1'])
+    for label, expected, edge, note in (
+            ('T side left, seen from the nipple end (-X)', spec['T'], x0, ''),
+            ('right side flush with W/2, seen from the nipple end (+X)', right_depth, x1,
+             'Height of the full-width side face: no step at T on this side, as drawn')):
         outer = [f for f in block_faces if f.get('plane_normal')
                  and abs(f['plane_normal'][0]) > .999999
                  and edge is not None and abs(f['centroid'][0] - edge) < TOL]
         # Outer side faces are rectangular over the steel length: their
         # centroids bisect the top-to-step height (QH side-face datum).
         depths = [2 * (z1 - f['centroid'][2]) for f in outer]
-        num('T ' + side, spec['T'], depths[0] if len(depths) == 1 else None)
+        num(label, expected, depths[0] if len(depths) == 1 else None, note=note)
 
     # Mounting holes, located by their own cylindrical walls.
     holes = cylinders_along(block_faces, 2)
@@ -399,12 +406,22 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
             # Outer flange holes are nominal through threads; blind holes
             # have a smaller approximate tap drill below the thread.
             radius = radii[-1] if len(radii) == (1 if flange and column_name != 'center' else 2) else None
+            drawn = CENTER.get((spec['model'], 'center_thread')) if column_name == 'center' else None
+            if drawn:
+                radius = radii[0] if len(radii) == 2 else None      # here the wider wall is the pocket below the thread
             num(name + thread_label, thread, None if radius is None else 2 * radius)
             # The outer flange holes pass through; the middle holes and
             # square-block holes are blind, leaving an additional floor.
             # Extra coaxial floors must not disappear behind max(depths).
             expected_floors = 0 if flange and column_name != 'center' else 2
             rows.eq(prefix + name + 'internal floor count', expected_floors, len(depths), source)
+            if drawn:
+                want = {k: float(CENTER[spec['model'], k]['value']) for k in ('center_thread', 'center_pocket_d', 'center_pocket_end')}
+                drawn_source = f"{drawn['source']} G99TE24-2410 printed p.{drawn['page']}"
+                note = f"measured from the drawing, +/- {drawn['uncertainty']} mm; not a printed dimension"
+                num(name + 'thread depth', want['center_thread'], z1 - max(depths) if len(depths) == 2 else None, drawn_source, note)
+                num(name + 'pocket diameter', want['center_pocket_d'], 2 * radii[-1] if len(radii) == 2 else None, drawn_source, note)
+                num(name + 'pocket floor depth', want['center_pocket_end'], z1 - min(depths) if len(depths) == 2 else None, drawn_source, note)
             if flange:
                 if column_name != 'center':
                     walls = [f for f in block_faces if complete and f.get('cylinder')
@@ -471,6 +488,9 @@ def block_gaps(part, rows):
     declared_gap(rows, 'block kg', spec['block_kg'], source, 'no cited material density; mass not checked')
     declared_gap(rows, 'L maximum', spec.get('L_max', '-'), 'S1 G99TE24-2410 printed p.69',
                  'screw head projection not modeled')
+    if part.fields['shape'] == 'W' and (spec['model'], 'center_thread') not in CENTER:
+        declared_gap(rows, 'center hole thread depth', '-', source,
+                     'not printed, and the shared view is not drawn at this size; modeled as deep as the outer holes')
     declared_gap(rows, 'bottom seals', '-', 'S1 G99TE24-2410 printed p.68',
                  'standard protection includes bottom seals; bottom seals are not modeled')
     declared_gap(rows, 'sculpted outline and lower body width', '-', source,

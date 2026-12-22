@@ -4040,3 +4040,30 @@ status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
 note = "Printed catalog entry; built-model validation pending."
+
+[[dimension]]
+id = 449
+item = "WEW17CC center-row holes: thread depth, pocket diameter, pocket depth, mm (data/center-holes.csv)"
+value = "3.5; 6; 6"
+status = "measured"
+source = ["S1"]
+page = "74, front view (WEW17CC)"
+note = "Hidden lines at the center plane, scaled with W = 60 and H = 17; uncertainty 0.1 mm. Measured from the drawing; not a printed dimension. T1 (6) is the depth of the outer holes only."
+
+[[dimension]]
+id = 450
+item = "WEW27CC center-row holes: thread depth, pocket diameter, pocket depth, mm (data/center-holes.csv)"
+value = "5.6; 9.5; 9.5"
+status = "measured"
+source = ["S1"]
+page = "74, front view (WEW27CC, WEW21CC, WEW35CC, WEW50CC), drawn at size 27"
+note = "Hidden lines at the center plane, scaled with W = 80 and H = 27; uncertainty 0.1 mm. Measured from the drawing; not a printed dimension. T1 (10) is the depth of the outer holes only. The other three sizes share the drawing and have no center depth of their own."
+
+[[dimension]]
+id = 451
+item = "Side walls of the WEH and WEW block section, seen from the grease nipple end: the left wall steps in below T, the right one is flush with W/2 (no value of its own)"
+value = "0"
+status = "measured"
+source = ["S1"]
+page = "73 and 74, front views"
+note = "Vector outline of the front views at the drawn sizes (17, 21, 27): the left side line jogs in below T (rounded at the flange edge of WEW blocks), the right side line is straight, with a small chamfer at its ends that is not modeled. The step depth stays the .006 W appearance value. Drawn, not a printed dimension."

@@ -1,6 +1,6 @@
 id = "misumi.cb.cap-screw"
 name = "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws"
-version = "0.1.4"
+version = "0.1.5"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "CB3-12"
@@ -55,7 +55,7 @@ not_guaranteed = [
   "The thread is a plain cylinder at the major diameter M: no helix, pitch, thread run-out or chamfer at the tip. The coarse pitch is printed but not modeled.",
   "The hexagon socket depth of CB, FB, SFB and PACK-SFB is not printed: it is 60 percent of the head height (appearance, approximate) and never dimension-checked. BCB is drawn at the printed minimum depth C. Socket corner rounds and the cone at its bottom are not modeled.",
   "BCB button head: the dome is a straight chamfer between a flat top (60 percent of the head radius) and a straight rim of half the head height (appearance, approximate). The printed A, B, C and E are checked; the printed d and e are not modeled.",
-  "FB, SFB and PACK-SFB flat heads: the head is a straight cone from the printed A at the top to the shank diameter over the head height E. The printed 45 degree cone angle is not modeled. SFB and PACK-SFB print A as a minimum and a maximum and E as a maximum: the model sits at the maximum A and the maximum E.",
+  "FB, SFB and PACK-SFB flat heads: a 90 degree countersink from the shank (the catalog prints 45 degrees to the axis) with a cylindrical rim at diameter A above it, E - (A - M)/2 high: 0.3 mm on FB4 and FB5, 0.2 mm on PACK-SFB2, none on SFB3 to SFB5. The catalog drawing shows no rim; the printed values require it. SFB and PACK-SFB print A as a minimum and a maximum and E as a maximum: the model sits at the maximum A and the maximum E.",
   "The thread length and the fully threaded versus partly threaded split printed for each length are not modeled: every screw is one plain cylinder.",
   "Only sizes and lengths that the 2019 US catalog prints in these tables are accepted. CB M2.5 and M2.6, BCB M2, M2.5 and M10, FB M6 to M10, SFB M6 to M10, PACK-SFB M2.5 to M10, CB M10 and M12, the stainless SCB and SBCB, the flanged button head BCBFB and BCBFS and the box and pack variants other than PACK-SFB2 are outside this generator.",
   "Mass, hardness, strength class and surface treatment are stated in the part properties and are not modeled."

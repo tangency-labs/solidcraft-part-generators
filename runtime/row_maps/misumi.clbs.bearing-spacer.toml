@@ -1,0 +1,9 @@
+# The middle of the printed limits: d +0.1/+0.3 and D -0.1/-0.2 (data/drawing.csv).
+[[rows]]
+designs = ["outer-ring-spacer"]
+data = "sizes.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+inner_d = 'd + 0.2'
+outer_d = 'D - 0.15'
