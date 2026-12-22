@@ -102,6 +102,18 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
+## misumi.bng.bearing-nut
+
+`{type}{M}`, for example `BNR12`. Source: MISUMI FA catalog 2019 US, p.1063.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | square nuts: BNG, BNGC, BNGS (coarse thread), BNR, BNRC, BNRS (fine thread); hexagon nuts: BNCM, BNCMS (coarse thread). The last letter C is 1045 steel, S stainless steel | p.1063 |
+| M | BNG types 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 30; BNR types 3, 4, 5, 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50; BNCM types 5, 6, 8, 10, 12, 16, 20, 24, 30 | p.1063 M x Pitch and Available Types columns |
+
+Refused: a size with a dash for the type (the refusal names the code with the other thread), any other size (with the printed list), and the
+other hexagonal nuts of the page (BNSC and BNB types, not modeled).
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF

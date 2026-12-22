@@ -1,0 +1,12 @@
+key,coarse,fine,D,C,e,F,B,b,M1,BNCM,BNCMS,source,page,status
+5,M5 x 0.8,M5 x 0.5,9,0.2,19.6,17,9,5,M3,yes,yes,S1,1063,published
+6,M6 x 1.0,M6 x 0.75,10,0.2,19.6,17,9,5,M3,yes,yes,S1,1063,published
+8,M8 x 1.25,M8 x 1.0,13,0.2,21.9,19,9,5,M3,yes,yes,S1,1063,published
+10,M10 x 1.5,M10 x 1.0,16,0.2,25.4,22,10,5,M3,yes,yes,S1,1063,published
+12,M12 x 1.75,M12 x 1.0,17,0.2,27.7,24,10,6,M4,yes,yes,S1,1063,published
+15,,M15 x 1.0,21,0.2,31.2,27,11,6,M4,no,no,S1,1063,published
+16,M16 x 2.0,,21,0.2,31.2,27,11,6,M4,yes,yes,S1,1063,published
+20,M20 x 2.5,M20 x 1.0,26,0.2,37.0,32,11,6,M4,yes,yes,S1,1063,published
+24,M24 x 3.0,,33,0.2,47.3,41,13,8,M5,yes,yes,S1,1063,published
+25,,M25 x 1.5,33,0.2,47.3,41,13,8,M5,no,no,S1,1063,published
+30,M30 x 3.5,M30 x 1.5,39,0.5,57.7,50,16,10,M6,yes,yes,S1,1063,published

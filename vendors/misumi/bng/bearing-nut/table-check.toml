@@ -1,0 +1,224 @@
+# The two tables on the right page (p.1063) of the PDF. The key is the blue size number of each row; most other cells are merged over
+# several rows and bounded by the painted cell lines. An empty coarse or fine cell is a printed dash.
+
+[[table]]
+csv = "data/square.csv"
+source = "S1"
+page = 1063
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "M"
+region = [660, 414, 1106, 568]
+header_y = [552, 558]
+body_y = [414, 550]
+key_x = [662, 678]
+shared_distance = 200
+merged_columns = ["coarse", "D", "d", "F", "B", "C", "S"]
+[table.columns]
+"coarse" = "Coarse"
+"fine" = "Fine"
+"D" = "D"
+"d" = "d"
+"F" = "F"
+"B" = "B"
+"C" = "C"
+"S" = "S"
+"m" = "m"
+[table.rules.coarse]
+empty_dash = "Š"
+[table.rules.fine]
+empty_dash = "Š"
+[table.rules.m]
+multiline = true
+[table.value_templates]
+"m" = "{m} (With Set Piece)"
+
+[[table]]
+csv = "data/hexagon.csv"
+source = "S1"
+page = 1063
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "M"
+region = [660, 78, 814, 214]
+header_y = [188, 212]
+body_y = [78, 186]
+key_x = [662, 677]
+shared_distance = 200
+merged_columns = ["D", "C", "e", "F", "B", "b", "M1"]
+[table.columns]
+"coarse" = "Coarse"
+"fine" = "Fine"
+"D" = "D"
+"C" = "C"
+"e" = "(e)"
+"F" = "F"
+"B" = "B"
+"b" = "b"
+"M1" = "M1"
+[table.rules.coarse]
+empty_dash = "Š"
+[table.rules.fine]
+empty_dash = "Š"
+
+[[unchecked]]
+csv = "data/square.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/square.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hexagon.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/hexagon.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hexagon.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hexagon.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hexagon.csv"
+column = "BNCM"
+reason = "dots and dashes, not numbers; pinned cell by cell in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/hexagon.csv"
+column = "BNCMS"
+reason = "dots and dashes, not numbers; pinned cell by cell in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "names and texts, not dimensions; pinned in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "form"
+reason = "names and texts, not dimensions; pinned in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "thread"
+reason = "names and texts, not dimensions; pinned in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "pair"
+reason = "names and texts, not dimensions; pinned in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "names and texts, not dimensions; pinned in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "names and texts, not dimensions; pinned in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "names and texts, not dimensions; pinned in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "set_screw"
+reason = "names and texts, not dimensions; pinned in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "key"
+reason = "types that are only refused; no dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "name"
+reason = "types that are only refused; no dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels and drawn values, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels and drawn values, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels and drawn values, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
