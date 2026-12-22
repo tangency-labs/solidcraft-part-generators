@@ -44,22 +44,22 @@ Sources hash: `sha256:4a4e55f9b417e51f00282321628ddb38c00693f266bf000a4dab54042f
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 88 of 88 dimension rows match, over 11 codes.
+   - SolidCraft 0.69.1: 99 of 99 dimension rows match, over 11 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `GE4E` | - | 8/8 | `checks/0.69.1/GE4E.txt` |
-   | `GE5E` | - | 8/8 | `checks/0.69.1/GE5E.txt` |
-   | `GE12E` | - | 8/8 | `checks/0.69.1/GE12E.txt` |
-   | `GE15ES` | - | 8/8 | `checks/0.69.1/GE15ES.txt` |
-   | `GE25ES` | - | 8/8 | `checks/0.69.1/GE25ES.txt` |
-   | `GE40ES` | - | 8/8 | `checks/0.69.1/GE40ES.txt` |
-   | `GE4C` | - | 8/8 | `checks/0.69.1/GE4C.txt` |
-   | `GE6C` | - | 8/8 | `checks/0.69.1/GE6C.txt` |
-   | `GE30C` | - | 8/8 | `checks/0.69.1/GE30C.txt` |
-   | `GE35CJ2` | - | 8/8 | `checks/0.69.1/GE35CJ2.txt` |
-   | `GE60CJ2` | - | 8/8 | `checks/0.69.1/GE60CJ2.txt` |
+   | `GE4E` | - | 9/9 | `checks/0.69.1/GE4E.txt` |
+   | `GE5E` | - | 9/9 | `checks/0.69.1/GE5E.txt` |
+   | `GE12E` | - | 9/9 | `checks/0.69.1/GE12E.txt` |
+   | `GE15ES` | - | 9/9 | `checks/0.69.1/GE15ES.txt` |
+   | `GE25ES` | - | 9/9 | `checks/0.69.1/GE25ES.txt` |
+   | `GE40ES` | - | 9/9 | `checks/0.69.1/GE40ES.txt` |
+   | `GE4C` | - | 9/9 | `checks/0.69.1/GE4C.txt` |
+   | `GE6C` | - | 9/9 | `checks/0.69.1/GE6C.txt` |
+   | `GE30C` | - | 9/9 | `checks/0.69.1/GE30C.txt` |
+   | `GE35CJ2` | - | 9/9 | `checks/0.69.1/GE35CJ2.txt` |
+   | `GE60CJ2` | - | 9/9 | `checks/0.69.1/GE60CJ2.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 16.
 
