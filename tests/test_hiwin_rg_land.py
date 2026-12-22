@@ -84,10 +84,13 @@ class RGLand(unittest.TestCase):
                         active = 'flange underside drawn slope' in p['name']
                     if c['command'] == 'sketch.line' and active:
                         points = [[evaluate(x, v), evaluate(z, v)] for x, z in p['points']]
-                        self.assertAlmostEqual(points[0][1], v['block_height']-v['thread_depth'])
+                        # One 45 degree cut that starts below the underside and
+                        # leaves the block above the full-width line: no land.
                         self.assertEqual(points[0][1], points[1][1])
-                        self.assertGreater(abs(points[0][0]-points[1][0])-v['side_in'], 0)
-                        self.assertLess(points[2][1], points[1][1])
+                        self.assertAlmostEqual(points[1][0], points[2][0])
+                        self.assertAlmostEqual(abs(points[2][0]-points[0][0]), points[2][1]-points[0][1])
+                        self.assertLess(points[0][1], v['block_bottom'])
+                        self.assertGreater(abs(points[2][0]), v['block_width']/2)
                         # Side cut leaves the outer ledge at the separate printed T.
                         self.assertGreater(v['side_in'], 0)
-                        self.assertGreater(v['block_height']-v['side_t'], points[0][1])
+                        self.assertGreater(v['block_height']-v['side_t'], v['block_bottom']+v['flange_in'])

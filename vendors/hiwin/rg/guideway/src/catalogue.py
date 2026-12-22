@@ -47,6 +47,8 @@ for _r in read_csv(DATA / "rails.csv"):
                              Es=num(_r["Es"]), bolt=_r["bolt"])
 _GREASE = {(_r["series"], _r["size"], _r["load"]): num(_r["G"]) for _r in read_csv(DATA / "supplement.csv")}   # grease fitting G, p.166 / p.168
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
+# RGW underside, drawn but not printed (p.168): {name: (value, reading uncertainty)}
+UNDERSIDE = {_r["name"]: (num(_r["value"]), num(_r["uncertainty"])) for _r in read_csv(DATA / "underside.csv")}
 MAX_LEN = num(_PARAMS["max_len"])      # Table 2-9-29
 MIN_LEN = num(_PARAMS["min_len"])      # Table 2-9-2: rail length 100 ~ 4000
 DUST = {_r["size_load"]: {k: num(_r[k]) for k in ("SS", "ZZ", "DD", "KK")} for _r in read_csv(DATA / "dust.csv")}   # Table 2-9-22

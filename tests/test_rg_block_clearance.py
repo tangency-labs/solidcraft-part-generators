@@ -22,7 +22,7 @@ class BlockClearance(unittest.TestCase):
             env = dict(rail_width=rail['WR'],rail_height=rail['HR'],sqrt=math.sqrt)
             points = [[eval(q.replace('^','**'),{'__builtins__':{}},env) for q in p] for p in expressions]
             channel = _Segs([points+[points[0]]])
-            outline = [(x*rail['WR']/23,z*rail['HR']/23.6) for x,z in profile]
+            outline = [(x*rail['WR']/34,z*rail['HR']/30.2) for x,z in profile]
             outline += [(-x,z) for x,z in reversed(outline)]
             for a,b in zip(outline,outline[1:]):
                 for t in range(101):
@@ -44,7 +44,7 @@ class BlockClearance(unittest.TestCase):
             self.assertLess(path.stat().st_size,190000,path)
 
 class FlangeOutline(unittest.TestCase):
-    def test_every_rgw_bore_breaks_through_slope(self):
+    def test_every_rgw_bore_ends_in_its_pocket(self):
         from test_hiwin_rg_land import evaluate
         for path in sorted((ROOT/'parametric').glob('*/*.recipe.json')):
             commands = json.loads(path.read_text())['commands']
@@ -67,31 +67,17 @@ class FlangeOutline(unittest.TestCase):
                 label = (path.name, name)
                 h, w = env['block_height'], env['block_width']
                 bottom = h-env['thread_depth']-3*env['flange_in']
-                for side in ('left', 'right'):
-                    i = next(i for i, c in enumerate(commands)
-                             if c['params'].get('name') ==
-                             'Block 1 '+side+' flange underside drawn slope')
-                    pts = [[evaluate(q, env) for q in p]
-                           for p in commands[i+1]['params']['points']]
-                    self.assertAlmostEqual(abs(pts[0][0]), w/2)
-                    self.assertAlmostEqual(pts[0][1], h-env['thread_depth'])
-                    self.assertAlmostEqual(abs(pts[1][0]), w/2-env['flange_in'])
-                    self.assertAlmostEqual(pts[1][1], pts[0][1])
-                    self.assertAlmostEqual(pts[2][1], env['block_bottom'])
-                    # The profile is constant along the bore pattern's X axis.
-                    # Include inward/outward extrema as well as the full rim.
-                    for j in range(361):
-                        y = env['hole_b']/2+env['thread_d']/2*math.cos(j*math.pi/180)
-                        if y >= w/2-env['side_in']:
-                            underside = h-env['side_t']
-                        elif y >= abs(pts[1][0]):
-                            underside = pts[1][1]
-                        elif y > abs(pts[2][0]):
-                            t = (y-abs(pts[2][0]))/(abs(pts[1][0])-abs(pts[2][0]))
-                            underside = pts[2][1]+t*(pts[1][1]-pts[2][1])
-                        else:
-                            underside = env['block_bottom']
-                        self.assertGreater(underside, bottom, (label, side, j))
+                roof = env['pocket_roof']
+                # The cut stays open: the bore reaches below the roof, the pocket
+                # contains the whole bore, and the side step ends above the roof.
+                self.assertLess(bottom, roof, label)
+                self.assertGreater(env['pocket_d'], env['thread_d'], label)
+                self.assertGreater(roof, env['block_bottom'], label)
+                self.assertGreater(h-env['side_t'], roof, label)
+                self.assertGreater(w/2-env['side_in'], env['hole_b']/2+env['thread_d']/2, label)
+                # Everywhere below the bore the slope lies under the pocket roof.
+                highest = env['block_bottom']+env['hole_b']/2+env['thread_d']/2-(w/2-env['flange_in'])
+                self.assertLess(highest, roof, label)
 
     def test_new_faces_select_printed_datums(self):
         from vendors.hiwin.rg.guideway.src.check import flange_depth, channel_overhangs
@@ -120,11 +106,12 @@ class DefaultParameters(unittest.TestCase):
         for path in sorted((ROOT/'parametric').glob('*/*.recipe.json')):
             commands = json.loads(path.read_text())['commands']
             p = {c['params']['name']: c['params']['expression'] for c in commands if c['command'] == 'parameters.add'}
-            if 'side_step' not in p:
+            if 'underside_pad' not in p:
                 continue
-            w = float(p['block_width'])
-            fi = eval(str(p['flange_in']), {'__builtins__': {}}, {'block_width': w})
-            self.assertAlmostEqual(float(p['side_step']), max(w*.01-fi, 0), 9, path.name)
-            self.assertAlmostEqual(float(p['underside_pad']), max(1-fi, 0), 9, path.name)
-            self.assertAlmostEqual(float(p['underside_run']), max(fi, .001), 9, path.name)
-            self.assertGreater(float(p['underside_run']), 0, path.name)
+            v = {}
+            for name, expression in p.items():
+                v[name] = float(eval(str(expression).replace('^', '**'), {'__builtins__': {}, 'sqrt': math.sqrt}, v))
+            self.assertAlmostEqual(v['underside_pad'], 0 if v['flange_in'] else 1, 9, path.name)
+            self.assertAlmostEqual(v['pocket_d'], 1.4*v['thread_d'], 9, path.name)
+            self.assertAlmostEqual(v['pocket_roof'], v['block_height']-v['thread_depth']
+                                   if v['flange_in'] else v['block_bottom']-1, 9, path.name)

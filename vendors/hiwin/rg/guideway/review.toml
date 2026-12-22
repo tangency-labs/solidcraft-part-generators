@@ -3,8 +3,8 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
-sources_hash = "sha256:57d7d81dd17a73d557ee6156f95ff94cf9c3646378a9ce11f2e7e3e69702077d"
-method = "Rendered pp.152-157, 160, 161, 165-170 of the pinned catalog PDF and read the page images. Typed every table cell of pp.161, 165, 166 and 168 from the images and compared the transcription by script with all 598 cells of the dimension, rail, supplement, dust and length tables. Read the end, side and top views to see which feature each letter ends at. Re-measured the rail outline and the flange underside from the vector strokes of the end views. All rows were read again, whatever the earlier review said. No geometry was built. Two rows on drawn outlines disagree with the drawing, so the generator is not signed off."
+sources_hash = "sha256:79bc95fb78778a385b19d48353d19753382246dfe4bc5441a63c7d5d228332c4"
+method = "Rendered pp.152-157, 160, 161, 165-170 of the pinned catalog PDF and read the page images. Typed every table cell of pp.161, 165, 166 and 168 from the images and compared the transcription by script with all 598 cells of the dimension, rail, supplement, dust and length tables. Read the end, side and top views to see which feature each letter ends at. Re-measured the rail outline and the flange underside from the vector strokes of the end views. All rows were read again, whatever the earlier review said. No geometry was built. Two rows on drawn outlines disagreed with the drawing. After the recipes and data were corrected, rows 1605, 1615, 1621 and 1699 were read again against pp.166 and 168 as part of that change. Row 1622 is new and has no independent reading, so the generator is not signed off."
 
 [[row]]
 id = 1600
@@ -34,7 +34,7 @@ note = "p.168 table (3): all 15 model rows of data/rgw.csv read cell by cell; no
 [[row]]
 id = 1605
 verdict = "corrected"
-note = "p.168 columns M, T, T1: all 24 values agree. The text called T a flange thickness that locates the underside slope. On the end view T ends at the small step on the side face; the slope starts lower. T1 ends at the bottom of the thread of the outer holes, the roof of the pocket below. Text corrected, no value changed."
+note = "p.168 columns M, T, T1: all 24 values agree. On the end view T ends at the small step on the side face; the slope starts lower. T1 ends at the bottom of the thread of the outer holes, the roof of the pocket below. Read again after the recipes changed: the text now says that the bore ends at that roof and that the step at T is drawn on one side only. No value changed."
 
 [[row]]
 id = 1606
@@ -84,7 +84,7 @@ note = "p.153 lists RGL, RGS and RGF; their dimension tables are on p.167, p.169
 [[row]]
 id = 1615
 verdict = "corrected"
-note = "Approximate construction, no catalog value. The text described a rail box and channel that the recipes no longer use; it now describes the modeled outline. The error in that outline is recorded at row 1621."
+note = "Approximate construction, no catalog value. The text describes the modeled outline and a channel 0.3 mm outside it; both now follow the corrected row 1621."
 
 [[row]]
 id = 1616
@@ -98,10 +98,10 @@ note = "p.166 and p.168: K1, K2, G, T, H2, H3 and block kg of all 30 models and 
 
 [[row]]
 id = 1621
-verdict = "disagree"
-note = "p.166 end view, 0.5 pt strokes re-measured. Every vertex of data/profile.csv fits the drawing within 0.001 mm only if WR x HR is laid on the outer edge of the block end seal. The WR extension lines end on the rail base sides, 34.799 pt apart, so the base must be WR wide; the data makes it 0.893 WR (20.55 instead of 23 for size 25). On the rail itself the right-hand waist is at u = 7.44 from w = 11.28 to 16.78, the base side at u = 11.5 from w = 1.17 to 6.22 and the head side at u = 11.5 from w = 21.84 to 22.82. The outline is typed into every recipe and the channel is an offset of it, so the data is left as it is until the recipes change."
+verdict = "corrected"
+note = "p.166 end view, 0.5 pt strokes. The former data laid WR x HR on the outer edge of the block end seal, which made the base 0.893 WR wide. The WR extension lines end on the rail base sides, 34.799 pt apart, or 34.00 mm at the scale of size 35. The new data follows the strokes of the rail itself in that size: base and head 34 wide, waist 22.00 between w = 14.307 and 21.599. It lies within 0.194 mm of the strokes; the reading accuracy is 0.244 mm."
 
 [[row]]
 id = 1699
-verdict = "disagree"
-note = "p.168 end view re-measured: slope run 11.748 pt, rise 11.749 pt, width 94.278 pt, so 45 degrees and 0.125 W agree. The rest does not: the slope starts on the side face 27.4 pt below the top, about 0.6 H, and there is no land at H-T1. The side view shows that height only as the roof of a local pocket below each outer hole. The recipes cut the land over the whole body length. p.166 shows no such slope and should not be cited. Needs a recipe change."
+verdict = "corrected"
+note = "p.168 end view: slope run 11.748 pt, rise 11.749 pt, width 94.278 pt, so 45 degrees and 0.125 W agree. The former text and recipes also had a flat land at H-T1 along the body, which the drawing does not show; it is removed, and the citation of p.166, which shows no slope, with it. The height T1 is the roof of the local pockets, now row 1622."

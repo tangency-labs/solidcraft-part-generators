@@ -13,7 +13,7 @@ class RailProfile(unittest.TestCase):
         with (ROOT/'data/profile.csv').open() as stream:
             rows = list(csv.DictReader(stream))
         right = [(float(r['u']), float(r['w'])) for r in rows]
-        expected = right + [(-u, w) for u, w in reversed(right[1:])]
+        expected = right + [(-u, w) for u, w in reversed(right)]
         for path in (ROOT/'parametric').glob('*/*.recipe.json'):
             self.assertLess(path.stat().st_size, 200*1024)
             commands = json.loads(path.read_text())['commands']
@@ -27,8 +27,8 @@ class RailProfile(unittest.TestCase):
                     points = [[eval(q, {'__builtins__': {}}, env) for q in p] for p in expr]
                     self.assertEqual(len(points), len(expected))
                     for p, ref in zip(points, expected):
-                        self.assertAlmostEqual(p[0], ref[0]*spec['WR']/23)
-                        self.assertAlmostEqual(p[1], ref[1]*spec['HR']/23.6)
+                        self.assertAlmostEqual(p[0], ref[0]*spec['WR']/34)
+                        self.assertAlmostEqual(p[1], ref[1]*spec['HR']/30.2)
                     self.assertAlmostEqual(max(p[0] for p in points)-min(p[0] for p in points), spec['WR'])
                     self.assertAlmostEqual(max(p[1] for p in points), spec['HR'])
                     self.assertAlmostEqual(min(p[1] for p in points), 0)
