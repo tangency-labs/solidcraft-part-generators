@@ -280,7 +280,7 @@ Sources hash: `sha256:1ce1a2498bbc7cac0dc59f4ea675caff144e575c768982b93c34ba118a
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 42.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Second independent catalog AI reviewer on 2026-12-22 (22 rows agree, 0 corrected). NOT counted: dimension rows not reviewed: 9, 13.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed

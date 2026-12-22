@@ -1,0 +1,117 @@
+reviewer_kind = "ai"
+reviewer = "Second independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "1d44e3cd82b9b8aecf166bde30dd3e7bfa53b76c"
+sources_hash = "sha256:1ce1a2498bbc7cac0dc59f4ea675caff144e575c768982b93c34ba118aec10da"
+method = "Read pages 246, 250, 254, 272, 2409 and 2431 as rendered images and wrote down the two faces of every letter before opening the recipe, the readers or the checker. Then compared every cell of data/ by script with the text of the page (merged cells with the page image), followed the smallest, a middle and the largest size of all 77 modeled types through the reader and the recipe to x positions and diameters (528 codes), and fed the checker eleven swapped or mirrored shapes, which all failed. No model was built. Rows 9 and 13 are left open on purpose. Row 9: the recipes start the left thread from a fixed point at x = -100, while F may be up to 188; no built code has F above 70, so the thread position of longer steps is not proven. Row 13: page 254 also prints that the chamfer of the stepped section is 0.2 or less when D - P is 4 or less; data/, the sources and the check do not have it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Column D of the standard type tables: the 13 sizes match on all three pages. On the drawing D ends on the outline of the long section."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.246 and p.254: the lines of L stand on the left shoulder and the plain right end; p.250: on both shoulders. Y is drawn over F, L and T. The recipe draws x = 0 to x = L with diameter D."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All 39 rows match: L from 25; up to 1098 to 1498 on p.246 and p.254, 1096 to 1496 on p.250; Y 1100, 1200, 1400 and 1500."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "F runs from the left end face to the left shoulder. P x 5 for g6 with D 8 to 30, else P x 4, minimum 2, as printed. The recipe step runs from x = -F to 0."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.250: T runs from the right shoulder to the right end face, with the limits of F. The recipe step runs from x = L to L + T; a part with F and T swapped fails the check."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "All 39 P ranges match, with the parenthesized minimum in p_min_g6 (D 8: 3; D 18: 5; D 30: 8). P ends on the outline of the step; both steps of p.250 have the same P."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "All M lists match on the three pages. The arrow of M points into the step end (p.246, p.254) or both step ends (p.250). M + 3 <= P is printed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.254: all N lists match; (3) stands at D 12, 13 and 15 only, for g6 types. N is in the plain right end; on the lower drawing the step has no hole."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.250 prints M x 4 <= Y, p.254 M x 2 + N x 2 <= Y and N x 3 <= L for one end tapped. p.246 prints Mx2=(Y), read as at most Y, as the conflict note says."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "p.247, 251 and 255: 0.1 mm steps, 0.03 below 200, 0.05 below 500, 0.1 from 500, not for D - P <= 2. The bands in the check match."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "D<=30, L<=500 stands under each RS type on p.246, 250 and 254; p.272 prints L<=500 under RSFAR."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "Standard type: concentricity 0.1 of the step to D, perpendicularity 0.2 of the shoulder. The 0.02 and 0.03 are for the precision types."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "p.272: L stands on the two inner groove walls; the NWC sketch has the groove at the left and L from its inner wall to the plain right end. All 14 ranges match. The recipe and the check use the same faces and side."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "p.272: N runs from the end face to the inner groove wall, so the groove is inside N. 2, 3, 4 and 5 match the merged cells. The LLC sketch, which is not offered, draws N to the outer wall."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "p.272 prints this letter as a capital M. It runs from the inner wall to the outer wall, toward the shaft end. Widths and +0.05, +0.1, +0.14 match the merged cells."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "p.272: d ends on the groove root. All 14 values and limits match (D 3: 2 +0.06; D 12: 11.5 -0.11; D 30: 28.6 -0.21)."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "NETW_2 to NETW_7 for D 3 to 8 and STW_10 to STW_30 match."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "All 17 rows match the merged cells; f8 is a dash for D 3 to 5."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "All 95 names, classes, materials and finishes match the type tables. For the p.246 types with one end stepped and no thread the ordering table is used (SFCU group h5, PSCGC and PSSCGC f8), as the conflict note says; P, F and L limits do not change."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "p.2409: 0.5, 0.7, 0.8, 1.0, 1.25, 1.5, 1.75 for M3 to M12; p.2431, coarse column: 2, 2.5, 3, 3.5 for M16 to M30."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "Each value is the size less the pitch, rounded to 0.1 or less (M4 3.3, M8 6.8, M12 10.2)."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "The drawings show the bore deeper than the thread, with a drill cone, and print no depth. Marked approximate, as it must be."
