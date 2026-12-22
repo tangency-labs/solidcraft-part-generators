@@ -89,3 +89,7 @@ deep as the outer ones, end caps as wide as the flange. The checker had the reci
 
 **A printed dimension stops the work.** A conflict in a printed-dimensioned feature, not just a printed total, is not declared
 on your own. Stop and report it to the reviewer; it becomes a declared source conflict only when the reviewer agrees.
+
+## Newer editions of a page
+
+MISUMI's server keeps the first edition of a page and adds later ones with the suffix `_001`, `_002` and so on (`2019_US_0398.pdf`, `2019_US_0398_001.pdf`). Cite the highest number that exists. One PDF holds two printed pages: compare the page that is cited, because the change is often on the facing one.
