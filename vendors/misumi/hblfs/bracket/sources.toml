@@ -44,7 +44,7 @@ value = 28
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2735: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 2
@@ -53,7 +53,7 @@ value = 20
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2735: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 3
@@ -62,7 +62,7 @@ value = 6.3
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2735: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 4
@@ -71,7 +71,7 @@ value = 20
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2735: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 5
@@ -80,7 +80,7 @@ value = 12
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2735: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 6
@@ -89,7 +89,7 @@ value = 4.5
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2735: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 7
@@ -98,7 +98,7 @@ value = 0.7
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2735: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 8
@@ -107,7 +107,7 @@ value = 13
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2735: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 9
@@ -116,7 +116,7 @@ value = 1176
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2735: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 10
@@ -125,7 +125,7 @@ value = 43
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2777: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 11
@@ -134,7 +134,7 @@ value = 30
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2777: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 12
@@ -143,7 +143,7 @@ value = 8.2
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2777: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 13
@@ -152,7 +152,7 @@ value = 30
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2777: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 14
@@ -161,7 +161,7 @@ value = 12
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2777: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 15
@@ -170,7 +170,7 @@ value = 9
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2777: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 16
@@ -179,7 +179,7 @@ value = 2
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2777: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 17
@@ -188,7 +188,7 @@ value = 54
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2777: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 18
@@ -197,7 +197,7 @@ value = 2058
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2777: standard tabbed bracket drawing and table"
-note = "Printed requirement; not yet checked against a built casting."
+note = "Printed requirement."
 
 [[dimension]]
 id = 19
@@ -230,7 +230,7 @@ value = 2.9
 status = "measured"
 source = ["S1"]
 page = "2019 US p.2735: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty .292 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty .292 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 22
@@ -239,7 +239,7 @@ value = 1.999601
 status = "measured"
 source = ["S1"]
 page = "2019 US p.2735: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 23
@@ -248,7 +248,7 @@ value = 4.047796
 status = "measured"
 source = ["S1"]
 page = "2019 US p.2735: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 24
@@ -257,7 +257,7 @@ value = 23.477104
 status = "measured"
 source = ["S1"]
 page = "2019 US p.2735: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 26
@@ -266,7 +266,7 @@ value = 1.4
 status = "measured"
 source = ["S1"]
 page = "2019 US p.2735: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 27
@@ -275,7 +275,7 @@ value = 0.95
 status = "measured"
 source = ["S1"]
 page = "2019 US p.2735: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 28
@@ -293,7 +293,7 @@ value = 2.921404
 status = "measured"
 source = ["S3"]
 page = "2019 US p.2777: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 30
@@ -302,7 +302,7 @@ value = 5.966773
 status = "measured"
 source = ["S3"]
 page = "2019 US p.2777: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 31
@@ -311,7 +311,7 @@ value = 36.937002
 status = "measured"
 source = ["S3"]
 page = "2019 US p.2777: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 32
@@ -320,7 +320,7 @@ value = 22.04
 status = "measured"
 source = ["S3"]
 page = "2019 US p.2777: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 33
@@ -329,7 +329,7 @@ value = 1
 status = "measured"
 source = ["S3"]
 page = "2019 US p.2777: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 34
@@ -338,7 +338,7 @@ value = 3
 status = "measured"
 source = ["S3"]
 page = "2019 US p.2777: vector side and isometric drawings"
-note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges. No back-solving; the heel round is built but not checked."
 
 [[dimension]]
 id = 40

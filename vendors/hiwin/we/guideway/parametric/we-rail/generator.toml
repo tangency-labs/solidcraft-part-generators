@@ -14,28 +14,28 @@ pattern = 'WER{code_tail}'
 source = "S1"
 page = "72-73"
 status = "needs_review"
-note = "Nominal holes; raceways omitted; CI pending"
+note = "Nominal holes; raceways omitted"
 
 [rows."21"]
 source = "S1"
 page = "72-73"
 status = "needs_review"
-note = "Nominal holes; raceways omitted; CI pending"
+note = "Nominal holes; raceways omitted"
 
 [rows."27"]
 source = "S1"
 page = "72-73"
 status = "needs_review"
-note = "Nominal holes; raceways omitted; CI pending"
+note = "Nominal holes; raceways omitted"
 
 [rows."35"]
 source = "S1"
 page = "72-73"
 status = "needs_review"
-note = "Nominal holes; raceways omitted; CI pending"
+note = "Nominal holes; raceways omitted"
 
 [rows."50"]
 source = "S1"
 page = "72-73"
 status = "needs_review"
-note = "Nominal holes; raceways omitted; CI pending"
+note = "Nominal holes; raceways omitted"

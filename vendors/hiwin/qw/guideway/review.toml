@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "4d4ac7e9f4cf1a48bfb3da019fb7174308d1393a"
-sources_hash = "sha256:4567814338578bd2f3190d3534ca0a7bb2aa4cc67ebbdc4ea0d6f4e7abb40b70"
+sources_hash = "sha256:103cf29abe2f1e07e331f788207cb4b25e51b81d5c23f888dd2675bf3e6cebb6"
 method = "Rendered printed pages 120, 121 and 123-130 and read them as images. Typed the size, dimension and mass cells of the two dimension tables from the images and compared them by script with dimensions.csv and the rows here, no difference; compared the smaller tables of pp.124-128 with their files cell by cell. Read the end views from the PDF vectors. They are drawn at sizes 17, 21 and 27 on p.129 and 17 and 35 on p.130, and W and H give the same scale in each. The rail base is as wide as printed at all four sizes and the section points lie on the drawn lines. The seal lip covers the rail there, so the head is 0.1 to 0.2 mm narrower than WR; free rails on pp.126 and 128 have a waist of 62.0 mm at size 35 and 37.0 mm at size 27, against 61.8 and 36.8 mm here. Points derived for shared views were recomputed. No model was built. A later reading, by an AI reviewer who made neither the generator nor this change, wrote down the sides, letters and center-hole depths from pp.129 and 130 before opening the data, recipe or notes (it had earlier that day compared left and right in the recipes), then took rows 521 to 523 and the status and page changes of rows 495 to 516 (no value changed) and followed the values to the faces by calculation. No model was built. The same later reviewer then re-read row 524 and the four edge_chamfer rows after QWW35CC was corrected, and evaluated both recipes. No model was built."
 
 [[row]]

@@ -59,5 +59,5 @@ def notes(code, props, drw):
         f"Front artwork x/y scale ratio: {drw.get('scale_x_vs_y', 1):.6f}. Half-stroke uncertainty: {drw.get('stroke_mm', 0)/2:.6f} mm. No drawn-only feature value or back-solve is inferred.",
         'Section X=0 is the existing flange front face. Printed flange end treatments are checked from exact model edges. A front section cannot validate axial extents.',
         'No independent mass or density is published in the p.447 dimension tables; no mass check or assumed density.',
-        'Native section extraction and rendered overlays require CI validation. No public proof is claimed by this hook alone.',
+        'No drawing match is claimed: the overlay is diagnostic only.',
     ]

@@ -9,8 +9,6 @@ same as on a rendered page.
 """
 from __future__ import annotations
 import math
-from pypdf import PdfReader
-from pypdf.generic import ContentStream
 
 def _mul(a, b):
     return [a[0]*b[0] + a[1]*b[2], a[0]*b[1] + a[1]*b[3], a[2]*b[0] + a[3]*b[2], a[2]*b[1] + a[3]*b[3],
@@ -38,6 +36,9 @@ def _hidden(items, clip):
     return x1 < clip[0] or x0 > clip[2] or y1 < clip[1] or y0 > clip[3]
 
 def page_paths(pdf_path, page_index=0):
+    # imported here so that tests and checks which open no PDF can load this module without the library
+    from pypdf import PdfReader
+    from pypdf.generic import ContentStream
     rd = PdfReader(pdf_path)
     page = rd.pages[page_index]
     h = float(page.mediabox.height); x0, y0 = float(page.mediabox.left), float(page.mediabox.bottom)

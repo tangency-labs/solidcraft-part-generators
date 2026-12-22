@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "1d44e3cd82b9b8aecf166bde30dd3e7bfa53b76c"
-sources_hash = "sha256:3278eb95f3461fc0555f94d6d057e9d54cda525ee62b1616effd99ca47ed8b86"
+sources_hash = "sha256:327415a6fbc6d54598cf2d4986d6d3b205a8ef1cc1fb44bebe996995980edb2f"
 method = "Rendered pages 442, 443, 446, 447, 449 and 450 of the cited PDFs (pinned sha256 matches) at 288 dpi and read the tables, footnotes, side views, section views and details as images, with enlarged crops for the drawings and merged cells. Every data row was read again in full; no verdict was carried over from the earlier review. Each CSV row was held against its printed row, cell by cell. End profile values are chosen inside printed ranges, so they were recomputed from the printed ranges and fits. Row ids are file name, type and size or dimension, because sources.toml has no dimension ids. No geometry was built. A second reading then wrote its own notes from pages 442 to 450 before opening the data: every size table cell, length list and availability grid matched by script, the lettered faces and hole sides were followed into the recipes, and the printed end ranges were compared on the rendered pages. On p.450 the SHTZ and SHTNZ availability grids print L60 over two columns; the length list beside them prints 70."
 
 [[row]]

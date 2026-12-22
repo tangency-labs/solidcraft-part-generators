@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "1c7107fc1df597d22ef11128eea7546051b9955d"
-sources_hash = "sha256:30c1aa2e21e02634f84eb76dfc71dd83b5821f3d9ba147346ff134669aa369cf"
-method = "Rendered printed pages 22-24, 29, 32-34, 37-43 and 213 and read them as images. Typed the dimension cells of pp.38-43 from the images and compared them by script with the data files (1122 cells, no difference); read pp.23, 24, 34, 37 and 213 by eye. Took the line endpoints of the size-25 end views on pp.38-43 from the PDF and compared every row of profile.csv, and measured where each dimension line ends. One correction in profile.csv: the four top corners of the p.38 top recess lie at 4.5 and 13.5 mm, not 5 and 13 mm (drawn-only, outside the numbered rows). No model was built."
+commit = "7933c34071503116088626cdffa7b0e90412167f"
+sources_hash = "sha256:35d53187d64e90cc6bc4239107f19148b81e6332cc0d27ece3e51e656ecc65eb"
+method = "Rendered printed pages 22-24, 29, 32-34, 37-43 and 213 and read them as images. Typed the dimension cells of pp.38-43 from the images and compared them by script with the data files (1122 cells, no difference); read pp.23, 24, 34, 37 and 213 by eye. Took the line endpoints of the size-25 end views on pp.38-43 from the PDF and compared every row of profile.csv, and measured where each dimension line ends. One correction in profile.csv: the four top corners of the p.38 top recess lie at 4.5 and 13.5 mm, not 5 and 13 mm (drawn-only, outside the numbered rows). No model was built. Second reading 2026-12-22 of the block cross-section after the left-side-step change, by a reader who did not write the models: end views and tables read from the page before the data, recipe and checker. pp.38-42: the side step is on the left only, seen from the grease nipple end, starts at T and is drawn as a 45 degree slope; the recipe cuts it on +Y at T with a square shoulder (appearance). Block cells of pp.38-42 compared with the data by script, no difference."
 
 [[row]]
 id = 76
@@ -79,7 +79,7 @@ note = "pp.38-42: T, T1 and T2 of all 71 block rows agree with the tables, T 10.
 [[row]]
 id = 90
 verdict = "corrected"
-note = "Measured again on pp.38, 40 and 42 at size 25: side step 0.30 and 0.70 mm, end cap 46.4 mm, screw clearance 11 mm for M8, all within half a line width. The note said the 0.77 W body width locates the foot of the sloped face; the foot is at 50.5/70 W and the top of the slope at 56.4/70 W, so the note now calls 0.77 W a stand-in. The related note said the side recess is drawn on both sides; it is drawn on one side only and the note now says so. No built part changes."
+note = "Measured again on pp.38, 40 and 42 at size 25: side step 0.30 and 0.70 mm, end cap 46.4 mm, screw clearance 11 mm for M8, all within half a line width. The note said the 0.77 W body width locates the foot of the sloped face; the foot is at 50.5/70 W and the top of the slope at 56.4/70 W, so the note now calls 0.77 W a stand-in. The related note said the side recess is drawn on both sides; it is drawn on one side only and the note now says so. No built part changes. Re-read after the one-sided cut: p.38 0.42 pt = 0.30 mm, p.40 0.96 pt = 0.70 mm, left side only. The page draws the step as a 45 degree slope; the recipe's shoulder is square."
 
 [[row]]
 id = 91

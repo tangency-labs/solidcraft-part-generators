@@ -1,8 +1,8 @@
-# MISUMI US linear bushings: partial draft
+# MISUMI US linear bushings
 
 Version 0.1.0 transcribes the standard straight single and double envelope and retaining-groove dimensions from printed page 375 of the 2019 US catalog. LMU, LMUW, SLMU and SLMUW are registered with grease suffixes L/G/H. No Economy dimensions are used.
 
-The recipe makes the shaft bore and, for sizes 5 and larger, two retaining grooves from the printed B, W and D1 dimensions. Sizes 3 and 4 have no retaining grooves. This is an incomplete port, requires review and has no Checked claim. Printed outer end rounds are now recipe features awaiting CI validation; internal components and all flange shapes remain pending. Runtime gaps expose the omitted dimensions. No mass result, proof overlay or rendered preview has been fabricated.
+The straight recipe makes the shaft bore, the outer end rounds and, for sizes 5 and larger, two retaining grooves from the printed B, W and D1 dimensions. Sizes 3 and 4 have no retaining grooves. Compact (LMK / LMKW), short (LMUT / SLMUT), single round flange (LHFR / SLHFR) and single square flange (LHFS / SLHFS) types have their own recipes, described below. Balls, retainer and seals are not modeled, and the small relief groove on the body at the flange root (p.379) is not modeled either. CI builds and checks every code; see [PROVENANCE.md](PROVENANCE.md) for the level. Runtime gaps expose the omitted dimensions. No mass result or drawing overlay is published.
 
 The checker distinguishes the bore from the outside cylindrical wall and groups
 split faces before measuring. Groove-root diameter has an independent cylindrical-face check. Both groove widths and the spacing between inner groove walls use independent
@@ -15,10 +15,10 @@ seams retain a declared GAP. Mass remains a GAP without a cited density; absent
 grooves are not treated as printed zero dimensions.
 
 Ordering codes use an unpadded shaft size and at most one grease suffix (L, G
-or H). Unknown types are invalid; 237 recognized pending types from catalog spreads 374–403 are refused as valid types not yet modeled.
+or H). Unknown types are invalid; 237 recognized types from catalog spreads 374–403 that are not modeled are refused as valid types not yet modeled.
 Length, tapping and finish alterations are refused. Grease suffixes remain
 part of the inserted part number. These rules do not establish geometry
-coverage for the pending types.
+coverage for those types.
 
 The independent checker measures the model against the printed nominal shaft diameter, untreated outside diameter, length and groove spacing, with a 0.005 mm modeling tolerance. The printed unilateral bands are not tested against the nominal model; each row's note names them. `data/tolerances.csv` records the magnitude of each negative deviation; the upper deviation is zero. Groove width and root diameter have no printed tolerance on page 375 and retain the dimensional precision check. `data/ratings.csv` transcribes dynamic/static loads and the double type static moment. These ratings are physical-testing GAPs; geometry cannot establish bearing capacity. Both tables cite S1, printed page 375. Nickel-plated types use the separate printed surface-treated outside-diameter bands.
 
@@ -36,8 +36,7 @@ inferred from these properties.
 only its complete outer circle is selected. The section crosses the center land at half the length. This comparison establishes neither the bore nor the axial dimensions,
 and is not a full drawing-match claim. Seals, retainer and rolling elements
 are excluded. Mass remains a declared checker GAP without a cited density.
-Axial overlays, native validation of end-radius measurements and generated public proof artifacts remain
-outstanding; CI must validate the hook against the built section.
+No axial overlay or public drawing overlay is published.
 
 
 The checker also compares the exact volume of the declared simplified sleeve
@@ -86,7 +85,7 @@ replace native insertion and dimension checks in CI.
 The reader matches the catalog type as a choice before reading the shaft size.
 This keeps two-digit sizes such as LMU13, LMU16, LMU25 and LMU35 intact;
 all four sizes are printed on page 375, with the type limits in its ordering
-matrix. Recognized pending types still receive the explicit unmodeled-type
+matrix. Recognized types that are not modeled still receive that explicit
 refusal. This grammar check does not certify their geometry.
 
 The independent source inventory `data/short_sizes.csv` transcribes the seven
@@ -99,7 +98,7 @@ validating its native arc length and radial plane without expected dimensions.
 Missing or ambiguous seams remain a declared GAP. Length, outside diameter,
 shaft bore and end rounds are measured independently. Its limited
 outer-rim overlay uses a quarter-length section, clear of the center groove.
-Native insertion, overlay calibration and public proofs await CI.
+The overlay is not published.
 
 `data/out_of_scope_types.csv` records later chapter type tables on printed
 pages 392–403, with a source and printed page per type. Long-pilot long types
@@ -114,23 +113,14 @@ T, d, d1, t, P.C.D., W, F and A. Empty F cells preserve printed dashes for
 sizes below 16; they are not zero dimensions. Round, square and compact
 outlines share this table, but their shape and hole-count rules still need
 recipes and independent checks. This inventory does not establish type or
-option availability. Tolerances, ratings, accuracy and masses for these
-flanged types remain to be transcribed. No flanged code is enabled by it.
-
-Compact LMK/LMKW sleeves: page 376 sizes 6, 8, 10, 12 and 16, each with optional L/G/H grease. Separate compact recipe uses printed end chamfers (C), not standard sleeve radii. Native geometry and the shared outer-rim proof await CI; axial overlays remain pending. The checker measures both legs of each straight chamfer seam when native edges expose it; missing or ambiguous seams produce a declared GAP.
-
-Short LMUT/SLMUT material, minimum hardness, retainer, seal and operating
-temperature limits are independently inventoried in `data/short_materials.csv`
-from the page 374 material table (S2). The checker reports these as certification
-GAPs for each short code; the nominal sleeve cannot establish them.
+option availability. Round and square single flanges have recipes (below); the compact outline and the other flanged types are not modeled.
 
 The independent page 379 inventory also records untreated and treated diameter
 bands, the symmetric length tolerance, eccentricity and perpendicularity limits,
 ball-row counts, dynamic and static load ratings, and separate round, square and
 compact flange masses in grams per piece (`data/flange_single_performance.csv`).
-These published physical values do not certify a nominal solid. Flanged types
-remain explicitly refused until their recipes and independent checks exist;
-no density or mass comparison is inferred from this inventory.
+These published physical values do not certify a nominal solid, and no density or
+mass comparison is inferred from them.
 
 Single round flange LHFR and SLHFR now have a dedicated recipe for every
 shaft size on page 379 (3–50 mm), with all four grease choices sampled.
@@ -140,7 +130,7 @@ accuracy, internal components and mass remain declared GAPs. Undimensioned
 edge rounds are omitted. The shared end-view proof compares the flange rim
 at X=0; it does not prove the axial profile or mounting-hole outlines.
 
-Single square flanges LHFS and SLHFS use the page 379 dimensions and a separate recipe. The four mounting holes lie on the printed pitch circle at 45 degrees to the flange edges. The flange is W across its flats and its four corners are cut by the diameter H; the checker measures both. Undimensioned edge rounds are omitted; square flange overlays remain outstanding.
+Single square flanges LHFS and SLHFS use the page 379 dimensions and a separate recipe. The four mounting holes lie on the printed pitch circle at 45 degrees to the flange edges. The flange is W across its flats and its four corners are cut by the diameter H; the checker measures both. Undimensioned edge rounds are omitted; no square flange overlay is published.
 
 Code ownership: unsuffixed `LMU<n>` and `LMUW<n>` codes are read by
 `misumi.lmu.linear-bushing`, so this generator's manifest and templates claim
