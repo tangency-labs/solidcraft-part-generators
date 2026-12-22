@@ -1,70 +1,70 @@
 == RGH20HA+KK
-PASS      unique measured body names                                         spec         4  got          4           [S17 p.152-153 ordering configuration; p.166/168 body envelopes]
-PASS      expected body inventory                                            spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Includes separately named approximate end components and fittings.
-PASS      Block 1 closed solid                                               spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Missing closure evidence is not a closed solid.
-PASS      Block 1 front end envelope (appearance, approximate) closed solid  spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Missing closure evidence is not a closed solid.
-PASS      Block 1 grease fitting (appearance, approximate) closed solid      spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Missing closure evidence is not a closed solid.
-PASS      Block 1 rear end envelope (appearance, approximate) closed solid   spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Missing closure evidence is not a closed solid.
-PASS      Block 1 L1                                                         spec      77.5  got    77.5000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 W                                                          spec        44  got    44.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 H                                                          spec        34  got    34.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 H1                                                         spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 L overall end envelope                                     spec     112.4  got   112.4000  +-0.005  [S17 p.161 Table 2-9-22 dust length]
-PASS      Block 1 N left rail-side overhang                                  spec        12  got    12.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; standalone block outer side measured against centered printed WR datum (no rail body)]
-PASS      Block 1 N right rail-side overhang                                 spec        12  got    12.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; standalone block outer side measured against centered printed WR datum (no rail body)]
-PASS      Block 1 front end cap width                                        spec     43.62  got    43.6216  +-0.176  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
-PASS      Block 1 front end cap offset from the rail axis                    spec         0  got     0.0000  +-0.005  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
-PASS      Block 1 front end cap top above the rail base                      spec      29.5  got    29.4990  +-0.18   [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
-PASS      Block 1 front end cap underside at H1                              spec         5  got     5.0000  +-0.18   [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
-PASS      Block 1 rear end cap width                                         spec     43.62  got    43.6216  +-0.176  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
-PASS      Block 1 rear end cap offset from the rail axis                     spec         0  got     0.0000  +-0.005  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
-PASS      Block 1 rear end cap top above the rail base                       spec      29.5  got    29.4990  +-0.18   [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
-PASS      Block 1 rear end cap underside at H1                               spec         5  got     5.0000  +-0.18   [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
-PASS      Block 1 mounting hole count                                        spec         6  got          6           [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 B                                                          spec        32  got    32.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 B1                                                         spec         6  got     6.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 C                                                          spec        50  got    50.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 C center row                                               spec        50  got    50.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 B1 left edge margin                                        spec         6  got     6.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 B1 right edge margin                                       spec         6  got     6.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 1 nominal bore depth                                  spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
-PASS      Block 1 hole 2 nominal bore depth                                  spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
-PASS      Block 1 hole 3 nominal bore depth                                  spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
-PASS      Block 1 hole 4 nominal bore depth                                  spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
-PASS      Block 1 hole 5 nominal bore depth                                  spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
-PASS      Block 1 hole 6 nominal bore depth                                  spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
-PASS      Block 1 hole 1 M nominal diameter                                  spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 1 center X                                            spec       -25  got   -25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 1 center Y                                            spec       -16  got   -16.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 2 M nominal diameter                                  spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 2 center X                                            spec       -25  got   -25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 2 center Y                                            spec        16  got    16.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 3 M nominal diameter                                  spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 3 center X                                            spec        25  got    25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 3 center Y                                            spec       -16  got   -16.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 4 M nominal diameter                                  spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 4 center X                                            spec        25  got    25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 4 center Y                                            spec        16  got    16.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 5 M nominal diameter                                  spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 5 center X                                            spec       -25  got   -25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 5 center Y                                            spec         0  got     0.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 6 M nominal diameter                                  spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 6 center X                                            spec        25  got    25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 hole 6 center Y                                            spec         0  got    -0.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
-PASS      Block 1 T left side step                                           spec         8  got     8.0000  +-0.005  [S17 p.166 table (1)]
-PASS      Block 1 T right side step                                          spec         8  got     8.0000  +-0.005  [S17 p.166 table (1)]
-GAP       Block 1 block_kg (body volume mm3 shown)                           spec      0.53  got 75478.8671           [S17 p.166 table (1)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted; block end components are approximate envelopes with no material split. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
-PASS      Block 1 K1 front axis count                                        spec         1  got          1           [S17 p.166 table (1)]
-PASS      Block 1 K1 front                                                   spec      18.8  got    18.8000  +-0.005  [S17 p.166 table (1)]
-PASS      Block 1 K2 front axis count                                        spec         1  got          1           [S17 p.166 table (1)]
-PASS      Block 1 K2 front                                                   spec         6  got     6.0000  +-0.005  [S17 p.166 table (1)]
-PASS      Block 1 H3 front                                                   spec       8.3  got     8.3000  +-0.005  [S17 p.166 table (1)]
-PASS      Block 1 K1 rear axis count                                         spec         1  got          1           [S17 p.166 table (1)]
-PASS      Block 1 K1 rear                                                    spec      18.8  got    18.8000  +-0.005  [S17 p.166 table (1)]
-PASS      Block 1 K2 rear axis count                                         spec         1  got          1           [S17 p.166 table (1)]
-PASS      Block 1 K2 rear                                                    spec         6  got     6.0000  +-0.005  [S17 p.166 table (1)]
-PASS      Block 1 H3 rear                                                    spec       8.3  got     8.3000  +-0.005  [S17 p.166 table (1)]
-PASS      Block 1 G                                                          spec       5.3  got     5.3000  +-0.005  [S17 p.166 table (1)]
-PASS      Block 1 G front projection                                         spec       5.3  got     5.3000  +-0.005  [S17 p.166 table (1)]
-PASS      Block 1 H2                                                         spec       8.3  got     8.3000  +-0.005  [S17 p.166 table (1)]
+PASS      unique measured body names                                                    spec         4  got          4           [S17 p.152-153 ordering configuration; p.166/168 body envelopes]
+PASS      expected body inventory                                                       spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Includes separately named approximate end components and fittings.
+PASS      Block 1 closed solid                                                          spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Missing closure evidence is not a closed solid.
+PASS      Block 1 front end envelope (appearance, approximate) closed solid             spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Missing closure evidence is not a closed solid.
+PASS      Block 1 grease fitting (appearance, approximate) closed solid                 spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Missing closure evidence is not a closed solid.
+PASS      Block 1 rear end envelope (appearance, approximate) closed solid              spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Missing closure evidence is not a closed solid.
+PASS      Block 1 L1                                                                    spec      77.5  got    77.5000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 W                                                                     spec        44  got    44.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 H                                                                     spec        34  got    34.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 H1                                                                    spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 L overall end envelope                                                spec     112.4  got   112.4000  +-0.005  [S17 p.161 Table 2-9-22 dust length]
+PASS      Block 1 N left rail-side overhang                                             spec        12  got    12.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; standalone block outer side measured against centered printed WR datum (no rail body)]
+PASS      Block 1 N right rail-side overhang                                            spec        12  got    12.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; standalone block outer side measured against centered printed WR datum (no rail body)]
+PASS      Block 1 front end cap width                                                   spec     43.62  got    43.6216  +-0.176  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 front end cap offset from the rail axis                               spec         0  got     0.0000  +-0.005  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 front end cap top above the rail base                                 spec      29.5  got    29.4990  +-0.18   [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 front end cap underside at H1                                         spec         5  got     5.0000  +-0.18   [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 rear end cap width                                                    spec     43.62  got    43.6216  +-0.176  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 rear end cap offset from the rail axis                                spec         0  got     0.0000  +-0.005  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 rear end cap top above the rail base                                  spec      29.5  got    29.4990  +-0.18   [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 rear end cap underside at H1                                          spec         5  got     5.0000  +-0.18   [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 mounting hole count                                                   spec         6  got          6           [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 B                                                                     spec        32  got    32.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 B1                                                                    spec         6  got     6.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 C                                                                     spec        50  got    50.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 C center row                                                          spec        50  got    50.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 B1 left edge margin                                                   spec         6  got     6.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 B1 right edge margin                                                  spec         6  got     6.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 1 nominal bore depth                                             spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
+PASS      Block 1 hole 2 nominal bore depth                                             spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
+PASS      Block 1 hole 3 nominal bore depth                                             spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
+PASS      Block 1 hole 4 nominal bore depth                                             spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
+PASS      Block 1 hole 5 nominal bore depth                                             spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
+PASS      Block 1 hole 6 nominal bore depth                                             spec         8  got     8.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA; l (nominal bore depth)]
+PASS      Block 1 hole 1 M nominal diameter                                             spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 1 center X                                                       spec       -25  got   -25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 1 center Y                                                       spec       -16  got   -16.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 2 M nominal diameter                                             spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 2 center X                                                       spec       -25  got   -25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 2 center Y                                                       spec        16  got    16.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 3 M nominal diameter                                             spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 3 center X                                                       spec        25  got    25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 3 center Y                                                       spec       -16  got   -16.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 4 M nominal diameter                                             spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 4 center X                                                       spec        25  got    25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 4 center Y                                                       spec        16  got    16.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 5 M nominal diameter                                             spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 5 center X                                                       spec       -25  got   -25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 5 center Y                                                       spec         0  got     0.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 6 M nominal diameter                                             spec         5  got     5.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 6 center X                                                       spec        25  got    25.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 hole 6 center Y                                                       spec         0  got    -0.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
+PASS      Block 1 T side step left, seen from the nipple end (+Y)                       spec         8  got     8.0000  +-0.005  [S17 p.166 table (1)]
+PASS      Block 1 right side wall from the center plane, seen from the nipple end (-Y)  spec        22  got    22.0000  +-0.005  [S17 p.166 table (1)] The lowest side face: flush with W/2, no step on this side; drawn, not a printed dimension.
+GAP       Block 1 block_kg (body volume mm3 shown)                                      spec      0.53  got 76409.7971           [S17 p.166 table (1)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted; block end components are approximate envelopes with no material split. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
+PASS      Block 1 K1 front axis count                                                   spec         1  got          1           [S17 p.166 table (1)]
+PASS      Block 1 K1 front                                                              spec      18.8  got    18.8000  +-0.005  [S17 p.166 table (1)]
+PASS      Block 1 K2 front axis count                                                   spec         1  got          1           [S17 p.166 table (1)]
+PASS      Block 1 K2 front                                                              spec         6  got     6.0000  +-0.005  [S17 p.166 table (1)]
+PASS      Block 1 H3 front                                                              spec       8.3  got     8.3000  +-0.005  [S17 p.166 table (1)]
+PASS      Block 1 K1 rear axis count                                                    spec         1  got          1           [S17 p.166 table (1)]
+PASS      Block 1 K1 rear                                                               spec      18.8  got    18.8000  +-0.005  [S17 p.166 table (1)]
+PASS      Block 1 K2 rear axis count                                                    spec         1  got          1           [S17 p.166 table (1)]
+PASS      Block 1 K2 rear                                                               spec         6  got     6.0000  +-0.005  [S17 p.166 table (1)]
+PASS      Block 1 H3 rear                                                               spec       8.3  got     8.3000  +-0.005  [S17 p.166 table (1)]
+PASS      Block 1 G                                                                     spec       5.3  got     5.3000  +-0.005  [S17 p.166 table (1)]
+PASS      Block 1 G front projection                                                    spec       5.3  got     5.3000  +-0.005  [S17 p.166 table (1)]
+PASS      Block 1 H2                                                                    spec       8.3  got     8.3000  +-0.005  [S17 p.166 table (1)]
 67/67 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -80,7 +80,24 @@ def outline(code, pdf, spec):
         origin = (0, (p.block['H']+p.block['H1'])/2)
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         size, origin, paths=paths)
-    return map_diagnostic(result, scales(paths, spec, *size))
+    return mirrored(map_diagnostic(result, scales(paths, spec, *size)))
+
+
+def mirrored(result):
+    """The catalog looks from the grease nipple end (-X), a section on an X plane from +X: the drawing's left is +Y."""
+    ox = result['origin_mm'][0]
+
+    def point(q):
+        return (2*ox - q[0], q[1])
+
+    def segments(items):
+        return [[kind, [point(q) for q in points]] for kind, points in items]
+    result['segments'] = segments(result['segments'])
+    result['all_paths_mm'] = [[op, width, segments(items)] for op, width, items in result['all_paths_mm']]
+    result['clip_mm'] = [point(q) for q in result['clip_mm']]
+    a, b, c, d, e, f = result['raster_transform']
+    result['raster_transform'] = [-a, b, c, d, 2*ox - e, f]
+    return result
 
 
 def dimensions(code, props, drw):

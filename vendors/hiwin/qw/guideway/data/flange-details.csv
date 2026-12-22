@@ -1,0 +1,12 @@
+model,name,value,uncertainty,source,page,status
+QWW17CC,cap_width,49.4,0.1,S130,130,measured
+QWW21CC,cap_width,53.4,0.1,S129,129,derived
+QWW27CC,cap_width,61.4,0.1,S129,129,derived
+QWW35CC,cap_width,99.4,0.1,S130,130,measured
+QWW35CC,center_thread,8,0.1,S130,130,measured
+QWW35CC,center_pocket_d,11,0.1,S130,130,measured
+QWW35CC,center_pocket_end,12,0.1,S130,130,measured
+QWW17CC,edge_chamfer,0.5,0.1,S130,130,measured
+QWW21CC,edge_chamfer,0.5,0.1,S129,129,derived
+QWW27CC,edge_chamfer,0.5,0.1,S129,129,derived
+QWW35CC,edge_chamfer,1,0.25,S130,130,measured
