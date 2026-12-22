@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "31dd5dbd71ac59eaf96dffe9d6ce09cb64e5c8ca"
-sources_hash = "sha256:5aa55646c738fcbdab80e32e2828b9fad99f63a0e95f5faae224b462d75ba82e"
+sources_hash = "sha256:cd673a84490aad49c4f52974fd7d1c5d48d972c08322e838d1225f93ac735793"
 method = "Rendered pages 1428, 1028 and 1025 (pinned sha256 match, no later edition of these files is published) and wrote the letter and availability notes from p.1428 before opening the generator. Compared 464 table cells and 1600 config-row values by script and read the recipe, reader and checker. No geometry was built."
 
 [[row]]
