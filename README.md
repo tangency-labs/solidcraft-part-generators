@@ -82,6 +82,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.1 | Reviewed | 8 | LMU, LMUW |
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.2 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
 | [MISUMI US slit, split counterbored and through-hole shaft collars](vendors/misumi/scs/collar/) | misumi.scs.collar | 0.1.2 | Checked | 200 | SCSG, PSCSG, SSCSG, SCSBN, PSCSBN, … |
+| [MISUMI US stepped shafts and shafts with retaining ring grooves](vendors/misumi/sfa/stepped-shaft/) | misumi.sfa.stepped-shaft | 0.1.0 | Checked | 194 | SFAH, SSFAH, PSFAH, PSSFAH, RSFAH, … |
 | [MISUMI US precision linear shafts](vendors/misumi/sfj/shaft/) | misumi.sfj.shaft | 0.1.3 | Reviewed | 204 | SFPG, SFPH, SSFPG, SSFPH, PSFPG, … |
 | [MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat](vendors/misumi/sfr/rotary-shaft/) | misumi.sfr.rotary-shaft | 0.1.2 | Reviewed | 65 | NSFMR, SFMR, PSFMR, SSFMR, NSFHR, … |
 | [MISUMI shaft holders](vendors/misumi/shf/shaft-holder/) | misumi.shf.shaft-holder | 0.1.1 | Reviewed | 89 | SHST, SHWT |
