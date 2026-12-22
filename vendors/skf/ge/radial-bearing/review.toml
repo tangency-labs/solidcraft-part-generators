@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "3574afbaa5b273813d1b69b84d9e053fc36d83f3"
-sources_hash = "sha256:db4390fbf4655847e0ee9df4130aed41f51a1881d404e56a3b24509d9c1eddf5"
-method = "Rendered printed pages 104, 105, 106, 108, 132 and 133 of the cited PDF (file hash equal to sources.toml) and read the page images. Transcribed the modeled table rows and the designation columns from the images, then compared every cell with bearings.csv, unmodelled.csv and the value lists in sources.toml by script; the dk column was also checked against the PDF text. Letters were followed to their features on the drawings. No geometry was built; the modeled sphere was computed from the recipe's formula."
+commit = "f0edb1c011479a41807f94eaf408d2d7fb609051"
+sources_hash = "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
+method = "Second read, of row 6 (ball diameter dk) as corrected in version 0.1.2. Rendered printed pages 104, 105, 132 and 133 from the cited PDF (sha256 equal to sources.toml), enlarged the drawings on 104 and 132, transcribed dk from the images of 105 and 133, matched each line to its designation on the facing page, and compared it by script with data/bearings.csv, the item text, the 28 recipe rows and the defaults. The recipe's own arc expressions were evaluated for every row to get the ball's center and diameter on both rings. Rows 1 to 5 and 7 keep the verdict and note of the first read of the same day: their items, types.csv, unmodelled.csv and every older column of bearings.csv are byte-identical to that read, and pages 104, 106, 108 and 132 were looked at again. The only text changed here is the clean_room sentence of sources.toml, which still said that the model does not follow dk. No geometry was built."
 
 [[row]]
 id = 1
@@ -33,8 +33,8 @@ note = "types.csv, all 4 rows: the designations, sizes and sliding pairs of the 
 
 [[row]]
 id = 6
-verdict = "corrected"
-note = "Was wrong: the row said dk is not printed. It is printed on the right-hand pages of the same tables, p.105 and p.133. Added dk and dk_page to all 28 rows of bearings.csv and rewrote the row and its citations. dk ends at the largest diameter of the inner ring's ball on the drawing."
+verdict = "agree"
+note = "p.105 (13 rows) and p.133 (15 rows): all 28 dk values match, with the page of each. Where a bore has several lines the first is the modeled GE .. ES or GE .. C row and the others are the sealed or GEH rows (d 20 on p.105: 29, 29, 35.5; d 10 on p.133: 16, 18). The dk lines on pp.104 and 132 end at the crown of the inner ring's ball. The recipe's two arcs, on the inner and on the outer ring, both evaluate to a circle of exactly dk centered on the axis at half of B, in every row. Independent check: the ball's end-face diameter, the root of dk x dk - B x B, equals the printed da max on the same pages within rounding (0.05) in all 28 rows. src/check.py measures dk on the inner ring only."
 
 [[row]]
 id = 7
