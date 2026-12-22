@@ -16,13 +16,13 @@ with (Path(__file__).resolve().parent.parent / 'data/copper-shoulder-sizes.csv')
 
 def catalogue(code):
     """Return an independently cited ordering row; reject unlisted alterations."""
-    from .refusals import refuse_economy
+    from .refusals import NotPrinted, refuse_economy
     normal = code.strip().upper()
     refuse_economy(normal)
     match = re.fullmatch(r'(SHBZ|SHBR|SHFZ|MPGZ)([0-9][0-9A-Z]*)-([1-9][0-9]*)', normal)
     page = '446' if normal.startswith('MPGZ') else '449'
     if not match:
-        raise ValueError('expected SHBZ, SHBR, SHFZ or MPGZ<size>-<L>; no alterations listed on 2019 US p.' + page)
+        raise NotPrinted('expected SHBZ, SHBR, SHFZ or MPGZ<size>-<L>; no alterations listed on 2019 US p.' + page)
     kind, size, length = match.groups()
     row = (COPPER_SIZES if kind == 'MPGZ' else SIZES).get((kind, size))
     if row is None:

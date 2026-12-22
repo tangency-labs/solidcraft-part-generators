@@ -1,6 +1,40 @@
 // D5 straight rotary shafts with a set screw flat (FC, G): MISUMI 2019 US catalog p.854 and p.855.
+fn whole(text) {                        // digits only, no leading zero
+    if text == "" || text.starts_with("0") { return false; }
+    for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
+    true
+}
+fn is_code(kind, rest) {                // rest: <size>-<length>-FC<fc>-G<g>, exactly as printed
+    let parts = rest.split("-");
+    if parts.len() != 4 || !parts[2].starts_with("FC") || !parts[3].starts_with("G") { return false; }
+    if !whole(parts[1]) { return false; }
+    let key = "D" + parts[0];
+    if table("shafts", key, "l_min") == () { return false; }
+    let length = parts[1].parse_int();
+    if length < table("shafts", key, "l_min") || length > table("shafts", key, "l_max") { return false; }
+    let from_end = parts[2].sub_string(2);
+    let flat = parts[3].sub_string(1);
+    if !whole(from_end) || !whole(flat) { return false; }
+    flat.parse_int() <= table("shafts", key, "g_max") && from_end.parse_int() + flat.parse_int() <= length
+}
+fn suggest(kind, rest) {                // the code lacks a hyphen: names every real code with one more; always refuses
+    let names = "";
+    let last = "";
+    for i in 1..rest.len() {
+        let code = rest.sub_string(0, i);
+        code += "-" + rest.sub_string(i);
+        if !is_code(kind, code) { continue; }
+        if names != "" { names += ", "; }
+        names += last;
+        last = kind + code;
+    }
+    if last == "" { refuse("invalid", "`" + kind + rest + "` is not a MISUMI D5 straight rotary shafts with a set screw flat ordering code"); }
+    if names != "" { names += " or "; }
+    refuse("invalid", kind + rest + ": did you mean " + names + last + "?");
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_string();
+    if fields.joined != () { suggest(typ, fields.joined.to_upper()); }
     let size = fields.size_code.to_string();
     let key = "D" + size;
     let page = table("shafts", key, "page").to_string();

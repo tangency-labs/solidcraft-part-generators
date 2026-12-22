@@ -22,3 +22,5 @@ GBN994-2GT-90
 !GBN1000-2GT-60  # longer than the longest printed
 !GBN188-2GT  # no width code
 !GBN0188-2GT-60  # the belt number has no leading zero
+!GBN1882GT-60  # GBN1882GT-60: did you mean GBN188-2GT-60?
+!GBN188-2GT60  # GBN188-2GT60: did you mean GBN188-2GT-60?

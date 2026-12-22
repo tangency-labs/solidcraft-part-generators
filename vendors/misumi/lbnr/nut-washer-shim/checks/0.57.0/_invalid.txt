@@ -9,3 +9,5 @@ CIMRS5-10-0.4	CIMRS5-10-0.4: thickness 0.4 mm is not listed (2019 US catalog p.2
 CIMRS6-5-0.5	CIMRS6-5: D 5 mm is not listed for d 6 mm (2019 US catalog p.2346); listed: 8, 9, 10, 12, 13, 14, 15, 16, 18
 CIMR3-6-0.05	CIMR3-6-0.05: thickness 0.05 mm is not listed (2019 US catalog p.2346); listed: 0.1, 0.2, 0.3, 0.5, 1.0
 CIMRS7-10-0.5	CIMRS7: not offered here; this generator models CIMRS in d 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 22, 25, 28, 30, 35, 40 or 45 mm (2019 US catalog p.2346)
+CIMRS36-0.5	CIMRS36-0.5: did you mean CIMRS3-6-0.5?
+CIMRS3-60.5	CIMRS3-60.5: did you mean CIMRS3-6-0.5?

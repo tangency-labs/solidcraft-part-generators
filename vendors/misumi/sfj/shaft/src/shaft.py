@@ -4,6 +4,7 @@ from pathlib import Path
 from decimal import Decimal
 import csv
 import re
+from runtime import hyphen
 DATA = Path(__file__).resolve().parent.parent / 'data'
 def read(name):
     with (DATA / name).open(newline='') as stream:
@@ -19,6 +20,9 @@ TAP = {r['key']: r for r in read('tap.csv')}
 THREADS = {r['key']: r for r in read('threads.csv')}
 STEP = {r['key']: r for r in read('step.csv')}
 STEP_TYPES = {r['key']: r for r in read('step-types.csv')}
+class NotPrinted(ValueError):
+    """The code is not written as the catalog prints it, or an option is unknown; one more hyphen may make it a real code."""
+
 @dataclass(frozen=True)
 class Shaft:
     code: str
@@ -66,6 +70,7 @@ def spec_for(typ, size):
     return spec
 
 WHOLE = r'(?:0|[1-9][0-9]*)'    # a 1 mm step value as the catalog writes it: no leading zero, no decimals
+PLAIN = re.compile('[0-9.]+')     # a thread size; other text has a second alteration joined to it
 WSC_CONFLICT = ('CONFLICT: US pp.203, 209 print WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; '
                 'WSC not modeled pending source clarification')
 
@@ -90,15 +95,15 @@ def parse_tapped(code, typ, base, family, size, length, rest):
     second = bool(parts) and re.fullmatch(r'N[0-9A-Z.]{1,8}', parts[0]) is not None
     if second:
         threads.append(parts.pop(0)[1:])
-    if both and not second:
-        raise ValueError('both ends tapped types require M and N (US pp.208-211)')
+    if both and not second:       # M5N4: the hyphen before N is missing
+        raise (ValueError if PLAIN.fullmatch(threads[0]) else NotPrinted)('both ends tapped types require M and N (US pp.208-211)')
     if second and not both:
         raise ValueError('one end tapped types take M only (US pp.204-207)')
     if both and threads[1].startswith(('D', 'SC')):
         raise ValueError(changed)
     for thread in threads:
         if thread not in row['m_options'].split('|'):
-            raise ValueError(f'M{thread} is not in the thread selection for {family}{size} (US pp.204-211)')
+            raise (ValueError if PLAIN.fullmatch(thread) else NotPrinted)(f'M{thread} is not in the thread selection for {family}{size} (US pp.204-211)')
         if TYPES[base]['tolerance'] == 'h5' and row['m_g6_only'] == thread:
             raise ValueError(f'M{thread} applies to g6 diameter tolerance only (US p.204 note)')
     precision, sc = False, None
@@ -116,7 +121,7 @@ def parse_tapped(code, typ, base, family, size, length, rest):
         elif family == 'W' and option.startswith('WSC'):    # pp.205, 207 and 211 offer no WSC
             raise ValueError(WSC_CONFLICT)
         else:
-            raise ValueError('alteration not modeled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)')
+            raise NotPrinted('alteration not modeled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)')
     if flat and sc is None:
         raise ValueError('wrench flat types require SC (US pp.206, 210)')
     value = Decimal(length)
@@ -147,7 +152,7 @@ def parse_stepped(code, typ, size, rest):
     if not match and '-MD' in rest:
         raise ValueError('thread alteration MD is not modeled (US pp.249, 253)')
     if not match:
-        raise ValueError(f'stepped types are ordered L-F-P-M{"-T" if family == "PH" else ""}-SC[-LKC] ({src}); F, P, T and SC in 1 mm increments')
+        raise NotPrinted(f'stepped types are ordered L-F-P-M{"-T" if family == "PH" else ""}-SC[-LKC] ({src}); F, P, T and SC in 1 mm increments')
     length, f, p, thread, t, sc, alt = match.groups()
     row = STEP.get(family + size)
     if row is None:
@@ -160,7 +165,7 @@ def parse_stepped(code, typ, size, rest):
     precision = False
     for option in [] if alt is None else alt.split('-'):
         if option != 'LKC':
-            raise ValueError('alteration not modeled for stepped shafts; only LKC (US pp.249, 253)')
+            raise NotPrinted('alteration not modeled for stepped shafts; only LKC (US pp.249, 253)')
         if precision:
             raise ValueError('duplicate LKC')
         precision = True
@@ -212,7 +217,7 @@ def straight_options(alt):
     for option in options:
         match = re.fullmatch(r'(LKC)|(WFC|FC|SC|A|E)([0-9][0-9.]*)', option)
         if not match:
-            raise ValueError('alteration not modeled; only LKC, SC, FC-A and WFC-A-E are supported (US p.203)')
+            raise NotPrinted('alteration not modeled; only LKC, SC, FC-A and WFC-A-E are supported (US p.203)')
         letters, value = match[1] or match[2], match[3]
         if letters in found:
             raise ValueError('duplicate alteration')
@@ -269,6 +274,9 @@ def parse_straight(code, typ, size, length, alt):
     return Shaft(code, typ, size, float(value), precision, flat_at, cut, start, end)
 
 def parse(code, **opts):
+    return hyphen.parse(code, read_code, NotPrinted)
+
+def read_code(code):
     code = code.strip().upper()
     if code.startswith(('E-', 'C-')):
         row = REFUSALS.get(code, {})
@@ -281,7 +289,7 @@ def parse(code, **opts):
         raise ValueError('valid type, not modeled')
     match = re.fullmatch(r'([A-Z]+)([0-9]+)-([0-9]+(?:\.[0-9]+)?)(?:-(.*))?', code)
     if not match:
-        raise ValueError('expected TYPEdiameter-length[-LKC]')
+        raise NotPrinted('expected TYPEdiameter-length[-LKC]')
     typ, size, length, alt = match.groups()
     if typ in STEP_TYPES:
         return parse_stepped(code, typ, size, length + ('' if alt is None else '-' + alt))
