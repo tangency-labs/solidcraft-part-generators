@@ -3608,6 +3608,73 @@
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
+  },
+  {
+   "id": "misumi.afbd.idler",
+   "name": "MISUMI smooth idlers with bearings (AFBD, and AFDF with flanges, with their B, M and S types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Smooth idler",
+    "Idler pulley with bearing",
+    "Backside idler",
+    "Belt tension roller",
+    "AFBD",
+    "AFDF"
+   ],
+   "keywords": [
+    "idler",
+    "smooth idler",
+    "flat idler",
+    "flanged idler",
+    "backside tension",
+    "belt idler",
+    "idler with bearing",
+    "timing belt"
+   ],
+   "prefixes": [
+    "AFBD",
+    "BFBD",
+    "MFBD",
+    "SFBD",
+    "AFDF",
+    "BFDF",
+    "MFDF",
+    "SFDF",
+    "TPBSN",
+    "TPCFN"
+   ],
+   "valid_codes": 92,
+   "matches": [
+    {
+     "id": "smooth-idler",
+     "generator": "smooth-idler",
+     "pattern": "^(?P<type>[ABMS]F(?:BD|DF))(?P<width>\\d{1,2}(?:\\.5)?)-(?P<nominal>\\d{2}W?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "width_code": "{width}",
+      "nominal": "{nominal}"
+     },
+     "examples": [
+      "AFBD9-20",
+      "AFBD11-15",
+      "AFDF26-40W",
+      "SFDF11.5-25"
+     ],
+     "negative_examples": [
+      "AFBD9",
+      "AFBD920",
+      "TPBSN38-15"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/afbd/idler",
+   "level": "Reviewed",
+   "sources_hash": "sha256:cd673a84490aad49c4f52974fd7d1c5d48d972c08322e838d1225f93ac735793"
   }
  ]
 }
