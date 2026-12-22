@@ -1,7 +1,17 @@
 E-SHSTM8-25	`E-SHSTM8-25` is not a MISUMI SHST dowel slit support ordering code
-SHSTB8-11	SHSTB8-11: valid type, not modeled
-SHSTBH8-40.1	SHSTBH8-40.1: valid type, not modeled
-SHSTB8-25-TAP	Use type+D-H; no alterations supported
+SHSTB8-11	H must be a printed selectable height for SHSTB8 in the 2019 US p.307 table
+SHSTBH8-40.1	H outside the printed configurable range (0.1 mm increments)
+SHSTB8-25-TAP	Order SHST or SHWT type and D, then -H; alterations are not supported
 SHA10	`SHA10` is not a MISUMI SHST dowel slit support ordering code
-SHSTBN18-30	SHSTBN18-30: valid type, not modeled
-SHWTB15-20	D must be a size in the 2019 US p.308 table
+SHSTBN18-30	D must be a size in the 2019 US p.307 table for SHSTBN
+SHWTB15-20	D must be a size in the 2019 US p.308 table for SHWTB
+SHSTB8-025	D and H must be plain numbers without signs, exponents or leading zeros; H has at most one decimal digit
+SHSTB8-25.0	H must be a printed selectable height for SHSTB8 in the 2019 US p.307 table
+SHSTBH8-25.05	D and H must be plain numbers without signs, exponents or leading zeros; H has at most one decimal digit
+SHSTAK8-20	SHSTAK is not a type in the 2019 US p.307 table
+SHSTBK5-15	D must be a size in the 2019 US p.307 table for SHSTBK
+SHSTBK8-10	H must be a printed selectable height for SHSTBK8 in the 2019 US p.307 table
+SHWTD8-20	SHWTD is not a type in the 2019 US p.308 table
+SHWTBK8-20	SHWTBK is not a type in the 2019 US p.308 table
+SHWTB8-25-TAP	Order SHST or SHWT type and D, then -H; alterations are not supported
+SHSTBCL20-30-M	SHSTBCL20-30-M: valid type, not modeled (2019 US p.313)
