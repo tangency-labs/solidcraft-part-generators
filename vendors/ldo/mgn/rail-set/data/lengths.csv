@@ -4,4 +4,7 @@ SLR,9,H,350,Z0,S3,Voron Trident 300 BOM Rev D; Voron 2.4 300 BOM Rev D,published
 SLR,9,H,400,Z0,S3,Voron 2.4 350 BOM Rev D,published
 SLR,12,H,300,Z1,S3,Voron Trident 250 BOM Rev D; Switchwire BOM Rev C (no preload printed),published
 SLR,12,H,350,Z1,S3,Voron Trident 300 BOM Rev D; Voron 2.4 300 BOM Rev D,published
+SLR,12,H,350,Z0,S3,Voron 2.4 300 BOM Rev C (October),published
+SLR,9,C,227,Z1,S4,Positron V3.2 BOM,published
+SLR,12,C,235,Z1,S4,Positron V3.2 BOM,published
 SLR,12,H,400,Z1,S3,Voron 2.4 350 BOM Rev D,published

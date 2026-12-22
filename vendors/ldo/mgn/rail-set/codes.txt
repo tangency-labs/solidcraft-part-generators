@@ -4,6 +4,10 @@
 SLR9H-1R-450
 SLR9H-1R-240Z0
 
+# LDO's Positron V3.2 bill of materials: stainless rails with a C carriage (S4).
+SLR9C-1R-227Z1
+SLR12C-1R-235Z1
+
 # LDO kit BOM codes and lengths (S3).
 LDO-SLR9H-1R-300Z0
 LDO-SLR9H-1R-350Z0
@@ -11,6 +15,7 @@ LDO-SLR9H-1R-400Z0
 LDO-SLR12H-1R-300Z1
 LDO-SLR12H-1R-350Z1
 LDO-SLR12H-1R-400Z1
+LDO-SLR12H-350Z0
 LDO-SLR12H-300
 
 # The drawings' own MGN rails and carriages (S1, S2).
@@ -20,14 +25,16 @@ LDO-MGN12H-1R-400
 LDO-MGN12C-1R-150
 
 # Refusals.
-!SLR7H-1R-150Z0  # SLR7H: LDO publishes drawings for MGN9 and MGN12, C and H carriages only
-!SLR15H-1R-300  # SLR15H: LDO publishes drawings for MGN9 and MGN12, C and H carriages only
-!SLR9C-1R-300  # LDO lists its stainless SLR rails with H carriages only
-!SLR9H-2R-450  # LDO lists one carriage per rail (1R)
+!SLR7H-1R-150Z0  # SLR7H is not modeled: this generator is built from LDO's MGN9 and MGN12 drawings
+!SLR15H-1R-300  # SLR15H is not modeled: this generator is built from LDO's MGN9 and MGN12 drawings
+!LDO-SLR15C-2R-250Z1  # SLR15C is not modeled: this generator is built from LDO's MGN9 and MGN12 drawings
+!SLRW9C-1R-257Z1  # SLRW9C: LDO's wide SLRW rails are not modeled
+!SLR9H-2R-450  # LDO lists its size 9 and 12 rails with one carriage (1R)
 !SLR12H-1R-300Z2  # LDO names preload Z0 or Z1 on SLR rails only; the MGN drawings print one light-clearance preload
 !SLR9H-1R-1300  # this generator builds SLR9 rails up to 1200 mm; LDO prints no maximum
 !SLR12H-1R-2100  # this generator builds SLR12 rails up to 2000 mm; LDO prints no maximum
 !SLR9H-1R-30  # the carriage is longer than the rail
 !LDO-MGN9H-1R-300Z0  # LDO names preload Z0 or Z1 on SLR rails only; the MGN drawings print one light-clearance preload
-!LDO-MGN7H-1R-150  # MGN7H: LDO publishes drawings for MGN9 and MGN12, C and H carriages only
+!LDO-MGN7H-1R-150  # MGN7H is not modeled: this generator is built from LDO's MGN9 and MGN12 drawings
 !SLR9H-1R-450 caps  # the LDO drawings show no bolt caps
+!SLR9H-1R-0450  # LDO rail code: invalid code 'SLR9H-1R-0450'; expected e.g. SLR9H-1R-450, SLR12H-1R-400Z1 or LDO-MGN9C-1R-300
