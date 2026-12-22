@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "21e2adeaf978337d74f7ca9d3bd42f4d6bc40243"
-sources_hash = "sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456dee71b"
-method = "Rendered the cited pages 173, 174, 179, 182, 183, 184 and 185 of the cited PDF and read the page images; compared every data cell with the printed tables by eye, and again with tools/table-check (text layer). Measured the size 35 end views on pp.183-185 from the PDF line coordinates (1.0353, 1.0084 and 1.0024 pt per mm) and laid every rail and channel vertex and edge on the drawn lines. Recomputed the channel offset for all sizes. The catalog draws the end view at one size only, so the shape at other sizes is scaled, not read. No model was built. A later reading, by an AI reviewer who made neither the generator nor the 0.2.0 change, took rows 79, 80, 81 and 84: the end views of pp.183-185 were read and measured on the page vectors, with left and right as seen looking at the grease nipple end, before the data, recipe or checker were opened; the placement in the crg-block recipe and checker was then followed by reading them. Also read: the changed note of row 35. No model was built."
+commit = "11d2c03e735819019eb6d48052e6b84c317edae3"
+sources_hash = "sha256:807d151e7f540635a04fe4469dd4856719e418b2cf20f369af14f62c6f2e91ac"
+method = "Rendered the cited pages 173, 174, 179, 182, 183, 184 and 185 of the cited PDF and read the page images; compared every data cell with the printed tables by eye, and again with tools/table-check (text layer). Measured the size 35 end views on pp.183-185 from the PDF line coordinates (1.0353, 1.0084 and 1.0024 pt per mm) and laid every rail and channel vertex and edge on the drawn lines. Recomputed the channel offset for all sizes. The catalog draws the end view at one size only, so the shape at other sizes is scaled, not read. No model was built. A later reading, by an AI reviewer who made neither the generator nor the 0.2.0 change, took rows 79, 80, 81 and 84: the end views of pp.183-185 were read and measured on the page vectors, with left and right as seen looking at the grease nipple end, before the data, recipe or checker were opened; the placement in the crg-block recipe and checker was then followed by reading them. Also read: the changed note of row 35. No model was built. A later reading of pp.183-185 by the same later reviewer took rows 80, 81 and 85, with the values written down from the page before the data was opened, and evaluated the crg-block body section for CRGH35, CRGL35 and CRGW35. No model was built."
 
 [[row]]
 id = 1
@@ -403,13 +403,13 @@ note = "The list of what is approximate is complete for what this row names. The
 
 [[row]]
 id = 80
-verdict = "disagree"
-note = "The values agree (size 35: upper corners 1.5, 1.5 and 1.8 mm; right bottom chamfer 1.5 x 1.5, left 1.0 x 1.0 to the set-in wall; CRGW flange underside 12.46 mm), but the model has them mirrored. Seen from the grease nipple end (the catalog end views), the 1.0 mm chamfer and the set-in wall are on the LEFT. The nipple of the model is at -X, so the viewer's left is +Y; crg-block puts them at -Y, the viewer's right, and the checker does the same. Also the CRGW LEFT underside chamfer is drawn 12.0 x 12.0 from the set-in wall (starts 18.46 mm above the base), the model starts it at 18.96, 0.50 mm off and above half a stroke; DRAWINGS.md says so, this note does not."
+verdict = "agree"
+note = "pp.183-185 end views, seen from the grease nipple end: upper corners 1.5, 1.5 and 1.8 mm on both sides; bottom chamfer 1.5 x 1.5 on the right and 1.0 x 1.0 to the set-in wall on the left; CRGW flange underside chamfer 12.46 x 12.46 on the right and 11.96 x 11.96 on the left. The recipe body section puts each on the drawn side: nipple at -X, left = +Y."
 
 [[row]]
 id = 81
-verdict = "disagree"
-note = "The values agree: below the step the LEFT wall is set in 0.5 mm and the RIGHT wall is flush on pp.183, 184 and 185, as seen looking at the grease nipple end. The model has this mirrored: its nipple is at -X, so the viewer's left is +Y, and crg-block sets in the -Y wall and leaves +Y flush. check.py calls -Y left, so it passes the mirrored block. The note's 'Left wall Y=-34.5' is the same reading. No number changed here."
+verdict = "agree"
+note = "pp.183-185, seen from the grease nipple end: right wall flush with W/2, left wall 0.5 mm inside below the step. The body section sets in +Y and keeps -Y flush."
 
 [[row]]
 id = 82
@@ -425,3 +425,8 @@ note = "p.185: the roof line joined to the channel flanks is at 31.10 mm, which 
 id = 84
 verdict = "agree"
 note = "p.185 end view at 1.0024 pt/mm: M10 thread drawn to 7.8 mm below the top, then walls 14.0 mm apart down to 15.8 mm, for the two center-row holes. The checker reads the flat pocket ceiling and the pocket radius from the built faces. The row note says the drawing does not show what closes the pocket: the side view has a dashed line at that depth along the whole body and the end view one 15.0 mm wide, which may be a shallow groove in the channel roof; the model does not have it."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "pp.183-185: the left line runs 0.5 mm in over 0.5 mm down, Z 43 to 42.5 on p.183 and p.184, 36 to 35.5 on p.185. left-step.csv gives those heights at size 35, and the readers send ls and ld that put the body section on them for CRGH35, CRGL35 and CRGW35."
