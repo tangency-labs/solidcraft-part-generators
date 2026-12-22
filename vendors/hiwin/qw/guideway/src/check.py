@@ -12,6 +12,8 @@ from .catalogue import BLOCK_PATTERNS, DIMENSIONS, read
 TOL = .005
 # Drawn, not printed: measured on the vector end views, each value with its own uncertainty.
 DETAILS = {(r['model'], r['name']): r for r in read('flange-details.csv')}
+# Height above the rail base where the bottom chamfer of the square block's side walls starts (drawn, pp.129).
+CHAMFER_FOOT = {r['key']: r for r in read('sections.csv') if r['kind'] == 'block' and r['name'] == 's_p2z'}
 
 
 def require_supported(part):
@@ -334,10 +336,23 @@ def evaluate_block(part, measurement, faces, nipple=None):
         if not flange:
             rows.num(f'l thread depth {i+1}', float(spec['M'].split('x')[1]),
                      depths[0] if depths else None, TOL, source)
+    # Left and right are as seen from the grease nipple end. The nipple is at -Y, so the viewer's left is -X and the right is +X.
+    # Only the left wall steps in below T; the right one stays at W/2 down to its bottom chamfer.
     for side, sign in [('left', -1), ('right', 1)]:
         depth = side_depth(faces, lo, hi, sign) if ok else None
-        rows.num('T side ' + side, float(spec['T']), depth, TOL, source,
-                 'Top face to lower edge of full-width side face, away from bores')
+        if sign < 0:
+            rows.num('T side left, seen from the nipple end (-X)', float(spec['T']), depth, TOL, source,
+                     'Top face to lower edge of full-width side face, away from bores')
+        else:
+            if flange:
+                drawn = DETAILS[part.model, 'edge_chamfer']
+                reach = float(spec['T1']) - float(drawn['value'])
+            else:
+                drawn = CHAMFER_FOOT[part.model]
+                reach = float(spec['H']) - float(drawn['value'])
+            rows.num('right side flush with W/2, seen from the nipple end (+X)', reach, depth, TOL,
+                     f"{drawn['source']} p.{drawn['page']}",
+                     'Top face to lower edge of the full-width side face: no step at T on this side; drawn, not a printed dimension')
         if flange:
             underside = side_underside(faces, lo, hi, sign) if ok else None
             rows.num('T1 underside ' + side, float(spec['T1']), underside, TOL, source)

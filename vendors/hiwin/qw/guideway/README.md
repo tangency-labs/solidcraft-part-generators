@@ -24,7 +24,8 @@ the rail.
   two rows WB apart, with equal end distances (p.128, Eq. 2.3).
 - Block: the drawn end outline, the mounting holes (nominal diameter and square thread depth l; side height T and flange underside T1
   and a clearance for bolts from below on flange blocks), end-cap joints L1 apart, top ports (K1, except size 17), side screw holes (K2, H3) and the
-  grease fitting stub (G, H2).
+  grease fitting stub (G, H2). Seen from the grease nipple end, only the left side wall steps in below T (-X of the
+  model); the right one (+X) is flush with W/2, on flange blocks with a 0.5 mm chamfer at the lower flange edge.
 - Rail with blocks: the same two, with the blocks spaced by equal gaps. The spacing is a display choice.
   Assembly H and H1 are also checked relative to the measured rail base, so a displaced rail cannot
   pass solely because the block remains at its absolute design height.
@@ -46,8 +47,10 @@ The installation limits on p.127 describe the mating support, not this part.
 A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape
 (`docs/designs.md`, "Shape revisions"). `qw-block` and `qw-assembly`:
 
-- 1: as first released; the wide flange of QWW blocks runs over the whole length L.
+- 1: as first released; the wide flange of QWW blocks runs over the whole length L, and both side walls step in below T.
 - 2 (0.2.0): the wide flange ends with the steel body, L1; the end caps have the drawn width, and the side screw holes sit in them.
+  Since 0.2.1 the revision also draws the side walls as pp.129-130 do: the step is on the left side only, seen from the grease
+  nipple end, and the right wall is flush.
 
 One correction is not tied to a revision. The center-row holes of QWW35CC had a thread 14 mm deep; since 0.2.0 it is 8 mm deep with a wider
 pocket below. A block saved earlier gets this when its link is updated, because a screw chosen for the deeper hole bottoms out before it
@@ -55,7 +58,8 @@ clamps. Check the length of the screws you chose for these holes.
 
 ## Declared gaps
 
-- T is the top-to-side-step distance on both sides. T1 is top to flange underside. Neither is a blind hole depth.
+- T is the top-to-side-step distance of the left wall, seen from the grease nipple end; the right wall has no step. T1 is top
+  to flange underside. Neither is a blind hole depth.
 - Outer flange holes pass through to T1; middle holes are blind. The table prints no flange hole depth. The middle holes of QWW35CC are
   measured from the drawing. Those of QWW21CC and QWW27CC are modeled as deep as the outer holes and may be too deep: check the screw length
   on the real block.

@@ -4681,3 +4681,12 @@ status = "derived"
 source = ["S129"]
 page = "129, cap of the square block of the same size"
 note = "The flange view on p.130 is drawn at size 35 only. The drawn cap of the square block of the same size is used; not a printed dimension."
+
+[[dimension]]
+id = 524
+item = "Side walls of the block section, seen from the grease nipple end: the left wall steps in below T, the right one is flush with W/2; QWW right flange edge chamfer, mm (data/flange-details.csv)"
+value = "0.5"
+status = "measured"
+source = ["S129", "S130"]
+page = "129 and 130, front views"
+note = "Vector outline of the front views: the left side line jogs in below T (0.3 mm on the drawn QWH sizes, rounded at the flange edge of QWW blocks), the right side line runs straight from the top chamfer to the bottom chamfer. The flange edge chamfer on the right is as large as the top one, 0.5 mm at the scale of the view. The step depth itself is the drawn section (data/sections.csv s_e2x). Drawn, not printed dimensions."

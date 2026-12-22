@@ -209,21 +209,20 @@ jobs:
             tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --corrected-now --saved-change -2141.938
           done
           tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code CRGW35CC2R440ZAPII+CS --corrected-now --saved-change -4283.876
-      - name: QWW blocks keep their wide end caps, new input gets the drawn ones, and QWW35, WEW17 and WEW27 get the measured center holes on a link update
+      - name: QW blocks keep their end caps and side walls, new input gets the drawn ones, and QWW35, WEW17 and WEW27 get the measured center holes on a link update
         env:
           QW_013: 005a1eab39d2d9f3613f10f4ecf815a7961462d1   # hiwin.qw.guideway/v0.1.3
           WE_016: 005a1eab39d2d9f3613f10f4ecf815a7961462d1   # hiwin.we.guideway/v0.1.6
         run: |
           qw=vendors/hiwin/qw/guideway/parametric we=vendors/hiwin/we/guideway/parametric/we-carriage
-          for code in QWW17CCZAC QWW21CCZAC QWW27CCZAC; do
+          for code in QWW17CCZAC QWW21CCZAC QWW27CCZAC QWH17CAZAC QWH27CAZAC QWH35CAZAC; do
             tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code "$code" --new-shape
           done
-          tools/rebuild-check "$qw/qw-assembly" --old-ref "$QW_013" --code QWW21CC2R380ZAUP --new-shape
+          for code in QWW21CC2R380ZAUP QWH27CA2R460Z0P; do
+            tools/rebuild-check "$qw/qw-assembly" --old-ref "$QW_013" --code "$code" --new-shape
+          done
           # two holes: 8 mm wide to 14 and 6.8 to 15 mm deep before; 8 mm wide to 8 and 11 to 12 mm deep now
           tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code QWW35CCZAC --corrected-now --saved-change -84.446
-          for code in QWH17CAZAC QWH35CAZAC; do
-            tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code "$code"
-          done
           for code in WEW17CCZ0H+ZZ WEW27CCZ0H+ZZ WEW17CC2R1000ZBUPII+KK+RC; do
             tools/rebuild-check "$we" --old-ref "$WE_016" --code "$code" --corrected-now
           done

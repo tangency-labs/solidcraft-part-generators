@@ -56,8 +56,13 @@ def values_for(model, design):
     return values
 
 
-def profile(design, sketch, values):
+def profile(design, sketch, values, revision=2):
+    """The sketch as (X, Z) points at one shape revision; X grows to the right as seen from the grease nipple end."""
     cmds = commands(design)
+    values = dict(values, shape_revision=revision)
+    for name, spec in parameters(design).items():
+        if name not in values and spec.get('unit') != 'text':
+            values[name] = number(spec['expression'], values)
     at = next(i for i, c in enumerate(cmds) if c['command'] == 'sketch.create' and c['params']['name'] == sketch)
     line = cmds[at + 1]['params']
     assert line['closed']
@@ -160,10 +165,12 @@ class RecipeTests(unittest.TestCase):
             self.assertGreater(v['side_depth'], 0)
             self.assertGreater(v['block_width']/2-v['s_e2x'], 0)
             self.assertLess(v['side_depth'], v['assembly_height']-v['block_base'])
-            points = profile(design, 'BlockSection', v)
-            self.assertTrue(any(abs(abs(x)-v['block_width']/2)<1e-6
-                                and abs(z-(v['assembly_height']-v['side_depth']))<1e-6
-                                for x,z in points))
+            # seen from the grease nipple end only the left wall (-X) steps in below T; released parts have the step on both
+            step = (v['block_width']/2, v['assembly_height']-v['side_depth'])
+            for revision, signs in ((1, (-1, 1)), (2, (-1,))):
+                points = profile(design, 'BlockSection', v, revision)
+                for sign in signs:
+                    self.assertTrue(any(abs(x-sign*step[0]) < 1e-6 and abs(z-step[1]) < 1e-6 for x, z in points))
 
     def test_holes_stay_inside_the_block_and_clear_of_the_rail(self):
         for model in MODELS:
@@ -254,7 +261,7 @@ class RecipeTests(unittest.TestCase):
                               if c['command'] == 'config.row' for k in c['params']['values']
                               if k.startswith('param:')}
                 # these follow from the others in the recipe itself, so a saved part gets them too; side_d is 3 in every row, the recipe's default
-                derived = {'cap_width', 'side_face', 'center_thread', 'center_pocket_d', 'center_pocket_end', 'side_d'}
+                derived = {'cap_width', 'side_face', 'center_thread', 'center_pocket_d', 'center_pocket_end', 'side_d', 'out_r', 'lip_z', 'edge_r'}
                 self.assertEqual(declared - assigned - configured, derived)
                 self.assertEqual(float(parameters(design)['side_d']['expression']), 3)
                 self.assertEqual({float(r['side_d']) for r in table(design, 'blocks').values()}, {3.0})

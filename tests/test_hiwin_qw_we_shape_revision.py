@@ -95,6 +95,24 @@ class Corrected(unittest.TestCase):
                     left = new['CapSideFrontLeft']['corner'][0] + new['CapSideFrontLeft']['length']
                     self.assertAlmostEqual(right - left, want[model, 'cap_width'], places=6)
 
+    def test_the_right_wall_is_flush_from_revision_2_on_and_nothing_else_of_the_section_moves(self):
+        """Seen from the grease nipple end (-Y) right is +X. pp.129-130: the right side has no step."""
+        for design, model in itertools.product(QW_RELEASED, qw.MODELS):
+            with self.subTest(design=design, model=model):
+                v = qw.values_for(model, design)
+                old, new = (qw.profile(design, 'BlockSection', v, revision) for revision in (1, 2))
+                self.assertEqual(old[:12], new[:12])                       # the left side, as released
+                half = v['block_width']/2
+                self.assertEqual(max(x for x, z in new), half)
+                if model.startswith('QWH'):
+                    self.assertEqual({x for x, z in new[18:23]}, {half})
+                    self.assertAlmostEqual(new[23][0], half - (v['s_p2x'] - v['s_p3x']))
+                    self.assertEqual([z for x, z in old[19:]], [z for x, z in new[19:]])
+                else:                                                      # a 0.5 chamfer at the flange edge, then the underside
+                    floor = v['assembly_height'] - v['ear']
+                    self.assertEqual((new[18], new[19]), ((half, floor + .5), (half - .5, floor)))
+                    self.assertEqual(old[20:], new[20:])
+
     def test_qww35_gets_the_measured_center_holes_in_both_revisions(self):
         want = data('qw/guideway/data/flange-details.csv')
         for design, model, revision in itertools.product(QW_RELEASED, qw.MODELS, (1, 2)):
