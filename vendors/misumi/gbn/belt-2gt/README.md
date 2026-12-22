@@ -43,5 +43,7 @@ The 3GT belts on the same page, every other MISUMI belt and any belt the page do
 edition MISUMI serves as a text PDF; its current product pages are script-rendered without table text.
 
 - **0.1.1, changed:** a belt number with a leading zero (`GBN0188-2GT-60`) is refused by the checker as SolidCraft already refused it.
+- **0.1.2, changed:** a code that lacks one hyphen is refused with the code it stands for (`GBN1882GT-60: did you mean GBN188-2GT-60?`), in the same
+  words from SolidCraft and the checker. No accepted code changed.
 
 Not made, endorsed or checked by MISUMI.

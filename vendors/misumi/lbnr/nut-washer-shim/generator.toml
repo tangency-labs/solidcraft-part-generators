@@ -1,6 +1,6 @@
 id = "misumi.lbnr.nut-washer-shim"
 name = "MISUMI hex nuts, flat washers and shim rings"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "SLBNR3"

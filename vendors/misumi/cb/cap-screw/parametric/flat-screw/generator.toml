@@ -8,9 +8,16 @@ model = "flat-screw.sc"
 part_type = { type = "choice", values = ["FB", "SFB", "PACK-SFB"] }
 size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
 length = { type = "int", min = 1, max = 999 }
+joined = { type = "text", min = 2, max = 5, escape = "[0-9]" }
 
 [[template]]
 pattern = '{part_type}{size_code}\-{length}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = 'PACKSFB{size_code}\-{length}'
 
 [rows."FB4"]
 source = "S2"

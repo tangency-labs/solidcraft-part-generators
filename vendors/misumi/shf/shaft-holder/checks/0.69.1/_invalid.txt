@@ -14,4 +14,4 @@ SHSTBK8-10	H must be a printed selectable height for SHSTBK8 in the 2019 US p.30
 SHWTD8-20	SHWTD is not a type in the 2019 US p.308 table
 SHWTBK8-20	SHWTBK is not a type in the 2019 US p.308 table
 SHWTB8-25-TAP	Order SHST or SHWT type and D, then -H; alterations are not supported
-SHSTBCL20-30-M	SHSTBCL20-30-M: valid type, not modeled (2019 US p.313)
+SHSTBCL20-30-M	SHSTBCL20-30-M: valid type, not modeled (2019 US p.312)

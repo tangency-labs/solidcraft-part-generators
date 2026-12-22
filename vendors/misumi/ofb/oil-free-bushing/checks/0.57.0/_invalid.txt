@@ -9,3 +9,5 @@ MPGZ16-20-T	`MPGZ16-20-T` is not a MISUMI US bronze oil-free bushings ordering c
 MPTP6-20	MPTP6: L must be one of 15 mm (2019 US p.447)
 MPTNP35-50	MPTNP35: size not listed on 2019 US p.447
 MPTP12-25-T	`MPTP12-25-T` is not a MISUMI US bronze oil-free bushings ordering code
+MPTZ1020	MPTZ1020: did you mean MPTZ10-20?
+MPBZ20A9	MPBZ20A9: did you mean MPBZ20A-9?

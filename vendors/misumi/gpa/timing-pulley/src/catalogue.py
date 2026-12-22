@@ -13,6 +13,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from runtime import hyphen
 from runtime.table import read_csv, num
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -20,6 +21,10 @@ PULLEYS = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / 
 WIDTHS = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "widths.csv")}
 CODE = re.compile(r"^GPA(\d+)GT2(\d+)-([A-Z])-H([1-9]\d*)$", re.I)
 PAGE = "1340"
+
+
+class NotPrinted(ValueError):
+    """The code is not written as the catalog prints it; one more hyphen may make it a real code."""
 
 
 @dataclass
@@ -54,9 +59,13 @@ def teeth_text() -> str:
 def parse(code: str, **opts) -> Pulley:
     if opts:
         raise ValueError("MISUMI GPA pulleys have no order options")
+    return hyphen.parse(code, read_code, NotPrinted)
+
+
+def read_code(code: str) -> Pulley:
     m = CODE.match(code.strip())
     if not m:
-        raise ValueError(f"MISUMI GPA pulley: invalid code {code!r}; expected e.g. GPA20GT2060-A-H5")
+        raise NotPrinted(f"MISUMI GPA pulley: invalid code {code!r}; expected e.g. GPA20GT2060-A-H5")
     teeth, width, shape, bore = m[1], m[2], m[3].upper(), str(int(m[4]))
     name = f"GPA{teeth}GT2{width}-{shape}-H{bore}"
     wkey = "GT2" + width

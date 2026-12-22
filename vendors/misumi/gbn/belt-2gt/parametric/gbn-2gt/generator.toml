@@ -7,9 +7,13 @@ model = "gbn-2gt.sc"
 [parameters]
 belt_len = { type = "int", min = 1, max = 9999 }
 width = { type = "choice", values = ["40", "60", "90"] }
+joined = { type = "text", min = 5, max = 12, escape = "[A-Za-z0-9-]" }
 
 [[template]]
 pattern = 'GBN{belt_len}\-2GT\-{width}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = 'GBN{joined}'
 
 [rows."W40"]
 source = "S1"

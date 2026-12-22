@@ -57,5 +57,7 @@ dimension table), the stainless SCB and SBCB, the flanged BCBFB and BCBFS, and e
 catalog is the newest edition MISUMI serves as a text PDF; its current product pages are script-rendered without table text.
 
 - **0.1.1, changed:** a length with a leading zero (`CB3-012`) is refused by the checker as SolidCraft already refused it.
+- **0.1.2, changed:** a code that lacks one hyphen is refused with the code it stands for (`CB312: did you mean CB3-12?`), in the same
+  words from SolidCraft and the checker. No accepted code changed.
 
 Not made, endorsed or checked by MISUMI.

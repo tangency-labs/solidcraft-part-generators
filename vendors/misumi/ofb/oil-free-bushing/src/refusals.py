@@ -12,6 +12,10 @@ with (DATA / 'refusals.csv').open(newline='') as stream:
     COUNTERPARTS = {row['code']: row['us_code'] for row in csv.DictReader(stream)}
 
 
+class NotPrinted(ValueError):
+    """The code is not written as the catalog prints it; one more hyphen may make it a real code."""
+
+
 def refuse_economy(code):
     """Reject all Economy prefixes, including codes absent from the lookup.
 
