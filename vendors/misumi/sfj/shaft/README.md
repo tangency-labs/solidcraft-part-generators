@@ -95,5 +95,5 @@ For M6 the pilot is 5 mm in diameter and 15 mm deep; P11 leaves 3 mm of radial
 wall. SC10 locates the wrench flats in the D portion, not on the right step.
 A missing pilot still fails the diameter row.
 
-Version 0.1.1: a code that lacks one hyphen is refused with the code it stands for (`SFJ20300: did you mean SFJ20-300?`), in the same
+Version 0.1.2: a code that lacks one hyphen is refused with the code it stands for (`SFJ20300: did you mean SFJ20-300?`), in the same
 words from SolidCraft and the checker. No accepted code changed.
