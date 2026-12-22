@@ -277,7 +277,7 @@ PASS      block 1: M nominal diameter 5                                      spe
 PASS      block 1: M nominal diameter 6                                      spec         8  got     8.0000  +-0.005  [S130 p.130]
 PASS      block 1: T side left, seen from the nipple end (-X)                spec      11.2  got    11.2000  +-0.005  [S130 p.130] Top face to lower edge of full-width side face, away from bores
 PASS      block 1: T1 underside left                                         spec        14  got    14.0000  +-0.005  [S130 p.130]
-PASS      block 1: right side flush with W/2, seen from the nipple end (+X)  spec      13.5  got    13.5000  +-0.005  [S130 p.130] Top face to lower edge of the full-width side face: no step at T on this side; drawn, not a printed dimension
+PASS      block 1: right side flush with W/2, seen from the nipple end (+X)  spec        13  got    13.0000  +-0.005  [S130 p.130] Top face to lower edge of the full-width side face: no step at T on this side; drawn, not a printed dimension
 PASS      block 1: T1 underside right                                        spec        14  got    14.0000  +-0.005  [S130 p.130]
 PASS      block 1: B row 1                                                   spec       107  got   107.0000  +-0.005  [S130 p.130]
 PASS      block 1: B1 left row 1                                             spec       6.5  got     6.5000  +-0.005  [S130 p.130]
@@ -352,7 +352,7 @@ PASS      block 2: M nominal diameter 5                                      spe
 PASS      block 2: M nominal diameter 6                                      spec         8  got     8.0000  +-0.005  [S130 p.130]
 PASS      block 2: T side left, seen from the nipple end (-X)                spec      11.2  got    11.2000  +-0.005  [S130 p.130] Top face to lower edge of full-width side face, away from bores
 PASS      block 2: T1 underside left                                         spec        14  got    14.0000  +-0.005  [S130 p.130]
-PASS      block 2: right side flush with W/2, seen from the nipple end (+X)  spec      13.5  got    13.5000  +-0.005  [S130 p.130] Top face to lower edge of the full-width side face: no step at T on this side; drawn, not a printed dimension
+PASS      block 2: right side flush with W/2, seen from the nipple end (+X)  spec        13  got    13.0000  +-0.005  [S130 p.130] Top face to lower edge of the full-width side face: no step at T on this side; drawn, not a printed dimension
 PASS      block 2: T1 underside right                                        spec        14  got    14.0000  +-0.005  [S130 p.130]
 PASS      block 2: B row 1                                                   spec       107  got   107.0000  +-0.005  [S130 p.130]
 PASS      block 2: B1 left row 1                                             spec       6.5  got     6.5000  +-0.005  [S130 p.130]
@@ -428,7 +428,7 @@ PASS      block 3: M nominal diameter 5                                      spe
 PASS      block 3: M nominal diameter 6                                      spec         8  got     8.0000  +-0.005  [S130 p.130]
 PASS      block 3: T side left, seen from the nipple end (-X)                spec      11.2  got    11.2000  +-0.005  [S130 p.130] Top face to lower edge of full-width side face, away from bores
 PASS      block 3: T1 underside left                                         spec        14  got    14.0000  +-0.005  [S130 p.130]
-PASS      block 3: right side flush with W/2, seen from the nipple end (+X)  spec      13.5  got    13.5000  +-0.005  [S130 p.130] Top face to lower edge of the full-width side face: no step at T on this side; drawn, not a printed dimension
+PASS      block 3: right side flush with W/2, seen from the nipple end (+X)  spec        13  got    13.0000  +-0.005  [S130 p.130] Top face to lower edge of the full-width side face: no step at T on this side; drawn, not a printed dimension
 PASS      block 3: T1 underside right                                        spec        14  got    14.0000  +-0.005  [S130 p.130]
 PASS      block 3: B row 1                                                   spec       107  got   107.0000  +-0.005  [S130 p.130]
 PASS      block 3: B1 left row 1                                             spec       6.5  got     6.5000  +-0.005  [S130 p.130]

@@ -16,7 +16,7 @@ PASS      M nominal diameter 5                                      spec        
 PASS      M nominal diameter 6                                      spec         8  got     8.0000  +-0.005  [S130 p.130]
 PASS      T side left, seen from the nipple end (-X)                spec      11.2  got    11.2000  +-0.005  [S130 p.130] Top face to lower edge of full-width side face, away from bores
 PASS      T1 underside left                                         spec        14  got    14.0000  +-0.005  [S130 p.130]
-PASS      right side flush with W/2, seen from the nipple end (+X)  spec      13.5  got    13.5000  +-0.005  [S130 p.130] Top face to lower edge of the full-width side face: no step at T on this side; drawn, not a printed dimension
+PASS      right side flush with W/2, seen from the nipple end (+X)  spec        13  got    13.0000  +-0.005  [S130 p.130] Top face to lower edge of the full-width side face: no step at T on this side; drawn, not a printed dimension
 PASS      T1 underside right                                        spec        14  got    14.0000  +-0.005  [S130 p.130]
 PASS      B row 1                                                   spec       107  got   107.0000  +-0.005  [S130 p.130]
 PASS      B1 left row 1                                             spec       6.5  got     6.5000  +-0.005  [S130 p.130]
