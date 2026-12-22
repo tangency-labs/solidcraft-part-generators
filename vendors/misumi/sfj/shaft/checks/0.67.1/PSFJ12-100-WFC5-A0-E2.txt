@@ -1,0 +1,22 @@
+== PSFJ12-100-WFC5-A0-E2
+PASS      one closed shaft                                   spec         1  got          1           [S202 p.202]
+PASS      Y diameter                                         spec        12  got    12.0000  +-0.002  [S202 p.202] Manufactured g6 bounds -0.017 to -0.006 mm; nominal model
+PASS      Z diameter                                         spec        12  got    12.0000  +-0.002  [S202 p.202] Manufactured g6 bounds -0.017 to -0.006 mm; nominal model
+PASS      WFC depth h                                        spec         1  got     1.0000  +-0.002  [S203 p.203 set screw flat table] Measured from the planar face centroid to the nominal cylindrical tangent; stock datum checked separately. Total removed volume is checked separately.
+PASS      WFC mean axial length (from total removed volume)  spec         5  got     5.0000  +-0.002  [S203 p.203] Removed volume divided by the segment area from printed D and h; depth measurement is a separate row.
+PASS      WFC left individual length                         spec         5  got     5.0000  +-0.002  [S203 p.203 WFC alteration] Flat face area divided by chord width; depth separately measured.
+PASS      WFC right individual length                        spec         5  got     5.0000  +-0.002  [S203 p.203 WFC alteration] Flat face area divided by chord width; depth separately measured.
+PASS      WFC second depth h                                 spec         1  got     1.0000  +-0.002  [S203 p.203 set screw flat table] Measured from the planar face centroid to the nominal cylindrical tangent; stock datum checked separately. Total removed volume is checked separately.
+PASS      WFC position E                                     spec         2  got     2.0000  +-0.002  [S203 p.203]
+GAP       WFC relative orientation                           spec    random  got          -           [S203 p.203] DECLARED GAP: coplanar depiction is appearance only.
+GAP       WFC position A                                     spec         0  got     0.0000           [S203 p.203] DECLARED GAP: A cut starting at the end leaves no shoulder to measure from.
+PASS      nominal shaft volume                               spec 1.126e+04  got 11264.7180  +-0.0112647 [Derived from D and L, S202 p.202] Numerical integration allowance 1 ppm; end chamfers explicitly omitted.
+PASS      stock datum X                                      spec         0  got     0.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+PASS      stock datum Y                                      spec        -6  got    -6.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+PASS      stock datum Z                                      spec        -6  got    -6.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+GAP       D g6 lower limit                                   spec     11.98  got    12.0000           [S202 p.202] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+GAP       D g6 upper limit                                   spec     11.99  got    12.0000           [S202 p.202] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+PASS      L nominal geometry                                 spec       100  got   100.0000  +-0.002  [S202 p.202]
+GAP       general L tolerance                                spec       100  got   100.0000           [S202 p.202 referring to p.198] DECLARED GAP: General tolerance page is outside the supplied source set.
+GAP       end chamfer C maximum                              spec       0.5  got     0.0000           [S202 p.202] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
+14/14 passed, 6 declared gaps (GAP rows: shown, not counted)
