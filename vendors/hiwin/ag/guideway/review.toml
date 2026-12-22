@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "005a1eab39d2d9f3613f10f4ecf815a7961462d1"
+commit = "680c1a89e64049dee630fa282c5b3e14d088a68f"
 sources_hash = "sha256:1c5d13a9664bcb980a7e3c1db6c1995cc5c13005ee02b218b7c53d129f75e24a"
-method = "Rendered p.210 and p.209 of the cited PDF and read the page images; compared every data cell with the table by eye, and again with tools/table-check (text layer) after the re-read. Followed each letter to its two extension lines and measured the drawn AG20H and AG25C from the PDF line coordinates (0.89141 pt per mm). Laid every rail and channel vertex and edge on the drawn outline. Recomputed the AG30 scaling, the H3 conflicts and all 24 printed rail hole counts. Pages 203, 204, 207 and 208 were read for context. AG25H, AG30C and AG30H are not drawn at their own proportions, so their rows rest on the table alone. No model was built."
+method = "Rendered p.210 and p.209 of the cited PDF and read the page images; compared every data cell with the table by eye, and again with tools/table-check (text layer) after the re-read. Followed each letter to its two extension lines and measured the drawn AG20H and AG25C from the PDF line coordinates (0.89141 pt per mm). Laid every rail and channel vertex and edge on the drawn outline. Recomputed the AG30 scaling, the H3 conflicts and all 24 printed rail hole counts. Pages 203, 204, 207 and 208 were read for context. AG25H, AG30C and AG30H are not drawn at their own proportions, so their rows rest on the table alone. No model was built. A second reading then wrote its own notes from pp.203, 204, 207 to 210 before opening the data: the 120 cells of the p.210 table matched dimensions.csv by script, the p.209 length lists were read against lengths.csv, and the letters, hole sides and nipple sides were followed into the five recipes by script. It did not re-measure the drawn profile vertices."
 
 [[row]]
 id = 1
