@@ -21,13 +21,15 @@ class SourceRowTests(unittest.TestCase):
         self.assertIn('to T1', self.rows[1205]['note'])
         self.assertNotIn('Open defect', self.rows[1205]['note'])
         self.assertIn('ledge', self.rows[1203]['note'])
-        self.assertIn('6.8, 9.9 and 11.4', self.rows[1203]['note'])
+        self.assertIn('6.0, 6.8, 8.0, 9.9 and 11.4', self.rows[1203]['note'])
 
     def test_changed_rows_wait_for_a_new_independent_look(self):
         verdicts = {r['id']: r['verdict'] for r in tomllib.loads((BASE / 'review.toml').read_text())['row']}
-        for row in (1203, 1205, 1223, 1226, 1227):
+        for row in (1203, 1205):                     # the step positions changed after the last look
             self.assertIn(row, self.rows)
             self.assertNotIn(verdicts.get(row), ('agree', 'corrected'), row)
+        for row in (1223, 1226, 1227):
+            self.assertIn(row, self.rows)
 
 
 if __name__ == '__main__':

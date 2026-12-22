@@ -51,7 +51,7 @@ source = ["S15"]
 source_text = "S15 p.57 \"Mxl\", \"T\""
 page = "p.57 \"Mxl\", \"T\""
 status = "published"
-note = "published; the tapped depth is l of Mxl. T is a side-face datum: in the p.57 front view its dimension line ends at the small ledge on the left side face (8.0 mm below the top at size 25). The recipe scales the ledge height from size 25 with H-H1, so at sizes 20, 30 and 35 the ledge lies 6.8, 9.9 and 11.4 mm below the top where the table prints T as 7.5, 9 and 10. The printed value is the right one; the ledge is appearance, approximate, is left as it is, and T stays a declared gap in the check"
+note = "published; the tapped depth is l of Mxl. T is a side-face datum: in the p.57 front view its dimension line ends at the ledge on the left side face, and the step drawn there starts 10.737 pt below the top at 1.342 pt/mm, 8.0 mm = T at size 25, 0.30 mm deep. Revision 1 placed it at (H - H1) x 10.737/34.8291, that is at the size-25 proportion instead of the printed letter: 6.0, 6.8, 8.0, 9.9 and 11.4 mm below the top for sizes 15 to 35, where the table prints T as 6, 7.5, 8, 9 and 10. From shape revision 2 the step starts at the printed T and the check measures it; its depth is measured from the drawing"
 
 [[dimension]]
 id = 1204
@@ -71,7 +71,7 @@ source = ["S15"]
 source_text = "S15 p.58 \"M\", \"T\", \"T1\""
 page = "p.58 \"M\", \"T\", \"T1\""
 status = "published"
-note = "published; the p.58 front view draws the tapped hole through the flange to T1 (10.0 mm at size 25), and T ends at the small ledge on the left side face (7.5 mm), so T is not the thread length. Shape revision 2 taps the hole through the flange to T1 and the check measures it. Revision 1, the released shape, stopped at T: 2 mm (sizes 15 and 20), 2.5 mm (25) or 3 mm (30 and 35) too short, with solid steel between T and T1. The thread lines end at T1 in the front view and in both side views (12.77 pt below the top at 1.2773 pt/mm, W = 73)"
+note = "published; the p.58 front view draws the tapped hole through the flange to T1 (10.0 mm at size 25), and T ends at the ledge on the left side face (7.5 mm), so T is not the thread length. Shape revision 2 taps the hole through the flange to T1 and the check measures it. Revision 1, the released shape, stopped at T: 2 mm (sizes 15 and 20), 2.5 mm (25) or 3 mm (30 and 35) too short, with solid steel between T and T1. The thread lines end at T1 in the front view and in both side views (12.77 pt below the top at 1.2773 pt/mm, W = 73). The left flange edge of both front views (pp.58-59) steps in at T: 45 degrees from T (9.58 pt below the top) to 0.894 pt, 0.70 mm at size 25, with a round in the lower half of the slope and a rounded bottom corner at T1. Revision 2 draws the 45-degree step at T to that depth, scaled with W for other sizes, and leaves out both rounds; the check measures T and the depth. Revision 1 has no step. The 0.5 mm bottom chamfer of the right flange edge is not drawn"
 
 [[dimension]]
 id = 1206
@@ -170,7 +170,7 @@ text = "\"Published\" = printed in a catalog table or text. All dimensions are p
 text = "modelling choices where the catalog gives no dimension."
 
 [[note]]
-text = "Source count for family EG: 26 rows (1200-1225): 13 published, 1 labelled, 4 approximate, 8 measured (row 1206 carries an approximate part too); one document (S15, the same catalog as S7)."
+text = "Source count for family EG: 28 rows (1200-1227): 13 published, 1 labelled, 4 approximate, 10 measured (row 1206 carries an approximate part too); one document (S15, the same catalog as S7)."
 
 [[note]]
 text = "Not drawn: the bottom-mounted T rail (no tapped-hole dimensions are printed), the dust-protection block lengths ZZ / DD / KK (p.53), end seals / scrapers / bolt caps, accuracy and preload effects (recorded in the code only)."

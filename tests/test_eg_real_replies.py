@@ -62,9 +62,11 @@ def feature_defects(replies):
                 yield name+f' radius {radius} increased 0.05 mm', bad
 
 
-# The recordings are of shape revision 1 and keep only the cylinder faces. p.57 steps in on the left side only, so a
-# part of that revision fails the right-hand row and nothing else.
+# The recordings are of shape revision 1 and keep only the cylinder faces. That revision fails the rows revision 2 changed:
+# the EGH step starts below T and is on both sides (p.57), and an EGW block has no step at all (pp.58-59).
 RIGHT = 'steps on the right side seen from the nipple end (-Y)'
+T_ROW = 'T, left side seen from the nipple end (+Y)'
+DEPTH = 'side step depth, left side seen from the nipple end (+Y)'
 
 
 def with_the_released_step_faces(code, record):
@@ -117,9 +119,11 @@ class EGRealReplies(unittest.TestCase):
                 replies = with_the_released_step_faces(code, record)
                 rows = self.replay(code, record, replies)
                 part = catalogue.parse(code)
-                right = [f'Block {i+1} {RIGHT}' for i in range(part.n_blocks)] if part.series == 'EGH' and part.block else []
-                self.assertEqual([r[1] for r in rows if r[0] is False], right)
-                expected = {r[1] for r in rows if r[0] is True}
+                wrong = {'EGH': (T_ROW, RIGHT), 'EGW': (DEPTH, T_ROW)}.get(part.series, ()) if part.block else ()
+                self.assertEqual(sorted(r[1] for r in rows if r[0] is False),
+                                 sorted(f'Block {i+1} {label}' for i in range(part.n_blocks) for label in wrong))
+                # A count of zero faces has no recorded face to damage; SideStep in the revision tests covers the mirrored shape.
+                expected = {r[1] for r in rows if r[0] is True and not (part.series == 'EGW' and r[1].endswith(RIGHT))}
                 witnesses = {}
                 for feature, bad in feature_defects(replies):
                     mutated = self.replay(code, record, bad)

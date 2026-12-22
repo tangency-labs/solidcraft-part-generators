@@ -361,6 +361,24 @@
    }
   },
   {
+   "command": "parameters.add",
+   "params": {
+    "name": "ledge_t",
+    "expression": "(block_h-block_bottom)*10.737/34.8291",
+    "unit": "mm",
+    "comment": "Printed T (pp.57-59): where the left side step starts, from shape revision 2. The code reader sends it."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ledge_blocks",
+    "expression": "0",
+    "unit": "",
+    "comment": "Flange blocks that get the left flange step (pp.58-59), from shape revision 2."
+   }
+  },
+  {
    "command": "component.create",
    "params": {
     "name": "EG guideway"
@@ -927,11 +945,11 @@
      ],
      [
       "block_w/2-block_w*0.4028/64.4233",
-      "block_h-(block_h-block_bottom)*10.737/34.8291-block_w*0.4028/64.4233"
+      "if(ge(shape_revision, 2), block_h-ledge_t-block_w*0.4028/64.4233, block_h-(block_h-block_bottom)*10.737/34.8291-block_w*0.4028/64.4233)"
      ],
      [
       "block_w/2",
-      "block_h-(block_h-block_bottom)*10.737/34.8291"
+      "if(ge(shape_revision, 2), block_h-ledge_t, block_h-(block_h-block_bottom)*10.737/34.8291)"
      ],
      [
       "block_w/2",
@@ -2347,11 +2365,11 @@
      ],
      [
       "block_w/2-block_w*0.4028/64.4233",
-      "block_h-(block_h-block_bottom)*10.737/34.8291-block_w*0.4028/64.4233"
+      "if(ge(shape_revision, 2), block_h-ledge_t-block_w*0.4028/64.4233, block_h-(block_h-block_bottom)*10.737/34.8291-block_w*0.4028/64.4233)"
      ],
      [
       "block_w/2",
-      "block_h-(block_h-block_bottom)*10.737/34.8291"
+      "if(ge(shape_revision, 2), block_h-ledge_t, block_h-(block_h-block_bottom)*10.737/34.8291)"
      ],
      [
       "block_w/2",
@@ -5557,6 +5575,144 @@
    }
   },
   {
+   "command": "sketch.create",
+   "params": {
+    "name": "block1FlangeStepProfile",
+    "plane": {
+     "origin": [
+      "centre1-steel_length/2-1",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "block_w/2-block_w*0.894/93.2313",
+      "block_h-flange_thickness-1"
+     ],
+     [
+      "block_w/2+1",
+      "block_h-flange_thickness-1"
+     ],
+     [
+      "block_w/2+1",
+      "block_h-ledge_t+1"
+     ],
+     [
+      "block_w/2-block_w*0.894/93.2313",
+      "block_h-ledge_t-block_w*0.894/93.2313"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "block1FlangeStep",
+    "distance": "steel_length+2",
+    "operation": "cut",
+    "targets": [
+     "Block 1"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "block2FlangeStepProfile",
+    "plane": {
+     "origin": [
+      "centre2-steel_length/2-1",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "block_w/2-block_w*0.894/93.2313",
+      "block_h-flange_thickness-1"
+     ],
+     [
+      "block_w/2+1",
+      "block_h-flange_thickness-1"
+     ],
+     [
+      "block_w/2+1",
+      "block_h-ledge_t+1"
+     ],
+     [
+      "block_w/2-block_w*0.894/93.2313",
+      "block_h-ledge_t-block_w*0.894/93.2313"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "block2FlangeStep",
+    "distance": "steel_length+2",
+    "operation": "cut",
+    "targets": [
+     "Block 2"
+    ]
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "block1FlangeStep",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "block2FlangeStep",
+    "suppressed": true
+   }
+  },
+  {
    "command": "config.rule",
    "params": {
     "rules": [
@@ -6045,6 +6201,116 @@
       "effect": {
        "type": "drive_suppression",
        "feature": "block2ThreadPocket4",
+       "value": true
+      }
+     },
+     {
+      "id": "block1FlangeStep-on",
+      "name": "block1FlangeStep on",
+      "condition": {
+       "type": "all",
+       "conditions": [
+        {
+         "type": "parameter",
+         "parameter": "shape_revision",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "ledge_blocks",
+         "operator": "ge",
+         "expression": "1"
+        }
+       ]
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block1FlangeStep",
+       "value": false
+      }
+     },
+     {
+      "id": "block1FlangeStep-off",
+      "name": "block1FlangeStep off",
+      "condition": {
+       "type": "not",
+       "condition": {
+        "type": "all",
+        "conditions": [
+         {
+          "type": "parameter",
+          "parameter": "shape_revision",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "ledge_blocks",
+          "operator": "ge",
+          "expression": "1"
+         }
+        ]
+       }
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block1FlangeStep",
+       "value": true
+      }
+     },
+     {
+      "id": "block2FlangeStep-on",
+      "name": "block2FlangeStep on",
+      "condition": {
+       "type": "all",
+       "conditions": [
+        {
+         "type": "parameter",
+         "parameter": "shape_revision",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "ledge_blocks",
+         "operator": "ge",
+         "expression": "2"
+        }
+       ]
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block2FlangeStep",
+       "value": false
+      }
+     },
+     {
+      "id": "block2FlangeStep-off",
+      "name": "block2FlangeStep off",
+      "condition": {
+       "type": "not",
+       "condition": {
+        "type": "all",
+        "conditions": [
+         {
+          "type": "parameter",
+          "parameter": "shape_revision",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "ledge_blocks",
+          "operator": "ge",
+          "expression": "2"
+         }
+        ]
+       }
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block2FlangeStep",
        "value": true
       }
      }

@@ -44,7 +44,9 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 - 2 (0.2.0): those holes are tapped through the flange to its underside T1 (7, 9, 10, 10, 13 mm; p.58) and open into the drawn clearance
   pocket, 1.375 M in diameter; the waist of the size-20 rail is 15.0 mm instead of 14.3 (p.46). `EGH`, `EGW-SB`, `EGW-CB` and the other
   rails are unchanged. From 0.2.2 the same revision also gives `EGH` blocks their side step on the left side only, seen from the
-  grease nipple end, as p.57 draws it.
+  grease nipple end, as p.57 draws it. From 0.2.3 that step starts at the printed T (6, 7.5, 8, 9, 10 mm for sizes 15 to 35), where
+  revision 1 has it 6.0, 6.8, 8.0, 9.9 and 11.4 mm below the top, and `EGW` flanges get their left step at T (5, 7, 7.5, 7, 10 mm;
+  pp.58-59).
 
 Diagnostic overlays cover each rail size and each EGH/EGW block size. Block
 overlays use the front section for the ordered mounting type. Printed W and
@@ -69,8 +71,12 @@ or through-hole diameter. Cap dimensions cannot establish the hole geometry.
 Rail and seal-lip profiles are approximate measurements of the S15 p.58 size-25 schematic, scaled to each size’s printed WR and HR; existing block outlines retain their printed W and H datums.
 
 The front views (pp.57-59) draw the ledge of height T on one side face only, the left seen from the grease nipple end.
-`EGH` blocks have their side step on that face. `EGW` blocks have no notch on either face, so do not use the model of an
-`EGW` block to tell its two sides apart.
+From shape revision 2 both `EGH` and `EGW` blocks have their step on that face, starting at the printed T: 45 degrees, 0.30 mm
+deep on `EGH` (p.57) and 0.70 mm on `EGW` (pp.58-59) at size 25, scaled with W for other sizes. An `EGW` block of revision 1 has
+no step, so do not use it to tell the two sides apart.
+
+Limits (pp.58-59, size 25): the drawn `EGW` step has a round in the lower half of its 45-degree slope and a rounded bottom corner
+at T1, and the right flange edge has a 0.5 mm bottom chamfer. None of these three is modeled.
 
 Configuration rows picked in the model (not through a code) draw shape revision 1: the `EGW-SA`/`EGW-CA` holes stop at T, and
 the two-block sample rows place the blocks closer together than a code does (spacing is an illustration).
