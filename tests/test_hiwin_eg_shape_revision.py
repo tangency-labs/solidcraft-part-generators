@@ -173,6 +173,16 @@ class ThreadDepthCheck(unittest.TestCase):
                     with self.subTest(size=size, load=load, shape=shape.__name__):
                         self.assertEqual(self.verdicts(f'EGW{size}{load}A', shape), want)
 
+    def test_the_flat_end_of_the_bore_gives_the_exact_depth(self):
+        from vendors.hiwin.eg.guideway.src.check import flange_threads
+        def flat(z): return {'plane_normal': [0, 0, -1], 'centroid': [0, 0, z]}
+        bore = dict(wall(0, 0, 4, 36, 26), centroid=[0, 0, 31.0038])          # as measured on EGW30CA: 9.9924 instead of 10
+        pocket = wall(0, 0, 6, 26, 5)
+        depth = lambda *faces: flange_threads([bore, pocket, *faces], 36)[0]['depth']
+        self.assertAlmostEqual(depth(flat(26), flat(5)), 10, 9)
+        self.assertAlmostEqual(depth(flat(5)), 9.9924, 9)                     # no flat end near it: the wall's own depth
+        self.assertAlmostEqual(depth(flat(26.05), flat(5)), 9.9924, 9)        # a face 0.05 away is not the end of this bore
+
     def test_missing_walls_fail_and_t_is_a_declared_gap(self):
         rows = self.rows('EGW35SA', lambda *a: [])
         self.assertEqual([r[0] for r in rows if 'thread depth T1' in r[1]], [False, False])

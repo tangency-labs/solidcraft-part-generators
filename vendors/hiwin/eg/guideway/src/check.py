@@ -53,7 +53,11 @@ def flange_threads(faces, top):
     The bore is the narrowest vertical cylinder on an axis. Its wall is a full
     cylinder from the top face down, so its centroid lies at half the depth.
     A split wall must agree on that depth; otherwise there is no measured depth.
+    SolidCraft gives the centroid of a curved wall to about 0.004 mm only, so the depth
+    is read from the flat face the bore ends at, when one lies within 0.02 mm.
     """
+    levels = [top-f['centroid'][2] for f in faces if top is not None and f.get('centroid')
+              and f.get('plane_normal') and abs(f['plane_normal'][2]) > .999999]
     walls = [f for f in faces if f.get('cylinder') and abs(f['cylinder']['axis'][2]) > .999]
     out = []
     for hole in hole_cylinders(walls):
@@ -63,8 +67,10 @@ def flange_threads(faces, top):
         radius = min(f['cylinder']['radius'] for f in stack)
         depths = [2*(top-f['centroid'][2]) for f in stack
                   if top is not None and f.get('centroid') and abs(f['cylinder']['radius']-radius) < .005]
-        out.append(dict(hole, radius=radius, pocket=any(f['cylinder']['radius'] > radius+.005 for f in stack),
-                        depth=depths[0] if depths and max(depths)-min(depths) < .005 else None))
+        depth = depths[0] if depths and max(depths)-min(depths) < .02 else None
+        if depth is not None:
+            depth = min((v for v in levels if abs(v-depth) < .02), key=lambda v: abs(v-depth), default=depth)
+        out.append(dict(hole, radius=radius, pocket=any(f['cylinder']['radius'] > radius+.005 for f in stack), depth=depth))
     return sorted(out, key=lambda h: (h['origin'][0], h['origin'][1]))
 
 
