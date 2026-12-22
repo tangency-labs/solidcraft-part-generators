@@ -9,18 +9,18 @@ from .guideway import DATA
 
 with (DATA / "channel.csv").open(newline="") as stream:
     CHANNEL = {r["size"]: r for r in csv.DictReader(stream)}
-with (DATA / 'corners.csv').open(newline='') as stream:
-    CORNERS = {r['family']: r for r in csv.DictReader(stream)}
 
-from .guideway import BLOCKS, RAILS, PROTECTION_LENGTHS, PROTECTION_THICKNESS, standard_rail_layout
+from .guideway import (BLOCKS, CORNERS, RAILS, PROTECTION_LENGTHS, PROTECTION_THICKNESS,
+                       standard_rail_layout)
 
 # Appearance ratios shared with generator.rhai. None is a catalog dimension.
-INSET = .007       # side relief below T, per width W
-WING = .124615         # flange wing chamfer, per width W
+SHAPE_REVISION = 2  # the newest one; README, "Shape revisions"
 STRIP = .9         # cover strip width, per rail width WR
 RELIEF = 1.6       # bolt relief under a flange, per nominal M
 NIPPLE = .12       # grease nipple diameter, per end cap width
 PORT = .09         # lube port diameter, per end cap width
+# Formulas in the recipe, not sent by the readers: SolidCraft takes at most 64 parameters from a reader.
+FORMULAS = {'nip_dia': (NIPPLE, 'cap_w'), 'port_dia': (PORT, 'cap_w')}
 
 
 def rail(size, length=None):
@@ -41,12 +41,15 @@ def block(model, protection='SS'):
     n = {k: float(row[k]) for k in ('W', 'H', 'H1', 'L1', 'C', 'B', 'nominal_M', 'T', 'K1', 'K2', 'G', 'H2', 'H3')}
     cap = float(BLOCKS[f'CRGH{size}CA']['W'])
     depth = float(row['T1'] if flange else row['tap_depth'])
+    corner = {k: float(v) for k, v in CORNERS[model[:4]].items() if k.endswith('_ratio')}
+    inset, wing = corner['side_inset_ratio']*n['W'], corner['wing_y_ratio']*n['W']
+    wing_z = corner['wing_z_ratio']*n['H']
     return {
         **dict(zip(('tu0', 'tu3'), (.3, .1) if flange else (.25, .098571))),
         'ls': n['H']*.104167 if model.startswith('CRGL') else n['T'],
-        'ld': n['H']*.114583 if model.startswith('CRGL') else n['T'],
+        'ld': n['H']*.114583 if model.startswith('CRGL') else n['T'] + n['H']*(.009091 if model.startswith('CRGH') else .010416667),
         'td': n['H']*.009091 if model.startswith('CRGH') else (n['H']*.010411 if model.startswith('CRGL') else n['H']*.010416667),
-        'inset_r': float(CORNERS[model[:4]]['right_inset_ratio'])*n['W'],
+        'inset_r': corner['right_inset_ratio']*n['W'],
         'corner_y': float(CORNERS[model[:4]]['y_ratio'])*n['W'],
         'corner_z': float(CORNERS[model[:4]]['z_ratio'])*n['H'],
         'blk_len': float(PROTECTION_LENGTHS['CRG' + size + model[-2], protection]['L']),
@@ -55,9 +58,10 @@ def block(model, protection='SS'):
         'stack_t': float(PROTECTION_THICKNESS[size]['t1'])*(2 if protection in ('DD', 'KK') else 1) + (float(PROTECTION_THICKNESS[size]['t2']) if protection in ('ZZ', 'KK') else 0),
         'body_len': n['L1'], 'blk_w': n['W'], 'cap_w': cap, 'blk_top': n['H'], 'blk_bot': n['H1'],
         'cap_top': float(BLOCKS[f'CRGW{size}CC']['H']), 'side_t': n['T'],
-        'flange_t': depth if flange else n['T'], 'inset': float(CORNERS[model[:4]]['side_inset_ratio'])*n['W'],
-        'wing_z': float(CORNERS[model[:4]]['wing_z_ratio'])*n['H'] if flange else INSET*n['W'],
-        'wing': (WING if flange else INSET)*n['W'], 'tap_dia': n['nominal_M'], # A flange hole runs on into the relief, so no faces coincide.
+        'flange_t': depth if flange else n['T'], 'inset': inset,
+        'wing': wing, 'wing_z': wing_z, 'foot_z': wing_z*(1 - inset/wing),
+        'shape_revision': SHAPE_REVISION, 'tap_dia': n['nominal_M'],
+        # A flange hole runs on into the relief, so no faces coincide.
         'outer_depth': depth + .5 if flange else depth,
         'mid_depth': n['T'] if flange else depth, 'pitch_b': n['B'], 'pitch_c': n['C'],
         'pitch_mid': float(row['C1']) if flange else n['C'], 'port_c': n['K1'], 'port_l': n['K2'],

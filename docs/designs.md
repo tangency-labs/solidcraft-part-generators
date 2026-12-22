@@ -69,6 +69,11 @@ stored on its link, so a correction to the shape of a released part goes behind 
 - New sketches and features go after the last `config.row`, and nothing before the rows is added, removed or moved: SolidCraft numbers rows
   and features in the order they are made, and a saved link finds its row by that number.
 - The code reader passes the newest revision, so new input gets the corrected shape. The checker checks the newest shape only.
+- One exception, which a maintainer decides case by case: a correction that every saved part gets with its next link update, because the old
+  shape leads to a wrong purchase or an unsafe joint (`hiwin.crg.guideway`: a thread modeled too deep, so the chosen screw bottoms out). It is
+  drawn without a condition on `shape_revision` and touches only the feature that misleads. A test shows that revision 1 is otherwise the
+  released recipe, `tools/rebuild-check --corrected-now` proves it on saved designs, and the release note opens with it: which parts, by how
+  much, and what to check.
 - The next correction raises the number (`ge(shape_revision, 3)`). The generator's README names each revision in one line, and the release
   note tells members to insert the code again for the new shape.
 

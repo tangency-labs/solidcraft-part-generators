@@ -1,6 +1,6 @@
 """Run a design's code reader (generator.rhai) without SolidCraft.
 
-A small evaluator for the part of Rhai that the MISUMI readers use: functions, let, if, for, return, continue, strings, text templates,
+A small evaluator for the part of Rhai that the MISUMI readers use: functions, let, if, for, while, return, continue, break, strings, text templates,
 arrays, object maps, ranges, table(), code_template() and refuse(). Anything else is an error, so a new construct cannot pass unnoticed.
 Table cells arrive as SolidCraft hands them over (a numeric cell is a number, an empty one is ()). SolidCraft stays the authority (its spec
 check reads the codes.txt codes); this keeps the readers in step with the checkers in the unit tests.
@@ -36,6 +36,10 @@ class _Return(Exception):
 
 
 class _Continue(Exception):
+    pass
+
+
+class _Break(Exception):
     pass
 
 
@@ -165,6 +169,8 @@ class Parser:
             if self.skip('..'):
                 low = ('range', low, self.expression())
             return ('for', name, low, self.block())
+        if self.skip('while'):
+            return ('while', self.expression(), self.block())
         if self.skip('let'):
             name = self.take()
             self.take('=')
@@ -173,9 +179,11 @@ class Parser:
             node = ('return', ('text', None) if self.peek(';') else self.expression())
         elif self.skip('continue'):
             node = ('continue',)
+        elif self.skip('break'):
+            node = ('break',)
         else:
             value = self.expression()
-            if self.peek('=', '+='):
+            if self.peek('=', '+=', '*='):
                 node = ('set', value, self.take(), self.expression())
             elif self.peek('}'):
                 return ('value', value)
@@ -232,8 +240,7 @@ class Parser:
         if text == '#{':
             pairs = []
             while not self.skip('}'):
-                quoted = self.tokens[self.at][0] == 'string'
-                key = self.primary()[1] if quoted else self.take()
+                key = self.take().strip('"')
                 self.take(':')
                 pairs.append((key, self.expression()))
                 if not self.peek('}'):
@@ -331,10 +338,22 @@ class Reader:
                     self.run([('let', node[1], ('text', item))] + node[3], scope)
                 except _Continue:
                     pass
+                except _Break:
+                    break
+        elif kind == 'while':
+            while self.value(node[1], scope):
+                try:
+                    self.run(node[2], scope)
+                except _Continue:
+                    pass
+                except _Break:
+                    break
         elif kind == 'return':
             raise _Return(self.value(node[1], scope))
         elif kind == 'continue':
             raise _Continue
+        elif kind == 'break':
+            raise _Break
         elif kind == 'value':
             return self.value(node[1], scope)
         else:
@@ -350,7 +369,7 @@ class Reader:
             holder, key = self.value(target[1], scope), self.value(target[2], scope)
         else:
             raise SyntaxError(f'cannot assign to {target[0]}')
-        holder[key] = add(holder[key], new) if how == '+=' else new
+        holder[key] = OPS[how[0]](holder[key], new) if how in ('+=', '*=') else new
 
     def value(self, node, scope):
         self.operations += 1
