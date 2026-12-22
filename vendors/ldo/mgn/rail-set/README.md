@@ -1,6 +1,6 @@
 # LDO MGN miniature linear rails (SLR stainless and MGN)
 
-Version 0.2.1: LDO Motors' 9 mm and 12 mm miniature rails with one carriage, as used in Voron printers.
+Version 0.2.2: LDO Motors' 9 mm and 12 mm miniature rails with one carriage, as used in Voron printers.
 SLR9H, SLR9C, SLR12H and SLR12C are LDO's stainless rails; LDO-MGN9H/C and LDO-MGN12H/C are the rails on LDO's drawings.
 Every data row in `data/` cites its source in `sources.toml`. No LDO CAD or images are included.
 

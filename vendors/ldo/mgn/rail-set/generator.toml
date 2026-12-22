@@ -1,6 +1,6 @@
 id = "ldo.mgn.rail-set"
 name = "LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)"
-version = "0.2.1"
+version = "0.2.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "SLR9H-1R-450"
