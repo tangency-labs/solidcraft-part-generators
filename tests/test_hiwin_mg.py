@@ -1057,3 +1057,20 @@ class DeclaredGapTests(unittest.TestCase):
                 self.assertTrue(all(row[0] == GAP for row in gaps))
                 self.assertTrue(all(row[3] == '-' for row in gaps))
                 self.assertTrue(any(row[0] is False for row in rows))
+
+
+class DrawingNotes(unittest.TestCase):
+    """Rows of sources.toml that were read from the drawings, not from a table."""
+    def rows(self):
+        import tomllib
+        return {row['id']: row for row in tomllib.loads((GEN/'sources.toml').read_text())['dimension']}
+
+    def test_rail_has_one_ball_groove_per_side(self):
+        # p.76 construction view and both p.88 end views draw a single groove on each rail side.
+        self.assertIn('one ball groove per rail side', self.rows()[36]['item'])
+
+    def test_nipple_diameter_uses_the_scale_of_h_minus_h1(self):
+        # p.88 MGN15 side view: 9.545 pt across the nipple; block top to underside 28.34 pt = 16 - 4 mm.
+        block = mg.BLOCKS[('15', 'C')]
+        scale = 28.34/(block['H'] - block['H1'])
+        self.assertAlmostEqual(float(self.rows()[46]['value'].split()[0]), 9.545/scale, places=2)
