@@ -389,7 +389,7 @@ def load_map(generator, maps=MAPS):
     if not path.is_file():
         return {}
     found = tomllib.loads(path.read_text())
-    allowed = {'rows': {'designs', 'match', 'data', 'key', 'find', 'where', 'join', 'codes', 'no_code', 'same', 'values', 'blank', 'unchecked'},
+    allowed = {'rows': {'designs', 'match', 'data', 'key', 'find', 'where', 'join', 'codes', 'no_code', 'same', 'values', 'sent', 'blank', 'unchecked'},
                'tables': {'designs', 'table', 'match', 'data', 'key', 'find', 'where', 'join', 'same', 'values', 'blank', 'unchecked'}}
     if set(found) - set(allowed):
         raise MapError(f'{path.name}: unknown section {sorted(set(found) - set(allowed))[0]!r}')
@@ -478,9 +478,15 @@ class Check:
                     done |= set(columns)
                     continue
                 resolved.setdefault(row, []).append((spec, names))
+                sent_values = spec.get('sent', {}).get('values', {})
                 for column in columns:
                     name = column.removeprefix('param:')
-                    if (entry := pattern(name, spec.get('values', {}))) is not None:
+                    if name in sent_values:
+                        if name not in always:
+                            raise MapError(f'{self.generator.id} {design}: the reader does not always send {name!r}, so its row value '
+                                           'reaches a part: map it under values')
+                        done.add(column)        # a start value: what is sent is compared below
+                    elif (entry := pattern(name, spec.get('values', {}))) is not None:
                         self.used.add(('rows', index, 'values', entry))
                         self.compare(design, f'row {row}', name, values[column], spec['values'][entry], names, spec)
                         done.add(column)
@@ -494,6 +500,7 @@ class Check:
             for column in columns:
                 if column not in done:
                     missing[column.removeprefix('param:')] = missing.get(column.removeprefix('param:'), 0) + 1
+        self.sent(design, resolved)
         if switches := [name for name in missing if name.startswith('suppress:')]:
             self.result.switches.append((design, len(switches)))
         for name, count in missing.items():
@@ -510,6 +517,26 @@ class Check:
             for code, row, _ in self.read[design]:
                 if row not in rows:
                     self.add(design, f'code {code}', '(row)', row, 'no such configuration row')
+
+    def sent(self, design, resolved):
+        """Compare what the code reader sends with the data of the ordered code, for the names of [rows.sent]: their row values are
+        start values that never reach a part, so the row says nothing about them. `code` is a pattern whose groups name the data row."""
+        for code, row, parameters in self.read[design]:
+            for spec, names in resolved.get(row, []):
+                if 'sent' not in spec:
+                    continue
+                wanted = spec['sent']
+                found = re.match(wanted['code'], code)
+                if not found:
+                    raise MapError(f'{self.generator.id} {design}: the pattern of [rows.sent] does not read {code}')
+                groups = {**found.groupdict(), 'row': row}
+                ordered = {**spec, 'find': wanted['find'], 'join': wanted.get('join', {})}
+                names, gap = resolve(self.data, ordered, groups, groups)
+                if gap:
+                    self.add(design, f'code {code}', '(row)', row, gap)
+                    continue
+                for name, formula in wanted['values'].items():
+                    self.compare(design, f'code {code}', name, parameters[name], formula, names, ordered)
 
     def offer(self, design, row, resolved):
         """-> (a code the generator reads as this row, or None; when none: what the reader makes of the code offered for it)."""

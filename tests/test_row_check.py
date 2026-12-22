@@ -93,6 +93,21 @@ class Demo(unittest.TestCase):
         result = self.check(MAP.replace('half = "D/2"\n', ''), lambda folder, code: [('demo', code[1:], {'half': '1'})])
         self.assertEqual((result.unmapped, result.start), ([], [('demo', 'half')]))
 
+    def test_a_wrong_value_the_reader_sends_is_a_difference(self):
+        text = MAP.replace('half = "D/2"\n', '') + '''[rows.sent]
+code = 'A(?P<ordered>\\d+)'
+find = '{ordered}'
+[rows.sent.values]
+half = "D/2"
+'''
+        self.recipe(row('8', bore_d='8', hole_d='4.5', half='99'), row('10', bore_d='10', hole_d='5.5', half='99'))
+        sends = lambda ratio: lambda folder, code: [('demo', code[1:], {'half': str(int(code[1:]) * ratio)})]
+        self.assertEqual(self.check(text, sends(0.5)).findings, [])
+        found = {(f.where, f.design_value, f.table_value) for f in self.check(text, sends(0.6)).findings}
+        self.assertEqual(found, {('code A8', '4.8', '4'), ('code A10', '6.0', '5')})
+        with self.assertRaisesRegex(rc.MapError, 'does not always send'):
+            self.check(text)
+
     def test_a_reason_is_kept_and_an_empty_one_refused(self):
         text = MAP.replace('half = "D/2"\n', '')
         result = self.check(text + '[rows.unchecked]\nhalf = "drawn only"\n')
