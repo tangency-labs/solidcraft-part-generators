@@ -48,7 +48,9 @@ class ReaderColumns(unittest.TestCase):
                         self.assertIn(col, r)
                         if col in OPTIONAL and not r[col]:
                             continue
-                        if col in GUARDED:
+                        # These guards belong to the extrusion sections table.
+                        # Shaft-holder sizes read numeric tap_depth even for through holes.
+                        if tbl == "sections" and col in GUARDED:
                             g, want = GUARDED[col]
                             if not (r[g] == want or (want == "*" and r[g])):
                                 continue
