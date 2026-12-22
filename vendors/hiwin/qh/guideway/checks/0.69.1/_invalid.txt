@@ -47,3 +47,5 @@ HGR30R1600H	`HGR30R1600H` is not a HIWIN QH guideway ordering code
 HGR25T1600H	`HGR25T1600H` is not a HIWIN QH guideway ordering code
 HGR25R1600EH	`HGR25R1600EH` is not a HIWIN QH guideway ordering code
 HGR25R1600H+RC	`HGR25R1600H+RC` is not a HIWIN QH guideway ordering code
+QHH25CA2R640ZACV	p.94 note 1: matched multi-rail axis sets are not modeled
+QHH25CA2R640ZACI	p.94 note 1: a single rail has no symbol, so the numeral I is not a code
