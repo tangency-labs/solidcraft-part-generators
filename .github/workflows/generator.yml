@@ -214,6 +214,13 @@ jobs:
             flag=--new-shape; case "$code" in HGR*) flag= ;; esac
             tools/rebuild-check vendors/hiwin/hg/guideway/parametric/hg-guideway --old-ref "$HG_012" --code "$code" $flag
           done
+      - name: HIWIN QE blocks saved with both side steps keep them and new input has the left one only
+        env: { QE_011: 005a1eab39d2d9f3613f10f4ecf815a7961462d1 }   # hiwin.qe.guideway/v0.1.1
+        run: |
+          for code in QEH25CAZAC QEW25CAZAC; do
+            tools/rebuild-check vendors/hiwin/qe/guideway/parametric/qe-guideway --old-ref "$QE_011" --code "$code" --new-shape
+          done
+          tools/rebuild-check vendors/hiwin/qe/guideway/parametric/qe-assembly --old-ref "$QE_011" --code QEH25CA2R400ZAC --new-shape
       - name: HIWIN blocks saved at the old spacing stay in place and new input has the new spacing
         env:
           HG_010: 2f3fa0bfe366efb63077d3fb39b3e1a266737d62   # hiwin.hg.guideway/v0.1.0

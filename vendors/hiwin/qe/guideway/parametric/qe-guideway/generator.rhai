@@ -166,7 +166,8 @@ fn resolve(fields) {
     let configuration = parsed.block_key;
     configuration += ":";
     configuration += parsed.protection;
-    let params = #{ code: code };
+    // the newest shape (docs/designs.md "Shape revisions"); a part saved before it keeps the recipe's 1
+    let params = #{ code: code, shape_revision: "2" };
     let description = "HIWIN QE block, G99TE24-2410 pp.114,116–118. Envelope and rail clearance are appearance, approximate; flange and raceway geometry incomplete. Not made, endorsed or checked by HIWIN.";
     let props = #{ part_number: code, material: parsed.material, description: description };
     #{ configuration: configuration, parameters: params, properties: props }

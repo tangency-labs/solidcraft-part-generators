@@ -83,13 +83,17 @@ def evaluate(part, measurements):
         elif measurements.get(name) is not None:
             rows.num(name,float(row['value']),measurements[name],.005,source,
                      'Outer block sides against centered printed WR (no rail body).'
-                     if name == 'N' and part.kind == 'block' else '')
+                     if name == 'N' and part.kind == 'block' else
+                     'Left side seen from the grease nipple end (-X).' if name == 'T' else '')
         else:
             rows.num(name,float(row['value']),None,.005,source,
                      measurements.get('rail_inspection_error',
                                       'Independent model measurement unavailable.')
                      if name in RAIL_DIMENSIONS else
                      'Independent model measurement unavailable.')
+    if any(row['dimension'] == 'T' for row in specs):
+        rows.eq('steps on the right side seen from the nipple end (+X)', 0,
+                measurements.get('right_steps'), 'G99TE24-2410 pp.116-118')
     return rows
 
 def closed_bounds(measurement):
@@ -311,10 +315,13 @@ def split_measurements(measurement, selector, expected_length=None):
 
 
 def block_step_measurements(part, measurement, faces):
-    """Find downward side lands in all four steel-body quadrants.
+    """Find the downward side lands of the steel body.
 
-    Hole floors face upward and cannot establish T. Missing lands on either
-    side or either end leave the dimension unavailable, never a GAP.
+    Left and right are as seen from the grease nipple end. The nipple is at -Y,
+    so the viewer's left is -X: only that side steps in at T (pp.116-118), and
+    'right_steps' counts lands on the other one. A flange underside (T1) is on
+    both sides. Hole floors face upward and cannot establish T. Missing lands on
+    either end leave the dimension unavailable, never a GAP.
     """
     bounds = closed_bounds(measurement)
     if bounds is None or not isinstance(faces, list):
@@ -326,10 +333,12 @@ def block_step_measurements(part, measurement, faces):
                       if r['model'] == part.block and r['dimension'] == 'WR')
     spec = {r['dimension']: float(r['value']) for r in spec_rows(part)}
     result = {}
+    right = 0
     for label in ('T', 'T1'):
         if label not in spec:
             continue
-        groups = {(side, end): [] for side in (-1, 1) for end in (-1, 1)}
+        sides_drawn = (-1,) if label == 'T' else (-1, 1)
+        groups = {(side, end): [] for side in sides_drawn for end in (-1, 1)}
         for face in faces:
             normal = face.get('plane_normal')
             point = face.get('centroid') or face.get('point')
@@ -351,6 +360,9 @@ def block_step_measurements(part, measurement, faces):
                 continue
             if (label == 'T') != outer:
                 continue
+            if label == 'T' and x > cx:
+                right += 1
+                continue
             sides = (-1, 1) if abs(x-cx) < .005 else ((-1,) if x < cx else (1,))
             ends = (-1, 1) if abs(y-cy) < .005 else ((-1,) if y < cy else (1,))
             for side in sides:
@@ -359,6 +371,8 @@ def block_step_measurements(part, measurement, faces):
         if all(groups.values()):
             values = [v for group in groups.values() for v in group]
             result[label] = max(values, key=lambda v: abs(v-spec[label]))
+    if faces:
+        result['right_steps'] = right
     return result
 
 
