@@ -24,7 +24,7 @@ LDO Motors' Voron kits ship stainless SLR rails. `ldo.mgn.rail-set` builds them 
 |---|---|---|
 | SLR12H-1R-…Z1 (X axis) | V2.4, Trident | `ldo.mgn.rail-set` |
 | SLR9H-1R-…Z0 (Y and Z axes) | V2.4, Trident | `ldo.mgn.rail-set` |
-| SLR7H-1R-150Z0 | V0.2 | not yet: LDO publishes no MGN7 drawing |
+| SLR7H-1R-150Z0 | V0.2 | not yet: the cited LDO drawings cover MGN9 and MGN12 only |
 
 The generic BOM rows for the same rails are in the table below, together with HIWIN's MGN rails.
 
