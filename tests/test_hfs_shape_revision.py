@@ -70,6 +70,21 @@ class SavedParts(unittest.TestCase):
     def test_revision_1_is_the_released_recipe(self):
         self.assertEqual(rev.digest(rev.released(self.cmds, LAST)), RELEASED)
 
+    def test_the_moved_5050_bores_have_exact_points(self):
+        """SolidCraft 0.55.0 and 0.57.0 refuse the body when these arcs move to points rounded to seven decimals."""
+        want = []
+        for s in (x for lp in pr.free_of(pr.P["5050"]).loops.values() for x in lp):
+            want += [s[1], s[2]] if s[0] == "L" else [(s[1][0] + s[2] * math.cos(s[3] + f * s[4]), s[1][1] + s[2] * math.sin(s[3] + f * s[4])) for f in (0, .5, 1)]
+        new, n = re.compile(r"if\(ge\(shape_revision, 2\), (\S+) mm, \S+ mm\)"), 0
+        for c in sketch(self.cmds, "Profile5050"):
+            p = c["params"]
+            for q in [q for q in p.get("points", []) if isinstance(q, list)] + [p[k] for k in ("start", "end", "through") if isinstance(p.get(k), list)]:
+                m = [new.fullmatch(v) if isinstance(v, str) else None for v in q]
+                if any(m):
+                    y, z = (float(x[1]) for x in m); n += 1
+                    self.assertLess(min(math.hypot(y - e[0], z - e[1]) for e in want), 1e-11, q)
+        self.assertEqual(n, 156)
+
     def test_the_default_is_1_and_no_row_sets_the_parameter(self):
         add = [c["params"] for c in self.cmds if c["command"] == "parameters.add" and c["params"]["name"] == "shape_revision"]
         self.assertEqual([p["expression"] for p in add], ["1"])
