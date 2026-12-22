@@ -127,6 +127,8 @@ fn block_parameters(model_code) {
                    "nipple_d", "side_off", "side_drop", "side_d", "port_off", "port_d", "seal_t"] {
         params[column] = table("blocks", model_code, column).to_string();
     }
+    // new input gets the right side wall as drawn, without the step
+    params.shape_revision = "2";
     params
 }
 

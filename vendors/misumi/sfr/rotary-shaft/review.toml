@@ -1,42 +1,42 @@
 reviewer_kind = "ai"
-reviewer = "Independent catalog AI reviewer"
+reviewer = "Second independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+commit = "1d44e3cd82b9b8aecf166bde30dd3e7bfa53b76c"
 sources_hash = "sha256:0fd9a3d468bb63ac5c6b25ca86c6c22daedee0bb7a39e8e649700be88f457c40"
-method = "Rendered pages 854, 855 and 894 from the two cited PDFs (pinned sha256 matches) at 288 dpi, read them as images and enlarged the shaft drawing and the set screw flat drawing. Compared every cell of data/shafts.csv, data/types.csv and data/appearance.csv and every number in the item texts with the page. No geometry was built."
+method = "Second reading. Read pages 854, 855 and 894 as rendered images and wrote down the two faces of every letter before opening the recipe, the readers, the checker or the earlier review. Then compared every cell of data/ with the page, followed L 15, 100 and 250 of all twelve types, plain and with three flats each, through the reader and the recipe to positions (144 codes), and fed the checker eight wrong shapes, which all failed. No model was built. The later file 2019_US_0854_003.pdf prints the same D 5 rows, availability marks and flat; its longer L ranges start at D 6."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "p.854 tables (1), (2), (3), row D 5: the merged tolerance cell for D4, D5 and D6 prints 0/-0.030 (h9), 0/-0.012 (h7) and -0.004/-0.012 (g6). d_upper and d_lower of all twelve rows of data/types.csv match, as does d 5 in data/shafts.csv. On the drawing D ends at the outside of the cylinder."
+note = "p.854: D 5 shares the cell of D 4 to D 6: 0/-0.030 in the h9 table, 0/-0.012 in h7, -0.004/-0.012 in g6. All twelve rows match. D ends on the outline of the cylinder."
 
 [[row]]
 id = 2
 verdict = "agree"
-note = "p.854: L of D 5 prints 15.0-250.0 in all three tables under the heading 0.1 mm Increment; l_min 15 and l_max 250 match. On the drawing L runs from end face to end face, chamfers included."
+note = "p.854: 15.0-250.0 for D 5 in all three tables, 0.1 mm Increment. L runs from end face to end face, chamfers included; the recipe draws x = 0 to x = L."
 
 [[row]]
 id = 3
 verdict = "agree"
-note = "p.854 straight shaft drawing: the leader 2-C0.5 points at the end edge, so it covers both ends; chamfer 0.5 matches. No angle is printed separately, as the note says; the end_chamfer_shape row marks the 45 degrees approximate."
+note = "p.854: 2-C0.5 points at the end edge. The recipe cuts 0.5 along the axis and 0.5 off the radius at both ends."
 
 [[row]]
 id = 4
 verdict = "agree"
-note = "p.854 type table, read row by row: NSFMR, NSFHR, NSFR 1045 with a dash; SFMR, SFHR, SFR black oxide; PSFMR, PSFHR, PSFR electroless nickel plating; SSFMR, SSFHR, SSFR 304 stainless steel with a dash. All twelve material and surface cells match."
+note = "p.854 type table: the material and surface cells of all twelve types match."
 
 [[row]]
 id = 5
 verdict = "agree"
-note = "p.855 Available Types, row D 5: dots from Min. L through the L200.1-300.0 column and dashes above it in the NSFMR/SFMR/PSFMR, SSFMR, NSFHR/SFHR/SFR/PSFHR/PSFR and SSFHR/SSFR blocks; all dashes in the HFR/PHFR block."
+note = "p.855: D 5 has dots from Min. L to L200.1-300.0 in every block of the twelve types and dashes for HFR and PHFR. The offered L of 15 to 250 lies inside."
 
 [[row]]
 id = 6
 verdict = "agree"
-note = "p.855 Set Screw Flat, drawing enlarged: the FC dimension runs from the end face to the near edge of the flat, G from there to the far edge, and H from the flat to the outline of the full circle on the same side, so H is the depth of the cut. The table prints H 0.5 for D 3-5; the notes print G<=50, 1 mm increments and the code FC10-G3. flat_h 0.5, g_max 50 and flat_page 855 match."
+note = "p.855: FC runs from the left end face to the near edge of the flat, G from there to the far edge, H from the flat to the outline on the same side, so H is the depth of the cut and not what is left. H 0.5 for D 3-5, G<=50. One flat, on one side; on a round shaft its angle has no meaning. The recipe cuts x = FC to FC + G at 2.0 from the axis. A flat measured from the other end, with FC and G swapped, or on the other side fails the check."
 
 [[row]]
 id = 7
 verdict = "agree"
-note = "p.894 D-Cut table: D runs 6, 8, 10, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30 for NSFRV, SFRV, PSFRV and SSFRV. There is no D 5 row."
+note = "p.894: D starts at 6 for the four D-cut types."

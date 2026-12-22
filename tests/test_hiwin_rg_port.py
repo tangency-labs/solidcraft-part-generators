@@ -709,7 +709,7 @@ class RGFlangeDeclarations(unittest.TestCase):
                 part, dict(bodies=[]), {},
                 mounting_depths=[float(row['T1'])]*12).rows
             for i in (1, 2):
-                thickness = [r for r in rows if r[1].startswith(f'Block {i} T ')]
+                thickness = [r for r in rows if r[1].startswith((f'Block {i} T ', f'Block {i} right side wall'))]
                 self.assertEqual(len(thickness), 2)
                 self.assertTrue(all(r[0] == False for r in thickness))
                 self.assertEqual(float(thickness[0][2]), float(row['T']))
@@ -1284,16 +1284,38 @@ class RGSideStep(unittest.TestCase):
         part = rg.parse('RGH25CA')
         measurement = dict(bodies=[dict(name='Block 1', closed=True,
             bbox=dict(min=[-32.25, -24, 5.5], max=[32.25, 24, 40]))])
-        ledges = [dict(point=[0, y, 30.5], plane_normal=[0, 0, -1])
-                  for y in (-23.8, 23.8)]
+        # seen from the grease nipple end (-X): the left wall (+Y) steps in at T, the right one (-Y) runs on at W/2
+        def ledge(sign):
+            return dict(point=[0, sign*23.8, 30.5], plane_normal=[0, 0, -1])
+        def wall(sign, inset):
+            return dict(centroid=[0, sign*(24-inset), 18], plane_normal=[0, sign, 0])
+        drawn = [ledge(1), wall(1, .34), wall(-1, 0)]
         def statuses(faces, depths=()):
             return {row[1]: row[0] for row in self.check.evaluate(
                 part, measurement, {'Block 1': faces}, mounting_depths=depths).rows}
-        for side in ('left', 'right'):
-            key = 'Block 1 T '+side+' side step'
-            self.assertEqual(statuses(ledges)[key], True)
-            self.assertEqual(statuses([])[key], False)
-            self.assertEqual(statuses(ledges, [1]*6)[key], True)
+        left = 'Block 1 T side step left, seen from the nipple end (+Y)'
+        right = 'Block 1 right side wall from the center plane, seen from the nipple end (-Y)'
+        both = [ledge(1), wall(1, .34), ledge(-1), wall(-1, .34)]
+        mirrored = [ledge(-1), wall(-1, .34), wall(1, 0)]
+        none = [wall(1, 0), wall(-1, 0)]
+        for faces, wanted in ((drawn, (True, True)), (both, (True, False)), (mirrored, (False, False)),
+                              (none, (False, True)), ([], (False, False))):
+            for depths in ((), [1]*6):
+                got = statuses(faces, depths)
+                self.assertEqual((got[left], got[right]), wanted, faces)
+
+class RGProofHandedness(unittest.TestCase):
+    def test_the_drawing_left_is_plus_y_in_the_section(self):
+        """The page looks from the grease nipple end (-X); the section on an X plane is seen from +X."""
+        RGIndependentRows.setUpClass()
+        drawn = dict(origin_mm=[0, 20], clip_mm=[(-30, 0), (30, 40)], segments=[['l', [(-24, 5), (-23.5, 30)]]],
+                     all_paths_mm=[['stroke', .5, [['l', [(-24, 5), (-23.5, 30)]]]]], raster_transform=[2, 0, 0, 3, 0, 1])
+        result = RGIndependentRows.proof.mirrored(drawn)
+        self.assertEqual(result['segments'], [['l', [(24, 5), (23.5, 30)]]])
+        self.assertEqual(result['all_paths_mm'][0][2], result['segments'])
+        self.assertEqual(result['clip_mm'], [(30, 0), (-30, 40)])
+        self.assertEqual(result['raster_transform'], [-2, 0, 0, 3, 0, 1])
+
 
 class RGRealReplySelection(unittest.TestCase):
     """Surface samples are arbitrary; centroids and oriented datums are evidence."""

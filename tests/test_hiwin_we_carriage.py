@@ -24,9 +24,21 @@ catalogue = importlib.import_module(NAME + '.catalogue')
 check = importlib.import_module(NAME + '.check')
 tables = importlib.import_module(NAME + '.tables')
 
+sys.path.insert(0, str(ROOT))
+from tests import shape_revision as rev  # noqa: E402
+
 DESIGN = GENERATOR / 'parametric/we-carriage'
 COMMANDS = json.loads((DESIGN / 'we-carriage.recipe.json').read_text())['commands']
 CONFIGS = {c['params']['name']: c['params']['values'] for c in COMMANDS if c['command'] == 'config.row'}
+CENTER = {c['params']['name']: c['params']['expression'] for c in COMMANDS
+          if c['command'] == 'parameters.add' and c['params']['name'].startswith('center_')}
+RELEASED_CENTER = {'center_bore': 'thread_len', 'center_lower_d': 'lower_d', 'center_lower_len': 'lower_len',
+                   'center_end': 'thread_len+lower_len'}      # what 0.1.0 to 0.1.6 drew for every size
+
+
+def center(values, expressions=None):
+    """The parameters no row and no reader sets: they follow from the others, also in a saved part."""
+    return {**values, **{k: rev.number(v, values) for k, v in (expressions or CENTER).items()}}
 
 
 def configuration(part):
@@ -34,6 +46,10 @@ def configuration(part):
     if part.kind == 'block':
         return model + '_block'
     return f"{model}_{part.fields['rail_mount']}{'1' if part.fields['count'] == '1' else 'n'}"
+
+
+LEFT = 'T side left, seen from the nipple end (-X)'
+RIGHT = 'right side flush with W/2, seen from the nipple end (+X)'
 
 
 def parameters(part):
@@ -49,6 +65,8 @@ def parameters(part):
         result.update(rail_length=part.length, end_distance=part.end, hole_count=part.stations,
                       block_count=count, block_pitch=part.length / count, block_y=part.length / (2 * count))
     suppressed = {k[9:] for k, v in values.items() if k.startswith('suppress:') and v}
+    result['shape_revision'] = 2                                  # the reader's; the config rule turns the right step off
+    suppressed.add('SideStepRight')
     return result, suppressed
 
 
@@ -58,9 +76,10 @@ def plane(axis, at):
     return {'plane_normal': normal, 'centroid': at}
 
 
-def run(part):
+def run(part, expressions=None):
     """-> (bodies, faces by body) of the recipe for one code."""
     values, suppressed = parameters(part)
+    values = center(values, expressions)
     bodies = {}
 
     def ev(expression):
@@ -75,6 +94,9 @@ def run(part):
         body = bodies[target]
         through_flange = (name.endswith('Hole') and 'Center' not in name
                           and part.kind != 'rail' and part.fields['shape'] == 'W')
+        # A wider bore swallows the end of a narrower one inside it.
+        body['faces'][:] = [f for f in body['faces'] if not (f.get('plane_normal') and f['plane_normal'][2] and f['centroid'][:2] == [base[0], base[1]]
+                                                             and base[2] + 1e-6 < f['centroid'][2] < base[2] + height - 1e-6)]
         for z in (base[2], base[2] + height):
             if body['low'][2] + 1e-9 < z < body['high'][2] - 1e-9 and not (through_flange and z == base[2]):
                 level = plane(2, [base[0], base[1], round(z, 9)])
@@ -84,6 +106,11 @@ def run(part):
     holes = []
     for command in COMMANDS:
         p = command['params']
+        if p.get('name') == 'SideStepRight' and p['name'] in suppressed:
+            # seen from the nipple end (-Y) the right wall (+X) runs on at W/2, to the flange underside or the block's own
+            body = bodies['Block']
+            foot = body['high'][2] - values['flange_t'] if 'SideCutRight' not in suppressed else body['low'][2]
+            face('Block', plane(0, [body['high'][0], (body['low'][1] + body['high'][1]) / 2, (foot + body['high'][2]) / 2]))
         if not command['command'].startswith('solid.') or p.get('name') in suppressed:
             continue
         if command['command'] == 'solid.box':
@@ -149,9 +176,9 @@ def run(part):
     return listed, {name: b['faces'] for name, b in bodies.items()}
 
 
-def rows(code, edit=None):
+def rows(code, edit=None, expressions=None):
     part = catalogue.parse(code)
-    bodies, faces = run(part)
+    bodies, faces = run(part, expressions)
     if edit:
         edit(bodies, faces)
     return check.evaluate_carriage(part, bodies, faces).rows
@@ -184,7 +211,7 @@ class Recipe(unittest.TestCase):
                         if not (f.get('plane_normal') and abs(f['plane_normal'][0]) > .99
                                 and abs(f['centroid'][0] - edge) < .005)]
                 result = rows(model + 'ZAP', no_step)
-                self.assertIs(next(r for r in result if r[1] == 'T ' + side)[0], False)
+                self.assertIs(next(r for r in result if r[1] == (LEFT if sign < 0 else RIGHT))[0], False)
                 self.assertFalse(any(r[0] is False and 'hole' in r[1] for r in result))
             if model.startswith('WEH'):
                 def bad_thread(bodies, faces):
@@ -193,7 +220,23 @@ class Recipe(unittest.TestCase):
                             f['centroid'][2] += .2
                 result = rows(model + 'ZAP', bad_thread)
                 self.assertTrue(any(r[0] is False and 'Mxl length' in r[1] for r in result))
-                self.assertTrue(all(r[0] is True for r in result if r[1] in ('T left', 'T right')))
+                self.assertTrue(all(r[0] is True for r in result if r[1] in (LEFT, RIGHT)))
+
+    def test_the_released_mirrored_and_stepless_sections_fail(self):
+        """Signed sides: seen from the grease nipple end (-Y) the left wall (-X) ends at T and the right one (+X) does not."""
+        for model in MODELS:
+            spec = catalogue.BLOCKS[model]
+            height, width, step = (float(spec[k]) for k in ('H', 'W', 'T'))
+            full = float(spec['T1']) if model.startswith('WEW') else height - float(spec['H1'])
+            for name, left, right, wanted in (('released, both sides', step, step, {RIGHT}),
+                                              ('mirrored', full, step, {LEFT, RIGHT}),
+                                              ('no step', full, full, {LEFT})):
+                def edit(bodies, faces):
+                    for f in faces['Block']:
+                        if f.get('plane_normal') and abs(f['plane_normal'][0]) > .99 and abs(abs(f['centroid'][0]) - width / 2) < .005:
+                            f['centroid'] = [*f['centroid'][:2], height - (left if f['centroid'][0] < 0 else right) / 2]
+                with self.subTest(model=model, shape=name):
+                    self.assertEqual({r[1] for r in rows(model + 'ZAP', edit) if r[0] is False}, wanted)
 
     def test_every_step_is_inside_the_body(self):
         for model in MODELS:
@@ -214,7 +257,7 @@ class Recipe(unittest.TestCase):
 
     def test_every_printed_cell_has_a_row(self):
         names = {'Mxl': ('front left hole Mxl diameter', 'front left hole Mxl length'), 'M': ('front left hole M',),
-                 'T': ('T left', 'T right'), 'WR': ('rail: WR',), 'HR': ('rail: HR',),
+                 'T': (LEFT,), 'WR': ('rail: WR',), 'HR': ('rail: HR',),
                  'WB': ('rail: station 1 WB',), 'P': ('rail: station 2 P',), 'E': ('rail: first E',),
                  'D': ('rail: station 1 left D',), 'd': ('rail: station 1 left d',),
                  'h': ('rail: station 1 left h',), 'H': ('assembly H',), 'H1': ('assembly H1',),
@@ -601,7 +644,7 @@ class Design(unittest.TestCase):
         # feature, so the default values must give every cut some material.
         values = {c['params']['name']: c['params']['expression'] for c in COMMANDS
                   if c['command'] == 'parameters.add' and c['params']['unit'] != 'text'}
-        values = {k: float(v) for k, v in values.items()}
+        values = center({k: float(v) for k, v in values.items() if k not in CENTER})
 
         def ev(expression):
             return float(eval(str(expression), {'__builtins__': {}}, values))

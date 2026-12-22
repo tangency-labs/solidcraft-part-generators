@@ -99,14 +99,76 @@ therefore starts at H1 and does not lower the printed bottom to the schematic.
 New real-model overlays and replies are required before claiming an improved
 outline distance or replacing the prior measurement fixtures.
 
-## Size-35 lower flange sides
+## Side walls and bottom chamfers
 
-The p.185 vector end view shows the lower left wall at Y=-49.500222 mm
-and the right at Y=49.999701 mm with W=100. The former approximate symmetric
-0.007 W inset is replaced by a drawn left inset of 0.005 W and zero right
-inset in data/corners.csv. These are drawn-only readings scaled by W, not
-printed dimensions. Printed W and T stay exact. The channel clearance is
-unchanged. See the proof notes for this asymmetry.
+Only one size is drawn per page. The vectors below are the size-35 readings and the
+same lines scaled by the printed W and H of a small and a large size, in mm from the
+center plane and from the rail base (outline stroke 0.5 pt, half-stroke 0.24 to 0.25 mm
+at size 35).
+
+| Block | W/2 | Left wall, upper part | Left wall below the step | Right wall |
+| --- | --- | --- | --- | --- |
+| CRGH15 | 17 | -17.00, Z 21.89 to 27.24 | -16.76, Z 3.82 to 21.64 | 17.00, Z 4.07 to 27.24 |
+| CRGH35 | 35 | -35.00, Z 43.00 to 53.50 | -34.50, Z 7.50 to 42.50 | 35.00, Z 8.00 to 53.50 |
+| CRGH65 | 63 | -63.00, Z 70.36 to 87.55 | -62.10, Z 12.27 to 69.55 | 63.00, Z 13.09 to 87.55 |
+| CRGL15 | 17 | -17.00, Z 21.50 to 23.25 | -16.76, Z 3.75 to 21.25 | 17.00, Z 4.00 to 23.25 |
+| CRGL35 | 35 | -35.00, Z 43.00 to 46.50 | -34.50, Z 7.50 to 42.50 | 35.00, Z 8.00 to 46.50 |
+| CRGL55 | 50 | -50.00, Z 62.71 to 67.81 | -49.28, Z 10.94 to 61.98 | 50.00, Z 11.67 to 67.81 |
+| CRGW15 | 23.5 | -23.50, Z 18.00 to 23.10 | -23.27, Z 9.23 to 17.75 | 23.50, Z 9.48 to 23.10 |
+| CRGW35 | 50 | -50.00, Z 36.00 to 46.20 | -49.50, Z 18.46 to 35.50 | 50.00, Z 18.96 to 46.20 |
+| CRGW65 | 85 | -85.00, Z 67.50 to 86.63 | -84.15, Z 34.61 to 66.56 | 85.00, Z 35.55 to 86.63 |
+
+Below T (size 35: Z=43 on p.183, 36 on pp.184 and 185) the right wall stays at W/2 on
+all three pages. Only the left wall steps in: by 0.00714 W (CRGH), 0.00715 W (CRGL)
+and 0.005 W (CRGW). A second line 0.5 mm inside the right wall on pp.183 and 184
+belongs to the end cap: it runs into the cap's own corner at Z=45.7.
+
+Bottom chamfers of CRGH and CRGL at size 35: on the right from (33.50, 6.50) to
+(35.00, 8.00), on the left from (-33.50, 6.50) to (-34.50, 7.50). Both start 33.5 mm
+from the center plane and lie on the same mirrored line; the left one ends earlier,
+at the inset wall. `data/corners.csv` holds the right one as `wing_y_ratio` (per W) and
+`wing_z_ratio` (per H). The bottom stays at printed H1.
+
+Until version 0.2.0 the CRGH and CRGL right wall was 0.007 W inside W/2, a value no
+page shows, and both bottom chamfers were 0.007 W wide. Blocks saved with those
+versions keep that outline (README, "Shape revisions").
+
+Left and right are as seen from the grease nipple end. The nipple of the model is at
+-X, so the left side is +Y and the right side -Y in the model; the negative values of
+this table are drawing coordinates. Since 0.2.0 the model has each side as drawn, and
+the left flange underside chamfer of CRGW ends at the set-in wall (Z=18.46 at size 35,
+12.0 x 12.0); the right one ends at Z=18.96. Blocks saved with earlier versions have
+the sides the other way round.
+
+The left step is a slope on all three pages: from W/2 down and in to the set-in wall, as
+high as it is wide (size 35: 0.5 by 0.5). On CRGH and CRGW it starts at T (Z=43 and 36) and
+ends 0.5 below (Z=42.5 and 35.5); on CRGL it lies at Z=43 to 42.5. `data/left-step.csv`
+holds its top and height; the width is `side_inset_ratio`.
+
+**T on p.184.** The T dimension line of CRGL is 18 mm long at size 35 (Z=30 to 48) and its
+lower extension line starts at a plain point of the left wall. The printed T is 12 mm
+(Z=36), where neither side has an edge. The left step is at Z=42.5 to 43. With the right
+wall flush, nothing on a CRGL block lies at T, so T is a declared gap there. Up to 0.1.0
+the check read it from the step in the right wall, which the drawing does not have.
+
+## Center-row holes of CRGW35 (p.185)
+
+Hidden lines, 0.25 pt, in mm at W=100, H=48:
+
+| Feature | Reading |
+| --- | --- |
+| Thread, major diameter | Y -5.000125 and 4.999726 (M10), down to Z=40.200161 |
+| Pocket ceiling | Z=40.200161, from Y -6.999935 to 6.999835 |
+| Pocket walls | Y -7.000234 and 6.999835, Z 40.200161 to 32.200211 |
+| Line below the pocket | Z=32.200211, from Y -7.500711 to 7.499613 |
+| Channel roof | Z=31.099900 |
+
+The thread is 48 - 40.2 = 7.8 mm deep and the pocket has a diameter of 14 mm. T = 12 mm
+(Z=36) is the step on the left side of the block; no line of the hole ends there. The
+drawing does not show what lies between the line at Z=32.2 and the roof 1.1 mm below, so
+the model opens the pocket into the channel. CRGW35HC has the same W and H and the same
+drawing. The other CRGW sizes have no drawing at their own scale: their center depth is
+unknown and stays at T.
 
 ## Local steel steps (size 35)
 
@@ -125,10 +187,6 @@ CRGL's left wall is Y=-34.499494. Its upper transition runs from
 independent of printed T=12; the reader retains T for the mounting holes.
 (The T dimension line on p.184 is drawn about 18 mm long and ends at no
 edge of the block, so T is taken from the table, not the drawing.)
-On pp.183 and 184 only the left wall steps in. The right wall is drawn flush
-with W/2 down to the bottom chamfer, while the CRGH and CRGL models keep the
-approximate 0.007 W inset on that side (0.49 mm at size 35). CRGW follows its
-drawing.
 Normalize these drops by H=48 and the side inset by W=70.
 
 The p.183 rail perimeter has twin base flats between |Y|=3.7493 and 8.2497

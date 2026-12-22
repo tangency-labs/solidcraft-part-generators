@@ -1,0 +1,125 @@
+# p.332, slit
+[[rows]]
+designs = ["scs-slit"]
+data = "slit-standard.csv"
+key = "{D}-{B}"
+codes = ["{types*}{D}-{B}"]
+[rows.values]
+bore_d = "D"
+width = "B"
+outer_d = "D1"
+slit_w = "W"
+slit_end = 'item(Z, 0, ":")'
+screw_x = "X"
+counterbore_y = "Y"
+clearance_d = "d"
+head_r = "R"
+thread_d = "thread(M)"
+edge_c = 'cell("slit-standard-common.csv", "value", "key^", "chamfer", "applies~", D)'
+
+# p.334, split
+[[rows]]
+designs = ["scs-split"]
+data = "split-standard.csv"
+key = "{D}-{B}"
+codes = ["{types*}{D}-{B}"]
+[rows.values]
+bore_d = "D"
+width = "B"
+outer_d = "D1"
+slit_w = "W"
+screw_x = "X"
+counterbore_y = "Y"
+clearance_d = "d"
+head_r = "R"
+thread_d = "thread(M)"
+edge_c = 'cell("split-standard-common.csv", "value", "key^", "chamfer", "applies~", D)'
+
+# p.337, two counterbored holes
+[[rows]]
+designs = ["scs-counterbored"]
+data = "counterbored.csv"
+key = "{D}-{B}"
+codes = ["{types*}{D}-{B}"]
+[rows.values]
+bore_d = "D"
+width = "B"
+outer_d = "D1"
+slit_w = "W"
+slit_end = 'item(Z, 0, ":")'
+mount_pitch = "P"
+mount_d = "d1"
+mount_head_d = "d2"
+mount_depth = "t"
+screw_x = "X"
+counterbore_y = "Y"
+clearance_d = "d"
+head_r = "R"
+thread_d = "thread(M)"
+edge_c = 'cell("counterbored-common.csv", "value", "key^", "chamfer", "applies~", D)'
+
+# p.337, three counterbored holes (two halves: no slit end Z)
+[[rows]]
+designs = ["scs-three"]
+data = "counterbored.csv"
+key = "{D}-{B}"
+codes = ["{types*}{D}-{B}"]
+[rows.values]
+bore_d = "D"
+width = "B"
+outer_d = "D1"
+slit_w = "W"
+mount_pitch = "P"
+mount_d = "d1"
+mount_head_d = "d2"
+mount_depth = "t"
+screw_x = "X"
+counterbore_y = "Y"
+clearance_d = "d"
+head_r = "R"
+thread_d = "thread(M)"
+edge_c = 'cell("counterbored-common.csv", "value", "key^", "chamfer", "applies~", D)'
+
+# p.338, two through holes: S is the hole, d the clamp screw clearance
+[[rows]]
+designs = ["scs-through"]
+data = "through-holes.csv"
+key = "{D}-{B}"
+codes = ["{types*}{D}-{B}"]
+[rows.values]
+bore_d = "D"
+width = "B"
+outer_d = "D1"
+slit_w = "W"
+slit_end = 'item(Z, 0, ":")'
+mount_pitch = "P"
+mount_d = "S"
+screw_x = "X"
+counterbore_y = "Y"
+clearance_d = "d"
+head_r = "R"
+thread_d = "thread(M)"
+edge_c = 'cell("through-holes-common.csv", "value", "key^", "chamfer", "applies~", D)'
+
+# p.347, shoulder: B is the short total width, B1 the long one, b the body the screw sits in
+[[rows]]
+designs = ["scs-shoulder"]
+match = "(?P<bore>\\d+)-(?P<ring>\\d+)-(?P<length>long|short)"
+data = "shoulder.csv"
+key = "{D}-{Ds}"
+find = "{bore}-{ring}"
+codes = ["{types*}{D}-{Ds}"]
+[rows.values]
+bore_d = "D"
+shoulder_d = "Ds"
+width = 'B1 if length == "long" else B'
+body_width = "b"
+outer_d = "D1"
+slit_w = "W"
+slit_end = 'item(Z, 0, ":")'
+screw_x = "X"
+counterbore_y = "Y"
+clearance_d = "d"
+head_r = "R"
+thread_d = "thread(M)"
+edge_c = 'cell("shoulder-common.csv", "value", "key^", "chamfer", "applies~", D)'

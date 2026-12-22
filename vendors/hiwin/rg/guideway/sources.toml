@@ -257,3 +257,12 @@ source_text = "S17 p.168 end view, 0.5 pt vector strokes"
 page = "p.168"
 status = "measured"
 note = "The diagonal spans 11.748 by 11.749 pt (right side) over a full width of 94.278 pt: 45 degrees and 0.1246 W, used as 0.125 W to 0.003 W. It runs from the side face, 0.125 W above H1, to the underside at H1 and is as long as the steel body. There is no flat land beside it. The end view is to scale as size 35."
+
+[[dimension]]
+id = 1700
+item = "Side walls of the RGH and RGW block section, seen from the grease nipple end: the left wall steps in below T, the right one is flush with W/2; depth of the step at size 35, mm"
+value = "0.5"
+status = "measured"
+source = ["S17"]
+page = "p.166 and p.168 end views"
+note = "Vector outline: the left side line jogs in by 0.47 to 0.5 pt below T, the right side line runs straight from the top chamfer to the bottom chamfer (RGH) or the 45 degree underside slope (RGW). Uncertainty 0.25 mm (half a stroke). The model draws 0.007 W for all sizes: appearance, approximate."

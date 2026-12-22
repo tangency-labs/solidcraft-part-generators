@@ -1,6 +1,6 @@
 # MISUMI US shaft collars
 
-`misumi.scs.collar` 0.2.0 inserts slit standard, split standard, two- and
+`misumi.scs.collar` 0.2.1 inserts slit standard, split standard, two- and
 three-hole counterbored mounting, two-hole through mounting, and bearing fixing
 shoulder collars. Sources: MISUMI FA catalog 2019 US, pages 332, 334, 337,
 338 and 347. Status: needs review. Not made, endorsed or checked by MISUMI.
@@ -10,10 +10,11 @@ shoulder collars. Sources: MISUMI FA catalog 2019 US, pages 332, 334, 337,
 Codes use `TYPE<D>-<B>`, or `TYPE<D>-<Ds>` for shoulder collars.
 The six design templates list only their modeled ordering types. Materials and
 finishes follow the cited availability columns; no additional options or
-alterations are accepted. `codes.txt` caps geometry samples at 200; exhaustive
+alterations are accepted. `codes.txt` has 200 geometry samples over all designs
+and 19 more, so that every row of the through mounting design is built; exhaustive
 printed ordering combinations are checked offline against the reader tables,
-recipe rows and checker. The recipes have 271 rows, so the geometry sample cap
-cannot cover every row.
+recipe rows and checker. The recipes have 271 rows, so the samples do not cover
+every row; a test compares every number of every row with `data/`.
 
 ## Checks and gaps
 
@@ -80,3 +81,8 @@ codes were already refused for their parenthesized values, so no part changes.
 
 Version 0.2.0 opens the mounting screw seats of the counterbored collars to the outside, as p.337 draws them. Before, a wall 0.25 to
 2.00 mm thick closed the seat (D50, B22 already broke through by 0.25 mm). The table values did not change.
+
+Version 0.2.1 corrects the two mounting holes of the through mounting collars D13, B15 (`SCSM13-15`, `PSCSM13-15`, `SSCSM13-15`):
+5.5 mm as printed on 2019 US p.338 (S is one cell for B12 and B15), where the model had 6.6 mm. A part saved in a design gets
+the correction with its next link update; no shape revision keeps the wrong holes. The checker now measures the side of the clamp
+screw from the bore axis with its sign; no model had it on the wrong side.

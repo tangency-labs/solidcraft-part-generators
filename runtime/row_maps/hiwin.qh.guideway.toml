@@ -1,0 +1,66 @@
+# Rows only switch features on and off (h square, wa and wp flange blocks; number of blocks); the code reader sends every size.
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-h1'
+codes = ['QHH25CA1R1000ZAP', 'QHH25CA1R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-h2'
+codes = ['QHH25CA2R1000ZAP', 'QHH25CA2R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-h3'
+codes = ['QHH25CA3R1000ZAP', 'QHH25CA3R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-h4'
+codes = ['QHH25CA4R1000ZAP', 'QHH25CA4R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-wa1'
+codes = ['QHW25CC1R1000ZAP', 'QHW25CA1R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-wa2'
+codes = ['QHW25CC2R1000ZAP', 'QHW25CA2R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-wa3'
+codes = ['QHW25CC3R1000ZAP', 'QHW25CA3R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-wa4'
+codes = ['QHW25CC4R1000ZAP', 'QHW25CA4R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-wp1'
+codes = ['QHW25CB1R1000ZAP', 'QHW25CA1R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-wp2'
+codes = ['QHW25CB2R1000ZAP', 'QHW25CA2R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-wp3'
+codes = ['QHW25CB3R1000ZAP', 'QHW25CA3R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = 'set-wp4'
+codes = ['QHW25CB4R1000ZAP', 'QHW25CA4R1000ZAP']
+
+[[rows]]
+designs = ["qh-guideway"]
+match = "rail"
+no_code = "a QH rail is ordered as HGR (p.94): hiwin.hg.guideway builds it, this generator refuses QHR codes"
