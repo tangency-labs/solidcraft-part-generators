@@ -13,7 +13,7 @@ pages = "1340 (2GT Type: the left page of the PDF; the right page 1341 is the co
 
 [[dimension]]
 id = 1
-item = "Pitch diameter P.D., outside diameter O.D., body diameter E and flange diameter F by number of teeth (2GT, pitch 2.0 mm): 14 teeth 8.91, 8.40, 6, 13; 15 9.55, 9.04, 7, 14; 16 10.19, 9.68, 7, 14; 18 11.46, 10.95, 8, 16; 20 12.73, 12.22, 9, 17; 21 13.37, 12.86, 10, 18; 22 14.01, 13.50, 10, 18; 24 15.28, 14.77, 12, 20; 25 15.92, 15.41, 12, 20; 26 16.55, 16.04, 12, 21; 28 17.83, 17.32, 14, 23; 30 19.10, 18.59, 15, 24; 32 20.37, 19.86, 17, 25; 34 21.65, 21.14, 18, 27; 36 22.92, 22.41, 18, 27; 38 24.19, 23.68, 20, 29; 40 25.46, 24.95, 21, 30; 44 28.01, 27.50, 23, 32; 48 30.56, 30.05, 26, 35; 50 31.83, 31.32, 27, 36; 60 38.20, 37.69, 33, 42"
+item = "Pitch diameter P.D., outside diameter O.D., diameter E of the shoulder that carries the flange and flange diameter F by number of teeth (2GT, pitch 2.0 mm): 14 teeth 8.91, 8.40, 6, 13; 15 9.55, 9.04, 7, 14; 16 10.19, 9.68, 7, 14; 18 11.46, 10.95, 8, 16; 20 12.73, 12.22, 9, 17; 21 13.37, 12.86, 10, 18; 22 14.01, 13.50, 10, 18; 24 15.28, 14.77, 12, 20; 25 15.92, 15.41, 12, 20; 26 16.55, 16.04, 12, 21; 28 17.83, 17.32, 14, 23; 30 19.10, 18.59, 15, 24; 32 20.37, 19.86, 17, 25; 34 21.65, 21.14, 18, 27; 36 22.92, 22.41, 18, 27; 38 24.19, 23.68, 20, 29; 40 25.46, 24.95, 21, 30; 44 28.01, 27.50, 23, 32; 48 30.56, 30.05, 26, 35; 50 31.83, 31.32, 27, 36; 60 38.20, 37.69, 33, 42"
 value = ""
 source = ["S1"]
 source_text = "printed table"
@@ -39,7 +39,7 @@ source = ["S1"]
 source_text = "drawing label"
 page = "1340 A shape drawing (t1.0)"
 status = "labelled"
-note = "data/widths.csv flange_t. Printed on the drawing; the flange is placed at the two ends, which the drawing shows without a dimension (appearance, approximate)."
+note = "data/widths.csv flange_t. Printed on the drawing across the flange sheet. The drawing shows the flange directly against the tooth zone, on the shoulder E."
 
 [[dimension]]
 id = 4
@@ -63,7 +63,7 @@ note = "The code grammar; the material and the surface are stated in the part pr
 
 [[dimension]]
 id = 6
-item = "Tooth shape (a plain cylinder at O.D. over A), straight flange rim, and the position of the 1.0 mm flange discs at the two ends"
+item = "Tooth shape (a plain cylinder at O.D. over A), straight flange rim, and shoulder E running out to W"
 value = ""
 source = []
 page = "not printed as a dimensioned shape"
