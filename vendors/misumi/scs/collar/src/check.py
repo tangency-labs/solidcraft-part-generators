@@ -406,7 +406,13 @@ def planar_observations(faces, family):
     xs = coordinates(0, lambda f: not (three and in_seat_region('top', f['centroid'])))
     negative = [x for x in xs if x < -1e-7]
     positive = [x for x in xs if x > 1e-7]
-    if len(negative) == 1 and positive:
+    if family == 'counterbored':
+        # p.337, seen from the screw seats (z = 0) with the slit down: the clamp screw goes in from the right, and that is -X here.
+        # Y is signed, so a mirrored collar measures a negative Y.
+        if len(negative) + len(positive) == 3 and negative and positive:
+            observations['W'] = positive[0] - negative[-1]
+            observations['Y'] = -(negative[0] if len(negative) == 2 else positive[1])
+    elif len(negative) == 1 and positive:
         observations['W'] = positive[0] - negative[0]
         if len(positive) == 2:
             observations['Y'] = positive[1]

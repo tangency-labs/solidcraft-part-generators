@@ -186,7 +186,7 @@
         "name": "shape_revision",
         "expression": "1",
         "unit": "",
-        "comment": "The revision of the shape: 1 = as first released, what a part saved before this parameter keeps; 2 = the d2 screw seats are open to the outside (2019 US p.337). The code reader passes the newest (README, \"Shape revisions\")"
+        "comment": "The revision of the shape: 1 = as first released, what a part saved before this parameter keeps; 2 = the d2 screw seats are open to the outside and the clamp screw goes in from the right, seen from the seats with the slit down (2019 US p.337). The code reader passes the newest (README, \"Shape revisions\")"
       }
     },
     {
@@ -310,7 +310,7 @@
         "diameter": "clearance_d",
         "height": "outer_d/2+1",
         "base": [
-          0,
+          "if(ge(shape_revision, 2), -outer_d/2-1 mm, 0 mm)",
           "-screw_x",
           "width/2"
         ],
@@ -325,7 +325,7 @@
         "diameter": "2*head_r",
         "height": "outer_d/2+1",
         "base": [
-          "counterbore_y",
+          "if(ge(shape_revision, 2), -counterbore_y-outer_d/2-1 mm, counterbore_y)",
           "-screw_x",
           "width/2"
         ],
@@ -431,7 +431,7 @@
         "diameter": "thread_d",
         "height": "outer_d/2",
         "base": [
-          "-outer_d/2",
+          "if(ge(shape_revision, 2), 0 mm, -outer_d/2)",
           "-screw_x",
           "width/2"
         ],

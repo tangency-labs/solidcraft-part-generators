@@ -37,7 +37,8 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 
 - 1: as first released; each mounting screw seat is a closed round counterbore of diameter d2.
 - 2 (0.2.0): each seat is d2 wide and open to the outside of the collar, as drawn on 2019 US p.337 (`SCSG`, `PSCSG`, `SSCSG`,
-  `SCSGT`, `PSCSGT`, `SSCSGT`, every size). Seat depth t, pitch P and hole d1 are unchanged.
+  `SCSGT`, `PSCSGT`, `SSCSGT`, every size). Seat depth t, pitch P and hole d1 are unchanged. The clamp screw goes
+  in from the right, seen from the seats with the slit down; revision 1 has it mirrored, from the left.
 
 The other four designs have no correction and no revision.
 

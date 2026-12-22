@@ -68,4 +68,15 @@ def open_seats(fixture, spec):
     for side in sides(spec):
         faces += [_plane(side, (pitch + outer) / 2, s * d2, t / 2, True) for s in (-1, 1)]
         edges += _mouth(side, outer, half, t)
+    return head_from_the_right(fixture)
+
+
+def head_from_the_right(fixture):
+    """The clamp screw of a recorded reply set turned around to -X, as shape revision 2 has it. Only the floor of its head seat tells the side:
+    a cylinder's origin may lie anywhere on its axis."""
+    floors = [f for f in fixture['replies'][1]['faces'] if f.get('plane_normal') and abs(f['plane_normal'][0]) > .99 and f['centroid'][1] < 0]
+    far = max(abs(f['centroid'][0]) for f in floors)
+    for face in floors:
+        if abs(abs(face['centroid'][0]) - far) < 1e-7:
+            face['centroid'][0], face['plane_normal'][0] = -face['centroid'][0], -face['plane_normal'][0]
     return fixture

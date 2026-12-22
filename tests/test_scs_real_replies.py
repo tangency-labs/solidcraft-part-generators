@@ -65,10 +65,11 @@ class RealReplies(unittest.TestCase):
             with self.subTest(code=code):
                 self.assertEqual([r[1] for r in replay(code, fixture) if r[0] is False], [])
 
-    def test_released_round_seats_fail_only_the_seat_rows(self):
+    def test_the_released_collar_fails_only_its_seats_and_the_mirrored_screw(self):
         rows = replay('SCSG10-10', FIXTURES['SCSG10-10'])
         self.assertEqual({r[1] for r in rows if r[0] is False},
-                         {f'd2 seat {what} {side}' for what in ('walls', 'mouth') for side in ('left', 'right')})
+                         {f'd2 seat {what} {side}' for what in ('walls', 'mouth') for side in ('left', 'right')} | {'Y'})
+        self.assertEqual([r[3] for r in rows if r[1] == 'Y'], [r[3] for r in rows if r[1] == 'Y' and '-' in str(r[3])])
 
     def test_missing_second_body_requires_recording(self):
         with self.assertRaisesRegex(AssertionError, 're-record the fixture'):

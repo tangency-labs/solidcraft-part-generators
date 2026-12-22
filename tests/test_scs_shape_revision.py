@@ -61,12 +61,34 @@ class ShapeRevision(unittest.TestCase):
     def test_revision_1_is_the_released_recipe(self):
         for design, (last, released, sides) in DESIGNS.items():
             cmds = commands(design)
-            self.assertEqual(rev.digest(rev.released(cmds, last)), released, design)
+            before = rev.released(cmds, last)
+            for c in before:                                             # "0 mm" is the released 0
+                if c['params'].get('name') == 'ClampClearance' and c['params']['base'][0] == '0 mm':
+                    c['params']['base'][0] = 0
+            self.assertEqual(rev.digest(before), released, design)
             openings = [f'Mount{s}SeatOpening' for s in sides]
             self.assertEqual([(c['command'], c['params'].get('name', c['params'].get('feature'))) for c in rev.added(cmds, last)],
                              [('solid.box', n) for n in openings] + [('timeline.suppress', n) for n in openings] + [('config.rule', None)])
             self.assertEqual(suppressed(cmds, 1), dict.fromkeys(openings, True))
             self.assertEqual(suppressed(cmds, 2), dict.fromkeys(openings, False))
+
+    def test_the_clamp_screw_goes_in_from_the_right_in_revision_2(self):
+        """p.337, seen from the screw seats (z = 0, so +X is on the left) with the slit down: head right, thread left. Revision 1 is its mirror image."""
+        for design in DESIGNS:
+            cmds = commands(design)
+            for row in [c['params'] for c in cmds if c['command'] == 'config.row']:
+                values = {k.removeprefix('param:'): v for k, v in row['values'].items()}
+                half, y = float(SIZES[row['name']]['D1']) / 2, float(SIZES[row['name']]['Y'])
+                span = {}
+                for revision in (1, 2):
+                    for c in rev.at(cmds, revision):
+                        if c['command'] == 'solid.cylinder' and c['params'].get('axis') == 'X':
+                            x = number(str(c['params']['base'][0]).replace(' mm', ''), values)
+                            span[c['params']['name'], revision] = (x, x + number(c['params']['height'], values))
+                for name, low, high in (('ClampClearance', 0, half + 1), ('ScrewHeadSeat', y, y + half + 1), ('ClampThread', -half, 0)):
+                    for revision, want in ((1, (low, high)), (2, (-high, -low))):
+                        for got, value in zip(span[name, revision], want):
+                            self.assertAlmostEqual(got, value, delta=1e-12, msg=(design, row['name'], name, revision))
 
     def test_the_default_is_1_and_no_row_sets_the_parameter(self):
         for design in DESIGNS:
