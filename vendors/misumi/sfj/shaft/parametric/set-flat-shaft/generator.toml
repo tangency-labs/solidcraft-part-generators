@@ -6,15 +6,14 @@ model = "set-flat-shaft.sc"
 
 [parameters]
 part_type = { type = "choice", values = ["SFJ", "SSFJ", "PSFJ", "PSSFJ", "SFU", "SSFU", "PSFU", "PSSFU", "RSFJ"] }
-size = { type = "int", min = 3, max = 50 }
-length = { type = "decimal", min = 1, max = 1500 }
-# US pp.203-211: one LKC plus the modeled flat tokens, each at most once.
-# Positions are at most 1500 mm; flat lengths are at most 3D (150 mm).
-# The code reader enforces token grammar, exclusions and spacing.
-alts = { type = "text", min = 1, max = 15, escape = "[A-Za-z0-9.-]" }
+# Wider than the catalog on purpose: the code reader names the printed limit that a code breaks.
+size = { type = "int", min = 1, max = 999 }
+length = { type = "decimal", min = 0.1, max = 99999 }
+# Every alteration is read here; the code reader enforces the token grammar, exclusions and spacing of US pp.203-211.
+alts = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
 
 [[template]]
-pattern = '{part_type}{size}-{length}[-{alts}]'
+pattern = '{part_type}{size}\-{length}[\-{alts}]'
 
 [rows."6"]
 source = "S202"

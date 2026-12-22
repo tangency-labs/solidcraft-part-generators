@@ -14,6 +14,15 @@ Catalog shafts from the 2019 MISUMI US catalog, Shafts chapter. Type the orderin
 
 Tapped and stepped shafts accept LKC. Economy E-/C- codes are refused, naming the standard US code where one is known.
 
+How a code is written:
+
+- The dashes of the printed key are required: `SFJ6-20`, not `SFJ620`. SolidCraft's templates ignore one extra separator in front of a
+  number (`SFJ-6-20`) and read a length as a number (`020`, `20.0`), so the design still takes those spellings of the same part.
+- Step values have no decimals and no leading zero (SC5, F10). L takes 0.1 mm steps with LKC only.
+- Straight shafts take LKC and one flat option in any order, as p.203 prints `(LKC / SC...etc.)`. On C and Z types SC follows the
+  thread and comes before LKC (keys on pp.207 and 211).
+- Stepped types are ordered L-F-P-M[-T]-SC[-LKC] (pp.249 and 253).
+
 ## Coverage and gaps
 
 - Geometry is along +X; the D portion starts at x = 0. Stepped ends stick out at negative x (F) and past L (T).
@@ -28,12 +37,30 @@ Tapped and stepped shafts accept LKC. Economy E-/C- codes are refused, naming th
 
 ## Out of scope
 
-- WSC: p.203 prints `WSC+W+l1+2<L`, but its drawing locates two flats with WSC and X. No replacement rule is inferred.
+- WSC: pp.203 and 209 print `WSC+W+l1+2<L`, but the drawings locate two flats with WSC and X. No replacement rule is inferred.
 - Both-end tapped codes whose two pilot bores would meet.
 - Valid catalog types that are not modeled (precision V types, f8 types, cross-drilled holes and others in `data/unmodelled.csv`).
-- Alterations not listed above (for example MSC, MD, SX, keyways, RC, WRC, LFC, and FC or WFC on tapped or stepped shafts).
+- Alterations not listed above: RC, WRC, VC, WVC, KC, WKC (p.203); MD, ND, MSC, NSC, SX, FC, WFC, RC, WRC, KC and WKC on tapped
+  shafts (pp.205-211); MD, SX, FC, WFC, LFC, RFC, RC, WRC, KC, WKC and WSC on stepped shafts (pp.249, 253); SC together with FC or WFC
+  (p.203). Each is refused as not modeled.
 
-No SolidCraft check results are recorded yet, so the generator carries no verification level.
+### Unclear in the catalog, refused
+
+- WSC, see above (pp.203, 209).
+- ZSFJ with an alteration: p.202 sells it only in fixed lengths, and p.203 does not say whether its alterations apply to it.
+- LKC in front of SC on C and Z types: the keys on pp.207 and 211 print SC first and do not say that the order is free.
+- PSSFU is printed under both h5 and f8 in the p.202 size table; the type table on the same page gives it h5 and lists PSSFG as f8.
+  PSSFU is read as h5, and PSSFG is refused as not modeled.
+
+### Unclear in the catalog, accepted
+
+- Pilot holes that end within 4 mm of the far end, or two that end within 8 mm of each other: pp.204, 208, 210, 248 and 252 say that
+  they "may go through" (`Mx2.5+4`). The codes are offered; the model keeps the bores blind.
+
+The D35 rows on pp.248 and 252 end their thread selection at M24. The 30 further right in those rows is the wrench flat width W, so
+D35 with M30 is refused.
+
+The recorded SolidCraft results are in `checks/`; `PROVENANCE.md` states the level that follows from them.
 
 LKC checks preserve the ordered nominal length separately from the printed manufacturing
 tolerance. The lower and upper manufacturing limits are declared GAP rows: a nominal
@@ -59,7 +86,7 @@ acceptance or geometry.
 
 ## Checks
 
-The 196 valid examples cover every ordering type, printed family size, recipe configuration row, modeled option and type length endpoints. The 60 refused examples carry checker messages. Offline tests enumerate printed straight type/size boundaries and fixed stock lengths, as well as tapped and stepped selections. Geometry verification runs in CI; preview and check records are not yet available. No mass or density is assumed.
+The 196 valid examples cover every ordering type, printed family size, recipe configuration row, modeled option and type length endpoints. The 86 refused examples carry the message that the checker and the code readers both give; `tests/test_sfj_offered_codes.py` runs the readers offline and compares them with the checker at every printed limit. Offline tests enumerate printed straight type/size boundaries and fixed stock lengths, as well as tapped and stepped selections. Geometry verification runs in CI; SolidCraft check records exist for the valid examples; those of the newer refused examples are added by the next CI run. No mass or density is assumed.
 
 The right pilot can start at the same X coordinate as the exterior step when
 its assumed depth equals T (for example, P11/M6/T15). The checker uses the

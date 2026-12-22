@@ -5,13 +5,17 @@ fn number(value) {
 fn unique_option(used, label) {
     if used { refuse("invalid", "duplicate " + label); }
 }
+fn sc_first(lkc_seen) {
+    if lkc_seen { refuse("invalid", "SC comes before LKC (US pp.207, 211)"); }
+}
 fn digit_ok(digit) {
     let text = digit.to_string();
     !"0123456789".contains(text)
 }
 // Tapped shafts, US printed pages 204-211: one end (T), one end with wrench flats (C), both ends (W), both ends with wrench flats (Z).
 fn whole(text) {
-    let rule_1 = text == "";
+    let padded = text.len() > 1 && text.starts_with("0");
+    let rule_1 = text == "" || padded;
     if rule_1 { return false; }
     for digit in text.chars() {
         let rule_2 = digit_ok(digit);
@@ -41,7 +45,10 @@ fn thread_key(text, row, base) {
         if rule_4 { listed = true; }
     }
     let rule_5 = !listed;
-    if rule_5 { refuse("invalid", "M is not in the thread selection for this diameter (US pp.204-211)"); }
+    let message = "M" + text;
+    message += " is not in the thread selection for " + row;
+    message += " (US pp.204-211)";
+    if rule_5 { refuse("invalid", message); }
     let receiver_4 = table("types", base, "tolerance");
     let receiver_5 = table("tap", row, "m_g6_only");
     let rule_6 = receiver_4.to_string() == "h5" && receiver_5.to_string() == text;
@@ -54,26 +61,19 @@ fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = fields.size.to_string();
     let length_text = fields.length.to_string();
-    let m_text = fields.thread_m.to_string();
-    let n_text = "NONE";
+    // "" is an absent field: no text in a code can be read as one.
+    let m_text = "";
+    if fields.thread_m != () { m_text = fields.thread_m.to_upper(); }
+    let n_text = "";
     let rule_7 = fields.thread_n != ();
-    if rule_7 { n_text = fields.thread_n.to_string(); }
+    if rule_7 { n_text = fields.thread_n.to_upper(); }
     let alt = "NONE";
+    let options = [];
     let rule_8 = fields.alts != ();
-    if rule_8 { alt = fields.alts.to_upper(); }
+    if rule_8 { alt = fields.alts.to_upper(); options = alt.split("-"); }
     let pn = typ + size + "-" + length_text + "-M" + m_text;
-    let rule_9 = n_text != "NONE";
-    if rule_9 { pn += "-N" + n_text; }
-    let rule_10 = alt != "NONE";
-    if rule_10 { pn += "-" + alt; }
-    let rule_11 = typ.starts_with("E-") || typ.starts_with("C-");
-    if rule_11 {
-        let suggestion = table("refusals", pn, "standard");
-        let message = "not sold on MISUMI US (2019 US catalog)";
-        let rule_12 = suggestion != () && suggestion.to_string() != "NONE";
-        if rule_12 { message += "; US standard code: "; message += suggestion.to_string(); }
-        refuse("invalid", message);
-    }
+    if rule_7 { pn += "-N" + n_text; }
+    if rule_8 { pn += "-" + alt; }
     let family = "NONE";
     let base = typ;
     for letter in ["T", "C", "W", "Z"] {
@@ -97,10 +97,16 @@ fn resolve(fields) {
     if rule_17 { refuse("invalid", "diameter not listed for this tapped type (US pp.204-211)"); }
     let both = family == "W" || family == "Z";
     let flat = family == "C" || family == "Z";
-    let rule_18 = both && n_text == "NONE";
+    let changed = "thread alterations MD, ND, MSC and NSC are not modeled (US pp.205-211)";
+    if m_text == "" { refuse("invalid", "tapped types need a thread after L, for example -M4 (US pp.204-211)"); }
+    let fine_m = m_text.starts_with("D") || m_text.starts_with("SC");
+    if fine_m { refuse("not_modelled", changed); }
+    let rule_18 = both && n_text == "";
     if rule_18 { refuse("invalid", "both ends tapped types require M and N (US pp.208-211)"); }
-    let rule_19 = !both && n_text != "NONE";
+    let rule_19 = !both && n_text != "";
     if rule_19 { refuse("invalid", "one end tapped types take M only (US pp.204-207)"); }
+    let fine_n = n_text.starts_with("D") || n_text.starts_with("SC");
+    if fine_n { refuse("not_modelled", changed); }
     let tap_m = thread_key(m_text, row, base);
     let tap_n = 0.0;
     let rule_20 = both;
@@ -108,9 +114,7 @@ fn resolve(fields) {
 
     let precision = false;
     let sc = "NONE";
-    for option in alt.split("-") {
-            let rule_21 = option == "NONE";
-            if rule_21 { continue; }
+    for option in options {
             let rule_22 = option == "LKC";
             if rule_22 {
                 let rule_23 = precision;
@@ -124,13 +128,14 @@ fn resolve(fields) {
         if rule_24 {
                 let rule_25 = sc != "NONE";
                 unique_option(rule_25, "SC");
+                sc_first(precision);
                 sc = option.sub_string(2);
                 continue;
         }
-        let rule_26 = option.starts_with("WSC");
+        // pp.205, 207 and 211 offer no WSC.
+        let rule_26 = family == "W" && option.starts_with("WSC");
         if rule_26 {
-                refuse("not_modelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
-                continue;
+                refuse("not_modelled", "CONFLICT: US pp.203, 209 print WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
             }
             refuse("not_modelled", "alteration not modeled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)");
     }

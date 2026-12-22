@@ -11,7 +11,8 @@ fn digit_ok(digit) {
 }
 // Stepped and tapped shafts with wrench flats, US printed pages 248 (one end) and 252 (both ends).
 fn whole(text) {
-    let rule_1 = text == "";
+    let padded = text.len() > 1 && text.starts_with("0");
+    let rule_1 = text == "" || padded;
     if rule_1 { return false; }
     for digit in text.chars() {
         let rule_2 = digit_ok(digit);
@@ -49,36 +50,24 @@ fn count(text, message) {
     if rule_6 { refuse("invalid", message); }
     number(text)
 }
+fn numeral(text) {
+    for digit in text.chars() {
+        let bad = digit.to_string() != "." && digit_ok(digit);
+        if bad { return false; }
+    }
+    true
+}
+fn refuse_order(family, tail) {
+    let text = "-";
+    if tail != () { text += tail.to_upper(); }
+    if text.contains("-MD") { refuse("not_modelled", "thread alteration MD is not modeled (US pp.249, 253)"); }
+    let order = "L-F-P-M-SC[-LKC]";
+    if family == "PH" { order = "L-F-P-M-T-SC[-LKC]"; }
+    refuse("invalid", "stepped types are ordered " + order + " (US pp.248, 252); F, P, T and SC in 1 mm increments");
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = fields.size.to_string();
-    let length_text = fields.length.to_string();
-    let f_text = fields.step_f.to_string();
-    let p_text = fields.step_p.to_string();
-    let m_text = fields.thread_m.to_string();
-    let t_text = "NONE";
-    let rule_7 = fields.step_t != ();
-    if rule_7 { t_text = fields.step_t.to_string(); }
-    let sc_text = fields.sc.to_string();
-    let alt = "NONE";
-    let rule_8 = fields.alts != ();
-    if rule_8 { alt = fields.alts.to_upper(); }
-    let pn = typ + size + "-" + length_text;
-    pn += "-F" + f_text + "-P" + p_text;
-    pn += "-M" + m_text;
-    let rule_9 = t_text != "NONE";
-    if rule_9 { pn += "-T" + t_text; }
-    pn += "-SC" + sc_text;
-    let rule_10 = alt != "NONE";
-    if rule_10 { pn += "-" + alt; }
-    let rule_11 = typ.starts_with("E-") || typ.starts_with("C-");
-    if rule_11 {
-        let suggestion = table("refusals", pn, "standard");
-        let message = "not sold on MISUMI US (2019 US catalog)";
-        let rule_12 = suggestion != () && suggestion.to_string() != "NONE";
-        if rule_12 { message += "; US standard code: "; message += suggestion.to_string(); }
-        refuse("invalid", message);
-    }
     let base = table("step_types", typ, "base");
     let rule_13 = base == ();
     if rule_13 {
@@ -87,6 +76,28 @@ fn resolve(fields) {
     base = base.to_string();
     let receiver_4 = table("step_types", typ, "family");
     let family = receiver_4.to_string();
+    if fields.step_f == () { refuse_order(family, fields.tail); }
+    let m_text = fields.thread_m.to_upper();
+    let plain = numeral(m_text);
+    if !plain { refuse_order(family, "M" + m_text); }
+    let length_text = fields.length.to_string();
+    let f_text = fields.step_f.to_string();
+    let p_text = fields.step_p.to_string();
+    let t_text = "NONE";
+    let rule_7 = fields.step_t != ();
+    if rule_7 { t_text = fields.step_t.to_string(); }
+    let sc_text = fields.sc.to_string();
+    let alt = "NONE";
+    let options = [];
+    let rule_8 = fields.alts != ();
+    if rule_8 { alt = fields.alts.to_upper(); options = alt.split("-"); }
+    let pn = typ + size + "-" + length_text;
+    pn += "-F" + f_text + "-P" + p_text;
+    pn += "-M" + m_text;
+    let rule_9 = t_text != "NONE";
+    if rule_9 { pn += "-T" + t_text; }
+    pn += "-SC" + sc_text;
+    if rule_8 { pn += "-" + alt; }
     let row = family + size;
     let rule_15 = table("step", row, "l_min") == ();
     if rule_15 { refuse("invalid", "diameter not listed for stepped shafts (US pp.248, 252)"); }
@@ -97,9 +108,7 @@ fn resolve(fields) {
     if rule_17 { refuse("invalid", "one end stepped types have no T (US p.248)"); }
 
     let precision = false;
-    for option in alt.split("-") {
-            let rule_18 = option == "NONE";
-            if rule_18 { continue; }
+    for option in options {
             let rule_19 = option == "LKC";
             if rule_19 {
                 let rule_20 = precision;
@@ -127,13 +136,15 @@ fn resolve(fields) {
     let rule_24 = tap_m + 3.0 > step_p;
     if rule_24 { refuse("invalid", "P requires M + 3 <= P (US pp.248, 252)"); }
     let factor = tnum("step", row, "f_factor_h5");
+    let times = table("step", row, "f_factor_h5");
     let rule_25 = g6;
-    if rule_25 { factor = tnum("step", row, "f_factor_g6"); }
+    if rule_25 { factor = tnum("step", row, "f_factor_g6"); times = table("step", row, "f_factor_g6"); }
+    times = times.to_string();
     let rule_26 = step_f < 2.0 || step_f > factor * step_p;
-    if rule_26 { refuse("invalid", "F outside diameter-specific factor times P range (US pp.248, 252)"); }
+    if rule_26 { refuse("invalid", "F requires 2 <= F <= P x " + times + " (US pp.248, 252)"); }
     let t_bad = step_t < 2.0 || step_t > factor * step_p;
     let rule_27 = both && t_bad;
-    if rule_27 { refuse("invalid", "T outside diameter-specific factor times P range (US p.252)"); }
+    if rule_27 { refuse("invalid", "T requires 2 <= T <= P x " + times + " (US p.252)"); }
 
     let scale = 1.0;
     let rule_28 = precision;

@@ -3,11 +3,13 @@ from .shaft import read
 
 def tables(design):
     if design == 'end-stepped-shaft':
-        names = ('types.csv', 'step-types.csv', 'step.csv', 'flats.csv', 'refusals.csv')
+        names = ('types.csv', 'step-types.csv', 'step.csv', 'flats.csv')
     elif design == 'end-tapped-shaft':
-        names = ('types.csv', 'tap.csv', 'flats.csv', 'refusals.csv')
+        names = ('types.csv', 'tap.csv', 'flats.csv')
     elif design in ('straight-shaft', 'wrench-shaft', 'set-flat-shaft', 'two-set-flat-shaft'):
-        names = ('sizes.csv', 'types.csv', 'refusals.csv', 'stock.csv', 'flats.csv', 'set-flats.csv')
+        names = ('sizes.csv', 'types.csv', 'stock.csv', 'flats.csv', 'set-flats.csv')
+        if design == 'straight-shaft':     # it alone reads Economy codes and the types no design draws
+            names += ('refusals.csv', 'unmodelled.csv')
     else:
         raise ValueError(design)
     out = {}

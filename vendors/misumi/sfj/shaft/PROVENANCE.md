@@ -12,12 +12,16 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Templates and the ordering-code prefixes SolidCraft lists for each design:
 
-- `end-stepped-shaft`: `{part_type}{size}-{length}-F{step_f}-P{step_p}-M{thread_m}[-T{step_t}]-SC{sc}[-{alts}]`; prefixes: `SFPG`, `SFPH`, `SSFPG`, `SSFPH`, `PSFPG`, `PSFPH`, `PSSFPG`, `PSSFPH`, `RSFPG`, `RSFPH`, `SFPU`, `SFHU`, `SSFPU`, `SSFHU`, `PSFPU`, `PSFHU`, `PSSFPU`, `PSSFHU`.
-- `end-tapped-shaft`: `{part_type}{size}-{length}-M{thread_m}[-N{thread_n}][-{alts}]`; prefixes: `SFJT`, `SFJC`, `SFJW`, `SFJZ`, `SSFJT`, `SSFJC`, `SSFJW`, `SSFJZ`, `PSFJT`, `PSFJC`, `PSFJW`, `PSFJZ`, `PSSFJT`, `PSSFJC`, `PSSFJW`, `PSSFJZ`, `SFUT`, `SFUC`, `SFUW`, `SFUZ`, `SSFUT`, `SSFUC`, `SSFUW`, `SSFUZ`, `PSFUT`, `PSFUC`, `PSFUW`, `PSFUZ`, `PSSFUT`, `PSSFUC`, `PSSFUW`, `PSSFUZ`, `RSFJT`, `RSFJC`, `RSFJW`, `RSFJZ`.
-- `set-flat-shaft`: `{part_type}{size}-{length}[-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`.
-- `straight-shaft`: `{part_type}{size}-{length}[-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`, `ZSFJ`.
-- `two-set-flat-shaft`: `{part_type}{size}-{length}[-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`.
-- `wrench-shaft`: `{part_type}{size}-{length}[-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`.
+- `end-stepped-shaft`: `{part_type}{size}\-{length}\-F{step_f}\-P{step_p}\-M{thread_m}[\-T{step_t}]\-SC{sc}[\-{alts}]`; prefixes: `SFPG`, `SFPH`, `SSFPG`, `SSFPH`, `PSFPG`, `PSFPH`, `PSSFPG`, `PSSFPH`, `RSFPG`, `RSFPH`, `SFPU`, `SFHU`, `SSFPU`, `SSFHU`, `PSFPU`, `PSFHU`, `PSSFPU`, `PSSFHU`.
+- `end-stepped-shaft`: `{part_type}{size}\-{length}[\-{tail}]`; prefixes: `SFPG`, `SFPH`, `SSFPG`, `SSFPH`, `PSFPG`, `PSFPH`, `PSSFPG`, `PSSFPH`, `RSFPG`, `RSFPH`, `SFPU`, `SFHU`, `SSFPU`, `SSFHU`, `PSFPU`, `PSFHU`, `PSSFPU`, `PSSFHU`.
+- `end-tapped-shaft`: `{part_type}{size}\-{length}[\-M{thread_m}][\-N{thread_n}][\-{alts}]`; prefixes: `SFJT`, `SFJC`, `SFJW`, `SFJZ`, `SSFJT`, `SSFJC`, `SSFJW`, `SSFJZ`, `PSFJT`, `PSFJC`, `PSFJW`, `PSFJZ`, `PSSFJT`, `PSSFJC`, `PSSFJW`, `PSSFJZ`, `SFUT`, `SFUC`, `SFUW`, `SFUZ`, `SSFUT`, `SSFUC`, `SSFUW`, `SSFUZ`, `PSFUT`, `PSFUC`, `PSFUW`, `PSFUZ`, `PSSFUT`, `PSSFUC`, `PSSFUW`, `PSSFUZ`, `RSFJT`, `RSFJC`, `RSFJW`, `RSFJZ`.
+- `set-flat-shaft`: `{part_type}{size}\-{length}[\-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`.
+- `straight-shaft`: `{part_type}{size}\-{length}[\-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`, `ZSFJ`.
+- `straight-shaft`: `{other_type}{size}[\-{other}]`; prefixes: `VFJT`, `VSFJT`, `VPFJT`, `VPSFJT`, `VRJT`, `PSFGT`, `PSSFGT`, `VFJC`, `VSFJC`, `VPFJC`, `VPSFJC`, `VRJC`, `PSFGC`, `PSSFGC`, `SFHC`, `SSFHC`, `PSFHC`, `PSSFHC`, `RSFHC`, `PSGHC`, `VFJW`, `VSFJW`, `VPFJW`, `VPSFJW`, `VRJW`, `PSFGW`, `PSSFGW`, `VFJZ`, `VSFJZ`, `VPFJZ`, `VPSFJZ`, `VRJZ`, `PSFGZ`, `PSSFGZ`, `SFHZ`, `SSFHZ`, `PSFHZ`, `PSSFHZ`, `RSFHZ`, `PSGHZ`, `VFPG`, `VSFPG`, `VPFPG`, `VPSFPG`, `VRPG`, `VSRPG`, `PFPGG`, `PSFPGG`, `VFPH`, `VSFPH`, `VPFPH`, `VPSFPH`, `VRPH`, `VSRPH`, `PFPGH`, `PSFPGH`, `PSFG`, `PSSFG`.
+- `straight-shaft`: `E\-{economy}`; prefixes: `E`.
+- `straight-shaft`: `C\-{economy_c}`; prefixes: `C`.
+- `two-set-flat-shaft`: `{part_type}{size}\-{length}[\-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`.
+- `wrench-shaft`: `{part_type}{size}\-{length}[\-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`.
 
 ## Based on
 
@@ -1011,7 +1015,7 @@ Sources hash: `sha256:0fda1c4679ca992e9f00bf2163b9c30480a36b140f627f72c618f0766e
    | `SFPH8-100-F10-P6-M3-T15-SC10` | - | 28/28 | `checks/0.57.0/SFPH8-100-F10-P6-M3-T15-SC10.txt` |
    | `SSFU10-20` | - | 8/8 | `checks/0.57.0/SSFU10-20.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 60.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 86.
 
 2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-15 (722 rows agree, 1 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483.
 3. **Drawing match** (only where the vendor allows it): none yet.

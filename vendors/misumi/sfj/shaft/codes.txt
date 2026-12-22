@@ -228,7 +228,7 @@ SSFU10-20
 !ZSFJ10-100-LKC  # ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled
 !SFJ3-100-SC0  # SC requires D>=6 (US p.203)
 !SFJ6-20-SC13  # SC + l1 must be <= L (US p.203)
-!SFJ6-20-SC1.5  # alteration not modeled; only LKC, SC, FC-A and WFC-A-E are supported (US p.203)
+!SFJ6-20-SC1.5  # SC requires 1 mm increments (US p.203)
 !SFJ6-100-FC19-A0  # FC must be positive and <= 3xD (US p.203)
 !SFJ6-20-FC11-A0  # when 1.5xD < FC, FC must be <= L/2 (US p.203)
 !SFJ6-100-FC5-A1  # A must be 0 or >=2, and A+FC <= L (US p.203)
@@ -256,3 +256,29 @@ SSFU10-20
 !SFJ10-100-M5  # a thread applies to the tapped types only (T, C, W, Z; US pp.204-211)
 !SFPG20-100-F10-P18-M10-SC5  # P outside the diameter-specific range (US pp.248, 252)
 !SFPG20-100-F10-P12-M10-SC5  # P requires M + 3 <= P (US pp.248, 252)
+!SFJ620  # expected TYPEdiameter-length[-LKC]
+!SFJ6-20-NONE  # alteration not modeled; only LKC, SC, FC-A and WFC-A-E are supported (US p.203)
+!SFJ6-100-SC05  # SC requires 1 mm increments (US p.203)
+!SFJ10-100-RC10  # alteration not modeled; only LKC, SC, FC-A and WFC-A-E are supported (US p.203)
+!SFJ10-100-WSC12-X8  # CONFLICT: US pp.203, 209 print WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification
+!ZSFJ10-200  # ZSFJ requires a stocked fixed length (US p.202)
+!PSFG16-250-FC20-A10  # valid type, not modeled
+!SFJT10-100-MD6  # thread alterations MD, ND, MSC and NSC are not modeled (US pp.205-211)
+!SFJT30-250-MSC14  # thread alterations MD, ND, MSC and NSC are not modeled (US pp.205-211)
+!SFJC12-200-M6-LKC-SC0  # SC comes before LKC (US pp.207, 211)
+!SFJT10-100-M5-WSC12-X8  # alteration not modeled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)
+!SFJW10-100-M5-N4-WSC12-X8  # CONFLICT: US pp.203, 209 print WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification
+!SFJC20-300-M10-SC5-E20-FC40  # alteration not modeled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)
+!SFPH20-100-F10-P16-M10-SC5  # both ends stepped types require T (US p.252)
+!SFPG20-100-F10-P16-M10-T10-SC5  # one end stepped types have no T (US p.248)
+!SFPG8-100-F10-P6-M3-SC5-LKC  # LKC is not applicable when D - P <= 2 (US pp.249, 253)
+!SFPG20-100-F10-P16-M10-SC5-FC10-E8  # alteration not modeled for stepped shafts; only LKC (US pp.249, 253)
+!SFPG20-100-F1-P16-M10-SC5  # F requires 2 <= F <= P x 5 (US pp.248, 252)
+!SFPH20-100-F10-P16-M10-T81-SC5  # T requires 2 <= T <= P x 5 (US p.252)
+!SFPG20-100-F10-P16-M10-SC91  # SC + l1 must be <= L (US pp.248, 252)
+!RSFPG35-100-F10-P16-M10-SC5  # RSFPG and RSFPH require D <= 30 (US pp.248, 252)
+!SFPG20-1400-F25-P16-M10-SC10  # L outside diameter-specific US stepped shaft range (pp.248, 252)
+!SFPG20-1390-F25-P16-M10-SC10  # total length Y exceeds the printed maximum (US pp.248, 252)
+!SFPG20-100-F010-P16-M10-SC5  # stepped types are ordered L-F-P-M-SC[-LKC] (US pp.248, 252); F, P, T and SC in 1 mm increments
+!SFPG35-100-F10-P32-M30-SC0  # M30 is not in the thread selection for this diameter (US pp.248, 252)
+!SFPG25-400-F20-P16-MD10-SC30  # thread alteration MD is not modeled (US pp.249, 253)

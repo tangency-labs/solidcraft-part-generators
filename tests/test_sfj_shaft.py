@@ -21,19 +21,24 @@ class ShaftTests(unittest.TestCase):
     def test_stepped_alteration_grammar_and_length(self):
         from runtime.fieldtemplate import load, Refusal
         template = load(SRC.parent / 'parametric/end-stepped-shaft').templates[0]
-        # US pp.249, 253 list LKC once. Other printed alterations are
-        # outside this design's modeled scope, as the reader also reports.
         fields = dict(part_type='PSSFPH', size=50, length=1499.999,
                       step_f=300, step_p=60, thread_m='10.0', step_t=300,
                       sc=1500, alts='LKC')
         code = template.print(fields)
-        self.assertLessEqual(len(code), 128)
         self.assertEqual(template.match(code), fields)
+        # The longest alteration text still prints as a code SolidCraft reads.
+        self.assertLessEqual(len(template.print({**fields, 'alts': 'X'*64})), 128)
         # A catalog-valid largest-diameter both-end example with LKC.
         part = parse('PSSFPH50-1299.1-F100-P40-M20-T100-SC100-LKC')
         self.assertTrue(part.precision)
-        for alt in ('LKC-LKC', 'LKC-' * 40 + 'LKC', 'BOGUS',
-                    'FC10-E8', 'LKC/SC10', ''):
+        # US pp.249, 253 list LKC once. The template lets the other printed
+        # alterations through, so that the reader can name the reason.
+        for alt in ('LKC-LKC', 'BOGUS', 'FC10-E8'):
+            with self.subTest(alteration=alt):
+                self.assertEqual(template.match(code[:-3] + alt), {**fields, 'alts': alt})
+                with self.assertRaisesRegex(ValueError, 'duplicate LKC|only LKC'):
+                    parse('PSSFPH50-1299.1-F100-P40-M20-T100-SC100-' + alt)
+        for alt in ('LKC-' * 40 + 'LKC', 'LKC/SC10', ''):
             with self.subTest(alteration=alt):
                 with self.assertRaisesRegex(ValueError, 'alts'):
                     template.print({**fields, 'alts': alt})
@@ -122,13 +127,17 @@ class ShaftTests(unittest.TestCase):
         self.assertGreater(checked, 100)
         self.assertLessEqual(checked, 200)
 
-    def test_type_choices_exclude_unsupported_codes(self):
+    def test_one_design_reads_economy_codes_to_refuse_them(self):
         from runtime.fieldtemplate import load
         for design in (SRC.parent / 'parametric').iterdir():
             templates = load(design)
             for typ in TYPES:
                 for prefix in ('E-', 'C-'):
-                    self.assertIsNone(templates.match(prefix + typ + '13-100'))
+                    found = templates.match(prefix + typ + '13-100')
+                    if design.name == 'straight-shaft':
+                        self.assertNotIn('part_type', found[1])
+                    else:
+                        self.assertIsNone(found)
 
     def test_configuration_activations_reference_preceding_rows(self):
         recipes = sorted((SRC.parent / 'parametric').glob('*/*.recipe.json'))
@@ -290,8 +299,10 @@ class ShaftTests(unittest.TestCase):
             with self.subTest(typ=typ), self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
                 parse(f'{typ}12-100-M4')
             self.assertIn(row['page'], {'202', '204', '206', '208', '210', '248', '252'})
-        for reader in (SRC.parent / 'parametric').glob('*/generator.rhai'):
-            self.assertNotIn('table("unmodelled",', reader.read_text())
+        # One design reads these types, only to refuse them.
+        readers = [reader.parent.name for reader in (SRC.parent / 'parametric').glob('*/generator.rhai')
+                   if 'table("unmodelled",' in reader.read_text()]
+        self.assertEqual(readers, ['straight-shaft'])
         with self.assertRaisesRegex(ValueError, 'type not listed'):
             parse('UNKNOWN12-100')
 
@@ -631,11 +642,11 @@ class WrenchFlatTests(unittest.TestCase):
     def test_wsc_source_conflict_is_explicit(self):
         for code in ('SFJ6-100-WSC12-X8', 'PSFJ20-300-LKC-WSC12-X8',
                      'RSFJ30-100-X8-WSC12'):
-            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'CONFLICT: US p.203'):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, r'CONFLICT: US pp\.203, 209'):
                 parse(code)
         for reader in (SRC.parent / 'parametric').glob('*/generator.rhai'):
             if reader.parent.name != 'end-stepped-shaft':    # pp.249 and 253 offer no WSC
-                self.assertIn('CONFLICT: US p.203', reader.read_text())
+                self.assertIn('CONFLICT: US pp.203, 209', reader.read_text())
 
     def test_invalid_sc_grammar(self):
         for code in ('SFJ3-100-SC0', 'SFJ6-20-SC-1', 'SFJ6-20-SC1.5',
