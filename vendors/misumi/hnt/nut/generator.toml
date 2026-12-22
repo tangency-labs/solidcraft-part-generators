@@ -1,6 +1,6 @@
 id = "misumi.hnt.nut"
 name = "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers"
-version = "0.5.1"
+version = "0.5.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HNTT6-6"

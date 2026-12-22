@@ -139,3 +139,8 @@ Version 0.5.1 corrects refusals and one loose spelling; no printed ordering code
 `HNTTSN5/6/8` and `PACK-HNTTSN5/6/8` are printed, so they are refused as not modeled instead of as unsold or unknown. The
 hyphen before M is required, as printed: SolidCraft read `HNTT66` as `HNTT6-6`, which the checker refused. The refusal names the
 printed code (`HNTT66: did you mean HNTT6-6?`).
+
+Version 0.5.2 records the catalog re-read (`review.toml`); no part changes. The spring nut dimensions (HNTU, SHNTU) now have a
+`sources.toml` row each, so the provenance table and the review cover them. `src/measure_stopper.py` took the flank angle from the wrong
+axis, which gave the right back round only for the 45 degree flank of the SHNTE8. With the angle corrected, the SHNTE6 back round reads
+1.000 mm, not the 0.721 mm in the table and the design. That value is open, because it changes the SHNTE6 and HNTE6 model.

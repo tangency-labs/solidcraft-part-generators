@@ -26,6 +26,14 @@ def box(p):
     return min(q[0] for q in pts), min(q[1] for q in pts), max(q[0] for q in pts), max(q[1] for q in pts)
 
 
+def round_radius(tangent, along_x, along_y):
+    """Radius of the round between the back line (along y) and a flank that runs `along_x` by `along_y`, from its tangent length.
+
+    The flank turns away from the back line's extension by atan(along_x / along_y), so the interior angle is pi less that."""
+    interior = math.pi-math.atan2(abs(along_x), abs(along_y))
+    return tangent*math.tan(interior/2)
+
+
 def side(size, pdf):
     cfg, lab = SIDE[size], SIDE_LABELS[size]
     ps = {}
@@ -54,9 +62,7 @@ def side(size, pdf):
     backline = next(it for it in items if it[0] == 'l' and abs(it[1][0]-it[2][0]) < .01 and abs(it[1][0]-back) < .01 and abs(it[1][1]-it[2][1]) > 5)
     end_y = min(backline[1][1], backline[2][1])
     t = (end_y-corner_y)/SY
-    # Interior angle between the back line and the flank (the flank leaves the back line at angle atan(dy/dx) to the normal).
-    theta = math.pi-math.atan2(abs((by-ay)/SY), abs((bx-ax)/SX))
-    back_round = t*math.tan(theta/2)
+    back_round = round_radius(t, (bx-ax)/SX, (by-ay)/SY)
     # Tip round: the neck-top corner arc spans t in both axes.
     arc = next(it for it in ps[neck]['items'] if it[0] == 'c')
     tip = max(abs(arc[1][0]-arc[4][0]), abs(arc[1][1]-arc[4][1]))/s
