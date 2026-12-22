@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
-sources_hash = "sha256:3acd8454333ab509d3149245300b1879a353fcdf8804a69d2cf5df4243987706"
-method = "Rendered every cited page that could be opened (2014 p.2-529 to 2-637 and 2-755 to 2-760, 2019 US p.2686 to 2690 and 2722 to 2731) and compared each row and each data table cell with the page image: value, unit, page and the feature the dimension line ends on. Measured values: read the vector outlines with a separate script and compared them with the outline the data gives, all 33 sections. Areas and moments: integrated separately from the outlines. Not done: no part was built, no STEP file was measured, and some sensitivity sweeps were not re-run (stated in the rows)."
+commit = "638b91b49da77a8502d97315ac3da47c8ccd26a5"
+sources_hash = "sha256:0f011064262773d39add10fa668b18a9be21cadd0da5b0b9757a2166a411efe9"
+method = "Two reads. First read, all rows: every cited page that could be opened was rendered (2014 p.2-529 to 2-637 and 2-755 to 2-760, 2019 US p.2686 to 2690 and 2722 to 2731) and compared with each row and data cell; outlines and areas were re-measured. Second read, by a reviewer who did not make the corrections of 0.20.0: the 16 rows whose value, note or verdict changed since 0.19.2 (25, 31, 1907, 4008, 6106, 6110, 7003, 7005, 7008, 7010, 7013, 7014, 7017, 7018, 7019, 9102) and every changed data cell. The changed walls, bores and grooves were measured on the line work of the pages before the data values were opened; the commit messages, which name some of them, had been read. All twelve 6 series sections were then compared with the line work and integrated again. The other rows are byte-identical to 0.19.2, keep the verdict of the first read and were not read again. Not done: no part was built, no STEP file was measured, the sensitivity sweeps were not re-run and the wording of the changed conflict texts was checked for its figures only."
 
 [[row]]
 id = 1
@@ -129,7 +129,7 @@ note = "p.2-757 Heli-coil column, HFS5 2020: M3 Depth 6."
 [[row]]
 id = 25
 verdict = "agree"
-note = "p.2-759 prints H 10, J 20, K 20 for the 20 square only; the item says so. The 25 square is row 31."
+note = "Second read: p.2-759 image: row HFS5 reads 10, 20, 20. First read (agree): p.2-759 prints H 10, J 20, K 20 for the 20 square only; the item says so. The 25 square is row 31."
 
 [[row]]
 id = 26
@@ -158,8 +158,8 @@ note = "p.2-756: CW, thread chamfer C0.2 to 0.3. Recorded, no geometry."
 
 [[row]]
 id = 31
-verdict = "corrected"
-note = "p.2-759, 25 Square: H 12.5, J 25, K 25. The data table and the design had the 20 square values 10 / 20 / 20 for the 2525 and 2550; both are corrected. The holes are refused on both sizes, so no part changes."
+verdict = "agree"
+note = "Second read: p.2-759 image: row HFS5 (25 Square) reads 12.5, 25, 25; the three new data cells hold them, for the 2525 and 2550 only. First read (corrected): p.2-759, 25 Square: H 12.5, J 25, K 25. The data table and the design had the 20 square values 10 / 20 / 20 for the 2525 and 2550; both are corrected. The holes are refused on both sizes, so no part changes."
 
 [[row]]
 id = 1900
@@ -184,7 +184,7 @@ note = "0.3 and 120 degrees are printed on US p.2686. The heading over them is \
 [[row]]
 id = 1907
 verdict = "agree"
-note = "Each row of series-common.csv was read against its page. Six status or citation cells were wrong and are corrected (web, tip_r, web6, three 8 series walls); no value changed. The 25 square wrench cells are under row 31, the 6 series groove cells under row 7010."
+note = "Second read: The 16 cells that changed since 0.19.2 were read again: M4 and 12 (p.2-757), 12.5 / 25 / 25 (p.2-759), 0.3, 120 degrees, 1.2 and 139 degrees (US p.2723 to 2731), 2.6 and 18 (US p.2728). The two readings among them: side groove depth 0.245 on the line work, and the center groove width, which follows from 0.3 and 120. The other cells are byte-identical to 0.19.2. First read (agree): Each row of series-common.csv was read against its page. Six status or citation cells were wrong and are corrected (web, tip_r, web6, three 8 series walls); no value changed. The 25 square wrench cells are under row 31, the 6 series groove cells under row 7010."
 
 [[row]]
 id = 1908
@@ -349,7 +349,7 @@ note = "US p.2688 row 2080: 1.64, 605, 2.56 and 36.0 x 10^4. Own integration: 60
 [[row]]
 id = 4008
 verdict = "agree"
-note = "Check limits of the generator, not catalog values. The material cell reads A6N01SS-T5 or 6005A-T5; the density function gives 2.71 from the printed mass and area."
+note = "Second read: US p.2688 image: material A6N01SS-T5 or 6005A-T5, 2060 1.26 / 464, 2080 1.64 / 605. Only the pool named for comparison changed (2.703), and that is what the printed intervals give. First read (agree): Check limits of the generator, not catalog values. The material cell reads A6N01SS-T5 or 6005A-T5; the density function gives 2.71 from the printed mass and area."
 
 [[row]]
 id = 4009
@@ -484,7 +484,7 @@ note = "p.2-571: 30, 8, 2, 16.5, 7 and 12 end on the features named; 30 - 2 x 9 
 [[row]]
 id = 7003
 verdict = "agree"
-note = "Re-measured on p.2-571 (1.1882 pt/mm): floor half width, flank and tip arcs agree with the model within 0.05 mm."
+note = "Second read: Only the note changed. Line work on p.2-571 at 1.1882 pt/mm (30 both ways): floor half width, flanks and tips lie on the section to 0.001 mm (median). First read (agree): Re-measured on p.2-571 (1.1882 pt/mm): floor half width, flank and tip arcs agree with the model within 0.05 mm."
 
 [[row]]
 id = 7004
@@ -494,7 +494,7 @@ note = "p.2-571: O6.8 leader on the center bore."
 [[row]]
 id = 7005
 verdict = "agree"
-note = "p.2-571 row 3030: 0.9, 333, 2.83 x 10^4. Own integration: 332.36 mm2, 28412 mm4 without the slot-floor groove; the printed groove (row 7010) takes 0.62 mm2 more, so the area is 0.28 mm2 below its band and is declared as a conflict."
+note = "Second read: Printed 333, 0.9, 2.83 and 2.83 on both pages. Own integration of the section with grooves: 331.73 mm2, 28400 mm4, 0.8967 kg/m. The area is outside the band and declared; the four grooves take 0.62 mm2. First read (agree): p.2-571 row 3030: 0.9, 333, 2.83 x 10^4. Own integration: 332.36 mm2, 28412 mm4 without the slot-floor groove; the printed groove (row 7010) takes 0.62 mm2 more, so the area is 0.28 mm2 below its band and is declared as a conflict."
 
 [[row]]
 id = 7006
@@ -509,7 +509,7 @@ note = "p.2-571: 4-O4.2 with 23.2 between the hole centers both ways."
 [[row]]
 id = 7008
 verdict = "agree"
-note = "p.2-571 type and fixed length tables, cell by cell: KHFS6 1000 and 4000, the other K types 4000."
+note = "Second read: Only the density range in the note changed; it is the pool of row 7019. The type and fixed length cells were read again on p.2-571 and US p.2723. First read (agree): p.2-571 type and fixed length tables, cell by cell: KHFS6 1000 and 4000, the other K types 4000."
 
 [[row]]
 id = 7009
@@ -518,8 +518,8 @@ note = "p.2-571 lists the other types; US p.2723 to 2731 list EFS6 only as 30300
 
 [[row]]
 id = 7010
-verdict = "corrected"
-note = "US p.2723, 2725 and 2727 to 2731 print Slot Bottom Details for the 6 series HFS and CAF: 0.3 deep, 120 degrees. The row gave that detail to the 5 series only, and the model had a flat floor on every 6 series size. US p.2728 prints another form for the EFS (three grooves 1.2 apart, 139 / 120 / 139 degrees, 0.3 deep). Both forms are in the data and in the design now (shape revision 2). The depth of the two side grooves is not printed: 0.245, read from the vector drawing of the detail."
+verdict = "agree"
+note = "Second read: Every Slot Bottom Details view on US p.2723, 2725 and 2727 to 2731 was enlarged. The HFS detail on p.2728 is drawn 0.3 deep with flanks at 30 degrees (120 included). EFS form, scale from the two printed 1.2: center groove 0.295 deep, side grooves 0.245 deep, inner flank 30.1 and outer 11.0 degrees, so 138.9 included against the printed 139. The 30300 section itself shows the center groove only. First read (corrected): US p.2723, 2725 and 2727 to 2731 print Slot Bottom Details for the 6 series HFS and CAF: 0.3 deep, 120 degrees. The row gave that detail to the 5 series only, and the model had a flat floor on every 6 series size. US p.2728 prints another form for the EFS (three grooves 1.2 apart, 139 / 120 / 139 degrees, 0.3 deep). Both forms are in the data and in the design now (shape revision 2). The depth of the two side grooves is not printed: 0.245, read from the vector drawing of the detail."
 
 [[row]]
 id = 7011
@@ -533,13 +533,13 @@ note = "23.2 and 53.25 (3060), 83.2 (3090, 6090), 113.2 (30120, 60120) and 53.2 
 
 [[row]]
 id = 7013
-verdict = "corrected"
-note = "Outline re-measured: agrees with p.2-573 to 2-577 within 0.24 mm. The row called the cavities not dimensioned, but the 60120 prints two: the boss 6 thick (model had 5.875) and 10 long from the inner wall (model had 10.33). Both are corrected (shape revision 2). The other printed cavity numbers agree: wall 2 (3060), 3 (3090, 30120, 6060, 6090), 12 / 18 chains, webs 2 (3090, 6090), 12 x 12 (60120)."
+verdict = "agree"
+note = "Second read: 60120, p.2-577 line work at 1.0447 pt/mm (60, 120 and 53.2 agree): the 6 ends on the two long sides of the boss (drawn 5.69), the 10 runs from the inner wall at 19 to the start of the web (drawn 10.33); the data follows the printed numbers. A circle through the drawn arc has R4.3; the R4.5 used stays within 0.08 mm of it. On all six sizes the line work lies on the section to 0.001 mm (median); the largest differences are the printed 60120 boss walls (0.41) and the grooves, which the sections do not show (0.26). First read (corrected): Outline re-measured: agrees with p.2-573 to 2-577 within 0.24 mm. The row called the cavities not dimensioned, but the 60120 prints two: the boss 6 thick (model had 5.875) and 10 long from the inner wall (model had 10.33). Both are corrected (shape revision 2). The other printed cavity numbers agree: wall 2 (3060), 3 (3090, 30120, 6060, 6090), 12 / 18 chains, webs 2 (3090, 6090), 12 x 12 (60120)."
 
 [[row]]
 id = 7014
-verdict = "corrected"
-note = "Printed cells read on the 2014 pages and again on US p.2725 to 2729. Own integration without the slot-floor groove: 592.26, 904.85, 1191.09, 971.07, 1156.78 and 1680.42 mm2. The groove (row 7010) and the 60120 bosses (row 7013) change the stated areas; with them the 3090 is inside its band and only the 6090 area stays a conflict."
+verdict = "agree"
+note = "Second read: All printed cells read on both catalogs. Own integration of the present sections: 591.31, 903.58, 1189.51, 969.81, 1155.20 and 1678.05 mm2; moments within 0.5 %. Outside their bands and declared: the 6090 area and the masses of 30120, 6060, 6090 and 60120. First read (corrected): Printed cells read on the 2014 pages and again on US p.2725 to 2729. Own integration without the slot-floor groove: 592.26, 904.85, 1191.09, 971.07, 1156.78 and 1680.42 mm2. The groove (row 7010) and the 60120 bosses (row 7013) change the stated areas; with them the 3090 is inside its band and only the 6090 area stays a conflict."
 
 [[row]]
 id = 7015
@@ -553,18 +553,18 @@ note = "Types, materials and fixed lengths agree with the 2014 tables. US p.2725
 
 [[row]]
 id = 7017
-verdict = "corrected"
-note = "The notch half width was fitted (1.051) so that the flat-floor section met the printed 857 mm2. The drawing reads 0.987. With the printed slot-floor groove the drawn value meets the printed area (+0.25 %), so the fit is dropped (shape revision 2)."
+verdict = "agree"
+note = "Second read: Agrees within the drawing's uncertainty, not to the last digit. The line work of the four bores at 0.856 pt/mm (50, the 20 bore pitch and O6.8 agree) reads a half width of 1.000 (0.997 to 1.001) and a tip distance of 5.50; the row's 0.987 comes from the coarser fill outline. The difference is 0.013 mm, with half a line width at 0.30 mm. With 1.000 the area would be 858.5 mm2 instead of 859.2, both inside the band. The former 1.051 is not supported by the drawing. Not changed here, because it would change the recipe. First read (corrected): The notch half width was fitted (1.051) so that the flat-floor section met the printed 857 mm2. The drawing reads 0.987. With the printed slot-floor groove the drawn value meets the printed area (+0.25 %), so the fit is dropped (shape revision 2)."
 
 [[row]]
 id = 7018
 verdict = "corrected"
-note = "Outlines re-measured: 5050 within 0.06, 50100 within 0.25, 606030 within 0.27 and 100100 within 0.37 mm; the 100100 drawing is not square to its printed 100. Printed numbers were missed and are corrected (shape revision 2). 50100: 18 across the central chamber (model had 17.92). 606030: the 2 between the outer face and the cavity wall at the end of each arm (model had 2.157); its 12 is the bore core, not the lip to lip width. The two halves of the 50100 central chamber are not exact mirror images."
+note = "Second read: Two printed numbers of the 50100 (14 across the narrow part, 5 at the end walls) and the 5 of the 100100 were listed as measured. They are cited as printed now; the values 7, 20 and 45 were right, so no part changes. Line work against section, median: 0.001 mm (5050, 50100, 606030) and 0.004 mm (100100), scales 0.856, 0.861, 0.8295 and 0.861 pt/mm. The 18 and the 2 are drawn at 18.00 and 2.00; the earlier 8.96 and 27.843 were readings of the fill outline. The 100100 side walls are drawn 6.75 thick against 5 on top and bottom, as in the data. First read (corrected): Outlines re-measured: 5050 within 0.06, 50100 within 0.25, 606030 within 0.27 and 100100 within 0.37 mm; the 100100 drawing is not square to its printed 100. Printed numbers were missed and are corrected (shape revision 2). 50100: 18 across the central chamber (model had 17.92). 606030: the 2 between the outer face and the cavity wall at the end of each arm (model had 2.157); its 12 is the bore core, not the lip to lip width. The two halves of the 50100 central chamber are not exact mirror images."
 
 [[row]]
 id = 7019
-verdict = "corrected"
-note = "p.2-578 and 2-579 product rows cell by cell, again on US p.2730 and 2731. Own integration of the earlier sections: 857.00, 1615.04, 1815.65 and 870.58 mm2. The stated areas follow the corrections of rows 7010, 7017 and 7018; the 606030 area is inside its band with them."
+verdict = "agree"
+note = "Second read: All printed cells read on both catalogs. Own integration of the present sections: 859.18, 1611.89, 1813.13 and 866.34 mm2. The 100100 drawing gives 11 % less than its printed area on the line work too, so that conflict is in the page. The density pool, intersected again from the printed cells, gives 2.7020 to 2.7041. First read (corrected): p.2-578 and 2-579 product rows cell by cell, again on US p.2730 and 2731. Own integration of the earlier sections: 857.00, 1615.04, 1815.65 and 870.58 mm2. The stated areas follow the corrections of rows 7010, 7017 and 7018; the 606030 area is inside its band with them."
 
 [[row]]
 id = 6101
@@ -593,8 +593,8 @@ note = "US p.2689: 4-R1, R20, R0.3 at the inside corner, 8 and the 10 / 20 / 10 
 
 [[row]]
 id = 6106
-verdict = "corrected"
-note = "R15, O3.3, 1, 3-R1 and the 10 / 10 / 20 chains agree. The row said the tap size is unavailable; 2014 p.2-757 prints M4 Depth 12, 1 hole. Text corrected, and the end tapping is modeled now."
+verdict = "agree"
+note = "Second read: US p.2689 image: R15, O3.3, 1, 3-R1, 10 / 10 / 20; the O3.3 bore is ringed. The M4 depth 12 in the note is on 2014 p.2-757. First read (corrected): R15, O3.3, 1, 3-R1 and the 10 / 10 / 20 chains agree. The row said the tap size is unavailable; 2014 p.2-757 prints M4 Depth 12, 1 hole. Text corrected, and the end tapping is modeled now."
 
 [[row]]
 id = 6107
@@ -613,8 +613,8 @@ note = "US p.2689 type and fixed length tables: one material and finish cell; no
 
 [[row]]
 id = 6110
-verdict = "corrected"
-note = "M5 Depth 15 and the ringed bores agree. M4 Depth 12 for the HFSR5 2020 is printed on 2014 p.2-757; the row said it was unknown. Text corrected, and LTP, RTP and TPW are accepted on it now."
+verdict = "agree"
+note = "Second read: 2014 p.2-757 image, row Curved, HFSR5 2020: M4 Depth 12, 1 hole, heli-coil column a dash; 404020 below it: M5 Depth 15, 2 holes. First read (corrected): M5 Depth 15 and the ringed bores agree. M4 Depth 12 for the HFSR5 2020 is printed on 2014 p.2-757; the row said it was unknown. Text corrected, and LTP, RTP and TPW are accepted on it now."
 
 [[row]]
 id = 6111
@@ -708,8 +708,8 @@ note = "US p.2728: EFS6 and KEFS6 in the type table, row 30300 with 7.15, 2962, 
 
 [[row]]
 id = 9102
-verdict = "corrected"
-note = "Outline re-measured on US p.2728: within 0.3 mm. The page prints the chamber wall 2.6 and the chamber height 18; the table used the readings 12.399 and 9.001. It holds 12.4 and 9.0 now (shape revision 2), and the slot floors have the printed grooves (row 7010)."
+verdict = "agree"
+note = "Second read: US p.2728: the 2.6 ends on the outer face and the chamber wall, the 18 on the two roofs. Line work at 0.7746 pt/mm (30, 300 and the 30 pitch agree): wall 12.40, roof 9.00 from the chamber center. Chambers, bores and outline lie on the section to 0.001 mm (median); the side grooves are the only difference above 0.2 mm. First read (corrected): Outline re-measured on US p.2728: within 0.3 mm. The page prints the chamber wall 2.6 and the chamber height 18; the table used the readings 12.399 and 9.001. It holds 12.4 and 9.0 now (shape revision 2), and the slot floors have the printed grooves (row 7010)."
 
 [[row]]
 id = 9103

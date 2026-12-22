@@ -11,6 +11,7 @@ with patch.dict(sys.modules, {"pypdf": types.SimpleNamespace(PdfReader=None), "p
     from src import check, common, ext, free, profiles as pr, proof
 from runtime import spelling
 from runtime.check import Rows
+from runtime.table import read_csv
 
 DESIGN = "vendors/misumi/hfs/extrusion/parametric/hfs-other-shapes"
 LAST = "E30300"                                                                    # the last configuration row of the released recipe
@@ -195,6 +196,15 @@ class Checker(unittest.TestCase):
             moved = {name: [("L", *(tuple(round(v * 1.02, 6) for v in p) for p in s[1:])) if s[0] == "L" else s for s in lp] for name, lp in loops.items()}
             got = [r[0] for r in self.rows(k, moved) if r[1] in {w[0] for w in check.PRINTED_WALLS[k]}]
             self.assertEqual(got, [False] * n, k)
+
+    def test_the_printed_chamber_walls_are_cited_as_printed(self):
+        """2014 p.2-579 and 2-578 print 18, 14 and 5 on the 50100, 5 on the 100100 and 2 on the 606030: each wall stands at its number and is not called a reading."""
+        want = {("50100", "c2", 9.0): 4, ("50100", "c2", 7.0): 2, ("50100", "c2", 20.0): 2, ("100100", "c1", 45.0): 2, ("606030", "c1", 28.0): 1, ("606030", "c2", 28.0): 1}
+        got = {}
+        for r in read_csv(pr.DATA / "shape.csv"):
+            if r["kind"] == "L" and r["status"] == "labelled" and r["loop"] != "outer" and r["profile"] in ("50100", "100100", "606030"):
+                k = (r["profile"], r["loop"], float(r["b"])); got[k] = got.get(k, 0) + 1
+        self.assertEqual(got, want)
 
     def test_the_proof_reads_the_efs_side_grooves(self):
         fr = pr.free_of(pr.P["E30300"]); f = fr.frames[sorted(fr.frames)[0]]; s = pr.P["E30300"].slot

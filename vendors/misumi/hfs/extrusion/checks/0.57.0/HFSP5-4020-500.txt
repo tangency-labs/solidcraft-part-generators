@@ -23,13 +23,13 @@ PASS      slot-floor center groove: two flank planes in the top slot            
 PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      cross-section area vs drawing                                                                          spec     301.9  got   301.9367  +-0.301937 [S35 p.2690 drawing] area from the dimensions
-PASS      catalog data consistency: no two profiles of the series carry different values for a shared dimension  spec       yes  got        yes           [data/series-common.csv] RULING (E): 337 values, each defined once and read by every profile that has it
+PASS      catalog data consistency: no two profiles of the series carry different values for a shared dimension  spec       yes  got        yes           [data/series-common.csv] RULING (E): 339 values, each defined once and read by every profile that has it
 PASS      polar moment Ix + Iy vs the exact clip of the section (SolidCraft inertia tensor)                      spec 5.969e+04  got 59562.4625  +-596.862 [S35 p.2690 drawing] I_xx / (rho L) from component.properties against expected_moments of the milled outline; no printed value exists on this page
 PASS      bore O4.2 at (0, 10)                                                                                   spec       yes  got        yes           [S35 p.2690]
 PASS      bore O4.2 at (0, -10)                                                                                  spec       yes  got        yes           [S35 p.2690]
 PASS      bores O4.2 (count)                                                                                     spec         2  got          2           [S35 p.2690]
 PASS      outer corners R1 (count)                                                                               spec         4  got          4           [S35 p.2690] '4-R1'
-PASS      lip-tip rounds R0.3 (count)                                                                            spec      >=12  got         12           [S35 p.2690 drawing] measured; R0.3 printed on S5 p.756
+PASS      lip-tip rounds R0.3 (count)                                                                            spec      >=12  got         12           [S35 p.2690 drawing] measured
 PASS      volume = area x L                                                                                      spec  1.51e+05  got 150968.3512  +-1      [derived]
 PASS      part number metadata                                                                                   spec HFSP5-4020-500  got HFSP5-4020-500           [-]
 33/33 passed

@@ -115,7 +115,7 @@ jobs:
     # HG 0.1.1, EG 0.1.1 and WE 0.1.6 draw new sets with another gap between blocks; the blocks of a saved set must stay where they are.
     # HG 0.1.1 refuses rails under 100 mm, MG 0.1.7 refuses ZF with accuracy H or P; parts saved with such a code must stay the same.
     # STH 0.1.1 refuses new codes with a hyphen between type and size; a support inserted as STHR-20 with 0.1.0 must still rebuild the same.
-    # HFS 0.20.0 and HNT 0.6.0 draw their corrections as shape revision 2; a part inserted before must keep its shape, a new one gets the new one.
+    # HFS 0.20.0, HNT 0.6.0 and HBLFS 0.2.0 draw their corrections as shape revision 2; a part inserted before must keep its shape, a new one gets the new one.
     # CRG 0.2.0 draws the right side wall of CRGH and CRGL as shape revision 2 in the same way. The center holes of CRGW35CC and CRGW35HC are the
     # exception: a saved block gets the measured depth when its links are updated. Every other CRGW block stays as it is.
     name: held part rebuild (SC 0.69.1)
@@ -172,11 +172,13 @@ jobs:
         env:
           HFS_0190: 043d036b141713bc3ff40a25c68ddc0d4a5d1d90    # misumi.hfs.extrusion/v0.19.0 (this design is the same up to 0.19.2)
           HNT_050: 3b889d71ae75b43acf4b62e1dace0207947b7f44     # misumi.hnt.nut/v0.5.0 (this design is the same up to 0.5.2)
+          HBLFS_017: ccf6a6031211e5b83e1e0158c55f258104708ab0   # misumi.hblfs.bracket/v0.1.7
         run: |
           for code in HFS6-3030-500 HFS6-50100-500 HFS6-60120-500; do
             tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-other-shapes --old-ref "$HFS_0190" --code "$code" --new-shape
           done
           tools/rebuild-check vendors/misumi/hnt/nut/parametric/shnte-nut --old-ref "$HNT_050" --code SHNTE6-6 --new-shape
+          tools/rebuild-check vendors/misumi/hblfs/bracket/parametric/hblfs-bracket --old-ref "$HBLFS_017" --code HBLFS8 --new-shape
       - name: CRG blocks keep their side wall, new input gets the flush one, and CRGW35 gets the measured center holes on a link update
         env: { CRG_010: 90c58c3fbefadcf0f6e6b1fc897cc5007c4eb87a }   # hiwin.crg.guideway/v0.1.0 (this design is the same on main)
         run: |

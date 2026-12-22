@@ -195,7 +195,7 @@ Sources hash: `sha256:c4cdab55592fb29326df8f34403f97ef7f56070b39c110d193e2677f9c
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1231 of 1231 dimension rows match, over 136 codes.
+   - SolidCraft 0.69.1: 1257 of 1257 dimension rows match, over 136 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -254,15 +254,15 @@ Sources hash: `sha256:c4cdab55592fb29326df8f34403f97ef7f56070b39c110d193e2677f9c
    | `PACK-HNTASN6-6` | - | 9/9 | `checks/0.69.1/PACK-HNTASN6-6.txt` |
    | `HNST6` | - | 6/6 | `checks/0.69.1/HNST6.txt` |
    | `HNST8` | - | 6/6 | `checks/0.69.1/HNST8.txt` |
-   | `SHNTE6-3` | - | 10/10 | `checks/0.69.1/SHNTE6-3.txt` |
-   | `SHNTE6-4` | - | 10/10 | `checks/0.69.1/SHNTE6-4.txt` |
-   | `SHNTE6-5` | - | 10/10 | `checks/0.69.1/SHNTE6-5.txt` |
-   | `SHNTE6-6` | - | 10/10 | `checks/0.69.1/SHNTE6-6.txt` |
-   | `SHNTE8-3` | - | 10/10 | `checks/0.69.1/SHNTE8-3.txt` |
-   | `SHNTE8-4` | - | 10/10 | `checks/0.69.1/SHNTE8-4.txt` |
-   | `SHNTE8-5` | - | 10/10 | `checks/0.69.1/SHNTE8-5.txt` |
-   | `SHNTE8-6` | - | 10/10 | `checks/0.69.1/SHNTE8-6.txt` |
-   | `SHNTE8-8` | - | 10/10 | `checks/0.69.1/SHNTE8-8.txt` |
+   | `SHNTE6-3` | - | 12/12 | `checks/0.69.1/SHNTE6-3.txt` |
+   | `SHNTE6-4` | - | 12/12 | `checks/0.69.1/SHNTE6-4.txt` |
+   | `SHNTE6-5` | - | 12/12 | `checks/0.69.1/SHNTE6-5.txt` |
+   | `SHNTE6-6` | - | 12/12 | `checks/0.69.1/SHNTE6-6.txt` |
+   | `SHNTE8-3` | - | 12/12 | `checks/0.69.1/SHNTE8-3.txt` |
+   | `SHNTE8-4` | - | 12/12 | `checks/0.69.1/SHNTE8-4.txt` |
+   | `SHNTE8-5` | - | 12/12 | `checks/0.69.1/SHNTE8-5.txt` |
+   | `SHNTE8-6` | - | 12/12 | `checks/0.69.1/SHNTE8-6.txt` |
+   | `SHNTE8-8` | - | 12/12 | `checks/0.69.1/SHNTE8-8.txt` |
    | `HNTASN8-4` | - | 9/9 | `checks/0.69.1/HNTASN8-4.txt` |
    | `HNTASN8-5` | - | 9/9 | `checks/0.69.1/HNTASN8-5.txt` |
    | `HNTASN8-6` | - | 9/9 | `checks/0.69.1/HNTASN8-6.txt` |
@@ -271,10 +271,10 @@ Sources hash: `sha256:c4cdab55592fb29326df8f34403f97ef7f56070b39c110d193e2677f9c
    | `PACK-HNTASN8-5` | - | 9/9 | `checks/0.69.1/PACK-HNTASN8-5.txt` |
    | `PACK-HNTASN8-6` | - | 9/9 | `checks/0.69.1/PACK-HNTASN8-6.txt` |
    | `PACK-HNTASN8-8` | - | 9/9 | `checks/0.69.1/PACK-HNTASN8-8.txt` |
-   | `HNTE6-3` | - | 10/10 | `checks/0.69.1/HNTE6-3.txt` |
-   | `HNTE6-6` | - | 10/10 | `checks/0.69.1/HNTE6-6.txt` |
-   | `HNTE8-4` | - | 10/10 | `checks/0.69.1/HNTE8-4.txt` |
-   | `HNTE8-8` | - | 10/10 | `checks/0.69.1/HNTE8-8.txt` |
+   | `HNTE6-3` | - | 12/12 | `checks/0.69.1/HNTE6-3.txt` |
+   | `HNTE6-6` | - | 12/12 | `checks/0.69.1/HNTE6-6.txt` |
+   | `HNTE8-4` | - | 12/12 | `checks/0.69.1/HNTE8-4.txt` |
+   | `HNTE8-8` | - | 12/12 | `checks/0.69.1/HNTE8-8.txt` |
    | `HNTU6-3` | - | 9/9 | `checks/0.69.1/HNTU6-3.txt` |
    | `HNTU6-4` | - | 9/9 | `checks/0.69.1/HNTU6-4.txt` |
    | `HNTU6-5` | - | 9/9 | `checks/0.69.1/HNTU6-5.txt` |
@@ -339,7 +339,7 @@ Sources hash: `sha256:c4cdab55592fb29326df8f34403f97ef7f56070b39c110d193e2677f9c
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 58.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (120 rows agree, 1 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (121 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
