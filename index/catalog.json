@@ -3553,6 +3553,61 @@
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
+  },
+  {
+   "id": "misumi.jln.lock-nut",
+   "name": "MISUMI lock nuts for bearings (JLN and JLNS)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lock nut",
+    "Bearing nut",
+    "Slotted round nut",
+    "JLN",
+    "JLNS"
+   ],
+   "keywords": [
+    "nut",
+    "lock nut",
+    "bearing nut",
+    "slotted nut",
+    "round nut",
+    "bearing"
+   ],
+   "prefixes": [
+    "JLNK",
+    "JLNSK",
+    "JLN",
+    "JLNS"
+   ],
+   "valid_codes": 22,
+   "matches": [
+    {
+     "id": "lock-nut",
+     "generator": "lock-nut",
+     "pattern": "^(?P<type>JLNS?)(?P<size>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "JLN25",
+      "JLNS10"
+     ],
+     "negative_examples": [
+      "JLNK10",
+      "JLNSK10",
+      "JLN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/jln/lock-nut",
+   "level": "Reviewed",
+   "sources_hash": "sha256:f72f28a9b0daa447a98d8b2ee341abef40d7975eba93481b02ff14d982dab5b0"
   }
  ]
 }
