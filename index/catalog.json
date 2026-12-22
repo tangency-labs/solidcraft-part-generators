@@ -1059,7 +1059,7 @@
   {
    "id": "misumi.cb.cap-screw",
    "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1163,7 +1163,7 @@
    ],
    "path": "vendors/misumi/cb/cap-screw",
    "level": "Reviewed",
-   "sources_hash": "sha256:a03cca2d291d052d723ae030ae046b6908688369107c2693cd56dbe56fb1c5ef"
+   "sources_hash": "sha256:edb1ee8988fe665ec3720acadcccbbad058e486ac3ba8652a65cae1a0b542d2d"
   },
   {
    "id": "misumi.clbu.bearing-spacer",
