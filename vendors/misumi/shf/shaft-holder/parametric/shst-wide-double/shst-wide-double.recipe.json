@@ -11,7 +11,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "slit_extension",
+        "name": "slit_below_center",
         "expression": "0",
         "unit": "mm"
       }
@@ -245,11 +245,11 @@
       "params": {
         "length": "depth+2",
         "width": "slit_width",
-        "height": "top_extra+shaft_d/2+slit_extension",
+        "height": "top_extra+1+slit_below_center",
         "corner": [
           -1,
           "-slit_width/2",
-          "shaft_height-shaft_d/2-slit_extension"
+          "shaft_height-slit_below_center"
         ],
         "operation": "cut",
         "name": "ClampingSlit"
@@ -419,7 +419,7 @@
           "mount_d",
           "slit_width",
           "shaft_height",
-          "slit_extension",
+          "slit_below_center",
           "clamp_offset",
           "clearance_d",
           "counterbore_d",
@@ -451,7 +451,7 @@
           "param:counterbore_d": "14",
           "param:counterbore_depth": "9",
           "param:tap_nominal_d": "8",
-          "param:slit_extension": "0",
+          "param:slit_below_center": "0",
           "param:shaft_height": "25",
           "param:tap_length": "22.0",
           "param:station_x": "8.75",
@@ -478,7 +478,7 @@
           "param:counterbore_d": "14",
           "param:counterbore_depth": "9",
           "param:tap_nominal_d": "8",
-          "param:slit_extension": "0",
+          "param:slit_below_center": "0",
           "param:shaft_height": "25",
           "param:tap_length": "22.0",
           "param:station_x": "8.75",
@@ -505,7 +505,7 @@
           "param:counterbore_d": "14",
           "param:counterbore_depth": "9",
           "param:tap_nominal_d": "8",
-          "param:slit_extension": "0",
+          "param:slit_below_center": "0",
           "param:shaft_height": "30",
           "param:tap_length": "16",
           "param:station_x": "10.0",
@@ -532,7 +532,7 @@
           "param:counterbore_d": "20",
           "param:counterbore_depth": "13",
           "param:tap_nominal_d": "12",
-          "param:slit_extension": "0",
+          "param:slit_below_center": "0",
           "param:shaft_height": "40",
           "param:tap_length": "24",
           "param:station_x": "12.5",

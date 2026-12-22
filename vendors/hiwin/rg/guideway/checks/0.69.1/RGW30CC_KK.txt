@@ -12,6 +12,14 @@ PASS      Block 1 H1                                                         spe
 PASS      Block 1 L overall end envelope                                     spec     117.6  got   117.6000  +-0.005  [S17 p.161 Table 2-9-22 dust length]
 PASS      Block 1 N left rail-side overhang                                  spec        31  got    31.0000  +-0.005  [S17 p.168 table (3) RGW-CC/HC; standalone block outer side measured against centered printed WR datum (no rail body)]
 PASS      Block 1 N right rail-side overhang                                 spec        31  got    31.0000  +-0.005  [S17 p.168 table (3) RGW-CC/HC; standalone block outer side measured against centered printed WR datum (no rail body)]
+PASS      Block 1 front end cap width                                        spec     59.48  got    59.4840  +-0.24   [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 front end cap offset from the rail axis                    spec         0  got    -0.0000  +-0.005  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 front end cap top above the rail base                      spec      41.3  got    41.2986  +-0.252  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 front end cap underside at H1                              spec         6  got     6.0000  +-0.252  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 rear end cap width                                         spec     59.48  got    59.4840  +-0.24   [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 rear end cap offset from the rail axis                     spec         0  got    -0.0000  +-0.005  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 rear end cap top above the rail base                       spec      41.3  got    41.2986  +-0.252  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
+PASS      Block 1 rear end cap underside at H1                               spec         6  got     6.0000  +-0.252  [S17 p.166 and p.168 end, side and top views] Measured from the drawing; not a printed dimension.
 PASS      Block 1 mounting hole count                                        spec         6  got          6           [S17 p.168 table (3) RGW-CC/HC]
 PASS      Block 1 B                                                          spec        72  got    72.0000  +-0.005  [S17 p.168 table (3) RGW-CC/HC]
 PASS      Block 1 B1                                                         spec         9  got     9.0000  +-0.005  [S17 p.168 table (3) RGW-CC/HC]
@@ -83,4 +91,4 @@ PASS      Block 1 H3 rear                                                    spe
 PASS      Block 1 G                                                          spec        12  got    12.0000  +-0.005  [S17 p.168 table (3)]
 PASS      Block 1 G front projection                                         spec        12  got    12.0000  +-0.005  [S17 p.168 table (3)]
 PASS      Block 1 H2                                                         spec       6.5  got     6.5000  +-0.005  [S17 p.168 table (3)]
-81/81 passed, 3 declared gaps (GAP rows: shown, not counted)
+89/89 passed, 3 declared gaps (GAP rows: shown, not counted)

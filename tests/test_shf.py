@@ -89,9 +89,10 @@ class ShaftSupportTests(unittest.TestCase):
                 continue
             row = command['params']
             values = row['values']
-            extension = float(values['param:slit_extension'])
-            self.assertEqual(extension, 4 if row['name'] in ('3', '4') else 0)
             s = holder.SIZES[row['name']]
+            below = float(values['param:slit_below_center'])
+            self.assertEqual(below, float(s['D'])/2+4 if row['name'] in ('3', '4') else 0)
+            extension = max(0, below-float(s['D'])/2)
             # At the minimum printed height, the deeper cut retains a base.
             bottom = min(map(float, s['heights'].split('|')))-float(s['D'])/2-extension
             self.assertGreater(bottom, 0)

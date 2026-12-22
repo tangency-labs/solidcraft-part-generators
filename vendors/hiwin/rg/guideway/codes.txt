@@ -1,5 +1,6 @@
 # Deterministic selection: all 120 block configuration rows, existing option/count examples,
-# every rail size, and 100/4000 mm endpoints for RGR, RGH and RGW (fit of the blocks on the rail permitting). Sorted and deduplicated.
+# every rail size, and 100/4000 mm endpoints for RGR, RGH and RGW (fit of the blocks on the rail permitting),
+# plus the bottom-mounted T rail (p.171) in every size and with 1 to 4 blocks. Sorted and deduplicated.
 # Valid codes cover every design: rg-block-1, rg-rail-0 and rg-set-1 to rg-set-4 (1 to 4 blocks).
 # Refusals retain at most two examples per exact checker message. No material/finish variants are offered.
 
@@ -14,6 +15,8 @@ RGH20CA+DD
 RGH20CA+KK
 RGH20CA+ZZ
 RGH20CA1R340ZAP+ZZ
+RGH20CA3T1000ZAP
+RGH20CA3T1000ZAP+KK
 RGH20HA
 RGH20HA+DD
 RGH20HA+KK
@@ -32,6 +35,7 @@ RGH25CA1R1105.5ZB+KK/E2+RC
 RGH25CA1R160
 RGH25CA1R4000
 RGH25CA1R640Z0H
+RGH25CA1T640ZAP
 RGH25CA2R1007.5Z0HII+ZZ/E2+RC
 RGH25CA2R1077.5ZBHII+KK/E2+RC
 RGH25CA3R1000ZBPII
@@ -96,32 +100,44 @@ RGH65HA+DD
 RGH65HA+KK
 RGH65HA+ZZ
 RGH65HA1R1270ZAP
+RGH65HA1T1270ZAP
 RGR15R1000
 RGR15R160
+RGR15T160
 RGR20R1000
 RGR20R640H+RC
+RGR20T640
 RGR25R100
 RGR25R1000
 RGR25R1010
 RGR25R4000
 RGR25R990
 RGR25R995
+RGR25T100
+RGR25T4000
+RGR25T640
 RGR30R1000
 RGR30R1020
+RGR30T1000
 RGR35R1000
 RGR35R1000H
+RGR35T1000H
 RGR45R1000
 RGR45R3982.5
 RGR45R570P
+RGR45T3982.5
 RGR55R1000
 RGR55R780
+RGR55T780
 RGR65R1000
 RGR65R1270P
+RGR65T1270P
 RGW15CC
 RGW15CC+DD
 RGW15CC+KK
 RGW15CC+ZZ
 RGW15CC1R160ZAP
+RGW15CC1T160ZAP
 RGW20CC
 RGW20CC+DD
 RGW20CC+KK
@@ -159,6 +175,7 @@ RGW35CC+KK
 RGW35CC+ZZ
 RGW35CC1R840ZAP
 RGW35CC2R400
+RGW35CC2T1000ZAP
 RGW35CC3R1000ZAP+DD
 RGW35HC
 RGW35HC+DD
@@ -168,6 +185,7 @@ RGW45CC
 RGW45CC+DD
 RGW45CC+KK
 RGW45CC+ZZ
+RGW45CC4T1500ZBP
 RGW45HC
 RGW45HC+DD
 RGW45HC+KK
@@ -198,11 +216,13 @@ RGW65HC4R2000ZBP
 !RGW20CA  # RGW has mounting code C (top or bottom): RGW20CC (p.168 lists RGW-CC / RGW-HC)
 !RGH15HA  # RGH15HA is not in the catalog table (no row for it: the RG15 tables list the heavy load C block only; pp.166,168)
 !RGW15HC1R160  # RGW15HC is not in the catalog table (no row for it: the RG15 tables list the heavy load C block only; pp.166,168)
-!RGR20T640  # RGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalog prints no tapped-hole dimensions for it (the rail columns on p.166-170 are the top-mounted R rail), so it is not drawn
 !RGR25R4500  # rail length 4500 mm above the maximum 4000 mm (Table 2-9-29, p.165)
+!RGR20T4500  # rail length 4500 mm above the maximum 4000 mm (Table 2-9-29, p.165)
 !RGR25R60  # rail length 60 mm below the catalog minimum 100 mm (Table 2-9-2, p.153)
+!RGR20T60  # rail length 60 mm below the catalog minimum 100 mm (Table 2-9-2, p.153)
 !RGW25CCZB  # the interchangeable block form has preload Z0 or ZA only (model number, p.152); ZB belongs to a set (non-interchangeable)
 !RGR25R640SP  # accuracy class SP is not offered for a rail ordered alone (interchangeable rail): the RG series has H, P there (model number, p.152-153)
+!RGR20T640SP  # accuracy class SP is not offered for a rail ordered alone (interchangeable rail): the RG series has H, P there (model number, p.152-153)
 !RGH25CA1R640ZAC  # accuracy class C is not offered for a rail with blocks (non-interchangeable set): the RG series has H, P, SP, UP there (model number, p.152-153)
 !RGL25CA1R640  # RGL (square, low) is valid HIWIN grammar; its dimension table is not modeled here (pp.167,169-170; RGH and RGW only)
 !RGH20CAM  # preload, accuracy, count, rail mounting or suffix violates model number field order (p.152)
