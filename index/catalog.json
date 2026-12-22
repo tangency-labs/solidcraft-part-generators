@@ -3087,6 +3087,148 @@
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
+  },
+  {
+   "id": "misumi.bgb.bearing-housing",
+   "name": "MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing with housing",
+    "Bearing housing",
+    "Bearing block",
+    "BGBK",
+    "BGBF",
+    "BGBW",
+    "BGBWF",
+    "BGBWT",
+    "BGLK",
+    "BGLF"
+   ],
+   "keywords": [
+    "bearing with housing",
+    "bearing holder",
+    "bearing block",
+    "housed bearing",
+    "pillow block",
+    "bottom mount",
+    "double bearing",
+    "L-shaped",
+    "6000ZZ"
+   ],
+   "prefixes": [
+    "BGBWB",
+    "BGBW",
+    "BGBWA",
+    "BGBWSA",
+    "BGBWS",
+    "BGBWFB",
+    "BGBWF",
+    "BGBWTB",
+    "BGBWT",
+    "BGBWTA",
+    "BGBKB",
+    "BGBK",
+    "BGBKA",
+    "BGBKSA",
+    "BGBKS",
+    "BGBFB",
+    "BGBF",
+    "BGBFA",
+    "BGBFSA",
+    "BGBFS",
+    "BGLKB",
+    "BGLK",
+    "BGLKA",
+    "BGLKSA",
+    "BGLKS",
+    "BGLFB",
+    "BGLF",
+    "BGLFA",
+    "BGLFSA",
+    "BGLFS"
+   ],
+   "valid_codes": 105,
+   "matches": [
+    {
+     "id": "block-single",
+     "generator": "block-single",
+     "pattern": "^(?P<type>BGB[KF](?:SA|S|A|B)?)(?P<bearing>\\d{3,4})(?P<seal>ZZ|VV|DD)-(?P<height>\\d{1,3})(?:-(?P<alteration>KKC|NA))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "bearing": "{bearing}",
+      "seal": "{seal}",
+      "height": "{height}",
+      "alteration": "{alteration}"
+     },
+     "examples": [
+      "BGBK6000VV-30",
+      "BGBFS6204ZZ-55",
+      "BGBF6000ZZ-40-KKC"
+     ],
+     "negative_examples": [
+      "BGBK6000ZZ",
+      "BGBW6000ZZ-25-30",
+      "BGBK6000-30"
+     ]
+    },
+    {
+     "id": "block-double",
+     "generator": "block-double",
+     "pattern": "^(?P<type>BGBW(?:FB|F|TB|TA|T|SA|S|A|B)?)(?P<bearing>\\d{3,4})(?P<seal>ZZ|VV|DD)-(?P<thickness>\\d{1,3})-(?P<height>\\d{1,3})(?:-(?P<alteration>KKC|NA))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "bearing": "{bearing}",
+      "seal": "{seal}",
+      "thickness": "{thickness}",
+      "height": "{height}",
+      "alteration": "{alteration}"
+     },
+     "examples": [
+      "BGBW6000ZZ-25-30",
+      "BGBWF6000ZZ-25-35-NA",
+      "BGBWT6206ZZ-100-80"
+     ],
+     "negative_examples": [
+      "BGBW6000ZZ-25",
+      "BGBK6000ZZ-30",
+      "BGBWFA6000ZZ-25-30"
+     ]
+    },
+    {
+     "id": "l-shape",
+     "generator": "l-shape",
+     "pattern": "^(?P<type>BGL[KF](?:SA|S|A|B)?)(?P<bearing>\\d{3,4})(?P<seal>ZZ|VV|DD)-(?P<height>\\d{1,3})(?:-(?P<alteration>KKC|NA))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "bearing": "{bearing}",
+      "seal": "{seal}",
+      "height": "{height}",
+      "alteration": "{alteration}"
+     },
+     "examples": [
+      "BGLK6000DD-30",
+      "BGLFA6904ZZ-45",
+      "BGLF6000ZZ-30-KKC"
+     ],
+     "negative_examples": [
+      "BGLK6000DD",
+      "BGBK6000DD-30",
+      "BGLK6000-30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bgb/bearing-housing",
+   "level": "Checked",
+   "sources_hash": "sha256:c9d8564c8846649203184220a89aa1556824f7beb3b9f42d1451a77a344cbaf2"
   }
  ]
 }
