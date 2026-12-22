@@ -1,0 +1,55 @@
+id = "misumi.sth.flanged-shaft-support"
+name = "MISUMI US flanged shaft supports"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "STHRB12"
+[entry]
+parse = "support:parse"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Flanged shaft support"]
+keywords = ["shaft", "flange", "support"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "sth-round"
+generator = "sth-round"
+pattern = '^(STHRB|STHR|SSTHR|STHRBL|STHRL|SSTHRL|ATHR|BTHR|STHRBT|STHRT|SSTHRT)[0-9]+M?(-MB)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["STHRB12", "STHR20", "SSTHRL16", "STHRB12-MB"]
+negative_examples = ["E-STHRB12", "STHCB12"]
+[[declares.matches]]
+id = "sth-thick-round"
+generator = "sth-thick-round"
+pattern = '^(STHRBN|STHRN|SSTHRN|STHRNA|STHRND|STHRBNL|STHRNL|SSTHRNL)[0-9]+(-MB)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["STHRBN12", "STHRNL50", "STHRNA8-MB"]
+negative_examples = ["STHRB12", "STHRBN8M"]
+[[declares.matches]]
+id = "sth-square"
+generator = "sth-square"
+pattern = '^(STHSB|STHS|SSTHS|ATHS|STHSBL|STHSL|SSTHSL)[0-9]+M?(-MB)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["STHSB12", "STHSL16", "ATHS20-MB"]
+negative_examples = ["STHSBT12", "STHRB12"]
+[[declares.matches]]
+id = "sth-thick-square"
+generator = "sth-thick-square"
+pattern = '^(STHSBN|STHSN|SSTHSN|STHSBNL|STHSNL|SSTHSNL)[0-9]+(-MB)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["STHSBN12", "STHSNL50", "SSTHSN8-MB"]
+negative_examples = ["STHSB12", "STHSBN8M"]
+[inputs]
+accessory = { choices = ["NONE", "MB"] }
+type = { choices = ["STHRB", "STHR", "SSTHR", "STHRBL", "STHRL", "SSTHRL", "ATHR", "BTHR", "STHRBT", "STHRT", "SSTHRT", "STHRBN", "STHRN", "SSTHRN", "STHRNA", "STHRND", "STHRBNL", "STHRNL", "SSTHRNL", "STHSB", "STHS", "SSTHS", "ATHS", "STHSBL", "STHSL", "SSTHSL", "STHSBN", "STHSN", "SSTHSN", "STHSBNL", "STHSNL", "SSTHSNL"] }
+[guarantee]
+not_guaranteed = ["Mounting dimensions match MISUMI's table; the outer outline is approximate. Do not use it to check clearance.", "Material composition and surface treatment are catalog ordering metadata only; support and MB accessory requirements remain runtime GAP rows.", "Compact, end mounting and slit/clamp geometries are out of scope.", "Supplied MB screws are metadata only, not modeled. Set-screw taps use nominal M cylinders; thread helices and unprinted entry chamfers are not guaranteed.", "Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.", "No chamfers, surface finish thickness or supplied screws modeled. Front overlays are diagnostic only; side overlays are absent.", "No mass or density published on p.294; no mass check claimed."]

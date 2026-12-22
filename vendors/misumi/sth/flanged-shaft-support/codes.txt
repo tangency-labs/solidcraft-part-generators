@@ -1,0 +1,139 @@
+# Deterministic greedy cover, ties by code: every type, printed size per family,
+# recipe row, material/finish and accessory; shortest/longest length per type.
+# Exhaustive type/size/accessory combinations are checked offline in Python.
+ATHR10
+ATHR12
+ATHR13
+ATHR15
+ATHR16
+ATHR18
+ATHR20
+ATHR25
+ATHR30
+ATHR35
+ATHR6
+ATHR8
+ATHS10
+ATHS12
+ATHS15
+ATHS16
+ATHS20
+ATHS25
+ATHS35
+ATHS6
+ATHS8
+BTHR40-MB
+BTHR6
+SSTHR10M
+SSTHR3
+SSTHR35
+SSTHR5
+SSTHR8M
+SSTHRL12
+SSTHRL20
+SSTHRL25
+SSTHRL30
+!SSTHRN10  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+!SSTHRN12  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+!SSTHRN13  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+SSTHRN15
+SSTHRN16
+SSTHRN20
+SSTHRN35
+SSTHRN8
+!SSTHRNL12  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+SSTHRNL25
+SSTHRNL30
+SSTHRNL35
+SSTHRT12
+SSTHRT15
+SSTHRT16
+SSTHRT20
+SSTHRT25
+SSTHRT8M
+SSTHS10M
+SSTHS13
+SSTHS30
+SSTHS40-MB
+SSTHS6
+SSTHS8M
+SSTHSL12
+SSTHSL20
+SSTHSL25
+SSTHSL30
+!SSTHSN10  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+!SSTHSN12  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+!SSTHSN13  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+SSTHSN15
+SSTHSN16
+SSTHSN20
+SSTHSN25
+SSTHSN30
+SSTHSN35
+SSTHSN8
+SSTHSNL16
+SSTHSNL25
+SSTHSNL30
+SSTHSNL35
+STHR35
+STHR4
+STHRB3
+STHRB50
+STHRBL12
+STHRBL30
+STHRBN40-MB
+STHRBN8
+!STHRBNL12  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+STHRBNL16
+STHRBNL40
+STHRBT30
+STHRBT8M
+STHRL12
+STHRL16
+STHRL30
+STHRN50
+STHRN8
+STHRNA25
+STHRNA8
+STHRND30
+STHRND8
+!STHRNL12  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+STHRNL20
+STHRNL50
+STHRT10M
+STHRT25
+STHRT8M
+STHS18
+STHS3
+STHS5
+STHS50
+STHSB35
+STHSB4
+STHSBL12
+STHSBL30
+STHSBN40-MB
+STHSBN8
+!STHSBNL12  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+STHSBNL40
+STHSL12
+STHSL16
+STHSL30
+STHSN50
+STHSN8
+!STHSNL12  # d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+STHSNL20
+STHSNL50
+
+!E-STHRB6  # not sold on MISUMI US (2019 US catalog); US standard code: STHRB6
+!STHRL50  # long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)
+!STHRB7  # size not listed in 2019 US p.294
+!STHWRB10  # valid type, not modeled
+!ATHR3  # type/size not available in 2019 US p.294 Available Types table
+!ATHR8M  # 6061 aluminum not available for 8M or 10M (US p.294)
+!STHRB12-MB-MB  # ordering rule: only one MB accessory alteration is available (US p.295)
+!STHRBT3  # tapped mounting holes only for starred sizes 8M, 10M, 12, 15, 16, 20, 25, 30 (US p.294)
+!STHRNA13  # type/size not available in 2019 US p.296 Available Types table; aluminum only starred *2 sizes; long sleeve only *1 sizes
+!STHRBN8M  # size not listed in 2019 US p.296
+!SSTHSNL12  # type/size not available in 2019 US p.296 Available Types table
+SSTHRNL16
+STHSBNL16

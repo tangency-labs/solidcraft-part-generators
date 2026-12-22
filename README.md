@@ -82,6 +82,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.0 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
 | [MISUMI US slit, split counterbored and through-hole shaft collars](vendors/misumi/scs/collar/) | misumi.scs.collar | 0.1.0 | Checked | 200 | SCSG, PSCSG, SSCSG, SCSBN, PSCSBN, … |
 | [MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat](vendors/misumi/sfr/rotary-shaft/) | misumi.sfr.rotary-shaft | 0.1.0 | Checked | 65 | NSFMR, SFMR, PSFMR, SSFMR, NSFHR, … |
+| [MISUMI US flanged shaft supports](vendors/misumi/sth/flanged-shaft-support/) | misumi.sth.flanged-shaft-support | 0.1.0 | Reviewed | 113 | STHRB, STHRBL, STHR, STHRL, SSTHR, … |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.0 | Checked | 11 | GE |
 
 <!-- generators:end -->
