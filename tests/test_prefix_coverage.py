@@ -34,6 +34,9 @@ def drawn_prefixes(generator, prefixes):
         # Economy (E-, C-) and the pending US types are claimed only so that they reach an explicit
         # refusal; the reader rejects them as not modeled, so they have no valid example.
         return prefixes - {'C', 'E'} - set(generator.module('bushing').UNMODELLED)
+    if generator.id == 'misumi.sfj.shaft':
+        # The same: Economy codes and the types of data/unmodelled.csv are read only to be refused.
+        return prefixes - {'C', 'E'} - set(generator.module('shaft').UNMODELLED)
     return prefixes
 
 
