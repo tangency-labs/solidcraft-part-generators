@@ -2,6 +2,7 @@
 zero, and a printed option that is not drawn is refused with its reason. Each case failed before the fix it covers."""
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -10,6 +11,13 @@ from runtime import fieldtemplate, model, registry
 from tests import rhai_reader
 
 GENERATORS = {g.id: g for g in registry.generators()}
+REST = tuple('misumi.' + name for name in ('sfj.shaft',
+                                           'lbnr.nut-washer-shim',
+                                           'ofb.oil-free-bushing',
+                                           'sfr.rotary-shaft',
+                                           'cb.cap-screw',
+                                           'gbn.belt-2gt',
+                                           'gpa.timing-pulley'))
 
 
 def designs(generator, code):
@@ -56,6 +64,28 @@ class Grammar(unittest.TestCase):
                 ('misumi.hnt.nut', 'SHNTU86', 'SHNTU8-6'),
                 ('misumi.hblfs.bracket', 'HBLFS6-CSET', 'HBLFS6-C-SET'),
                 ('misumi.scs.collar', 'SCS610', 'SCS6-10'),
+                ('misumi.sfj.shaft', 'SFJ20300', 'SFJ20-300'),
+                ('misumi.sfj.shaft', 'SFJ10-100LKC', 'SFJ10-100-LKC'),
+                ('misumi.sfj.shaft', 'SFJ20-100-FC5A0', 'SFJ20-100-FC5-A0'),
+                ('misumi.sfj.shaft', 'SFJT10-100M5', 'SFJT10-100-M5'),
+                ('misumi.sfj.shaft', 'SFJW10-100-M5N4', 'SFJW10-100-M5-N4'),
+                ('misumi.sfj.shaft', 'SFJC10-100-M5SC0', 'SFJC10-100-M5-SC0'),
+                ('misumi.sfj.shaft', 'SFPG20-100-F10P16-M10-SC5', 'SFPG20-100-F10-P16-M10-SC5'),
+                ('misumi.lbnr.nut-washer-shim', 'CIMRS36-0.5', 'CIMRS3-6-0.5'),
+                ('misumi.lbnr.nut-washer-shim', 'CIMRS3-60.5', 'CIMRS3-6-0.5'),
+                ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
+                ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
+                ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),
+                ('misumi.sfr.rotary-shaft', 'SFR5-60FC1-G20', 'SFR5-60-FC1-G20'),
+                ('misumi.sfr.rotary-shaft', 'SFR5-60-FC1G20', 'SFR5-60-FC1-G20'),
+                ('misumi.cb.cap-screw', 'CB312', 'CB3-12'),
+                ('misumi.cb.cap-screw', 'PACK-SFB26', 'PACK-SFB2-6'),
+                ('misumi.cb.cap-screw', 'PACKSFB2-6', 'PACK-SFB2-6'),
+                ('misumi.gbn.belt-2gt', 'GBN1882GT-60', 'GBN188-2GT-60'),
+                ('misumi.gbn.belt-2gt', 'GBN188-2GT60', 'GBN188-2GT-60'),
+                ('misumi.gpa.timing-pulley', 'GPA20GT2060A-H5', 'GPA20GT2060-A-H5'),
+                ('misumi.gpa.timing-pulley', 'GPA20GT2060-AH5', 'GPA20GT2060-A-H5'),
+                ('misumi.sfj.shaft', 'SFJ10100.1-LKC', 'SFJ10-100.1-LKC'),
                 (hfs, 'HFS5-2020800', 'HFS5-2020-800'),
                 (hfs, 'HFS5-202050', 'HFS5-2020-50'),
                 (hfs, 'HFS5-2020-800-LTPRTP', 'HFS5-2020-800-LTP-RTP'),
@@ -75,12 +105,27 @@ class Grammar(unittest.TestCase):
                 accepted, message = rhai_reader.read(GENERATORS[generator].dir, code)
                 self.assertIsNone(accepted)
                 self.assertNotIn('did you mean', str(caught.exception) + message)
+        for generator, code in (('misumi.sfj.shaft', 'SFJ10100LKC'), ('misumi.lbnr.nut-washer-shim', 'CIMRS360.5'), ('misumi.ofb.oil-free-bushing', 'MPTZ1021'),
+                                ('misumi.sfr.rotary-shaft', 'SFR5060'), ('misumi.sfr.rotary-shaft', 'SFR560FC1-G20'), ('misumi.cb.cap-screw', 'CB3012'),
+                                ('misumi.cb.cap-screw', 'PACKSFB2-8'), ('misumi.gbn.belt-2gt', 'GBN1872GT-60'), ('misumi.gpa.timing-pulley', 'GPA20GT2060B-H5')):
+            with self.subTest(code=code):
+                with self.assertRaises(ValueError) as caught:
+                    GENERATORS[generator].parse(code)
+                accepted, message = rhai_reader.read(GENERATORS[generator].dir, code)
+                self.assertIsNone(accepted)
+                self.assertNotIn('did you mean', str(caught.exception) + message)
+        # A specific reason stays, also when a hyphen is missing further on.
+        self.answers('misumi.sfj.shaft', 'SFJ7-100-FC5A0', 'diameter not listed on US p.202')
+        self.answers('misumi.sfj.shaft', 'SFJ10-100-M5LKC', 'a thread applies to the tapped types only (T, C, W, Z; US pp.204-211)')
+        self.answers('misumi.sfj.shaft', 'SFJT10-100-M7', 'M7 is not in the thread selection for T10 (US pp.204-211)')
         self.answers('misumi.hfs.extrusion', 'HFS5-2080', 'a length is required: the last number before the alterations, in mm')
 
     def test_every_example_code_without_one_of_its_hyphens(self):
-        for generator in ('misumi.hnt.nut', 'misumi.hblfs.bracket', 'misumi.scs.collar', 'misumi.hfs.extrusion'):
+        for generator in ('misumi.hnt.nut', 'misumi.hblfs.bracket', 'misumi.scs.collar', 'misumi.hfs.extrusion', *REST):
             folder = GENERATORS[generator].dir
             codes = [line.split()[0] for line in (folder / 'codes.txt').read_text().splitlines() if line.strip() and line[0] not in '!#']
+            if generator == 'misumi.sfj.shaft':
+                codes = codes[::4]            # six readers with every rule of the catalog: a quarter keeps the test short
             for code in codes:
                 accepted, message = rhai_reader.read(folder, code)
                 self.assertIsNone(message, code)
@@ -102,11 +147,36 @@ class Grammar(unittest.TestCase):
             reader.parse(long)
             self.assertLess(reader.operations, 50_000, name)
 
+    def test_these_readers_stay_inside_the_limits_too(self):
+        for generator in REST:
+            for name, reader in rhai_reader.readers(GENERATORS[generator].dir).items():
+                self.assertLess(len((reader.design / 'generator.rhai').read_bytes()), 32 * 1024, name)
+        for code in ('SFJ10-100-LKC' + '-FC5-A0' * 7 + 'LKC', 'SFJZ10-100-M5-N4SC0-LKC', 'SFPH20-100-F12-P12-M6-T12-SC0LKC'):
+            for name, reader in rhai_reader.readers(GENERATORS['misumi.sfj.shaft'].dir).items():
+                reader.parse(code)
+                self.assertLess(reader.operations, 50_000, name)
+
+    def test_every_reader_lists_all_the_codes_one_hyphen_away(self):
+        """No code of these generators can stand for two today, so the real-code test of each reader is replaced."""
+        for generator in REST:
+            for name, reader in rhai_reader.readers(GENERATORS[generator].dir).items():
+                if 'suggest' not in reader.functions:
+                    self.assertIn(name, ('hex-nut', 'flat-washer'))          # their codes have no hyphen
+                    continue
+                for real, meant in ((('1-234',), 'T1-234'), (('1-234', '12-34'), 'T1-234 or T12-34'),
+                                    (('1-234', '12-34', '123-4'), 'T1-234, T12-34 or T123-4')):
+                    with self.subTest(design=name, meant=meant), \
+                            mock.patch.dict(reader.functions, {'is_code': (['kind', 'rest'], [('return', ('op', 'in', ('name', 'rest'), ('list', [('text', r) for r in real])))])}):
+                        reader.operations = 0
+                        with self.assertRaises(rhai_reader.Refused) as caught:
+                            reader.call('suggest', 'T', '1234')
+                        self.assertEqual(caught.exception.message, f'T1234: did you mean {meant}?')
+
     def test_a_leading_zero_is_not_a_size(self):
         for generator, code in (('misumi.sfr.rotary-shaft', 'SFR5-060'), ('misumi.gbn.belt-2gt', 'GBN0188-2GT-60'),
                                 ('misumi.cb.cap-screw', 'CB6-020')):
             with self.subTest(code=code):
-                self.assertEqual(designs(generator, code), [])
+                self.assertIsNone(rhai_reader.read(GENERATORS[generator].dir, code)[0])
                 with self.assertRaises(ValueError):
                     GENERATORS[generator].parse(code)
 
