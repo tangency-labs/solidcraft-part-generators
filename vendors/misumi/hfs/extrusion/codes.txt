@@ -483,7 +483,8 @@ HFSR5-2020-500
 HFSR5-2020-50
 KHFSR5-2020-4000
 !KHFSR5-404020-4000  # KHFSR5-404020: HFSR5 404020 is not sold as a fixed-length (K) extrusion
-!HFSR5-2020-500-LTP  # end tapping not modeled on the HFSR5-2020 (the O3.3 bore: tap size unknown)
+HFSR5-2020-500-LTP  # M4 depth 12 in the O3.3 bore (S2 p.757)
+HFSR5-2020-500-TPW
 !HFS30A5-20-500-LCH  # wrench access holes are not offered on the HFS30A5-20: a dash in the p.759 table
 !HFS30A5-2020-500  # 2020 is not a size of HFS30A5 (it is HFS30A5-20)
 !HFS90A5-20-500  # no such type: 30, 45 and 60 fill the blanks of HFS__A5
