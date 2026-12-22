@@ -4,7 +4,7 @@ BSQM,bsq,1045 carbon steel,electroless nickel plating,8|10S|10|12|15
 BSV,bsv,1045 carbon steel,black oxide,6|8S|10S|10|12|15|20
 BSVM,bsv,1045 carbon steel,electroless nickel plating,6|8S|10S|10|12|15|20
 BSA,bsa,1045 carbon steel,black oxide,10S|10|12|15
-BSAM,bsa,carbon steel,electroless nickel plating,10S|10|12|15
+BSAM,bsa,1045 carbon steel,electroless nickel plating,10S|10|12|15
 BSWG,bswg,1045 carbon steel,black oxide,8S|8|1022|10S|10|1223|12|1526|1528|15|20|25
 BSWGN,bswg,1045 carbon steel,electroless nickel plating,8S|8|1022|10S|10|1223|12|1526|1528|15|20|25
 BSWD,bswd,1045 carbon steel,black oxide,1022|10S|10|1223|12|1526|1528|15|20|25

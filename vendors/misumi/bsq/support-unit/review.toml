@@ -1,0 +1,67 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "eae399388e18ae9f3cd5ceec9a1c311dfcf61649"
+sources_hash = "sha256:ef0761769f9ac068c0c02f2efc8edc8caaacf080a46370a49ee1a288fe5ea8f6"
+method = "pp.796-797 (pinned sha256 matches, no _001 to _003 edition) rendered and read; every table cell and the feature at the end of each letter read from the drawings before the data, reader and checker were opened. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 38 sizes of the five tables re-read cell by cell from the page crops, merged cells by their lines: agree. h of No.15 and 20 is printed *30 with no matching footnote; 30 fits H-h and H1-h of the d=15 rows and the No. names (1526 h 26, 1528 h 28), kept. H1 25 of No.25 is printed twice (BSWG and BSWD), below h 35, and the d=25 thumbnail draws a low step; kept. The one error is in the types table, row 12."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "BSQ side view: L2 ends at the screw-side face and the bearing face, L1 at the bearing face and the nut end, L at both housing faces."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Side views: L3 screw-side face to bearing face, L2 bearing face to nut end, L the housing, L1 the cover past it (none drawn for d=6, 8)."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "h and H from the face with finish 1.6, H1 to the top of the full-width part. BSQ draws A/2 from the side face to the axis; no table lists A."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Label 4-M2 Depth l points at the mounting face; P in the front view, C in the view above it. Rows centered along L as drawn."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "BSV, BSWG, BSWD: counterbores drawn at the top, away from the datum face, L/2 dimensioned. BSA: 4-d1 through, no counterbore."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "d=20 view 10-22-10 of 42 with counterbores, d=25 view 9-30-9 of 48 without, note d25 is not counterbored."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Arrow a looks up at the mounting face; view a draws the cover at the top, so the nut side is up: the slot (7 across the unit, 6 wide) is at -Y and the round hole at +Y seen from the nut end. Both 6.0 deep, Y apart."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Damper views: a wide, c from the axis down to its top, b from there to its bottom, r the arc under the bore, t past the screw-side face."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "T across the nut flats; the BSWD table and views print no T, so no flats is right. No.6 of BSV has no seal."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Printed note on p.796."
+
+[[row]]
+id = 12
+verdict = "corrected"
+note = "BSAM was entered as carbon steel; the material cell 1045 Carbon Steel is one merged cell for BSA and BSAM. Corrected in data/types.csv. The other types, finishes and plated names (BSWGN) agree."
