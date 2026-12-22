@@ -29,6 +29,11 @@ class RecipeStatic(unittest.TestCase):
     def test_valid_recipe(self):
         self.assertEqual(self.errors(), [])
 
+    def test_a_shape_revision_expression_is_valid(self):
+        self.commands.insert(1, self.cmd('parameters.add', name='shape_revision', expression='1', unit=''))
+        self.commands[2]['params']['length'] = 'if(ge(shape_revision, 2), size/2, size)'
+        self.assertEqual(self.errors(), [])
+
     def test_activated_row_exists(self):
         self.commands[-1]['params']['row'] = 'missing'
         self.assertIn('activated row', ' '.join(self.errors()))

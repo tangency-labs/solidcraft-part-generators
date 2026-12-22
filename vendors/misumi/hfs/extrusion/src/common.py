@@ -19,8 +19,8 @@ SECTION_COLS = ["key", "series", "w", "h", "corner_r", "mouth", "lip", "cavity",
 # the columns only the 2525 and 2550 have (their lobed bores, pockets and cavity shoulder): a table of its own, lobed.csv, because SolidCraft caps
 # a design table at 64 columns
 LOBED_COLS = ["void_fh", "lobe_r", "lobe_d", "lobe_w", "pk_skin", "pk_ro", "pk_rl", "pk_wing", "pk_hw", "pk_cap"]
-# the shared values only the free sections (S33 p.2689) read: the web of their cavities from a slot flank
-FREE_COLS = ["shape_web", "hollow_side8", "hollow_skin8", "hollow_r8"]
+# the shared values only the free sections (S33 p.2689) read: the web of their cavities from a slot flank, and the two side grooves of the EFS slot floor
+FREE_COLS = ["shape_web", "hollow_side8", "hollow_skin8", "hollow_r8", "groove_side_at", "groove_side_angle", "groove_side_d"]
 DERIVED = {"void_hh"}      # filled by the merge from two shared values, never typed anywhere
 BORE_D = "bore_d"          # not a column of its own: it is the third number of each bore "x:y:d"
 

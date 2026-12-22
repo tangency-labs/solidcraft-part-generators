@@ -106,6 +106,9 @@ How the repository is organized (commit subjects, versions and tags, CI scope, o
    commit the new `checks/<version>/` files. A design that an older SolidCraft release in CI's matrix cannot build declares
    `min_solidcraft = "X.Y.Z"` in every `parametric/*/generator.toml` of the generator. SolidCraft refuses it on older
    releases and names the version needed, `tools/check` skips them with a SKIP line, and the generator page states it.
+   **The checker and the recipe must not come from the same reading.** One reader says for every printed letter which feature
+   its lines end at, from the page alone; another writes the recipe. The checker follows the first list and measures the feature
+   itself, not the parameter the recipe was given. The PR text holds the list. How: `docs/review.md`, "Letters and features".
 3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`, and the `PROOF-<CODE>.md` that `tools/proof <code> --public` writes.
    If the preview exceeds the package size limit, run `tools/preview-fit <dir> ...` (requires Pillow).
    It tries lossless PNG optimization first, then progressively smaller color palettes, without resizing.
@@ -173,7 +176,9 @@ When a change to a design must not alter parts that designs already hold, `tools
 inserts CODE with the design as of REF, swaps in the current design, rebuilds the saved design with `component.update_links` and
 compares every body (volume, bounding box, faces, edges, vertices); `--control OLD=NEW` alters the recipe and must show a
 difference. With `--refused-now`, for a spelling that the current version refuses, the saved design also has a block of its own that is
-changed before and after the update: new input must be refused and the held part must stay the same. `--moved-now` makes the same steps
+changed before and after the update: new input must be refused and the held part must stay the same. With `--new-shape`, for a
+corrected shape (`docs/designs.md`, "Shape revisions"), the held part must stay the same in the same way, and CODE as new input must
+give another volume. `--moved-now` makes the same steps
 for a code whose bodies the current version draws elsewhere, such as blocks at another spacing on a rail: new input must show the move and no
 body of the held part may move.
 The `rebuild` job of `generator.yml` runs these checks.
