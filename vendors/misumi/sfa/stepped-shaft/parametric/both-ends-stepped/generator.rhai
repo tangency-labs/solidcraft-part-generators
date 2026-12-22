@@ -80,6 +80,7 @@ fn split_code(typ, rest) {
     let order = order_of(typ);
     let count = order.len();
     let page = page_after(cell("types", typ, "page"));
+    let wrong = unread("invalid", usage(typ));
     let at = -2;
     for part in rest.split("-") {
         let place = at;
@@ -89,19 +90,18 @@ fn split_code(typ, rest) {
         let letter = "";
         if part != "" { letter = part.sub_string(0, 1); value = part.sub_string(1); }
         let good = whole(value);
-        if place < count {
-            let wanted = order.sub_string(place, 1);
-            let fits = good && letter == wanted;
-            if !fits { code.problem = unread("invalid", usage(typ)); return code; }
-            if letter == "F" { code.f = value; }
-            if letter == "P" { code.p = value; }
-            if letter == "M" { code.m = value; }
-            if letter == "T" { code.t = value; }
-            if letter == "N" { code.n = value; }
-            continue;
-        }
+        let known = place < count;
+        let wanted = "";
+        if known { wanted = order.sub_string(place, 1); }
+        if known && !(good && letter == wanted) { code.problem = wrong; return code; }
+        if known && letter == "F" { code.f = value; }
+        if known && letter == "P" { code.p = value; }
+        if known && letter == "M" { code.m = value; }
+        if known && letter == "T" { code.t = value; }
+        if known && letter == "N" { code.n = value; }
+        if known { continue; }
         let stray = good && only(letter, "FPMTN");
-        if stray { code.problem = unread("invalid", usage(typ)); return code; }
+        if stray { code.problem = wrong; return code; }
         if part != "LKC" {
             let text = "alteration " + part + " is not modeled for " + typ;
             text += "; only LKC (US p." + page + ")";
@@ -111,7 +111,7 @@ fn split_code(typ, rest) {
         if code.lkc { code.problem = invalid("duplicate LKC"); return code; }
         code.lkc = true;
     }
-    if at < count { code.problem = unread("invalid", usage(typ)); }
+    if at < count { code.problem = wrong; }
     code
 }
 fn reading(typ, rest) {
