@@ -5,11 +5,11 @@ license = "CC0-1.0"
 model = "radial-bearing.sc"
 
 [parameters]
-suffix = { type = "choice", values = ["E", "ES", "C", "CJ2"] }
-size = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+suffix = { type = "choice", values = ["E", "ES", "ES-2RS", "ES-2LS", "ESL", "C", "CJ2"] }
+size = { type = "int", min = 1, max = 999 }
 
 [[template]]
-pattern = 'GE{size}{suffix}'
+pattern = 'GE[H:heavy]{size}{suffix}'
 
 [rows."GE4E"]
 source = "S1"

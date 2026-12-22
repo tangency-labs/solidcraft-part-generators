@@ -2,6 +2,7 @@
 import csv
 import dataclasses
 import importlib.util
+import itertools
 import json
 from pathlib import Path
 import sys
@@ -9,7 +10,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 GEN = ROOT / 'vendors/skf/ge/radial-bearing'
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
+import rhai_reader
+
 spec = importlib.util.spec_from_file_location('skf_ge_catalogue', GEN / 'src/catalogue.py')
 cat = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = cat
@@ -23,21 +26,14 @@ def load_check():
 
 
 def reader(code):
-    """Mirror the generator.rhai reader from its generated tables only: (part number, row key)."""
-    from runtime import fieldtemplate
-    from runtime.table import read_csv
-    pkg = GEN / 'parametric/radial-bearing'
-    match = fieldtemplate.load(pkg).match(code)
-    if match is None:
+    """Run the design's own generator.rhai (tests/rhai_reader.py): (part number, row key)."""
+    got = rhai_reader.readers(GEN)['radial-bearing'].parse(code)
+    if got is None:
         raise ValueError('no template matches')
-    f = match[1]
-    suffix, size = f['suffix'], str(f['size'])
-    bearings = {r['key']: r for r in read_csv(pkg / 'tables/bearings.csv')}
-    kinds = {r['key']: r for r in read_csv(pkg / 'tables/types.csv')}
-    key = f'GE{size}{suffix}'
-    if key not in bearings:
-        raise ValueError(f"{key}: {size} is not a listed {suffix} size (SKF catalog p.{kinds[suffix]['page']}); listed: {kinds[suffix]['listed']}")
-    return key, key
+    reply, refusal = got
+    if refusal is not None:
+        raise ValueError(refusal)
+    return reply['properties']['part_number'], reply['configuration']
 
 
 def python(code):
@@ -148,10 +144,11 @@ class Recipes(unittest.TestCase):
 
 class Reader(unittest.TestCase):
     def test_reader_matches_parser(self):
-        """Every suffix with every size 1 to 99: the same part, or the same refusal."""
-        for suffix in ('E', 'ES', 'C', 'CJ2'):
-            for n in range(1, 100):
-                code = f'GE{n}{suffix}'
+        """Every series and suffix with every size 1 to 310: the same part, or the same refusal; only printed codes pass."""
+        accepted = set()
+        for series, suffix in itertools.product(('GE', 'GEH'), ('E', 'ES', 'ES-2RS', 'ES-2LS', 'ESL', 'C', 'CJ2')):
+            for n in range(1, 311):
+                code = f'{series}{n}{suffix}'
                 try:
                     want = ('ok', reader(code))
                 except ValueError as error:
@@ -161,6 +158,41 @@ class Reader(unittest.TestCase):
                 except ValueError as error:
                     got = ('refused', str(error))
                 self.assertEqual(want, got, code)
+                if got[0] == 'ok':
+                    accepted.add(code)
+        self.assertEqual(accepted, set(cat.BEARINGS))
+
+    def test_printed_but_not_modeled(self):
+        """Printed designations that are not drawn say so, with their page."""
+        self.assertEqual(len(cat.UNMODELLED), 95)
+        self.assertFalse(set(cat.UNMODELLED) & set(cat.BEARINGS))
+        for code, page in (('GE45ES', 106), ('GE200ES', 108), ('GE15ES-2RS', 104), ('GE20ES-2LS', 104), ('GE300ES-2LS', 108),
+                           ('GEH120ES-2RS', 106), ('GEH25C', 132)):
+            for read in (python, reader):
+                with self.assertRaises(ValueError, msg=code) as refused:
+                    read(code)
+                self.assertEqual(str(refused.exception), f'{code} (SKF catalog p.{page}) is not modeled')
+
+    def test_spelling(self):
+        """The checker reads and refuses the same spellings as the design."""
+        for code in ('GE 5 E', 'GE-5-E', 'ge5e ', 'GE5 E'):
+            self.assertEqual(python(code), ('GE5E', 'GE5E'), code)
+            self.assertEqual(reader(code), ('GE5E', 'GE5E'), code)
+        for code in ('GE05E', 'GE5EE', 'GEZ3C', 'GE15E\u017f', 'GE\u0665E', 'GE 5  E', 'GE5', 'GE1000ES', 'GE20ES2RS'):
+            for read in (python, reader):
+                with self.assertRaises(ValueError, msg=code):
+                    read(code)
+        for code in ('GE 20 ES-2RS', 'ge20es-2rs'):
+            for read in (python, reader):
+                with self.assertRaisesRegex(ValueError, r'^GE20ES-2RS \(SKF catalog p\.104\) is not modeled$', msg=code):
+                    read(code)
+
+    def test_saved_part_reads_back(self):
+        """fields() gives back what the template printed, with the size as a number."""
+        design = rhai_reader.readers(GEN)['radial-bearing']
+        reply = design.parse('GE35CJ2')[0]
+        fields = design.call('fields', reply['configuration'], reply['parameters'])
+        self.assertEqual(design.templates.print(fields), 'GE35CJ2')
 
     def test_lower_case_is_the_same_part(self):
         self.assertEqual(python('ge5e'), python('GE5E'))
