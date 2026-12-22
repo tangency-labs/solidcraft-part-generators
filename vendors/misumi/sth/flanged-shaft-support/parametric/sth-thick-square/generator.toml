@@ -6,8 +6,8 @@ model = "sth-thick-square.sc"
 [parameters]
 part_type = { type = "choice", values = ["STHSBN", "STHSN", "SSTHSN", "STHSBNL", "STHSNL", "SSTHSNL"] }
 code = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9-]" }
-[[template]]
-pattern = '{part_type}{code}'
+[[template]]    # a separator between type and size is read only to refuse the code with the right one
+pattern = '{part_type}[\-:hyphen][\_:underscore][\/:slash][\.:dot][\ :space]{code}'
 
 
 [rows."8"]

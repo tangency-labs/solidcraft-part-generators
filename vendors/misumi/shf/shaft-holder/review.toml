@@ -1,0 +1,4997 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog review"
+author = "Original generator contributor"
+date = "2026-12-16"
+commit = "c7eddf395f6e80803a18a13e8d3905f3c06a8c17"
+sources_hash = "sha256:b43b18aaa27fde6324cb0a8149711f2f67e4ba5607e5dd4a1983ce4ccc1892fd"
+method = "Read the p.307 and p.308 PNG images cell by cell against sources.toml and every data table; checked local text and PDF extraction. Re-derived H1-H offsets, through-depth sentinels and dowel height exclusions. Checked ordering grammar and declared gaps. No geometry builds performed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 D = 3."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 L = 26."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 top_extra = 11. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 T = 8."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 S = 4."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 W = 10."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 L1 = 18."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 mount_d = 3.5."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 E = 7."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 screw_d = 3."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 d2 = 3.5."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 d1 = 6.5."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 counter_depth = 3.5."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 slit = 1.5."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 D = 4."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 L = 26."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 top_extra = 11. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 T = 8."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 S = 4."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 W = 10."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 L1 = 18."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 mount_d = 3.5."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 E = 7."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 screw_d = 3."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 d2 = 3.5."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 d1 = 6.5."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 counter_depth = 3.5."
+
+[[row]]
+id = 28
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 slit = 1.5."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 D = 5."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 L = 26."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 top_extra = 12. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 T = 8."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 S = 4."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 W = 10."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 L1 = 18."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 mount_d = 3.5."
+
+[[row]]
+id = 37
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 E = 8."
+
+[[row]]
+id = 38
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 screw_d = 3."
+
+[[row]]
+id = 39
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 d2 = 3.5."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 d1 = 6.5."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 counter_depth = 3.5."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 slit = 1.5."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 D = 6."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 L = 26."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 top_extra = 12. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 46
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 T = 8."
+
+[[row]]
+id = 47
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 S = 4."
+
+[[row]]
+id = 48
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 W = 10."
+
+[[row]]
+id = 49
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 L1 = 18."
+
+[[row]]
+id = 50
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 mount_d = 3.5."
+
+[[row]]
+id = 51
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 E = 8."
+
+[[row]]
+id = 52
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 screw_d = 3."
+
+[[row]]
+id = 53
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 d2 = 3.5."
+
+[[row]]
+id = 54
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 d1 = 6.5."
+
+[[row]]
+id = 55
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 counter_depth = 3.5."
+
+[[row]]
+id = 56
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 slit = 1.5."
+
+[[row]]
+id = 57
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 D = 8."
+
+[[row]]
+id = 58
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 L = 42."
+
+[[row]]
+id = 59
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 top_extra = 16. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 60
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 T = 10."
+
+[[row]]
+id = 61
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 S = 6."
+
+[[row]]
+id = 62
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 W = 18."
+
+[[row]]
+id = 63
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 L1 = 30."
+
+[[row]]
+id = 64
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 mount_d = 4.5."
+
+[[row]]
+id = 65
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 E = 11."
+
+[[row]]
+id = 66
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 screw_d = 4."
+
+[[row]]
+id = 67
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 d2 = 4.5."
+
+[[row]]
+id = 68
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 d1 = 8."
+
+[[row]]
+id = 69
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 counter_depth = 4.5."
+
+[[row]]
+id = 70
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 slit = 2."
+
+[[row]]
+id = 71
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 D = 10."
+
+[[row]]
+id = 72
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 L = 42."
+
+[[row]]
+id = 73
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 top_extra = 16. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 74
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 T = 10."
+
+[[row]]
+id = 75
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 S = 6."
+
+[[row]]
+id = 76
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 W = 18."
+
+[[row]]
+id = 77
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 L1 = 30."
+
+[[row]]
+id = 78
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 mount_d = 4.5."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 E = 11."
+
+[[row]]
+id = 80
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 screw_d = 4."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 d2 = 4.5."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 d1 = 8."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 counter_depth = 4.5."
+
+[[row]]
+id = 84
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 slit = 2."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 D = 12."
+
+[[row]]
+id = 86
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 L = 42."
+
+[[row]]
+id = 87
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 top_extra = 18. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 88
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 T = 10."
+
+[[row]]
+id = 89
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 S = 6."
+
+[[row]]
+id = 90
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 W = 18."
+
+[[row]]
+id = 91
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 L1 = 30."
+
+[[row]]
+id = 92
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 mount_d = 4.5."
+
+[[row]]
+id = 93
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 E = 13."
+
+[[row]]
+id = 94
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 screw_d = 4."
+
+[[row]]
+id = 95
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 d2 = 4.5."
+
+[[row]]
+id = 96
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 d1 = 8."
+
+[[row]]
+id = 97
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 counter_depth = 4.5."
+
+[[row]]
+id = 98
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 slit = 2."
+
+[[row]]
+id = 99
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 D = 13."
+
+[[row]]
+id = 100
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 L = 42."
+
+[[row]]
+id = 101
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 top_extra = 18. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 102
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 T = 10."
+
+[[row]]
+id = 103
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 S = 6."
+
+[[row]]
+id = 104
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 W = 18."
+
+[[row]]
+id = 105
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 L1 = 30."
+
+[[row]]
+id = 106
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 mount_d = 4.5."
+
+[[row]]
+id = 107
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 E = 13."
+
+[[row]]
+id = 108
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 screw_d = 4."
+
+[[row]]
+id = 109
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 d2 = 4.5."
+
+[[row]]
+id = 110
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 d1 = 8."
+
+[[row]]
+id = 111
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 counter_depth = 4.5."
+
+[[row]]
+id = 112
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 slit = 2."
+
+[[row]]
+id = 113
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 D = 15."
+
+[[row]]
+id = 114
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 L = 54."
+
+[[row]]
+id = 115
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 top_extra = 20. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 116
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 T = 10."
+
+[[row]]
+id = 117
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 S = 6."
+
+[[row]]
+id = 118
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 W = 30."
+
+[[row]]
+id = 119
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 L1 = 42."
+
+[[row]]
+id = 120
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 mount_d = 4.5."
+
+[[row]]
+id = 121
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 E = 15."
+
+[[row]]
+id = 122
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 screw_d = 4."
+
+[[row]]
+id = 123
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 d2 = 4.5."
+
+[[row]]
+id = 124
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 d1 = 8."
+
+[[row]]
+id = 125
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 counter_depth = 4.5."
+
+[[row]]
+id = 126
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 slit = 2."
+
+[[row]]
+id = 127
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 D = 16."
+
+[[row]]
+id = 128
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 L = 54."
+
+[[row]]
+id = 129
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 top_extra = 20. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 130
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 T = 10."
+
+[[row]]
+id = 131
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 S = 6."
+
+[[row]]
+id = 132
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 W = 30."
+
+[[row]]
+id = 133
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 L1 = 42."
+
+[[row]]
+id = 134
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 mount_d = 4.5."
+
+[[row]]
+id = 135
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 E = 15."
+
+[[row]]
+id = 136
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 screw_d = 4."
+
+[[row]]
+id = 137
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 d2 = 4.5."
+
+[[row]]
+id = 138
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 d1 = 8."
+
+[[row]]
+id = 139
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 counter_depth = 4.5."
+
+[[row]]
+id = 140
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 slit = 2."
+
+[[row]]
+id = 141
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 D = 18."
+
+[[row]]
+id = 142
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 L = 67."
+
+[[row]]
+id = 143
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 top_extra = 26. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 144
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 T = 16."
+
+[[row]]
+id = 145
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 S = 8."
+
+[[row]]
+id = 146
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 W = 35."
+
+[[row]]
+id = 147
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 L1 = 50."
+
+[[row]]
+id = 148
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 mount_d = 6.6."
+
+[[row]]
+id = 149
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 E = 18."
+
+[[row]]
+id = 150
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 screw_d = 6."
+
+[[row]]
+id = 151
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 d2 = 6.6."
+
+[[row]]
+id = 152
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 d1 = 11."
+
+[[row]]
+id = 153
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 counter_depth = 6.5."
+
+[[row]]
+id = 154
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 slit = 2."
+
+[[row]]
+id = 155
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 D = 20."
+
+[[row]]
+id = 156
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 L = 67."
+
+[[row]]
+id = 157
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 top_extra = 26. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 158
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 T = 16."
+
+[[row]]
+id = 159
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 S = 8."
+
+[[row]]
+id = 160
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 W = 35."
+
+[[row]]
+id = 161
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 L1 = 50."
+
+[[row]]
+id = 162
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 mount_d = 6.6."
+
+[[row]]
+id = 163
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 E = 18."
+
+[[row]]
+id = 164
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 screw_d = 6."
+
+[[row]]
+id = 165
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 d2 = 6.6."
+
+[[row]]
+id = 166
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 d1 = 11."
+
+[[row]]
+id = 167
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 counter_depth = 6.5."
+
+[[row]]
+id = 168
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 slit = 2."
+
+[[row]]
+id = 169
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 D = 25."
+
+[[row]]
+id = 170
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 L = 67."
+
+[[row]]
+id = 171
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 top_extra = 28. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 172
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 T = 16."
+
+[[row]]
+id = 173
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 S = 8."
+
+[[row]]
+id = 174
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 W = 35."
+
+[[row]]
+id = 175
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 L1 = 50."
+
+[[row]]
+id = 176
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 mount_d = 6.6."
+
+[[row]]
+id = 177
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 E = 21."
+
+[[row]]
+id = 178
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 screw_d = 6."
+
+[[row]]
+id = 179
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 d2 = 6.6."
+
+[[row]]
+id = 180
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 d1 = 11."
+
+[[row]]
+id = 181
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 counter_depth = 6.5."
+
+[[row]]
+id = 182
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 slit = 2."
+
+[[row]]
+id = 183
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 D = 30."
+
+[[row]]
+id = 184
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 L = 85."
+
+[[row]]
+id = 185
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 top_extra = 33. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 186
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 T = 20."
+
+[[row]]
+id = 187
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 S = 10."
+
+[[row]]
+id = 188
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 W = 45."
+
+[[row]]
+id = 189
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 L1 = 65."
+
+[[row]]
+id = 190
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 mount_d = 9."
+
+[[row]]
+id = 191
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 E = 24."
+
+[[row]]
+id = 192
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 screw_d = 8."
+
+[[row]]
+id = 193
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 d2 = 9."
+
+[[row]]
+id = 194
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 d1 = 14."
+
+[[row]]
+id = 195
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 counter_depth = 9."
+
+[[row]]
+id = 196
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 slit = 3."
+
+[[row]]
+id = 197
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 D = 35."
+
+[[row]]
+id = 198
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 L = 85."
+
+[[row]]
+id = 199
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 top_extra = 36. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 200
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 T = 20."
+
+[[row]]
+id = 201
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 S = 10."
+
+[[row]]
+id = 202
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 W = 45."
+
+[[row]]
+id = 203
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 L1 = 65."
+
+[[row]]
+id = 204
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 mount_d = 9."
+
+[[row]]
+id = 205
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 E = 27."
+
+[[row]]
+id = 206
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 screw_d = 8."
+
+[[row]]
+id = 207
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 d2 = 9."
+
+[[row]]
+id = 208
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 d1 = 14."
+
+[[row]]
+id = 209
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 counter_depth = 9."
+
+[[row]]
+id = 210
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 slit = 3."
+
+[[row]]
+id = 211
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 D = 40."
+
+[[row]]
+id = 212
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 L = 100."
+
+[[row]]
+id = 213
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 top_extra = 38. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 214
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 T = 20."
+
+[[row]]
+id = 215
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 S = 10."
+
+[[row]]
+id = 216
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 W = 60."
+
+[[row]]
+id = 217
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 L1 = 80."
+
+[[row]]
+id = 218
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 mount_d = 9."
+
+[[row]]
+id = 219
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 E = 29."
+
+[[row]]
+id = 220
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 screw_d = 8."
+
+[[row]]
+id = 221
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 d2 = 9."
+
+[[row]]
+id = 222
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 d1 = 14."
+
+[[row]]
+id = 223
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 counter_depth = 9."
+
+[[row]]
+id = 224
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 slit = 3."
+
+[[row]]
+id = 225
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 D = 50."
+
+[[row]]
+id = 226
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 L = 125."
+
+[[row]]
+id = 227
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 top_extra = 51. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 228
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 T = 25."
+
+[[row]]
+id = 229
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 S = 15."
+
+[[row]]
+id = 230
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 W = 75."
+
+[[row]]
+id = 231
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 L1 = 100."
+
+[[row]]
+id = 232
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 mount_d = 14."
+
+[[row]]
+id = 233
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 E = 38."
+
+[[row]]
+id = 234
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 screw_d = 12."
+
+[[row]]
+id = 235
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 d2 = 14."
+
+[[row]]
+id = 236
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 d1 = 20."
+
+[[row]]
+id = 237
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 counter_depth = 13."
+
+[[row]]
+id = 238
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 slit = 3."
+
+[[row]]
+id = 256
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D3 selectable H and configurable range = 10|15|20; configurable 10 to 20 in 0.1 mm increments."
+
+[[row]]
+id = 257
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D4 selectable H and configurable range = 10|15|20; configurable 10 to 20 in 0.1 mm increments."
+
+[[row]]
+id = 258
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D5 selectable H and configurable range = 10|15|20|25; configurable 10 to 25 in 0.1 mm increments."
+
+[[row]]
+id = 259
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D6 selectable H and configurable range = 10|15|20|25; configurable 10 to 25 in 0.1 mm increments."
+
+[[row]]
+id = 260
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D8 selectable H and configurable range = 10|15|20|25|30|40; configurable 10 to 40 in 0.1 mm increments."
+
+[[row]]
+id = 261
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D10 selectable H and configurable range = 10|15|20|25|30; configurable 10 to 30 in 0.1 mm increments."
+
+[[row]]
+id = 262
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D12 selectable H and configurable range = 10|15|20|25|30; configurable 10 to 30 in 0.1 mm increments."
+
+[[row]]
+id = 263
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D13 selectable H and configurable range = 15|20|25|30; configurable 15 to 30 in 0.1 mm increments."
+
+[[row]]
+id = 264
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D15 selectable H and configurable range = 15|20|25|30; configurable 15 to 30 in 0.1 mm increments."
+
+[[row]]
+id = 265
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D16 selectable H and configurable range = 15|20|25|30|40; configurable 15 to 40 in 0.1 mm increments."
+
+[[row]]
+id = 266
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D18 selectable H and configurable range = 20|25|30|40|50|60; configurable 20 to 60 in 0.1 mm increments."
+
+[[row]]
+id = 267
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D20 selectable H and configurable range = 20|25|30|40|50|60; configurable 20 to 60 in 0.1 mm increments."
+
+[[row]]
+id = 268
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D25 selectable H and configurable range = 20|25|30|40|50|60; configurable 20 to 60 in 0.1 mm increments."
+
+[[row]]
+id = 269
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D30 selectable H and configurable range = 25|30|40|50|60; configurable 25 to 60 in 0.1 mm increments."
+
+[[row]]
+id = 270
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D35 selectable H and configurable range = 25|30|40|50|60; configurable 25 to 60 in 0.1 mm increments."
+
+[[row]]
+id = 271
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D40 selectable H and configurable range = 30|40|50|60|80; configurable 30 to 80 in 0.1 mm increments."
+
+[[row]]
+id = 272
+verdict = "agree"
+note = "2019 US p.307 standard slit support table; SHST D50 selectable H and configurable range = 40|50|60|80; configurable 40 to 80 in 0.1 mm increments."
+
+[[row]]
+id = 273
+verdict = "agree"
+note = "2019 US p.307 standard slit drawing note; SHST D3 and D4 deeper slit = 4."
+
+[[row]]
+id = 274
+verdict = "agree"
+note = "2019 US p.307 standard slit support table, Tightening Screw M; SHST D15 tapped jaw depth = 8."
+
+[[row]]
+id = 275
+verdict = "agree"
+note = "2019 US p.307 standard slit support table, Tightening Screw M; SHST D16 tapped jaw depth = 8."
+
+[[row]]
+id = 276
+verdict = "agree"
+note = "2019 US p.307 standard slit support table, Tightening Screw M; SHST D30 tapped jaw depth = 16."
+
+[[row]]
+id = 277
+verdict = "agree"
+note = "2019 US p.307 standard slit support table, Tightening Screw M; SHST D35 tapped jaw depth = 16."
+
+[[row]]
+id = 278
+verdict = "agree"
+note = "2019 US p.307 standard slit support table, Tightening Screw M; SHST D40 tapped jaw depth = 16."
+
+[[row]]
+id = 279
+verdict = "agree"
+note = "2019 US p.307 standard slit support table, Tightening Screw M; SHST D50 tapped jaw depth = 24."
+
+[[row]]
+id = 280
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 D = 8."
+
+[[row]]
+id = 281
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 L = 48."
+
+[[row]]
+id = 282
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 top_extra = 18. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 283
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 T = 15."
+
+[[row]]
+id = 284
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 S = 6."
+
+[[row]]
+id = 285
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 W = 24."
+
+[[row]]
+id = 286
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 L1 = 36."
+
+[[row]]
+id = 287
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 mount_d = 6.6."
+
+[[row]]
+id = 288
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 E = 11."
+
+[[row]]
+id = 289
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 screw_d = 6."
+
+[[row]]
+id = 290
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 d2 = 6.6."
+
+[[row]]
+id = 291
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 d1 = 11."
+
+[[row]]
+id = 292
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 counter_depth = 6.5."
+
+[[row]]
+id = 293
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 slit = 2."
+
+[[row]]
+id = 295
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 selectable H = 10."
+
+[[row]]
+id = 296
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 selectable H = 15."
+
+[[row]]
+id = 297
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 selectable H = 20."
+
+[[row]]
+id = 298
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 selectable H = 25."
+
+[[row]]
+id = 299
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 selectable H = 30."
+
+[[row]]
+id = 300
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D8 selectable H = 40."
+
+[[row]]
+id = 301
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 D = 10."
+
+[[row]]
+id = 302
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 L = 48."
+
+[[row]]
+id = 303
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 top_extra = 19. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 304
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 T = 15."
+
+[[row]]
+id = 305
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 S = 6."
+
+[[row]]
+id = 306
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 W = 24."
+
+[[row]]
+id = 307
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 L1 = 36."
+
+[[row]]
+id = 308
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 mount_d = 6.6."
+
+[[row]]
+id = 309
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 E = 12."
+
+[[row]]
+id = 310
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 screw_d = 6."
+
+[[row]]
+id = 311
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 d2 = 6.6."
+
+[[row]]
+id = 312
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 d1 = 11."
+
+[[row]]
+id = 313
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 counter_depth = 6.5."
+
+[[row]]
+id = 314
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 slit = 2."
+
+[[row]]
+id = 316
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 selectable H = 10."
+
+[[row]]
+id = 317
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 selectable H = 15."
+
+[[row]]
+id = 318
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 selectable H = 20."
+
+[[row]]
+id = 319
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 selectable H = 25."
+
+[[row]]
+id = 320
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 selectable H = 30."
+
+[[row]]
+id = 321
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 selectable H = 40."
+
+[[row]]
+id = 322
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 selectable H = 50."
+
+[[row]]
+id = 323
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D10 selectable H = 60."
+
+[[row]]
+id = 324
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 D = 12."
+
+[[row]]
+id = 325
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 L = 48."
+
+[[row]]
+id = 326
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 top_extra = 21. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 327
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 T = 18."
+
+[[row]]
+id = 328
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 S = 6."
+
+[[row]]
+id = 329
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 W = 24."
+
+[[row]]
+id = 330
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 L1 = 36."
+
+[[row]]
+id = 331
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 mount_d = 6.6."
+
+[[row]]
+id = 332
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 E = 14."
+
+[[row]]
+id = 333
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 screw_d = 6."
+
+[[row]]
+id = 334
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 d2 = 6.6."
+
+[[row]]
+id = 335
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 d1 = 11."
+
+[[row]]
+id = 336
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 counter_depth = 6.5."
+
+[[row]]
+id = 337
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 slit = 2."
+
+[[row]]
+id = 339
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 selectable H = 10."
+
+[[row]]
+id = 340
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 selectable H = 15."
+
+[[row]]
+id = 341
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 selectable H = 20."
+
+[[row]]
+id = 342
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 selectable H = 25."
+
+[[row]]
+id = 343
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 selectable H = 30."
+
+[[row]]
+id = 344
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 selectable H = 40."
+
+[[row]]
+id = 345
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 selectable H = 50."
+
+[[row]]
+id = 346
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D12 selectable H = 60."
+
+[[row]]
+id = 347
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 D = 13."
+
+[[row]]
+id = 348
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 L = 48."
+
+[[row]]
+id = 349
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 top_extra = 21. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 350
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 T = 18."
+
+[[row]]
+id = 351
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 S = 6."
+
+[[row]]
+id = 352
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 W = 24."
+
+[[row]]
+id = 353
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 L1 = 36."
+
+[[row]]
+id = 354
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 mount_d = 6.6."
+
+[[row]]
+id = 355
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 E = 14."
+
+[[row]]
+id = 356
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 screw_d = 6."
+
+[[row]]
+id = 357
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 d2 = 6.6."
+
+[[row]]
+id = 358
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 d1 = 11."
+
+[[row]]
+id = 359
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 counter_depth = 6.5."
+
+[[row]]
+id = 360
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 slit = 2."
+
+[[row]]
+id = 362
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 selectable H = 15."
+
+[[row]]
+id = 363
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 selectable H = 20."
+
+[[row]]
+id = 364
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 selectable H = 25."
+
+[[row]]
+id = 365
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 selectable H = 30."
+
+[[row]]
+id = 366
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 selectable H = 40."
+
+[[row]]
+id = 367
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 selectable H = 50."
+
+[[row]]
+id = 368
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D13 selectable H = 60."
+
+[[row]]
+id = 369
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 D = 15."
+
+[[row]]
+id = 370
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 L = 54."
+
+[[row]]
+id = 371
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 top_extra = 23. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 372
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 T = 20."
+
+[[row]]
+id = 373
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 S = 6."
+
+[[row]]
+id = 374
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 W = 30."
+
+[[row]]
+id = 375
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 L1 = 42."
+
+[[row]]
+id = 376
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 mount_d = 6.6."
+
+[[row]]
+id = 377
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 E = 16."
+
+[[row]]
+id = 378
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 screw_d = 6."
+
+[[row]]
+id = 379
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 d2 = 6.6."
+
+[[row]]
+id = 380
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 d1 = 11."
+
+[[row]]
+id = 381
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 counter_depth = 6.5."
+
+[[row]]
+id = 382
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 slit = 2."
+
+[[row]]
+id = 384
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 selectable H = 15."
+
+[[row]]
+id = 385
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 selectable H = 20."
+
+[[row]]
+id = 386
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 selectable H = 25."
+
+[[row]]
+id = 387
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 selectable H = 30."
+
+[[row]]
+id = 388
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 selectable H = 40."
+
+[[row]]
+id = 389
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 selectable H = 50."
+
+[[row]]
+id = 390
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D15 selectable H = 60."
+
+[[row]]
+id = 391
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 D = 16."
+
+[[row]]
+id = 392
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 L = 54."
+
+[[row]]
+id = 393
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 top_extra = 23. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 394
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 T = 20."
+
+[[row]]
+id = 395
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 S = 6."
+
+[[row]]
+id = 396
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 W = 30."
+
+[[row]]
+id = 397
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 L1 = 42."
+
+[[row]]
+id = 398
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 mount_d = 6.6."
+
+[[row]]
+id = 399
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 E = 16."
+
+[[row]]
+id = 400
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 screw_d = 6."
+
+[[row]]
+id = 401
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 d2 = 6.6."
+
+[[row]]
+id = 402
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 d1 = 11."
+
+[[row]]
+id = 403
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 counter_depth = 6.5."
+
+[[row]]
+id = 404
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 slit = 2."
+
+[[row]]
+id = 406
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 selectable H = 15."
+
+[[row]]
+id = 407
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 selectable H = 20."
+
+[[row]]
+id = 408
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 selectable H = 25."
+
+[[row]]
+id = 409
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 selectable H = 30."
+
+[[row]]
+id = 410
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 selectable H = 40."
+
+[[row]]
+id = 411
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 selectable H = 50."
+
+[[row]]
+id = 412
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D16 selectable H = 60."
+
+[[row]]
+id = 413
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 D = 20."
+
+[[row]]
+id = 414
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 L = 67."
+
+[[row]]
+id = 415
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 top_extra = 29. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 416
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 T = 25."
+
+[[row]]
+id = 417
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 S = 8."
+
+[[row]]
+id = 418
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 W = 35."
+
+[[row]]
+id = 419
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 L1 = 50."
+
+[[row]]
+id = 420
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 mount_d = 9."
+
+[[row]]
+id = 421
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 E = 19."
+
+[[row]]
+id = 422
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 screw_d = 8."
+
+[[row]]
+id = 423
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 d2 = 9."
+
+[[row]]
+id = 424
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 d1 = 14."
+
+[[row]]
+id = 425
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 counter_depth = 9."
+
+[[row]]
+id = 426
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 slit = 2."
+
+[[row]]
+id = 428
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 selectable H = 20."
+
+[[row]]
+id = 429
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 selectable H = 25."
+
+[[row]]
+id = 430
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 selectable H = 30."
+
+[[row]]
+id = 431
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 selectable H = 40."
+
+[[row]]
+id = 432
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 selectable H = 50."
+
+[[row]]
+id = 433
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 selectable H = 60."
+
+[[row]]
+id = 434
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D20 selectable H = 80."
+
+[[row]]
+id = 435
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 D = 25."
+
+[[row]]
+id = 436
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 L = 67."
+
+[[row]]
+id = 437
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 top_extra = 31. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 438
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 T = 30."
+
+[[row]]
+id = 439
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 S = 8."
+
+[[row]]
+id = 440
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 W = 35."
+
+[[row]]
+id = 441
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 L1 = 50."
+
+[[row]]
+id = 442
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 mount_d = 9."
+
+[[row]]
+id = 443
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 E = 22."
+
+[[row]]
+id = 444
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 screw_d = 8."
+
+[[row]]
+id = 445
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 d2 = 9."
+
+[[row]]
+id = 446
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 d1 = 14."
+
+[[row]]
+id = 447
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 counter_depth = 9."
+
+[[row]]
+id = 448
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 slit = 2."
+
+[[row]]
+id = 450
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 selectable H = 20."
+
+[[row]]
+id = 451
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 selectable H = 25."
+
+[[row]]
+id = 452
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 selectable H = 30."
+
+[[row]]
+id = 453
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 selectable H = 40."
+
+[[row]]
+id = 454
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 selectable H = 50."
+
+[[row]]
+id = 455
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 selectable H = 60."
+
+[[row]]
+id = 456
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D25 selectable H = 80."
+
+[[row]]
+id = 457
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 D = 30."
+
+[[row]]
+id = 458
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 L = 85."
+
+[[row]]
+id = 459
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 top_extra = 33. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 460
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 T = 35."
+
+[[row]]
+id = 461
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 S = 10."
+
+[[row]]
+id = 462
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 W = 45."
+
+[[row]]
+id = 463
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 L1 = 65."
+
+[[row]]
+id = 464
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 mount_d = 6.6."
+
+[[row]]
+id = 465
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 E = 24."
+
+[[row]]
+id = 466
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 screw_d = 8."
+
+[[row]]
+id = 467
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 d2 = 9."
+
+[[row]]
+id = 468
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 d1 = 14."
+
+[[row]]
+id = 469
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 counter_depth = 9."
+
+[[row]]
+id = 470
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 slit = 3."
+
+[[row]]
+id = 472
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 selectable H = 25."
+
+[[row]]
+id = 473
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 selectable H = 30."
+
+[[row]]
+id = 474
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 selectable H = 40."
+
+[[row]]
+id = 475
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 selectable H = 50."
+
+[[row]]
+id = 476
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 selectable H = 60."
+
+[[row]]
+id = 477
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D30 selectable H = 80."
+
+[[row]]
+id = 478
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 D = 35."
+
+[[row]]
+id = 479
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 L = 85."
+
+[[row]]
+id = 480
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 top_extra = 36. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 481
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 T = 35."
+
+[[row]]
+id = 482
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 S = 10."
+
+[[row]]
+id = 483
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 W = 45."
+
+[[row]]
+id = 484
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 L1 = 65."
+
+[[row]]
+id = 485
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 mount_d = 6.6."
+
+[[row]]
+id = 486
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 E = 27."
+
+[[row]]
+id = 487
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 screw_d = 8."
+
+[[row]]
+id = 488
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 d2 = 9."
+
+[[row]]
+id = 489
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 d1 = 14."
+
+[[row]]
+id = 490
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 counter_depth = 9."
+
+[[row]]
+id = 491
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 slit = 3."
+
+[[row]]
+id = 493
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 selectable H = 25."
+
+[[row]]
+id = 494
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 selectable H = 30."
+
+[[row]]
+id = 495
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 selectable H = 40."
+
+[[row]]
+id = 496
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 selectable H = 50."
+
+[[row]]
+id = 497
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 selectable H = 60."
+
+[[row]]
+id = 498
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D35 selectable H = 80."
+
+[[row]]
+id = 499
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 D = 40."
+
+[[row]]
+id = 500
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 L = 100."
+
+[[row]]
+id = 501
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 top_extra = 38. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 502
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 T = 40."
+
+[[row]]
+id = 503
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 S = 10."
+
+[[row]]
+id = 504
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 W = 60."
+
+[[row]]
+id = 505
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 L1 = 80."
+
+[[row]]
+id = 506
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 mount_d = 9."
+
+[[row]]
+id = 507
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 E = 29."
+
+[[row]]
+id = 508
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 screw_d = 8."
+
+[[row]]
+id = 509
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 d2 = 9."
+
+[[row]]
+id = 510
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 d1 = 14."
+
+[[row]]
+id = 511
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 counter_depth = 9."
+
+[[row]]
+id = 512
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 slit = 3."
+
+[[row]]
+id = 513
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 tap_depth = 16."
+
+[[row]]
+id = 514
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 selectable H = 30."
+
+[[row]]
+id = 515
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 selectable H = 40."
+
+[[row]]
+id = 516
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 selectable H = 50."
+
+[[row]]
+id = 517
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 selectable H = 60."
+
+[[row]]
+id = 518
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D40 selectable H = 80."
+
+[[row]]
+id = 519
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 D = 50."
+
+[[row]]
+id = 520
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 L = 125."
+
+[[row]]
+id = 521
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 top_extra = 51. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 522
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 T = 50."
+
+[[row]]
+id = 523
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 S = 15."
+
+[[row]]
+id = 524
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 W = 75."
+
+[[row]]
+id = 525
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 L1 = 100."
+
+[[row]]
+id = 526
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 mount_d = 11."
+
+[[row]]
+id = 527
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 E = 38."
+
+[[row]]
+id = 528
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 screw_d = 12."
+
+[[row]]
+id = 529
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 d2 = 14."
+
+[[row]]
+id = 530
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 d1 = 20."
+
+[[row]]
+id = 531
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 counter_depth = 13."
+
+[[row]]
+id = 532
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 slit = 3."
+
+[[row]]
+id = 533
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 tap_depth = 24."
+
+[[row]]
+id = 534
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 selectable H = 40."
+
+[[row]]
+id = 535
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 selectable H = 50."
+
+[[row]]
+id = 536
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 selectable H = 60."
+
+[[row]]
+id = 537
+verdict = "agree"
+note = "2019 US p.307 wide slit support table; Wide SHST D50 selectable H = 80."
+
+[[row]]
+id = 538
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D8 dowel_d = 4."
+
+[[row]]
+id = 539
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D8 dowel_depth = 5."
+
+[[row]]
+id = 540
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D10 dowel_d = 4."
+
+[[row]]
+id = 541
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D10 dowel_depth = 5."
+
+[[row]]
+id = 542
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D12 dowel_d = 4."
+
+[[row]]
+id = 543
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D12 dowel_depth = 5."
+
+[[row]]
+id = 544
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D13 dowel_d = 4."
+
+[[row]]
+id = 545
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D13 dowel_depth = 5."
+
+[[row]]
+id = 546
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D15 dowel_d = 4."
+
+[[row]]
+id = 547
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D15 dowel_depth = 5."
+
+[[row]]
+id = 548
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D16 dowel_d = 4."
+
+[[row]]
+id = 549
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D16 dowel_depth = 5."
+
+[[row]]
+id = 550
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D18 dowel_d = 5."
+
+[[row]]
+id = 551
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D18 dowel_depth = 7."
+
+[[row]]
+id = 552
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D20 dowel_d = 5."
+
+[[row]]
+id = 553
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D20 dowel_depth = 7."
+
+[[row]]
+id = 554
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D25 dowel_d = 5."
+
+[[row]]
+id = 555
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D25 dowel_depth = 7."
+
+[[row]]
+id = 556
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D30 dowel_d = 5."
+
+[[row]]
+id = 557
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D30 dowel_depth = 7."
+
+[[row]]
+id = 558
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D35 dowel_d = 5."
+
+[[row]]
+id = 559
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D35 dowel_depth = 7."
+
+[[row]]
+id = 560
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D40 dowel_d = 5."
+
+[[row]]
+id = 561
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D40 dowel_depth = 7."
+
+[[row]]
+id = 562
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D50 dowel_d = 5."
+
+[[row]]
+id = 563
+verdict = "agree"
+note = "2019 US p.307 upper table Q and l1; SHST dowel D50 dowel_depth = 7."
+
+[[row]]
+id = 564
+verdict = "agree"
+note = "2019 US p.307 front and side drawings; SHST shaft parallelism to A = 0.02."
+
+[[row]]
+id = 565
+verdict = "agree"
+note = "2019 US p.307 front and side drawings; SHST end face perpendicularity to A = 0.05. Printed per 100 mm, not an absolute length tolerance."
+
+[[row]]
+id = 566
+verdict = "agree"
+note = "2019 US p.307 front and side drawings; SHST surface roughness fine = 1.6."
+
+[[row]]
+id = 567
+verdict = "agree"
+note = "2019 US p.307 front and side drawings; SHST surface roughness medium = 6.3."
+
+[[row]]
+id = 568
+verdict = "agree"
+note = "2019 US p.307 front and side drawings; SHST surface roughness general = 25."
+
+[[row]]
+id = 569
+verdict = "agree"
+note = "2019 US p.307 front drawings; SHST shaft center height tolerance = 0.02."
+
+[[row]]
+id = 570
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 D = 8."
+
+[[row]]
+id = 571
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 L = 44."
+
+[[row]]
+id = 572
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 top_extra = 7. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 573
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 T = 12."
+
+[[row]]
+id = 574
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 S = 6."
+
+[[row]]
+id = 575
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 W = 28."
+
+[[row]]
+id = 576
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 L1 = 36."
+
+[[row]]
+id = 577
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 mount_d = 4.5."
+
+[[row]]
+id = 578
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 E = 9."
+
+[[row]]
+id = 579
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 screw_d = 4."
+
+[[row]]
+id = 580
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 d2 = 4.5."
+
+[[row]]
+id = 581
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 d1 = 8."
+
+[[row]]
+id = 582
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 counter_depth = 4.5."
+
+[[row]]
+id = 583
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 slit = 2."
+
+[[row]]
+id = 584
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 tap_depth = 8."
+
+[[row]]
+id = 585
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 selectable H 10 = 10."
+
+[[row]]
+id = 586
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 selectable H 15 = 15."
+
+[[row]]
+id = 587
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 selectable H 20 = 20."
+
+[[row]]
+id = 588
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 selectable H 25 = 25."
+
+[[row]]
+id = 589
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 selectable H 30 = 30."
+
+[[row]]
+id = 590
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D8 selectable H 40 = 40."
+
+[[row]]
+id = 591
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 D = 10."
+
+[[row]]
+id = 592
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 L = 50."
+
+[[row]]
+id = 593
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 top_extra = 9. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 594
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 T = 12."
+
+[[row]]
+id = 595
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 S = 6."
+
+[[row]]
+id = 596
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 W = 32."
+
+[[row]]
+id = 597
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 L1 = 41."
+
+[[row]]
+id = 598
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 mount_d = 4.5."
+
+[[row]]
+id = 599
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 E = 11."
+
+[[row]]
+id = 600
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 screw_d = 4."
+
+[[row]]
+id = 601
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 d2 = 4.5."
+
+[[row]]
+id = 602
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 d1 = 8."
+
+[[row]]
+id = 603
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 counter_depth = 4.5."
+
+[[row]]
+id = 604
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 slit = 2."
+
+[[row]]
+id = 605
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 tap_depth = 8."
+
+[[row]]
+id = 606
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 selectable H 10 = 10."
+
+[[row]]
+id = 607
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 selectable H 15 = 15."
+
+[[row]]
+id = 608
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 selectable H 20 = 20."
+
+[[row]]
+id = 609
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 selectable H 25 = 25."
+
+[[row]]
+id = 610
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D10 selectable H 30 = 30."
+
+[[row]]
+id = 611
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 D = 12."
+
+[[row]]
+id = 612
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 L = 50."
+
+[[row]]
+id = 613
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 top_extra = 10. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 614
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 T = 12."
+
+[[row]]
+id = 615
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 S = 6."
+
+[[row]]
+id = 616
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 W = 32."
+
+[[row]]
+id = 617
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 L1 = 41."
+
+[[row]]
+id = 618
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 mount_d = 4.5."
+
+[[row]]
+id = 619
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 E = 11."
+
+[[row]]
+id = 620
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 screw_d = 4."
+
+[[row]]
+id = 621
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 d2 = 4.5."
+
+[[row]]
+id = 622
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 d1 = 8."
+
+[[row]]
+id = 623
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 counter_depth = 4.5."
+
+[[row]]
+id = 624
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 slit = 2."
+
+[[row]]
+id = 625
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 tap_depth = 8."
+
+[[row]]
+id = 626
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 selectable H 10 = 10."
+
+[[row]]
+id = 627
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 selectable H 15 = 15."
+
+[[row]]
+id = 628
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 selectable H 20 = 20."
+
+[[row]]
+id = 629
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 selectable H 25 = 25."
+
+[[row]]
+id = 630
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D12 selectable H 30 = 30."
+
+[[row]]
+id = 631
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 D = 13."
+
+[[row]]
+id = 632
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 L = 50."
+
+[[row]]
+id = 633
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 top_extra = 11. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 634
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 T = 12."
+
+[[row]]
+id = 635
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 S = 6."
+
+[[row]]
+id = 636
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 W = 32."
+
+[[row]]
+id = 637
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 L1 = 41."
+
+[[row]]
+id = 638
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 mount_d = 4.5."
+
+[[row]]
+id = 639
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 E = 11."
+
+[[row]]
+id = 640
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 screw_d = 4."
+
+[[row]]
+id = 641
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 d2 = 4.5."
+
+[[row]]
+id = 642
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 d1 = 8."
+
+[[row]]
+id = 643
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 counter_depth = 4.5."
+
+[[row]]
+id = 644
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 slit = 2."
+
+[[row]]
+id = 645
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 tap_depth = 8."
+
+[[row]]
+id = 646
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 selectable H 15 = 15."
+
+[[row]]
+id = 647
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 selectable H 20 = 20."
+
+[[row]]
+id = 648
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 selectable H 25 = 25."
+
+[[row]]
+id = 649
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D13 selectable H 30 = 30."
+
+[[row]]
+id = 650
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 D = 16."
+
+[[row]]
+id = 651
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 L = 50."
+
+[[row]]
+id = 652
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 top_extra = 12. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 653
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 T = 12."
+
+[[row]]
+id = 654
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 S = 6."
+
+[[row]]
+id = 655
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 W = 32."
+
+[[row]]
+id = 656
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 L1 = 41."
+
+[[row]]
+id = 657
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 mount_d = 4.5."
+
+[[row]]
+id = 658
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 E = 11."
+
+[[row]]
+id = 659
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 screw_d = 4."
+
+[[row]]
+id = 660
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 d2 = 4.5."
+
+[[row]]
+id = 661
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 d1 = 8."
+
+[[row]]
+id = 662
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 counter_depth = 4.5."
+
+[[row]]
+id = 663
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 slit = 2."
+
+[[row]]
+id = 664
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 tap_depth = 8."
+
+[[row]]
+id = 665
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 selectable H 15 = 15."
+
+[[row]]
+id = 666
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 selectable H 20 = 20."
+
+[[row]]
+id = 667
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 selectable H 25 = 25."
+
+[[row]]
+id = 668
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 selectable H 30 = 30."
+
+[[row]]
+id = 669
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D16 selectable H 40 = 40."
+
+[[row]]
+id = 670
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 D = 20."
+
+[[row]]
+id = 671
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 L = 75."
+
+[[row]]
+id = 672
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 top_extra = 15. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 673
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 T = 16."
+
+[[row]]
+id = 674
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 S = 8."
+
+[[row]]
+id = 675
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 W = 49."
+
+[[row]]
+id = 676
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 L1 = 62."
+
+[[row]]
+id = 677
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 mount_d = 6.5."
+
+[[row]]
+id = 678
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 E = 17."
+
+[[row]]
+id = 679
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 screw_d = 6."
+
+[[row]]
+id = 680
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 d2 = 6.6."
+
+[[row]]
+id = 681
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 d1 = 11."
+
+[[row]]
+id = 682
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 counter_depth = 6.5."
+
+[[row]]
+id = 683
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 slit = 2."
+
+[[row]]
+id = 684
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 tap_depth = 12."
+
+[[row]]
+id = 685
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 selectable H 20 = 20."
+
+[[row]]
+id = 686
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 selectable H 25 = 25."
+
+[[row]]
+id = 687
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 selectable H 30 = 30."
+
+[[row]]
+id = 688
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 selectable H 40 = 40."
+
+[[row]]
+id = 689
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 selectable H 50 = 50."
+
+[[row]]
+id = 690
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D20 selectable H 60 = 60."
+
+[[row]]
+id = 691
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 D = 25."
+
+[[row]]
+id = 692
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 L = 75."
+
+[[row]]
+id = 693
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 top_extra = 18. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 694
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 T = 16."
+
+[[row]]
+id = 695
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 S = 8."
+
+[[row]]
+id = 696
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 W = 49."
+
+[[row]]
+id = 697
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 L1 = 62."
+
+[[row]]
+id = 698
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 mount_d = 6.5."
+
+[[row]]
+id = 699
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 E = 18."
+
+[[row]]
+id = 700
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 screw_d = 6."
+
+[[row]]
+id = 701
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 d2 = 6.6."
+
+[[row]]
+id = 702
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 d1 = 11."
+
+[[row]]
+id = 703
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 counter_depth = 6.5."
+
+[[row]]
+id = 704
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 slit = 2."
+
+[[row]]
+id = 705
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 tap_depth = 12."
+
+[[row]]
+id = 706
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 selectable H 20 = 20."
+
+[[row]]
+id = 707
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 selectable H 25 = 25."
+
+[[row]]
+id = 708
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 selectable H 30 = 30."
+
+[[row]]
+id = 709
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 selectable H 40 = 40."
+
+[[row]]
+id = 710
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 selectable H 50 = 50."
+
+[[row]]
+id = 711
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D25 selectable H 60 = 60."
+
+[[row]]
+id = 712
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 D = 30."
+
+[[row]]
+id = 713
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 L = 94."
+
+[[row]]
+id = 714
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 top_extra = 21. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 715
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 T = 20."
+
+[[row]]
+id = 716
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 S = 10."
+
+[[row]]
+id = 717
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 W = 62."
+
+[[row]]
+id = 718
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 L1 = 78."
+
+[[row]]
+id = 719
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 mount_d = 9."
+
+[[row]]
+id = 720
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 E = 22."
+
+[[row]]
+id = 721
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 screw_d = 8."
+
+[[row]]
+id = 722
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 d2 = 9."
+
+[[row]]
+id = 723
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 d1 = 14."
+
+[[row]]
+id = 724
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 counter_depth = 9."
+
+[[row]]
+id = 725
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 slit = 3."
+
+[[row]]
+id = 726
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 tap_depth = 16."
+
+[[row]]
+id = 727
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 selectable H 25 = 25."
+
+[[row]]
+id = 728
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 selectable H 30 = 30."
+
+[[row]]
+id = 729
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 selectable H 40 = 40."
+
+[[row]]
+id = 730
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 selectable H 50 = 50."
+
+[[row]]
+id = 731
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D30 selectable H 60 = 60."
+
+[[row]]
+id = 732
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 D = 35."
+
+[[row]]
+id = 733
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 L = 98."
+
+[[row]]
+id = 734
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 top_extra = 24. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 735
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 T = 20."
+
+[[row]]
+id = 736
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 S = 10."
+
+[[row]]
+id = 737
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 W = 66."
+
+[[row]]
+id = 738
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 L1 = 82."
+
+[[row]]
+id = 739
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 mount_d = 9."
+
+[[row]]
+id = 740
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 E = 24."
+
+[[row]]
+id = 741
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 screw_d = 8."
+
+[[row]]
+id = 742
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 d2 = 9."
+
+[[row]]
+id = 743
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 d1 = 14."
+
+[[row]]
+id = 744
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 counter_depth = 9."
+
+[[row]]
+id = 745
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 slit = 3."
+
+[[row]]
+id = 746
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 tap_depth = 16."
+
+[[row]]
+id = 747
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 selectable H 25 = 25."
+
+[[row]]
+id = 748
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 selectable H 30 = 30."
+
+[[row]]
+id = 749
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 selectable H 40 = 40."
+
+[[row]]
+id = 750
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 selectable H 50 = 50."
+
+[[row]]
+id = 751
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D35 selectable H 60 = 60."
+
+[[row]]
+id = 752
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 D = 40."
+
+[[row]]
+id = 753
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 L = 103."
+
+[[row]]
+id = 754
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 top_extra = 27. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 755
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 T = 20."
+
+[[row]]
+id = 756
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 S = 10."
+
+[[row]]
+id = 757
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 W = 71."
+
+[[row]]
+id = 758
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 L1 = 87."
+
+[[row]]
+id = 759
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 mount_d = 9."
+
+[[row]]
+id = 760
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 E = 27."
+
+[[row]]
+id = 761
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 screw_d = 8."
+
+[[row]]
+id = 762
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 d2 = 9."
+
+[[row]]
+id = 763
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 d1 = 14."
+
+[[row]]
+id = 764
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 counter_depth = 9."
+
+[[row]]
+id = 765
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 slit = 3."
+
+[[row]]
+id = 766
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 tap_depth = 16."
+
+[[row]]
+id = 767
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 selectable H 30 = 30."
+
+[[row]]
+id = 768
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 selectable H 40 = 40."
+
+[[row]]
+id = 769
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 selectable H 50 = 50."
+
+[[row]]
+id = 770
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 selectable H 60 = 60."
+
+[[row]]
+id = 771
+verdict = "agree"
+note = "2019 US p.308 standard side slit table; SHWT D40 selectable H 80 = 80."
+
+[[row]]
+id = 772
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 D = 8."
+
+[[row]]
+id = 773
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 L = 62."
+
+[[row]]
+id = 774
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 top_extra = 10. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 775
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 T = 15."
+
+[[row]]
+id = 776
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 S = 6."
+
+[[row]]
+id = 777
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 W = 38."
+
+[[row]]
+id = 778
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 L1 = 50."
+
+[[row]]
+id = 779
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 mount_d = 6.6."
+
+[[row]]
+id = 780
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 E = 11."
+
+[[row]]
+id = 781
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 screw_d = 6."
+
+[[row]]
+id = 782
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 d2 = 6.6."
+
+[[row]]
+id = 783
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 d1 = 11."
+
+[[row]]
+id = 784
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 counter_depth = 6.5."
+
+[[row]]
+id = 785
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 slit = 2."
+
+[[row]]
+id = 786
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 tap_depth = 12."
+
+[[row]]
+id = 787
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 H 10 = 10."
+
+[[row]]
+id = 788
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 H 15 = 15."
+
+[[row]]
+id = 789
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 H 20 = 20."
+
+[[row]]
+id = 790
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 H 25 = 25."
+
+[[row]]
+id = 791
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 H 30 = 30."
+
+[[row]]
+id = 792
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D8 H 40 = 40."
+
+[[row]]
+id = 793
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 D = 10."
+
+[[row]]
+id = 794
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 L = 62."
+
+[[row]]
+id = 795
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 top_extra = 11. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 796
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 T = 15."
+
+[[row]]
+id = 797
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 S = 6."
+
+[[row]]
+id = 798
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 W = 38."
+
+[[row]]
+id = 799
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 L1 = 50."
+
+[[row]]
+id = 800
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 mount_d = 6.6."
+
+[[row]]
+id = 801
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 E = 12."
+
+[[row]]
+id = 802
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 screw_d = 6."
+
+[[row]]
+id = 803
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 d2 = 6.6."
+
+[[row]]
+id = 804
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 d1 = 11."
+
+[[row]]
+id = 805
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 counter_depth = 6.5."
+
+[[row]]
+id = 806
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 slit = 2."
+
+[[row]]
+id = 807
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 tap_depth = 12."
+
+[[row]]
+id = 808
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 H 10 = 10."
+
+[[row]]
+id = 809
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 H 15 = 15."
+
+[[row]]
+id = 810
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 H 20 = 20."
+
+[[row]]
+id = 811
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 H 25 = 25."
+
+[[row]]
+id = 812
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 H 30 = 30."
+
+[[row]]
+id = 813
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 H 40 = 40."
+
+[[row]]
+id = 814
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 H 50 = 50."
+
+[[row]]
+id = 815
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D10 H 60 = 60."
+
+[[row]]
+id = 816
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 D = 12."
+
+[[row]]
+id = 817
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 L = 62."
+
+[[row]]
+id = 818
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 top_extra = 12. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 819
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 T = 18."
+
+[[row]]
+id = 820
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 S = 6."
+
+[[row]]
+id = 821
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 W = 38."
+
+[[row]]
+id = 822
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 L1 = 50."
+
+[[row]]
+id = 823
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 mount_d = 6.6."
+
+[[row]]
+id = 824
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 E = 12."
+
+[[row]]
+id = 825
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 screw_d = 6."
+
+[[row]]
+id = 826
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 d2 = 6.6."
+
+[[row]]
+id = 827
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 d1 = 11."
+
+[[row]]
+id = 828
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 counter_depth = 6.5."
+
+[[row]]
+id = 829
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 slit = 2."
+
+[[row]]
+id = 830
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 tap_depth = 12."
+
+[[row]]
+id = 831
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 H 10 = 10."
+
+[[row]]
+id = 832
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 H 15 = 15."
+
+[[row]]
+id = 833
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 H 20 = 20."
+
+[[row]]
+id = 834
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 H 25 = 25."
+
+[[row]]
+id = 835
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 H 30 = 30."
+
+[[row]]
+id = 836
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 H 40 = 40."
+
+[[row]]
+id = 837
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 H 50 = 50."
+
+[[row]]
+id = 838
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D12 H 60 = 60."
+
+[[row]]
+id = 839
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 D = 13."
+
+[[row]]
+id = 840
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 L = 62."
+
+[[row]]
+id = 841
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 top_extra = 12. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 842
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 T = 18."
+
+[[row]]
+id = 843
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 S = 6."
+
+[[row]]
+id = 844
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 W = 38."
+
+[[row]]
+id = 845
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 L1 = 50."
+
+[[row]]
+id = 846
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 mount_d = 6.6."
+
+[[row]]
+id = 847
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 E = 12."
+
+[[row]]
+id = 848
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 screw_d = 6."
+
+[[row]]
+id = 849
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 d2 = 6.6."
+
+[[row]]
+id = 850
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 d1 = 11."
+
+[[row]]
+id = 851
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 counter_depth = 6.5."
+
+[[row]]
+id = 852
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 slit = 2."
+
+[[row]]
+id = 853
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 tap_depth = 12."
+
+[[row]]
+id = 854
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 H 15 = 15."
+
+[[row]]
+id = 855
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 H 20 = 20."
+
+[[row]]
+id = 856
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 H 25 = 25."
+
+[[row]]
+id = 857
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 H 30 = 30."
+
+[[row]]
+id = 858
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 H 40 = 40."
+
+[[row]]
+id = 859
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 H 50 = 50."
+
+[[row]]
+id = 860
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D13 H 60 = 60."
+
+[[row]]
+id = 861
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 D = 15."
+
+[[row]]
+id = 862
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 L = 62."
+
+[[row]]
+id = 863
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 top_extra = 14. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 864
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 T = 20."
+
+[[row]]
+id = 865
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 S = 6."
+
+[[row]]
+id = 866
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 W = 38."
+
+[[row]]
+id = 867
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 L1 = 50."
+
+[[row]]
+id = 868
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 mount_d = 6.6."
+
+[[row]]
+id = 869
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 E = 12."
+
+[[row]]
+id = 870
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 screw_d = 6."
+
+[[row]]
+id = 871
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 d2 = 6.6."
+
+[[row]]
+id = 872
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 d1 = 11."
+
+[[row]]
+id = 873
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 counter_depth = 6.5."
+
+[[row]]
+id = 874
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 slit = 2."
+
+[[row]]
+id = 875
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 tap_depth = 12."
+
+[[row]]
+id = 876
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 H 15 = 15."
+
+[[row]]
+id = 877
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 H 20 = 20."
+
+[[row]]
+id = 878
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 H 25 = 25."
+
+[[row]]
+id = 879
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 H 30 = 30."
+
+[[row]]
+id = 880
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 H 40 = 40."
+
+[[row]]
+id = 881
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 H 50 = 50."
+
+[[row]]
+id = 882
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D15 H 60 = 60."
+
+[[row]]
+id = 883
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 D = 16."
+
+[[row]]
+id = 884
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 L = 62."
+
+[[row]]
+id = 885
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 top_extra = 14. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 886
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 T = 20."
+
+[[row]]
+id = 887
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 S = 6."
+
+[[row]]
+id = 888
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 W = 38."
+
+[[row]]
+id = 889
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 L1 = 50."
+
+[[row]]
+id = 890
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 mount_d = 6.6."
+
+[[row]]
+id = 891
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 E = 12."
+
+[[row]]
+id = 892
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 screw_d = 6."
+
+[[row]]
+id = 893
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 d2 = 6.6."
+
+[[row]]
+id = 894
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 d1 = 11."
+
+[[row]]
+id = 895
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 counter_depth = 6.5."
+
+[[row]]
+id = 896
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 slit = 2."
+
+[[row]]
+id = 897
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 tap_depth = 12."
+
+[[row]]
+id = 898
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 H 15 = 15."
+
+[[row]]
+id = 899
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 H 20 = 20."
+
+[[row]]
+id = 900
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 H 25 = 25."
+
+[[row]]
+id = 901
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 H 30 = 30."
+
+[[row]]
+id = 902
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 H 40 = 40."
+
+[[row]]
+id = 903
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 H 50 = 50."
+
+[[row]]
+id = 904
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D16 H 60 = 60."
+
+[[row]]
+id = 905
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 D = 20."
+
+[[row]]
+id = 906
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 L = 85."
+
+[[row]]
+id = 907
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 top_extra = 18. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 908
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 T = 25."
+
+[[row]]
+id = 909
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 S = 8."
+
+[[row]]
+id = 910
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 W = 53."
+
+[[row]]
+id = 911
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 L1 = 70."
+
+[[row]]
+id = 912
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 mount_d = 9."
+
+[[row]]
+id = 913
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 E = 18."
+
+[[row]]
+id = 914
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 screw_d = 8."
+
+[[row]]
+id = 915
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 d2 = 9."
+
+[[row]]
+id = 916
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 d1 = 14."
+
+[[row]]
+id = 917
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 counter_depth = 9."
+
+[[row]]
+id = 918
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 slit = 2."
+
+[[row]]
+id = 919
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 tap_depth = 16."
+
+[[row]]
+id = 920
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 H 20 = 20."
+
+[[row]]
+id = 921
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 H 25 = 25."
+
+[[row]]
+id = 922
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 H 30 = 30."
+
+[[row]]
+id = 923
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 H 40 = 40."
+
+[[row]]
+id = 924
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 H 50 = 50."
+
+[[row]]
+id = 925
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 H 60 = 60."
+
+[[row]]
+id = 926
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D20 H 80 = 80."
+
+[[row]]
+id = 927
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 D = 25."
+
+[[row]]
+id = 928
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 L = 85."
+
+[[row]]
+id = 929
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 top_extra = 18. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 930
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 T = 30."
+
+[[row]]
+id = 931
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 S = 8."
+
+[[row]]
+id = 932
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 W = 53."
+
+[[row]]
+id = 933
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 L1 = 70."
+
+[[row]]
+id = 934
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 mount_d = 9."
+
+[[row]]
+id = 935
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 E = 18."
+
+[[row]]
+id = 936
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 screw_d = 8."
+
+[[row]]
+id = 937
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 d2 = 9."
+
+[[row]]
+id = 938
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 d1 = 14."
+
+[[row]]
+id = 939
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 counter_depth = 9."
+
+[[row]]
+id = 940
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 slit = 2."
+
+[[row]]
+id = 941
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 tap_depth = 16."
+
+[[row]]
+id = 942
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 H 20 = 20."
+
+[[row]]
+id = 943
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 H 25 = 25."
+
+[[row]]
+id = 944
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 H 30 = 30."
+
+[[row]]
+id = 945
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 H 40 = 40."
+
+[[row]]
+id = 946
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 H 50 = 50."
+
+[[row]]
+id = 947
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 H 60 = 60."
+
+[[row]]
+id = 948
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D25 H 80 = 80."
+
+[[row]]
+id = 949
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 D = 30."
+
+[[row]]
+id = 950
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 L = 102."
+
+[[row]]
+id = 951
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 top_extra = 21. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 952
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 T = 35."
+
+[[row]]
+id = 953
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 S = 10."
+
+[[row]]
+id = 954
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 W = 62."
+
+[[row]]
+id = 955
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 L1 = 82."
+
+[[row]]
+id = 956
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 mount_d = 6.6."
+
+[[row]]
+id = 957
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 E = 22."
+
+[[row]]
+id = 958
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 screw_d = 8."
+
+[[row]]
+id = 959
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 d2 = 9."
+
+[[row]]
+id = 960
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 d1 = 14."
+
+[[row]]
+id = 961
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 counter_depth = 9."
+
+[[row]]
+id = 962
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 slit = 3."
+
+[[row]]
+id = 963
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 tap_depth = 16."
+
+[[row]]
+id = 964
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 H 25 = 25."
+
+[[row]]
+id = 965
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 H 30 = 30."
+
+[[row]]
+id = 966
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 H 40 = 40."
+
+[[row]]
+id = 967
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 H 50 = 50."
+
+[[row]]
+id = 968
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 H 60 = 60."
+
+[[row]]
+id = 969
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D30 H 80 = 80."
+
+[[row]]
+id = 970
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 D = 35."
+
+[[row]]
+id = 971
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 L = 106."
+
+[[row]]
+id = 972
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 top_extra = 24. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 973
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 T = 35."
+
+[[row]]
+id = 974
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 S = 10."
+
+[[row]]
+id = 975
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 W = 66."
+
+[[row]]
+id = 976
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 L1 = 86."
+
+[[row]]
+id = 977
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 mount_d = 6.6."
+
+[[row]]
+id = 978
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 E = 24."
+
+[[row]]
+id = 979
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 screw_d = 8."
+
+[[row]]
+id = 980
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 d2 = 9."
+
+[[row]]
+id = 981
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 d1 = 14."
+
+[[row]]
+id = 982
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 counter_depth = 9."
+
+[[row]]
+id = 983
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 slit = 3."
+
+[[row]]
+id = 984
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 tap_depth = 16."
+
+[[row]]
+id = 985
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 H 25 = 25."
+
+[[row]]
+id = 986
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 H 30 = 30."
+
+[[row]]
+id = 987
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 H 40 = 40."
+
+[[row]]
+id = 988
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 H 50 = 50."
+
+[[row]]
+id = 989
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 H 60 = 60."
+
+[[row]]
+id = 990
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D35 H 80 = 80."
+
+[[row]]
+id = 991
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 D = 40."
+
+[[row]]
+id = 992
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 L = 111."
+
+[[row]]
+id = 993
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 top_extra = 27. Printed H1 = H + offset; subtracting H gives this offset in mm."
+
+[[row]]
+id = 994
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 T = 40."
+
+[[row]]
+id = 995
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 S = 10."
+
+[[row]]
+id = 996
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 W = 71."
+
+[[row]]
+id = 997
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 L1 = 91."
+
+[[row]]
+id = 998
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 mount_d = 9."
+
+[[row]]
+id = 999
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 E = 27."
+
+[[row]]
+id = 1000
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 screw_d = 8."
+
+[[row]]
+id = 1001
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 d2 = 9."
+
+[[row]]
+id = 1002
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 d1 = 14."
+
+[[row]]
+id = 1003
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 counter_depth = 9."
+
+[[row]]
+id = 1004
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 slit = 3."
+
+[[row]]
+id = 1005
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 tap_depth = 16."
+
+[[row]]
+id = 1006
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 H 40 = 40."
+
+[[row]]
+id = 1007
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 H 50 = 50."
+
+[[row]]
+id = 1008
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 H 60 = 60."
+
+[[row]]
+id = 1009
+verdict = "agree"
+note = "2019 US p.308 wide side slit table; SHWT wide D40 H 80 = 80."
+
+[[row]]
+id = 1010
+verdict = "unreadable"
+note = "refused.csv E-SHSTM8-25 -> SHSTM8-25; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1011
+verdict = "unreadable"
+note = "refused.csv E-SHSTB12-15 -> SHSTB12-15; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1012
+verdict = "unreadable"
+note = "refused.csv E-SHSTB15-20 -> SHSTB15-20; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1013
+verdict = "unreadable"
+note = "refused.csv E-SHSTA16-20 -> SHSTA16-20; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1014
+verdict = "unreadable"
+note = "refused.csv E-SHSTM20-60 -> SHSTM20-60; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1015
+verdict = "unreadable"
+note = "refused.csv E-SHSTB30-40 -> SHSTB30-40; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1016
+verdict = "unreadable"
+note = "refused.csv E-SHWTB8-10 -> SHWTB8-10; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1017
+verdict = "unreadable"
+note = "refused.csv E-SHWTA10-15 -> SHWTA10-15; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1018
+verdict = "unreadable"
+note = "refused.csv E-SHWTB20-30 -> SHWTB20-30; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1019
+verdict = "unreadable"
+note = "refused.csv E-SHWTB30-60 -> SHWTB30-60; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1020
+verdict = "unreadable"
+note = "refused.csv E-SHSTBN10-10 -> SHSTBN10-10; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1021
+verdict = "unreadable"
+note = "refused.csv E-SHSTMN16-30 -> SHSTMN16-30; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1022
+verdict = "unreadable"
+note = "refused.csv E-SHSTBN30-80 -> SHSTBN30-80; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1023
+verdict = "unreadable"
+note = "refused.csv E-SHSTMN50-50 -> SHSTMN50-50; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1024
+verdict = "unreadable"
+note = "refused.csv C-SHA10 -> SHA10; S308 US product availability has no local cited page. Neither availability nor replacement verified."
+
+[[row]]
+id = 1025
+verdict = "unreadable"
+note = "refused.csv C-SHA30 -> SHA30; S308 US product availability has no local cited page. Neither availability nor replacement verified."

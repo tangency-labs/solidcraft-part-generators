@@ -1,0 +1,44 @@
+== SHSTAH40-80
+GAP       material                        spec Aluminum alloy 6000 series  got          -           [S307 2019 US p.307 material/finish table] DECLARED GAP: catalog selection; physical material not verified
+GAP       finish                          spec Clear anodize  got          -           [S307 2019 US p.307 material/finish table] DECLARED GAP: catalog selection; physical finish not verified
+GAP       shaft fit                       spec H7; may become H8 after slit machining  got          -           [S307 2019 US p.307 slit support table] DECLARED GAP: manufacturing callout; nominal geometry only
+GAP       shaft center height tolerance   spec +/-0.02 mm  got          -           [S307 2019 US p.307 slit support table] DECLARED GAP: manufacturing callout; nominal geometry only
+GAP       shaft parallelism to A          spec   0.02 mm  got          -           [S307 2019 US p.307 slit support table] DECLARED GAP: manufacturing callout; nominal geometry only
+GAP       end face perpendicularity to A  spec 0.05/100 mm  got          -           [S307 2019 US p.307 slit support table] DECLARED GAP: manufacturing callout; nominal geometry only
+GAP       surface roughness               spec 1.6 / 6.3 / 25  got          -           [S307 2019 US p.307 slit support table] DECLARED GAP: manufacturing callout; nominal geometry only
+PASS      one closed support              spec         1  got          1           [S307 2019 US p.307 slit support table]
+PASS      T                               spec        20  got    20.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      L                               spec       100  got   100.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      H1                              spec       118  got   118.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      D                               spec        40  got    40.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      H                               spec        80  got    80.0000  +-0.02   [S307 2019 US p.307 slit support table]
+PASS      H1-H                            spec        38  got    38.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      extrusion start                 spec         0  got     0.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      datum A                         spec         0  got     0.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      foot center                     spec         0  got     0.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      shaft center L/2                spec         0  got    -0.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      mounting hole count             spec         2  got          2           [S307 2019 US p.307 slit support table]
+PASS      mount d 0                       spec         9  got     9.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      mount center T/2 0              spec        10  got    10.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      mount center 0                  spec       -40  got   -40.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      mount d 1                       spec         9  got     9.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      mount center T/2 1              spec        10  got    10.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      mount center 1                  spec        40  got    40.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      L1                              spec        80  got    80.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      clamp cylindrical surfaces      spec         3  got          3           [S307 2019 US p.307 slit support table]
+PASS      d2                              spec         9  got     9.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      d2 center T/2                   spec        10  got    10.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      d2 E                            spec        29  got    29.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      d1                              spec        14  got    14.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      d1 center T/2                   spec        10  got    10.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      d1 E                            spec        29  got    29.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      screw_d                         spec         8  got     8.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      screw_d center T/2              spec        10  got    10.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      screw_d E                       spec        29  got    29.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      tapped jaw depth                spec        16  got    16.0000  +-0.005  [S307 2019 US p.307 slit support table]
+GAP       thread helix                    spec        M8  got          -           [S307 2019 US p.307 slit support table] DECLARED GAP: nominal major-diameter envelope only; helix and minor diameter not modeled
+PASS      S                               spec        10  got    10.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      W                               spec        60  got    60.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      slit                            spec         3  got     3.0000  +-0.005  [S307 2019 US p.307 slit support table]
+PASS      counter_depth                   spec         9  got     9.0000  +-0.005  [S307 2019 US p.307 slit support table]
+34/34 passed, 8 declared gaps (GAP rows: shown, not counted)
