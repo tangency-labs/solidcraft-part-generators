@@ -11,7 +11,7 @@ id = "S4"
 sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 catalogue = "HIWIN \"Linear Guideways\" catalog, form G99TE24-2410 (c) 2024, MG Series chapter 2-4 (hiwin.com, HIWIN-Linear-Guideway-Catalog-1.pdf, 245 PDF pages)"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
-pages = "printed page numbers (PDF page = printed + 3): p.76 (2-4-2 construction), p.78 (2-4-10 model number), p.85 (2-4-17, Table 2-4-15), p.82 (Table 2-4-9 bolt caps), p.88 2-4-19 dimension tables MGN-C / MGN-H (incl. L Max, G, Gn, H2)"
+pages = "printed page numbers (PDF page = printed + 3): p.76 (2-4-2 construction), p.78 (2-4-10 model number), p.85 (2-4-17, Table 2-4-15), p.82 (Table 2-4-9 bolt caps), p.88 2-4-19 dimension tables MGN-C / MGN-H (incl. L Max, G, Gn, H2), p.79 (Table 2-4-1), p.81 (Table 2-4-6), p.89 2-4-19 (2) MGW-C / MGW-H"
 
 [[dimension]]
 id = 31
@@ -143,3 +143,93 @@ source_text = "S4 p.88 MGN15 side view vector drawing"
 page = "88"
 status = "approximate"
 note = "Drawn-only: 9.545 pt across the nipple body at 2.361 pt/mm (block top to block underside, 28.34 pt = H - H1 = 12); the end view gives 4.0 mm across the flats of the hexagon; uncertainty half a stroke, 0.05 mm. The model still draws a 4.17 mm cylinder, 3 % wider: that number took the lower top of the end cap for the block top. Appearance only, not checked. The projection G = 4.5 is printed and checked."
+
+[[dimension]]
+id = 48
+item = "MGW block dimensions H, H1, N, W, B, B1, C, L1, L, L Max, M x l, H2, Gn, G for MGW2C and MGW3/7/9/12/14/15 C and H"
+value = ""
+source = ["S4"]
+source_text = "S4 p.89 table 2-4-19 (2) (values in `data/mgw_blocks.csv`)"
+page = "89"
+status = "labelled"
+note = "MGW2 and MGW3 have two mounting holes on the center line, B1 is then W/2. MGW3 prints M2-THRU. MGW5 is not in the table."
+
+[[dimension]]
+id = 49
+item = "MGW rail WR, WB, HR, D, h, d, P, E, bolt"
+value = ""
+source = ["S4"]
+source_text = "S4 p.89 table 2-4-19 (2) (values in `data/mgw_rails.csv`)"
+page = "89"
+status = "labelled"
+note = "WB, the distance between two hole rows, is printed for MGW15 only (23)."
+
+[[dimension]]
+id = 50
+item = "MGWR maximum standard length, maximum length, Es; steels"
+value = ""
+source = ["S4"]
+source_text = "S4 p.85 Table 2-4-15 with notes 5, 6 and 8"
+page = "85"
+status = "labelled"
+note = "MGWR14 carbon steel only; MGWR2 and MGWR3 stainless steel only; MGWR7 600 mm in stainless, 2000 mm in carbon steel. The printed hole counts 350(14) and 500(19) of MGWR9 contradict Eq. 2.4 with the printed P = 30 and Es = 10, which gives 12 and 17; the equation is used."
+
+[[dimension]]
+id = 51
+item = "MGW model number, shortest rail, preload and accuracy"
+value = ""
+source = ["S4"]
+source_text = "S4 p.78 with notes 1 and 7; p.79 Table 2-4-1 (40 to 2000 mm); p.81 Table 2-4-6 (ZF with C only)"
+page = "78, 79, 81"
+status = "labelled"
+note = "Z1 is unavailable for MGW2 and MGW3."
+
+[[dimension]]
+id = 52
+item = "Bolt caps for the rail mounting holes, MGW12, MGW14 and MGW15: O8.15, thickness 2.2"
+value = ""
+source = ["S4"]
+source_text = "S4 p.82, Table 2-4-9 (values in `data/mgw_caps.csv`)"
+page = "82"
+status = "labelled"
+note = "The insert option caps, as for MGN."
+
+[[dimension]]
+id = 53
+item = "MGW printed mass: block kg, rail kg/m"
+value = ""
+source = ["S4"]
+source_text = "S4 p.89 table 2-4-19 (2), Weight columns"
+page = "89"
+status = "labelled"
+note = "Declared gap: end caps, seals and raceways are not modeled, so no mass is compared."
+
+[[dimension]]
+id = 54
+item = "MGW side groove in the left wall of the steel body, seen from the front end"
+value = "radius 0.4 mm, depth 0.2 mm; center above the rail base 5.2 mm (MGW9), 11.7 mm (MGW15)"
+source = ["S4"]
+source_text = "S4 p.89 MGW9 and MGW15 end views, vector paths; values in `data/mgw_drawn.csv`"
+page = "89"
+status = "measured"
+note = "Measured from the drawing; not a printed dimension. Scales 2.0580 and 2.0332 pt/mm, equal in x and y and equal to the printed W and H; circle through the arc end points, 0.693 mm mouth. Not measurable: MGW2 and MGW3 (depth hidden by the cap), MGW7 and MGW12 (view drawn to MGW9). MGW14 draws a step, no groove."
+
+[[dimension]]
+id = 55
+item = "MGW end cap outline inside the steel body: sides, top, bottom"
+value = "MGW2 and MGW3 0.05, 0.1, 0.05; MGW9 0.25, 0.3, 0.1; MGW14 0.5, 0.5, 0; MGW15 0.5, 0.5, 0.1 mm"
+source = ["S4"]
+source_text = "S4 p.89 end views, vector paths; values in `data/mgw_drawn.csv`"
+page = "89"
+status = "measured"
+note = "Measured from the drawing; not a printed dimension. MGW7 and MGW12 have no view of their own: the full block section is used there, approximate."
+
+[[dimension]]
+id = 56
+item = "MGW14 and MGW15 grease nipple width"
+value = "4 mm"
+source = ["S4"]
+source_text = "S4 p.89 end views, hexagon across flats; values in `data/mgw_drawn.csv`"
+page = "89"
+status = "measured"
+note = "Measured from the drawing; not a printed dimension. Drawn as a cylinder; its projection G is printed."

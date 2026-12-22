@@ -1,0 +1,91 @@
+format = "solidcraft-generator/2"
+id = "mgw-set"
+name = "HIWIN MGW wide miniature rail sets"
+license = "CC0-1.0"
+model = "mgw-set.sc"
+[parameters]
+size = { type = "int", min = 1, max = 99 }
+block_type = { type = "choice", values = ["C", "H"] }
+blocks = { type = "int", min = 0, max = 9 }
+rail_mm = { type = "int", min = 1, max = 9999 }
+suffix = { type = "text", min = 1, max = 32, escape = "[A-Z0-9+]" }
+[[template]]
+pattern = 'MGW{size}{block_type}[E:special_block]{blocks}R{rail_mm}[{suffix}]'
+
+[rows."2C"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."3C"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."3H"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."7C"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."7H"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."9C"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."9H"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."12C"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."12H"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."14C"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."14H"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."15C"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
+
+[rows."15H"]
+source = "S4"
+page = "89"
+status = "needs_review"
+note = "Catalog dimensions; waiting for the spec check of the first CI run"
