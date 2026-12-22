@@ -1,6 +1,6 @@
 # MISUMI shaft holders
 
-`misumi.shf.shaft-holder` 0.1.1 models SHST T-shaped slit supports and SHWT
+`misumi.shf.shaft-holder` 0.1.2 models SHST T-shaped slit supports and SHWT
 side-slit supports from the MISUMI 2019 US catalog, pages 307–308.
 Catalog dimensions independently re-read by an AI review. Not made, endorsed or checked by MISUMI.
 
@@ -34,7 +34,7 @@ four mounting holes. Dowel types include the printed underside locating hole.
 ## Checks
 
 The checker independently reads `data/` and measures the envelope, bore,
-mounting pattern, slit and clamp dimensions. Material and finish selections
+mounting pattern, slit and clamp dimensions, and that the slit leaves no notch in the bottom of the bore. Material and finish selections
 are declared GAP rows: geometry cannot verify an alloy or coating. No mass
 or density is assumed. Through tapped-jaw extents remain GAPs; SHWT blind
 depths extending below stock have no blind floor and remain GAPs.
@@ -66,3 +66,8 @@ Economy E-/C- codes are refused. Suggested US replacements in the refusal
 messages are unverified: the cited product-availability page is not available
 in the local catalog evidence.
 Unlisted sizes, unavailable heights and external alterations are refused.
+
+## Changes
+
+- **0.1.2, corrected:** the slit of the SHST types with D 5 or larger ends inside the bore, as drawn on p.307. Before, it reached the
+  bottom of the bore and left a notch there, 0.04 to 0.13 mm deep. D 3 and D 4 keep the printed 4 mm deeper slit. No accepted code changed.
