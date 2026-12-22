@@ -1,0 +1,3 @@
+name,value,unit,uncertainty,source,page,status
+slope_run_per_width,0.125,ratio to W,0.003,S17,168,measured
+pocket_width_per_thread,1.4,ratio to nominal M,0.027,S17,168,measured

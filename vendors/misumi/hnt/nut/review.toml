@@ -1,0 +1,612 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+sources_hash = "sha256:c4cdab55592fb29326df8f34403f97ef7f56070b39c110d193e2677f9cf5bcb0"
+method = "Opened the six 2019 US pages (hashes match sources.toml) and compared every printed size, thread, material, finish, package quantity and L1 cell of the data tables with the page image, including the feature each dimension line ends on. Measured values: read the vector outlines of each side and top view with a separate script, fitted the arcs and recomputed each value. The spring nut values had no dimension rows; rows 105 to 121 were added in this review and then compared like the others. Not done: no part was built and no STEP file was measured."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2756: the printed 14 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2756: the printed 15 ends on the two long edges in the front view."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2756: the printed 7.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.2756: the printed 6.3 runs from the back face to the neck top in the side view."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2756: the printed 5.5 runs from the back face to the shoulder in the side view."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2796: the printed 17 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.2796: the printed 17 ends on the two long edges in the front view."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.2796: the printed 9.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.2796: the printed 9 runs from the back face to the neck top in the side view."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.2796: the printed 6 runs from the back face to the shoulder in the side view."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Re-measured: flank line meets the back line 12.10 pt from the center, 4.351 mm at 2.7817 pt/mm."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "Re-measured: the flank line meets the outer edge 0.734 mm before the shoulder, at the thickness scale."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "Own circle fit: 1.254 pt, 0.440 to 0.451 mm depending on which of the two scales is used. The value agrees inside the stated uncertainty."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "Own circle fit: 4.18 pt, 1.467 to 1.502 mm depending on the scale used. Agrees inside the stated uncertainty."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "Own circle fit: 0.834 pt, 0.293 to 0.300 mm depending on the scale used. Reduced to 0.25 so that two rounds fit, as the row says."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "Same artwork as the HNTT6: 12.10 pt at 2.4545 pt/mm gives 4.931 mm."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "Re-measured: the flank line meets the outer edge 1.048 mm before the shoulder, at the thickness scale."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "Own circle fit: 1.254 pt, 0.511 to 0.629 mm depending on which of the two scales is used. The value agrees inside the stated uncertainty."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "Own circle fit: 4.18 pt, 1.702 to 2.096 mm depending on the scale used. Agrees inside the stated uncertainty."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "Own circle fit: 0.834 pt, 0.340 to 0.418 mm depending on the scale used."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "p.2759: the printed 17 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "p.2759: the printed 11.5 ends on the two long edges in the front view."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "p.2759: the printed 7.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "p.2759: the printed 6.3 runs from the back face to the neck top in the side view."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "p.2759: the printed 5.5 runs from the back face to the shoulder in the side view."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "p.2799: the printed 20 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "p.2799: the printed 14.5 ends on the two long edges in the front view."
+
+[[row]]
+id = 28
+verdict = "agree"
+note = "p.2799: the printed 9.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "p.2799: Column T: 6.5 for HNTA8, HNTAV8, HNTAZ8 and HNTASS8."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "p.2799: the printed 4.5 runs from the back face to the shoulder in the side view."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "Re-measured: 9.64 pt at 2.8910 pt/mm gives 3.335 mm."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "Re-measured: the flank line meets the outer edge 0.733 mm before the shoulder, at the thickness scale."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "Own circle fit: 1.00 pt, 0.346 to 0.441 mm depending on which of the two scales is used. The value agrees inside the stated uncertainty."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "The two scales differ by 27 %, so the arc has no single radius: a direct fit gives 1.15 to 1.46 mm, the tangent length in millimeters gives 1.80. The value 1.739 is within the uncertainty of the second reading only."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "Own circle fit: 0.666 pt, 0.230 to 0.294 mm depending on the scale used."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "Re-measured: 10.53 pt at 2.5024 pt/mm gives 4.208 mm."
+
+[[row]]
+id = 37
+verdict = "agree"
+note = "Re-measured: the flank line meets the outer edge 0.752 mm before the shoulder, at the thickness scale."
+
+[[row]]
+id = 38
+verdict = "agree"
+note = "Own circle fit: 1.095 pt, 0.438 to 0.456 mm depending on which of the two scales is used. The value agrees inside the stated uncertainty."
+
+[[row]]
+id = 39
+verdict = "agree"
+note = "Own circle fit: 3.62 pt, 1.447 to 1.509 mm depending on the scale used. From the tangent length in millimeters it is 1.56. Agrees inside the stated uncertainty."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "Own circle fit: 0.728 pt, 0.291 to 0.303 mm depending on the scale used. Reduced to 0.19 so that two rounds fit, as the row says."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "p.2756: the printed 16.5 ends on the outside of the frame, across the top view."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "p.2756: the printed 16.4 ends on the outside of the frame, along the side."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "p.2756: the printed 14.2 ends on the inside faces across the top view."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "p.2756: the printed 15.2 ends on the inside faces along the side."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "p.2756: Lower view: 3.9 is the overall height of the frame, over its bow."
+
+[[row]]
+id = 46
+verdict = "agree"
+note = "p.2796: the printed 20 ends on the outside of the frame, across the top view."
+
+[[row]]
+id = 47
+verdict = "agree"
+note = "p.2796: the printed 19.4 ends on the outside of the frame, along the side."
+
+[[row]]
+id = 48
+verdict = "agree"
+note = "p.2796: the printed 17.2 ends on the inside faces across the top view."
+
+[[row]]
+id = 49
+verdict = "agree"
+note = "p.2796: the printed 17.2 ends on the inside faces along the side."
+
+[[row]]
+id = 50
+verdict = "agree"
+note = "p.2796: Lower view: 3.6 is the overall height of the frame, over its bow."
+
+[[row]]
+id = 51
+verdict = "agree"
+note = "Own circle fit of the four outer arcs: 2.061 pt at 2.0616 pt/mm gives 1.000 mm."
+
+[[row]]
+id = 52
+verdict = "agree"
+note = "Own circle fit of the four outer arcs: 2.102 pt at the mean 1.756 pt/mm gives 1.197 mm."
+
+[[row]]
+id = 53
+verdict = "agree"
+note = "p.2757: the printed 14 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 54
+verdict = "agree"
+note = "p.2757: the printed 15 ends on the two long edges in the front view."
+
+[[row]]
+id = 55
+verdict = "agree"
+note = "p.2757: the printed 16.5 ends on the outside of the frame, across the top view."
+
+[[row]]
+id = 56
+verdict = "agree"
+note = "p.2757: the printed 16.4 ends on the outside of the frame, along the side."
+
+[[row]]
+id = 57
+verdict = "agree"
+note = "p.2757: the printed 7.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 58
+verdict = "agree"
+note = "p.2757: the printed 6.3 runs from the back face to the neck top in the side view."
+
+[[row]]
+id = 59
+verdict = "agree"
+note = "p.2757: the printed 5.5 runs from the back face to the shoulder in the side view."
+
+[[row]]
+id = 60
+verdict = "agree"
+note = "p.2797: the printed 17.2 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 61
+verdict = "agree"
+note = "p.2797: the printed 17.2 ends on the two long edges in the front view."
+
+[[row]]
+id = 62
+verdict = "agree"
+note = "p.2797: the printed 20 ends on the outside of the frame, across the top view."
+
+[[row]]
+id = 63
+verdict = "agree"
+note = "p.2797: the printed 19.4 ends on the outside of the frame, along the side."
+
+[[row]]
+id = 64
+verdict = "agree"
+note = "p.2797: the printed 9.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 65
+verdict = "agree"
+note = "p.2797: the printed 9 runs from the back face to the neck top in the side view."
+
+[[row]]
+id = 66
+verdict = "agree"
+note = "p.2797: the printed 6 runs from the back face to the shoulder in the side view."
+
+[[row]]
+id = 67
+verdict = "agree"
+note = "Re-measured: 13.62 pt at 2.7395 pt/mm gives 4.971 mm."
+
+[[row]]
+id = 68
+verdict = "agree"
+note = "Re-measured: 5.719 pt at 2.7394 pt/mm gives 2.088 mm."
+
+[[row]]
+id = 69
+verdict = "corrected"
+note = "The drawn arc fits a circle of 2.75 pt, 1.00 mm at 2.7395 pt/mm; the table had 0.721477, from a flank angle taken off the wrong axis, which is right only at 45 degrees (the SHNTE8). The table and the design now hold 0.999716 (shape revision 2). It changes SHNTE6 and HNTE6 in M3, M4, M5 and M6."
+
+[[row]]
+id = 70
+verdict = "agree"
+note = "Own circle fit: 0.548 pt gives 0.200 mm."
+
+[[row]]
+id = 71
+verdict = "agree"
+note = "Re-measured: 13.97 pt at 2.4293 pt/mm gives 5.750 mm."
+
+[[row]]
+id = 72
+verdict = "agree"
+note = "Re-measured: 6.923 pt at 2.4294 pt/mm gives 2.850 mm."
+
+[[row]]
+id = 73
+verdict = "agree"
+note = "Own circle fit: 2.425 pt gives 0.998 mm."
+
+[[row]]
+id = 74
+verdict = "agree"
+note = "Own circle fit: 0.487 pt gives 0.200 mm."
+
+[[row]]
+id = 75
+verdict = "agree"
+note = "p.2799: the printed 20 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 76
+verdict = "agree"
+note = "p.2799: the printed 14.5 ends on the two long edges in the front view."
+
+[[row]]
+id = 77
+verdict = "agree"
+note = "p.2799: the printed 9.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 78
+verdict = "agree"
+note = "p.2799: Column T: 6.0 in the HNTASN8 row."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "p.2799: the printed 4.5 runs from the back face to the shoulder in the side view."
+
+[[row]]
+id = 80
+verdict = "agree"
+note = "One drawing serves HNTA8 and HNTASN8. Re-measured: 10.53 pt at 2.5024 pt/mm gives 4.208 mm."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "One drawing serves HNTA8 and HNTASN8. Re-measured: the flank line meets the outer edge 0.752 mm before the shoulder, at the thickness scale."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "One drawing serves HNTA8 and HNTASN8. Own circle fit: 1.095 pt, 0.438 to 0.456 mm depending on which of the two scales is used. The value agrees inside the stated uncertainty."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "One drawing serves HNTA8 and HNTASN8. Own circle fit: 3.62 pt, 1.447 to 1.509 mm depending on the scale used. From the tangent length in millimeters it is 1.56. Agrees inside the stated uncertainty."
+
+[[row]]
+id = 84
+verdict = "agree"
+note = "One drawing serves HNTA8 and HNTASN8. Own circle fit: 0.728 pt, 0.291 to 0.303 mm depending on the scale used. Reduced to 0.19 so that two rounds fit, as the row says."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "p.2710: the printed 10 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 86
+verdict = "agree"
+note = "p.2710: the printed 10 ends on the two long edges in the front view."
+
+[[row]]
+id = 87
+verdict = "agree"
+note = "p.2710: the printed 5.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 88
+verdict = "agree"
+note = "p.2710: Column T of the HNTT5 row; the side view marks T from the back face to the neck top."
+
+[[row]]
+id = 89
+verdict = "agree"
+note = "p.2710: Column E of the HNTT5 row; the side view marks E from the back face to the shoulder."
+
+[[row]]
+id = 90
+verdict = "agree"
+note = "Re-measured: 10.53 pt at 3.6283 pt/mm gives 2.902 mm."
+
+[[row]]
+id = 91
+verdict = "agree"
+note = "Re-measured: the flank line meets the outer edge 0.474 mm before the shoulder, at the thickness scale."
+
+[[row]]
+id = 92
+verdict = "agree"
+note = "Own circle fit: 1.095 pt, 0.288 to 0.302 mm depending on which of the two scales is used. The value agrees inside the stated uncertainty."
+
+[[row]]
+id = 93
+verdict = "agree"
+note = "Own circle fit: 3.62 pt, 0.952 to 0.998 mm depending on the scale used. Agrees inside the stated uncertainty."
+
+[[row]]
+id = 94
+verdict = "agree"
+note = "Own circle fit: 0.728 pt, 0.191 to 0.201 mm depending on the scale used. Reduced to 0.12 so that two rounds fit, as the row says."
+
+[[row]]
+id = 95
+verdict = "agree"
+note = "p.2714: the printed 15 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 96
+verdict = "agree"
+note = "p.2714: the printed 8 ends on the two long edges in the front view."
+
+[[row]]
+id = 97
+verdict = "agree"
+note = "p.2714: the printed 5.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 98
+verdict = "agree"
+note = "p.2714: the printed 3.2 runs from the back face to the neck top in the side view."
+
+[[row]]
+id = 99
+verdict = "agree"
+note = "p.2714: the printed 2.5 runs from the back face to the shoulder in the side view."
+
+[[row]]
+id = 100
+verdict = "agree"
+note = "Re-measured: 13.18 pt at 5.6808 pt/mm gives 2.320 mm."
+
+[[row]]
+id = 101
+verdict = "agree"
+note = "Re-measured: the flank line meets the outer edge 0.372 mm before the shoulder, at the thickness scale."
+
+[[row]]
+id = 102
+verdict = "agree"
+note = "Own circle fit: 1.371 pt, 0.225 to 0.241 mm depending on which of the two scales is used. The value agrees inside the stated uncertainty."
+
+[[row]]
+id = 103
+verdict = "agree"
+note = "Own circle fit: 4.53 pt, 0.743 to 0.798 mm depending on the scale used. 0.77 was reduced to 0.75 so that two rounds fit, as the row says. Agrees inside the stated uncertainty."
+
+[[row]]
+id = 104
+verdict = "agree"
+note = "Own circle fit: 0.912 pt, 0.149 to 0.161 mm depending on the scale used. Reduced to 0.105 so that two rounds fit, as the row says."
+
+[[row]]
+id = 105
+verdict = "agree"
+note = "p.2757: the printed 16 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 106
+verdict = "agree"
+note = "p.2757: the printed 15 ends on the two long edges in the front view."
+
+[[row]]
+id = 107
+verdict = "agree"
+note = "p.2757: the printed 7.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 108
+verdict = "agree"
+note = "p.2757: Side view: 6.8 runs from the flat of the back to the neck top, without the ball."
+
+[[row]]
+id = 109
+verdict = "agree"
+note = "p.2757: the printed 6 runs from the back face to the shoulder in the side view."
+
+[[row]]
+id = 110
+verdict = "agree"
+note = "p.2757: Front view: 5 runs from the end of the nut to the center of M."
+
+[[row]]
+id = 111
+verdict = "agree"
+note = "p.2797: the printed 18 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 112
+verdict = "agree"
+note = "p.2797: the printed 17 ends on the two long edges in the front view."
+
+[[row]]
+id = 113
+verdict = "agree"
+note = "p.2797: the printed 9.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 114
+verdict = "agree"
+note = "p.2797: Side view: 9 runs from the flat of the back to the neck top, without the ball."
+
+[[row]]
+id = 115
+verdict = "agree"
+note = "p.2797: the printed 6 runs from the back face to the shoulder in the side view."
+
+[[row]]
+id = 116
+verdict = "agree"
+note = "p.2797: L1 column: 6 in the carbon steel rows and in the PACK-HNTU8 row; the front view marks L1 from the end to the center of M."
+
+[[row]]
+id = 117
+verdict = "agree"
+note = "p.2797: L1 column: 5.5 in the SHNTU8 and PACK-SHNTU8 rows. The ordering tables print 316 stainless steel, the material table and heading 304; the conflict is real and declared."
+
+[[row]]
+id = 118
+verdict = "agree"
+note = "Re-measured: 12.16 pt at the mean width scale 3.1828 pt/mm gives 3.821 mm."
+
+[[row]]
+id = 119
+verdict = "agree"
+note = "Re-measured: 14.94 pt at the mean thickness scale 3.3406 pt/mm gives 4.472 mm."
+
+[[row]]
+id = 120
+verdict = "agree"
+note = "Same artwork as the HNTU6: 12.16 pt at 2.6582 pt/mm gives 4.575 mm."
+
+[[row]]
+id = 121
+verdict = "agree"
+note = "Same artwork as the HNTU6: 14.94 pt at 2.9346 pt/mm gives 5.091 mm."

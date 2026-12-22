@@ -198,10 +198,6 @@ fn milled_alteration(a, typ, code) {            // always refuses
 fn parse_one(a, r, length) {              // early returns keep the if-chain flat (sandbox: expression depth 16 per function)
     if r.ctx.typ == "HFSP5" && !(a == "LTP" || a == "RTP" || a == "TPW") { milled_alteration(a, r.ctx.typ, r.code); }
     if a == "LTP" || a == "RTP" || a == "TPW" {
-        if !r.ctx.tap_ok {
-            let tn = r.ctx.typ; let sn = r.ctx.size;
-            refuse("not_modelled", `${a}: end tapping on the ${tn}-${sn} is not modeled: the page rings the O3.3 bore for tapping, but the tap size, depth and number per end are on the alteration pages (P.2862), which are not available`);
-        }
         return tap(a, r);
     }
     if a == "LHP" || a == "RHP" || a == "HPW" { refuse("not_modelled", `${a}: heli-coil end tapping: parsed, not modeled`); }
@@ -292,7 +288,7 @@ fn groove_sentence(prof, milled) {
         let whose = "the page's ";
         if gp != () && gp != "" { whose = `the ${gp} `; }
         let gg = g(num(gd)); let gaa = g(num(ga));
-        let drawn = if milled { "" } else { " (this page's section drawing shows it smaller)" };
+        let drawn = if milled { "" } else { " " + table("sections", prof, "groove_tail") };       // src/ext.py groove_tail, written by tools/tables
         return `; the slot-floor centre groove follows the printed depth ${gg} and ${gaa} degree angle of ${whose}Slot Bottom Details${drawn}`;
     }
     if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor center groove is measured from the drawing, not a printed dimension"; }
@@ -498,9 +494,7 @@ fn resolve(fields) {
     let sec = if mk != "" { ktext(table("milled", mk, "base")) } else { prof };      // the section's own data: an HFSP5 size is cut from the section it names
     if sec == () || sec == "" { refuse("invalid", `internal error: table milled, row ${prof} has no base section`); }
     let tap_thread = table("sections", sec, "tap_thread");
-    let tap_ok = tap_thread != () && tap_thread != "";
-    let tap_depth = 0.0;
-    if tap_ok { tap_depth = tnum("sections", sec, "tap_depth"); } else { tap_thread = ""; }
+    let tap_depth = tnum("sections", sec, "tap_depth");
     let wrench_d = split_bar(table("sections", sec, "wrench_d"));
     let wrench_ok = tnum("sections", sec, "wrench_modelled") > 0.5;
     let wh = [0.0, 0.0, 0.0];          // the wrench hole distances exist only for a section that models wrench holes (none of these does yet)
@@ -508,7 +502,7 @@ fn resolve(fields) {
 
     let alts = [];
     if fields.alts != () { let raw_alts = fields.alts.to_upper(); alts = nonempty(raw_alts.split("-")); }
-    let r = parse_alts(alts, length, fields.fixed, wrench_ok, #{ typ: typ, size: size, tap_ok: tap_ok }, fields.code);
+    let r = parse_alts(alts, length, fields.fixed, wrench_ok, #{ typ: typ, size: size }, fields.code);
     let d = wrench_diameter(r, wrench_d);
     r = shifts(r);
     if (r.tap_l || r.tap_r) && 2.0 * tap_depth > length { refuse("invalid", "tapped holes overlap"); }
@@ -524,6 +518,7 @@ fn resolve(fields) {
 fn make_parameters(typ, size, mk, length, fixed, r) {    // the values the configuration row needs beyond what the row holds
     let p = #{ part_type: typ, size: size, length: mm(length), fixed: if fixed { "1" } else { "0" } };
     p.mill_z = if mk != "" { "1" } else { "0" };              // the only milled shape here, the 404020, is milled on its Z faces (milled.csv axis Z)
+    p.shape_revision = "2";              // the newest shape (docs/designs.md "Shape revisions"); a part saved before it has none and keeps the recipe's 1
     p.tap_l = if r.tap_l { "1" } else { "0" };
     p.tap_r = if r.tap_r { "1" } else { "0" };
     p

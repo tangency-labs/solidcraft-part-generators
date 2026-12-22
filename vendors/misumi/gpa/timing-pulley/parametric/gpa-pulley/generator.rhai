@@ -1,6 +1,31 @@
 // GPA 2GT high torque timing pulleys, A shape, H round hole: MISUMI 2019 US catalog p.1340, one row per tooth count with its list of whole-millimeter bores.
+fn is_code(kind, rest) {                // kind: GPA<teeth>GT2; rest: <width>-A-H<bore>, exactly as printed
+    let parts = rest.split("-");
+    if parts.len() != 3 || parts[1] != "A" || !parts[2].starts_with("H") { return false; }
+    if table("widths", "GT2" + parts[0], "belt_mm") == () { return false; }
+    let bores = table("pulleys", "T" + kind.sub_string(3, kind.len() - 6), "bores_a_h");
+    if bores == () { return false; }
+    let listed = bores.to_string().split("|");
+    listed.contains(parts[2].sub_string(1))
+}
+fn suggest(kind, rest) {                // the code lacks a hyphen: names every real code with one more; always refuses
+    let names = "";
+    let last = "";
+    for i in 1..rest.len() {
+        let code = rest.sub_string(0, i);
+        code += "-" + rest.sub_string(i);
+        if !is_code(kind, code) { continue; }
+        if names != "" { names += ", "; }
+        names += last;
+        last = kind + code;
+    }
+    if last == "" { refuse("invalid", "`" + kind + rest + "` is not a MISUMI GPA 2GT high torque timing pulleys, A shape, H round hole ordering code"); }
+    if names != "" { names += " or "; }
+    refuse("invalid", kind + rest + ": did you mean " + names + last + "?");
+}
 fn resolve(fields) {
     let teeth = fields.teeth.to_string();
+    if fields.joined != () { suggest("GPA" + teeth + "GT2", fields.joined.to_upper()); }
     let width = fields.width.to_string();
     let shape = fields.shape.to_string();
     let bore = fields.bore.to_string();

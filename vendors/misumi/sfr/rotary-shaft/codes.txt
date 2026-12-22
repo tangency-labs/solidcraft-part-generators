@@ -102,3 +102,6 @@ SFMR5-250-FC200-G50
 !SFR5-60-FC0-G3  # SFR5-60-FC0-G3: FC must be 1 mm or more (this generator's own limit, to stay clear of the end chamfer; the catalog prints none)
 !SFR5-60-FC58-G3  # SFR5-60-FC58-G3: FC plus G (61 mm) is longer than the shaft (60 mm)
 !SFR6-60-FC1-G20  # SFR6: not offered here; this generator models D5 only (2019 US catalog p.854)
+!SFR560  # SFR560: did you mean SFR5-60?
+!SFR5-60FC1-G20  # SFR5-60FC1-G20: did you mean SFR5-60-FC1-G20?
+!SFR5-60-FC1G20  # SFR5-60-FC1G20: did you mean SFR5-60-FC1-G20?

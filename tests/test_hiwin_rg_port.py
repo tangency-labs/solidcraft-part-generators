@@ -261,7 +261,7 @@ class RGMountingDepth(unittest.TestCase):
                     if 'nominal bore depth' in r[1]]
             self.assertEqual(len(depths([depth]*6)), 6 if part.series == "RGH" else 4)
             self.assertTrue(all(r[0] is True for r in depths([depth]*6)))
-            self.assertTrue(all(r[0] is (part.series == 'RGW') for r in depths([depth+1]*6)))
+            self.assertTrue(all(r[0] is False for r in depths([depth+1]*6)))
             self.assertTrue(all(r[0] is False for r in depths([depth-1]*6)))
             self.assertTrue(all(r[0] is False for r in depths([])))
 
@@ -719,7 +719,9 @@ class RGFlangeDeclarations(unittest.TestCase):
                 expected = True
                 self.assertEqual(depth[0], expected)
             self.assertTrue(all('T1' in r[5] for r in depths))
-            self.assertEqual(sum(r[1].startswith('Block 1 T1 ') for r in rows), 2)
+            pockets = [r for r in rows if r[1].endswith('roof depth T1')]
+            self.assertEqual(len(pockets), 8)
+            self.assertTrue(all(float(r[2]) == float(row['T1']) and r[0] is False for r in pockets))
 
 class RGAuxiliaryAxes(unittest.TestCase):
     def test_each_printed_size_and_load_uses_distinct_datums(self):

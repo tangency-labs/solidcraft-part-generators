@@ -222,7 +222,7 @@ class Recipes(unittest.TestCase):
             self.assertFalse(set(names) & (UNIT_NAMES - {'text'}), design)
             self.assertFalse(set(names) & RESERVED, design)
             configure = next(c for c in cmds if c['command'] == 'config.configure')['params']['params']
-            self.assertEqual(set(configure), set(names) - {'part_type', 'lap'}, design)
+            self.assertEqual(set(configure), set(names) - {'part_type', 'lap', 'shape_revision'}, design)      # shape_revision: tests/test_hnt_shape_revision.py
             rows = [c for c in cmds if c['command'] == 'config.row']
             self.assertTrue(rows)
             for row in rows:
@@ -256,6 +256,8 @@ class Recipes(unittest.TestCase):
         for design in DESIGNS[2:]:
             for c in recipe(design):
                 for k, v in c['params'].items():
+                    if (k, c['params'].get('name')) == ('unit', 'shape_revision'):      # a plain number
+                        continue
                     self.assertNotEqual(v, '', (design, c['command'], k))
                 if c['command'] == 'config.row':
                     self.assertTrue(all(v != '' for v in c['params']['values'].values()))

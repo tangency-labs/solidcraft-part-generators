@@ -232,7 +232,7 @@ class Refusals(unittest.TestCase):
                 self.assertEqual(refusal(code), message)
 
     def test_offered_types_without_a_design_say_not_modeled(self):
-        for code, page in {'SHSTBCL20-30-M': 313, 'SHSTMCL8-40-B': 313, 'SHTB8-25': 306, 'SHTMK8-25': 306, 'SHPTM8-25': 309,
+        for code, page in {'SHSTBCL20-30-M': 312, 'SHSTMCL8-40-B': 312, 'SHTB8-25': 306, 'SHTMK8-25': 306, 'SHPTM8-25': 309,
                            'SHA10': 303, 'SHATN20': 303, 'SHFTL16': 302, 'SHTCS2025': 304, 'SHTDT1320': 305}.items():
             with self.subTest(code=code):
                 self.assertEqual(refusal(code), f'{code}: valid type, not modeled (2019 US p.{page})')

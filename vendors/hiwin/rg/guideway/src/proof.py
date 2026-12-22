@@ -2,7 +2,9 @@
 from .catalogue import parse, SIZES
 
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
-# The catalog reuses one schematic end view for every size in each table.
+# The catalog prints one end view per table. Both are drawn to scale as size 35:
+# W, H, H1, B, WR and HR of size 35 all give the same points per millimeter
+# (p.166: 1.0235, p.168: 0.9428). T and T1 are not to scale. Other sizes borrow it.
 # Clips and outline widths checked against the supplied single-page vector PDFs
 # using tools/proof strokes; public PDF index = printed page + 2 (zero based).
 DRAWINGS = {
@@ -13,9 +15,15 @@ DRAWINGS = {
 }
 
 
-# Path ordinals in the cited full PDF, printed p.166. The rail includes
-# its complete base (771-781, 783-785), not just the exposed upper shoulders.
-RAIL_PATHS = set(range(715, 730)) | {528, 554} | set(range(771, 782)) | {783, 784, 785}
+DRAWN_SIZE = '35'
+# Path ordinals in the cited full PDF, printed p.166: the rail's own outline,
+# from the base (771-781) over the side faces (528, 554), notches, flanks and
+# waist (518-549, 734-749) to the top line (570). Not the block end seal, whose
+# two lines run outside it (511-569 and 715-729), and not the hidden lines of
+# the mounting hole (783-787).
+RAIL_PATHS = ({518, 520, 521, 522, 524, 526, 528, 530, 539, 540, 541, 542, 544,
+               545, 546, 547, 549, 551, 554, 555, 570}
+              | set(range(734, 750)) | set(range(771, 782)))
 BLOCK_PATHS = {
     'RGH': {511, 513, 514, 515, 517, 519, 523, 525, 527, 529, 531,
             532, 534, 535, 536, 537, 538, 543, 548, 550, 552, 553,
@@ -33,20 +41,29 @@ def selected_paths(paths, code):
     return [path for i, path in enumerate(paths) if i in ids]
 
 
+def borrowed(size, printed):
+    if size == DRAWN_SIZE:
+        return None
+    return dict(vendor='HIWIN', drawn='size '+DRAWN_SIZE, requested='size '+size, page=printed)
+
+
 def drawing(code):
     p = parse(code)
     rail = p.kind != 'block'
     if rail:
         # The saved assembly edges belong to Rail, not Block 1. Compare that
         # body explicitly; block dimensions remain in the independent spec check.
-        return dict(DRAWINGS['RGH', p.size], size_mm=(p.rail['WR'], p.rail['HR']),
+        return dict(DRAWINGS['RGH', p.size], borrowed_drawing=borrowed(p.size, 166),
+                    size_mm=(p.rail['WR'], p.rail['HR']),
                     origin_mm=(0, p.rail['HR']/2), plane='x', at=0, pad=.1,
-                    source_html='HIWIN 2024 printed p.166; rail in schematic block end view')
+                    source_html='HIWIN 2024 printed p.166; rail in the block end view, drawn as size 35')
     # Steel front faces, verified against inspect.measure boxes and model.edges.
     # L includes the separate end envelopes, whose edges are not in this reply.
-    return dict(DRAWINGS[p.series, p.size], size_mm=(p.block['W'], p.block['H']),
+    printed = 166 if p.series == 'RGH' else 168
+    return dict(DRAWINGS[p.series, p.size], borrowed_drawing=borrowed(p.size, printed),
+                size_mm=(p.block['W'], p.block['H']),
                 origin_mm=(0, p.block['H']/2), plane='x', at=-p.block['L1']/2, pad=.1,
-                source_html='HIWIN 2024 printed p.'+('166' if p.series == 'RGH' else '168'))
+                source_html='HIWIN 2024 printed p.'+str(printed))
 
 
 def outline(code, pdf, spec):
@@ -125,16 +142,16 @@ def mass_notes(code):
 
 def notes(code, props, drw):
     ratio = drw.get('scale_x_vs_y')
-    scale_note = ('GAP: schematic x/y scale ratio has not been measured.' if ratio is None else
-                  f'Schematic x/y scale ratio: {ratio:.6f} (1 is undistorted). Separate printed W and H scales normalize vectors and raster for diagnosis; no tuning or back-solve.')
+    scale_note = ('GAP: end-view x/y scale ratio has not been measured.' if ratio is None else
+                  f'End-view x/y scale ratio: {ratio:.6f} (1 is undistorted). Separate printed W and H scales normalize vectors and raster for diagnosis; no tuning or back-solve.')
     return [
-        'Diagnostic schematic shared across sizes; no designated size is printed. Rail profile measurements are scaled to printed WR and HR as approximate appearance; this is not size-specific drawing evidence.',
+        'One end view is printed for all sizes. It is drawn to scale as size 35. The rail outline is measured from it and scaled to the printed WR and HR of the other sizes, so for those it is approximate appearance.',
         'Steel front face for standalone blocks; rail end face for rails and assemblies. Assembly block faces are not present in the saved edges reply. Spec checks and pictures cover the full assembly.',
-        'Catalog nipple, interior, hidden and dimension lines are excluded. Complete rail base retained. Rail waist, raceway flanks and base relief use the measured approximate outline; block channel and flange reliefs remain simplified.',
+        'Catalog nipple, seal, interior, hidden and dimension lines are excluded from the rail outline. Rail waist, flanks and base relief use the measured outline; the block channel follows it at 0.3 mm and leaves out the seal.',
         scale_note,
         (f"Half-stroke reading uncertainty: X ±{drw['uncertainty_x']:.6f} mm; Y ±{drw['uncertainty_y']:.6f} mm. Separate printed W/H scales; diagnostic envelope only."
          if 'uncertainty_x' in drw else 'GAP: half-stroke reading uncertainty unavailable.'),
-        'GAP: block channel and detailed flange outlines remain incomplete. Rail profile measurements are normalized to each printed WR and HR; the schematic does not establish a drawing size.',
+        'GAP: the block channel is not drawn (the end seal hides it). The RGW underside slope and the pockets below the outer bores are measured from the p.168 end and side views; the section at the end face does not cut the pockets.',
         'Standalone block section has no rail. End-view overlay is diagnostic until a like-for-like exterior face and path selection are proved.',
     ] + mass_notes(code)
 
@@ -143,7 +160,7 @@ def rail_recipe_distances(pdf, size):
     """Sample the recipe's rail sketch against PDF vectors without building.
 
     This reports approximation error in the requested WR/HR coordinate frame;
-    it does not establish which size the schematic depicts.
+    the drawing itself is to scale as size 35.
     """
     import ast
     import json

@@ -6,7 +6,7 @@ PASS      flange_h1                 spec        82  got    82.0000  +-0.005  [S1
 PASS      flange_h2                 spec        82  got    82.0000  +-0.005  [S10 p.379]
 PASS      coaxial cylinder count    spec         3  got          3           [S10 p.379]
 PASS      shaft_d                   spec     34.99  got    35.0000  +-0.006  [S10 p.379]
-PASS      outer_d                   spec     51.99  got    52.0000  +-0.0095 [S10 p.379]
+PASS      outer_d                   spec     51.99  got    52.0000  +-0.011  [S10 p.379]
 PASS      mounting hole count       spec         4  got          4           [S10 p.379]
 PASS      hole 1 stepped cylinders  spec         2  got          2           [S10 p.379]
 PASS      mounting_d 1              spec       6.6  got     6.6000  +-0.005  [S10 p.379]

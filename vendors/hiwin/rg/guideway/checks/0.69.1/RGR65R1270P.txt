@@ -5,6 +5,7 @@ PASS      Rail closed solid                      spec       yes  got        yes 
 PASS      rail length                            spec      1270  got  1270.0000  +-0.005  [S17 p.165 Table 2-9-29 rail length]
 PASS      WR                                     spec        63  got    63.0000  +-0.005  [S17 p.166 table (1); rail dimensions]
 PASS      HR                                     spec        53  got    53.0000  +-0.005  [S17 p.166 table (1); rail dimensions]
+PASS      WR at the rail base                    spec        63  got    63.0000  +-0.005  [S17 p.166 table (1); rail dimensions] Side faces next to the mounting surface, where the WR dimension ends.
 GAP       rail mounting bolt nominal diameter    spec        16  got          -           [S17 p.166 table (1); rail dimensions; mounting bolt for rail column] DECLARED GAP: mounting bolts are not modeled; rail holes do not establish hardware dimensions.
 GAP       rail mounting bolt length              spec        50  got          -           [S17 p.166 table (1); rail dimensions; mounting bolt for rail column] DECLARED GAP: mounting bolts are not modeled; rail holes do not establish hardware dimensions.
 PASS      rail cylindrical walls                 spec        34  got         34           [S17 p.166 table (1); rail dimensions]
@@ -131,5 +132,5 @@ PASS      rail P interval 16                     spec        75  got    75.0000 
 PASS      rail E first                           spec        35  got    35.0000  +-0.005  [S17 p.165 Table 2-9-29; L = (n-1)P + 2E]
 PASS      rail E last                            spec        35  got    35.0000  +-0.005  [S17 p.165 Table 2-9-29; L = (n-1)P + 2E]
 PASS      rail h counterbore depth               spec        22  got    22.0000  +-0.005  [S17 p.166 table (1); rail dimensions]
-GAP       RGR rail_kg_m (body volume mm3 shown)  spec     20.22  got 3273697.3883           [S17 p.166 table (1)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
-130/130 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       RGR rail_kg_m (body volume mm3 shown)  spec     20.22  got 3205986.4729           [S17 p.166 table (1)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
+131/131 passed, 3 declared gaps (GAP rows: shown, not counted)

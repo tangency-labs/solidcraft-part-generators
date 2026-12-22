@@ -58,7 +58,8 @@ def recipe_problems(commands, manifest):
             if target.startswith('param:') and target[6:] not in declared:
                 problems.append('column names missing parameter')
     for name in manifest.get('parameters', {}):
-        if name not in declared:
+        # `joined` is the text of a code that lacks its hyphen; the reader refuses every such code.
+        if name not in declared and name != 'joined':
             problems.append('reader names missing parameter ' + name)
     if set(manifest.get('rows', {})) != rows:
         problems.append('manifest and recipe rows differ')
@@ -109,6 +110,7 @@ class InsertionLimits(unittest.TestCase):
             self.assertIsNotNone(output, folder.name)
             keys = set(re.findall(r'\b(\w+)\s*:', output.group(1)))
             self.assertLessEqual(keys, set(manifest['parameters']))
+            self.assertNotIn('joined', keys)
             self.assertFalse(keys & reserved)
             self.assertFalse(set(re.findall(r'\blet\s+(\w+)', _strip(source))) & reserved)
             for row in manifest['rows'].values():

@@ -1,6 +1,6 @@
 id = "misumi.gpa.timing-pulley"
 name = "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "GPA20GT2060-A-H5"
