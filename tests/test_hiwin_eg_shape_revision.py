@@ -1,5 +1,6 @@
 """HIWIN EG, shape revision 2 (0.2.0): a saved part keeps the released shape; a new EGW-SA/CA block is tapped through the flange (T1, S15 p.58) and a new
 size-20 rail has the drawn waist (p.46). No SolidCraft needed (tools/rebuild-check proves the same on saved designs)."""
+import copy
 import re
 import unittest
 from pathlib import Path
@@ -12,6 +13,27 @@ GEN = Path(__file__).resolve().parents[1]/'vendors/hiwin/eg/guideway'
 DESIGN = 'vendors/hiwin/eg/guideway/parametric/eg-guideway'
 LAST = 'EGW20SA1R500_H'                                                             # the last configuration row of the released recipe
 RELEASED = '18943ca8206da3e6a133250af5e5758d184aadb4275b7779636a7c8f474b3edc'       # the recipe of 0.1.0 to 0.1.2
+# Rows of the released recipe that 0.2.1 corrects, {row: {value: (as released, now)}}; None = the released row did not set it.
+S15 = {'corner_run': (None, '0.991655'), 'corner_drop': (None, '1.049991'),
+       'bottom_corner_run': (None, '1.062375'), 'bottom_corner_drop': (None, '1.124871')}        # what these two rows had by inheritance, now written
+CORRECTED = {
+    'EGW15CB1R160': {'grease_drop': ('7.5', '5.5')}, 'EGW15CBZAP': {'grease_drop': ('7.5', '5.5')},
+    'EGW15CB1R160_H': {'grease_drop': ('7.5', '5.5'), **S15}, 'EGW15CBZAP_H': {'grease_drop': ('7.5', '5.5')},
+    'EGH20CA2R1000ZAH_H': {'corner_run': (None, '1.224986'), 'corner_drop': (None, '1.184606'),
+                      'bottom_corner_run': (None, '1.312345'), 'bottom_corner_drop': (None, '1.269085')},
+    'EGH25SA2R460ZBP_H': {'corner_run': (None, '1.399984'), 'corner_drop': (None, '1.399989'),
+                      'bottom_corner_run': (None, '1.499823'), 'bottom_corner_drop': (None, '1.499828')},
+    'EGH30CA1R640Z0C_H': {'corner_run': (None, '1.749980'), 'corner_drop': (None, '1.723063'),
+                      'bottom_corner_run': (None, '1.874779'), 'bottom_corner_drop': (None, '1.845942')},
+    'EGH35CA1R840ZAP_H': {'corner_run': (None, '2.041643'), 'corner_drop': (None, '1.992291'),
+                      'bottom_corner_run': (None, '2.187242'), 'bottom_corner_drop': (None, '2.134371')},
+    'EGH20CA_H': {'corner_run': (None, '1.224986'), 'corner_drop': (None, '1.184606'),
+                      'bottom_corner_run': (None, '1.312345'), 'bottom_corner_drop': (None, '1.269085')},
+    'EGW20SA1R500_H': S15,
+}
+# The code readers a saved part can come from: hiwin.eg.guideway v0.1.0, v0.1.1 and v0.2.0, and the current one.
+READERS = ('6d24895e0899aec047dd7b45a6cbcb32ff57d233', '005a1eab39d2d9f3613f10f4ecf815a7961462d1',
+           'e98eb657df811532a26b02e26c7453dee1d9d18d', None)
 NEW = ('rail_waist', 'pocket_d', 'pocket_blocks', 'pocket_pairs')                   # parameters that came with revision 2
 T = {'15': 5, '20': 7, '25': 7.5, '30': 7, '35': 10}                                # S15 p.58 column T: the ledge on the side face
 T1 = {'15': 7, '20': 9, '25': 10, '30': 10, '35': 13}                               # column T1: the flange, and the end of the drawn thread
@@ -49,8 +71,56 @@ class ShapeRevision(unittest.TestCase):
 
     def test_revision_1_is_the_released_recipe(self):
         released = rev.released(self.cmds, LAST, NEW)
-        self.assertEqual(rev.digest(released), RELEASED)
+        undone = 0
+        for c in released:
+            if c['command'] != 'config.row':
+                continue
+            values = c['params']['values']
+            for name, (before, now) in CORRECTED.get(c['params']['name'], {}).items():
+                self.assertEqual(values['param:'+name], now)
+                if before is None:
+                    del values['param:'+name]
+                else:
+                    values['param:'+name] = before
+                undone += 1
+        self.assertEqual(undone, sum(map(len, CORRECTED.values())))
+        self.assertEqual(rev.digest(released), RELEASED)                    # with the corrections undone, not one other value differs
         self.assertFalse(re.findall('|'.join(NEW + ('shape_revision',)), str(released)))      # nothing in it reads a new parameter
+
+    def test_a_code_sends_every_value_that_a_corrected_row_changes(self):
+        """A part inserted by code sends its own value for everything that differs between the released rows and the corrected ones,
+        also where a row only inherits the change, so the part does not move."""
+        def resolved(cmds):
+            rows = {}
+            for c in cmds:
+                if c['command'] == 'config.row':
+                    rows[c['params']['name']] = {**rows.get(c['params'].get('from'), {}), **c['params']['values']}
+            return rows
+        now = resolved(self.cmds)
+        undone = [copy.deepcopy(c) for c in self.cmds]
+        for c in undone:
+            if c['command'] == 'config.row':
+                for name, (before, _) in CORRECTED.get(c['params']['name'], {}).items():
+                    if before is None:
+                        del c['params']['values']['param:'+name]
+                    else:
+                        c['params']['values']['param:'+name] = before
+        was = resolved(undone)
+        changed = {row: {k.removeprefix('param:') for k, v in values.items()
+                         if float(was[row].get(k, self.defaults[k.removeprefix('param:')])) != float(v)}
+                   for row, values in ((r, {k: v for k, v in now[r].items() if k.startswith('param:')}) for r in now)}
+        codes = [f'EGR{s}R1000' for s in T]
+        codes += [f'EG{k}{s}{load}{m}{n}' for s in T for k, m in (('H', 'A'), ('W', 'A'), ('W', 'B')) for load in 'SC'
+                  for n in ('', '1R1000', '2R1000')]
+        for commit in READERS:
+            with self.subTest(reader=commit):
+                if commit and not hiwin_rhai.has_commit(commit):
+                    self.skipTest('this checkout does not have the released commit')
+                folder = hiwin_rhai.released('vendors/hiwin/eg/guideway', commit) if commit else GEN
+                for code in codes:
+                    reply, refusal = hiwin_rhai.read(folder, code)
+                    self.assertIsNone(refusal, code)
+                    self.assertLessEqual(changed[reply['configuration']], set(reply['parameters']), code)
 
     def test_the_default_is_1_and_no_row_sets_a_new_parameter(self):
         self.assertEqual(self.defaults['shape_revision'], '1')
