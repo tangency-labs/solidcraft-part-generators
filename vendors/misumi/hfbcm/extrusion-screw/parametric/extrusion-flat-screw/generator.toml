@@ -10,7 +10,6 @@ size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
 length = { type = "int", min = 1, max = 999 }
 joined = { type = "text", min = 2, max = 5, escape = "[0-9]" }
 pack = { type = "choice", values = ["SET1"] }
-nohyphen = { type = "bool" }
 
 [[template]]
 pattern = '{part_type}{size_code}\-{length}[\-{pack}]'
