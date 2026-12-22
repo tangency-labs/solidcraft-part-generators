@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
 
 ## Ordering codes
 
@@ -81,37 +81,37 @@ Sources hash: `sha256:40198e94069af1dea26ae51446008300d475aa72e838c86c2c47846b7e
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.67.1: 442 of 442 dimension rows match, over 26 codes.
+   - SolidCraft 0.69.1: 442 of 442 dimension rows match, over 26 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HBLFS6` | - | 17/17 | `checks/0.67.1/HBLFS6.txt` |
-   | `HBLFSB6` | - | 17/17 | `checks/0.67.1/HBLFSB6.txt` |
-   | `HBLFS8` | - | 17/17 | `checks/0.67.1/HBLFS8.txt` |
-   | `HBLFSB8` | - | 17/17 | `checks/0.67.1/HBLFSB8.txt` |
-   | `HBLFS6-C` | - | 17/17 | `checks/0.67.1/HBLFS6-C.txt` |
-   | `HBLFS8-C` | - | 17/17 | `checks/0.67.1/HBLFS8-C.txt` |
-   | `HBLFS6-SET` | - | 17/17 | `checks/0.67.1/HBLFS6-SET.txt` |
-   | `HBLFS8-SEC` | - | 17/17 | `checks/0.67.1/HBLFS8-SEC.txt` |
-   | `HBLFS6-SST` | - | 17/17 | `checks/0.67.1/HBLFS6-SST.txt` |
-   | `HBLFS6-SSU` | - | 17/17 | `checks/0.67.1/HBLFS6-SSU.txt` |
-   | `HBLFS6-SSP` | - | 17/17 | `checks/0.67.1/HBLFS6-SSP.txt` |
-   | `HBLFS6-C-SST` | - | 17/17 | `checks/0.67.1/HBLFS6-C-SST.txt` |
-   | `HBLFS6-C-SSU` | - | 17/17 | `checks/0.67.1/HBLFS6-C-SSU.txt` |
-   | `HBLFS6-C-SSP` | - | 17/17 | `checks/0.67.1/HBLFS6-C-SSP.txt` |
-   | `HBLFS8-SST` | - | 17/17 | `checks/0.67.1/HBLFS8-SST.txt` |
-   | `HBLFS8-SSU` | - | 17/17 | `checks/0.67.1/HBLFS8-SSU.txt` |
-   | `HBLFS8-SSP` | - | 17/17 | `checks/0.67.1/HBLFS8-SSP.txt` |
-   | `HBLFS8-C-SST` | - | 17/17 | `checks/0.67.1/HBLFS8-C-SST.txt` |
-   | `HBLFS8-C-SSU` | - | 17/17 | `checks/0.67.1/HBLFS8-C-SSU.txt` |
-   | `HBLFS8-C-SSP` | - | 17/17 | `checks/0.67.1/HBLFS8-C-SSP.txt` |
-   | `HBLFSB8-SST` | - | 17/17 | `checks/0.67.1/HBLFSB8-SST.txt` |
-   | `HBLFSB8-SSU` | - | 17/17 | `checks/0.67.1/HBLFSB8-SSU.txt` |
-   | `HBLFSB8-SSP` | - | 17/17 | `checks/0.67.1/HBLFSB8-SSP.txt` |
-   | `HBLFSB8-C-SST` | - | 17/17 | `checks/0.67.1/HBLFSB8-C-SST.txt` |
-   | `HBLFSB8-C-SSU` | - | 17/17 | `checks/0.67.1/HBLFSB8-C-SSU.txt` |
-   | `HBLFSB8-C-SSP` | - | 17/17 | `checks/0.67.1/HBLFSB8-C-SSP.txt` |
+   | `HBLFS6` | - | 17/17 | `checks/0.69.1/HBLFS6.txt` |
+   | `HBLFSB6` | - | 17/17 | `checks/0.69.1/HBLFSB6.txt` |
+   | `HBLFS8` | - | 17/17 | `checks/0.69.1/HBLFS8.txt` |
+   | `HBLFSB8` | - | 17/17 | `checks/0.69.1/HBLFSB8.txt` |
+   | `HBLFS6-C` | - | 17/17 | `checks/0.69.1/HBLFS6-C.txt` |
+   | `HBLFS8-C` | - | 17/17 | `checks/0.69.1/HBLFS8-C.txt` |
+   | `HBLFS6-SET` | - | 17/17 | `checks/0.69.1/HBLFS6-SET.txt` |
+   | `HBLFS8-SEC` | - | 17/17 | `checks/0.69.1/HBLFS8-SEC.txt` |
+   | `HBLFS6-SST` | - | 17/17 | `checks/0.69.1/HBLFS6-SST.txt` |
+   | `HBLFS6-SSU` | - | 17/17 | `checks/0.69.1/HBLFS6-SSU.txt` |
+   | `HBLFS6-SSP` | - | 17/17 | `checks/0.69.1/HBLFS6-SSP.txt` |
+   | `HBLFS6-C-SST` | - | 17/17 | `checks/0.69.1/HBLFS6-C-SST.txt` |
+   | `HBLFS6-C-SSU` | - | 17/17 | `checks/0.69.1/HBLFS6-C-SSU.txt` |
+   | `HBLFS6-C-SSP` | - | 17/17 | `checks/0.69.1/HBLFS6-C-SSP.txt` |
+   | `HBLFS8-SST` | - | 17/17 | `checks/0.69.1/HBLFS8-SST.txt` |
+   | `HBLFS8-SSU` | - | 17/17 | `checks/0.69.1/HBLFS8-SSU.txt` |
+   | `HBLFS8-SSP` | - | 17/17 | `checks/0.69.1/HBLFS8-SSP.txt` |
+   | `HBLFS8-C-SST` | - | 17/17 | `checks/0.69.1/HBLFS8-C-SST.txt` |
+   | `HBLFS8-C-SSU` | - | 17/17 | `checks/0.69.1/HBLFS8-C-SSU.txt` |
+   | `HBLFS8-C-SSP` | - | 17/17 | `checks/0.69.1/HBLFS8-C-SSP.txt` |
+   | `HBLFSB8-SST` | - | 17/17 | `checks/0.69.1/HBLFSB8-SST.txt` |
+   | `HBLFSB8-SSU` | - | 17/17 | `checks/0.69.1/HBLFSB8-SSU.txt` |
+   | `HBLFSB8-SSP` | - | 17/17 | `checks/0.69.1/HBLFSB8-SSP.txt` |
+   | `HBLFSB8-C-SST` | - | 17/17 | `checks/0.69.1/HBLFSB8-C-SST.txt` |
+   | `HBLFSB8-C-SSU` | - | 17/17 | `checks/0.69.1/HBLFSB8-C-SSU.txt` |
+   | `HBLFSB8-C-SSP` | - | 17/17 | `checks/0.69.1/HBLFSB8-C-SSP.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
