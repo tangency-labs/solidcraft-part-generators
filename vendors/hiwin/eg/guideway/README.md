@@ -1,6 +1,6 @@
 # HIWIN EG low-profile guideway
 
-Version 0.2.0, preparatory recipe port. **Not Checked; not ready for publication.**
+Version 0.2.1, preparatory recipe port. **Not Checked; not ready for publication.**
 
 Catalog: HIWIN Linear Guideway G99TE24-2410 (2024), section 2-2,
 printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbench; the 500 mm assembly refusal is corrected
@@ -66,6 +66,13 @@ bolt and cap sizes, but pp.56-59 do not print U counterbore diameter, depth
 or through-hole diameter. Cap dimensions cannot establish the hole geometry.
 
 Rail and seal-lip profiles are approximate measurements of the S15 p.58 size-25 schematic, scaled to each size’s printed WR and HR; existing block outlines retain their printed W and H datums.
+
+The front views (pp.57-59) draw the ledge notch of height T on one side face only, which side the dimension T is taken from.
+The model does not follow that: `EGW` has no notch on either face, and `EGH` has its side step on both faces. Do not use the
+model to tell the two sides of a block apart.
+
+Configuration rows picked in the model (not through a code) draw shape revision 1: the `EGW-SA`/`EGW-CA` holes stop at T, and
+the two-block sample rows place the blocks closer together than a code does (spacing is an illustration).
 
 The EGH side step uses the p.57 vector offsets 84.9966 to 85.3994,
 scaled against the 64.4233-point block width. EGW top corners use the

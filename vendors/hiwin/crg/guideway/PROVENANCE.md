@@ -137,7 +137,7 @@ Sources hash: `sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 10024 of 10024 dimension rows match, over 168 codes.
+   - SolidCraft 0.69.1: 10160 of 10160 dimension rows match, over 168 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -201,24 +201,24 @@ Sources hash: `sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456
    | `CRGH35HA2R400ZAPII+KK+CS` | - | 119/119 | `checks/0.69.1/CRGH35HA2R400ZAPII_KK_CS.txt` |
    | `CRGH20CA2R250ZAPII+DD+CS` | - | 111/111 | `checks/0.69.1/CRGH20CA2R250ZAPII_DD_CS.txt` |
    | `CRGH25CA1R400Z0H+CS` | - | 63/63 | `checks/0.69.1/CRGH25CA1R400Z0H_CS.txt` |
-   | `CRGW15CCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW15CCZAP_CS.txt` |
-   | `CRGW35HCZAP+KK+CS` | - | 51/51 | `checks/0.69.1/CRGW35HCZAP_KK_CS.txt` |
-   | `CRGW15CC2R190ZAPII+CS` | - | 97/97 | `checks/0.69.1/CRGW15CC2R190ZAPII_CS.txt` |
+   | `CRGW15CCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW15CCZAP_CS.txt` |
+   | `CRGW35HCZAP+KK+CS` | - | 53/53 | `checks/0.69.1/CRGW35HCZAP_KK_CS.txt` |
+   | `CRGW15CC2R190ZAPII+CS` | - | 101/101 | `checks/0.69.1/CRGW15CC2R190ZAPII_CS.txt` |
    | `CRGH20HA4R550ZAPIV+CS` | - | 183/183 | `checks/0.69.1/CRGH20HA4R550ZAPIV_CS.txt` |
-   | `CRGW25HC4R610ZAPIV+CS` | - | 171/171 | `checks/0.69.1/CRGW25HC4R610ZAPIV_CS.txt` |
-   | `CRGW20HC1R130ZAP+CS` | - | 60/60 | `checks/0.69.1/CRGW20HC1R130ZAP_CS.txt` |
-   | `CRGW20CCZAP+ZZ+CS` | - | 43/43 | `checks/0.69.1/CRGW20CCZAP_ZZ_CS.txt` |
-   | `CRGW20HCZAP+DD+CS` | - | 43/43 | `checks/0.69.1/CRGW20HCZAP_DD_CS.txt` |
+   | `CRGW25HC4R610ZAPIV+CS` | - | 179/179 | `checks/0.69.1/CRGW25HC4R610ZAPIV_CS.txt` |
+   | `CRGW20HC1R130ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGW20HC1R130ZAP_CS.txt` |
+   | `CRGW20CCZAP+ZZ+CS` | - | 45/45 | `checks/0.69.1/CRGW20CCZAP_ZZ_CS.txt` |
+   | `CRGW20HCZAP+DD+CS` | - | 45/45 | `checks/0.69.1/CRGW20HCZAP_DD_CS.txt` |
    | `CRGH25HA1R130ZAP+ZZ+CS` | - | 67/67 | `checks/0.69.1/CRGH25HA1R130ZAP_ZZ_CS.txt` |
    | `CRGH30CA2R280ZAPII+ZZ+CS` | - | 111/111 | `checks/0.69.1/CRGH30CA2R280ZAPII_ZZ_CS.txt` |
    | `CRGH30HA1R160ZAP+DD+CS` | - | 67/67 | `checks/0.69.1/CRGH30HA1R160ZAP_DD_CS.txt` |
    | `CRGH45HA1R255ZAP+KK+CS` | - | 71/71 | `checks/0.69.1/CRGH45HA1R255ZAP_KK_CS.txt` |
-   | `CRGW20CC2R250ZAPII+ZZ+CS` | - | 105/105 | `checks/0.69.1/CRGW20CC2R250ZAPII_ZZ_CS.txt` |
-   | `CRGW25CC2R280ZAPII+DD+CS` | - | 105/105 | `checks/0.69.1/CRGW25CC2R280ZAPII_DD_CS.txt` |
-   | `CRGW30CC2R280ZAPII+KK+CS` | - | 113/113 | `checks/0.69.1/CRGW30CC2R280ZAPII_KK_CS.txt` |
-   | `CRGW30HC1R160ZAP+ZZ+CS` | - | 64/64 | `checks/0.69.1/CRGW30HC1R160ZAP_ZZ_CS.txt` |
-   | `CRGW35HC1R200ZAP+DD+CS` | - | 68/68 | `checks/0.69.1/CRGW35HC1R200ZAP_DD_CS.txt` |
-   | `CRGW45HC1R255ZAP+KK+CS` | - | 68/68 | `checks/0.69.1/CRGW45HC1R255ZAP_KK_CS.txt` |
+   | `CRGW20CC2R250ZAPII+ZZ+CS` | - | 109/109 | `checks/0.69.1/CRGW20CC2R250ZAPII_ZZ_CS.txt` |
+   | `CRGW25CC2R280ZAPII+DD+CS` | - | 109/109 | `checks/0.69.1/CRGW25CC2R280ZAPII_DD_CS.txt` |
+   | `CRGW30CC2R280ZAPII+KK+CS` | - | 117/117 | `checks/0.69.1/CRGW30CC2R280ZAPII_KK_CS.txt` |
+   | `CRGW30HC1R160ZAP+ZZ+CS` | - | 66/66 | `checks/0.69.1/CRGW30HC1R160ZAP_ZZ_CS.txt` |
+   | `CRGW35HC1R200ZAP+DD+CS` | - | 70/70 | `checks/0.69.1/CRGW35HC1R200ZAP_DD_CS.txt` |
+   | `CRGW45HC1R255ZAP+KK+CS` | - | 70/70 | `checks/0.69.1/CRGW45HC1R255ZAP_KK_CS.txt` |
    | `CRGH25CAZAP+CS` | - | 42/42 | `checks/0.69.1/CRGH25CAZAP_CS.txt` |
    | `CRGH25HAZAP+CS` | - | 42/42 | `checks/0.69.1/CRGH25HAZAP_CS.txt` |
    | `CRGH30CAZAP+CS` | - | 42/42 | `checks/0.69.1/CRGH30CAZAP_CS.txt` |
@@ -235,33 +235,33 @@ Sources hash: `sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456
    | `CRGL20CAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL20CAZAP_CS.txt` |
    | `CRGL20HAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL20HAZAP_CS.txt` |
    | `CRGL25CAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL25CAZAP_CS.txt` |
-   | `CRGW25CCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW25CCZAP_CS.txt` |
+   | `CRGW25CCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW25CCZAP_CS.txt` |
    | `CRGL25HAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL25HAZAP_CS.txt` |
-   | `CRGW25HCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW25HCZAP_CS.txt` |
+   | `CRGW25HCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW25HCZAP_CS.txt` |
    | `CRGL30CAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL30CAZAP_CS.txt` |
-   | `CRGW30CCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW30CCZAP_CS.txt` |
-   | `CRGW30HCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW30HCZAP_CS.txt` |
+   | `CRGW30CCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW30CCZAP_CS.txt` |
+   | `CRGW30HCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW30HCZAP_CS.txt` |
    | `CRGL35CAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL35CAZAP_CS.txt` |
-   | `CRGW35CCZAP+CS` | - | 43/43 | `checks/0.69.1/CRGW35CCZAP_CS.txt` |
+   | `CRGW35CCZAP+CS` | - | 45/45 | `checks/0.69.1/CRGW35CCZAP_CS.txt` |
    | `CRGL35HAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL35HAZAP_CS.txt` |
    | `CRGL45CAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL45CAZAP_CS.txt` |
-   | `CRGW45CCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW45CCZAP_CS.txt` |
+   | `CRGW45CCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW45CCZAP_CS.txt` |
    | `CRGL45HAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL45HAZAP_CS.txt` |
-   | `CRGW45HCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW45HCZAP_CS.txt` |
+   | `CRGW45HCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW45HCZAP_CS.txt` |
    | `CRGL55CAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL55CAZAP_CS.txt` |
-   | `CRGW55CCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW55CCZAP_CS.txt` |
+   | `CRGW55CCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW55CCZAP_CS.txt` |
    | `CRGL55HAZAP+CS` | - | 41/41 | `checks/0.69.1/CRGL55HAZAP_CS.txt` |
-   | `CRGW55HCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW55HCZAP_CS.txt` |
-   | `CRGW65CCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW65CCZAP_CS.txt` |
-   | `CRGW65HCZAP+CS` | - | 39/39 | `checks/0.69.1/CRGW65HCZAP_CS.txt` |
+   | `CRGW55HCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW55HCZAP_CS.txt` |
+   | `CRGW65CCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW65CCZAP_CS.txt` |
+   | `CRGW65HCZAP+CS` | - | 41/41 | `checks/0.69.1/CRGW65HCZAP_CS.txt` |
    | `CRGH35CA2R320ZAPII+CS` | - | 103/103 | `checks/0.69.1/CRGH35CA2R320ZAPII_CS.txt` |
-   | `CRGW35CC2R320ZAPII+CS` | - | 105/105 | `checks/0.69.1/CRGW35CC2R320ZAPII_CS.txt` |
+   | `CRGW35CC2R320ZAPII+CS` | - | 109/109 | `checks/0.69.1/CRGW35CC2R320ZAPII_CS.txt` |
    | `CRGH45CA2R465ZAPII+CS` | - | 103/103 | `checks/0.69.1/CRGH45CA2R465ZAPII_CS.txt` |
-   | `CRGW45CC2R465ZAPII+CS` | - | 97/97 | `checks/0.69.1/CRGW45CC2R465ZAPII_CS.txt` |
+   | `CRGW45CC2R465ZAPII+CS` | - | 101/101 | `checks/0.69.1/CRGW45CC2R465ZAPII_CS.txt` |
    | `CRGH55CA2R480ZAPII+CS` | - | 103/103 | `checks/0.69.1/CRGH55CA2R480ZAPII_CS.txt` |
-   | `CRGW55CC2R480ZAPII+CS` | - | 97/97 | `checks/0.69.1/CRGW55CC2R480ZAPII_CS.txt` |
+   | `CRGW55CC2R480ZAPII+CS` | - | 101/101 | `checks/0.69.1/CRGW55CC2R480ZAPII_CS.txt` |
    | `CRGH65CA2R595ZAPII+CS` | - | 103/103 | `checks/0.69.1/CRGH65CA2R595ZAPII_CS.txt` |
-   | `CRGW65CC2R595ZAPII+CS` | - | 97/97 | `checks/0.69.1/CRGW65CC2R595ZAPII_CS.txt` |
+   | `CRGW65CC2R595ZAPII+CS` | - | 101/101 | `checks/0.69.1/CRGW65CC2R595ZAPII_CS.txt` |
    | `CRGL15CA1R130ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGL15CA1R130ZAP_CS.txt` |
    | `CRGL45HA3R675ZBSPIII+CS` | - | 140/140 | `checks/0.69.1/CRGL45HA3R675ZBSPIII_CS.txt` |
    | `CRGL55CA1R240ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGL55CA1R240ZAP_CS.txt` |
@@ -277,14 +277,14 @@ Sources hash: `sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456
    | `CRGL35HA1R200ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGL35HA1R200ZAP_CS.txt` |
    | `CRGL45CA1R255ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGL45CA1R255ZAP_CS.txt` |
    | `CRGL55HA1R300ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGL55HA1R300ZAP_CS.txt` |
-   | `CRGW55HC1R300ZAP+CS` | - | 60/60 | `checks/0.69.1/CRGW55HC1R300ZAP_CS.txt` |
-   | `CRGW65HC1R370ZAP+CS` | - | 60/60 | `checks/0.69.1/CRGW65HC1R370ZAP_CS.txt` |
+   | `CRGW55HC1R300ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGW55HC1R300ZAP_CS.txt` |
+   | `CRGW65HC1R370ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGW65HC1R370ZAP_CS.txt` |
    | `CRGH20HA4R550ZAPIV+ZZ+CS` | - | 199/199 | `checks/0.69.1/CRGH20HA4R550ZAPIV_ZZ_CS.txt` |
    | `CRGH20HA4R550ZAPIV+DD+CS` | - | 199/199 | `checks/0.69.1/CRGH20HA4R550ZAPIV_DD_CS.txt` |
    | `CRGH20HA4R550ZAPIV+KK+CS` | - | 215/215 | `checks/0.69.1/CRGH20HA4R550ZAPIV_KK_CS.txt` |
-   | `CRGW25HC4R610ZAPIV+ZZ+CS` | - | 187/187 | `checks/0.69.1/CRGW25HC4R610ZAPIV_ZZ_CS.txt` |
-   | `CRGW25HC4R610ZAPIV+DD+CS` | - | 187/187 | `checks/0.69.1/CRGW25HC4R610ZAPIV_DD_CS.txt` |
-   | `CRGW25HC4R610ZAPIV+KK+CS` | - | 203/203 | `checks/0.69.1/CRGW25HC4R610ZAPIV_KK_CS.txt` |
+   | `CRGW25HC4R610ZAPIV+ZZ+CS` | - | 195/195 | `checks/0.69.1/CRGW25HC4R610ZAPIV_ZZ_CS.txt` |
+   | `CRGW25HC4R610ZAPIV+DD+CS` | - | 195/195 | `checks/0.69.1/CRGW25HC4R610ZAPIV_DD_CS.txt` |
+   | `CRGW25HC4R610ZAPIV+KK+CS` | - | 211/211 | `checks/0.69.1/CRGW25HC4R610ZAPIV_KK_CS.txt` |
    | `CRGL45HA3R675ZBSPIII+DD+CS` | - | 152/152 | `checks/0.69.1/CRGL45HA3R675ZBSPIII_DD_CS.txt` |
    | `CRGL45HA3R675ZBSPIII+KK+CS` | - | 164/164 | `checks/0.69.1/CRGL45HA3R675ZBSPIII_KK_CS.txt` |
    | `CRGH25CA1R400Z0P+CS` | - | 63/63 | `checks/0.69.1/CRGH25CA1R400Z0P_CS.txt` |
@@ -296,10 +296,10 @@ Sources hash: `sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456
    | `CRGH25CA1R400ZBH+CS` | - | 63/63 | `checks/0.69.1/CRGH25CA1R400ZBH_CS.txt` |
    | `CRGH25CA1R400ZBP+CS` | - | 63/63 | `checks/0.69.1/CRGH25CA1R400ZBP_CS.txt` |
    | `CRGH25CA1R400ZBUP+CS` | - | 63/63 | `checks/0.69.1/CRGH25CA1R400ZBUP_CS.txt` |
-   | `CRGW15CC3R4000Z0HII+DD+CS` | - | 146/146 | `checks/0.69.1/CRGW15CC3R4000Z0HII_DD_CS.txt` |
-   | `CRGW15CC3R4000Z0HII+KK+CS` | - | 158/158 | `checks/0.69.1/CRGW15CC3R4000Z0HII_KK_CS.txt` |
-   | `CRGW15CC3R4000Z0HII+CS` | - | 134/134 | `checks/0.69.1/CRGW15CC3R4000Z0HII_CS.txt` |
-   | `CRGW15CC3R4000Z0HII+ZZ+CS` | - | 146/146 | `checks/0.69.1/CRGW15CC3R4000Z0HII_ZZ_CS.txt` |
+   | `CRGW15CC3R4000Z0HII+DD+CS` | - | 152/152 | `checks/0.69.1/CRGW15CC3R4000Z0HII_DD_CS.txt` |
+   | `CRGW15CC3R4000Z0HII+KK+CS` | - | 164/164 | `checks/0.69.1/CRGW15CC3R4000Z0HII_KK_CS.txt` |
+   | `CRGW15CC3R4000Z0HII+CS` | - | 140/140 | `checks/0.69.1/CRGW15CC3R4000Z0HII_CS.txt` |
+   | `CRGW15CC3R4000Z0HII+ZZ+CS` | - | 152/152 | `checks/0.69.1/CRGW15CC3R4000Z0HII_ZZ_CS.txt` |
    | `CRGH15CA1R100ZAP+CS` | - | 63/63 | `checks/0.69.1/CRGH15CA1R100ZAP_CS.txt` |
    | `CRGH15CA1R4000ZAP+CS` | - | 63/63 | `checks/0.69.1/CRGH15CA1R4000ZAP_CS.txt` |
    | `CRGH20HA1R130ZAP+CS` | - | 63/63 | `checks/0.69.1/CRGH20HA1R130ZAP_CS.txt` |
@@ -307,9 +307,9 @@ Sources hash: `sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456
    | `CRGL15CA1R100ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGL15CA1R100ZAP_CS.txt` |
    | `CRGL15CA1R4000ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGL15CA1R4000ZAP_CS.txt` |
    | `CRGL20HA1R4000ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGL20HA1R4000ZAP_CS.txt` |
-   | `CRGW15CC1R100ZAP+CS` | - | 60/60 | `checks/0.69.1/CRGW15CC1R100ZAP_CS.txt` |
-   | `CRGW15CC1R4000ZAP+CS` | - | 60/60 | `checks/0.69.1/CRGW15CC1R4000ZAP_CS.txt` |
-   | `CRGW20HC1R4000ZAP+CS` | - | 60/60 | `checks/0.69.1/CRGW20HC1R4000ZAP_CS.txt` |
+   | `CRGW15CC1R100ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGW15CC1R100ZAP_CS.txt` |
+   | `CRGW15CC1R4000ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGW15CC1R4000ZAP_CS.txt` |
+   | `CRGW20HC1R4000ZAP+CS` | - | 62/62 | `checks/0.69.1/CRGW20HC1R4000ZAP_CS.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
 
