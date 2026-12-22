@@ -41,4 +41,5 @@ PASS      S                               spec        10  got    10.0000  +-0.00
 PASS      W                               spec        60  got    60.0000  +-0.005  [S307 2019 US p.307 slit support table]
 PASS      slit                            spec         3  got     3.0000  +-0.005  [S307 2019 US p.307 slit support table]
 PASS      counter_depth                   spec         9  got     9.0000  +-0.005  [S307 2019 US p.307 slit support table]
-34/34 passed, 8 declared gaps (GAP rows: shown, not counted)
+PASS      slit floors below the bore      spec         0  got          0           [S307 2019 US p.307 slit support table]
+35/35 passed, 8 declared gaps (GAP rows: shown, not counted)

@@ -224,6 +224,28 @@ def steel_measurements(bounds, faces, datum):
     return result
 
 
+def side_face(bodies, faces, names):
+    """The face of the end caps that the side ports open in: '-Y', '+Y' or 'unknown'.
+
+    A cylinder's origin may lie anywhere on its axis, so the centroid of the
+    port wall decides, against the middle of its cap.
+    """
+    sides = set()
+    for cap in ('capA', 'capB'):
+        bounds = box(bodies, names[cap])
+        walls = [f for f in faces.get(names[cap], [])
+                 if f.get('cylinder') and along([f['cylinder']], 'Y')]
+        if not bounds or not walls:
+            return 'unknown'
+        middle = (bounds[0][1]+bounds[1][1])/2
+        for wall in walls:
+            point = wall.get('centroid')
+            if not point or abs(point[1]-middle) <= TOL:
+                return 'unknown'
+            sides.add('-Y' if point[1] < middle else '+Y')
+    return sides.pop() if len(sides) == 1 else 'unknown'
+
+
 def block_measurements(i, bodies, faces, datum, rail_bounds=None):
     """Every dimension of block i that its built bodies show."""
     names = block_names(i)
@@ -261,6 +283,7 @@ def block_measurements(i, bodies, faces, datum, rail_bounds=None):
         height = same(hi[2]-h['origin'][2] for h in side)
         if height is not None:
             result['H3'] = height
+    result['side_face'] = side_face(bodies, faces, names)
     if rail_bounds:
         rail_lo, rail_hi = rail_bounds
         overhang = same([rail_lo[1]-lo[1], hi[1]-rail_hi[1]])
@@ -320,6 +343,9 @@ def evaluate(part, measurement, faces):
                  observed.get('mounting_center_x'), TOL,
                  BLOCKS[part.block]['source']+' p.'+BLOCKS[part.block]['page'],
                  'Symmetric mounting pattern in the catalog top view; not an additional printed dimension.')
+    for i, observed in blocks.items():
+        rows.eq(f'block {i} side ports on the right face seen from the nipple end (-Y)', '-Y',
+                observed.get('side_face', 'unknown'), 'S103 p.103')
     if part.kind != 'block':
         rows.num('rail ordered length', part.length, rail.get('length'), TOL,
                  'S94 p.94 ordering length; S95 p.95 table 2-5-3 range')

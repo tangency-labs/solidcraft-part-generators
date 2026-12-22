@@ -101,15 +101,15 @@ fn resolve(fields) {
  let count = 1;
  let length = 100.0;
  let special_rail = "NONE";
+ let rail_mount = "R";
  if assembly {
  count = parse_int(digits);
  let rejected = count < 1;
  require_valid(!rejected, "block count must be positive (p.152)");
  let consumed = digits.len();
  tail = tail.sub_string(consumed);
- let rejected = tail.starts_with("T");
- require_modeled(!rejected, "bottom rail mounting lacks tapped dimensions (pp.166-170)");
- let rejected = !tail.starts_with("R");
+ if tail.starts_with("T") { rail_mount = "T"; }
+ let rejected = !tail.starts_with("R") && rail_mount != "T";
  require_valid(!rejected, "rail mounting must be R or T (p.152)");
  tail = tail.sub_string(1);
  let number = "";
@@ -195,7 +195,7 @@ fn resolve(fields) {
  let key = code.sub_string(2,5);
  if dust != "NONE" { key += "+" + dust; }
  let values = #{};
- for name in ["block_width","block_height","block_bottom","block_length","body_length","hole_b","hole_c","hole_axis","thread_d","thread_depth","aux_k1","aux_k2","aux_g","aux_h2","aux_h3","side_t","flange_in","underside_pad","pocket_d","pocket_roof"] {
+ for name in ["block_width","block_height","block_bottom","block_length","body_length","hole_b","hole_c","hole_axis","thread_d","thread_depth","aux_k1","aux_k2","aux_g","aux_h2","aux_h3","side_t","flange_in","underside_pad","pocket_d","pocket_roof","cap_width","cap_top"] {
  let value = table("dimensions",key,name);
  let value_type = type_of(value);
  let rejected = value_type == "()";

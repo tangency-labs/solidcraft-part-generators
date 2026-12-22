@@ -1,0 +1,5 @@
+key,design,value,note,source,page,status
+shoulder-block,block-single,2,depth of the dh bore: from the face opposite the retaining ring to the bearing seat,S1,1004,labelled
+shoulder-l,l-shape,2,depth of the dh bore: from the foot side face of the upright to the bearing seat,S2,991,labelled
+tap-depth-block,block-single,1.5,M x 1.5: threaded depth from the mounting face as a multiple of M,S1,1004,labelled
+tap-depth-double,block-double,1.5,M x 1.5: threaded depth from the mounting face as a multiple of M,S1,1005,labelled

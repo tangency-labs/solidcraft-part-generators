@@ -16,6 +16,17 @@ def spec_rows(gen, code, host: Path, out: Path, body: str):
     R = model.spec_check(gen, part, host, out, body, code)
     return [list(r) for r in R.rows], part
 
+def extra_commands(gen, code) -> dict:
+    """{name: command} of the measurements a generator's proof needs beyond the first body's edges and faces, such as another body's
+    faces or the threads: records(code) in its src/proof.py, when it has one."""
+    try:
+        hook = gen.module("proof")
+    except ModuleNotFoundError as ex:
+        if ex.name != f"{gen.pkg}.proof":
+            raise
+        return {}
+    return hook.records(code) if hasattr(hook, "records") else {}
+
 def build(code: str, out: Path) -> dict:
     gen = registry.find(code)
     out.mkdir(parents=True, exist_ok=True)
@@ -32,6 +43,9 @@ def build(code: str, out: Path) -> dict:
            "inserted_by": f"generator.insert of the design parametric/{rep.get('design')}/ (model built from its recipe)",
            "insert_reply": rep, "designs": [p.name for p in pkg], "body": body, "measure": m, "spec_rows": rows,
            "edges": r[0], "faces": r[1], "properties": r[2], "document_metadata": r[3], "host": str(host)}
+    extra = extra_commands(gen, code)
+    if extra:
+        rec["records"] = dict(zip(extra, run_measure(str(host), list(extra.values()), str(out), "records")))
     (out / "build.json").write_text(json.dumps(rec, indent=1, default=str))
     return rec
 

@@ -2,6 +2,17 @@
 from runtime.check import Rows, run_measure, hole_cylinders
 
 
+def slit_floors(faces, bore, base):
+    """Heights above datum A of the upward faces below the bore center, within the bore's width: floors cut into the
+    bottom of the bore. The foot tops lie farther out. None when the reply has no upward plane at all (not even the top)."""
+    upward = [f['centroid'] for f in faces if f.get('plane_normal') and f.get('centroid')
+              and f['plane_normal'][2] > .999]
+    if not upward or bore is None:
+        return None
+    y, z = bore['origin'][1:]
+    return sorted(c[2]-base for c in upward if c[2] < z and abs(c[1]-y) < bore['radius'])
+
+
 def evaluate(part, measurement, faces, planar=None):
     if part.part_type.startswith("SHWT"):
         from .side_check import evaluate as side_evaluate
@@ -115,6 +126,16 @@ def evaluate(part, measurement, faces, planar=None):
                                   'DECLARED GAP: planar probe results unavailable'))
             else:
                 rows.num(key, expected, planar.get(key), .005, source)
+    # Page 307: the slit opens the bore at the top only. D3 and D4 alone have a slit that continues below the bore.
+    floors = 1 if part.size in ('3', '4') else 0
+    if planar is None:
+        rows.rows.append(('GAP', 'slit floors below the bore', str(floors), '-', '', source,
+                          'DECLARED GAP: face planes unavailable'))
+    else:
+        found = slit_floors(faces, bore, lo[2])
+        rows.eq('slit floors below the bore', floors, None if found is None else len(found), source,
+                'a notch in the bottom of the bore, at height ' + ', '.join('%.3f' % z for z in found)
+                if found and not floors else '')
     if part.size in ('3','4'):
         if planar is None:
             rows.rows.append(('GAP','slit extension','4','-','',source,
