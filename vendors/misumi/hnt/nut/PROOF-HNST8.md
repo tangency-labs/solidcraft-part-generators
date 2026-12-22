@@ -37,7 +37,7 @@ Section of the inserted part: area 90.928 mm², Iu 4765.8 mm⁴, Iv 5523.1 mm⁴
 1. No independent mass or density is printed.
 2. The top view is not drawn to one scale: scaled to the printed frame length, its x/y scale ratio is 0.97 (1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.
 3. Outer corner rounds are drawn-only (data/hnst-outline.csv). The drawing also shows two clip tabs on each long inner wall, a notch on each short one and a bowed side view; none is dimensioned, so none is modeled and the outline distance includes them.
-4. Section: the top face of the frame, z = thickness. Needs review.
+4. Section: the top face of the frame, z = thickness.
 
 ## The generator's spec check on the inserted part (6 of 6 pass, 1 declared gaps)
 

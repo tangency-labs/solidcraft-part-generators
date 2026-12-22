@@ -38,7 +38,7 @@ Section of the inserted part: area 73.338 mm², Iu 226.2 mm⁴, Iv 846.1 mm⁴ (
 2. Printed shoulder and neck dimensions win over reused schematic artwork. Side outline comparison is diagnostic, not a match claim.
 3. The side artwork is not drawn to one scale: scaled to the printed width, its x/y scale ratio is 0.96 (1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.
 4. Flanks and rounds measured using two printed scales; half-stroke uncertainty in data/hnta-outline.csv. One HNTA8 tip back-solve: measured 0.296566, used 0.19 within uncertainty 0.118109, to fit adjacent rounds.
-5. Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modeled. Both rows need review.
+5. Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modeled.
 
 ## The generator's spec check on the inserted part (9 of 9 pass, 1 declared gaps)
 

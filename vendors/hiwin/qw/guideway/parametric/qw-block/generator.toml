@@ -19,46 +19,46 @@ pattern = 'QW{block_type}{size}C{flange}[E:special]{preload}{accuracy}[+{protect
 source = "S129"
 page = "129"
 status = "needs_review"
-note = "Printed dimensions; drawn section awaits CI"
+note = "Printed dimensions"
 
 [rows."QWH21CA"]
 source = "S129"
 page = "129"
 status = "needs_review"
-note = "Printed dimensions; drawn section awaits CI"
+note = "Printed dimensions"
 
 [rows."QWH27CA"]
 source = "S129"
 page = "129"
 status = "needs_review"
-note = "Printed dimensions; drawn section awaits CI"
+note = "Printed dimensions"
 
 [rows."QWH35CA"]
 source = "S129"
 page = "129"
 status = "needs_review"
-note = "Printed dimensions; drawn section awaits CI"
+note = "Printed dimensions"
 
 [rows."QWW17CC"]
 source = "S130"
 page = "130"
 status = "needs_review"
-note = "Printed dimensions; drawn section awaits CI"
+note = "Printed dimensions"
 
 [rows."QWW21CC"]
 source = "S130"
 page = "130"
 status = "needs_review"
-note = "Printed dimensions; drawn section awaits CI"
+note = "Printed dimensions"
 
 [rows."QWW27CC"]
 source = "S130"
 page = "130"
 status = "needs_review"
-note = "Printed dimensions; drawn section awaits CI"
+note = "Printed dimensions"
 
 [rows."QWW35CC"]
 source = "S130"
 page = "130"
 status = "needs_review"
-note = "Printed dimensions; drawn section awaits CI"
+note = "Printed dimensions"
