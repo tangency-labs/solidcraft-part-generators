@@ -496,7 +496,7 @@
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.1.4",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -549,8 +549,8 @@
     }
    ],
    "path": "vendors/hiwin/qw/guideway",
-   "level": "Reviewed",
-   "sources_hash": "sha256:0afdd145903f78c222ee641e1f5caa3e06f18e445d9c13be0775cbe26bf792ed"
+   "level": "Checked",
+   "sources_hash": "sha256:dddfd89be83102fdb6a2220de225d22de707431bbcce2ae7c5d4203df1050635"
   },
   {
    "id": "hiwin.rg.guideway",
@@ -664,7 +664,7 @@
   {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
-   "version": "0.1.6",
+   "version": "0.1.7",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -750,8 +750,8 @@
     }
    ],
    "path": "vendors/hiwin/we/guideway",
-   "level": "Reviewed",
-   "sources_hash": "sha256:651065d25430b9d9f4ee2d72dd090da7984419b8dddee8e56e66ae6c0e0ec619"
+   "level": "Checked",
+   "sources_hash": "sha256:fa873db7dc40766af5f7a02a52147491a4fb63a99696cde782fa622172a40560"
   },
   {
    "id": "ldo.mgn.rail-set",
