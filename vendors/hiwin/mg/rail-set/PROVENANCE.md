@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (spec check not passing / missing on 0.69.1 for: MGW2C1R100Z0CM, MGW3C1R100Z0CM, MGW3H2R100Z0CM, MGW7C1R110Z0C, MGW7H1R110Z0C, MGW9C1R170ZFC, MGW9H1R140Z0C, MGW12C1R190Z0C, MGW12H2R310Z0C, MGW12H2R310Z0C-caps, MGW14C1R150Z0C, MGW14H1R150Z1P-caps, MGW15C2R270Z0C, MGW15C2R270Z0C-caps, MGW15H1R230Z1HM, MGW7C1R40Z0C)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -98,7 +98,7 @@ Sources hash: `sha256:b04a7de97964b04d437e1e60f3c5293790c96dc0d2abd1ca36f19971ce
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 35.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (11 rows agree, 2 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 48, 49, 50, 51, 52, 53, 54, 55, 56, 57.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (21 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
