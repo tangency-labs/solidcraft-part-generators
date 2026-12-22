@@ -1,6 +1,6 @@
 # MISUMI shaft holders
 
-`misumi.shf.shaft-holder` 0.1.2 models SHST T-shaped slit supports and SHWT
+`misumi.shf.shaft-holder` 0.1.3 models SHST T-shaped slit supports and SHWT
 side-slit supports from the MISUMI 2019 US catalog, pages 307–308.
 Catalog dimensions independently re-read by an AI review. Not made, endorsed or checked by MISUMI.
 
@@ -42,8 +42,7 @@ depths extending below stock have no blind floor and remain GAPs.
 `codes.txt` is a deterministic representative geometry sample. Offline tests
 compare the reader-table mirror and checker over every printed ordering
 combination and every 0.1 mm configurable height, without building geometry.
-Geometry checks, public proof rendering and the preview remain to be run in CI
-or on a machine with SolidCraft. Proof hooks use the catalog front schematics;
+CI builds the parts and runs the geometry checks. No public drawing overlay is published. Proof hooks use the catalog front schematics;
 scale ratio and half-stroke uncertainty are reported for each requested size.
 
 ## Gaps and out of scope

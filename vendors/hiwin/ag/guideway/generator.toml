@@ -1,6 +1,6 @@
 id = "hiwin.ag.guideway"
 name = "HIWIN AG angle linear guideway"
-version = "0.1.9"
+version = "0.1.10"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "AG25H2R460/R460Z0PII"
@@ -30,7 +30,7 @@ load_type = { choices = ["C", "H"] }
 preload = { choices = ["Z0", "ZA", "ZB"] }
 
 [guarantee]
-not_guaranteed = [
+not_guaranteed = ["The two half-round notches on the right block side wall in each p.210 2x2-hole view are omitted; each measures about 0.55 mm deep and 1.45 mm high, with 5.0 mm center spacing. They are not shown in the 2x5-hole views. Measured from the drawing; not printed dimensions. No separate AG30 drawing establishes their size.",
   "Rail side profile, ball grooves and the block's rail channel are read from the p.210 drawing (drawn-only, 0.27 mm); AG30 is the AG25 profile scaled to the AG30 WR and HR. The relief notch in the AG25 and AG30 rail base is not modeled.",
   "End caps (outline and height), their center tabs, screws, end ports and grease nipples are appearance, approximate; only the positions and sizes the table prints (L, L2, C3, K1, K2, H2, H3, G) are checked.",
   "Spacing between blocks on a grid, and so between parallel rails, is a layout choice; the catalog leaves it to the machine.",

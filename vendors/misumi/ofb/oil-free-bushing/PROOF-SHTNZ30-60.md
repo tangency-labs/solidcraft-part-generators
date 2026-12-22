@@ -38,7 +38,7 @@ Section of the inserted part: area 1315.057 mm², Iu 500814.2 mm⁴, Iv 231230.5
 2. Front artwork x/y scale ratio: 1.097557. Half-stroke uncertainty: 0.366217 mm. No drawn-only feature value or back-solve is inferred.
 3. Section X=0 is the existing flange front face. Printed flange end treatments are checked from exact model edges. A front section cannot validate axial extents.
 4. No independent mass or density is published in the p.450 dimension tables; no mass check or assumed density.
-5. Native section extraction and rendered overlays require CI validation. No public proof is claimed by this hook alone.
+5. No drawing match is claimed: the overlay is diagnostic only.
 
 ## The generator's spec check on the inserted part (35 of 35 pass, 1 declared gaps)
 
