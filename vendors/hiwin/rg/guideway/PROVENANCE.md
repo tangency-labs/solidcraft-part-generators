@@ -69,7 +69,7 @@ Sources hash: `sha256:79bc95fb78778a385b19d48353d19753382246dfe4bc5441a63c7d5d22
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 27007 of 27007 dimension rows match, over 190 codes.
+   - SolidCraft 0.69.1: 29148 of 29148 dimension rows match, over 190 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -78,39 +78,39 @@ Sources hash: `sha256:79bc95fb78778a385b19d48353d19753382246dfe4bc5441a63c7d5d22
    | `RGH15CA+DD` | - | 59/59 | `checks/0.69.1/RGH15CA_DD.txt` |
    | `RGH15CA+KK` | - | 59/59 | `checks/0.69.1/RGH15CA_KK.txt` |
    | `RGH15CA+ZZ` | - | 59/59 | `checks/0.69.1/RGH15CA_ZZ.txt` |
-   | `RGH15CA1R340ZAP` | - | 145/145 | `checks/0.69.1/RGH15CA1R340ZAP.txt` |
-   | `RGH15CA3R340ZAP` | - | 259/259 | `checks/0.69.1/RGH15CA3R340ZAP.txt` |
+   | `RGH15CA1R340ZAP` | - | 149/149 | `checks/0.69.1/RGH15CA1R340ZAP.txt` |
+   | `RGH15CA3R340ZAP` | - | 271/271 | `checks/0.69.1/RGH15CA3R340ZAP.txt` |
    | `RGH20CA` | - | 59/59 | `checks/0.69.1/RGH20CA.txt` |
    | `RGH20CA+DD` | - | 59/59 | `checks/0.69.1/RGH20CA_DD.txt` |
    | `RGH20CA+KK` | - | 59/59 | `checks/0.69.1/RGH20CA_KK.txt` |
    | `RGH20CA+ZZ` | - | 59/59 | `checks/0.69.1/RGH20CA_ZZ.txt` |
-   | `RGH20CA1R340ZAP+ZZ` | - | 145/145 | `checks/0.69.1/RGH20CA1R340ZAP_ZZ.txt` |
+   | `RGH20CA1R340ZAP+ZZ` | - | 149/149 | `checks/0.69.1/RGH20CA1R340ZAP_ZZ.txt` |
    | `RGH20HA` | - | 59/59 | `checks/0.69.1/RGH20HA.txt` |
    | `RGH20HA+DD` | - | 59/59 | `checks/0.69.1/RGH20HA_DD.txt` |
    | `RGH20HA+KK` | - | 59/59 | `checks/0.69.1/RGH20HA_KK.txt` |
    | `RGH20HA+ZZ` | - | 59/59 | `checks/0.69.1/RGH20HA_ZZ.txt` |
-   | `RGH20HA2R1000ZAH` | - | 356/356 | `checks/0.69.1/RGH20HA2R1000ZAH.txt` |
-   | `RGH20HA3R1000ZAHV` | - | 413/413 | `checks/0.69.1/RGH20HA3R1000ZAHV.txt` |
+   | `RGH20HA2R1000ZAH` | - | 364/364 | `checks/0.69.1/RGH20HA2R1000ZAH.txt` |
+   | `RGH20HA3R1000ZAHV` | - | 425/425 | `checks/0.69.1/RGH20HA3R1000ZAHV.txt` |
    | `RGH25CA` | - | 59/59 | `checks/0.69.1/RGH25CA.txt` |
    | `RGH25CA+DD` | - | 59/59 | `checks/0.69.1/RGH25CA_DD.txt` |
    | `RGH25CA+DD/E2` | - | 59/59 | `checks/0.69.1/RGH25CA_DD_E2.txt` |
    | `RGH25CA+E2` | - | 59/59 | `checks/0.69.1/RGH25CA_E2.txt` |
    | `RGH25CA+KK` | - | 59/59 | `checks/0.69.1/RGH25CA_KK.txt` |
    | `RGH25CA+ZZ` | - | 59/59 | `checks/0.69.1/RGH25CA_ZZ.txt` |
-   | `RGH25CA1R1035.5Z0+ZZ/E2+RC` | - | 313/313 | `checks/0.69.1/RGH25CA1R1035.5Z0_ZZ_E2_RC.txt` |
-   | `RGH25CA1R1063.5Z0UPIV+ZZ/E2+RC` | - | 320/320 | `checks/0.69.1/RGH25CA1R1063.5Z0UPIV_ZZ_E2_RC.txt` |
-   | `RGH25CA1R1105.5ZB+KK/E2+RC` | - | 327/327 | `checks/0.69.1/RGH25CA1R1105.5ZB_KK_E2_RC.txt` |
-   | `RGH25CA1R160` | - | 103/103 | `checks/0.69.1/RGH25CA1R160.txt` |
-   | `RGH25CA1R4000` | - | 999/999 | `checks/0.69.1/RGH25CA1R4000.txt` |
-   | `RGH25CA1R640Z0H` | - | 215/215 | `checks/0.69.1/RGH25CA1R640Z0H.txt` |
-   | `RGH25CA2R1007.5Z0HII+ZZ/E2+RC` | - | 363/363 | `checks/0.69.1/RGH25CA2R1007.5Z0HII_ZZ_E2_RC.txt` |
-   | `RGH25CA2R1077.5ZBHII+KK/E2+RC` | - | 377/377 | `checks/0.69.1/RGH25CA2R1077.5ZBHII_KK_E2_RC.txt` |
-   | `RGH25CA3R1000ZBPII` | - | 413/413 | `checks/0.69.1/RGH25CA3R1000ZBPII.txt` |
-   | `RGH25CA3R1049.5ZBPII+KK/E2+RC` | - | 427/427 | `checks/0.69.1/RGH25CA3R1049.5ZBPII_KK_E2_RC.txt` |
-   | `RGH25CA3R1119.5Z0PII+ZZ/E2+RC` | - | 448/448 | `checks/0.69.1/RGH25CA3R1119.5Z0PII_ZZ_E2_RC.txt` |
-   | `RGH25CA4R1021.5ZBSPIII+KK/E2+RC` | - | 484/484 | `checks/0.69.1/RGH25CA4R1021.5ZBSPIII_KK_E2_RC.txt` |
-   | `RGH25CA4R1091.5Z0SPIV+ZZ/E2+RC` | - | 498/498 | `checks/0.69.1/RGH25CA4R1091.5Z0SPIV_ZZ_E2_RC.txt` |
-   | `RGH25CA4R4000ZAP` | - | 1170/1170 | `checks/0.69.1/RGH25CA4R4000ZAP.txt` |
+   | `RGH25CA1R1035.5Z0+ZZ/E2+RC` | - | 317/317 | `checks/0.69.1/RGH25CA1R1035.5Z0_ZZ_E2_RC.txt` |
+   | `RGH25CA1R1063.5Z0UPIV+ZZ/E2+RC` | - | 324/324 | `checks/0.69.1/RGH25CA1R1063.5Z0UPIV_ZZ_E2_RC.txt` |
+   | `RGH25CA1R1105.5ZB+KK/E2+RC` | - | 331/331 | `checks/0.69.1/RGH25CA1R1105.5ZB_KK_E2_RC.txt` |
+   | `RGH25CA1R160` | - | 107/107 | `checks/0.69.1/RGH25CA1R160.txt` |
+   | `RGH25CA1R4000` | - | 1003/1003 | `checks/0.69.1/RGH25CA1R4000.txt` |
+   | `RGH25CA1R640Z0H` | - | 219/219 | `checks/0.69.1/RGH25CA1R640Z0H.txt` |
+   | `RGH25CA2R1007.5Z0HII+ZZ/E2+RC` | - | 371/371 | `checks/0.69.1/RGH25CA2R1007.5Z0HII_ZZ_E2_RC.txt` |
+   | `RGH25CA2R1077.5ZBHII+KK/E2+RC` | - | 385/385 | `checks/0.69.1/RGH25CA2R1077.5ZBHII_KK_E2_RC.txt` |
+   | `RGH25CA3R1000ZBPII` | - | 425/425 | `checks/0.69.1/RGH25CA3R1000ZBPII.txt` |
+   | `RGH25CA3R1049.5ZBPII+KK/E2+RC` | - | 439/439 | `checks/0.69.1/RGH25CA3R1049.5ZBPII_KK_E2_RC.txt` |
+   | `RGH25CA3R1119.5Z0PII+ZZ/E2+RC` | - | 460/460 | `checks/0.69.1/RGH25CA3R1119.5Z0PII_ZZ_E2_RC.txt` |
+   | `RGH25CA4R1021.5ZBSPIII+KK/E2+RC` | - | 500/500 | `checks/0.69.1/RGH25CA4R1021.5ZBSPIII_KK_E2_RC.txt` |
+   | `RGH25CA4R1091.5Z0SPIV+ZZ/E2+RC` | - | 514/514 | `checks/0.69.1/RGH25CA4R1091.5Z0SPIV_ZZ_E2_RC.txt` |
+   | `RGH25CA4R4000ZAP` | - | 1186/1186 | `checks/0.69.1/RGH25CA4R4000ZAP.txt` |
    | `RGH25CAZ0H+DD/E2` | - | 59/59 | `checks/0.69.1/RGH25CAZ0H_DD_E2.txt` |
    | `RGH25CAZ0H+E2` | - | 59/59 | `checks/0.69.1/RGH25CAZ0H_E2.txt` |
    | `RGH25CAZAP+DD/E2` | - | 59/59 | `checks/0.69.1/RGH25CAZAP_DD_E2.txt` |
@@ -127,13 +127,13 @@ Sources hash: `sha256:79bc95fb78778a385b19d48353d19753382246dfe4bc5441a63c7d5d22
    | `RGH30HA+DD` | - | 59/59 | `checks/0.69.1/RGH30HA_DD.txt` |
    | `RGH30HA+KK` | - | 59/59 | `checks/0.69.1/RGH30HA_KK.txt` |
    | `RGH30HA+ZZ` | - | 59/59 | `checks/0.69.1/RGH30HA_ZZ.txt` |
-   | `RGH30HA1R1000ZBP` | - | 243/243 | `checks/0.69.1/RGH30HA1R1000ZBP.txt` |
-   | `RGH30HA4R2000ZBPX` | - | 589/589 | `checks/0.69.1/RGH30HA4R2000ZBPX.txt` |
+   | `RGH30HA1R1000ZBP` | - | 247/247 | `checks/0.69.1/RGH30HA1R1000ZBP.txt` |
+   | `RGH30HA4R2000ZBPX` | - | 605/605 | `checks/0.69.1/RGH30HA4R2000ZBPX.txt` |
    | `RGH35CA` | - | 59/59 | `checks/0.69.1/RGH35CA.txt` |
    | `RGH35CA+DD` | - | 59/59 | `checks/0.69.1/RGH35CA_DD.txt` |
    | `RGH35CA+KK` | - | 59/59 | `checks/0.69.1/RGH35CA_KK.txt` |
    | `RGH35CA+ZZ` | - | 59/59 | `checks/0.69.1/RGH35CA_ZZ.txt` |
-   | `RGH35CA2R840ZAUP` | - | 272/272 | `checks/0.69.1/RGH35CA2R840ZAUP.txt` |
+   | `RGH35CA2R840ZAUP` | - | 280/280 | `checks/0.69.1/RGH35CA2R840ZAUP.txt` |
    | `RGH35HA` | - | 59/59 | `checks/0.69.1/RGH35HA.txt` |
    | `RGH35HA+DD` | - | 59/59 | `checks/0.69.1/RGH35HA_DD.txt` |
    | `RGH35HA+KK` | - | 59/59 | `checks/0.69.1/RGH35HA_KK.txt` |
@@ -142,18 +142,18 @@ Sources hash: `sha256:79bc95fb78778a385b19d48353d19753382246dfe4bc5441a63c7d5d22
    | `RGH45CA+DD` | - | 59/59 | `checks/0.69.1/RGH45CA_DD.txt` |
    | `RGH45CA+KK` | - | 59/59 | `checks/0.69.1/RGH45CA_KK.txt` |
    | `RGH45CA+ZZ` | - | 59/59 | `checks/0.69.1/RGH45CA_ZZ.txt` |
-   | `RGH45CA1R570ZAP+KK/E2+RC` | - | 145/145 | `checks/0.69.1/RGH45CA1R570ZAP_KK_E2_RC.txt` |
-   | `RGH45CA4R1500ZBP` | - | 442/442 | `checks/0.69.1/RGH45CA4R1500ZBP.txt` |
+   | `RGH45CA1R570ZAP+KK/E2+RC` | - | 149/149 | `checks/0.69.1/RGH45CA1R570ZAP_KK_E2_RC.txt` |
+   | `RGH45CA4R1500ZBP` | - | 458/458 | `checks/0.69.1/RGH45CA4R1500ZBP.txt` |
    | `RGH45HA` | - | 59/59 | `checks/0.69.1/RGH45HA.txt` |
    | `RGH45HA+DD` | - | 59/59 | `checks/0.69.1/RGH45HA_DD.txt` |
    | `RGH45HA+KK` | - | 59/59 | `checks/0.69.1/RGH45HA_KK.txt` |
    | `RGH45HA+ZZ` | - | 59/59 | `checks/0.69.1/RGH45HA_ZZ.txt` |
-   | `RGH45HA1R885ZBSP` | - | 187/187 | `checks/0.69.1/RGH45HA1R885ZBSP.txt` |
+   | `RGH45HA1R885ZBSP` | - | 191/191 | `checks/0.69.1/RGH45HA1R885ZBSP.txt` |
    | `RGH55CA` | - | 59/59 | `checks/0.69.1/RGH55CA.txt` |
    | `RGH55CA+DD` | - | 59/59 | `checks/0.69.1/RGH55CA_DD.txt` |
    | `RGH55CA+KK` | - | 59/59 | `checks/0.69.1/RGH55CA_KK.txt` |
    | `RGH55CA+ZZ` | - | 59/59 | `checks/0.69.1/RGH55CA_ZZ.txt` |
-   | `RGH55CA1R780ZAP` | - | 159/159 | `checks/0.69.1/RGH55CA1R780ZAP.txt` |
+   | `RGH55CA1R780ZAP` | - | 163/163 | `checks/0.69.1/RGH55CA1R780ZAP.txt` |
    | `RGH55HA` | - | 59/59 | `checks/0.69.1/RGH55HA.txt` |
    | `RGH55HA+DD` | - | 59/59 | `checks/0.69.1/RGH55HA_DD.txt` |
    | `RGH55HA+KK` | - | 59/59 | `checks/0.69.1/RGH55HA_KK.txt` |
@@ -166,104 +166,104 @@ Sources hash: `sha256:79bc95fb78778a385b19d48353d19753382246dfe4bc5441a63c7d5d22
    | `RGH65HA+DD` | - | 59/59 | `checks/0.69.1/RGH65HA_DD.txt` |
    | `RGH65HA+KK` | - | 59/59 | `checks/0.69.1/RGH65HA_KK.txt` |
    | `RGH65HA+ZZ` | - | 59/59 | `checks/0.69.1/RGH65HA_ZZ.txt` |
-   | `RGH65HA1R1270ZAP` | - | 187/187 | `checks/0.69.1/RGH65HA1R1270ZAP.txt` |
-   | `RGR15R1000` | - | 242/242 | `checks/0.69.1/RGR15R1000.txt` |
-   | `RGR15R160` | - | 46/46 | `checks/0.69.1/RGR15R160.txt` |
-   | `RGR20R1000` | - | 242/242 | `checks/0.69.1/RGR20R1000.txt` |
-   | `RGR20R640H+RC` | - | 158/158 | `checks/0.69.1/RGR20R640H_RC.txt` |
-   | `RGR25R100` | - | 32/32 | `checks/0.69.1/RGR25R100.txt` |
-   | `RGR25R1000` | - | 242/242 | `checks/0.69.1/RGR25R1000.txt` |
-   | `RGR25R1010` | - | 249/249 | `checks/0.69.1/RGR25R1010.txt` |
-   | `RGR25R4000` | - | 942/942 | `checks/0.69.1/RGR25R4000.txt` |
-   | `RGR25R990` | - | 242/242 | `checks/0.69.1/RGR25R990.txt` |
-   | `RGR25R995` | - | 249/249 | `checks/0.69.1/RGR25R995.txt` |
-   | `RGR30R1000` | - | 186/186 | `checks/0.69.1/RGR30R1000.txt` |
-   | `RGR30R1020` | - | 193/193 | `checks/0.69.1/RGR30R1020.txt` |
-   | `RGR35R1000` | - | 186/186 | `checks/0.69.1/RGR35R1000.txt` |
-   | `RGR35R1000H` | - | 186/186 | `checks/0.69.1/RGR35R1000H.txt` |
-   | `RGR45R1000` | - | 151/151 | `checks/0.69.1/RGR45R1000.txt` |
-   | `RGR45R3982.5` | - | 543/543 | `checks/0.69.1/RGR45R3982.5.txt` |
-   | `RGR45R570P` | - | 88/88 | `checks/0.69.1/RGR45R570P.txt` |
-   | `RGR55R1000` | - | 130/130 | `checks/0.69.1/RGR55R1000.txt` |
-   | `RGR55R780` | - | 102/102 | `checks/0.69.1/RGR55R780.txt` |
-   | `RGR65R1000` | - | 109/109 | `checks/0.69.1/RGR65R1000.txt` |
-   | `RGR65R1270P` | - | 130/130 | `checks/0.69.1/RGR65R1270P.txt` |
-   | `RGW15CC` | - | 61/61 | `checks/0.69.1/RGW15CC.txt` |
-   | `RGW15CC+DD` | - | 61/61 | `checks/0.69.1/RGW15CC_DD.txt` |
-   | `RGW15CC+KK` | - | 61/61 | `checks/0.69.1/RGW15CC_KK.txt` |
-   | `RGW15CC+ZZ` | - | 61/61 | `checks/0.69.1/RGW15CC_ZZ.txt` |
-   | `RGW15CC1R160ZAP` | - | 105/105 | `checks/0.69.1/RGW15CC1R160ZAP.txt` |
-   | `RGW20CC` | - | 61/61 | `checks/0.69.1/RGW20CC.txt` |
-   | `RGW20CC+DD` | - | 61/61 | `checks/0.69.1/RGW20CC_DD.txt` |
-   | `RGW20CC+KK` | - | 61/61 | `checks/0.69.1/RGW20CC_KK.txt` |
-   | `RGW20CC+ZZ` | - | 61/61 | `checks/0.69.1/RGW20CC_ZZ.txt` |
-   | `RGW20HC` | - | 61/61 | `checks/0.69.1/RGW20HC.txt` |
-   | `RGW20HC+DD` | - | 61/61 | `checks/0.69.1/RGW20HC_DD.txt` |
-   | `RGW20HC+KK` | - | 61/61 | `checks/0.69.1/RGW20HC_KK.txt` |
-   | `RGW20HC+ZZ` | - | 61/61 | `checks/0.69.1/RGW20HC_ZZ.txt` |
-   | `RGW20HC2R820ZBP` | - | 318/318 | `checks/0.69.1/RGW20HC2R820ZBP.txt` |
-   | `RGW25CC` | - | 61/61 | `checks/0.69.1/RGW25CC.txt` |
-   | `RGW25CC+DD` | - | 61/61 | `checks/0.69.1/RGW25CC_DD.txt` |
-   | `RGW25CC+KK` | - | 61/61 | `checks/0.69.1/RGW25CC_KK.txt` |
-   | `RGW25CC+ZZ` | - | 61/61 | `checks/0.69.1/RGW25CC_ZZ.txt` |
-   | `RGW25CC1R160` | - | 105/105 | `checks/0.69.1/RGW25CC1R160.txt` |
-   | `RGW25CC1R4000` | - | 1001/1001 | `checks/0.69.1/RGW25CC1R4000.txt` |
-   | `RGW25CC1R640ZAP+DD` | - | 217/217 | `checks/0.69.1/RGW25CC1R640ZAP_DD.txt` |
-   | `RGW25CC2R640ZAH` | - | 276/276 | `checks/0.69.1/RGW25CC2R640ZAH.txt` |
-   | `RGW25CC3R1000ZAPII` | - | 419/419 | `checks/0.69.1/RGW25CC3R1000ZAPII.txt` |
-   | `RGW25HC` | - | 61/61 | `checks/0.69.1/RGW25HC.txt` |
-   | `RGW25HC+DD` | - | 61/61 | `checks/0.69.1/RGW25HC_DD.txt` |
-   | `RGW25HC+KK` | - | 61/61 | `checks/0.69.1/RGW25HC_KK.txt` |
-   | `RGW25HC+ZZ` | - | 61/61 | `checks/0.69.1/RGW25HC_ZZ.txt` |
-   | `RGW30CC` | - | 61/61 | `checks/0.69.1/RGW30CC.txt` |
-   | `RGW30CC+DD` | - | 61/61 | `checks/0.69.1/RGW30CC_DD.txt` |
-   | `RGW30CC+KK` | - | 61/61 | `checks/0.69.1/RGW30CC_KK.txt` |
-   | `RGW30CC+ZZ` | - | 61/61 | `checks/0.69.1/RGW30CC_ZZ.txt` |
-   | `RGW30HC` | - | 61/61 | `checks/0.69.1/RGW30HC.txt` |
-   | `RGW30HC+DD` | - | 61/61 | `checks/0.69.1/RGW30HC_DD.txt` |
-   | `RGW30HC+KK` | - | 61/61 | `checks/0.69.1/RGW30HC_KK.txt` |
-   | `RGW30HC+ZZ` | - | 61/61 | `checks/0.69.1/RGW30HC_ZZ.txt` |
-   | `RGW30HC1R760ZAP` | - | 203/203 | `checks/0.69.1/RGW30HC1R760ZAP.txt` |
-   | `RGW35CC` | - | 61/61 | `checks/0.69.1/RGW35CC.txt` |
-   | `RGW35CC+DD` | - | 61/61 | `checks/0.69.1/RGW35CC_DD.txt` |
-   | `RGW35CC+KK` | - | 61/61 | `checks/0.69.1/RGW35CC_KK.txt` |
-   | `RGW35CC+ZZ` | - | 61/61 | `checks/0.69.1/RGW35CC_ZZ.txt` |
-   | `RGW35CC1R840ZAP` | - | 217/217 | `checks/0.69.1/RGW35CC1R840ZAP.txt` |
-   | `RGW35CC2R400` | - | 199/199 | `checks/0.69.1/RGW35CC2R400.txt` |
-   | `RGW35CC3R1000ZAP+DD` | - | 363/363 | `checks/0.69.1/RGW35CC3R1000ZAP_DD.txt` |
-   | `RGW35HC` | - | 61/61 | `checks/0.69.1/RGW35HC.txt` |
-   | `RGW35HC+DD` | - | 61/61 | `checks/0.69.1/RGW35HC_DD.txt` |
-   | `RGW35HC+KK` | - | 61/61 | `checks/0.69.1/RGW35HC_KK.txt` |
-   | `RGW35HC+ZZ` | - | 61/61 | `checks/0.69.1/RGW35HC_ZZ.txt` |
-   | `RGW45CC` | - | 61/61 | `checks/0.69.1/RGW45CC.txt` |
-   | `RGW45CC+DD` | - | 61/61 | `checks/0.69.1/RGW45CC_DD.txt` |
-   | `RGW45CC+KK` | - | 61/61 | `checks/0.69.1/RGW45CC_KK.txt` |
-   | `RGW45CC+ZZ` | - | 61/61 | `checks/0.69.1/RGW45CC_ZZ.txt` |
-   | `RGW45HC` | - | 61/61 | `checks/0.69.1/RGW45HC.txt` |
-   | `RGW45HC+DD` | - | 61/61 | `checks/0.69.1/RGW45HC_DD.txt` |
-   | `RGW45HC+KK` | - | 61/61 | `checks/0.69.1/RGW45HC_KK.txt` |
-   | `RGW45HC+ZZ` | - | 61/61 | `checks/0.69.1/RGW45HC_ZZ.txt` |
-   | `RGW45HC1R1200ZAP` | - | 231/231 | `checks/0.69.1/RGW45HC1R1200ZAP.txt` |
-   | `RGW55CC` | - | 61/61 | `checks/0.69.1/RGW55CC.txt` |
-   | `RGW55CC+DD` | - | 61/61 | `checks/0.69.1/RGW55CC_DD.txt` |
-   | `RGW55CC+KK` | - | 61/61 | `checks/0.69.1/RGW55CC_KK.txt` |
-   | `RGW55CC+ZZ` | - | 61/61 | `checks/0.69.1/RGW55CC_ZZ.txt` |
-   | `RGW55CC1R780ZAP` | - | 161/161 | `checks/0.69.1/RGW55CC1R780ZAP.txt` |
-   | `RGW55HC` | - | 61/61 | `checks/0.69.1/RGW55HC.txt` |
-   | `RGW55HC+DD` | - | 61/61 | `checks/0.69.1/RGW55HC_DD.txt` |
-   | `RGW55HC+KK` | - | 61/61 | `checks/0.69.1/RGW55HC_KK.txt` |
-   | `RGW55HC+ZZ` | - | 61/61 | `checks/0.69.1/RGW55HC_ZZ.txt` |
-   | `RGW65CC` | - | 61/61 | `checks/0.69.1/RGW65CC.txt` |
-   | `RGW65CC+DD` | - | 61/61 | `checks/0.69.1/RGW65CC_DD.txt` |
-   | `RGW65CC+KK` | - | 61/61 | `checks/0.69.1/RGW65CC_KK.txt` |
-   | `RGW65CC+ZZ` | - | 61/61 | `checks/0.69.1/RGW65CC_ZZ.txt` |
-   | `RGW65HC` | - | 61/61 | `checks/0.69.1/RGW65HC.txt` |
-   | `RGW65HC+DD` | - | 61/61 | `checks/0.69.1/RGW65HC_DD.txt` |
-   | `RGW65HC+KK` | - | 61/61 | `checks/0.69.1/RGW65HC_KK.txt` |
-   | `RGW65HC+ZZ` | - | 61/61 | `checks/0.69.1/RGW65HC_ZZ.txt` |
-   | `RGW65HC1R1270ZAP` | - | 189/189 | `checks/0.69.1/RGW65HC1R1270ZAP.txt` |
-   | `RGW65HC4R1270ZAP` | - | 366/366 | `checks/0.69.1/RGW65HC4R1270ZAP.txt` |
-   | `RGW65HC4R2000ZBP` | - | 436/436 | `checks/0.69.1/RGW65HC4R2000ZBP.txt` |
+   | `RGH65HA1R1270ZAP` | - | 191/191 | `checks/0.69.1/RGH65HA1R1270ZAP.txt` |
+   | `RGR15R1000` | - | 243/243 | `checks/0.69.1/RGR15R1000.txt` |
+   | `RGR15R160` | - | 47/47 | `checks/0.69.1/RGR15R160.txt` |
+   | `RGR20R1000` | - | 243/243 | `checks/0.69.1/RGR20R1000.txt` |
+   | `RGR20R640H+RC` | - | 159/159 | `checks/0.69.1/RGR20R640H_RC.txt` |
+   | `RGR25R100` | - | 33/33 | `checks/0.69.1/RGR25R100.txt` |
+   | `RGR25R1000` | - | 243/243 | `checks/0.69.1/RGR25R1000.txt` |
+   | `RGR25R1010` | - | 250/250 | `checks/0.69.1/RGR25R1010.txt` |
+   | `RGR25R4000` | - | 943/943 | `checks/0.69.1/RGR25R4000.txt` |
+   | `RGR25R990` | - | 243/243 | `checks/0.69.1/RGR25R990.txt` |
+   | `RGR25R995` | - | 250/250 | `checks/0.69.1/RGR25R995.txt` |
+   | `RGR30R1000` | - | 187/187 | `checks/0.69.1/RGR30R1000.txt` |
+   | `RGR30R1020` | - | 194/194 | `checks/0.69.1/RGR30R1020.txt` |
+   | `RGR35R1000` | - | 187/187 | `checks/0.69.1/RGR35R1000.txt` |
+   | `RGR35R1000H` | - | 187/187 | `checks/0.69.1/RGR35R1000H.txt` |
+   | `RGR45R1000` | - | 152/152 | `checks/0.69.1/RGR45R1000.txt` |
+   | `RGR45R3982.5` | - | 544/544 | `checks/0.69.1/RGR45R3982.5.txt` |
+   | `RGR45R570P` | - | 89/89 | `checks/0.69.1/RGR45R570P.txt` |
+   | `RGR55R1000` | - | 131/131 | `checks/0.69.1/RGR55R1000.txt` |
+   | `RGR55R780` | - | 103/103 | `checks/0.69.1/RGR55R780.txt` |
+   | `RGR65R1000` | - | 110/110 | `checks/0.69.1/RGR65R1000.txt` |
+   | `RGR65R1270P` | - | 131/131 | `checks/0.69.1/RGR65R1270P.txt` |
+   | `RGW15CC` | - | 81/81 | `checks/0.69.1/RGW15CC.txt` |
+   | `RGW15CC+DD` | - | 81/81 | `checks/0.69.1/RGW15CC_DD.txt` |
+   | `RGW15CC+KK` | - | 81/81 | `checks/0.69.1/RGW15CC_KK.txt` |
+   | `RGW15CC+ZZ` | - | 81/81 | `checks/0.69.1/RGW15CC_ZZ.txt` |
+   | `RGW15CC1R160ZAP` | - | 129/129 | `checks/0.69.1/RGW15CC1R160ZAP.txt` |
+   | `RGW20CC` | - | 81/81 | `checks/0.69.1/RGW20CC.txt` |
+   | `RGW20CC+DD` | - | 81/81 | `checks/0.69.1/RGW20CC_DD.txt` |
+   | `RGW20CC+KK` | - | 81/81 | `checks/0.69.1/RGW20CC_KK.txt` |
+   | `RGW20CC+ZZ` | - | 81/81 | `checks/0.69.1/RGW20CC_ZZ.txt` |
+   | `RGW20HC` | - | 81/81 | `checks/0.69.1/RGW20HC.txt` |
+   | `RGW20HC+DD` | - | 81/81 | `checks/0.69.1/RGW20HC_DD.txt` |
+   | `RGW20HC+KK` | - | 81/81 | `checks/0.69.1/RGW20HC_KK.txt` |
+   | `RGW20HC+ZZ` | - | 81/81 | `checks/0.69.1/RGW20HC_ZZ.txt` |
+   | `RGW20HC2R820ZBP` | - | 366/366 | `checks/0.69.1/RGW20HC2R820ZBP.txt` |
+   | `RGW25CC` | - | 81/81 | `checks/0.69.1/RGW25CC.txt` |
+   | `RGW25CC+DD` | - | 81/81 | `checks/0.69.1/RGW25CC_DD.txt` |
+   | `RGW25CC+KK` | - | 81/81 | `checks/0.69.1/RGW25CC_KK.txt` |
+   | `RGW25CC+ZZ` | - | 81/81 | `checks/0.69.1/RGW25CC_ZZ.txt` |
+   | `RGW25CC1R160` | - | 129/129 | `checks/0.69.1/RGW25CC1R160.txt` |
+   | `RGW25CC1R4000` | - | 1025/1025 | `checks/0.69.1/RGW25CC1R4000.txt` |
+   | `RGW25CC1R640ZAP+DD` | - | 241/241 | `checks/0.69.1/RGW25CC1R640ZAP_DD.txt` |
+   | `RGW25CC2R640ZAH` | - | 324/324 | `checks/0.69.1/RGW25CC2R640ZAH.txt` |
+   | `RGW25CC3R1000ZAPII` | - | 491/491 | `checks/0.69.1/RGW25CC3R1000ZAPII.txt` |
+   | `RGW25HC` | - | 81/81 | `checks/0.69.1/RGW25HC.txt` |
+   | `RGW25HC+DD` | - | 81/81 | `checks/0.69.1/RGW25HC_DD.txt` |
+   | `RGW25HC+KK` | - | 81/81 | `checks/0.69.1/RGW25HC_KK.txt` |
+   | `RGW25HC+ZZ` | - | 81/81 | `checks/0.69.1/RGW25HC_ZZ.txt` |
+   | `RGW30CC` | - | 81/81 | `checks/0.69.1/RGW30CC.txt` |
+   | `RGW30CC+DD` | - | 81/81 | `checks/0.69.1/RGW30CC_DD.txt` |
+   | `RGW30CC+KK` | - | 81/81 | `checks/0.69.1/RGW30CC_KK.txt` |
+   | `RGW30CC+ZZ` | - | 81/81 | `checks/0.69.1/RGW30CC_ZZ.txt` |
+   | `RGW30HC` | - | 81/81 | `checks/0.69.1/RGW30HC.txt` |
+   | `RGW30HC+DD` | - | 81/81 | `checks/0.69.1/RGW30HC_DD.txt` |
+   | `RGW30HC+KK` | - | 81/81 | `checks/0.69.1/RGW30HC_KK.txt` |
+   | `RGW30HC+ZZ` | - | 81/81 | `checks/0.69.1/RGW30HC_ZZ.txt` |
+   | `RGW30HC1R760ZAP` | - | 227/227 | `checks/0.69.1/RGW30HC1R760ZAP.txt` |
+   | `RGW35CC` | - | 81/81 | `checks/0.69.1/RGW35CC.txt` |
+   | `RGW35CC+DD` | - | 81/81 | `checks/0.69.1/RGW35CC_DD.txt` |
+   | `RGW35CC+KK` | - | 81/81 | `checks/0.69.1/RGW35CC_KK.txt` |
+   | `RGW35CC+ZZ` | - | 81/81 | `checks/0.69.1/RGW35CC_ZZ.txt` |
+   | `RGW35CC1R840ZAP` | - | 241/241 | `checks/0.69.1/RGW35CC1R840ZAP.txt` |
+   | `RGW35CC2R400` | - | 247/247 | `checks/0.69.1/RGW35CC2R400.txt` |
+   | `RGW35CC3R1000ZAP+DD` | - | 435/435 | `checks/0.69.1/RGW35CC3R1000ZAP_DD.txt` |
+   | `RGW35HC` | - | 81/81 | `checks/0.69.1/RGW35HC.txt` |
+   | `RGW35HC+DD` | - | 81/81 | `checks/0.69.1/RGW35HC_DD.txt` |
+   | `RGW35HC+KK` | - | 81/81 | `checks/0.69.1/RGW35HC_KK.txt` |
+   | `RGW35HC+ZZ` | - | 81/81 | `checks/0.69.1/RGW35HC_ZZ.txt` |
+   | `RGW45CC` | - | 81/81 | `checks/0.69.1/RGW45CC.txt` |
+   | `RGW45CC+DD` | - | 81/81 | `checks/0.69.1/RGW45CC_DD.txt` |
+   | `RGW45CC+KK` | - | 81/81 | `checks/0.69.1/RGW45CC_KK.txt` |
+   | `RGW45CC+ZZ` | - | 81/81 | `checks/0.69.1/RGW45CC_ZZ.txt` |
+   | `RGW45HC` | - | 81/81 | `checks/0.69.1/RGW45HC.txt` |
+   | `RGW45HC+DD` | - | 81/81 | `checks/0.69.1/RGW45HC_DD.txt` |
+   | `RGW45HC+KK` | - | 81/81 | `checks/0.69.1/RGW45HC_KK.txt` |
+   | `RGW45HC+ZZ` | - | 81/81 | `checks/0.69.1/RGW45HC_ZZ.txt` |
+   | `RGW45HC1R1200ZAP` | - | 255/255 | `checks/0.69.1/RGW45HC1R1200ZAP.txt` |
+   | `RGW55CC` | - | 81/81 | `checks/0.69.1/RGW55CC.txt` |
+   | `RGW55CC+DD` | - | 81/81 | `checks/0.69.1/RGW55CC_DD.txt` |
+   | `RGW55CC+KK` | - | 81/81 | `checks/0.69.1/RGW55CC_KK.txt` |
+   | `RGW55CC+ZZ` | - | 81/81 | `checks/0.69.1/RGW55CC_ZZ.txt` |
+   | `RGW55CC1R780ZAP` | - | 185/185 | `checks/0.69.1/RGW55CC1R780ZAP.txt` |
+   | `RGW55HC` | - | 81/81 | `checks/0.69.1/RGW55HC.txt` |
+   | `RGW55HC+DD` | - | 81/81 | `checks/0.69.1/RGW55HC_DD.txt` |
+   | `RGW55HC+KK` | - | 81/81 | `checks/0.69.1/RGW55HC_KK.txt` |
+   | `RGW55HC+ZZ` | - | 81/81 | `checks/0.69.1/RGW55HC_ZZ.txt` |
+   | `RGW65CC` | - | 81/81 | `checks/0.69.1/RGW65CC.txt` |
+   | `RGW65CC+DD` | - | 81/81 | `checks/0.69.1/RGW65CC_DD.txt` |
+   | `RGW65CC+KK` | - | 81/81 | `checks/0.69.1/RGW65CC_KK.txt` |
+   | `RGW65CC+ZZ` | - | 81/81 | `checks/0.69.1/RGW65CC_ZZ.txt` |
+   | `RGW65HC` | - | 81/81 | `checks/0.69.1/RGW65HC.txt` |
+   | `RGW65HC+DD` | - | 81/81 | `checks/0.69.1/RGW65HC_DD.txt` |
+   | `RGW65HC+KK` | - | 81/81 | `checks/0.69.1/RGW65HC_KK.txt` |
+   | `RGW65HC+ZZ` | - | 81/81 | `checks/0.69.1/RGW65HC_ZZ.txt` |
+   | `RGW65HC1R1270ZAP` | - | 213/213 | `checks/0.69.1/RGW65HC1R1270ZAP.txt` |
+   | `RGW65HC4R1270ZAP` | - | 462/462 | `checks/0.69.1/RGW65HC4R1270ZAP.txt` |
+   | `RGW65HC4R2000ZBP` | - | 532/532 | `checks/0.69.1/RGW65HC4R2000ZBP.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 34.
 
