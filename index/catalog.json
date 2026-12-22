@@ -3608,6 +3608,63 @@
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
+  },
+  {
+   "id": "misumi.pln.precision-lock-nut",
+   "name": "MISUMI precision lock nuts (PLN and PLNY)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Precision lock nut",
+    "Bearing nut",
+    "Lock nut",
+    "Slotted round nut",
+    "PLN"
+   ],
+   "keywords": [
+    "nut",
+    "lock nut",
+    "precision lock nut",
+    "bearing nut",
+    "bearing lock nut",
+    "slotted nut",
+    "round nut",
+    "fine thread",
+    "set screw"
+   ],
+   "prefixes": [
+    "PLN",
+    "PLNY"
+   ],
+   "valid_codes": 28,
+   "matches": [
+    {
+     "id": "precision-lock-nut",
+     "generator": "precision-lock-nut",
+     "pattern": "^(?P<type>PLNY?)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "PLNY8",
+      "PLN20",
+      "PLN60"
+     ],
+     "negative_examples": [
+      "PLN",
+      "PLNM20",
+      "PLNY20-1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pln/precision-lock-nut",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8156c21ac69818124d5ec5747afb9dc70a5e0be196c4b96197d405dc5971ceb3"
   }
  ]
 }
