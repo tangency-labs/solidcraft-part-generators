@@ -122,7 +122,13 @@ Page 184 repeats those flats at Z=47.500 under H=48. Normalize horizontal
 coordinates by W=70 and depth by the corresponding printed H (steps.csv).
 CRGL's left wall is Y=-34.499494. Its upper transition runs from
 (-35,43.000331) to (-34.499890,42.500512). This is a local shoulder,
-independent of printed T=18; the reader retains T for the mounting holes.
+independent of printed T=12; the reader retains T for the mounting holes.
+(The T dimension line on p.184 is drawn about 18 mm long and ends at no
+edge of the block, so T is taken from the table, not the drawing.)
+On pp.183 and 184 only the left wall steps in. The right wall is drawn flush
+with W/2 down to the bottom chamfer, while the CRGH and CRGL models keep the
+approximate 0.007 W inset on that side (0.49 mm at size 35). CRGW follows its
+drawing.
 Normalize these drops by H=48 and the side inset by W=70.
 
 The p.183 rail perimeter has twin base flats between |Y|=3.7493 and 8.2497
