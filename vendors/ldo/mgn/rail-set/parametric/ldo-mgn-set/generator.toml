@@ -9,12 +9,12 @@ series = { type = "choice", values = ["SLR", "MGN"] }
 size = { type = "choice", values = ["7", "9", "12", "15"] }
 block_type = { type = "choice", values = ["C", "H"] }
 blocks = { type = "int", min = 0, max = 9 }
-rail_mm = { type = "int", min = 1, max = 9999 }
+rail_mm = { type = "int", min = 1, max = 99999 }
 preload = { type = "choice", values = ["Z0", "Z1", "Z2", "Z3"] }
 [[template]]
-pattern = '{series: SLR}{size}{block_type}\-[{blocks}R\-]{rail_mm}[{preload}]'
+pattern = '{series: SLR}[W:wide]{size}{block_type}\-[{blocks}R\-]{rail_mm}[{preload}]'
 [[template]]
-pattern = '{prefix}\-{series: SLR}{size}{block_type}\-[{blocks}R\-]{rail_mm}[{preload}]'
+pattern = '{prefix}\-{series: SLR}[W:wide]{size}{block_type}\-[{blocks}R\-]{rail_mm}[{preload}]'
 [[template]]
 pattern = '{prefix}\-{series: MGN}{size}{block_type}\-[{blocks}R\-]{rail_mm}[{preload}]'
 
