@@ -160,5 +160,5 @@ jobs:
         run: |
           tools/rebuild-check vendors/misumi/hnt/nut/parametric/hnt-nut --old-ref "$HNT_050" --code HNTT66 --refused-now
           tools/rebuild-check vendors/misumi/hblfs/bracket/parametric/hblfs-bracket --old-ref "$HBLFS_015" --code HBLFS6C --refused-now
-          tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-slit --old-ref "$SCS_010" --code SCS610 --refused-now
+          tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-counterbored --old-ref "$SCS_010" --code SCSG68 --refused-now
           tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-extrusion --old-ref "$HFS_0190" --code HFS52020-800 --refused-now
