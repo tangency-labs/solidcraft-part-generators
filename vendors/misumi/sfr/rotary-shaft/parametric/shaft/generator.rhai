@@ -1,6 +1,37 @@
 // D5 straight rotary shafts: MISUMI 2019 US catalog p.854, one row (D5) with the printed length range.
+fn whole(text) {                        // digits only, no leading zero
+    if text == "" || text.starts_with("0") { return false; }
+    for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
+    true
+}
+fn is_code(kind, rest) {                // rest: <size>-<length>, exactly as printed
+    let parts = rest.split("-");
+    if parts.len() != 2 { return false; }
+    if !whole(parts[1]) { return false; }
+    let key = "D" + parts[0];
+    if table("shafts", key, "l_min") == () { return false; }
+    let length = parts[1].parse_int();
+    if length < table("shafts", key, "l_min") || length > table("shafts", key, "l_max") { return false; }
+    true
+}
+fn suggest(kind, rest) {                // the code lacks a hyphen: names every real code with one more; always refuses
+    let names = "";
+    let last = "";
+    for i in 1..rest.len() {
+        let code = rest.sub_string(0, i);
+        code += "-" + rest.sub_string(i);
+        if !is_code(kind, code) { continue; }
+        if names != "" { names += ", "; }
+        names += last;
+        last = kind + code;
+    }
+    if last == "" { refuse("invalid", "`" + kind + rest + "` is not a MISUMI D5 straight rotary shafts ordering code"); }
+    if names != "" { names += " or "; }
+    refuse("invalid", kind + rest + ": did you mean " + names + last + "?");
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_string();
+    if fields.joined != () { suggest(typ, fields.joined.to_upper()); }
     let size = fields.size_code.to_string();
     let key = "D" + size;
     let page = table("shafts", key, "page").to_string();

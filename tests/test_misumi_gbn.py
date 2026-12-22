@@ -35,9 +35,12 @@ def reader(code):
     """Mirror generator.rhai from its generated tables only: (part number, row key, length)."""
     from runtime import fieldtemplate
     from runtime.table import read_csv
+    from tests import rhai_reader
     match = fieldtemplate.load(PKG).match(code)
     if match is None:
         raise ValueError('no template matches')
+    if match[0] > 0:             # the hyphen is missing: the refusal of the real generator.rhai
+        raise ValueError(rhai_reader.read(GEN, code)[1])
     f = match[1]
     belts = {r['key']: r for r in read_csv(PKG / 'tables/belts.csv')}
     widths = {r['key']: r for r in read_csv(PKG / 'tables/widths.csv')}

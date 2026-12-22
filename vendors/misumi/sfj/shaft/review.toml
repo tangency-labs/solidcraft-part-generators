@@ -1,3752 +1,3752 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
-author = "Generator implementation author"
-date = "2026-12-15"
-commit = "8d117f9d84a3b7f2a3fecbe3f15f076ee3d5f1bd"
-sources_hash = "sha256:b9f0aa1769781e9e5b27c7c18e7af7f03b0d53c6986137565f6fbafd249c801b"
-method = "Read seven supplied catalog spread images, checked text extracts, compared dimension and data cells, and re-derived stepped length maxima. No geometry builds; ISO 261 and ordering-code lookup evidence unavailable."
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+sources_hash = "sha256:507f9d5d28192478b35f12927fba21c5b285f2998c9a4616d41040b096953938"
+method = "Rendered the vector pages 202, 203, 204, 206, 208, 210, 211, 248 and 252 and read the page images: every ordering table, type table and drawing the rows cite. Typed the readings into a separate table and compared every value in data/ and every dimension row with it by script. Followed each dimension letter to its feature on the drawing. The dimension values are byte-identical to those of the earlier review; they were read again in full. The cited ISO page could not be fetched, so pp.2409 and 2431, which print the coarse pitches, replace it. No value changed; 29 citations did. Not verified: the ordering-code lookups in refusals.csv (no page is cited). No geometry was built."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "Compared D3 l_min = 10 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D3 l_min = 10 on p.202."
 
 [[row]]
 id = 2
 verdict = "agree"
-note = "Compared D3 l_max = 400 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D3 l_max = 400 on p.202."
 
 [[row]]
 id = 3
 verdict = "agree"
-note = "Compared D3 g6_upper = -0.002 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D3 g6_upper = -0.002 on p.202."
 
 [[row]]
 id = 4
 verdict = "agree"
-note = "Compared D3 g6_lower = -0.008 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D3 g6_lower = -0.008 on p.202."
 
 [[row]]
 id = 5
 verdict = "agree"
-note = "Compared D3 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D3 h5_upper = 0 on p.202."
 
 [[row]]
 id = 6
 verdict = "agree"
-note = "Compared D3 h5_lower = -0.004 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D3 h5_lower = -0.004 on p.202."
 
 [[row]]
 id = 7
 verdict = "agree"
-note = "Compared D3 c_max = 0.2 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D3 c_max = 0.2 on p.202."
 
 [[row]]
 id = 8
 verdict = "agree"
-note = "Compared D4 l_min = 10 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D4 l_min = 10 on p.202."
 
 [[row]]
 id = 9
 verdict = "agree"
-note = "Compared D4 l_max = 400 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D4 l_max = 400 on p.202."
 
 [[row]]
 id = 10
 verdict = "agree"
-note = "Compared D4 g6_upper = -0.004 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D4 g6_upper = -0.004 on p.202."
 
 [[row]]
 id = 11
 verdict = "agree"
-note = "Compared D4 g6_lower = -0.012 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D4 g6_lower = -0.012 on p.202."
 
 [[row]]
 id = 12
 verdict = "agree"
-note = "Compared D4 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D4 h5_upper = 0 on p.202."
 
 [[row]]
 id = 13
 verdict = "agree"
-note = "Compared D4 h5_lower = -0.005 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D4 h5_lower = -0.005 on p.202."
 
 [[row]]
 id = 14
 verdict = "agree"
-note = "Compared D4 c_max = 0.2 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D4 c_max = 0.2 on p.202."
 
 [[row]]
 id = 15
 verdict = "agree"
-note = "Compared D5 l_min = 10 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D5 l_min = 10 on p.202."
 
 [[row]]
 id = 16
 verdict = "agree"
-note = "Compared D5 l_max = 400 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D5 l_max = 400 on p.202."
 
 [[row]]
 id = 17
 verdict = "agree"
-note = "Compared D5 g6_upper = -0.004 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D5 g6_upper = -0.004 on p.202."
 
 [[row]]
 id = 18
 verdict = "agree"
-note = "Compared D5 g6_lower = -0.012 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D5 g6_lower = -0.012 on p.202."
 
 [[row]]
 id = 19
 verdict = "agree"
-note = "Compared D5 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D5 h5_upper = 0 on p.202."
 
 [[row]]
 id = 20
 verdict = "agree"
-note = "Compared D5 h5_lower = -0.005 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D5 h5_lower = -0.005 on p.202."
 
 [[row]]
 id = 21
 verdict = "agree"
-note = "Compared D5 c_max = 0.2 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D5 c_max = 0.2 on p.202."
 
 [[row]]
 id = 22
 verdict = "agree"
-note = "Compared D6 l_min = 15 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D6 l_min = 15 on p.202."
 
 [[row]]
 id = 23
 verdict = "agree"
-note = "Compared D6 l_max = 900 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D6 l_max = 900 on p.202."
 
 [[row]]
 id = 24
 verdict = "agree"
-note = "Compared D6 g6_upper = -0.004 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D6 g6_upper = -0.004 on p.202."
 
 [[row]]
 id = 25
 verdict = "agree"
-note = "Compared D6 g6_lower = -0.012 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D6 g6_lower = -0.012 on p.202."
 
 [[row]]
 id = 26
 verdict = "agree"
-note = "Compared D6 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D6 h5_upper = 0 on p.202."
 
 [[row]]
 id = 27
 verdict = "agree"
-note = "Compared D6 h5_lower = -0.005 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D6 h5_lower = -0.005 on p.202."
 
 [[row]]
 id = 28
 verdict = "agree"
-note = "Compared D6 c_max = 0.5 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D6 c_max = 0.5 on p.202."
 
 [[row]]
 id = 29
 verdict = "agree"
-note = "Compared D8 l_min = 15 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D8 l_min = 15 on p.202."
 
 [[row]]
 id = 30
 verdict = "agree"
-note = "Compared D8 l_max = 1100 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D8 l_max = 1100 on p.202."
 
 [[row]]
 id = 31
 verdict = "agree"
-note = "Compared D8 g6_upper = -0.005 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D8 g6_upper = -0.005 on p.202."
 
 [[row]]
 id = 32
 verdict = "agree"
-note = "Compared D8 g6_lower = -0.014 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D8 g6_lower = -0.014 on p.202."
 
 [[row]]
 id = 33
 verdict = "agree"
-note = "Compared D8 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D8 h5_upper = 0 on p.202."
 
 [[row]]
 id = 34
 verdict = "agree"
-note = "Compared D8 h5_lower = -0.006 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D8 h5_lower = -0.006 on p.202."
 
 [[row]]
 id = 35
 verdict = "agree"
-note = "Compared D8 c_max = 0.5 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D8 c_max = 0.5 on p.202."
 
 [[row]]
 id = 36
 verdict = "agree"
-note = "Compared D10 l_min = 15 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D10 l_min = 15 on p.202."
 
 [[row]]
 id = 37
 verdict = "agree"
-note = "Compared D10 l_max = 1200 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D10 l_max = 1200 on p.202."
 
 [[row]]
 id = 38
 verdict = "agree"
-note = "Compared D10 g6_upper = -0.005 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D10 g6_upper = -0.005 on p.202."
 
 [[row]]
 id = 39
 verdict = "agree"
-note = "Compared D10 g6_lower = -0.014 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D10 g6_lower = -0.014 on p.202."
 
 [[row]]
 id = 40
 verdict = "agree"
-note = "Compared D10 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D10 h5_upper = 0 on p.202."
 
 [[row]]
 id = 41
 verdict = "agree"
-note = "Compared D10 h5_lower = -0.006 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D10 h5_lower = -0.006 on p.202."
 
 [[row]]
 id = 42
 verdict = "agree"
-note = "Compared D10 c_max = 0.5 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D10 c_max = 0.5 on p.202."
 
 [[row]]
 id = 43
 verdict = "agree"
-note = "Compared D12 l_min = 15 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D12 l_min = 15 on p.202."
 
 [[row]]
 id = 44
 verdict = "agree"
-note = "Compared D12 l_max = 1400 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D12 l_max = 1400 on p.202."
 
 [[row]]
 id = 45
 verdict = "agree"
-note = "Compared D12 g6_upper = -0.006 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D12 g6_upper = -0.006 on p.202."
 
 [[row]]
 id = 46
 verdict = "agree"
-note = "Compared D12 g6_lower = -0.017 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D12 g6_lower = -0.017 on p.202."
 
 [[row]]
 id = 47
 verdict = "agree"
-note = "Compared D12 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D12 h5_upper = 0 on p.202."
 
 [[row]]
 id = 48
 verdict = "agree"
-note = "Compared D12 h5_lower = -0.008 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D12 h5_lower = -0.008 on p.202."
 
 [[row]]
 id = 49
 verdict = "agree"
-note = "Compared D12 c_max = 0.5 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D12 c_max = 0.5 on p.202."
 
 [[row]]
 id = 50
 verdict = "agree"
-note = "Compared D13 l_min = 15 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D13 l_min = 15 on p.202."
 
 [[row]]
 id = 51
 verdict = "agree"
-note = "Compared D13 l_max = 1400 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D13 l_max = 1400 on p.202."
 
 [[row]]
 id = 52
 verdict = "agree"
-note = "Compared D13 g6_upper = -0.006 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D13 g6_upper = -0.006 on p.202."
 
 [[row]]
 id = 53
 verdict = "agree"
-note = "Compared D13 g6_lower = -0.017 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D13 g6_lower = -0.017 on p.202."
 
 [[row]]
 id = 54
 verdict = "agree"
-note = "Compared D13 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D13 h5_upper = 0 on p.202."
 
 [[row]]
 id = 55
 verdict = "agree"
-note = "Compared D13 h5_lower = -0.008 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D13 h5_lower = -0.008 on p.202."
 
 [[row]]
 id = 56
 verdict = "agree"
-note = "Compared D13 c_max = 0.5 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D13 c_max = 0.5 on p.202."
 
 [[row]]
 id = 57
 verdict = "agree"
-note = "Compared D15 l_min = 15 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D15 l_min = 15 on p.202."
 
 [[row]]
 id = 58
 verdict = "agree"
-note = "Compared D15 l_max = 1400 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D15 l_max = 1400 on p.202."
 
 [[row]]
 id = 59
 verdict = "agree"
-note = "Compared D15 g6_upper = -0.006 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D15 g6_upper = -0.006 on p.202."
 
 [[row]]
 id = 60
 verdict = "agree"
-note = "Compared D15 g6_lower = -0.017 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D15 g6_lower = -0.017 on p.202."
 
 [[row]]
 id = 61
 verdict = "agree"
-note = "Compared D15 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D15 h5_upper = 0 on p.202."
 
 [[row]]
 id = 62
 verdict = "agree"
-note = "Compared D15 h5_lower = -0.008 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D15 h5_lower = -0.008 on p.202."
 
 [[row]]
 id = 63
 verdict = "agree"
-note = "Compared D15 c_max = 0.5 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D15 c_max = 0.5 on p.202."
 
 [[row]]
 id = 64
 verdict = "agree"
-note = "Compared D16 l_min = 30 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D16 l_min = 30 on p.202."
 
 [[row]]
 id = 65
 verdict = "agree"
-note = "Compared D16 l_max = 1400 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D16 l_max = 1400 on p.202."
 
 [[row]]
 id = 66
 verdict = "agree"
-note = "Compared D16 g6_upper = -0.006 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D16 g6_upper = -0.006 on p.202."
 
 [[row]]
 id = 67
 verdict = "agree"
-note = "Compared D16 g6_lower = -0.017 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D16 g6_lower = -0.017 on p.202."
 
 [[row]]
 id = 68
 verdict = "agree"
-note = "Compared D16 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D16 h5_upper = 0 on p.202."
 
 [[row]]
 id = 69
 verdict = "agree"
-note = "Compared D16 h5_lower = -0.008 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D16 h5_lower = -0.008 on p.202."
 
 [[row]]
 id = 70
 verdict = "agree"
-note = "Compared D16 c_max = 0.5 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D16 c_max = 0.5 on p.202."
 
 [[row]]
 id = 71
 verdict = "agree"
-note = "Compared D18 l_min = 30 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D18 l_min = 30 on p.202."
 
 [[row]]
 id = 72
 verdict = "agree"
-note = "Compared D18 l_max = 1400 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D18 l_max = 1400 on p.202."
 
 [[row]]
 id = 73
 verdict = "agree"
-note = "Compared D18 g6_upper = -0.006 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D18 g6_upper = -0.006 on p.202."
 
 [[row]]
 id = 74
 verdict = "agree"
-note = "Compared D18 g6_lower = -0.017 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D18 g6_lower = -0.017 on p.202."
 
 [[row]]
 id = 75
 verdict = "agree"
-note = "Compared D18 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D18 h5_upper = 0 on p.202."
 
 [[row]]
 id = 76
 verdict = "agree"
-note = "Compared D18 h5_lower = -0.008 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D18 h5_lower = -0.008 on p.202."
 
 [[row]]
 id = 77
 verdict = "agree"
-note = "Compared D18 c_max = 0.5 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D18 c_max = 0.5 on p.202."
 
 [[row]]
 id = 78
 verdict = "agree"
-note = "Compared D20 l_min = 30 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D20 l_min = 30 on p.202."
 
 [[row]]
 id = 79
 verdict = "agree"
-note = "Compared D20 l_max = 1400 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D20 l_max = 1400 on p.202."
 
 [[row]]
 id = 80
 verdict = "agree"
-note = "Compared D20 g6_upper = -0.007 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D20 g6_upper = -0.007 on p.202."
 
 [[row]]
 id = 81
 verdict = "agree"
-note = "Compared D20 g6_lower = -0.02 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D20 g6_lower = -0.02 on p.202."
 
 [[row]]
 id = 82
 verdict = "agree"
-note = "Compared D20 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D20 h5_upper = 0 on p.202."
 
 [[row]]
 id = 83
 verdict = "agree"
-note = "Compared D20 h5_lower = -0.009 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D20 h5_lower = -0.009 on p.202."
 
 [[row]]
 id = 84
 verdict = "agree"
-note = "Compared D20 c_max = 1 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D20 c_max = 1 on p.202."
 
 [[row]]
 id = 85
 verdict = "agree"
-note = "Compared D25 l_min = 35 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D25 l_min = 35 on p.202."
 
 [[row]]
 id = 86
 verdict = "agree"
-note = "Compared D25 l_max = 1400 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D25 l_max = 1400 on p.202."
 
 [[row]]
 id = 87
 verdict = "agree"
-note = "Compared D25 g6_upper = -0.007 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D25 g6_upper = -0.007 on p.202."
 
 [[row]]
 id = 88
 verdict = "agree"
-note = "Compared D25 g6_lower = -0.02 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D25 g6_lower = -0.02 on p.202."
 
 [[row]]
 id = 89
 verdict = "agree"
-note = "Compared D25 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D25 h5_upper = 0 on p.202."
 
 [[row]]
 id = 90
 verdict = "agree"
-note = "Compared D25 h5_lower = -0.009 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D25 h5_lower = -0.009 on p.202."
 
 [[row]]
 id = 91
 verdict = "agree"
-note = "Compared D25 c_max = 1 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D25 c_max = 1 on p.202."
 
 [[row]]
 id = 92
 verdict = "agree"
-note = "Compared D30 l_min = 35 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D30 l_min = 35 on p.202."
 
 [[row]]
 id = 93
 verdict = "agree"
-note = "Compared D30 l_max = 1500 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D30 l_max = 1500 on p.202."
 
 [[row]]
 id = 94
 verdict = "agree"
-note = "Compared D30 g6_upper = -0.007 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D30 g6_upper = -0.007 on p.202."
 
 [[row]]
 id = 95
 verdict = "agree"
-note = "Compared D30 g6_lower = -0.02 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D30 g6_lower = -0.02 on p.202."
 
 [[row]]
 id = 96
 verdict = "agree"
-note = "Compared D30 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D30 h5_upper = 0 on p.202."
 
 [[row]]
 id = 97
 verdict = "agree"
-note = "Compared D30 h5_lower = -0.009 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D30 h5_lower = -0.009 on p.202."
 
 [[row]]
 id = 98
 verdict = "agree"
-note = "Compared D30 c_max = 1 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D30 c_max = 1 on p.202."
 
 [[row]]
 id = 99
 verdict = "agree"
-note = "Compared D35 l_min = 35 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D35 l_min = 35 on p.202."
 
 [[row]]
 id = 100
 verdict = "agree"
-note = "Compared D35 l_max = 1500 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D35 l_max = 1500 on p.202."
 
 [[row]]
 id = 101
 verdict = "agree"
-note = "Compared D35 g6_upper = -0.009 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D35 g6_upper = -0.009 on p.202."
 
 [[row]]
 id = 102
 verdict = "agree"
-note = "Compared D35 g6_lower = -0.025 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D35 g6_lower = -0.025 on p.202."
 
 [[row]]
 id = 103
 verdict = "agree"
-note = "Compared D35 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D35 h5_upper = 0 on p.202."
 
 [[row]]
 id = 104
 verdict = "agree"
-note = "Compared D35 h5_lower = -0.011 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D35 h5_lower = -0.011 on p.202."
 
 [[row]]
 id = 105
 verdict = "agree"
-note = "Compared D35 c_max = 1 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D35 c_max = 1 on p.202."
 
 [[row]]
 id = 106
 verdict = "agree"
-note = "Compared D40 l_min = 50 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D40 l_min = 50 on p.202."
 
 [[row]]
 id = 107
 verdict = "agree"
-note = "Compared D40 l_max = 1500 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D40 l_max = 1500 on p.202."
 
 [[row]]
 id = 108
 verdict = "agree"
-note = "Compared D40 g6_upper = -0.009 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D40 g6_upper = -0.009 on p.202."
 
 [[row]]
 id = 109
 verdict = "agree"
-note = "Compared D40 g6_lower = -0.025 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D40 g6_lower = -0.025 on p.202."
 
 [[row]]
 id = 110
 verdict = "agree"
-note = "Compared D40 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D40 h5_upper = 0 on p.202."
 
 [[row]]
 id = 111
 verdict = "agree"
-note = "Compared D40 h5_lower = -0.011 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D40 h5_lower = -0.011 on p.202."
 
 [[row]]
 id = 112
 verdict = "agree"
-note = "Compared D40 c_max = 1 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D40 c_max = 1 on p.202."
 
 [[row]]
 id = 113
 verdict = "agree"
-note = "Compared D50 l_min = 65 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D50 l_min = 65 on p.202."
 
 [[row]]
 id = 114
 verdict = "agree"
-note = "Compared D50 l_max = 1500 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D50 l_max = 1500 on p.202."
 
 [[row]]
 id = 115
 verdict = "agree"
-note = "Compared D50 g6_upper = -0.009 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D50 g6_upper = -0.009 on p.202."
 
 [[row]]
 id = 116
 verdict = "agree"
-note = "Compared D50 g6_lower = -0.025 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D50 g6_lower = -0.025 on p.202."
 
 [[row]]
 id = 117
 verdict = "agree"
-note = "Compared D50 h5_upper = 0 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D50 h5_upper = 0 on p.202."
 
 [[row]]
 id = 118
 verdict = "agree"
-note = "Compared D50 h5_lower = -0.011 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D50 h5_lower = -0.011 on p.202."
 
 [[row]]
 id = 119
 verdict = "agree"
-note = "Compared D50 c_max = 1 against S202, 202, straight shaft ordering table; dimensions in mm unless stated otherwise."
+note = "Read D50 c_max = 1 on p.202."
 
 [[row]]
 id = 120
 verdict = "agree"
-note = "Compared LKC increment and length tolerance = 0.1 mm increment; \u00b10.03 below 200; \u00b10.05 below 500; \u00b10.1 otherwise against S203, 203, LKC alteration table; dimensions in mm unless stated otherwise."
+note = "p.203 LKC box: 0.1 mm increment; L<200 +-0.03, 200<=L<500 +-0.05, L>=500 +-0.1."
 
 [[row]]
 id = 121
 verdict = "agree"
-note = "Compared RSFJ3 l_min = 10 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ3 l_min = 10 on p.202."
 
 [[row]]
 id = 122
 verdict = "agree"
-note = "Compared RSFJ3 l_max = 400 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ3 l_max = 400 on p.202."
 
 [[row]]
 id = 123
 verdict = "agree"
-note = "Compared RSFJ4 l_min = 10 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ4 l_min = 10 on p.202."
 
 [[row]]
 id = 124
 verdict = "agree"
-note = "Compared RSFJ4 l_max = 400 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ4 l_max = 400 on p.202."
 
 [[row]]
 id = 125
 verdict = "agree"
-note = "Compared RSFJ5 l_min = 10 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ5 l_min = 10 on p.202."
 
 [[row]]
 id = 126
 verdict = "agree"
-note = "Compared RSFJ5 l_max = 400 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ5 l_max = 400 on p.202."
 
 [[row]]
 id = 127
 verdict = "agree"
-note = "Compared RSFJ6 l_min = 20 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ6 l_min = 20 on p.202."
 
 [[row]]
 id = 128
 verdict = "agree"
-note = "Compared RSFJ6 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ6 l_max = 500 on p.202."
 
 [[row]]
 id = 129
 verdict = "agree"
-note = "Compared RSFJ8 l_min = 20 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ8 l_min = 20 on p.202."
 
 [[row]]
 id = 130
 verdict = "agree"
-note = "Compared RSFJ8 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ8 l_max = 500 on p.202."
 
 [[row]]
 id = 131
 verdict = "agree"
-note = "Compared RSFJ10 l_min = 20 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ10 l_min = 20 on p.202."
 
 [[row]]
 id = 132
 verdict = "agree"
-note = "Compared RSFJ10 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ10 l_max = 500 on p.202."
 
 [[row]]
 id = 133
 verdict = "agree"
-note = "Compared RSFJ12 l_min = 20 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ12 l_min = 20 on p.202."
 
 [[row]]
 id = 134
 verdict = "agree"
-note = "Compared RSFJ12 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ12 l_max = 500 on p.202."
 
 [[row]]
 id = 135
 verdict = "agree"
-note = "Compared RSFJ13 l_min = 25 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ13 l_min = 25 on p.202."
 
 [[row]]
 id = 136
 verdict = "agree"
-note = "Compared RSFJ13 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ13 l_max = 500 on p.202."
 
 [[row]]
 id = 137
 verdict = "agree"
-note = "Compared RSFJ15 l_min = 25 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ15 l_min = 25 on p.202."
 
 [[row]]
 id = 138
 verdict = "agree"
-note = "Compared RSFJ15 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ15 l_max = 500 on p.202."
 
 [[row]]
 id = 139
 verdict = "agree"
-note = "Compared RSFJ16 l_min = 30 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ16 l_min = 30 on p.202."
 
 [[row]]
 id = 140
 verdict = "agree"
-note = "Compared RSFJ16 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ16 l_max = 500 on p.202."
 
 [[row]]
 id = 141
 verdict = "agree"
-note = "Compared RSFJ18 l_min = 30 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ18 l_min = 30 on p.202."
 
 [[row]]
 id = 142
 verdict = "agree"
-note = "Compared RSFJ18 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ18 l_max = 500 on p.202."
 
 [[row]]
 id = 143
 verdict = "agree"
-note = "Compared RSFJ20 l_min = 30 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ20 l_min = 30 on p.202."
 
 [[row]]
 id = 144
 verdict = "agree"
-note = "Compared RSFJ20 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ20 l_max = 500 on p.202."
 
 [[row]]
 id = 145
 verdict = "agree"
-note = "Compared RSFJ25 l_min = 35 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ25 l_min = 35 on p.202."
 
 [[row]]
 id = 146
 verdict = "agree"
-note = "Compared RSFJ25 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ25 l_max = 500 on p.202."
 
 [[row]]
 id = 147
 verdict = "agree"
-note = "Compared RSFJ30 l_min = 35 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ30 l_min = 35 on p.202."
 
 [[row]]
 id = 148
 verdict = "agree"
-note = "Compared RSFJ30 l_max = 500 against S202, 202, low temperature black chrome ordering table; dimensions in mm unless stated otherwise."
+note = "Read RSFJ30 l_max = 500 on p.202."
 
 [[row]]
 id = 149
 verdict = "agree"
-note = "Compared ZSFJ10 l_min = 100 against S202, 202, fixed length ordering table; dimensions in mm unless stated otherwise."
+note = "Read ZSFJ10 l_min = 100 on p.202."
 
 [[row]]
 id = 150
 verdict = "agree"
-note = "Compared ZSFJ10 l_max = 100 against S202, 202, fixed length ordering table; dimensions in mm unless stated otherwise."
+note = "Read ZSFJ10 l_max = 100 on p.202."
 
 [[row]]
 id = 151
 verdict = "agree"
-note = "Compared ZSFJ10 fixed_lengths = 100 against S202, 202, fixed length ordering table; dimensions in mm unless stated otherwise."
+note = "Read ZSFJ10 fixed_lengths = 100 on p.202."
 
 [[row]]
 id = 152
 verdict = "agree"
-note = "Compared ZSFJ12 l_min = 100 against S202, 202, fixed length ordering table; dimensions in mm unless stated otherwise."
+note = "Read ZSFJ12 l_min = 100 on p.202."
 
 [[row]]
 id = 153
 verdict = "agree"
-note = "Compared ZSFJ12 l_max = 300 against S202, 202, fixed length ordering table; dimensions in mm unless stated otherwise."
+note = "Read ZSFJ12 l_max = 300 on p.202."
 
 [[row]]
 id = 154
 verdict = "agree"
-note = "Compared ZSFJ12 fixed_lengths = 100|300 against S202, 202, fixed length ordering table; dimensions in mm unless stated otherwise."
+note = "Read ZSFJ12 fixed_lengths = 100|300 on p.202."
 
 [[row]]
 id = 155
 verdict = "agree"
-note = "Compared ZSFJ20 l_min = 200 against S202, 202, fixed length ordering table; dimensions in mm unless stated otherwise."
+note = "Read ZSFJ20 l_min = 200 on p.202."
 
 [[row]]
 id = 156
 verdict = "agree"
-note = "Compared ZSFJ20 l_max = 300 against S202, 202, fixed length ordering table; dimensions in mm unless stated otherwise."
+note = "Read ZSFJ20 l_max = 300 on p.202."
 
 [[row]]
 id = 157
 verdict = "agree"
-note = "Compared ZSFJ20 fixed_lengths = 200|300 against S202, 202, fixed length ordering table; dimensions in mm unless stated otherwise."
+note = "Read ZSFJ20 fixed_lengths = 200|300 on p.202."
 
 [[row]]
 id = 158
 verdict = "agree"
-note = "Compared D6 SC wrench width W = 5 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D6 SC wrench width W = 5 on p.203."
 
 [[row]]
 id = 159
 verdict = "agree"
-note = "Compared D6 SC axial length l1 = 8 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D6 SC axial length l1 = 8 on p.203."
 
 [[row]]
 id = 160
 verdict = "agree"
-note = "Compared D8 SC wrench width W = 7 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D8 SC wrench width W = 7 on p.203."
 
 [[row]]
 id = 161
 verdict = "agree"
-note = "Compared D8 SC axial length l1 = 8 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D8 SC axial length l1 = 8 on p.203."
 
 [[row]]
 id = 162
 verdict = "agree"
-note = "Compared D10 SC wrench width W = 8 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D10 SC wrench width W = 8 on p.203."
 
 [[row]]
 id = 163
 verdict = "agree"
-note = "Compared D10 SC axial length l1 = 8 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D10 SC axial length l1 = 8 on p.203."
 
 [[row]]
 id = 164
 verdict = "agree"
-note = "Compared D12 SC wrench width W = 10 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D12 SC wrench width W = 10 on p.203."
 
 [[row]]
 id = 165
 verdict = "agree"
-note = "Compared D12 SC axial length l1 = 10 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D12 SC axial length l1 = 10 on p.203."
 
 [[row]]
 id = 166
 verdict = "agree"
-note = "Compared D13 SC wrench width W = 11 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D13 SC wrench width W = 11 on p.203."
 
 [[row]]
 id = 167
 verdict = "agree"
-note = "Compared D13 SC axial length l1 = 10 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D13 SC axial length l1 = 10 on p.203."
 
 [[row]]
 id = 168
 verdict = "agree"
-note = "Compared D15 SC wrench width W = 13 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D15 SC wrench width W = 13 on p.203."
 
 [[row]]
 id = 169
 verdict = "agree"
-note = "Compared D15 SC axial length l1 = 10 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D15 SC axial length l1 = 10 on p.203."
 
 [[row]]
 id = 170
 verdict = "agree"
-note = "Compared D16 SC wrench width W = 14 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D16 SC wrench width W = 14 on p.203."
 
 [[row]]
 id = 171
 verdict = "agree"
-note = "Compared D16 SC axial length l1 = 10 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D16 SC axial length l1 = 10 on p.203."
 
 [[row]]
 id = 172
 verdict = "agree"
-note = "Compared D18 SC wrench width W = 16 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D18 SC wrench width W = 16 on p.203."
 
 [[row]]
 id = 173
-verdict = "agree"
-note = "Compared D18 SC axial length l1 = 10 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+verdict = "corrected"
+note = "Citation corrected, value 10 unchanged: the l1 cell for D18, D20 and D25 is blank on p.203. p.206 prints one l1 cell of 10 for D12 to D25; pp.210 and 211 agree."
 
 [[row]]
 id = 174
 verdict = "agree"
-note = "Compared D20 SC wrench width W = 17 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D20 SC wrench width W = 17 on p.203."
 
 [[row]]
 id = 175
-verdict = "agree"
-note = "Compared D20 SC axial length l1 = 10 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+verdict = "corrected"
+note = "Citation corrected, value 10 unchanged: the l1 cell for D18, D20 and D25 is blank on p.203. p.206 prints one l1 cell of 10 for D12 to D25; pp.210 and 211 agree."
 
 [[row]]
 id = 176
 verdict = "agree"
-note = "Compared D25 SC wrench width W = 22 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D25 SC wrench width W = 22 on p.203."
 
 [[row]]
 id = 177
-verdict = "agree"
-note = "Compared D25 SC axial length l1 = 10 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+verdict = "corrected"
+note = "Citation corrected, value 10 unchanged: the l1 cell for D18, D20 and D25 is blank on p.203. p.206 prints one l1 cell of 10 for D12 to D25; pp.210 and 211 agree."
 
 [[row]]
 id = 178
 verdict = "agree"
-note = "Compared D30 SC wrench width W = 27 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D30 SC wrench width W = 27 on p.203."
 
 [[row]]
 id = 179
 verdict = "agree"
-note = "Compared D30 SC axial length l1 = 15 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D30 SC axial length l1 = 15 on p.203."
 
 [[row]]
 id = 180
 verdict = "agree"
-note = "Compared D35 SC wrench width W = 30 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D35 SC wrench width W = 30 on p.203."
 
 [[row]]
 id = 181
 verdict = "agree"
-note = "Compared D35 SC axial length l1 = 15 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D35 SC axial length l1 = 15 on p.203."
 
 [[row]]
 id = 182
 verdict = "agree"
-note = "Compared D40 SC wrench width W = 36 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D40 SC wrench width W = 36 on p.203."
 
 [[row]]
 id = 183
 verdict = "agree"
-note = "Compared D40 SC axial length l1 = 20 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D40 SC axial length l1 = 20 on p.203."
 
 [[row]]
 id = 184
 verdict = "agree"
-note = "Compared D50 SC wrench width W = 41 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D50 SC wrench width W = 41 on p.203."
 
 [[row]]
 id = 185
 verdict = "agree"
-note = "Compared D50 SC axial length l1 = 20 against S203, 203, wrench flats table; dimensions in mm unless stated otherwise."
+note = "Read D50 SC axial length l1 = 20 on p.203."
 
 [[row]]
 id = 186
 verdict = "agree"
-note = "Compared D3 FC/WFC depth h = 0.5 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D3 FC/WFC depth h = 0.5 on p.203."
 
 [[row]]
 id = 187
 verdict = "agree"
-note = "Compared D4 FC/WFC depth h = 0.5 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D4 FC/WFC depth h = 0.5 on p.203."
 
 [[row]]
 id = 188
 verdict = "agree"
-note = "Compared D5 FC/WFC depth h = 0.5 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D5 FC/WFC depth h = 0.5 on p.203."
 
 [[row]]
 id = 189
 verdict = "agree"
-note = "Compared D6 FC/WFC depth h = 1 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D6 FC/WFC depth h = 1 on p.203."
 
 [[row]]
 id = 190
 verdict = "agree"
-note = "Compared D8 FC/WFC depth h = 1 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D8 FC/WFC depth h = 1 on p.203."
 
 [[row]]
 id = 191
 verdict = "agree"
-note = "Compared D10 FC/WFC depth h = 1 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D10 FC/WFC depth h = 1 on p.203."
 
 [[row]]
 id = 192
 verdict = "agree"
-note = "Compared D12 FC/WFC depth h = 1 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D12 FC/WFC depth h = 1 on p.203."
 
 [[row]]
 id = 193
 verdict = "agree"
-note = "Compared D13 FC/WFC depth h = 1 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D13 FC/WFC depth h = 1 on p.203."
 
 [[row]]
 id = 194
 verdict = "agree"
-note = "Compared D15 FC/WFC depth h = 1 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D15 FC/WFC depth h = 1 on p.203."
 
 [[row]]
 id = 195
 verdict = "agree"
-note = "Compared D16 FC/WFC depth h = 1 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D16 FC/WFC depth h = 1 on p.203."
 
 [[row]]
 id = 196
 verdict = "agree"
-note = "Compared D18 FC/WFC depth h = 1 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D18 FC/WFC depth h = 1 on p.203."
 
 [[row]]
 id = 197
 verdict = "agree"
-note = "Compared D20 FC/WFC depth h = 2 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D20 FC/WFC depth h = 2 on p.203."
 
 [[row]]
 id = 198
 verdict = "agree"
-note = "Compared D25 FC/WFC depth h = 2 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D25 FC/WFC depth h = 2 on p.203."
 
 [[row]]
 id = 199
 verdict = "agree"
-note = "Compared D30 FC/WFC depth h = 2 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D30 FC/WFC depth h = 2 on p.203."
 
 [[row]]
 id = 200
 verdict = "agree"
-note = "Compared D35 FC/WFC depth h = 2 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D35 FC/WFC depth h = 2 on p.203."
 
 [[row]]
 id = 201
 verdict = "agree"
-note = "Compared D40 FC/WFC depth h = 2 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D40 FC/WFC depth h = 2 on p.203."
 
 [[row]]
 id = 202
 verdict = "agree"
-note = "Compared D50 FC/WFC depth h = 3 against S203, 203, set screw flat table; dimensions in mm unless stated otherwise."
+note = "Read D50 FC/WFC depth h = 3 on p.203."
 
 [[row]]
 id = 203
 verdict = "agree"
-note = "Compared WFC ordering constraints = WFC,A,E integer mm; 0<WFC<=3D; if WFC>1.5D then 2WFC<=L/2; A,E=0 or >=2; machined areas separated by >2 mm against S203, 203, two-location set screw flat table and multiple alteration note; dimensions in mm unless stated otherwise."
+note = "p.203 WFC box and the multiple alteration note: WFC<=3xD; when 1.5xD<WFC, 2WFC<=L/2; A(E)=0 or >=2; 1 mm increments; machined areas more than 2 mm apart."
 
 [[row]]
 id = 204
 verdict = "agree"
-note = "Compared WFC relative orientation = random; coplanar depiction is appearance only, not a guaranteed angle against S203, 203, two-location set screw flat table; dimensions in mm unless stated otherwise."
+note = "p.203 WFC box: the orientation of two set screw flats is printed as random."
 
 [[row]]
 id = 205
 verdict = "agree"
-note = "Compared WSC ordering inequality conflicts with the axial dimension chain = Printed WSC+W+l1+2<L; drawing uses WSC, l1, l1, X along L against S203, 203, wrench flats at two locations; dimensions in mm unless stated otherwise."
+note = "p.203 WSC box prints WSC+W+l1+2<L; on its drawing WSC ends at the left flat, l1 spans each flat, X runs from the right flat to the end and W is the width across the flats. The conflict stands. p.211 prints the SX rule as SC+SX+l1x2<L."
 
 [[row]]
 id = 206
 verdict = "agree"
-note = "Compared T4 l_min = 20 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T4 l_min = 20 on p.204."
 
 [[row]]
 id = 207
 verdict = "agree"
-note = "Compared T4 l_min_g6 = 20 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T4 l_min_g6 = 20 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 208
 verdict = "agree"
-note = "Compared T4 l_max = 300 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T4 l_max = 300 on p.204."
 
 [[row]]
 id = 209
 verdict = "agree"
-note = "Compared T4 m_options = 2 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T4 m_options = 2 on p.204."
 
 [[row]]
 id = 210
 verdict = "agree"
-note = "Compared T5 l_min = 20 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T5 l_min = 20 on p.204."
 
 [[row]]
 id = 211
 verdict = "agree"
-note = "Compared T5 l_min_g6 = 20 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T5 l_min_g6 = 20 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 212
 verdict = "agree"
-note = "Compared T5 l_max = 400 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T5 l_max = 400 on p.204."
 
 [[row]]
 id = 213
 verdict = "agree"
-note = "Compared T5 m_options = 2.6|3 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T5 m_options = 2.6|3 on p.204."
 
 [[row]]
 id = 214
 verdict = "agree"
-note = "Compared T6 l_min = 20 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T6 l_min = 20 on p.204."
 
 [[row]]
 id = 215
 verdict = "agree"
-note = "Compared T6 l_min_g6 = 15 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T6 l_min_g6 = 15 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 216
 verdict = "agree"
-note = "Compared T6 l_max = 900 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T6 l_max = 900 on p.204."
 
 [[row]]
 id = 217
 verdict = "agree"
-note = "Compared T6 m_options = 3 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T6 m_options = 3 on p.204."
 
 [[row]]
 id = 218
 verdict = "agree"
-note = "Compared T8 l_min = 20 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T8 l_min = 20 on p.204."
 
 [[row]]
 id = 219
 verdict = "agree"
-note = "Compared T8 l_min_g6 = 15 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T8 l_min_g6 = 15 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 220
 verdict = "agree"
-note = "Compared T8 l_max = 1100 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T8 l_max = 1100 on p.204."
 
 [[row]]
 id = 221
 verdict = "agree"
-note = "Compared T8 m_options = 3|4|5 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T8 m_options = 3|4|5 on p.204."
 
 [[row]]
 id = 222
 verdict = "agree"
-note = "Compared T10 l_min = 20 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T10 l_min = 20 on p.204."
 
 [[row]]
 id = 223
 verdict = "agree"
-note = "Compared T10 l_min_g6 = 15 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T10 l_min_g6 = 15 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 224
 verdict = "agree"
-note = "Compared T10 l_max = 1200 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T10 l_max = 1200 on p.204."
 
 [[row]]
 id = 225
 verdict = "agree"
-note = "Compared T10 m_options = 3|4|5|6 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T10 m_options = 3|4|5|6 on p.204."
 
 [[row]]
 id = 226
 verdict = "agree"
-note = "Compared T12 l_min = 20 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T12 l_min = 20 on p.204."
 
 [[row]]
 id = 227
 verdict = "agree"
-note = "Compared T12 l_min_g6 = 15 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T12 l_min_g6 = 15 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 228
 verdict = "agree"
-note = "Compared T12 l_max = 1400 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T12 l_max = 1400 on p.204."
 
 [[row]]
 id = 229
 verdict = "agree"
-note = "Compared T12 m_options = 3|4|5|6|8 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T12 m_options = 3|4|5|6|8 on p.204."
 
 [[row]]
 id = 230
 verdict = "agree"
-note = "Compared T12 m_g6_only = 3 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T12 m_g6_only = 3 on p.204."
 
 [[row]]
 id = 231
 verdict = "agree"
-note = "Compared T13 l_min = 25 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T13 l_min = 25 on p.204."
 
 [[row]]
 id = 232
 verdict = "agree"
-note = "Compared T13 l_min_g6 = 15 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T13 l_min_g6 = 15 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 233
 verdict = "agree"
-note = "Compared T13 l_max = 1400 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T13 l_max = 1400 on p.204."
 
 [[row]]
 id = 234
 verdict = "agree"
-note = "Compared T13 m_options = 3|4|5|6|8 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T13 m_options = 3|4|5|6|8 on p.204."
 
 [[row]]
 id = 235
 verdict = "agree"
-note = "Compared T13 m_g6_only = 3 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T13 m_g6_only = 3 on p.204."
 
 [[row]]
 id = 236
 verdict = "agree"
-note = "Compared T15 l_min = 25 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T15 l_min = 25 on p.204."
 
 [[row]]
 id = 237
 verdict = "agree"
-note = "Compared T15 l_min_g6 = 15 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T15 l_min_g6 = 15 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 238
 verdict = "agree"
-note = "Compared T15 l_max = 1400 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T15 l_max = 1400 on p.204."
 
 [[row]]
 id = 239
 verdict = "agree"
-note = "Compared T15 m_options = 3|4|5|6|8|10 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T15 m_options = 3|4|5|6|8|10 on p.204."
 
 [[row]]
 id = 240
 verdict = "agree"
-note = "Compared T15 m_g6_only = 3 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T15 m_g6_only = 3 on p.204."
 
 [[row]]
 id = 241
 verdict = "agree"
-note = "Compared T16 l_min = 30 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T16 l_min = 30 on p.204."
 
 [[row]]
 id = 242
 verdict = "agree"
-note = "Compared T16 l_min_g6 = 15 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T16 l_min_g6 = 15 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 243
 verdict = "agree"
-note = "Compared T16 l_max = 1400 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T16 l_max = 1400 on p.204."
 
 [[row]]
 id = 244
 verdict = "agree"
-note = "Compared T16 m_options = 4|5|6|8|10 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T16 m_options = 4|5|6|8|10 on p.204."
 
 [[row]]
 id = 245
 verdict = "agree"
-note = "Compared T18 l_min = 30 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T18 l_min = 30 on p.204."
 
 [[row]]
 id = 246
 verdict = "agree"
-note = "Compared T18 l_min_g6 = 30 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T18 l_min_g6 = 30 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 247
 verdict = "agree"
-note = "Compared T18 l_max = 1400 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T18 l_max = 1400 on p.204."
 
 [[row]]
 id = 248
 verdict = "agree"
-note = "Compared T18 m_options = 4|5|6|8|10|12 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T18 m_options = 4|5|6|8|10|12 on p.204."
 
 [[row]]
 id = 249
 verdict = "agree"
-note = "Compared T20 l_min = 30 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T20 l_min = 30 on p.204."
 
 [[row]]
 id = 250
 verdict = "agree"
-note = "Compared T20 l_min_g6 = 30 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T20 l_min_g6 = 30 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 251
 verdict = "agree"
-note = "Compared T20 l_max = 1400 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T20 l_max = 1400 on p.204."
 
 [[row]]
 id = 252
 verdict = "agree"
-note = "Compared T20 m_options = 4|5|6|8|10|12 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T20 m_options = 4|5|6|8|10|12 on p.204."
 
 [[row]]
 id = 253
 verdict = "agree"
-note = "Compared T25 l_min = 35 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T25 l_min = 35 on p.204."
 
 [[row]]
 id = 254
 verdict = "agree"
-note = "Compared T25 l_min_g6 = 35 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T25 l_min_g6 = 35 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 255
 verdict = "agree"
-note = "Compared T25 l_max = 1400 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T25 l_max = 1400 on p.204."
 
 [[row]]
 id = 256
 verdict = "agree"
-note = "Compared T25 m_options = 4|5|6|8|10|12|16 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T25 m_options = 4|5|6|8|10|12|16 on p.204."
 
 [[row]]
 id = 257
 verdict = "agree"
-note = "Compared T30 l_min = 35 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T30 l_min = 35 on p.204."
 
 [[row]]
 id = 258
 verdict = "agree"
-note = "Compared T30 l_min_g6 = 35 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T30 l_min_g6 = 35 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 259
 verdict = "agree"
-note = "Compared T30 l_max = 1500 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T30 l_max = 1500 on p.204."
 
 [[row]]
 id = 260
 verdict = "agree"
-note = "Compared T30 m_options = 6|8|10|12|16|20 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T30 m_options = 6|8|10|12|16|20 on p.204."
 
 [[row]]
 id = 261
 verdict = "agree"
-note = "Compared T35 l_min = 35 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T35 l_min = 35 on p.204."
 
 [[row]]
 id = 262
 verdict = "agree"
-note = "Compared T35 l_min_g6 = 35 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T35 l_min_g6 = 35 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 263
 verdict = "agree"
-note = "Compared T35 l_max = 1500 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T35 l_max = 1500 on p.204."
 
 [[row]]
 id = 264
 verdict = "agree"
-note = "Compared T35 m_options = 8|10|12|16|20|24 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T35 m_options = 8|10|12|16|20|24 on p.204."
 
 [[row]]
 id = 265
 verdict = "agree"
-note = "Compared T40 l_min = 50 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T40 l_min = 50 on p.204."
 
 [[row]]
 id = 266
 verdict = "agree"
-note = "Compared T40 l_min_g6 = 50 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T40 l_min_g6 = 50 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 267
 verdict = "agree"
-note = "Compared T40 l_max = 1500 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T40 l_max = 1500 on p.204."
 
 [[row]]
 id = 268
 verdict = "agree"
-note = "Compared T40 m_options = 10|12|16|20|24|30 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T40 m_options = 10|12|16|20|24|30 on p.204."
 
 [[row]]
 id = 269
 verdict = "agree"
-note = "Compared T50 l_min = 65 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T50 l_min = 65 on p.204."
 
 [[row]]
 id = 270
 verdict = "agree"
-note = "Compared T50 l_min_g6 = 65 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T50 l_min_g6 = 65 on p.204. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 271
 verdict = "agree"
-note = "Compared T50 l_max = 1500 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T50 l_max = 1500 on p.204."
 
 [[row]]
 id = 272
 verdict = "agree"
-note = "Compared T50 m_options = 12|16|20|24|30 against S1204, 204, standard type table; dimensions in mm unless stated otherwise."
+note = "Read T50 m_options = 12|16|20|24|30 on p.204."
 
 [[row]]
 id = 273
 verdict = "agree"
-note = "Compared C6 l_min = 20 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C6 l_min = 20 on p.206."
 
 [[row]]
 id = 274
 verdict = "agree"
-note = "Compared C6 l_min_g6 = 15 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C6 l_min_g6 = 15 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 275
 verdict = "agree"
-note = "Compared C6 l_max = 900 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C6 l_max = 900 on p.206."
 
 [[row]]
 id = 276
 verdict = "agree"
-note = "Compared C6 m_options = 3 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C6 m_options = 3 on p.206."
 
 [[row]]
 id = 277
 verdict = "agree"
-note = "Compared C8 l_min = 20 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C8 l_min = 20 on p.206."
 
 [[row]]
 id = 278
 verdict = "agree"
-note = "Compared C8 l_min_g6 = 15 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C8 l_min_g6 = 15 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 279
 verdict = "agree"
-note = "Compared C8 l_max = 1100 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C8 l_max = 1100 on p.206."
 
 [[row]]
 id = 280
 verdict = "agree"
-note = "Compared C8 m_options = 3|4|5 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C8 m_options = 3|4|5 on p.206."
 
 [[row]]
 id = 281
 verdict = "agree"
-note = "Compared C10 l_min = 20 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C10 l_min = 20 on p.206."
 
 [[row]]
 id = 282
 verdict = "agree"
-note = "Compared C10 l_min_g6 = 15 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C10 l_min_g6 = 15 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 283
 verdict = "agree"
-note = "Compared C10 l_max = 1200 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C10 l_max = 1200 on p.206."
 
 [[row]]
 id = 284
 verdict = "agree"
-note = "Compared C10 m_options = 3|4|5|6 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C10 m_options = 3|4|5|6 on p.206."
 
 [[row]]
 id = 285
 verdict = "agree"
-note = "Compared C12 l_min = 20 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C12 l_min = 20 on p.206."
 
 [[row]]
 id = 286
 verdict = "agree"
-note = "Compared C12 l_min_g6 = 15 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C12 l_min_g6 = 15 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 287
 verdict = "agree"
-note = "Compared C12 l_max = 1400 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C12 l_max = 1400 on p.206."
 
 [[row]]
 id = 288
 verdict = "agree"
-note = "Compared C12 m_options = 3|4|5|6|8 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C12 m_options = 3|4|5|6|8 on p.206."
 
 [[row]]
 id = 289
 verdict = "agree"
-note = "Compared C12 m_g6_only = 3 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C12 m_g6_only = 3 on p.206."
 
 [[row]]
 id = 290
 verdict = "agree"
-note = "Compared C13 l_min = 25 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C13 l_min = 25 on p.206."
 
 [[row]]
 id = 291
 verdict = "agree"
-note = "Compared C13 l_min_g6 = 15 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C13 l_min_g6 = 15 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 292
 verdict = "agree"
-note = "Compared C13 l_max = 1400 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C13 l_max = 1400 on p.206."
 
 [[row]]
 id = 293
 verdict = "agree"
-note = "Compared C13 m_options = 3|4|5|6|8 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C13 m_options = 3|4|5|6|8 on p.206."
 
 [[row]]
 id = 294
 verdict = "agree"
-note = "Compared C13 m_g6_only = 3 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C13 m_g6_only = 3 on p.206."
 
 [[row]]
 id = 295
 verdict = "agree"
-note = "Compared C15 l_min = 25 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C15 l_min = 25 on p.206."
 
 [[row]]
 id = 296
 verdict = "agree"
-note = "Compared C15 l_min_g6 = 15 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C15 l_min_g6 = 15 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 297
 verdict = "agree"
-note = "Compared C15 l_max = 1400 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C15 l_max = 1400 on p.206."
 
 [[row]]
 id = 298
 verdict = "agree"
-note = "Compared C15 m_options = 3|4|5|6|8|10 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C15 m_options = 3|4|5|6|8|10 on p.206."
 
 [[row]]
 id = 299
 verdict = "agree"
-note = "Compared C15 m_g6_only = 3 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C15 m_g6_only = 3 on p.206."
 
 [[row]]
 id = 300
 verdict = "agree"
-note = "Compared C16 l_min = 30 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C16 l_min = 30 on p.206."
 
 [[row]]
 id = 301
 verdict = "agree"
-note = "Compared C16 l_min_g6 = 15 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C16 l_min_g6 = 15 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 302
 verdict = "agree"
-note = "Compared C16 l_max = 1400 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C16 l_max = 1400 on p.206."
 
 [[row]]
 id = 303
 verdict = "agree"
-note = "Compared C16 m_options = 4|5|6|8|10 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C16 m_options = 4|5|6|8|10 on p.206."
 
 [[row]]
 id = 304
 verdict = "agree"
-note = "Compared C18 l_min = 30 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C18 l_min = 30 on p.206."
 
 [[row]]
 id = 305
 verdict = "agree"
-note = "Compared C18 l_min_g6 = 30 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C18 l_min_g6 = 30 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 306
 verdict = "agree"
-note = "Compared C18 l_max = 1400 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C18 l_max = 1400 on p.206."
 
 [[row]]
 id = 307
 verdict = "agree"
-note = "Compared C18 m_options = 4|5|6|8|10|12 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C18 m_options = 4|5|6|8|10|12 on p.206."
 
 [[row]]
 id = 308
 verdict = "agree"
-note = "Compared C20 l_min = 30 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C20 l_min = 30 on p.206."
 
 [[row]]
 id = 309
 verdict = "agree"
-note = "Compared C20 l_min_g6 = 30 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C20 l_min_g6 = 30 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 310
 verdict = "agree"
-note = "Compared C20 l_max = 1400 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C20 l_max = 1400 on p.206."
 
 [[row]]
 id = 311
 verdict = "agree"
-note = "Compared C20 m_options = 4|5|6|8|10|12 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C20 m_options = 4|5|6|8|10|12 on p.206."
 
 [[row]]
 id = 312
 verdict = "agree"
-note = "Compared C25 l_min = 35 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C25 l_min = 35 on p.206."
 
 [[row]]
 id = 313
 verdict = "agree"
-note = "Compared C25 l_min_g6 = 35 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C25 l_min_g6 = 35 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 314
 verdict = "agree"
-note = "Compared C25 l_max = 1400 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C25 l_max = 1400 on p.206."
 
 [[row]]
 id = 315
 verdict = "agree"
-note = "Compared C25 m_options = 4|5|6|8|10|12|16 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C25 m_options = 4|5|6|8|10|12|16 on p.206."
 
 [[row]]
 id = 316
 verdict = "agree"
-note = "Compared C30 l_min = 35 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C30 l_min = 35 on p.206."
 
 [[row]]
 id = 317
 verdict = "agree"
-note = "Compared C30 l_min_g6 = 35 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C30 l_min_g6 = 35 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 318
 verdict = "agree"
-note = "Compared C30 l_max = 1500 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C30 l_max = 1500 on p.206."
 
 [[row]]
 id = 319
 verdict = "agree"
-note = "Compared C30 m_options = 6|8|10|12|16|20 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C30 m_options = 6|8|10|12|16|20 on p.206."
 
 [[row]]
 id = 320
 verdict = "agree"
-note = "Compared C35 l_min = 35 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C35 l_min = 35 on p.206."
 
 [[row]]
 id = 321
 verdict = "agree"
-note = "Compared C35 l_min_g6 = 35 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C35 l_min_g6 = 35 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 322
 verdict = "agree"
-note = "Compared C35 l_max = 1500 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C35 l_max = 1500 on p.206."
 
 [[row]]
 id = 323
 verdict = "agree"
-note = "Compared C35 m_options = 8|10|12|16|20|24 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C35 m_options = 8|10|12|16|20|24 on p.206."
 
 [[row]]
 id = 324
 verdict = "agree"
-note = "Compared C40 l_min = 50 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C40 l_min = 50 on p.206."
 
 [[row]]
 id = 325
 verdict = "agree"
-note = "Compared C40 l_min_g6 = 50 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C40 l_min_g6 = 50 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 326
 verdict = "agree"
-note = "Compared C40 l_max = 1500 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C40 l_max = 1500 on p.206."
 
 [[row]]
 id = 327
 verdict = "agree"
-note = "Compared C40 m_options = 10|12|16|20|24|30 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C40 m_options = 10|12|16|20|24|30 on p.206."
 
 [[row]]
 id = 328
 verdict = "agree"
-note = "Compared C50 l_min = 65 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C50 l_min = 65 on p.206."
 
 [[row]]
 id = 329
 verdict = "agree"
-note = "Compared C50 l_min_g6 = 65 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C50 l_min_g6 = 65 on p.206. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 330
 verdict = "agree"
-note = "Compared C50 l_max = 1500 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C50 l_max = 1500 on p.206."
 
 [[row]]
 id = 331
 verdict = "agree"
-note = "Compared C50 m_options = 12|16|20|24|30 against S1206, 206, standard type table; dimensions in mm unless stated otherwise."
+note = "Read C50 m_options = 12|16|20|24|30 on p.206."
 
 [[row]]
 id = 332
 verdict = "agree"
-note = "Compared W4 l_min = 20 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W4 l_min = 20 on p.208."
 
 [[row]]
 id = 333
 verdict = "agree"
-note = "Compared W4 l_min_g6 = 20 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W4 l_min_g6 = 20 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 334
 verdict = "agree"
-note = "Compared W4 l_max = 300 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W4 l_max = 300 on p.208."
 
 [[row]]
 id = 335
 verdict = "agree"
-note = "Compared W4 m_options = 2 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W4 m_options = 2 on p.208."
 
 [[row]]
 id = 336
 verdict = "agree"
-note = "Compared W5 l_min = 20 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W5 l_min = 20 on p.208."
 
 [[row]]
 id = 337
 verdict = "agree"
-note = "Compared W5 l_min_g6 = 20 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W5 l_min_g6 = 20 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 338
 verdict = "agree"
-note = "Compared W5 l_max = 400 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W5 l_max = 400 on p.208."
 
 [[row]]
 id = 339
 verdict = "agree"
-note = "Compared W5 m_options = 2.6|3 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W5 m_options = 2.6|3 on p.208."
 
 [[row]]
 id = 340
 verdict = "agree"
-note = "Compared W6 l_min = 20 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W6 l_min = 20 on p.208."
 
 [[row]]
 id = 341
 verdict = "agree"
-note = "Compared W6 l_min_g6 = 15 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W6 l_min_g6 = 15 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 342
 verdict = "agree"
-note = "Compared W6 l_max = 900 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W6 l_max = 900 on p.208."
 
 [[row]]
 id = 343
 verdict = "agree"
-note = "Compared W6 m_options = 3 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W6 m_options = 3 on p.208."
 
 [[row]]
 id = 344
 verdict = "agree"
-note = "Compared W8 l_min = 20 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W8 l_min = 20 on p.208."
 
 [[row]]
 id = 345
 verdict = "agree"
-note = "Compared W8 l_min_g6 = 15 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W8 l_min_g6 = 15 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 346
 verdict = "agree"
-note = "Compared W8 l_max = 1100 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W8 l_max = 1100 on p.208."
 
 [[row]]
 id = 347
 verdict = "agree"
-note = "Compared W8 m_options = 3|4|5 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W8 m_options = 3|4|5 on p.208."
 
 [[row]]
 id = 348
 verdict = "agree"
-note = "Compared W10 l_min = 20 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W10 l_min = 20 on p.208."
 
 [[row]]
 id = 349
 verdict = "agree"
-note = "Compared W10 l_min_g6 = 15 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W10 l_min_g6 = 15 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 350
 verdict = "agree"
-note = "Compared W10 l_max = 1200 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W10 l_max = 1200 on p.208."
 
 [[row]]
 id = 351
 verdict = "agree"
-note = "Compared W10 m_options = 3|4|5|6 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W10 m_options = 3|4|5|6 on p.208."
 
 [[row]]
 id = 352
 verdict = "agree"
-note = "Compared W12 l_min = 20 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W12 l_min = 20 on p.208."
 
 [[row]]
 id = 353
 verdict = "agree"
-note = "Compared W12 l_min_g6 = 15 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W12 l_min_g6 = 15 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 354
 verdict = "agree"
-note = "Compared W12 l_max = 1400 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W12 l_max = 1400 on p.208."
 
 [[row]]
 id = 355
 verdict = "agree"
-note = "Compared W12 m_options = 3|4|5|6|8 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W12 m_options = 3|4|5|6|8 on p.208."
 
 [[row]]
 id = 356
 verdict = "agree"
-note = "Compared W12 m_g6_only = 3 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W12 m_g6_only = 3 on p.208."
 
 [[row]]
 id = 357
 verdict = "agree"
-note = "Compared W13 l_min = 25 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W13 l_min = 25 on p.208."
 
 [[row]]
 id = 358
 verdict = "agree"
-note = "Compared W13 l_min_g6 = 15 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W13 l_min_g6 = 15 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 359
 verdict = "agree"
-note = "Compared W13 l_max = 1400 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W13 l_max = 1400 on p.208."
 
 [[row]]
 id = 360
 verdict = "agree"
-note = "Compared W13 m_options = 3|4|5|6|8 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W13 m_options = 3|4|5|6|8 on p.208."
 
 [[row]]
 id = 361
 verdict = "agree"
-note = "Compared W13 m_g6_only = 3 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W13 m_g6_only = 3 on p.208."
 
 [[row]]
 id = 362
 verdict = "agree"
-note = "Compared W15 l_min = 25 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W15 l_min = 25 on p.208."
 
 [[row]]
 id = 363
 verdict = "agree"
-note = "Compared W15 l_min_g6 = 15 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W15 l_min_g6 = 15 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 364
 verdict = "agree"
-note = "Compared W15 l_max = 1400 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W15 l_max = 1400 on p.208."
 
 [[row]]
 id = 365
 verdict = "agree"
-note = "Compared W15 m_options = 3|4|5|6|8|10 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W15 m_options = 3|4|5|6|8|10 on p.208."
 
 [[row]]
 id = 366
 verdict = "agree"
-note = "Compared W15 m_g6_only = 3 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W15 m_g6_only = 3 on p.208."
 
 [[row]]
 id = 367
 verdict = "agree"
-note = "Compared W16 l_min = 30 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W16 l_min = 30 on p.208."
 
 [[row]]
 id = 368
 verdict = "agree"
-note = "Compared W16 l_min_g6 = 16 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W16 l_min_g6 = 16 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 369
 verdict = "agree"
-note = "Compared W16 l_max = 1400 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W16 l_max = 1400 on p.208."
 
 [[row]]
 id = 370
 verdict = "agree"
-note = "Compared W16 m_options = 4|5|6|8|10 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W16 m_options = 4|5|6|8|10 on p.208."
 
 [[row]]
 id = 371
 verdict = "agree"
-note = "Compared W18 l_min = 30 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W18 l_min = 30 on p.208."
 
 [[row]]
 id = 372
 verdict = "agree"
-note = "Compared W18 l_min_g6 = 30 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W18 l_min_g6 = 30 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 373
 verdict = "agree"
-note = "Compared W18 l_max = 1400 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W18 l_max = 1400 on p.208."
 
 [[row]]
 id = 374
 verdict = "agree"
-note = "Compared W18 m_options = 4|5|6|8|10|12 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W18 m_options = 4|5|6|8|10|12 on p.208."
 
 [[row]]
 id = 375
 verdict = "agree"
-note = "Compared W20 l_min = 30 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W20 l_min = 30 on p.208."
 
 [[row]]
 id = 376
 verdict = "agree"
-note = "Compared W20 l_min_g6 = 30 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W20 l_min_g6 = 30 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 377
 verdict = "agree"
-note = "Compared W20 l_max = 1400 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W20 l_max = 1400 on p.208."
 
 [[row]]
 id = 378
 verdict = "agree"
-note = "Compared W20 m_options = 4|5|6|8|10|12 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W20 m_options = 4|5|6|8|10|12 on p.208."
 
 [[row]]
 id = 379
 verdict = "agree"
-note = "Compared W25 l_min = 35 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W25 l_min = 35 on p.208."
 
 [[row]]
 id = 380
 verdict = "agree"
-note = "Compared W25 l_min_g6 = 35 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W25 l_min_g6 = 35 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 381
 verdict = "agree"
-note = "Compared W25 l_max = 1400 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W25 l_max = 1400 on p.208."
 
 [[row]]
 id = 382
 verdict = "agree"
-note = "Compared W25 m_options = 4|5|6|8|10|12|16 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W25 m_options = 4|5|6|8|10|12|16 on p.208."
 
 [[row]]
 id = 383
 verdict = "agree"
-note = "Compared W30 l_min = 35 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W30 l_min = 35 on p.208."
 
 [[row]]
 id = 384
 verdict = "agree"
-note = "Compared W30 l_min_g6 = 35 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W30 l_min_g6 = 35 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 385
 verdict = "agree"
-note = "Compared W30 l_max = 1500 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W30 l_max = 1500 on p.208."
 
 [[row]]
 id = 386
 verdict = "agree"
-note = "Compared W30 m_options = 6|8|10|12|16|20 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W30 m_options = 6|8|10|12|16|20 on p.208."
 
 [[row]]
 id = 387
 verdict = "agree"
-note = "Compared W35 l_min = 35 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W35 l_min = 35 on p.208."
 
 [[row]]
 id = 388
 verdict = "agree"
-note = "Compared W35 l_min_g6 = 35 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W35 l_min_g6 = 35 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 389
 verdict = "agree"
-note = "Compared W35 l_max = 1500 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W35 l_max = 1500 on p.208."
 
 [[row]]
 id = 390
 verdict = "agree"
-note = "Compared W35 m_options = 8|10|12|16|20|24 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W35 m_options = 8|10|12|16|20|24 on p.208."
 
 [[row]]
 id = 391
 verdict = "agree"
-note = "Compared W40 l_min = 50 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W40 l_min = 50 on p.208."
 
 [[row]]
 id = 392
 verdict = "agree"
-note = "Compared W40 l_min_g6 = 50 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W40 l_min_g6 = 50 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 393
 verdict = "agree"
-note = "Compared W40 l_max = 1500 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W40 l_max = 1500 on p.208."
 
 [[row]]
 id = 394
 verdict = "agree"
-note = "Compared W40 m_options = 10|12|16|20|24|30 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W40 m_options = 10|12|16|20|24|30 on p.208."
 
 [[row]]
 id = 395
 verdict = "agree"
-note = "Compared W50 l_min = 65 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W50 l_min = 65 on p.208."
 
 [[row]]
 id = 396
 verdict = "agree"
-note = "Compared W50 l_min_g6 = 65 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W50 l_min_g6 = 65 on p.208. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 397
 verdict = "agree"
-note = "Compared W50 l_max = 1500 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W50 l_max = 1500 on p.208."
 
 [[row]]
 id = 398
 verdict = "agree"
-note = "Compared W50 m_options = 12|16|20|24|30 against S1208, 208, standard type table; dimensions in mm unless stated otherwise."
+note = "Read W50 m_options = 12|16|20|24|30 on p.208."
 
 [[row]]
 id = 399
 verdict = "agree"
-note = "Compared Z6 l_min = 20 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z6 l_min = 20 on p.210."
 
 [[row]]
 id = 400
 verdict = "agree"
-note = "Compared Z6 l_min_g6 = 15 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z6 l_min_g6 = 15 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 401
 verdict = "agree"
-note = "Compared Z6 l_max = 900 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z6 l_max = 900 on p.210."
 
 [[row]]
 id = 402
 verdict = "agree"
-note = "Compared Z6 m_options = 3 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z6 m_options = 3 on p.210."
 
 [[row]]
 id = 403
 verdict = "agree"
-note = "Compared Z8 l_min = 20 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z8 l_min = 20 on p.210."
 
 [[row]]
 id = 404
 verdict = "agree"
-note = "Compared Z8 l_min_g6 = 15 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z8 l_min_g6 = 15 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 405
 verdict = "agree"
-note = "Compared Z8 l_max = 1100 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z8 l_max = 1100 on p.210."
 
 [[row]]
 id = 406
 verdict = "agree"
-note = "Compared Z8 m_options = 3|4|5 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z8 m_options = 3|4|5 on p.210."
 
 [[row]]
 id = 407
 verdict = "agree"
-note = "Compared Z10 l_min = 20 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z10 l_min = 20 on p.210."
 
 [[row]]
 id = 408
 verdict = "agree"
-note = "Compared Z10 l_min_g6 = 15 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z10 l_min_g6 = 15 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 409
 verdict = "agree"
-note = "Compared Z10 l_max = 1200 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z10 l_max = 1200 on p.210."
 
 [[row]]
 id = 410
 verdict = "agree"
-note = "Compared Z10 m_options = 3|4|5|6 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z10 m_options = 3|4|5|6 on p.210."
 
 [[row]]
 id = 411
 verdict = "agree"
-note = "Compared Z12 l_min = 20 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z12 l_min = 20 on p.210."
 
 [[row]]
 id = 412
 verdict = "agree"
-note = "Compared Z12 l_min_g6 = 15 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z12 l_min_g6 = 15 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 413
 verdict = "agree"
-note = "Compared Z12 l_max = 1400 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z12 l_max = 1400 on p.210."
 
 [[row]]
 id = 414
 verdict = "agree"
-note = "Compared Z12 m_options = 3|4|5|6|8 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z12 m_options = 3|4|5|6|8 on p.210."
 
 [[row]]
 id = 415
 verdict = "agree"
-note = "Compared Z12 m_g6_only = 3 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z12 m_g6_only = 3 on p.210."
 
 [[row]]
 id = 416
 verdict = "agree"
-note = "Compared Z13 l_min = 25 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z13 l_min = 25 on p.210."
 
 [[row]]
 id = 417
 verdict = "agree"
-note = "Compared Z13 l_min_g6 = 15 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z13 l_min_g6 = 15 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 418
 verdict = "agree"
-note = "Compared Z13 l_max = 1400 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z13 l_max = 1400 on p.210."
 
 [[row]]
 id = 419
 verdict = "agree"
-note = "Compared Z13 m_options = 3|4|5|6|8 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z13 m_options = 3|4|5|6|8 on p.210."
 
 [[row]]
 id = 420
 verdict = "agree"
-note = "Compared Z13 m_g6_only = 3 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z13 m_g6_only = 3 on p.210."
 
 [[row]]
 id = 421
 verdict = "agree"
-note = "Compared Z15 l_min = 25 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z15 l_min = 25 on p.210."
 
 [[row]]
 id = 422
 verdict = "agree"
-note = "Compared Z15 l_min_g6 = 15 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z15 l_min_g6 = 15 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 423
 verdict = "agree"
-note = "Compared Z15 l_max = 1400 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z15 l_max = 1400 on p.210."
 
 [[row]]
 id = 424
 verdict = "agree"
-note = "Compared Z15 m_options = 3|4|5|6|8|10 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z15 m_options = 3|4|5|6|8|10 on p.210."
 
 [[row]]
 id = 425
 verdict = "agree"
-note = "Compared Z15 m_g6_only = 3 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z15 m_g6_only = 3 on p.210."
 
 [[row]]
 id = 426
 verdict = "agree"
-note = "Compared Z16 l_min = 30 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z16 l_min = 30 on p.210."
 
 [[row]]
 id = 427
 verdict = "agree"
-note = "Compared Z16 l_min_g6 = 16 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z16 l_min_g6 = 16 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 428
 verdict = "agree"
-note = "Compared Z16 l_max = 1400 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z16 l_max = 1400 on p.210."
 
 [[row]]
 id = 429
 verdict = "agree"
-note = "Compared Z16 m_options = 4|5|6|8|10 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z16 m_options = 4|5|6|8|10 on p.210."
 
 [[row]]
 id = 430
 verdict = "agree"
-note = "Compared Z18 l_min = 30 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z18 l_min = 30 on p.210."
 
 [[row]]
 id = 431
 verdict = "agree"
-note = "Compared Z18 l_min_g6 = 30 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z18 l_min_g6 = 30 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 432
 verdict = "agree"
-note = "Compared Z18 l_max = 1400 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z18 l_max = 1400 on p.210."
 
 [[row]]
 id = 433
 verdict = "agree"
-note = "Compared Z18 m_options = 4|5|6|8|10|12 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z18 m_options = 4|5|6|8|10|12 on p.210."
 
 [[row]]
 id = 434
 verdict = "agree"
-note = "Compared Z20 l_min = 30 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z20 l_min = 30 on p.210."
 
 [[row]]
 id = 435
 verdict = "agree"
-note = "Compared Z20 l_min_g6 = 30 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z20 l_min_g6 = 30 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 436
 verdict = "agree"
-note = "Compared Z20 l_max = 1400 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z20 l_max = 1400 on p.210."
 
 [[row]]
 id = 437
 verdict = "agree"
-note = "Compared Z20 m_options = 4|5|6|8|10|12 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z20 m_options = 4|5|6|8|10|12 on p.210."
 
 [[row]]
 id = 438
 verdict = "agree"
-note = "Compared Z25 l_min = 35 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z25 l_min = 35 on p.210."
 
 [[row]]
 id = 439
 verdict = "agree"
-note = "Compared Z25 l_min_g6 = 35 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z25 l_min_g6 = 35 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 440
 verdict = "agree"
-note = "Compared Z25 l_max = 1400 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z25 l_max = 1400 on p.210."
 
 [[row]]
 id = 441
 verdict = "agree"
-note = "Compared Z25 m_options = 4|5|6|8|10|12|16 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z25 m_options = 4|5|6|8|10|12|16 on p.210."
 
 [[row]]
 id = 442
 verdict = "agree"
-note = "Compared Z30 l_min = 35 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z30 l_min = 35 on p.210."
 
 [[row]]
 id = 443
 verdict = "agree"
-note = "Compared Z30 l_min_g6 = 35 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z30 l_min_g6 = 35 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 444
 verdict = "agree"
-note = "Compared Z30 l_max = 1500 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z30 l_max = 1500 on p.210."
 
 [[row]]
 id = 445
 verdict = "agree"
-note = "Compared Z30 m_options = 6|8|10|12|16|20 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z30 m_options = 6|8|10|12|16|20 on p.210."
 
 [[row]]
 id = 446
 verdict = "agree"
-note = "Compared Z35 l_min = 35 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z35 l_min = 35 on p.210."
 
 [[row]]
 id = 447
 verdict = "agree"
-note = "Compared Z35 l_min_g6 = 35 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z35 l_min_g6 = 35 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 448
 verdict = "agree"
-note = "Compared Z35 l_max = 1500 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z35 l_max = 1500 on p.210."
 
 [[row]]
 id = 449
 verdict = "agree"
-note = "Compared Z35 m_options = 8|10|12|16|20|24 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z35 m_options = 8|10|12|16|20|24 on p.210."
 
 [[row]]
 id = 450
 verdict = "agree"
-note = "Compared Z40 l_min = 50 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z40 l_min = 50 on p.210."
 
 [[row]]
 id = 451
 verdict = "agree"
-note = "Compared Z40 l_min_g6 = 50 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z40 l_min_g6 = 50 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 452
 verdict = "agree"
-note = "Compared Z40 l_max = 1500 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z40 l_max = 1500 on p.210."
 
 [[row]]
 id = 453
 verdict = "agree"
-note = "Compared Z40 m_options = 10|12|16|20|24|30 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z40 m_options = 10|12|16|20|24|30 on p.210."
 
 [[row]]
 id = 454
 verdict = "agree"
-note = "Compared Z50 l_min = 65 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z50 l_min = 65 on p.210."
 
 [[row]]
 id = 455
 verdict = "agree"
-note = "Compared Z50 l_min_g6 = 65 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z50 l_min_g6 = 65 on p.210. Printed in ( ) where it differs: D tolerance g6 only."
 
 [[row]]
 id = 456
 verdict = "agree"
-note = "Compared Z50 l_max = 1500 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z50 l_max = 1500 on p.210."
 
 [[row]]
 id = 457
 verdict = "agree"
-note = "Compared Z50 m_options = 12|16|20|24|30 against S1210, 210, standard type table; dimensions in mm unless stated otherwise."
+note = "Read Z50 m_options = 12|16|20|24|30 on p.210."
 
 [[row]]
 id = 458
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M2 pitch = 0.4."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2409 prints 2 x 0.4 (coarse)."
 
 [[row]]
 id = 459
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M2 tap drill = 1.6."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: 2 - 0.4 = 1.6, with the pitch printed on p.2409."
 
 [[row]]
 id = 460
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M2.6 pitch = 0.45."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2409 prints 2.6 x 0.45 (coarse)."
 
 [[row]]
 id = 461
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M2.6 tap drill = 2.1."
+verdict = "corrected"
+note = "Citation and derivation corrected, value unchanged: 2.6 - 0.45 = 2.15, modeled as 2.1. The row now says that this drill size is within 0.05 of the derivation and is not printed."
 
 [[row]]
 id = 462
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M3 pitch = 0.5."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2409 prints 3 x 0.5 (coarse)."
 
 [[row]]
 id = 463
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M3 tap drill = 2.5."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: 3 - 0.5 = 2.5, with the pitch printed on p.2409."
 
 [[row]]
 id = 464
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M4 pitch = 0.7."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2409 prints 4 x 0.7 (coarse)."
 
 [[row]]
 id = 465
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M4 tap drill = 3.3."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: 4 - 0.7 = 3.3, with the pitch printed on p.2409."
 
 [[row]]
 id = 466
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M5 pitch = 0.8."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2409 prints 5 x 0.8 (coarse)."
 
 [[row]]
 id = 467
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M5 tap drill = 4.2."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: 5 - 0.8 = 4.2, with the pitch printed on p.2409."
 
 [[row]]
 id = 468
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M6 pitch = 1."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2409 prints 6 x 1 (coarse)."
 
 [[row]]
 id = 469
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M6 tap drill = 5."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: 6 - 1 = 5, with the pitch printed on p.2409."
 
 [[row]]
 id = 470
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M8 pitch = 1.25."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2409 prints 8 x 1.25 (coarse)."
 
 [[row]]
 id = 471
-verdict = "disagree"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M8 tap drill = 6.8. The stated unrounded subtraction gives 8 - 1.25 = 6.75, rather than 6.8; no rounding rule is cited. No replacement without the cited source."
+verdict = "corrected"
+note = "Citation and derivation corrected, value unchanged: 8 - 1.25 = 6.75, modeled as 6.8. The row now says that this drill size is within 0.05 of the derivation and is not printed."
 
 [[row]]
 id = 472
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M10 pitch = 1.5."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2409 prints 10 x 1.5 (coarse)."
 
 [[row]]
 id = 473
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M10 tap drill = 8.5."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: 10 - 1.5 = 8.5, with the pitch printed on p.2409."
 
 [[row]]
 id = 474
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M12 pitch = 1.75."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2409 prints 12 x 1.75 (coarse)."
 
 [[row]]
 id = 475
-verdict = "disagree"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M12 tap drill = 10.2. The stated unrounded subtraction gives 12 - 1.75 = 10.25, rather than 10.2; no rounding rule is cited. No replacement without the cited source."
+verdict = "corrected"
+note = "Citation and derivation corrected, value unchanged: 12 - 1.75 = 10.25, modeled as 10.2. The row now says that this drill size is within 0.05 of the derivation and is not printed."
 
 [[row]]
 id = 476
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M16 pitch = 2."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2431 prints 16 x 2 (coarse)."
 
 [[row]]
 id = 477
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M16 tap drill = 14."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: 16 - 2 = 14, with the pitch printed on p.2431."
 
 [[row]]
 id = 478
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M20 pitch = 2.5."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2431 prints 20 x 2.5 (coarse)."
 
 [[row]]
 id = 479
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M20 tap drill = 17.5."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: 20 - 2.5 = 17.5, with the pitch printed on p.2431."
 
 [[row]]
 id = 480
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M24 pitch = 3."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2431 prints 24 x 3 (coarse)."
 
 [[row]]
 id = 481
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M24 tap drill = 21."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: 24 - 3 = 21, with the pitch printed on p.2431."
 
 [[row]]
 id = 482
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M30 pitch = 3.5."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: the ISO page could not be read; p.2431 prints 30 x 3.5 (coarse)."
 
 [[row]]
 id = 483
-verdict = "unreadable"
-note = "S261 is absent from the supplied catalog pages; cannot independently verify M30 tap drill = 26.5."
+verdict = "corrected"
+note = "Citation corrected, value unchanged: 30 - 3.5 = 26.5, with the pitch printed on p.2431."
 
 [[row]]
 id = 484
 verdict = "agree"
-note = "Compared tapped end effective thread length = M x 2 against S1204, 204, drawing label Mx2; dimensions in mm unless stated otherwise."
+note = "p.204 drawing: the Mx2 dimension runs from the tapped end face to the end of the effective thread."
 
 [[row]]
 id = 485
-verdict = "corrected"
-note = "US p.204 gives through-hole thresholds, not an exact blind pilot depth. Changed derived to approximate; retained min(2.5 x M, L) as an appearance assumption. No geometry changed."
+verdict = "agree"
+note = "p.204 prints only the through-hole thresholds (Mx2.5>=L, and Mx2.5+4>=L beside the drawing). It gives no blind pilot depth, so approximate is the right status."
 
 [[row]]
 id = 486
 verdict = "agree"
-note = "Compared PG8 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG8 l_min = 25 on p.248."
 
 [[row]]
 id = 487
 verdict = "agree"
-note = "Compared PG8 l_max = 1098 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1100 - 2 = 1098 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG8 l_max = 1098 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 488
 verdict = "agree"
-note = "Compared PG8 y_max = 1100 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG8 y_max = 1100 on p.248."
 
 [[row]]
 id = 489
 verdict = "agree"
-note = "Compared PG8 p_min = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG8 p_min = 6 on p.248."
 
 [[row]]
 id = 490
 verdict = "agree"
-note = "Compared PG8 p_min_g6 = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG8 p_min_g6 = 6 on p.248."
 
 [[row]]
 id = 491
 verdict = "agree"
-note = "Compared PG8 p_max = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG8 p_max = 6 on p.248."
 
 [[row]]
 id = 492
 verdict = "agree"
-note = "Compared PG8 f_factor_g6 = 5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG8 f_factor_g6 = 5 on p.248."
 
 [[row]]
 id = 493
 verdict = "agree"
-note = "Compared PG8 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG8 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 494
 verdict = "agree"
-note = "Compared PG8 m_options = 3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG8 m_options = 3 on p.248."
 
 [[row]]
 id = 495
 verdict = "agree"
-note = "Compared PG8 r_max = 0.3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG8 r_max = 0.3 on p.248."
 
 [[row]]
 id = 496
 verdict = "agree"
-note = "Compared PG10 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG10 l_min = 25 on p.248."
 
 [[row]]
 id = 497
 verdict = "agree"
-note = "Compared PG10 l_max = 1198 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1200 - 2 = 1198 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG10 l_max = 1198 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 498
 verdict = "agree"
-note = "Compared PG10 y_max = 1200 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG10 y_max = 1200 on p.248."
 
 [[row]]
 id = 499
 verdict = "agree"
-note = "Compared PG10 p_min = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG10 p_min = 6 on p.248."
 
 [[row]]
 id = 500
 verdict = "agree"
-note = "Compared PG10 p_min_g6 = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG10 p_min_g6 = 6 on p.248."
 
 [[row]]
 id = 501
 verdict = "agree"
-note = "Compared PG10 p_max = 8 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG10 p_max = 8 on p.248."
 
 [[row]]
 id = 502
 verdict = "agree"
-note = "Compared PG10 f_factor_g6 = 5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG10 f_factor_g6 = 5 on p.248."
 
 [[row]]
 id = 503
 verdict = "agree"
-note = "Compared PG10 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG10 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 504
 verdict = "agree"
-note = "Compared PG10 m_options = 3|4|5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG10 m_options = 3|4|5 on p.248."
 
 [[row]]
 id = 505
 verdict = "agree"
-note = "Compared PG10 r_max = 0.3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG10 r_max = 0.3 on p.248."
 
 [[row]]
 id = 506
 verdict = "agree"
-note = "Compared PG12 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG12 l_min = 25 on p.248."
 
 [[row]]
 id = 507
 verdict = "agree"
-note = "Compared PG12 l_max = 1398 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 2 = 1398 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG12 l_max = 1398 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 508
 verdict = "agree"
-note = "Compared PG12 y_max = 1400 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG12 y_max = 1400 on p.248."
 
 [[row]]
 id = 509
 verdict = "agree"
-note = "Compared PG12 p_min = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG12 p_min = 6 on p.248."
 
 [[row]]
 id = 510
 verdict = "agree"
-note = "Compared PG12 p_min_g6 = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG12 p_min_g6 = 6 on p.248."
 
 [[row]]
 id = 511
 verdict = "agree"
-note = "Compared PG12 p_max = 10 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG12 p_max = 10 on p.248."
 
 [[row]]
 id = 512
 verdict = "agree"
-note = "Compared PG12 f_factor_g6 = 5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG12 f_factor_g6 = 5 on p.248."
 
 [[row]]
 id = 513
 verdict = "agree"
-note = "Compared PG12 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG12 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 514
 verdict = "agree"
-note = "Compared PG12 m_options = 3|4|5|6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG12 m_options = 3|4|5|6 on p.248."
 
 [[row]]
 id = 515
 verdict = "agree"
-note = "Compared PG12 r_max = 0.3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG12 r_max = 0.3 on p.248."
 
 [[row]]
 id = 516
 verdict = "agree"
-note = "Compared PG13 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG13 l_min = 25 on p.248."
 
 [[row]]
 id = 517
 verdict = "agree"
-note = "Compared PG13 l_max = 1398 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 2 = 1398 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG13 l_max = 1398 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 518
 verdict = "agree"
-note = "Compared PG13 y_max = 1400 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG13 y_max = 1400 on p.248."
 
 [[row]]
 id = 519
 verdict = "agree"
-note = "Compared PG13 p_min = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG13 p_min = 6 on p.248."
 
 [[row]]
 id = 520
 verdict = "agree"
-note = "Compared PG13 p_min_g6 = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG13 p_min_g6 = 6 on p.248."
 
 [[row]]
 id = 521
 verdict = "agree"
-note = "Compared PG13 p_max = 11 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG13 p_max = 11 on p.248."
 
 [[row]]
 id = 522
 verdict = "agree"
-note = "Compared PG13 f_factor_g6 = 5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG13 f_factor_g6 = 5 on p.248."
 
 [[row]]
 id = 523
 verdict = "agree"
-note = "Compared PG13 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG13 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 524
 verdict = "agree"
-note = "Compared PG13 m_options = 3|4|5|6|8 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG13 m_options = 3|4|5|6|8 on p.248."
 
 [[row]]
 id = 525
 verdict = "agree"
-note = "Compared PG13 r_max = 0.3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG13 r_max = 0.3 on p.248."
 
 [[row]]
 id = 526
 verdict = "agree"
-note = "Compared PG15 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG15 l_min = 25 on p.248."
 
 [[row]]
 id = 527
 verdict = "agree"
-note = "Compared PG15 l_max = 1398 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 2 = 1398 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG15 l_max = 1398 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 528
 verdict = "agree"
-note = "Compared PG15 y_max = 1400 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG15 y_max = 1400 on p.248."
 
 [[row]]
 id = 529
 verdict = "agree"
-note = "Compared PG15 p_min = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG15 p_min = 6 on p.248."
 
 [[row]]
 id = 530
 verdict = "agree"
-note = "Compared PG15 p_min_g6 = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG15 p_min_g6 = 6 on p.248."
 
 [[row]]
 id = 531
 verdict = "agree"
-note = "Compared PG15 p_max = 13 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG15 p_max = 13 on p.248."
 
 [[row]]
 id = 532
 verdict = "agree"
-note = "Compared PG15 f_factor_g6 = 5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG15 f_factor_g6 = 5 on p.248."
 
 [[row]]
 id = 533
 verdict = "agree"
-note = "Compared PG15 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG15 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 534
 verdict = "agree"
-note = "Compared PG15 m_options = 3|4|5|6|8|10 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG15 m_options = 3|4|5|6|8|10 on p.248."
 
 [[row]]
 id = 535
 verdict = "agree"
-note = "Compared PG15 r_max = 0.3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG15 r_max = 0.3 on p.248."
 
 [[row]]
 id = 536
 verdict = "agree"
-note = "Compared PG16 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG16 l_min = 25 on p.248."
 
 [[row]]
 id = 537
 verdict = "agree"
-note = "Compared PG16 l_max = 1398 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 2 = 1398 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG16 l_max = 1398 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 538
 verdict = "agree"
-note = "Compared PG16 y_max = 1400 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG16 y_max = 1400 on p.248."
 
 [[row]]
 id = 539
 verdict = "agree"
-note = "Compared PG16 p_min = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG16 p_min = 6 on p.248."
 
 [[row]]
 id = 540
 verdict = "agree"
-note = "Compared PG16 p_min_g6 = 6 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG16 p_min_g6 = 6 on p.248."
 
 [[row]]
 id = 541
 verdict = "agree"
-note = "Compared PG16 p_max = 14 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG16 p_max = 14 on p.248."
 
 [[row]]
 id = 542
 verdict = "agree"
-note = "Compared PG16 f_factor_g6 = 5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG16 f_factor_g6 = 5 on p.248."
 
 [[row]]
 id = 543
 verdict = "agree"
-note = "Compared PG16 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG16 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 544
 verdict = "agree"
-note = "Compared PG16 m_options = 3|4|5|6|8|10 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG16 m_options = 3|4|5|6|8|10 on p.248."
 
 [[row]]
 id = 545
 verdict = "agree"
-note = "Compared PG16 r_max = 0.3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG16 r_max = 0.3 on p.248."
 
 [[row]]
 id = 546
 verdict = "agree"
-note = "Compared PG18 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG18 l_min = 25 on p.248."
 
 [[row]]
 id = 547
 verdict = "agree"
-note = "Compared PG18 l_max = 1398 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 2 = 1398 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG18 l_max = 1398 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 548
 verdict = "agree"
-note = "Compared PG18 y_max = 1400 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG18 y_max = 1400 on p.248."
 
 [[row]]
 id = 549
 verdict = "agree"
-note = "Compared PG18 p_min = 8 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG18 p_min = 8 on p.248."
 
 [[row]]
 id = 550
 verdict = "agree"
-note = "Compared PG18 p_min_g6 = 7 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG18 p_min_g6 = 7 on p.248."
 
 [[row]]
 id = 551
 verdict = "agree"
-note = "Compared PG18 p_max = 16 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG18 p_max = 16 on p.248."
 
 [[row]]
 id = 552
 verdict = "agree"
-note = "Compared PG18 f_factor_g6 = 5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG18 f_factor_g6 = 5 on p.248."
 
 [[row]]
 id = 553
 verdict = "agree"
-note = "Compared PG18 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG18 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 554
 verdict = "agree"
-note = "Compared PG18 m_options = 4|5|6|8|10|12 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG18 m_options = 4|5|6|8|10|12 on p.248."
 
 [[row]]
 id = 555
 verdict = "agree"
-note = "Compared PG18 r_max = 0.3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG18 r_max = 0.3 on p.248."
 
 [[row]]
 id = 556
 verdict = "agree"
-note = "Compared PG20 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG20 l_min = 25 on p.248."
 
 [[row]]
 id = 557
 verdict = "agree"
-note = "Compared PG20 l_max = 1398 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 2 = 1398 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG20 l_max = 1398 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 558
 verdict = "agree"
-note = "Compared PG20 y_max = 1400 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG20 y_max = 1400 on p.248."
 
 [[row]]
 id = 559
 verdict = "agree"
-note = "Compared PG20 p_min = 8 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG20 p_min = 8 on p.248."
 
 [[row]]
 id = 560
 verdict = "agree"
-note = "Compared PG20 p_min_g6 = 7 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG20 p_min_g6 = 7 on p.248."
 
 [[row]]
 id = 561
 verdict = "agree"
-note = "Compared PG20 p_max = 17 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG20 p_max = 17 on p.248."
 
 [[row]]
 id = 562
 verdict = "agree"
-note = "Compared PG20 f_factor_g6 = 5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG20 f_factor_g6 = 5 on p.248."
 
 [[row]]
 id = 563
 verdict = "agree"
-note = "Compared PG20 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG20 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 564
 verdict = "agree"
-note = "Compared PG20 m_options = 4|5|6|8|10|12 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG20 m_options = 4|5|6|8|10|12 on p.248."
 
 [[row]]
 id = 565
 verdict = "agree"
-note = "Compared PG20 r_max = 0.3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG20 r_max = 0.3 on p.248."
 
 [[row]]
 id = 566
 verdict = "agree"
-note = "Compared PG25 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG25 l_min = 25 on p.248."
 
 [[row]]
 id = 567
 verdict = "agree"
-note = "Compared PG25 l_max = 1398 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 2 = 1398 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG25 l_max = 1398 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 568
 verdict = "agree"
-note = "Compared PG25 y_max = 1400 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG25 y_max = 1400 on p.248."
 
 [[row]]
 id = 569
 verdict = "agree"
-note = "Compared PG25 p_min = 8 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG25 p_min = 8 on p.248."
 
 [[row]]
 id = 570
 verdict = "agree"
-note = "Compared PG25 p_min_g6 = 7 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG25 p_min_g6 = 7 on p.248."
 
 [[row]]
 id = 571
 verdict = "agree"
-note = "Compared PG25 p_max = 22 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG25 p_max = 22 on p.248."
 
 [[row]]
 id = 572
 verdict = "agree"
-note = "Compared PG25 f_factor_g6 = 5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG25 f_factor_g6 = 5 on p.248."
 
 [[row]]
 id = 573
 verdict = "agree"
-note = "Compared PG25 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG25 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 574
 verdict = "agree"
-note = "Compared PG25 m_options = 4|5|6|8|10|12|16 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG25 m_options = 4|5|6|8|10|12|16 on p.248."
 
 [[row]]
 id = 575
 verdict = "agree"
-note = "Compared PG25 r_max = 0.3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG25 r_max = 0.3 on p.248."
 
 [[row]]
 id = 576
 verdict = "agree"
-note = "Compared PG30 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG30 l_min = 25 on p.248."
 
 [[row]]
 id = 577
 verdict = "agree"
-note = "Compared PG30 l_max = 1498 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1500 - 2 = 1498 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG30 l_max = 1498 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 578
 verdict = "agree"
-note = "Compared PG30 y_max = 1500 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG30 y_max = 1500 on p.248."
 
 [[row]]
 id = 579
 verdict = "agree"
-note = "Compared PG30 p_min = 9 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG30 p_min = 9 on p.248."
 
 [[row]]
 id = 580
 verdict = "agree"
-note = "Compared PG30 p_min_g6 = 8 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG30 p_min_g6 = 8 on p.248."
 
 [[row]]
 id = 581
 verdict = "agree"
-note = "Compared PG30 p_max = 27 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG30 p_max = 27 on p.248."
 
 [[row]]
 id = 582
 verdict = "agree"
-note = "Compared PG30 f_factor_g6 = 5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG30 f_factor_g6 = 5 on p.248."
 
 [[row]]
 id = 583
 verdict = "agree"
-note = "Compared PG30 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG30 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 584
 verdict = "agree"
-note = "Compared PG30 m_options = 5|6|8|10|12|16|20|24 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG30 m_options = 5|6|8|10|12|16|20|24 on p.248."
 
 [[row]]
 id = 585
 verdict = "agree"
-note = "Compared PG30 r_max = 0.3 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG30 r_max = 0.3 on p.248."
 
 [[row]]
 id = 586
 verdict = "agree"
-note = "Compared PG35 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG35 l_min = 25 on p.248."
 
 [[row]]
 id = 587
 verdict = "agree"
-note = "Compared PG35 l_max = 1498 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1500 - 2 = 1498 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG35 l_max = 1498 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 588
 verdict = "agree"
-note = "Compared PG35 y_max = 1500 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG35 y_max = 1500 on p.248."
 
 [[row]]
 id = 589
 verdict = "agree"
-note = "Compared PG35 p_min = 9 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG35 p_min = 9 on p.248."
 
 [[row]]
 id = 590
 verdict = "agree"
-note = "Compared PG35 p_min_g6 = 9 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG35 p_min_g6 = 9 on p.248."
 
 [[row]]
 id = 591
 verdict = "agree"
-note = "Compared PG35 p_max = 32 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG35 p_max = 32 on p.248."
 
 [[row]]
 id = 592
 verdict = "agree"
-note = "Compared PG35 f_factor_g6 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG35 f_factor_g6 = 4 on p.248."
 
 [[row]]
 id = 593
 verdict = "agree"
-note = "Compared PG35 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG35 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 594
 verdict = "agree"
-note = "Compared PG35 m_options = 5|6|8|10|12|16|20|24 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG35 m_options = 5|6|8|10|12|16|20|24 on p.248."
 
 [[row]]
 id = 595
 verdict = "agree"
-note = "Compared PG35 r_max = 0.5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG35 r_max = 0.5 on p.248."
 
 [[row]]
 id = 596
 verdict = "agree"
-note = "Compared PG40 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG40 l_min = 25 on p.248."
 
 [[row]]
 id = 597
 verdict = "agree"
-note = "Compared PG40 l_max = 1498 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1500 - 2 = 1498 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG40 l_max = 1498 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 598
 verdict = "agree"
-note = "Compared PG40 y_max = 1500 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG40 y_max = 1500 on p.248."
 
 [[row]]
 id = 599
 verdict = "agree"
-note = "Compared PG40 p_min = 11 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG40 p_min = 11 on p.248."
 
 [[row]]
 id = 600
 verdict = "agree"
-note = "Compared PG40 p_min_g6 = 11 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG40 p_min_g6 = 11 on p.248."
 
 [[row]]
 id = 601
 verdict = "agree"
-note = "Compared PG40 p_max = 37 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG40 p_max = 37 on p.248."
 
 [[row]]
 id = 602
 verdict = "agree"
-note = "Compared PG40 f_factor_g6 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG40 f_factor_g6 = 4 on p.248."
 
 [[row]]
 id = 603
 verdict = "agree"
-note = "Compared PG40 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG40 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 604
 verdict = "agree"
-note = "Compared PG40 m_options = 6|8|10|12|16|20|24|30 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG40 m_options = 6|8|10|12|16|20|24|30 on p.248."
 
 [[row]]
 id = 605
 verdict = "agree"
-note = "Compared PG40 r_max = 0.5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG40 r_max = 0.5 on p.248."
 
 [[row]]
 id = 606
 verdict = "agree"
-note = "Compared PG50 l_min = 25 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG50 l_min = 25 on p.248."
 
 [[row]]
 id = 607
 verdict = "agree"
-note = "Compared PG50 l_max = 1498 against S1248, 248, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1500 - 2 = 1498 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PG50 l_max = 1498 on p.248. The L column also prints this maximum directly."
 
 [[row]]
 id = 608
 verdict = "agree"
-note = "Compared PG50 y_max = 1500 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG50 y_max = 1500 on p.248."
 
 [[row]]
 id = 609
 verdict = "agree"
-note = "Compared PG50 p_min = 11 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG50 p_min = 11 on p.248."
 
 [[row]]
 id = 610
 verdict = "agree"
-note = "Compared PG50 p_min_g6 = 11 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG50 p_min_g6 = 11 on p.248."
 
 [[row]]
 id = 611
 verdict = "agree"
-note = "Compared PG50 p_max = 47 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG50 p_max = 47 on p.248."
 
 [[row]]
 id = 612
 verdict = "agree"
-note = "Compared PG50 f_factor_g6 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG50 f_factor_g6 = 4 on p.248."
 
 [[row]]
 id = 613
 verdict = "agree"
-note = "Compared PG50 f_factor_h5 = 4 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG50 f_factor_h5 = 4 on p.248."
 
 [[row]]
 id = 614
 verdict = "agree"
-note = "Compared PG50 m_options = 6|8|10|12|16|20|24|30 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG50 m_options = 6|8|10|12|16|20|24|30 on p.248."
 
 [[row]]
 id = 615
 verdict = "agree"
-note = "Compared PG50 r_max = 0.5 against S1248, 248, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PG50 r_max = 0.5 on p.248."
 
 [[row]]
 id = 616
 verdict = "agree"
-note = "Compared PH8 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH8 l_min = 25 on p.252."
 
 [[row]]
 id = 617
 verdict = "agree"
-note = "Compared PH8 l_max = 1096 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1100 - 4 = 1096 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH8 l_max = 1096 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 618
 verdict = "agree"
-note = "Compared PH8 y_max = 1100 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH8 y_max = 1100 on p.252."
 
 [[row]]
 id = 619
 verdict = "agree"
-note = "Compared PH8 p_min = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH8 p_min = 6 on p.252."
 
 [[row]]
 id = 620
 verdict = "agree"
-note = "Compared PH8 p_min_g6 = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH8 p_min_g6 = 6 on p.252."
 
 [[row]]
 id = 621
 verdict = "agree"
-note = "Compared PH8 p_max = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH8 p_max = 6 on p.252."
 
 [[row]]
 id = 622
 verdict = "agree"
-note = "Compared PH8 f_factor_g6 = 5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH8 f_factor_g6 = 5 on p.252."
 
 [[row]]
 id = 623
 verdict = "agree"
-note = "Compared PH8 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH8 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 624
 verdict = "agree"
-note = "Compared PH8 m_options = 3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH8 m_options = 3 on p.252."
 
 [[row]]
 id = 625
 verdict = "agree"
-note = "Compared PH8 r_max = 0.3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH8 r_max = 0.3 on p.252."
 
 [[row]]
 id = 626
 verdict = "agree"
-note = "Compared PH10 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH10 l_min = 25 on p.252."
 
 [[row]]
 id = 627
 verdict = "agree"
-note = "Compared PH10 l_max = 1196 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1200 - 4 = 1196 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH10 l_max = 1196 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 628
 verdict = "agree"
-note = "Compared PH10 y_max = 1200 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH10 y_max = 1200 on p.252."
 
 [[row]]
 id = 629
 verdict = "agree"
-note = "Compared PH10 p_min = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH10 p_min = 6 on p.252."
 
 [[row]]
 id = 630
 verdict = "agree"
-note = "Compared PH10 p_min_g6 = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH10 p_min_g6 = 6 on p.252."
 
 [[row]]
 id = 631
 verdict = "agree"
-note = "Compared PH10 p_max = 8 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH10 p_max = 8 on p.252."
 
 [[row]]
 id = 632
 verdict = "agree"
-note = "Compared PH10 f_factor_g6 = 5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH10 f_factor_g6 = 5 on p.252."
 
 [[row]]
 id = 633
 verdict = "agree"
-note = "Compared PH10 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH10 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 634
 verdict = "agree"
-note = "Compared PH10 m_options = 3|4|5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH10 m_options = 3|4|5 on p.252."
 
 [[row]]
 id = 635
 verdict = "agree"
-note = "Compared PH10 r_max = 0.3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH10 r_max = 0.3 on p.252."
 
 [[row]]
 id = 636
 verdict = "agree"
-note = "Compared PH12 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH12 l_min = 25 on p.252."
 
 [[row]]
 id = 637
 verdict = "agree"
-note = "Compared PH12 l_max = 1396 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 4 = 1396 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH12 l_max = 1396 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 638
 verdict = "agree"
-note = "Compared PH12 y_max = 1400 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH12 y_max = 1400 on p.252."
 
 [[row]]
 id = 639
 verdict = "agree"
-note = "Compared PH12 p_min = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH12 p_min = 6 on p.252."
 
 [[row]]
 id = 640
 verdict = "agree"
-note = "Compared PH12 p_min_g6 = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH12 p_min_g6 = 6 on p.252."
 
 [[row]]
 id = 641
 verdict = "agree"
-note = "Compared PH12 p_max = 10 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH12 p_max = 10 on p.252."
 
 [[row]]
 id = 642
 verdict = "agree"
-note = "Compared PH12 f_factor_g6 = 5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH12 f_factor_g6 = 5 on p.252."
 
 [[row]]
 id = 643
 verdict = "agree"
-note = "Compared PH12 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH12 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 644
 verdict = "agree"
-note = "Compared PH12 m_options = 3|4|5|6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH12 m_options = 3|4|5|6 on p.252."
 
 [[row]]
 id = 645
 verdict = "agree"
-note = "Compared PH12 r_max = 0.3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH12 r_max = 0.3 on p.252."
 
 [[row]]
 id = 646
 verdict = "agree"
-note = "Compared PH13 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH13 l_min = 25 on p.252."
 
 [[row]]
 id = 647
 verdict = "agree"
-note = "Compared PH13 l_max = 1396 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 4 = 1396 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH13 l_max = 1396 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 648
 verdict = "agree"
-note = "Compared PH13 y_max = 1400 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH13 y_max = 1400 on p.252."
 
 [[row]]
 id = 649
 verdict = "agree"
-note = "Compared PH13 p_min = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH13 p_min = 6 on p.252."
 
 [[row]]
 id = 650
 verdict = "agree"
-note = "Compared PH13 p_min_g6 = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH13 p_min_g6 = 6 on p.252."
 
 [[row]]
 id = 651
 verdict = "agree"
-note = "Compared PH13 p_max = 11 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH13 p_max = 11 on p.252."
 
 [[row]]
 id = 652
 verdict = "agree"
-note = "Compared PH13 f_factor_g6 = 5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH13 f_factor_g6 = 5 on p.252."
 
 [[row]]
 id = 653
 verdict = "agree"
-note = "Compared PH13 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH13 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 654
 verdict = "agree"
-note = "Compared PH13 m_options = 3|4|5|6|8 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH13 m_options = 3|4|5|6|8 on p.252."
 
 [[row]]
 id = 655
 verdict = "agree"
-note = "Compared PH13 r_max = 0.3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH13 r_max = 0.3 on p.252."
 
 [[row]]
 id = 656
 verdict = "agree"
-note = "Compared PH15 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH15 l_min = 25 on p.252."
 
 [[row]]
 id = 657
 verdict = "agree"
-note = "Compared PH15 l_max = 1396 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 4 = 1396 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH15 l_max = 1396 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 658
 verdict = "agree"
-note = "Compared PH15 y_max = 1400 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH15 y_max = 1400 on p.252."
 
 [[row]]
 id = 659
 verdict = "agree"
-note = "Compared PH15 p_min = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH15 p_min = 6 on p.252."
 
 [[row]]
 id = 660
 verdict = "agree"
-note = "Compared PH15 p_min_g6 = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH15 p_min_g6 = 6 on p.252."
 
 [[row]]
 id = 661
 verdict = "agree"
-note = "Compared PH15 p_max = 13 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH15 p_max = 13 on p.252."
 
 [[row]]
 id = 662
 verdict = "agree"
-note = "Compared PH15 f_factor_g6 = 5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH15 f_factor_g6 = 5 on p.252."
 
 [[row]]
 id = 663
 verdict = "agree"
-note = "Compared PH15 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH15 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 664
 verdict = "agree"
-note = "Compared PH15 m_options = 3|4|5|6|8|10 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH15 m_options = 3|4|5|6|8|10 on p.252."
 
 [[row]]
 id = 665
 verdict = "agree"
-note = "Compared PH15 r_max = 0.3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH15 r_max = 0.3 on p.252."
 
 [[row]]
 id = 666
 verdict = "agree"
-note = "Compared PH16 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH16 l_min = 25 on p.252."
 
 [[row]]
 id = 667
 verdict = "agree"
-note = "Compared PH16 l_max = 1396 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 4 = 1396 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH16 l_max = 1396 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 668
 verdict = "agree"
-note = "Compared PH16 y_max = 1400 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH16 y_max = 1400 on p.252."
 
 [[row]]
 id = 669
 verdict = "agree"
-note = "Compared PH16 p_min = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH16 p_min = 6 on p.252."
 
 [[row]]
 id = 670
 verdict = "agree"
-note = "Compared PH16 p_min_g6 = 6 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH16 p_min_g6 = 6 on p.252."
 
 [[row]]
 id = 671
 verdict = "agree"
-note = "Compared PH16 p_max = 14 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH16 p_max = 14 on p.252."
 
 [[row]]
 id = 672
 verdict = "agree"
-note = "Compared PH16 f_factor_g6 = 5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH16 f_factor_g6 = 5 on p.252."
 
 [[row]]
 id = 673
 verdict = "agree"
-note = "Compared PH16 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH16 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 674
 verdict = "agree"
-note = "Compared PH16 m_options = 3|4|5|6|8|10 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH16 m_options = 3|4|5|6|8|10 on p.252."
 
 [[row]]
 id = 675
 verdict = "agree"
-note = "Compared PH16 r_max = 0.3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH16 r_max = 0.3 on p.252."
 
 [[row]]
 id = 676
 verdict = "agree"
-note = "Compared PH18 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH18 l_min = 25 on p.252."
 
 [[row]]
 id = 677
 verdict = "agree"
-note = "Compared PH18 l_max = 1396 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 4 = 1396 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH18 l_max = 1396 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 678
 verdict = "agree"
-note = "Compared PH18 y_max = 1400 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH18 y_max = 1400 on p.252."
 
 [[row]]
 id = 679
 verdict = "agree"
-note = "Compared PH18 p_min = 8 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH18 p_min = 8 on p.252."
 
 [[row]]
 id = 680
 verdict = "agree"
-note = "Compared PH18 p_min_g6 = 7 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH18 p_min_g6 = 7 on p.252."
 
 [[row]]
 id = 681
 verdict = "agree"
-note = "Compared PH18 p_max = 16 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH18 p_max = 16 on p.252."
 
 [[row]]
 id = 682
 verdict = "agree"
-note = "Compared PH18 f_factor_g6 = 5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH18 f_factor_g6 = 5 on p.252."
 
 [[row]]
 id = 683
 verdict = "agree"
-note = "Compared PH18 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH18 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 684
 verdict = "agree"
-note = "Compared PH18 m_options = 4|5|6|8|10|12 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH18 m_options = 4|5|6|8|10|12 on p.252."
 
 [[row]]
 id = 685
 verdict = "agree"
-note = "Compared PH18 r_max = 0.3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH18 r_max = 0.3 on p.252."
 
 [[row]]
 id = 686
 verdict = "agree"
-note = "Compared PH20 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH20 l_min = 25 on p.252."
 
 [[row]]
 id = 687
 verdict = "agree"
-note = "Compared PH20 l_max = 1396 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 4 = 1396 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH20 l_max = 1396 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 688
 verdict = "agree"
-note = "Compared PH20 y_max = 1400 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH20 y_max = 1400 on p.252."
 
 [[row]]
 id = 689
 verdict = "agree"
-note = "Compared PH20 p_min = 8 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH20 p_min = 8 on p.252."
 
 [[row]]
 id = 690
 verdict = "agree"
-note = "Compared PH20 p_min_g6 = 7 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH20 p_min_g6 = 7 on p.252."
 
 [[row]]
 id = 691
 verdict = "agree"
-note = "Compared PH20 p_max = 17 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH20 p_max = 17 on p.252."
 
 [[row]]
 id = 692
 verdict = "agree"
-note = "Compared PH20 f_factor_g6 = 5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH20 f_factor_g6 = 5 on p.252."
 
 [[row]]
 id = 693
 verdict = "agree"
-note = "Compared PH20 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH20 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 694
 verdict = "agree"
-note = "Compared PH20 m_options = 4|5|6|8|10|12 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH20 m_options = 4|5|6|8|10|12 on p.252."
 
 [[row]]
 id = 695
 verdict = "agree"
-note = "Compared PH20 r_max = 0.3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH20 r_max = 0.3 on p.252."
 
 [[row]]
 id = 696
 verdict = "agree"
-note = "Compared PH25 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH25 l_min = 25 on p.252."
 
 [[row]]
 id = 697
 verdict = "agree"
-note = "Compared PH25 l_max = 1396 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1400 - 4 = 1396 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH25 l_max = 1396 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 698
 verdict = "agree"
-note = "Compared PH25 y_max = 1400 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH25 y_max = 1400 on p.252."
 
 [[row]]
 id = 699
 verdict = "agree"
-note = "Compared PH25 p_min = 8 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH25 p_min = 8 on p.252."
 
 [[row]]
 id = 700
 verdict = "agree"
-note = "Compared PH25 p_min_g6 = 7 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH25 p_min_g6 = 7 on p.252."
 
 [[row]]
 id = 701
 verdict = "agree"
-note = "Compared PH25 p_max = 22 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH25 p_max = 22 on p.252."
 
 [[row]]
 id = 702
 verdict = "agree"
-note = "Compared PH25 f_factor_g6 = 5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH25 f_factor_g6 = 5 on p.252."
 
 [[row]]
 id = 703
 verdict = "agree"
-note = "Compared PH25 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH25 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 704
 verdict = "agree"
-note = "Compared PH25 m_options = 4|5|6|8|10|12|16 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH25 m_options = 4|5|6|8|10|12|16 on p.252."
 
 [[row]]
 id = 705
 verdict = "agree"
-note = "Compared PH25 r_max = 0.3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH25 r_max = 0.3 on p.252."
 
 [[row]]
 id = 706
 verdict = "agree"
-note = "Compared PH30 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH30 l_min = 25 on p.252."
 
 [[row]]
 id = 707
 verdict = "agree"
-note = "Compared PH30 l_max = 1496 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1500 - 4 = 1496 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH30 l_max = 1496 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 708
 verdict = "agree"
-note = "Compared PH30 y_max = 1500 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH30 y_max = 1500 on p.252."
 
 [[row]]
 id = 709
 verdict = "agree"
-note = "Compared PH30 p_min = 9 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH30 p_min = 9 on p.252."
 
 [[row]]
 id = 710
 verdict = "agree"
-note = "Compared PH30 p_min_g6 = 8 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH30 p_min_g6 = 8 on p.252."
 
 [[row]]
 id = 711
 verdict = "agree"
-note = "Compared PH30 p_max = 27 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH30 p_max = 27 on p.252."
 
 [[row]]
 id = 712
 verdict = "agree"
-note = "Compared PH30 f_factor_g6 = 5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH30 f_factor_g6 = 5 on p.252."
 
 [[row]]
 id = 713
 verdict = "agree"
-note = "Compared PH30 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH30 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 714
 verdict = "agree"
-note = "Compared PH30 m_options = 5|6|8|10|12|16|20|24 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH30 m_options = 5|6|8|10|12|16|20|24 on p.252."
 
 [[row]]
 id = 715
 verdict = "agree"
-note = "Compared PH30 r_max = 0.3 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH30 r_max = 0.3 on p.252."
 
 [[row]]
 id = 716
 verdict = "agree"
-note = "Compared PH35 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH35 l_min = 25 on p.252."
 
 [[row]]
 id = 717
 verdict = "agree"
-note = "Compared PH35 l_max = 1496 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1500 - 4 = 1496 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH35 l_max = 1496 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 718
 verdict = "agree"
-note = "Compared PH35 y_max = 1500 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH35 y_max = 1500 on p.252."
 
 [[row]]
 id = 719
 verdict = "agree"
-note = "Compared PH35 p_min = 9 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH35 p_min = 9 on p.252."
 
 [[row]]
 id = 720
 verdict = "agree"
-note = "Compared PH35 p_min_g6 = 9 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH35 p_min_g6 = 9 on p.252."
 
 [[row]]
 id = 721
 verdict = "agree"
-note = "Compared PH35 p_max = 32 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH35 p_max = 32 on p.252."
 
 [[row]]
 id = 722
 verdict = "agree"
-note = "Compared PH35 f_factor_g6 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH35 f_factor_g6 = 4 on p.252."
 
 [[row]]
 id = 723
 verdict = "agree"
-note = "Compared PH35 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH35 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 724
 verdict = "agree"
-note = "Compared PH35 m_options = 5|6|8|10|12|16|20|24 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH35 m_options = 5|6|8|10|12|16|20|24 on p.252."
 
 [[row]]
 id = 725
 verdict = "agree"
-note = "Compared PH35 r_max = 0.5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH35 r_max = 0.5 on p.252."
 
 [[row]]
 id = 726
 verdict = "agree"
-note = "Compared PH40 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH40 l_min = 25 on p.252."
 
 [[row]]
 id = 727
 verdict = "agree"
-note = "Compared PH40 l_max = 1496 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1500 - 4 = 1496 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH40 l_max = 1496 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 728
 verdict = "agree"
-note = "Compared PH40 y_max = 1500 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH40 y_max = 1500 on p.252."
 
 [[row]]
 id = 729
 verdict = "agree"
-note = "Compared PH40 p_min = 11 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH40 p_min = 11 on p.252."
 
 [[row]]
 id = 730
 verdict = "agree"
-note = "Compared PH40 p_min_g6 = 11 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH40 p_min_g6 = 11 on p.252."
 
 [[row]]
 id = 731
 verdict = "agree"
-note = "Compared PH40 p_max = 37 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH40 p_max = 37 on p.252."
 
 [[row]]
 id = 732
 verdict = "agree"
-note = "Compared PH40 f_factor_g6 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH40 f_factor_g6 = 4 on p.252."
 
 [[row]]
 id = 733
 verdict = "agree"
-note = "Compared PH40 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH40 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 734
 verdict = "agree"
-note = "Compared PH40 m_options = 6|8|10|12|16|20|24|30 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH40 m_options = 6|8|10|12|16|20|24|30 on p.252."
 
 [[row]]
 id = 735
 verdict = "agree"
-note = "Compared PH40 r_max = 0.5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH40 r_max = 0.5 on p.252."
 
 [[row]]
 id = 736
 verdict = "agree"
-note = "Compared PH50 l_min = 25 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH50 l_min = 25 on p.252."
 
 [[row]]
 id = 737
 verdict = "agree"
-note = "Compared PH50 l_max = 1496 against S1252, 252, standard type table, (Y) maximum less the minimum step length; dimensions in mm unless stated otherwise. Re-derived 1500 - 4 = 1496 from minimum 2 mm per step; matches printed L maximum."
+note = "Read PH50 l_max = 1496 on p.252. The L column also prints this maximum directly."
 
 [[row]]
 id = 738
 verdict = "agree"
-note = "Compared PH50 y_max = 1500 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH50 y_max = 1500 on p.252."
 
 [[row]]
 id = 739
 verdict = "agree"
-note = "Compared PH50 p_min = 11 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH50 p_min = 11 on p.252."
 
 [[row]]
 id = 740
 verdict = "agree"
-note = "Compared PH50 p_min_g6 = 11 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH50 p_min_g6 = 11 on p.252."
 
 [[row]]
 id = 741
 verdict = "agree"
-note = "Compared PH50 p_max = 47 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH50 p_max = 47 on p.252."
 
 [[row]]
 id = 742
 verdict = "agree"
-note = "Compared PH50 f_factor_g6 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH50 f_factor_g6 = 4 on p.252."
 
 [[row]]
 id = 743
 verdict = "agree"
-note = "Compared PH50 f_factor_h5 = 4 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH50 f_factor_h5 = 4 on p.252."
 
 [[row]]
 id = 744
 verdict = "agree"
-note = "Compared PH50 m_options = 6|8|10|12|16|20|24|30 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH50 m_options = 6|8|10|12|16|20|24|30 on p.252."
 
 [[row]]
 id = 745
 verdict = "agree"
-note = "Compared PH50 r_max = 0.5 against S1252, 252, standard type table; dimensions in mm unless stated otherwise."
+note = "Read PH50 r_max = 0.5 on p.252."
 
 [[row]]
 id = 746
 verdict = "agree"
-note = "Compared PG standard type concentricity tolerance = 0.1 against S1248, 248, standard type drawing; dimensions in mm unless stated otherwise."
+note = "Read PG standard type concentricity tolerance = 0.1 on p.248."
 
 [[row]]
 id = 747
 verdict = "agree"
-note = "Compared PG standard type perpendicularity tolerance = 0.2 against S1248, 248, standard type drawing; dimensions in mm unless stated otherwise."
+note = "Read PG standard type perpendicularity tolerance = 0.2 on p.248."
 
 [[row]]
 id = 748
 verdict = "agree"
-note = "Compared PH standard type concentricity tolerance = 0.1 against S1252, 252, standard type drawing; dimensions in mm unless stated otherwise."
+note = "Read PH standard type concentricity tolerance = 0.1 on p.252."
 
 [[row]]
 id = 749
 verdict = "agree"
-note = "Compared PH standard type perpendicularity tolerance = 0.2 against S1252, 252, standard type drawing; dimensions in mm unless stated otherwise."
+note = "Read PH standard type perpendicularity tolerance = 0.2 on p.252."

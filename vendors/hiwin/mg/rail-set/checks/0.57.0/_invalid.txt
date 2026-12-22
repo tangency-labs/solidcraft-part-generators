@@ -9,6 +9,10 @@ MGN12H4R100	blocks do not fit on rail (10 mm illustration spacing)
 MGN12H5R600	supported block count is one to four
 MGN12H2R300NONE	p.78 MGN set model-number grammar: unsupported suffix
 MGN12C0R300	supported block count is one to four
-MGN12C1R1	p.85 rail must accommodate mounting holes
+MGN12C1R1	p.79 table 2-4-1: the shortest MGN rail is 30 mm
 MGN7C1R100	p.82 table 2-4-9 lists bolt caps for MGN12 and MGN15 only
 MGN12C1R300Q	p.78 MGN set model-number grammar: unsupported suffix
+MGN7C1R29Z0C	p.79 table 2-4-1: the shortest MGN rail is 30 mm
+MGN9C1R195ZFH	p.81 table 2-4-6: light clearance ZF is offered with normal accuracy C only; order Z0 or Z1 for H and P
+MGN12H2R300ZFPM	p.81 table 2-4-6: light clearance ZF is offered with normal accuracy C only; order Z0 or Z1 for H and P
+MGN12H2R300Z0CV	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol

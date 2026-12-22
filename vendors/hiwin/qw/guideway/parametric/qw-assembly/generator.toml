@@ -13,7 +13,7 @@ mounting = { type = "choice", values = ["R", "T"] }
 rail_length = { type = "int", min = 0, max = 99999 }
 preload = { type = "choice", values = ["Z0", "ZA", "ZB"] }
 accuracy = { type = "choice", values = ["C", "H", "P", "SP", "UP"] }
-axis = { type = "choice", values = ["II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"] }
+axis = { type = "choice", values = ["II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX", "XXX", "XXXI", "XXXII", "XXXIII", "XXXIV", "XXXV", "XXXVI", "XXXVII", "XXXVIII", "XXXIX"] }
 protection = { type = "choice", values = ["ZZ", "KK", "DD"] }
 
 [[template]]

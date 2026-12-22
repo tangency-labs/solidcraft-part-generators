@@ -191,7 +191,7 @@ class Parser:
 METHODS = {
     'to_string': text_of, 'to_upper': str.upper, 'len': len, 'abs': abs, 'round': lambda v: float(int(v + 0.5)),
     'starts_with': str.startswith, 'ends_with': str.endswith, 'contains': lambda v, part: part in v,
-    'split': lambda v, by: v.split(by), 'chars': list,
+    'split': lambda v, by: v.split(by), 'chars': list, 'push': list.append,
     'sub_string': lambda v, start, count=None: v[start:] if count is None else v[start:start + count],
 }
 

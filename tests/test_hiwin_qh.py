@@ -93,5 +93,21 @@ class GrammarRegressionTests(unittest.TestCase):
                         self.assertGreaterEqual(float(row[option+'_max']), float(row[option]))
 
 
+class MatchedRailNumerals(unittest.TestCase):
+    def test_every_numeral_gets_the_catalog_reason(self):
+        import importlib
+        checker = importlib.import_module('vendors.hiwin.qh.guideway.src.guideway')
+        single = 'p.94 note 1: a single rail has no symbol, so the numeral I is not a code'
+        reader = (PATH.parents[1]/'parametric/qh-guideway/generator.rhai').read_text()
+        for numeral in ('II', 'III', 'IV', 'V', 'VI', 'X', 'XII'):
+            with self.subTest(numeral=numeral), self.assertRaisesRegex(
+                    ValueError, 'p.94 note 1: matched multi-rail axis sets are not modeled'):
+                checker.parse('QHH25CA2R640ZAC'+numeral)
+        with self.assertRaises(ValueError) as raised:
+            checker.parse('QHH25CA2R640ZACI')
+        self.assertEqual(str(raised.exception), single)
+        self.assertIn(single, reader)
+
+
 if __name__ == '__main__':
     unittest.main()

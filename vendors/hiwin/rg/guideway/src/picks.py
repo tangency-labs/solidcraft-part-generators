@@ -29,23 +29,17 @@ def expression(value, env):
 
 
 def bore_rim_height(part, body, y, center=False):
-    """Intersect the configured underside line with the outward bore rim.
+    """Height where a bore ends: its pocket roof, or the channel wall at y.
 
     This is selection geometry, not a catalog measurement or expected value.
-    Taking the line from the recipe avoids duplicating its slope/run formula.
     """
     commands, env = configured(part)
-    side = 'left' if y < 0 else 'right'
-    name = (body+' rail channel drawn clearance' if center else
-            body+' '+side+' flange underside drawn slope')
+    if not center:
+        return env['pocket_roof']
+    name = body+' rail channel drawn clearance'
     index = next(i for i, c in enumerate(commands) if c['params'].get('name') == name)
     points = [[expression(q, env) for q in p]
               for p in commands[index+1]['params']['points']]
-    if center:
-        heights = [a[1]+(y-a[0])*(b[1]-a[1])/(b[0]-a[0])
-                   for a, b in zip(points, points[1:]+points[:1])
-                   if a[0] != b[0] and min(a[0], b[0]) <= y <= max(a[0], b[0])]
-        return max(heights)
-    a, b = points[:2]
-    z = a[1]+(y-a[0])*(b[1]-a[1])/(b[0]-a[0])
-    return max(env['block_bottom'], z)
+    return max(a[1]+(y-a[0])*(b[1]-a[1])/(b[0]-a[0])
+               for a, b in zip(points, points[1:]+points[:1])
+               if a[0] != b[0] and min(a[0], b[0]) <= y <= max(a[0], b[0]))

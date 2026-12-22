@@ -1,4 +1,5 @@
-"""tools/rebuild-check --refused-now and --new-shape, with a stand-in for SolidCraft: it must fail for each way a saved design could break."""
+"""tools/rebuild-check --refused-now, --moved-now and --new-shape, with a stand-in for SolidCraft: it must fail for each way a saved design
+could break."""
 import contextlib
 import importlib.machinery
 import importlib.util
@@ -18,8 +19,8 @@ sys.dont_write_bytecode = before
 DESIGN = 'vendors/misumi/hnt/nut/parametric/hnt-nut'
 
 
-def body(volume):
-    return {'volume_mm3': volume, 'bbox': {'min': [0, 0, 0], 'max': [1, 1, 1]}, 'faces': 6, 'edges': 12, 'vertices': 8}
+def body(volume, x=0):
+    return {'volume_mm3': volume, 'bbox': {'min': [x, 0, 0], 'max': [x + 1, 1, 1]}, 'faces': 6, 'edges': 12, 'vertices': 8}
 
 
 class Host:
@@ -47,7 +48,7 @@ class Host:
         return out
 
     def measure(self, design):
-        if design.name == 'new.sc':
+        if design.stem == 'fresh':
             return {f'Nut {i}': body(v) for i, v in enumerate(self.new)}
         return {'Nut': body(self.part), rebuild.OWN: body(self.length * 100.0)}
 
@@ -107,6 +108,63 @@ class NewShape(RefusedNow):
         for more in (('--refused-now',), ('--control', 'a=b')):
             with self.assertRaises(SystemExit):
                 self.check(Host(), *more)
+
+
+class SetHost:
+    """A rail with two blocks. The saved design has the second block at 100 mm, new input at `fresh`."""
+    def __init__(self, fresh=107, after_change=100, after_update=100, names=('Rail', 'Block 1', 'Block 2')):
+        self.fresh, self.change, self.update, self.names = fresh, after_change, after_update, names
+        self.at, self.length, self.inserted = 100, 20, 0
+
+    def run(self, commands, design=None, save=None):
+        for command in commands:
+            if command['command'] == 'generator.insert':
+                self.inserted += 1
+            if command['command'] == 'component.update_links':
+                self.at = self.update
+            if command['command'] == 'parameters.change':
+                self.length = int(command['params']['expression'].split()[0])
+                if self.at == 100:
+                    self.at = self.change
+        return [{} for _ in commands]
+
+    def measure(self, design):
+        if design.stem == 'fresh':
+            return dict(zip(self.names, (body(900.0), body(100.0), body(100.0, self.fresh))))
+        return {'Rail': body(900.0), 'Block 1': body(100.0), 'Block 2': body(100.0, self.at), rebuild.OWN: body(self.length * 100.0)}
+
+
+class MovedNow(unittest.TestCase):
+    """Volume, faces and edges of a moved block are the same: only its position shows the defect."""
+    def check(self, host):
+        argv = ['rebuild-check', str(ROOT / DESIGN), '--old-ref', 'HEAD', '--code', 'HNTT66', '--moved-now']
+        text = io.StringIO()
+        with mock.patch.object(sys, 'argv', argv), mock.patch.object(rebuild, 'run', host.run), \
+             mock.patch.object(rebuild, 'measure', host.measure), mock.patch.object(rebuild, 'old_design'), \
+             mock.patch.object(rebuild.model, 'build_design'), contextlib.redirect_stdout(text), contextlib.redirect_stderr(text):
+            rebuild.main()
+        return text.getvalue()
+
+    def test_blocks_that_stay_pass(self):
+        host = SetHost()
+        self.assertIn('new input has 1 body(ies) at another place; none moved in the saved design', self.check(host))
+        self.assertEqual(host.inserted, 2)
+
+    def test_a_block_that_moves_with_another_feature_fails(self):
+        with self.assertRaisesRegex(SystemExit, r'changed: Block 2: bbox min\[0\] 100 -> 107 mm'):
+            self.check(SetHost(after_change=107))
+
+    def test_a_block_that_moves_on_update_fails(self):
+        with self.assertRaisesRegex(SystemExit, r'updated: Block 2: bbox min\[0\] 100 -> 107 mm'):
+            self.check(SetHost(after_update=107))
+
+    def test_new_input_at_the_old_place_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'every body at the old place'):
+            self.check(SetHost(fresh=100))
+
+    def test_new_input_with_other_bodies_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'has other bodies'):
+            self.check(SetHost(names=('Rail', 'Block 1', 'Block 3')))
 
 
 if __name__ == '__main__':

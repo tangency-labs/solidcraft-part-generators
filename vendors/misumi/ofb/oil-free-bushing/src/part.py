@@ -1,9 +1,11 @@
 """Registered routing for US recipes and independent measurements."""
 from dataclasses import dataclass
 
+from runtime import hyphen
 from runtime.check import run_measure
 
 from . import ordering
+from .refusals import NotPrinted
 
 
 @dataclass(frozen=True)
@@ -15,6 +17,10 @@ class Part:
 def parse(code, **opts):
     if opts:
         raise ValueError('no ordering alterations are listed for these US types')
+    return hyphen.parse(code, read_code, NotPrinted)
+
+
+def read_code(code):
     spec = ordering.catalogue(code)
     return Part(code.strip().upper(), spec)
 

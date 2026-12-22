@@ -1,6 +1,6 @@
 # MISUMI shaft holders
 
-`misumi.shf.shaft-holder` 0.1.0 models SHST T-shaped slit supports and SHWT
+`misumi.shf.shaft-holder` 0.1.1 models SHST T-shaped slit supports and SHWT
 side-slit supports from the MISUMI 2019 US catalog, pages 307–308.
 Catalog dimensions independently re-read by an AI review. Not made, endorsed or checked by MISUMI.
 
@@ -55,7 +55,7 @@ undimensioned profile feature.
 
 These printed types are refused as "valid type, not modeled", with their page: SHF (p.302), SHA (p.303),
 SHTBT to SHTDTN (p.304 and p.305), SHTB to SHTSN (p.306), SHPT (p.309) and the clamp lever types SHSTBCL,
-SHSTMCL and SHSTSCL (p.313).
+SHSTMCL and SHSTSCL (p.312).
 
 Unclear in the catalog, so refused:
 

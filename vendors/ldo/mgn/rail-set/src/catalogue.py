@@ -3,8 +3,8 @@
 Sources (every number is in data/*.csv, each row citing sources.toml):
   - S1: LDO Motors drawing "MGN LINEAR RAIL LDO-MGN9H/C", rev. A, 9/12/20 (LDO-MGN9_Linear_Rail_RevA.pdf)
   - S2: LDO Motors drawing "MGN LINEAR RAIL LDO-MGN12H/C", rev. A, 9/12/20 (LDO-MGN12_Linear_Rail_RevA.pdf)
-  - S3: LDO's Voron kit bills of materials (docs.ldomotors.com), which name the stainless rails LDO-SLR9H-...Z0 and
-    LDO-SLR12H-...Z1 and print their lengths.
+  - S3: LDO's Voron kit bills of materials (docs.ldomotors.com), and its Positron V3.2 bill of materials, which name
+    the stainless rails LDO-SLR9H-...Z0, LDO-SLR12H-...Z0 and Z1, SLR9C-1R-227Z1 and SLR12C-1R-235Z1.
 LDO prints no drawing of the stainless SLR rails. Their dimensions are taken from S1 and S2, the MGN sheets that LDO's
 distributor gives as the SLR datasheet; stainless steel and the Z0/Z1 preload come from S3's names and are not drawn.
 The drawings print the end distance E without a value and no block clearance H1, lubrication port, seal or maximum
@@ -34,8 +34,11 @@ for (size, block), row in BLOCKS.items():
     row.update(N=(row["W"] - RAILS[size]["WR"]) / 2, B1=(row["W"] - row["B"]) / 2)
 
 MATERIAL = {"SLR": "stainless steel (LDO kit BOM name; not drawn)", "MGN": "Gr15 bearing steel (S1/S2 note 8)"}
-CODE = re.compile(r"^(?:(?P<ldo>LDO)-)?(?P<series>SLR|MGN)(?P<size>\d+)(?P<block>[A-Z])-(?:(?P<count>\d+)R-)?"
-                  r"(?P<length>\d+)(?P<preload>Z\d)?$", re.I)
+# The same spellings as the design's templates (parametric/*/generator.toml): ASCII, numbers without leading zeros, and one
+# separator allowed between two fields ("SLR9H-1R-300 Z0").
+CODE = re.compile(r"""^(?:(?P<ldo>LDO)-)?(?P<series>SLR|MGN)(?:_?(?P<wide>W))?_?(?P<size>7|9|12|15)_?(?P<block>[CH])
+                      -(?:(?P<count>[0-9])_?R-)?(?P<length>[1-9][0-9]{0,4})(?:_?(?P<preload>Z[0-3]))?$"""
+                  .replace("_?", r"[-\ _/.]?"), re.I | re.A | re.X)
 
 
 @dataclass
@@ -65,22 +68,22 @@ def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
 
 def parse(code: str, caps: bool = False) -> LdoRail:
     m = CODE.match(code.strip())
-    if not m:
+    if not m or m["wide"] and m["series"].upper() == "MGN":
         raise ValueError(f"LDO rail code: invalid code {code!r}; expected e.g. SLR9H-1R-450, SLR12H-1R-400Z1 or LDO-MGN9C-1R-300")
     series, size, block = m["series"].upper(), m["size"], m["block"].upper()
     if series == "MGN" and not m["ldo"]:
         raise ValueError("an MGN code without the LDO- prefix is HIWIN's (hiwin.mg.rail-set); LDO's is LDO-MGN...")
     if caps:
         raise ValueError("the LDO drawings show no bolt caps")
+    if m["wide"]:
+        raise ValueError(f"SLRW{size}{block}: LDO's wide SLRW rails are not modeled")
     if (size, block) not in BLOCKS:
-        raise ValueError(f"{series}{size}{block}: LDO publishes drawings for MGN9 and MGN12, C and H carriages only")
-    if series == "SLR" and block != "H":
-        raise ValueError("LDO lists its stainless SLR rails with H carriages only")
+        raise ValueError(f"{series}{size}{block} is not modeled: this generator is built from LDO's MGN9 and MGN12 drawings")
     if m["preload"] and (series != "SLR" or m["preload"].upper() not in ("Z0", "Z1")):
         raise ValueError("LDO names preload Z0 or Z1 on SLR rails only; the MGN drawings print one light-clearance preload")
     count = int(m["count"] or 1)
     if count != 1:
-        raise ValueError("LDO lists one carriage per rail (1R)")
+        raise ValueError("LDO lists its size 9 and 12 rails with one carriage (1R)")
     rail = RAILS[size]
     L = float(m["length"])
     if L > rail["max_len"]:

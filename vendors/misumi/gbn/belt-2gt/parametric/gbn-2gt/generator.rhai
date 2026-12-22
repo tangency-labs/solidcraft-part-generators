@@ -1,5 +1,31 @@
 // GBN 2GT endless timing belts: MISUMI 2019 US catalog p.1430, one printed length list, three printed nominal widths.
+fn is_code(kind, rest) {                // rest: <length>-2GT-<width code>, exactly as printed
+    let parts = rest.split("-");
+    if parts.len() != 3 || parts[1] != "2GT" { return false; }
+    if table("widths", "W" + parts[2], "width_mm") == () { return false; }
+    for part in ["lengths1", "lengths2", "lengths3"] {
+        let listed = table("belts", "2GT", part).to_string().split("|");
+        if listed.contains(parts[0]) { return true; }
+    }
+    false
+}
+fn suggest(kind, rest) {                // the code lacks a hyphen: names every real code with one more; always refuses
+    let names = "";
+    let last = "";
+    for i in 1..rest.len() {
+        let code = rest.sub_string(0, i);
+        code += "-" + rest.sub_string(i);
+        if !is_code(kind, code) { continue; }
+        if names != "" { names += ", "; }
+        names += last;
+        last = kind + code;
+    }
+    if last == "" { refuse("invalid", "`" + kind + rest + "` is not a MISUMI GBN 2GT endless timing belts ordering code"); }
+    if names != "" { names += " or "; }
+    refuse("invalid", kind + rest + ": did you mean " + names + last + "?");
+}
 fn resolve(fields) {
+    if fields.joined != () { suggest("GBN", fields.joined.to_upper()); }
     let page = table("belts", "2GT", "page").to_string();
     let width = fields.width.to_string();
     let wkey = "W" + width;

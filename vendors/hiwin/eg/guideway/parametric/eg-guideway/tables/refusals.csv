@@ -1,5 +1,5 @@
 code,reason,source,page,status
-EGW35CA2R220,two 108 mm blocks with the 10 mm gap do not fit on a 220 mm rail,S15,p.44-59,published
+EGW35CA2R211,"the ordered blocks are longer than this rail: order fewer blocks or a longer rail (pp.45,57-59)",S15,p.44-59,published
 EGH20CB,EGH is mounted from the top only: EGH20CA (the catalog lists EGH-SA / EGH-CA),S15,p.44-59,published
 EGR20T640,bottom-mounted rail: the catalog prints no tapped-hole dimensions for it,S15,p.44-59,published
 EGR15R5000,rail length 5000 mm above the maximum 4000 mm,S15,p.44-59,published

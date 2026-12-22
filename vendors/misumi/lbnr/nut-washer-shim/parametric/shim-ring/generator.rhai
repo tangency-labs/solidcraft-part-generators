@@ -26,8 +26,32 @@ fn spelled(items) {
     }
     text
 }
+fn is_code(kind, rest) {                // rest: <d>-<D>-<T>, exactly as printed
+    let parts = rest.split("-");
+    if parts.len() != 3 { return false; }
+    let key = kind + parts[0];
+    let outers = table("shims", key, "D_list");
+    if outers == () { return false; }
+    listed(outers, parts[1]) && listed(table("shims", key, "T_list"), parts[2])
+}
+fn suggest(kind, rest) {                // the code lacks a hyphen: names every real code with one more; always refuses
+    let names = "";
+    let last = "";
+    for i in 1..rest.len() {
+        let code = rest.sub_string(0, i);
+        code += "-" + rest.sub_string(i);
+        if !is_code(kind, code) { continue; }
+        if names != "" { names += ", "; }
+        names += last;
+        last = kind + code;
+    }
+    if last == "" { refuse("invalid", "`" + kind + rest + "` is not a MISUMI CIMRS, CIMRB and CIMR shim rings ordering code"); }
+    if names != "" { names += " or "; }
+    refuse("invalid", kind + rest + ": did you mean " + names + last + "?");
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_string();
+    if fields.joined != () { suggest(typ, fields.joined.to_upper()); }
     let d = fields.d_code.to_string();
     let outer = fields.outer_code.to_string();
     let thick = fields.t_code.to_string();

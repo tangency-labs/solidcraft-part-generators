@@ -1,6 +1,6 @@
 # HIWIN EG low-profile guideway
 
-Version 0.1.0, preparatory recipe port. **Not Checked; not ready for publication.**
+Version 0.1.1, preparatory recipe port. **Not Checked; not ready for publication.**
 
 Catalog: HIWIN Linear Guideway G99TE24-2410 (2024), section 2-2,
 printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbench; the 500 mm assembly refusal is corrected
@@ -15,7 +15,9 @@ Special rails and accessories require separate geometry and are refused.
 
 The block and assembly reader accepts the p.45 ordering fields for all five
 sizes, EGH top mounting and EGW top or bottom mounting, with one or two blocks
-per rail. Interchangeable blocks permit Z0/ZA and C/H/P; matched assemblies
+per rail. The blocks must not be longer than the rail. The drawn gap between
+neighbors is the grease fitting G (pp.57-59) plus 5 mm where the rail has room, otherwise the room
+there is. The fitting refuses no set: p.50 also allows it at the other end or on the side. Interchangeable blocks permit Z0/ZA and C/H/P; matched assemblies
 also permit ZB and SP/UP. Stainless is limited to EG15C. Special drawings,
 accessories and multi-rail sets require separate geometry and are refused.
 The recipe supplies catalog envelopes, nominal mounting bores and approximate

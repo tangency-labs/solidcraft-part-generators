@@ -242,10 +242,10 @@ PASS      block 1 mounting diameter 3                                   spec    
 PASS      block 1 mounting diameter 4                                   spec         4  got     4.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
 PASS      block 1 C                                                     spec        26  got    26.0000  +-0.005  [S7 p.38-43]
 PASS      block 1 B                                                     spec        26  got    26.0000  +-0.005  [S7 p.38-43]
-PASS      block 1 mounting grid 361.29999999999995,-13.000000000000009  spec         1  got          1           [S7 p.38-43]
-PASS      block 1 mounting grid 361.29999999999995,12.99999999999999    spec         1  got          1           [S7 p.38-43]
-PASS      block 1 mounting grid 387.29999999999995,-13.000000000000009  spec         1  got          1           [S7 p.38-43]
-PASS      block 1 mounting grid 387.29999999999995,12.99999999999999    spec         1  got          1           [S7 p.38-43]
+PASS      block 1 mounting grid 357.34999999999997,-13.000000000000009  spec         1  got          1           [S7 p.38-43]
+PASS      block 1 mounting grid 357.34999999999997,12.99999999999999    spec         1  got          1           [S7 p.38-43]
+PASS      block 1 mounting grid 383.34999999999997,-13.000000000000009  spec         1  got          1           [S7 p.38-43]
+PASS      block 1 mounting grid 383.34999999999997,12.99999999999999    spec         1  got          1           [S7 p.38-43]
 PASS      block 1 B1 left                                               spec         4  got     4.0000  +-0.005  [S7 p.38-43]
 PASS      block 1 C end margin left                                     spec       6.7  got     6.7000  +-0.005  [S7 p.38-43] Derived from printed L1 and centered C
 PASS      block 1 B1 right                                              spec         4  got     4.0000  +-0.005  [S7 p.38-43]
@@ -327,10 +327,10 @@ PASS      block 2 mounting diameter 3                                   spec    
 PASS      block 2 mounting diameter 4                                   spec         4  got     4.0000  +-0.005  [S7 p.38-43] Nominal hole; thread helix not modeled
 PASS      block 2 C                                                     spec        26  got    26.0000  +-0.005  [S7 p.38-43]
 PASS      block 2 B                                                     spec        26  got    26.0000  +-0.005  [S7 p.38-43]
-PASS      block 2 mounting grid 432.7,-13.000000000000009               spec         1  got          1           [S7 p.38-43]
-PASS      block 2 mounting grid 432.7,12.99999999999999                 spec         1  got          1           [S7 p.38-43]
-PASS      block 2 mounting grid 458.7,-13.000000000000009               spec         1  got          1           [S7 p.38-43]
-PASS      block 2 mounting grid 458.7,12.99999999999999                 spec         1  got          1           [S7 p.38-43]
+PASS      block 2 mounting grid 436.65,-13.000000000000009              spec         1  got          1           [S7 p.38-43]
+PASS      block 2 mounting grid 436.65,12.99999999999999                spec         1  got          1           [S7 p.38-43]
+PASS      block 2 mounting grid 462.65,-13.000000000000009              spec         1  got          1           [S7 p.38-43]
+PASS      block 2 mounting grid 462.65,12.99999999999999                spec         1  got          1           [S7 p.38-43]
 PASS      block 2 B1 left                                               spec         4  got     4.0000  +-0.005  [S7 p.38-43]
 PASS      block 2 C end margin left                                     spec       6.7  got     6.7000  +-0.005  [S7 p.38-43] Derived from printed L1 and centered C
 PASS      block 2 B1 right                                              spec         4  got     4.0000  +-0.005  [S7 p.38-43]

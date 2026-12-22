@@ -43,15 +43,18 @@ class HiwinMG(unittest.TestCase):
             if length > float(rail['max_len']):
                 raise ValueError(f"MGNR{size} max single length is {int(float(rail['max_len']))} mm")
             pitch, minimum = float(rail['P']), float(rail['Es'])
+            if length < 30:
+                raise ValueError("p.79 table 2-4-1: the shortest MGN rail is 30 mm")
             holes = math.floor((length - 2 * minimum) / pitch) + 1
-            if holes < 1:
-                raise ValueError("p.85 rail must accommodate mounting holes")
             end = (length - (holes - 1) * pitch) / 2
             suffix = (f.get('suffix') or '').upper()
-            if suffix not in suffixes and (suffix.startswith('E') or suffix.endswith('I')):
+            if suffix not in suffixes and (suffix.startswith('E') or suffix.rstrip('IVX') in suffixes):
                 raise ValueError("p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol")
             if suffix not in suffixes:
                 raise ValueError("p.78 MGN set model-number grammar: unsupported suffix")
+            if suffix.startswith('ZF') and suffix[2:] in ('H', 'HM', 'HHC', 'HNC', 'P', 'PM', 'PHC', 'PNC'):
+                raise ValueError("p.81 table 2-4-6: light clearance ZF is offered with normal accuracy C only; "
+                                 "order Z0 or Z1 for H and P")
             if count * float(blocks[key]['L']) + (count - 1) * 10 > length:
                 raise ValueError("blocks do not fit on rail (10 mm illustration spacing)")
             if caps and size not in ('12', '15'):
@@ -73,7 +76,7 @@ class HiwinMG(unittest.TestCase):
             rail = rails[block['size']]
             for count in range(0, 6):
                 fit = count * float(block['L']) + (count - 1) * 10
-                lengths = {1, int(2 * float(rail['Es'])) - 1,
+                lengths = {1, 29, 30, int(2 * float(rail['Es'])) - 1,
                            int(2 * float(rail['Es'])), int(float(rail['max_std'])),
                            int(float(rail['max_len'])), int(float(rail['max_len'])) + 1,
                            math.ceil(fit) - 1, math.ceil(fit)}
@@ -156,6 +159,18 @@ class HiwinMG(unittest.TestCase):
                 self.assertGreaterEqual(n, 1)
                 self.assertGreaterEqual(end, rail['Es'])
                 self.assertAlmostEqual(length, (n-1)*rail['P']+2*end)
+
+    def test_offered_clearance_length_and_numerals(self):
+        reader = (GEN/'parametric/mg-set/generator.rhai').read_text()
+        for code, reason in (('MGN9C1R195ZFH', 'p.81 table 2-4-6'), ('MGN12H2R300ZFPM', 'p.81 table 2-4-6'),
+                             ('MGN7C1R29Z0C', 'p.79 table 2-4-1'), ('MGN12H2R300Z0CV', 'multiple rails are not modeled'),
+                             ('MGN12H2R300Z0CX', 'multiple rails are not modeled')):
+            with self.subTest(code=code), self.assertRaises(ValueError) as raised:
+                mg.parse(code)
+            self.assertIn(reason, str(raised.exception))
+            self.assertIn(str(raised.exception), reader)
+        self.assertEqual(mg.parse('MGN9C1R195ZFC').preload, 'ZF')
+        self.assertEqual(mg.parse('MGN7C1R30Z0C').rail_length, 30)
 
     def test_caps_sample_options_and_size_refusal(self):
         for size in ('12', '15'):
@@ -303,7 +318,7 @@ class HiwinMG(unittest.TestCase):
         self.assertIsNone(mg.parse('MGN12H2R300Z0C').options)
 
     def test_invalid_suffix_names_the_model_number_rule(self):
-        for suffix in ('Z2', 'Q', 'MM', 'V', 'NONE'):
+        for suffix in ('Z2', 'Q', 'MM', 'L', 'NONE'):
             with self.subTest(suffix=suffix):
                 with self.assertRaisesRegex(ValueError, 'p.78.*model-number grammar'):
                     mg.parse('MGN12H2R300'+suffix)
@@ -325,12 +340,16 @@ class HiwinMG(unittest.TestCase):
         for preload in ('', 'ZF', 'Z0', 'Z1'):
             for precision in ('', 'C', 'H', 'P'):
                 for material in ('', 'M', 'HC', 'NC'):
+                    if preload == 'ZF' and precision in ('H', 'P'):
+                        with self.assertRaisesRegex(ValueError, 'p.81 table 2-4-6'):
+                            mg.parse('MGN12H2R300'+preload+precision+material)
+                        continue
                     part = mg.parse('MGN12H2R300'+preload+precision+material)
                     self.assertEqual(part.rails_per_axis, 1)
 
     def test_rail_count_symbols_are_refused(self):
         # p.78 note 1: a single rail has no symbol, so even a lone I is not a code.
-        for symbol in ('I', 'II', 'III', 'IIII'):
+        for symbol in ('I', 'II', 'III', 'IIII', 'V', 'X'):
             with self.subTest(symbol=symbol):
                 with self.assertRaisesRegex(ValueError, 'p.78.*single rail has no symbol'):
                     mg.parse('MGN12H2R300Z0C'+symbol)
