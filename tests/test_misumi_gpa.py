@@ -55,14 +55,21 @@ def python(code):
     return p.code, p.key, p.bore
 
 
-def measurement(part):
+def measurement(part, grooved=False):
     """What inspect.measure and model.faces report for a pulley built to `part`'s numbers."""
     axis = [1, 0, 0]
-    faces = [{'cylinder': {'radius': d / 2, 'origin': [0, 0, 0], 'axis': axis}}
-             for d in (part.bore, part.body_e, part.od, part.flange_f)]
-    xs = (0, part.flange_t, part.edge_gap, part.edge_gap + part.belt_a, part.width_w - part.flange_t, part.width_w)
-    for x in xs:
-        faces.append({'plane_normal': [1 if x == 0 else -1, 0, 0], 'centroid': [x, 0, 0]})
+    gap, end, t, w = part.edge_gap, part.edge_gap + part.belt_a, part.flange_t, part.width_w
+    if grooved:         # version 0.1.2: the flanges at the outer ends, a groove of diameter E between flange and teeth
+        steps = [(0, part.flange_f), (t, part.body_e), (gap, part.od), (end, part.body_e), (w - t, part.flange_f), (w, 0)]
+    else:
+        steps = [(0, part.body_e), (gap - t, part.flange_f), (gap, part.od), (end, part.flange_f), (end + t, part.body_e), (w, 0)]
+    faces = [{'cylinder': {'radius': part.bore / 2, 'origin': [0, 0, 0], 'axis': axis}, 'centroid': [w / 2, 0, 0]}]
+    before = 0
+    for (x, d), (after, _) in zip(steps, steps[1:] + [(w, 0)]):
+        faces.append({'plane_normal': [-1 if d > before else 1, 0, 0], 'centroid': [x, 0, 0]})     # outward normals
+        if d:
+            faces.append({'cylinder': {'radius': d / 2, 'origin': [0, 0, 0], 'axis': axis}, 'centroid': [(x + after) / 2, 0, 0]})
+        before = d
     f = part.flange_f / 2
     body = {'closed': True, 'bbox': {'min': [0, -f, -f], 'max': [part.width_w, f, f]}}
     return {'bodies': [body]}, faces
@@ -143,6 +150,18 @@ class SpecCheck(unittest.TestCase):
             self.assertTrue([r for r in rows.rows if r[0] is False], field)
 
 
+    def test_a_groove_beside_the_teeth_is_caught(self):
+        """The shape of version 0.1.2 for every code: 1.3 mm too wide between the flanges, E inside instead of outside them."""
+        check = load_check()
+        for code in cat.all_codes():
+            part = cat.parse(code)
+            rows = {r[1]: r for r in check.evaluate(part, *measurement(part, grooved=True)).rows}
+            self.assertIs(rows['A clear width between the flanges'][0], False, code)
+            self.assertAlmostEqual(float(rows['A clear width between the flanges'][3]), part.belt_a + 1.3, places=4)
+            for name in ('x of the E shoulder center, near end', 'x of the E shoulder center, far end', 'x of flange outer face (1.65 - t)'):
+                self.assertIs(rows[name][0], False, (code, name))
+
+
 class Recipe(unittest.TestCase):
     @staticmethod
     def g(value):
@@ -178,6 +197,24 @@ class Recipe(unittest.TestCase):
         xs = [p[0] for p in line['points']]
         self.assertEqual(xs[0], 0)
         self.assertEqual(xs[-1], 'width_w')
+
+    def test_flanges_lie_against_the_teeth(self):
+        """The recipe's own profile, for every tooth count, width and bore: A between the flanges, E outside them, no thin wall."""
+        commands = json.loads((DESIGN / 'gpa-pulley.recipe.json').read_text())['commands']
+        points = [c for c in commands if c['command'] == 'sketch.line'][0]['params']['points']
+        rows = self.rows()
+        for code in cat.all_codes():
+            p = cat.parse(code)
+            values = {k.removeprefix('param:'): float(v) for k, v in rows[p.key].items()}
+            values['bore'] = p.bore
+            at = [tuple(round(float(eval(str(v), {'__builtins__': {}}, values)), 6) for v in q) for q in points]
+            e, f, od, d = p.body_e / 2, p.flange_f / 2, p.od / 2, p.bore / 2
+            start, end = 1.65, round(1.65 + p.belt_a, 6)
+            self.assertEqual(at, [(0, d), (0, e), (.65, e), (.65, f), (start, f), (start, od), (end, od), (end, f),
+                                  (round(end + 1, 6), f), (round(end + 1, 6), e), (p.width_w, e), (p.width_w, d)], code)
+            self.assertAlmostEqual(p.width_w - (end + 1), .65, places=6)
+            self.assertGreaterEqual(e - d, 1, code)
+            self.assertTrue(d < e < od < f, code)
 
     def test_tables_follow_data(self):
         import subprocess

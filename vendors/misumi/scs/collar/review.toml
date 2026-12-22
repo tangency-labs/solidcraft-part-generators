@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
-sources_hash = "sha256:6ba62c48a42a70010de396e73885e658f938c50d463cfcc7e67014b327d5e9da"
-method = "Rendered the five cited catalog pages (pinned sha256 matches) at 288 dpi and read enlarged crops of every table, type table and drawing, comparing every cell of data/ with the page image, including merged-cell limits, availability dots and footnotes. Checked on each drawing where the letters D, D1, B, X, Y, Z, W, R, d, M, P, S, t, d1, d2, Ds, b and B1 end. An earlier review of the same rows was used only as a list of open points; every verdict here is from this reading. The text-layer comparison (tools/table-check) was re-run on the same pages and reports no findings. The 30 ordering-code lookup rows cannot be confirmed from a catalog page and are unreadable. No geometry was built."
+commit = "a1dd3b63dbcf942a9391fc2e0825b52e004ad70f"
+sources_hash = "sha256:97cecb90436f865c2e524e20982e33f63b28274c5bde8b90c9ce9cc0df1577fb"
+method = "Page p.337 (pinned sha256 matches) rendered and read; the feature for each letter written down from the drawing before the recipe, reader, checker or numbers were opened. All 27 rows of data/counterbored.csv re-read cell by cell with the availability table. Seats measured on the page vectors: the drawing fits D20-B15 at 1.089 pt/mm (D1, B and W agree within 0.3 percent); seat width 11.25 mm against printed d2 11, open to D1 on both 2-Hole and all three 3-Hole seats; seat depth is drawn 5.55 mm against printed t 6.5 (schematic). The recipe was followed from the values to the faces; the checker measures the wall distance and the mouth width on the built faces and edges, limits from printed d2. Unchanged rows keep their earlier verdict after one row per table was compared with its page (332, 334, 337, 338, 347). The 30 ordering-code lookup rows stay unreadable. No geometry was built."
 
 [[row]]
 id = 1
@@ -99,137 +99,137 @@ note = "data/counterbored-types.csv:7: SSCSGT: material 304 stainless steel or e
 [[row]]
 id = 19
 verdict = "agree"
-note = "data/counterbored.csv:2: D 6, B 8, D1 24, M M3, d 3.4, R 3, W 1, X 8, Y 4, Z 6:8, P 15, d1 3.5, d2 6.5, t 3.3; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
+note = "data/counterbored.csv:2: D 6, B 8, D1 24, M M3, d 3.4, R 3, W 1, X 8, Y 4, Z 6:8, P 15, d1 3.5, d2 6.5, t 3.3; types SCSG PSCSG SSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 20
 verdict = "agree"
-note = "data/counterbored.csv:3: D 6, B 10, D1 24, M M4, d 4.5, R 3.75, W 1, X 8, Y 4, Z 6:8, P 15, d1 3.5, d2 6.5, t 3.3; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:3: D 6, B 10, D1 24, M M4, d 4.5, R 3.75, W 1, X 8, Y 4, Z 6:8, P 15, d1 3.5, d2 6.5, t 3.3; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 21
 verdict = "agree"
-note = "data/counterbored.csv:4: D 8, B 8, D1 25, M M3, d 3.4, R 3, W 1.5, X 8, Y 5, Z 7:9, P 17, d1 3.5, d2 6.5, t 3.3; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG PSCSGT SSCSGT."
+note = "data/counterbored.csv:4: D 8, B 8, D1 25, M M3, d 3.4, R 3, W 1.5, X 8, Y 5, Z 7:9, P 17, d1 3.5, d2 6.5, t 3.3; types SCSG PSCSG SSCSG PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 22
 verdict = "agree"
-note = "data/counterbored.csv:5: D 8, B 10, D1 28, M M4, d 4.5, R 3.75, W 1.5, X 9, Y 5, Z 8:9, P 18, d1 4.5, d2 8, t 4.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:5: D 8, B 10, D1 28, M M4, d 4.5, R 3.75, W 1.5, X 9, Y 5, Z 8:9, P 18, d1 4.5, d2 8, t 4.4; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 23
 verdict = "agree"
-note = "data/counterbored.csv:6: D 10, B 10, D1 33, M M4, d 4.5, R 3.75, W 1.5, X 10, Y 5, Z 10:11, P 22, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT."
+note = "data/counterbored.csv:6: D 10, B 10, D1 33, M M4, d 4.5, R 3.75, W 1.5, X 10, Y 5, Z 10:11, P 22, d1 5.5, d2 9.5, t 5.4; types SCSG PSCSG SSCSG SCSGT PSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 24
 verdict = "agree"
-note = "data/counterbored.csv:7: D 10, B 12, D1 33, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5, Z 10:11, P 22, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
+note = "data/counterbored.csv:7: D 10, B 12, D1 33, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5, Z 10:11, P 22, d1 5.5, d2 9.5, t 5.4; types SCSG PSCSG SSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 25
 verdict = "agree"
-note = "data/counterbored.csv:8: D 10, B 15, D1 36, M M6, d 6.6, R 6, W 1.5, X 13, Y 6, Z 11:12, P 23, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
+note = "data/counterbored.csv:8: D 10, B 15, D1 36, M M6, d 6.6, R 6, W 1.5, X 13, Y 6, Z 11:12, P 23, d1 6.6, d2 11, t 6.5; types SCSG PSCSG SSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 26
 verdict = "agree"
-note = "data/counterbored.csv:9: D 12, B 10, D1 35, M M4, d 4.5, R 3.75, W 1.5, X 11, Y 5, Z 10:12, P 24, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:9: D 12, B 10, D1 35, M M4, d 4.5, R 3.75, W 1.5, X 11, Y 5, Z 10:12, P 24, d1 5.5, d2 9.5, t 5.4; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 27
 verdict = "agree"
-note = "data/counterbored.csv:10: D 12, B 12, D1 35, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5, Z 10:12, P 24, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:10: D 12, B 12, D1 35, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5, Z 10:12, P 24, d1 5.5, d2 9.5, t 5.4; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 28
 verdict = "agree"
-note = "data/counterbored.csv:11: D 12, B 15, D1 38, M M6, d 6.6, R 6, W 1.5, X 13, Y 6, Z 11:13, P 25, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG. The SSCSG cell prints a percent sign, not a dot; it is recorded as uncertain and refused, as the page supports."
+note = "data/counterbored.csv:11: D 12, B 15, D1 38, M M6, d 6.6, R 6, W 1.5, X 13, Y 6, Z 11:13, P 25, d1 6.6, d2 11, t 6.5; types SCSG PSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 29
 verdict = "agree"
-note = "data/counterbored.csv:12: D 13, B 10, D1 33, M M4, d 4.5, R 3.75, W 1.5, X 11, Y 5, Z 10:11, P 23, d1 4.5, d2 8, t 4.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT."
+note = "data/counterbored.csv:12: D 13, B 10, D1 33, M M4, d 4.5, R 3.75, W 1.5, X 11, Y 5, Z 10:11, P 23, d1 4.5, d2 8, t 4.4; types SCSG PSCSG SSCSG SCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 30
 verdict = "agree"
-note = "data/counterbored.csv:13: D 13, B 12, D1 36, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5, Z 11:13, P 25, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
+note = "data/counterbored.csv:13: D 13, B 12, D1 36, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5, Z 11:13, P 25, d1 5.5, d2 9.5, t 5.4; types SCSG PSCSG SSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 31
 verdict = "agree"
-note = "data/counterbored.csv:14: D 13, B 15, D1 36, M M6, d 6.6, R 6, W 1.5, X 12, Y 6, Z 11:13, P 25, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
+note = "data/counterbored.csv:14: D 13, B 15, D1 36, M M6, d 6.6, R 6, W 1.5, X 12, Y 6, Z 11:13, P 25, d1 5.5, d2 9.5, t 5.4; types SCSG PSCSG SSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 32
 verdict = "agree"
-note = "data/counterbored.csv:15: D 15, B 12, D1 38, M M5, d 5.5, R 4.5, W 1.5, X 13, Y 6, Z 11:13, P 27, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:15: D 15, B 12, D1 38, M M5, d 5.5, R 4.5, W 1.5, X 13, Y 6, Z 11:13, P 27, d1 5.5, d2 9.5, t 5.4; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 33
 verdict = "agree"
-note = "data/counterbored.csv:16: D 15, B 15, D1 40, M M6, d 6.6, R 6, W 1.5, X 13, Y 8, Z 11:13, P 28, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
+note = "data/counterbored.csv:16: D 15, B 15, D1 40, M M6, d 6.6, R 6, W 1.5, X 13, Y 8, Z 11:13, P 28, d1 6.6, d2 11, t 6.5; types SCSG PSCSG SSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 34
 verdict = "agree"
-note = "data/counterbored.csv:17: D 16, B 10, D1 36, M M5, d 5.5, R 4.5, W 1.5, X 12, Y 6, Z 11:12, P 26, d1 4.5, d2 8, t 4.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:17: D 16, B 10, D1 36, M M5, d 5.5, R 4.5, W 1.5, X 12, Y 6, Z 11:12, P 26, d1 4.5, d2 8, t 4.4; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 35
 verdict = "agree"
-note = "data/counterbored.csv:18: D 16, B 12, D1 38, M M5, d 5.5, R 4.5, W 1.5, X 13, Y 6, Z 12:13, P 28, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:18: D 16, B 12, D1 38, M M5, d 5.5, R 4.5, W 1.5, X 13, Y 6, Z 12:13, P 28, d1 5.5, d2 9.5, t 5.4; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 36
 verdict = "agree"
-note = "data/counterbored.csv:19: D 16, B 15, D1 42, M M6, d 6.6, R 6, W 1.5, X 13, Y 8, Z 13:14, P 29, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
+note = "data/counterbored.csv:19: D 16, B 15, D1 42, M M6, d 6.6, R 6, W 1.5, X 13, Y 8, Z 13:14, P 29, d1 6.6, d2 11, t 6.5; types SCSG PSCSG SSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 37
 verdict = "agree"
-note = "data/counterbored.csv:20: D 20, B 12, D1 42, M M5, d 5.5, R 4.5, W 1.5, X 15, Y 7, Z 13:14, P 32, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:20: D 20, B 12, D1 42, M M5, d 5.5, R 4.5, W 1.5, X 15, Y 7, Z 13:14, P 32, d1 5.5, d2 9.5, t 5.4; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 38
 verdict = "agree"
-note = "data/counterbored.csv:21: D 20, B 15, D1 45, M M6, d 6.6, R 6, W 1.5, X 15, Y 8, Z 14:15, P 33, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:21: D 20, B 15, D1 45, M M6, d 6.6, R 6, W 1.5, X 15, Y 8, Z 14:15, P 33, d1 6.6, d2 11, t 6.5; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 39
 verdict = "agree"
-note = "data/counterbored.csv:22: D 20, B 20, D1 45, M M6, d 6.6, R 6, W 1.5, X 16, Y 8, Z 14:15, P 33, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
+note = "data/counterbored.csv:22: D 20, B 20, D1 45, M M6, d 6.6, R 6, W 1.5, X 16, Y 8, Z 14:15, P 33, d1 6.6, d2 11, t 6.5; types SCSG PSCSG SSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 40
 verdict = "agree"
-note = "data/counterbored.csv:23: D 25, B 12, D1 48, M M5, d 5.5, R 4.5, W 1.5, X 17, Y 7, Z 14:16, P 37, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:23: D 25, B 12, D1 48, M M5, d 5.5, R 4.5, W 1.5, X 17, Y 7, Z 14:16, P 37, d1 5.5, d2 9.5, t 5.4; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 41
 verdict = "agree"
-note = "data/counterbored.csv:24: D 25, B 15, D1 50, M M6, d 6.6, R 6, W 1.5, X 18, Y 10, Z 15:17, P 38, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
+note = "data/counterbored.csv:24: D 25, B 15, D1 50, M M6, d 6.6, R 6, W 1.5, X 18, Y 10, Z 15:17, P 38, d1 6.6, d2 11, t 6.5; types SCSG PSCSG SSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 42
 verdict = "agree"
-note = "data/counterbored.csv:25: D 30, B 15, D1 55, M M6, d 6.6, R 6, W 1.5, X 20, Y 10, Z 20, P 43, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:25: D 30, B 15, D1 55, M M6, d 6.6, R 6, W 1.5, X 20, Y 10, Z 20, P 43, d1 6.6, d2 11, t 6.5; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 43
 verdict = "agree"
-note = "data/counterbored.csv:26: D 35, B 15, D1 60, M M6, d 6.6, R 6, W 2, X 23, Y 12, Z 21, P 48, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT."
+note = "data/counterbored.csv:26: D 35, B 15, D1 60, M M6, d 6.6, R 6, W 2, X 23, Y 12, Z 21, P 48, d1 6.6, d2 11, t 6.5; types SCSG PSCSG SSCSG SCSGT PSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 44
 verdict = "agree"
-note = "data/counterbored.csv:27: D 40, B 18, D1 78, M M8, d 9, R 7, W 2, X 28, Y 13, Z 26, P 60, d1 9, d2 14, t 8.6; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
+note = "data/counterbored.csv:27: D 40, B 18, D1 78, M M8, d 9, R 7, W 2, X 28, Y 13, Z 26, P 60, d1 9, d2 14, t 8.6; types SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole and all three of the 3-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 45
 verdict = "agree"
-note = "data/counterbored.csv:28: D 50, B 22, D1 88, M M10, d 11, R 9, W 3, X 32, Y 16, Z 29, P 71, d1 11, d2 17.5, t 10.8; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
+note = "data/counterbored.csv:28: D 50, B 22, D1 88, M M10, d 11, R 9, W 3, X 32, Y 16, Z 29, P 71, d1 11, d2 17.5, t 10.8; types SCSG PSCSG SSCSG: every cell, the availability dots and the star re-read on the p.337 image and agree. The shape revision 2 seat (d2 wide, t deep, round end on the hole axis, open to the outside on both holes of the 2-Hole Type) agrees with the front views. Seen from the seat face with the slit down, p.337 draws the clamp screw head (R, Y) right of the slit and the thread M left; the recipe had the head left (mirrored) when this row was read. Shape revision 2 was corrected to this reading afterwards; tests/test_scs_shape_revision.py compares both sides at every size, and the checker measures Y with its sign."
 
 [[row]]
 id = 46
