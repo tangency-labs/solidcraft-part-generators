@@ -78,7 +78,7 @@ def built(code):
             # The thread sits on the drill of its own name, wherever the parameters have moved it, and is ell long.
             name = p['name']
             drill = cylinders[name[:-1] + 'Drill' + name[-1]]
-            threads[name] = [p['designation'], drill[1][0], drill[1][1], numbers['h'], numbers['tap_l']]
+            threads[name] = [p['designation'], drill[1][0], drill[1][1], numbers['h'], p['length']]
     return section, cylinders, threads
 
 
@@ -184,6 +184,11 @@ class Shape(unittest.TestCase):
         for code in offered():
             with self.subTest(code=code):
                 self.assertEqual(failed(code), set())
+
+    def test_every_thread_is_as_long_as_ell(self):
+        for code in offered():
+            part = GEN.parse(code)
+            self.assertEqual({t[4] for t in built(code)[2].values()}, {part.tap_l}, code)
 
     def test_a_long_block_followed_by_hand(self):
         section, cylinders, threads = built('LHBBL16')
