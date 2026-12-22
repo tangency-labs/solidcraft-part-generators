@@ -32,12 +32,15 @@ def section_png(props: dict, out_png: Path, W: int = 520) -> Path:
     return render.svg_png(svg, out_png, W, int(round(H)))
 
 def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | None, rows: list, indep: list, notes: list, meta: dict,
-          command: str) -> Path:
+          command: str, views=()) -> Path:
     shots = gen_dir / "shots"; shots.mkdir(exist_ok=True)
     tag = "proof-" + re.sub(r"[^a-z0-9.]+", "-", b["code"].lower()).strip("-")
     for old in shots.glob(f"{tag}-*.png"):
         old.unlink()
     pics = [section_png(props, shots / f"{tag}-section.png").name]
+    for v in views:
+        svg, w, h = v.svg()
+        pics.append(render.svg_png(svg, shots / f"{tag}-view-{v.name}.png", w, h).name)
     for s in b.get("shots", []):
         if (proof_dir / s).exists():
             dst = shots / f"{tag}-{s.removeprefix('shot-')}"; shutil.copyfile(proof_dir / s, dst); pics.append(dst.name)
@@ -100,6 +103,8 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
           *[f"| {pg.spec_label(r[0])} | " + " | ".join(_f(str(c)) for c in r[1:6]) + " |" for r in spec], "",
           "## Pictures (ours only)", "",
           *[f"![{p}](shots/{p})" for p in pics], "",
-          f"`{pics[0]}`: the end face of the inserted part from its exact edges. The others: SolidCraft's own renderer.", ""]
+          f"`{pics[0]}`: the end face of the inserted part from its exact edges. "
+          + ("`view-*`: the catalog page's views from the measured faces and edges, with every printed letter. " if views else "")
+          + "The others: SolidCraft's own renderer.", ""]
     from runtime.proof import folder
     p = gen_dir / f"PROOF-{folder(b['code'])}.md"; p.write_text("\n".join(L)); return p

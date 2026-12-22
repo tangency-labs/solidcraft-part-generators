@@ -91,6 +91,11 @@ blocks and rails, multiple rails and accessories are refused. The small groove i
 MGN block (p.88) is not modeled: the released shape is unchanged. MGN2 and MGN3,
 also listed in the p.88 table, are not part of this version.
 
+- MGN: the notch in the rail base (about 1 mm wide, 0.4 mm deep, p.88) is not modeled.
+- MGN: the shallow recess of about 0.3 mm in the middle of the block top and the slightly lower end caps (p.88) are not modeled.
+- MGW7, MGW9 and MGW12: the U-shaped slot drawn from the top around the lubrication port is not modeled.
+- MGW2: the two small round features near the center of the end face are not modeled.
+
 This draft is not Checked. CI must generate the versioned checks and preview.
 
 ## Omitted side details
