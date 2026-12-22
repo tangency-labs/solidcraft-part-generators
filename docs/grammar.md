@@ -166,3 +166,14 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.bsq.support-unit
+
+`<type><No.>` for a square support unit, fixed side, for example `BSQM8`, `BSV10S` or `BSWD1022`. Source: MISUMI FA catalog 2019 US, pp.796-797.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `BSQ`, `BSQM`, `BSV`, `BSVM`, `BSA`, `BSAM`, `BSWG`, `BSWGN`, `BSWD` | type tables |
+| No. | the numbers each type's size table lists (see the generator's README); no other size and no option | pp.796-797 size tables |
+
+Refused: an unlisted No. (with the near listed one where there is one, such as `BSV8` for `BSV8S`) and any suffix.
