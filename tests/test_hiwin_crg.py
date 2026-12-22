@@ -118,6 +118,27 @@ def ruled_off(commands, names):
             for r in c['params']['rules'] if r['effect']['value'] and holds(r['condition'], names)}
 
 
+def mirrored(value):
+    """Measurement and face replies mirrored in Y: what was on the left of the block is on the right."""
+    if isinstance(value, list):
+        return [mirrored(v) for v in value]
+    if not isinstance(value, dict):
+        return value
+    out = {k: mirrored(v) for k, v in value.items()}
+    for key in ('centroid', 'point', 'origin', 'center_of_mass', 'plane_normal', 'axis'):
+        if isinstance(value.get(key), list):
+            out[key] = [value[key][0], -value[key][1], value[key][2]]
+    box = value.get('bbox', value)
+    if isinstance(box.get('min'), list) and isinstance(box.get('max'), list):
+        lo, hi = box['min'], box['max']
+        turned = {'min': [lo[0], -hi[1], lo[2]], 'max': [hi[0], -lo[1], hi[2]]}
+        if 'bbox' in value:
+            out['bbox'] = dict(value['bbox'], **turned)
+        else:
+            out.update(turned)
+    return out
+
+
 def released_parameters(part):
     """What a part inserted with 0.1.0 has stored: the 0.007 W insets and no shape revision."""
     names = dict(layout.parameters(part), shape_revision=1)
@@ -662,7 +683,8 @@ class Fit(unittest.TestCase):
                 self.assertEqual(n['inset_r'], 0)
                 _, _, polys = interpret(reader.parse(model + 'ZAP+CS'))
                 points = polys['Body1'][1]
-                self.assertTrue(any(abs(y - n['blk_w']/2) < 1e-8 and
+                # The flush wall is on the right seen from the nipple end (-Y).
+                self.assertTrue(any(abs(y + n['blk_w']/2) < 1e-8 and
                                     abs(z - n['blk_bot'] - n['wing_z']) < 1e-8
                                     for y, z in points))
 
@@ -824,9 +846,9 @@ class Checker(unittest.TestCase):
     @staticmethod
     def family_rows(model):
         """Rows only some models have. CRGL has no edge at T (p.184), so its T is a declared gap."""
+        chamfers = {f'{side} bottom chamfer, distance from the drawn line' for side in ('left (+Y)', 'right (-Y)')}
         if model[3] == 'W':
-            return {'C1', 'T1', 'T'} | ({'center thread depth', 'center pocket diameter'} if '35' in model else set())
-        chamfers = {f'{side} bottom chamfer, distance from the drawn line' for side in ('left', 'right')}
+            return {'C1', 'T1', 'T'} | chamfers | ({'center thread depth', 'center pocket diameter'} if '35' in model else set())
         return {'thread depth l'} | chamfers | ({'T'} if model[3] == 'H' else set())
 
     def test_every_model_emits_all_printed_dimensions_and_mass_gaps(self):
@@ -836,7 +858,8 @@ class Checker(unittest.TestCase):
         self.assertEqual(set(by_model), set(reader.BLOCKS))
         common = {'L', 'L1', 'W', 'H', 'H1', 'N', 'mounting nominal M',
                   'B', 'C', 'B1', 'K1', 'K2', 'H3', 'G', 'H2',
-                  'right side wall from the center plane', 'left side wall inset below T'}
+                  'right side wall from the center plane, seen from the nipple end (-Y)',
+                  'left side wall inset below T, seen from the nipple end (+Y)'}
         rail = {'rail length', 'WR', 'HR', 'HC', 'D', 'd', 'h',
                 'E first (d)', 'E last (d)', 'P (d, worst step)',
                 'E first (D)', 'E last (D)', 'P (D, worst step)'}
@@ -1157,6 +1180,13 @@ class Proof(unittest.TestCase):
         self.assertEqual(outline_failure(comparison, proof.drawing('CRGH15CAZAP+CS')), '')
         self.assertIn('Ours to source: max 1.143', distance_text(comparison))
         self.assertIn('Catalog lines not modeled: max 5.091', distance_text(comparison))
+
+    def test_the_drawing_left_is_plus_y(self):
+        """The catalog looks from the grease nipple end, the X section from the other end."""
+        spec = dict(stroke_pt=.5, clip=(0, 0, 100, 100), size_mm=(10., 10.), origin_mm=(0., 5.))
+        paths = [dict(op='stroke', width=.5, items=[['l', (10, 10), (30, 30)]])]
+        to_mm = proof.frame(paths, 'assembly', spec)[3]
+        self.assertEqual((to_mm((10, 30))[0], to_mm((30, 30))[0]), (5.0, -5.0))
 
     def test_proof_uses_an_existing_face_of_the_first_body(self):
         # The shared runner reads only the first body's edges, not a slice of

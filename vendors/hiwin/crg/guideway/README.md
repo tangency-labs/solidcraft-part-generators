@@ -29,8 +29,9 @@ more than 4 blocks per rail, and blocks that do not fit on the rail.
   end distance E, cover strip to height HC.
 - Block: body L1 x W from H1 to H, end caps to length L, rail channel, six
   mounting holes, side step T (CRGH, CRGW), flange thickness T1 at the bolt
-  reliefs, lube ports (K1, K2, H3) and grease fitting (G, H2). Only the left
-  side wall steps in; the right one is flush with W/2.
+  reliefs, lube ports (K1, K2, H3) and grease fitting (G, H2). Seen from the
+  grease nipple end, only the left side wall steps in (+Y of the model); the
+  right one (-Y) is flush with W/2.
 - Center-row holes of CRGW35CC and CRGW35HC: thread 7.8 mm deep, then a pocket
   of 14 mm diameter down to the channel. Measured from the drawing on p.185; not
   printed dimensions.
@@ -78,9 +79,10 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 update; insert the code again for the newest shape (`docs/designs.md`, "Shape
 revisions"). `crg-block` and `crg-set`:
 
-- 1: as first released; the right side wall of CRGH and CRGL is 0.007 W too far in.
-- 2 (0.2.0): that wall is flush with W/2, and the bottom chamfers of CRGH and CRGL
-  are as drawn. The outline of CRGW is unchanged.
+- 1: as first released. CRGH and CRGL have both side walls set in, the deeper one on
+  the right; CRGW has the set-in wall on the right. Left and right are as seen from the grease nipple end.
+- 2 (0.2.0): the right wall is flush with W/2 and the step is on the left, as pp.183-185 draw it. The bottom
+  chamfers are on their drawn sides; the left flange chamfer of CRGW starts 0.5 mm lower than the right one.
 
 One correction is not tied to a revision. The center-row holes of CRGW35CC and
 CRGW35HC were drilled to 12 mm; since 0.2.0 their thread is 7.8 mm deep with a wider

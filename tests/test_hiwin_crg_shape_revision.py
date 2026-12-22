@@ -1,5 +1,7 @@
 """HIWIN CRG blocks, shape revision 2 (0.2.0), and the center-hole correction that every CRGW35 gets. A saved block keeps the released outline, a new one
-has the right side wall flush with W/2. No SolidCraft needed (tools/rebuild-check proves the same on saved designs)."""
+has the right side wall flush with W/2 and the step on the left, left and right as seen from the grease nipple end. No SolidCraft needed (tools/rebuild-check proves the same on saved designs)."""
+import math
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -13,7 +15,9 @@ PACKAGE = 'vendors/hiwin/crg/guideway/parametric/'
 RELEASED = {'crg-block': ('WKK', '43da5b4056463f28d665187b0c0de735a6668cc528a8b302cfd77de28bf52688'),
             'crg-set': ('W4KK', '077d20b5b281c391b331e13adf36e4efa2ff1ff38ebfcc3befb13fe0ad601e92')}
 FORMULA_BEFORE = {'nip_dia': '4.08', 'port_dia': '3.06'}
-RIGHT, LEFT = 'right side wall from the center plane', 'left side wall inset below T'
+RIGHT = 'right side wall from the center plane, seen from the nipple end (-Y)'
+LEFT = 'left side wall inset below T, seen from the nipple end (+Y)'
+CHAMFERS = ['left (+Y) bottom chamfer, distance from the drawn line', 'right (-Y) bottom chamfer, distance from the drawn line']
 CENTER = ('block cylindrical surface count', 'center holes with a pocket', 'center holes with a floor above the channel',
           'center thread depth', 'center pocket diameter')
 
@@ -66,23 +70,25 @@ class SavedParts(unittest.TestCase):
             part = crg.reader.parse(model + 'ZAP+CS')
             half, low = float(spec['W'])/2, float(spec['H1'])
             level = float(spec['H']) - float(spec['T'])
-            points = outline(part, crg.released_parameters(part))
-            if model[3] == 'W':
-                self.assertEqual(points, outline(part), model)                   # CRGW has the same outline in both revisions
-                continue
-            old = .007*2*half
-            left = (.007 if model[3] == 'H' else .00715)*2*half
-            for want, got in zip(((half - old - left, low), (half - old, low + left), (half - old, level)), points):
-                self.assertLess(max(abs(a - b) for a, b in zip(want, got)), 1e-9, model)
-            self.assertLess(abs(points[18][1] - low - left), 1e-9, model)
-            self.assertLess(abs(points[19][0] + half - old - left), 1e-9, model)
+            names = crg.released_parameters(part)
+            points = outline(part, names)
+            inset, inset_r, wing, wing_z = (names[k] for k in ('inset', 'inset_r', 'wing', 'wing_z'))
+            want = {0: (half - inset_r - wing, low), 1: (half - inset_r, low + wing_z), 2: (half - inset_r, level),
+                    3: (half, level), 18: (inset - half, low + wing_z), 19: (inset_r + wing - half, low)}
+            if model[3] != 'W':                                               # the released 0.007 W values
+                self.assertAlmostEqual(inset_r, .007*2*half, msg=model)
+                self.assertAlmostEqual(inset, (.007 if model[3] == 'H' else .00715)*2*half, msg=model)
+            for i, point in want.items():
+                self.assertLess(max(abs(a - b) for a, b in zip(point, points[i])), 1e-9, (model, i))
 
     def test_saved_and_new_35_flange_blocks_get_the_measured_center_holes(self):
         for code in ('CRGW35CCZAP+CS', 'CRGW35HCZ0H+KK+CS', 'CRGW35CC1R440ZAP+CS', 'CRGW35CC2R440ZAPII+CS',
                      'CRGW35HC3R1000ZAPII+DD+CS', 'CRGW35HC4R1000ZAPII+CS'):
             part = crg.reader.parse(code)
-            for names in (None, crg.released_parameters(part)):
-                self.assertEqual(failed(part, names), set(), code)
+            # A saved block keeps its walls, so only their rows may fail; the center holes are right in both.
+            for names, rows in ((None, set()), (crg.released_parameters(part), {RIGHT, LEFT, CHAMFERS[1]})):
+                wanted = {f'block {i} {row}' for i in range(1, part.count + 1) for row in rows} if part.kind == 'assembly' else rows
+                self.assertEqual(failed(part, names), wanted, code)
                 _, faces, _ = crg.interpret(part, names)
                 self.assertEqual({b for b in faces if b.startswith('Block') and b[6:].isdigit()}, {f'Block {i}' for i in range(1, part.count + 1)}, code)
                 for i in range(1, part.count + 1):
@@ -112,21 +118,48 @@ class SavedParts(unittest.TestCase):
                     self.assertEqual((c['params']['diameter'], c['params']['height']), (14, 'blk_top-7.8 mm-cz5+1 mm'))
 
 
+    def test_the_saved_change_in_ci_is_the_two_pockets(self):
+        """tools/rebuild-check --saved-change: per hole a 14 mm disk from the channel roof up to the old floor, a ring above it to 7.8 deep."""
+        workflow = (ROOT/'.github/workflows/generator.yml').read_text()
+        for code, design in (('CRGW35CCZAP+CS', 'crg-block'), ('CRGW35HCZAP+KK+CS', 'crg-block'), ('CRGW35CC2R440ZAPII+CS', 'crg-set')):
+            part = crg.reader.parse(code)
+            names = crg.released_parameters(part)
+            floor = names['blk_top'] - names['mid_depth']
+            volume = math.pi*(7**2*(floor - names['cz5']) + (7**2 - (names['tap_dia']/2)**2)*(names['blk_top'] - 7.8 - floor))
+            change = f'{-2*part.count*volume:.3f}'
+            self.assertRegex(workflow, rf'(?s){design}" --old-ref "\$CRG_010" --code (?:"\$code"|{re.escape(code)}) '
+                                       rf'--corrected-now --saved-change {re.escape(change)}\n', code)
+
+
 class NewShape(unittest.TestCase):
-    def test_the_right_wall_is_flush_at_every_size(self):
+    def test_the_right_wall_is_flush_and_the_left_one_steps_in_at_every_size(self):
         for model, spec in crg.reader.BLOCKS.items():
             part = crg.reader.parse(model + 'ZAP+CS')
             half = float(spec['W'])/2
+            inset = crg.layout.parameters(part)['inset']
             points = outline(part)
-            self.assertEqual({points[i][0] for i in (1, 2, 3, 4)}, {half}, model)
+            self.assertGreater(inset, 0, model)
+            self.assertEqual({points[i][0] for i in (15, 16, 17, 18)}, {-half}, model)
+            self.assertEqual({points[i][0] for i in (1, 2)}, {half - inset}, model)
+            self.assertEqual({points[i][0] for i in (3, 4)}, {half}, model)
             self.assertEqual(failed(part), set(), model)
 
     def test_both_bottom_chamfers_are_on_the_drawn_line(self):
-        """Size 35 in mm on pp.183 and 184: 1.5 by 1.5 on the right, 1.0 by 1.0 on the left, both ending 33.5 from the center plane."""
-        for model in ('CRGH35CA', 'CRGL35CA'):
-            p = outline(crg.reader.parse(model + 'ZAP+CS'))
-            for got, want in ((p[0], (33.5, 6.5)), (p[1], (35, 8.0)), (p[18], (-34.5, 7.5)), (p[19], (-33.5, 6.5))):
-                self.assertLess(max(abs(a - b) for a, b in zip(got, want)), .002, model)
+        """Size 35 in mm, +Y is the left seen from the nipple end. pp.183 and 184: 1.0 by 1.0 left, 1.5 by 1.5 right,
+        both ending 33.5 from the center plane. p.185: the left one starts 18.46 and the right one 18.96 above the base."""
+        for code, left, right, foot in (('CRGH35CA', (34.5, 7.5), (-35, 8.0), 33.5),
+                                        ('CRGL35CA', (34.5, 7.5), (-35, 8.0), 33.5),
+                                        ('CRGW35CC', (49.5, 18.46), (-50, 18.96), 37.54)):
+            p = outline(crg.reader.parse(code + 'ZAP+CS'))
+            for got, want in ((p[0], (foot, 6.5)), (p[1], left), (p[18], right), (p[19], (-foot, 6.5))):
+                self.assertLess(max(abs(a - b) for a, b in zip(got, want)), .006, code)
+
+    def test_revision_2_is_the_only_change_of_side(self):
+        """Only the section of the steel body reads the revision, in every block of both designs."""
+        for design, blocks in (('crg-block', 1), ('crg-set', 4)):
+            cmds = rev.commands(PACKAGE + design)
+            changed = [a for a, b in zip(rev.at(cmds, 1), rev.at(cmds, 2)) if a != b]
+            self.assertEqual([c['command'] for c in changed], ['sketch.line']*blocks, design)
 
     def test_the_readers_pass_the_newest_revision_and_the_checked_values(self):
         for code in crg.codes()[0]:
@@ -165,20 +198,26 @@ class NewShape(unittest.TestCase):
 
 
 class Checker(unittest.TestCase):
-    def test_the_released_side_wall_fails_for_every_square_block(self):
+    def test_the_released_section_fails_for_every_block(self):
         for model in crg.reader.BLOCKS:
             part = crg.reader.parse(model + 'ZAP+CS')
             rows = failed(part, crg.released_parameters(part))
-            if model[3] == 'W':
-                self.assertEqual(rows, set(), model)
-            else:
-                self.assertIn(RIGHT, rows, model)
+            self.assertIn(RIGHT, rows, model)
+            self.assertTrue(rows & {LEFT, *CHAMFERS}, model)
+
+    def test_the_mirrored_section_fails_for_every_block(self):
+        for model in crg.reader.BLOCKS:
+            part = crg.reader.parse(model + 'ZAP+CS')
+            measurement, faces, _ = crg.interpret(part)
+            rows = crg.check.evaluate(part, crg.mirrored(measurement), crg.mirrored(faces)).rows
+            # Both bottom chamfers lie on one mirrored line; the walls tell the sides apart.
+            self.assertEqual({r[1] for r in rows if r[0] is False}, {RIGHT, LEFT}, model)
 
     def test_a_wrong_left_side_fails(self):
         part = crg.reader.parse('CRGL35CAZAP+CS')
         names = crg.layout.parameters(part)
-        self.assertEqual(failed(part, dict(names, inset=0.)), {LEFT, 'left bottom chamfer, distance from the drawn line'})
-        self.assertEqual(failed(part, dict(names, foot_z=0.)), {'left bottom chamfer, distance from the drawn line'})
+        self.assertEqual(failed(part, dict(names, inset=0.)), {LEFT, CHAMFERS[0]})
+        self.assertEqual(failed(part, dict(names, foot_z=0.)), {CHAMFERS[0]})
 
     def test_center_holes_drilled_to_T_fail(self):
         """The released CRGW35: a 12 mm deep hole with a floor and no pocket."""

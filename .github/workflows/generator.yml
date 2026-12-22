@@ -116,8 +116,9 @@ jobs:
     # HG 0.1.1 refuses rails under 100 mm, MG 0.1.7 refuses ZF with accuracy H or P; parts saved with such a code must stay the same.
     # STH 0.1.1 refuses new codes with a hyphen between type and size; a support inserted as STHR-20 with 0.1.0 must still rebuild the same.
     # HFS 0.20.0, HNT 0.6.0, HBLFS 0.2.0 and EG 0.2.0 draw their corrections as shape revision 2; a part inserted before must keep its shape, a new one gets the new one.
-    # CRG 0.2.0 draws the right side wall of CRGH and CRGL as shape revision 2 in the same way. The center holes of CRGW35CC and CRGW35HC are the
-    # exception: a saved block gets the measured depth when its links are updated. Every other CRGW block stays as it is.
+    # CRG 0.2.0 draws the block section with each side as drawn (right wall flush, step and short chamfer on the left) as shape revision 2 in the
+    # same way. The center holes of CRGW35CC and CRGW35HC are the exception: a saved block gets the measured depth when its links are updated,
+    # and keeps its old walls.
     # QW 0.2.0 (end caps) and WE 0.1.7 follow the same two rules.
     name: held part rebuild (SC 0.69.1)
     runs-on: blacksmith-2vcpu-ubuntu-2404
@@ -193,22 +194,21 @@ jobs:
           for code in EGW25CA EGW35SA EGW20SA1R220ZAC EGW25CA2R640ZAP EGR20R1000; do
             tools/rebuild-check vendors/hiwin/eg/guideway/parametric/eg-guideway --old-ref "$EG_011" --code "$code" --new-shape
           done
-      - name: CRG blocks keep their side wall, new input gets the flush one, and CRGW35 gets the measured center holes on a link update
+      - name: CRG blocks keep their side walls, new input gets the drawn ones, and CRGW35 gets the measured center holes on a link update
         env: { CRG_010: 90c58c3fbefadcf0f6e6b1fc897cc5007c4eb87a }   # hiwin.crg.guideway/v0.1.0 (this design is the same on main)
         run: |
           crg=vendors/hiwin/crg/guideway/parametric
-          for code in CRGH15CAZAP+CS CRGH65HAZAP+CS CRGL15CAZAP+CS CRGL35CAZAP+CS CRGL55HAZAP+CS; do
+          for code in CRGH15CAZAP+CS CRGH65HAZAP+CS CRGL15CAZAP+CS CRGL35CAZAP+CS CRGL55HAZAP+CS CRGW15CCZAP+CS CRGW20HCZAP+CS CRGW25CCZAP+CS CRGW30CCZAP+CS CRGW45CCZAP+CS CRGW55CCZAP+CS CRGW65HCZAP+CS; do
             tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --new-shape
           done
-          tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code CRGH35CA2R440ZAPII+CS --new-shape
-          for code in CRGW15CCZAP+CS CRGW20HCZAP+CS CRGW25CCZAP+CS CRGW30CCZAP+CS CRGW45CCZAP+CS CRGW55CCZAP+CS CRGW65HCZAP+CS; do
-            tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code"
+          for code in CRGH35CA2R440ZAPII+CS CRGW30CC2R440ZAPII+CS; do
+            tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code "$code" --new-shape
           done
-          tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code CRGW30CC2R440ZAPII+CS
+          # per center hole: a 14 mm pocket from the channel roof (31.1) to 40.2 around the old 10 mm hole, which ends at 36
           for code in CRGW35CCZAP+CS CRGW35HCZAP+KK+CS; do
-            tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --corrected-now
+            tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --corrected-now --saved-change -2141.938
           done
-          tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code CRGW35CC2R440ZAPII+CS --corrected-now
+          tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code CRGW35CC2R440ZAPII+CS --corrected-now --saved-change -4283.876
       - name: QWW blocks keep their wide end caps, new input gets the drawn ones, and QWW35, WEW17 and WEW27 get the measured center holes on a link update
         env:
           QW_013: 005a1eab39d2d9f3613f10f4ecf815a7961462d1   # hiwin.qw.guideway/v0.1.3

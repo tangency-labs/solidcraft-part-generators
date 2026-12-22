@@ -53,6 +53,13 @@ class Host:
         return {'Nut': body(self.part), rebuild.OWN: body(self.length * 100.0)}
 
 
+def mirrored_new_input(host):
+    """New input with the volume and box of the corrected part and another center of mass."""
+    measure = host.measure
+    host.measure = lambda design: {'Nut': body(90.0, side=.1)} if design.stem == 'fresh' else measure(design)
+    return host
+
+
 class RefusedNow(unittest.TestCase):
     OPTION = '--refused-now'
 
@@ -167,6 +174,10 @@ class CorrectedNow(NewShape):
         with self.assertRaisesRegex(SystemExit, r'new input: Nut: bbox min\[0\] 0 -> 1 mm'):
             self.check(self.host(x=1))
 
+    def test_a_held_part_that_is_not_mirrored_like_new_input_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'updated: Nut: center of mass'):
+            self.check(mirrored_new_input(self.host()))
+
     def test_it_is_not_combined_with_the_other_checks(self):
         for more in (('--refused-now',), ('--new-shape',), ('--control', 'a=b')):
             with self.assertRaises(SystemExit):
@@ -195,6 +206,10 @@ class SavedChange(unittest.TestCase):
     def test_new_input_must_differ(self):
         with self.assertRaisesRegex(SystemExit, 'use --corrected-now alone'):
             self.check(CorrectedNow.host(), '--saved-change', '-10')
+
+    def test_new_input_that_differs_only_in_the_side_of_a_feature_passes(self):
+        """CRGW35: the corrected held part has the volume of new input, which has its walls mirrored."""
+        self.assertIn('then -10.0 mm3 in volume', self.check(mirrored_new_input(CorrectedNow.host()), '--saved-change', '-10'))
 
     def test_it_needs_corrected_now(self):
         with mock.patch.object(self, 'OPTION', '--new-shape'), self.assertRaises(SystemExit):

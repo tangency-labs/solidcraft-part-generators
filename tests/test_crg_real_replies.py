@@ -16,9 +16,11 @@ sys.modules[package.__name__] = package
 checker = importlib.import_module(package.__name__ + '.check')
 reader = importlib.import_module(package.__name__ + '.guideway')
 # The replies were measured on a CRGW35CC of an older design: both side walls 0.35 mm in, and the center holes drilled to T (12 mm) without the
-# pocket. They stay as a real record of what the checker must refuse; every other row must pass.
+# pocket. They stay as a real record of what the checker must refuse; every other row must pass. The same walls and
+# chamfers on both sides are wrong on either side, so the recording reads the same after 0.2.0 put the sides right.
 OLD_SHAPE = {f'block {i} {row}' for i in (1, 2) for row in (
-    'block cylindrical surface count', 'right side wall from the center plane', 'left side wall inset below T', 'center holes with a pocket',
+    'block cylindrical surface count', 'right side wall from the center plane, seen from the nipple end (-Y)', 'left side wall inset below T, seen from the nipple end (+Y)',
+    'left (+Y) bottom chamfer, distance from the drawn line', 'right (-Y) bottom chamfer, distance from the drawn line', 'center holes with a pocket',
     'center holes with a floor above the channel', 'center thread depth', 'center pocket diameter')}
 FIXTURES = json.loads((ROOT / 'tests/fixtures/crg_real_replies.json').read_text())
 

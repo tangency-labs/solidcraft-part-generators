@@ -100,7 +100,9 @@ def frame(paths, kind, spec):
     sx, sy = (x1 - x0)/width, (y1 - y0)/height
     cx, cy = (x0 + x1)/2, (y0 + y1)/2
     ox, oy = spec['origin_mm']
-    return sx, sy, (cx, cy), lambda q: ((q[0] - cx)/sx + ox, -(q[1] - cy)/sy + oy)
+    # The catalog looks from the grease nipple end (-X), a section on an X plane
+    # from +X: the drawing's left is +Y, so it is mirrored into the section's frame.
+    return sx, sy, (cx, cy), lambda q: (-(q[0] - cx)/sx + ox, -(q[1] - cy)/sy + oy)
 
 
 def outline(code, pdf, spec):
@@ -113,7 +115,7 @@ def outline(code, pdf, spec):
     def segments(items):
         return [[item[0], [to_mm(q) for q in item[1:]]] for item in items]
     clip = spec['clip']
-    mapped = [to_mm((clip[0], clip[3])), to_mm((clip[2], clip[1]))]
+    mapped = [to_mm((clip[2], clip[3])), to_mm((clip[0], clip[1]))]
     # The page raster sits in the frame of a single mean scale; the matrix
     # stretches it to the two printed scales (SVG coordinates are x, -y).
     ax, ay = mean/sx, mean/sy
@@ -127,7 +129,7 @@ def outline(code, pdf, spec):
             'all_paths_mm': [[p['op'], p['width']/mean, segments(p['items'])]
                              for p in paths if inside(p, clip)],
             'clip_mm': mapped, 'raster_clip_mm': raster,
-            'raster_transform': [ax, 0, 0, ay, ox*(1 - ax), -oy*(1 - ay)],
+            'raster_transform': [-ax, 0, 0, ay, ox*(1 + ax), -oy*(1 - ay)],
             'uncertainty_x': spec['stroke_pt']/2/sx, 'uncertainty_y': spec['stroke_pt']/2/sy}
 
 

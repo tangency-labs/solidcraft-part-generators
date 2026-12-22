@@ -225,14 +225,13 @@ fn block_values(values, item) {
     let inset = num(table("corners", model.sub_string(0, 4), "side_inset_ratio")) * width;
     let wing = num(table("corners", model.sub_string(0, 4), "wing_y_ratio")) * width;
     let wing_z = num(table("corners", model.sub_string(0, 4), "wing_z_ratio")) * height;
-    // CRGH and CRGL: the left chamfer lies on the drawn chamfer line and ends at the inset wall.
+    // The left chamfer lies on the drawn chamfer line and ends at the inset wall.
     let foot_z = wing_z * (1.0 - inset / wing);
     let outer_depth = 0.0;
     let mid_depth = 0.0;
     let mid_pitch = pitch;
     let flange_t = side;
     if flange {
-        foot_z = wing_z;
         flange_t = parse_float(table("blocks", model, "T1").to_string());
         mid_pitch = parse_float(table("blocks", model, "C1").to_string());
         outer_depth = flange_t + 0.5;

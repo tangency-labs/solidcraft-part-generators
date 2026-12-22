@@ -133,8 +133,12 @@ Until version 0.2.0 the CRGH and CRGL right wall was 0.007 W inside W/2, a value
 page shows, and both bottom chamfers were 0.007 W wide. Blocks saved with those
 versions keep that outline (README, "Shape revisions").
 
-The left flange underside chamfer of CRGW is drawn up to Z=18.46, the model ends it at
-Z=18.96 like the right one. The 0.50 mm is left as it is.
+Left and right are as seen from the grease nipple end. The nipple of the model is at
+-X, so the left side is +Y and the right side -Y in the model; the negative values of
+this table are drawing coordinates. Since 0.2.0 the model has each side as drawn, and
+the left flange underside chamfer of CRGW ends at the set-in wall (Z=18.46 at size 35,
+12.0 x 12.0); the right one ends at Z=18.96. Blocks saved with earlier versions have
+the sides the other way round.
 
 **T on p.184.** The T dimension line of CRGL is 18 mm long at size 35 (Z=30 to 48) and its
 lower extension line starts at a plain point of the left wall. The printed T is 12 mm

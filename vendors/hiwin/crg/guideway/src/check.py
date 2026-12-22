@@ -75,7 +75,10 @@ DRAWN = '; measured from the drawing, not a printed dimension'
 
 
 def side_rows(rows, tag, part, body, faces):
-    """Both side walls below T, and the bottom chamfers of CRGH and CRGL.
+    """Both side walls below T, and both bottom chamfers, each on its drawn side.
+
+    Left and right are as seen from the grease nipple end. The nipple is at
+    -X, so the viewer's left is +Y and the right is -Y.
 
     A plane parallel to the block's length has one Y, so the centroid of a
     side face is its position. The channel walls lie inside 0.6 WR.
@@ -92,7 +95,7 @@ def side_rows(rows, tag, part, body, faces):
     level = height - float(spec['T'])
 
     def wall(side):
-        """Y of the walls on one side from the center plane, and whether each reaches below T."""
+        """Y of the walls on one side (+1 left, -1 right) from the center plane, and whether each reaches below T."""
         return [(side*(c[1] - center), c[2] < level) for n, c in planes if side*n[1] > .999999]
 
     def worst(found, wanted):
@@ -102,14 +105,13 @@ def side_rows(rows, tag, part, body, faces):
         return max((y for y, _ in found), key=lambda y: abs(y - wanted))
 
     right = width/2 - float(ratio['right_inset_ratio'])*width
-    rows.num(tag + 'right side wall from the center plane', right, worst(wall(1), right), TOL, source)
-    lower = [found for found in wall(-1) if found[1]]
-    rows.num(tag + 'left side wall inset below T', inset,
+    rows.num(tag + 'right side wall from the center plane, seen from the nipple end (-Y)', right,
+             worst(wall(-1), right), TOL, source)
+    lower = [found for found in wall(1) if found[1]]
+    rows.num(tag + 'left side wall inset below T, seen from the nipple end (+Y)', inset,
              sub(width/2, worst(lower, width/2 - inset)), TOL, source)
-    if part.model[3] == 'W':
-        return
     across, up = float(ratio['wing_y_ratio'])*width, float(ratio['wing_z_ratio'])*height
-    for name, side, reach in (('right', 1, right), ('left', -1, width/2 - inset)):
+    for name, side, reach in (('left (+Y)', 1, width/2 - inset), ('right (-Y)', -1, right)):
         # The drawn chamfer line, from the underside to the wall on this side.
         foot = width/2 - across
         ends = [(side*foot, low), (side*reach, low + up*(reach - foot)/across)]

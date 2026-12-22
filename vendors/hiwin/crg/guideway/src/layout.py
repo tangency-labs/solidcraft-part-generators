@@ -59,7 +59,7 @@ def block(model, protection='SS'):
         'body_len': n['L1'], 'blk_w': n['W'], 'cap_w': cap, 'blk_top': n['H'], 'blk_bot': n['H1'],
         'cap_top': float(BLOCKS[f'CRGW{size}CC']['H']), 'side_t': n['T'],
         'flange_t': depth if flange else n['T'], 'inset': inset,
-        'wing': wing, 'wing_z': wing_z, 'foot_z': wing_z if flange else wing_z*(1 - inset/wing),
+        'wing': wing, 'wing_z': wing_z, 'foot_z': wing_z*(1 - inset/wing),
         'shape_revision': SHAPE_REVISION, 'tap_dia': n['nominal_M'],
         # A flange hole runs on into the relief, so no faces coincide.
         'outer_depth': depth + .5 if flange else depth,
