@@ -139,8 +139,10 @@ def outline(code, pdf, spec):
         else:
             # Keep the block silhouette and channel, excluding internal details.
             paths = block_paths(paths, view_of(parse(code)))
-    return dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
-                      spec['size_mm'], spec['origin_mm'], paths=paths)
+    result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
+                        spec['size_mm'], spec['origin_mm'], paths=paths)
+    # The end views look from the grease nipple end (-X), a section on an X plane from +X.
+    return result if spec['rail_only'] else dr.mirrored(result)
 
 
 def dimensions(code, props, drw):
