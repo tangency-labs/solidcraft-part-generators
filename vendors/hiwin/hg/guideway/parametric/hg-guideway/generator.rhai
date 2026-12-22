@@ -237,6 +237,8 @@ fn block_or_set(code) {
     params = mapped_parameters(params, stem, mapping);
     params["block_bore"] = table("blocks",stem,"bore").to_string();
     params["block0_side_step"] = table("blocks",stem,"step").to_string();
+    // the newest shape (docs/designs.md "Shape revisions"); a block saved before it keeps the recipe's 1
+    params["shape_revision"] = "2";
     params["block0_side_depth"] = table("auxiliary",stem,"T").to_string();
     if kind == "W" {
         let flange = #{ flange_depth: "flange", body_width: "body", end_width: "endw", relief_d: "relief" };
