@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A part a design already holds must rebuild unchanged when its generator's design changes.
 
-    tools/rebuild-check DESIGN --old-ref REF --code CODE [--refused-now] [--control OLD=NEW] [--out DIR]
+    tools/rebuild-check DESIGN --old-ref REF --code CODE [--refused-now | --new-shape] [--control OLD=NEW] [--out DIR]
 
 DESIGN is a package folder (vendors/<vendor>/<series>/<name>/parametric/<design>). The check copies DESIGN as it was at
 git REF into a scratch folder, builds its model and inserts CODE with SolidCraft's generator.insert, saving the design. It then
@@ -16,6 +16,10 @@ Run it once next to the real check to show that the rebuild re-reads the swapped
 its own, driven by a parameter. With the current version in place, the check (1) asks for CODE as new input, which must be refused,
 (2) opens the saved design and changes the block, (3) updates the links and changes the block again. The block must follow both
 times and the part must stay the same.
+
+--new-shape is for a correction drawn as a shape revision (docs/designs.md): CODE is still taken, a part saved with the old version
+keeps its shape and a new one gets another. Steps (2) and (3) are the same; step (1) inserts CODE with the current version into an
+empty design, which must give as many bodies with another volume.
 """
 import argparse
 import io
@@ -33,8 +37,9 @@ from runtime import model  # noqa: E402
 
 VOLUME_REL = 1e-9
 LENGTH_MM = 1e-9
+NEW_VOLUME_REL = 1e-6              # --new-shape: a smaller difference is no other shape
 SKIP = {".model-stamp"}
-OWN = "Own block"                 # the saved design's own feature with --refused-now
+OWN = "Own block"                 # the saved design's own feature with --refused-now and --new-shape
 OWN_LENGTHS = (20, 35, 50)        # mm: as saved, after the first change, after the second
 
 
@@ -63,6 +68,14 @@ def refusal(pkg, code):
     if reply.get("ok") is not False:
         raise SystemExit(f"rebuild-check: {code} is still accepted as new input, so this check proves nothing about refused codes")
     return reply["message"]
+
+
+def new_shape(before, after):
+    """What is wrong with CODE as new input: it must give as many bodies as the held part, with another volume."""
+    if len(after) != len(before):
+        return [f"new input gives {len(after)} body(ies), the held part has {len(before)}"]
+    a, b = (sum(body["volume_mm3"] for body in bodies.values()) for bodies in (before, after))
+    return [] if abs(a - b) > NEW_VOLUME_REL * abs(a) else [f"new input has the volume of the held part ({a} mm3): the correction is not drawn"]
 
 
 def run(commands, design=None, save=None):
@@ -125,12 +138,14 @@ def main():
     ap.add_argument("--code", required=True)
     ap.add_argument("--control", help="OLD=NEW text replaced in the new recipe; the rebuilt part must then differ")
     ap.add_argument("--refused-now", action="store_true", help="CODE must be refused as new input and stay unchanged in the saved design")
+    ap.add_argument("--new-shape", action="store_true", help="CODE must stay unchanged in the saved design and get another shape as new input")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
-    if args.control and args.refused_now:
-        ap.error("--control and --refused-now are separate checks")
+    if bool(args.control) + args.refused_now + args.new_shape > 1:
+        ap.error("--control, --refused-now and --new-shape are separate checks")
+    own = args.refused_now or args.new_shape
     design = args.design.resolve().relative_to(ROOT)
-    found, message = [], None
+    found, message, new = [], None, None
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(args.out or tmp).resolve()
         pkg = work / "pkg" / design.name
@@ -139,9 +154,9 @@ def main():
         model.build_design(pkg, force=True)
         saved = work / "held.sc"
         insert = {"command": "generator.insert", "params": {"generator": str(pkg), "code": args.code}}
-        run((own_block() if args.refused_now else []) + [insert], save=saved)
+        run((own_block() if own else []) + [insert], save=saved)
         before = measure(saved)
-        if args.refused_now:
+        if own:
             before, found = split_own(before, OWN_LENGTHS[0])
         replace_contents(pkg, ROOT / design)
         if args.control:
@@ -153,8 +168,13 @@ def main():
             recipe.write_text(text.replace(old, new))
         model.build_design(pkg, force=True)
         update = {"command": "component.update_links", "params": {}}
-        if args.refused_now:
-            message = refusal(pkg, args.code)
+        if own:
+            if args.refused_now:
+                message = refusal(pkg, args.code)
+            else:
+                run([insert], save=work / "new.sc")
+                new = measure(work / "new.sc")
+                found += new_shape(before, new)
             for step, length, commands in (("changed", OWN_LENGTHS[1], []), ("updated", OWN_LENGTHS[2], [update])):
                 target = work / f"{step}.sc"
                 run(commands + [change_own(length)], design=saved, save=target)
@@ -166,7 +186,7 @@ def main():
             run([update], design=saved, save=rebuilt)
             found = differences(before, measure(rebuilt))
     report = {"design": design.as_posix(), "old_ref": args.old_ref, "code": args.code, "control": args.control, "refused_now": message,
-              "bodies": before, "differences": found}
+              "bodies": before, "new_bodies": new, "differences": found}
     print(json.dumps(report, indent=1))
     if not before:
         raise SystemExit("rebuild-check: the inserted design has no bodies")
@@ -175,11 +195,14 @@ def main():
             raise SystemExit("rebuild-check: the control change did not alter the rebuilt part: the rebuild did not re-read the model")
         print(f"control: the altered model changed the rebuilt part ({len(found)} difference(s)), as it must")
     elif found:
-        raise SystemExit("rebuild-check: the held part changed on rebuild:\n  " + "\n  ".join(found))
+        raise SystemExit(("rebuild-check: failed:\n  " if new is not None else "rebuild-check: the held part changed on rebuild:\n  ") + "\n  ".join(found))
     else:
         print(f"{args.code}: {len(before)} body(ies) rebuilt unchanged from {args.old_ref}")
         if args.refused_now:
             print(f"  new input is refused: {message}")
+        if new is not None:
+            volumes = [sum(body["volume_mm3"] for body in bodies.values()) for bodies in (before, new)]
+            print(f"  new input has the new shape: {volumes[1]:.3f} mm3, held {volumes[0]:.3f} mm3")
 
 
 if __name__ == "__main__":
