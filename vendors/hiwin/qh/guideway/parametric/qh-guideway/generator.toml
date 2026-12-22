@@ -50,6 +50,7 @@ xc1 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 xc2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 xc3 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 xc4 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+shape_revision = { type = "int", min = 1, max = 2 }     # README "Shape revisions"
 
 [[template]]
 pattern = "{series: QH}{ordering_code}"
