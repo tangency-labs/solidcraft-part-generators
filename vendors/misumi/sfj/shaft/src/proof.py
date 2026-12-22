@@ -5,7 +5,7 @@ Each family prints one schematic drawing for all sizes. Its side view is not to 
 """
 from math import acos, pi, sin, sqrt
 
-from .shaft import parse, SIZES, TAP, STEP, FLATS, DEPTHS
+from .shaft import parse, SIZES, TAP, STEP, FLATS, DEPTHS, THREADS
 
 BASE = 'https://us.misumi-ec.com/pdf/fa/2019/'
 # end: (x0, y0, x1, y1) of the outer end view circle, page points. side: drawn (body length, D).
@@ -89,7 +89,8 @@ def dimensions(code, props, drw):
             area -= pi * bore**2 / 4
             moment_u -= pi * bore**4 / 64
             moment_v -= pi * bore**4 / 64
-            source += '; S261 ISO 261 nominal diameter minus pitch (tap drill)'
+            thread = THREADS[part.threads[0]]
+            source += f"; {thread['source']} p.{thread['page']} nominal diameter minus pitch (tap drill)"
         chord = None
         cuts = 1
         if part.flat_at == 0:
@@ -159,5 +160,5 @@ def notes(code, props, drw):
     if part.flat_length is not None and part.flat_start == 0:
         out.append('A = 0 cuts the set screw flat into the section: its vertical span is D - h. The circle overlay does not show this cut and cannot establish a drawing match.')
     if part.family:
-        out.append('Thread cosmetic on an ISO 261 tap drill bore; pilot depth and drill point are not dimensioned.')
+        out.append('Thread cosmetic on a tap drill bore; pilot depth and drill point are not dimensioned.')
     return out

@@ -26,7 +26,7 @@ How a code is written:
 ## Coverage and gaps
 
 - Geometry is along +X; the D portion starts at x = 0. Stepped ends stick out at negative x (F) and past L (T).
-- Threads are cosmetic on a tap drill bore (ISO 261 coarse pitch: nominal diameter minus pitch). The thread depth is the printed M x 2.
+- Threads are cosmetic on a tap drill bore (nominal diameter minus the coarse pitch printed on pp.2409 and 2431, as a drill size; M2.6, M8 and M12 are within 0.05 of that). The thread depth is the printed M x 2.
 - Pilot depth is a declared GAP even when its measurement is unavailable; no printed wall area is claimed.
 - Pilot bore depth is assumed as min(2.5 x M, total length). The printed through-hole threshold does not specify a blind pilot depth. The drill point is flat. Both are appearance only.
 - M2.6 has a pilot bore and no thread feature.
