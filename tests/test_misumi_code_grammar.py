@@ -12,6 +12,7 @@ from tests import rhai_reader
 
 GENERATORS = {g.id: g for g in registry.generators()}
 REST = tuple('misumi.' + name for name in ('sfj.shaft',
+                                           'sfa.stepped-shaft',
                                            'lbnr.nut-washer-shim',
                                            'ofb.oil-free-bushing',
                                            'sfr.rotary-shaft',
@@ -71,6 +72,9 @@ class Grammar(unittest.TestCase):
                 ('misumi.sfj.shaft', 'SFJW10-100-M5N4', 'SFJW10-100-M5-N4'),
                 ('misumi.sfj.shaft', 'SFJC10-100-M5SC0', 'SFJC10-100-M5-SC0'),
                 ('misumi.sfj.shaft', 'SFPG20-100-F10P16-M10-SC5', 'SFPG20-100-F10-P16-M10-SC5'),
+                ('misumi.sfa.stepped-shaft', 'SFAG20400-F25-P16-M10', 'SFAG20-400-F25-P16-M10'),
+                ('misumi.sfa.stepped-shaft', 'SFAH20-400-F25-P16M10-T20', 'SFAH20-400-F25-P16-M10-T20'),
+                ('misumi.sfa.stepped-shaft', 'SFAR20300-NWC', 'SFAR20-300-NWC'),
                 ('misumi.lbnr.nut-washer-shim', 'CIMRS36-0.5', 'CIMRS3-6-0.5'),
                 ('misumi.lbnr.nut-washer-shim', 'CIMRS3-60.5', 'CIMRS3-6-0.5'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
@@ -124,8 +128,8 @@ class Grammar(unittest.TestCase):
         for generator in ('misumi.hnt.nut', 'misumi.hblfs.bracket', 'misumi.scs.collar', 'misumi.hfs.extrusion', *REST):
             folder = GENERATORS[generator].dir
             codes = [line.split()[0] for line in (folder / 'codes.txt').read_text().splitlines() if line.strip() and line[0] not in '!#']
-            if generator == 'misumi.sfj.shaft':
-                codes = codes[::4]            # six readers with every rule of the catalog: a quarter keeps the test short
+            if generator in ('misumi.sfj.shaft', 'misumi.sfa.stepped-shaft'):
+                codes = codes[::4]            # long readers with every rule of the catalog: a quarter keeps the test short
             for code in codes:
                 accepted, message = rhai_reader.read(folder, code)
                 self.assertIsNone(message, code)
