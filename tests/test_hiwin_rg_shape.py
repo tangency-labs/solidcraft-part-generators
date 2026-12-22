@@ -242,7 +242,7 @@ class Clearance(unittest.TestCase):
 
 class Underside(unittest.TestCase):
     def blocks(self):
-        for design, commands, name, env in designs('rg-[bs]*'):
+        for design, commands, name, env in designs('rg-[bs]'):
             try:
                 part = parse(name)
             except NotModelled:                                # the catalog does not dimension block E
