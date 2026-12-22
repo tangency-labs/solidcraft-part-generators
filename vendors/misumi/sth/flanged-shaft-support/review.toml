@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent catalog re-read"
 author = "generator author"
 date = "2026-12-17"
-commit = "b0df9137481de3f12141ce0aab33d1ad7bd7d73e"
+commit = "679157d68f995022a60ab61874cde5349cf27708"
 sources_hash = "sha256:de7ad2a69b075126bdd19e3d623a4b0eedca9249c122169c6505ec2f569188e8"
-method = "Read local catalog PNGs and text, pp.294-301; compared printed cells and ordering restrictions, checked PDF vector spans independently, and re-derived axial stations. No geometry build."
+method = "Read local catalog PNGs and text, pp.294-301; compared printed cells and ordering restrictions, checked PDF vector spans independently, and re-derived axial stations. No geometry build. A further look before the first release read pp.294-297 again, compared 775 size cells, the availability tables and 1008 config-row values with the data by script, and followed the letters to the faces of the four recipes."
 
 [[row]]
 id = 1

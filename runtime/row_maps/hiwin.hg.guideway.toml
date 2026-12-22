@@ -1,0 +1,291 @@
+# Rows only switch features on and off (S square, F flange block; R or T rail); the code reader sends every size from its tables.
+
+[[rows]]
+designs = ["hg-guideway"]
+match = 'setTF'
+codes = ['HGW25CA1T1000ZAP', 'HGW25CC2T1000ZAC']
+
+[[tables]]
+designs = ["hg-guideway"]
+match = 'HGH\d\dCA'
+table = "blocks.csv"
+data = "hgh.csv"
+key = '{size}'
+find = '{item(replace(replace(replace(key, "HGH", ""), "H", "C"), "A", ""), 0, "C")}'
+[tables.values]
+key = 'own.key'
+H = 'H'
+H1 = 'H1'
+W = 'W'
+B = 'B'
+C = 'C_ca'
+L1 = 'L1_ca'
+L = 'L_ca'
+bore = 'thread(M)'
+depth = 'l'
+flange = '"NONE"'
+body = '"NONE"'
+endw = '"NONE"'
+relief = '"NONE"'
+[tables.unchecked]
+"step" = "drawn ratio of W (src/catalogue.py), appearance"
+
+[[tables]]
+designs = ["hg-guideway"]
+match = 'HGH\d\dHA'
+table = "blocks.csv"
+data = "hgh.csv"
+key = '{size}'
+find = '{item(replace(replace(replace(key, "HGH", ""), "H", "C"), "A", ""), 0, "C")}'
+[tables.values]
+key = 'own.key'
+H = 'H'
+H1 = 'H1'
+W = 'W'
+B = 'B'
+C = 'C_ha'
+L1 = 'L1_ha'
+L = 'L_ha'
+bore = 'thread(M)'
+depth = 'l'
+flange = '"NONE"'
+body = '"NONE"'
+endw = '"NONE"'
+relief = '"NONE"'
+[tables.unchecked]
+"step" = "drawn ratio of W (src/catalogue.py), appearance"
+
+[[tables]]
+designs = ["hg-guideway"]
+match = 'HGL\d\dCA'
+table = "blocks.csv"
+data = "hgl.csv"
+key = '{size}'
+find = '{item(replace(replace(replace(key, "HGL", ""), "H", "C"), "A", ""), 0, "C")}'
+[tables.values]
+key = 'own.key'
+H = 'H'
+H1 = 'H1'
+W = 'W'
+B = 'B'
+C = 'C_ca'
+L1 = 'L1_ca'
+L = 'L_ca'
+bore = 'thread(M)'
+depth = 'l'
+flange = '"NONE"'
+body = '"NONE"'
+endw = '"NONE"'
+relief = '"NONE"'
+[tables.unchecked]
+"step" = "drawn ratio of W (src/catalogue.py), appearance"
+
+[[tables]]
+designs = ["hg-guideway"]
+match = 'HGL\d\dHA'
+table = "blocks.csv"
+data = "hgl.csv"
+key = '{size}'
+find = '{item(replace(replace(replace(key, "HGL", ""), "H", "C"), "A", ""), 0, "C")}'
+[tables.values]
+key = 'own.key'
+H = 'H'
+H1 = 'H1'
+W = 'W'
+B = 'B'
+C = 'C_ha'
+L1 = 'L1_ha'
+L = 'L_ha'
+bore = 'thread(M)'
+depth = 'l'
+flange = '"NONE"'
+body = '"NONE"'
+endw = '"NONE"'
+relief = '"NONE"'
+[tables.unchecked]
+"step" = "drawn ratio of W (src/catalogue.py), appearance"
+
+[[tables]]
+designs = ["hg-guideway"]
+match = 'HGW\d\dCA'
+table = "blocks.csv"
+data = "hgw.csv"
+key = '{size}'
+find = '{item(replace(replace(replace(key, "HGW", ""), "H", "C"), "A", ""), 0, "C")}'
+[tables.join.more]
+data = 'block-details.csv'
+key = '{key}'
+find = '{own.key}'
+[tables.values]
+key = 'own.key'
+H = 'H'
+H1 = 'H1'
+W = 'W'
+B = 'B'
+C = 'C_ca'
+L1 = 'L1_ca'
+L = 'L_ca'
+bore = 'thread(M)'
+depth = 'more.T1'
+flange = 'more.T1'
+[tables.unchecked]
+"step" = "drawn ratio of W (src/catalogue.py), appearance"
+"body" = "drawn ratio of W (src/catalogue.py), appearance"
+"endw" = "drawn ratio of W (src/catalogue.py), appearance"
+"relief" = "drawn ratio of the thread (src/catalogue.py), appearance"
+
+[[tables]]
+designs = ["hg-guideway"]
+match = 'HGW\d\dCB'
+table = "blocks.csv"
+data = "hgw.csv"
+key = '{size}'
+find = '{item(replace(replace(replace(key, "HGW", ""), "H", "C"), "B", ""), 0, "C")}'
+[tables.join.more]
+data = 'block-details.csv'
+key = '{key}'
+find = '{own.key}'
+[tables.values]
+key = 'own.key'
+H = 'H'
+H1 = 'H1'
+W = 'W'
+B = 'B'
+C = 'C_ca'
+L1 = 'L1_ca'
+L = 'L_ca'
+bore = 'hole_d_cb'
+depth = 'more.T2'
+flange = 'more.T1'
+[tables.unchecked]
+"step" = "drawn ratio of W (src/catalogue.py), appearance"
+"body" = "drawn ratio of W (src/catalogue.py), appearance"
+"endw" = "drawn ratio of W (src/catalogue.py), appearance"
+"relief" = "drawn ratio of the thread (src/catalogue.py), appearance"
+
+[[tables]]
+designs = ["hg-guideway"]
+match = 'HGW\d\dCC'
+table = "blocks.csv"
+data = "hgw.csv"
+key = '{size}'
+find = '{item(replace(replace(replace(key, "HGW", ""), "H", "C"), "C", ""), 0, "C")}'
+[tables.join.more]
+data = 'block-details.csv'
+key = '{key}'
+find = '{own.key}'
+[tables.values]
+key = 'own.key'
+H = 'H'
+H1 = 'H1'
+W = 'W'
+B = 'B'
+C = 'C_ca'
+L1 = 'L1_ca'
+L = 'L_ca'
+bore = 'thread(M)'
+depth = 'more.T2'
+flange = 'more.T1'
+[tables.unchecked]
+"step" = "drawn ratio of W (src/catalogue.py), appearance"
+"body" = "drawn ratio of W (src/catalogue.py), appearance"
+"endw" = "drawn ratio of W (src/catalogue.py), appearance"
+"relief" = "drawn ratio of the thread (src/catalogue.py), appearance"
+
+[[tables]]
+designs = ["hg-guideway"]
+match = 'HGW\d\dHA'
+table = "blocks.csv"
+data = "hgw.csv"
+key = '{size}'
+find = '{item(replace(replace(replace(key, "HGW", ""), "H", "C"), "A", ""), 0, "C")}'
+[tables.join.more]
+data = 'block-details.csv'
+key = '{key}'
+find = '{own.key}'
+[tables.values]
+key = 'own.key'
+H = 'H'
+H1 = 'H1'
+W = 'W'
+B = 'B'
+C = 'C_ha'
+L1 = 'L1_ha'
+L = 'L_ha'
+bore = 'thread(M)'
+depth = 'more.T1'
+flange = 'more.T1'
+[tables.unchecked]
+"step" = "drawn ratio of W (src/catalogue.py), appearance"
+"body" = "drawn ratio of W (src/catalogue.py), appearance"
+"endw" = "drawn ratio of W (src/catalogue.py), appearance"
+"relief" = "drawn ratio of the thread (src/catalogue.py), appearance"
+
+[[tables]]
+designs = ["hg-guideway"]
+match = 'HGW\d\dHB'
+table = "blocks.csv"
+data = "hgw.csv"
+key = '{size}'
+find = '{item(replace(replace(replace(key, "HGW", ""), "H", "C"), "B", ""), 0, "C")}'
+[tables.join.more]
+data = 'block-details.csv'
+key = '{key}'
+find = '{own.key}'
+[tables.values]
+key = 'own.key'
+H = 'H'
+H1 = 'H1'
+W = 'W'
+B = 'B'
+C = 'C_ha'
+L1 = 'L1_ha'
+L = 'L_ha'
+bore = 'hole_d_cb'
+depth = 'more.T2'
+flange = 'more.T1'
+[tables.unchecked]
+"step" = "drawn ratio of W (src/catalogue.py), appearance"
+"body" = "drawn ratio of W (src/catalogue.py), appearance"
+"endw" = "drawn ratio of W (src/catalogue.py), appearance"
+"relief" = "drawn ratio of the thread (src/catalogue.py), appearance"
+
+[[tables]]
+designs = ["hg-guideway"]
+match = 'HGW\d\dHC'
+table = "blocks.csv"
+data = "hgw.csv"
+key = '{size}'
+find = '{item(replace(replace(replace(key, "HGW", ""), "H", "C"), "C", ""), 0, "C")}'
+[tables.join.more]
+data = 'block-details.csv'
+key = '{key}'
+find = '{own.key}'
+[tables.values]
+key = 'own.key'
+H = 'H'
+H1 = 'H1'
+W = 'W'
+B = 'B'
+C = 'C_ha'
+L1 = 'L1_ha'
+L = 'L_ha'
+bore = 'thread(M)'
+depth = 'more.T2'
+flange = 'more.T1'
+[tables.unchecked]
+"step" = "drawn ratio of W (src/catalogue.py), appearance"
+"body" = "drawn ratio of W (src/catalogue.py), appearance"
+"endw" = "drawn ratio of W (src/catalogue.py), appearance"
+"relief" = "drawn ratio of the thread (src/catalogue.py), appearance"
+
+[[tables]]
+designs = ["hg-guideway"]
+table = "rails.csv"
+same = true
+data = "rails.csv"
+key = '{size}'
+find = '{key}'
+[tables.values]
+key = 'size'
+tap = 'thread(S)'

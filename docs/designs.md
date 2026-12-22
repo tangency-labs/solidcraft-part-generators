@@ -13,7 +13,8 @@ vendors/<vendor>/<series>/<generator>/
     generator.toml          format solidcraft-generator/2: the code template, the parameters, the configuration rows
     generator.rhai          the code reader
     tables/*.csv            the catalog rows the code reader looks up (tools/tables writes them from data/ through
-                            src/tables.py; never typed by hand, and CI fails when they drift)
+                            src/tables.py; never typed by hand, and CI fails when they drift; tools/row-check compares
+                            them, and the recipe's configuration rows, with data/)
     <design>.recipe.json    the recipe: the SolidCraft commands that make the model
     <design>.sc             the model, built from the recipe (never committed)
   src/                      the checker (Python): parse, check, shots, proof

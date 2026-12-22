@@ -1,0 +1,3 @@
+key,value,meaning,source,page,status
+chamfer_angle,30,"angle in degrees between the outer chamfer and the plane of the chamfered end face",S1,1060,labelled
+slots,4,"slots around the outside, 90 degrees apart, counted in the front view",S1,1060,labelled

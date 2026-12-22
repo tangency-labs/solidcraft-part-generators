@@ -43,10 +43,13 @@ that would be a new data row with its page, not a guess.
   x = L - E (flat heads). The thread is a plain cylinder at the major diameter M.
 - Printed and checked: head diameter A, head height E, hex socket across flats B, thread size M, length L and, for BCB, the
   minimum socket depth C.
+- Flat heads: a 90 degree countersink from the shank (p.2389 and p.2390 print 45 degrees to the axis) and, above it, a cylindrical rim
+  at diameter A that fills the printed head height E: E - (A - M)/2, which is 0.3 mm on FB4 and FB5, 0.2 mm on PACK-SFB2 and nothing on
+  SFB3 to SFB5. The drawings show a plain cone and no rim; a plain cone through the printed A, E and M would be 82, 84 and 80 degrees.
   SFB and PACK-SFB print A as a minimum and a maximum and E as a maximum, and the model sits at the maximum of both; the check
   accepts A anywhere inside the printed range.
 - Appearance, approximate (never checked): the socket depth of CB and the flat heads (60 percent of the head height), the button head's dome, the
-  flat head's cone (straight from A to the shank; the printed 45 degree angle is not modeled), the thread helix and any chamfer.
+  thread helix and any chamfer.
   See `data/appearance.csv`.
 - Not modeled: the printed thread pitch, thread length (fully threaded or partly), BCB's d and e, masses, hardness and
   strength class (these are in the part's properties as printed).

@@ -1,0 +1,1044 @@
+# Row names are sample codes. Printed sizes pp.161-171; end cap and underside ratios are drawn-only.
+
+[[rows]]
+designs = ["rg-block-1"]
+match = 'RGH(?P<num>\d\d)(?P<klass>[CH])[AC](?:EZAP)?(?P<dust>(?:\+(?:ZZ|DD|KK))?)'
+data = "rgh.csv"
+key = '{size}'
+find = '{num}'
+codes = ['{row}']
+[rows.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{num}{klass}'
+[rows.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{num}{klass}'
+[rows.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.rail]
+data = 'rails.csv'
+key = '{size}'
+find = '{num}'
+[rows.values]
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'digits(wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width"), 6)'
+cap_top = 'digits(high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height"), 6)'
+block_length = 'ends.SS if dust == "" else ends.ZZ if dust == "+ZZ" else ends.DD if dust == "+DD" else ends.KK'
+hole_c = 'C_ca if klass == "C" else C_ha'
+hole_axis = 'C_ca if klass == "C" else C_ha'
+body_length = 'L1_ca if klass == "C" else L1_ha'
+thread_depth = 'l'
+flange_in = '0'
+underside_pad = '1'
+pocket_roof = 'H1 - 1'
+rail_width = 'rail.WR'
+rail_height = 'rail.HR'
+center_depth = 'l'
+[rows.unchecked]
+"rail_*" = "a block alone: the row draws no rail"
+
+[[rows]]
+designs = ["rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'RGH(?P<num>\d\d)(?P<klass>[CH])[AC].*?(?P<dust>(?:\+(?:ZZ|DD|KK))?)(?:/.*)?'
+data = "rgh.csv"
+key = '{size}'
+find = '{num}'
+codes = ['{row}']
+[rows.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{num}{klass}'
+[rows.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{num}{klass}'
+[rows.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.rail]
+data = 'rails.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.low]
+data = 'rails-bottom.csv'
+key = '{size}'
+find = '{num}'
+[rows.values]
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'digits(wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width"), 6)'
+cap_top = 'digits(high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height"), 6)'
+block_length = 'ends.SS if dust == "" else ends.ZZ if dust == "+ZZ" else ends.DD if dust == "+DD" else ends.KK'
+hole_c = 'C_ca if klass == "C" else C_ha'
+hole_axis = 'C_ca if klass == "C" else C_ha'
+body_length = 'L1_ca if klass == "C" else L1_ha'
+thread_depth = 'l'
+flange_in = '0'
+underside_pad = '1'
+pocket_roof = 'H1 - 1'
+rail_width = 'rail.WR'
+rail_height = 'rail.HR'
+center_depth = 'l'
+rail_d = 'rail.d'
+rail_cb = 'rail.D'
+rail_cb_depth = 'rail.h'
+rail_pitch = 'rail.P'
+rail_tap = 'thread(low.S)'
+rail_tap_depth = 'low.hT'
+[rows.unchecked]
+"rail_length" = "the length in the row name; the code reader sends the ordered one"
+"rail_end" = "follows from the length and P"
+"rail_holes" = "follows from the length and P"
+
+[[rows]]
+designs = ["rg-block-1"]
+match = 'RGW(?P<num>\d\d)(?P<klass>[CH])[AC](?:EZAP)?(?P<dust>(?:\+(?:ZZ|DD|KK))?)'
+data = "rgw.csv"
+key = '{size}'
+find = '{num}'
+codes = ['{row}']
+[rows.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGW{num}{klass}'
+[rows.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{num}{klass}'
+[rows.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.rail]
+data = 'rails.csv'
+key = '{size}'
+find = '{num}'
+[rows.values]
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'digits(wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width"), 6)'
+cap_top = 'digits(high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height"), 6)'
+block_length = 'ends.SS if dust == "" else ends.ZZ if dust == "+ZZ" else ends.DD if dust == "+DD" else ends.KK'
+hole_c = 'C'
+hole_axis = 'C1'
+body_length = 'L1_cc if klass == "C" else L1_hc'
+thread_depth = 'T1'
+flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
+underside_pad = '0'
+pocket_roof = 'H - T1'
+rail_width = 'rail.WR'
+rail_height = 'rail.HR'
+center_depth = 'H - rail.HR'
+[rows.unchecked]
+"rail_*" = "a block alone: the row draws no rail"
+
+[[rows]]
+designs = ["rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'RGW(?P<num>\d\d)(?P<klass>[CH])[AC].*?(?P<dust>(?:\+(?:ZZ|DD|KK))?)(?:/.*)?'
+data = "rgw.csv"
+key = '{size}'
+find = '{num}'
+codes = ['{row}']
+[rows.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGW{num}{klass}'
+[rows.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{num}{klass}'
+[rows.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.rail]
+data = 'rails.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.low]
+data = 'rails-bottom.csv'
+key = '{size}'
+find = '{num}'
+[rows.values]
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'digits(wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width"), 6)'
+cap_top = 'digits(high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height"), 6)'
+block_length = 'ends.SS if dust == "" else ends.ZZ if dust == "+ZZ" else ends.DD if dust == "+DD" else ends.KK'
+hole_c = 'C'
+hole_axis = 'C1'
+body_length = 'L1_cc if klass == "C" else L1_hc'
+thread_depth = 'T1'
+flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
+underside_pad = '0'
+pocket_roof = 'H - T1'
+rail_width = 'rail.WR'
+rail_height = 'rail.HR'
+center_depth = 'H - rail.HR'
+rail_d = 'rail.d'
+rail_cb = 'rail.D'
+rail_cb_depth = 'rail.h'
+rail_pitch = 'rail.P'
+rail_tap = 'thread(low.S)'
+rail_tap_depth = 'low.hT'
+[rows.unchecked]
+"rail_length" = "the length in the row name; the code reader sends the ordered one"
+"rail_end" = "follows from the length and P"
+"rail_holes" = "follows from the length and P"
+
+[[rows]]
+designs = ["rg-rail-0"]
+match = 'RGR(?P<num>\d\d).*'
+data = "rails.csv"
+key = '{size}'
+find = '{num}'
+codes = ['{row}']
+[rows.join.low]
+data = 'rails-bottom.csv'
+key = '{size}'
+find = '{num}'
+[rows.values]
+rail_width = 'WR'
+rail_height = 'HR'
+rail_d = 'd'
+rail_cb = 'D'
+rail_cb_depth = 'h'
+rail_pitch = 'P'
+rail_tap = 'thread(low.S)'
+rail_tap_depth = 'low.hT'
+[rows.unchecked]
+"rail_length" = "the length in the row name; the code reader sends the ordered one"
+"rail_end" = "follows from the length and P"
+"rail_holes" = "follows from the length and P"
+
+# The table the code reader looks a block up in, keyed by the code without RG
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'H\d\dC[AC]'
+table = "dimensions.csv"
+data = "rgh.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.SS'
+hole_c = 'C_ca'
+hole_axis = 'C_ca'
+body_length = 'L1_ca'
+thread_depth = 'l'
+flange_in = '0'
+underside_pad = '1'
+pocket_roof = 'H1 - 1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'H\d\dC[AC]\+ZZ'
+table = "dimensions.csv"
+data = "rgh.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.ZZ'
+hole_c = 'C_ca'
+hole_axis = 'C_ca'
+body_length = 'L1_ca'
+thread_depth = 'l'
+flange_in = '0'
+underside_pad = '1'
+pocket_roof = 'H1 - 1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'H\d\dC[AC]\+DD'
+table = "dimensions.csv"
+data = "rgh.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.DD'
+hole_c = 'C_ca'
+hole_axis = 'C_ca'
+body_length = 'L1_ca'
+thread_depth = 'l'
+flange_in = '0'
+underside_pad = '1'
+pocket_roof = 'H1 - 1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'H\d\dC[AC]\+KK'
+table = "dimensions.csv"
+data = "rgh.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.KK'
+hole_c = 'C_ca'
+hole_axis = 'C_ca'
+body_length = 'L1_ca'
+thread_depth = 'l'
+flange_in = '0'
+underside_pad = '1'
+pocket_roof = 'H1 - 1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'H\d\dH[AC]'
+table = "dimensions.csv"
+data = "rgh.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.SS'
+hole_c = 'C_ha'
+hole_axis = 'C_ha'
+body_length = 'L1_ha'
+thread_depth = 'l'
+flange_in = '0'
+underside_pad = '1'
+pocket_roof = 'H1 - 1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'H\d\dH[AC]\+ZZ'
+table = "dimensions.csv"
+data = "rgh.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.ZZ'
+hole_c = 'C_ha'
+hole_axis = 'C_ha'
+body_length = 'L1_ha'
+thread_depth = 'l'
+flange_in = '0'
+underside_pad = '1'
+pocket_roof = 'H1 - 1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'H\d\dH[AC]\+DD'
+table = "dimensions.csv"
+data = "rgh.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.DD'
+hole_c = 'C_ha'
+hole_axis = 'C_ha'
+body_length = 'L1_ha'
+thread_depth = 'l'
+flange_in = '0'
+underside_pad = '1'
+pocket_roof = 'H1 - 1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'H\d\dH[AC]\+KK'
+table = "dimensions.csv"
+data = "rgh.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.KK'
+hole_c = 'C_ha'
+hole_axis = 'C_ha'
+body_length = 'L1_ha'
+thread_depth = 'l'
+flange_in = '0'
+underside_pad = '1'
+pocket_roof = 'H1 - 1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'W\d\dC[AC]'
+table = "dimensions.csv"
+data = "rgw.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.SS'
+hole_c = 'C'
+hole_axis = 'C1'
+body_length = 'L1_cc'
+thread_depth = 'T1'
+flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
+underside_pad = '0'
+pocket_roof = 'H - T1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'W\d\dC[AC]\+ZZ'
+table = "dimensions.csv"
+data = "rgw.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.ZZ'
+hole_c = 'C'
+hole_axis = 'C1'
+body_length = 'L1_cc'
+thread_depth = 'T1'
+flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
+underside_pad = '0'
+pocket_roof = 'H - T1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'W\d\dC[AC]\+DD'
+table = "dimensions.csv"
+data = "rgw.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.DD'
+hole_c = 'C'
+hole_axis = 'C1'
+body_length = 'L1_cc'
+thread_depth = 'T1'
+flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
+underside_pad = '0'
+pocket_roof = 'H - T1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'W\d\dC[AC]\+KK'
+table = "dimensions.csv"
+data = "rgw.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.KK'
+hole_c = 'C'
+hole_axis = 'C1'
+body_length = 'L1_cc'
+thread_depth = 'T1'
+flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
+underside_pad = '0'
+pocket_roof = 'H - T1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'W\d\dH[AC]'
+table = "dimensions.csv"
+data = "rgw.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.SS'
+hole_c = 'C'
+hole_axis = 'C1'
+body_length = 'L1_hc'
+thread_depth = 'T1'
+flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
+underside_pad = '0'
+pocket_roof = 'H - T1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'W\d\dH[AC]\+ZZ'
+table = "dimensions.csv"
+data = "rgw.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.ZZ'
+hole_c = 'C'
+hole_axis = 'C1'
+body_length = 'L1_hc'
+thread_depth = 'T1'
+flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
+underside_pad = '0'
+pocket_roof = 'H - T1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'W\d\dH[AC]\+DD'
+table = "dimensions.csv"
+data = "rgw.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.DD'
+hole_c = 'C'
+hole_axis = 'C1'
+body_length = 'L1_hc'
+thread_depth = 'T1'
+flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
+underside_pad = '0'
+pocket_roof = 'H - T1'
+
+[[tables]]
+designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
+match = 'W\d\dH[AC]\+KK'
+table = "dimensions.csv"
+data = "rgw.csv"
+key = '{size}'
+find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.more]
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.ends]
+data = 'dust.csv'
+key = '{size_load}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.wide]
+data = 'rgh.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.join.high]
+data = 'rgw.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
+[tables.values]
+key = 'own.key'
+block_width = 'W'
+block_height = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+thread_d = 'thread(M)'
+aux_k1 = 'more.K1'
+aux_k2 = 'more.K2'
+aux_g = 'more.G'
+aux_h2 = 'more.H2'
+aux_h3 = 'more.H3'
+side_t = 'more.T'
+pocket_d = 'thread(M)*cell("underside.csv", "value", "name", "pocket_width_per_thread")'
+cap_width = 'wide.W*cell("end-cap.csv", "value", "name", "width_per_square_width")'
+cap_top = 'high.H*cell("end-cap.csv", "value", "name", "top_per_flange_height")'
+block_length = 'ends.KK'
+hole_c = 'C'
+hole_axis = 'C1'
+body_length = 'L1_hc'
+thread_depth = 'T1'
+flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
+underside_pad = '0'
+pocket_roof = 'H - T1'
