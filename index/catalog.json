@@ -1257,6 +1257,62 @@
    "sources_hash": "sha256:eac61aeaebd8213a38a2f3b1d43704956edd3a198013036feeafc2c9dd8d2a06"
   },
   {
+   "id": "misumi.funt.fine-u-nut",
+   "name": "MISUMI fine U nuts (FUNT, FUNTC and FUNTS self-locking bearing nuts)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Fine U nut",
+    "Bearing nut",
+    "Lock nut",
+    "Self-locking nut",
+    "FUNT"
+   ],
+   "keywords": [
+    "nut",
+    "lock nut",
+    "bearing nut",
+    "bearing lock nut",
+    "self-locking nut",
+    "fine thread",
+    "friction ring"
+   ],
+   "prefixes": [
+    "FUNT",
+    "FUNTC",
+    "FUNTS"
+   ],
+   "valid_codes": 36,
+   "matches": [
+    {
+     "id": "fine-u-nut",
+     "generator": "fine-u-nut",
+     "pattern": "^(?P<type>FUNT[CS]?)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "FUNT10",
+      "FUNTC25",
+      "FUNTS50"
+     ],
+     "negative_examples": [
+      "FUNT",
+      "FUNTM10",
+      "FUNT10-1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/funt/fine-u-nut",
+   "level": "Reviewed",
+   "sources_hash": "sha256:3397f07ba83cbf22a213c7ce7679ffb1f1de04cb5dada6a6382a55151541e250"
+  },
+  {
    "id": "misumi.gbn.belt-2gt",
    "name": "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide",
    "version": "0.1.3",
@@ -3608,62 +3664,6 @@
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
-  },
-  {
-   "id": "misumi.funt.fine-u-nut",
-   "name": "MISUMI fine U nuts (FUNT, FUNTC and FUNTS self-locking bearing nuts)",
-   "version": "0.1.0",
-   "kind": "generator",
-   "min_host_version": "0.55.0",
-   "vendor": "MISUMI",
-   "labels": [
-    "Fine U nut",
-    "Bearing nut",
-    "Lock nut",
-    "Self-locking nut",
-    "FUNT"
-   ],
-   "keywords": [
-    "nut",
-    "lock nut",
-    "bearing nut",
-    "bearing lock nut",
-    "self-locking nut",
-    "fine thread",
-    "friction ring"
-   ],
-   "prefixes": [
-    "FUNT",
-    "FUNTC",
-    "FUNTS"
-   ],
-   "valid_codes": 36,
-   "matches": [
-    {
-     "id": "fine-u-nut",
-     "generator": "fine-u-nut",
-     "pattern": "^(?P<type>FUNT[CS]?)(?P<size>\\d{1,2})$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "part_type": "{type}",
-      "size_code": "{size}"
-     },
-     "examples": [
-      "FUNT10",
-      "FUNTC25",
-      "FUNTS50"
-     ],
-     "negative_examples": [
-      "FUNT",
-      "FUNTM10",
-      "FUNT10-1"
-     ]
-    }
-   ],
-   "path": "vendors/misumi/funt/fine-u-nut",
-   "level": "Reviewed",
-   "sources_hash": "sha256:3397f07ba83cbf22a213c7ce7679ffb1f1de04cb5dada6a6382a55151541e250"
   }
  ]
 }
