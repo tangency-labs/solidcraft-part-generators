@@ -24,9 +24,21 @@ catalogue = importlib.import_module(NAME + '.catalogue')
 check = importlib.import_module(NAME + '.check')
 tables = importlib.import_module(NAME + '.tables')
 
+sys.path.insert(0, str(ROOT))
+from tests import shape_revision as rev  # noqa: E402
+
 DESIGN = GENERATOR / 'parametric/we-carriage'
 COMMANDS = json.loads((DESIGN / 'we-carriage.recipe.json').read_text())['commands']
 CONFIGS = {c['params']['name']: c['params']['values'] for c in COMMANDS if c['command'] == 'config.row'}
+CENTER = {c['params']['name']: c['params']['expression'] for c in COMMANDS
+          if c['command'] == 'parameters.add' and c['params']['name'].startswith('center_')}
+RELEASED_CENTER = {'center_bore': 'thread_len', 'center_lower_d': 'lower_d', 'center_lower_len': 'lower_len',
+                   'center_end': 'thread_len+lower_len'}      # what 0.1.0 to 0.1.6 drew for every size
+
+
+def center(values, expressions=None):
+    """The parameters no row and no reader sets: they follow from the others, also in a saved part."""
+    return {**values, **{k: rev.number(v, values) for k, v in (expressions or CENTER).items()}}
 
 
 def configuration(part):
@@ -58,9 +70,10 @@ def plane(axis, at):
     return {'plane_normal': normal, 'centroid': at}
 
 
-def run(part):
+def run(part, expressions=None):
     """-> (bodies, faces by body) of the recipe for one code."""
     values, suppressed = parameters(part)
+    values = center(values, expressions)
     bodies = {}
 
     def ev(expression):
@@ -75,6 +88,9 @@ def run(part):
         body = bodies[target]
         through_flange = (name.endswith('Hole') and 'Center' not in name
                           and part.kind != 'rail' and part.fields['shape'] == 'W')
+        # A wider bore swallows the end of a narrower one inside it.
+        body['faces'][:] = [f for f in body['faces'] if not (f.get('plane_normal') and f['plane_normal'][2] and f['centroid'][:2] == [base[0], base[1]]
+                                                             and base[2] + 1e-6 < f['centroid'][2] < base[2] + height - 1e-6)]
         for z in (base[2], base[2] + height):
             if body['low'][2] + 1e-9 < z < body['high'][2] - 1e-9 and not (through_flange and z == base[2]):
                 level = plane(2, [base[0], base[1], round(z, 9)])
@@ -149,9 +165,9 @@ def run(part):
     return listed, {name: b['faces'] for name, b in bodies.items()}
 
 
-def rows(code, edit=None):
+def rows(code, edit=None, expressions=None):
     part = catalogue.parse(code)
-    bodies, faces = run(part)
+    bodies, faces = run(part, expressions)
     if edit:
         edit(bodies, faces)
     return check.evaluate_carriage(part, bodies, faces).rows
@@ -601,7 +617,7 @@ class Design(unittest.TestCase):
         # feature, so the default values must give every cut some material.
         values = {c['params']['name']: c['params']['expression'] for c in COMMANDS
                   if c['command'] == 'parameters.add' and c['params']['unit'] != 'text'}
-        values = {k: float(v) for k, v in values.items()}
+        values = center({k: float(v) for k, v in values.items() if k not in CENTER})
 
         def ev(expression):
             return float(eval(str(expression), {'__builtins__': {}}, values))

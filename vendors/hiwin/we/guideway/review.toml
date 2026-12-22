@@ -2245,3 +2245,13 @@ note = "p.73 table (1) WEH-CA, row WEH50CA: 3.16. Block weight, kg."
 id = 448
 verdict = "agree"
 note = "p.73 table (1) WEH-CA, row WEH50CA: 15.5. Rail weight, kg/m."
+
+[[row]]
+id = 449
+verdict = "disagree"
+note = "New and not re-read: needs a new independent look. Look at the hidden lines of the center hole in the upper front view on p.74."
+
+[[row]]
+id = 450
+verdict = "disagree"
+note = "New and not re-read: needs a new independent look. Look at the hidden lines of the center hole in the lower front view on p.74."
