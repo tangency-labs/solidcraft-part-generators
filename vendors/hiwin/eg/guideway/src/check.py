@@ -8,10 +8,40 @@ from runtime.table import num
 from pathlib import Path
 from runtime.table import read_csv
 _MASSES = read_csv(Path(__file__).parent.parent / 'data/masses.csv')
+_STEP = next(r for r in read_csv(Path(__file__).parent.parent / 'data/outline_details.csv') if r['key'] == 'h_step')
+STEP_RATIO = num(_STEP['run'])/num(_STEP['width'])      # depth of the EGH side step per block width, p.57
+_FLANGE_STEP = next(r for r in read_csv(Path(__file__).parent.parent / 'data/outline_details.csv') if r['key'] == 'w_side_step')
+FLANGE_STEP_RATIO = num(_FLANGE_STEP['run'])/num(_FLANGE_STEP['width'])      # the same of the EGW flange edge, p.58
 RAIL_MASS = {r['size']: num(r['rail_kg_m']) for r in _MASSES}
 BLOCK_MASS = {series: {r['size']: (num(r['short_kg']), num(r['long_kg']))
                       for r in _MASSES if r['series'] == series}
               for series in ('EGH', 'EGW')}
+
+
+def side_steps(faces, lo, hi):
+    """([(depth, top z) of the left step faces], number of right step faces) of a steel body.
+
+    Left and right are as seen from the grease nipple end. The nipple is at -X, so the viewer's left is +Y. A step face
+    runs down and in from a side face at 45 degrees, in the upper half: its centroid is half its depth inside the side and
+    half its depth below the height where the step starts. The bottom chamfers lie in the lower half.
+    """
+    if lo[1] is None or not faces:
+        return None, None
+    middle, half = (lo[1]+hi[1])/2, (hi[1]-lo[1])/2
+    left, right = [], 0
+    for face in faces:
+        normal, point = face.get('plane_normal'), face.get('centroid')
+        if not normal or not point or abs(normal[0]) > 1e-6 or normal[2] >= -.1 or abs(normal[1]) < .1:
+            continue
+        side = point[1]-middle
+        if point[2] <= (lo[2]+hi[2])/2 or abs(side) < .9*half or normal[1]*side <= 0:
+            continue
+        if side > 0:
+            depth = 2*(half-side)
+            left.append((depth, point[2]+depth/2))
+        else:
+            right += 1
+    return left, right
 
 
 def minimum_distance(result, index):
@@ -264,6 +294,15 @@ def check(part, design, out):
             bounds = bodies.get(f'Block {i+1}', {}).get('bbox', {})
             lo, hi = bounds.get('min', [None]*3), bounds.get('max', [None]*3)
             rows.num(label+'B', part.block['B'], ys[-1]-ys[0] if len(ys) == 2 else None, .005, block_source)
+            left, right = side_steps(reply.get('faces', []), lo, hi)
+            one = left[0] if left is not None and len(left) == 1 else None
+            front = block_source+' front view'
+            rows.num(label+'side step depth, left side seen from the nipple end (+Y)',
+                     part.block['W']*(STEP_RATIO if part.series == 'EGH' else FLANGE_STEP_RATIO),
+                     one[0] if one else None, .005, front)
+            rows.num(label+'T, left side seen from the nipple end (+Y)', num((_EGH if part.series == 'EGH' else _EGW)[part.size]['T']),
+                     hi[2]-one[1] if one else None, .005, front)
+            rows.eq(label+'steps on the right side seen from the nipple end (-Y)', 0, right, front)
             for side in (0, 1):
                 actual = None
                 if len(ys) == 2 and lo[1] is not None:
@@ -350,19 +389,6 @@ def check(part, design, out):
                 rows.num(f'Block {i+1} T1', num(_EGW[part.size]['T1']),
                          minimum_distance(result, index),
                          .005, block_source)
-        raw = (_EGH if part.series == 'EGH' else _EGW)[part.size]
-        for block_index in range(part.n_blocks):
-            gap_prefix = 'Block ' if block_index == 0 else f'Block {block_index+1} '
-            for label in ('T',):
-                if label == 'T1' and part.series == 'EGH':
-                    continue
-                key = ('K1_sa' if part.load == 'S' else 'K1_ca') if label == 'K1' else label
-                # No geometric measurement exists for this omitted feature. Keep
-                # the printed value, but never count the declaration as a pass.
-                rows.rows.append((GAP, gap_prefix+label, f'{num(raw[key]):.4g}',
-                                  '-', '', block_source,
-                                  'DECLARED GAP: Feature not modeled in the recipe; '
-                                  'no independent geometric measurement is available'))
         if part.series == 'EGH':
             for i, indices in enumerate(mounting_depth_indices):
                 for j, index in enumerate(indices):
