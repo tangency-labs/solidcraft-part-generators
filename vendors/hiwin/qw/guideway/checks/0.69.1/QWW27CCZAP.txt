@@ -4,7 +4,9 @@ PASS      W                                     spec        80  got    80.0000  
 PASS      L                                     spec      73.2  got    73.2000  +-0.005  [S130 p.130]
 PASS      H                                     spec        27  got    27.0000  +-0.005  [S130 p.130]
 PASS      H1                                    spec         4  got     4.0000  +-0.005  [S130 p.130]
-PASS      L1                                    spec      56.6  got    56.6000  +-0.005  [S130 p.130]
+PASS      L1                                    spec      56.6  got    56.6000  +-0.005  [S130 p.130] Length of the full-width flange
+PASS      end cap width front                   spec      61.4  got    61.4000  +-0.005  [S129 p.129] drawn cap of the square block of this size; the flange view is not drawn at this size, +/- 0.1 mm; not a printed dimension
+PASS      end cap width back                    spec      61.4  got    61.4000  +-0.005  [S129 p.129] drawn cap of the square block of this size; the flange view is not drawn at this size, +/- 0.1 mm; not a printed dimension
 PASS      nominal mounting hole count           spec         6  got          6           [S130 p.130]
 PASS      M nominal diameter 1                  spec         6  got     6.0000  +-0.005  [S130 p.130]
 PASS      M nominal diameter 2                  spec         6  got     6.0000  +-0.005  [S130 p.130]
@@ -33,10 +35,13 @@ PASS      mounting column alignment 2           spec         0  got     0.0000  
 PASS      C column 3                            spec        40  got    40.0000  +-0.005  [S130 p.130]
 PASS      mounting column alignment 3           spec         0  got     0.0000  +-0.005  [S130 p.130]
 PASS      mounting pattern centered on block    spec         0  got     0.0000  +-0.005  [S130 p.130] Drawn-only: the side view centers C on L
+GAP       center hole thread depth              spec         -  got          -           [S130 p.130] DECLARED GAP: not printed, and the shared view is not drawn at this size; modeled as deep as the outer holes
 PASS      middle mounting column X              spec         0  got     0.0000  +-0.005  [S130 p.130] Drawn-only: the plan view centers the middle column
 PASS      side screw axis count                 spec         2  got          2           [S130 p.130]
+PASS      side screw hole 1 in the end cap      spec       yes  got        yes           [S129 p.129]
 PASS      H3 end 1                              spec         5  got     5.0000  +-0.005  [S130 p.130]
 PASS      K2 end 1                              spec      3.15  got     3.1500  +-0.005  [S130 p.130]
+PASS      side screw hole 2 in the end cap      spec       yes  got        yes           [S129 p.129]
 PASS      H3 end 2                              spec         5  got     5.0000  +-0.005  [S130 p.130]
 PASS      K2 end 2                              spec      3.15  got     3.1500  +-0.005  [S130 p.130]
 PASS      top port count                        spec         2  got          2           [S130 p.130]
@@ -57,4 +62,4 @@ GAP       Tmax                                  spec       5.7  got          -  
 GAP       t1                                    spec         2  got          -           [S125 p.125] DECLARED GAP: accessory feature not modeled
 GAP       t2                                    spec         1  got          -           [S125 p.125] DECLARED GAP: accessory feature not modeled
 GAP       maximum protection projection length  spec      77.2  got          -           [S126 p.126] DECLARED GAP: screw and lip projection not modeled
-48/48 passed, 10 declared gaps (GAP rows: shown, not counted)
+52/52 passed, 11 declared gaps (GAP rows: shown, not counted)

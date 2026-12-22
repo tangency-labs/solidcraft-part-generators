@@ -492,26 +492,26 @@ Sources hash: `sha256:fa873db7dc40766af5f7a02a52147491a4fb63a99696cde782fa622172
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 11894 of 11894 dimension rows match, over 45 codes.
+   - SolidCraft 0.69.1: 11942 of 11942 dimension rows match, over 45 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
    | `WEH17CAZAP` | - | 63/63 | `checks/0.69.1/WEH17CAZAP.txt` |
-   | `WEW17CCZ0H+ZZ` | - | 78/78 | `checks/0.69.1/WEW17CCZ0H_ZZ.txt` |
+   | `WEW17CCZ0H+ZZ` | - | 84/84 | `checks/0.69.1/WEW17CCZ0H_ZZ.txt` |
    | `WER17R1000P` | - | 665/665 | `checks/0.69.1/WER17R1000P.txt` |
    | `WER17T1000C+RC` | - | 211/211 | `checks/0.69.1/WER17T1000C_RC.txt` |
-   | `WEW17CC2R1000ZBUPII+KK+RC` | - | 825/825 | `checks/0.69.1/WEW17CC2R1000ZBUPII_KK_RC.txt` |
+   | `WEW17CC2R1000ZBUPII+KK+RC` | - | 837/837 | `checks/0.69.1/WEW17CC2R1000ZBUPII_KK_RC.txt` |
    | `WEH21CAZAP` | - | 63/63 | `checks/0.69.1/WEH21CAZAP.txt` |
    | `WEW21CCZ0H+ZZ` | - | 78/78 | `checks/0.69.1/WEW21CCZ0H_ZZ.txt` |
    | `WER21R1000P` | - | 535/535 | `checks/0.69.1/WER21R1000P.txt` |
    | `WER21T1000C+RC` | - | 171/171 | `checks/0.69.1/WER21T1000C_RC.txt` |
    | `WEW21CC2R1000ZBUPII+KK+RC` | - | 695/695 | `checks/0.69.1/WEW21CC2R1000ZBUPII_KK_RC.txt` |
    | `WEH27CAZAP` | - | 73/73 | `checks/0.69.1/WEH27CAZAP.txt` |
-   | `WEW27CCZ0H+ZZ` | - | 78/78 | `checks/0.69.1/WEW27CCZ0H_ZZ.txt` |
+   | `WEW27CCZ0H+ZZ` | - | 84/84 | `checks/0.69.1/WEW27CCZ0H_ZZ.txt` |
    | `WER27R1000P` | - | 457/457 | `checks/0.69.1/WER27R1000P.txt` |
    | `WER27T1000C+RC` | - | 147/147 | `checks/0.69.1/WER27T1000C_RC.txt` |
-   | `WEW27CC2R1000ZBUPII+KK+RC` | - | 617/617 | `checks/0.69.1/WEW27CC2R1000ZBUPII_KK_RC.txt` |
+   | `WEW27CC2R1000ZBUPII+KK+RC` | - | 629/629 | `checks/0.69.1/WEW27CC2R1000ZBUPII_KK_RC.txt` |
    | `WEH35CAZAP` | - | 73/73 | `checks/0.69.1/WEH35CAZAP.txt` |
    | `WEW35CCZ0H+ZZ` | - | 78/78 | `checks/0.69.1/WEW35CCZ0H_ZZ.txt` |
    | `WER35R1000P` | - | 353/353 | `checks/0.69.1/WER35R1000P.txt` |
@@ -522,7 +522,7 @@ Sources hash: `sha256:fa873db7dc40766af5f7a02a52147491a4fb63a99696cde782fa622172
    | `WER50R1000P` | - | 353/353 | `checks/0.69.1/WER50R1000P.txt` |
    | `WER50T1000C+RC` | - | 115/115 | `checks/0.69.1/WER50T1000C_RC.txt` |
    | `WEW50CC2R1000ZBUPII+KK+RC` | - | 513/513 | `checks/0.69.1/WEW50CC2R1000ZBUPII_KK_RC.txt` |
-   | `WEW27CC2R1600ZAPXI` | - | 869/869 | `checks/0.69.1/WEW27CC2R1600ZAPXI.txt` |
+   | `WEW27CC2R1600ZAPXI` | - | 881/881 | `checks/0.69.1/WEW27CC2R1600ZAPXI.txt` |
    | `WER17R150C` | - | 119/119 | `checks/0.69.1/WER17R150C.txt` |
    | `WER21T180H` | - | 43/43 | `checks/0.69.1/WER21T180H.txt` |
    | `WER27R160P` | - | 93/93 | `checks/0.69.1/WER27R160P.txt` |

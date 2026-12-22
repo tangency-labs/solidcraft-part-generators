@@ -698,7 +698,8 @@ PASS      block 2: rail end clearance                       spec      True  got 
 PASS      block 2: previous block clearance                 spec      True  got       True           [S1 G99TE24-2410 printed pp.69,72-74] Adjacent printed L envelopes located from measured steel faces must not overlap
 GAP       block kg                                          spec      0.23  got          -           [S1 G99TE24-2410 printed p.74] DECLARED GAP: no cited material density; mass not checked
 GAP       L maximum                                         spec        71  got          -           [S1 G99TE24-2410 printed p.69] DECLARED GAP: screw head projection not modeled
+GAP       center hole thread depth                          spec         -  got          -           [S1 G99TE24-2410 printed p.74] DECLARED GAP: not printed, and the shared view is not drawn at this size; modeled as deep as the outer holes
 GAP       bottom seals                                      spec         -  got          -           [S1 G99TE24-2410 printed p.68] DECLARED GAP: standard protection includes bottom seals; bottom seals are not modeled
 GAP       sculpted outline and lower body width             spec         -  got          -           [S1 G99TE24-2410 printed p.74] DECLARED GAP: drawn-only; simplified to printed envelope
 GAP       mounting bolt                                     spec     M4x12  got          -           [S1 printed p.74] DECLARED GAP: bolts are not part of the product model
-695/695 passed, 7 declared gaps (GAP rows: shown, not counted)
+695/695 passed, 8 declared gaps (GAP rows: shown, not counted)

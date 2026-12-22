@@ -112,7 +112,9 @@ PASS      block 1: W                                     spec        60  got    
 PASS      block 1: L                                     spec        51  got    51.0000  +-0.005  [S130 p.130]
 PASS      block 1: H                                     spec        17  got    17.0000  +-0.005  [S130 p.130]
 PASS      block 1: H1                                    spec       2.5  got     2.5000  +-0.005  [S130 p.130]
-PASS      block 1: L1                                    spec        38  got    38.0000  +-0.005  [S130 p.130]
+PASS      block 1: L1                                    spec        38  got    38.0000  +-0.005  [S130 p.130] Length of the full-width flange
+PASS      block 1: end cap width front                   spec      49.4  got    49.4000  +-0.005  [S130 p.130] measured from the drawing, +/- 0.1 mm; not a printed dimension
+PASS      block 1: end cap width back                    spec      49.4  got    49.4000  +-0.005  [S130 p.130] measured from the drawing, +/- 0.1 mm; not a printed dimension
 PASS      block 1: nominal mounting hole count           spec         4  got          4           [S130 p.130]
 PASS      block 1: M nominal diameter 1                  spec         4  got     4.0000  +-0.005  [S130 p.130]
 PASS      block 1: M nominal diameter 2                  spec         4  got     4.0000  +-0.005  [S130 p.130]
@@ -136,8 +138,10 @@ PASS      block 1: C column 2                            spec        26  got    
 PASS      block 1: mounting column alignment 2           spec         0  got     0.0000  +-0.005  [S130 p.130]
 PASS      block 1: mounting pattern centered on block    spec         0  got     0.0000  +-0.005  [S130 p.130] Drawn-only: the side view centers C on L
 PASS      block 1: side screw axis count                 spec         2  got          2           [S130 p.130]
+PASS      block 1: side screw hole 1 in the end cap      spec       yes  got        yes           [S130 p.130]
 PASS      block 1: H3 end 1                              spec         3  got     3.0000  +-0.005  [S130 p.130]
 PASS      block 1: K2 end 1                              spec      2.45  got     2.4500  +-0.005  [S130 p.130]
+PASS      block 1: side screw hole 2 in the end cap      spec       yes  got        yes           [S130 p.130]
 PASS      block 1: H3 end 2                              spec         3  got     3.0000  +-0.005  [S130 p.130]
 PASS      block 1: K2 end 2                              spec      2.45  got     2.4500  +-0.005  [S130 p.130]
 PASS      block 1: top port count                        spec         0  got          0           [S130 p.130]
@@ -157,4 +161,4 @@ PASS      block 1: H1 above rail base                    spec       2.5  got    
 PASS      block 1: N left                                spec      13.5  got    13.5000  +-0.005  [S130 p.130]
 PASS      block 1: N right                               spec      13.5  got    13.5000  +-0.005  [S130 p.130]
 PASS      block 1: within the rail length                spec       yes  got        yes           [S120 p.120]
-149/149 passed, 9 declared gaps (GAP rows: shown, not counted)
+153/153 passed, 9 declared gaps (GAP rows: shown, not counted)
