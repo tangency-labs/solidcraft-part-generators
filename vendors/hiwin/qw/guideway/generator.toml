@@ -1,6 +1,6 @@
 id = "hiwin.qw.guideway"
 name = "HIWIN QW quiet wide-rail guideway"
-version = "0.1.3"
+version = "0.1.4"
 kind = "generator"
 min_host_version = "0.57.0"
 preview_code = "QWH27CA2R460Z0P"
