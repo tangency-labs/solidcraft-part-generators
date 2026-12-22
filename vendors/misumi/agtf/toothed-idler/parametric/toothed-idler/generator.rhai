@@ -5,14 +5,20 @@ fn digits(text) {
     for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
     true
 }
+// The value after FC: one to three digits, and at most one decimal.
+fn whole(text) { text.len() <= 3 && digits(text) }
+fn tenth(text) { text.len() == 1 && digits(text) }
+fn fc_value(value) {
+    let pieces = value.split(".");
+    if pieces.len() > 2 { return false; }
+    if !whole(pieces[0]) { return false; }
+    if pieces.len() == 1 { return true; }
+    tenth(pieces[1])
+}
 fn alteration(text) {
     if text == "NFC" || text == "LFC" || text == "RFC" { return true; }
     if !text.starts_with("FC") { return false; }
-    let value = text.sub_string(2);
-    let pieces = value.split(".");
-    if pieces.len() > 2 || pieces[0].len() > 3 || !digits(pieces[0]) { return false; }
-    if pieces.len() == 2 && (pieces[1].len() != 1 || !digits(pieces[1])) { return false; }
-    true
+    fc_value(text.sub_string(2))
 }
 fn offered(typ, key) {
     if table("sizes", key) == () { return false; }
