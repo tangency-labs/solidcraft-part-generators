@@ -1,6 +1,6 @@
 # MISUMI bearings with housings: bottom mount and L-shaped
 
-Version 0.1.0: a ball bearing in a machined steel, aluminum or stainless housing, from MISUMI's 2019 US catalog: bottom mount with one bearing
+Version 0.1.1: a ball bearing in a machined steel, aluminum or stainless housing, from MISUMI's 2019 US catalog: bottom mount with one bearing
 (p.1004), bottom mount with two bearings (p.1005) and L-shaped with one bearing (p.991). Every data row in `data/` cites its source in
 `sources.toml`. No MISUMI CAD or images are included.
 
@@ -51,5 +51,8 @@ with the reason and the page. `codes.txt` builds every type, every bearing in ev
   families here, so no page of the Economy catalog is used. The Economy series is a separate product with its own codes.
 
 The 2019 US catalog is the newest edition MISUMI serves as a text PDF.
+
+0.1.1 adds the proof page (`tools/proof BGLF6000ZZ-30-KKC`) for the L-shaped types of p.991, with a dimension line for every letter of
+that page's drawings. No part changed.
 
 Not made, endorsed or checked by MISUMI.
