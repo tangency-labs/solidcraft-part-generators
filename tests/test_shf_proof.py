@@ -8,6 +8,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT/'vendors/misumi/shf/shaft-holder/src'
 PACKAGE = '_shf_proof_tests'
+# runtime.proof.pdfvec imports pypdf; these tests never open a PDF, so a stand-in is enough where it is not installed.
+PDF_STUB = {'pypdf': types.SimpleNamespace(PdfReader=None), 'pypdf.generic': types.SimpleNamespace(ContentStream=None)}
 
 
 def load():
@@ -19,6 +21,11 @@ def load():
 
 
 class ProofTests(unittest.TestCase):
+    def setUp(self):
+        stub = patch.dict(sys.modules, PDF_STUB)
+        stub.start()
+        self.addCleanup(stub.stop)
+
     def test_every_size_and_height(self):
         proof = load()
         self.assertEqual(set(proof.DRAWINGS), set(proof.SIZES))
