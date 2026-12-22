@@ -94,10 +94,13 @@ def main():
     has_png = dr.raster(pdf, d["page"], view, png)
     cmpd = cp.outline_distance(drw, props, d.get("exclude", ()))
     rows = dimension_rows(hook, code, props, drw, b); ind = hook.independent(code, props, b); notes = hook.notes(code, props, drw)
+    views = hook.views(code, b) if hasattr(hook, "views") else []
+    for v in views:                                   # the same view as the catalog prints it, beside ours (page only, never in the public proof)
+        if v.clip and dr.raster(pdf, d["page"], v.clip, out / f"source-{v.name}.png"): v.source = f"source-{v.name}.png"
     summary = {k: v for k, v in props.items() if k != "loops"}
     (out / "proof.json").write_text(json.dumps({"section": summary, "compare": cmpd, "dimensions": rows, "independent": ind, "notes": notes,
                                                 "drawing": {k: v for k, v in drw.items() if k not in ("segments", "all_paths_mm")}}, indent=1, default=str))
-    p = pg.write(out, b, props, drw, cmpd, rows, ind, notes, d, png if has_png else None, b.get("shots", []), d.get("zoom"))
+    p = pg.write(out, b, props, drw, cmpd, rows, ind, notes, d, png if has_png else None, b.get("shots", []), d.get("zoom"), views)
     print(p)
     from runtime.proof import render
     pdf = render.page_pdf(p, out / "proof.pdf"); print(pdf)          # what goes to the reviewer
@@ -105,6 +108,6 @@ def main():
     if a.public:
         from runtime.proof import public
         cmd = f"SC_CLI=<solidcraft-cli> tools/proof {code}    # writes .proof/{folder(code)}/proof.pdf (pip install -r requirements-proof.txt; a Chromium)"
-        print(public.write(gen.dir, out, b, props, cmpd, rows, ind, notes, d, cmd))
+        print(public.write(gen.dir, out, b, props, cmpd, rows, ind, notes, d, cmd, views))
 
 main()

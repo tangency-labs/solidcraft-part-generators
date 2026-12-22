@@ -1,0 +1,100 @@
+# Every one of the 49 sizes once, the types in turn, L in turn the shortest, the longest offered and one between.
+CLBU3-5-1
+CLBUB4-7-50
+CLBUM5-8-25.5
+CLBUS6-9-1
+CLBPB8-10-50
+CLBPM8-11-25.5
+CLBUB10-12-1
+CLBUM10-13-100
+CLBUS10-14-50.5
+CLBP10-17-2
+CLBPB12-15-100
+CLBPM12-16-50.5
+CLBPS12-18-2
+CLBU15-18-100
+CLBUB15-19-51.5
+CLBUM15-21-2
+CLBPB15-23-100
+CLBPM17-20-51.5
+CLBPS17-22-2
+CLBU17-24-100
+CLBUB17-26-51.5
+CLBUM20-23-2
+CLBUS20-25-100
+CLBP20-27-51.5
+CLBPB20-29-2
+CLBPM25-28-100
+CLBPS25-29-51.5
+CLBU25-31-2
+CLBUB25-33-100
+CLBUM25-36-51.5
+CLBUS30-33-2
+CLBP30-35-100
+CLBPB30-38-51.5
+CLBPM30-40-2
+CLBUB30-43-100
+CLBUM35-38-51.5
+CLBUS35-42-3
+CLBP35-44-100
+CLBPB35-46-51.5
+CLBPM35-48-3
+CLBPS40-43-100
+CLBU40-46-51.5
+CLBUB40-49-3
+CLBUM40-52-100
+CLBPB40-54-51.5
+CLBPM45-53-3
+CLBUB45-55-100
+CLBUM50-56-51.5
+CLBPB50-60-3
+# The catalog's own part number examples (2019 US p.1065).
+CLBU10-17-33.5
+CLBU10-17-26.3-LKC
+# Every type at the change of the edge chamfer (L 2.9 and 3.0 mm), and with its length tolerance altered.
+CLBU10-17-2.9
+CLBU10-17-3
+CLBU25-28-12.5-LKC
+CLBUB10-17-2.9
+CLBUB10-17-3
+CLBUB25-28-12.5-LKC
+CLBUM10-17-2.9
+CLBUM10-17-3
+CLBUM25-28-12.5-LKC
+CLBUS10-17-2.9
+CLBUS10-17-3
+CLBUS25-28-12.5-LKC
+CLBP10-17-2.9
+CLBP10-17-3
+CLBP25-28-12.5-UKC
+CLBPB10-17-2.9
+CLBPB10-17-3
+CLBPB25-28-12.5-UKC
+CLBPM10-17-2.9
+CLBPM10-17-3
+CLBPM25-28-12.5-UKC
+CLBPS10-17-2.9
+CLBPS10-17-3
+CLBPS25-28-12.5-UKC
+# The last length offered in stainless steel for this size: the page leaves the two longer columns empty.
+CLBUS25-31-25
+# Refused, with the reason both readers give.
+!CLBU11-17-5  # CLBU11-17-5: d 11 mm is not listed (2019 US catalog p.1064); listed: 3, 4, 5, 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50
+!CLBU10-18-5  # CLBU10-18-5: D 18 mm is not listed for d 10 mm (2019 US catalog p.1064); listed: 12, 13, 14, 17
+!CLBU10-17-5.55  # CLBU10-17-5.55: L 5.55 is not a length in 0.1 mm steps, such as 33 or 33.5 (2019 US catalog p.1064)
+!CLBU10-17-1.9  # CLBU10-17-1.9: L 1.9 mm is outside the printed range 2 to 100 mm (2019 US catalog p.1064)
+!CLBUB3-5-50.1  # CLBUB3-5-50.1: L 50.1 mm is outside the printed range 1 to 50 mm (2019 US catalog p.1064)
+!CLBU8-10-5  # CLBU8-10-5: d 8 mm with D 10 mm is not offered in 5000 series aluminum alloy (2019 US catalog p.1064)
+!CLBPS50-60-10  # CLBPS50-60-10: d 50 mm with D 60 mm is not offered in 304 stainless steel (2019 US catalog p.1064)
+!CLBUS25-31-25.1  # CLBUS25-31-25.1: L 25.1 mm is not offered in 304 stainless steel, only up to 25 mm (2019 US catalog p.1064)
+!CLBPS25-31-50.1  # CLBPS25-31-50.1: L 50.1 mm is not offered in 304 stainless steel, only up to 25 mm (2019 US catalog p.1064)
+!CLBU10-17-26.3-UKC  # CLBU10-17-26.3-UKC: UKC is printed for the positive tolerance types only (2019 US catalog p.1065)
+!CLBP10-17-26.3-LKC  # CLBP10-17-26.3-LKC: LKC is printed for the negative tolerance types only (2019 US catalog p.1065)
+!CLBU10-17-26.3-NC  # CLBU10-17-26.3-NC: alteration NC is not printed; printed: LKC, UKC (2019 US catalog p.1065)
+!CLBU1017-33.5  # CLBU1017-33.5: did you mean CLBU10-17-33.5?
+!CLBU10-1733.5  # CLBU10-1733.5: did you mean CLBU10-17-33.5?
+!CLBU10-17-26.3LKC  # CLBU10-17-26.3LKC: did you mean CLBU10-17-26.3-LKC?
+!CLBUS-10-175  # CLBUS10-175: did you mean CLBUS10-17-5?
+!CLBS19-25.4  # CLBS: spacers for the outer ring are not modeled, only the inner ring types CLBU, CLBUB, CLBUM, CLBUS, CLBP, CLBPB, CLBPM, CLBPS (2019 US catalog p.1064)
+!CLBTM42A-10  # CLBTM: spacers for the outer ring are not modeled, only the inner ring types CLBU, CLBUB, CLBUM, CLBUS, CLBP, CLBPB, CLBPM, CLBPS (2019 US catalog p.1064)
+!CLBU10-17  # `CLBU10-17` is not a MISUMI CLBU and CLBP bearing spacers for the inner ring ordering code

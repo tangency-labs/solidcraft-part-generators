@@ -1,0 +1,39 @@
+name: saved parts
+# By hand before a release: parts saved with an earlier release must rebuild unchanged with this branch's designs (tools/held-parts).
+# `corrected` is a file in the repository with the corrections that saved parts get as well.
+on:
+  workflow_dispatch:
+    inputs:
+      old_ref:
+        description: "release to compare with, e.g. v0.5.7"
+        required: true
+      corrected:
+        description: "file with the corrections that saved parts get, or empty"
+        default: ""
+      sc_ver:
+        description: "SolidCraft release"
+        default: "0.69.1"
+jobs:
+  held:
+    name: saved parts ${{ matrix.shard }}
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    strategy:
+      fail-fast: false
+      matrix: { shard: ["1/4", "2/4", "3/4", "4/4"] }
+    env:
+      SC_VER: ${{ inputs.sc_ver }}
+      OLD_REF: ${{ inputs.old_ref }}
+      CORRECTED: ${{ inputs.corrected }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: SolidCraft CLI
+        run: |
+          gh release download "v${SC_VER}" --repo tangency-labs/solidcraft --pattern "solidcraft-${SC_VER}-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/sc"
+          tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
+          echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: rebuild saved parts
+        run: tools/held-parts --old-ref "$OLD_REF" --shard "${{ matrix.shard }}" ${CORRECTED:+--corrected "$CORRECTED"}
