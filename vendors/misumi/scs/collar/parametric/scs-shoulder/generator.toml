@@ -8,9 +8,13 @@ model = "scs-shoulder.sc"
 part_type = { type = "text", min = 3, max = 7, escape = "[A-Za-z]" }
 bore = { type = "text", min = 1, max = 3, escape = "[0-9]" }
 width_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 2, max = 6, escape = "[0-9]" }
 
 [[template]]
 pattern = '{part_type: SCSBN|PSCSBN|SSCSBN|SCSLS|PSCSLS|SSCSLS}{bore}\-{width_code}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type: SCSBN|PSCSBN|SSCSBN|SCSLS|PSCSLS|SSCSLS}{joined}'
 
 [rows."10-12-long"]
 source = "US347"

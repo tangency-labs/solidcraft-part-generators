@@ -755,3 +755,8 @@ KEFS6-30300-4000
 
 # Drawn type discovery-prefix coverage (data/types.csv and data/fixed.csv).
 HFSY5-2020-500
+!HFS52020-800  # HFS52020-800: did you mean HFS5-2020-800?
+!HFS5-2020800  # HFS5-2020800: did you mean HFS5-2020-800?
+!HFS5-2020-800LTP  # HFS5-2020-800LTP: did you mean HFS5-2020-800-LTP?
+!HFS5-2020-800-LTPRTP  # HFS5-2020-800-LTPRTP: did you mean HFS5-2020-800-LTP-RTP?
+!HFS5-40402050  # HFS5-40402050: did you mean HFS5-4040-2050 or HFS5-404020-50?

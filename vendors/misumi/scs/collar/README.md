@@ -56,6 +56,7 @@ tables with the catalog PDFs and reports no findings. [The cells it does not com
 and two cells are exempt as a cited misprint (`data/conflicts.csv`).
 
 Version 0.1.1 corrects how codes are read; no printed ordering code changes. The hyphen before the width is required, as printed
-(SolidCraft read `SCS610` as `SCS6-10`, which the checker refused). A refused size now lists the widths its catalog page prints, in
+(SolidCraft read `SCSG68` as `SCSG6-8`, which the checker refused); a code without it is refused with the code it stands for
+(`SCSG68: did you mean SCSG6-8?`). A refused size now lists the widths its catalog page prints, in
 the same words from SolidCraft and the checker, and a code such as `SCSG12-999` is answered by the counterbored collar (p.337), not by
 the slit one.

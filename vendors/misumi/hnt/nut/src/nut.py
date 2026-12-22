@@ -3,6 +3,7 @@ import csv
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from runtime import hyphen
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 SERIES = DATA.parents[2] / 'hfs/extrusion/data/series-common.csv'
@@ -38,6 +39,10 @@ class Nut:
 
 
 def parse(code, **opts):
+    return hyphen.parse(code, read_code)
+
+
+def read_code(code):
     code = code.strip().upper()
     # Version 0.3.0 designs, each with its own geometry: exactly one reader (and one checker module) takes each code.
     if re.match(r'(?:PACK-)?(?:HNTU|SHNTU)', code):

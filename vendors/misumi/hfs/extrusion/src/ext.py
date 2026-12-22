@@ -8,10 +8,14 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from .profiles import P, DATA, CONFLICTS, GROOVE_SRC
+from runtime import hyphen
 from runtime.table import read_csv, num
 
 class CodeError(ValueError):
     """The ordering code is not valid; the message says why."""
+
+class NotPrinted(CodeError):
+    """The code is not written as the catalog prints it; one more hyphen may make it a real code."""
 
 class NotModelled(CodeError):
     """The code is valid MISUMI grammar, but this generator does not model that option or profile (yet)."""
@@ -197,11 +201,14 @@ def _mm(x: float) -> str:
 CODE = re.compile(r"^(K?)([A-Z]+(?:\d{2}(?:A|TR))?[568])-(\d{2,6})(?:-(0*[1-9][0-9]{0,5}(?:\.[0-9]+)?))?((?:-[A-Z0-9]+)*)$")
 
 def parse(code: str) -> Extrusion:
+    return hyphen.parse(code, read_code, NotPrinted)
+
+def read_code(code: str) -> Extrusion:
     raw = code
     code = code.strip().upper()
     m = CODE.match(code)
     if not m:
-        raise CodeError(f"{raw!r}: expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP")
+        raise NotPrinted(f"{raw!r}: expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP")
     k, typ, token, length_s, alts_s = m.groups()
     if f"{typ}:{token}" in _NOT_SOLD:
         raise CodeError(_NOT_SOLD[f"{typ}:{token}"])
@@ -215,13 +222,13 @@ def parse(code: str) -> Extrusion:
         raise NotModelled(f"{typ}-{token}: valid profile of the catalog, not modeled yet; modeled: {sizes_of(series)}")
     if typ == MILLED_TYPE:
         if prof not in P:
-            raise CodeError(f"profile {token!r} not available for {typ} here; modeled sizes of the {typ}: {MILLED_TOKENS}")
+            raise (CodeError if token in sizes_of(series) else NotPrinted)(f"profile {token!r} not available for {typ} here; modeled sizes of the {typ}: {MILLED_TOKENS}")
     elif prof not in PROFILES[series]:
-        raise CodeError(f"profile {token!r} not available for {typ} here; modeled for the {series} series: {sizes_of(series)}")
+        raise (CodeError if token in sizes_of(series) else NotPrinted)(f"profile {token!r} not available for {typ} here; modeled for the {series} series: {sizes_of(series)}")
     if typ not in types_for(prof):
         raise CodeError(f"{typ}-{token}: {typ} is not sold in the {token} profile (the catalog's type table for {token} lists {types_for(prof)})")
-    if length_s is None:
-        raise CodeError("a length is required: the last number before the alterations, in mm")
+    if length_s is None:          # HFS5-2020-800LTP: the first option starts with the length
+        raise (NotPrinted if alts_s[1:2].isdigit() else CodeError)("a length is required: the last number before the alterations, in mm")
     length = float(length_s)
     code = f"{k}{typ}-{token}-{_mm(length)}{alts_s}"          # 800.0 and 0800 are the part number 800
     fixed = bool(k)
@@ -287,7 +294,7 @@ def parse(code: str) -> Extrusion:
             else:
                 raise NotModelled(f"{a}: {NOT_MODELLED_ALT[a]}")
         else:
-            raise CodeError(f"unknown or unsupported alteration {a!r}")
+            raise NotPrinted(f"unknown or unsupported alteration {a!r}")
     # wrench hole diameter: one value for 5 series, X5 / X8 to be given for the 6 series (S3 p.759)
     if e.wrench:
         if len(sp.wrench_d) == 1:
@@ -327,7 +334,7 @@ def milled_alteration(a: str, typ: str, token: str):
         raise NotModelled(f"{a}: counterboring of the {typ}: valid (S35 p.2690), not modeled: the page prints the diameters and the position range, not the depth or the walls it passes")
     if _D_ALT.match(a) or _AV_ALT.match(a):
         raise NotModelled(f"{a}: wrench hole drilling of the {typ}: valid (S35 p.2690), not modeled: the page prints the diameter and the position range, not the walls it passes")
-    raise CodeError(f"alteration {a!r} is not listed for the {typ} on p.2690 (it lists {MILLED_ALTS})")
+    raise NotPrinted(f"alteration {a!r} is not listed for the {typ} on p.2690 (it lists {MILLED_ALTS})")
 
 def wrench_positions(e: Extrusion, side: str) -> list[float]:
     """Distance of each wrench-hole center from x=0 (the left end)."""

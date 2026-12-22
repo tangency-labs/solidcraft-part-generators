@@ -507,7 +507,8 @@ vertical slot at every H / J / K position, so `P` drills both directions at the 
 now build; the `H` and `V` codes keep their model and their check rows.
 
 Code reading (0.19.1): no printed ordering code changes. The hyphens are required, as printed (SolidCraft read `HFS52020-800` as
-`HFS5-2020-800`, which the checker refused), and the part number writes the length one way (`800`, not `800.0` or `0800`). The 45 degree
+`HFS5-2020-800`, which the checker refused). A code that lacks one hyphen is refused with the code it stands for, or with both when it
+can stand for two (`HFS5-40402050: did you mean HFS5-4040-2050 or HFS5-404020-50?`). The part number writes the length one way (`800`, not `800.0` or `0800`). The 45 degree
 cuts `LAT45` to `RDT45` (2014 p.2-757) are refused as valid but not modeled instead of as unknown. Wrench access holes on the
 `HFS30A5-20`, `HFS45A5-20`, `HFS60A5-20` and `HFSR5-2020` are refused as not offered: the table on 2014 p.2-759 prints a dash for them.
 Every refusal has the same words from SolidCraft and the checker.

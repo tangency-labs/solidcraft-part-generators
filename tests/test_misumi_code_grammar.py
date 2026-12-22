@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from runtime import fieldtemplate, model, registry
+from tests import rhai_reader
 
 GENERATORS = {g.id: g for g in registry.generators()}
 
@@ -21,6 +22,13 @@ def scripts(generator):
 
 
 class Grammar(unittest.TestCase):
+    def answers(self, generator, code, message):
+        """The checker and the design's own reader refuse the code with exactly this message."""
+        with self.assertRaises(ValueError) as caught:
+            GENERATORS[generator].parse(code)
+        self.assertEqual(str(caught.exception), message)
+        self.assertEqual(rhai_reader.read(GENERATORS[generator].dir, code), (None, message))
+
     def refused(self, generator, code, message):
         with self.assertRaises(ValueError) as caught:
             GENERATORS[generator].parse(code)
@@ -31,7 +39,7 @@ class Grammar(unittest.TestCase):
                 ('misumi.hnt.nut', 'HNTT6-6', 'HNTT66'),
                 ('misumi.hnt.nut', 'HNTA8-8', 'HNTA88'),
                 ('misumi.hblfs.bracket', 'HBLFS6-C', 'HBLFS6C'),
-                ('misumi.scs.collar', 'SCS6-10', 'SCS610'),
+                ('misumi.scs.collar', 'SCSG6-8', 'SCSG68'),
                 ('misumi.scs.collar', 'SCSG10-12', 'SCSG1012'),
                 ('misumi.hfs.extrusion', 'HFS5-2020-800', 'HFS52020-800'),
                 ('misumi.hfs.extrusion', 'HFS5-2020-800-LTP', 'HFS5-2020-800LTP'),
@@ -39,13 +47,60 @@ class Grammar(unittest.TestCase):
             with self.subTest(code=loose):
                 self.assertTrue(designs(generator, printed))
                 GENERATORS[generator].parse(printed)
-                with self.assertRaises(ValueError):
-                    GENERATORS[generator].parse(loose)
-                if loose == 'HFS5-2020-800LTP':        # read as a code without a length, which the reader refuses
-                    fields = fieldtemplate.load(ROOT / 'vendors/misumi/hfs/extrusion/parametric/hfs-extrusion').match(loose)[1]
-                    self.assertNotIn('length', fields)
-                else:
-                    self.assertEqual(designs(generator, loose), [])
+                self.answers(generator, loose, f'{loose}: did you mean {printed}?')
+
+    def test_a_missing_hyphen_is_answered_with_the_code_it_stands_for(self):
+        hfs = 'misumi.hfs.extrusion'
+        for generator, loose, meant in (
+                ('misumi.hnt.nut', 'PACKHNTT6-6', 'PACK-HNTT6-6'),
+                ('misumi.hnt.nut', 'SHNTU86', 'SHNTU8-6'),
+                ('misumi.hblfs.bracket', 'HBLFS6-CSET', 'HBLFS6-C-SET'),
+                ('misumi.scs.collar', 'SCS610', 'SCS6-10'),
+                (hfs, 'HFS5-2020800', 'HFS5-2020-800'),
+                (hfs, 'HFS5-202050', 'HFS5-2020-50'),
+                (hfs, 'HFS5-2020-800-LTPRTP', 'HFS5-2020-800-LTP-RTP'),
+                (hfs, 'HFSP5-2020-500-LTPRTP', 'HFSP5-2020-500-LTP-RTP'),
+                (hfs, 'KHFS5-20204000', 'KHFS5-2020-4000'),
+                (hfs, 'HFS5-40402050', 'HFS5-4040-2050 or HFS5-404020-50')):      # a size of each design
+            with self.subTest(code=loose):
+                self.answers(generator, loose, f'{loose}: did you mean {meant}?')
+
+    def test_no_code_is_suggested_when_none_is_one_hyphen_away(self):
+        for generator, code in (('misumi.hnt.nut', 'HNTT69'), ('misumi.hblfs.bracket', 'HBLFS6X'), ('misumi.scs.collar', 'SCS999'),
+                                ('misumi.hfs.extrusion', 'HFS5-20209999'), ('misumi.hfs.extrusion', 'HFS52020800'),
+                                ('misumi.hfs.extrusion', 'HFS5-40400800')):         # 0800 is not how a length is printed
+            with self.subTest(code=code):
+                with self.assertRaises(ValueError) as caught:
+                    GENERATORS[generator].parse(code)
+                accepted, message = rhai_reader.read(GENERATORS[generator].dir, code)
+                self.assertIsNone(accepted)
+                self.assertNotIn('did you mean', str(caught.exception) + message)
+        self.answers('misumi.hfs.extrusion', 'HFS5-2080', 'a length is required: the last number before the alterations, in mm')
+
+    def test_every_example_code_without_one_of_its_hyphens(self):
+        for generator in ('misumi.hnt.nut', 'misumi.hblfs.bracket', 'misumi.scs.collar', 'misumi.hfs.extrusion'):
+            folder = GENERATORS[generator].dir
+            codes = [line.split()[0] for line in (folder / 'codes.txt').read_text().splitlines() if line.strip() and line[0] not in '!#']
+            for code in codes:
+                accepted, message = rhai_reader.read(folder, code)
+                self.assertIsNone(message, code)
+                for at in [i for i, letter in enumerate(code) if letter == '-']:
+                    loose = code[:at] + code[at + 1:]
+                    with self.subTest(code=loose):
+                        with self.assertRaises(ValueError) as caught:
+                            GENERATORS[generator].parse(loose)
+                        accepted, message = rhai_reader.read(folder, loose)
+                        self.assertIsNone(accepted)
+                        self.assertEqual(message, str(caught.exception))
+                        self.assertIn(code, message.split(': did you mean ')[1])
+
+    def test_the_readers_stay_inside_the_limits_of_solidcraft(self):
+        folder = GENERATORS['misumi.hfs.extrusion'].dir
+        long = 'HFS5-4040-2050' + '-LCHRCH' + '-FL-FR-SC-X5' * 5
+        for name, reader in rhai_reader.readers(folder).items():
+            self.assertLess(len((reader.design / 'generator.rhai').read_bytes()), 32 * 1024, name)
+            reader.parse(long)
+            self.assertLess(reader.operations, 50_000, name)
 
     def test_a_leading_zero_is_not_a_size(self):
         for generator, code in (('misumi.sfr.rotary-shaft', 'SFR5-060'), ('misumi.gbn.belt-2gt', 'GBN0188-2GT-60'),

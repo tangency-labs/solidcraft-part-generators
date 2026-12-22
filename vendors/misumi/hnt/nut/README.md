@@ -137,4 +137,5 @@ HNST5, SHNST5 (stopper or set types), HNTAJ5 and the other siblings. HNTA5-5 has
 
 Version 0.5.1 corrects refusals and one loose spelling; no printed ordering code changes. `HNST5` (p.2711), `HNTTV5/6/8`,
 `HNTTSN5/6/8` and `PACK-HNTTSN5/6/8` are printed, so they are refused as not modeled instead of as unsold or unknown. The
-hyphen before M is required, as printed: SolidCraft read `HNTT66` as `HNTT6-6`, which the checker refused.
+hyphen before M is required, as printed: SolidCraft read `HNTT66` as `HNTT6-6`, which the checker refused. The refusal names the
+printed code (`HNTT66: did you mean HNTT6-6?`).

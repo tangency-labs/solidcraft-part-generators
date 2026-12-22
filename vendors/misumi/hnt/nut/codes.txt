@@ -195,3 +195,5 @@ PACK-HNTASN5-5
 !HNTAV5-3  # not sold on MISUMI US (2019 US catalog)
 !HNTASS5-4  # not sold on MISUMI US (2019 US catalog)
 !PACK-HNTASN5  # not sold on MISUMI US (2019 US catalog)
+!HNTT66  # HNTT66: did you mean HNTT6-6?
+!PACKHNTT6-6  # PACKHNTT6-6: did you mean PACK-HNTT6-6?

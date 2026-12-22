@@ -7,9 +7,16 @@ model = "hntu-nut.sc"
 [parameters]
 part_type = { type = "choice", values = ["HNTU6", "HNTUV6", "HNTUZ6", "SHNTU6", "PACK-HNTU6", "PACK-SHNTU6", "HNTU8", "HNTUV8", "HNTUZ8", "PACK-HNTU8"] }
 m = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+tail = { type = "text", min = 1, max = 3, escape = "[0-9]" }
 
 [[template]]
 pattern = '{part_type}[\-{m}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{tail}'
+
+[[template]]
+pattern = '{bulk: PACKHNTU6|PACKSHNTU6|PACKHNTU8}\-{m}'
 
 [rows."6"]
 source = "S5"

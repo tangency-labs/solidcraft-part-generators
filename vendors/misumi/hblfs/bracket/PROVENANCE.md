@@ -13,6 +13,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 - `hblfs-bracket`: `{part_type}[\-{alts}]`; prefixes: `HBLFS6`, `HBLFSB6`, `HBLFS8`, `HBLFSB8`.
+- `hblfs-bracket`: `{part_type}{tail}`; prefixes: `HBLFS6`, `HBLFSB6`, `HBLFS8`, `HBLFSB8`.
 
 ## Based on
 
@@ -112,7 +113,7 @@ Sources hash: `sha256:40198e94069af1dea26ae51446008300d475aa72e838c86c2c47846b7e
    | `HBLFSB8-C-SSU` | - | 17/17 | `checks/0.67.1/HBLFSB8-C-SSU.txt` |
    | `HBLFSB8-C-SSP` | - | 17/17 | `checks/0.67.1/HBLFSB8-C-SSP.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 7.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.

@@ -7,9 +7,13 @@ model = "hblfs-bracket.sc"
 [parameters]
 part_type = { type = "choice", values = ["HBLFS6", "HBLFSB6", "HBLFS8", "HBLFSB8"] }
 alts = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
 
 [[template]]
 pattern = '{part_type}[\-{alts}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{tail}'
 
 [rows."6"]
 source = "S1"

@@ -8,8 +8,30 @@ fn plain_number(text) {
     }
     true
 }
+fn is_sold(typ, bore, width) {
+    if width.starts_with("0") { return false; }
+    let key = bore + "-" + width;
+    let types = table("sizes", key, "types");
+    if types == () { return false; }
+    let sold = types.split("|");
+    sold.contains(typ)
+}
+fn missing_hyphen(typ, joined) {     // SCSG68: names SCSG6-8, or every code it can stand for; always refuses
+    if !plain_number(joined) { refuse("invalid", "`" + typ + joined + "` is not a MISUMI three-hole counterbored collar ordering code"); }
+    let names = ""; let last = "";
+    for i in 1..joined.len() {
+        let bore = joined.sub_string(0, i); let width = joined.sub_string(i);
+        if !is_sold(typ, bore, width) { continue; }
+        if last != "" { names += if names == "" { last } else { ", " + last }; }
+        last = `${typ}${bore}-${width}`;
+    }
+    if last == "" { refuse("invalid", "`" + typ + joined + "` is not a MISUMI three-hole counterbored collar ordering code"); }
+    if names != "" { names += " or "; }
+    refuse("invalid", `${typ}${joined}: did you mean ${names}${last}?`);
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
+    if fields.joined != () { missing_hyphen(typ, fields.joined.to_upper()); }
     let bore = fields.bore.to_string();
     let width = fields.width_code.to_string();
     if !plain_number(bore) || !plain_number(width) {

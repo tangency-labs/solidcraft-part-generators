@@ -3,6 +3,7 @@ import importlib
 import unittest
 
 from runtime import fieldtemplate
+from tests import rhai_reader
 from runtime.table import read_csv
 
 n = importlib.import_module('vendors.misumi.hnt.nut.src.nut')
@@ -98,10 +99,8 @@ class HNT(unittest.TestCase):
                         part = n.parse(spelling)
                     except ValueError as checker:
                         self.assertIsNot(expected, True)
-                        for name, fields, types, sizes in matches:
-                            with self.assertRaises(ValueError) as routed:
-                                reader(name, fields, types, sizes)
-                            self.assertEqual(str(routed.exception), str(checker))
+                        if matches:            # the refusal of the real generator.rhai
+                            self.assertEqual(rhai_reader.read(root, spelling), (None, str(checker)))
                     else:
                         self.assertIsNot(expected, False)
                         self.assertEqual(len(matches), 1)

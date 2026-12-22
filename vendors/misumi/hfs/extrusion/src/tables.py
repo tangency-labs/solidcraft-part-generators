@@ -9,6 +9,17 @@ from .common import SECTION_COLS, LOBED_COLS
 # the designs: hfs-extrusion draws the slot-cell profiles from parametric values, hfs-other-shapes the free sections of S33 p.2689 from their sketches
 OTHER = "hfs-other-shapes"
 
+def readings(keep) -> list:
+    """Every type and size the generator makes, whichever design draws it: what a code with a missing hyphen is compared with (generator.rhai is_code)."""
+    rows = [["key", "own", "free", "fixed", "tap_depth", "wrench_h", "wrench_j", "wrench_k", "wrench_d"]]
+    for k, p in ext.P.items():
+        for t in ext.types_for(k):
+            free = f"{t}:{k}" not in ext.FIXED_ONLY
+            wrench = [*p.wrench_hjk, "|".join(str(d) for d in p.wrench_d)] if p.wrench_modelled else [""] * 4
+            rows.append([f"{t}:{ext.token_of(k)}", "1" if k in keep else "0", "1" if free else "0",
+                         "|".join(str(v) for v in ext.FIXED.get((t, k), [])), p.tap[1] if p.tap[0] else "", *wrench])
+    return rows
+
 def tables(design: str) -> dict:
     other = design == OTHER
     keep = [k for k, p in ext.P.items() if p.free == other]                    # the profiles this design draws
@@ -70,7 +81,7 @@ def tables(design: str) -> dict:
         [k, p.size, p.base, p.mill_axis, repr(p.mill), repr(p.size_a), repr(p.size_t), p.page.split(" ", 1)[0], p.edition + p.page.split(" ", 1)[1], "verified"]
         for k, p in sorted(ext.P.items()) if p.mill_axis and k in mykeys]
     params += [["milled_sizes", "|".join(sorted(p.size for p in ext.P.values() if p.mill_axis)), "", "S35", "p.2690 product table", "labeled"]]
-    out = {"sections.csv": sections, "types.csv": types, "params.csv": params}
+    out = {"readings.csv": readings(keep), "sections.csv": sections, "types.csv": types, "params.csv": params}
     if not_sold:
         header = ["key", "type", "size", "message", "source", "page", "status"]
         out["not_sold.csv"] = [header] + [[r[c] for c in header] for r in not_sold]

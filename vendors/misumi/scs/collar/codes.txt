@@ -228,3 +228,5 @@ SSCSP60-22
 !E-SSCD16  # not sold on MISUMI US (2019 US catalog); US standard code: SSCD16
 !E-SSCDJ30-15  # not sold on MISUMI US (2019 US catalog); US standard code: SSCDJ30-15
 !E-SSCSPD25  # not sold on MISUMI US (2019 US catalog); US standard code: SSCSPD25
+!SCSG68  # SCSG68: did you mean SCSG6-8?
+!SCS610  # SCS610: did you mean SCS6-10?
