@@ -19,7 +19,7 @@ jobs:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     strategy:
       fail-fast: false
-      matrix: { shard: ["1/4", "2/4", "3/4", "4/4"] }
+      matrix: { shard: ["control"] }
     env:
       SC_VER: ${{ inputs.sc_ver }}
       OLD_REF: ${{ inputs.old_ref }}
@@ -36,4 +36,4 @@ jobs:
           echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: rebuild saved parts
-        run: tools/held-parts --old-ref "$OLD_REF" --shard "${{ matrix.shard }}" ${CORRECTED:+--corrected "$CORRECTED"}
+        run: python3 tools/control-5050.py "$RUNNER_TEMP/h50"
