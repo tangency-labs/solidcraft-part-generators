@@ -116,6 +116,7 @@ jobs:
     # HG 0.1.1 refuses rails under 100 mm, MG 0.1.7 refuses ZF with accuracy H or P; parts saved with such a code must stay the same.
     # STH 0.1.1 refuses new codes with a hyphen between type and size; a support inserted as STHR-20 with 0.1.0 must still rebuild the same.
     # HFS 0.20.0, HNT 0.6.0, HBLFS 0.2.0 and EG 0.2.0 draw their corrections as shape revision 2; a part inserted before must keep its shape, a new one gets the new one.
+    # QH 0.2.0 does the same for the side ports of its blocks; rails have no ports and must stay the same.
     name: held part rebuild (SC 0.69.1)
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
@@ -155,6 +156,15 @@ jobs:
       - name: QH 0.1.7 QHR rail rebuilds unchanged
         env: { QH_017: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
         run: tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_017" --code QHR25R640C
+      - name: HIWIN QH blocks saved before the side port correction keep their shape and new input gets the corrected one
+        env:
+          QH_0110: 4e6828e03f23b7ada323c9793be916f921979766   # hiwin.qh.guideway/v0.1.10
+          QH_017: 6c07785354bccd76f9edc79b6619668642376d9c    # v0.5.6, the last release that takes a new QHR rail
+        run: |
+          for code in QHH25CAZAC QHW25CCZAC QHW25CC1R340ZAC; do
+            tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_0110" --code "$code" --new-shape
+          done
+          tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_017" --code QHR20R580PM
       - name: MISUMI parts saved with a missing hyphen stay the same and new input is refused
         env:
           HNT_050: 3b889d71ae75b43acf4b62e1dace0207947b7f44     # misumi.hnt.nut/v0.5.0
