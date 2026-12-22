@@ -1,0 +1,4 @@
+item,model,printed,other,reason,source,page,status
+hole_d,10,,,"d1-gap: p.296 prints a blank merged d1 cell spanning thick sizes 10 12 and 13 for round square and compact supports; codes requiring 4-d1 or 2-d1 are refused",S296,296,labelled
+hole_d,12,,,"d1-gap: p.296 prints a blank merged d1 cell spanning thick sizes 10 12 and 13 for round square and compact supports; codes requiring 4-d1 or 2-d1 are refused",S296,296,labelled
+hole_d,13,,,"d1-gap: p.296 prints a blank merged d1 cell spanning thick sizes 10 12 and 13 for round square and compact supports; codes requiring 4-d1 or 2-d1 are refused",S296,296,labelled

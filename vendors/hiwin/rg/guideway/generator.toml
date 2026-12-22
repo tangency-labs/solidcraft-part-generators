@@ -1,0 +1,56 @@
+id = "hiwin.rg.guideway"
+name = "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "RGW25CC2R640ZAP"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear guideway", "Linear rail", "RG rail", "RG block", "RGH", "RGW", "RGR", "Roller type guideway"]
+keywords = ["roller type linear guide", "high rigidity guideway", "flange block", "carriage"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "rg-set"
+generator  = "guideway"
+pattern    = '^RG(?P<kind>[HW])\s*(?P<size>15|20|25|30|35|45|55|65)\s*(?P<load>[CH])\s*(?P<mount>[AC])\s*(?P<blocks>\d+)\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { series = "RG{kind}", size = "{size}", load = "{load}", mount = "{mount}", blocks = "{blocks}", length_mm = "{length}" }
+examples          = ["RGH20CA2R1000ZAH", "RGW25CC1R640ZAP", "RGH65HA1R1270", "RGH25CA3R1000ZBPII", "RGH25CA4R1021.5ZBSPIII+KK/E2+RC"]
+negative_examples = ["RGH20CA", "RGR15R160", "RGH20CA2", "RG20"]
+
+[[declares.matches]]
+id         = "rg-block"
+generator  = "guideway"
+pattern    = '^RG(?P<kind>[HW])\s*(?P<size>15|20|25|30|35|45|55|65)\s*(?P<load>[CH])\s*(?P<mount>[AC])\s*(?:Z0|ZA)?\s*(?:[HP])?\s*(?:\+.*)?$'
+flags      = "i"
+confidence = "exact"
+params     = { series = "RG{kind}", size = "{size}", load = "{load}", mount = "{mount}" }
+examples          = ["RGW45CC", "RGH20CA", "RGW25CCZAP", "RGW25CCZAP+ZZ"]
+negative_examples = ["RGH20CA2R1000ZAH", "RGR15R160", "RGH20", "RGW45"]
+
+[[declares.matches]]
+id         = "rg-rail"
+generator  = "guideway"
+pattern    = '^RGR\s*(?P<size>15|20|25|30|35|45|55|65)\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { size = "{size}", length_mm = "{length}" }
+examples          = ["RGR15R160", "RGR25R640", "RGR65R1270"]
+negative_examples = ["RGR15", "RGH20CA", "RGR99R100"]
+
+[inputs]
+series = { choices = ["RGH", "RGW", "RGR"] }
+size = { choices = ["15", "20", "25", "30", "35", "45", "55", "65"] }
+load = { choices = ["C", "H"] }
+mount = { choices = ["A", "C"] }
+length_mm = { min = 100, max = 4000 }
+
+[guarantee]
+not_guaranteed = ["Rail and block dimensions are computed from catalog rows; assemblies support 1, 2, 3 and 4 blocks per rail; more than 4 is refused as not modeled", "Rail waist, raceway flanks, crown chamfers and base relief are approximate measured profiles from S17 p.166, scaled to every size's printed WR and HR; no drawing size is established. Block channel uses a 0.3 mm outward rail offset through the end envelopes (drawn, not printed); the outside seal-line envelope remains unresolved; RGW underside has separate printed H-T outer ledges and H-T1 lands followed by inward slopes to H1; the provisional 0.125 W land span (before the 0.01 W side setback) and slope run are drawn-only approximations read from schematic S17 p.168, retained as parameters for a better reading", "End components have appearance, approximate transverse envelopes to printed length L; seals, roller tracks and chamfers are not modeled; port diameters/depths and grease fitting shape are appearance, approximate", "K1/K2/G/H2/H3 locations are modeled; RGH T side steps and RGW T flange slopes are checked on both sides; RGW T1 thread depth is a GAP", "Rail mounting bolts are not modeled; their printed nominal diameters and lengths are declared GAPs", "Mounting bores are nominal cylinders; thread helices are not modeled; RGW outer four bores pass through the sloped flange underside; T1 thread depth is unmodeled; center nominal M bores open into the channel; center thread depth and wider lower bore diameter are GAPs", "GAP: mass and drawing overlays are not verified; no density is assumed", "Block spacing is appearance, approximate: the gap between neighboring blocks is the grease fitting length G plus 5 mm, and the ordered blocks with a fitting G beyond each outer block must fit the rail; the catalog prints no block spacing", "Special block or rail E (dimensions not printed) is refused as not modeled; a single rail has no numeral (refused); matched-rail numerals I, V and X from II upward are recorded only; E2 and RC options are recorded only"]

@@ -1,0 +1,805 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "code",
+        "expression": "STHSB12",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tap_d",
+        "expression": "4",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tap_at",
+        "expression": "8",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "square_width",
+        "expression": "28",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "12",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "sleeve_d",
+        "expression": "16",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_d",
+        "expression": "36",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_t",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "24",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pitch",
+        "expression": "26",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_d",
+        "expression": "4.5",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Flanged shaft support"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "flange_d",
+        "height": "flange_t",
+        "axis": "X",
+        "name": "RoundFlange",
+        "body_name": "Support"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "FlangeFlatProfile1"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "1*square_width/sqrt(2)",
+            0
+          ],
+          [
+            "1*flange_d",
+            0
+          ],
+          [
+            "1*flange_d",
+            "1*flange_d"
+          ],
+          [
+            0,
+            "1*flange_d"
+          ],
+          [
+            0,
+            "1*square_width/sqrt(2)"
+          ],
+          [
+            "1*square_width/sqrt(2)",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "flange_t",
+        "operation": "cut",
+        "name": "FlangeFlat1"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "FlangeFlatProfile2"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-1*square_width/sqrt(2)",
+            0
+          ],
+          [
+            "-1*flange_d",
+            0
+          ],
+          [
+            "-1*flange_d",
+            "1*flange_d"
+          ],
+          [
+            0,
+            "1*flange_d"
+          ],
+          [
+            0,
+            "1*square_width/sqrt(2)"
+          ],
+          [
+            "-1*square_width/sqrt(2)",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "flange_t",
+        "operation": "cut",
+        "name": "FlangeFlat2"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "FlangeFlatProfile3"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-1*square_width/sqrt(2)",
+            0
+          ],
+          [
+            "-1*flange_d",
+            0
+          ],
+          [
+            "-1*flange_d",
+            "-1*flange_d"
+          ],
+          [
+            0,
+            "-1*flange_d"
+          ],
+          [
+            0,
+            "-1*square_width/sqrt(2)"
+          ],
+          [
+            "-1*square_width/sqrt(2)",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "flange_t",
+        "operation": "cut",
+        "name": "FlangeFlat3"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "FlangeFlatProfile4"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "1*square_width/sqrt(2)",
+            0
+          ],
+          [
+            "1*flange_d",
+            0
+          ],
+          [
+            "1*flange_d",
+            "-1*flange_d"
+          ],
+          [
+            0,
+            "-1*flange_d"
+          ],
+          [
+            0,
+            "-1*square_width/sqrt(2)"
+          ],
+          [
+            "1*square_width/sqrt(2)",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "flange_t",
+        "operation": "cut",
+        "name": "FlangeFlat4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "sleeve_d",
+        "height": "length",
+        "axis": "X",
+        "operation": "add",
+        "name": "Sleeve"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "length",
+        "axis": "X",
+        "operation": "cut",
+        "name": "ShaftBore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "flange_t",
+        "base": [
+          0,
+          "pitch/2",
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "MountingHole1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "flange_t",
+        "base": [
+          0,
+          "-pitch/2",
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "MountingHole2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "flange_t",
+        "base": [
+          0,
+          0,
+          "pitch/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "MountingHole3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "flange_t",
+        "base": [
+          0,
+          0,
+          "-pitch/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "MountingHole4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "tap_d",
+        "height": "sleeve_d/2",
+        "base": [
+          "1*tap_at",
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "operation": "cut",
+        "name": "SetScrew1_Upper"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "tap_d",
+        "height": "sleeve_d/2",
+        "base": [
+          "1*tap_at",
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          -0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "operation": "cut",
+        "name": "SetScrew1_Lower"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "tap_d",
+        "height": "sleeve_d/2",
+        "base": [
+          "2*tap_at",
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "operation": "cut",
+        "name": "SetScrew2_Upper"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "tap_d",
+        "height": "sleeve_d/2",
+        "base": [
+          "2*tap_at",
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          -0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "operation": "cut",
+        "name": "SetScrew2_Lower"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "bore_d",
+          "sleeve_d",
+          "flange_d",
+          "flange_t",
+          "length",
+          "pitch",
+          "hole_d",
+          "square_width",
+          "tap_d",
+          "tap_at"
+        ],
+        "features": [
+          "SetScrew2_Upper",
+          "SetScrew2_Lower"
+        ]
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8",
+        "values": {
+          "param:sleeve_d": "15",
+          "param:flange_d": "32",
+          "param:flange_t": "5",
+          "param:pitch": "25",
+          "param:hole_d": "3.5",
+          "param:square_width": "25",
+          "param:bore_d": "8",
+          "param:length": "16",
+          "param:tap_d": "3",
+          "param:tap_at": "10",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15",
+        "values": {
+          "param:sleeve_d": "26",
+          "param:flange_d": "48",
+          "param:flange_t": "6",
+          "param:pitch": "38",
+          "param:hole_d": "5.5",
+          "param:square_width": "38",
+          "param:bore_d": "15",
+          "param:length": "30",
+          "param:tap_d": "4",
+          "param:tap_at": "18",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16",
+        "values": {
+          "param:sleeve_d": "28",
+          "param:flange_d": "50",
+          "param:flange_t": "6",
+          "param:pitch": "40",
+          "param:hole_d": "5.5",
+          "param:square_width": "39",
+          "param:bore_d": "16",
+          "param:length": "32",
+          "param:tap_d": "4",
+          "param:tap_at": "19",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16L",
+        "values": {
+          "param:sleeve_d": "28",
+          "param:flange_d": "50",
+          "param:flange_t": "6",
+          "param:pitch": "40",
+          "param:hole_d": "5.5",
+          "param:square_width": "39",
+          "param:bore_d": "16",
+          "param:length": "48",
+          "param:tap_d": "4",
+          "param:tap_at": "16",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20",
+        "values": {
+          "param:sleeve_d": "35",
+          "param:flange_d": "63",
+          "param:flange_t": "8",
+          "param:pitch": "50",
+          "param:hole_d": "6.6",
+          "param:square_width": "48",
+          "param:bore_d": "20",
+          "param:length": "32",
+          "param:tap_d": "5",
+          "param:tap_at": "20",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20L",
+        "values": {
+          "param:sleeve_d": "35",
+          "param:flange_d": "63",
+          "param:flange_t": "8",
+          "param:pitch": "50",
+          "param:hole_d": "6.6",
+          "param:square_width": "48",
+          "param:bore_d": "20",
+          "param:length": "48",
+          "param:tap_d": "5",
+          "param:tap_at": "16",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25",
+        "values": {
+          "param:sleeve_d": "40",
+          "param:flange_d": "68",
+          "param:flange_t": "8",
+          "param:pitch": "55",
+          "param:hole_d": "6.6",
+          "param:square_width": "53",
+          "param:bore_d": "25",
+          "param:length": "38",
+          "param:tap_d": "5",
+          "param:tap_at": "23",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25L",
+        "values": {
+          "param:sleeve_d": "40",
+          "param:flange_d": "68",
+          "param:flange_t": "8",
+          "param:pitch": "55",
+          "param:hole_d": "6.6",
+          "param:square_width": "53",
+          "param:bore_d": "25",
+          "param:length": "57",
+          "param:tap_d": "5",
+          "param:tap_at": "19",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30",
+        "values": {
+          "param:sleeve_d": "45",
+          "param:flange_d": "73",
+          "param:flange_t": "10",
+          "param:pitch": "60",
+          "param:hole_d": "6.6",
+          "param:square_width": "58",
+          "param:bore_d": "30",
+          "param:length": "38",
+          "param:tap_d": "6",
+          "param:tap_at": "24",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30L",
+        "values": {
+          "param:sleeve_d": "45",
+          "param:flange_d": "73",
+          "param:flange_t": "10",
+          "param:pitch": "60",
+          "param:hole_d": "6.6",
+          "param:square_width": "58",
+          "param:bore_d": "30",
+          "param:length": "57",
+          "param:tap_d": "6",
+          "param:tap_at": "19",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35",
+        "values": {
+          "param:sleeve_d": "55",
+          "param:flange_d": "89",
+          "param:flange_t": "10",
+          "param:pitch": "72",
+          "param:hole_d": "9",
+          "param:square_width": "70",
+          "param:bore_d": "35",
+          "param:length": "50",
+          "param:tap_d": "6",
+          "param:tap_at": "30",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35L",
+        "values": {
+          "param:sleeve_d": "55",
+          "param:flange_d": "89",
+          "param:flange_t": "10",
+          "param:pitch": "72",
+          "param:hole_d": "9",
+          "param:square_width": "70",
+          "param:bore_d": "35",
+          "param:length": "75",
+          "param:tap_d": "6",
+          "param:tap_at": "25",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40",
+        "values": {
+          "param:sleeve_d": "70",
+          "param:flange_d": "104",
+          "param:flange_t": "12",
+          "param:pitch": "87",
+          "param:hole_d": "9",
+          "param:square_width": "80",
+          "param:bore_d": "40",
+          "param:length": "50",
+          "param:tap_d": "8",
+          "param:tap_at": "30",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40L",
+        "values": {
+          "param:sleeve_d": "70",
+          "param:flange_d": "104",
+          "param:flange_t": "12",
+          "param:pitch": "87",
+          "param:hole_d": "9",
+          "param:square_width": "80",
+          "param:bore_d": "40",
+          "param:length": "75",
+          "param:tap_d": "8",
+          "param:tap_at": "25",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50",
+        "values": {
+          "param:sleeve_d": "80",
+          "param:flange_d": "114",
+          "param:flange_t": "12",
+          "param:pitch": "97",
+          "param:hole_d": "9",
+          "param:square_width": "90",
+          "param:bore_d": "50",
+          "param:length": "50",
+          "param:tap_d": "8",
+          "param:tap_at": "30",
+          "suppress:SetScrew2_Upper": true,
+          "suppress:SetScrew2_Lower": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50L",
+        "values": {
+          "param:sleeve_d": "80",
+          "param:flange_d": "114",
+          "param:flange_t": "12",
+          "param:pitch": "97",
+          "param:hole_d": "9",
+          "param:square_width": "90",
+          "param:bore_d": "50",
+          "param:length": "75",
+          "param:tap_d": "8",
+          "param:tap_at": "25",
+          "suppress:SetScrew2_Upper": false,
+          "suppress:SetScrew2_Lower": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+format = "solidcraft-generator/2"
+id = "sth-round"
+name = "MISUMI US round flanged shaft supports"
+license = "CC0-1.0"
+model = "sth-round.sc"
+[parameters]
+part_type = { type = "choice", values = ["STHRB", "STHRBL", "STHR", "STHRL", "SSTHR", "SSTHRL", "ATHR", "BTHR", "STHRBT", "STHRT", "SSTHRT"] }
+code = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9-]" }
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."3"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."4"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."5"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."6"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."8"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."8M"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."10"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."10M"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."12"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."12L"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."13"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."15"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."16"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."16L"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."18"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."20"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."20L"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."25"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."25L"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."30"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."30L"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."35"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."40"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."50"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."8MT"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted"
+
+[rows."10MT"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted"
+
+[rows."12T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted"
+
+[rows."15T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted"
+
+[rows."16T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted"
+
+[rows."20T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted"
+
+[rows."25T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted"
+
+[rows."30T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted"

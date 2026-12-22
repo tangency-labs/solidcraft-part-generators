@@ -1,0 +1,107 @@
+format = "solidcraft-generator/2"
+id = "sth-thick-square"
+name = "MISUMI US thick square flanged shaft supports"
+license = "CC0-1.0"
+model = "sth-thick-square.sc"
+[parameters]
+part_type = { type = "choice", values = ["STHSBN", "STHSN", "SSTHSN", "STHSBNL", "STHSNL", "SSTHSNL"] }
+code = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9-]" }
+[[template]]
+pattern = '{part_type}{code}'
+
+
+[rows."8"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."15"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."16"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."16L"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."20"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."20L"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."25"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."25L"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."30"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."30L"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."35"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."35L"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."40"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."40L"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."50"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"
+
+[rows."50L"]
+source = "S296"
+page = "296"
+status = "needs_review"
+note = "Set-screw taps omitted"

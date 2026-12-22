@@ -1,0 +1,739 @@
+format = "solidcraft-generator/2"
+id = "rg-block-1"
+name = "HIWIN RG block"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "rg-block-1.sc"
+
+[parameters]
+series = { type = "choice", values = ["RGH", "RGW"] }
+ordering_code = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9+/.]" }
+
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."RGW45CC"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH20CA"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW65HC"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW25CCEZAP+ZZ"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH15CA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH15CA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH15CA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH15CA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH20CA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH20CA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH20CA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH20HA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH20HA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH20HA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH20HA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH25CA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH25CA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH25CA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH25CA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH25HA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH25HA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH25HA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH25HA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH30CA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH30CA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH30CA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH30CA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH30HA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH30HA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH30HA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH30HA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH35CA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH35CA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH35CA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH35CA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH35HA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH35HA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH35HA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH35HA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH45CA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH45CA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH45CA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH45CA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH45HA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH45HA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH45HA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH45HA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH55CA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH55CA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH55CA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH55CA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH55HA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH55HA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH55HA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH55HA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH65CA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH65CA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH65CA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH65CA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH65HA"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH65HA+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH65HA+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH65HA+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW15CC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW15CC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW15CC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW15CC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW20CC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW20CC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW20CC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW20CC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW20HC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW20HC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW20HC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW20HC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW25CC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW25CC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW25CC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW25CC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW25HC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW25HC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW25HC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW25HC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW30CC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW30CC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW30CC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW30CC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW30HC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW30HC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW30HC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW30HC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW35CC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW35CC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW35CC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW35CC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW35HC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW35HC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW35HC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW35HC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW45CC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW45CC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW45CC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW45HC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW45HC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW45HC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW45HC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW55CC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW55CC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW55CC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW55CC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW55HC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW55HC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW55HC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW55HC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW65CC"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW65CC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW65CC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW65CC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW65HC+ZZ"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW65HC+DD"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW65HC+KK"]
+source = "S17"
+page = "161, 166, 168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"

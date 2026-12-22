@@ -553,6 +553,115 @@
    "sources_hash": "sha256:0a7c594f9d7abcc6625cf7fb01f9ce4bc14756ec54a85cb790419c1ff5437d1c"
   },
   {
+   "id": "hiwin.rg.guideway",
+   "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guideway",
+    "Linear rail",
+    "RG rail",
+    "RG block",
+    "RGH",
+    "RGW",
+    "RGR",
+    "Roller type guideway"
+   ],
+   "keywords": [
+    "roller type linear guide",
+    "high rigidity guideway",
+    "flange block",
+    "carriage"
+   ],
+   "prefixes": [
+    "RGH",
+    "RGW",
+    "RGR"
+   ],
+   "valid_codes": 190,
+   "matches": [
+    {
+     "id": "rg-set",
+     "generator": "guideway",
+     "pattern": "^RG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "RG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RGH20CA2R1000ZAH",
+      "RGW25CC1R640ZAP",
+      "RGH65HA1R1270",
+      "RGH25CA3R1000ZBPII",
+      "RGH25CA4R1021.5ZBSPIII+KK/E2+RC"
+     ],
+     "negative_examples": [
+      "RGH20CA",
+      "RGR15R160",
+      "RGH20CA2",
+      "RG20"
+     ]
+    },
+    {
+     "id": "rg-block",
+     "generator": "guideway",
+     "pattern": "^RG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*(?:Z0|ZA)?\\s*(?:[HP])?\\s*(?:\\+.*)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "RG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}"
+     },
+     "examples": [
+      "RGW45CC",
+      "RGH20CA",
+      "RGW25CCZAP",
+      "RGW25CCZAP+ZZ"
+     ],
+     "negative_examples": [
+      "RGH20CA2R1000ZAH",
+      "RGR15R160",
+      "RGH20",
+      "RGW45"
+     ]
+    },
+    {
+     "id": "rg-rail",
+     "generator": "guideway",
+     "pattern": "^RGR\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RGR15R160",
+      "RGR25R640",
+      "RGR65R1270"
+     ],
+     "negative_examples": [
+      "RGR15",
+      "RGH20CA",
+      "RGR99R100"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/rg/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:d357b130c97127f0694a76825179aadff9889517354fad51c0647c91078149e9"
+  },
+  {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
    "version": "0.1.5",
@@ -2402,6 +2511,131 @@
    "path": "vendors/misumi/sfr/rotary-shaft",
    "level": "Checked",
    "sources_hash": "sha256:0fd9a3d468bb63ac5c6b25ca86c6c22daedee0bb7a39e8e649700be88f457c40"
+  },
+  {
+   "id": "misumi.sth.flanged-shaft-support",
+   "name": "MISUMI US flanged shaft supports",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flanged shaft support"
+   ],
+   "keywords": [
+    "shaft",
+    "flange",
+    "support"
+   ],
+   "prefixes": [
+    "STHRB",
+    "STHRBL",
+    "STHR",
+    "STHRL",
+    "SSTHR",
+    "SSTHRL",
+    "ATHR",
+    "BTHR",
+    "STHRBT",
+    "STHRT",
+    "SSTHRT",
+    "STHSB",
+    "STHS",
+    "SSTHS",
+    "ATHS",
+    "STHSBL",
+    "STHSL",
+    "SSTHSL",
+    "STHRBN",
+    "STHRN",
+    "SSTHRN",
+    "STHRNA",
+    "STHRND",
+    "STHRBNL",
+    "STHRNL",
+    "SSTHRNL",
+    "STHSBN",
+    "STHSN",
+    "SSTHSN",
+    "STHSBNL",
+    "STHSNL",
+    "SSTHSNL"
+   ],
+   "valid_codes": 113,
+   "matches": [
+    {
+     "id": "sth-round",
+     "generator": "sth-round",
+     "pattern": "^(STHRB|STHR|SSTHR|STHRBL|STHRL|SSTHRL|ATHR|BTHR|STHRBT|STHRT|SSTHRT)[0-9]+M?(-MB)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "STHRB12",
+      "STHR20",
+      "SSTHRL16",
+      "STHRB12-MB"
+     ],
+     "negative_examples": [
+      "E-STHRB12",
+      "STHCB12"
+     ]
+    },
+    {
+     "id": "sth-thick-round",
+     "generator": "sth-thick-round",
+     "pattern": "^(STHRBN|STHRN|SSTHRN|STHRNA|STHRND|STHRBNL|STHRNL|SSTHRNL)[0-9]+(-MB)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "STHRBN12",
+      "STHRNL50",
+      "STHRNA8-MB"
+     ],
+     "negative_examples": [
+      "STHRB12",
+      "STHRBN8M"
+     ]
+    },
+    {
+     "id": "sth-square",
+     "generator": "sth-square",
+     "pattern": "^(STHSB|STHS|SSTHS|ATHS|STHSBL|STHSL|SSTHSL)[0-9]+M?(-MB)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "STHSB12",
+      "STHSL16",
+      "ATHS20-MB"
+     ],
+     "negative_examples": [
+      "STHSBT12",
+      "STHRB12"
+     ]
+    },
+    {
+     "id": "sth-thick-square",
+     "generator": "sth-thick-square",
+     "pattern": "^(STHSBN|STHSN|SSTHSN|STHSBNL|STHSNL|SSTHSNL)[0-9]+(-MB)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "STHSBN12",
+      "STHSNL50",
+      "SSTHSN8-MB"
+     ],
+     "negative_examples": [
+      "STHSB12",
+      "STHSBN8M"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sth/flanged-shaft-support",
+   "level": "Reviewed",
+   "sources_hash": "sha256:de7ad2a69b075126bdd19e3d623a4b0eedca9249c122169c6505ec2f569188e8"
   },
   {
    "id": "skf.ge.radial-bearing",
