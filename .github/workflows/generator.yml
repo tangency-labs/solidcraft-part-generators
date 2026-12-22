@@ -143,7 +143,7 @@ jobs:
           tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-extrusion --old-ref "$HFS_0179" --code KNFSB5-4040-4000
       - name: Control (a different extrusion length in the new design must change the rebuilt part)
         run: |
-          tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-extrusion --old-ref "$HFS_0179" --code NFS5-2040-300 --control '"distance": "length", "name": "Extrusion2040"="distance": "length/2 + 1050", "name": "Extrusion2040"'
+          tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-extrusion --old-ref "$HFS_0179" --code NFS5-2040-300 --control '"distance": "length", "name": "Extrusion2040"="distance": "length/2 + 500", "name": "Extrusion2040"'
       - name: AG 0.1.7 single-rail sets rebuild unchanged
         env: { AG_017: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
         run: |
@@ -184,7 +184,7 @@ jobs:
           for code in SCSGT6-10 SCSGT40-18; do
             tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-three --old-ref "$SCS_012" --code "$code" --new-shape
           done
-      - name: HFS 0.20.0 tapped bars keep their body when the recipe's base becomes 2100 mm long
+      - name: HFS 0.20.0 tapped bars keep their body when the right thread's start point moves to 2100 mm
         env: { HFS_0200: fdda4d3ebc25f0bb67e6829d9f2f87a52dda9c9d }   # misumi.hfs.extrusion/v0.20.0
         run: |
           for code in HFS5-2020-1000-TPW HFS5-2020-4000-TPW HFS5-4040-2100-TPW; do
