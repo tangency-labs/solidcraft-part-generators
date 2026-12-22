@@ -8,9 +8,6 @@ from unittest.mock import patch
 
 from vendors.hiwin.eg.guideway.src import catalogue, check
 
-# The recorded two-block set was built by 0.1.0, which drew a 10 mm gap between blocks. Its replies are replayed at that
-# spacing. Record it again with a 0.1.1 build, then remove this entry.
-RECORDED_GAP = {'EGH25SA2R460ZBP': 10.0}
 FIXTURE = Path(__file__).parent / 'fixtures/eg_real_replies.json'
 
 
@@ -85,11 +82,7 @@ class EGRealReplies(unittest.TestCase):
                              're-record the fixture: requests changed')
             self.assertEqual(len(commands), len(replies), 're-record the fixture: reply count changed')
             return replies
-        def step(kind, size, block_length, count, length):
-            if code in RECORDED_GAP:
-                return block_length + RECORDED_GAP[code]
-            return catalogue.block_step(kind, size, block_length, count, length)
-        with patch.object(check, 'run_measure', side_effect=measure), patch.object(check, 'block_step', step):
+        with patch.object(check, 'run_measure', side_effect=measure):
             return check.check(catalogue.parse(code), None, None).rows
 
     def test_recorded_parts_and_feature_defects(self):
