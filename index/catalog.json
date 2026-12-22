@@ -756,7 +756,7 @@
   {
    "id": "ldo.mgn.rail-set",
    "name": "LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "LDO Motors",
@@ -827,8 +827,8 @@
     }
    ],
    "path": "vendors/ldo/mgn/rail-set",
-   "level": "Checked",
-   "sources_hash": "sha256:79bd2542b4e2efc84a721bb30018cd90d1653b0f645d4c066ba4c80d20054953"
+   "level": "Reviewed",
+   "sources_hash": "sha256:0126c43bb5ca3ba7705953e7f3aed17e1bed61c595d07c5a412757c5b3b02c98"
   },
   {
    "id": "misumi.brg.ball-bearing",
@@ -3034,7 +3034,7 @@
   {
    "id": "skf.ge.radial-bearing",
    "name": "SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "SKF",
@@ -3086,7 +3086,7 @@
    ],
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Checked",
-   "sources_hash": "sha256:4f156764166d287b14be06368a60302f19602a60a1d5a6aee910c3f6945a0de9"
+   "sources_hash": "sha256:4a4e55f9b417e51f00282321628ddb38c00693f266bf000a4dab54042f22decc"
   }
  ]
 }

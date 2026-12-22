@@ -70,6 +70,14 @@ class PrintedValues(unittest.TestCase):
         self.assertEqual((cat.BEARINGS['GE6C']['dyn'], cat.BEARINGS['GE6C']['stat']), (3.6, 9))
         self.assertEqual(cat.BEARINGS['GE60CJ2']['mass'], 1.1)
 
+    def test_sphere_diameter_as_printed(self):
+        """dk is printed on the right-hand pages: p.105 for GE .. E and GE .. ES, p.133 for GE .. C and GE .. CJ2."""
+        steel = {4: 8, 5: 10, 6: 10, 8: 13, 10: 16, 12: 18, 15: 22, 17: 25, 20: 29, 25: 35.5, 30: 40.7, 35: 47, 40: 53}
+        bronze = {4: 8, 6: 10, 8: 13, 10: 16, 12: 18, 15: 22, 17: 25, 20: 29, 25: 35.5, 30: 40.7, 35: 47, 40: 53, 45: 60, 50: 66, 60: 80}
+        for series, page, printed in (('E', 105, steel), ('C', 133, bronze)):
+            got = {r['d']: (r['dk'], r['dk_page']) for r in cat.BEARINGS.values() if r['series'] == series}
+            self.assertEqual(got, {d: (dk, page) for d, dk in printed.items()})
+
     def test_counts(self):
         counts = {}
         for row in cat.BEARINGS.values():
@@ -110,10 +118,24 @@ class SpecCheck(unittest.TestCase):
         """A bearing built to a deliberately wrong table value fails the check against the printed value."""
         check = load_check()
         part = cat.parse('GE5E')
-        for field, wrong in (('d', 6), ('D', 15), ('B', 7), ('C', 5)):
+        for field, wrong in (('d', 6), ('D', 15), ('B', 7), ('C', 5), ('dk', 10.2)):
             bad = dataclasses.replace(part, **{field: wrong})
             rows = check.evaluate(part, *measurement(bad))
             self.assertTrue([r for r in rows.rows if r[0] is False], field)
+
+    def test_the_sphere_is_checked_against_dk(self):
+        """Up to 0.1.1 the ball followed the ring thickness; every size drawn that way must fail."""
+        check = load_check()
+        for key in cat.BEARINGS:
+            part = cat.parse(key)
+            end = part.d / 2 + .35 * (part.D - part.d) / 2
+            old = dataclasses.replace(part, dk=2 * (end * end + (part.B / 2) ** 2) ** .5)
+            row = [r for r in check.evaluate(part, *measurement(old)).rows if r[1] == 'dk sphere diameter'][0]
+            self.assertIs(row[0], False, key)
+        measured, faces = measurement(part)
+        measured['bodies'].pop()
+        row = [r for r in check.evaluate(part, measured, faces).rows if r[1] == 'dk sphere diameter'][0]
+        self.assertIs(row[0], False)
 
 
 class Recipes(unittest.TestCase):
@@ -127,7 +149,7 @@ class Recipes(unittest.TestCase):
 
     def test_recipe_rows_match_data(self):
         want = {r['key']: {'param:bore_d': self.g(r['d']), 'param:outer_d': self.g(r['D']), 'param:width_b': self.g(r['B']),
-                           'param:width_c': self.g(r['C'])} for r in csv.DictReader((GEN / 'data/bearings.csv').open())}
+                           'param:width_c': self.g(r['C']), 'param:ball_d': self.g(r['dk'])} for r in csv.DictReader((GEN / 'data/bearings.csv').open())}
         self.assertEqual(self.rows(), want)
 
     def test_a_wrong_recipe_value_differs(self):
@@ -135,6 +157,20 @@ class Recipes(unittest.TestCase):
         self.assertEqual(rows['GE5E']['param:width_c'], '4')
         rows['GE5E']['param:width_c'] = '5'
         self.assertNotEqual(rows['GE5E']['param:width_c'], self.g(cat.BEARINGS['GE5E']['C']))
+
+    def test_ring_faces_follow_the_ball(self):
+        """The recipe's own expressions: the ball ends on the ring faces, outside the bore and inside D."""
+        import math
+        text = (GEN / 'parametric/radial-bearing/radial-bearing.recipe.json').read_text()
+        self.assertNotIn('end_ratio', text)
+        for key, row in self.rows().items():
+            v = {k.removeprefix('param:'): float(x) for k, x in row.items()}
+            for width in ('width_b', 'width_c'):
+                expression = f'sqrt(ball_d*ball_d-{width}*{width})/2'
+                self.assertIn(expression, text)
+                end = eval(expression, {'sqrt': math.sqrt}, v)
+                self.assertAlmostEqual(math.hypot(end, v[width] / 2), v['ball_d'] / 2)
+                self.assertTrue(v['bore_d'] / 2 < end < v['outer_d'] / 2, key)
 
     def test_tables_follow_data(self):
         import subprocess

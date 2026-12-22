@@ -1,6 +1,6 @@
 # SKF GE radial spherical plain bearings
 
-Version 0.1.1: radial spherical plain bearings, metric sizes, from the SKF catalog "Spherical plain bearings and rod ends"
+Version 0.1.2: radial spherical plain bearings, metric sizes, from the SKF catalog "Spherical plain bearings and rod ends"
 (steel/steel GE .. E and GE .. ES, maintenance-free GE .. C and GE .. CJ2), as used in Voron printers. Every data row in `data/`
 cites its source in `sources.toml`. No SKF CAD or images are included.
 
@@ -33,9 +33,8 @@ sealed ES-2RS and ES-2LS, the heavy-duty GEH; pp.104, 106, 108 and 132) are refu
 
 - Two bodies along X: the inner ring from x = 0 to x = B (bore d) and the outer ring (outside diameter D, width C) centered on
   it, both revolved around X and sharing one sphere.
-- Printed and checked: d, D, B and C.
-- Appearance, approximate (never checked): the sphere. The product tables print no sphere diameter dk, so the model sizes it
-  from the ring thickness (`data/appearance.csv`). The groove, the seals, the split, the chamfers and the radii r1 and r2 are not drawn.
+- Printed and checked: d, D, B, C and the ball diameter dk (pp.105 and 133).
+- Not drawn: the groove, the seals, the split, the chamfers and the radii r1 and r2.
 - Printed, stored, not modeled: the angle of tilt, the load ratings and the mass.
 
 ## Left out
