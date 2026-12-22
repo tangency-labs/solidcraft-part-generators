@@ -1,0 +1,40 @@
+id = "misumi.funt.fine-u-nut"
+name = "MISUMI fine U nuts (FUNT, FUNTC and FUNTS self-locking bearing nuts)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FUNT20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Fine U nut", "Bearing nut", "Lock nut", "Self-locking nut", "FUNT"]
+keywords = ["nut", "lock nut", "bearing nut", "bearing lock nut", "self-locking nut", "fine thread", "friction ring", "FUNT", "FUNTC", "FUNTS"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fine-u-nut"
+generator  = "fine-u-nut"
+pattern    = '^(?P<type>FUNT[CS]?)(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["FUNT10", "FUNTC25", "FUNTS50"]
+negative_examples = ["FUNT", "FUNTM10", "FUNT10-1"]
+
+[inputs]
+part_type = { choices = ["FUNT", "FUNTC", "FUNTS"] }
+size_code = { choices = ["8", "10", "12", "15", "17", "20", "25", "30", "35", "40", "45", "50"] }
+
+[guarantee]
+not_guaranteed = [
+  "The thread is a plain hole at the printed nominal size M: no helix, pitch or lead-in chamfer. The fine pitch and the accuracy (JIS 6H, class 2) are stated in the part properties.",
+  "Friction ring (appearance, approximate): the page names it and gives it no size. It is drawn as a flat ring in one body with the nut, (H - h) / 3 thick, with its hole at the nominal thread size. The real ring is a separate piece of 301 stainless steel that reaches into the thread and grips it.",
+  "Clamp (appearance, approximate): only its height H - h is printed. Its outer diameter is drawn equal to D1, as in the side view, and its opening at M + (D1 - M) / 3. The small bevel on its outer edge has no size and is left out.",
+  "Chamfer on the ring side of the main body (appearance, approximate): the page prints 30 degrees on the seat side only; the other side is drawn as its mirror image.",
+  "D, D1 and d are printed with the limits 0 to -0.5 mm, S with +-0.2 mm and H with +-0.3 to +-1.0 mm. The nut is drawn at the nominal values; a real nut may lie anywhere inside the limits.",
+  "The perpendicularity of the seat face (0.05 max), the material and the hardness are stated as printed or left out and are never checked. The catalog prints no weight for these nuts, so there is no mass check."
+]

@@ -102,6 +102,17 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
+## misumi.funt.fine-u-nut
+
+`{type}{M}`, for example `FUNT10`. Source: MISUMI FA catalog 2019 US, p.1061.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | FUNT (1018 carbon steel), FUNTC (1045 carbon steel, thermal refined), FUNTS (304 stainless steel) | p.1061 material table |
+| M | 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, each in all three types; the pitch follows from M and is not part of the code | p.1061 size table |
+
+Refused: any other M (the refusal names the printed list). `FUNTM10`, `FUNT08`, `FUNT-C-10` and `FUNT10X0.75` are answered with the code they stand for.
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF

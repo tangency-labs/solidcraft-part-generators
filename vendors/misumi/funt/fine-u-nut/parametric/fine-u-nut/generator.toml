@@ -1,0 +1,84 @@
+format = "solidcraft-generator/2"
+id = "fine-u-nut"
+name = "MISUMI FUNT, FUNTC and FUNTS fine U nuts"
+license = "CC0-1.0"
+model = "fine-u-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FUNT", "FUNTC", "FUNTS"] }
+size_code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."45"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.1061"
+status = "needs_review"
+note = "Printed M, D, D1, d, S, H and h, drawn at the nominal values; clamp opening and friction ring are appearance only"
