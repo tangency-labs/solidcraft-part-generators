@@ -1,0 +1,72 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "005a1eab39d2d9f3613f10f4ecf815a7961462d1"
+sources_hash = "sha256:52918e15896fa55588439abb0cc183b03d5d981a8fa2569558bc2f37b1337a18"
+method = "Rendered printed pp.76, 78, 82, 85 and 88 of the pinned PDF and read every cited cell on the page images. Typed the MGN7 to MGN15 block and rail cells of p.88 and the p.85 rows from the images into a separate list and compared it by script with blocks.csv and rails.csv; read caps.csv against p.82 by eye. Judged from the drawings which feature each letter ends at. Measured the p.88 end views (MGN7/9/12 view at size 9, and MGN15) and the MGN15 nipple on the drawing. MGN7 and MGN12 have no end view to their own scale, so their profile rests on the printed cells. No model was built in this review."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "p.78 section 2-4-10 (1), non-interchangeable type: the printed example reads MGN 12 C E 2 R1600 E Z1 P M II + SS/U/EL+RC/-O; every field and its choices (preload ZF, Z0, Z1; precision C, H, P; RC for MGN12 and 15) read on the page image."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "p.85 section 2-4-17, Table 2-4-15, columns MGNR7, 9, 12, 15: P 15, 20, 25, 40; Es 5, 7.5, 10, 15; max. standard length 595 (40), 1195 (60), 1995 (80), 1990 (50); max. length 600, 1200, 2000, 2000. Eq.2.4 is L = (n-1) x P + 2 x E and gives each of the four printed maxima. All cells of rails.csv match."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "p.88 table (1), rows MGN7C to MGN15H: all H, H1, N, W, B, B1, C, L1, L and Mxl cells of blocks.csv match, merged cells included. H ends at the block top, H1 at the block underside, N at the rail side, L1 at the end faces of the steel body, l at the end of the full thread. B + 2 x B1 = W in every row. Measured on the end views: MGN9 W 20, B 15.0, N 5.5, H 10.0, H1 2.0; MGN15 W 32, N 8.5, H 16, H1 4.0. In the MGN15 side view the extension lines of L end at the nipple flange and the screw heads, about 0.5 mm outside each end cap; the model ends the end regions at the printed L."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "p.88 table (1): all WR, HR, D, h, d and bolt cells of rails.csv match for MGN7, 9, 12, 15. Measured on the end views: MGN9 WR 9.0 and HR 6.5, MGN15 WR 15.0; head and base are drawn equally wide, so the box has the right width. The waist in the single groove on each side is drawn at 6.6 of 9 and 11.2 of 15 mm and is not modeled, as declared. h ends at the counterbore floor."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "p.88 table (1): L Max 23.1, 31.4, 29.9, 40.9, 35.1, 45.8, 42.7, 59.4; G 4.5 for MGN15 only (dash for 7, 9, 12); Gn 1.2, 1.4, 2, M3; H2 1.5, 1.8, 2.5, 3. All cells of blocks.csv match. Note 3 defines L Max with screws and seal lips. H2 ends at the axis of the lube hole or nipple, G at the nipple tip from the extension line of L. G is drawn shorter (about 3.6 mm) than printed; the printed 4.5 is used."
+
+[[row]]
+id = 47
+verdict = "agree"
+note = "p.88 table (1), Weight: block 0.010, 0.015, 0.016, 0.026, 0.034, 0.054, 0.059, 0.092 kg; rail 0.22, 0.38, 0.65, 1.06 kg/m. All cells match. No mass is compared, as declared."
+
+[[row]]
+id = 36
+verdict = "corrected"
+note = "p.76 section 2-4-2: the named parts and the lubrication text match. The row said two ball grooves per rail side; the p.76 view and both p.88 end views draw one groove on each side. Changed to one ball groove per rail side, not modeled. No part changes."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "p.88 table (1), Mounting Bolt for Rail: M2x6 (MGN7), M3x8 (MGN9 and 12), M3x10 (MGN15). Matches rails.csv."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "p.82 Table 2-4-9: MGN12 and MGN15, bolt M3, D 6.15, H 1.2; no row for MGN7 or 9. The text says that caps are included with the rail package. D is the widest point of the drawn cap, H its full thickness. caps.csv matches."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "p.88 prints Gn and H2 and draws no depth for the bore. The row claims no source value: 1 mm is a declared approximation without a check."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "p.88 table (1) prints L1 and L; both side views draw the steel body centered between equal end parts, so each end is (L - L1)/2. Derived, as stated."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "p.88 table (1) prints L Max and L, note 3 names the screws and seal lips. The equal split is an assumption and the row says so."
+
+[[row]]
+id = 46
+verdict = "corrected"
+note = "p.88 MGN15 side view, remeasured on the vector drawing: 9.545 pt across the nipple body. The old 4.17 mm used 2.2875 pt/mm, taken from the lower top of the end cap instead of the block top, and 2.270 pt/mm from the chamfered top edge instead of L1. Block top to block underside is 28.34 pt = 12 mm, 2.361 pt/mm, which gives 4.04 mm; the end view gives 4.0 mm across flats. Changed to 4.04. The model still draws 4.17 mm; appearance only, never checked."

@@ -1,6 +1,6 @@
 # HIWIN MG miniature rail sets
 
-Version 0.1.7 draft: MGN7/9/12/15 rails with one to four C or H blocks.
+Version 0.1.8 draft: MGN7/9/12/15 rails with one to four C or H blocks.
 Source: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.78, 79, 81, 82, 85 and 88.
 Every data row in `data/` cites its page. No manufacturer CAD or images are included.
 
@@ -15,8 +15,8 @@ reads the catalog requirements and checks the inserted geometry.
   at B x C, lubrication bores (Gn, H2).
 - Seal lips: a thin body on each end giving the printed L Max. The split is symmetric
   (derived) and the cross section is appearance, approximate.
-- MGN15 grease nipple: printed projection G; its diameter is drawn-only (4.17 mm,
-  measured from the p.88 side view) and appearance, approximate.
+- MGN15 grease nipple: printed projection G; its diameter is drawn-only (4.04 mm,
+  measured from the p.88 side view; the model draws 4.17 mm) and appearance, approximate.
 - Bolt caps (MGN12 and MGN15): printed diameter 6.15 and thickness 1.2, flush with the
   rail top. They have no model-number symbol, so they are an insert option
   (`caps`), not part of the ordering code. The printed cap diameter (6.15) is larger than
