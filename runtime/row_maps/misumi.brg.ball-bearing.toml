@@ -1,0 +1,10 @@
+[[rows]]
+designs = ["ball-bearing", "flange-bearing"]
+data = "bearings.csv"
+codes = ["{key}ZZ", "{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+width = "B"
+flange_d = "D1"
+flange_t = "C"

@@ -68,6 +68,8 @@ jobs:
       - name: Unit tests of the shared runtime (no SolidCraft)
         run: python3 -m unittest discover -s tests
       - run: tools/tables --check
+      - name: Design rows and reader tables against data/ (no SolidCraft)
+        run: tools/row-check
       - run: tools/build-index --check
       - run: tools/workshop --check
       - run: tools/test-workshop

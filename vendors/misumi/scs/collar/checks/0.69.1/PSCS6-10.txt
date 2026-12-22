@@ -5,7 +5,7 @@ PASS      D1                                 spec        20  got    20.0000  +-0
 PASS      d                                  spec       4.5  got     4.5000  +-1e-07  [US332 2019 US p.332] Printed bounds 4.5 to 4.5 mm
 PASS      R                                  spec      3.75  got     3.7500  +-1e-07  [US332 2019 US p.332] Printed bounds 3.75 to 3.75 mm
 PASS      W                                  spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
-PASS      X                                  spec         6  got     6.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 6.0 to 6.0 mm
+PASS      X                                  spec         6  got     6.0000  +-1e-07  [US332 2019 US p.332] Signed: below the bore axis as drawn, a screw above it is negative. Printed bounds 6.0 to 6.0 mm
 PASS      Y                                  spec         4  got     4.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 4.0 to 4.0 mm
 PASS      Z                                  spec      6.25  got     6.0000  +-0.25   [US332 2019 US p.332] Printed bounds 6.0 to 6.5 mm
 PASS      screw axial position               spec         5  got     5.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 5.0 to 5.0 mm

@@ -1,6 +1,6 @@
 """Run the HIWIN code readers (generator.rhai) without SolidCraft, at the current files or at a released commit.
 
-tests/rhai_reader.py plus what the HIWIN readers use on top of it: while, break, -=, replace() on a variable, ceil() and a few conversions.
+tests/rhai_reader.py plus what the HIWIN readers use on top of it: while, break, -=, *=, replace() and make_upper() on a variable, ceil() and a few conversions.
 Anything else still is an error. SolidCraft stays the authority; its spec check reads the codes.txt codes.
 """
 import io
@@ -37,13 +37,13 @@ class Parser(base.Parser):
         except SyntaxError:
             failed, self.at = self.at, start
             target = self.expression()
-            if not self.peek('-='):
+            if not self.peek('-=', '*='):
                 self.at = failed
                 raise
-            self.take('-=')
+            how = self.take('-=', '*=')
             amount = self.expression()
             self.take(';')
-            return ('set', target, '=', ('op', '-', target, amount))
+            return ('set', target, '=', ('op', how[0], target, amount))
 
 
 class Reader(base.Reader):
@@ -83,6 +83,9 @@ class Reader(base.Reader):
             if name == 'replace':           # Rhai changes the variable and returns ()
                 old, new = (self.value(item, scope) for item in node[3])
                 self.assign(target, '=', self.value(target, scope).replace(old, new), scope)
+                return None
+            if name == 'make_upper':        # so does this one
+                self.assign(target, '=', self.value(target, scope).upper(), scope)
                 return None
             if name in METHODS and name not in base.METHODS:
                 self.operations += 1

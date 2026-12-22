@@ -37,6 +37,7 @@ coding agents, and those two files win if they ever disagree.
 ```
 git config core.hooksPath tools/hooks        # once per clone: lint, privacy and commit-scope on every push
 tools/tables <dir>                             # the design tables, from data/
+tools/row-check <dir>                          # every design row against data/; a new parameter needs a line in runtime/row_maps/<id>.toml
 tools/model <dir>                              # build the design(s) from the recipe(s)
 tools/check <dir>                              # a generator change: commit the new checks/<version>/
 tools/proof <code> --public                    # the proof page (stays local) and the drawing-free PROOF-<CODE>.md to commit; its summary goes in the pull request
