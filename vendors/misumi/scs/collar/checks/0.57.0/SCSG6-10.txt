@@ -19,6 +19,10 @@ PASS      t left                             spec       3.3  got     3.3000  +-1
 PASS      t right                            spec       3.3  got     3.3000  +-1e-07  [US337 2019 US p.337] Printed bounds 3.3 to 3.3 mm
 PASS      screw axial position               spec         5  got     5.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 5.0 to 5.0 mm
 PASS      counterbore diameter               spec       7.5  got     7.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 7.5 to 7.5 mm
+PASS      d2 seat walls left                 spec       6.5  got     6.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 6.5 to 6.5 mm
+PASS      d2 seat mouth left                 spec       6.5  got     6.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 6.5 to 6.5 mm
+PASS      d2 seat walls right                spec       6.5  got     6.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 6.5 to 6.5 mm
+PASS      d2 seat mouth right                spec       6.5  got     6.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 6.5 to 6.5 mm
 PASS      chamfer outer bottom radial        spec       0.5  got     0.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 0.5 to 0.5 mm
 PASS      chamfer outer bottom axial         spec       0.5  got     0.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 0.5 to 0.5 mm
 PASS      chamfer outer top radial           spec       0.5  got     0.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 0.5 to 0.5 mm
@@ -34,4 +38,4 @@ GAP       surface roughness, unmarked faces  spec     25 um  got          -     
 PASS      inserted closed bodies             spec         1  got          1           [US337 2019 US p.337]
 PASS      slit walls clamp side              spec       yes  got        yes           [US337 2019 US p.337]
 PASS      slit walls relief side             spec       yes  got        yes           [US337 2019 US p.337]
-32/32 passed, 3 declared gaps (GAP rows: shown, not counted)
+36/36 passed, 3 declared gaps (GAP rows: shown, not counted)

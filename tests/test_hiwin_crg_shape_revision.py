@@ -36,7 +36,7 @@ class SavedParts(unittest.TestCase):
                 name = command['params'].get('name') if command['command'] == 'parameters.add' else None
                 if name in FORMULA_BEFORE:
                     command['params']['expression'] = FORMULA_BEFORE[name]
-            self.assertEqual(rev.digest(rev.released(commands, last, more=('foot_z',))), digest, design)
+            self.assertEqual(rev.digest(rev.released(commands, last, new_parameters=('foot_z',))), digest, design)
 
     def test_only_the_center_pockets_are_added_after_the_rows(self):
         for design, (last, _) in RELEASED.items():

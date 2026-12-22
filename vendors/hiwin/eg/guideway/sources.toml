@@ -51,7 +51,7 @@ source = ["S15"]
 source_text = "S15 p.57 \"Mxl\", \"T\""
 page = "p.57 \"Mxl\", \"T\""
 status = "published"
-note = "published; the tapped depth is l of Mxl. T is a side-face datum: in the p.57 front view its dimension line ends at the small ledge on the left side face (8.0 mm below the top at size 25). The recipe scales the ledge height from size 25 with H-H1, so it does not follow the printed T at sizes 20, 30 and 35"
+note = "published; the tapped depth is l of Mxl. T is a side-face datum: in the p.57 front view its dimension line ends at the small ledge on the left side face (8.0 mm below the top at size 25). The recipe scales the ledge height from size 25 with H-H1, so at sizes 20, 30 and 35 the ledge lies 6.8, 9.9 and 11.4 mm below the top where the table prints T as 7.5, 9 and 10. The printed value is the right one; the ledge is appearance, approximate, is left as it is, and T stays a declared gap in the check"
 
 [[dimension]]
 id = 1204
@@ -71,7 +71,7 @@ source = ["S15"]
 source_text = "S15 p.58 \"M\", \"T\", \"T1\""
 page = "p.58 \"M\", \"T\", \"T1\""
 status = "published"
-note = "published; the p.58 front view draws the tapped hole through the flange to T1 (10.0 mm at size 25), and T ends at the small ledge on the left side face (7.5 mm), so T is not the thread length. Open defect: the reader and the checker still use T as the tapped depth, which makes the hole 2 mm (sizes 15 and 20), 2.5 mm (25) or 3 mm (30 and 35) too short"
+note = "published; the p.58 front view draws the tapped hole through the flange to T1 (10.0 mm at size 25), and T ends at the small ledge on the left side face (7.5 mm), so T is not the thread length. Shape revision 2 taps the hole through the flange to T1 and the check measures it. Revision 1, the released shape, stopped at T: 2 mm (sizes 15 and 20), 2.5 mm (25) or 3 mm (30 and 35) too short, with solid steel between T and T1. The thread lines end at T1 in the front view and in both side views (12.77 pt below the top at 1.2773 pt/mm, W = 73)"
 
 [[dimension]]
 id = 1206
@@ -262,7 +262,7 @@ source = ["S15"]
 source_text = "S15 printed p.58 end view, WR and HR calibration"
 page = "p.58 table (2) and end view"
 status = "measured"
-note = "Vector vertices and four chords per cubic; independent printed WR=23 and HR=18 axes. Reading uncertainty is half the 0.5 pt stroke at the larger axis scale. Other sizes scale to their printed WR and HR. Profile geometry is appearance only and never a dimension check. The p.58 view is drawn at size 25: W, H, T, T1, N and WR all measure as printed at one scale. The rail line above H1 is the inner edge of the seal lip, which hides the rail: it gives a head 22.8 mm wide, 0.2 mm less than WR, and a top 0.1 mm low before scaling. The free rail in Table 2-2-2 on p.46 has the 20 x 15.5 proportions of size 20, with base and head both at WR and a waist of 0.750 WR, where this profile has 0.713 WR."
+note = "Vector vertices and four chords per cubic; independent printed WR=23 and HR=18 axes. Reading uncertainty is half the 0.5 pt stroke at the larger axis scale. Other sizes scale to their printed WR and HR. Profile geometry is appearance only and never a dimension check. The p.58 view is drawn at size 25: W, H, T, T1, N and WR all measure as printed at one scale. The rail line above H1 is the inner edge of the seal lip, which hides the rail: it gives a head 22.8 mm wide, 0.2 mm less than WR, and a top 0.1 mm low before scaling. The free rail in Table 2-2-2 on p.46 has the 20 x 15.5 proportions of size 20, with base and head both at WR and a waist of 0.750 WR, where this profile has 0.713 WR. From shape revision 2 on the size-20 rail has the p.46 waist (row 1226)."
 
 [[dimension]]
 id = 1224
@@ -283,3 +283,23 @@ source_text = "S15 printed p.58 rail end and p.59 EGW-B front section"
 page = "pp.58,59 front sections"
 status = "measured"
 note = "Rail relief endpoints (106.4175,401.4385), (107.0565,400.7995), (113.4422,400.7995), (114.0812,401.4385) pt; normalize to WR=23 and HR=18 using envelope 95.5622..124.9365 and 378.5772..401.4381. EGW lower chamfer (103.9705,381.5512) to (106.2795,383.3232); right top chamfer (183.0364,349.926) to (184.3244,351.2141). Drawn-only appearance; printed W, H, H1 and T1 remain exact."
+
+[[dimension]]
+id = 1226
+item = "Rail waist at size 20: 15.0 mm (appearance, approximate)"
+value = "data/rail_waist.csv; shape revision 2"
+source = ["S15"]
+source_text = "S15 printed p.46 Table 2-2-2, mounting from top, free rail end view"
+page = "p.46 Table 2-2-2"
+status = "measured"
+note = "Measured from the drawing; not a printed dimension. The view is at size 20: with WR = 20 as the scale (78.05 pt, 3.9025 pt/mm), HR measures 15.50, D 9.50, h 8.50 and d 6.00 mm, all as printed on p.57. The waist lines at x = 143.48 and 202.02 pt are 58.54 pt apart, 15.00 mm; half a 0.5 pt stroke on each side is 0.13 mm. The scaled p.58 profile gave 14.26 mm. Only the waist is taken from p.46: the drawn head there is a full WR wide, where the p.58 profile behind the seal lip is 0.2 mm narrower at size 25. No rail is drawn free at the other sizes, so they keep the p.58 profile."
+
+[[dimension]]
+id = 1227
+item = "Clearance pocket below the tapped holes of EGW-SA / EGW-CA: 1.375 M in diameter, from T1 through the bottom (appearance, approximate)"
+value = "data/params.csv thread_pocket; shape revision 2"
+source = ["S15"]
+source_text = "S15 printed p.58 side views and front view"
+page = "p.58 side views and front view"
+status = "measured"
+note = "Measured from the drawing; not a printed dimension. At size 25 the pocket outline in the side view starts at the flange underside 14.03 pt wide (276.83 to 290.86 pt), 10.98 mm at 1.2773 pt/mm, centered on the M8 hole; in the front view its hidden wall lies 7.02 pt, 5.50 mm, inside the hole axis. That is 11/8 of the thread diameter, and other sizes scale with M. The side view narrows towards the bottom; the recipe cuts a plain cylinder. Without the pocket the flange shoulder would close the hole at T1."

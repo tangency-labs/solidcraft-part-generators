@@ -1,0 +1,182 @@
+format = "solidcraft-generator/2"
+id = "block-single"
+name = "MISUMI bottom mount bearings with housing"
+license = "CC0-1.0"
+model = "block-single.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BGBKB", "BGBK", "BGBKA", "BGBKSA", "BGBKS", "BGBFB", "BGBF", "BGBFA", "BGBFSA", "BGBFS"] }
+bearing = { type = "choice", values = ["623", "624", "605", "625", "606", "626", "608", "628", "6900", "6000", "6200", "6901", "6001", "6201", "6902", "6002", "6202", "6903", "6003", "6203", "6904", "6004", "6204", "6005", "6205", "6006", "6206"] }
+seal = { type = "choice", values = ["ZZ", "VV", "DD"] }
+height = { type = "int", min = 0, max = 999 }
+alteration = { type = "choice", values = ["KKC", "NA", "KCC"] }
+second = { type = "choice", values = ["KKC", "NA", "KCC"] }
+joined = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{bearing}{seal}\-{height}[\-{alteration}][\-{second}]'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when one hyphen is missing
+pattern = '{part_type}{joined}'
+
+[rows."B623"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B624"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B605"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B625"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B606"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B626"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B608"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B628"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6900"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6000"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6200"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6901"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6001"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6201"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6902"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6002"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6202"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6903"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6003"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6203"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6904"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6004"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6204"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6005"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6205"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6006"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"
+
+[rows."B6206"]
+source = "S1"
+page = "2019 US p.1004"
+status = "needs_review"
+note = "Printed d, D, dh, B, H, L, L1, T, M, M x 1.5 and the 2 mm shoulder; retaining ring, groove and bearing details are appearance"

@@ -1,0 +1,96 @@
+key,family,tolerance,material,finish,modeled,source,page,status
+SFAG,G,g6,52100 bearing steel,none,1,S246,246,published
+SSFAG,G,g6,440C stainless steel equivalent,none,1,S246,246,published
+PSFAG,G,g6,52100 bearing steel,hard chrome,1,S246,246,published
+PSSFAG,G,g6,440C stainless steel equivalent,hard chrome,1,S246,246,published
+RSFAG,G,g6,52100 bearing steel,low temperature black chrome,1,S246,246,published
+SFUG,G,h5,52100 bearing steel,none,1,S246,246,published
+SSFUG,G,h5,440C stainless steel equivalent,none,1,S246,246,published
+PSFUG,G,h5,52100 bearing steel,hard chrome,1,S246,246,published
+PSSFUG,G,h5,440C stainless steel equivalent,hard chrome,1,S246,246,published
+PSFGG,G,f8,1045 carbon steel equivalent,hard chrome,1,S246,246,published
+PSSFGG,G,f8,304 stainless steel,hard chrome,1,S246,246,published
+VFAG,G,g6,52100 bearing steel,none,0,S246,246,published
+VSFAG,G,g6,440C stainless steel equivalent,none,0,S246,246,published
+VPFAG,G,g6,52100 bearing steel,hard chrome,0,S246,246,published
+VPSFAG,G,g6,440C stainless steel equivalent,hard chrome,0,S246,246,published
+VRAG,G,g6,52100 bearing steel,low temperature black chrome,0,S246,246,published
+VSRAG,G,g6,440C stainless steel equivalent,hard chrome,0,S246,246,published
+SFAC,C,g6,52100 bearing steel,none,1,S246,246,published
+SSFAC,C,g6,440C stainless steel equivalent,none,1,S246,246,published
+PSFAC,C,g6,52100 bearing steel,hard chrome,1,S246,246,published
+PSSFAC,C,g6,440C stainless steel equivalent,hard chrome,1,S246,246,published
+RSFAC,C,g6,52100 bearing steel,low temperature black chrome,1,S246,246,published
+SFCU,C,h5,52100 bearing steel,none,1,S246,246,published
+SSFCU,C,h5,440C stainless steel equivalent,none,1,S246,246,published
+PSFCU,C,h5,52100 bearing steel,hard chrome,1,S246,246,published
+PSSFCU,C,h5,440C stainless steel equivalent,hard chrome,1,S246,246,published
+PSCGC,C,f8,1045 carbon steel equivalent,hard chrome,1,S246,246,published
+PSSCGC,C,f8,304 stainless steel,hard chrome,1,S246,246,published
+SFAH,H,g6,52100 bearing steel,none,1,S250,250,published
+SSFAH,H,g6,440C stainless steel equivalent,none,1,S250,250,published
+PSFAH,H,g6,52100 bearing steel,hard chrome,1,S250,250,published
+PSSFAH,H,g6,440C stainless steel equivalent,hard chrome,1,S250,250,published
+RSFAH,H,g6,52100 bearing steel,low temperature black chrome,1,S250,250,published
+SFUH,H,h5,52100 bearing steel,none,1,S250,250,published
+SSFUH,H,h5,440C stainless steel equivalent,none,1,S250,250,published
+PSFUH,H,h5,52100 bearing steel,hard chrome,1,S250,250,published
+PSSFUH,H,h5,440C stainless steel equivalent,hard chrome,1,S250,250,published
+PSFGH,H,f8,1045 carbon steel equivalent,hard chrome,1,S250,250,published
+PSSFGH,H,f8,304 stainless steel,hard chrome,1,S250,250,published
+VFAH,H,g6,52100 bearing steel,none,0,S250,250,published
+VSFAH,H,g6,440C stainless steel equivalent,none,0,S250,250,published
+VPFAH,H,g6,52100 bearing steel,hard chrome,0,S250,250,published
+VPSFAH,H,g6,440C stainless steel equivalent,hard chrome,0,S250,250,published
+VRAH,H,g6,52100 bearing steel,low temperature black chrome,0,S250,250,published
+VSRAH,H,g6,440C stainless steel equivalent,hard chrome,0,S250,250,published
+SFAJ,J,g6,52100 bearing steel,none,1,S250,250,published
+SSFAJ,J,g6,440C stainless steel equivalent,none,1,S250,250,published
+PSFAJ,J,g6,52100 bearing steel,hard chrome,1,S250,250,published
+PSSFAJ,J,g6,440C stainless steel equivalent,hard chrome,1,S250,250,published
+RSFAJ,J,g6,52100 bearing steel,low temperature black chrome,1,S250,250,published
+SFUJ,J,h5,52100 bearing steel,none,1,S250,250,published
+SSFUJ,J,h5,440C stainless steel equivalent,none,1,S250,250,published
+PSFUJ,J,h5,52100 bearing steel,hard chrome,1,S250,250,published
+PSSFUJ,J,h5,440C stainless steel equivalent,hard chrome,1,S250,250,published
+PSFGJ,J,f8,1045 carbon steel equivalent,hard chrome,1,S250,250,published
+PSSFGJ,J,f8,304 stainless steel,hard chrome,1,S250,250,published
+SFAA,A,g6,52100 bearing steel,none,1,S254,254,published
+SSFAA,A,g6,440C stainless steel equivalent,none,1,S254,254,published
+PSFAA,A,g6,52100 bearing steel,hard chrome,1,S254,254,published
+PSSFAA,A,g6,440C stainless steel equivalent,hard chrome,1,S254,254,published
+RSFAA,A,g6,52100 bearing steel,low temperature black chrome,1,S254,254,published
+SFUE,A,h5,52100 bearing steel,none,1,S254,254,published
+SSFUE,A,h5,440C stainless steel equivalent,none,1,S254,254,published
+PSFUE,A,h5,52100 bearing steel,hard chrome,1,S254,254,published
+PSSFUE,A,h5,440C stainless steel equivalent,hard chrome,1,S254,254,published
+PSFGA,A,f8,1045 carbon steel equivalent,hard chrome,1,S254,254,published
+PSSFGA,A,f8,304 stainless steel,hard chrome,1,S254,254,published
+VFAA,A,g6,52100 bearing steel,none,0,S254,254,published
+VSFAA,A,g6,440C stainless steel equivalent,none,0,S254,254,published
+VPFAA,A,g6,52100 bearing steel,hard chrome,0,S254,254,published
+VPSFAA,A,g6,440C stainless steel equivalent,hard chrome,0,S254,254,published
+VRAA,A,g6,52100 bearing steel,low temperature black chrome,0,S254,254,published
+VSRAA,A,g6,440C stainless steel equivalent,low temperature black chrome,0,S254,254,published
+SFNA,NA,g6,52100 bearing steel,none,1,S254,254,published
+SSFNA,NA,g6,440C stainless steel equivalent,none,1,S254,254,published
+PSFNA,NA,g6,52100 bearing steel,hard chrome,1,S254,254,published
+PSSFNA,NA,g6,440C stainless steel equivalent,hard chrome,1,S254,254,published
+RSFNA,NA,g6,52100 bearing steel,low temperature black chrome,1,S254,254,published
+SFEU,NA,h5,52100 bearing steel,none,1,S254,254,published
+SSFEU,NA,h5,440C stainless steel equivalent,none,1,S254,254,published
+PSFEU,NA,h5,52100 bearing steel,hard chrome,1,S254,254,published
+PSSFEU,NA,h5,440C stainless steel equivalent,hard chrome,1,S254,254,published
+PSNGA,NA,f8,1045 carbon steel equivalent,hard chrome,1,S254,254,published
+PSSNGA,NA,f8,304 stainless steel,hard chrome,1,S254,254,published
+SFAR,R,g6,52100 bearing steel,none,1,S272,272,published
+SSFAR,R,g6,440C stainless steel equivalent,none,1,S272,272,published
+PSFAR,R,g6,52100 bearing steel,hard chrome,1,S272,272,published
+PSSFAR,R,g6,440C stainless steel equivalent,hard chrome,1,S272,272,published
+RSFAR,R,g6,52100 bearing steel,low temperature black chrome,1,S272,272,published
+SFUR,R,h5,52100 bearing steel,none,1,S272,272,published
+SSFUR,R,h5,440C stainless steel equivalent,none,1,S272,272,published
+PSFUR,R,h5,52100 bearing steel,hard chrome,1,S272,272,published
+PSSFUR,R,h5,440C stainless steel equivalent,hard chrome,1,S272,272,published
+PSFGR,R,f8,1045 carbon steel equivalent,hard chrome,1,S272,272,published
+PSSFGR,R,f8,304 stainless steel,hard chrome,1,S272,272,published

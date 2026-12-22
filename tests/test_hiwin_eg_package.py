@@ -100,7 +100,7 @@ class EgPackage(unittest.TestCase):
                         self.assertIn(prefix, ('param', 'suppress'))
                         self.assertIn(target, parameters if prefix == 'param' else features)
                 elif kind == 'config.activate':
-                    self.assertIn(params['name'], rows)
+                    self.assertIn(params['row'], rows)
                 elif kind == 'config.column':
                     target = params['target']
                     self.assertIn(target, parameters | features)
@@ -141,7 +141,7 @@ class EgPackage(unittest.TestCase):
             commands = json.loads(path.read_text())['commands']
             declared = {c['params']['name'] for c in commands
                         if c['command'] == 'parameters.add'}
-            units = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad'}
+            units = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad', 'if', 'ge'}       # and the two functions of a shape revision
             self.assertFalse(declared & units)
             for command in commands:
                 kind = command['command']

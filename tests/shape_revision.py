@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 _IF = re.compile(r"if\(ge\(shape_revision, (\d+)\), (-?[0-9.]+(?:e-?\d+)?) mm, (-?[0-9.]+(?:e-?\d+)?) mm\)")
 
-_IF_ANY = re.compile(r"if\(ge\(shape_revision, (\d+)\), ([^,]+), ([^,]+)\)")            # expressions over other parameters, without a comma
+_IF_EXPRESSION = re.compile(r"if\(ge\(shape_revision, (\d+)\), ([^,]+), ([^,]+)\)")      # expressions over other parameters, without a comma of their own
 
 
 def commands(package):
@@ -18,7 +18,7 @@ def _value(v, revision):
         m = _IF.fullmatch(v)
         if m:
             return float(m.group(2 if revision >= int(m.group(1)) else 3))
-        m = _IF_ANY.fullmatch(v)
+        m = _IF_EXPRESSION.fullmatch(v)
         if m:
             return m.group(2 if revision >= int(m.group(1)) else 3)
         assert "shape_revision" not in v or v == "shape_revision", f"unknown form of an expression over shape_revision: {v}"
@@ -31,7 +31,7 @@ def _value(v, revision):
 
 
 def at(cmds, revision):
-    """The commands with every `if(ge(shape_revision, N), new, released)` replaced by its number at `revision`; rules are left as they are."""
+    """The commands with every `if(ge(shape_revision, N), new, released)` replaced by what it is at `revision`; rules are left as they are."""
     return [c if c["command"] == "config.rule" else _value(copy.deepcopy(c), revision) for c in cmds]
 
 
@@ -41,11 +41,11 @@ def added(cmds, last_row):
     return cmds[i + 1:]
 
 
-def released(cmds, last_row, more=()):
-    """What a saved part gets: revision 1, without the parameter itself (and `more`, parameters only a later revision uses) and without the commands
-    added after the last released row."""
+def released(cmds, last_row, new_parameters=()):
+    """What a saved part gets: revision 1, without the parameter itself, without `new_parameters` (others that came with a revision and that
+    revision 1 must not read) and without the commands added after the last released row."""
     n = len(cmds) - len(added(cmds, last_row))
-    return [c for c in at(cmds[:n], 1) if not (c["command"] == "parameters.add" and c["params"]["name"] in ("shape_revision", *more))]
+    return [c for c in at(cmds[:n], 1) if not (c["command"] == "parameters.add" and c["params"]["name"] in ("shape_revision", *new_parameters))]
 
 
 def digest(cmds):

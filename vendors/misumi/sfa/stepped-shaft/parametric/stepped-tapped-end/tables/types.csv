@@ -1,0 +1,29 @@
+key,family,tolerance,material,finish,modeled,page
+SFAA,A,g6,52100 bearing steel,none,1,254
+SSFAA,A,g6,440C stainless steel equivalent,none,1,254
+PSFAA,A,g6,52100 bearing steel,hard chrome,1,254
+PSSFAA,A,g6,440C stainless steel equivalent,hard chrome,1,254
+RSFAA,A,g6,52100 bearing steel,low temperature black chrome,1,254
+SFUE,A,h5,52100 bearing steel,none,1,254
+SSFUE,A,h5,440C stainless steel equivalent,none,1,254
+PSFUE,A,h5,52100 bearing steel,hard chrome,1,254
+PSSFUE,A,h5,440C stainless steel equivalent,hard chrome,1,254
+PSFGA,A,f8,1045 carbon steel equivalent,hard chrome,1,254
+PSSFGA,A,f8,304 stainless steel,hard chrome,1,254
+VFAA,A,g6,52100 bearing steel,none,0,254
+VSFAA,A,g6,440C stainless steel equivalent,none,0,254
+VPFAA,A,g6,52100 bearing steel,hard chrome,0,254
+VPSFAA,A,g6,440C stainless steel equivalent,hard chrome,0,254
+VRAA,A,g6,52100 bearing steel,low temperature black chrome,0,254
+VSRAA,A,g6,440C stainless steel equivalent,low temperature black chrome,0,254
+SFNA,NA,g6,52100 bearing steel,none,1,254
+SSFNA,NA,g6,440C stainless steel equivalent,none,1,254
+PSFNA,NA,g6,52100 bearing steel,hard chrome,1,254
+PSSFNA,NA,g6,440C stainless steel equivalent,hard chrome,1,254
+RSFNA,NA,g6,52100 bearing steel,low temperature black chrome,1,254
+SFEU,NA,h5,52100 bearing steel,none,1,254
+SSFEU,NA,h5,440C stainless steel equivalent,none,1,254
+PSFEU,NA,h5,52100 bearing steel,hard chrome,1,254
+PSSFEU,NA,h5,440C stainless steel equivalent,hard chrome,1,254
+PSNGA,NA,f8,1045 carbon steel equivalent,hard chrome,1,254
+PSSNGA,NA,f8,304 stainless steel,hard chrome,1,254
