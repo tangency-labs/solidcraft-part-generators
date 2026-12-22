@@ -31,6 +31,10 @@ PSSFGG12-25-F25-P10-M4
 SFAG50-250-F40-P47-M20
 SFAG50-250-F40-P47-M30
 SFAG30-1498-F2-P27-M24
+# A long F step: the left thread still starts at the shaft end (below, above and far above F = 100 + M x 1.25)
+SFAG50-400-F112-P40-M10
+SFAG50-400-F150-P40-M10
+SFAG50-400-F188-P47-M10
 
 # One end stepped, p.246
 SFAC20-500-F25-P16

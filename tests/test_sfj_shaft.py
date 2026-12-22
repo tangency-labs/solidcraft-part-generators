@@ -1270,7 +1270,8 @@ class DepthAndThreadProbeTests(unittest.TestCase):
                 params = command['params']
                 left = params['name'].startswith('TapL')
                 with self.subTest(design=name, feature=params['name']):
-                    self.assertEqual(params['from'][0], (-100 if left else 1700) if name == 'end-stepped-shaft' else (0 if left else 1600))
+                    # `from` lies past the longest shaft; the face point sits 0.5 inside the seed bore.
+                    self.assertEqual(params['from'][0], (-1700 if left else 1700) if name == 'end-stepped-shaft' else (0 if left else 1600))
                     seed = (-100 if left else 1700) if name == 'end-stepped-shaft' else (0 if left else 1600)
                     self.assertEqual(params['faces'][0]['point'][0], seed + (.5 if left else -.5))
                     self.assertTrue(all(isinstance(v, (int, float)) for v in params['faces'][0]['point']))
