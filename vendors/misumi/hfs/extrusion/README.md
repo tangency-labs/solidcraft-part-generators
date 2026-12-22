@@ -524,6 +524,9 @@ Shape corrections (0.20.0): new 6 series parts have the slot-floor groove the 20
 30300 (revision 2 below). `HFSR5-2020` takes end tapping: M4 depth 12 in its O3.3 bore (2014 p.2-757). The wrench hole table's 25 mm row is 12.5 / 25 / 25
 (2014 p.2-759); those holes are not offered, so no part changes.
 
+Checker (0.20.1): every wall, chamber, core and web the catalog prints a number for has its own row in the spec check, measured between the two faces its
+dimension ends at (`PRINTED_WALLS` in `src/check.py`). No part changes.
+
 ## Shape revisions
 
 A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape
