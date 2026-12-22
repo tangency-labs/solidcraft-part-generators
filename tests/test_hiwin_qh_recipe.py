@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GEN = ROOT / 'vendors/hiwin/qh/guideway'
 DESIGN = GEN / 'parametric/qh-guideway'
 sys.path.insert(0, str(ROOT))
+from tests.shape_revision import at
 PACKAGE = '_qh_recipe_test'
 pkg = types.ModuleType(PACKAGE)
 pkg.__path__ = [str(GEN / 'src')]
@@ -42,7 +43,8 @@ check = load('check')
 tables = load('tables')
 proof = load('proof')
 
-COMMANDS = json.loads((DESIGN/'qh-guideway.recipe.json').read_text())['commands']
+# The newest shape; tests/test_hiwin_qh_shape_revision.py holds the released one.
+COMMANDS = at(json.loads((DESIGN/'qh-guideway.recipe.json').read_text())['commands'], 2)
 CODES = [line.strip() for line in (GEN/'codes.txt').read_text().splitlines()
          if line.strip() and not line.startswith('#')]
 VALID = [c for c in CODES if not c.startswith('!')]
@@ -399,8 +401,11 @@ class ConfigurationTests(unittest.TestCase):
                 self.assertEqual(list(csv.reader(stream)), expected, name)
 
 
-def ideal(part):
-    """Measurement replies of a part built exactly to the recipe, for the checker."""
+def ideal(part, side=-1):
+    """Measurement replies of a part built exactly to the recipe, for the checker.
+
+    `side` is the Y sign of the face with the side ports: -1 drawn, +1 as first released.
+    """
     p = params(part)
     bodies, faces = [], {}
 
@@ -408,8 +413,8 @@ def ideal(part):
         bodies.append(dict(name=name, closed=True, bbox=dict(min=list(lo), max=list(hi))))
         faces[name] = []
 
-    def cylinder(name, axis, origin, diameter):
-        faces[name].append(dict(cylinder=dict(axis=axis, origin=origin, radius=diameter/2)))
+    def cylinder(name, axis, origin, diameter, **more):
+        faces[name].append(dict(cylinder=dict(axis=axis, origin=origin, radius=diameter/2), **more))
 
     def plane(name, normal, point):
         faces[name].append(dict(plane_normal=[0, 0, normal], point=point))
@@ -452,7 +457,9 @@ def ideal(part):
             body(seal, (x+min(sign*(outer-p['seal_t']), sign*outer), -p['cap_half'], p['h1']),
                  (x+max(sign*(outer-p['seal_t']), sign*outer), p['cap_half'], p['cap_top']))
             cylinder(cap, [0, 0, 1], [x+sign*(p['hole_c']/2+p['k1']), 0, 0], p['port_d'])
-            cylinder(cap, [0, 1, 0], [x+sign*(p['l1']/2+p['k2']), 0, p['side_z']], p['side_d'])
+            at_x = x+sign*(p['l1']/2+p['k2'])
+            cylinder(cap, [0, 1, 0], [at_x, 0, p['side_z']], p['side_d'],
+                     centroid=[at_x, side*(p['cap_half']-1), p['side_z']])
         nipple, face, r = names['nipple'], x-p['l_over']/2, p['nipple_d']/2
         body(nipple, (face-p['g_len'], -r, p['nipple_z']-r), (face, r, p['nipple_z']+r))
         cylinder(nipple, [1, 0, 0], [0, 0, p['nipple_z']], p['nipple_d'])
