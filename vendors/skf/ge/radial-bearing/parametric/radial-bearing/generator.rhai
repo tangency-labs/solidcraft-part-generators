@@ -20,7 +20,7 @@ fn resolve(fields) {
     }
     let page = table("types", suffix, "page").to_string();
     let desc = "SKF " + key + " " + table("types", suffix, "name").to_string() + ", catalog p." + page;
-    desc += ". Printed d, D, B and C; inner ring and outer ring as separate bodies. The ball diameter dk is not printed, so the sphere is appearance, approximate. https://www.skf.com Not made, endorsed or checked by SKF.";
+    desc += ". Printed d, D, B, C and ball diameter dk; inner ring and outer ring as separate bodies. https://www.skf.com Not made, endorsed or checked by SKF.";
     let params = #{ suffix: suffix, size: size };
     let props = #{ part_number: key, sliding_pair: table("types", suffix, "sliding_pair"), description: desc };
     #{ configuration: key, parameters: params, properties: props }

@@ -46,4 +46,6 @@ edition MISUMI serves as a text PDF; its current product pages are script-render
 - **0.1.2, changed:** a code that lacks one hyphen is refused with the code it stands for (`GBN1882GT-60: did you mean GBN188-2GT-60?`), in the same
   words from SolidCraft and the checker. No accepted code changed.
 
+- **0.1.3, changed:** the part number example is cited to p.1431, where it is printed. No part or accepted code changed.
+
 Not made, endorsed or checked by MISUMI.

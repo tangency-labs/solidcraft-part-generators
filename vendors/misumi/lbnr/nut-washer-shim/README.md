@@ -58,4 +58,7 @@ MISUMI serves as a text PDF; its current product pages are script-rendered witho
 - **0.1.2, changed:** a code that lacks one hyphen is refused with the code it stands for (`CIMRS36-0.5: did you mean CIMRS3-6-0.5?`), in the same
   words from SolidCraft and the checker. No accepted code changed.
 
+- **0.1.3, changed:** the SPWF washers no longer state JIS B 1256, which the page prints for PWF only; the list of nut sizes left out gives
+  the right reason for each. No shape or accepted code changed.
+
 Not made, endorsed or checked by MISUMI.

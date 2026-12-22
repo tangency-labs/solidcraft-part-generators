@@ -89,7 +89,7 @@ source = ["S1", "S2"]
 source_text = "notes 3, 4 and 8"
 page = "notes"
 status = "published"
-note = "Stated in the part description; not modeled."
+note = "Not modeled. The part description states the rail material only."
 
 [[dimension]]
 id = 7

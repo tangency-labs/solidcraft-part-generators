@@ -65,13 +65,16 @@ def measurement(part):
     """What inspect.measure and model.faces report for a screw built to `part`'s numbers."""
     a = part.A_max
     flat = part.part_type in ('FB', 'SFB', 'PACK-SFB')
-    tip = part.length - part.B if flat else part.length
+    tip = part.length - part.E if flat else part.length
+    depth = part.C_min or .6 * part.E
     faces = [{'cylinder': {'radius': part.size / 2, 'origin': [0, 0, 0], 'axis': [1, 0, 0]}}]
     for k in range(6):
         angle = math.radians(60 * k + 30)
         faces.append({'plane_normal': [0, math.cos(angle), math.sin(angle)],
-                      'centroid': [-part.B / 2, part.E / 2 * math.cos(angle), part.E / 2 * math.sin(angle)]})
-    body = {'closed': True, 'bbox': {'min': [-part.B, -a / 2, -a / 2], 'max': [tip, a / 2, a / 2]}}
+                      'centroid': [-part.E + depth / 2, part.B / 2 * math.cos(angle), part.B / 2 * math.sin(angle)]})
+    for x in [-part.E, -part.E + depth, tip] + ([] if flat else [0]):      # head top, socket floor, tip, seat
+        faces.append({'plane_normal': [1, 0, 0], 'centroid': [x, 0, 0]})
+    body = {'closed': True, 'bbox': {'min': [-part.E, -a / 2, -a / 2], 'max': [tip, a / 2, a / 2]}}
     return {'bodies': [body]}, faces
 
 
@@ -90,6 +93,31 @@ class PrintedValues(unittest.TestCase):
             row = cat.SCREWS[key]
             self.assertEqual((row['A_min'], row['A_max'], row['E'], row['B']), values, key)
         self.assertEqual({k for k, r in cat.SCREWS.items() if r['E_kind'] == 'max'}, {'SFB3', 'SFB4', 'SFB5', 'PACKSFB2'})
+
+    def test_minimum_socket_depth(self):
+        """p.2388 prints C (Min.) for BCB only."""
+        self.assertEqual({k: r['C_min'] for k, r in cat.SCREWS.items() if r['C_min']},
+                         {'BCB3': 1.04, 'BCB4': 1.3, 'BCB5': 1.56, 'BCB6': 2.08, 'BCB8': 2.6})
+
+    def test_the_letters_make_a_plausible_screw(self):
+        """Known without the page: a socket head is as high as the thread is thick, a socket is narrower than that and leaves a wall."""
+        for key, row in cat.SCREWS.items():
+            self.assertLess(row['B'], .75 * row['A_min'], key)
+            if row['part_type'] == 'CB':
+                self.assertEqual(row['E'], row['size'], key)
+                self.assertLess(row['B'], row['E'], key)
+
+    def test_sources_name_the_letters_as_drawn(self):
+        """p.2378, 2388, 2389 and 2390 draw E as the head height and B as the hex socket across flats."""
+        import tomllib
+        items = {d['id']: d['item'] for d in tomllib.loads((GEN / 'sources.toml').read_text())['dimension']}
+        for key in (1, 4, 7, 10):
+            self.assertIn('head height E', items[key])
+            self.assertIn('hex socket width across flats B', items[key])
+
+    def test_strength_class_has_its_printed_range(self):
+        """p.2378 prints strength class 12.9 for M3 to M12 only, so CB2 must not state a plain 12.9."""
+        self.assertEqual(cat.parse('CB2-8').strength_class, '12.9 (M3 to M12)')
 
     def test_length_lists(self):
         lengths = lambda key: [int(x) for x in cat.SCREWS[key]['lengths'].split('|')]
@@ -133,11 +161,29 @@ class SpecCheck(unittest.TestCase):
             failed = [r for r in rows.rows if r[0] is False]
             self.assertEqual(failed, [], code)
 
+    def test_head_height_and_socket_swapped_is_caught(self):
+        """Versions up to 0.1.3 drew B as the head height and E as the socket: every size must fail now."""
+        check = load_check()
+        for row in cat.SCREWS.values():
+            part = cat.parse(f"{row['part_type']}{row['size']}-{row['lengths'].split('|')[-1]}")
+            self.assertEqual([r for r in check.evaluate(part, *measurement(part)).rows if r[0] is False], [], row['key'])
+            swapped = dataclasses.replace(part, E=part.B, B=part.E)
+            failed = [r[1] for r in check.evaluate(part, *measurement(swapped)).rows if r[0] is False]
+            self.assertIn('E head height', failed, row['key'])
+            self.assertIn('B across flats 0', failed, row['key'])
+
+    def test_a_shallow_button_head_socket_is_caught(self):
+        check = load_check()
+        part = cat.parse('BCB6-20')
+        shallow = dataclasses.replace(part, C_min=.6 * part.E)
+        failed = [r[1] for r in check.evaluate(part, *measurement(shallow)).rows if r[0] is False]
+        self.assertEqual(failed, ['C socket depth at least the printed minimum'])
+
     def test_a_wrong_value_is_caught(self):
         """A screw built to a deliberately wrong table value fails the check against the printed value."""
         check = load_check()
         part = cat.parse('CB3-12')
-        for field, wrong in (('B', 3.0), ('A_max', 6.0), ('E', 2.5), ('size', 4), ('length', 14)):
+        for field, wrong in (('B', 3.0), ('A_max', 6.0), ('E', 2.5), ('E', 3.5), ('size', 4), ('length', 14)):
             bad = dataclasses.replace(part, **{field: wrong, **({'A_min': wrong} if field == 'A_max' else {})})
             rows = check.evaluate(part, *measurement(bad))
             self.assertTrue([r for r in rows.rows if r[0] is False], field)
@@ -161,16 +207,37 @@ class Recipes(unittest.TestCase):
         data = list(csv.DictReader((GEN / 'data/screws.csv').open()))
         for design, types in DESIGNS.items():
             rows = self.rows(design)
-            want = {r['key']: {'param:head_d': self.g(r['A_max']), 'param:head_h': self.g(r['B']),
-                               'param:socket_af': self.g(r['E']), 'param:shank_d': self.g(r['size'])}
+            want = {r['key']: {'param:head_d': self.g(r['A_max']), 'param:head_h': self.g(r['E']),
+                               'param:socket_af': self.g(r['B']), 'param:shank_d': self.g(r['size']),
+                               **({'param:socket_depth': self.g(r['C_min'])} if r['C_min'] else {})}
                     for r in data if r['part_type'] in types}
             self.assertEqual(rows, want, design)
 
+    def test_defaults_are_one_of_the_rows(self):
+        for design in DESIGNS:
+            commands = json.loads((GEN / f'parametric/{design}/{design}.recipe.json').read_text())['commands']
+            defaults = {'param:' + c['params']['name']: c['params']['expression'] for c in commands if c['command'] == 'parameters.add'}
+            rows = self.rows(design).values()
+            self.assertTrue(any(all(float(defaults[k]) == float(v) for k, v in row.items()) for row in rows), design)
+
+    def test_the_socket_stays_inside_the_head(self):
+        """The floor lies above the seat, and the hexagon's corners stay inside the head at its top and at the floor."""
+        for design in DESIGNS:
+            for key, row in self.rows(design).items():
+                head_d, head_h, socket, shank = (float(row['param:' + n]) for n in ('head_d', 'head_h', 'socket_af', 'shank_d'))
+                depth = float(row.get('param:socket_depth', .6 * head_h))
+                corner = socket / math.sqrt(3)
+                self.assertLess(depth, head_h, key)
+                top = .6 * head_d / 2 if design == 'bcb-screw' else head_d / 2
+                floor = head_d / 2 - (head_d - shank) / 2 * depth / head_h if design == 'flat-screw' else head_d / 2
+                self.assertLess(corner, top, key)
+                self.assertLess(corner, floor, key)
+
     def test_a_wrong_recipe_value_differs(self):
         rows = self.rows('cb-screw')
-        self.assertEqual(rows['CB3']['param:head_h'], '2.5')
-        rows['CB3']['param:head_h'] = '3'
-        self.assertNotEqual(rows['CB3']['param:head_h'], self.g(cat.SCREWS['CB3']['B']))
+        self.assertEqual(rows['CB3']['param:head_h'], '3')
+        rows['CB3']['param:head_h'] = '2.5'
+        self.assertNotEqual(rows['CB3']['param:head_h'], self.g(cat.SCREWS['CB3']['E']))
 
     def test_tables_follow_data(self):
         import subprocess

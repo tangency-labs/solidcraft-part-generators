@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "3574afbaa5b273813d1b69b84d9e053fc36d83f3"
+sources_hash = "sha256:db4390fbf4655847e0ee9df4130aed41f51a1881d404e56a3b24509d9c1eddf5"
+method = "Rendered printed pages 104, 105, 106, 108, 132 and 133 of the cited PDF (file hash equal to sources.toml) and read the page images. Transcribed the modeled table rows and the designation columns from the images, then compared every cell with bearings.csv, unmodelled.csv and the value lists in sources.toml by script; the dk column was also checked against the PDF text. Letters were followed to their features on the drawings. No geometry was built; the modeled sphere was computed from the recipe's formula."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 13 rows, d, D, B, C on p.104. On the drawing B ends at the inner ring faces, C at the outer ring faces, D at the outside of the outer ring, d at the bore."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All 15 rows, d, D, B, C on p.132; same letters and features. GEH rows, printed between them, were not mixed in."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All 13 rows on p.104: angle, C (kN), C0 (kN), mass (kg), decimal commas read as points. GE 40 ES prints 7 degrees; the 6 below it belongs to GE 40 ES-2RS."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "All 15 rows on p.132: angle, C (kN), C0 (kN), mass (kg)."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "types.csv, all 4 rows: the designations, sizes and sliding pairs of the two page headers and Designation columns. No GE 5 C is printed."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "Was wrong: the row said dk is not printed. It is printed on the right-hand pages of the same tables, p.105 and p.133. Added dk and dk_page to all 28 rows of bearings.csv and rewrote the row and its citations. dk ends at the largest diameter of the inner ring's ball on the drawing."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "unmodelled.csv, all 95 names against pp.104, 106, 108 and 132, including the -2LS names formed from the heavy-duty suffix column. The dash there for d 15 and 17 means no -2LS; d 220 to 300 is printed only sealed."
