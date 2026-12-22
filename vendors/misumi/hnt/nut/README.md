@@ -143,4 +143,14 @@ printed code (`HNTT66: did you mean HNTT6-6?`).
 Version 0.5.2 records the catalog re-read (`review.toml`); no part changes. The spring nut dimensions (HNTU, SHNTU) now have a
 `sources.toml` row each, so the provenance table and the review cover them. `src/measure_stopper.py` took the flank angle from the wrong
 axis, which gave the right back round only for the 45 degree flank of the SHNTE8. With the angle corrected, the SHNTE6 back round reads
-1.000 mm, not the 0.721 mm in the table and the design. That value is open, because it changes the SHNTE6 and HNTE6 model.
+1.000 mm, not the 0.721 mm in the table and the design.
+
+Version 0.6.0 gives new `SHNTE6` and `HNTE6` parts that 1.0 mm back round.
+
+## Shape revisions
+
+A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape
+(`docs/designs.md`, "Shape revisions"). `shnte-nut`:
+
+- 1: as first released; the two long lower edges of the 6 series nut are rounded 0.72 mm.
+- 2 (0.6.0): those rounds are 1.0 mm (`SHNTE6`, `HNTE6`). The 8 series is unchanged.

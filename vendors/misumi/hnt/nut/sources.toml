@@ -673,11 +673,11 @@ note = "Two-axis scales 2.739442, 2.739500 pt/mm from printed shoulder, thicknes
 [[dimension]]
 id = 69
 item = "SHNTE6 back_round"
-value = 0.721477
+value = 0.999716
 status = "measured"
 source = ["S5"]
 page = "2019 US p.2757 SHNTE side view"
-note = "Two-axis scales 2.739442, 2.739500 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.100019 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. No drawing-match claim."
+note = "Two-axis scales 2.739442, 2.739500 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.100019 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. The drawn arc fits a circle of 2.75 pt, 1.00 mm. A part saved before version 0.6.0 keeps 0.721477 (shape revision 1, README). No drawing-match claim."
 
 [[dimension]]
 id = 70

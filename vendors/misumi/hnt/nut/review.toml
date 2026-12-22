@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
-sources_hash = "sha256:86704f15622e65ed58361e093a013cfbfd8968a9e838fcc922ee896c0dabd370"
+sources_hash = "sha256:c4cdab55592fb29326df8f34403f97ef7f56070b39c110d193e2677f9cf5bcb0"
 method = "Opened the six 2019 US pages (hashes match sources.toml) and compared every printed size, thread, material, finish, package quantity and L1 cell of the data tables with the page image, including the feature each dimension line ends on. Measured values: read the vector outlines of each side and top view with a separate script, fitted the arcs and recomputed each value. The spring nut values had no dimension rows; rows 105 to 121 were added in this review and then compared like the others. Not done: no part was built and no STEP file was measured."
 
 [[row]]
@@ -348,8 +348,8 @@ note = "Re-measured: 5.719 pt at 2.7394 pt/mm gives 2.088 mm."
 
 [[row]]
 id = 69
-verdict = "disagree"
-note = "The drawn arc fits a circle of 2.75 pt, 1.00 mm at 2.7395 pt/mm; the table has 0.721. The measuring script took the flank angle from the wrong axis, which is right only at 45 degrees (the SHNTE8). The script is corrected and now gives 1.000. Proposed: 0.999716. The design recipe holds 0.721477, so the value is left until the recipe changes with it. It affects SHNTE6 and HNTE6 in M3, M4, M5 and M6."
+verdict = "corrected"
+note = "The drawn arc fits a circle of 2.75 pt, 1.00 mm at 2.7395 pt/mm; the table had 0.721477, from a flank angle taken off the wrong axis, which is right only at 45 degrees (the SHNTE8). The table and the design now hold 0.999716 (shape revision 2). It changes SHNTE6 and HNTE6 in M3, M4, M5 and M6."
 
 [[row]]
 id = 70
