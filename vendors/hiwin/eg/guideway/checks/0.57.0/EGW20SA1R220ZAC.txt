@@ -41,10 +41,13 @@ PASS      Rail h                                        spec       8.5  got     
 PASS      Rail h bore 2                                 spec       8.5  got     8.5000  +-0.005  [S15 p.57 table (1) rail dimensions]
 PASS      Rail h bore 3                                 spec       8.5  got     8.5000  +-0.005  [S15 p.57 table (1) rail dimensions]
 PASS      Rail h bore 4                                 spec       8.5  got     8.5000  +-0.005  [S15 p.57 table (1) rail dimensions]
-GAP       Rail mass kg/m (model volume mm3 shown)       spec      2.08  got 56109.1173           [S15 p.57 table (1) rail dimensions Weight] DECLARED GAP: No cited material density is available; raceway material removal is not modeled. Envelope volume cannot establish catalog rail mass
+GAP       Rail mass kg/m (model volume mm3 shown)       spec      2.08  got 56573.0928           [S15 p.57 table (1) rail dimensions Weight] DECLARED GAP: No cited material density is available; raceway material removal is not modeled. Envelope volume cannot establish catalog rail mass
 PASS      Block 1 mounting hole count                   spec         2  got          2           [S15 p.58 table (2) EGW-SA/CA]
 PASS      Block 1 mounting diameter 1                   spec         6  got     6.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
 PASS      Block 1 mounting diameter 2                   spec         6  got     6.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
+PASS      Block 1 thread depth T1 hole 1                spec         9  got     9.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
+PASS      Block 1 thread depth T1 hole 2                spec         9  got     9.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
+PASS      Block 1 tapped holes open into a pocket       spec         2  got          2           [S15 p.58 table (2) EGW-SA/CA]
 PASS      Block 1 mounting center 1 X                   spec       110  got   110.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
 PASS      Block 1 mounting center 1 Y                   spec     -24.5  got   -24.5000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
 PASS      Block 1 mounting center 2 X                   spec       110  got   110.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
@@ -75,7 +78,6 @@ PASS      Block 1 L1 centered span side 2               spec        29  got    2
 PASS      Block 1 L centered span side 1                spec        50  got    50.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
 PASS      Block 1 L centered span side 2                spec        50  got    50.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
 PASS      Block 1 T1                                    spec         9  got     9.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
-PASS      Block 1 mounting depth T                      spec         7  got     7.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
-PASS      Block 1 mounting depth T bore 2               spec         7  got     7.0000  +-0.005  [S15 p.58 table (2) EGW-SA/CA]
-GAP       Block mass kg (model steel volume mm3 shown)  spec      0.19  got 26303.9131           [S15 p.58 table (2) EGW-SA/CA Weight] DECLARED GAP: No cited material densities are available; plastic end caps and seals are excluded, and raceway and recirculation voids are not modeled
-77/77 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       Block T                                       spec         7  got          -           [S15 p.58 table (2) EGW-SA/CA] DECLARED GAP: Feature not modeled in the recipe; no independent geometric measurement is available
+GAP       Block mass kg (model steel volume mm3 shown)  spec      0.19  got 25927.7576           [S15 p.58 table (2) EGW-SA/CA Weight] DECLARED GAP: No cited material densities are available; plastic end caps and seals are excluded, and raceway and recirculation voids are not modeled
+78/78 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -316,6 +316,51 @@
    }
   },
   {
+   "command": "parameters.add",
+   "params": {
+    "name": "shape_revision",
+    "expression": "1",
+    "unit": "",
+    "comment": "the revision of the shape: 1 = as first released, what a part saved before this parameter keeps; 2 = tapped holes of EGW-SA and EGW-CA through the flange, and the size-20 rail waist. The code reader passes the newest (docs/designs.md, Shape revisions)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_waist",
+    "expression": "rail_w*16.39996/23",
+    "unit": "mm",
+    "comment": "S15 p.46 Table 2-2-2, revision 2: rail width at the waist, measured from the drawing (source 1226); the default is the waist of the p.58 profile"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_d",
+    "expression": "11",
+    "unit": "mm",
+    "comment": "S15 p.58, revision 2: clearance pocket below each tapped flange hole, measured from the drawing (source 1227)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_blocks",
+    "expression": "0",
+    "unit": "",
+    "comment": "blocks with tapped flange holes (EGW-SA, EGW-CA): 0, 1 or 2; the code reader sets it"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_pairs",
+    "expression": "1",
+    "unit": "",
+    "comment": "pairs of mounting holes per block: 1 short block, 2 long block; the code reader sets it"
+   }
+  },
+  {
    "command": "component.create",
    "params": {
     "name": "EG guideway"
@@ -389,43 +434,43 @@
       "rail_h*7.089407/18"
      ],
      [
-      "rail_w*8.522182/23",
+      "if(ge(shape_revision, 2), rail_waist*8.522182/16.39996, rail_w*8.522182/23)",
       "rail_h*7.880162/18"
      ],
      [
-      "rail_w*8.385024/23",
+      "if(ge(shape_revision, 2), rail_waist*8.385024/16.39996, rail_w*8.385024/23)",
       "rail_h*8.0485/18"
      ],
      [
-      "rail_w*8.284054/23",
+      "if(ge(shape_revision, 2), rail_waist*8.284054/16.39996, rail_w*8.284054/23)",
       "rail_h*8.238908/18"
      ],
      [
-      "rail_w*8.221695/23",
+      "if(ge(shape_revision, 2), rail_waist*8.221695/16.39996, rail_w*8.221695/23)",
       "rail_h*8.445408/18"
      ],
      [
-      "rail_w*8.200371/23",
+      "if(ge(shape_revision, 2), rail_waist*8.200371/16.39996, rail_w*8.200371/23)",
       "rail_h*8.66202/18"
      ],
      [
-      "rail_w*8.19998/23",
+      "if(ge(shape_revision, 2), rail_waist*8.19998/16.39996, rail_w*8.19998/23)",
       "rail_h*9.743868/18"
      ],
      [
-      "rail_w*8.221304/23",
+      "if(ge(shape_revision, 2), rail_waist*8.221304/16.39996, rail_w*8.221304/23)",
       "rail_h*9.960814/18"
      ],
      [
-      "rail_w*8.283662/23",
+      "if(ge(shape_revision, 2), rail_waist*8.283662/16.39996, rail_w*8.283662/23)",
       "rail_h*10.167277/18"
      ],
      [
-      "rail_w*8.384632/23",
+      "if(ge(shape_revision, 2), rail_waist*8.384632/16.39996, rail_w*8.384632/23)",
       "rail_h*10.357501/18"
      ],
      [
-      "rail_w*8.521791/23",
+      "if(ge(shape_revision, 2), rail_waist*8.521791/16.39996, rail_w*8.521791/23)",
       "rail_h*10.525728/18"
      ],
      [
@@ -557,43 +602,43 @@
       "rail_h*10.98185/18"
      ],
      [
-      "-(rail_w*8.521791/23)",
+      "if(ge(shape_revision, 2), -(rail_waist*8.521791/16.39996), -(rail_w*8.521791/23))",
       "rail_h*10.525728/18"
      ],
      [
-      "-(rail_w*8.384632/23)",
+      "if(ge(shape_revision, 2), -(rail_waist*8.384632/16.39996), -(rail_w*8.384632/23))",
       "rail_h*10.357501/18"
      ],
      [
-      "-(rail_w*8.283662/23)",
+      "if(ge(shape_revision, 2), -(rail_waist*8.283662/16.39996), -(rail_w*8.283662/23))",
       "rail_h*10.167277/18"
      ],
      [
-      "-(rail_w*8.221304/23)",
+      "if(ge(shape_revision, 2), -(rail_waist*8.221304/16.39996), -(rail_w*8.221304/23))",
       "rail_h*9.960814/18"
      ],
      [
-      "-(rail_w*8.19998/23)",
+      "if(ge(shape_revision, 2), -(rail_waist*8.19998/16.39996), -(rail_w*8.19998/23))",
       "rail_h*9.743868/18"
      ],
      [
-      "-(rail_w*8.200371/23)",
+      "if(ge(shape_revision, 2), -(rail_waist*8.200371/16.39996), -(rail_w*8.200371/23))",
       "rail_h*8.66202/18"
      ],
      [
-      "-(rail_w*8.221695/23)",
+      "if(ge(shape_revision, 2), -(rail_waist*8.221695/16.39996), -(rail_w*8.221695/23))",
       "rail_h*8.445408/18"
      ],
      [
-      "-(rail_w*8.284054/23)",
+      "if(ge(shape_revision, 2), -(rail_waist*8.284054/16.39996), -(rail_w*8.284054/23))",
       "rail_h*8.238908/18"
      ],
      [
-      "-(rail_w*8.385024/23)",
+      "if(ge(shape_revision, 2), -(rail_waist*8.385024/16.39996), -(rail_w*8.385024/23))",
       "rail_h*8.0485/18"
      ],
      [
-      "-(rail_w*8.522182/23)",
+      "if(ge(shape_revision, 2), -(rail_waist*8.522182/16.39996), -(rail_w*8.522182/23))",
       "rail_h*7.880162/18"
      ],
      [
@@ -5275,6 +5320,713 @@
      "param:top_fastener_offset": "18.75"
     },
     "from": "EGH20CA_H"
+   }
+  },
+  {
+   "command": "config.activate",
+   "params": {
+    "row": "EGW25CA2R640ZAP"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block1ThreadPocket1",
+    "diameter": "pocket_d",
+    "height": "block_h-flange_thickness-block_bottom+1",
+    "axis": "Z",
+    "base": [
+     "centre1-hole_c/2",
+     "-hole_b/2",
+     "block_bottom-1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block1ThreadPocket2",
+    "diameter": "pocket_d",
+    "height": "block_h-flange_thickness-block_bottom+1",
+    "axis": "Z",
+    "base": [
+     "centre1-hole_c/2",
+     "hole_b/2",
+     "block_bottom-1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block1ThreadPocket3",
+    "diameter": "pocket_d",
+    "height": "block_h-flange_thickness-block_bottom+1",
+    "axis": "Z",
+    "base": [
+     "centre1+hole_c/2",
+     "-hole_b/2",
+     "block_bottom-1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block1ThreadPocket4",
+    "diameter": "pocket_d",
+    "height": "block_h-flange_thickness-block_bottom+1",
+    "axis": "Z",
+    "base": [
+     "centre1+hole_c/2",
+     "hole_b/2",
+     "block_bottom-1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block2ThreadPocket1",
+    "diameter": "pocket_d",
+    "height": "block_h-flange_thickness-block_bottom+1",
+    "axis": "Z",
+    "base": [
+     "centre2-hole_c/2",
+     "-hole_b/2",
+     "block_bottom-1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block2ThreadPocket2",
+    "diameter": "pocket_d",
+    "height": "block_h-flange_thickness-block_bottom+1",
+    "axis": "Z",
+    "base": [
+     "centre2-hole_c/2",
+     "hole_b/2",
+     "block_bottom-1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block2ThreadPocket3",
+    "diameter": "pocket_d",
+    "height": "block_h-flange_thickness-block_bottom+1",
+    "axis": "Z",
+    "base": [
+     "centre2+hole_c/2",
+     "-hole_b/2",
+     "block_bottom-1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "block2ThreadPocket4",
+    "diameter": "pocket_d",
+    "height": "block_h-flange_thickness-block_bottom+1",
+    "axis": "Z",
+    "base": [
+     "centre2+hole_c/2",
+     "hole_b/2",
+     "block_bottom-1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 2"
+    ]
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "block1ThreadPocket1",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "block1ThreadPocket2",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "block1ThreadPocket3",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "block1ThreadPocket4",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "block2ThreadPocket1",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "block2ThreadPocket2",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "block2ThreadPocket3",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "block2ThreadPocket4",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "config.rule",
+   "params": {
+    "rules": [
+     {
+      "id": "block1ThreadPocket1-on",
+      "name": "block1ThreadPocket1 on",
+      "condition": {
+       "type": "all",
+       "conditions": [
+        {
+         "type": "parameter",
+         "parameter": "shape_revision",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_blocks",
+         "operator": "ge",
+         "expression": "1"
+        }
+       ]
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block1ThreadPocket1",
+       "value": false
+      }
+     },
+     {
+      "id": "block1ThreadPocket1-off",
+      "name": "block1ThreadPocket1 off",
+      "condition": {
+       "type": "not",
+       "condition": {
+        "type": "all",
+        "conditions": [
+         {
+          "type": "parameter",
+          "parameter": "shape_revision",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_blocks",
+          "operator": "ge",
+          "expression": "1"
+         }
+        ]
+       }
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block1ThreadPocket1",
+       "value": true
+      }
+     },
+     {
+      "id": "block1ThreadPocket2-on",
+      "name": "block1ThreadPocket2 on",
+      "condition": {
+       "type": "all",
+       "conditions": [
+        {
+         "type": "parameter",
+         "parameter": "shape_revision",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_blocks",
+         "operator": "ge",
+         "expression": "1"
+        }
+       ]
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block1ThreadPocket2",
+       "value": false
+      }
+     },
+     {
+      "id": "block1ThreadPocket2-off",
+      "name": "block1ThreadPocket2 off",
+      "condition": {
+       "type": "not",
+       "condition": {
+        "type": "all",
+        "conditions": [
+         {
+          "type": "parameter",
+          "parameter": "shape_revision",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_blocks",
+          "operator": "ge",
+          "expression": "1"
+         }
+        ]
+       }
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block1ThreadPocket2",
+       "value": true
+      }
+     },
+     {
+      "id": "block1ThreadPocket3-on",
+      "name": "block1ThreadPocket3 on",
+      "condition": {
+       "type": "all",
+       "conditions": [
+        {
+         "type": "parameter",
+         "parameter": "shape_revision",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_blocks",
+         "operator": "ge",
+         "expression": "1"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_pairs",
+         "operator": "ge",
+         "expression": "2"
+        }
+       ]
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block1ThreadPocket3",
+       "value": false
+      }
+     },
+     {
+      "id": "block1ThreadPocket3-off",
+      "name": "block1ThreadPocket3 off",
+      "condition": {
+       "type": "not",
+       "condition": {
+        "type": "all",
+        "conditions": [
+         {
+          "type": "parameter",
+          "parameter": "shape_revision",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_blocks",
+          "operator": "ge",
+          "expression": "1"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_pairs",
+          "operator": "ge",
+          "expression": "2"
+         }
+        ]
+       }
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block1ThreadPocket3",
+       "value": true
+      }
+     },
+     {
+      "id": "block1ThreadPocket4-on",
+      "name": "block1ThreadPocket4 on",
+      "condition": {
+       "type": "all",
+       "conditions": [
+        {
+         "type": "parameter",
+         "parameter": "shape_revision",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_blocks",
+         "operator": "ge",
+         "expression": "1"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_pairs",
+         "operator": "ge",
+         "expression": "2"
+        }
+       ]
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block1ThreadPocket4",
+       "value": false
+      }
+     },
+     {
+      "id": "block1ThreadPocket4-off",
+      "name": "block1ThreadPocket4 off",
+      "condition": {
+       "type": "not",
+       "condition": {
+        "type": "all",
+        "conditions": [
+         {
+          "type": "parameter",
+          "parameter": "shape_revision",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_blocks",
+          "operator": "ge",
+          "expression": "1"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_pairs",
+          "operator": "ge",
+          "expression": "2"
+         }
+        ]
+       }
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block1ThreadPocket4",
+       "value": true
+      }
+     },
+     {
+      "id": "block2ThreadPocket1-on",
+      "name": "block2ThreadPocket1 on",
+      "condition": {
+       "type": "all",
+       "conditions": [
+        {
+         "type": "parameter",
+         "parameter": "shape_revision",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_blocks",
+         "operator": "ge",
+         "expression": "2"
+        }
+       ]
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block2ThreadPocket1",
+       "value": false
+      }
+     },
+     {
+      "id": "block2ThreadPocket1-off",
+      "name": "block2ThreadPocket1 off",
+      "condition": {
+       "type": "not",
+       "condition": {
+        "type": "all",
+        "conditions": [
+         {
+          "type": "parameter",
+          "parameter": "shape_revision",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_blocks",
+          "operator": "ge",
+          "expression": "2"
+         }
+        ]
+       }
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block2ThreadPocket1",
+       "value": true
+      }
+     },
+     {
+      "id": "block2ThreadPocket2-on",
+      "name": "block2ThreadPocket2 on",
+      "condition": {
+       "type": "all",
+       "conditions": [
+        {
+         "type": "parameter",
+         "parameter": "shape_revision",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_blocks",
+         "operator": "ge",
+         "expression": "2"
+        }
+       ]
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block2ThreadPocket2",
+       "value": false
+      }
+     },
+     {
+      "id": "block2ThreadPocket2-off",
+      "name": "block2ThreadPocket2 off",
+      "condition": {
+       "type": "not",
+       "condition": {
+        "type": "all",
+        "conditions": [
+         {
+          "type": "parameter",
+          "parameter": "shape_revision",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_blocks",
+          "operator": "ge",
+          "expression": "2"
+         }
+        ]
+       }
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block2ThreadPocket2",
+       "value": true
+      }
+     },
+     {
+      "id": "block2ThreadPocket3-on",
+      "name": "block2ThreadPocket3 on",
+      "condition": {
+       "type": "all",
+       "conditions": [
+        {
+         "type": "parameter",
+         "parameter": "shape_revision",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_blocks",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_pairs",
+         "operator": "ge",
+         "expression": "2"
+        }
+       ]
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block2ThreadPocket3",
+       "value": false
+      }
+     },
+     {
+      "id": "block2ThreadPocket3-off",
+      "name": "block2ThreadPocket3 off",
+      "condition": {
+       "type": "not",
+       "condition": {
+        "type": "all",
+        "conditions": [
+         {
+          "type": "parameter",
+          "parameter": "shape_revision",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_blocks",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_pairs",
+          "operator": "ge",
+          "expression": "2"
+         }
+        ]
+       }
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block2ThreadPocket3",
+       "value": true
+      }
+     },
+     {
+      "id": "block2ThreadPocket4-on",
+      "name": "block2ThreadPocket4 on",
+      "condition": {
+       "type": "all",
+       "conditions": [
+        {
+         "type": "parameter",
+         "parameter": "shape_revision",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_blocks",
+         "operator": "ge",
+         "expression": "2"
+        },
+        {
+         "type": "parameter",
+         "parameter": "pocket_pairs",
+         "operator": "ge",
+         "expression": "2"
+        }
+       ]
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block2ThreadPocket4",
+       "value": false
+      }
+     },
+     {
+      "id": "block2ThreadPocket4-off",
+      "name": "block2ThreadPocket4 off",
+      "condition": {
+       "type": "not",
+       "condition": {
+        "type": "all",
+        "conditions": [
+         {
+          "type": "parameter",
+          "parameter": "shape_revision",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_blocks",
+          "operator": "ge",
+          "expression": "2"
+         },
+         {
+          "type": "parameter",
+          "parameter": "pocket_pairs",
+          "operator": "ge",
+          "expression": "2"
+         }
+        ]
+       }
+      },
+      "effect": {
+       "type": "drive_suppression",
+       "feature": "block2ThreadPocket4",
+       "value": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "command": "config.activate",
+   "params": {
+    "row": "EGH15SA1R280ZAC"
    }
   }
  ]

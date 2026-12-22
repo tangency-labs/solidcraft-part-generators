@@ -75,7 +75,7 @@ note = "Declared gap: end caps, seals and raceways are not modeled, so no mass i
 
 [[dimension]]
 id = 36
-item = "Construction: block, end cap, end seal, retainer, bottom seal, cap; \"grease nipple is available for MGN15; MGN7, 9, 12 are lubricated by the hole at the side of the end cap\"; two ball grooves per rail side not drawn separately"
+item = "Construction: block, end cap, end seal, retainer, bottom seal, cap; \"grease nipple is available for MGN15; MGN7, 9, 12 are lubricated by the hole at the side of the end cap\"; one ball groove per rail side, not modeled"
 value = ""
 source = ["S4"]
 source_text = "S4 section 2-4-2, p.76"
@@ -137,9 +137,9 @@ note = "L Max is printed; the equal split over both ends is derived. Cross secti
 [[dimension]]
 id = 46
 item = "MGN15 grease nipple diameter"
-value = "4.17 mm"
+value = "4.04 mm"
 source = ["S4"]
 source_text = "S4 p.88 MGN15 side view vector drawing"
 page = "88"
 status = "approximate"
-note = "Drawn-only: 9.55 pt across the nipple body at 2.2875 pt/mm (from H - H1 = 12); horizontal scale 2.270 pt/mm (from L1 = 26.7), x/y ratio 0.992; uncertainty half a stroke, 0.05 mm. Appearance only, not checked. The projection G = 4.5 is printed and checked."
+note = "Drawn-only: 9.545 pt across the nipple body at 2.361 pt/mm (block top to block underside, 28.34 pt = H - H1 = 12); the end view gives 4.0 mm across the flats of the hexagon; uncertainty half a stroke, 0.05 mm. The model still draws a 4.17 mm cylinder, 3 % wider: that number took the lower top of the end cap for the block top. Appearance only, not checked. The projection G = 4.5 is printed and checked."

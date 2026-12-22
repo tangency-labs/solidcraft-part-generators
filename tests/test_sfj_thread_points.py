@@ -37,6 +37,14 @@ class ThreadPoints(unittest.TestCase):
         self.assertEqual(len(point), 3)
         self.assertTrue(all(type(v) in (int, float) and math.isfinite(v) for v in point))
 
+    def test_right_threads_start_beyond_every_sold_length(self):
+        """SolidCraft starts a thread at the bore end nearest to `from`; a start inside the longest shaft picks the inner end."""
+        for design in ('end-tapped-shaft', 'end-stepped-shaft'):
+            commands = json.loads((RECIPES / design / f'{design}.recipe.json').read_text())['commands']
+            starts = [c['params']['from'][0] for c in commands
+                      if c['command'] == 'solid.thread' and c['params']['name'].startswith('TapR')]
+            self.assertTrue(starts and min(starts) >= 1500, design)
+
     def test_all_seed_and_configuration_points(self):
         count = 0
         for path in sorted(RECIPES.glob('*/*.recipe.json')):
