@@ -13,7 +13,7 @@ class MultiAssembly(unittest.TestCase):
         for count in (3, 4):
             folder = ROOT/'parametric'/f'qe-{count}-assembly'
             from vendors.hiwin.qe.guideway.src.tables import tables
-            self.assertEqual(set(tables(folder.name)), {'blocks.csv', 'protection.csv'})
+            self.assertEqual(set(tables(folder.name)), {'blocks.csv', 'protection.csv', 'side_step.csv'})
             commands = recipe_commands((folder/f'{folder.name}.recipe.json').read_text())
             boxes = [c['params'] for c in commands if c['command'] in ('solid.box', 'solid.extrude')
                      and 'body_name' in c['params'] and ' ' not in c['params']['body_name']]

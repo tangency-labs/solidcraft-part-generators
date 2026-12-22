@@ -8,6 +8,8 @@ shape_revision = { type = "int", min = 1, max = 2 }     # README "Shape revision
 rail_waist = { type = "decimal", min = 0, max = 200, unit = "mm" }
 pocket_d = { type = "decimal", min = 0.1, max = 50, unit = "mm" }
 pocket_blocks = { type = "int", min = 0, max = 2 }
+ledge_blocks = { type = "int", min = 0, max = 2 }
+ledge_t = { type = "decimal", min = 0, max = 20, unit = "mm" }
 pocket_pairs = { type = "int", min = 1, max = 2 }
 flange_thickness = { type = "decimal", min = 0, max = 200, unit = "mm" }
 wall_lower_width = { type = "decimal", min = 0, max = 200, unit = "mm" }

@@ -14,23 +14,37 @@ ROOT = Path(__file__).resolve().parents[1]/'vendors/hiwin/hg/guideway'
 BLOCKS = [r['key'] for r in read_csv(HG.DATA/'block-details.csv')]
 
 
-def fixture(part, dt=0, dt1=0):
-    """Full-length edges at the two sides of the block, as the cuts leave them."""
+def fixture(part, dt=0, dt1=0, sides=(1,)):
+    """Full-length edges at the two sides of the block, as the cuts leave them.
+
+    `sides` are the Y signs with the side step: (1,) as drawn (+Y is the left seen from the nipple end),
+    (1, -1) as first released, (-1,) mirrored, () none. A side without the step shows its chamfer edges.
+    """
     b = part.block
     detail = next(r for r in read_csv(HG.DATA/'block-details.csv')
                   if r['key'] == part.series+part.size+part.load+part.mount)
     half, step = b['W']/2, HG.profile(part.series[2], b)['side_step']
+    chamfer = .025*b['W']
     box = dict(min=[-b['L1']/2, -half, b['H1']], max=[b['L1']/2, half, b['H']])
     z_t = b['H']-float(detail['T'])-dt
-    points = [(-half+step, z_t), (half-step, z_t), (-half, z_t), (half, z_t)]
-    if part.series == 'HGW':
-        z_t1 = b['H']-float(detail['T1'])-dt1
-        points += [(-half+step, z_t1), (half-step, z_t1)]
-    else:
-        points += [(-half+step, b['H1']), (half-step, b['H1'])]
+    z_low = b['H']-float(detail['T1'])-dt1 if part.series == 'HGW' else b['H1']
+    points = []
+    for side in (1, -1):
+        if side in sides:
+            # The step face meets the underside inside the flange edge.
+            points += [(side*(half-step), z_t), (side*half, z_t), (side*(half-step), z_low)]
+        else:
+            points += [(side*(half-chamfer), b['H']), (side*half, b['H']-chamfer)]
+            if part.series == 'HGW':
+                points.append((side*half, z_low))
+            else:
+                points += [(side*(half-chamfer), b['H1']), (side*half, b['H1']+chamfer)]
     edges = [dict(start=[box['min'][0], y, z], end=[box['max'][0], y, z],
                   mid=[0, y, z], length=b['L1']) for y, z in points]
     return box, edges
+
+
+LEFT, RIGHT = 'block T, left side seen from the nipple end (+Y)', 'steps on the right side seen from the nipple end (-Y)'
 
 
 class FlangeTests(unittest.TestCase):
@@ -45,8 +59,8 @@ class FlangeTests(unittest.TestCase):
             with self.subTest(code=key):
                 rows = self.measure(part, *fixture(part))
                 self.assertEqual([r[1] for r in rows],
-                                 ['block T side -1', 'block T side 1', 'block T1'] if part.series == 'HGW'
-                                 else ['block T side -1', 'block T side 1'])
+                                 [LEFT, RIGHT, 'block T1'] if part.series == 'HGW'
+                                 else [LEFT, RIGHT])
                 self.assertTrue(all(r[0] is True for r in rows))
                 self.assertTrue(any(r[0] is False for r in self.measure(part, *fixture(part, dt=.5))))
                 if part.series == 'HGW':
@@ -79,7 +93,7 @@ class FlangeTests(unittest.TestCase):
                 split.append(dict(start=a, end=b, mid=[0, a[1], a[2]], length=dist(a, b)))
                 a, b = list(a), list(b)
                 for e in (a, b):
-                    e[1] = -part.block['W']/2
+                    e[1] = part.block['W']/2
                 split.append(dict(start=a, end=b, mid=[0, a[1], a[2]], length=dist(a, b)))
                 self.assertFalse(self.measure(part, box, split)[0][0])
 
@@ -102,18 +116,15 @@ class FlangeTests(unittest.TestCase):
                 with self.subTest(code=key, side=side):
                     self.assertFalse(self.measure(part, box, damaged)[-1][0])
 
-    def test_missing_opposite_recess_fails_independent_T_row(self):
+    def test_the_released_the_mirrored_and_no_step_fail(self):
         for key in BLOCKS:
             part = HG.parse(key)
-            box, edges = fixture(part)
-            middle = (box['min'][1]+box['max'][1])/2
-            half = (box['max'][1]-box['min'][1])/2
-            edges = [edge for edge in edges
-                     if not .9*half < edge['start'][1]-middle < half-.005]
-            with self.subTest(code=key):
-                rows = self.measure(part, box, edges)
-                self.assertTrue(rows[0][0])
-                self.assertFalse(rows[1][0])
+            for name, sides, failing in (('released', (1, -1), {RIGHT}), ('mirrored', (-1,), {LEFT, RIGHT}),
+                                         ('none', (), {LEFT})):
+                with self.subTest(code=key, shape=name):
+                    rows = self.measure(part, *fixture(part, sides=sides))
+                    failed = {r[1] for r in rows if not r[0]}
+                    self.assertEqual(failed - {'block T1'}, failing)
 
     def test_opposite_cut_mirrors_existing_recess_and_configuration(self):
         commands = json.loads((ROOT/'parametric/hg-guideway/hg-guideway.recipe.json').read_text())['commands']

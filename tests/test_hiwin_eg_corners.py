@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import unittest
 
+from tests import shape_revision as rev
+
 ROOT = Path(__file__).resolve().parents[1] / 'vendors/hiwin/eg/guideway'
 
 
@@ -72,7 +74,7 @@ class EgCorners(unittest.TestCase):
                                    rise+float(top[size]['drop'])+float(top[size]['drop_uncertainty']))
                 self.assertEqual((corner['source'], corner['status']), ('S15', 'measured'))
         commands = json.loads((ROOT / 'parametric/eg-guideway/eg-guideway.recipe.json').read_text())['commands']
-        profiles = [c['params']['points'] for c in commands
+        profiles = [c['params']['points'] for c in rev.at(commands, 1)
                     if c['command'] == 'sketch.line' and 'bottom_corner_run' in str(c)]
         self.assertEqual(len(profiles), 2)
         for points in profiles:
