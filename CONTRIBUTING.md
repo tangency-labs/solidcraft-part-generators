@@ -140,6 +140,7 @@ python3 -m unittest discover -s tests -q
 tools/provenance --check
 tools/lint
 tools/tables --check
+tools/row-check
 tools/build-index --check
 tools/workshop --check
 tools/test-workshop
@@ -147,6 +148,14 @@ tools/versions check origin/main
 tools/privacy origin/main..HEAD
 tools/commit-scope origin/main..HEAD
 ```
+
+`tools/row-check [<dir>]` compares every configuration row of every recipe, and every table of every code reader, with the
+`data/*.csv` cells they stand for, so a wrong number is found even in a row no code of `codes.txt` builds. Which data column (or
+fixed formula of columns) a parameter stands for is written in `runtime/row_maps/<generator id>.toml`; the format is at the top of
+`runtime/row_check.py`. A new parameter or renamed column fails until the map says what it is, or `unchecked` says why it stands
+for no data value. It also lists the rows no code of `codes.txt` builds, each with a code to add (`--unbuilt` for all of them), and
+`--release <tag>` says whether a difference is in a release. A known difference that another pull request will fix goes in
+`tools/row-check-allow.toml` with both values, the date and the reason; the entry must be deleted with the fix, or the check fails.
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
 The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.69.1.

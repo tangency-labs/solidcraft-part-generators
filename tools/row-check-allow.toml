@@ -1,0 +1,13 @@
+# Known open differences of tools/row-check: a design value that is not the table's, already reported and not fixed yet. An entry covers
+# one exact pair of values, is dated, and says why it is open. tools/row-check fails when an entry is no longer needed: delete it in the
+# pull request that fixes the design.
+
+[[allow]]
+generator = "misumi.scs.collar"
+design = "scs-through"
+where = "row 13-15"
+name = "mount_d"
+design_value = "6.6"
+table_value = "5.5"
+since = 2026-12-22
+reason = "wrong mounting hole of SCSM13-15 (2019 US p.338, column S), released in v0.5.7; the fix is in a pull request of misumi.scs.collar"

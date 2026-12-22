@@ -232,7 +232,8 @@ class Parser:
         if text == '#{':
             pairs = []
             while not self.skip('}'):
-                key = self.take()
+                quoted = self.tokens[self.at][0] == 'string'
+                key = self.primary()[1] if quoted else self.take()
                 self.take(':')
                 pairs.append((key, self.expression()))
                 if not self.peek('}'):

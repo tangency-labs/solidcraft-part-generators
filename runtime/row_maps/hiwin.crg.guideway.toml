@@ -1,0 +1,177 @@
+# Row names: H square or W flange block, number of blocks, dust protection. Every row holds the values of size 15 (pp.179-185); the code
+# reader sends them again for the ordered size.
+
+[[rows]]
+designs = ["crg-block"]
+match = 'H(?P<cover>SS|ZZ|DD|KK)'
+data = "blocks.csv"
+key = '{model}'
+find = 'CRGH15CA'
+[rows.join.shape]
+data = 'corners.csv'
+key = '{family}'
+find = 'CRGH'
+[rows.join.seal]
+data = 'protection-thickness.csv'
+key = '{size}'
+find = '15'
+[rows.join.top]
+data = 'steps.csv'
+key = '{feature}'
+find = 'CRGH_top'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+inset = 'W*shape.side_inset_ratio'
+inset_r = 'W*shape.right_inset_ratio'
+corner_y = 'W*shape.y_ratio'
+corner_z = 'H*shape.z_ratio'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+nip_h = 'H2'
+port_h = 'H3'
+stack_t = 'seal.t1 if cover == "SS" else seal.t1 + seal.t2 if cover == "ZZ" else seal.t1*2 if cover == "DD" else seal.t1*2 + seal.t2'
+flange_t = 'T'
+wing = 'W*shape.side_inset_ratio'
+wing_z = 'W*shape.side_inset_ratio'
+outer_depth = 'tap_depth'
+mid_depth = 'tap_depth'
+td = 'H*top.depth'
+[rows.unchecked]
+"ordering" = "a sample code; the code reader sends the ordered one"
+"relief_dia" = "1.6 times the thread, approximate; not printed"
+
+[[rows]]
+designs = ["crg-block"]
+match = 'W(?P<cover>SS|ZZ|DD|KK)'
+data = "blocks.csv"
+key = '{model}'
+find = 'CRGW15CC'
+[rows.join.shape]
+data = 'corners.csv'
+key = '{family}'
+find = 'CRGW'
+[rows.join.seal]
+data = 'protection-thickness.csv'
+key = '{size}'
+find = '15'
+[rows.join.top]
+data = 'steps.csv'
+key = '{feature}'
+find = 'CRGW_top'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+inset = 'W*shape.side_inset_ratio'
+inset_r = 'W*shape.right_inset_ratio'
+corner_y = 'W*shape.y_ratio'
+corner_z = 'H*shape.z_ratio'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+nip_h = 'H2'
+port_h = 'H3'
+stack_t = 'seal.t1 if cover == "SS" else seal.t1 + seal.t2 if cover == "ZZ" else seal.t1*2 if cover == "DD" else seal.t1*2 + seal.t2'
+flange_t = 'T1'
+wing = 'W*shape.wing_y_ratio'
+wing_z = 'H*shape.wing_z_ratio'
+outer_depth = 'T1 + 0.5'
+mid_depth = 'T'
+td = '0'
+[rows.unchecked]
+"ordering" = "a sample code; the code reader sends the ordered one"
+"relief_dia" = "1.6 times the thread, approximate; not printed"
+
+[[rows]]
+designs = ["crg-set"]
+match = 'H\d(?P<cover>SS|ZZ|DD|KK)'
+data = "blocks.csv"
+key = '{model}'
+find = 'CRGH15CA'
+[rows.join.shape]
+data = 'corners.csv'
+key = '{family}'
+find = 'CRGH'
+[rows.join.seal]
+data = 'protection-thickness.csv'
+key = '{size}'
+find = '15'
+[rows.join.top]
+data = 'steps.csv'
+key = '{feature}'
+find = 'CRGH_top'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+inset = 'W*shape.side_inset_ratio'
+inset_r = 'W*shape.right_inset_ratio'
+corner_y = 'W*shape.y_ratio'
+corner_z = 'H*shape.z_ratio'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+nip_h = 'H2'
+port_h = 'H3'
+stack_t = 'seal.t1 if cover == "SS" else seal.t1 + seal.t2 if cover == "ZZ" else seal.t1*2 if cover == "DD" else seal.t1*2 + seal.t2'
+flange_t = 'T'
+wing = 'W*shape.side_inset_ratio'
+wing_z = 'W*shape.side_inset_ratio'
+outer_depth = 'tap_depth'
+mid_depth = 'tap_depth'
+td = 'H*top.depth'
+[rows.unchecked]
+"ordering" = "a sample code; the code reader sends the ordered one"
+"relief_dia" = "1.6 times the thread, approximate; not printed"
+"blk_start" = "where the row puts its first block along the rail"
+
+[[rows]]
+designs = ["crg-set"]
+match = 'W\d(?P<cover>SS|ZZ|DD|KK)'
+data = "blocks.csv"
+key = '{model}'
+find = 'CRGW15CC'
+[rows.join.shape]
+data = 'corners.csv'
+key = '{family}'
+find = 'CRGW'
+[rows.join.seal]
+data = 'protection-thickness.csv'
+key = '{size}'
+find = '15'
+[rows.join.top]
+data = 'steps.csv'
+key = '{feature}'
+find = 'CRGW_top'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+inset = 'W*shape.side_inset_ratio'
+inset_r = 'W*shape.right_inset_ratio'
+corner_y = 'W*shape.y_ratio'
+corner_z = 'H*shape.z_ratio'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+nip_h = 'H2'
+port_h = 'H3'
+stack_t = 'seal.t1 if cover == "SS" else seal.t1 + seal.t2 if cover == "ZZ" else seal.t1*2 if cover == "DD" else seal.t1*2 + seal.t2'
+flange_t = 'T1'
+wing = 'W*shape.wing_y_ratio'
+wing_z = 'H*shape.wing_z_ratio'
+outer_depth = 'T1 + 0.5'
+mid_depth = 'T'
+td = '0'
+[rows.unchecked]
+"ordering" = "a sample code; the code reader sends the ordered one"
+"relief_dia" = "1.6 times the thread, approximate; not printed"
+"blk_start" = "where the row puts its first block along the rail"
+
+[[rows]]
+designs = ["crg-rail"]
+[rows.unchecked]
+"ordering" = "a sample code; the code reader sends the ordered one"

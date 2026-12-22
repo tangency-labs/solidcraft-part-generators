@@ -1,0 +1,16 @@
+[[rows]]
+designs = ["gpa-pulley"]
+match = "(?P<pulley>T\\d+)(?P<belt>GT2\\d+)"
+data = "pulleys.csv"
+find = "{pulley}"
+[rows.join.belt_row]
+data = "widths.csv"
+find = "{belt}"
+[rows.values]
+od = "od"
+body_d = "body_e"
+flange_d = "flange_f"
+belt_a = "belt_row.part_a"
+width_w = "belt_row.part_w"
+flange_t = "belt_row.flange_t"
+edge_gap = "belt_row.edge_gap"
