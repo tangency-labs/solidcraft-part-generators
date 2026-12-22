@@ -259,5 +259,39 @@ class ThreadDepthCheck(unittest.TestCase):
         self.assertEqual([r[0] for r in rows if r[1] == 'Block T'], [check.GAP])
 
 
+class SideStep(unittest.TestCase):
+    """0.2.2, in the same revision 2: an EGH block steps in only on the left side seen from the grease nipple end (p.57)."""
+
+    def points(self, revision):
+        cmds = rev.at(rev.commands(DESIGN), revision)
+        return [c['params']['points'] for c in cmds if c['command'] == 'sketch.line'
+                and 'bottom_corner_run' in str(c['params']['points'])]
+
+    def test_only_the_right_wall_of_the_corner_profiles_moves(self):
+        old, new = self.points(1), self.points(2)
+        self.assertEqual(len(old), 2)
+        for before, after in zip(old, new):
+            moved = [(a, b) for a, b in zip(before, after) if a != b]
+            self.assertEqual([a[0] for a, _ in moved], ['-block_w/2+block_w*0.4028/64.4233']*2)
+            self.assertEqual([b[0] for _, b in moved], ['-block_w/2']*2)
+            self.assertEqual(moved[1][1][1], 'block_bottom+bottom_corner_drop+block_w*0.4028/64.4233')
+            self.assertEqual(before[:-2], after[:-2])
+
+    def test_the_checker_wants_the_left_step_only(self):
+        lo, hi = [0, -21, 6], [50, 21, 30]
+        step = 42*check.STEP_RATIO
+
+        def faces(*sides):
+            chamfers = [dict(plane_normal=[0, s*.7, -.7], centroid=[25, s*20.5, 6.5]) for s in (1, -1)]
+            return chamfers+[dict(plane_normal=[0, s*.707, -.707], centroid=[25, s*(21-step/2), 22]) for s in sides]
+        for name, sides, left, right in (('drawn', (1,), [step], 0), ('released', (1, -1), [step], 1),
+                                         ('mirrored', (-1,), [], 1), ('none', (), [], 0)):
+            with self.subTest(shape=name):
+                got_left, got_right = check.side_steps(faces(*sides), lo, hi)
+                self.assertEqual((len(got_left), got_right), (len(left), right))
+                for a, b in zip(got_left, left):
+                    self.assertAlmostEqual(a, b)
+        self.assertEqual(check.side_steps([], lo, hi), (None, None))
+
 if __name__ == '__main__':
     unittest.main()

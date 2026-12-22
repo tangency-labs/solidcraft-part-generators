@@ -8,10 +8,36 @@ from runtime.table import num
 from pathlib import Path
 from runtime.table import read_csv
 _MASSES = read_csv(Path(__file__).parent.parent / 'data/masses.csv')
+_STEP = next(r for r in read_csv(Path(__file__).parent.parent / 'data/outline_details.csv') if r['key'] == 'h_step')
+STEP_RATIO = num(_STEP['run'])/num(_STEP['width'])      # depth of the EGH side step per block width, p.57
 RAIL_MASS = {r['size']: num(r['rail_kg_m']) for r in _MASSES}
 BLOCK_MASS = {series: {r['size']: (num(r['short_kg']), num(r['long_kg']))
                       for r in _MASSES if r['series'] == series}
               for series in ('EGH', 'EGW')}
+
+
+def side_steps(faces, lo, hi):
+    """(depths of the left step faces, number of right step faces) of an EGH steel body.
+
+    Left and right are as seen from the grease nipple end. The nipple is at -X, so the viewer's left is +Y. A step face
+    runs down and in from a side face at 45 degrees, in the upper half; the bottom chamfers lie in the lower half.
+    """
+    if lo[1] is None or not faces:
+        return None, None
+    middle, half = (lo[1]+hi[1])/2, (hi[1]-lo[1])/2
+    left, right = [], 0
+    for face in faces:
+        normal, point = face.get('plane_normal'), face.get('centroid')
+        if not normal or not point or abs(normal[0]) > 1e-6 or normal[2] >= -.1 or abs(normal[1]) < .1:
+            continue
+        side = point[1]-middle
+        if point[2] <= (lo[2]+hi[2])/2 or abs(side) < .8*half or normal[1]*side <= 0:
+            continue
+        if side > 0:
+            left.append(2*(half-side))
+        else:
+            right += 1
+    return left, right
 
 
 def minimum_distance(result, index):
@@ -264,6 +290,11 @@ def check(part, design, out):
             bounds = bodies.get(f'Block {i+1}', {}).get('bbox', {})
             lo, hi = bounds.get('min', [None]*3), bounds.get('max', [None]*3)
             rows.num(label+'B', part.block['B'], ys[-1]-ys[0] if len(ys) == 2 else None, .005, block_source)
+            if part.series == 'EGH':
+                left, right = side_steps(reply.get('faces', []), lo, hi)
+                rows.num(label+'side step depth, left side seen from the nipple end (+Y)', part.block['W']*STEP_RATIO,
+                         left[0] if left is not None and len(left) == 1 else None, .005, block_source+' front view')
+                rows.eq(label+'steps on the right side seen from the nipple end (-Y)', 0, right, block_source+' front view')
             for side in (0, 1):
                 actual = None
                 if len(ys) == 2 and lo[1] is not None:

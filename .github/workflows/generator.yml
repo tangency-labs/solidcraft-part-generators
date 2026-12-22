@@ -200,6 +200,10 @@ jobs:
           for code in EGW25CA EGW35SA EGW20SA1R220ZAC EGW25CA2R640ZAP EGR20R1000; do
             tools/rebuild-check vendors/hiwin/eg/guideway/parametric/eg-guideway --old-ref "$EG_011" --code "$code" --new-shape
           done
+          # EGH blocks: the right side is not stepped from revision 2 on
+          for code in EGH20CA EGH25SA2R460ZBP EGH30CA1R640Z0C; do
+            tools/rebuild-check vendors/hiwin/eg/guideway/parametric/eg-guideway --old-ref "$EG_011" --code "$code" --new-shape
+          done
       - name: STH 0.1.0 support inserted as STHR-20 stays the same and new input is refused
         env: { STH_010: 0b360ee54fc6e00659683bfedb774dc25ac9284f }   # misumi.sth.flanged-shaft-support 0.1.0
         run: tools/rebuild-check vendors/misumi/sth/flanged-shaft-support/parametric/sth-round --old-ref "$STH_010" --code STHR-20 --refused-now

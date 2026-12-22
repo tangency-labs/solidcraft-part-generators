@@ -716,6 +716,8 @@ class EgBlockOverlay(unittest.TestCase):
             calls.append(args)
             return copy.deepcopy(original)
         drawing.outline = outline
+        from runtime.proof.drawing import mirrored          # the page's left goes to +Y
+        drawing.mirrored = mirrored
         # Stub the complete PDF-dependent module for the whole operation.
         with patch.dict(sys.modules, {'runtime.proof.drawing': drawing}):
             with patch('runtime.proof.drawing', drawing, create=True):
@@ -728,10 +730,10 @@ class EgBlockOverlay(unittest.TestCase):
                             self.assertEqual(calls[-1][4], (part.block['W'], part.block['H']-part.block['H1']))
                             sx, sy = 11/12, 1.1
                             self.assertEqual(result['raster_clip_mm'], original['clip_mm'])
-                            for actual, expected in zip(result['raster_transform'], [sx, 0, 0, sy, 0, (part.block['H']+part.block['H1'])/2*(sy-1)]):
+                            for actual, expected in zip(result['raster_transform'], [-sx, 0, 0, sy, 0, (part.block['H']+part.block['H1'])/2*(sy-1)]):
                                 self.assertAlmostEqual(actual, expected)
                             for actual, expected in zip(result['segments'][0][1], path[0][1]):
-                                self.assertAlmostEqual(actual[0], expected[0]*sx)
+                                self.assertAlmostEqual(actual[0], -expected[0]*sx)
                                 self.assertAlmostEqual(actual[1], (expected[1]-(part.block['H']+part.block['H1'])/2)*sy+(part.block['H']+part.block['H1'])/2)
                             self.assertAlmostEqual(result['stroke_mm'], .22)
                             self.assertAlmostEqual(result['all_paths_mm'][0][1], .22)
