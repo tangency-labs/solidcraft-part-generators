@@ -1,0 +1,87 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "1d44e3cd82b9b8aecf166bde30dd3e7bfa53b76c"
+sources_hash = "sha256:c9d8564c8846649203184220a89aa1556824f7beb3b9f42d1451a77a344cbaf2"
+method = "Rendered pages 1004, 1005 and 991 (cited PDFs, pinned sha256 matches, no later edition on the server) and enlarged the drawings and tables. Wrote down the two faces of every letter, the side of every one-sided feature, every hole depth and the whole of each table from the images before opening data/, recipes, readers or checker. Then by script: 1218 cells of data/ against that reading, 1134 table positions against the PDF text inside its ruled cell, 810 availability marks, every type with every bearing, seal, T and h against the printed ranges in the parser and at the limits in the code readers. Followed the values through reader and recipe to the faces by calculation: 12340 values for every type and bearing it is sold with, at the first or last h and T. Swapped 780 pairs of unequal recipe values and mirrored the one-bearing housings: the checker failed every one. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "pp.991, 1004, 1005: d, D and the D H7 upper limit for all 27 bearings, merged cells followed to their ruled edges. d is the bore of the inner ring, D the seat. B runs from the seat floor to the near face of the retaining ring (991, 1004) and from each end face to the seat floor (1005). In the recipe the seat opens on the ring side."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "pp.991, 1004, 1005: 27 values. dh is the short bore in the face opposite the ring (991, 1004) and the bore between the seats (1005); the front view shows it dashed, behind the seat."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "pp.991, 1004: the 2 runs from the face opposite the ring to the seat floor. p.1005 prints no 2. The recipe puts the seat floor at 2 from that face, the ring side open; a mirrored part fails the checker."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "pp.991, 1004, 1005: base face (datum A) to the shaft axis. Lists and ranges for all 27 bearings on each page. 6202 is 40, 50 and 40-50 on p.991 but 30, 40, 50 and 30-50 on pp.1004 and 1005; the data keeps both. The alteration box of p.1004 prints L where pp.991 and 1005 print h; its example value 40 is an h of the 6000 row, and L is 38 there, so it is read as h."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "pp.991, 1004, 1005: base face to top face, h + 9 to h + 36, 27 values the same on the three pages."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "pp.991, 1004, 1005: L is side face to side face in the front view, L1 the distance between the hole axes, centered. L1 of 624 and 605 is 12 and 14 on p.991, 14 and 16 on pp.1004 and 1005, as in the data."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "pp.991, 1004: 27 values, the same on both pages. On p.991 the T lines end on the two faces of the upright, not on the foot."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.1005: end face to end face. The two listed values and both ranges for 27 bearings; each pair of ranges leaves out exactly one value, as the item says."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "pp.1004, 1005: M, G and T/2. T/2 is measured from the ring face, so the holes are at mid thickness; G from each end face to the nearer pair. The M x 1.5 arrow runs from the base face to the end of the full thread, not to the drill point: 6 for M4 to 15 for M10. The drill drawn below it has no dimension."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.991: W, W1, S and d1 for 27 bearings, S and d1 followed to the edges of their merged cells. W and W1 start at the retaining ring face; the foot is on the opposite side, behind the front view. S is base face to top of foot; the d1 holes go through S and have no counterbore."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "pp.991, 1004, 1005: 810 marks read by position from the PDF text (dot or dash) and from the images; every dot is accepted and every dash refused."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "pp.991, 1004, 1005: ZZ, VV, DD; the note under each table excludes VV for 623, 624, 605 and 606; the note beside each type table says VV and DD bearings are all steel."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "pp.991, 1004, 1005: bearing, housing, surface and ring material of all 30 types, merged cells followed. p.1005 has no retaining ring column (unretained)."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "pp.991, 1004, 1005: 5, 10 and 12 for d 3-8, 10-20 and 25, 30 on each page; 45 degrees, both top corners of the front view, the leg measured down from the top face. Printed for the h configurable type only. The refusal for BGBWTB, BGBWT and BGBWTA (T, h configurable) is a cautious reading: the page does not settle it."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "pp.991, 1004: bearing and retaining ring shipped unassembled; p.1005: bearings. The loose parts keep their printed sizes; their place is appearance."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "None of these is printed on pp.991, 1004 or 1005, and each is marked approximate. The drawings show the drill running on below the thread to about 2.4 M (flat) and a conical end; the model stops flat at the printed thread depth and says so. Affects looks only."

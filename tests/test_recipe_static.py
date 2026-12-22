@@ -53,6 +53,11 @@ class RecipeStatic(unittest.TestCase):
         self.assertEqual(len(self.errors()), 1)
         self.assertIn("undeclared parameter 'missing'", self.errors()[0])
 
+    def test_conditions_are_functions_not_parameters(self):
+        self.commands[1]['params']['length'] = 'if(ge(size, 2)*gt(size, 1), 18 mm, if(eq(size, 1), size, missing))'
+        self.assertEqual(len(self.errors()), 1)
+        self.assertIn("undeclared parameter 'missing'", self.errors()[0])
+
     def test_resolve_keys_are_declared(self):
         (self.design / 'generator.rhai').write_text('fn resolve(f) { let p = #{size: 1}; p["missing"] = 2; #{parameters: p} }')
         self.assertIn("undeclared parameter 'missing'", ' '.join(self.errors()))

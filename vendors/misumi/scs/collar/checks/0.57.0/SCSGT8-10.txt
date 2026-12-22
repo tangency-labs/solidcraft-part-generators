@@ -5,7 +5,7 @@ PASS      D1                                 spec        28  got    28.0000  +-0
 PASS      d                                  spec       4.5  got     4.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 4.5 to 4.5 mm
 PASS      R                                  spec      3.75  got     3.7500  +-1e-07  [US337 2019 US p.337] Printed bounds 3.75 to 3.75 mm
 PASS      W                                  spec       1.5  got     1.5000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.5 to 1.5 mm
-PASS      X                                  spec         9  got     9.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 9.0 to 9.0 mm
+PASS      X                                  spec         9  got     9.0000  +-1e-07  [US337 2019 US p.337] Signed: below the bore axis as drawn, a screw above it is negative. Printed bounds 9.0 to 9.0 mm
 PASS      Y                                  spec         5  got     5.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 5.0 to 5.0 mm
 PASS      P                                  spec        18  got    18.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 18.0 to 18.0 mm
 PASS      mounting offset left               spec         9  got     9.0000  +-1e-07  [US337 2019 US p.337] Derived from printed P and centered mounting pattern; bounds 9.0 to 9.0 mm
