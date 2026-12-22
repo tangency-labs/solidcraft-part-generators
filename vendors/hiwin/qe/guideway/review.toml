@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "7933c34071503116088626cdffa7b0e90412167f"
-sources_hash = "sha256:f965057a4df9cd8a089f6b8ae0aa2b80580b7f5ea99bbde1ed614ad423a4e49c"
-method = "Rendered printed pages 56, 108, 109, 114 and 116-118 and read them as images. Typed every cell of the three dimension tables and of the protection length table from the images, then compared them by script with blocks.csv, dimensions.csv, protection.csv, protection_specs.csv and the 845 rows here: value, unit, page and source id, no difference. Read the end views from the PDF vectors: they are drawn at size 30; the rail base is 28.0 mm wide, and H1, N, B, T and T1 measure as printed. The outline points in profile.csv lie on the drawn lines (largest distance 0.08 mm, where curves were sampled as chords). The seal lip hides part of the rail there, so the head is 27.8 mm, 0.7 % under WR. The free rail on p.109, drawn at size 20, has its head as wide as its base and a 15.0 mm waist; the profile scales to 14.9 mm. No model was built. Second reading 2026-12-22 of the block cross-section after the left-side-step change, by a reader who did not write the models: end views and tables read from the page before the data, recipe and checker. pp.116-118: the side step is on the left only and starts at T, drawn with a slope (rounded below on the flange types); all five recipes cut it on -X, their left, 0.2 mm deep with a square shoulder (page about 0.3 and 0.5 mm, appearance). Block cells of pp.116-118 compared with the data by script, no difference."
+commit = "82e0b691eef132d7aa4e7ade284e7864856bd40a"
+sources_hash = "sha256:0bd7a08162566e9998c898ceae1e3ba88608e091125d30164fa4f4803c675ee0"
+method = "Rendered printed pages 56, 108, 109, 114 and 116-118 and read them as images. Typed every cell of the three dimension tables and of the protection length table from the images, then compared them by script with blocks.csv, dimensions.csv, protection.csv, protection_specs.csv and the 845 rows here: value, unit, page and source id, no difference. Read the end views from the PDF vectors: they are drawn at size 30; the rail base is 28.0 mm wide, and H1, N, B, T and T1 measure as printed. The outline points in profile.csv lie on the drawn lines (largest distance 0.08 mm, where curves were sampled as chords). The seal lip hides part of the rail there, so the head is 27.8 mm, 0.7 % under WR. The free rail on p.109, drawn at size 20, has its head as wide as its base and a 15.0 mm waist; the profile scales to 14.9 mm. No model was built. Second reading 2026-12-22 of the block cross-section after the left-side-step change, by a reader who did not write the models: end views and tables read from the page before the data, recipe and checker. pp.116-118: the side step is on the left only and starts at T, drawn with a slope (rounded below on the flange types); all five recipes cut it on -X, their left, 0.2 mm deep with a square shoulder (page about 0.3 and 0.5 mm, appearance). Block cells of pp.116-118 compared with the data by script, no difference. A further look measured the left side step of pp.116-118 on the PDF vectors for the new rows 846 and 847."
 
 [[row]]
 id = 1
@@ -4230,3 +4230,13 @@ note = "QE35C with protection KK: 115.0 mm, p.114 Table 2-6-13, column KK: L, le
 id = 845
 verdict = "agree"
 note = "QE35C with protection KK: 121.0 mm, p.114 Table 2-6-13, column KK: maximum length L, the bracketed value including screws or lips. Cell typed from the page image."
+
+[[row]]
+id = 846
+verdict = "agree"
+note = "p.116 end view, size 30: one 45 degree step on the left side, 0.33 pt at 1.096 pt/mm = 0.30 mm; the right side is straight. Not a printed dimension."
+
+[[row]]
+id = 847
+verdict = "agree"
+note = "pp.117-118 end views, size 30: the left side steps in 0.5 pt at 0.97 pt/mm = 0.5 mm through a slope and a round; the right side is straight. Not a printed dimension."
