@@ -39,10 +39,15 @@ Version 0.1.6 requires the printed hyphen before an option: SolidCraft read `HBL
 part number key (2019 US pp.2736 and 2778) does not print and the checker refused. The refusal names the printed code
 (`HBLFS6C: did you mean HBLFS6-C?`).
 
-Known defect: the drawn-only rib thickness of HBLFS8 and HBLFSB8 is 5.5 mm in the model, while the isometric view on p.2777 reads
-4.0 to 4.6 mm (`review.toml` row 28). The recipe has to be corrected.
-
 Version 0.1.7 cites the captured-washer screw list to p.2859, where it is printed. No part or accepted code changed.
+
+Version 0.2.0 gives new HBLFS8 and HBLFSB8 parts a rib of 4.4 mm instead of 5.5 mm. The value is measured from the isometric view
+on 2019 US p.2777, not printed; its uncertainty is 0.6 mm. The side view looks along the width and cannot show the rib. Within the
+isometric view the two ribs read 4.52 and 4.20 mm and the two pocket openings give 4.30 and 4.46 mm; the value is their mean, to
+0.1 mm (`src/measure_rib.py`, `sources.toml` row 28). The checker now measures both ribs of every part. The correction needs a new
+independent look (`review.toml` row 28). The HBLFS6 middle point 14 (`curve_mid`) is no longer in the data: it is not on the drawing,
+whose outer edge is a straight diagonal. The recipe's row for size 6 still holds the number, because its suppressed 8 series sketch
+needs one and the released recipe must stay as it was; no HBLFS6 shape uses it.
 
 Not made, endorsed or checked by MISUMI.
 
@@ -50,3 +55,11 @@ The HBLFS6 diagonal formerly used the printed 4.5 mm plate thickness as its
 outer intercept. S1 vector dimension extensions locate 4.5 on the hidden plate
 wall; the outer intercept is drawn-only and measured separately. See
 `src/measure_outline.py` and `sources.toml`. No back-solving or band change.
+
+## Shape revisions
+
+A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape
+(`docs/designs.md`, "Shape revisions"). `hblfs-bracket`:
+
+- 1: as first released; the ribs of the 8 series are 5.5 mm thick.
+- 2 (0.2.0): those ribs are 4.4 mm (`HBLFS8`, `HBLFSB8` and their options). The 6 series is unchanged.
