@@ -296,6 +296,7 @@ Sources hash: `sha256:6595968f617e6c33d59f62c15c0d76961dbd84f1724573a88791265664
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
+- The edge of the side step of a block is square in the model; pp.166 and 168 draw it as a slope of about 0.3 mm on RGH and 0.5 mm on RGW
 - Rail and block dimensions are computed from catalog rows; assemblies support 1, 2, 3 and 4 blocks per rail; more than 4 is refused as not modeled
 - Rail outline between the printed WR and HR (chamfers, base side height, waist, raceway flanks, underside relief) is measured, not printed: read from the S17 p.166 end view, which is drawn as size 35, to 0.244 mm, and scaled to WR and HR of the other sizes, where it is approximate
 - The block channel and both end envelopes keep 0.3 mm to the rail everywhere; that clearance is a modeling choice, because the end seal hides the channel in the drawing

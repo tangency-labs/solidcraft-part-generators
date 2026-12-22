@@ -553,7 +553,7 @@ Sources hash: `sha256:be10bf9bd3d41dea63ff06adc17d5bcc24d8dd7cb3640612d09f358c28
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Seen from the grease nipple end only the left side wall of a block steps in below T (-X of the model) and the right one is flush with W/2 (pp.73-74). The depth of the step is drawn, not printed; the small chamfer at the right edge is not modeled.
+- Seen from the grease nipple end only the left side wall of a block steps in below T (-X of the model) and the right one is flush with W/2 (pp.73-74). The depth of the step is drawn, not printed; the small chamfer at the right edge is not modeled. The page draws the edge of the step as a slope of about 0.3 mm on WEH and as a round on WEW; the model has a square step.
 - Side setback and flange corner profile and drill extensions are appearance, approximate; T is a side-face height, not a hole depth
 - The center-row holes of WEW17CC (thread 3.5 mm deep, pocket 6 mm in diameter to 6 mm) and WEW27CC (5.6 mm, 9.5 mm to 9.5 mm) are measured from the p.74 drawing, not printed. The center-row depth of WEW21CC, WEW35CC and WEW50CC is neither printed nor drawn at their scale; it is modeled as deep as the outer holes (T1) and may be too deep, so check the screw length on the real block
 - No design has yet been accepted by a maintainer; no drawing-match claim.

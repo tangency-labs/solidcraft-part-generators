@@ -89,6 +89,7 @@ The special block or rail E has no printed dimensions and is refused. E2 and RC
 special geometry is not modeled. No additional part types are claimed by the
 design templates.
 
+The edge of the step is square; the pages draw a slope of 0.3 to 0.5 mm there.
 T is checked at the side step of the left wall, and the right wall is checked at
 W/2 from the center plane. W is the full width above the step.
 

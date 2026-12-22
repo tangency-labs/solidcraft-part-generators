@@ -610,7 +610,7 @@ Sources hash: `sha256:5a75ff85ee0d56aed25f64fe699288f647e24f02d3c1cde3c5047ee511
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Seen from the grease nipple end only the left side wall steps in below T (-X of the model) and the right one is flush with W/2 (pp.129-130). The depth of the step and the 0.5 mm chamfer at the right flange edge of QWW blocks are drawn, not printed.
+- Seen from the grease nipple end only the left side wall steps in below T (-X of the model) and the right one is flush with W/2 (pp.129-130). The depth of the step and the 0.5 mm chamfer at the right flange edge of QWW blocks are drawn, not printed. The page draws the edge of the step as a slope of about 0.3 mm on QWH and as a round on QWW; the model has a square step on QWH and an approximate slope on QWW.
 - Side setback widths, flange corner shape, and plain drill extension below square threads are appearance, approximate, from the end views; no hole-depth check uses T.
 - The center-row holes of QWW35CC (thread 8 mm deep, pocket 11 mm in diameter to 12 mm) and the end cap widths of QWW17CC and QWW35CC are measured from the p.130 drawing, not printed. The caps of QWW21CC and QWW27CC take the drawn width of the square block of their size.
 - The center-row depth of QWW21CC and QWW27CC is neither printed nor drawn at their scale; it is modeled as deep as the outer holes (T1) and may be too deep, so check the screw length on the real block.
