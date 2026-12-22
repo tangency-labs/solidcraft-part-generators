@@ -17,4 +17,5 @@ def tables(design):
     columns = ["key", "name", "listed", "sliding_pair", "page"]
     dims = ["key", "d", "D", "B", "C", "page"]
     return {"types.csv": [columns] + [[r[c] for c in columns] for r in _rows("types") if r["key"] in types],
+            "unmodelled.csv": [["key", "page"]] + [[r["key"], r["page"]] for r in _rows("unmodelled")],
             "bearings.csv": [dims] + [[r[c] for c in dims] for r in _rows("bearings") if r["suffix"] in types]}
