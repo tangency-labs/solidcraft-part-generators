@@ -8233,7 +8233,7 @@ key = "drawn-notch_h"
 source = ["S103"]
 page = "103"
 status = "measured"
-item = "drawn.csv: notch_h = 0.0096 x W; drawn-only, square block side step below depth T; size 25 end view"
+item = "drawn.csv: notch_h = 0.0096 x W; drawn-only, square block side step below depth T, left side seen from the nipple end only (shape revision 2); size 25 end view"
 
 [[dimension]]
 id = 1023
@@ -8241,7 +8241,7 @@ key = "drawn-notch_w"
 source = ["S104"]
 page = "104"
 status = "measured"
-item = "drawn.csv: notch_w = 0.0072 x W; drawn-only, flange side step below depth T; size 25 end view"
+item = "drawn.csv: notch_w = 0.0072 x W; drawn-only, flange side step below depth T, left side seen from the nipple end only (shape revision 2); size 25 end view"
 
 [[dimension]]
 id = 1024

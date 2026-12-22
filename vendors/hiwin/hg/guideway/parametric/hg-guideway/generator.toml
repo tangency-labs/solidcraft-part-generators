@@ -40,6 +40,7 @@ block0_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 block_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 block_count = { type = "int", min = 0, max = 4000 }
 block_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+shape_revision = { type = "int", min = 1, max = 2 }     # README "Shape revisions"
 block0_side_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 block0_side_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 block0_flange_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }

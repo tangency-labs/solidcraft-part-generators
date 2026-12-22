@@ -1,6 +1,6 @@
 # MISUMI US oil-free bushings
 
-Generator `misumi.ofb.oil-free-bushing`, version `0.1.2`, uses the cited
+Generator `misumi.ofb.oil-free-bushing`, version `0.1.3`, uses the cited
 2019 MISUMI US catalog tables, without manufacturer CAD.
 
 ## Coverage

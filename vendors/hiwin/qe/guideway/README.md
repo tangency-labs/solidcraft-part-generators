@@ -1,6 +1,6 @@
 # HIWIN QE quiet low-profile guideway
 
-`hiwin.qe.guideway` 0.1.1 models blocks and assemblies of one through
+`hiwin.qe.guideway` 0.2.0 models blocks and assemblies of one through
 four blocks. Source: HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6,
 printed pages 108-118. Status: needs review. Not made, endorsed or checked by HIWIN.
 
@@ -15,10 +15,20 @@ accuracy is C/H/P, with SP/UP for assemblies. Rail set suffixes (II, III,
 IV and up, p.108 note 1) are metadata. ZZ/DD/KK protection selects the printed envelope; RC is metadata.
 
 All five recipes use the same split-block construction: steel body, two end caps,
-two seals and a grease nipple. The steel retains nominal mounting bores and steps.
+two seals and a grease nipple. The steel retains nominal mounting bores and the side step on the left face
+seen from the grease nipple end.
 Cap and seal widths, rail clearances and hardware shapes are appearance, approximate.
 Rails have nominal through holes and counterbores, repeated by a feature pattern. Assemblies place blocks
 in equal length cells for display. These arrangements are not installation guidance.
+
+## Shape revisions
+
+A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the
+newest shape (`docs/designs.md`, "Shape revisions"). All five designs:
+
+- 1: as first released; the blocks step in below T on both sides.
+- 2 (0.2.0): the blocks step in on the left side only, seen from the grease nipple end, as pp.116-118 draw them. From 0.2.1 the
+  step is as deep as drawn, 0.3 mm on `QEH` and 0.5 mm on `QEW`, where revision 1 and 0.2.0 have 0.2 mm.
 
 ## Checks
 
@@ -36,8 +46,11 @@ Exhaustive grammar tests run without building geometry.
 
 ## Gaps
 
-T is measured on the side step and T1 on the flange underside, independently
-of mounting-hole depth. The side setback is appearance, approximate.
+T is measured on the left side step, seen from the grease nipple end (a step on the
+right fails), and T1 on the flange underside, independently of mounting-hole depth.
+The side setback is appearance, approximate.
+Limits (end views drawn at size 30): the step leaves the side face on a 45-degree slope (0.3 mm on p.116; 0.5 mm with a round on
+pp.117-118), and the block has 1.5 mm chamfers on both top edges (pp.116-118). The model has a square step and square top edges.
 L is measured between outer seal ends, L1 between steel end faces, and G from
 the seal end to the nipple tip. Both seal extensions are checked independently.
 Printed masses remain GAPs: no density is
