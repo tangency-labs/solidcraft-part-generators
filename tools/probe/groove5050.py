@@ -26,12 +26,11 @@ def bores(n):
     return f
 
 pr = gen.module('profiles'); EX = []
-def _pts(x):
-    if isinstance(x, (list, tuple)):
-        if len(x) == 2 and all(isinstance(v, float) for v in x): EX.append(tuple(x))
-        else:
-            for i in x: _pts(i)
-_pts(pr.free_section(pr.P['5050']))
+from math import cos, sin
+for loop in pr.free_of(pr.P['5050']).loops.values():
+    for s in loop:
+        if s[0] == 'L': EX += [s[1], s[2]]
+        elif s[0] == 'A': EX += [(s[1][0] + s[2] * cos(s[3] + f * s[4]), s[1][1] + s[2] * sin(s[3] + f * s[4])) for f in (0, .5, 1)]
 
 def each(C, f):
     i, j = span(C, 'Profile5050')
@@ -45,7 +44,7 @@ def exact(C):
         e = min(EX, key=lambda e: hypot(e[0] - q[0], e[1] - q[1])); return e if hypot(e[0] - q[0], e[1] - q[1]) < 2e-6 else None
     for c in C[i:j]:
         P = c['params']
-        for q in [q for q in P.get('points', []) if isinstance(q, list)] + [P[k] for k in ('end', 'start') if isinstance(P.get(k), list)]:
+        for q in [q for q in P.get('points', []) if isinstance(q, list)] + [P[k] for k in ('end', 'start', 'through') if isinstance(P.get(k), list)]:
             m = [RX.fullmatch(s) if isinstance(s, str) else None for s in q]
             if not all(m): continue
             e = best([float(x[1].replace(' mm', '')) for x in m])
