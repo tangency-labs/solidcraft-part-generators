@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
 
 ## Ordering codes
 
@@ -1039,100 +1039,100 @@ Sources hash: `sha256:8c1d0972ff1129948cb408bf9a33996cd4f330ca35d24ec6635e722889
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.67.1: 3158 of 3158 dimension rows match, over 89 codes.
+   - SolidCraft 0.69.1: 3158 of 3158 dimension rows match, over 89 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SHSTA10-10` | - | 33/33 | `checks/0.67.1/SHSTA10-10.txt` |
-   | `SHSTA13-15` | - | 33/33 | `checks/0.67.1/SHSTA13-15.txt` |
-   | `SHSTA15-15` | - | 34/34 | `checks/0.67.1/SHSTA15-15.txt` |
-   | `SHSTA16-15` | - | 34/34 | `checks/0.67.1/SHSTA16-15.txt` |
-   | `SHSTA18-20` | - | 33/33 | `checks/0.67.1/SHSTA18-20.txt` |
-   | `SHSTA20-20` | - | 33/33 | `checks/0.67.1/SHSTA20-20.txt` |
-   | `SHSTA25-20` | - | 33/33 | `checks/0.67.1/SHSTA25-20.txt` |
-   | `SHSTA30-25` | - | 34/34 | `checks/0.67.1/SHSTA30-25.txt` |
-   | `SHSTA35-25` | - | 34/34 | `checks/0.67.1/SHSTA35-25.txt` |
-   | `SHSTA40-80` | - | 34/34 | `checks/0.67.1/SHSTA40-80.txt` |
-   | `SHSTAH12-10` | - | 33/33 | `checks/0.67.1/SHSTAH12-10.txt` |
-   | `SHSTAH40-80` | - | 34/34 | `checks/0.67.1/SHSTAH40-80.txt` |
-   | `SHSTAN10-10` | - | 33/33 | `checks/0.67.1/SHSTAN10-10.txt` |
-   | `SHSTAN13-15` | - | 33/33 | `checks/0.67.1/SHSTAN13-15.txt` |
-   | `SHSTAN15-15` | - | 33/33 | `checks/0.67.1/SHSTAN15-15.txt` |
-   | `SHSTAN16-15` | - | 33/33 | `checks/0.67.1/SHSTAN16-15.txt` |
-   | `SHSTAN30-80` | - | 50/50 | `checks/0.67.1/SHSTAN30-80.txt` |
-   | `SHSTAN40-30` | - | 52/52 | `checks/0.67.1/SHSTAN40-30.txt` |
-   | `SHSTAN50-40` | - | 52/52 | `checks/0.67.1/SHSTAN50-40.txt` |
-   | `SHSTB3-10` | - | 34/34 | `checks/0.67.1/SHSTB3-10.txt` |
-   | `SHSTB40-80` | - | 34/34 | `checks/0.67.1/SHSTB40-80.txt` |
-   | `SHSTBH4-10` | - | 34/34 | `checks/0.67.1/SHSTBH4-10.txt` |
-   | `SHSTBH40-80` | - | 34/34 | `checks/0.67.1/SHSTBH40-80.txt` |
-   | `SHSTBK10-15` | - | 38/38 | `checks/0.67.1/SHSTBK10-15.txt` |
-   | `SHSTBK13-20` | - | 38/38 | `checks/0.67.1/SHSTBK13-20.txt` |
-   | `SHSTBK15-20` | - | 39/39 | `checks/0.67.1/SHSTBK15-20.txt` |
-   | `SHSTBK16-20` | - | 39/39 | `checks/0.67.1/SHSTBK16-20.txt` |
-   | `SHSTBK18-20` | - | 38/38 | `checks/0.67.1/SHSTBK18-20.txt` |
-   | `SHSTBK20-20` | - | 38/38 | `checks/0.67.1/SHSTBK20-20.txt` |
-   | `SHSTBK25-25` | - | 38/38 | `checks/0.67.1/SHSTBK25-25.txt` |
-   | `SHSTBK30-25` | - | 39/39 | `checks/0.67.1/SHSTBK30-25.txt` |
-   | `SHSTBK35-30` | - | 39/39 | `checks/0.67.1/SHSTBK35-30.txt` |
-   | `SHSTBK50-80` | - | 39/39 | `checks/0.67.1/SHSTBK50-80.txt` |
-   | `SHSTBN12-10` | - | 33/33 | `checks/0.67.1/SHSTBN12-10.txt` |
-   | `SHSTBN35-80` | - | 50/50 | `checks/0.67.1/SHSTBN35-80.txt` |
-   | `SHSTD10-10` | - | 33/33 | `checks/0.67.1/SHSTD10-10.txt` |
-   | `SHSTD40-80` | - | 34/34 | `checks/0.67.1/SHSTD40-80.txt` |
-   | `SHSTDH40-80` | - | 34/34 | `checks/0.67.1/SHSTDH40-80.txt` |
-   | `SHSTDH5-10` | - | 33/33 | `checks/0.67.1/SHSTDH5-10.txt` |
-   | `SHSTM10-10` | - | 33/33 | `checks/0.67.1/SHSTM10-10.txt` |
-   | `SHSTM50-80` | - | 34/34 | `checks/0.67.1/SHSTM50-80.txt` |
-   | `SHSTMH40-80` | - | 34/34 | `checks/0.67.1/SHSTMH40-80.txt` |
-   | `SHSTMH6-10` | - | 33/33 | `checks/0.67.1/SHSTMH6-10.txt` |
-   | `SHSTMK12-15` | - | 38/38 | `checks/0.67.1/SHSTMK12-15.txt` |
-   | `SHSTMK40-80` | - | 39/39 | `checks/0.67.1/SHSTMK40-80.txt` |
-   | `SHSTMN20-80` | - | 33/33 | `checks/0.67.1/SHSTMN20-80.txt` |
-   | `SHSTMN8-10` | - | 33/33 | `checks/0.67.1/SHSTMN8-10.txt` |
-   | `SHSTS40-80` | - | 34/34 | `checks/0.67.1/SHSTS40-80.txt` |
-   | `SHSTS8-10` | - | 33/33 | `checks/0.67.1/SHSTS8-10.txt` |
-   | `SHSTSH10-10` | - | 33/33 | `checks/0.67.1/SHSTSH10-10.txt` |
-   | `SHSTSH40-80` | - | 34/34 | `checks/0.67.1/SHSTSH40-80.txt` |
-   | `SHSTSK40-80` | - | 39/39 | `checks/0.67.1/SHSTSK40-80.txt` |
-   | `SHSTSK8-15` | - | 38/38 | `checks/0.67.1/SHSTSK8-15.txt` |
-   | `SHSTSN10-10` | - | 33/33 | `checks/0.67.1/SHSTSN10-10.txt` |
-   | `SHSTSN25-80` | - | 33/33 | `checks/0.67.1/SHSTSN25-80.txt` |
-   | `SHWTA10-10` | - | 33/33 | `checks/0.67.1/SHWTA10-10.txt` |
-   | `SHWTA13-15` | - | 33/33 | `checks/0.67.1/SHWTA13-15.txt` |
-   | `SHWTA16-15` | - | 33/33 | `checks/0.67.1/SHWTA16-15.txt` |
-   | `SHWTA20-20` | - | 33/33 | `checks/0.67.1/SHWTA20-20.txt` |
-   | `SHWTA25-20` | - | 33/33 | `checks/0.67.1/SHWTA25-20.txt` |
-   | `SHWTA30-25` | - | 33/33 | `checks/0.67.1/SHWTA30-25.txt` |
-   | `SHWTA35-25` | - | 33/33 | `checks/0.67.1/SHWTA35-25.txt` |
-   | `SHWTA40-80` | - | 33/33 | `checks/0.67.1/SHWTA40-80.txt` |
-   | `SHWTAH12-10` | - | 33/33 | `checks/0.67.1/SHWTAH12-10.txt` |
-   | `SHWTAH40-80` | - | 33/33 | `checks/0.67.1/SHWTAH40-80.txt` |
-   | `SHWTAN10-10` | - | 32/32 | `checks/0.67.1/SHWTAN10-10.txt` |
-   | `SHWTAN13-15` | - | 33/33 | `checks/0.67.1/SHWTAN13-15.txt` |
-   | `SHWTAN15-15` | - | 33/33 | `checks/0.67.1/SHWTAN15-15.txt` |
-   | `SHWTAN16-15` | - | 33/33 | `checks/0.67.1/SHWTAN16-15.txt` |
-   | `SHWTAN30-80` | - | 53/53 | `checks/0.67.1/SHWTAN30-80.txt` |
-   | `SHWTAN40-40` | - | 53/53 | `checks/0.67.1/SHWTAN40-40.txt` |
-   | `SHWTB10-10` | - | 33/33 | `checks/0.67.1/SHWTB10-10.txt` |
-   | `SHWTB40-80` | - | 33/33 | `checks/0.67.1/SHWTB40-80.txt` |
-   | `SHWTBH40-80` | - | 33/33 | `checks/0.67.1/SHWTBH40-80.txt` |
-   | `SHWTBH8-10` | - | 33/33 | `checks/0.67.1/SHWTBH8-10.txt` |
-   | `SHWTBN12-10` | - | 32/32 | `checks/0.67.1/SHWTBN12-10.txt` |
-   | `SHWTBN35-80` | - | 53/53 | `checks/0.67.1/SHWTBN35-80.txt` |
-   | `SHWTM10-10` | - | 33/33 | `checks/0.67.1/SHWTM10-10.txt` |
-   | `SHWTM40-80` | - | 33/33 | `checks/0.67.1/SHWTM40-80.txt` |
-   | `SHWTMH10-10` | - | 33/33 | `checks/0.67.1/SHWTMH10-10.txt` |
-   | `SHWTMH40-80` | - | 33/33 | `checks/0.67.1/SHWTMH40-80.txt` |
-   | `SHWTMN20-80` | - | 33/33 | `checks/0.67.1/SHWTMN20-80.txt` |
-   | `SHWTMN8-10` | - | 32/32 | `checks/0.67.1/SHWTMN8-10.txt` |
-   | `SHWTS10-10` | - | 33/33 | `checks/0.67.1/SHWTS10-10.txt` |
-   | `SHWTS40-80` | - | 33/33 | `checks/0.67.1/SHWTS40-80.txt` |
-   | `SHWTSH10-10` | - | 33/33 | `checks/0.67.1/SHWTSH10-10.txt` |
-   | `SHWTSH40-80` | - | 33/33 | `checks/0.67.1/SHWTSH40-80.txt` |
-   | `SHWTSN10-10` | - | 32/32 | `checks/0.67.1/SHWTSN10-10.txt` |
-   | `SHWTSN25-80` | - | 33/33 | `checks/0.67.1/SHWTSN25-80.txt` |
+   | `SHSTA10-10` | - | 33/33 | `checks/0.69.1/SHSTA10-10.txt` |
+   | `SHSTA13-15` | - | 33/33 | `checks/0.69.1/SHSTA13-15.txt` |
+   | `SHSTA15-15` | - | 34/34 | `checks/0.69.1/SHSTA15-15.txt` |
+   | `SHSTA16-15` | - | 34/34 | `checks/0.69.1/SHSTA16-15.txt` |
+   | `SHSTA18-20` | - | 33/33 | `checks/0.69.1/SHSTA18-20.txt` |
+   | `SHSTA20-20` | - | 33/33 | `checks/0.69.1/SHSTA20-20.txt` |
+   | `SHSTA25-20` | - | 33/33 | `checks/0.69.1/SHSTA25-20.txt` |
+   | `SHSTA30-25` | - | 34/34 | `checks/0.69.1/SHSTA30-25.txt` |
+   | `SHSTA35-25` | - | 34/34 | `checks/0.69.1/SHSTA35-25.txt` |
+   | `SHSTA40-80` | - | 34/34 | `checks/0.69.1/SHSTA40-80.txt` |
+   | `SHSTAH12-10` | - | 33/33 | `checks/0.69.1/SHSTAH12-10.txt` |
+   | `SHSTAH40-80` | - | 34/34 | `checks/0.69.1/SHSTAH40-80.txt` |
+   | `SHSTAN10-10` | - | 33/33 | `checks/0.69.1/SHSTAN10-10.txt` |
+   | `SHSTAN13-15` | - | 33/33 | `checks/0.69.1/SHSTAN13-15.txt` |
+   | `SHSTAN15-15` | - | 33/33 | `checks/0.69.1/SHSTAN15-15.txt` |
+   | `SHSTAN16-15` | - | 33/33 | `checks/0.69.1/SHSTAN16-15.txt` |
+   | `SHSTAN30-80` | - | 50/50 | `checks/0.69.1/SHSTAN30-80.txt` |
+   | `SHSTAN40-30` | - | 52/52 | `checks/0.69.1/SHSTAN40-30.txt` |
+   | `SHSTAN50-40` | - | 52/52 | `checks/0.69.1/SHSTAN50-40.txt` |
+   | `SHSTB3-10` | - | 34/34 | `checks/0.69.1/SHSTB3-10.txt` |
+   | `SHSTB40-80` | - | 34/34 | `checks/0.69.1/SHSTB40-80.txt` |
+   | `SHSTBH4-10` | - | 34/34 | `checks/0.69.1/SHSTBH4-10.txt` |
+   | `SHSTBH40-80` | - | 34/34 | `checks/0.69.1/SHSTBH40-80.txt` |
+   | `SHSTBK10-15` | - | 38/38 | `checks/0.69.1/SHSTBK10-15.txt` |
+   | `SHSTBK13-20` | - | 38/38 | `checks/0.69.1/SHSTBK13-20.txt` |
+   | `SHSTBK15-20` | - | 39/39 | `checks/0.69.1/SHSTBK15-20.txt` |
+   | `SHSTBK16-20` | - | 39/39 | `checks/0.69.1/SHSTBK16-20.txt` |
+   | `SHSTBK18-20` | - | 38/38 | `checks/0.69.1/SHSTBK18-20.txt` |
+   | `SHSTBK20-20` | - | 38/38 | `checks/0.69.1/SHSTBK20-20.txt` |
+   | `SHSTBK25-25` | - | 38/38 | `checks/0.69.1/SHSTBK25-25.txt` |
+   | `SHSTBK30-25` | - | 39/39 | `checks/0.69.1/SHSTBK30-25.txt` |
+   | `SHSTBK35-30` | - | 39/39 | `checks/0.69.1/SHSTBK35-30.txt` |
+   | `SHSTBK50-80` | - | 39/39 | `checks/0.69.1/SHSTBK50-80.txt` |
+   | `SHSTBN12-10` | - | 33/33 | `checks/0.69.1/SHSTBN12-10.txt` |
+   | `SHSTBN35-80` | - | 50/50 | `checks/0.69.1/SHSTBN35-80.txt` |
+   | `SHSTD10-10` | - | 33/33 | `checks/0.69.1/SHSTD10-10.txt` |
+   | `SHSTD40-80` | - | 34/34 | `checks/0.69.1/SHSTD40-80.txt` |
+   | `SHSTDH40-80` | - | 34/34 | `checks/0.69.1/SHSTDH40-80.txt` |
+   | `SHSTDH5-10` | - | 33/33 | `checks/0.69.1/SHSTDH5-10.txt` |
+   | `SHSTM10-10` | - | 33/33 | `checks/0.69.1/SHSTM10-10.txt` |
+   | `SHSTM50-80` | - | 34/34 | `checks/0.69.1/SHSTM50-80.txt` |
+   | `SHSTMH40-80` | - | 34/34 | `checks/0.69.1/SHSTMH40-80.txt` |
+   | `SHSTMH6-10` | - | 33/33 | `checks/0.69.1/SHSTMH6-10.txt` |
+   | `SHSTMK12-15` | - | 38/38 | `checks/0.69.1/SHSTMK12-15.txt` |
+   | `SHSTMK40-80` | - | 39/39 | `checks/0.69.1/SHSTMK40-80.txt` |
+   | `SHSTMN20-80` | - | 33/33 | `checks/0.69.1/SHSTMN20-80.txt` |
+   | `SHSTMN8-10` | - | 33/33 | `checks/0.69.1/SHSTMN8-10.txt` |
+   | `SHSTS40-80` | - | 34/34 | `checks/0.69.1/SHSTS40-80.txt` |
+   | `SHSTS8-10` | - | 33/33 | `checks/0.69.1/SHSTS8-10.txt` |
+   | `SHSTSH10-10` | - | 33/33 | `checks/0.69.1/SHSTSH10-10.txt` |
+   | `SHSTSH40-80` | - | 34/34 | `checks/0.69.1/SHSTSH40-80.txt` |
+   | `SHSTSK40-80` | - | 39/39 | `checks/0.69.1/SHSTSK40-80.txt` |
+   | `SHSTSK8-15` | - | 38/38 | `checks/0.69.1/SHSTSK8-15.txt` |
+   | `SHSTSN10-10` | - | 33/33 | `checks/0.69.1/SHSTSN10-10.txt` |
+   | `SHSTSN25-80` | - | 33/33 | `checks/0.69.1/SHSTSN25-80.txt` |
+   | `SHWTA10-10` | - | 33/33 | `checks/0.69.1/SHWTA10-10.txt` |
+   | `SHWTA13-15` | - | 33/33 | `checks/0.69.1/SHWTA13-15.txt` |
+   | `SHWTA16-15` | - | 33/33 | `checks/0.69.1/SHWTA16-15.txt` |
+   | `SHWTA20-20` | - | 33/33 | `checks/0.69.1/SHWTA20-20.txt` |
+   | `SHWTA25-20` | - | 33/33 | `checks/0.69.1/SHWTA25-20.txt` |
+   | `SHWTA30-25` | - | 33/33 | `checks/0.69.1/SHWTA30-25.txt` |
+   | `SHWTA35-25` | - | 33/33 | `checks/0.69.1/SHWTA35-25.txt` |
+   | `SHWTA40-80` | - | 33/33 | `checks/0.69.1/SHWTA40-80.txt` |
+   | `SHWTAH12-10` | - | 33/33 | `checks/0.69.1/SHWTAH12-10.txt` |
+   | `SHWTAH40-80` | - | 33/33 | `checks/0.69.1/SHWTAH40-80.txt` |
+   | `SHWTAN10-10` | - | 32/32 | `checks/0.69.1/SHWTAN10-10.txt` |
+   | `SHWTAN13-15` | - | 33/33 | `checks/0.69.1/SHWTAN13-15.txt` |
+   | `SHWTAN15-15` | - | 33/33 | `checks/0.69.1/SHWTAN15-15.txt` |
+   | `SHWTAN16-15` | - | 33/33 | `checks/0.69.1/SHWTAN16-15.txt` |
+   | `SHWTAN30-80` | - | 53/53 | `checks/0.69.1/SHWTAN30-80.txt` |
+   | `SHWTAN40-40` | - | 53/53 | `checks/0.69.1/SHWTAN40-40.txt` |
+   | `SHWTB10-10` | - | 33/33 | `checks/0.69.1/SHWTB10-10.txt` |
+   | `SHWTB40-80` | - | 33/33 | `checks/0.69.1/SHWTB40-80.txt` |
+   | `SHWTBH40-80` | - | 33/33 | `checks/0.69.1/SHWTBH40-80.txt` |
+   | `SHWTBH8-10` | - | 33/33 | `checks/0.69.1/SHWTBH8-10.txt` |
+   | `SHWTBN12-10` | - | 32/32 | `checks/0.69.1/SHWTBN12-10.txt` |
+   | `SHWTBN35-80` | - | 53/53 | `checks/0.69.1/SHWTBN35-80.txt` |
+   | `SHWTM10-10` | - | 33/33 | `checks/0.69.1/SHWTM10-10.txt` |
+   | `SHWTM40-80` | - | 33/33 | `checks/0.69.1/SHWTM40-80.txt` |
+   | `SHWTMH10-10` | - | 33/33 | `checks/0.69.1/SHWTMH10-10.txt` |
+   | `SHWTMH40-80` | - | 33/33 | `checks/0.69.1/SHWTMH40-80.txt` |
+   | `SHWTMN20-80` | - | 33/33 | `checks/0.69.1/SHWTMN20-80.txt` |
+   | `SHWTMN8-10` | - | 32/32 | `checks/0.69.1/SHWTMN8-10.txt` |
+   | `SHWTS10-10` | - | 33/33 | `checks/0.69.1/SHWTS10-10.txt` |
+   | `SHWTS40-80` | - | 33/33 | `checks/0.69.1/SHWTS40-80.txt` |
+   | `SHWTSH10-10` | - | 33/33 | `checks/0.69.1/SHWTSH10-10.txt` |
+   | `SHWTSH40-80` | - | 33/33 | `checks/0.69.1/SHWTSH40-80.txt` |
+   | `SHWTSN10-10` | - | 32/32 | `checks/0.69.1/SHWTSN10-10.txt` |
+   | `SHWTSN25-80` | - | 33/33 | `checks/0.69.1/SHWTSN25-80.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 17.
 
