@@ -1,0 +1,42 @@
+SFAG20-400	SFAG is ordered as SFAG<D>-<L>-F<F>-P<P>-M<M>[-LKC], whole numbers after the letters (US p.247)
+SFAC20-500-F25-P16-M10	SFAC is ordered as SFAC<D>-<L>-F<F>-P<P>[-LKC], whole numbers after the letters (US p.247)
+SFAG20-400-F25-P16M10	SFAG20-400-F25-P16M10: did you mean SFAG20-400-F25-P16-M10?
+SFAG20400-F25-P16-M10	SFAG20400-F25-P16-M10: did you mean SFAG20-400-F25-P16-M10?
+SFAR20-300NWC	SFAR20-300NWC: did you mean SFAR20-300-NWC?
+SFAG11-400-F25-P16-M10	D11 is not listed for SFAG (US p.246)
+SFAG20-400-F25-P18-M10	P must be 5 to 17 for SFAG20 (US p.246)
+SFUG20-400-F25-P7-M4	P must be 8 to 17 for SFUG20 (US p.246)
+SFAG20-400-F25-P16-M9	M9 is not listed for D20 (US p.246): 4, 5, 6, 8, 10, 12
+SFAG20-400-F25-P12-M10	M10 needs P of 13 or more: M + 3 <= P (US p.246)
+SFAG20-400-F81-P16-M10	F must be 2 to P x 5 = 80 for SFAG20 (US p.246)
+SFUG20-400-F65-P16-M10	F must be 2 to P x 4 = 64 for SFUG20 (US p.246)
+SFAH20-400-F25-P16-M10-T1	T must be 2 to P x 5 = 80 for SFAH20 (US p.250)
+SFAG20-400.5-F25-P16-M10	L takes 1 mm steps, or 0.1 mm steps with LKC (US p.247)
+SFAG20-400.5-F25-P18-M10-LKC	P must be 5 to 17 for SFAG20 (US p.246)
+SFAG10-400.5-F25-P8-M5-LKC	LKC does not apply when D - P is 2 or less (US p.247)
+SFAG20-24-F25-P16-M10	L must be 25 to 1398 for SFAG20 (US p.246)
+SFAG20-1399-F25-P16-M10	L must be 25 to 1398 for SFAG20 (US p.246)
+SFAG20-1380-F25-P16-M10	the overall length Y = F + L + T must be 1400 or less for D20 (US p.246)
+RSFAG35-400-F25-P16-M10	RSFAG is printed for D of 30 or less (US p.246)
+RSFAG20-501-F25-P16-M10	L must be 25 to 500 for RSFAG20 (US p.246)
+SFAH50-30-F20-P40-M20-T20	the overall length Y must hold every thread at twice its size (US p.250)
+SFAH50-50-F20-P40-M20-T20	not modeled: the tap pilot holes would go through (US p.250)
+SFAA20-400-F25-P16-M10-N3	N3 is not listed for D20 (US p.254): 4, 5, 6, 8, 10, 12
+SFUE12-400-F25-P10-M5-N3	N3 at D12 is for g6 types only (US p.254)
+SFNA50-60-F20-P40-N24	N24 needs L of 72 or more: N x 3 <= L (US p.254)
+SFAA50-60-F20-P40-M16-N16	not modeled: at M x 2.5 + 4 + N x 2.5 + 4 >= Y the smaller thread may be shorter by an amount that is not printed (US p.254)
+PSFGA50-60-F25-P11-M6-N24	not modeled: the pilot hole of N24 would run into the step, and the page does not say what is left of it (US p.254)
+SFAA50-40-F60-P40-M16-N20	not modeled: the pilot hole of N20 would run into the step, and the page does not say what is left of it (US p.254)
+SFAG20-400-F25-P16-M10-WSC5	alteration WSC5 is not modeled for SFAG; only LKC (US p.247)
+SFAG20-400-F25-P16-M10-LKC-LKC	duplicate LKC
+VFAG20-400-F25-P16-M10	VFAG is a precision type: valid, but not modeled, its grinding undercuts have only upper limits (US p.246)
+VRAH20-400-F25-P16-M10-T20	VRAH is a precision type: valid, but not modeled, its grinding undercuts have only upper limits (US p.250)
+SFAR22-300	D22 is not listed for SFAR (US p.272)
+PSFGR5-100	D5 is not listed for PSFGR: f8 types need D of 6 or more (US p.272)
+SFAR20-19	L must be 30 to 1392 for SFAR20 (US p.272)
+SFAR20-1393	L must be 30 to 1392 for SFAR20 (US p.272)
+SFAR20-300.5	L takes 1 mm steps (US p.272)
+RSFAR20-501	L must be 30 to 500 for RSFAR20 (US p.272)
+SFAR20-300-NWC-NWC	duplicate NWC
+SFAR20-300-FC5	alteration FC5 is not modeled for SFAR; only NWC (US p.272)
+SFAR20-LLC300	LLC is not modeled: its drawing moves N to the outer groove wall and no length range is printed for it (US p.272)
