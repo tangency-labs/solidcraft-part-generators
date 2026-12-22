@@ -14,6 +14,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from runtime import hyphen
 from runtime.table import read_csv, num
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -33,6 +34,10 @@ NUT_CODE = re.compile(r"^(SKNTR|SLBNR|LBNR|KNTR)(\d{1,2}(?:\.\d)?)$", re.I)
 WASHER_CODE = re.compile(r"^(SPWF|PWF)(\d{1,2}(?:\.\d)?)$", re.I)
 SHIM_CODE = re.compile(r"^(CIMRS|CIMRB|CIMR)(\d{1,2})-(\d{1,2})-(\d(?:\.\d{1,2})?)$", re.I)
 EXPECTED = "expected e.g. SLBNR3, KNTR5, PWF3, SPWF5 or CIMRS3-6-0.5"
+
+
+class NotPrinted(ValueError):
+    """The code is not written as the catalog prints it; one more hyphen may make it a real code."""
 
 
 @dataclass
@@ -78,6 +83,10 @@ def _not_offered(typ, size):
 def parse(code: str, **opts) -> Part:
     if opts:
         raise ValueError("MISUMI nuts, washers and shim rings have no order options")
+    return hyphen.parse(code, read_code, NotPrinted)
+
+
+def read_code(code: str) -> Part:
     text = code.strip()
     if m := NUT_CODE.match(text):
         typ, size = m[1].upper(), m[2]
@@ -110,7 +119,7 @@ def parse(code: str, **opts) -> Part:
                              f"listed: {', '.join(listed_t)}")
         return Part(code=f"{typ}{d}-{outer}-{thick}", key=row["key"], size=d,
                     **_base(typ), **_blank(inner_d=float(d), outer_d=float(outer), thickness=float(thick)))
-    raise ValueError(f"MISUMI nut, washer or shim ring: invalid code {code!r}; {EXPECTED}")
+    raise NotPrinted(f"MISUMI nut, washer or shim ring: invalid code {code!r}; {EXPECTED}")
 
 
 if __name__ == "__main__":

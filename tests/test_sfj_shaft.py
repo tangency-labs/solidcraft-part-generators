@@ -477,7 +477,7 @@ class ShaftTests(unittest.TestCase):
                     rows = proof.dimensions(code, props, {})
                     self.assertAlmostEqual(rows[-1]['printed'], expected)
                     self.assertEqual(len(rows), 7)
-                    self.assertIn('S261', rows[-1]['note'])
+                    self.assertIn(THREADS[thread]['source'], rows[-1]['note'])
                     # Filling in the bore preserves both spans but must fail.
                     bad = proof.dimensions(code, dict(props, area=expected+pi*bore**2/4), {})[-1]
                     self.assertGreater(abs(bad['ours']-bad['printed']), bad['tol'])

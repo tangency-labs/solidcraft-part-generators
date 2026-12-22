@@ -8,9 +8,13 @@ model = "shaft.sc"
 part_type = { type = "choice", values = ["NSFMR", "SFMR", "PSFMR", "SSFMR", "NSFHR", "SFHR", "PSFHR", "SSFHR", "NSFR", "SFR", "PSFR", "SSFR"] }
 size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
 length = { type = "int", min = 1, max = 999 }
+joined = { type = "text", min = 2, max = 5, escape = "[0-9]" }
 
 [[template]]
 pattern = '{part_type}{size_code}\-{length}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
 
 [rows."D5"]
 source = "S1"

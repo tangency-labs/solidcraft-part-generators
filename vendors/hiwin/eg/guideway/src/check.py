@@ -1,6 +1,6 @@
 """Independent checks of catalog envelopes; unresolved features remain GAPs."""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders, uniq
-from .catalogue import _EGH, _EGW
+from .catalogue import _EGH, _EGW, block_step
 from runtime.table import num
 
 
@@ -72,7 +72,7 @@ def check(part, design, out):
     if part.block and part.mount == 'A':
         for i in range(part.n_blocks):
             centre = 0 if part.kind == 'block' else (
-                part.rail_length/2 + (i-(part.n_blocks-1)/2)*(part.block['L']+10))
+                part.rail_length/2 + (i-(part.n_blocks-1)/2)*block_step(part.series[2], part.size, part.block['L'], part.n_blocks, part.rail_length))
             x = centre if part.load == 'S' else centre-part.block['C']/2
             xs = [centre] if part.load == 'S' else [x, centre+part.block['C']/2]
             indices = []
@@ -89,7 +89,7 @@ def check(part, design, out):
     if part.block and part.series == 'EGW':
         for i in range(part.n_blocks):
             center = 0 if part.kind == 'block' else (
-                part.rail_length/2 + (i-(part.n_blocks-1)/2)*(part.block['L']+10))
+                part.rail_length/2 + (i-(part.n_blocks-1)/2)*block_step(part.series[2], part.size, part.block['L'], part.n_blocks, part.rail_length))
             flange_indices[i] = len(commands)
             raw = _EGW[part.size]
             commands.append({'command': 'inspect.measure', 'params': {'items': [
@@ -199,7 +199,7 @@ def check(part, design, out):
                 rows.num(label+f'mounting diameter {j+1}', nominal,
                          2*hole['radius'] if hole else None, .005, block_source)
             centre = 0 if part.kind == 'block' else (
-                part.rail_length/2 + (i-(part.n_blocks-1)/2)*(part.block['L']+10))
+                part.rail_length/2 + (i-(part.n_blocks-1)/2)*block_step(part.series[2], part.size, part.block['L'], part.n_blocks, part.rail_length))
             expected_xs = [centre] if part.load == 'S' else [
                 centre-part.block['C']/2, centre+part.block['C']/2]
             expected_points = sorted((x, y) for x in expected_xs

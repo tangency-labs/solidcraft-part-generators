@@ -59,10 +59,12 @@ class Reader:
         if block not in self.tables['blocks']:
             refuse('pp.103-106: this block/load/mounting combination is not listed')
         if tail[:1].isdigit():
-            m = re.fullmatch(r'([1-9][0-9]{0,5})(R|T)([1-9][0-9]{0,5})(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)(II|III|IV)?', tail)
+            m = re.fullmatch(r'([1-9][0-9]{0,5})(R|T)([1-9][0-9]{0,5})(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)([IVX]+)?', tail)
             if not m:
                 refuse(rule)
             count, mounting, length, rail_special, preload, accuracy, material, axes = m.groups()
+            if axes == 'I':
+                refuse('p.94 note 1: a single rail has no symbol, so the numeral I is not a code')
             count, length, kind = int(count), int(length), 'assembly'
             special = special or rail_special
         else:
@@ -142,7 +144,7 @@ class QHReader(unittest.TestCase):
                 [blocks, ['1', '2', '3', '4', '5'], ['R', 'T'],
                  ['99', '100', '101', '340', '360', '465', '1620', '4000', '4001'],
                  ['Z0', 'ZA', 'ZB'], ['C', 'H', 'P', 'SP', 'UP'], ['', 'M'], ['', 'E'],
-                 ['', 'II', 'III', 'IV'], accessories]):
+                 ['', 'I', 'II', 'III', 'IV', 'V', 'X'], accessories]):
             samples.setdefault(f'{block}{count}{mount}{length}{special}{preload}{accuracy}{material}{axes}{option}', (None, ''))
         for prefix, size, mount, length, special, accuracy, material, option in even_product(
                 [["QHR"], sizes, ['R', 'T'], ['99', '100', '101', '340', '360', '465', '1620', '4000', '4001'],

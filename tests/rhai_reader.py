@@ -260,6 +260,7 @@ def split(text, by):
 METHODS = {
     'to_string': text_of, 'to_upper': str.upper, 'to_lower': str.lower, 'len': len, 'abs': abs, 'floor': lambda v: float(math.floor(v)),
     'round': lambda v: float(math.floor(abs(v) + 0.5)) * (-1 if v < 0 else 1), 'to_float': float, 'to_int': int,
+    'parse_int': int, 'parse_float': float, 'chars': list,
     'starts_with': str.startswith, 'ends_with': str.endswith, 'contains': lambda whole, item: contains(item, whole),
     'split': split, 'sub_string': sub_string, 'push': push, 'sort': list.sort, 'remove': lambda items, i: items.pop(i),
     'keys': lambda items: sorted(items),

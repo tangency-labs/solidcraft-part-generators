@@ -1,1822 +1,1822 @@
 reviewer_kind = "ai"
-reviewer = "Independent catalog reviewer"
-author = "Generator contributor"
-date = "2026-12-17"
-commit = "051d4cbda14f407a1ba1b963e78940534e65db01"
-sources_hash = "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
-method = "Read the five supplied catalog PNGs; checked PDF extraction against supplied text; compared CSV fields and ordering tables. No geometry build. Unresolved evidence is not signed off."
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+sources_hash = "sha256:6ba62c48a42a70010de396e73885e658f938c50d463cfcc7e67014b327d5e9da"
+method = "Rendered the five cited catalog pages (pinned sha256 matches) at 288 dpi and read enlarged crops of every table, type table and drawing, comparing every cell of data/ with the page image, including merged-cell limits, availability dots and footnotes. Checked on each drawing where the letters D, D1, B, X, Y, Z, W, R, d, M, P, S, t, d1, d2, Ds, b and B1 end. An earlier review of the same rows was used only as a list of open points; every verdict here is from this reading. The text-layer comparison (tools/table-check) was re-run on the same pages and reports no findings. The 30 ordering-code lookup rows cannot be confirmed from a catalog page and are unreadable. No geometry was built."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "data/counterbored-common.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:2: bore_lower_deviation 0.01 (mm; all); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 2
 verdict = "agree"
-note = "data/counterbored-common.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:3: bore_upper_deviation 0.05 (mm; all); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 3
 verdict = "agree"
-note = "data/counterbored-common.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:4: outer_diameter_tolerance 0.1 (mm; all); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 4
 verdict = "agree"
-note = "data/counterbored-common.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:5: width_tolerance 0.1 (mm; all); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 5
 verdict = "agree"
-note = "data/counterbored-common.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:6: screw_axial_position 0.5 (B; all); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 6
 verdict = "agree"
-note = "data/counterbored-common.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:7: screw_counterbore_diameter 2 (R; all); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 7
 verdict = "agree"
-note = "data/counterbored-common.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:8: chamfer_small 0.5 (mm; D6:D25); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 8
 verdict = "agree"
-note = "data/counterbored-common.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:9: chamfer_large 1 (mm; D30:D50); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 9
 verdict = "agree"
-note = "data/counterbored-common.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:10: screw_count 1 (count; all); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 10
 verdict = "agree"
-note = "data/counterbored-common.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:11: third_hole_offset 0.5 (P; SCSGT|PSCSGT|SSCSGT); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 11
 verdict = "agree"
-note = "data/counterbored-common.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:12: surface_roughness 6.3 (um; marked faces); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 12
 verdict = "agree"
-note = "data/counterbored-common.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-common.csv:13: general_surface_roughness 25 (um; unmarked faces); read on the drawing and its notes on p.337, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 13
 verdict = "agree"
-note = "data/counterbored-types.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-types.csv:2: SCSG: material 1045 carbon steel or equivalent, finish Black oxide coating, screw_material 4137 alloy steel or equivalent, holes 2; read in the type table at the top of p.337."
 
 [[row]]
 id = 14
 verdict = "agree"
-note = "data/counterbored-types.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-types.csv:3: PSCSG: material 1045 carbon steel or equivalent, finish Electroless nickel plating, screw_material 304 stainless steel or equivalent, holes 2; read in the type table at the top of p.337."
 
 [[row]]
 id = 15
 verdict = "agree"
-note = "data/counterbored-types.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-types.csv:4: SSCSG: material 304 stainless steel or equivalent, finish NONE, screw_material 304 stainless steel or equivalent, holes 2; read in the type table at the top of p.337."
 
 [[row]]
 id = 16
 verdict = "agree"
-note = "data/counterbored-types.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-types.csv:5: SCSGT: material 1045 carbon steel or equivalent, finish Black oxide coating, screw_material 4137 alloy steel or equivalent, holes 3; read in the type table at the top of p.337."
 
 [[row]]
 id = 17
 verdict = "agree"
-note = "data/counterbored-types.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-types.csv:6: PSCSGT: material 1045 carbon steel or equivalent, finish Electroless nickel plating, screw_material 304 stainless steel or equivalent, holes 3; read in the type table at the top of p.337."
 
 [[row]]
 id = 18
 verdict = "agree"
-note = "data/counterbored-types.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored-types.csv:7: SSCSGT: material 304 stainless steel or equivalent, finish NONE, screw_material 304 stainless steel or equivalent, holes 3; read in the type table at the top of p.337."
 
 [[row]]
 id = 19
 verdict = "agree"
-note = "data/counterbored.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:2: D 6, B 8, D1 24, M M3, d 3.4, R 3, W 1, X 8, Y 4, Z 6:8, P 15, d1 3.5, d2 6.5, t 3.3; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
 
 [[row]]
 id = 20
 verdict = "agree"
-note = "data/counterbored.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:3: D 6, B 10, D1 24, M M4, d 4.5, R 3.75, W 1, X 8, Y 4, Z 6:8, P 15, d1 3.5, d2 6.5, t 3.3; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 21
 verdict = "agree"
-note = "data/counterbored.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:4: D 8, B 8, D1 25, M M3, d 3.4, R 3, W 1.5, X 8, Y 5, Z 7:9, P 17, d1 3.5, d2 6.5, t 3.3; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG PSCSGT SSCSGT."
 
 [[row]]
 id = 22
 verdict = "agree"
-note = "data/counterbored.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:5: D 8, B 10, D1 28, M M4, d 4.5, R 3.75, W 1.5, X 9, Y 5, Z 8:9, P 18, d1 4.5, d2 8, t 4.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 23
 verdict = "agree"
-note = "data/counterbored.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:6: D 10, B 10, D1 33, M M4, d 4.5, R 3.75, W 1.5, X 10, Y 5, Z 10:11, P 22, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT."
 
 [[row]]
 id = 24
 verdict = "agree"
-note = "data/counterbored.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:7: D 10, B 12, D1 33, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5, Z 10:11, P 22, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
 
 [[row]]
 id = 25
 verdict = "agree"
-note = "data/counterbored.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:8: D 10, B 15, D1 36, M M6, d 6.6, R 6, W 1.5, X 13, Y 6, Z 11:12, P 23, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
 
 [[row]]
 id = 26
 verdict = "agree"
-note = "data/counterbored.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:9: D 12, B 10, D1 35, M M4, d 4.5, R 3.75, W 1.5, X 11, Y 5, Z 10:12, P 24, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 27
 verdict = "agree"
-note = "data/counterbored.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:10: D 12, B 12, D1 35, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5, Z 10:12, P 24, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 28
-verdict = "disagree"
-note = "data/counterbored.csv:11: SSCSG12-15 availability prints a percent sign; CSV records SSCSG as uncertain, not available. Refusal retained."
+verdict = "agree"
+note = "data/counterbored.csv:11: D 12, B 15, D1 38, M M6, d 6.6, R 6, W 1.5, X 13, Y 6, Z 11:13, P 25, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG. The SSCSG cell prints a percent sign, not a dot; it is recorded as uncertain and refused, as the page supports."
 
 [[row]]
 id = 29
 verdict = "agree"
-note = "data/counterbored.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:12: D 13, B 10, D1 33, M M4, d 4.5, R 3.75, W 1.5, X 11, Y 5, Z 10:11, P 23, d1 4.5, d2 8, t 4.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT."
 
 [[row]]
 id = 30
 verdict = "agree"
-note = "data/counterbored.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:13: D 13, B 12, D1 36, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5, Z 11:13, P 25, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
 
 [[row]]
 id = 31
 verdict = "agree"
-note = "data/counterbored.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:14: D 13, B 15, D1 36, M M6, d 6.6, R 6, W 1.5, X 12, Y 6, Z 11:13, P 25, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
 
 [[row]]
 id = 32
 verdict = "agree"
-note = "data/counterbored.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:15: D 15, B 12, D1 38, M M5, d 5.5, R 4.5, W 1.5, X 13, Y 6, Z 11:13, P 27, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 33
 verdict = "agree"
-note = "data/counterbored.csv:16: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:16: D 15, B 15, D1 40, M M6, d 6.6, R 6, W 1.5, X 13, Y 8, Z 11:13, P 28, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
 
 [[row]]
 id = 34
 verdict = "agree"
-note = "data/counterbored.csv:17: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:17: D 16, B 10, D1 36, M M5, d 5.5, R 4.5, W 1.5, X 12, Y 6, Z 11:12, P 26, d1 4.5, d2 8, t 4.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 35
 verdict = "agree"
-note = "data/counterbored.csv:18: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:18: D 16, B 12, D1 38, M M5, d 5.5, R 4.5, W 1.5, X 13, Y 6, Z 12:13, P 28, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 36
 verdict = "agree"
-note = "data/counterbored.csv:19: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:19: D 16, B 15, D1 42, M M6, d 6.6, R 6, W 1.5, X 13, Y 8, Z 13:14, P 29, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
 
 [[row]]
 id = 37
 verdict = "agree"
-note = "data/counterbored.csv:20: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:20: D 20, B 12, D1 42, M M5, d 5.5, R 4.5, W 1.5, X 15, Y 7, Z 13:14, P 32, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 38
 verdict = "agree"
-note = "data/counterbored.csv:21: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:21: D 20, B 15, D1 45, M M6, d 6.6, R 6, W 1.5, X 15, Y 8, Z 14:15, P 33, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 39
 verdict = "agree"
-note = "data/counterbored.csv:22: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:22: D 20, B 20, D1 45, M M6, d 6.6, R 6, W 1.5, X 16, Y 8, Z 14:15, P 33, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
 
 [[row]]
 id = 40
 verdict = "agree"
-note = "data/counterbored.csv:23: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:23: D 25, B 12, D1 48, M M5, d 5.5, R 4.5, W 1.5, X 17, Y 7, Z 14:16, P 37, d1 5.5, d2 9.5, t 5.4; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 41
 verdict = "agree"
-note = "data/counterbored.csv:24: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:24: D 25, B 15, D1 50, M M6, d 6.6, R 6, W 1.5, X 18, Y 10, Z 15:17, P 38, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
 
 [[row]]
 id = 42
 verdict = "agree"
-note = "data/counterbored.csv:25: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:25: D 30, B 15, D1 55, M M6, d 6.6, R 6, W 1.5, X 20, Y 10, Z 20, P 43, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 43
 verdict = "agree"
-note = "data/counterbored.csv:26: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:26: D 35, B 15, D1 60, M M6, d 6.6, R 6, W 2, X 23, Y 12, Z 21, P 48, d1 6.6, d2 11, t 6.5; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT."
 
 [[row]]
 id = 44
 verdict = "agree"
-note = "data/counterbored.csv:27: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:27: D 40, B 18, D1 78, M M8, d 9, R 7, W 2, X 28, Y 13, Z 26, P 60, d1 9, d2 14, t 8.6; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG SCSGT PSCSGT SSCSGT."
 
 [[row]]
 id = 45
 verdict = "agree"
-note = "data/counterbored.csv:28: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/counterbored.csv:28: D 50, B 22, D1 88, M M10, d 11, R 9, W 3, X 32, Y 16, Z 29, P 71, d1 11, d2 17.5, t 10.8; each cell read in the p.337 dimension table and availability table image, merged cells followed to their ruled edges. Available types: SCSG PSCSG SSCSG."
 
 [[row]]
 id = 46
 verdict = "unreadable"
-note = "data/migration.csv:2: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:2: C-SCSAW6-8 -> SCSAW6-8 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 47
 verdict = "unreadable"
-note = "data/migration.csv:3: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:3: C-SCSAW12-10 -> SCSAW12-10 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 48
 verdict = "unreadable"
-note = "data/migration.csv:4: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:4: C-SCSAW30-15 -> SCSAW30-15 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 49
 verdict = "unreadable"
-note = "data/migration.csv:5: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:5: C-SCNPAW6-8 -> SCNPAW6-8 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 50
 verdict = "unreadable"
-note = "data/migration.csv:6: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:6: C-SCNPAW16-12 -> SCNPAW16-12 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 51
 verdict = "unreadable"
-note = "data/migration.csv:7: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:7: C-SCNPAW25-15 -> SCNPAW25-15 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 52
 verdict = "unreadable"
-note = "data/migration.csv:8: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:8: C-SCSMAW8-8 -> SCSMAW8-8 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 53
 verdict = "unreadable"
-note = "data/migration.csv:9: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:9: C-SCSMAW20-15 -> SCSMAW20-15 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 54
 verdict = "unreadable"
-note = "data/migration.csv:10: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:10: C-SCSMAW30-15 -> no code cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 55
 verdict = "unreadable"
-note = "data/migration.csv:11: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:11: C-SCSGAW8-10 -> no code cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 56
 verdict = "unreadable"
-note = "data/migration.csv:12: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:12: C-SCSGAW12-10 -> no code cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 57
 verdict = "unreadable"
-note = "data/migration.csv:13: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:13: C-SCSGAW30-15 -> no code cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 58
 verdict = "unreadable"
-note = "data/migration.csv:14: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:14: C-SCSBNAW6-9 -> no code cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 59
 verdict = "unreadable"
-note = "data/migration.csv:15: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:15: C-SCSBNAW12-16 -> no code cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 60
 verdict = "unreadable"
-note = "data/migration.csv:16: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:16: C-SCSBNAW30-35 -> no code cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 61
 verdict = "unreadable"
-note = "data/migration.csv:17: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:17: E-SCSPD6 -> SCSPD6 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 62
 verdict = "unreadable"
-note = "data/migration.csv:18: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:18: E-SCSPD13 -> SCSPD13 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 63
 verdict = "unreadable"
-note = "data/migration.csv:19: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:19: E-PSCSPD20 -> PSCSPD20 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 64
 verdict = "unreadable"
-note = "data/migration.csv:20: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:20: E-SSCSPD25 -> SSCSPD25 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 65
 verdict = "unreadable"
-note = "data/migration.csv:21: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:21: E-SCSPD30 -> SCSPD30 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 66
 verdict = "unreadable"
-note = "data/migration.csv:22: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:22: E-PSCD4 -> PSCD4 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 67
 verdict = "unreadable"
-note = "data/migration.csv:23: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:23: E-SCD12 -> SCD12 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 68
 verdict = "unreadable"
-note = "data/migration.csv:24: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:24: E-SSCD16 -> SSCD16 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 69
 verdict = "unreadable"
-note = "data/migration.csv:25: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:25: E-PSCD35 -> PSCD35 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 70
 verdict = "unreadable"
-note = "data/migration.csv:26: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:26: E-SCD50 -> SCD50 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 71
 verdict = "unreadable"
-note = "data/migration.csv:27: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:27: E-SCDJ8-10 -> SCDJ8-10 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 72
 verdict = "unreadable"
-note = "data/migration.csv:28: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:28: E-SCDJ12-10 -> SCDJ12-10 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 73
 verdict = "unreadable"
-note = "data/migration.csv:29: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:29: E-PSCDJ20-13 -> PSCDJ20-13 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 74
 verdict = "unreadable"
-note = "data/migration.csv:30: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:30: E-SSCDJ30-15 -> SSCDJ30-15 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 75
 verdict = "unreadable"
-note = "data/migration.csv:31: Exact-code lookup audit is not supplied as a catalog page. Catalog cannot confirm code, resolution, URL or lookup date."
+note = "data/migration.csv:31: E-SCDJ40-15 -> SCDJ40-15 cites an ordering-code lookup, not a catalog page. No catalog page prints it, and the product pages tried serve only a script shell without the part number data, so the row cannot be confirmed."
 
 [[row]]
 id = 76
 verdict = "agree"
-note = "data/shoulder-common.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:2: bore_lower_deviation 0.01 (mm; all); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 77
 verdict = "agree"
-note = "data/shoulder-common.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:3: bore_upper_deviation 0.05 (mm; all); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 78
 verdict = "agree"
-note = "data/shoulder-common.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:4: shoulder_lower_deviation -0.2 (mm; all); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 79
 verdict = "agree"
-note = "data/shoulder-common.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:5: shoulder_upper_deviation 0 (mm; all); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 80
 verdict = "agree"
-note = "data/shoulder-common.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:6: outer_diameter_tolerance 0.1 (mm; all); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 81
 verdict = "agree"
-note = "data/shoulder-common.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:7: width_tolerance 0.1 (mm; B|B1|b); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 82
 verdict = "agree"
-note = "data/shoulder-common.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:8: perpendicularity_to_A 0.02 (mm; all); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 83
 verdict = "agree"
-note = "data/shoulder-common.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:9: screw_position b/2 (mm; all); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 84
 verdict = "agree"
-note = "data/shoulder-common.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:10: counterbore_diameter 2*R (mm; all); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 85
 verdict = "agree"
-note = "data/shoulder-common.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:11: chamfer 0.5 (mm; D3:D25); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 86
 verdict = "agree"
-note = "data/shoulder-common.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:12: chamfer 1 (mm; D30:D50); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 87
 verdict = "agree"
-note = "data/shoulder-common.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:13: included_screws 1 (count; all); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 88
 verdict = "agree"
-note = "data/shoulder-common.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:14: surface_roughness 6.3 (um; marked faces); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 89
 verdict = "agree"
-note = "data/shoulder-common.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-common.csv:15: general_surface_roughness 25 (um; unmarked faces); read on the drawing and its notes on p.347, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 90
 verdict = "agree"
-note = "data/shoulder-types.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-types.csv:2: SCSBN: shoulder short, material 1045 Carbon Steel or Equivalent, finish Black Oxide Coating, screw_material 4137 Alloy Steel or Equivalent; read in the type table at the top of p.347."
 
 [[row]]
 id = 91
 verdict = "agree"
-note = "data/shoulder-types.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-types.csv:3: SCSLS: shoulder long, material 1045 Carbon Steel or Equivalent, finish Black Oxide Coating, screw_material 4137 Alloy Steel or Equivalent; read in the type table at the top of p.347."
 
 [[row]]
 id = 92
 verdict = "agree"
-note = "data/shoulder-types.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-types.csv:4: PSCSBN: shoulder short, material 1045 Carbon Steel or Equivalent, finish Electroless Nickel Plating, screw_material 304 Stainless Steel or Equivalent; read in the type table at the top of p.347."
 
 [[row]]
 id = 93
 verdict = "agree"
-note = "data/shoulder-types.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-types.csv:5: PSCSLS: shoulder long, material 1045 Carbon Steel or Equivalent, finish Electroless Nickel Plating, screw_material 304 Stainless Steel or Equivalent; read in the type table at the top of p.347."
 
 [[row]]
 id = 94
 verdict = "agree"
-note = "data/shoulder-types.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-types.csv:6: SSCSBN: shoulder short, material 304 Stainless Steel or Equivalent, finish NONE, screw_material 304 Stainless Steel or Equivalent; read in the type table at the top of p.347."
 
 [[row]]
 id = 95
 verdict = "agree"
-note = "data/shoulder-types.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-types.csv:7: SSCSLS: shoulder long, material 304 Stainless Steel or Equivalent, finish NONE, screw_material 304 Stainless Steel or Equivalent; read in the type table at the top of p.347."
 
 [[row]]
 id = 96
 verdict = "agree"
-note = "data/shoulder-types.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-types.csv:8: SCSNAW: shoulder short, material 2000 Series Aluminum Alloy, finish Clear Anodize, screw_material 304 Stainless Steel or Equivalent; read in the type table at the top of p.347."
 
 [[row]]
 id = 97
 verdict = "agree"
-note = "data/shoulder-types.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-types.csv:9: SCSLAW: shoulder long, material 2000 Series Aluminum Alloy, finish Clear Anodize, screw_material 304 Stainless Steel or Equivalent; read in the type table at the top of p.347."
 
 [[row]]
 id = 98
 verdict = "agree"
-note = "data/shoulder-types.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-types.csv:10: SCSNAB: shoulder short, material 2000 Series Aluminum Alloy, finish Black Anodize, screw_material 304 Stainless Steel or Equivalent; read in the type table at the top of p.347."
 
 [[row]]
 id = 99
 verdict = "agree"
-note = "data/shoulder-types.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder-types.csv:11: SCSLAB: shoulder long, material 2000 Series Aluminum Alloy, finish Black Anodize, screw_material 304 Stainless Steel or Equivalent; read in the type table at the top of p.347."
 
 [[row]]
 id = 100
 verdict = "agree"
-note = "data/shoulder.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:2: D 3, Ds 5, B 9, B1 12, D1 16, M M3, b 8, d 3.4, R 3, W 1, X 4.5, Y 2.2, Z 3:5; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 101
 verdict = "agree"
-note = "data/shoulder.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:3: D 3, Ds 6, B 9, B1 12, D1 16, M M3, b 8, d 3.4, R 3, W 1, X 4.5, Y 2.2, Z 3:5; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS."
 
 [[row]]
 id = 102
 verdict = "agree"
-note = "data/shoulder.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:4: D 3, Ds 8, B 9, B1 12, D1 16, M M3, b 8, d 3.4, R 3, W 1, X 4.5, Y 2.2, Z 3:5; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS."
 
 [[row]]
 id = 103
 verdict = "agree"
-note = "data/shoulder.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:5: D 4, Ds 6, B 9, B1 12, D1 18, M M3, b 8, d 3.4, R 3, W 1, X 5, Y 3, Z 3.5:6; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 104
 verdict = "agree"
-note = "data/shoulder.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:6: D 4, Ds 7, B 9, B1 12, D1 18, M M3, b 8, d 3.4, R 3, W 1, X 5, Y 3, Z 3.5:6; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS."
 
 [[row]]
 id = 105
 verdict = "agree"
-note = "data/shoulder.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:7: D 5, Ds 7, B 9, B1 12, D1 20, M M3, b 8, d 3.4, R 3, W 1, X 5.5, Y 4, Z 5:6.5; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 106
 verdict = "agree"
-note = "data/shoulder.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:8: D 5, Ds 8, B 9, B1 12, D1 20, M M3, b 8, d 3.4, R 3, W 1, X 5.5, Y 4, Z 5:6.5; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 107
 verdict = "agree"
-note = "data/shoulder.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:9: D 6, Ds 8, B 9, B1 12, D1 20, M M3, b 8, d 3.4, R 3, W 1, X 6, Y 4, Z 6:6.5; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 108
-verdict = "disagree"
-note = "data/shoulder.csv:10: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:10: D 6, Ds 9, B 9, B1 12, D1 20, M M3, b 8, d 3.4, R 3, W 1, X 6, Y 4, Z 6:6.5; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 109
 verdict = "agree"
-note = "data/shoulder.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:11: D 6, Ds 12, B 9, B1 12, D1 20, M M3, b 8, d 3.4, R 3, W 1, X 6, Y 4, Z 6:6.5; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS."
 
 [[row]]
 id = 110
 verdict = "agree"
-note = "data/shoulder.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:12: D 8, Ds 11, B 11.5, B1 14, D1 25, M M4, b 10, d 4.5, R 3.75, W 1.5, X 7, Y 5, Z 7:9; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 111
-verdict = "disagree"
-note = "data/shoulder.csv:13: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:13: D 8, Ds 12, B 11.5, B1 14, D1 25, M M4, b 10, d 4.5, R 3.75, W 1.5, X 7, Y 5, Z 7:9; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 112
 verdict = "agree"
-note = "data/shoulder.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:14: D 8, Ds 14, B 11.5, B1 14, D1 25, M M4, b 10, d 4.5, R 3.75, W 1.5, X 7, Y 5, Z 7:9; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 113
 verdict = "agree"
-note = "data/shoulder.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:15: D 10, Ds 12, B 11.5, B1 14, D1 30, M M4, b 10, d 4.5, R 3.75, W 1.5, X 9, Y 5, Z 10; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 114
-verdict = "disagree"
-note = "data/shoulder.csv:16: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:16: D 10, Ds 13, B 11.5, B1 14, D1 30, M M4, b 10, d 4.5, R 3.75, W 1.5, X 9, Y 5, Z 10; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 115
-verdict = "disagree"
-note = "data/shoulder.csv:17: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:17: D 10, Ds 14, B 11.5, B1 14, D1 30, M M4, b 10, d 4.5, R 3.75, W 1.5, X 9, Y 5, Z 10; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 116
 verdict = "agree"
-note = "data/shoulder.csv:18: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:18: D 10, Ds 16, B 11.5, B1 14, D1 30, M M4, b 10, d 4.5, R 3.75, W 1.5, X 9, Y 5, Z 10; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 117
 verdict = "agree"
-note = "data/shoulder.csv:19: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:19: D 12, Ds 14, B 11.5, B1 14, D1 30, M M4, b 10, d 4.5, R 3.75, W 1.5, X 10, Y 5, Z 10; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 118
 verdict = "agree"
-note = "data/shoulder.csv:20: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:20: D 12, Ds 15, B 11.5, B1 14, D1 30, M M4, b 10, d 4.5, R 3.75, W 1.5, X 10, Y 5, Z 10; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 119
-verdict = "disagree"
-note = "data/shoulder.csv:21: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:21: D 12, Ds 16, B 11.5, B1 14, D1 30, M M4, b 10, d 4.5, R 3.75, W 1.5, X 10, Y 5, Z 10; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 120
-verdict = "disagree"
-note = "data/shoulder.csv:22: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:22: D 12, Ds 18, B 11.5, B1 14, D1 30, M M4, b 10, d 4.5, R 3.75, W 1.5, X 10, Y 5, Z 10; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 121
 verdict = "agree"
-note = "data/shoulder.csv:23: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:23: D 15, Ds 17, B 11.5, B1 14, D1 34, M M4, b 10, d 4.5, R 3.75, W 1.5, X 11.5, Y 6, Z 12; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 122
-verdict = "disagree"
-note = "data/shoulder.csv:24: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:24: D 15, Ds 18, B 11.5, B1 14, D1 34, M M4, b 10, d 4.5, R 3.75, W 1.5, X 11.5, Y 6, Z 12; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 123
-verdict = "disagree"
-note = "data/shoulder.csv:25: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:25: D 15, Ds 19, B 11.5, B1 14, D1 34, M M4, b 10, d 4.5, R 3.75, W 1.5, X 11.5, Y 6, Z 12; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 124
-verdict = "disagree"
-note = "data/shoulder.csv:26: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:26: D 15, Ds 21, B 11.5, B1 14, D1 34, M M4, b 10, d 4.5, R 3.75, W 1.5, X 11.5, Y 6, Z 12; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 125
 verdict = "agree"
-note = "data/shoulder.csv:27: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:27: D 17, Ds 20, B 11.5, B1 14, D1 34, M M4, b 10, d 4.5, R 3.75, W 1.5, X 11.5, Y 6, Z 12; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 126
-verdict = "disagree"
-note = "data/shoulder.csv:28: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:28: D 17, Ds 21, B 11.5, B1 14, D1 34, M M4, b 10, d 4.5, R 3.75, W 1.5, X 11.5, Y 6, Z 12; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 127
-verdict = "disagree"
-note = "data/shoulder.csv:29: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:29: D 17, Ds 23, B 11.5, B1 14, D1 34, M M4, b 10, d 4.5, R 3.75, W 1.5, X 11.5, Y 6, Z 12; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 128
 verdict = "agree"
-note = "data/shoulder.csv:30: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:30: D 20, Ds 23, B 14, B1 17, D1 40, M M5, b 12, d 5.5, R 4.5, W 1.5, X 14, Y 7, Z 14; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 129
-verdict = "disagree"
-note = "data/shoulder.csv:31: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:31: D 20, Ds 24, B 14, B1 17, D1 40, M M5, b 12, d 5.5, R 4.5, W 1.5, X 14, Y 7, Z 14; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 130
-verdict = "disagree"
-note = "data/shoulder.csv:32: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:32: D 20, Ds 27, B 14, B1 17, D1 40, M M5, b 12, d 5.5, R 4.5, W 1.5, X 14, Y 7, Z 14; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 131
 verdict = "agree"
-note = "data/shoulder.csv:33: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:33: D 20, Ds 28, B 14, B1 17, D1 40, M M5, b 12, d 5.5, R 4.5, W 1.5, X 14, Y 7, Z 14; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 132
 verdict = "agree"
-note = "data/shoulder.csv:34: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:34: D 25, Ds 28, B 14, B1 17, D1 45, M M5, b 12, d 5.5, R 4.5, W 1.5, X 17, Y 10, Z 17; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 133
-verdict = "disagree"
-note = "data/shoulder.csv:35: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:35: D 25, Ds 29, B 14, B1 17, D1 45, M M5, b 12, d 5.5, R 4.5, W 1.5, X 17, Y 10, Z 17; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 134
-verdict = "disagree"
-note = "data/shoulder.csv:36: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:36: D 25, Ds 31, B 14, B1 17, D1 45, M M5, b 12, d 5.5, R 4.5, W 1.5, X 17, Y 10, Z 17; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 135
-verdict = "disagree"
-note = "data/shoulder.csv:37: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:37: D 25, Ds 32, B 14, B1 17, D1 45, M M5, b 12, d 5.5, R 4.5, W 1.5, X 17, Y 10, Z 17; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 136
 verdict = "agree"
-note = "data/shoulder.csv:38: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:38: D 25, Ds 33, B 14, B1 17, D1 45, M M5, b 12, d 5.5, R 4.5, W 1.5, X 17, Y 10, Z 17; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 137
 verdict = "agree"
-note = "data/shoulder.csv:39: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:39: D 30, Ds 33, B 17.5, B1 21, D1 55, M M6, b 15, d 6.6, R 6, W 2, X 20, Y 10, Z 18; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 138
 verdict = "agree"
-note = "data/shoulder.csv:40: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:40: D 30, Ds 35, B 17.5, B1 21, D1 55, M M6, b 15, d 6.6, R 6, W 2, X 20, Y 10, Z 18; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 139
-verdict = "disagree"
-note = "data/shoulder.csv:41: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:41: D 30, Ds 38, B 17.5, B1 21, D1 55, M M6, b 15, d 6.6, R 6, W 2, X 20, Y 10, Z 18; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 140
 verdict = "agree"
-note = "data/shoulder.csv:42: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:42: D 35, Ds 38, B 17.5, B1 21, D1 60, M M6, b 15, d 6.6, R 6, W 2, X 23, Y 12, Z 21; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 141
 verdict = "agree"
-note = "data/shoulder.csv:43: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:43: D 35, Ds 41, B 17.5, B1 21, D1 60, M M6, b 15, d 6.6, R 6, W 2, X 23, Y 12, Z 21; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 142
-verdict = "disagree"
-note = "data/shoulder.csv:44: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:44: D 35, Ds 43, B 17.5, B1 21, D1 60, M M6, b 15, d 6.6, R 6, W 2, X 23, Y 12, Z 21; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW SCSNAB SCSLAB. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 143
 verdict = "agree"
-note = "data/shoulder.csv:45: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:45: D 35, Ds 45, B 17.5, B1 21, D1 60, M M6, b 15, d 6.6, R 6, W 2, X 23, Y 12, Z 21; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 144
 verdict = "agree"
-note = "data/shoulder.csv:46: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:46: D 40, Ds 43, B 17.5, B1 21, D1 70, M M8, b 15, d 9, R 7, W 2, X 26, Y 13, Z 23; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 145
 verdict = "agree"
-note = "data/shoulder.csv:47: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:47: D 40, Ds 45, B 17.5, B1 21, D1 70, M M8, b 15, d 9, R 7, W 2, X 26, Y 13, Z 23; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 146
-verdict = "disagree"
-note = "data/shoulder.csv:48: Aluminum availability dots and starred-only type note conflict with the footnote excluding starred sizes; all aluminum codes remain refused. Numeric cells agree."
+verdict = "agree"
+note = "data/shoulder.csv:48: D 40, Ds 48, B 17.5, B1 21, D1 70, M M8, b 15, d 9, R 7, W 2, X 26, Y 13, Z 23; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS SCSNAW SCSLAW. The side note and the dots offer aluminum for starred Ds, the footnote denies it; the dots are transcribed as printed and the aluminum codes stay refused."
 
 [[row]]
 id = 147
 verdict = "agree"
-note = "data/shoulder.csv:49: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:49: D 40, Ds 50, B 17.5, B1 21, D1 70, M M8, b 15, d 9, R 7, W 2, X 26, Y 13, Z 23; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 148
 verdict = "agree"
-note = "data/shoulder.csv:50: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:50: D 50, Ds 55, B 22.5, B1 26, D1 85, M M10, b 20, d 11, R 9, W 3, X 32, Y 16, Z 28; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 149
 verdict = "agree"
-note = "data/shoulder.csv:51: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/shoulder.csv:51: D 50, Ds 57, B 22.5, B1 26, D1 85, M M10, b 20, d 11, R 9, W 3, X 32, Y 16, Z 28; each cell read in the p.347 table image, merged cells followed to their ruled edges. Available types: SCSBN SCSLS PSCSBN PSCSLS SSCSBN SSCSLS."
 
 [[row]]
 id = 150
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:2: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:2: SCS8-10: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 151
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:3: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:3: PSCS8-10: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 152
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:4: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:4: SSCS8-10: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 153
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:5: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:5: SCSA8-10: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 154
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:6: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:6: SCSAW8-10: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 155
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:7: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:7: SCSAB8-10: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 156
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:8: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:8: SCS20-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 157
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:9: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:9: PSCS20-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 158
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:10: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:10: SSCS20-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 159
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:11: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:11: SCSA20-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 160
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:12: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:12: SCSAW20-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 161
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:13: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:13: SCSAB20-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 162
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:14: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:14: SCS25-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 163
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:15: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:15: PSCS25-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 164
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:16: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:16: SSCS25-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 165
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:17: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:17: SCSA25-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 166
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:18: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:18: SCSAW25-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 167
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:19: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:19: SCSAB25-15: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 168
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:20: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:20: SCS8-8: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 169
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:21: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:21: PSCS8-8: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 170
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:22: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:22: SSCS8-8: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 171
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:23: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:23: SCSA8-8: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 172
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:24: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:24: SCSAW8-8: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 173
-verdict = "disagree"
-note = "data/slit-not-modeled.csv:25: Exclusion matches a parenthesized p.332 row; applicability remains unresolved and the code is refused."
+verdict = "agree"
+note = "data/slit-not-modeled.csv:25: SCSAB8-8: p.332 marks this type available at this size and prints a second value in parentheses in the row without saying which types it applies to. The recorded reason for refusing the code is true to the page."
 
 [[row]]
 id = 174
 verdict = "agree"
-note = "data/slit-standard-common.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:2: bore_lower_deviation 0.01 (mm; all); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 175
 verdict = "agree"
-note = "data/slit-standard-common.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:3: bore_upper_deviation 0.05 (mm; all); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 176
 verdict = "agree"
-note = "data/slit-standard-common.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:4: outer_diameter_tolerance 0.1 (mm; all); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 177
 verdict = "agree"
-note = "data/slit-standard-common.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:5: width_tolerance 0.1 (mm; all); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 178
 verdict = "agree"
-note = "data/slit-standard-common.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:6: perpendicularity 0.02 (mm; all); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 179
 verdict = "agree"
-note = "data/slit-standard-common.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:7: screw_axial_position 0.5 (B; all); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 180
 verdict = "agree"
-note = "data/slit-standard-common.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:8: counterbore_diameter 2 (R; all); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 181
 verdict = "agree"
-note = "data/slit-standard-common.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:9: chamfer_small 0.5 (mm; D3:D25); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 182
 verdict = "agree"
-note = "data/slit-standard-common.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:10: chamfer_medium 1 (mm; D30:D60); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 183
 verdict = "agree"
-note = "data/slit-standard-common.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:11: chamfer_large 1.5 (mm; D80:D100); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 184
 verdict = "agree"
-note = "data/slit-standard-common.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:12: screw_count 1 (count; all); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 185
 verdict = "agree"
-note = "data/slit-standard-common.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:13: surface_roughness 6.3 (um; marked faces); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 186
 verdict = "agree"
-note = "data/slit-standard-common.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard-common.csv:14: general_surface_roughness 25 (um; unmarked faces); read on the drawing and its notes on p.332, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 187
 verdict = "agree"
-note = "data/slit-standard.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:2: D 3, B 8, D1 16, M M3, d 3.4, R 3, W 1, X 4.5, Y 2.2, Z 3.5; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW."
 
 [[row]]
 id = 188
 verdict = "agree"
-note = "data/slit-standard.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:3: D 4, B 8, D1 18, M M3, d 3.4, R 3, W 1, X 5, Y 3, Z 3.5:6; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 189
 verdict = "agree"
-note = "data/slit-standard.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:4: D 5, B 8, D1 20, M M3, d 3.4, R 3, W 1, X 5.5, Y 4, Z 5:6.5; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 190
 verdict = "agree"
-note = "data/slit-standard.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:5: D 5, B 10, D1 22, M M4, d 4.5, R 3.75, W 1, X 6.5, Y 4, Z 6:7; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 191
 verdict = "agree"
-note = "data/slit-standard.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:6: D 6, B 8, D1 20, M M3, d 3.4, R 3, W 1, X 6, Y 4, Z 6:6.5; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 192
 verdict = "agree"
-note = "data/slit-standard.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:7: D 6, B 10, D1 20, M M4, d 4.5, R 3.75, W 1, X 6, Y 4, Z 6:6.5; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 193
-verdict = "disagree"
-note = "data/slit-standard.csv:8: Printed alternatives retained accurately, but material applicability is unresolved; affected codes remain refused."
+verdict = "corrected"
+note = "data/slit-standard.csv:8: D 8, B 8, D1 25, M M3, d 3.4, R BLANK, W 3, X 8/7, Y 5, Z 7:9; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB. The R cell of this row is empty on p.332; the data said 3 and now says BLANK. The second X value in parentheses keeps these codes refused, so no part changes."
 
 [[row]]
 id = 194
-verdict = "disagree"
-note = "data/slit-standard.csv:9: Printed alternatives retained accurately, but material applicability is unresolved; affected codes remain refused."
+verdict = "agree"
+note = "data/slit-standard.csv:9: D 8, B 10, D1 25, M M4/M4, d 4.5/3.4, R 3.75/3, W 3, X 8/7, Y 5, Z 7:9; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB. The value after the slash is the one printed in parentheses; the page does not say which types it applies to, and the codes stay refused."
 
 [[row]]
 id = 195
 verdict = "agree"
-note = "data/slit-standard.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:10: D 8, B 12, D1 30, M M5, d 5.5, R 4.5, W 3, X 9, Y 5, Z 7:10; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 196
 verdict = "agree"
-note = "data/slit-standard.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:11: D 8, B 15, D1 30, M M5, d 5.5, R 6, W 3, X 9, Y 5, Z 7:10; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 197
 verdict = "agree"
-note = "data/slit-standard.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:12: D 10, B 8, D1 30, M M3, d 3.4, R 3, W 3, X 9, Y 5, Z 8:10; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 198
 verdict = "agree"
-note = "data/slit-standard.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:13: D 10, B 10, D1 30, M M4, d 4.5, R 3.75, W 3, X 9, Y 5, Z 8:10; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 199
 verdict = "agree"
-note = "data/slit-standard.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:14: D 10, B 12, D1 30, M M5, d 5.5, R 4.5, W 3, X 10, Y 5, Z 8:10; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 200
 verdict = "agree"
-note = "data/slit-standard.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:15: D 10, B 15, D1 35, M M6, d 6.6, R 6, W 3, X 10, Y 6, Z 8:12; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 201
 verdict = "agree"
-note = "data/slit-standard.csv:16: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:16: D 12, B 8, D1 30, M M3, d 3.4, R 3, W 3, X 10, Y 5, Z 9:10; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 202
 verdict = "agree"
-note = "data/slit-standard.csv:17: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:17: D 12, B 10, D1 30, M M4, d 4.5, R 3.75, W 3, X 10, Y 5, Z 9:10; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 203
 verdict = "agree"
-note = "data/slit-standard.csv:18: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:18: D 12, B 12, D1 30, M M5, d 5.5, R 4.5, W 3, X 10, Y 5, Z 9:10; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 204
 verdict = "agree"
-note = "data/slit-standard.csv:19: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:19: D 12, B 15, D1 35, M M6, d 6.6, R 6, W 3, X 11, Y 6, Z 9:12; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 205
 verdict = "agree"
-note = "data/slit-standard.csv:20: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:20: D 13, B 10, D1 30, M M4, d 4.5, R 3.75, W 3, X 10, Y 5, Z 10; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 206
 verdict = "agree"
-note = "data/slit-standard.csv:21: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:21: D 13, B 12, D1 34, M M5, d 5.5, R 4.5, W 3, X 11, Y 5, Z 10:12; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 207
 verdict = "agree"
-note = "data/slit-standard.csv:22: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:22: D 13, B 15, D1 35, M M6, d 6.6, R 6, W 3, X 11, Y 6, Z 10:12; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 208
 verdict = "agree"
-note = "data/slit-standard.csv:23: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:23: D 15, B 10, D1 34, M M4, d 4.5, R 3.75, W 3, X 11.5, Y 6, Z 10:12; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 209
 verdict = "agree"
-note = "data/slit-standard.csv:24: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:24: D 15, B 12, D1 35, M M5, d 5.5, R 4.5, W 3, X 12, Y 6, Z 11:13; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 210
 verdict = "agree"
-note = "data/slit-standard.csv:25: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:25: D 15, B 15, D1 40, M M6, d 6.6, R 6, W 3, X 13, Y 8, Z 11:13; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 211
 verdict = "agree"
-note = "data/slit-standard.csv:26: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:26: D 16, B 10, D1 35, M M5, d 5.5, R 4.5, W 3, X 12, Y 6, Z 11:12; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 212
 verdict = "agree"
-note = "data/slit-standard.csv:27: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:27: D 16, B 12, D1 35, M M5, d 5.5, R 4.5, W 3, X 12, Y 6, Z 11:12; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 213
 verdict = "agree"
-note = "data/slit-standard.csv:28: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:28: D 16, B 15, D1 40, M M6, d 6.6, R 6, W 3, X 13, Y 8, Z 11:13; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 214
 verdict = "agree"
-note = "data/slit-standard.csv:29: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:29: D 18, B 10, D1 40, M M5, d 5.5, R 4.5, W 3, X 14, Y 7, Z 13:14; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 215
 verdict = "agree"
-note = "data/slit-standard.csv:30: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:30: D 18, B 12, D1 40, M M5, d 5.5, R 4.5, W 3, X 14, Y 7, Z 13:14; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 216
 verdict = "agree"
-note = "data/slit-standard.csv:31: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:31: D 18, B 15, D1 45, M M6, d 6.6, R 6, W 3, X 15, Y 8, Z 13:15; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 217
 verdict = "agree"
-note = "data/slit-standard.csv:32: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:32: D 20, B 10, D1 40, M M5, d 5.5, R 4.5, W 3, X 14, Y 7, Z 13:14; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 218
 verdict = "agree"
-note = "data/slit-standard.csv:33: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:33: D 20, B 12, D1 40, M M5, d 5.5, R 4.5, W 3, X 14, Y 7, Z 13:14; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 219
-verdict = "disagree"
-note = "data/slit-standard.csv:34: Printed alternatives retained accurately, but material applicability is unresolved; affected codes remain refused."
+verdict = "agree"
+note = "data/slit-standard.csv:34: D 20, B 15, D1 45/40, M M6/M5, d 6.6/5.5, R 6/4.5, W 3, X 15/14, Y 8/7, Z 13:15; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB. The value after the slash is the one printed in parentheses; the page does not say which types it applies to, and the codes stay refused."
 
 [[row]]
 id = 220
 verdict = "agree"
-note = "data/slit-standard.csv:35: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:35: D 20, B 20, D1 45, M M6, d 6.6, R 6, W 3, X 16, Y 8, Z 13:15; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS."
 
 [[row]]
 id = 221
 verdict = "agree"
-note = "data/slit-standard.csv:36: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:36: D 25, B 12, D1 45, M M5, d 5.5, R 4.5, W 3, X 17, Y 7, Z 16:18; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 222
-verdict = "disagree"
-note = "data/slit-standard.csv:37: Printed alternatives retained accurately, but material applicability is unresolved; affected codes remain refused."
+verdict = "agree"
+note = "data/slit-standard.csv:37: D 25, B 15, D1 50/45, M M6/M5, d 6.6/5.5, R 6/4.5, W 3, X 18/17, Y 10/7, Z 16:18; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB. The value after the slash is the one printed in parentheses; the page does not say which types it applies to, and the codes stay refused."
 
 [[row]]
 id = 223
 verdict = "agree"
-note = "data/slit-standard.csv:38: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:38: D 25, B 20, D1 55, M M6, d 6.6, R 6, W 3, X 20, Y 10, Z 16:20; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 224
 verdict = "agree"
-note = "data/slit-standard.csv:39: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:39: D 30, B 12, D1 55, M M6, d 6.6, R 6, W 3, X 20, Y 10, Z 18:20; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS."
 
 [[row]]
 id = 225
 verdict = "agree"
-note = "data/slit-standard.csv:40: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:40: D 30, B 15, D1 60, M M8, d 9, R 7, W 3, X 23, Y 10, Z 18:21; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 226
 verdict = "agree"
-note = "data/slit-standard.csv:41: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:41: D 35, B 15, D1 60, M M6, d 6.6, R 6, W 2, X 23, Y 12, Z 21; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 227
 verdict = "agree"
-note = "data/slit-standard.csv:42: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:42: D 40, B 18, D1 70, M M8, d 9, R 7, W 2, X 26, Y 13, Z 23; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 228
 verdict = "agree"
-note = "data/slit-standard.csv:43: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:43: D 50, B 22, D1 85, M M10, d 11, R 9, W 3, X 32, Y 16, Z 28; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: SCS PSCS SSCS SCSA SCSAW SCSAB."
 
 [[row]]
 id = 229
 verdict = "agree"
-note = "data/slit-standard.csv:44: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:44: D 60, B 22, D1 95, M M10, d 11, R 9, W 3, X 37, Y 18, Z NONE; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: none."
 
 [[row]]
 id = 230
 verdict = "agree"
-note = "data/slit-standard.csv:45: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:45: D 80, B 32, D1 130, M M16, d 18, R 13, W 5, X 50, Y 22, Z NONE; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: none."
 
 [[row]]
 id = 231
 verdict = "agree"
-note = "data/slit-standard.csv:46: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/slit-standard.csv:46: D 100, B 36, D1 150, M M16, d 18, R 13, W 5, X 60, Y 26, Z NONE; each cell read in the p.332 table image, merged cells followed to their ruled edges. Available types: none."
 
 [[row]]
 id = 232
 verdict = "agree"
-note = "data/split-standard-common.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:2: bore_lower_deviation 0.01 (mm; all); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 233
 verdict = "agree"
-note = "data/split-standard-common.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:3: bore_upper_deviation 0.05 (mm; all); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 234
 verdict = "agree"
-note = "data/split-standard-common.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:4: outer_diameter_tolerance 0.1 (mm; all); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 235
 verdict = "agree"
-note = "data/split-standard-common.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:5: width_tolerance 0.1 (mm; all); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 236
 verdict = "agree"
-note = "data/split-standard-common.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:6: screw_axial_position 0.5 (B; all); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 237
 verdict = "agree"
-note = "data/split-standard-common.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:7: counterbore_diameter 2 (R; all); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 238
 verdict = "agree"
-note = "data/split-standard-common.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:8: chamfer_small 0.5 (mm; D3:D25); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 239
 verdict = "agree"
-note = "data/split-standard-common.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:9: chamfer_medium 1 (mm; D30:D60); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 240
 verdict = "agree"
-note = "data/split-standard-common.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:10: chamfer_large 1.5 (mm; D80:D100); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 241
 verdict = "agree"
-note = "data/split-standard-common.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:11: screw_count 2 (count; all); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 242
 verdict = "agree"
-note = "data/split-standard-common.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:12: surface_roughness 6.3 (um; marked faces); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 243
 verdict = "agree"
-note = "data/split-standard-common.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-common.csv:13: general_surface_roughness 25 (um; unmarked faces); read on the drawing and its notes on p.334, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 244
 verdict = "agree"
-note = "data/split-standard-types.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-types.csv:2: SCSP: material 1045 carbon steel or equivalent, finish Black oxide coating, screw_material 4137 alloy steel or equivalent; read in the type table at the top of p.334."
 
 [[row]]
 id = 245
 verdict = "agree"
-note = "data/split-standard-types.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-types.csv:3: PSCSP: material 1045 carbon steel or equivalent, finish Electroless nickel plating, screw_material 304 stainless steel or equivalent; read in the type table at the top of p.334."
 
 [[row]]
 id = 246
 verdict = "agree"
-note = "data/split-standard-types.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-types.csv:4: SSCSP: material 304 stainless steel or equivalent, finish NONE, screw_material 304 stainless steel or equivalent; read in the type table at the top of p.334."
 
 [[row]]
 id = 247
 verdict = "agree"
-note = "data/split-standard-types.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-types.csv:5: SCNPA: material 2000 series aluminum alloy, finish NONE, screw_material 304 stainless steel or equivalent; read in the type table at the top of p.334."
 
 [[row]]
 id = 248
 verdict = "agree"
-note = "data/split-standard-types.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard-types.csv:6: SCNPAW: material 2000 series aluminum alloy, finish Clear anodize, screw_material 304 stainless steel or equivalent; read in the type table at the top of p.334."
 
 [[row]]
 id = 249
 verdict = "agree"
-note = "data/split-standard.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:2: D 3, B 8, D1 16, M M3, d 3.4, R 3, W 1, X 4.5, Y 2.2; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 250
 verdict = "agree"
-note = "data/split-standard.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:3: D 4, B 8, D1 18, M M3, d 3.4, R 3, W 1, X 5, Y 3; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 251
 verdict = "agree"
-note = "data/split-standard.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:4: D 5, B 8, D1 20, M M3, d 3.4, R 3, W 1, X 5.5, Y 4; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA."
 
 [[row]]
 id = 252
 verdict = "agree"
-note = "data/split-standard.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:5: D 5, B 10, D1 22, M M4, d 4.5, R 3.75, W 1, X 6.5, Y 4; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 253
 verdict = "agree"
-note = "data/split-standard.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:6: D 6, B 8, D1 20, M M3, d 3.4, R 3, W 1, X 6, Y 4; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 254
 verdict = "agree"
-note = "data/split-standard.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:7: D 6, B 10, D1 20, M M4, d 4.5, R 3.75, W 1, X 6, Y 4; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 255
 verdict = "agree"
-note = "data/split-standard.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:8: D 8, B 8, D1 25, M M3, d 3.4, R 3, W 1.5, X 8, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 256
 verdict = "agree"
-note = "data/split-standard.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:9: D 8, B 10, D1 25, M M4, d 4.5, R 3.75, W 1.5, X 8, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 257
 verdict = "agree"
-note = "data/split-standard.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:10: D 8, B 12, D1 30, M M5, d 5.5, R 4.5, W 1.5, X 9, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 258
 verdict = "agree"
-note = "data/split-standard.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:11: D 8, B 15, D1 30, M M6, d 6.6, R 6, W 1.5, X 9, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 259
 verdict = "agree"
-note = "data/split-standard.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:12: D 10, B 8, D1 30, M M3, d 3.4, R 3, W 1.5, X 9, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 260
 verdict = "agree"
-note = "data/split-standard.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:13: D 10, B 10, D1 30, M M4, d 4.5, R 3.75, W 1.5, X 9, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 261
 verdict = "agree"
-note = "data/split-standard.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:14: D 10, B 12, D1 30, M M5, d 5.5, R 4.5, W 1.5, X 10, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 262
 verdict = "agree"
-note = "data/split-standard.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:15: D 10, B 15, D1 35, M M6, d 6.6, R 6, W 1.5, X 10, Y 6; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 263
 verdict = "agree"
-note = "data/split-standard.csv:16: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:16: D 12, B 8, D1 30, M M3, d 3.4, R 3, W 1.5, X 10, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 264
 verdict = "agree"
-note = "data/split-standard.csv:17: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:17: D 12, B 10, D1 30, M M4, d 4.5, R 3.75, W 1.5, X 10, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 265
 verdict = "agree"
-note = "data/split-standard.csv:18: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:18: D 12, B 12, D1 30, M M5, d 5.5, R 4.5, W 1.5, X 10, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 266
 verdict = "agree"
-note = "data/split-standard.csv:19: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:19: D 12, B 15, D1 35, M M6, d 6.6, R 6, W 1.5, X 11, Y 6; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 267
 verdict = "agree"
-note = "data/split-standard.csv:20: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:20: D 13, B 10, D1 30, M M4, d 4.5, R 3.75, W 1.5, X 10, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 268
 verdict = "agree"
-note = "data/split-standard.csv:21: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:21: D 13, B 12, D1 34, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 269
 verdict = "agree"
-note = "data/split-standard.csv:22: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:22: D 13, B 15, D1 35, M M6, d 6.6, R 6, W 1.5, X 11, Y 6; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 270
 verdict = "agree"
-note = "data/split-standard.csv:23: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:23: D 15, B 10, D1 34, M M4, d 4.5, R 3.75, W 1.5, X 11.5, Y 6; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 271
 verdict = "agree"
-note = "data/split-standard.csv:24: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:24: D 15, B 12, D1 35, M M5, d 5.5, R 4.5, W 1.5, X 12, Y 6; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 272
 verdict = "agree"
-note = "data/split-standard.csv:25: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:25: D 15, B 15, D1 40, M M6, d 6.6, R 6, W 1.5, X 13, Y 8; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 273
 verdict = "agree"
-note = "data/split-standard.csv:26: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:26: D 16, B 10, D1 35, M M5, d 5.5, R 4.5, W 1.5, X 12, Y 6; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 274
 verdict = "agree"
-note = "data/split-standard.csv:27: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:27: D 16, B 12, D1 35, M M5, d 5.5, R 4.5, W 1.5, X 12, Y 6; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 275
 verdict = "agree"
-note = "data/split-standard.csv:28: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:28: D 16, B 15, D1 40, M M6, d 6.6, R 6, W 1.5, X 13, Y 8; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 276
 verdict = "agree"
-note = "data/split-standard.csv:29: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:29: D 18, B 10, D1 40, M M5, d 5.5, R 4.5, W 1.5, X 14, Y 7; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 277
 verdict = "agree"
-note = "data/split-standard.csv:30: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:30: D 18, B 12, D1 40, M M5, d 5.5, R 4.5, W 1.5, X 14, Y 7; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 278
 verdict = "agree"
-note = "data/split-standard.csv:31: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:31: D 18, B 15, D1 45, M M6, d 6.6, R 6, W 1.5, X 15, Y 8; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 279
 verdict = "agree"
-note = "data/split-standard.csv:32: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:32: D 20, B 10, D1 40, M M5, d 5.5, R 4.5, W 1.5, X 14, Y 7; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 280
 verdict = "agree"
-note = "data/split-standard.csv:33: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:33: D 20, B 12, D1 40, M M5, d 5.5, R 4.5, W 1.5, X 14, Y 7; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 281
 verdict = "agree"
-note = "data/split-standard.csv:34: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:34: D 20, B 15, D1 45, M M6, d 6.6, R 6, W 1.5, X 15, Y 8; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 282
 verdict = "agree"
-note = "data/split-standard.csv:35: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:35: D 25, B 12, D1 45, M M5, d 5.5, R 4.5, W 1.5, X 17, Y 7; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 283
 verdict = "agree"
-note = "data/split-standard.csv:36: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:36: D 25, B 15, D1 50, M M6, d 6.6, R 6, W 1.5, X 18, Y 10; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 284
 verdict = "agree"
-note = "data/split-standard.csv:37: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:37: D 25, B 20, D1 55, M M6, d 6.6, R 6, W 1.5, X 20, Y 10; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 285
 verdict = "agree"
-note = "data/split-standard.csv:38: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:38: D 30, B 15, D1 55, M M6, d 6.6, R 6, W 1.5, X 20, Y 10; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 286
 verdict = "agree"
-note = "data/split-standard.csv:39: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:39: D 30, B 20, D1 60, M M8, d 9, R 7, W 1.5, X 23, Y 10; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 287
 verdict = "agree"
-note = "data/split-standard.csv:40: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:40: D 35, B 15, D1 60, M M6, d 6.6, R 6, W 2, X 23, Y 12; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 288
 verdict = "agree"
-note = "data/split-standard.csv:41: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:41: D 40, B 18, D1 70, M M8, d 9, R 7, W 2, X 26, Y 13; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 289
 verdict = "agree"
-note = "data/split-standard.csv:42: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:42: D 50, B 22, D1 85, M M10, d 11, R 9, W 3, X 32, Y 16; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP SCNPA SCNPAW."
 
 [[row]]
 id = 290
 verdict = "agree"
-note = "data/split-standard.csv:43: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:43: D 60, B 22, D1 95, M M10, d 11, R 9, W 3, X 37, Y 18; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP SSCSP."
 
 [[row]]
 id = 291
 verdict = "agree"
-note = "data/split-standard.csv:44: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:44: D 80, B 32, D1 130, M M16, d 18, R 13, W 5, X 50, Y 22; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP."
 
 [[row]]
 id = 292
 verdict = "agree"
-note = "data/split-standard.csv:45: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/split-standard.csv:45: D 100, B 36, D1 150, M M16, d 18, R 13, W 5, X 60, Y 26; each cell read in the p.334 table image, merged cells followed to their ruled edges. Available types: SCSP PSCSP."
 
 [[row]]
 id = 293
 verdict = "agree"
-note = "data/through-holes-common.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:2: bore_lower_deviation 0.01 (mm; all); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 294
 verdict = "agree"
-note = "data/through-holes-common.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:3: bore_upper_deviation 0.05 (mm; all); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 295
 verdict = "agree"
-note = "data/through-holes-common.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:4: outer_diameter_tolerance 0.1 (mm; all); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 296
 verdict = "agree"
-note = "data/through-holes-common.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:5: width_tolerance 0.1 (mm; all); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 297
 verdict = "agree"
-note = "data/through-holes-common.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:6: perpendicularity_to_A 0.02 (mm; all); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 298
 verdict = "agree"
-note = "data/through-holes-common.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:7: screw_position B/2 (mm; all); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 299
 verdict = "agree"
-note = "data/through-holes-common.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:8: counterbore_diameter 2*R (mm; all); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 300
 verdict = "agree"
-note = "data/through-holes-common.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:9: chamfer 0.5 (mm; D6:D25); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 301
 verdict = "agree"
-note = "data/through-holes-common.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:10: chamfer 1 (mm; D30:D50); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 302
 verdict = "agree"
-note = "data/through-holes-common.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:11: included_screws 1 (count; all); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 303
 verdict = "agree"
-note = "data/through-holes-common.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-common.csv:12: mounting_holes 2 (count; all); read on the drawing and its notes on p.338, at the feature its leader or dimension line ends at."
 
 [[row]]
 id = 304
 verdict = "agree"
-note = "data/through-holes-types.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-types.csv:2: SCSM: material 1045 carbon steel or equivalent, finish Black oxide coating, screw_material 4137 alloy steel or equivalent, mounting 2 through holes; read in the type table at the top of p.338."
 
 [[row]]
 id = 305
 verdict = "agree"
-note = "data/through-holes-types.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-types.csv:3: PSCSM: material 1045 carbon steel or equivalent, finish Electroless nickel plating, screw_material 304 stainless steel or equivalent, mounting 2 through holes; read in the type table at the top of p.338."
 
 [[row]]
 id = 306
 verdict = "agree"
-note = "data/through-holes-types.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-types.csv:4: SSCSM: material 304 stainless steel or equivalent, finish NONE, screw_material 304 stainless steel or equivalent, mounting 2 through holes; read in the type table at the top of p.338."
 
 [[row]]
 id = 307
 verdict = "agree"
-note = "data/through-holes-types.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-types.csv:5: SCSW: material 1045 carbon steel or equivalent, finish Black oxide coating, screw_material 4137 alloy steel or equivalent, mounting 2 coarse tapped holes; read in the type table at the top of p.338."
 
 [[row]]
 id = 308
 verdict = "agree"
-note = "data/through-holes-types.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-types.csv:6: PSCSW: material 1045 carbon steel or equivalent, finish Electroless nickel plating, screw_material 304 stainless steel or equivalent, mounting 2 coarse tapped holes; read in the type table at the top of p.338."
 
 [[row]]
 id = 309
 verdict = "agree"
-note = "data/through-holes-types.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes-types.csv:7: SSCSW: material 304 stainless steel or equivalent, finish NONE, screw_material 304 stainless steel or equivalent, mounting 2 coarse tapped holes; read in the type table at the top of p.338."
 
 [[row]]
 id = 310
 verdict = "agree"
-note = "data/through-holes.csv:2: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:2: D 6, B 8, D1 20, M M3, d 3.4, R 3, W 1, X 6, Y 4, Z 6:6.5, S 3.5, P 12, M1 M3; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 311
 verdict = "agree"
-note = "data/through-holes.csv:3: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:3: D 6, B 10, D1 20, M M4, d 4.5, R 3.75, W 1, X 6, Y 4, Z 6:6.5, S 3.5, P 13, M1 M3; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 312
 verdict = "agree"
-note = "data/through-holes.csv:4: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:4: D 8, B 8, D1 25, M M3, d 3.4, R 3, W 1.5, X 8, Y 5, Z 7:9, S 3.5, P 14, M1 M3; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 313
 verdict = "agree"
-note = "data/through-holes.csv:5: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:5: D 8, B 10, D1 25, M M4, d 4.5, R 3.75, W 1.5, X 8, Y 5, Z 7:9, S 4.5, P 18, M1 M4; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 314
 verdict = "agree"
-note = "data/through-holes.csv:6: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:6: D 8, B 12, D1 30, M M5, d 5.5, R 4.5, W 1.5, X 9, Y 5, Z 7:10, S 5.5, P 18, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 315
 verdict = "agree"
-note = "data/through-holes.csv:7: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:7: D 8, B 15, D1 30, M M6, d 6.6, R 6, W 1.5, X 9, Y 5, Z 7:10, S 5.5, P 20, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 316
 verdict = "agree"
-note = "data/through-holes.csv:8: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:8: D 10, B 8, D1 30, M M3, d 3.4, R 3, W 1.5, X 9, Y 5, Z 8:10, S 5.5, P 20, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 317
 verdict = "agree"
-note = "data/through-holes.csv:9: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:9: D 10, B 10, D1 30, M M4, d 4.5, R 3.75, W 1.5, X 9, Y 5, Z 8:10, S 5.5, P 20, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 318
 verdict = "agree"
-note = "data/through-holes.csv:10: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:10: D 10, B 12, D1 30, M M5, d 5.5, R 4.5, W 1.5, X 10, Y 5, Z 8:10, S 5.5, P 20, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 319
 verdict = "agree"
-note = "data/through-holes.csv:11: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:11: D 10, B 15, D1 35, M M6, d 6.6, R 6, W 1.5, X 10, Y 6, Z 8:12, S 6.6, P 24, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 320
 verdict = "agree"
-note = "data/through-holes.csv:12: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:12: D 12, B 8, D1 30, M M3, d 3.4, R 3, W 1.5, X 10, Y 5, Z 9:10, S 5.5, P 22, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 321
 verdict = "agree"
-note = "data/through-holes.csv:13: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:13: D 12, B 10, D1 30, M M4, d 4.5, R 3.75, W 1.5, X 10, Y 5, Z 9:10, S 5.5, P 22, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 322
 verdict = "agree"
-note = "data/through-holes.csv:14: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:14: D 12, B 12, D1 30, M M5, d 5.5, R 4.5, W 1.5, X 10, Y 5, Z 9:10, S 5.5, P 22, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 323
 verdict = "agree"
-note = "data/through-holes.csv:15: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:15: D 12, B 15, D1 35, M M6, d 6.6, R 6, W 1.5, X 11, Y 6, Z 9:12, S 6.6, P 24, M1 M6; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 324
 verdict = "agree"
-note = "data/through-holes.csv:16: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:16: D 13, B 10, D1 30, M M4, d 4.5, R 3.75, W 1.5, X 10, Y 5, Z 10, S 4.5, P 22, M1 M4; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 325
 verdict = "agree"
-note = "data/through-holes.csv:17: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:17: D 13, B 12, D1 34, M M5, d 5.5, R 4.5, W 1.5, X 11, Y 5, Z 10:12, S 5.5, P 23, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 326
 verdict = "agree"
-note = "data/through-holes.csv:18: Independently re-read every field against MISUMI 2019 US p.338 rendered from the PDF with pypdfium2, including neighboring lines 17 and 19. D=13, B=15, D1=35, M=M6, d=6.6, R=6, W=1.5, X=11, Y=6, Z=10:12, S=5.5, P=24, M1=NONE. S is the merged 5.5 cell shared with B=12, not 6.6. The starred B=15 row permits SCSM, PSCSM and SSCSM only; starred=true, ordering_conflict=false and the US338 page/status citation agree. All fields of lines 17 (D=13, B=12) and 19 (D=15, B=10), including merged cells and availability, also agree."
+note = "data/through-holes.csv:18: D 13, B 15, D1 35, M M6, d 6.6, R 6, W 1.5, X 11, Y 6, Z 10:12, S 5.5, P 24, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 327
 verdict = "agree"
-note = "data/through-holes.csv:19: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:19: D 15, B 10, D1 34, M M4, d 4.5, R 3.75, W 1.5, X 11.5, Y 6, Z 10:11, S 4.5, P 23, M1 M4; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 328
 verdict = "agree"
-note = "data/through-holes.csv:20: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:20: D 15, B 12, D1 35, M M5, d 5.5, R 4.5, W 1.5, X 12, Y 6, Z 11:13, S 5.5, P 26, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 329
 verdict = "agree"
-note = "data/through-holes.csv:21: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:21: D 15, B 15, D1 40, M M6, d 6.6, R 6, W 1.5, X 13, Y 8, Z 11:13, S 6.6, P 28, M1 M6; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 330
 verdict = "agree"
-note = "data/through-holes.csv:22: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:22: D 16, B 10, D1 35, M M5, d 5.5, R 4.5, W 1.5, X 12, Y 6, Z 11:12, S 4.5, P 24, M1 M4; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 331
 verdict = "agree"
-note = "data/through-holes.csv:23: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:23: D 16, B 12, D1 35, M M5, d 5.5, R 4.5, W 1.5, X 12, Y 6, Z 11:12, S 5.5, P 26, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 332
 verdict = "agree"
-note = "data/through-holes.csv:24: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:24: D 16, B 15, D1 40, M M6, d 6.6, R 6, W 1.5, X 13, Y 8, Z 11:13, S 6.6, P 28, M1 M6; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 333
 verdict = "agree"
-note = "data/through-holes.csv:25: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:25: D 20, B 10, D1 40, M M5, d 5.5, R 4.5, W 1.5, X 14, Y 7, Z 13, S 4.5, P 28, M1 M4; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 334
 verdict = "agree"
-note = "data/through-holes.csv:26: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:26: D 20, B 12, D1 40, M M5, d 5.5, R 4.5, W 1.5, X 14, Y 7, Z 13, S 5.5, P 30, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 335
 verdict = "agree"
-note = "data/through-holes.csv:27: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:27: D 20, B 15, D1 45, M M6, d 6.6, R 6, W 1.5, X 15, Y 8, Z 13:15, S 6.6, P 34, M1 M6; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 336
 verdict = "agree"
-note = "data/through-holes.csv:28: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:28: D 20, B 20, D1 45, M M6, d 6.6, R 6, W 1.5, X 16, Y 8, Z 13:15, S 6.6, P 34, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 337
 verdict = "agree"
-note = "data/through-holes.csv:29: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:29: D 20, B 25, D1 45, M M6, d 6.6, R 6, W 1.5, X 16, Y 8, Z 13:15, S 6.6, P 34, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 338
 verdict = "agree"
-note = "data/through-holes.csv:30: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:30: D 20, B 30, D1 45, M M6, d 6.6, R 6, W 1.5, X 16, Y 8, Z 13:15, S 6.6, P 34, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 339
 verdict = "agree"
-note = "data/through-holes.csv:31: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:31: D 25, B 12, D1 45, M M5, d 5.5, R 4.5, W 1.5, X 17, Y 7, Z 16, S 5.5, P 36, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 340
 verdict = "agree"
-note = "data/through-holes.csv:32: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:32: D 25, B 15, D1 50, M M6, d 6.6, R 6, W 1.5, X 18, Y 10, Z 16:18, S 6.6, P 38, M1 M6; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 341
 verdict = "agree"
-note = "data/through-holes.csv:33: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:33: D 25, B 20, D1 55, M M6, d 6.6, R 6, W 1.5, X 20, Y 10, Z 16:20, S 6.6, P 40, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 342
 verdict = "agree"
-note = "data/through-holes.csv:34: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:34: D 25, B 25, D1 55, M M6, d 6.6, R 6, W 1.5, X 20, Y 10, Z 16:20, S 6.6, P 40, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 343
 verdict = "agree"
-note = "data/through-holes.csv:35: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:35: D 25, B 30, D1 55, M M6, d 6.6, R 6, W 1.5, X 20, Y 10, Z 16:20, S 6.6, P 40, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 344
 verdict = "agree"
-note = "data/through-holes.csv:36: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:36: D 30, B 15, D1 55, M M6, d 6.6, R 6, W 1.5, X 20, Y 10, Z 18:20, S 6.6, P 44, M1 M6; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW."
 
 [[row]]
 id = 345
 verdict = "agree"
-note = "data/through-holes.csv:37: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:37: D 30, B 20, D1 60, M M8, d 9, R 7, W 1.5, X 23, Y 10, Z 18:21, S 9, P 45, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 346
 verdict = "agree"
-note = "data/through-holes.csv:38: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:38: D 30, B 25, D1 60, M M8, d 9, R 7, W 1.5, X 23, Y 10, Z 18:21, S 9, P 45, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM."
 
 [[row]]
 id = 347
 verdict = "agree"
-note = "data/through-holes.csv:39: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:39: D 30, B 30, D1 60, M M8, d 9, R 7, W 1.5, X 23, Y 10, Z 18:21, S 9, P 45, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM."
 
 [[row]]
 id = 348
 verdict = "agree"
-note = "data/through-holes.csv:40: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:40: D 35, B 15, D1 60, M M6, d 6.6, R 6, W 2, X 23, Y 12, Z 21, S 6.6, P 48, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 349
 verdict = "agree"
-note = "data/through-holes.csv:41: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:41: D 35, B 20, D1 60, M M6, d 6.6, R 6, W 2, X 23, Y 12, Z 21, S 6.6, P 48, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 350
 verdict = "agree"
-note = "data/through-holes.csv:42: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:42: D 35, B 25, D1 60, M M6, d 6.6, R 6, W 2, X 23, Y 12, Z 21, S 6.6, P 48, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 351
 verdict = "agree"
-note = "data/through-holes.csv:43: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:43: D 35, B 30, D1 60, M M6, d 6.6, R 6, W 2, X 23, Y 12, Z 21, S 6.6, P 48, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 352
 verdict = "agree"
-note = "data/through-holes.csv:44: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:44: D 40, B 18, D1 70, M M8, d 9, R 7, W 2, X 26, Y 13, Z 23, S 9, P 56, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 353
 verdict = "agree"
-note = "data/through-holes.csv:45: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:45: D 40, B 30, D1 70, M M8, d 9, R 7, W 2, X 26, Y 13, Z 23, S 9, P 56, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 354
 verdict = "agree"
-note = "data/through-holes.csv:46: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:46: D 50, B 22, D1 85, M M10, d 11, R 9, W 3, X 32, Y 16, Z 28, S 11, P 68, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 355
 verdict = "agree"
-note = "data/through-holes.csv:47: Compared all fields against the cited page image, drawing labels and table; merged cells expanded by column and row."
+note = "data/through-holes.csv:47: D 50, B 30, D1 85, M M10, d 11, R 9, W 3, X 32, Y 16, Z 28, S 11, P 68, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM."
 
 [[row]]
 id = 356
-verdict = "disagree"
-note = "data/through-holes.csv:48: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+verdict = "agree"
+note = "data/through-holes.csv:48: D 18, B 10, D1 40, M M5, d 5.5, R 4.5, W 1.5, X 14, Y 7, Z 13, S 4.5, P 28, M1 M4; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW. D18 shares the D20 row. The dots for the 2-Hole types contradict the footnote that D18 is 2-Tapped only; ordering_conflict records that and the codes stay refused."
 
 [[row]]
 id = 357
-verdict = "disagree"
-note = "data/through-holes.csv:49: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+verdict = "agree"
+note = "data/through-holes.csv:49: D 18, B 12, D1 40, M M5, d 5.5, R 4.5, W 1.5, X 14, Y 7, Z 13, S 5.5, P 30, M1 M5; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW. D18 shares the D20 row. The dots for the 2-Hole types contradict the footnote that D18 is 2-Tapped only; ordering_conflict records that and the codes stay refused."
 
 [[row]]
 id = 358
-verdict = "disagree"
-note = "data/through-holes.csv:50: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+verdict = "agree"
+note = "data/through-holes.csv:50: D 18, B 15, D1 45, M M6, d 6.6, R 6, W 1.5, X 15, Y 8, Z 13:15, S 6.6, P 34, M1 M6; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM SCSW PSCSW SSCSW. D18 shares the D20 row. The dots for the 2-Hole types contradict the footnote that D18 is 2-Tapped only; ordering_conflict records that and the codes stay refused."
 
 [[row]]
 id = 359
-verdict = "disagree"
-note = "data/through-holes.csv:51: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+verdict = "agree"
+note = "data/through-holes.csv:51: D 18, B 20, D1 45, M M6, d 6.6, R 6, W 1.5, X 16, Y 8, Z 13:15, S 6.6, P 34, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM. D18 shares the D20 row. The dots for the 2-Hole types contradict the footnote that D18 is 2-Tapped only; ordering_conflict records that and the codes stay refused."
 
 [[row]]
 id = 360
-verdict = "disagree"
-note = "data/through-holes.csv:52: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+verdict = "agree"
+note = "data/through-holes.csv:52: D 18, B 25, D1 45, M M6, d 6.6, R 6, W 1.5, X 16, Y 8, Z 13:15, S 6.6, P 34, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM. D18 shares the D20 row. The dots for the 2-Hole types contradict the footnote that D18 is 2-Tapped only; ordering_conflict records that and the codes stay refused."
 
 [[row]]
 id = 361
-verdict = "disagree"
-note = "data/through-holes.csv:53: D18 shares D20 table cells, but tapped-only footnote contradicts availability dots and starred widths; refusal retained."
+verdict = "agree"
+note = "data/through-holes.csv:53: D 18, B 30, D1 45, M M6, d 6.6, R 6, W 1.5, X 16, Y 8, Z 13:15, S 6.6, P 34, M1 NONE; each cell read in the p.338 table image, merged cells followed to their ruled edges. Available types: SCSM PSCSM SSCSM. D18 shares the D20 row. The dots for the 2-Hole types contradict the footnote that D18 is 2-Tapped only; ordering_conflict records that and the codes stay refused."
 
 [[row]]
 id = 362
 verdict = "agree"
-note = "data/conflicts.csv:2: Checked p.332 Slit / Standard Type, D=18 B=10, column Z, in the PDF text layer: the cell prints 13_14 with an underscore (U+005F), while the neighboring Z cells print ranges with an en dash (11–13, 13–15, and 13–14 in the D=20 row). data/slit-standard.csv stores 13:14 for D=18 B=10. Every column of the entry matches; the exemption is this exact pair only."
+note = "data/conflicts.csv:2: the merged Z cell of D18, B10 on p.332 prints 13_14 with an underscore on the page image; the D20 row prints 13-14 with a dash. Reading it as the range 13 to 14 is right, and the row exempts only this cell."
 
 [[row]]
 id = 363
 verdict = "agree"
-note = "data/conflicts.csv:3: Checked p.332 Slit / Standard Type, D=18 B=12, column Z: the same merged cell as B=10 (one printed 13_14, underscore U+005F, neighbors with an en dash). data/slit-standard.csv stores 13:14 for D=18 B=12. Every column of the entry matches; the exemption is this exact pair only."
+note = "data/conflicts.csv:3: the merged Z cell of D18, B12 on p.332 prints 13_14 with an underscore on the page image; the D20 row prints 13-14 with a dash. Reading it as the range 13 to 14 is right, and the row exempts only this cell."

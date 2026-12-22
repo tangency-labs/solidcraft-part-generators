@@ -34,12 +34,15 @@ def load_check():
 def reader(code):
     """Mirror the three generator.rhai readers from their generated tables only: (part number, row key)."""
     from runtime import fieldtemplate
+    from tests import rhai_reader
     from runtime.table import read_csv
     for design, types in DESIGNS.items():
         pkg = GEN / 'parametric' / design
         match = fieldtemplate.load(pkg).match(code)
         if match is None:
             continue
+        if match[0] > 0:             # a hyphen is missing: the refusal of the real generator.rhai
+            raise ValueError(rhai_reader.read(GEN, code)[1])
         f = match[1]
         kinds = {r['key']: r for r in read_csv(pkg / 'tables/types.csv')}
         typ = str(f['part_type'])
@@ -127,6 +130,17 @@ class PrintedValues(unittest.TestCase):
             for typ, outer in (('PWF', outer_pwf), ('SPWF', outer_spwf)):
                 part = cat.parse(typ + size)
                 self.assertEqual((part.inner_d, part.outer_d, part.thickness), (d, outer, t), typ + size)
+
+    def test_washer_standard_is_printed_for_pwf_only(self):
+        """p.2434 prints JIS B 1256 in the PWF row; the SPWF row has a dash."""
+        self.assertEqual(cat.parse('PWF3').grade, 'JIS B 1256')
+        self.assertEqual(cat.parse('SPWF3').grade, 'not printed')
+
+    def test_nut_sizes_left_out_give_the_right_reason(self):
+        """p.2429: SLBNR M2.5 and M2.6 and KNTR M20 have dots inside their size notes, so dots and notes do not disagree there."""
+        import tomllib
+        rows = {d['id']: d for d in tomllib.loads((GEN / 'sources.toml').read_text())['dimension']}
+        self.assertIn('without a conflict but not offered here: SLBNR M2.5 and M2.6, KNTR M20', rows[2]['note'])
 
     def test_shim_lists(self):
         listed = lambda key, column: str(cat.SHIMS[key][column]).split('|')

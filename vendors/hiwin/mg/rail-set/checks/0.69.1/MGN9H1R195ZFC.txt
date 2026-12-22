@@ -1,4 +1,4 @@
-== MGN9H1R195ZFH
+== MGN9H1R195ZFC
 PASS      body count                               spec         6  got          6           [S4 p.88 table 2-4-19 (1)]
 PASS      Rail length                              spec       195  got   195.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Rail WR                                  spec         9  got     9.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]

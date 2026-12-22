@@ -10,9 +10,13 @@ size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
 length = { type = "int", min = 1, max = 999 }
 fc = { type = "int", min = 0, max = 999 }
 g = { type = "int", min = 0, max = 999 }
+joined = { type = "text", min = 10, max = 16, escape = "[A-Za-z0-9-]" }
 
 [[template]]
 pattern = '{part_type}{size_code}\-{length}\-FC{fc}\-G{g}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
 
 [rows."D5"]
 source = "S1"

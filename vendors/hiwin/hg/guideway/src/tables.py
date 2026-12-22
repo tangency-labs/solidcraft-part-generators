@@ -39,4 +39,6 @@ def tables(design):
                                   [str(look.get(k, 'NONE')) for k in ('body_width', 'end_width', 'relief_d')])
     details = read_csv(Path(__file__).parents[1]/'data/block-details.csv')
     auxiliary = [['key', 'K1', 'K2', 'G', 'H2', 'H3', 'T']] + [[r[k] for k in ('key','K1','K2','G','H2','H3','T')] for r in details]
-    return {'auxiliary.csv': auxiliary, 'blocks.csv': blocks, 'refusals.csv': refusals, 'rails.csv': rails}
+    lengths = [['key', 'SS', 'ZZ', 'DD', 'KK', 'E2_SS', 'E2_ZZ', 'E2_DD', 'E2_KK']]
+    lengths += [[r[k] for k in lengths[0]] for r in read_csv(Path(__file__).parents[1]/'data/protection-lengths.csv')]
+    return {'lengths.csv': lengths, 'auxiliary.csv': auxiliary, 'blocks.csv': blocks, 'refusals.csv': refusals, 'rails.csv': rails}

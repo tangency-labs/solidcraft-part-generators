@@ -1,6 +1,6 @@
 # MISUMI CB, BCB, FB and SFB socket cap screws
 
-Version 0.1.0: hexagon socket head, button head and flat head cap screws from MISUMI's 2019 US catalog, as used in Voron
+Hexagon socket head, button head and flat head cap screws from MISUMI's 2019 US catalog, as used in Voron
 printers. Every data row in `data/` cites its source in `sources.toml`. No MISUMI CAD or images are included.
 
 ## Codes
@@ -39,15 +39,16 @@ that would be a new data row with its page, not a guess.
 
 ## What is modeled
 
-- One revolved body along X with the head's top face at x = -B and the seat at x = 0; the tip is at x = L (`CB`, `BCB`) or
-  x = L - B (flat heads). The thread is a plain cylinder at the major diameter M.
-- Printed and checked: head diameter A, head height B, hex socket across flats E, thread size M and length L.
+- One revolved body along X with the head's top face at x = -E and the seat at x = 0; the tip is at x = L (`CB`, `BCB`) or
+  x = L - E (flat heads). The thread is a plain cylinder at the major diameter M.
+- Printed and checked: head diameter A, head height E, hex socket across flats B, thread size M, length L and, for BCB, the
+  minimum socket depth C.
   SFB and PACK-SFB print A as a minimum and a maximum and E as a maximum, and the model sits at the maximum of both; the check
-  accepts A anywhere inside the printed range and E at or below the printed maximum.
-- Appearance, approximate (never checked): the socket depth (60 percent of the head height), the button head's dome, the
+  accepts A anywhere inside the printed range.
+- Appearance, approximate (never checked): the socket depth of CB and the flat heads (60 percent of the head height), the button head's dome, the
   flat head's cone (straight from A to the shank; the printed 45 degree angle is not modeled), the thread helix and any chamfer.
   See `data/appearance.csv`.
-- Not modeled: the printed thread pitch, thread length (fully threaded or partly), BCB's C, d and e, masses, hardness and
+- Not modeled: the printed thread pitch, thread length (fully threaded or partly), BCB's d and e, masses, hardness and
   strength class (these are in the part's properties as printed).
 
 ## Left out
@@ -57,5 +58,13 @@ dimension table), the stainless SCB and SBCB, the flanged BCBFB and BCBFS, and e
 catalog is the newest edition MISUMI serves as a text PDF; its current product pages are script-rendered without table text.
 
 - **0.1.1, changed:** a length with a leading zero (`CB3-012`) is refused by the checker as SolidCraft already refused it.
+- **0.1.2, changed:** a code that lacks one hyphen is refused with the code it stands for (`CB312: did you mean CB3-12?`), in the same
+  words from SolidCraft and the checker. No accepted code changed.
+
+- **0.1.3, changed:** `sources.toml` names E and B as the drawings do, and the CB strength class carries the printed range (12.9 for
+  M3 to M12; the page gives no class for M2). No shape or accepted code changed.
+- **0.1.4, corrected:** the head height and the hex socket were swapped in every screw. The head is now as high as the printed E and the
+  socket as wide as the printed B: an M8 `CB` has an 8 mm head and a 6 mm socket. The socket of `BCB` is as deep as the printed minimum C.
+  No accepted code changed.
 
 Not made, endorsed or checked by MISUMI.

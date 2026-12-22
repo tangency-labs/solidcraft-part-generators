@@ -152,6 +152,9 @@ class OfferedCodes(unittest.TestCase):
             self.assertEqual(len(found), 1, design)
             shared.add(found[0])
         self.assertEqual(len(shared), 1)
+        shared = {re.findall(r'(?ms)^// ---- A code that lacks one hyphen.*?^// ---- End of the missing hyphen\. ----$', path.read_text())[0]
+                  for path in (ROOT / 'parametric').glob('*/generator.rhai')}
+        self.assertEqual(len(shared), 1)
 
     def test_readers_agree_at_the_printed_limits(self):
         """Each limit and its neighbor, for every type and size, with the parameters each accepted code gives the model."""

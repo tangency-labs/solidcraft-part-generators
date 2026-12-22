@@ -25,6 +25,8 @@ designs and runs the checks.
 - The roman numeral counts matched rails (none for one rail). One rail is drawn.
 - Refused: special `E` blocks and rails, repeated or conflicting options, `RC` on a lone block, and blocks that do not
   fit on the rail at their maximum protected length (p.69).
+- Blocks are spaced evenly along the rail. On a short rail they move apart, up to the rail ends, until the gap holds the
+  grease fitting G (pp.73-74) plus 5 mm. The fitting refuses no set.
 
 ## Designs
 

@@ -71,9 +71,11 @@ def catalogue(code):
     typ, size, special, rest = block.groups()
     if typ not in BLOCKS:
         raise ValueError('pp.103-106: this block/load/mounting combination is not listed')
-    assembly = re.fullmatch(r'([1-9][0-9]*)(R|T)([1-9][0-9]*)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)(II|III|IV)?', rest)
+    assembly = re.fullmatch(r'([1-9][0-9]*)(R|T)([1-9][0-9]*)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)([IVX]+)?', rest)
     if assembly:
         count, mounting, length, rail_special, preload, accuracy, material, axes = assembly.groups()
+        if axes == 'I':
+            raise ValueError('p.94 note 1: a single rail has no symbol, so the numeral I is not a code')
         if reinforced:
             options += '+RC'
         if size == '15' and preload == 'ZB':

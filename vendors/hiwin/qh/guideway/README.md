@@ -1,6 +1,6 @@
 # HIWIN QH quiet heavy-load linear guideway
 
-`hiwin.qh.guideway` 0.1.0: type a model number and get the rail, the block or
+`hiwin.qh.guideway` 0.1.9: type a model number and get the rail, the block or
 the rail with its blocks. Source: HIWIN Linear Guideway catalog G99TE24-2410
 (2024), printed pages 94-106 (PDF page = printed page + 3). Status: needs
 review. Not made, endorsed or checked by HIWIN.
@@ -19,7 +19,7 @@ A rail alone is ordered as `HGR` (p.94: QH and HG share the identical rails), fo
 makes it. `QHR` is not a catalog code and is refused with the `HGR` code to use.
 
 Refused, with the rule in the message: special `E` parts, bottom mounted `T`
-rails (no hole dimensions in this chapter), matched rail sets `II/III/IV`, `E2`
+rails (no hole dimensions in this chapter), matched rail sets (`II`, `III`, `IV` and up), `E2`
 units, `RC` caps, more than 4 blocks per rail, blocks that do not fit, lengths
 that are not 2E + nP, lengths outside 100-4000 mm, `ZB` on size 15, stainless
 above size 25 and unlisted block rows.
@@ -79,6 +79,8 @@ O-ring tables (pp.99-102) are recorded in `data/` for reference.
 
 ## Changes
 
+- **0.1.9, changed:** every matched-rail numeral (`V`, `VI`, `X` ...) is refused as not modeled, like `II` to `IV`; the
+  numeral `I` is refused because a single rail has no symbol (p.94 note 1).
 - **0.1.8, changed:** `QHR` rails are refused: the catalog prints the QH rail's code as `HGR`. A `QHR` rail a design
   already holds rebuilds unchanged.
 - **0.1.7, changed:** new standalone `HGR` rails are inserted with `hiwin.hg.guideway`, which builds the same

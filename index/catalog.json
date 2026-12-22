@@ -137,7 +137,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -237,12 +237,12 @@
    ],
    "path": "vendors/hiwin/eg/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:303e97f2780c7a390778e67ca8873bbe43a5d68b232a23e2ea78407734defad8"
+   "sources_hash": "sha256:d6523d5768b52a9addb9800ebfbf90f85b74de6f1cbd4fb7b0f21a294fd46d84"
   },
   {
    "id": "hiwin.hg.guideway",
    "name": "HIWIN HG heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -268,7 +268,7 @@
     "HGW",
     "HGR"
    ],
-   "valid_codes": 97,
+   "valid_codes": 98,
    "matches": [
     {
      "id": "hg-set",
@@ -343,12 +343,12 @@
    ],
    "path": "vendors/hiwin/hg/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:4b47db3d2185630356791c0cbabccf18654dbd67f837c37316644b9922e8e0a2"
+   "sources_hash": "sha256:86822976f34f0ec8388d0a6b517a1ddcedd35b7c9143707c5ea2d2be98bc5527"
   },
   {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
-   "version": "0.1.6",
+   "version": "0.1.7",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -388,7 +388,7 @@
      },
      "examples": [
       "MGN12H2R300Z0C",
-      "MGN9C1R195ZFH",
+      "MGN9C1R195ZFC",
       "MGN15H1R200Z0C"
      ],
      "negative_examples": [
@@ -406,7 +406,7 @@
   {
    "id": "hiwin.qe.guideway",
    "name": "HIWIN QE quiet low-profile guideway",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -422,7 +422,7 @@
     "QEH",
     "QEW"
    ],
-   "valid_codes": 184,
+   "valid_codes": 185,
    "matches": [
     {
      "id": "qe-guideway",
@@ -449,7 +449,7 @@
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.8",
+   "version": "0.1.9",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -496,7 +496,7 @@
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -664,7 +664,7 @@
   {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
-   "version": "0.1.5",
+   "version": "0.1.6",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -686,7 +686,7 @@
     "WEH",
     "WEW"
    ],
-   "valid_codes": 44,
+   "valid_codes": 45,
    "matches": [
     {
      "id": "we-rail",
@@ -909,13 +909,13 @@
     }
    ],
    "path": "vendors/misumi/brg/ball-bearing",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49348f6e"
   },
   {
    "id": "misumi.cb.cap-screw",
    "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
-   "version": "0.1.1",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -947,7 +947,8 @@
     "CB",
     "FB",
     "SFB",
-    "PACK-SFB"
+    "PACK-SFB",
+    "PACKSFB"
    ],
    "valid_codes": 68,
    "matches": [
@@ -1018,12 +1019,12 @@
    ],
    "path": "vendors/misumi/cb/cap-screw",
    "level": "Checked",
-   "sources_hash": "sha256:98b59ac25ce9f5b6a0ddffcea3fe263660d69d6cf585138daa901db0ff2b10f5"
+   "sources_hash": "sha256:a03cca2d291d052d723ae030ae046b6908688369107c2693cd56dbe56fb1c5ef"
   },
   {
    "id": "misumi.gbn.belt-2gt",
    "name": "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide",
-   "version": "0.1.1",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1074,13 +1075,13 @@
     }
    ],
    "path": "vendors/misumi/gbn/belt-2gt",
-   "level": "Checked",
-   "sources_hash": "sha256:a7b9a7f60ff43319165b547a66f2362537edf292a34000775e6810345c1e4d65"
+   "level": "Reviewed",
+   "sources_hash": "sha256:cfb31dd642ac3d1e73da2fcfd4a232586c3ff2e6f56284ad4d980223177acd24"
   },
   {
    "id": "misumi.gpa.timing-pulley",
    "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1133,13 +1134,13 @@
     }
    ],
    "path": "vendors/misumi/gpa/timing-pulley",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:abf164cb3da38de24c0d4205ab5b7bb7adb5060ed4128c72e96d7ff9298e46bf"
   },
   {
    "id": "misumi.hblcr.corner-bracket",
    "name": "MISUMI HBLCR5 three-way corner bracket (HFS5 series)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1186,13 +1187,13 @@
     }
    ],
    "path": "vendors/misumi/hblcr/corner-bracket",
-   "level": "Checked",
-   "sources_hash": "sha256:7c0bf1f22ed02f047af932900da4e2bdda728de7837b7d5ab17c75d619dd9d14"
+   "level": "Reviewed",
+   "sources_hash": "sha256:0ebab32bd23baf5983b0e86d8bb16bf0c086c84da44df5e418ceb7d755848531"
   },
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.1.6",
+   "version": "0.1.7",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1237,7 +1238,7 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Checked",
-   "sources_hash": "sha256:40198e94069af1dea26ae51446008300d475aa72e838c86c2c47846b7ed112cb"
+   "sources_hash": "sha256:f2643cb39fc8d04d453fea64ac451fe2c59c5a34de30ca79fbfb14de8f43682f"
   },
   {
    "id": "misumi.hfs.extrusion",
@@ -1967,7 +1968,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings (draft)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2145,13 +2146,13 @@
     }
    ],
    "path": "vendors/misumi/lb/linear-bushing",
-   "level": "Checked",
-   "sources_hash": "sha256:c7a0fa046b9a758c1c0e7d32b8c31e6413bf8b28c405a175995edc52a709eb5e"
+   "level": "Reviewed",
+   "sources_hash": "sha256:52362531c2feec1243839d2da8eb20d160318538ae33af98a14635a272fa6251"
   },
   {
    "id": "misumi.lbnr.nut-washer-shim",
    "name": "MISUMI hex nuts, flat washers and shim rings",
-   "version": "0.1.1",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2260,8 +2261,8 @@
     }
    ],
    "path": "vendors/misumi/lbnr/nut-washer-shim",
-   "level": "Checked",
-   "sources_hash": "sha256:0dbcd45f740d2ebb9e04bbce191755bcf1c141d624496e4d4d83ca3e4f7ba5c7"
+   "level": "Reviewed",
+   "sources_hash": "sha256:e6f12bddd3c188981e720c0a639530bbeadb6291a8d720f9e8f6d2d2f43a5c36"
   },
   {
    "id": "misumi.lmu.linear-bushing",
@@ -2315,13 +2316,13 @@
     }
    ],
    "path": "vendors/misumi/lmu/linear-bushing",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045b71ce2"
   },
   {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI US oil-free bushings",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2380,7 +2381,7 @@
   {
    "id": "misumi.scs.collar",
    "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2446,12 +2447,12 @@
    ],
    "path": "vendors/misumi/scs/collar",
    "level": "Checked",
-   "sources_hash": "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
+   "sources_hash": "sha256:6ba62c48a42a70010de396e73885e658f938c50d463cfcc7e67014b327d5e9da"
   },
   {
    "id": "misumi.sfj.shaft",
    "name": "MISUMI US precision linear shafts",
-   "version": "0.1.0",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2686,13 +2687,13 @@
     }
    ],
    "path": "vendors/misumi/sfj/shaft",
-   "level": "Checked",
-   "sources_hash": "sha256:0fda1c4679ca992e9f00bf2163b9c30480a36b140f627f72c618f0766e9ddc23"
+   "level": "Reviewed",
+   "sources_hash": "sha256:507f9d5d28192478b35f12927fba21c5b285f2998c9a4616d41040b096953938"
   },
   {
    "id": "misumi.sfr.rotary-shaft",
    "name": "MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2778,13 +2779,13 @@
     }
    ],
    "path": "vendors/misumi/sfr/rotary-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:0fd9a3d468bb63ac5c6b25ca86c6c22daedee0bb7a39e8e649700be88f457c40"
   },
   {
    "id": "misumi.shf.shaft-holder",
    "name": "MISUMI shaft holders",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2880,8 +2881,8 @@
     }
    ],
    "path": "vendors/misumi/shf/shaft-holder",
-   "level": "Checked",
-   "sources_hash": "sha256:8c1d0972ff1129948cb408bf9a33996cd4f330ca35d24ec6635e7228895825f3"
+   "level": "Reviewed",
+   "sources_hash": "sha256:77c102e8e761dc1434ad23a94744901eb79a4d73450d2575ff1049b0cc18cbfb"
   },
   {
    "id": "misumi.sth.flanged-shaft-support",

@@ -30,6 +30,26 @@ fn digits(text) {
     [value, rest]
 }
 
+// p.108 note 1: the letters of a matched-rail numeral, and what follows its tens.
+fn numeral_of(text) {
+    let found = "";
+    for ch in text.chars() {
+        if !"IVX".contains(ch) { break; }
+        found += ch;
+    }
+    found
+}
+
+fn after_tens(numeral) {
+    let rest = numeral;
+    let tens = 0;
+    while tens < 3 && rest.starts_with("X") {
+        rest = rest.sub_string(1);
+        tens += 1;
+    }
+    rest
+}
+
 fn catalog(code) {
     let normalized = code.to_upper();
     normalized.replace(" ", "");
@@ -117,19 +137,27 @@ fn catalog(code) {
     }
     let axes = "1";
     if kind == "assembly" && tail != "" {
-        let axis_field = take_prefix(tail, ["III", "II", "IV"], "p.108: rail set suffix must be II, III or IV");
-        axes = axis_field[0];
-        tail = axis_field[1];
+        axes = numeral_of(tail);
+        let letters = axes.len();
+        tail = tail.sub_string(letters);
+        let rest = after_tens(axes);
+        let units = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+        let canonical = units.contains(rest);
+        if axes == "I" || !canonical {
+            refuse("invalid", "p.108 note 1: matched rails are counted with a Roman numeral of I, V and X from II; a single rail has no symbol");
+        }
     }
     if tail != "" { refuse("invalid", "p.108: unexpected ordering-code suffix"); }
     if kind == "block" && cap { refuse("invalid", "p.108: RC requires a rail"); }
+    if kind == "assembly" && count.len() > 1 { refuse("not_modelled", "p.108: more than four blocks per rail are not modeled"); }
+    if kind == "assembly" && parse_int(count) > 4 { refuse("not_modelled", "p.108: more than four blocks per rail are not modeled"); }
     if special { refuse("invalid", "p.108: special E geometry requires a customer drawing"); }
     if kind != "block" {
         let length_mm = parse_int(length);
         if length_mm < 100 || length_mm > 4000 { refuse("invalid", "p.109: rail length must be 100–4000 mm"); }
         if material == "stainless steel" && length_mm > 2000 { refuse("invalid", "p.56 note 4: a stainless steel size 15 rail is at most 2000 mm long"); }
         if mounting == "U" { refuse("not_modelled", "pp.108-118: U mounting is offered, but no U counterbore diameter, depth or through-hole diameter is printed (shared EG rail: p.53 Table 2-2-15; pp.56-59)"); }
-        if mounting == "T" { refuse("invalid", "p.109: bottom mounting rail has no dimension table in this chapter"); }
+        if mounting == "T" { refuse("not_modelled", "p.109: bottom mounting rail is offered but no dimension table is supplied in this chapter"); }
     }
     #{ kind: kind, size: size, block_key: block_key, count: count,
        length: length, mounting: mounting, preload: preload, accuracy: accuracy,
@@ -157,7 +185,7 @@ fn resolve(fields) {
     protection_key += ":";
     protection_key += parsed.protection;
     let envelope = tnum("protection", protection_key, "L_max");
-    if envelope > length_mm/2 { refuse("invalid", "Two blocks must fit on the rail at quarter-length centers"); }
+    if envelope > length_mm.to_float()/2.0 { refuse("invalid", "p.114: the ordered blocks at their maximum length do not fit on this rail (each block is centered in an equal length of the rail)"); }
     let configuration = key;
     configuration += ":";
     configuration += parsed.protection;

@@ -917,3 +917,21 @@ columns = {flat_length = "˜"}
 anchors = ["W"]
 merged_columns = ["flat_length"]
 shared_distance = 40
+
+[[table]]
+csv = "data/flats.csv"
+source = "S1206"
+page = 206
+pdf_page = 1
+row_filter = {key = ["18", "20", "25"]}
+key_template = "{key}"
+row_pattern = "\\d+"
+key_header = "D"
+region = [190, 60, 445, 206]
+header_y = [196, 203]
+body_y = [60, 195]
+key_x = [194, 210]
+columns = {width = "W", flat_length = "˜"}
+anchors = ["SC"]
+merged_columns = ["flat_length"]
+shared_distance = 60
