@@ -2742,7 +2742,7 @@
   {
    "id": "misumi.sfa.stepped-shaft",
    "name": "MISUMI US stepped shafts and shafts with retaining ring grooves",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2859,7 +2859,7 @@
     "VRAA",
     "VSRAA"
    ],
-   "valid_codes": 194,
+   "valid_codes": 197,
    "matches": [
     {
      "id": "one-end-stepped-tapped",
@@ -2967,13 +2967,13 @@
     }
    ],
    "path": "vendors/misumi/sfa/stepped-shaft",
-   "level": "Checked",
-   "sources_hash": "sha256:1ce1a2498bbc7cac0dc59f4ea675caff144e575c768982b93c34ba118aec10da"
+   "level": "Reviewed",
+   "sources_hash": "sha256:b256db9af9fd7ea96a04eb05b3f61016aa525cbc540f4ce7d6f8fb2754e6011c"
   },
   {
    "id": "misumi.sfj.shaft",
    "name": "MISUMI US precision linear shafts",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -3111,7 +3111,7 @@
     "E",
     "C"
    ],
-   "valid_codes": 204,
+   "valid_codes": 207,
    "matches": [
     {
      "id": "straight-shaft",
