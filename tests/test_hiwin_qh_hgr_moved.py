@@ -95,6 +95,12 @@ class MovedHgrRailTests(unittest.TestCase):
                 elif name == 'fields':
                     # 0.1.8 reads a held QHR rail as the HGR code of the same rail.
                     self.assertEqual(new[name].replace(' || code.starts_with("QHR")', ''), old[name])
+                elif name == 'read_assembly':
+                    # 0.1.9 reads every matched-rail numeral (p.94 note 1); an HGR rail has none.
+                    start = new[name].index('    if tail == "I" {')
+                    end = new[name].index('    if tail != "" { invalid(rule); };')
+                    held = '    if tail == "II" || tail == "III" || tail == "IV" { order.axes = tail; tail = ""; };\n'
+                    self.assertEqual(new[name][:start] + held + new[name][end:], old[name])
                 else:
                     self.assertEqual(new[name].replace('expected a QHH or QHW block with', 'expected QHH/QHW block or QHR rail with'), old[name])
         self.assertIn('base.starts_with("HGR") || base.starts_with("QHR")', new['read_base'])

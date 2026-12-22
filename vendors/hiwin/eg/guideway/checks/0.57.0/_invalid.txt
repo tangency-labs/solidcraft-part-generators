@@ -1,4 +1,4 @@
-EGW35CA2R220	two 108 mm blocks with the 10 mm gap do not fit on a 220 mm rail
+EGW35CA2R211	the ordered blocks are longer than this rail: order fewer blocks or a longer rail (pp.45,57-59)
 EGH20CB	EGH is mounted from the top only: EGH20CA (the catalog lists EGH-SA / EGH-CA)
 EGR20T640	bottom-mounted rail: the catalog prints no tapped-hole dimensions for it
 EGR15R5000	rail length 5000 mm above the maximum 4000 mm
@@ -10,3 +10,4 @@ EGR15U160	U rail mounting is not modeled: p.53 Table 2-2-15 gives bolt and cap s
 EGR30U1000	U rail mounting is not modeled: p.53 Table 2-2-15 gives bolt and cap sizes, but pp.56-59 do not print U counterbore diameter, depth or through-hole diameter
 EGH15SA1U280ZAC	U rail mounting is not modeled: p.53 Table 2-2-15 gives bolt and cap sizes, but pp.56-59 do not print U counterbore diameter, depth or through-hole diameter
 EGW30CA1U1000ZAH	U rail mounting is not modeled: p.53 Table 2-2-15 gives bolt and cap sizes, but pp.56-59 do not print U counterbore diameter, depth or through-hole diameter
+EGH25CA2R500V	Matched multi-rail axis sets require multiple rails (p.45 note 1)

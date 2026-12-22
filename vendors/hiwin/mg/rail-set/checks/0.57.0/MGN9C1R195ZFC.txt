@@ -1,9 +1,9 @@
-== MGN9H1R195ZFH
+== MGN9C1R195ZFC
 PASS      body count                               spec         6  got          6           [S4 p.88 table 2-4-19 (1)]
 PASS      Rail length                              spec       195  got   195.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Rail WR                                  spec         9  got     9.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Rail HR                                  spec       6.5  got     6.5000  +-0.005  [S4 p.88 table 2-4-19 (1)]
-PASS      Block 1 L                                spec      39.9  got    39.9000  +-0.005  [S4 p.88 table 2-4-19 (1)]
+PASS      Block 1 L                                spec      28.9  got    28.9000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 W                                spec        20  got    20.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 H-H1                             spec         8  got     8.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      rail start                               spec         0  got     0.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
@@ -89,7 +89,7 @@ PASS      rail h 8                                 spec       3.5  got     3.500
 PASS      rail h 9                                 spec       3.5  got     3.5000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 H                                spec        10  got    10.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 H1                               spec         2  got     2.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
-PASS      Block 1 L1                               spec      29.9  got    29.9000  +-0.005  [S4 p.88 table 2-4-19 (1)]
+PASS      Block 1 L1                               spec      18.9  got    18.9000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 end start W                      spec        20  got    20.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 end start H                      spec        10  got    10.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 end start H1                     spec         2  got     2.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
@@ -102,13 +102,13 @@ PASS      Block 1 end end length                   spec         5  got     5.000
 PASS      Block 1 end end join                     spec         0  got     0.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 mounting hole count              spec         4  got          4           [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 B                                spec        15  got    15.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
-PASS      Block 1 C                                spec        16  got    16.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
+PASS      Block 1 C                                spec        10  got    10.0000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 mounting corner -1,-1            spec         1  got          1           [S4 p.88 table 2-4-19 (1); symmetric B/C pattern in top view]
 PASS      Block 1 mounting corner -1,1             spec         1  got          1           [S4 p.88 table 2-4-19 (1); symmetric B/C pattern in top view]
 PASS      Block 1 mounting corner 1,-1             spec         1  got          1           [S4 p.88 table 2-4-19 (1); symmetric B/C pattern in top view]
 PASS      Block 1 mounting corner 1,1              spec         1  got          1           [S4 p.88 table 2-4-19 (1); symmetric B/C pattern in top view]
-PASS      Block 1 C margin start                   spec      6.95  got     6.9500  +-0.005  [S4 p.88 table 2-4-19 (1); symmetric C pattern in top view]
-PASS      Block 1 C margin end                     spec      6.95  got     6.9500  +-0.005  [S4 p.88 table 2-4-19 (1); symmetric C pattern in top view]
+PASS      Block 1 C margin start                   spec      4.45  got     4.4500  +-0.005  [S4 p.88 table 2-4-19 (1); symmetric C pattern in top view]
+PASS      Block 1 C margin end                     spec      4.45  got     4.4500  +-0.005  [S4 p.88 table 2-4-19 (1); symmetric C pattern in top view]
 PASS      Block 1 B1 left                          spec       2.5  got     2.5000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 B1 right                         spec       2.5  got     2.5000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 N                                spec       5.5  got     5.5000  +-0.005  [S4 p.88 table 2-4-19 (1)]
@@ -129,11 +129,11 @@ PASS      Block 1 lubrication transverse center 0  spec         0  got     0.000
 PASS      Block 1 Gn nominal 1                     spec       1.4  got     1.4000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 H2 1                             spec       1.8  got     1.8000  +-0.005  [S4 p.88 table 2-4-19 (1)]
 PASS      Block 1 lubrication transverse center 1  spec         0  got     0.0000  +-0.005  [S4 p.88 table 2-4-19 (1); end-view centerline]
-PASS      Block 1 L Max                            spec      40.9  got    40.9000  +-0.005  [S4 p.88 table 2-4-19 (1), note 3]
+PASS      Block 1 L Max                            spec      29.9  got    29.9000  +-0.005  [S4 p.88 table 2-4-19 (1), note 3]
 PASS      Block 1 seal lip start length            spec       0.5  got     0.5000  +-0.005  [S4 p.88 table 2-4-19 (1), note 3; derived equal split of L Max - L]
 PASS      Block 1 seal lip start join              spec         0  got     0.0000  +-0.005  [S4 p.88 table 2-4-19 (1), note 3; lip adjoining the L envelope]
 PASS      Block 1 seal lip end length              spec       0.5  got     0.5000  +-0.005  [S4 p.88 table 2-4-19 (1), note 3; derived equal split of L Max - L]
 PASS      Block 1 seal lip end join                spec         0  got    -0.0000  +-0.005  [S4 p.88 table 2-4-19 (1), note 3; lip adjoining the L envelope]
-GAP       Block 1 mass kg (volume mm3 shown)       spec     0.026  got  3488.2270           [S4 p.88 table 2-4-19 (1)] DECLARED GAP: Plastic end caps, seals and steel raceways are omitted. A single steel density cannot represent this assembly; measured volume is diagnostic only, not kg.
+GAP       Block 1 mass kg (volume mm3 shown)       spec     0.016  got  2173.7270           [S4 p.88 table 2-4-19 (1)] DECLARED GAP: Plastic end caps, seals and steel raceways are omitted. A single steel density cannot represent this assembly; measured volume is diagnostic only, not kg.
 GAP       rail mass kg/m (volume mm3 shown)        spec      0.38  got 10129.2645           [S4 p.88 table 2-4-19 (1)] DECLARED GAP: Raceways are omitted from the envelope rail. Measured volume is diagnostic only, not kg/m; no mass comparison or fitted density.
 135/135 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A part a design already holds must rebuild unchanged when its generator's design changes.
 
-    tools/rebuild-check DESIGN --old-ref REF --code CODE [--refused-now] [--control OLD=NEW] [--out DIR]
+    tools/rebuild-check DESIGN --old-ref REF --code CODE [--refused-now | --moved-now] [--control OLD=NEW] [--out DIR]
 
 DESIGN is a package folder (vendors/<vendor>/<series>/<name>/parametric/<design>). The check copies DESIGN as it was at
 git REF into a scratch folder, builds its model and inserts CODE with SolidCraft's generator.insert, saving the design. It then
@@ -16,6 +16,10 @@ Run it once next to the real check to show that the rebuild re-reads the swapped
 its own, driven by a parameter. With the current version in place, the check (1) asks for CODE as new input, which must be refused,
 (2) opens the saved design and changes the block, (3) updates the links and changes the block again. The block must follow both
 times and the part must stay the same.
+
+--moved-now is for a code that the current version still takes but draws with its bodies elsewhere (another spacing of the blocks on a
+rail). It makes the same three steps, but step (1) inserts CODE anew: the bodies must be the same ones and at least one must sit at
+another place, otherwise the check would prove nothing. In the saved design no body may move in step (2) or (3).
 """
 import argparse
 import io
@@ -34,7 +38,7 @@ from runtime import model  # noqa: E402
 VOLUME_REL = 1e-9
 LENGTH_MM = 1e-9
 SKIP = {".model-stamp"}
-OWN = "Own block"                 # the saved design's own feature with --refused-now
+OWN = "Own block"                 # the saved design's own feature with --refused-now and --moved-now
 OWN_LENGTHS = (20, 35, 50)        # mm: as saved, after the first change, after the second
 
 
@@ -63,6 +67,24 @@ def refusal(pkg, code):
     if reply.get("ok") is not False:
         raise SystemExit(f"rebuild-check: {code} is still accepted as new input, so this check proves nothing about refused codes")
     return reply["message"]
+
+
+def moved(before, after):
+    """-> {body: how far its bounding box center moved, [x, y, z] in mm} for the bodies in both that moved."""
+    def center(body):
+        return [(low + high) / 2 for low, high in zip(body["bbox"]["min"], body["bbox"]["max"])]
+    shifts = {name: [q - p for p, q in zip(center(before[name]), center(after[name]))] for name in sorted(set(before) & set(after))}
+    return {name: shift for name, shift in shifts.items() if max(map(abs, shift)) > LENGTH_MM}
+
+
+def new_positions(before, fresh, code):
+    """How far the current version draws the bodies of CODE from where the saved design has them; exits when it draws them alike."""
+    if set(before) != set(fresh):
+        raise SystemExit(f"rebuild-check: {code} inserted anew has other bodies: {sorted(before)} -> {sorted(fresh)}")
+    shifts = moved(before, fresh)
+    if not shifts:
+        raise SystemExit(f"rebuild-check: {code} inserted anew has every body at the old place, so this check proves nothing about moved bodies")
+    return shifts
 
 
 def run(commands, design=None, save=None):
@@ -125,12 +147,14 @@ def main():
     ap.add_argument("--code", required=True)
     ap.add_argument("--control", help="OLD=NEW text replaced in the new recipe; the rebuilt part must then differ")
     ap.add_argument("--refused-now", action="store_true", help="CODE must be refused as new input and stay unchanged in the saved design")
+    ap.add_argument("--moved-now", action="store_true", help="CODE as new input must have bodies elsewhere, and none may move in the saved design")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
-    if args.control and args.refused_now:
-        ap.error("--control and --refused-now are separate checks")
+    if sum(map(bool, (args.control, args.refused_now, args.moved_now))) > 1:
+        ap.error("--control, --refused-now and --moved-now are separate checks")
+    with_own = args.refused_now or args.moved_now
     design = args.design.resolve().relative_to(ROOT)
-    found, message = [], None
+    found, message, shifts = [], None, None
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(args.out or tmp).resolve()
         pkg = work / "pkg" / design.name
@@ -139,9 +163,9 @@ def main():
         model.build_design(pkg, force=True)
         saved = work / "held.sc"
         insert = {"command": "generator.insert", "params": {"generator": str(pkg), "code": args.code}}
-        run((own_block() if args.refused_now else []) + [insert], save=saved)
+        run((own_block() if with_own else []) + [insert], save=saved)
         before = measure(saved)
-        if args.refused_now:
+        if with_own:
             before, found = split_own(before, OWN_LENGTHS[0])
         replace_contents(pkg, ROOT / design)
         if args.control:
@@ -153,8 +177,13 @@ def main():
             recipe.write_text(text.replace(old, new))
         model.build_design(pkg, force=True)
         update = {"command": "component.update_links", "params": {}}
-        if args.refused_now:
-            message = refusal(pkg, args.code)
+        if with_own:
+            if args.refused_now:
+                message = refusal(pkg, args.code)
+            else:
+                fresh = work / "fresh.sc"
+                run([insert], save=fresh)
+                shifts = new_positions(before, measure(fresh), args.code)
             for step, length, commands in (("changed", OWN_LENGTHS[1], []), ("updated", OWN_LENGTHS[2], [update])):
                 target = work / f"{step}.sc"
                 run(commands + [change_own(length)], design=saved, save=target)
@@ -165,7 +194,7 @@ def main():
             rebuilt = work / "rebuilt.sc"
             run([update], design=saved, save=rebuilt)
             found = differences(before, measure(rebuilt))
-    report = {"design": design.as_posix(), "old_ref": args.old_ref, "code": args.code, "control": args.control, "refused_now": message,
+    report = {"design": design.as_posix(), "old_ref": args.old_ref, "code": args.code, "control": args.control, "refused_now": message, "moved_now": shifts,
               "bodies": before, "differences": found}
     print(json.dumps(report, indent=1))
     if not before:
@@ -180,6 +209,8 @@ def main():
         print(f"{args.code}: {len(before)} body(ies) rebuilt unchanged from {args.old_ref}")
         if args.refused_now:
             print(f"  new input is refused: {message}")
+        if args.moved_now:
+            print(f"  new input has {len(shifts)} body(ies) at another place; none moved in the saved design")
 
 
 if __name__ == "__main__":

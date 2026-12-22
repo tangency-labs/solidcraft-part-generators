@@ -690,7 +690,7 @@ PASS      block 1: L1                                       spec       112  got 
 PASS      block 1: L                                        spec       142  got   142.0000  +-0.005  [S1 G99TE24-2410 printed p.69]
 PASS      block 1: front cap seated on steel body           spec         0  got     0.0000  +-0.005  [S1 G99TE24-2410 printed p.74] Contiguous end cap and steel body in the printed L/L1 side view
 PASS      block 1: front end extension (L-L1)/2             spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.69] Symmetric end extensions in the printed side view; derived from L and L1
-PASS      block 1: back cap seated on steel body            spec         0  got    -0.0000  +-0.005  [S1 G99TE24-2410 printed p.74] Contiguous end cap and steel body in the printed L/L1 side view
+PASS      block 1: back cap seated on steel body            spec         0  got     0.0000  +-0.005  [S1 G99TE24-2410 printed p.74] Contiguous end cap and steel body in the printed L/L1 side view
 PASS      block 1: back end extension (L-L1)/2              spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.69] Symmetric end extensions in the printed side view; derived from L and L1
 PASS      block 1: N left                                   spec        36  got    36.0000  +-0.005  [S1 G99TE24-2410 printed p.74]
 PASS      block 1: N right                                  spec        36  got    36.0000  +-0.005  [S1 G99TE24-2410 printed p.74]
@@ -742,7 +742,7 @@ PASS      block 1: back K1                                  spec     20.55  got 
 PASS      block 1: back K2                                  spec         6  got     6.0000  +-0.005  [S1 G99TE24-2410 printed p.74]
 PASS      block 1: back H3                                  spec      10.5  got    10.5000  +-0.005  [S1 G99TE24-2410 printed p.74]
 PASS      block 1: G                                        spec      12.9  got    12.9000  +-0.005  [S1 G99TE24-2410 printed p.74]
-PASS      block 1: grease nipple seated on the cap          spec         0  got    -0.0000  +-0.005  [S1 G99TE24-2410 printed p.74]
+PASS      block 1: grease nipple seated on the cap          spec         0  got     0.0000  +-0.005  [S1 G99TE24-2410 printed p.74]
 PASS      block 1: H2                                       spec        12  got    12.0000  +-0.005  [S1 G99TE24-2410 printed p.74]
 PASS      block 1: assembly H                               spec        50  got    50.0000  +-0.005  [S1 G99TE24-2410 printed p.74]
 PASS      block 1: assembly H1                              spec       7.5  got     7.5000  +-0.005  [S1 G99TE24-2410 printed p.74]

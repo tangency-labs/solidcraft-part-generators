@@ -105,7 +105,7 @@ def recognize(code):
         raise ValueError('pp.129\u2013130: square QWH-CA; flange QWW-CC')
     model = 'QW' + typ + size + 'C' + flange
     assembly = re.fullmatch(
-        r'([1-9]\d{0,2}|0)(R|T)([1-9]\d*)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(VIII|VII|VI|IV|IX|III|II|V|X)?', tail)
+        r'([1-9]\d{0,2}|0)(R|T)([1-9]\d*)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(?!I$)(X{0,3}(?:IX|IV|V?I{0,3}))', tail)
     if assembly:
         count, mounting, length, sr, preload, accuracy, axis = assembly.groups()
         if int(count) < 1:
