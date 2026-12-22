@@ -1,6 +1,6 @@
 # MISUMI US oil-free bushings
 
-Generator `misumi.ofb.oil-free-bushing`, version `0.1.0`, uses the cited
+Generator `misumi.ofb.oil-free-bushing`, version `0.1.1`, uses the cited
 2019 MISUMI US catalog tables, without manufacturer CAD.
 
 ## Coverage
@@ -65,3 +65,8 @@ outer diameter), and SHTNZ8-25, SHTNZ25-60 and SHTNZ30-70 do have availability d
 last two columns L60; the last is read as L70, the length the main table prints for size 30.
 The Economy availability lookup has no catalog page and remains unverified. This review does not establish
 Reviewed status.
+
+Version 0.1.1 corrects refusal texts and a source note; no accepted code changes. A size or length the catalog does not list is refused with the type,
+the size, the printed lengths and the page (`MPTP6: L must be one of ... mm (2019 US p.447)`), in the same words from SolidCraft and
+the checker. The source note for p.446 no longer names
+MPSZ end-detail rows or checks, which do not exist, and no longer calls the measured MPGZ and MPKZ end details gaps.

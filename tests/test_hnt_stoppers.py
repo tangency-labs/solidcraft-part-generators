@@ -84,7 +84,7 @@ class Availability(unittest.TestCase):
         self.assertEqual(nut.parse('HNTASN6-6').part_type, 'HNTASN6')
 
     def test_unlisted_codes_are_refused_as_not_sold(self):
-        refused = ['HNST6-6', 'HNST8-8', 'HNST5', 'SHNTE6', 'SHNTE8', 'SHNTE6-2', 'SHNTE6-7', 'SHNTE6-8', 'SHNTE8-2', 'SHNTE8-9',
+        refused = ['HNST6-6', 'HNST8-8', 'HNST5-5', 'SHNTE6', 'SHNTE8', 'SHNTE6-2', 'SHNTE6-7', 'SHNTE6-8', 'SHNTE8-2', 'SHNTE8-9',
                    'HNTASN8', 'PACK-HNTASN8', 'HNTASN8-3', 'HNTASN8-7', 'PACK-HNTASN8-3', 'PACK-HNTASN8-9', 'HNTASN7-6']
         for code in refused:
             with self.subTest(code=code):
@@ -100,10 +100,12 @@ class Availability(unittest.TestCase):
         self.assertEqual(hnta.SIZES['8']['thickness'], '6.5')
 
     def test_shnst_is_not_modelled(self):
-        for code in ('SHNST6', 'SHNST8'):
+        # HNST5 is printed on 2019 US p.2711, so it is not "not sold". The stopper design's template takes these codes only so that its
+        # reader can give the reason.
+        for code in ('HNST5', 'SHNST5', 'SHNST6', 'SHNST8'):
             with self.assertRaisesRegex(ValueError, 'not modeled'):
                 nut.parse(code)
-            self.assertEqual(accepted(code), [])
+            self.assertEqual(accepted(code), ['hnst-stopper'])
 
     def test_the_bulk_hntasn8_geometry_equals_the_plain_part(self):
         self.assertEqual(nut.parse('PACK-HNTASN8-8').spec, nut.parse('HNTASN8-8').spec)

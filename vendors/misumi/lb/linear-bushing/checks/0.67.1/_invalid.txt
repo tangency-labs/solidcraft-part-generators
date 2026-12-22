@@ -1,5 +1,5 @@
 LMU7	`LMU7` is not a MISUMI US compact straight linear bushings ordering code
-SLMU50	size not sold for this type
+SLMU50	not sold on MISUMI US (2019 US catalog): size not in type table
 LMU12-STEP	`LMU12-STEP` is not a MISUMI US compact straight linear bushings ordering code
 E-LB6TUU	not sold on MISUMI US (2019 US catalog)
 E-LB20TUU	not sold on MISUMI US (2019 US catalog)
@@ -213,18 +213,18 @@ SLHMRW12	valid type, not modeled
 SLHMRWS12	valid type, not modeled
 SLHMSW12	valid type, not modeled
 SLHMSWS12	valid type, not modeled
-LMU-N35	size not sold for this type
-LMUF-N35	size not sold for this type
-LMUF35	size not sold for this type
-LMUW-N35	size not sold for this type
-LMUWF35	size not sold for this type
-SLMUS35	size not sold for this type
-SLMUWS35	size not sold for this type
-LMUMF35	size not sold for this type
-LMUWMF50	size not sold for this type
+LMU-N35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUF-N35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUF35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUW-N35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUWF35	not sold on MISUMI US (2019 US catalog): size not in type table
+SLMUS35	not sold on MISUMI US (2019 US catalog): size not in type table
+SLMUWS35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUMF35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUWMF50	not sold on MISUMI US (2019 US catalog): size not in type table
 LMUM12-TAP	`LMUM12-TAP` is not a MISUMI US compact straight linear bushings ordering code
-LMUR35	size not sold for this type
-LMUWR50	size not sold for this type
+LMUR35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUWR50	not sold on MISUMI US (2019 US catalog): size not in type table
 LMUR12-TAP	`LMUR12-TAP` is not a MISUMI US compact straight linear bushings ordering code
 LMUWR3	ordering rule: page 374 black chrome double shaft sizes are 5–30 mm
 LMUWR4	ordering rule: page 374 black chrome double shaft sizes are 5–30 mm
@@ -311,3 +311,5 @@ LHFSWR12	valid type, not modeled
 SLHFSS12	valid type, not modeled
 SLHFSW12	valid type, not modeled
 SLHFSWS12	valid type, not modeled
+LMUT60	`LMUT60` is not a MISUMI US compact straight linear bushings ordering code
+LMUT6-N	`LMUT6-N` is not a MISUMI US compact straight linear bushings ordering code

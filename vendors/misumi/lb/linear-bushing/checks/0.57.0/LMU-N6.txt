@@ -1,6 +1,6 @@
 == LMU-N6
 PASS      one closed body           spec         1  got          1           [S1 p.375]
-PASS      first end axial datum     spec         0  got     0.0000  +-0.005  [S1 p.375] Recipe datum for the catalog length and groove probes
+PASS      first end axial datum     spec         0  got    -0.0000  +-0.005  [S1 p.375] Recipe datum for the catalog length and groove probes
 PASS      outside center Y          spec         0  got     0.0000  +-0.005  [S1 p.375] Nominal sleeve datum; physical eccentricity remains a declared GAP.
 PASS      outside center Z          spec         0  got     0.0000  +-0.005  [S1 p.375] Nominal sleeve datum; physical eccentricity remains a declared GAP.
 PASS      simplified sleeve volume  spec      1589  got  1588.7841  +-0.002  [S1 p.375] Exact annular sleeve less two retaining grooves and outer end rounds; excludes seals and rolling elements. Geometry consistency only; not a mass check.

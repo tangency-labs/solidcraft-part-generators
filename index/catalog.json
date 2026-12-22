@@ -913,7 +913,7 @@
   {
    "id": "misumi.cb.cap-screw",
    "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1021,7 +1021,7 @@
   {
    "id": "misumi.gbn.belt-2gt",
    "name": "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1078,7 +1078,7 @@
   {
    "id": "misumi.gpa.timing-pulley",
    "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1190,7 +1190,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.1.5",
+   "version": "0.1.6",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1240,7 +1240,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.19.0",
+   "version": "0.19.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1719,7 +1719,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.5.0",
+   "version": "0.5.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1748,6 +1748,10 @@
    "prefixes": [
     "HNST6",
     "HNST8",
+    "HNST5",
+    "SHNST5",
+    "SHNST6",
+    "SHNST8",
     "HNTT6",
     "HNTT8",
     "PACK-HNTT6",
@@ -1760,6 +1764,18 @@
     "PACK-HNTT5",
     "HNTTSS5",
     "HNTTZ5",
+    "HNTTV5",
+    "HNTTV6",
+    "HNTTV8",
+    "HNTTSN5",
+    "HNTTSN6",
+    "HNTTSN8",
+    "PACK-HNTTSN5",
+    "PACK-HNTTSN6",
+    "PACK-HNTTSN8",
+    "PACKHNTT6",
+    "PACKHNTT8",
+    "PACKHNTT5",
     "HNTA6",
     "HNTA8",
     "PACK-HNTA6",
@@ -1779,8 +1795,14 @@
     "HNTASS5",
     "HNTASN5",
     "PACK-HNTASN5",
+    "PACKHNTA6",
+    "PACKHNTA8",
+    "PACKHNTASN6",
+    "PACKHNTA5",
+    "PACKHNTASN5",
     "HNTASN8",
     "PACK-HNTASN8",
+    "PACKHNTASN8",
     "HNTU6",
     "HNTUV6",
     "HNTUZ6",
@@ -1791,12 +1813,16 @@
     "HNTUV8",
     "HNTUZ8",
     "PACK-HNTU8",
+    "PACKHNTU6",
+    "PACKSHNTU6",
+    "PACKHNTU8",
     "SHNTE6",
     "SHNTE8",
     "HNTE6",
     "HNTE8",
     "SHNTU8",
-    "PACK-SHNTU8"
+    "PACK-SHNTU8",
+    "PACKSHNTU8"
    ],
    "valid_codes": 136,
    "matches": [
@@ -1939,7 +1965,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings (draft)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2123,7 +2149,7 @@
   {
    "id": "misumi.lbnr.nut-washer-shim",
    "name": "MISUMI hex nuts, flat washers and shim rings",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2233,7 +2259,7 @@
    ],
    "path": "vendors/misumi/lbnr/nut-washer-shim",
    "level": "Checked",
-   "sources_hash": "sha256:40def76985b9ba983f22da65fdbcd5886c5a06fab5056b5fec1dd231d374ba55"
+   "sources_hash": "sha256:0dbcd45f740d2ebb9e04bbce191755bcf1c141d624496e4d4d83ca3e4f7ba5c7"
   },
   {
    "id": "misumi.lmu.linear-bushing",
@@ -2293,7 +2319,7 @@
   {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI US oil-free bushings",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2347,12 +2373,12 @@
    ],
    "path": "vendors/misumi/ofb/oil-free-bushing",
    "level": "Checked",
-   "sources_hash": "sha256:5745e7d08f05afc3117618f9066fb430d597f9433992c60a503d4002c0634892"
+   "sources_hash": "sha256:3278eb95f3461fc0555f94d6d057e9d54cda525ee62b1616effd99ca47ed8b86"
   },
   {
    "id": "misumi.scs.collar",
    "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2664,7 +2690,7 @@
   {
    "id": "misumi.sfr.rotary-shaft",
    "name": "MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",

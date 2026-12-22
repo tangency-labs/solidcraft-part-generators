@@ -194,12 +194,12 @@ SHTZ8-20
 !MDZB10-20  # MDZB: valid type, not modeled (2019 US p.460); size and options not validated
 !MPBZ6-11  # MPBZ6: L must be one of 8|9|10|12|15|16|19|20 mm (2019 US p.442)
 !MPTZ10-20-TAP  # expected MPTZ, MPTSZ or MPTNZ<size>-<L>; no alterations listed on 2019 US p.447
-!SHTZ13-25  # SHTZ size not listed on 2019 US p.450
+!SHTZ13-25  # SHTZ13: size not listed on 2019 US p.450
 !SHTZ16-25-T  # expected SHTZ<size>-<L>; no alterations listed on 2019 US p.450
 !MPGZ7-10  # MPGZ7: size not listed on 2019 US p.446
 !MPGZ16-20-T  # expected SHBZ, SHBR, SHFZ or MPGZ<size>-<L>; no alterations listed on 2019 US p.446
-!MPTP6-20  # G6 L must be a listed discrete length on 2019 US p.447
-!MPTNP35-50  # G6 size not listed on 2019 US p.447
+!MPTP6-20  # MPTP6: L must be one of 15 mm (2019 US p.447)
+!MPTNP35-50  # MPTNP35: size not listed on 2019 US p.447
 !MPTP12-25-T  # expected MPTP or MPTNP<size>-<L>; no alterations listed on 2019 US p.447
 
 SHTNZ30-60

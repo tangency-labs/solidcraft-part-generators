@@ -15,7 +15,7 @@ class CounterboredDraft(unittest.TestCase):
         configs = {c['params']['name']: c['params']['values'] for c in commands if c['command'] == 'config.row'}
         manifest = tomllib.loads((DESIGN / 'generator.toml').read_text())
         self.assertEqual(set(configs), set(manifest['rows']))
-        self.assertEqual(manifest['template'][0]['pattern'], '{part_type: SCSG|PSCSG|SSCSG}{bore}-{width_code}')
+        self.assertEqual(manifest['template'][0]['pattern'], '{part_type: SCSG|PSCSG|SSCSG}{bore}\\-{width_code}')
         for code in counterbored_samples():
             row = counterbored_selection(code)
             if row['type'].endswith('GT'):

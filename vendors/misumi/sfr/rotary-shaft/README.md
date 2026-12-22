@@ -52,4 +52,7 @@ G outside 1 to 50 mm, or a flat longer than the shaft).
 
 The 2019 US catalog is the newest edition MISUMI serves as a text PDF.
 
+- **0.1.1, changed:** a number with a leading zero (`SFR5-060`) is refused by the checker as SolidCraft already refused it; a length in 0.1 mm
+  steps (`SFR5-60.5`) is refused as not modeled, and the FC 0 refusal says the limit is this generator's own.
+
 Not made, endorsed or checked by MISUMI.

@@ -3,6 +3,7 @@ import importlib
 import unittest
 
 from runtime import fieldtemplate
+from tests import rhai_reader
 from runtime.table import read_csv
 
 n = importlib.import_module('vendors.misumi.hnt.nut.src.nut')
@@ -41,6 +42,13 @@ class HNT(unittest.TestCase):
         def reader(name, fields, types, sizes):
             # Branches follow the corresponding Rhai resolve(), not src readers.
             typ = fields['part_type'].upper()
+            if name == 'hnt-nut' and ('HNTTV' in typ or 'HNTTSN' in typ):
+                page = {'5': '2710', '6': '2756', '8': '2796'}[typ[-1]]
+                raise ValueError(typ + ': valid type, not modeled (2019 US p.' + page + ')')
+            if name == 'hnst-stopper' and typ.startswith('SHNST'):
+                raise ValueError('SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip')
+            if name == 'hnst-stopper' and typ == 'HNST5' and fields.get('m') is None:
+                raise ValueError('HNST5: valid type, not modeled (2019 US p.2711)')
             row = types.get(typ)
             if row is None:
                 raise ValueError(n.REFUSAL)
@@ -91,10 +99,8 @@ class HNT(unittest.TestCase):
                         part = n.parse(spelling)
                     except ValueError as checker:
                         self.assertIsNot(expected, True)
-                        for name, fields, types, sizes in matches:
-                            with self.assertRaises(ValueError) as routed:
-                                reader(name, fields, types, sizes)
-                            self.assertEqual(str(routed.exception), str(checker))
+                        if matches:            # the refusal of the real generator.rhai
+                            self.assertEqual(rhai_reader.read(root, spelling), (None, str(checker)))
                     else:
                         self.assertIsNot(expected, False)
                         self.assertEqual(len(matches), 1)

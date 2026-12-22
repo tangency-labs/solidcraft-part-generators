@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import csv
 import re
+from runtime import hyphen
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 SERIES = DATA.parents[2] / "hfs/extrusion/data/series-common.csv"
@@ -63,4 +64,4 @@ def catalogue(code):
 
 
 def parse(code, **opts):
-    return catalogue(code)
+    return hyphen.parse(code, catalogue)

@@ -37,7 +37,7 @@ note = "data/hex_sizes.csv; data/nuts.csv takes B and the height column of the t
 
 [[dimension]]
 id = 2
-item = "Hex nut availability: LBNR, KNTR and SKNTR print dots for M3 and up, SLBNR for M2 to M20 (not M24); the size notes beside the types print LBNR (M3-M16), SLBNR (M2-M16) and KNTR (M3-M20). The generator offers SLBNR M2 to M16 and LBNR, KNTR and SKNTR M3 to M16, the part both the dots and the notes agree on"
+item = "Hex nut availability: LBNR and KNTR print dots for M2 to M24, SLBNR for M2 to M20 (not M24) and SKNTR for M3 to M24; the size notes beside the types print LBNR / LBNL (M3-M16), SLBNR (M2-M16) and KNTR / KNTL (M3-M20). The generator offers SLBNR M2 to M16 and LBNR, KNTR and SKNTR M3 to M16, the part both the dots and the notes agree on"
 value = ""
 source = ["S1"]
 source_text = "printed table"

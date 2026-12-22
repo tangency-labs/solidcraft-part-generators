@@ -18,7 +18,7 @@ from runtime.table import read_csv, num
 DATA = Path(__file__).resolve().parent.parent / "data"
 BELTS = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "belts.csv")}
 WIDTHS = {r["code"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "widths.csv")}
-CODE = re.compile(r"^GBN(\d+)-2GT-(\d+)$", re.I)
+CODE = re.compile(r"^GBN([1-9]\d*)-2GT-(\d+)$", re.I)
 
 
 @dataclass

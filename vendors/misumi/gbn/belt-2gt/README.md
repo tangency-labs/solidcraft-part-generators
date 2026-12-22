@@ -42,4 +42,6 @@ Not covered:
 The 3GT belts on the same page, every other MISUMI belt and any belt the page does not print. The 2019 US catalog is the newest
 edition MISUMI serves as a text PDF; its current product pages are script-rendered without table text.
 
+- **0.1.1, changed:** a belt number with a leading zero (`GBN0188-2GT-60`) is refused by the checker as SolidCraft already refused it.
+
 Not made, endorsed or checked by MISUMI.

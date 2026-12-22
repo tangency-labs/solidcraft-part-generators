@@ -19,11 +19,11 @@ fn resolve(fields) {
     }
     let key = shape.to_string() + size;
     let diameter = table("sizes", key, "shaft_d");
-    if diameter == () { refuse("invalid", "size not in US table"); }
+    if diameter == () { refuse("invalid", "not sold on MISUMI US (2019 US catalog): size not in type table"); }
     let limit = table("types", typ, "max_size");
-    if fields.size > limit { refuse("invalid", "size not sold for this type"); }
+    if fields.size > limit { refuse("invalid", "not sold on MISUMI US (2019 US catalog): size not in type table"); }
     let grease = "NONE";
-    if fields.grease != () { grease = fields.grease.to_upper(); }
+    if fields.grease_code != () { grease = fields.grease_code.to_upper(); }
     if fields.plain_grease != () { grease = fields.plain_grease.to_upper(); }
     let pn = typ + size;
     if grease != "NONE" { pn += grease; }
@@ -32,5 +32,7 @@ fn resolve(fields) {
 }
 fn fields(configuration, parameters) {
     if parameters.part_type == "LMU" || parameters.part_type == "LMUW" { return #{plain_type: parameters.part_type, size: parameters.size, plain_grease: parameters.grease}; }
-    #{part_type: parameters.part_type, size: parameters.size, grease: parameters.grease}
+    let read = #{part_type: parameters.part_type, size: parameters.size};
+    if parameters.grease != "NONE" { read.grease_code = parameters.grease; }
+    read
 }

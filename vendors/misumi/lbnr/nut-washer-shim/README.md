@@ -26,7 +26,7 @@ type; `tests/test_misumi_nut_washer_shim.py` reads every offered code.
 
 ## Voron parts covered
 
-- M2 nut: `SLBNR2` (the catalog lists M2 hex nuts in stainless steel only).
+- M2 nut: `SLBNR2`. The availability dots of p.2429 also print M2 for `LBNR` and `KNTR`; those codes are not modeled yet (see "Left out").
 - M3 hex nut: `LBNR3` (or `SLBNR3`, `KNTR3`, `SKNTR3`). M5 hex nut: `LBNR5`.
 - M3 washer: `PWF3` (or `SPWF3`). M5 washer: `PWF5` (or `SPWF5`).
 - 3x6x0.5 shim washer: `CIMRS3-6-0.5`. M5 1 mm shim: `CIMRS5-10-1.0`; the Voron list gives only the 5 mm bore and 1 mm
@@ -48,9 +48,12 @@ offered as one; a DIN 466 nut needs a maker's catalog table.
 
 ## Left out
 
-Hex nuts M2.5, M2.6, M20 and M24 and the carbon steel M2 (the catalog's availability dots and its size notes disagree on them),
+Hex nuts M2.5, M2.6, M20 and M24 and the carbon steel M2 (p.2429 prints availability dots for most of them, but its size notes print narrower ranges),
 left-hand (`LBNL`, `KNTL`, `SLBNL`), fine (`ANN`, `SANN`) and thin (`TNTR`, `STNTR`) nuts, the cost-saving boxes, washers for slotted
 holes, spring and lock washers, shim ring packages and the configurable shim rings. The 2019 US catalog is the newest edition
 MISUMI serves as a text PDF; its current product pages are script-rendered without table text.
+
+- **0.1.1, changed:** `LBNR2.5` and the other M2.5 and M2.6 nut codes are refused with the list of modeled sizes, and the notes on p.2429
+  give its availability dots as printed. No accepted code changed.
 
 Not made, endorsed or checked by MISUMI.

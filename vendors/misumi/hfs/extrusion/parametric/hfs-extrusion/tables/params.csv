@@ -16,6 +16,12 @@ not_yet6,,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
 types8,,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
 profiles8,,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
 not_yet8,840120,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
+all_types5,CAF5|HFS30A5|HFS45A5|HFS5|HFS60A5|HFSB5|HFSP5|HFSR5|HFSY5|NFS5|NFSB5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
+all_types6,CAF6|EFS6|HFS6|HFSB6|HFSY6,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
+all_types8,CAF8|HFS8|HFSB8|HFSY8,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
+all_sizes5,20|2020|2040|2060|2080|2525|2550|4040|404020|4060|4080,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
+all_sizes6,100100|30120|3030|30300|3060|3090|50100|5050|60120|6060|606030|6090,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
+all_sizes8,40160|4040|4080|80160|8080|808040,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
 types_2020,CAF5|HFS5|HFSB5|HFSY5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
 types_2040,CAF5|HFS5|HFSB5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
 types_2060,HFS5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
@@ -80,6 +86,9 @@ other_pairs_HFSP5,404020,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),
 other_pairs_HFSR5,2020|404020,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
 other_pairs_HFSY6,3030|3060,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
 other_pairs_HFSY8,4040,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
+other_sizes5,20|404020,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
+other_sizes6,100100|30120|3030|30300|3060|3090|50100|5050|60120|6060|606030|6090,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
+other_sizes8,40160|4040|4080|80160|8080|808040,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
 other_only_types,CAF6|CAF8|EFS6|HFS30A5|HFS45A5|HFS6|HFS60A5|HFS8|HFSB6|HFSB8|HFSR5|HFSY6|HFSY8,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labeled
 not_sold_types,NFS5|NFSB5,,S32,2019 (US) p.2686 type and product tables; 2019 (US) p.2687 type and product tables,published
 milled_sizes,2020|2040|2060|2080|2525|2550|4020|4040|404020|4060|4080|5025|6020|6040|8020|8040,,S35,p.2690 product table,labeled
