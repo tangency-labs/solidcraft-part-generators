@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Saved parts of an earlier release must rebuild unchanged: one sweep over every released design, run before a release.
+
+    tools/held-parts --old-ref v0.5.7 [--corrected FILE] [--per-row N] [--shard I/N] [--list] [DESIGN ...]
+
+For each design whose recipe or tables differ from --old-ref, the sweep takes accepted codes from that ref's codes.txt: the first and the
+last ones of every configuration row (--per-row, default 2). It builds the released design, inserts and saves each code, swaps in the current
+design and updates the links. Every body must keep its name, volume, center of mass, bounding box and face, edge and vertex counts
+(tools/rebuild-check, which also tests new input and single corrections).
+
+FILE names the corrections that saved parts get as well (docs/designs.md, "Shape revisions"), one per line: CODE, a space, and the volume change
+in mm3; # starts a comment. Those codes are always checked: the volume must change by exactly that and nothing outside may move. A code whose
+part changes and that is not in FILE fails. Needs solidcraft-cli (SC_CLI) except with --list.
+"""
+import argparse
+import io
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CHANGE_MM3 = 0.01                 # a corrected part must change by the named volume to this
+sys.path.insert(0, str(ROOT))
+from runtime import model  # noqa: E402
+from tests import rhai_reader  # noqa: E402
+
+_loader = SourceFileLoader("rebuild_check", str(ROOT / "tools" / "rebuild-check"))
+rebuild = module_from_spec(spec_from_loader("rebuild_check", _loader))
+_loader.exec_module(rebuild)
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, check=True).stdout
+
+
+def released(ref, into):
+    """The vendors folder as it was at `ref`, below `into`."""
+    with tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", ref, "vendors"))) as tar:
+        tar.extractall(into, filter="data")
+    return into
+
+
+def changed_designs(ref, old):
+    """Designs of `ref` whose folder differs now; exits if one is gone, because its saved parts could not update."""
+    names = git("diff", "--name-only", ref, "--", "vendors").decode().split("\n")
+    out = []
+    for recipe in sorted((old / "vendors").glob("*/*/*/parametric/*/*.recipe.json")):
+        design = recipe.parent.relative_to(old)
+        if not (ROOT / design).is_dir():
+            raise SystemExit(f"held-parts: {design} was released and is gone")
+        if any(name.startswith(f"{design.as_posix()}/") for name in names):
+            out.append(design)
+    return out
+
+
+def codes(old, generator):
+    lines = (old / generator / "codes.txt").read_text().split("\n")
+    return [line.split()[0] for line in lines if line.strip() and line[0] not in "#!"]
+
+
+def place(generator, code):
+    """-> (design, configuration row) of a code today. (None, its type and size) if the code is refused now or the reader uses something that
+    tests/rhai_reader.py does not know."""
+    try:
+        name = rhai_reader.read(str(generator), code)[0]
+        if name:
+            return name, rhai_reader.readers(str(generator))[name].parse(code)[0].get("configuration")
+    except (KeyError, SyntaxError, TypeError):
+        pass
+    return None, re.match(r"[A-Z]*[0-9]*", code)[0]
+
+
+def pick(rows, per_row, always=()):
+    """rows: [(code, configuration row)] -> the first and last ones of each row, `per_row` in all, and every code in `always`."""
+    groups = {}
+    for code, row in rows:
+        groups.setdefault(row, []).append(code)
+    chosen = {code for group in groups.values() for code in group[:(per_row + 1) // 2] + group[len(group) - per_row // 2:]}
+    return [code for code, _ in rows if code in chosen or code in always]
+
+
+def plan(ref, old, wanted, per_row, corrected):
+    """-> [(design, [codes])]. Today's readers say which design and row a code belongs to. A code without an answer goes to every changed design
+    of its generator, and `check` skips the designs that did not take it."""
+    out, left = [], set(corrected)
+    readers = {}
+    for design in changed_designs(ref, old):
+        if wanted and design.as_posix() not in wanted:
+            continue
+        generator = design.parent.parent
+        if generator not in readers:
+            readers[generator] = {code: place(ROOT / generator, code) for code in dict.fromkeys(codes(old, generator) + list(corrected))}
+        rows = [(code, row) for code, (name, row) in readers[generator].items()
+                if name in (design.name, None)]
+        picked = pick(rows, per_row, corrected)
+        left -= {code for code in picked if readers[generator][code][0]}
+        if picked:
+            out.append((design, picked))
+    if left and not wanted:
+        raise SystemExit(f"held-parts: no changed design accepted {', '.join(sorted(left))} at {ref}")
+    return out
+
+
+def read_corrected(path):
+    out = {}
+    for line in Path(path).read_text().split("\n") if path else ():
+        line = line.split("#")[0].split()
+        if line:
+            code, change = line
+            out[code] = float(change)
+    return out
+
+
+def shares(work, index, count):
+    """Every `count`-th code, with all the designs it may belong to, so each shard gets a part of each design."""
+    mine = set(list(dict.fromkeys(code for _, picked in work for code in picked))[index - 1::count])
+    return [(design, some) for design, picked in work if (some := [code for code in picked if code in mine])]
+
+
+def verdict(before, after, change):
+    if not before:
+        return ["the inserted part has no bodies"]
+    found = rebuild.differences(before, after)
+    if change is None:
+        return found
+    out = [text for text in found if text.startswith("bodies ") or ": bbox " in text]
+    got = sum(b["volume_mm3"] for b in after.values()) - sum(b["volume_mm3"] for b in before.values())
+    if abs(got - change) > CHANGE_MM3:
+        out.append(f"the volume changed by {got:.4f} mm3, expected {change}")
+    return out
+
+
+def check(old, design, picked, corrected):
+    """-> {code: what is wrong}"""
+    held, out = {}, {}
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp).resolve()
+        pkg = work / "pkg" / design.name
+        pkg.mkdir(parents=True)
+        rebuild.replace_contents(pkg, old / design)
+        model.build_design(pkg, force=True)
+        for i, code in enumerate(picked):
+            saved = work / f"{i}.sc"
+            err = model._run([{"command": "generator.insert", "params": {"generator": str(pkg), "code": code}}], save=saved)[1]
+            if err and model.NO_MATCH in err:
+                print(f"skip  {code}: not a code of {design.name}", flush=True)
+                continue
+            if err:
+                raise SystemExit(f"held-parts: inserting {code} with the released {design.name} failed: {err}")
+            held[code] = saved, rebuild.measure(saved)
+        rebuild.replace_contents(pkg, ROOT / design)
+        model.build_design(pkg, force=True)
+        for i, (code, (saved, before)) in enumerate(held.items()):
+            after = work / f"{i}-now.sc"
+            rebuild.run([{"command": "component.update_links", "params": {}}], design=saved, save=after)
+            out[code] = verdict(before, rebuild.measure(after), corrected.get(code))
+            print(("FAIL  " if out[code] else "ok    ") + code + (f"  corrected by {corrected[code]} mm3" if code in corrected else ""), flush=True)
+            for text in out[code]:
+                print(f"        {text}", flush=True)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("designs", nargs="*")
+    ap.add_argument("--old-ref", required=True)
+    ap.add_argument("--corrected", help="file with the corrections that saved parts get")
+    ap.add_argument("--per-row", type=int, default=2)
+    ap.add_argument("--shard", default="1/1")
+    ap.add_argument("--list", action="store_true", help="print the codes and stop")
+    args = ap.parse_args()
+    index, count = map(int, args.shard.split("/"))
+    corrected = read_corrected(args.corrected)
+    with tempfile.TemporaryDirectory() as tmp:
+        old = released(args.old_ref, Path(tmp))
+        work = shares(plan(args.old_ref, old, args.designs, args.per_row, corrected), index, count)
+        if args.list:
+            for design, picked in work:
+                print(f"{design}: {len(picked)}  {' '.join(picked[:4])}")
+            print(f"{sum(len(p) for _, p in work)} codes in {len(work)} designs")
+            return
+        failed, total = [], 0
+        for design, picked in work:
+            print(f"== {design}", flush=True)
+            result = check(old, design, picked, corrected)
+            total += len(result)
+            failed += [code for code, wrong in result.items() if wrong]
+    print(f"held-parts: {total - len(failed)} of {total} saved parts from {args.old_ref} rebuild as expected")
+    if failed or not total:
+        raise SystemExit("held-parts: changed: " + ", ".join(failed) if failed else "held-parts: nothing was checked")
+
+
+if __name__ == "__main__":
+    main()
