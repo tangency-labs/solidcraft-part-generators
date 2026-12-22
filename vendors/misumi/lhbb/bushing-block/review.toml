@@ -1,0 +1,77 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "838cc69074c144832f1f8658e2fc40be650adb19"
+sources_hash = "sha256:1a7933ff8eee46ee00a19787b8d8e6c00d31378661c3b13fc2bdaede96a85fd8"
+method = "Rendered p.400 (_001) and pp.374-375 (sha256 equal to sources.toml), enlarged the end and side views, the size table and p.401, and followed every extension line and leader before reading data/, the generator or the writer's text. A script compared my transcription of all 13 size rows (273 cells) with data/sizes.csv and computed the walls around the bushing seat; read the recipe, the readers and src/check.py. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.400 size table: all 273 cells agree, merged cells included. W2 = (W - W1)/2 on every row."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Double, Medium Long and Long end views: h, H, H1, H2 and ell all start at the top (recessed) face, which carries the 1.6 finish mark; H2 ends at the upper corner of the side step, ell at the end of the thread."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "W/2 from the left side face (1.6 finish) to the axis; N from the other W face to the fitting tip. The note puts the datum opposite the ID label."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Each hole: countersink, thread M from the top face to ell, then a bore of the thread's inner diameter (d) to the H1 face with a countersink there. 4-M and 4-d, or 6-M and 6-d. Recipe and checker agree."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Long side view: L1 between the outer holes, L1/2 to the middle pair, P from the middle pair to the fitting, to the right. Double and Medium Long fitting at the middle."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Measured again on a 24x render: boss root 532 px of W 991 px = 0.537; flanks 113 by 114 px, so 45 degrees. No size printed. The bushing seat stays inside the flanks on every dr (at least 3 mm)."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Recess flanks and side step 38 by 38 px, equal to the top corner chamfer. Not printed; C has no leader on the page."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.375 single table: D and L of dr 6 to 50 agree with data/bushings.csv. Two singles fit inside L on every row."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Retaining rings are drawn inside both ends with no size; the flush sleeves are appearance."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "A-MT6M1, M6xP1.0 on the bore axis height; the shape is not dimensioned."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "p.400 type table agrees: LMU, LMUF, SLMU, SLMUS singles, aluminum alloy, clear anodize, temperatures."
+
+[[row]]
+id = 12
+verdict = "disagree"
+note = "DISAGREE for dr 35, 40 and 50 of LHBBWF, SLHBBW and SLHBBWF (9 codes): p.400 names LMUF, SLMU and SLMUS of p.375 as their bushings, and p.375 lists those only for dr 3 to 30 (35 to 50 are LMU and LMUM only). These codes should be refused or the gap shown by another page. The other 50 codes agree; the dr 5 refusal holds (d and ell are printed as dashes)."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "p.400 Part Number Example: LHBBW12, LHBBL16, LHBBW12L, LHBBW16G, LHBBL20H."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "p.401 shows the clamp collar only as hidden lines and a detail circle, with no diameter or width; the refusal's reason is true. The mounting faces and holes themselves are printed, so leaving the family out is a scope choice."
