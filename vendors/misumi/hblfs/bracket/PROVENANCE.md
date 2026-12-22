@@ -80,41 +80,41 @@ Sources hash: `sha256:65d63fa8ec4b52ae9d6f7f74e7125b5d11e7f46ef45938b02f8afd4f90
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 442 of 442 dimension rows match, over 26 codes.
+   - SolidCraft 0.69.1: 494 of 494 dimension rows match, over 26 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HBLFS6` | - | 17/17 | `checks/0.69.1/HBLFS6.txt` |
-   | `HBLFSB6` | - | 17/17 | `checks/0.69.1/HBLFSB6.txt` |
-   | `HBLFS8` | - | 17/17 | `checks/0.69.1/HBLFS8.txt` |
-   | `HBLFSB8` | - | 17/17 | `checks/0.69.1/HBLFSB8.txt` |
-   | `HBLFS6-C` | - | 17/17 | `checks/0.69.1/HBLFS6-C.txt` |
-   | `HBLFS8-C` | - | 17/17 | `checks/0.69.1/HBLFS8-C.txt` |
-   | `HBLFS6-SET` | - | 17/17 | `checks/0.69.1/HBLFS6-SET.txt` |
-   | `HBLFS8-SEC` | - | 17/17 | `checks/0.69.1/HBLFS8-SEC.txt` |
-   | `HBLFS6-SST` | - | 17/17 | `checks/0.69.1/HBLFS6-SST.txt` |
-   | `HBLFS6-SSU` | - | 17/17 | `checks/0.69.1/HBLFS6-SSU.txt` |
-   | `HBLFS6-SSP` | - | 17/17 | `checks/0.69.1/HBLFS6-SSP.txt` |
-   | `HBLFS6-C-SST` | - | 17/17 | `checks/0.69.1/HBLFS6-C-SST.txt` |
-   | `HBLFS6-C-SSU` | - | 17/17 | `checks/0.69.1/HBLFS6-C-SSU.txt` |
-   | `HBLFS6-C-SSP` | - | 17/17 | `checks/0.69.1/HBLFS6-C-SSP.txt` |
-   | `HBLFS8-SST` | - | 17/17 | `checks/0.69.1/HBLFS8-SST.txt` |
-   | `HBLFS8-SSU` | - | 17/17 | `checks/0.69.1/HBLFS8-SSU.txt` |
-   | `HBLFS8-SSP` | - | 17/17 | `checks/0.69.1/HBLFS8-SSP.txt` |
-   | `HBLFS8-C-SST` | - | 17/17 | `checks/0.69.1/HBLFS8-C-SST.txt` |
-   | `HBLFS8-C-SSU` | - | 17/17 | `checks/0.69.1/HBLFS8-C-SSU.txt` |
-   | `HBLFS8-C-SSP` | - | 17/17 | `checks/0.69.1/HBLFS8-C-SSP.txt` |
-   | `HBLFSB8-SST` | - | 17/17 | `checks/0.69.1/HBLFSB8-SST.txt` |
-   | `HBLFSB8-SSU` | - | 17/17 | `checks/0.69.1/HBLFSB8-SSU.txt` |
-   | `HBLFSB8-SSP` | - | 17/17 | `checks/0.69.1/HBLFSB8-SSP.txt` |
-   | `HBLFSB8-C-SST` | - | 17/17 | `checks/0.69.1/HBLFSB8-C-SST.txt` |
-   | `HBLFSB8-C-SSU` | - | 17/17 | `checks/0.69.1/HBLFSB8-C-SSU.txt` |
-   | `HBLFSB8-C-SSP` | - | 17/17 | `checks/0.69.1/HBLFSB8-C-SSP.txt` |
+   | `HBLFS6` | - | 19/19 | `checks/0.69.1/HBLFS6.txt` |
+   | `HBLFSB6` | - | 19/19 | `checks/0.69.1/HBLFSB6.txt` |
+   | `HBLFS8` | - | 19/19 | `checks/0.69.1/HBLFS8.txt` |
+   | `HBLFSB8` | - | 19/19 | `checks/0.69.1/HBLFSB8.txt` |
+   | `HBLFS6-C` | - | 19/19 | `checks/0.69.1/HBLFS6-C.txt` |
+   | `HBLFS8-C` | - | 19/19 | `checks/0.69.1/HBLFS8-C.txt` |
+   | `HBLFS6-SET` | - | 19/19 | `checks/0.69.1/HBLFS6-SET.txt` |
+   | `HBLFS8-SEC` | - | 19/19 | `checks/0.69.1/HBLFS8-SEC.txt` |
+   | `HBLFS6-SST` | - | 19/19 | `checks/0.69.1/HBLFS6-SST.txt` |
+   | `HBLFS6-SSU` | - | 19/19 | `checks/0.69.1/HBLFS6-SSU.txt` |
+   | `HBLFS6-SSP` | - | 19/19 | `checks/0.69.1/HBLFS6-SSP.txt` |
+   | `HBLFS6-C-SST` | - | 19/19 | `checks/0.69.1/HBLFS6-C-SST.txt` |
+   | `HBLFS6-C-SSU` | - | 19/19 | `checks/0.69.1/HBLFS6-C-SSU.txt` |
+   | `HBLFS6-C-SSP` | - | 19/19 | `checks/0.69.1/HBLFS6-C-SSP.txt` |
+   | `HBLFS8-SST` | - | 19/19 | `checks/0.69.1/HBLFS8-SST.txt` |
+   | `HBLFS8-SSU` | - | 19/19 | `checks/0.69.1/HBLFS8-SSU.txt` |
+   | `HBLFS8-SSP` | - | 19/19 | `checks/0.69.1/HBLFS8-SSP.txt` |
+   | `HBLFS8-C-SST` | - | 19/19 | `checks/0.69.1/HBLFS8-C-SST.txt` |
+   | `HBLFS8-C-SSU` | - | 19/19 | `checks/0.69.1/HBLFS8-C-SSU.txt` |
+   | `HBLFS8-C-SSP` | - | 19/19 | `checks/0.69.1/HBLFS8-C-SSP.txt` |
+   | `HBLFSB8-SST` | - | 19/19 | `checks/0.69.1/HBLFSB8-SST.txt` |
+   | `HBLFSB8-SSU` | - | 19/19 | `checks/0.69.1/HBLFSB8-SSU.txt` |
+   | `HBLFSB8-SSP` | - | 19/19 | `checks/0.69.1/HBLFSB8-SSP.txt` |
+   | `HBLFSB8-C-SST` | - | 19/19 | `checks/0.69.1/HBLFSB8-C-SST.txt` |
+   | `HBLFSB8-C-SSU` | - | 19/19 | `checks/0.69.1/HBLFSB8-C-SSU.txt` |
+   | `HBLFSB8-C-SSP` | - | 19/19 | `checks/0.69.1/HBLFSB8-C-SSP.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (32 rows agree, 1 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: 20.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (33 rows agree, 0 corrected). NOT counted: rows not signed off: 20.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
