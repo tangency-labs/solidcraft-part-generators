@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "aa1eac7d129c967ba7cbc042068bec94dbf0939e"
+commit = "49f7c03087a5194384be47538300bd10fbab3cc1"
 sources_hash = "sha256:0ebab32bd23baf5983b0e86d8bb16bf0c086c84da44df5e418ceb7d755848531"
-method = "Rendered page 2703 (cited PDF, pinned sha256 matches) and enlarged the HBLCR5 bracket and cap views. Read every cell of data/ against the images. sources.toml had no dimension rows; this review added rows 1 to 7 for the data already committed, so a second reader has not checked their wording. No geometry was built."
+method = "Rendered page 2703 (cited PDF, pinned sha256 matches) and enlarged the HBLCR5 bracket and cap views. Read every cell of data/ against the images. sources.toml had no dimension rows; this review added rows 1 to 7 for the data already committed, so a second reader has not checked their wording. No geometry was built. A second reader checked rows 1 to 7 against page 2703 before the first release, including which side faces carry the 10 mm access holes."
 
 [[row]]
 id = 1
