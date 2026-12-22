@@ -191,6 +191,7 @@ fn resolve(fields) {
     configuration += parsed.protection;
     // the newest shape (docs/designs.md "Shape revisions"); a part saved before it keeps the recipe's 1
     let params = #{ code: code, shape_revision: "2", rail_length: parsed.length, intervals: intervals.to_string() };
+    params.ledge_depth = table("side_step", code.sub_string(0, 3), "depth").to_string()+" mm";   // left side step, pp.116-118
     let description = "HIWIN QE 3-block assembly, catalog pp.114,116–118. Blocks centered in equal rail-length cells are a display arrangement. Block and rail profiles are appearance, approximate; equal cut ends follow shared EG rail p.56 Eq.2.2. Not made, endorsed or checked by HIWIN.";
     let props = #{ part_number: code, material: parsed.material, description: description };
     #{ configuration: configuration, parameters: params, properties: props }

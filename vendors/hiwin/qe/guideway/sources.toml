@@ -6812,3 +6812,21 @@ url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalo
 sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
 pages = "56"
 note = "Shared QE/EG rail per p.108. Eq.2.2 and Table 2-2-22: cut ends E <= P/2; standard lengths retain printed hole counts."
+
+[[dimension]]
+id = 846
+item = "QEH left side step depth"
+value = 0.3
+status = "measured"
+source = ["S116"]
+page = "116"
+note = "data/side_step.csv. Measured from the end views on p.116, drawn at size 30: a 45-degree step on the left side only, 0.3 mm in from the block width, seen from the grease nipple end. Not a printed dimension; the same depth is used for every size. Shape revision 2; revision 1 has 0.2 mm on both sides."
+
+[[dimension]]
+id = 847
+item = "QEW left side step depth"
+value = 0.5
+status = "measured"
+source = ["S117"]
+page = "117-118"
+note = "data/side_step.csv. Measured from the end views on pp.117-118, drawn at size 30: a 45-degree step on the left side only, 0.5 mm in from the block width, seen from the grease nipple end. Not a printed dimension; the same depth is used for every size. Shape revision 2; revision 1 has 0.2 mm on both sides."

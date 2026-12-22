@@ -6,6 +6,7 @@ model = "qe-single-assembly.sc"
 
 [parameters]
 shape_revision = { type = "int", min = 1, max = 2 }     # README "Shape revisions"
+ledge_depth = { type = "decimal", min = 0, max = 1, unit = "mm" }
 series = { type = "choice", values = ["QEH", "QEW"] }
 ordering_code = { type = "text", min = 1, max = 125, escape = "[A-Za-z0-9+]" }
 

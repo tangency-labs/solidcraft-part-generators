@@ -2,6 +2,8 @@
 
 A block saved before keeps both steps; new input gets the drawn shape (docs/designs.md "Shape revisions").
 """
+import json
+import re
 from pathlib import Path
 import tomllib
 import unittest
@@ -13,6 +15,7 @@ from vendors.hiwin.qe.guideway.src.guideway import parse
 ROOT = Path(__file__).resolve().parents[1]
 GEN = ROOT / 'vendors/hiwin/qe/guideway'
 LAST = 'QEW35CB:KK'
+NEW = ('ledge_depth', 'ledge')       # the depth of the left step, 0.2.1; 'ledge' is 0.2 mm at revision 1
 # hiwin.qe.guideway/v0.1.1, per design
 RELEASED = {'qe-3-assembly': 'a2db9ea67ee9237ccc5aaf470ea914a1892996e68f63d8b7433d2c97fdb60e18',
             'qe-4-assembly': '912f69c389544591316ae8242db5335daec5777cf7783eb65dc178294679ccfb',
@@ -30,12 +33,15 @@ class Recipe(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in (GEN / 'parametric').iterdir()), sorted(RELEASED))
         for design, digest in RELEASED.items():
             with self.subTest(design=design):
-                self.assertEqual(rev.digest(rev.released(commands(design), LAST)), digest)
+                released = rev.released(commands(design), LAST, NEW)
+                text = json.dumps(released)
+                self.assertNotIn('ledge_depth', text)
+                self.assertEqual(rev.digest(json.loads(re.sub(r'\bledge\b', '0.2', text))), digest)
 
     def test_only_the_right_face_of_each_block_changes(self):
         for design in RELEASED:
             cmds = commands(design)
-            changed = [(a, b) for a, b in zip(rev.at(cmds, 1), rev.at(cmds, 2)) if a != b]
+            changed = [(a, b) for a, b in zip(rev.at(cmds, 1), rev.at(cmds, 2)) if a != b and a['command'] != 'parameters.add']
             lines = [(a, b) for a, b in changed if a['command'] == 'sketch.line']
             boxes = [(a, b) for a, b in changed if a['command'] == 'solid.box']
             with self.subTest(design=design):
@@ -46,7 +52,7 @@ class Recipe(unittest.TestCase):
                     self.assertEqual(new['params']['corner'][0], '-block_width/2')     # the left, where the step is
                 for old, new in lines:
                     moved = [i for i, (a, b) in enumerate(zip(old['params']['points'], new['params']['points'])) if a != b]
-                    self.assertEqual(moved, [3, 4, 5])
+                    self.assertEqual(moved, [3, 4, 5])                          # the right wall; the left takes ledge
                     # sketch X is -world X: the point "-(block_width/2)" is on the right, +X
                     self.assertEqual(new['params']['points'][3][0], '-(block_width/2)')
 
@@ -65,6 +71,17 @@ class Recipe(unittest.TestCase):
                 self.assertTrue(bottom+lower < point < height-value['side_step'])
                 if value['flange_under'] < height-bottom:      # a flange block: full width to the underside at T1
                     self.assertLess(point, height-value['flange_under'])
+
+    def test_the_left_step_is_as_drawn_from_revision_2_and_0_2_before(self):
+        for code, depth in (('QEH25CAZAC', '0.3'), ('QEW25CAZAC', '0.5'), ('QEW25CBZAC', '0.5')):
+            reply, refusal = hiwin_rhai.read(GEN, code)
+            with self.subTest(code=code):
+                self.assertIsNone(refusal)
+                self.assertEqual(reply['parameters']['ledge_depth'], depth+' mm')
+        for design in RELEASED:
+            adds = {c['params']['name']: c['params']['expression'] for c in commands(design) if c['command'] == 'parameters.add'}
+            with self.subTest(design=design):
+                self.assertEqual(adds['ledge'], 'if(ge(shape_revision, 2), ledge_depth, 0.2)')
 
     def test_the_nipple_is_at_minus_y_in_every_block(self):
         for design in RELEASED:
@@ -93,6 +110,7 @@ class Checker(unittest.TestCase):
             part = parse(code)
             spec = {r['dimension']: float(r['value']) for r in check.spec_rows(part) if r['dimension'] in ('T', 'T1', 'W', 'H', 'H1', 'L1')}
             w, h, l = spec['W'], spec['H'], spec['L1']
+            depth = check.STEP_DEPTH[code[:3]]
             body = {'bodies': [{'closed': True, 'bbox': {'min': [-w/2, -l/2-10, spec['H1']], 'max': [w/2, l/2+10, h]}}]}
 
             def land(x, depth):
@@ -100,10 +118,12 @@ class Checker(unittest.TestCase):
             under = [land(side*w*.4, spec['T1']) for side in (-1, 1)] if 'T1' in spec else []
             for name, sides, read, right in (('drawn', (-1,), True, 0), ('released', (-1, 1), True, 1),
                                              ('mirrored', (1,), False, 1), ('none', (), False, 0)):
-                faces = under + [land(side*(w/2-.1), spec['T']) for side in sides]
+                faces = under + [land(side*(w/2-depth/2), spec['T']) for side in sides]
                 got = check.block_step_measurements(part, body, faces or [land(0, 1)])
                 with self.subTest(code=code, shape=name):
                     self.assertEqual(('T' in got, got['right_steps']), (read, right))
+                    if read:
+                        self.assertAlmostEqual(got['step_depth'], depth)
 
 
 if __name__ == '__main__':

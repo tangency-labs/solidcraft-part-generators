@@ -8,6 +8,8 @@ from dataclasses import replace
 from runtime.check import Rows, run_measure, hole_cylinders
 from .guideway import DATA, BLOCKS
 
+with (DATA/'side_step.csv').open(newline='') as f:
+    STEP_DEPTH = {r['key']: float(r['depth']) for r in csv.DictReader(f)}
 with (DATA/'dimensions.csv').open(newline='') as f:
     SPEC = list(csv.DictReader(f))
 
@@ -92,6 +94,8 @@ def evaluate(part, measurements):
                      if name in RAIL_DIMENSIONS else
                      'Independent model measurement unavailable.')
     if any(row['dimension'] == 'T' for row in specs):
+        rows.num('side step depth, left side seen from the grease nipple end (-X)', STEP_DEPTH[part.block[:3]],
+                 measurements.get('step_depth'), .005, 'G99TE24-2410 pp.116-118, drawn-only')
         rows.eq('steps on the right side seen from the nipple end (+X)', 0,
                 measurements.get('right_steps'), 'G99TE24-2410 pp.116-118')
     return rows
@@ -332,8 +336,10 @@ def block_step_measurements(part, measurement, faces):
     rail_width = next(float(r['value']) for r in SPEC
                       if r['model'] == part.block and r['dimension'] == 'WR')
     spec = {r['dimension']: float(r['value']) for r in spec_rows(part)}
+    step = STEP_DEPTH[part.block[:3]]
     result = {}
     right = 0
+    depths = []
     for label in ('T', 'T1'):
         if label not in spec:
             continue
@@ -352,11 +358,11 @@ def block_step_measurements(part, measurement, faces):
             if abs(y-cy) > spec['L1']/2+.005:
                 continue
             # The narrow outer land is T; the broad flange underside is T1.
-            outer = distance > width/2-.2-.005
+            outer = distance > width/2-step-.005
             # The flange is outside the lower steel web. The tunnel roof
             # also faces down, but lies inside the rail width. Neither its
             # arbitrary surface point nor its height identifies a flange.
-            if label == 'T1' and not (width+rail_width)/4-.005 < distance < width/2-.2+.005:
+            if label == 'T1' and not (width+rail_width)/4-.005 < distance < width/2-step+.005:
                 continue
             if (label == 'T') != outer:
                 continue
@@ -368,9 +374,13 @@ def block_step_measurements(part, measurement, faces):
             for side in sides:
                 for end in ends:
                     groups[side, end].append(hi[2]-z)
+            if label == 'T':
+                depths.append(2*(width/2-distance))     # the land's centroid lies half its depth inside the side
         if all(groups.values()):
             values = [v for group in groups.values() for v in group]
             result[label] = max(values, key=lambda v: abs(v-spec[label]))
+            if label == 'T':
+                result['step_depth'] = max(depths, key=lambda v: abs(v-step))
     if faces:
         result['right_steps'] = right
     return result

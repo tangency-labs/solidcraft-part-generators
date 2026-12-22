@@ -168,6 +168,7 @@ fn resolve(fields) {
     configuration += parsed.protection;
     // the newest shape (docs/designs.md "Shape revisions"); a part saved before it keeps the recipe's 1
     let params = #{ code: code, shape_revision: "2" };
+    params.ledge_depth = table("side_step", code.sub_string(0, 3), "depth").to_string()+" mm";   // left side step, pp.116-118
     let description = "HIWIN QE block, G99TE24-2410 pp.114,116–118. Envelope and rail clearance are appearance, approximate; flange and raceway geometry incomplete. Not made, endorsed or checked by HIWIN.";
     let props = #{ part_number: code, material: parsed.material, description: description };
     #{ configuration: configuration, parameters: params, properties: props }

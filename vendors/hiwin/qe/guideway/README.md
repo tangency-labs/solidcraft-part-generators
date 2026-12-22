@@ -27,7 +27,8 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 newest shape (`docs/designs.md`, "Shape revisions"). All five designs:
 
 - 1: as first released; the blocks step in below T on both sides.
-- 2 (0.2.0): the blocks step in on the left side only, seen from the grease nipple end, as pp.116-118 draw them.
+- 2 (0.2.0): the blocks step in on the left side only, seen from the grease nipple end, as pp.116-118 draw them. From 0.2.1 the
+  step is as deep as drawn, 0.3 mm on `QEH` and 0.5 mm on `QEW`, where revision 1 and 0.2.0 have 0.2 mm.
 
 ## Checks
 
@@ -48,6 +49,8 @@ Exhaustive grammar tests run without building geometry.
 T is measured on the left side step, seen from the grease nipple end (a step on the
 right fails), and T1 on the flange underside, independently of mounting-hole depth.
 The side setback is appearance, approximate.
+Limits (end views drawn at size 30): the step leaves the side face on a 45-degree slope (0.3 mm on p.116; 0.5 mm with a round on
+pp.117-118), and the block has 1.5 mm chamfers on both top edges (pp.116-118). The model has a square step and square top edges.
 L is measured between outer seal ends, L1 between steel end faces, and G from
 the seal end to the nipple tip. Both seal extensions are checked independently.
 Printed masses remain GAPs: no density is
