@@ -85,7 +85,10 @@ undimensioned profile of another size.
 ## Not guaranteed
 
 Raceways and the block channel, end caps, seals, ports, nipple diameter and the
-underside relief are approximate. Top face recesses, chamfers, screws,
+underside relief are approximate. Limits of the side walls (end views, read at size 25, left and right as seen from the grease
+nipple end): the step below T leaves the face on a 45-degree slope (0.5 mm on `QHH`, p.103), where the model has a square step, and
+the `QHH` view has top chamfers of 2.4 mm (left) and 1.9 mm (right) and bottom chamfers 1.9 mm wide and 1.5 mm high. The `QHW`
+views (pp.104-106) draw the slope and both chamfers too. Top face recesses, chamfers, screws,
 scrapers, seal lips and the ball train are not modeled. Installation, seal and
 O-ring tables (pp.99-102) are recorded in `data/` for reference.
 

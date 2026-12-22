@@ -1,6 +1,6 @@
 id = "hiwin.qh.guideway"
 name = "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks"
-version = "0.2.1"
+version = "0.2.2"
 kind = "generator"
 min_host_version = "0.57.0"
 preview_code = "QHH25CA2R640ZAC"
@@ -39,6 +39,7 @@ not_guaranteed = [
   "End caps, end seals (only their printed thickness), grease nipple diameter, lubrication ports and the underside relief of CB and CC blocks are appearance, approximate.",
   "Top face recesses, chamfers, end cap screws, scrapers, seal lips and the SynchMotion ball train are not modeled.",
   "The depth of the side step below T (on the left side seen from the grease nipple end only) is appearance, approximate.",
+  "Not modeled: the 45-degree slope of the side step (0.5 mm on QHH, p.103; also drawn on QHW, pp.104-106), the top chamfers of the block (2.4 mm on the left and 1.9 mm on the right of the QHH view, p.103; also drawn on QHW) and its bottom chamfers (1.9 mm wide, 1.5 mm high on QHH, p.103; also drawn on QHW). Sizes are read at size 25.",
   "Mounting holes are nominal cylinders; no thread helices.",
   "Rails of length 2E + nP only, top mounting only. Special E parts, bottom mounted rails, multi-rail axis sets, E2 units, RC caps and more than 4 blocks per rail are refused.",
   "Several blocks are spaced evenly with an illustrative gap.",
