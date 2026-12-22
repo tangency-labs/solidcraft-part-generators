@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
 
 ## Ordering codes
 
@@ -40,19 +40,19 @@ Sources hash: `sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.67.1: 40 of 40 dimension rows match, over 8 codes.
+   - SolidCraft 0.69.1: 40 of 40 dimension rows match, over 8 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `LMU3` | - | 5/5 | `checks/0.67.1/LMU3.txt` |
-   | `LMU8` | - | 5/5 | `checks/0.67.1/LMU8.txt` |
-   | `LMU16` | - | 5/5 | `checks/0.67.1/LMU16.txt` |
-   | `LMU50` | - | 5/5 | `checks/0.67.1/LMU50.txt` |
-   | `LMUW3` | - | 5/5 | `checks/0.67.1/LMUW3.txt` |
-   | `LMUW8` | - | 5/5 | `checks/0.67.1/LMUW8.txt` |
-   | `LMUW16` | - | 5/5 | `checks/0.67.1/LMUW16.txt` |
-   | `LMUW50` | - | 5/5 | `checks/0.67.1/LMUW50.txt` |
+   | `LMU3` | - | 5/5 | `checks/0.69.1/LMU3.txt` |
+   | `LMU8` | - | 5/5 | `checks/0.69.1/LMU8.txt` |
+   | `LMU16` | - | 5/5 | `checks/0.69.1/LMU16.txt` |
+   | `LMU50` | - | 5/5 | `checks/0.69.1/LMU50.txt` |
+   | `LMUW3` | - | 5/5 | `checks/0.69.1/LMUW3.txt` |
+   | `LMUW8` | - | 5/5 | `checks/0.69.1/LMUW8.txt` |
+   | `LMUW16` | - | 5/5 | `checks/0.69.1/LMUW16.txt` |
+   | `LMUW50` | - | 5/5 | `checks/0.69.1/LMUW50.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 3.
 
