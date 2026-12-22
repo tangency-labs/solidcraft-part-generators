@@ -539,10 +539,16 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                          and r['series'] == part.series and r['load'] == part.load)
         for i in range(part.n_blocks):
             body = f'Block {i+1}'
+            # Left and right are as seen from the grease nipple end. The nipple is at -X, so the viewer's left is +Y and
+            # the right is -Y. Only the left wall steps in below T (pp.166/168).
+            box = bodies.get(body, {}).get('bbox')
+            depths = side_depths(box, faces.get(body, []), 1)
+            rows.num(body+' T side step left, seen from the nipple end (+Y)', num(block_row['T']),
+                     (depths[0] if depths else None), .005, block_row['source']+' '+block_row['page'])
+            rows.num(body+' right side wall from the center plane, seen from the nipple end (-Y)', part.block['W']/2,
+                     lower_side_face(box, faces.get(body, []), -1), .005, block_row['source']+' '+block_row['page'],
+                     'The lowest side face: flush with W/2, no step on this side; drawn, not a printed dimension.')
             for side, sign in (('left', -1), ('right', 1)):
-                depths = side_depths(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign)
-                rows.num(body+' T '+side+' side step', num(block_row['T']),
-                         (depths[0] if depths else None), .005, block_row['source']+' '+block_row['page'])
                 if part.series == 'RGW':
                     run, spread = UNDERSIDE['slope_run_per_width']
                     rows.num(body+' '+side+' 45 degree underside slope, depth at full width',

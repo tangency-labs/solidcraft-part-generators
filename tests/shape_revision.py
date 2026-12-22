@@ -8,6 +8,37 @@ _IF = re.compile(r"if\(ge\(shape_revision, (\d+)\), (-?[0-9.]+(?:e-?\d+)?) mm, (
 _IF_EXPRESSION = re.compile(r"if\(ge\(shape_revision, (\d+)\), ([^,]+), ([^,]+)\)")      # expressions over other parameters, without a comma of their own
 
 
+def number(expression, values):
+    """A recipe expression as a number: arithmetic, mm, and SolidCraft's if(condition, then, else), ge, gt and eq over the values given."""
+    names = {'if_': lambda c, a, b: a if c else b, 'ge': lambda a, b: float(a >= b), 'gt': lambda a, b: float(a > b), 'eq': lambda a, b: float(abs(a - b) <= 1e-9)}
+    text = re.sub(r"\bif\(", "if_(", re.sub(r"(?<=\d) mm\b", "", str(expression)))
+    return float(eval(text, {"__builtins__": {}}, {**names, **values}))
+
+
+def evaluated(cmds, given, skip=()):
+    """The features of a recipe with every expression as a number, at the parameter values `given`; the rest of the parameters follow from their own
+    expressions. Two recipes that write one shape in different ways evaluate to the same list. `skip` names features to leave out."""
+    values = {k: float(v) for k, v in given.items()}
+    for c in cmds:
+        p = c["params"]
+        if c["command"] == "parameters.add" and p.get("unit") != "text" and p["name"] not in values:
+            values[p["name"]] = number(p["expression"], values)
+
+    def walk(v):
+        if isinstance(v, list):
+            return [walk(x) for x in v]
+        if isinstance(v, dict):
+            return {k: walk(x) for k, x in v.items()}
+        if isinstance(v, str):
+            try:
+                return round(number(v, values), 9) + 0.0
+            except (NameError, SyntaxError, TypeError):
+                return v
+        return v
+    return [{"command": c["command"], "params": walk(c["params"])} for c in cmds
+            if c["command"] != "parameters.add" and not c["command"].startswith("config.") and c["params"].get("name", c["params"].get("feature")) not in skip]
+
+
 def commands(package):
     """The recipe of one design folder."""
     return json.loads(next((ROOT/package).glob("*.recipe.json")).read_text(encoding="utf-8"))["commands"]

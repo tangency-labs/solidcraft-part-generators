@@ -17,12 +17,13 @@ fn check_block(fields) {
 fn option_of(fields) {
     if "protection" in fields { fields.protection } else { "SS" }
 }
+// side_d is 3 in every row and the recipe's own default: SolidCraft takes at most 64 parameters from a reader.
 fn block_params(size, model_code, option) {
     let params = #{};
     for column in ["block_width", "assembly_height", "block_base", "body_length", "mount_span_x", "mount_span_y", "mount_d",
         "side_depth", "thread_depth", "hole_depth", "ear", "pocket_d", "cols", "end_offset_k2", "height_h2", "height_h3", "grease_g",
         "s_zc", "s_a", "s_b", "s_zr", "s_c", "s_d", "s_e2x", "s_e2z", "s_ux", "s_uz", "s_p1x", "s_p1z",
-        "s_p2x", "s_p2z", "s_p3x", "drill_d", "nipple_d", "side_d"] {
+        "s_p2x", "s_p2z", "s_p3x", "drill_d", "nipple_d"] {
         params[column] = table("blocks", model_code, column).to_string();
     }
     for column in ["rail_width", "rail_height", "r_s", "r_t", "r_x0", "r_z0", "r_x1", "r_z1", "r_x2", "r_z2",
@@ -30,6 +31,8 @@ fn block_params(size, model_code, option) {
         params[column] = table("rails", size, column).to_string();
     }
     params.block_length = table("protection", size + "-" + option, "length").to_string();
+    // the newest shape (docs/designs.md "Shape revisions"); a part saved before it has none and keeps the recipe's 1
+    params.shape_revision = "2";
     params
 }
 fn resolve(fields) {
