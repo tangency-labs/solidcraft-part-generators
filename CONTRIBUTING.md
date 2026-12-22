@@ -172,7 +172,9 @@ To keep your own words out too (machine names, say), list them, one regular expr
 When a change to a design must not alter parts that designs already hold, `tools/rebuild-check DESIGN --old-ref REF --code CODE`
 inserts CODE with the design as of REF, swaps in the current design, rebuilds the saved design with `component.update_links` and
 compares every body (volume, bounding box, faces, edges, vertices); `--control OLD=NEW` alters the recipe and must show a
-difference. The `rebuild` job of `generator.yml` runs it for QH 0.1.6 HGR rails.
+difference. With `--refused-now`, for a spelling that the current version refuses, the saved design also has a block of its own that is
+changed before and after the update: new input must be refused and the held part must stay the same.
+The `rebuild` job of `generator.yml` runs these checks.
 
 Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
 The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.

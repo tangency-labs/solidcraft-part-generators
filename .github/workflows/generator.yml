@@ -151,3 +151,14 @@ jobs:
       - name: QH 0.1.7 QHR rail rebuilds unchanged
         env: { QH_017: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
         run: tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_017" --code QHR25R640C
+      - name: MISUMI parts saved with a missing hyphen stay the same and new input is refused
+        env:
+          HNT_050: 3b889d71ae75b43acf4b62e1dace0207947b7f44     # misumi.hnt.nut/v0.5.0
+          HBLFS_015: ca06ca5bd83c7632fac4cf249239bfb9439e87ad   # misumi.hblfs.bracket/v0.1.5
+          SCS_010: d6a0312a5a81b78ed43bfbf976ec0d5f9596b4cc     # misumi.scs.collar/v0.1.0
+          HFS_0190: 043d036b141713bc3ff40a25c68ddc0d4a5d1d90    # misumi.hfs.extrusion/v0.19.0
+        run: |
+          tools/rebuild-check vendors/misumi/hnt/nut/parametric/hnt-nut --old-ref "$HNT_050" --code HNTT66 --refused-now
+          tools/rebuild-check vendors/misumi/hblfs/bracket/parametric/hblfs-bracket --old-ref "$HBLFS_015" --code HBLFS6C --refused-now
+          tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-slit --old-ref "$SCS_010" --code SCS610 --refused-now
+          tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-extrusion --old-ref "$HFS_0190" --code HFS52020-800 --refused-now
