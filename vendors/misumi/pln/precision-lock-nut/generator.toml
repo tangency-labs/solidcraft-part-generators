@@ -1,0 +1,43 @@
+id = "misumi.pln.precision-lock-nut"
+name = "MISUMI precision lock nuts (PLN and PLNY)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "PLNY20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Precision lock nut", "Bearing nut", "Lock nut", "Slotted round nut", "PLN"]
+keywords = ["nut", "lock nut", "precision lock nut", "bearing nut", "bearing lock nut", "slotted nut", "round nut", "fine thread", "set screw"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "precision-lock-nut"
+generator  = "precision-lock-nut"
+pattern    = '^(?P<type>PLNY?)(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["PLNY8", "PLN20", "PLN60"]
+negative_examples = ["PLN", "PLNM20", "PLNY20-1"]
+
+[inputs]
+part_type = { choices = ["PLN", "PLNY"] }
+size_code = { choices = ["8", "10", "12", "15", "17", "20", "25", "30", "35", "40", "45", "50", "55", "60"] }
+
+[guarantee]
+not_guaranteed = [
+  "The thread is a plain cylinder bore at the printed nominal diameter M (appearance, approximate): no helix, pitch or core diameter. The printed fine pitch and the accuracy (ISO class 4H) are stated in the part properties only.",
+  "Set-screw holes: their number and thread size m are printed; they are drawn as plain holes at the nominal diameter, square to the axis and open into the bore. Their place along the axis, the middle of the outside wall, is measured from the drawing; not a printed dimension.",
+  "Angle between the set-screw holes, M20 and larger (three screws): 110 degrees from the first to each of the others, measured from the drawing; not a printed dimension. The page prints one drawing, with the proportions of M20, for all sizes.",
+  "Angle between the set-screw holes, M8 to M17 (two screws; appearance, approximate): the page does not draw a nut with two. They are drawn opposite each other, halfway between slots; a real nut may have them elsewhere.",
+  "The set screws and the phosphor bronze locking metal at their tips are left out: the page prints no length for them. The thread size, the number and the maximum tightening torque are stated in the part properties.",
+  "The chamfer on the outer edge of the far end face is drawn on the page without a size and is left out: that edge is sharp here.",
+  "T is taken from the outside diameter D to the slot floor. The page's extension line starts at the line between the two corners of the slot, at most 0.17 mm nearer to the axis; from there the slots of M12 and M15 would cut into the raised end face, which the page draws whole.",
+  "The catalog prints no tolerances for D, d, B, S, T and the 0.5 mm raised face, so the nominal values are drawn.",
+  "PLN and PLNY of one size have the same shape. The perpendicularity of the end face (0.002 or 0.005 max), material, hardness and surface treatment are stated as printed and never checked. The catalog prints no weight, so there is no mass check."
+]
