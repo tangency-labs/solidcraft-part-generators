@@ -27,4 +27,15 @@ GE60CJ2
 !GE4ES       # ES is printed from 15 mm
 !GE35C       # 35 mm and up are printed as CJ2, not C
 !GE65CJ2     # the table stops at 60 mm
-!GEH10C      # the heavy-duty GEH series is not modeled
+!GE42ES      # 42 is not a printed ES size
+!GE05E       # the size has no leading zero
+!GEH11C      # 11 is not a printed GEH size
+
+# Printed by SKF, not modeled
+!GE45ES      # p.106
+!GE200ES     # p.108
+!GE20ES-2RS  # p.104, sealed
+!GE20ES-2LS  # p.104, sealed
+!GE20ESL     # p.104 note 2, multi-groove on request
+!GEH10C      # p.132, heavy-duty
+!GEH20ES-2RS  # p.104, heavy-duty, sealed

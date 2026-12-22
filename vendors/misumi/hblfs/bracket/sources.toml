@@ -35,7 +35,7 @@ id = "S5"
 catalogue = "MISUMI FA catalogue 2019 US: Bracket and captured-washer screw compatibility"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2858.pdf"
 sha256 = "00ac4b60b6cd6402ddd8128001f1c293405452be5cc8c2a2b24e38f67e7eb723"
-pages = "2858; PDF page index 0"
+pages = "2859 (right half of the file; the left half is p.2858); PDF page index 0"
 
 [[dimension]]
 id = 1

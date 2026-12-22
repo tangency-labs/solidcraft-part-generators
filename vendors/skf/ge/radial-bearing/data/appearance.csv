@@ -1,4 +1,2 @@
 name,applies_to,value,note,source,page,status
-sphere_end_ratio,all types,0.35,"the ball (sphere) diameter dk is not printed in the product table: the sphere is sized so that the inner ring is this fraction of the ring thickness (D-d)/2 thick at its faces, and the outer ring is cut to the same sphere",S1,not printed (appearance only),approximate
-ball_diameter_dk,all types,derived from sphere_end_ratio,"dk follows from sphere_end_ratio, d and B; it is shown for fit and is never dimension-checked",S1,not printed (appearance only),approximate
-slot_groove_seal_chamfer,all types,not modeled,"the lubrication groove and hole of the outer ring, the seal and the split of the outer ring, the edge chamfers and corner radii r1 and r2 are not drawn",S1,not printed (appearance only),approximate
+slot_groove_seal_chamfer,all types,not modeled,"the lubrication groove and hole of the outer ring, the seal and the split of the outer ring, the edge chamfers and corner radii r1 and r2 are not drawn; pp.105 and 133 print r1 and r2 (min), and p.105 prints b, b1 and M",S1,105 and 133 (printed; not modeled),approximate

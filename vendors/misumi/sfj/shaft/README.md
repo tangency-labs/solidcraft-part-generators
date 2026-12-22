@@ -26,7 +26,7 @@ How a code is written:
 ## Coverage and gaps
 
 - Geometry is along +X; the D portion starts at x = 0. Stepped ends stick out at negative x (F) and past L (T).
-- Threads are cosmetic on a tap drill bore (ISO 261 coarse pitch: nominal diameter minus pitch). The thread depth is the printed M x 2.
+- Threads are cosmetic on a tap drill bore (nominal diameter minus the coarse pitch printed on pp.2409 and 2431, as a drill size; M2.6, M8 and M12 are within 0.05 of that). The thread depth is the printed M x 2.
 - Pilot depth is a declared GAP even when its measurement is unavailable; no printed wall area is claimed.
 - Pilot bore depth is assumed as min(2.5 x M, total length). The printed through-hole threshold does not specify a blind pilot depth. The drill point is flat. Both are appearance only.
 - M2.6 has a pilot bore and no thread feature.
@@ -94,3 +94,6 @@ innermost coaxial cylinder at that start, then checks its diameter independently
 For M6 the pilot is 5 mm in diameter and 15 mm deep; P11 leaves 3 mm of radial
 wall. SC10 locates the wrench flats in the D portion, not on the right step.
 A missing pilot still fails the diameter row.
+
+Version 0.1.2: a code that lacks one hyphen is refused with the code it stands for (`SFJ20300: did you mean SFJ20-300?`), in the same
+words from SolidCraft and the checker. No accepted code changed.

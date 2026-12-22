@@ -7,9 +7,13 @@ model = "cb-screw.sc"
 [parameters]
 size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
 length = { type = "int", min = 1, max = 999 }
+joined = { type = "text", min = 2, max = 5, escape = "[0-9]" }
 
 [[template]]
 pattern = 'CB{size_code}\-{length}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = 'CB{joined}'
 
 [rows."CB2"]
 source = "S1"

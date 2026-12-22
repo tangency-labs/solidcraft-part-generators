@@ -1,11 +1,12 @@
 == GE60CJ2
-PASS      two closed bodies (inner ring, outer ring)                  spec         2  got          2           [S1 SKF catalog p.132]
-PASS      D outside diameter (Y)                                      spec        90  got    90.0000  +-0.005  [S1 SKF catalog p.132] outer ring
-PASS      D outside diameter (Z)                                      spec        90  got    90.0000  +-0.005  [S1 SKF catalog p.132] outer ring
-PASS      B inner ring width                                          spec        44  got    44.0000  +-0.005  [S1 SKF catalog p.132] inner ring is the widest part
-PASS      d bore                                                      spec        60  got    60.0000  +-0.005  [S1 SKF catalog p.132] smallest cylinder
-PASS      D outside cylinder present                                  spec       yes  got        yes           [S1 SKF catalog p.132] printed 90; cylinders found at diameters 60, 90
-PASS      C outer ring face                                           spec       yes  got        yes           [S1 SKF catalog p.132] printed C 36, ring centered on B 44; 1 planar face(s) at x = 4
-PASS      C outer ring other face                                     spec       yes  got        yes           [S1 SKF catalog p.132] printed C 36, ring centered on B 44; 1 planar face(s) at x = 40
-GAP       sphere diameter dk, edge chamfers, radii, groove and seals  spec not printed  got          -           [S1 SKF catalog p.132] appearance, approximate; never checked
-8/8 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      two closed bodies (inner ring, outer ring)  spec         2  got          2           [S1 SKF catalog p.132]
+PASS      D outside diameter (Y)                      spec        90  got    90.0000  +-0.005  [S1 SKF catalog p.132] outer ring
+PASS      D outside diameter (Z)                      spec        90  got    90.0000  +-0.005  [S1 SKF catalog p.132] outer ring
+PASS      B inner ring width                          spec        44  got    44.0000  +-0.005  [S1 SKF catalog p.132] inner ring is the widest part
+PASS      d bore                                      spec        60  got    60.0000  +-0.005  [S1 SKF catalog p.132] smallest cylinder
+PASS      D outside cylinder present                  spec       yes  got        yes           [S1 SKF catalog p.132] printed 90; cylinders found at diameters 60, 90
+PASS      C outer ring face                           spec       yes  got        yes           [S1 SKF catalog p.132] printed C 36, ring centered on B 44; 1 planar face(s) at x = 4
+PASS      C outer ring other face                     spec       yes  got        yes           [S1 SKF catalog p.132] printed C 36, ring centered on B 44; 1 planar face(s) at x = 40
+PASS      dk sphere diameter                          spec        80  got    80.0000  +-0.005  [S1 SKF catalog p.133] largest diameter of the inner ring
+GAP       edge chamfers, radii, groove and seals      spec not modeled  got          -           [S1 SKF catalog p.132] never checked
+9/9 passed, 1 declared gap (GAP rows: shown, not counted)

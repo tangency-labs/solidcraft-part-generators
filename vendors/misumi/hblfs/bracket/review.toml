@@ -1,0 +1,182 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "aa1eac7d129c967ba7cbc042068bec94dbf0939e"
+sources_hash = "sha256:f2643cb39fc8d04d453fea64ac451fe2c59c5a34de30ca79fbfb14de8f43682f"
+method = "Rendered pages 2735, 2736, 2777, 2778, 2858 and 2859 (five cited PDFs, pinned sha256 match) and enlarged the HBLFS6 and HBLFS8 views. Read every cell of data/ against the images. Measured the drawn-only values again from the vector paths of the same pages with an own script: side views at 25.065/28 and 34.722/43 pt per mm, ribs by solving the isometric offset along the width axis. No geometry was built. JIS H 5302 was not available."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2735 side and isometric views and table: 28 on both legs, from the heel corner to the ends of the solid outline."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2735 side and isometric views and table: 20 across the bracket, with 10 and 10 to the hole axis."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2735 side and isometric views and table: 2-dia. 6.3, one mounting hole in each plate."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.2735 side and isometric views and table: 20 from the heel to the axis of each mounting hole."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2735 side and isometric views and table: 12 from the heel to the M5 axis in both directions."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2735 side and isometric views and table: 4.5 ends at the dashed inner face of the plate, so it is the plate thickness; the solid toe is a separate drawn value (row 40)."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.2735 side and isometric views and table: 0.7 from each outer face to the tab face, on both legs."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.2735 side and isometric views and table: mass 13 g, one merged cell for HBLFS6 and HBLFSB6."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.2735 side and isometric views and table: allowable load 1176 N, one merged cell for both types."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.2777 side and isometric views and table: 43 on both legs, from the heel corner to the ends of the solid outline."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "p.2777 side and isometric views and table: 30 across the bracket, with 15 and 15 to the hole axis."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "p.2777 side and isometric views and table: 2-dia. 8.2, one mounting hole in each plate."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "p.2777 side and isometric views and table: 30 from the heel to the axis of each mounting hole."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "p.2777 side and isometric views and table: 12 from the heel to the M5 axis in both directions."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "p.2777 side and isometric views and table: 9 ends at the dashed inner face of the plate; the solid curve starts at the same height (7.27 pt, 9.0 mm)."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "p.2777 side and isometric views and table: 2 from each outer face to the tab face, on both legs."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "p.2777 side and isometric views and table: mass 54 g, one merged cell for HBLFS8 and HBLFSB8."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "p.2777 side and isometric views and table: allowable load 2058 N, one merged cell for both types."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "M5 (when specifying alteration C) at 12 from the heel on pp.2735 and 2777; M5 on Both Sides in the C rows of pp.2736 and 2778. No depth or pitch is printed. The set tables, quantities and dots on those pages match data/accessories.csv. The captured-washer screws in data/compatibility.csv match the list on p.2859; the citation said p.2858 and is corrected."
+
+[[row]]
+id = 20
+verdict = "unreadable"
+note = "The cited address is the front page of the standards body, not a page that prints the value, and it did not load (HTTP 502). No local copy of JIS H 5302 was available, so 2.70 g/cm3 could not be read. The row needs a citation that prints the value."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "Measured again on p.2735: 3.00 and 2.89 from the two pairs of rib edges, 2.98 from the pocket mouth, 2.93 at the inner heel corner. 2.9 is within the stated 0.292."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "Measured again on p.2735: the tab spans 1.790 pt, 2.000 mm."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "Measured again on p.2735: 3.624 pt from the heel to the near edge of the first tab, 4.05 mm on both legs."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "Measured again on p.2735: 21.017 pt from the heel to the near edge of the second tab, 23.48 mm on both legs."
+
+[[row]]
+id = 25
+verdict = "disagree"
+note = "14 is not on the drawing. The HBLFS6 outer edge is a straight diagonal between intercepts of 3.656, whose middle is at 15.83 from the heel; 14 is half the leg. The HBLFS6 recipe section does not use the value, so no part is wrong. It should be removed for size 6, or set to 15.83, in data/casting.csv and the recipe row together."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "Measured again on p.2735: the two toe fillets give a radius of 1.32 and 1.38 from chord and turn angle; 1.4 is within the stated 0.274."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "Measured again on p.2735: the dashed inner heel fillet has a tangent length of 0.852 pt, 0.95 mm."
+
+[[row]]
+id = 28
+verdict = "disagree"
+note = "Measured again on p.2777: 4.38 and 4.22 at the middle of the two rib edge pairs, 4.43 and 4.58 at the pocket mouth, 4.04 at the inner heel corner. 5.5 is outside the stated 0.426 of every reading; the same method gives 2.9 to 3.0 for HBLFS6. The rib of every HBLFS8 and HBLFSB8 code is about 1 mm too thick. Fix data/casting.csv, this row and the recipe row for size 8 together."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "Measured again on p.2777: the tab root spans 2.359 pt, 2.92 mm."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "Measured again on p.2777: 4.818 pt from the heel to the near edge of the first tab, 5.97 mm."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "Measured again on p.2777: 29.827 pt from the heel to the near edge of the second tab, 36.94 mm."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "Measured again on p.2777: the middle point of the drawn curve is 22.05 from both outer faces; 22.04 is within the stated 0.351."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "Measured again on p.2777: the toe fillet gives a radius of 1.08 from chord and turn angle; 1 is within the stated 0.351."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "Measured again on p.2777: the dashed inner heel fillet has a tangent length of 2.422 pt, 3.00 mm."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "Measured again on p.2735: the diagonal extended to the outer legs meets them at 3.65 and 3.66. It is a different feature from the 4.5 plate face."

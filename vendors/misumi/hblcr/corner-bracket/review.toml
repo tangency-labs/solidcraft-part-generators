@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "aa1eac7d129c967ba7cbc042068bec94dbf0939e"
+sources_hash = "sha256:0ebab32bd23baf5983b0e86d8bb16bf0c086c84da44df5e418ceb7d755848531"
+method = "Rendered page 2703 (cited PDF, pinned sha256 matches) and enlarged the HBLCR5 bracket and cap views. Read every cell of data/ against the images. sources.toml had no dimension rows; this review added rows 1 to 7 for the data already committed, so a second reader has not checked their wording. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2703 back-side view, enlarged: 19 along the left top edge, 18 along the right top edge, 19 high. The open side is normal to the 18 direction, as in the model."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2703: the label 2-dia. 10 points at the hole in the left face; the second hole is in the top face. Both faces are normal to a 19 direction, as in the model."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2703: the label 3-dia. 5.1 points at a hole in the inside of the bracket; two are visible inside and two on the front-side view."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "p.2703 cap view, enlarged: 30 dimensions the left top edge from the corner to the apex, not a distance across the corners as data/cap.csv said; 20 is the right top edge and the height, 2 the wall. The columns are renamed. The view draws the 30 and 20 edges at equal length. Not modeled, so no part changes."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2703 product table: 25 g, BCB5-15, 3, 676 N in the merged row of HBLCR5-B and HBLCR5-S. All match."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2703 material table: HBLCR5 (1) AG40A Zinc Alloy, (2) Polyamide; the heading prints Cap: Black for -B and Cap: Gray for -S."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Appearance: the views show pocket, holes, hollow and feet without positions or depths; data/appearance.csv marks its three rows approximate."

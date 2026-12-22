@@ -21,9 +21,15 @@ pages = "one sheet: rail views, MGN12H carriage views, MGN12C carriage views, no
 
 [[source]]
 id = "S3"
-catalogue = "LDO Motors documentation, Voron kit bills of materials: Voron 2.4 300 and 350 Rev D, Voron Trident 250 and 300 Rev D, Voron Switchwire Rev C, Voron 0.2 Rev A+"
-url = "https://docs.ldomotors.com/en/voron/voron2/300_BOM/Rev_D"
+catalogue = "LDO Motors documentation, Voron kit bills of materials: Voron 2.4 300 and 350 Rev D, Voron 2.4 300 Rev C (October), Voron Trident 250 and 300 Rev D, Voron Switchwire Rev C, Voron 0.2 Rev A+"
+url = "https://docs.ldomotors.com/voron/voron2/300-bom/rev-d"
 pages = "Linear Rail Kit rows: \"Linear Rail Stainless Steel, LDO-SLR9H-350Z0\", \"LDO-SLR12H-350Z1\", \"LDO Stainless Steel Linear Rail (LDO-SLR7H-1R-150Z0)\", \"Linear Rail 12H 300mm, Stainless Steel LDO-SLR12H-300\""
+
+[[source]]
+id = "S4"
+catalogue = "LDO Motors documentation, Positron V3.2 bill of materials"
+url = "https://docs.ldomotors.com/positron/positron-v32/positron-v32-bom"
+pages = "Linear Rail Kit rows: \"Linear Rail, SLR9C-1R-227Z1\", \"Linear Rail, SLR12C-1R-235Z1\", \"Linear Rail, SLRW9C-1R-257Z1\""
 
 [[dimension]]
 id = 1
@@ -83,17 +89,17 @@ source = ["S1", "S2"]
 source_text = "notes 3, 4 and 8"
 page = "notes"
 status = "published"
-note = "Stated in the part description; not modeled."
+note = "Not modeled. The part description states the rail material only."
 
 [[dimension]]
 id = 7
-item = "Stainless rail names and lengths: LDO-SLR9H-300Z0, -350Z0, -400Z0; LDO-SLR12H-300Z1, -350Z1, -400Z1; LDO-SLR12H-300; LDO-SLR7H-1R-150Z0"
+item = "Stainless rail names and lengths: LDO-SLR9H-300Z0, -350Z0, -400Z0; LDO-SLR12H-300Z1, -350Z1, -400Z1; LDO-SLR12H-350Z0; LDO-SLR12H-300; LDO-SLR7H-1R-150Z0; with C carriages SLR9C-1R-227Z1 and SLR12C-1R-235Z1; wide SLRW9C-1R-257Z1"
 value = ""
-source = ["S3"]
+source = ["S3", "S4"]
 source_text = "Linear Rail Kit rows"
-page = "Voron 2.4 300/350 Rev D, Trident 250/300 Rev D, Switchwire Rev C, Voron 0.2 Rev A+"
+page = "Voron 2.4 300/350 Rev D, Trident 250/300 Rev D, Switchwire Rev C, Voron 0.2 Rev A+; Positron V3.2"
 status = "published"
-note = "data/lengths.csv. LDO prints no SLR drawing; an SLR code is built from S1 or S2 of the same size. SLR7H has no LDO drawing and is refused."
+note = "data/lengths.csv. LDO prints no SLR drawing; an SLR code is built from S1 or S2 of the same size. SLR7H and the wide SLRW rails have no drawing in S1 or S2 and are refused as not modeled."
 
 [[dimension]]
 id = 8

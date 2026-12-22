@@ -1,0 +1,6627 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+sources_hash = "sha256:52362531c2feec1243839d2da8eb20d160318538ae33af98a14635a272fa6251"
+method = "Rendered pp.374, 375, 376 and 379 from the manufacturer's PDFs and read the page images at up to 7x scale. Typed every table cell from the images before comparing, then compared that transcription by script with all 1409 value cells of the dimension, rating, tolerance, accuracy, material and type tables and with every dimension row; checked the typed numbers against the PDF text. Read each drawing to see which feature each letter ends at. Read pp.392-403 for the 60 names in out_of_scope_types.csv. Recomputed the 26 derived groove positions. Four rows were wrong and are corrected. No geometry was built and no design was run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.375 Single table, dr 3, dr (bore): page reads 3 mm."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.375 Single table, dr 3, D (outside of the sleeve): page reads 7 mm."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.375 Single table, dr 3, L (overall length): page reads 10 mm."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.375 Single table, dr 3, (r) (outer end round): page reads 0.3 mm."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.375 Single table, dr 3, Mass: page reads 1.4 g."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.375 Single table, dr 4, dr (bore): page reads 4 mm."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.375 Single table, dr 4, D (outside of the sleeve): page reads 8 mm."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "p.375 Single table, dr 4, L (overall length): page reads 12 mm."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "p.375 Single table, dr 4, (r) (outer end round): page reads 0.3 mm."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "p.375 Single table, dr 4, Mass: page reads 2 g."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "p.375 Single table, dr 5, dr (bore): page reads 5 mm."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "p.375 Single table, dr 5, D (outside of the sleeve): page reads 10 mm."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "p.375 Single table, dr 5, L (overall length): page reads 15 mm."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "p.375 Single table, dr 5, B (between the inner walls of the two grooves): page reads 8 mm."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "p.375 Single table, dr 5, W (width of one groove): page reads 1.1 mm."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "p.375 Single table, dr 5, D1 (groove bottom): page reads 9.6 mm."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "p.375 Single table, dr 5, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "p.375 Single table, dr 5, Mass: page reads 4 g."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "p.375 Single table, dr 6, dr (bore): page reads 6 mm."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "p.375 Single table, dr 6, D (outside of the sleeve): page reads 12 mm."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "p.375 Single table, dr 6, L (overall length): page reads 19 mm."
+
+[[row]]
+id = 28
+verdict = "agree"
+note = "p.375 Single table, dr 6, B (between the inner walls of the two grooves): page reads 11.3 mm."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "p.375 Single table, dr 6, W (width of one groove): page reads 1.1 mm."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "p.375 Single table, dr 6, D1 (groove bottom): page reads 11.5 mm."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "p.375 Single table, dr 6, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "p.375 Single table, dr 6, Mass: page reads 8.5 g."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "p.375 Single table, dr 8, dr (bore): page reads 8 mm."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "p.375 Single table, dr 8, D (outside of the sleeve): page reads 15 mm."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "p.375 Single table, dr 8, L (overall length): page reads 24 mm."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "p.375 Single table, dr 8, B (between the inner walls of the two grooves): page reads 15.3 mm."
+
+[[row]]
+id = 37
+verdict = "agree"
+note = "p.375 Single table, dr 8, W (width of one groove): page reads 1.1 mm."
+
+[[row]]
+id = 38
+verdict = "agree"
+note = "p.375 Single table, dr 8, D1 (groove bottom): page reads 14.3 mm."
+
+[[row]]
+id = 39
+verdict = "agree"
+note = "p.375 Single table, dr 8, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "p.375 Single table, dr 8, Mass: page reads 17 g."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "p.375 Single table, dr 10, dr (bore): page reads 10 mm."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "p.375 Single table, dr 10, D (outside of the sleeve): page reads 19 mm."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "p.375 Single table, dr 10, L (overall length): page reads 29 mm."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "p.375 Single table, dr 10, B (between the inner walls of the two grooves): page reads 19.4 mm."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "p.375 Single table, dr 10, W (width of one groove): page reads 1.3 mm."
+
+[[row]]
+id = 46
+verdict = "agree"
+note = "p.375 Single table, dr 10, D1 (groove bottom): page reads 18 mm."
+
+[[row]]
+id = 47
+verdict = "agree"
+note = "p.375 Single table, dr 10, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 48
+verdict = "agree"
+note = "p.375 Single table, dr 10, Mass: page reads 31 g."
+
+[[row]]
+id = 49
+verdict = "agree"
+note = "p.375 Single table, dr 12, dr (bore): page reads 12 mm."
+
+[[row]]
+id = 50
+verdict = "agree"
+note = "p.375 Single table, dr 12, D (outside of the sleeve): page reads 21 mm."
+
+[[row]]
+id = 51
+verdict = "agree"
+note = "p.375 Single table, dr 12, L (overall length): page reads 30 mm."
+
+[[row]]
+id = 52
+verdict = "agree"
+note = "p.375 Single table, dr 12, B (between the inner walls of the two grooves): page reads 20.4 mm."
+
+[[row]]
+id = 53
+verdict = "agree"
+note = "p.375 Single table, dr 12, W (width of one groove): page reads 1.3 mm."
+
+[[row]]
+id = 54
+verdict = "agree"
+note = "p.375 Single table, dr 12, D1 (groove bottom): page reads 20 mm."
+
+[[row]]
+id = 55
+verdict = "agree"
+note = "p.375 Single table, dr 12, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 56
+verdict = "agree"
+note = "p.375 Single table, dr 12, Mass: page reads 41 g."
+
+[[row]]
+id = 57
+verdict = "agree"
+note = "p.375 Single table, dr 13, dr (bore): page reads 13 mm."
+
+[[row]]
+id = 58
+verdict = "agree"
+note = "p.375 Single table, dr 13, D (outside of the sleeve): page reads 23 mm."
+
+[[row]]
+id = 59
+verdict = "agree"
+note = "p.375 Single table, dr 13, L (overall length): page reads 32 mm."
+
+[[row]]
+id = 60
+verdict = "corrected"
+note = "p.375 Single table, dr 13, B (between the inner walls of the two grooves): page reads 20.4 mm. Data had 22; the B cell is merged for dr 12 and 13. Corrected in data/sizes.csv and here."
+
+[[row]]
+id = 61
+verdict = "agree"
+note = "p.375 Single table, dr 13, W (width of one groove): page reads 1.3 mm."
+
+[[row]]
+id = 62
+verdict = "agree"
+note = "p.375 Single table, dr 13, D1 (groove bottom): page reads 22 mm."
+
+[[row]]
+id = 63
+verdict = "agree"
+note = "p.375 Single table, dr 13, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 64
+verdict = "agree"
+note = "p.375 Single table, dr 13, Mass: page reads 46 g."
+
+[[row]]
+id = 65
+verdict = "agree"
+note = "p.375 Single table, dr 16, dr (bore): page reads 16 mm."
+
+[[row]]
+id = 66
+verdict = "agree"
+note = "p.375 Single table, dr 16, D (outside of the sleeve): page reads 28 mm."
+
+[[row]]
+id = 67
+verdict = "agree"
+note = "p.375 Single table, dr 16, L (overall length): page reads 37 mm."
+
+[[row]]
+id = 68
+verdict = "agree"
+note = "p.375 Single table, dr 16, B (between the inner walls of the two grooves): page reads 23.3 mm."
+
+[[row]]
+id = 69
+verdict = "agree"
+note = "p.375 Single table, dr 16, W (width of one groove): page reads 1.6 mm."
+
+[[row]]
+id = 70
+verdict = "agree"
+note = "p.375 Single table, dr 16, D1 (groove bottom): page reads 27 mm."
+
+[[row]]
+id = 71
+verdict = "agree"
+note = "p.375 Single table, dr 16, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 72
+verdict = "agree"
+note = "p.375 Single table, dr 16, Mass: page reads 73 g."
+
+[[row]]
+id = 73
+verdict = "agree"
+note = "p.375 Single table, dr 20, dr (bore): page reads 20 mm."
+
+[[row]]
+id = 74
+verdict = "agree"
+note = "p.375 Single table, dr 20, D (outside of the sleeve): page reads 32 mm."
+
+[[row]]
+id = 75
+verdict = "agree"
+note = "p.375 Single table, dr 20, L (overall length): page reads 42 mm."
+
+[[row]]
+id = 76
+verdict = "agree"
+note = "p.375 Single table, dr 20, B (between the inner walls of the two grooves): page reads 27.3 mm."
+
+[[row]]
+id = 77
+verdict = "agree"
+note = "p.375 Single table, dr 20, W (width of one groove): page reads 1.6 mm."
+
+[[row]]
+id = 78
+verdict = "agree"
+note = "p.375 Single table, dr 20, D1 (groove bottom): page reads 30.5 mm."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "p.375 Single table, dr 20, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 80
+verdict = "agree"
+note = "p.375 Single table, dr 20, Mass: page reads 98 g."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "p.375 Single table, dr 25, dr (bore): page reads 25 mm."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "p.375 Single table, dr 25, D (outside of the sleeve): page reads 40 mm."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "p.375 Single table, dr 25, L (overall length): page reads 59 mm."
+
+[[row]]
+id = 84
+verdict = "agree"
+note = "p.375 Single table, dr 25, B (between the inner walls of the two grooves): page reads 37.3 mm."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "p.375 Single table, dr 25, W (width of one groove): page reads 1.85 mm."
+
+[[row]]
+id = 86
+verdict = "agree"
+note = "p.375 Single table, dr 25, D1 (groove bottom): page reads 38 mm."
+
+[[row]]
+id = 87
+verdict = "agree"
+note = "p.375 Single table, dr 25, (r) (outer end round): page reads 1.5 mm."
+
+[[row]]
+id = 88
+verdict = "agree"
+note = "p.375 Single table, dr 25, Mass: page reads 236 g."
+
+[[row]]
+id = 89
+verdict = "agree"
+note = "p.375 Single table, dr 30, dr (bore): page reads 30 mm."
+
+[[row]]
+id = 90
+verdict = "agree"
+note = "p.375 Single table, dr 30, D (outside of the sleeve): page reads 45 mm."
+
+[[row]]
+id = 91
+verdict = "agree"
+note = "p.375 Single table, dr 30, L (overall length): page reads 64 mm."
+
+[[row]]
+id = 92
+verdict = "agree"
+note = "p.375 Single table, dr 30, B (between the inner walls of the two grooves): page reads 40.8 mm."
+
+[[row]]
+id = 93
+verdict = "agree"
+note = "p.375 Single table, dr 30, W (width of one groove): page reads 1.85 mm."
+
+[[row]]
+id = 94
+verdict = "agree"
+note = "p.375 Single table, dr 30, D1 (groove bottom): page reads 43 mm."
+
+[[row]]
+id = 95
+verdict = "agree"
+note = "p.375 Single table, dr 30, (r) (outer end round): page reads 1.5 mm."
+
+[[row]]
+id = 96
+verdict = "agree"
+note = "p.375 Single table, dr 30, Mass: page reads 262 g."
+
+[[row]]
+id = 97
+verdict = "agree"
+note = "p.375 Single table, dr 35, dr (bore): page reads 35 mm."
+
+[[row]]
+id = 98
+verdict = "agree"
+note = "p.375 Single table, dr 35, D (outside of the sleeve): page reads 52 mm."
+
+[[row]]
+id = 99
+verdict = "agree"
+note = "p.375 Single table, dr 35, L (overall length): page reads 70 mm."
+
+[[row]]
+id = 100
+verdict = "agree"
+note = "p.375 Single table, dr 35, B (between the inner walls of the two grooves): page reads 45.3 mm."
+
+[[row]]
+id = 101
+verdict = "agree"
+note = "p.375 Single table, dr 35, W (width of one groove): page reads 2.1 mm."
+
+[[row]]
+id = 102
+verdict = "agree"
+note = "p.375 Single table, dr 35, D1 (groove bottom): page reads 49 mm."
+
+[[row]]
+id = 103
+verdict = "agree"
+note = "p.375 Single table, dr 35, (r) (outer end round): page reads 1.5 mm."
+
+[[row]]
+id = 104
+verdict = "agree"
+note = "p.375 Single table, dr 35, Mass: page reads 425 g."
+
+[[row]]
+id = 105
+verdict = "agree"
+note = "p.375 Single table, dr 40, dr (bore): page reads 40 mm."
+
+[[row]]
+id = 106
+verdict = "agree"
+note = "p.375 Single table, dr 40, D (outside of the sleeve): page reads 60 mm."
+
+[[row]]
+id = 107
+verdict = "agree"
+note = "p.375 Single table, dr 40, L (overall length): page reads 80 mm."
+
+[[row]]
+id = 108
+verdict = "agree"
+note = "p.375 Single table, dr 40, B (between the inner walls of the two grooves): page reads 56.3 mm."
+
+[[row]]
+id = 109
+verdict = "agree"
+note = "p.375 Single table, dr 40, W (width of one groove): page reads 2.1 mm."
+
+[[row]]
+id = 110
+verdict = "agree"
+note = "p.375 Single table, dr 40, D1 (groove bottom): page reads 57 mm."
+
+[[row]]
+id = 111
+verdict = "agree"
+note = "p.375 Single table, dr 40, (r) (outer end round): page reads 1.5 mm."
+
+[[row]]
+id = 112
+verdict = "agree"
+note = "p.375 Single table, dr 40, Mass: page reads 654 g."
+
+[[row]]
+id = 113
+verdict = "agree"
+note = "p.375 Single table, dr 50, dr (bore): page reads 50 mm."
+
+[[row]]
+id = 114
+verdict = "agree"
+note = "p.375 Single table, dr 50, D (outside of the sleeve): page reads 80 mm."
+
+[[row]]
+id = 115
+verdict = "agree"
+note = "p.375 Single table, dr 50, L (overall length): page reads 100 mm."
+
+[[row]]
+id = 116
+verdict = "agree"
+note = "p.375 Single table, dr 50, B (between the inner walls of the two grooves): page reads 68.8 mm."
+
+[[row]]
+id = 117
+verdict = "agree"
+note = "p.375 Single table, dr 50, W (width of one groove): page reads 2.6 mm."
+
+[[row]]
+id = 118
+verdict = "agree"
+note = "p.375 Single table, dr 50, D1 (groove bottom): page reads 76.5 mm."
+
+[[row]]
+id = 119
+verdict = "agree"
+note = "p.375 Single table, dr 50, (r) (outer end round): page reads 1.5 mm."
+
+[[row]]
+id = 120
+verdict = "agree"
+note = "p.375 Single table, dr 50, Mass: page reads 1700 g."
+
+[[row]]
+id = 121
+verdict = "agree"
+note = "p.375 Double table, dr 3, dr (bore): page reads 3 mm."
+
+[[row]]
+id = 122
+verdict = "agree"
+note = "p.375 Double table, dr 3, D (outside of the sleeve): page reads 7 mm."
+
+[[row]]
+id = 123
+verdict = "agree"
+note = "p.375 Double table, dr 3, L (overall length): page reads 19 mm."
+
+[[row]]
+id = 127
+verdict = "agree"
+note = "p.375 Double table, dr 3, (r) (outer end round): page reads 0.3 mm."
+
+[[row]]
+id = 128
+verdict = "agree"
+note = "p.375 Double table, dr 3, Mass: page reads 3.2 g."
+
+[[row]]
+id = 129
+verdict = "agree"
+note = "p.375 Double table, dr 4, dr (bore): page reads 4 mm."
+
+[[row]]
+id = 130
+verdict = "agree"
+note = "p.375 Double table, dr 4, D (outside of the sleeve): page reads 8 mm."
+
+[[row]]
+id = 131
+verdict = "agree"
+note = "p.375 Double table, dr 4, L (overall length): page reads 23 mm."
+
+[[row]]
+id = 135
+verdict = "agree"
+note = "p.375 Double table, dr 4, (r) (outer end round): page reads 0.3 mm."
+
+[[row]]
+id = 136
+verdict = "agree"
+note = "p.375 Double table, dr 4, Mass: page reads 4.8 g."
+
+[[row]]
+id = 137
+verdict = "agree"
+note = "p.375 Double table, dr 5, dr (bore): page reads 5 mm."
+
+[[row]]
+id = 138
+verdict = "agree"
+note = "p.375 Double table, dr 5, D (outside of the sleeve): page reads 10 mm."
+
+[[row]]
+id = 139
+verdict = "agree"
+note = "p.375 Double table, dr 5, L (overall length): page reads 28 mm."
+
+[[row]]
+id = 140
+verdict = "agree"
+note = "p.375 Double table, dr 5, B (between the inner walls of the two grooves): page reads 18.2 mm."
+
+[[row]]
+id = 141
+verdict = "agree"
+note = "p.375 Double table, dr 5, W (width of one groove): page reads 1.1 mm."
+
+[[row]]
+id = 142
+verdict = "agree"
+note = "p.375 Double table, dr 5, D1 (groove bottom): page reads 9.6 mm."
+
+[[row]]
+id = 143
+verdict = "agree"
+note = "p.375 Double table, dr 5, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 144
+verdict = "agree"
+note = "p.375 Double table, dr 5, Mass: page reads 11 g."
+
+[[row]]
+id = 145
+verdict = "agree"
+note = "p.375 Double table, dr 6, dr (bore): page reads 6 mm."
+
+[[row]]
+id = 146
+verdict = "agree"
+note = "p.375 Double table, dr 6, D (outside of the sleeve): page reads 12 mm."
+
+[[row]]
+id = 147
+verdict = "agree"
+note = "p.375 Double table, dr 6, L (overall length): page reads 35 mm."
+
+[[row]]
+id = 148
+verdict = "agree"
+note = "p.375 Double table, dr 6, B (between the inner walls of the two grooves): page reads 24.8 mm."
+
+[[row]]
+id = 149
+verdict = "agree"
+note = "p.375 Double table, dr 6, W (width of one groove): page reads 1.1 mm."
+
+[[row]]
+id = 150
+verdict = "agree"
+note = "p.375 Double table, dr 6, D1 (groove bottom): page reads 11.5 mm."
+
+[[row]]
+id = 151
+verdict = "agree"
+note = "p.375 Double table, dr 6, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 152
+verdict = "agree"
+note = "p.375 Double table, dr 6, Mass: page reads 16 g."
+
+[[row]]
+id = 153
+verdict = "agree"
+note = "p.375 Double table, dr 8, dr (bore): page reads 8 mm."
+
+[[row]]
+id = 154
+verdict = "agree"
+note = "p.375 Double table, dr 8, D (outside of the sleeve): page reads 15 mm."
+
+[[row]]
+id = 155
+verdict = "agree"
+note = "p.375 Double table, dr 8, L (overall length): page reads 45 mm."
+
+[[row]]
+id = 156
+verdict = "agree"
+note = "p.375 Double table, dr 8, B (between the inner walls of the two grooves): page reads 32.8 mm."
+
+[[row]]
+id = 157
+verdict = "agree"
+note = "p.375 Double table, dr 8, W (width of one groove): page reads 1.1 mm."
+
+[[row]]
+id = 158
+verdict = "agree"
+note = "p.375 Double table, dr 8, D1 (groove bottom): page reads 14.3 mm."
+
+[[row]]
+id = 159
+verdict = "agree"
+note = "p.375 Double table, dr 8, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 160
+verdict = "agree"
+note = "p.375 Double table, dr 8, Mass: page reads 31 g."
+
+[[row]]
+id = 161
+verdict = "agree"
+note = "p.375 Double table, dr 10, dr (bore): page reads 10 mm."
+
+[[row]]
+id = 162
+verdict = "agree"
+note = "p.375 Double table, dr 10, D (outside of the sleeve): page reads 19 mm."
+
+[[row]]
+id = 163
+verdict = "agree"
+note = "p.375 Double table, dr 10, L (overall length): page reads 55 mm."
+
+[[row]]
+id = 164
+verdict = "agree"
+note = "p.375 Double table, dr 10, B (between the inner walls of the two grooves): page reads 41.4 mm."
+
+[[row]]
+id = 165
+verdict = "agree"
+note = "p.375 Double table, dr 10, W (width of one groove): page reads 1.3 mm."
+
+[[row]]
+id = 166
+verdict = "agree"
+note = "p.375 Double table, dr 10, D1 (groove bottom): page reads 18 mm."
+
+[[row]]
+id = 167
+verdict = "agree"
+note = "p.375 Double table, dr 10, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 168
+verdict = "agree"
+note = "p.375 Double table, dr 10, Mass: page reads 62 g."
+
+[[row]]
+id = 169
+verdict = "agree"
+note = "p.375 Double table, dr 12, dr (bore): page reads 12 mm."
+
+[[row]]
+id = 170
+verdict = "agree"
+note = "p.375 Double table, dr 12, D (outside of the sleeve): page reads 21 mm."
+
+[[row]]
+id = 171
+verdict = "agree"
+note = "p.375 Double table, dr 12, L (overall length): page reads 57 mm."
+
+[[row]]
+id = 172
+verdict = "agree"
+note = "p.375 Double table, dr 12, B (between the inner walls of the two grooves): page reads 43.4 mm."
+
+[[row]]
+id = 173
+verdict = "agree"
+note = "p.375 Double table, dr 12, W (width of one groove): page reads 1.3 mm."
+
+[[row]]
+id = 174
+verdict = "agree"
+note = "p.375 Double table, dr 12, D1 (groove bottom): page reads 20 mm."
+
+[[row]]
+id = 175
+verdict = "agree"
+note = "p.375 Double table, dr 12, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 176
+verdict = "agree"
+note = "p.375 Double table, dr 12, Mass: page reads 80 g."
+
+[[row]]
+id = 177
+verdict = "agree"
+note = "p.375 Double table, dr 13, dr (bore): page reads 13 mm."
+
+[[row]]
+id = 178
+verdict = "agree"
+note = "p.375 Double table, dr 13, D (outside of the sleeve): page reads 23 mm."
+
+[[row]]
+id = 179
+verdict = "agree"
+note = "p.375 Double table, dr 13, L (overall length): page reads 61 mm."
+
+[[row]]
+id = 180
+verdict = "agree"
+note = "p.375 Double table, dr 13, B (between the inner walls of the two grooves): page reads 43.4 mm."
+
+[[row]]
+id = 181
+verdict = "agree"
+note = "p.375 Double table, dr 13, W (width of one groove): page reads 1.3 mm."
+
+[[row]]
+id = 182
+verdict = "agree"
+note = "p.375 Double table, dr 13, D1 (groove bottom): page reads 22 mm."
+
+[[row]]
+id = 183
+verdict = "agree"
+note = "p.375 Double table, dr 13, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 184
+verdict = "agree"
+note = "p.375 Double table, dr 13, Mass: page reads 90 g."
+
+[[row]]
+id = 185
+verdict = "agree"
+note = "p.375 Double table, dr 16, dr (bore): page reads 16 mm."
+
+[[row]]
+id = 186
+verdict = "agree"
+note = "p.375 Double table, dr 16, D (outside of the sleeve): page reads 28 mm."
+
+[[row]]
+id = 187
+verdict = "agree"
+note = "p.375 Double table, dr 16, L (overall length): page reads 70 mm."
+
+[[row]]
+id = 188
+verdict = "agree"
+note = "p.375 Double table, dr 16, B (between the inner walls of the two grooves): page reads 49.8 mm."
+
+[[row]]
+id = 189
+verdict = "agree"
+note = "p.375 Double table, dr 16, W (width of one groove): page reads 1.6 mm."
+
+[[row]]
+id = 190
+verdict = "agree"
+note = "p.375 Double table, dr 16, D1 (groove bottom): page reads 27 mm."
+
+[[row]]
+id = 191
+verdict = "agree"
+note = "p.375 Double table, dr 16, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 192
+verdict = "agree"
+note = "p.375 Double table, dr 16, Mass: page reads 145 g."
+
+[[row]]
+id = 193
+verdict = "agree"
+note = "p.375 Double table, dr 20, dr (bore): page reads 20 mm."
+
+[[row]]
+id = 194
+verdict = "agree"
+note = "p.375 Double table, dr 20, D (outside of the sleeve): page reads 32 mm."
+
+[[row]]
+id = 195
+verdict = "agree"
+note = "p.375 Double table, dr 20, L (overall length): page reads 80 mm."
+
+[[row]]
+id = 196
+verdict = "agree"
+note = "p.375 Double table, dr 20, B (between the inner walls of the two grooves): page reads 57.8 mm."
+
+[[row]]
+id = 197
+verdict = "agree"
+note = "p.375 Double table, dr 20, W (width of one groove): page reads 1.6 mm."
+
+[[row]]
+id = 198
+verdict = "agree"
+note = "p.375 Double table, dr 20, D1 (groove bottom): page reads 30.5 mm."
+
+[[row]]
+id = 199
+verdict = "agree"
+note = "p.375 Double table, dr 20, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 200
+verdict = "agree"
+note = "p.375 Double table, dr 20, Mass: page reads 180 g."
+
+[[row]]
+id = 201
+verdict = "agree"
+note = "p.375 Double table, dr 25, dr (bore): page reads 25 mm."
+
+[[row]]
+id = 202
+verdict = "agree"
+note = "p.375 Double table, dr 25, D (outside of the sleeve): page reads 40 mm."
+
+[[row]]
+id = 203
+verdict = "agree"
+note = "p.375 Double table, dr 25, L (overall length): page reads 112 mm."
+
+[[row]]
+id = 204
+verdict = "agree"
+note = "p.375 Double table, dr 25, B (between the inner walls of the two grooves): page reads 78.3 mm."
+
+[[row]]
+id = 205
+verdict = "agree"
+note = "p.375 Double table, dr 25, W (width of one groove): page reads 1.85 mm."
+
+[[row]]
+id = 206
+verdict = "agree"
+note = "p.375 Double table, dr 25, D1 (groove bottom): page reads 38 mm."
+
+[[row]]
+id = 207
+verdict = "agree"
+note = "p.375 Double table, dr 25, (r) (outer end round): page reads 1.5 mm."
+
+[[row]]
+id = 208
+verdict = "agree"
+note = "p.375 Double table, dr 25, Mass: page reads 440 g."
+
+[[row]]
+id = 209
+verdict = "agree"
+note = "p.375 Double table, dr 30, dr (bore): page reads 30 mm."
+
+[[row]]
+id = 210
+verdict = "agree"
+note = "p.375 Double table, dr 30, D (outside of the sleeve): page reads 45 mm."
+
+[[row]]
+id = 211
+verdict = "agree"
+note = "p.375 Double table, dr 30, L (overall length): page reads 123 mm."
+
+[[row]]
+id = 212
+verdict = "agree"
+note = "p.375 Double table, dr 30, B (between the inner walls of the two grooves): page reads 85.3 mm."
+
+[[row]]
+id = 213
+verdict = "agree"
+note = "p.375 Double table, dr 30, W (width of one groove): page reads 1.85 mm."
+
+[[row]]
+id = 214
+verdict = "agree"
+note = "p.375 Double table, dr 30, D1 (groove bottom): page reads 43 mm."
+
+[[row]]
+id = 215
+verdict = "agree"
+note = "p.375 Double table, dr 30, (r) (outer end round): page reads 1.5 mm."
+
+[[row]]
+id = 216
+verdict = "agree"
+note = "p.375 Double table, dr 30, Mass: page reads 480 g."
+
+[[row]]
+id = 217
+verdict = "agree"
+note = "p.375 Double table, dr 35, dr (bore): page reads 35 mm."
+
+[[row]]
+id = 218
+verdict = "agree"
+note = "p.375 Double table, dr 35, D (outside of the sleeve): page reads 52 mm."
+
+[[row]]
+id = 219
+verdict = "agree"
+note = "p.375 Double table, dr 35, L (overall length): page reads 135 mm."
+
+[[row]]
+id = 220
+verdict = "agree"
+note = "p.375 Double table, dr 35, B (between the inner walls of the two grooves): page reads 94.8 mm."
+
+[[row]]
+id = 221
+verdict = "agree"
+note = "p.375 Double table, dr 35, W (width of one groove): page reads 2.1 mm."
+
+[[row]]
+id = 222
+verdict = "agree"
+note = "p.375 Double table, dr 35, D1 (groove bottom): page reads 49 mm."
+
+[[row]]
+id = 223
+verdict = "agree"
+note = "p.375 Double table, dr 35, (r) (outer end round): page reads 1.5 mm."
+
+[[row]]
+id = 224
+verdict = "agree"
+note = "p.375 Double table, dr 35, Mass: page reads 795 g."
+
+[[row]]
+id = 225
+verdict = "agree"
+note = "p.375 Double table, dr 40, dr (bore): page reads 40 mm."
+
+[[row]]
+id = 226
+verdict = "agree"
+note = "p.375 Double table, dr 40, D (outside of the sleeve): page reads 60 mm."
+
+[[row]]
+id = 227
+verdict = "agree"
+note = "p.375 Double table, dr 40, L (overall length): page reads 151 mm."
+
+[[row]]
+id = 228
+verdict = "agree"
+note = "p.375 Double table, dr 40, B (between the inner walls of the two grooves): page reads 116.8 mm."
+
+[[row]]
+id = 229
+verdict = "agree"
+note = "p.375 Double table, dr 40, W (width of one groove): page reads 2.1 mm."
+
+[[row]]
+id = 230
+verdict = "agree"
+note = "p.375 Double table, dr 40, D1 (groove bottom): page reads 57 mm."
+
+[[row]]
+id = 231
+verdict = "agree"
+note = "p.375 Double table, dr 40, (r) (outer end round): page reads 1.5 mm."
+
+[[row]]
+id = 232
+verdict = "agree"
+note = "p.375 Double table, dr 40, Mass: page reads 1170 g."
+
+[[row]]
+id = 233
+verdict = "agree"
+note = "p.375 Double table, dr 50, dr (bore): page reads 50 mm."
+
+[[row]]
+id = 234
+verdict = "agree"
+note = "p.375 Double table, dr 50, D (outside of the sleeve): page reads 80 mm."
+
+[[row]]
+id = 235
+verdict = "agree"
+note = "p.375 Double table, dr 50, L (overall length): page reads 192 mm."
+
+[[row]]
+id = 236
+verdict = "agree"
+note = "p.375 Double table, dr 50, B (between the inner walls of the two grooves): page reads 142.8 mm."
+
+[[row]]
+id = 237
+verdict = "agree"
+note = "p.375 Double table, dr 50, W (width of one groove): page reads 2.6 mm."
+
+[[row]]
+id = 238
+verdict = "agree"
+note = "p.375 Double table, dr 50, D1 (groove bottom): page reads 76.5 mm."
+
+[[row]]
+id = 239
+verdict = "agree"
+note = "p.375 Double table, dr 50, (r) (outer end round): page reads 1.5 mm."
+
+[[row]]
+id = 240
+verdict = "agree"
+note = "p.375 Double table, dr 50, Mass: page reads 3100 g."
+
+[[row]]
+id = 1001
+verdict = "agree"
+note = "p.375 Single table, dr 3, dr Tolerance (0 to minus): page reads 0.008 mm."
+
+[[row]]
+id = 1002
+verdict = "agree"
+note = "p.375 Single table, dr 3, D Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1003
+verdict = "agree"
+note = "p.375 Single table, dr 3, L Tolerance (0 to minus): page reads 0.12 mm."
+
+[[row]]
+id = 1004
+verdict = "agree"
+note = "p.375 Single table, dr 4, dr Tolerance (0 to minus): page reads 0.008 mm."
+
+[[row]]
+id = 1005
+verdict = "agree"
+note = "p.375 Single table, dr 4, D Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1006
+verdict = "agree"
+note = "p.375 Single table, dr 4, L Tolerance (0 to minus): page reads 0.12 mm."
+
+[[row]]
+id = 1007
+verdict = "agree"
+note = "p.375 Single table, dr 5, dr Tolerance (0 to minus): page reads 0.008 mm."
+
+[[row]]
+id = 1008
+verdict = "agree"
+note = "p.375 Single table, dr 5, D Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1009
+verdict = "agree"
+note = "p.375 Single table, dr 5, L Tolerance (0 to minus): page reads 0.12 mm."
+
+[[row]]
+id = 1010
+verdict = "agree"
+note = "p.375 Single table, dr 5, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1011
+verdict = "agree"
+note = "p.375 Single table, dr 6, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1012
+verdict = "agree"
+note = "p.375 Single table, dr 6, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1013
+verdict = "agree"
+note = "p.375 Single table, dr 6, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1014
+verdict = "agree"
+note = "p.375 Single table, dr 6, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1015
+verdict = "agree"
+note = "p.375 Single table, dr 8, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1016
+verdict = "agree"
+note = "p.375 Single table, dr 8, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1017
+verdict = "agree"
+note = "p.375 Single table, dr 8, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1018
+verdict = "agree"
+note = "p.375 Single table, dr 8, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1019
+verdict = "agree"
+note = "p.375 Single table, dr 10, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1020
+verdict = "agree"
+note = "p.375 Single table, dr 10, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1021
+verdict = "agree"
+note = "p.375 Single table, dr 10, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1022
+verdict = "agree"
+note = "p.375 Single table, dr 10, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1023
+verdict = "agree"
+note = "p.375 Single table, dr 12, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1024
+verdict = "agree"
+note = "p.375 Single table, dr 12, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1025
+verdict = "agree"
+note = "p.375 Single table, dr 12, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1026
+verdict = "agree"
+note = "p.375 Single table, dr 12, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1027
+verdict = "agree"
+note = "p.375 Single table, dr 13, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1028
+verdict = "agree"
+note = "p.375 Single table, dr 13, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1029
+verdict = "agree"
+note = "p.375 Single table, dr 13, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1030
+verdict = "agree"
+note = "p.375 Single table, dr 13, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1031
+verdict = "agree"
+note = "p.375 Single table, dr 16, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1032
+verdict = "agree"
+note = "p.375 Single table, dr 16, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1033
+verdict = "agree"
+note = "p.375 Single table, dr 16, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1034
+verdict = "agree"
+note = "p.375 Single table, dr 16, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1035
+verdict = "agree"
+note = "p.375 Single table, dr 20, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1036
+verdict = "agree"
+note = "p.375 Single table, dr 20, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 1037
+verdict = "agree"
+note = "p.375 Single table, dr 20, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1038
+verdict = "agree"
+note = "p.375 Single table, dr 20, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1039
+verdict = "agree"
+note = "p.375 Single table, dr 25, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1040
+verdict = "agree"
+note = "p.375 Single table, dr 25, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 1041
+verdict = "agree"
+note = "p.375 Single table, dr 25, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1042
+verdict = "agree"
+note = "p.375 Single table, dr 25, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1043
+verdict = "agree"
+note = "p.375 Single table, dr 30, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1044
+verdict = "agree"
+note = "p.375 Single table, dr 30, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 1045
+verdict = "agree"
+note = "p.375 Single table, dr 30, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1046
+verdict = "agree"
+note = "p.375 Single table, dr 30, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1047
+verdict = "agree"
+note = "p.375 Single table, dr 35, dr Tolerance (0 to minus): page reads 0.012 mm."
+
+[[row]]
+id = 1048
+verdict = "agree"
+note = "p.375 Single table, dr 35, D Tolerance (0 to minus): page reads 0.019 mm."
+
+[[row]]
+id = 1049
+verdict = "agree"
+note = "p.375 Single table, dr 35, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1050
+verdict = "agree"
+note = "p.375 Single table, dr 35, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1051
+verdict = "agree"
+note = "p.375 Single table, dr 40, dr Tolerance (0 to minus): page reads 0.012 mm."
+
+[[row]]
+id = 1052
+verdict = "agree"
+note = "p.375 Single table, dr 40, D Tolerance (0 to minus): page reads 0.019 mm."
+
+[[row]]
+id = 1053
+verdict = "agree"
+note = "p.375 Single table, dr 40, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1054
+verdict = "agree"
+note = "p.375 Single table, dr 40, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1055
+verdict = "agree"
+note = "p.375 Single table, dr 50, dr Tolerance (0 to minus): page reads 0.012 mm."
+
+[[row]]
+id = 1056
+verdict = "agree"
+note = "p.375 Single table, dr 50, D Tolerance (0 to minus): page reads 0.019 mm."
+
+[[row]]
+id = 1057
+verdict = "agree"
+note = "p.375 Single table, dr 50, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1058
+verdict = "agree"
+note = "p.375 Single table, dr 50, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1059
+verdict = "agree"
+note = "p.375 Double table, dr 3, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1060
+verdict = "agree"
+note = "p.375 Double table, dr 3, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1061
+verdict = "agree"
+note = "p.375 Double table, dr 3, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1062
+verdict = "agree"
+note = "p.375 Double table, dr 4, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1063
+verdict = "agree"
+note = "p.375 Double table, dr 4, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1064
+verdict = "agree"
+note = "p.375 Double table, dr 4, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1065
+verdict = "agree"
+note = "p.375 Double table, dr 5, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1066
+verdict = "agree"
+note = "p.375 Double table, dr 5, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1067
+verdict = "agree"
+note = "p.375 Double table, dr 5, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1068
+verdict = "agree"
+note = "p.375 Double table, dr 5, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1069
+verdict = "agree"
+note = "p.375 Double table, dr 6, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1070
+verdict = "agree"
+note = "p.375 Double table, dr 6, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1071
+verdict = "agree"
+note = "p.375 Double table, dr 6, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1072
+verdict = "agree"
+note = "p.375 Double table, dr 6, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1073
+verdict = "agree"
+note = "p.375 Double table, dr 8, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1074
+verdict = "agree"
+note = "p.375 Double table, dr 8, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1075
+verdict = "agree"
+note = "p.375 Double table, dr 8, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1076
+verdict = "agree"
+note = "p.375 Double table, dr 8, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1077
+verdict = "agree"
+note = "p.375 Double table, dr 10, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1078
+verdict = "agree"
+note = "p.375 Double table, dr 10, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 1079
+verdict = "agree"
+note = "p.375 Double table, dr 10, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1080
+verdict = "agree"
+note = "p.375 Double table, dr 10, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1081
+verdict = "agree"
+note = "p.375 Double table, dr 12, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1082
+verdict = "agree"
+note = "p.375 Double table, dr 12, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 1083
+verdict = "agree"
+note = "p.375 Double table, dr 12, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1084
+verdict = "agree"
+note = "p.375 Double table, dr 12, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1085
+verdict = "agree"
+note = "p.375 Double table, dr 13, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1086
+verdict = "agree"
+note = "p.375 Double table, dr 13, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 1087
+verdict = "agree"
+note = "p.375 Double table, dr 13, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1088
+verdict = "agree"
+note = "p.375 Double table, dr 13, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1089
+verdict = "agree"
+note = "p.375 Double table, dr 16, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1090
+verdict = "agree"
+note = "p.375 Double table, dr 16, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 1091
+verdict = "agree"
+note = "p.375 Double table, dr 16, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1092
+verdict = "agree"
+note = "p.375 Double table, dr 16, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1093
+verdict = "agree"
+note = "p.375 Double table, dr 20, dr Tolerance (0 to minus): page reads 0.012 mm."
+
+[[row]]
+id = 1094
+verdict = "agree"
+note = "p.375 Double table, dr 20, D Tolerance (0 to minus): page reads 0.019 mm."
+
+[[row]]
+id = 1095
+verdict = "agree"
+note = "p.375 Double table, dr 20, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1096
+verdict = "agree"
+note = "p.375 Double table, dr 20, B Tolerance (0 to minus): page reads 0.6 mm."
+
+[[row]]
+id = 1097
+verdict = "agree"
+note = "p.375 Double table, dr 25, dr Tolerance (0 to minus): page reads 0.012 mm."
+
+[[row]]
+id = 1098
+verdict = "agree"
+note = "p.375 Double table, dr 25, D Tolerance (0 to minus): page reads 0.019 mm."
+
+[[row]]
+id = 1099
+verdict = "agree"
+note = "p.375 Double table, dr 25, L Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1100
+verdict = "agree"
+note = "p.375 Double table, dr 25, B Tolerance (0 to minus): page reads 0.6 mm."
+
+[[row]]
+id = 1101
+verdict = "agree"
+note = "p.375 Double table, dr 30, dr Tolerance (0 to minus): page reads 0.012 mm."
+
+[[row]]
+id = 1102
+verdict = "agree"
+note = "p.375 Double table, dr 30, D Tolerance (0 to minus): page reads 0.019 mm."
+
+[[row]]
+id = 1103
+verdict = "agree"
+note = "p.375 Double table, dr 30, L Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1104
+verdict = "agree"
+note = "p.375 Double table, dr 30, B Tolerance (0 to minus): page reads 0.6 mm."
+
+[[row]]
+id = 1105
+verdict = "agree"
+note = "p.375 Double table, dr 35, dr Tolerance (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1106
+verdict = "agree"
+note = "p.375 Double table, dr 35, D Tolerance (0 to minus): page reads 0.022 mm."
+
+[[row]]
+id = 1107
+verdict = "agree"
+note = "p.375 Double table, dr 35, L Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1108
+verdict = "agree"
+note = "p.375 Double table, dr 35, B Tolerance (0 to minus): page reads 0.6 mm."
+
+[[row]]
+id = 1109
+verdict = "agree"
+note = "p.375 Double table, dr 40, dr Tolerance (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1110
+verdict = "agree"
+note = "p.375 Double table, dr 40, D Tolerance (0 to minus): page reads 0.022 mm."
+
+[[row]]
+id = 1111
+verdict = "agree"
+note = "p.375 Double table, dr 40, L Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1112
+verdict = "agree"
+note = "p.375 Double table, dr 40, B Tolerance (0 to minus): page reads 0.6 mm."
+
+[[row]]
+id = 1113
+verdict = "agree"
+note = "p.375 Double table, dr 50, dr Tolerance (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1114
+verdict = "agree"
+note = "p.375 Double table, dr 50, D Tolerance (0 to minus): page reads 0.022 mm."
+
+[[row]]
+id = 1115
+verdict = "agree"
+note = "p.375 Double table, dr 50, L Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1116
+verdict = "agree"
+note = "p.375 Double table, dr 50, B Tolerance (0 to minus): page reads 0.6 mm."
+
+[[row]]
+id = 1117
+verdict = "agree"
+note = "p.375 Single table, dr 3, C (Dynamic) N: page reads 69 N."
+
+[[row]]
+id = 1118
+verdict = "agree"
+note = "p.375 Single table, dr 3, Co (Static) N: page reads 105 N."
+
+[[row]]
+id = 1119
+verdict = "agree"
+note = "p.375 Single table, dr 4, C (Dynamic) N: page reads 88 N."
+
+[[row]]
+id = 1120
+verdict = "agree"
+note = "p.375 Single table, dr 4, Co (Static) N: page reads 127 N."
+
+[[row]]
+id = 1121
+verdict = "agree"
+note = "p.375 Single table, dr 5, C (Dynamic) N: page reads 167 N."
+
+[[row]]
+id = 1122
+verdict = "agree"
+note = "p.375 Single table, dr 5, Co (Static) N: page reads 206 N."
+
+[[row]]
+id = 1123
+verdict = "agree"
+note = "p.375 Single table, dr 6, C (Dynamic) N: page reads 206 N."
+
+[[row]]
+id = 1124
+verdict = "agree"
+note = "p.375 Single table, dr 6, Co (Static) N: page reads 265 N."
+
+[[row]]
+id = 1125
+verdict = "agree"
+note = "p.375 Single table, dr 8, C (Dynamic) N: page reads 265 N."
+
+[[row]]
+id = 1126
+verdict = "agree"
+note = "p.375 Single table, dr 8, Co (Static) N: page reads 380 N."
+
+[[row]]
+id = 1127
+verdict = "agree"
+note = "p.375 Single table, dr 10, C (Dynamic) N: page reads 372 N."
+
+[[row]]
+id = 1128
+verdict = "agree"
+note = "p.375 Single table, dr 10, Co (Static) N: page reads 549 N."
+
+[[row]]
+id = 1129
+verdict = "agree"
+note = "p.375 Single table, dr 12, C (Dynamic) N: page reads 412 N."
+
+[[row]]
+id = 1130
+verdict = "agree"
+note = "p.375 Single table, dr 12, Co (Static) N: page reads 598 N."
+
+[[row]]
+id = 1131
+verdict = "agree"
+note = "p.375 Single table, dr 13, C (Dynamic) N: page reads 510 N."
+
+[[row]]
+id = 1132
+verdict = "agree"
+note = "p.375 Single table, dr 13, Co (Static) N: page reads 784 N."
+
+[[row]]
+id = 1133
+verdict = "agree"
+note = "p.375 Single table, dr 16, C (Dynamic) N: page reads 775 N."
+
+[[row]]
+id = 1134
+verdict = "agree"
+note = "p.375 Single table, dr 16, Co (Static) N: page reads 1180 N."
+
+[[row]]
+id = 1135
+verdict = "agree"
+note = "p.375 Single table, dr 20, C (Dynamic) N: page reads 882 N."
+
+[[row]]
+id = 1136
+verdict = "agree"
+note = "p.375 Single table, dr 20, Co (Static) N: page reads 1370 N."
+
+[[row]]
+id = 1137
+verdict = "agree"
+note = "p.375 Single table, dr 25, C (Dynamic) N: page reads 980 N."
+
+[[row]]
+id = 1138
+verdict = "agree"
+note = "p.375 Single table, dr 25, Co (Static) N: page reads 1570 N."
+
+[[row]]
+id = 1139
+verdict = "agree"
+note = "p.375 Single table, dr 30, C (Dynamic) N: page reads 1570 N."
+
+[[row]]
+id = 1140
+verdict = "agree"
+note = "p.375 Single table, dr 30, Co (Static) N: page reads 2740 N."
+
+[[row]]
+id = 1141
+verdict = "agree"
+note = "p.375 Single table, dr 35, C (Dynamic) N: page reads 1670 N."
+
+[[row]]
+id = 1142
+verdict = "agree"
+note = "p.375 Single table, dr 35, Co (Static) N: page reads 3140 N."
+
+[[row]]
+id = 1143
+verdict = "agree"
+note = "p.375 Single table, dr 40, C (Dynamic) N: page reads 2160 N."
+
+[[row]]
+id = 1144
+verdict = "agree"
+note = "p.375 Single table, dr 40, Co (Static) N: page reads 4020 N."
+
+[[row]]
+id = 1145
+verdict = "agree"
+note = "p.375 Single table, dr 50, C (Dynamic) N: page reads 3820 N."
+
+[[row]]
+id = 1146
+verdict = "agree"
+note = "p.375 Single table, dr 50, Co (Static) N: page reads 7940 N."
+
+[[row]]
+id = 1147
+verdict = "agree"
+note = "p.375 Double table, dr 3, C (Dynamic) N: page reads 138 N."
+
+[[row]]
+id = 1148
+verdict = "agree"
+note = "p.375 Double table, dr 3, Co (Static) N: page reads 210 N."
+
+[[row]]
+id = 1149
+verdict = "agree"
+note = "p.375 Double table, dr 3, Allowable Static Moment: page reads 0.51 N m."
+
+[[row]]
+id = 1150
+verdict = "agree"
+note = "p.375 Double table, dr 4, C (Dynamic) N: page reads 176 N."
+
+[[row]]
+id = 1151
+verdict = "agree"
+note = "p.375 Double table, dr 4, Co (Static) N: page reads 254 N."
+
+[[row]]
+id = 1152
+verdict = "agree"
+note = "p.375 Double table, dr 4, Allowable Static Moment: page reads 0.63 N m."
+
+[[row]]
+id = 1153
+verdict = "agree"
+note = "p.375 Double table, dr 5, C (Dynamic) N: page reads 263 N."
+
+[[row]]
+id = 1154
+verdict = "agree"
+note = "p.375 Double table, dr 5, Co (Static) N: page reads 412 N."
+
+[[row]]
+id = 1155
+verdict = "agree"
+note = "p.375 Double table, dr 5, Allowable Static Moment: page reads 1.38 N m."
+
+[[row]]
+id = 1156
+verdict = "agree"
+note = "p.375 Double table, dr 6, C (Dynamic) N: page reads 324 N."
+
+[[row]]
+id = 1157
+verdict = "agree"
+note = "p.375 Double table, dr 6, Co (Static) N: page reads 529 N."
+
+[[row]]
+id = 1158
+verdict = "agree"
+note = "p.375 Double table, dr 6, Allowable Static Moment: page reads 2.18 N m."
+
+[[row]]
+id = 1159
+verdict = "agree"
+note = "p.375 Double table, dr 8, C (Dynamic) N: page reads 431 N."
+
+[[row]]
+id = 1160
+verdict = "agree"
+note = "p.375 Double table, dr 8, Co (Static) N: page reads 784 N."
+
+[[row]]
+id = 1161
+verdict = "agree"
+note = "p.375 Double table, dr 8, Allowable Static Moment: page reads 4.31 N m."
+
+[[row]]
+id = 1162
+verdict = "agree"
+note = "p.375 Double table, dr 10, C (Dynamic) N: page reads 588 N."
+
+[[row]]
+id = 1163
+verdict = "agree"
+note = "p.375 Double table, dr 10, Co (Static) N: page reads 1100 N."
+
+[[row]]
+id = 1164
+verdict = "agree"
+note = "p.375 Double table, dr 10, Allowable Static Moment: page reads 7.24 N m."
+
+[[row]]
+id = 1165
+verdict = "agree"
+note = "p.375 Double table, dr 12, C (Dynamic) N: page reads 657 N."
+
+[[row]]
+id = 1166
+verdict = "agree"
+note = "p.375 Double table, dr 12, Co (Static) N: page reads 1200 N."
+
+[[row]]
+id = 1167
+verdict = "agree"
+note = "p.375 Double table, dr 12, Allowable Static Moment: page reads 10.9 N m."
+
+[[row]]
+id = 1168
+verdict = "agree"
+note = "p.375 Double table, dr 13, C (Dynamic) N: page reads 813 N."
+
+[[row]]
+id = 1169
+verdict = "agree"
+note = "p.375 Double table, dr 13, Co (Static) N: page reads 1570 N."
+
+[[row]]
+id = 1170
+verdict = "agree"
+note = "p.375 Double table, dr 13, Allowable Static Moment: page reads 11.6 N m."
+
+[[row]]
+id = 1171
+verdict = "agree"
+note = "p.375 Double table, dr 16, C (Dynamic) N: page reads 1230 N."
+
+[[row]]
+id = 1172
+verdict = "agree"
+note = "p.375 Double table, dr 16, Co (Static) N: page reads 2350 N."
+
+[[row]]
+id = 1173
+verdict = "agree"
+note = "p.375 Double table, dr 16, Allowable Static Moment: page reads 19.7 N m."
+
+[[row]]
+id = 1174
+verdict = "agree"
+note = "p.375 Double table, dr 20, C (Dynamic) N: page reads 1400 N."
+
+[[row]]
+id = 1175
+verdict = "agree"
+note = "p.375 Double table, dr 20, Co (Static) N: page reads 2740 N."
+
+[[row]]
+id = 1176
+verdict = "agree"
+note = "p.375 Double table, dr 20, Allowable Static Moment: page reads 26.8 N m."
+
+[[row]]
+id = 1177
+verdict = "agree"
+note = "p.375 Double table, dr 25, C (Dynamic) N: page reads 1560 N."
+
+[[row]]
+id = 1178
+verdict = "agree"
+note = "p.375 Double table, dr 25, Co (Static) N: page reads 3140 N."
+
+[[row]]
+id = 1179
+verdict = "agree"
+note = "p.375 Double table, dr 25, Allowable Static Moment: page reads 43.4 N m."
+
+[[row]]
+id = 1180
+verdict = "agree"
+note = "p.375 Double table, dr 30, C (Dynamic) N: page reads 2490 N."
+
+[[row]]
+id = 1181
+verdict = "agree"
+note = "p.375 Double table, dr 30, Co (Static) N: page reads 5490 N."
+
+[[row]]
+id = 1182
+verdict = "agree"
+note = "p.375 Double table, dr 30, Allowable Static Moment: page reads 82.8 N m."
+
+[[row]]
+id = 1183
+verdict = "agree"
+note = "p.375 Double table, dr 35, C (Dynamic) N: page reads 2650 N."
+
+[[row]]
+id = 1184
+verdict = "agree"
+note = "p.375 Double table, dr 35, Co (Static) N: page reads 6270 N."
+
+[[row]]
+id = 1185
+verdict = "agree"
+note = "p.375 Double table, dr 35, Allowable Static Moment: page reads 110 N m."
+
+[[row]]
+id = 1186
+verdict = "agree"
+note = "p.375 Double table, dr 40, C (Dynamic) N: page reads 3430 N."
+
+[[row]]
+id = 1187
+verdict = "agree"
+note = "p.375 Double table, dr 40, Co (Static) N: page reads 8040 N."
+
+[[row]]
+id = 1188
+verdict = "agree"
+note = "p.375 Double table, dr 40, Allowable Static Moment: page reads 147 N m."
+
+[[row]]
+id = 1189
+verdict = "agree"
+note = "p.375 Double table, dr 50, C (Dynamic) N: page reads 6080 N."
+
+[[row]]
+id = 1190
+verdict = "agree"
+note = "p.375 Double table, dr 50, Co (Static) N: page reads 15900 N."
+
+[[row]]
+id = 1191
+verdict = "agree"
+note = "p.375 Double table, dr 50, Allowable Static Moment: page reads 397 N m."
+
+[[row]]
+id = 1192
+verdict = "agree"
+note = "p.375 Single table, dr 3, Eccentricity: page reads 0.008 mm."
+
+[[row]]
+id = 1193
+verdict = "agree"
+note = "p.375 Single table, dr 3, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1194
+verdict = "agree"
+note = "p.375 Single table, dr 4, Eccentricity: page reads 0.008 mm."
+
+[[row]]
+id = 1195
+verdict = "agree"
+note = "p.375 Single table, dr 4, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1196
+verdict = "agree"
+note = "p.375 Single table, dr 5, Eccentricity: page reads 0.008 mm."
+
+[[row]]
+id = 1197
+verdict = "agree"
+note = "p.375 Single table, dr 5, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1198
+verdict = "agree"
+note = "p.375 Single table, dr 6, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1199
+verdict = "agree"
+note = "p.375 Single table, dr 6, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1200
+verdict = "agree"
+note = "p.375 Single table, dr 8, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1201
+verdict = "agree"
+note = "p.375 Single table, dr 8, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1202
+verdict = "agree"
+note = "p.375 Single table, dr 10, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1203
+verdict = "agree"
+note = "p.375 Single table, dr 10, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1204
+verdict = "agree"
+note = "p.375 Single table, dr 12, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1205
+verdict = "agree"
+note = "p.375 Single table, dr 12, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1206
+verdict = "agree"
+note = "p.375 Single table, dr 13, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1207
+verdict = "agree"
+note = "p.375 Single table, dr 13, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1208
+verdict = "agree"
+note = "p.375 Single table, dr 16, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1209
+verdict = "agree"
+note = "p.375 Single table, dr 16, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1210
+verdict = "agree"
+note = "p.375 Single table, dr 20, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1211
+verdict = "agree"
+note = "p.375 Single table, dr 20, Rows of Balls: page reads 5."
+
+[[row]]
+id = 1212
+verdict = "agree"
+note = "p.375 Single table, dr 25, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1213
+verdict = "agree"
+note = "p.375 Single table, dr 25, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1214
+verdict = "agree"
+note = "p.375 Single table, dr 30, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1215
+verdict = "agree"
+note = "p.375 Single table, dr 30, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1216
+verdict = "agree"
+note = "p.375 Single table, dr 35, Eccentricity: page reads 0.02 mm."
+
+[[row]]
+id = 1217
+verdict = "agree"
+note = "p.375 Single table, dr 35, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1218
+verdict = "agree"
+note = "p.375 Single table, dr 40, Eccentricity: page reads 0.02 mm."
+
+[[row]]
+id = 1219
+verdict = "agree"
+note = "p.375 Single table, dr 40, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1220
+verdict = "agree"
+note = "p.375 Single table, dr 50, Eccentricity: page reads 0.02 mm."
+
+[[row]]
+id = 1221
+verdict = "agree"
+note = "p.375 Single table, dr 50, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1222
+verdict = "agree"
+note = "p.375 Double table, dr 3, Eccentricity: page reads 0.01 mm."
+
+[[row]]
+id = 1223
+verdict = "agree"
+note = "p.375 Double table, dr 3, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1224
+verdict = "agree"
+note = "p.375 Double table, dr 4, Eccentricity: page reads 0.01 mm."
+
+[[row]]
+id = 1225
+verdict = "agree"
+note = "p.375 Double table, dr 4, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1226
+verdict = "agree"
+note = "p.375 Double table, dr 5, Eccentricity: page reads 0.01 mm."
+
+[[row]]
+id = 1227
+verdict = "agree"
+note = "p.375 Double table, dr 5, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1228
+verdict = "agree"
+note = "p.375 Double table, dr 6, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1229
+verdict = "agree"
+note = "p.375 Double table, dr 6, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1230
+verdict = "agree"
+note = "p.375 Double table, dr 8, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1231
+verdict = "agree"
+note = "p.375 Double table, dr 8, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1232
+verdict = "agree"
+note = "p.375 Double table, dr 10, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1233
+verdict = "agree"
+note = "p.375 Double table, dr 10, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1234
+verdict = "agree"
+note = "p.375 Double table, dr 12, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1235
+verdict = "agree"
+note = "p.375 Double table, dr 12, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1236
+verdict = "agree"
+note = "p.375 Double table, dr 13, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1237
+verdict = "agree"
+note = "p.375 Double table, dr 13, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1238
+verdict = "agree"
+note = "p.375 Double table, dr 16, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1239
+verdict = "agree"
+note = "p.375 Double table, dr 16, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1240
+verdict = "agree"
+note = "p.375 Double table, dr 20, Eccentricity: page reads 0.02 mm."
+
+[[row]]
+id = 1241
+verdict = "agree"
+note = "p.375 Double table, dr 20, Rows of Balls: page reads 5."
+
+[[row]]
+id = 1242
+verdict = "agree"
+note = "p.375 Double table, dr 25, Eccentricity: page reads 0.02 mm."
+
+[[row]]
+id = 1243
+verdict = "agree"
+note = "p.375 Double table, dr 25, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1244
+verdict = "agree"
+note = "p.375 Double table, dr 30, Eccentricity: page reads 0.02 mm."
+
+[[row]]
+id = 1245
+verdict = "agree"
+note = "p.375 Double table, dr 30, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1246
+verdict = "agree"
+note = "p.375 Double table, dr 35, Eccentricity: page reads 0.025 mm."
+
+[[row]]
+id = 1247
+verdict = "agree"
+note = "p.375 Double table, dr 35, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1248
+verdict = "agree"
+note = "p.375 Double table, dr 40, Eccentricity: page reads 0.025 mm."
+
+[[row]]
+id = 1249
+verdict = "agree"
+note = "p.375 Double table, dr 40, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1250
+verdict = "agree"
+note = "p.375 Double table, dr 50, Eccentricity: page reads 0.025 mm."
+
+[[row]]
+id = 1251
+verdict = "agree"
+note = "p.375 Double table, dr 50, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1252
+verdict = "agree"
+note = "p.375 type table, LMU, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1253
+verdict = "agree"
+note = "p.375 type table, LMU, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1254
+verdict = "agree"
+note = "p.375 type table, LMU, Balls Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1255
+verdict = "agree"
+note = "p.375 type table, LMU, Retainer Material: page reads Plastic (Duracon M90 equivalent)."
+
+[[row]]
+id = 1256
+verdict = "agree"
+note = "p.375 type table, LMU, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1257
+verdict = "agree"
+note = "p.375 type table, LMU, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1258
+verdict = "agree"
+note = "p.375 type table, LMU, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1259
+verdict = "agree"
+note = "p.375 type table, LMU, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1260
+verdict = "agree"
+note = "p.375 type table, LMU, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1261
+verdict = "agree"
+note = "p.375 type table, LMUW, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1262
+verdict = "agree"
+note = "p.375 type table, LMUW, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1263
+verdict = "agree"
+note = "p.375 type table, LMUW, Balls Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1264
+verdict = "agree"
+note = "p.375 type table, LMUW, Retainer Material: page reads Plastic (Duracon M90 equivalent)."
+
+[[row]]
+id = 1265
+verdict = "agree"
+note = "p.375 type table, LMUW, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1266
+verdict = "agree"
+note = "p.375 type table, LMUW, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1267
+verdict = "agree"
+note = "p.375 type table, LMUW, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1268
+verdict = "agree"
+note = "p.375 type table, LMUW, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1269
+verdict = "agree"
+note = "p.375 type table, LMUW, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1270
+verdict = "agree"
+note = "p.375 type table, SLMU, Outer Cylinder Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1271
+verdict = "agree"
+note = "p.375 type table, SLMU, Hardness (HRC min.): page reads 56."
+
+[[row]]
+id = 1272
+verdict = "agree"
+note = "p.375 type table, SLMU, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1273
+verdict = "agree"
+note = "p.375 type table, SLMU, Retainer Material: page reads Plastic (Duracon M90 equivalent)."
+
+[[row]]
+id = 1274
+verdict = "agree"
+note = "p.375 type table, SLMU, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1275
+verdict = "agree"
+note = "p.375 type table, SLMU, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1276
+verdict = "agree"
+note = "p.375 type table, SLMU, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1277
+verdict = "agree"
+note = "p.375 type table, SLMU, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1278
+verdict = "agree"
+note = "p.375 type table, SLMU, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1279
+verdict = "agree"
+note = "p.375 type table, SLMUW, Outer Cylinder Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1280
+verdict = "agree"
+note = "p.375 type table, SLMUW, Hardness (HRC min.): page reads 56."
+
+[[row]]
+id = 1281
+verdict = "agree"
+note = "p.375 type table, SLMUW, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1282
+verdict = "agree"
+note = "p.375 type table, SLMUW, Retainer Material: page reads Plastic (Duracon M90 equivalent)."
+
+[[row]]
+id = 1283
+verdict = "agree"
+note = "p.375 type table, SLMUW, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1284
+verdict = "agree"
+note = "p.375 type table, SLMUW, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1285
+verdict = "agree"
+note = "p.375 type table, SLMUW, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1286
+verdict = "agree"
+note = "p.375 type table, SLMUW, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1287
+verdict = "agree"
+note = "p.375 type table, SLMUW, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1288
+verdict = "agree"
+note = "p.375 type table, LMU-N, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1289
+verdict = "agree"
+note = "p.375 type table, LMU-N, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1290
+verdict = "agree"
+note = "p.375 type table, LMU-N, Balls Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1291
+verdict = "agree"
+note = "p.375 type table, LMU-N, Retainer Material: page reads Plastic (Duracon M90 equivalent)."
+
+[[row]]
+id = 1292
+verdict = "agree"
+note = "p.375 type table, LMU-N, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1293
+verdict = "agree"
+note = "p.375 type table, LMU-N, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1294
+verdict = "agree"
+note = "p.375 type table, LMU-N, Accessories, seal material: page reads no seal for this type."
+
+[[row]]
+id = 1295
+verdict = "agree"
+note = "p.375 type table, LMUF-N, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1296
+verdict = "agree"
+note = "p.375 type table, LMUF-N, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1297
+verdict = "agree"
+note = "p.375 type table, LMUF-N, Balls Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1298
+verdict = "agree"
+note = "p.375 type table, LMUF-N, Retainer Material: page reads Stainless steel (JIS SUS)."
+
+[[row]]
+id = 1299
+verdict = "agree"
+note = "p.375 type table, LMUF-N, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1300
+verdict = "agree"
+note = "p.375 type table, LMUF-N, Ambient Operating Temp., upper: page reads 110 C."
+
+[[row]]
+id = 1301
+verdict = "agree"
+note = "p.375 type table, LMUF-N, Accessories, seal material: page reads no seal for this type."
+
+[[row]]
+id = 1302
+verdict = "agree"
+note = "p.375 type table, LMUF, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1303
+verdict = "agree"
+note = "p.375 type table, LMUF, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1304
+verdict = "agree"
+note = "p.375 type table, LMUF, Balls Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1305
+verdict = "agree"
+note = "p.375 type table, LMUF, Retainer Material: page reads Stainless steel (JIS SUS)."
+
+[[row]]
+id = 1306
+verdict = "agree"
+note = "p.375 type table, LMUF, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1307
+verdict = "agree"
+note = "p.375 type table, LMUF, Ambient Operating Temp., upper: page reads 110 C."
+
+[[row]]
+id = 1308
+verdict = "agree"
+note = "p.375 type table, LMUF, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1309
+verdict = "agree"
+note = "p.375 type table, LMUF, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1310
+verdict = "agree"
+note = "p.375 type table, LMUF, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1311
+verdict = "agree"
+note = "p.375 type table, LMUW-N, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1312
+verdict = "agree"
+note = "p.375 type table, LMUW-N, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1313
+verdict = "agree"
+note = "p.375 type table, LMUW-N, Balls Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1314
+verdict = "agree"
+note = "p.375 type table, LMUW-N, Retainer Material: page reads Plastic (Duracon M90 equivalent)."
+
+[[row]]
+id = 1315
+verdict = "agree"
+note = "p.375 type table, LMUW-N, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1316
+verdict = "agree"
+note = "p.375 type table, LMUW-N, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1317
+verdict = "agree"
+note = "p.375 type table, LMUW-N, Accessories, seal material: page reads no seal for this type."
+
+[[row]]
+id = 1318
+verdict = "agree"
+note = "p.375 type table, LMUWF, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1319
+verdict = "agree"
+note = "p.375 type table, LMUWF, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1320
+verdict = "agree"
+note = "p.375 type table, LMUWF, Balls Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1321
+verdict = "agree"
+note = "p.375 type table, LMUWF, Retainer Material: page reads Stainless steel (JIS SUS)."
+
+[[row]]
+id = 1322
+verdict = "agree"
+note = "p.375 type table, LMUWF, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1323
+verdict = "agree"
+note = "p.375 type table, LMUWF, Ambient Operating Temp., upper: page reads 110 C."
+
+[[row]]
+id = 1324
+verdict = "agree"
+note = "p.375 type table, LMUWF, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1325
+verdict = "agree"
+note = "p.375 type table, LMUWF, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1326
+verdict = "agree"
+note = "p.375 type table, LMUWF, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1327
+verdict = "agree"
+note = "p.375 type table, SLMUS, Outer Cylinder Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1328
+verdict = "agree"
+note = "p.375 type table, SLMUS, Hardness (HRC min.): page reads 56."
+
+[[row]]
+id = 1329
+verdict = "agree"
+note = "p.375 type table, SLMUS, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1330
+verdict = "agree"
+note = "p.375 type table, SLMUS, Retainer Material: page reads Stainless steel (JIS SUS)."
+
+[[row]]
+id = 1331
+verdict = "agree"
+note = "p.375 type table, SLMUS, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1332
+verdict = "agree"
+note = "p.375 type table, SLMUS, Ambient Operating Temp., upper: page reads 120 C."
+
+[[row]]
+id = 1333
+verdict = "agree"
+note = "p.375 type table, SLMUS, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1334
+verdict = "agree"
+note = "p.375 type table, SLMUS, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1335
+verdict = "agree"
+note = "p.375 type table, SLMUS, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1336
+verdict = "agree"
+note = "p.375 type table, SLMUWS, Outer Cylinder Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1337
+verdict = "agree"
+note = "p.375 type table, SLMUWS, Hardness (HRC min.): page reads 56."
+
+[[row]]
+id = 1338
+verdict = "agree"
+note = "p.375 type table, SLMUWS, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1339
+verdict = "agree"
+note = "p.375 type table, SLMUWS, Retainer Material: page reads Stainless steel (JIS SUS)."
+
+[[row]]
+id = 1340
+verdict = "agree"
+note = "p.375 type table, SLMUWS, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1341
+verdict = "agree"
+note = "p.375 type table, SLMUWS, Ambient Operating Temp., upper: page reads 120 C."
+
+[[row]]
+id = 1342
+verdict = "agree"
+note = "p.375 type table, SLMUWS, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1343
+verdict = "agree"
+note = "p.375 type table, SLMUWS, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1344
+verdict = "agree"
+note = "p.375 type table, SLMUWS, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1345
+verdict = "agree"
+note = "p.375 type table, LMUM, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1346
+verdict = "agree"
+note = "p.375 type table, LMUM, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1347
+verdict = "agree"
+note = "p.375 type table, LMUM, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1348
+verdict = "agree"
+note = "p.375 type table, LMUM, Retainer Material: page reads Plastic (Duracon M9 equivalent)."
+
+[[row]]
+id = 1349
+verdict = "agree"
+note = "p.375 type table, LMUM, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1350
+verdict = "agree"
+note = "p.375 type table, LMUM, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1351
+verdict = "agree"
+note = "p.375 type table, LMUM, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1352
+verdict = "agree"
+note = "p.375 type table, LMUM, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1353
+verdict = "agree"
+note = "p.375 type table, LMUM, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1354
+verdict = "agree"
+note = "p.375 type table, LMUMF, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1355
+verdict = "agree"
+note = "p.375 type table, LMUMF, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1356
+verdict = "agree"
+note = "p.375 type table, LMUMF, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1357
+verdict = "agree"
+note = "p.375 type table, LMUMF, Retainer Material: page reads Stainless steel (JIS SUS)."
+
+[[row]]
+id = 1358
+verdict = "agree"
+note = "p.375 type table, LMUMF, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1359
+verdict = "agree"
+note = "p.375 type table, LMUMF, Ambient Operating Temp., upper: page reads 110 C."
+
+[[row]]
+id = 1360
+verdict = "agree"
+note = "p.375 type table, LMUMF, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1361
+verdict = "agree"
+note = "p.375 type table, LMUMF, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1362
+verdict = "agree"
+note = "p.375 type table, LMUMF, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1363
+verdict = "agree"
+note = "p.375 type table, LMUWM, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1364
+verdict = "agree"
+note = "p.375 type table, LMUWM, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1365
+verdict = "agree"
+note = "p.375 type table, LMUWM, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1366
+verdict = "agree"
+note = "p.375 type table, LMUWM, Retainer Material: page reads Plastic (Duracon M9 equivalent)."
+
+[[row]]
+id = 1367
+verdict = "agree"
+note = "p.375 type table, LMUWM, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1368
+verdict = "agree"
+note = "p.375 type table, LMUWM, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1369
+verdict = "agree"
+note = "p.375 type table, LMUWM, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1370
+verdict = "agree"
+note = "p.375 type table, LMUWM, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1371
+verdict = "agree"
+note = "p.375 type table, LMUWM, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1372
+verdict = "agree"
+note = "p.375 type table, LMUWMF, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1373
+verdict = "agree"
+note = "p.375 type table, LMUWMF, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1374
+verdict = "agree"
+note = "p.375 type table, LMUWMF, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1375
+verdict = "agree"
+note = "p.375 type table, LMUWMF, Retainer Material: page reads Stainless steel (JIS SUS)."
+
+[[row]]
+id = 1376
+verdict = "agree"
+note = "p.375 type table, LMUWMF, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1377
+verdict = "agree"
+note = "p.375 type table, LMUWMF, Ambient Operating Temp., upper: page reads 110 C."
+
+[[row]]
+id = 1378
+verdict = "agree"
+note = "p.375 type table, LMUWMF, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1379
+verdict = "agree"
+note = "p.375 type table, LMUWMF, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1380
+verdict = "agree"
+note = "p.375 type table, LMUWMF, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1381
+verdict = "agree"
+note = "p.375 type table, LMUM, Surface Treatment: page reads Electroless nickel plating."
+
+[[row]]
+id = 1382
+verdict = "agree"
+note = "p.375 type table, LMUMF, Surface Treatment: page reads Electroless nickel plating."
+
+[[row]]
+id = 1383
+verdict = "agree"
+note = "p.375 type table, LMUWM, Surface Treatment: page reads Electroless nickel plating."
+
+[[row]]
+id = 1384
+verdict = "agree"
+note = "p.375 type table, LMUWMF, Surface Treatment: page reads Electroless nickel plating."
+
+[[row]]
+id = 1385
+verdict = "agree"
+note = "p.375 Single table, dr 3, D Tolerance, Surface Treatment (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1386
+verdict = "agree"
+note = "p.375 Single table, dr 4, D Tolerance, Surface Treatment (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1387
+verdict = "agree"
+note = "p.375 Single table, dr 5, D Tolerance, Surface Treatment (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1388
+verdict = "agree"
+note = "p.375 Single table, dr 6, D Tolerance, Surface Treatment (0 to minus): page reads 0.018 mm."
+
+[[row]]
+id = 1389
+verdict = "agree"
+note = "p.375 Single table, dr 8, D Tolerance, Surface Treatment (0 to minus): page reads 0.018 mm."
+
+[[row]]
+id = 1390
+verdict = "agree"
+note = "p.375 Single table, dr 10, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 1391
+verdict = "agree"
+note = "p.375 Single table, dr 12, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 1392
+verdict = "agree"
+note = "p.375 Single table, dr 13, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 1393
+verdict = "agree"
+note = "p.375 Single table, dr 16, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 1394
+verdict = "agree"
+note = "p.375 Single table, dr 20, D Tolerance, Surface Treatment (0 to minus): page reads 0.025 mm."
+
+[[row]]
+id = 1395
+verdict = "agree"
+note = "p.375 Single table, dr 25, D Tolerance, Surface Treatment (0 to minus): page reads 0.025 mm."
+
+[[row]]
+id = 1396
+verdict = "agree"
+note = "p.375 Single table, dr 30, D Tolerance, Surface Treatment (0 to minus): page reads 0.025 mm."
+
+[[row]]
+id = 1397
+verdict = "agree"
+note = "p.375 Single table, dr 35, D Tolerance, Surface Treatment (0 to minus): page reads 0.03 mm."
+
+[[row]]
+id = 1398
+verdict = "agree"
+note = "p.375 Single table, dr 40, D Tolerance, Surface Treatment (0 to minus): page reads 0.03 mm."
+
+[[row]]
+id = 1399
+verdict = "agree"
+note = "p.375 Single table, dr 50, D Tolerance, Surface Treatment (0 to minus): page reads 0.03 mm."
+
+[[row]]
+id = 1400
+verdict = "agree"
+note = "p.375 Double table, dr 3, D Tolerance, Surface Treatment (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1401
+verdict = "agree"
+note = "p.375 Double table, dr 4, D Tolerance, Surface Treatment (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1402
+verdict = "agree"
+note = "p.375 Double table, dr 5, D Tolerance, Surface Treatment (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1403
+verdict = "agree"
+note = "p.375 Double table, dr 6, D Tolerance, Surface Treatment (0 to minus): page reads 0.018 mm."
+
+[[row]]
+id = 1404
+verdict = "agree"
+note = "p.375 Double table, dr 8, D Tolerance, Surface Treatment (0 to minus): page reads 0.018 mm."
+
+[[row]]
+id = 1405
+verdict = "agree"
+note = "p.375 Double table, dr 10, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 1406
+verdict = "agree"
+note = "p.375 Double table, dr 12, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 1407
+verdict = "agree"
+note = "p.375 Double table, dr 13, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 1408
+verdict = "agree"
+note = "p.375 Double table, dr 16, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 1409
+verdict = "agree"
+note = "p.375 Double table, dr 20, D Tolerance, Surface Treatment (0 to minus): page reads 0.025 mm."
+
+[[row]]
+id = 1410
+verdict = "agree"
+note = "p.375 Double table, dr 25, D Tolerance, Surface Treatment (0 to minus): page reads 0.025 mm."
+
+[[row]]
+id = 1411
+verdict = "agree"
+note = "p.375 Double table, dr 30, D Tolerance, Surface Treatment (0 to minus): page reads 0.025 mm."
+
+[[row]]
+id = 1412
+verdict = "agree"
+note = "p.375 Double table, dr 35, D Tolerance, Surface Treatment (0 to minus): page reads 0.03 mm."
+
+[[row]]
+id = 1413
+verdict = "agree"
+note = "p.375 Double table, dr 40, D Tolerance, Surface Treatment (0 to minus): page reads 0.03 mm."
+
+[[row]]
+id = 1414
+verdict = "agree"
+note = "p.375 Double table, dr 50, D Tolerance, Surface Treatment (0 to minus): page reads 0.03 mm."
+
+[[row]]
+id = 1415
+verdict = "agree"
+note = "p.375 type table, LMUR, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1416
+verdict = "agree"
+note = "p.375 type table, LMUR, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1417
+verdict = "agree"
+note = "p.375 type table, LMUR, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1418
+verdict = "agree"
+note = "p.375 type table, LMUR, Retainer Material: page reads Plastic (Duracon M9 equivalent)."
+
+[[row]]
+id = 1419
+verdict = "agree"
+note = "p.375 type table, LMUR, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1420
+verdict = "agree"
+note = "p.375 type table, LMUR, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1421
+verdict = "agree"
+note = "p.375 type table, LMUR, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1422
+verdict = "agree"
+note = "p.375 type table, LMUR, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1423
+verdict = "agree"
+note = "p.375 type table, LMUR, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1424
+verdict = "agree"
+note = "p.375 type table, LMUR, Surface Treatment: page reads Low temperature black chrome plating."
+
+[[row]]
+id = 1425
+verdict = "agree"
+note = "p.375 type table, LMUWR, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1426
+verdict = "agree"
+note = "p.375 type table, LMUWR, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1427
+verdict = "agree"
+note = "p.375 type table, LMUWR, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1428
+verdict = "agree"
+note = "p.375 type table, LMUWR, Retainer Material: page reads Plastic (Duracon M9 equivalent)."
+
+[[row]]
+id = 1429
+verdict = "agree"
+note = "p.375 type table, LMUWR, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1430
+verdict = "agree"
+note = "p.375 type table, LMUWR, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1431
+verdict = "agree"
+note = "p.375 type table, LMUWR, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1432
+verdict = "agree"
+note = "p.375 type table, LMUWR, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1433
+verdict = "agree"
+note = "p.375 type table, LMUWR, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1434
+verdict = "agree"
+note = "p.375 type table, LMUWR, Surface Treatment: page reads Low temperature black chrome plating."
+
+[[row]]
+id = 1435
+verdict = "agree"
+note = "p.374 black chrome table: Double LMUWR is printed for 5-30; p.375 prints dr 3 and 4 in the shared table, so the narrower range is the right one."
+
+[[row]]
+id = 1436
+verdict = "agree"
+note = "p.375 Single table, dr 5: recomputed (15 - 8)/2 - 1.1 = 2.4 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1437
+verdict = "agree"
+note = "p.375 Single table, dr 6: recomputed (19 - 11.3)/2 - 1.1 = 2.75 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1438
+verdict = "agree"
+note = "p.375 Single table, dr 8: recomputed (24 - 15.3)/2 - 1.1 = 3.25 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1439
+verdict = "agree"
+note = "p.375 Single table, dr 10: recomputed (29 - 19.4)/2 - 1.3 = 3.5 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1440
+verdict = "agree"
+note = "p.375 Single table, dr 12: recomputed (30 - 20.4)/2 - 1.3 = 3.5 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1441
+verdict = "corrected"
+note = "p.375 Single table, dr 13: recomputed (32 - 20.4)/2 - 1.3 = 4.5 mm; the drawing shows the grooves symmetric about the center. Was 3.7, derived from the wrong B."
+
+[[row]]
+id = 1442
+verdict = "agree"
+note = "p.375 Single table, dr 16: recomputed (37 - 23.3)/2 - 1.6 = 5.25 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1443
+verdict = "agree"
+note = "p.375 Single table, dr 20: recomputed (42 - 27.3)/2 - 1.6 = 5.75 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1444
+verdict = "agree"
+note = "p.375 Single table, dr 25: recomputed (59 - 37.3)/2 - 1.85 = 9 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1445
+verdict = "agree"
+note = "p.375 Single table, dr 30: recomputed (64 - 40.8)/2 - 1.85 = 9.75 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1446
+verdict = "agree"
+note = "p.375 Single table, dr 35: recomputed (70 - 45.3)/2 - 2.1 = 10.25 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1447
+verdict = "agree"
+note = "p.375 Single table, dr 40: recomputed (80 - 56.3)/2 - 2.1 = 9.75 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1448
+verdict = "agree"
+note = "p.375 Single table, dr 50: recomputed (100 - 68.8)/2 - 2.6 = 13 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1449
+verdict = "agree"
+note = "p.375 Double table, dr 5: recomputed (28 - 18.2)/2 - 1.1 = 3.8 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1450
+verdict = "agree"
+note = "p.375 Double table, dr 6: recomputed (35 - 24.8)/2 - 1.1 = 4 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1451
+verdict = "agree"
+note = "p.375 Double table, dr 8: recomputed (45 - 32.8)/2 - 1.1 = 5 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1452
+verdict = "agree"
+note = "p.375 Double table, dr 10: recomputed (55 - 41.4)/2 - 1.3 = 5.5 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1453
+verdict = "agree"
+note = "p.375 Double table, dr 12: recomputed (57 - 43.4)/2 - 1.3 = 5.5 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1454
+verdict = "agree"
+note = "p.375 Double table, dr 13: recomputed (61 - 43.4)/2 - 1.3 = 7.5 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1455
+verdict = "agree"
+note = "p.375 Double table, dr 16: recomputed (70 - 49.8)/2 - 1.6 = 8.5 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1456
+verdict = "agree"
+note = "p.375 Double table, dr 20: recomputed (80 - 57.8)/2 - 1.6 = 9.5 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1457
+verdict = "agree"
+note = "p.375 Double table, dr 25: recomputed (112 - 78.3)/2 - 1.85 = 15 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1458
+verdict = "agree"
+note = "p.375 Double table, dr 30: recomputed (123 - 85.3)/2 - 1.85 = 17 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1459
+verdict = "agree"
+note = "p.375 Double table, dr 35: recomputed (135 - 94.8)/2 - 2.1 = 18 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1460
+verdict = "agree"
+note = "p.375 Double table, dr 40: recomputed (151 - 116.8)/2 - 2.1 = 15 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1461
+verdict = "agree"
+note = "p.375 Double table, dr 50: recomputed (192 - 142.8)/2 - 2.6 = 22 mm; the drawing shows the grooves symmetric about the center."
+
+[[row]]
+id = 1462
+verdict = "agree"
+note = "p.374 short type table, dr 6, dr (bore): page reads 6 mm."
+
+[[row]]
+id = 1463
+verdict = "agree"
+note = "p.374 short type table, dr 6, D (outside of the sleeve): page reads 12 mm."
+
+[[row]]
+id = 1464
+verdict = "agree"
+note = "p.374 short type table, dr 6, L (overall length): page reads 16 mm."
+
+[[row]]
+id = 1465
+verdict = "agree"
+note = "p.374 short type table, dr 6, R (radius of the center groove): page reads 1 mm."
+
+[[row]]
+id = 1466
+verdict = "agree"
+note = "p.374 short type table, dr 6, f (depth of the center groove): page reads 0.3 mm."
+
+[[row]]
+id = 1467
+verdict = "agree"
+note = "p.374 short type table, dr 6, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 1468
+verdict = "agree"
+note = "p.374 short type table, dr 6, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1469
+verdict = "agree"
+note = "p.374 short type table, dr 6, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1470
+verdict = "agree"
+note = "p.374 short type table, dr 6, C (Dynamic) N: page reads 113 N."
+
+[[row]]
+id = 1471
+verdict = "agree"
+note = "p.374 short type table, dr 6, Co (Static) N: page reads 155 N."
+
+[[row]]
+id = 1472
+verdict = "agree"
+note = "p.374 short type table, dr 6, Mass: page reads 6.6 g."
+
+[[row]]
+id = 1473
+verdict = "agree"
+note = "p.374 short type table, dr 6, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1474
+verdict = "agree"
+note = "p.374 short type table, dr 6, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1475
+verdict = "agree"
+note = "p.374 short type table, dr 6, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1476
+verdict = "agree"
+note = "p.374 short type table, dr 8, dr (bore): page reads 8 mm."
+
+[[row]]
+id = 1477
+verdict = "agree"
+note = "p.374 short type table, dr 8, D (outside of the sleeve): page reads 15 mm."
+
+[[row]]
+id = 1478
+verdict = "agree"
+note = "p.374 short type table, dr 8, L (overall length): page reads 20 mm."
+
+[[row]]
+id = 1479
+verdict = "agree"
+note = "p.374 short type table, dr 8, R (radius of the center groove): page reads 1 mm."
+
+[[row]]
+id = 1480
+verdict = "agree"
+note = "p.374 short type table, dr 8, f (depth of the center groove): page reads 0.3 mm."
+
+[[row]]
+id = 1481
+verdict = "agree"
+note = "p.374 short type table, dr 8, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 1482
+verdict = "agree"
+note = "p.374 short type table, dr 8, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1483
+verdict = "agree"
+note = "p.374 short type table, dr 8, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1484
+verdict = "agree"
+note = "p.374 short type table, dr 8, C (Dynamic) N: page reads 155 N."
+
+[[row]]
+id = 1485
+verdict = "agree"
+note = "p.374 short type table, dr 8, Co (Static) N: page reads 226 N."
+
+[[row]]
+id = 1486
+verdict = "agree"
+note = "p.374 short type table, dr 8, Mass: page reads 14.7 g."
+
+[[row]]
+id = 1487
+verdict = "agree"
+note = "p.374 short type table, dr 8, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1488
+verdict = "agree"
+note = "p.374 short type table, dr 8, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1489
+verdict = "agree"
+note = "p.374 short type table, dr 8, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1490
+verdict = "agree"
+note = "p.374 short type table, dr 10, dr (bore): page reads 10 mm."
+
+[[row]]
+id = 1491
+verdict = "agree"
+note = "p.374 short type table, dr 10, D (outside of the sleeve): page reads 19 mm."
+
+[[row]]
+id = 1492
+verdict = "agree"
+note = "p.374 short type table, dr 10, L (overall length): page reads 25 mm."
+
+[[row]]
+id = 1493
+verdict = "agree"
+note = "p.374 short type table, dr 10, R (radius of the center groove): page reads 1.2 mm."
+
+[[row]]
+id = 1494
+verdict = "agree"
+note = "p.374 short type table, dr 10, f (depth of the center groove): page reads 0.4 mm."
+
+[[row]]
+id = 1495
+verdict = "agree"
+note = "p.374 short type table, dr 10, (r) (outer end round): page reads 0.4 mm."
+
+[[row]]
+id = 1496
+verdict = "agree"
+note = "p.374 short type table, dr 10, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1497
+verdict = "agree"
+note = "p.374 short type table, dr 10, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1498
+verdict = "agree"
+note = "p.374 short type table, dr 10, C (Dynamic) N: page reads 254 N."
+
+[[row]]
+id = 1499
+verdict = "agree"
+note = "p.374 short type table, dr 10, Co (Static) N: page reads 359 N."
+
+[[row]]
+id = 1500
+verdict = "agree"
+note = "p.374 short type table, dr 10, Mass: page reads 26.1 g."
+
+[[row]]
+id = 1501
+verdict = "agree"
+note = "p.374 short type table, dr 10, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1502
+verdict = "agree"
+note = "p.374 short type table, dr 10, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1503
+verdict = "agree"
+note = "p.374 short type table, dr 10, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1504
+verdict = "agree"
+note = "p.374 short type table, dr 12, dr (bore): page reads 12 mm."
+
+[[row]]
+id = 1505
+verdict = "agree"
+note = "p.374 short type table, dr 12, D (outside of the sleeve): page reads 21 mm."
+
+[[row]]
+id = 1506
+verdict = "agree"
+note = "p.374 short type table, dr 12, L (overall length): page reads 25 mm."
+
+[[row]]
+id = 1507
+verdict = "agree"
+note = "p.374 short type table, dr 12, R (radius of the center groove): page reads 1.2 mm."
+
+[[row]]
+id = 1508
+verdict = "agree"
+note = "p.374 short type table, dr 12, f (depth of the center groove): page reads 0.4 mm."
+
+[[row]]
+id = 1509
+verdict = "agree"
+note = "p.374 short type table, dr 12, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 1510
+verdict = "agree"
+note = "p.374 short type table, dr 12, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1511
+verdict = "agree"
+note = "p.374 short type table, dr 12, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1512
+verdict = "agree"
+note = "p.374 short type table, dr 12, C (Dynamic) N: page reads 317 N."
+
+[[row]]
+id = 1513
+verdict = "agree"
+note = "p.374 short type table, dr 12, Co (Static) N: page reads 407 N."
+
+[[row]]
+id = 1514
+verdict = "agree"
+note = "p.374 short type table, dr 12, Mass: page reads 28.6 g."
+
+[[row]]
+id = 1515
+verdict = "agree"
+note = "p.374 short type table, dr 12, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1516
+verdict = "agree"
+note = "p.374 short type table, dr 12, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1517
+verdict = "agree"
+note = "p.374 short type table, dr 12, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1518
+verdict = "agree"
+note = "p.374 short type table, dr 13, dr (bore): page reads 13 mm."
+
+[[row]]
+id = 1519
+verdict = "agree"
+note = "p.374 short type table, dr 13, D (outside of the sleeve): page reads 23 mm."
+
+[[row]]
+id = 1520
+verdict = "agree"
+note = "p.374 short type table, dr 13, L (overall length): page reads 25 mm."
+
+[[row]]
+id = 1521
+verdict = "agree"
+note = "p.374 short type table, dr 13, R (radius of the center groove): page reads 1.2 mm."
+
+[[row]]
+id = 1522
+verdict = "agree"
+note = "p.374 short type table, dr 13, f (depth of the center groove): page reads 0.4 mm."
+
+[[row]]
+id = 1523
+verdict = "agree"
+note = "p.374 short type table, dr 13, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 1524
+verdict = "agree"
+note = "p.374 short type table, dr 13, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1525
+verdict = "agree"
+note = "p.374 short type table, dr 13, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1526
+verdict = "agree"
+note = "p.374 short type table, dr 13, C (Dynamic) N: page reads 320 N."
+
+[[row]]
+id = 1527
+verdict = "agree"
+note = "p.374 short type table, dr 13, Co (Static) N: page reads 413 N."
+
+[[row]]
+id = 1528
+verdict = "agree"
+note = "p.374 short type table, dr 13, Mass: page reads 36.3 g."
+
+[[row]]
+id = 1529
+verdict = "agree"
+note = "p.374 short type table, dr 13, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1530
+verdict = "agree"
+note = "p.374 short type table, dr 13, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1531
+verdict = "agree"
+note = "p.374 short type table, dr 13, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1532
+verdict = "agree"
+note = "p.374 short type table, dr 16, dr (bore): page reads 16 mm."
+
+[[row]]
+id = 1533
+verdict = "agree"
+note = "p.374 short type table, dr 16, D (outside of the sleeve): page reads 28 mm."
+
+[[row]]
+id = 1534
+verdict = "agree"
+note = "p.374 short type table, dr 16, L (overall length): page reads 30 mm."
+
+[[row]]
+id = 1535
+verdict = "agree"
+note = "p.374 short type table, dr 16, R (radius of the center groove): page reads 1.5 mm."
+
+[[row]]
+id = 1536
+verdict = "agree"
+note = "p.374 short type table, dr 16, f (depth of the center groove): page reads 0.5 mm."
+
+[[row]]
+id = 1537
+verdict = "agree"
+note = "p.374 short type table, dr 16, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 1538
+verdict = "agree"
+note = "p.374 short type table, dr 16, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1539
+verdict = "agree"
+note = "p.374 short type table, dr 16, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1540
+verdict = "agree"
+note = "p.374 short type table, dr 16, C (Dynamic) N: page reads 582 N."
+
+[[row]]
+id = 1541
+verdict = "agree"
+note = "p.374 short type table, dr 16, Co (Static) N: page reads 724 N."
+
+[[row]]
+id = 1542
+verdict = "agree"
+note = "p.374 short type table, dr 16, Mass: page reads 60 g."
+
+[[row]]
+id = 1543
+verdict = "agree"
+note = "p.374 short type table, dr 16, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1544
+verdict = "agree"
+note = "p.374 short type table, dr 16, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1545
+verdict = "agree"
+note = "p.374 short type table, dr 16, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1546
+verdict = "agree"
+note = "p.374 short type table, dr 20, dr (bore): page reads 20 mm."
+
+[[row]]
+id = 1547
+verdict = "agree"
+note = "p.374 short type table, dr 20, D (outside of the sleeve): page reads 32 mm."
+
+[[row]]
+id = 1548
+verdict = "agree"
+note = "p.374 short type table, dr 20, L (overall length): page reads 35 mm."
+
+[[row]]
+id = 1549
+verdict = "agree"
+note = "p.374 short type table, dr 20, R (radius of the center groove): page reads 1.5 mm."
+
+[[row]]
+id = 1550
+verdict = "agree"
+note = "p.374 short type table, dr 20, f (depth of the center groove): page reads 0.5 mm."
+
+[[row]]
+id = 1551
+verdict = "agree"
+note = "p.374 short type table, dr 20, (r) (outer end round): page reads 0.8 mm."
+
+[[row]]
+id = 1552
+verdict = "agree"
+note = "p.374 short type table, dr 20, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1553
+verdict = "agree"
+note = "p.374 short type table, dr 20, Rows of Balls: page reads 5."
+
+[[row]]
+id = 1554
+verdict = "agree"
+note = "p.374 short type table, dr 20, C (Dynamic) N: page reads 777 N."
+
+[[row]]
+id = 1555
+verdict = "agree"
+note = "p.374 short type table, dr 20, Co (Static) N: page reads 1034 N."
+
+[[row]]
+id = 1556
+verdict = "agree"
+note = "p.374 short type table, dr 20, Mass: page reads 81.6 g."
+
+[[row]]
+id = 1557
+verdict = "agree"
+note = "p.374 short type table, dr 20, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1558
+verdict = "agree"
+note = "p.374 short type table, dr 20, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 1559
+verdict = "agree"
+note = "p.374 short type table, dr 20, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1560
+verdict = "agree"
+note = "p.376 Single table, dr 6, dr (bore): page reads 6 mm."
+
+[[row]]
+id = 1561
+verdict = "agree"
+note = "p.376 Single table, dr 6, D (outside of the sleeve): page reads 10 mm."
+
+[[row]]
+id = 1562
+verdict = "agree"
+note = "p.376 Single table, dr 6, L (overall length): page reads 19 mm."
+
+[[row]]
+id = 1563
+verdict = "agree"
+note = "p.376 Single table, dr 6, B (between the inner walls of the two grooves): page reads 11.3 mm."
+
+[[row]]
+id = 1564
+verdict = "agree"
+note = "p.376 Single table, dr 6, W (width of one groove): page reads 1.15 mm."
+
+[[row]]
+id = 1565
+verdict = "agree"
+note = "p.376 Single table, dr 6, D1 (groove bottom): page reads 9.6 mm."
+
+[[row]]
+id = 1566
+verdict = "agree"
+note = "p.376 Single table, dr 6, (C) (outer end chamfer): page reads 0.1 C."
+
+[[row]]
+id = 1567
+verdict = "agree"
+note = "p.376 Single table, dr 6, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1568
+verdict = "agree"
+note = "p.376 Single table, dr 6, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1569
+verdict = "agree"
+note = "p.376 Single table, dr 6, C (Dynamic) N: page reads 131 N."
+
+[[row]]
+id = 1570
+verdict = "agree"
+note = "p.376 Single table, dr 6, Co (Static) N: page reads 155 N."
+
+[[row]]
+id = 1571
+verdict = "agree"
+note = "p.376 Single table, dr 6, Mass: page reads 6 g."
+
+[[row]]
+id = 1572
+verdict = "agree"
+note = "p.376 Single table, dr 6, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1573
+verdict = "agree"
+note = "p.376 Single table, dr 6, D Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1574
+verdict = "agree"
+note = "p.376 Single table, dr 6, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1575
+verdict = "agree"
+note = "p.376 Single table, dr 6, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1576
+verdict = "agree"
+note = "p.376 Single table, dr 8, dr (bore): page reads 8 mm."
+
+[[row]]
+id = 1577
+verdict = "agree"
+note = "p.376 Single table, dr 8, D (outside of the sleeve): page reads 13 mm."
+
+[[row]]
+id = 1578
+verdict = "agree"
+note = "p.376 Single table, dr 8, L (overall length): page reads 24 mm."
+
+[[row]]
+id = 1579
+verdict = "agree"
+note = "p.376 Single table, dr 8, B (between the inner walls of the two grooves): page reads 15.3 mm."
+
+[[row]]
+id = 1580
+verdict = "agree"
+note = "p.376 Single table, dr 8, W (width of one groove): page reads 1.15 mm."
+
+[[row]]
+id = 1581
+verdict = "agree"
+note = "p.376 Single table, dr 8, D1 (groove bottom): page reads 12.4 mm."
+
+[[row]]
+id = 1582
+verdict = "agree"
+note = "p.376 Single table, dr 8, (C) (outer end chamfer): page reads 0.2 C."
+
+[[row]]
+id = 1583
+verdict = "agree"
+note = "p.376 Single table, dr 8, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1584
+verdict = "agree"
+note = "p.376 Single table, dr 8, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1585
+verdict = "agree"
+note = "p.376 Single table, dr 8, C (Dynamic) N: page reads 235 N."
+
+[[row]]
+id = 1586
+verdict = "agree"
+note = "p.376 Single table, dr 8, Co (Static) N: page reads 277 N."
+
+[[row]]
+id = 1587
+verdict = "agree"
+note = "p.376 Single table, dr 8, Mass: page reads 12 g."
+
+[[row]]
+id = 1588
+verdict = "agree"
+note = "p.376 Single table, dr 8, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1589
+verdict = "agree"
+note = "p.376 Single table, dr 8, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1590
+verdict = "agree"
+note = "p.376 Single table, dr 8, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1591
+verdict = "agree"
+note = "p.376 Single table, dr 8, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1592
+verdict = "agree"
+note = "p.376 Single table, dr 10, dr (bore): page reads 10 mm."
+
+[[row]]
+id = 1593
+verdict = "agree"
+note = "p.376 Single table, dr 10, D (outside of the sleeve): page reads 17 mm."
+
+[[row]]
+id = 1594
+verdict = "agree"
+note = "p.376 Single table, dr 10, L (overall length): page reads 29 mm."
+
+[[row]]
+id = 1595
+verdict = "agree"
+note = "p.376 Single table, dr 10, B (between the inner walls of the two grooves): page reads 19.4 mm."
+
+[[row]]
+id = 1596
+verdict = "agree"
+note = "p.376 Single table, dr 10, W (width of one groove): page reads 1.15 mm."
+
+[[row]]
+id = 1597
+verdict = "agree"
+note = "p.376 Single table, dr 10, D1 (groove bottom): page reads 16.2 mm."
+
+[[row]]
+id = 1598
+verdict = "agree"
+note = "p.376 Single table, dr 10, (C) (outer end chamfer): page reads 0.2 C."
+
+[[row]]
+id = 1599
+verdict = "agree"
+note = "p.376 Single table, dr 10, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1600
+verdict = "agree"
+note = "p.376 Single table, dr 10, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1601
+verdict = "agree"
+note = "p.376 Single table, dr 10, C (Dynamic) N: page reads 368 N."
+
+[[row]]
+id = 1602
+verdict = "agree"
+note = "p.376 Single table, dr 10, Co (Static) N: page reads 433 N."
+
+[[row]]
+id = 1603
+verdict = "agree"
+note = "p.376 Single table, dr 10, Mass: page reads 26 g."
+
+[[row]]
+id = 1604
+verdict = "agree"
+note = "p.376 Single table, dr 10, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1605
+verdict = "agree"
+note = "p.376 Single table, dr 10, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1606
+verdict = "agree"
+note = "p.376 Single table, dr 10, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1607
+verdict = "agree"
+note = "p.376 Single table, dr 10, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1608
+verdict = "agree"
+note = "p.376 Single table, dr 12, dr (bore): page reads 12 mm."
+
+[[row]]
+id = 1609
+verdict = "agree"
+note = "p.376 Single table, dr 12, D (outside of the sleeve): page reads 19 mm."
+
+[[row]]
+id = 1610
+verdict = "agree"
+note = "p.376 Single table, dr 12, L (overall length): page reads 30 mm."
+
+[[row]]
+id = 1611
+verdict = "agree"
+note = "p.376 Single table, dr 12, B (between the inner walls of the two grooves): page reads 20.4 mm."
+
+[[row]]
+id = 1612
+verdict = "agree"
+note = "p.376 Single table, dr 12, W (width of one groove): page reads 1.35 mm."
+
+[[row]]
+id = 1613
+verdict = "agree"
+note = "p.376 Single table, dr 12, D1 (groove bottom): page reads 18 mm."
+
+[[row]]
+id = 1614
+verdict = "agree"
+note = "p.376 Single table, dr 12, (C) (outer end chamfer): page reads 0.2 C."
+
+[[row]]
+id = 1615
+verdict = "agree"
+note = "p.376 Single table, dr 12, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1616
+verdict = "agree"
+note = "p.376 Single table, dr 12, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1617
+verdict = "agree"
+note = "p.376 Single table, dr 12, C (Dynamic) N: page reads 381 N."
+
+[[row]]
+id = 1618
+verdict = "agree"
+note = "p.376 Single table, dr 12, Co (Static) N: page reads 449 N."
+
+[[row]]
+id = 1619
+verdict = "agree"
+note = "p.376 Single table, dr 12, Mass: page reads 32 g."
+
+[[row]]
+id = 1620
+verdict = "agree"
+note = "p.376 Single table, dr 12, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1621
+verdict = "agree"
+note = "p.376 Single table, dr 12, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1622
+verdict = "agree"
+note = "p.376 Single table, dr 12, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1623
+verdict = "agree"
+note = "p.376 Single table, dr 12, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1624
+verdict = "agree"
+note = "p.376 Single table, dr 16, dr (bore): page reads 16 mm."
+
+[[row]]
+id = 1625
+verdict = "agree"
+note = "p.376 Single table, dr 16, D (outside of the sleeve): page reads 26 mm."
+
+[[row]]
+id = 1626
+verdict = "agree"
+note = "p.376 Single table, dr 16, L (overall length): page reads 37 mm."
+
+[[row]]
+id = 1627
+verdict = "agree"
+note = "p.376 Single table, dr 16, B (between the inner walls of the two grooves): page reads 23.3 mm."
+
+[[row]]
+id = 1628
+verdict = "agree"
+note = "p.376 Single table, dr 16, W (width of one groove): page reads 1.35 mm."
+
+[[row]]
+id = 1629
+verdict = "agree"
+note = "p.376 Single table, dr 16, D1 (groove bottom): page reads 24.9 mm."
+
+[[row]]
+id = 1630
+verdict = "agree"
+note = "p.376 Single table, dr 16, (C) (outer end chamfer): page reads 0.3 C."
+
+[[row]]
+id = 1631
+verdict = "agree"
+note = "p.376 Single table, dr 16, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1632
+verdict = "agree"
+note = "p.376 Single table, dr 16, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1633
+verdict = "agree"
+note = "p.376 Single table, dr 16, C (Dynamic) N: page reads 608 N."
+
+[[row]]
+id = 1634
+verdict = "agree"
+note = "p.376 Single table, dr 16, Co (Static) N: page reads 716 N."
+
+[[row]]
+id = 1635
+verdict = "agree"
+note = "p.376 Single table, dr 16, Mass: page reads 58 g."
+
+[[row]]
+id = 1636
+verdict = "agree"
+note = "p.376 Single table, dr 16, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1637
+verdict = "agree"
+note = "p.376 Single table, dr 16, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1638
+verdict = "agree"
+note = "p.376 Single table, dr 16, L Tolerance (0 to minus): page reads 0.2 mm."
+
+[[row]]
+id = 1639
+verdict = "agree"
+note = "p.376 Single table, dr 16, B Tolerance (0 to minus): page reads 0.4 mm."
+
+[[row]]
+id = 1640
+verdict = "agree"
+note = "p.376 Double table, dr 6, dr (bore): page reads 6 mm."
+
+[[row]]
+id = 1641
+verdict = "agree"
+note = "p.376 Double table, dr 6, D (outside of the sleeve): page reads 10 mm."
+
+[[row]]
+id = 1642
+verdict = "agree"
+note = "p.376 Double table, dr 6, L (overall length): page reads 35 mm."
+
+[[row]]
+id = 1643
+verdict = "agree"
+note = "p.376 Double table, dr 6, B (between the inner walls of the two grooves): page reads 24.8 mm."
+
+[[row]]
+id = 1644
+verdict = "agree"
+note = "p.376 Double table, dr 6, W (width of one groove): page reads 1.15 mm."
+
+[[row]]
+id = 1645
+verdict = "agree"
+note = "p.376 Double table, dr 6, D1 (groove bottom): page reads 9.6 mm."
+
+[[row]]
+id = 1646
+verdict = "agree"
+note = "p.376 Double table, dr 6, (C) (outer end chamfer): page reads 0.1 C."
+
+[[row]]
+id = 1647
+verdict = "agree"
+note = "p.376 Double table, dr 6, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1648
+verdict = "agree"
+note = "p.376 Double table, dr 6, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1649
+verdict = "agree"
+note = "p.376 Double table, dr 6, C (Dynamic) N: page reads 206 N."
+
+[[row]]
+id = 1650
+verdict = "agree"
+note = "p.376 Double table, dr 6, Co (Static) N: page reads 309 N."
+
+[[row]]
+id = 1651
+verdict = "agree"
+note = "p.376 Double table, dr 6, Allowable Static Moment: page reads 2.46 N m."
+
+[[row]]
+id = 1652
+verdict = "agree"
+note = "p.376 Double table, dr 6, Mass: page reads 12 g."
+
+[[row]]
+id = 1653
+verdict = "agree"
+note = "p.376 Double table, dr 6, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1654
+verdict = "agree"
+note = "p.376 Double table, dr 6, D Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1655
+verdict = "agree"
+note = "p.376 Double table, dr 6, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1656
+verdict = "agree"
+note = "p.376 Double table, dr 6, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1657
+verdict = "agree"
+note = "p.376 Double table, dr 8, dr (bore): page reads 8 mm."
+
+[[row]]
+id = 1658
+verdict = "agree"
+note = "p.376 Double table, dr 8, D (outside of the sleeve): page reads 13 mm."
+
+[[row]]
+id = 1659
+verdict = "agree"
+note = "p.376 Double table, dr 8, L (overall length): page reads 45 mm."
+
+[[row]]
+id = 1660
+verdict = "agree"
+note = "p.376 Double table, dr 8, B (between the inner walls of the two grooves): page reads 32.8 mm."
+
+[[row]]
+id = 1661
+verdict = "agree"
+note = "p.376 Double table, dr 8, W (width of one groove): page reads 1.15 mm."
+
+[[row]]
+id = 1662
+verdict = "agree"
+note = "p.376 Double table, dr 8, D1 (groove bottom): page reads 12.4 mm."
+
+[[row]]
+id = 1663
+verdict = "agree"
+note = "p.376 Double table, dr 8, (C) (outer end chamfer): page reads 0.2 C."
+
+[[row]]
+id = 1664
+verdict = "agree"
+note = "p.376 Double table, dr 8, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1665
+verdict = "agree"
+note = "p.376 Double table, dr 8, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1666
+verdict = "agree"
+note = "p.376 Double table, dr 8, C (Dynamic) N: page reads 383 N."
+
+[[row]]
+id = 1667
+verdict = "agree"
+note = "p.376 Double table, dr 8, Co (Static) N: page reads 555 N."
+
+[[row]]
+id = 1668
+verdict = "agree"
+note = "p.376 Double table, dr 8, Allowable Static Moment: page reads 5.76 N m."
+
+[[row]]
+id = 1669
+verdict = "agree"
+note = "p.376 Double table, dr 8, Mass: page reads 24 g."
+
+[[row]]
+id = 1670
+verdict = "agree"
+note = "p.376 Double table, dr 8, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1671
+verdict = "agree"
+note = "p.376 Double table, dr 8, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1672
+verdict = "agree"
+note = "p.376 Double table, dr 8, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1673
+verdict = "agree"
+note = "p.376 Double table, dr 8, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1674
+verdict = "agree"
+note = "p.376 Double table, dr 10, dr (bore): page reads 10 mm."
+
+[[row]]
+id = 1675
+verdict = "agree"
+note = "p.376 Double table, dr 10, D (outside of the sleeve): page reads 17 mm."
+
+[[row]]
+id = 1676
+verdict = "agree"
+note = "p.376 Double table, dr 10, L (overall length): page reads 55 mm."
+
+[[row]]
+id = 1677
+verdict = "agree"
+note = "p.376 Double table, dr 10, B (between the inner walls of the two grooves): page reads 41.4 mm."
+
+[[row]]
+id = 1678
+verdict = "agree"
+note = "p.376 Double table, dr 10, W (width of one groove): page reads 1.15 mm."
+
+[[row]]
+id = 1679
+verdict = "agree"
+note = "p.376 Double table, dr 10, D1 (groove bottom): page reads 16.2 mm."
+
+[[row]]
+id = 1680
+verdict = "agree"
+note = "p.376 Double table, dr 10, (C) (outer end chamfer): page reads 0.2 C."
+
+[[row]]
+id = 1681
+verdict = "agree"
+note = "p.376 Double table, dr 10, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1682
+verdict = "agree"
+note = "p.376 Double table, dr 10, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1683
+verdict = "agree"
+note = "p.376 Double table, dr 10, C (Dynamic) N: page reads 585 N."
+
+[[row]]
+id = 1684
+verdict = "agree"
+note = "p.376 Double table, dr 10, Co (Static) N: page reads 867 N."
+
+[[row]]
+id = 1685
+verdict = "agree"
+note = "p.376 Double table, dr 10, Allowable Static Moment: page reads 10.99 N m."
+
+[[row]]
+id = 1686
+verdict = "agree"
+note = "p.376 Double table, dr 10, Mass: page reads 52 g."
+
+[[row]]
+id = 1687
+verdict = "agree"
+note = "p.376 Double table, dr 10, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1688
+verdict = "agree"
+note = "p.376 Double table, dr 10, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1689
+verdict = "agree"
+note = "p.376 Double table, dr 10, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1690
+verdict = "agree"
+note = "p.376 Double table, dr 10, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1691
+verdict = "agree"
+note = "p.376 Double table, dr 12, dr (bore): page reads 12 mm."
+
+[[row]]
+id = 1692
+verdict = "agree"
+note = "p.376 Double table, dr 12, D (outside of the sleeve): page reads 19 mm."
+
+[[row]]
+id = 1693
+verdict = "agree"
+note = "p.376 Double table, dr 12, L (overall length): page reads 57 mm."
+
+[[row]]
+id = 1694
+verdict = "agree"
+note = "p.376 Double table, dr 12, B (between the inner walls of the two grooves): page reads 43.4 mm."
+
+[[row]]
+id = 1695
+verdict = "agree"
+note = "p.376 Double table, dr 12, W (width of one groove): page reads 1.35 mm."
+
+[[row]]
+id = 1696
+verdict = "agree"
+note = "p.376 Double table, dr 12, D1 (groove bottom): page reads 18 mm."
+
+[[row]]
+id = 1697
+verdict = "agree"
+note = "p.376 Double table, dr 12, (C) (outer end chamfer): page reads 0.2 C."
+
+[[row]]
+id = 1698
+verdict = "agree"
+note = "p.376 Double table, dr 12, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1699
+verdict = "agree"
+note = "p.376 Double table, dr 12, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1700
+verdict = "agree"
+note = "p.376 Double table, dr 12, C (Dynamic) N: page reads 608 N."
+
+[[row]]
+id = 1701
+verdict = "agree"
+note = "p.376 Double table, dr 12, Co (Static) N: page reads 899 N."
+
+[[row]]
+id = 1702
+verdict = "agree"
+note = "p.376 Double table, dr 12, Allowable Static Moment: page reads 11.85 N m."
+
+[[row]]
+id = 1703
+verdict = "agree"
+note = "p.376 Double table, dr 12, Mass: page reads 64 g."
+
+[[row]]
+id = 1704
+verdict = "agree"
+note = "p.376 Double table, dr 12, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1705
+verdict = "agree"
+note = "p.376 Double table, dr 12, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1706
+verdict = "agree"
+note = "p.376 Double table, dr 12, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1707
+verdict = "agree"
+note = "p.376 Double table, dr 12, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1708
+verdict = "agree"
+note = "p.376 Double table, dr 16, dr (bore): page reads 16 mm."
+
+[[row]]
+id = 1709
+verdict = "agree"
+note = "p.376 Double table, dr 16, D (outside of the sleeve): page reads 26 mm."
+
+[[row]]
+id = 1710
+verdict = "agree"
+note = "p.376 Double table, dr 16, L (overall length): page reads 70 mm."
+
+[[row]]
+id = 1711
+verdict = "agree"
+note = "p.376 Double table, dr 16, B (between the inner walls of the two grooves): page reads 49.8 mm."
+
+[[row]]
+id = 1712
+verdict = "agree"
+note = "p.376 Double table, dr 16, W (width of one groove): page reads 1.35 mm."
+
+[[row]]
+id = 1713
+verdict = "agree"
+note = "p.376 Double table, dr 16, D1 (groove bottom): page reads 24.9 mm."
+
+[[row]]
+id = 1714
+verdict = "agree"
+note = "p.376 Double table, dr 16, (C) (outer end chamfer): page reads 0.3 C."
+
+[[row]]
+id = 1715
+verdict = "agree"
+note = "p.376 Double table, dr 16, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 1716
+verdict = "agree"
+note = "p.376 Double table, dr 16, Rows of Balls: page reads 6."
+
+[[row]]
+id = 1717
+verdict = "agree"
+note = "p.376 Double table, dr 16, C (Dynamic) N: page reads 965 N."
+
+[[row]]
+id = 1718
+verdict = "agree"
+note = "p.376 Double table, dr 16, Co (Static) N: page reads 1431 N."
+
+[[row]]
+id = 1719
+verdict = "agree"
+note = "p.376 Double table, dr 16, Allowable Static Moment: page reads 23.48 N m."
+
+[[row]]
+id = 1720
+verdict = "agree"
+note = "p.376 Double table, dr 16, Mass: page reads 116 g."
+
+[[row]]
+id = 1721
+verdict = "agree"
+note = "p.376 Double table, dr 16, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 1722
+verdict = "agree"
+note = "p.376 Double table, dr 16, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1723
+verdict = "agree"
+note = "p.376 Double table, dr 16, L Tolerance (0 to minus): page reads 0.3 mm."
+
+[[row]]
+id = 1724
+verdict = "agree"
+note = "p.376 Double table, dr 16, B Tolerance (0 to minus): page reads 0.5 mm."
+
+[[row]]
+id = 1725
+verdict = "agree"
+note = "p.379 single flange table, dr 3, dr (bore): page reads 3 mm."
+
+[[row]]
+id = 1726
+verdict = "agree"
+note = "p.379 single flange table, dr 3, D (outside of the sleeve): page reads 7 mm."
+
+[[row]]
+id = 1727
+verdict = "agree"
+note = "p.379 single flange table, dr 3, L (overall length): page reads 10 mm."
+
+[[row]]
+id = 1728
+verdict = "agree"
+note = "p.379 single flange table, dr 3, H (flange diameter): page reads 19 mm."
+
+[[row]]
+id = 1729
+verdict = "agree"
+note = "p.379 single flange table, dr 3, T (flange thickness): page reads 3.5 mm."
+
+[[row]]
+id = 1730
+verdict = "agree"
+note = "p.379 single flange table, dr 3, d (through hole): page reads 2.5 mm."
+
+[[row]]
+id = 1731
+verdict = "agree"
+note = "p.379 single flange table, dr 3, d1 (counterbore): page reads 4.5 mm."
+
+[[row]]
+id = 1732
+verdict = "agree"
+note = "p.379 single flange table, dr 3, t (counterbore depth): page reads 2.1 mm."
+
+[[row]]
+id = 1733
+verdict = "agree"
+note = "p.379 single flange table, dr 3, P.C.D.: page reads 13 mm."
+
+[[row]]
+id = 1734
+verdict = "agree"
+note = "p.379 single flange table, dr 3, W (across the flats of the square flange): page reads 15 mm."
+
+[[row]]
+id = 1735
+verdict = "agree"
+note = "p.379 single flange table, dr 3, A (hole spacing, compact flange): page reads 13 mm."
+
+[[row]]
+id = 1736
+verdict = "agree"
+note = "p.379 single flange table, dr 4, dr (bore): page reads 4 mm."
+
+[[row]]
+id = 1737
+verdict = "agree"
+note = "p.379 single flange table, dr 4, D (outside of the sleeve): page reads 8 mm."
+
+[[row]]
+id = 1738
+verdict = "agree"
+note = "p.379 single flange table, dr 4, L (overall length): page reads 12 mm."
+
+[[row]]
+id = 1739
+verdict = "agree"
+note = "p.379 single flange table, dr 4, H (flange diameter): page reads 20 mm."
+
+[[row]]
+id = 1740
+verdict = "agree"
+note = "p.379 single flange table, dr 4, T (flange thickness): page reads 3.5 mm."
+
+[[row]]
+id = 1741
+verdict = "agree"
+note = "p.379 single flange table, dr 4, d (through hole): page reads 2.5 mm."
+
+[[row]]
+id = 1742
+verdict = "agree"
+note = "p.379 single flange table, dr 4, d1 (counterbore): page reads 4.5 mm."
+
+[[row]]
+id = 1743
+verdict = "agree"
+note = "p.379 single flange table, dr 4, t (counterbore depth): page reads 2.1 mm."
+
+[[row]]
+id = 1744
+verdict = "agree"
+note = "p.379 single flange table, dr 4, P.C.D.: page reads 14 mm."
+
+[[row]]
+id = 1745
+verdict = "agree"
+note = "p.379 single flange table, dr 4, W (across the flats of the square flange): page reads 16 mm."
+
+[[row]]
+id = 1746
+verdict = "agree"
+note = "p.379 single flange table, dr 4, A (hole spacing, compact flange): page reads 14 mm."
+
+[[row]]
+id = 1747
+verdict = "agree"
+note = "p.379 single flange table, dr 5, dr (bore): page reads 5 mm."
+
+[[row]]
+id = 1748
+verdict = "agree"
+note = "p.379 single flange table, dr 5, D (outside of the sleeve): page reads 10 mm."
+
+[[row]]
+id = 1749
+verdict = "agree"
+note = "p.379 single flange table, dr 5, L (overall length): page reads 15 mm."
+
+[[row]]
+id = 1750
+verdict = "agree"
+note = "p.379 single flange table, dr 5, H (flange diameter): page reads 25 mm."
+
+[[row]]
+id = 1751
+verdict = "agree"
+note = "p.379 single flange table, dr 5, T (flange thickness): page reads 5 mm."
+
+[[row]]
+id = 1752
+verdict = "agree"
+note = "p.379 single flange table, dr 5, d (through hole): page reads 3.5 mm."
+
+[[row]]
+id = 1753
+verdict = "agree"
+note = "p.379 single flange table, dr 5, d1 (counterbore): page reads 6 mm."
+
+[[row]]
+id = 1754
+verdict = "agree"
+note = "p.379 single flange table, dr 5, t (counterbore depth): page reads 3.1 mm."
+
+[[row]]
+id = 1755
+verdict = "agree"
+note = "p.379 single flange table, dr 5, P.C.D.: page reads 17 mm."
+
+[[row]]
+id = 1756
+verdict = "agree"
+note = "p.379 single flange table, dr 5, W (across the flats of the square flange): page reads 20 mm."
+
+[[row]]
+id = 1757
+verdict = "agree"
+note = "p.379 single flange table, dr 5, A (hole spacing, compact flange): page reads 17 mm."
+
+[[row]]
+id = 1758
+verdict = "agree"
+note = "p.379 single flange table, dr 6, dr (bore): page reads 6 mm."
+
+[[row]]
+id = 1759
+verdict = "agree"
+note = "p.379 single flange table, dr 6, D (outside of the sleeve): page reads 12 mm."
+
+[[row]]
+id = 1760
+verdict = "agree"
+note = "p.379 single flange table, dr 6, L (overall length): page reads 19 mm."
+
+[[row]]
+id = 1761
+verdict = "agree"
+note = "p.379 single flange table, dr 6, H (flange diameter): page reads 28 mm."
+
+[[row]]
+id = 1762
+verdict = "agree"
+note = "p.379 single flange table, dr 6, T (flange thickness): page reads 5 mm."
+
+[[row]]
+id = 1763
+verdict = "agree"
+note = "p.379 single flange table, dr 6, d (through hole): page reads 3.5 mm."
+
+[[row]]
+id = 1764
+verdict = "agree"
+note = "p.379 single flange table, dr 6, d1 (counterbore): page reads 6 mm."
+
+[[row]]
+id = 1765
+verdict = "agree"
+note = "p.379 single flange table, dr 6, t (counterbore depth): page reads 3.1 mm."
+
+[[row]]
+id = 1766
+verdict = "agree"
+note = "p.379 single flange table, dr 6, P.C.D.: page reads 20 mm."
+
+[[row]]
+id = 1767
+verdict = "agree"
+note = "p.379 single flange table, dr 6, W (across the flats of the square flange): page reads 22 mm."
+
+[[row]]
+id = 1768
+verdict = "agree"
+note = "p.379 single flange table, dr 6, A (hole spacing, compact flange): page reads 20 mm."
+
+[[row]]
+id = 1769
+verdict = "agree"
+note = "p.379 single flange table, dr 8, dr (bore): page reads 8 mm."
+
+[[row]]
+id = 1770
+verdict = "agree"
+note = "p.379 single flange table, dr 8, D (outside of the sleeve): page reads 15 mm."
+
+[[row]]
+id = 1771
+verdict = "agree"
+note = "p.379 single flange table, dr 8, L (overall length): page reads 24 mm."
+
+[[row]]
+id = 1772
+verdict = "agree"
+note = "p.379 single flange table, dr 8, H (flange diameter): page reads 32 mm."
+
+[[row]]
+id = 1773
+verdict = "agree"
+note = "p.379 single flange table, dr 8, T (flange thickness): page reads 5 mm."
+
+[[row]]
+id = 1774
+verdict = "agree"
+note = "p.379 single flange table, dr 8, d (through hole): page reads 3.5 mm."
+
+[[row]]
+id = 1775
+verdict = "agree"
+note = "p.379 single flange table, dr 8, d1 (counterbore): page reads 6 mm."
+
+[[row]]
+id = 1776
+verdict = "agree"
+note = "p.379 single flange table, dr 8, t (counterbore depth): page reads 3.1 mm."
+
+[[row]]
+id = 1777
+verdict = "agree"
+note = "p.379 single flange table, dr 8, P.C.D.: page reads 24 mm."
+
+[[row]]
+id = 1778
+verdict = "agree"
+note = "p.379 single flange table, dr 8, W (across the flats of the square flange): page reads 25 mm."
+
+[[row]]
+id = 1779
+verdict = "agree"
+note = "p.379 single flange table, dr 8, A (hole spacing, compact flange): page reads 24 mm."
+
+[[row]]
+id = 1780
+verdict = "agree"
+note = "p.379 single flange table, dr 10, dr (bore): page reads 10 mm."
+
+[[row]]
+id = 1781
+verdict = "agree"
+note = "p.379 single flange table, dr 10, D (outside of the sleeve): page reads 19 mm."
+
+[[row]]
+id = 1782
+verdict = "agree"
+note = "p.379 single flange table, dr 10, L (overall length): page reads 29 mm."
+
+[[row]]
+id = 1783
+verdict = "agree"
+note = "p.379 single flange table, dr 10, H (flange diameter): page reads 40 mm."
+
+[[row]]
+id = 1784
+verdict = "agree"
+note = "p.379 single flange table, dr 10, T (flange thickness): page reads 6 mm."
+
+[[row]]
+id = 1785
+verdict = "agree"
+note = "p.379 single flange table, dr 10, d (through hole): page reads 4.5 mm."
+
+[[row]]
+id = 1786
+verdict = "agree"
+note = "p.379 single flange table, dr 10, d1 (counterbore): page reads 7.5 mm."
+
+[[row]]
+id = 1787
+verdict = "agree"
+note = "p.379 single flange table, dr 10, t (counterbore depth): page reads 4.1 mm."
+
+[[row]]
+id = 1788
+verdict = "agree"
+note = "p.379 single flange table, dr 10, P.C.D.: page reads 29 mm."
+
+[[row]]
+id = 1789
+verdict = "agree"
+note = "p.379 single flange table, dr 10, W (across the flats of the square flange): page reads 30 mm."
+
+[[row]]
+id = 1790
+verdict = "agree"
+note = "p.379 single flange table, dr 10, A (hole spacing, compact flange): page reads 29 mm."
+
+[[row]]
+id = 1791
+verdict = "agree"
+note = "p.379 single flange table, dr 12, dr (bore): page reads 12 mm."
+
+[[row]]
+id = 1792
+verdict = "agree"
+note = "p.379 single flange table, dr 12, D (outside of the sleeve): page reads 21 mm."
+
+[[row]]
+id = 1793
+verdict = "agree"
+note = "p.379 single flange table, dr 12, L (overall length): page reads 30 mm."
+
+[[row]]
+id = 1794
+verdict = "agree"
+note = "p.379 single flange table, dr 12, H (flange diameter): page reads 42 mm."
+
+[[row]]
+id = 1795
+verdict = "agree"
+note = "p.379 single flange table, dr 12, T (flange thickness): page reads 6 mm."
+
+[[row]]
+id = 1796
+verdict = "agree"
+note = "p.379 single flange table, dr 12, d (through hole): page reads 4.5 mm."
+
+[[row]]
+id = 1797
+verdict = "agree"
+note = "p.379 single flange table, dr 12, d1 (counterbore): page reads 7.5 mm."
+
+[[row]]
+id = 1798
+verdict = "agree"
+note = "p.379 single flange table, dr 12, t (counterbore depth): page reads 4.1 mm."
+
+[[row]]
+id = 1799
+verdict = "agree"
+note = "p.379 single flange table, dr 12, P.C.D.: page reads 32 mm."
+
+[[row]]
+id = 1800
+verdict = "agree"
+note = "p.379 single flange table, dr 12, W (across the flats of the square flange): page reads 32 mm."
+
+[[row]]
+id = 1801
+verdict = "agree"
+note = "p.379 single flange table, dr 12, A (hole spacing, compact flange): page reads 32 mm."
+
+[[row]]
+id = 1802
+verdict = "agree"
+note = "p.379 single flange table, dr 13, dr (bore): page reads 13 mm."
+
+[[row]]
+id = 1803
+verdict = "agree"
+note = "p.379 single flange table, dr 13, D (outside of the sleeve): page reads 23 mm."
+
+[[row]]
+id = 1804
+verdict = "agree"
+note = "p.379 single flange table, dr 13, L (overall length): page reads 32 mm."
+
+[[row]]
+id = 1805
+verdict = "agree"
+note = "p.379 single flange table, dr 13, H (flange diameter): page reads 43 mm."
+
+[[row]]
+id = 1806
+verdict = "agree"
+note = "p.379 single flange table, dr 13, T (flange thickness): page reads 6 mm."
+
+[[row]]
+id = 1807
+verdict = "agree"
+note = "p.379 single flange table, dr 13, d (through hole): page reads 4.5 mm."
+
+[[row]]
+id = 1808
+verdict = "agree"
+note = "p.379 single flange table, dr 13, d1 (counterbore): page reads 7.5 mm."
+
+[[row]]
+id = 1809
+verdict = "agree"
+note = "p.379 single flange table, dr 13, t (counterbore depth): page reads 4.1 mm."
+
+[[row]]
+id = 1810
+verdict = "agree"
+note = "p.379 single flange table, dr 13, P.C.D.: page reads 33 mm."
+
+[[row]]
+id = 1811
+verdict = "agree"
+note = "p.379 single flange table, dr 13, W (across the flats of the square flange): page reads 34 mm."
+
+[[row]]
+id = 1812
+verdict = "agree"
+note = "p.379 single flange table, dr 13, A (hole spacing, compact flange): page reads 33 mm."
+
+[[row]]
+id = 1813
+verdict = "agree"
+note = "p.379 single flange table, dr 16, dr (bore): page reads 16 mm."
+
+[[row]]
+id = 1814
+verdict = "agree"
+note = "p.379 single flange table, dr 16, D (outside of the sleeve): page reads 28 mm."
+
+[[row]]
+id = 1815
+verdict = "agree"
+note = "p.379 single flange table, dr 16, L (overall length): page reads 37 mm."
+
+[[row]]
+id = 1816
+verdict = "agree"
+note = "p.379 single flange table, dr 16, H (flange diameter): page reads 48 mm."
+
+[[row]]
+id = 1817
+verdict = "agree"
+note = "p.379 single flange table, dr 16, T (flange thickness): page reads 6 mm."
+
+[[row]]
+id = 1818
+verdict = "agree"
+note = "p.379 single flange table, dr 16, d (through hole): page reads 4.5 mm."
+
+[[row]]
+id = 1819
+verdict = "agree"
+note = "p.379 single flange table, dr 16, d1 (counterbore): page reads 7.5 mm."
+
+[[row]]
+id = 1820
+verdict = "agree"
+note = "p.379 single flange table, dr 16, t (counterbore depth): page reads 4.1 mm."
+
+[[row]]
+id = 1821
+verdict = "agree"
+note = "p.379 single flange table, dr 16, P.C.D.: page reads 38 mm."
+
+[[row]]
+id = 1822
+verdict = "agree"
+note = "p.379 single flange table, dr 16, W (across the flats of the square flange): page reads 37 mm."
+
+[[row]]
+id = 1823
+verdict = "agree"
+note = "p.379 single flange table, dr 16, F (hole spacing, compact flange): page reads 22 mm."
+
+[[row]]
+id = 1824
+verdict = "agree"
+note = "p.379 single flange table, dr 16, A (hole spacing, compact flange): page reads 31 mm."
+
+[[row]]
+id = 1825
+verdict = "agree"
+note = "p.379 single flange table, dr 20, dr (bore): page reads 20 mm."
+
+[[row]]
+id = 1826
+verdict = "agree"
+note = "p.379 single flange table, dr 20, D (outside of the sleeve): page reads 32 mm."
+
+[[row]]
+id = 1827
+verdict = "agree"
+note = "p.379 single flange table, dr 20, L (overall length): page reads 42 mm."
+
+[[row]]
+id = 1828
+verdict = "agree"
+note = "p.379 single flange table, dr 20, H (flange diameter): page reads 54 mm."
+
+[[row]]
+id = 1829
+verdict = "agree"
+note = "p.379 single flange table, dr 20, T (flange thickness): page reads 8 mm."
+
+[[row]]
+id = 1830
+verdict = "agree"
+note = "p.379 single flange table, dr 20, d (through hole): page reads 5.5 mm."
+
+[[row]]
+id = 1831
+verdict = "agree"
+note = "p.379 single flange table, dr 20, d1 (counterbore): page reads 9 mm."
+
+[[row]]
+id = 1832
+verdict = "agree"
+note = "p.379 single flange table, dr 20, t (counterbore depth): page reads 5.1 mm."
+
+[[row]]
+id = 1833
+verdict = "agree"
+note = "p.379 single flange table, dr 20, P.C.D.: page reads 43 mm."
+
+[[row]]
+id = 1834
+verdict = "agree"
+note = "p.379 single flange table, dr 20, W (across the flats of the square flange): page reads 42 mm."
+
+[[row]]
+id = 1835
+verdict = "agree"
+note = "p.379 single flange table, dr 20, F (hole spacing, compact flange): page reads 24 mm."
+
+[[row]]
+id = 1836
+verdict = "agree"
+note = "p.379 single flange table, dr 20, A (hole spacing, compact flange): page reads 36 mm."
+
+[[row]]
+id = 1837
+verdict = "agree"
+note = "p.379 single flange table, dr 25, dr (bore): page reads 25 mm."
+
+[[row]]
+id = 1838
+verdict = "agree"
+note = "p.379 single flange table, dr 25, D (outside of the sleeve): page reads 40 mm."
+
+[[row]]
+id = 1839
+verdict = "agree"
+note = "p.379 single flange table, dr 25, L (overall length): page reads 59 mm."
+
+[[row]]
+id = 1840
+verdict = "agree"
+note = "p.379 single flange table, dr 25, H (flange diameter): page reads 62 mm."
+
+[[row]]
+id = 1841
+verdict = "agree"
+note = "p.379 single flange table, dr 25, T (flange thickness): page reads 8 mm."
+
+[[row]]
+id = 1842
+verdict = "agree"
+note = "p.379 single flange table, dr 25, d (through hole): page reads 5.5 mm."
+
+[[row]]
+id = 1843
+verdict = "agree"
+note = "p.379 single flange table, dr 25, d1 (counterbore): page reads 9 mm."
+
+[[row]]
+id = 1844
+verdict = "agree"
+note = "p.379 single flange table, dr 25, t (counterbore depth): page reads 5.1 mm."
+
+[[row]]
+id = 1845
+verdict = "agree"
+note = "p.379 single flange table, dr 25, P.C.D.: page reads 51 mm."
+
+[[row]]
+id = 1846
+verdict = "agree"
+note = "p.379 single flange table, dr 25, W (across the flats of the square flange): page reads 50 mm."
+
+[[row]]
+id = 1847
+verdict = "agree"
+note = "p.379 single flange table, dr 25, F (hole spacing, compact flange): page reads 32 mm."
+
+[[row]]
+id = 1848
+verdict = "agree"
+note = "p.379 single flange table, dr 25, A (hole spacing, compact flange): page reads 40 mm."
+
+[[row]]
+id = 1849
+verdict = "agree"
+note = "p.379 single flange table, dr 30, dr (bore): page reads 30 mm."
+
+[[row]]
+id = 1850
+verdict = "agree"
+note = "p.379 single flange table, dr 30, D (outside of the sleeve): page reads 45 mm."
+
+[[row]]
+id = 1851
+verdict = "agree"
+note = "p.379 single flange table, dr 30, L (overall length): page reads 64 mm."
+
+[[row]]
+id = 1852
+verdict = "agree"
+note = "p.379 single flange table, dr 30, H (flange diameter): page reads 74 mm."
+
+[[row]]
+id = 1853
+verdict = "agree"
+note = "p.379 single flange table, dr 30, T (flange thickness): page reads 10 mm."
+
+[[row]]
+id = 1854
+verdict = "agree"
+note = "p.379 single flange table, dr 30, d (through hole): page reads 6.6 mm."
+
+[[row]]
+id = 1855
+verdict = "agree"
+note = "p.379 single flange table, dr 30, d1 (counterbore): page reads 11 mm."
+
+[[row]]
+id = 1856
+verdict = "agree"
+note = "p.379 single flange table, dr 30, t (counterbore depth): page reads 6.1 mm."
+
+[[row]]
+id = 1857
+verdict = "agree"
+note = "p.379 single flange table, dr 30, P.C.D.: page reads 60 mm."
+
+[[row]]
+id = 1858
+verdict = "agree"
+note = "p.379 single flange table, dr 30, W (across the flats of the square flange): page reads 58 mm."
+
+[[row]]
+id = 1859
+verdict = "agree"
+note = "p.379 single flange table, dr 30, F (hole spacing, compact flange): page reads 35 mm."
+
+[[row]]
+id = 1860
+verdict = "agree"
+note = "p.379 single flange table, dr 30, A (hole spacing, compact flange): page reads 49 mm."
+
+[[row]]
+id = 1861
+verdict = "agree"
+note = "p.379 single flange table, dr 35, dr (bore): page reads 35 mm."
+
+[[row]]
+id = 1862
+verdict = "agree"
+note = "p.379 single flange table, dr 35, D (outside of the sleeve): page reads 52 mm."
+
+[[row]]
+id = 1863
+verdict = "agree"
+note = "p.379 single flange table, dr 35, L (overall length): page reads 70 mm."
+
+[[row]]
+id = 1864
+verdict = "agree"
+note = "p.379 single flange table, dr 35, H (flange diameter): page reads 82 mm."
+
+[[row]]
+id = 1865
+verdict = "agree"
+note = "p.379 single flange table, dr 35, T (flange thickness): page reads 10 mm."
+
+[[row]]
+id = 1866
+verdict = "agree"
+note = "p.379 single flange table, dr 35, d (through hole): page reads 6.6 mm."
+
+[[row]]
+id = 1867
+verdict = "agree"
+note = "p.379 single flange table, dr 35, d1 (counterbore): page reads 11 mm."
+
+[[row]]
+id = 1868
+verdict = "agree"
+note = "p.379 single flange table, dr 35, t (counterbore depth): page reads 6.1 mm."
+
+[[row]]
+id = 1869
+verdict = "agree"
+note = "p.379 single flange table, dr 35, P.C.D.: page reads 67 mm."
+
+[[row]]
+id = 1870
+verdict = "agree"
+note = "p.379 single flange table, dr 35, W (across the flats of the square flange): page reads 64 mm."
+
+[[row]]
+id = 1871
+verdict = "agree"
+note = "p.379 single flange table, dr 35, F (hole spacing, compact flange): page reads 38 mm."
+
+[[row]]
+id = 1872
+verdict = "agree"
+note = "p.379 single flange table, dr 35, A (hole spacing, compact flange): page reads 55 mm."
+
+[[row]]
+id = 1873
+verdict = "agree"
+note = "p.379 single flange table, dr 40, dr (bore): page reads 40 mm."
+
+[[row]]
+id = 1874
+verdict = "agree"
+note = "p.379 single flange table, dr 40, D (outside of the sleeve): page reads 60 mm."
+
+[[row]]
+id = 1875
+verdict = "agree"
+note = "p.379 single flange table, dr 40, L (overall length): page reads 80 mm."
+
+[[row]]
+id = 1876
+verdict = "agree"
+note = "p.379 single flange table, dr 40, H (flange diameter): page reads 96 mm."
+
+[[row]]
+id = 1877
+verdict = "agree"
+note = "p.379 single flange table, dr 40, T (flange thickness): page reads 13 mm."
+
+[[row]]
+id = 1878
+verdict = "agree"
+note = "p.379 single flange table, dr 40, d (through hole): page reads 9 mm."
+
+[[row]]
+id = 1879
+verdict = "agree"
+note = "p.379 single flange table, dr 40, d1 (counterbore): page reads 14 mm."
+
+[[row]]
+id = 1880
+verdict = "agree"
+note = "p.379 single flange table, dr 40, t (counterbore depth): page reads 8.1 mm."
+
+[[row]]
+id = 1881
+verdict = "agree"
+note = "p.379 single flange table, dr 40, P.C.D.: page reads 78 mm."
+
+[[row]]
+id = 1882
+verdict = "agree"
+note = "p.379 single flange table, dr 40, W (across the flats of the square flange): page reads 75 mm."
+
+[[row]]
+id = 1883
+verdict = "agree"
+note = "p.379 single flange table, dr 40, F (hole spacing, compact flange): page reads 45 mm."
+
+[[row]]
+id = 1884
+verdict = "agree"
+note = "p.379 single flange table, dr 40, A (hole spacing, compact flange): page reads 64 mm."
+
+[[row]]
+id = 1885
+verdict = "agree"
+note = "p.379 single flange table, dr 50, dr (bore): page reads 50 mm."
+
+[[row]]
+id = 1886
+verdict = "agree"
+note = "p.379 single flange table, dr 50, D (outside of the sleeve): page reads 80 mm."
+
+[[row]]
+id = 1887
+verdict = "agree"
+note = "p.379 single flange table, dr 50, L (overall length): page reads 100 mm."
+
+[[row]]
+id = 1888
+verdict = "agree"
+note = "p.379 single flange table, dr 50, H (flange diameter): page reads 116 mm."
+
+[[row]]
+id = 1889
+verdict = "agree"
+note = "p.379 single flange table, dr 50, T (flange thickness): page reads 13 mm."
+
+[[row]]
+id = 1890
+verdict = "agree"
+note = "p.379 single flange table, dr 50, d (through hole): page reads 9 mm."
+
+[[row]]
+id = 1891
+verdict = "agree"
+note = "p.379 single flange table, dr 50, d1 (counterbore): page reads 14 mm."
+
+[[row]]
+id = 1892
+verdict = "agree"
+note = "p.379 single flange table, dr 50, t (counterbore depth): page reads 8.1 mm."
+
+[[row]]
+id = 1893
+verdict = "agree"
+note = "p.379 single flange table, dr 50, P.C.D.: page reads 98 mm."
+
+[[row]]
+id = 1894
+verdict = "agree"
+note = "p.379 single flange table, dr 50, W (across the flats of the square flange): page reads 92 mm."
+
+[[row]]
+id = 1895
+verdict = "agree"
+note = "p.379 single flange table, dr 50, F (hole spacing, compact flange): page reads 56 mm."
+
+[[row]]
+id = 1896
+verdict = "agree"
+note = "p.379 single flange table, dr 50, A (hole spacing, compact flange): page reads 80 mm."
+
+[[row]]
+id = 1897
+verdict = "agree"
+note = "p.374 type table, LMUT, Outer Cylinder Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1898
+verdict = "agree"
+note = "p.374 type table, LMUT, Hardness (HRC min.): page reads 58."
+
+[[row]]
+id = 1899
+verdict = "agree"
+note = "p.374 type table, LMUT, Balls Material: page reads 52100 bearing steel."
+
+[[row]]
+id = 1900
+verdict = "agree"
+note = "p.374 type table, LMUT, Retainer Material: page reads Plastic (Duracon M90 equivalent)."
+
+[[row]]
+id = 1901
+verdict = "agree"
+note = "p.374 type table, LMUT, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1902
+verdict = "agree"
+note = "p.374 type table, LMUT, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1903
+verdict = "agree"
+note = "p.374 type table, LMUT, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1904
+verdict = "agree"
+note = "p.374 type table, LMUT, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1905
+verdict = "agree"
+note = "p.374 type table, LMUT, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1906
+verdict = "agree"
+note = "p.374 type table, SLMUT, Outer Cylinder Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1907
+verdict = "agree"
+note = "p.374 type table, SLMUT, Hardness (HRC min.): page reads 56."
+
+[[row]]
+id = 1908
+verdict = "agree"
+note = "p.374 type table, SLMUT, Balls Material: page reads 440C stainless steel equivalent."
+
+[[row]]
+id = 1909
+verdict = "agree"
+note = "p.374 type table, SLMUT, Retainer Material: page reads Plastic (Duracon M90 equivalent)."
+
+[[row]]
+id = 1910
+verdict = "agree"
+note = "p.374 type table, SLMUT, Ambient Operating Temp., lower: page reads -20 C."
+
+[[row]]
+id = 1911
+verdict = "agree"
+note = "p.374 type table, SLMUT, Ambient Operating Temp., upper: page reads 80 C."
+
+[[row]]
+id = 1912
+verdict = "agree"
+note = "p.374 type table, SLMUT, Accessories, seal material: page reads Nitrile rubber."
+
+[[row]]
+id = 1913
+verdict = "agree"
+note = "p.374 type table, SLMUT, Accessories, seal temperature, lower: page reads -20 C."
+
+[[row]]
+id = 1914
+verdict = "agree"
+note = "p.374 type table, SLMUT, Accessories, seal temperature, upper: page reads 120 C."
+
+[[row]]
+id = 1915
+verdict = "agree"
+note = "p.374 type table, LMUT, Surface Treatment: page reads a dash."
+
+[[row]]
+id = 1916
+verdict = "agree"
+note = "p.374 type table, SLMUT, Surface Treatment: page reads a dash."
+
+[[row]]
+id = 1917
+verdict = "agree"
+note = "p.379 single flange table, dr 3, dr Tolerance (0 to minus): page reads 0.008 mm."
+
+[[row]]
+id = 1918
+verdict = "agree"
+note = "p.379 single flange table, dr 3, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1919
+verdict = "agree"
+note = "p.379 single flange table, dr 3, D Tolerance, Surface Treatment (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1920
+verdict = "agree"
+note = "p.379 single flange table, dr 3, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 1921
+verdict = "agree"
+note = "p.379 single flange table, dr 3, Eccentricity: page reads 0.008 mm."
+
+[[row]]
+id = 1922
+verdict = "agree"
+note = "p.379 single flange table, dr 3, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1923
+verdict = "agree"
+note = "p.379 single flange table, dr 3, Perpendicularity: page reads 0.008 mm."
+
+[[row]]
+id = 1924
+verdict = "agree"
+note = "p.379 single flange table, dr 3, C (Dynamic) N: page reads 69 N."
+
+[[row]]
+id = 1925
+verdict = "agree"
+note = "p.379 single flange table, dr 3, Co (Static) N: page reads 105 N."
+
+[[row]]
+id = 1926
+verdict = "agree"
+note = "p.379 single flange table, dr 3, Mass, Round Flange: page reads 7 g."
+
+[[row]]
+id = 1927
+verdict = "agree"
+note = "p.379 single flange table, dr 3, Mass, Square Flange: page reads 5.1 g."
+
+[[row]]
+id = 1928
+verdict = "agree"
+note = "p.379 single flange table, dr 3, Mass, Compact Flange: page reads 6 g."
+
+[[row]]
+id = 1929
+verdict = "agree"
+note = "p.379 single flange table, dr 4, dr Tolerance (0 to minus): page reads 0.008 mm."
+
+[[row]]
+id = 1930
+verdict = "agree"
+note = "p.379 single flange table, dr 4, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1931
+verdict = "agree"
+note = "p.379 single flange table, dr 4, D Tolerance, Surface Treatment (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1932
+verdict = "agree"
+note = "p.379 single flange table, dr 4, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 1933
+verdict = "agree"
+note = "p.379 single flange table, dr 4, Eccentricity: page reads 0.008 mm."
+
+[[row]]
+id = 1934
+verdict = "agree"
+note = "p.379 single flange table, dr 4, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1935
+verdict = "agree"
+note = "p.379 single flange table, dr 4, Perpendicularity: page reads 0.008 mm."
+
+[[row]]
+id = 1936
+verdict = "agree"
+note = "p.379 single flange table, dr 4, C (Dynamic) N: page reads 88 N."
+
+[[row]]
+id = 1937
+verdict = "agree"
+note = "p.379 single flange table, dr 4, Co (Static) N: page reads 127 N."
+
+[[row]]
+id = 1938
+verdict = "agree"
+note = "p.379 single flange table, dr 4, Mass, Round Flange: page reads 8 g."
+
+[[row]]
+id = 1939
+verdict = "agree"
+note = "p.379 single flange table, dr 4, Mass, Square Flange: page reads 6.2 g."
+
+[[row]]
+id = 1940
+verdict = "agree"
+note = "p.379 single flange table, dr 4, Mass, Compact Flange: page reads 7 g."
+
+[[row]]
+id = 1941
+verdict = "agree"
+note = "p.379 single flange table, dr 5, dr Tolerance (0 to minus): page reads 0.008 mm."
+
+[[row]]
+id = 1942
+verdict = "agree"
+note = "p.379 single flange table, dr 5, D Tolerance (0 to minus): page reads 0.011 mm."
+
+[[row]]
+id = 1943
+verdict = "agree"
+note = "p.379 single flange table, dr 5, D Tolerance, Surface Treatment (0 to minus): page reads 0.015 mm."
+
+[[row]]
+id = 1944
+verdict = "agree"
+note = "p.379 single flange table, dr 5, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 1945
+verdict = "agree"
+note = "p.379 single flange table, dr 5, Eccentricity: page reads 0.008 mm."
+
+[[row]]
+id = 1946
+verdict = "agree"
+note = "p.379 single flange table, dr 5, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1947
+verdict = "agree"
+note = "p.379 single flange table, dr 5, Perpendicularity: page reads 0.008 mm."
+
+[[row]]
+id = 1948
+verdict = "agree"
+note = "p.379 single flange table, dr 5, C (Dynamic) N: page reads 167 N."
+
+[[row]]
+id = 1949
+verdict = "agree"
+note = "p.379 single flange table, dr 5, Co (Static) N: page reads 206 N."
+
+[[row]]
+id = 1950
+verdict = "agree"
+note = "p.379 single flange table, dr 5, Mass, Round Flange: page reads 17 g."
+
+[[row]]
+id = 1951
+verdict = "agree"
+note = "p.379 single flange table, dr 5, Mass, Square Flange: page reads 13 g."
+
+[[row]]
+id = 1952
+verdict = "agree"
+note = "p.379 single flange table, dr 5, Mass, Compact Flange: page reads 14 g."
+
+[[row]]
+id = 1953
+verdict = "agree"
+note = "p.379 single flange table, dr 6, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1954
+verdict = "agree"
+note = "p.379 single flange table, dr 6, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1955
+verdict = "agree"
+note = "p.379 single flange table, dr 6, D Tolerance, Surface Treatment (0 to minus): page reads 0.018 mm."
+
+[[row]]
+id = 1956
+verdict = "agree"
+note = "p.379 single flange table, dr 6, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 1957
+verdict = "agree"
+note = "p.379 single flange table, dr 6, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1958
+verdict = "agree"
+note = "p.379 single flange table, dr 6, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1959
+verdict = "agree"
+note = "p.379 single flange table, dr 6, Perpendicularity: page reads 0.012 mm."
+
+[[row]]
+id = 1960
+verdict = "agree"
+note = "p.379 single flange table, dr 6, C (Dynamic) N: page reads 206 N."
+
+[[row]]
+id = 1961
+verdict = "agree"
+note = "p.379 single flange table, dr 6, Co (Static) N: page reads 265 N."
+
+[[row]]
+id = 1962
+verdict = "agree"
+note = "p.379 single flange table, dr 6, Mass, Round Flange: page reads 24 g."
+
+[[row]]
+id = 1963
+verdict = "agree"
+note = "p.379 single flange table, dr 6, Mass, Square Flange: page reads 18 g."
+
+[[row]]
+id = 1964
+verdict = "agree"
+note = "p.379 single flange table, dr 6, Mass, Compact Flange: page reads 21 g."
+
+[[row]]
+id = 1965
+verdict = "agree"
+note = "p.379 single flange table, dr 8, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1966
+verdict = "agree"
+note = "p.379 single flange table, dr 8, D Tolerance (0 to minus): page reads 0.013 mm."
+
+[[row]]
+id = 1967
+verdict = "agree"
+note = "p.379 single flange table, dr 8, D Tolerance, Surface Treatment (0 to minus): page reads 0.018 mm."
+
+[[row]]
+id = 1968
+verdict = "agree"
+note = "p.379 single flange table, dr 8, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 1969
+verdict = "agree"
+note = "p.379 single flange table, dr 8, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1970
+verdict = "agree"
+note = "p.379 single flange table, dr 8, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1971
+verdict = "agree"
+note = "p.379 single flange table, dr 8, Perpendicularity: page reads 0.012 mm."
+
+[[row]]
+id = 1972
+verdict = "agree"
+note = "p.379 single flange table, dr 8, C (Dynamic) N: page reads 265 N."
+
+[[row]]
+id = 1973
+verdict = "agree"
+note = "p.379 single flange table, dr 8, Co (Static) N: page reads 380 N."
+
+[[row]]
+id = 1974
+verdict = "agree"
+note = "p.379 single flange table, dr 8, Mass, Round Flange: page reads 37 g."
+
+[[row]]
+id = 1975
+verdict = "agree"
+note = "p.379 single flange table, dr 8, Mass, Square Flange: page reads 29 g."
+
+[[row]]
+id = 1976
+verdict = "agree"
+note = "p.379 single flange table, dr 8, Mass, Compact Flange: page reads 33 g."
+
+[[row]]
+id = 1977
+verdict = "agree"
+note = "p.379 single flange table, dr 10, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1978
+verdict = "agree"
+note = "p.379 single flange table, dr 10, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 1979
+verdict = "agree"
+note = "p.379 single flange table, dr 10, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 1980
+verdict = "agree"
+note = "p.379 single flange table, dr 10, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 1981
+verdict = "agree"
+note = "p.379 single flange table, dr 10, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1982
+verdict = "agree"
+note = "p.379 single flange table, dr 10, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1983
+verdict = "agree"
+note = "p.379 single flange table, dr 10, Perpendicularity: page reads 0.012 mm."
+
+[[row]]
+id = 1984
+verdict = "agree"
+note = "p.379 single flange table, dr 10, C (Dynamic) N: page reads 372 N."
+
+[[row]]
+id = 1985
+verdict = "agree"
+note = "p.379 single flange table, dr 10, Co (Static) N: page reads 549 N."
+
+[[row]]
+id = 1986
+verdict = "agree"
+note = "p.379 single flange table, dr 10, Mass, Round Flange: page reads 72 g."
+
+[[row]]
+id = 1987
+verdict = "agree"
+note = "p.379 single flange table, dr 10, Mass, Square Flange: page reads 52 g."
+
+[[row]]
+id = 1988
+verdict = "agree"
+note = "p.379 single flange table, dr 10, Mass, Compact Flange: page reads 64 g."
+
+[[row]]
+id = 1989
+verdict = "agree"
+note = "p.379 single flange table, dr 12, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 1990
+verdict = "agree"
+note = "p.379 single flange table, dr 12, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 1991
+verdict = "agree"
+note = "p.379 single flange table, dr 12, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 1992
+verdict = "agree"
+note = "p.379 single flange table, dr 12, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 1993
+verdict = "agree"
+note = "p.379 single flange table, dr 12, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 1994
+verdict = "agree"
+note = "p.379 single flange table, dr 12, Rows of Balls: page reads 4."
+
+[[row]]
+id = 1995
+verdict = "agree"
+note = "p.379 single flange table, dr 12, Perpendicularity: page reads 0.012 mm."
+
+[[row]]
+id = 1996
+verdict = "agree"
+note = "p.379 single flange table, dr 12, C (Dynamic) N: page reads 412 N."
+
+[[row]]
+id = 1997
+verdict = "agree"
+note = "p.379 single flange table, dr 12, Co (Static) N: page reads 598 N."
+
+[[row]]
+id = 1998
+verdict = "agree"
+note = "p.379 single flange table, dr 12, Mass, Round Flange: page reads 76 g."
+
+[[row]]
+id = 1999
+verdict = "agree"
+note = "p.379 single flange table, dr 12, Mass, Square Flange: page reads 57 g."
+
+[[row]]
+id = 2000
+verdict = "agree"
+note = "p.379 single flange table, dr 12, Mass, Compact Flange: page reads 68 g."
+
+[[row]]
+id = 2001
+verdict = "agree"
+note = "p.379 single flange table, dr 13, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 2002
+verdict = "agree"
+note = "p.379 single flange table, dr 13, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 2003
+verdict = "agree"
+note = "p.379 single flange table, dr 13, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 2004
+verdict = "agree"
+note = "p.379 single flange table, dr 13, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 2005
+verdict = "agree"
+note = "p.379 single flange table, dr 13, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 2006
+verdict = "agree"
+note = "p.379 single flange table, dr 13, Rows of Balls: page reads 4."
+
+[[row]]
+id = 2007
+verdict = "agree"
+note = "p.379 single flange table, dr 13, Perpendicularity: page reads 0.012 mm."
+
+[[row]]
+id = 2008
+verdict = "agree"
+note = "p.379 single flange table, dr 13, C (Dynamic) N: page reads 510 N."
+
+[[row]]
+id = 2009
+verdict = "agree"
+note = "p.379 single flange table, dr 13, Co (Static) N: page reads 784 N."
+
+[[row]]
+id = 2010
+verdict = "agree"
+note = "p.379 single flange table, dr 13, Mass, Round Flange: page reads 88 g."
+
+[[row]]
+id = 2011
+verdict = "agree"
+note = "p.379 single flange table, dr 13, Mass, Square Flange: page reads 72 g."
+
+[[row]]
+id = 2012
+verdict = "agree"
+note = "p.379 single flange table, dr 13, Mass, Compact Flange: page reads 81 g."
+
+[[row]]
+id = 2013
+verdict = "agree"
+note = "p.379 single flange table, dr 16, dr Tolerance (0 to minus): page reads 0.009 mm."
+
+[[row]]
+id = 2014
+verdict = "agree"
+note = "p.379 single flange table, dr 16, D Tolerance (0 to minus): page reads 0.016 mm."
+
+[[row]]
+id = 2015
+verdict = "agree"
+note = "p.379 single flange table, dr 16, D Tolerance, Surface Treatment (0 to minus): page reads 0.021 mm."
+
+[[row]]
+id = 2016
+verdict = "agree"
+note = "p.379 single flange table, dr 16, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 2017
+verdict = "agree"
+note = "p.379 single flange table, dr 16, Eccentricity: page reads 0.012 mm."
+
+[[row]]
+id = 2018
+verdict = "agree"
+note = "p.379 single flange table, dr 16, Rows of Balls: page reads 4."
+
+[[row]]
+id = 2019
+verdict = "agree"
+note = "p.379 single flange table, dr 16, Perpendicularity: page reads 0.012 mm."
+
+[[row]]
+id = 2020
+verdict = "agree"
+note = "p.379 single flange table, dr 16, C (Dynamic) N: page reads 775 N."
+
+[[row]]
+id = 2021
+verdict = "agree"
+note = "p.379 single flange table, dr 16, Co (Static) N: page reads 1180 N."
+
+[[row]]
+id = 2022
+verdict = "agree"
+note = "p.379 single flange table, dr 16, Mass, Round Flange: page reads 120 g."
+
+[[row]]
+id = 2023
+verdict = "agree"
+note = "p.379 single flange table, dr 16, Mass, Square Flange: page reads 104 g."
+
+[[row]]
+id = 2024
+verdict = "agree"
+note = "p.379 single flange table, dr 16, Mass, Compact Flange: page reads 112 g."
+
+[[row]]
+id = 2025
+verdict = "agree"
+note = "p.379 single flange table, dr 20, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 2026
+verdict = "agree"
+note = "p.379 single flange table, dr 20, D Tolerance (0 to minus): page reads 0.019 mm."
+
+[[row]]
+id = 2027
+verdict = "agree"
+note = "p.379 single flange table, dr 20, D Tolerance, Surface Treatment (0 to minus): page reads 0.025 mm."
+
+[[row]]
+id = 2028
+verdict = "agree"
+note = "p.379 single flange table, dr 20, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 2029
+verdict = "agree"
+note = "p.379 single flange table, dr 20, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 2030
+verdict = "agree"
+note = "p.379 single flange table, dr 20, Rows of Balls: page reads 5."
+
+[[row]]
+id = 2031
+verdict = "agree"
+note = "p.379 single flange table, dr 20, Perpendicularity: page reads 0.015 mm."
+
+[[row]]
+id = 2032
+verdict = "agree"
+note = "p.379 single flange table, dr 20, C (Dynamic) N: page reads 882 N."
+
+[[row]]
+id = 2033
+verdict = "agree"
+note = "p.379 single flange table, dr 20, Co (Static) N: page reads 1370 N."
+
+[[row]]
+id = 2034
+verdict = "agree"
+note = "p.379 single flange table, dr 20, Mass, Round Flange: page reads 180 g."
+
+[[row]]
+id = 2035
+verdict = "agree"
+note = "p.379 single flange table, dr 20, Mass, Square Flange: page reads 145 g."
+
+[[row]]
+id = 2036
+verdict = "agree"
+note = "p.379 single flange table, dr 20, Mass, Compact Flange: page reads 167 g."
+
+[[row]]
+id = 2037
+verdict = "agree"
+note = "p.379 single flange table, dr 25, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 2038
+verdict = "agree"
+note = "p.379 single flange table, dr 25, D Tolerance (0 to minus): page reads 0.019 mm."
+
+[[row]]
+id = 2039
+verdict = "agree"
+note = "p.379 single flange table, dr 25, D Tolerance, Surface Treatment (0 to minus): page reads 0.025 mm."
+
+[[row]]
+id = 2040
+verdict = "agree"
+note = "p.379 single flange table, dr 25, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 2041
+verdict = "agree"
+note = "p.379 single flange table, dr 25, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 2042
+verdict = "agree"
+note = "p.379 single flange table, dr 25, Rows of Balls: page reads 6."
+
+[[row]]
+id = 2043
+verdict = "agree"
+note = "p.379 single flange table, dr 25, Perpendicularity: page reads 0.015 mm."
+
+[[row]]
+id = 2044
+verdict = "agree"
+note = "p.379 single flange table, dr 25, C (Dynamic) N: page reads 980 N."
+
+[[row]]
+id = 2045
+verdict = "agree"
+note = "p.379 single flange table, dr 25, Co (Static) N: page reads 1570 N."
+
+[[row]]
+id = 2046
+verdict = "agree"
+note = "p.379 single flange table, dr 25, Mass, Round Flange: page reads 340 g."
+
+[[row]]
+id = 2047
+verdict = "agree"
+note = "p.379 single flange table, dr 25, Mass, Square Flange: page reads 300 g."
+
+[[row]]
+id = 2048
+verdict = "agree"
+note = "p.379 single flange table, dr 25, Mass, Compact Flange: page reads 325 g."
+
+[[row]]
+id = 2049
+verdict = "agree"
+note = "p.379 single flange table, dr 30, dr Tolerance (0 to minus): page reads 0.01 mm."
+
+[[row]]
+id = 2050
+verdict = "agree"
+note = "p.379 single flange table, dr 30, D Tolerance (0 to minus): page reads 0.019 mm."
+
+[[row]]
+id = 2051
+verdict = "agree"
+note = "p.379 single flange table, dr 30, D Tolerance, Surface Treatment (0 to minus): page reads 0.025 mm."
+
+[[row]]
+id = 2052
+verdict = "agree"
+note = "p.379 single flange table, dr 30, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 2053
+verdict = "agree"
+note = "p.379 single flange table, dr 30, Eccentricity: page reads 0.015 mm."
+
+[[row]]
+id = 2054
+verdict = "agree"
+note = "p.379 single flange table, dr 30, Rows of Balls: page reads 6."
+
+[[row]]
+id = 2055
+verdict = "agree"
+note = "p.379 single flange table, dr 30, Perpendicularity: page reads 0.015 mm."
+
+[[row]]
+id = 2056
+verdict = "agree"
+note = "p.379 single flange table, dr 30, C (Dynamic) N: page reads 1570 N."
+
+[[row]]
+id = 2057
+verdict = "agree"
+note = "p.379 single flange table, dr 30, Co (Static) N: page reads 2740 N."
+
+[[row]]
+id = 2058
+verdict = "agree"
+note = "p.379 single flange table, dr 30, Mass, Round Flange: page reads 470 g."
+
+[[row]]
+id = 2059
+verdict = "agree"
+note = "p.379 single flange table, dr 30, Mass, Square Flange: page reads 375 g."
+
+[[row]]
+id = 2060
+verdict = "agree"
+note = "p.379 single flange table, dr 30, Mass, Compact Flange: page reads 388 g."
+
+[[row]]
+id = 2061
+verdict = "agree"
+note = "p.379 single flange table, dr 35, dr Tolerance (0 to minus): page reads 0.012 mm."
+
+[[row]]
+id = 2062
+verdict = "corrected"
+note = "p.379 single flange table, dr 35, D Tolerance (0 to minus): page reads 0.022 mm. Data had 0.019; the D Tolerance cell of dr 35, 40 and 50 starts at dr 35. Corrected in the data and here."
+
+[[row]]
+id = 2063
+verdict = "corrected"
+note = "p.379 single flange table, dr 35, D Tolerance, Surface Treatment (0 to minus): page reads 0.03 mm. Data had 0.025; the Surface Treatment cell of dr 35, 40 and 50 starts at dr 35. Corrected in the data and here."
+
+[[row]]
+id = 2064
+verdict = "agree"
+note = "p.379 single flange table, dr 35, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 2065
+verdict = "agree"
+note = "p.379 single flange table, dr 35, Eccentricity: page reads 0.02 mm."
+
+[[row]]
+id = 2066
+verdict = "agree"
+note = "p.379 single flange table, dr 35, Rows of Balls: page reads 6."
+
+[[row]]
+id = 2067
+verdict = "agree"
+note = "p.379 single flange table, dr 35, Perpendicularity: page reads 0.02 mm."
+
+[[row]]
+id = 2068
+verdict = "agree"
+note = "p.379 single flange table, dr 35, C (Dynamic) N: page reads 1670 N."
+
+[[row]]
+id = 2069
+verdict = "agree"
+note = "p.379 single flange table, dr 35, Co (Static) N: page reads 3140 N."
+
+[[row]]
+id = 2070
+verdict = "agree"
+note = "p.379 single flange table, dr 35, Mass, Round Flange: page reads 650 g."
+
+[[row]]
+id = 2071
+verdict = "agree"
+note = "p.379 single flange table, dr 35, Mass, Square Flange: page reads 560 g."
+
+[[row]]
+id = 2072
+verdict = "agree"
+note = "p.379 single flange table, dr 35, Mass, Compact Flange: page reads 575 g."
+
+[[row]]
+id = 2073
+verdict = "agree"
+note = "p.379 single flange table, dr 40, dr Tolerance (0 to minus): page reads 0.012 mm."
+
+[[row]]
+id = 2074
+verdict = "agree"
+note = "p.379 single flange table, dr 40, D Tolerance (0 to minus): page reads 0.022 mm."
+
+[[row]]
+id = 2075
+verdict = "agree"
+note = "p.379 single flange table, dr 40, D Tolerance, Surface Treatment (0 to minus): page reads 0.03 mm."
+
+[[row]]
+id = 2076
+verdict = "agree"
+note = "p.379 single flange table, dr 40, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 2077
+verdict = "agree"
+note = "p.379 single flange table, dr 40, Eccentricity: page reads 0.02 mm."
+
+[[row]]
+id = 2078
+verdict = "agree"
+note = "p.379 single flange table, dr 40, Rows of Balls: page reads 6."
+
+[[row]]
+id = 2079
+verdict = "agree"
+note = "p.379 single flange table, dr 40, Perpendicularity: page reads 0.02 mm."
+
+[[row]]
+id = 2080
+verdict = "agree"
+note = "p.379 single flange table, dr 40, C (Dynamic) N: page reads 2160 N."
+
+[[row]]
+id = 2081
+verdict = "agree"
+note = "p.379 single flange table, dr 40, Co (Static) N: page reads 4020 N."
+
+[[row]]
+id = 2082
+verdict = "agree"
+note = "p.379 single flange table, dr 40, Mass, Round Flange: page reads 1060 g."
+
+[[row]]
+id = 2083
+verdict = "agree"
+note = "p.379 single flange table, dr 40, Mass, Square Flange: page reads 880 g."
+
+[[row]]
+id = 2084
+verdict = "agree"
+note = "p.379 single flange table, dr 40, Mass, Compact Flange: page reads 913 g."
+
+[[row]]
+id = 2085
+verdict = "agree"
+note = "p.379 single flange table, dr 50, dr Tolerance (0 to minus): page reads 0.012 mm."
+
+[[row]]
+id = 2086
+verdict = "agree"
+note = "p.379 single flange table, dr 50, D Tolerance (0 to minus): page reads 0.022 mm."
+
+[[row]]
+id = 2087
+verdict = "agree"
+note = "p.379 single flange table, dr 50, D Tolerance, Surface Treatment (0 to minus): page reads 0.03 mm."
+
+[[row]]
+id = 2088
+verdict = "agree"
+note = "p.379 single flange table, dr 50, L Tol. (plus or minus): page reads 0.3 mm."
+
+[[row]]
+id = 2089
+verdict = "agree"
+note = "p.379 single flange table, dr 50, Eccentricity: page reads 0.02 mm."
+
+[[row]]
+id = 2090
+verdict = "agree"
+note = "p.379 single flange table, dr 50, Rows of Balls: page reads 6."
+
+[[row]]
+id = 2091
+verdict = "agree"
+note = "p.379 single flange table, dr 50, Perpendicularity: page reads 0.02 mm."
+
+[[row]]
+id = 2092
+verdict = "agree"
+note = "p.379 single flange table, dr 50, C (Dynamic) N: page reads 3820 N."
+
+[[row]]
+id = 2093
+verdict = "agree"
+note = "p.379 single flange table, dr 50, Co (Static) N: page reads 7940 N."
+
+[[row]]
+id = 2094
+verdict = "agree"
+note = "p.379 single flange table, dr 50, Mass, Round Flange: page reads 2200 g."
+
+[[row]]
+id = 2095
+verdict = "agree"
+note = "p.379 single flange table, dr 50, Mass, Square Flange: page reads 2000 g."
+
+[[row]]
+id = 2096
+verdict = "agree"
+note = "p.379 single flange table, dr 50, Mass, Compact Flange: page reads 2037 g."

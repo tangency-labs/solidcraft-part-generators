@@ -7,36 +7,40 @@ model = "bcb-screw.sc"
 [parameters]
 size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
 length = { type = "int", min = 1, max = 999 }
+joined = { type = "text", min = 2, max = 5, escape = "[0-9]" }
 
 [[template]]
 pattern = 'BCB{size_code}\-{length}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = 'BCB{joined}'
 
 [rows."BCB3"]
 source = "S2"
 page = "2019 US p.2388"
 status = "needs_review"
-note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+note = "Printed A, B, C, E and thread size; head shape details are appearance"
 
 [rows."BCB4"]
 source = "S2"
 page = "2019 US p.2388"
 status = "needs_review"
-note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+note = "Printed A, B, C, E and thread size; head shape details are appearance"
 
 [rows."BCB5"]
 source = "S2"
 page = "2019 US p.2388"
 status = "needs_review"
-note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+note = "Printed A, B, C, E and thread size; head shape details are appearance"
 
 [rows."BCB6"]
 source = "S2"
 page = "2019 US p.2388"
 status = "needs_review"
-note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+note = "Printed A, B, C, E and thread size; head shape details are appearance"
 
 [rows."BCB8"]
 source = "S2"
 page = "2019 US p.2388"
 status = "needs_review"
-note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+note = "Printed A, B, C, E and thread size; head shape details are appearance"

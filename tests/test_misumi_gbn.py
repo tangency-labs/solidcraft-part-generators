@@ -35,9 +35,12 @@ def reader(code):
     """Mirror generator.rhai from its generated tables only: (part number, row key, length)."""
     from runtime import fieldtemplate
     from runtime.table import read_csv
+    from tests import rhai_reader
     match = fieldtemplate.load(PKG).match(code)
     if match is None:
         raise ValueError('no template matches')
+    if match[0] > 0:             # the hyphen is missing: the refusal of the real generator.rhai
+        raise ValueError(rhai_reader.read(GEN, code)[1])
     f = match[1]
     belts = {r['key']: r for r in read_csv(PKG / 'tables/belts.csv')}
     widths = {r['key']: r for r in read_csv(PKG / 'tables/widths.csv')}
@@ -63,6 +66,12 @@ class PrintedValues(unittest.TestCase):
     def test_profile_values(self):
         row = cat.BELTS['2GT']
         self.assertEqual((row['pitch'], row['H'], row['h']), (2, 1.38, 0.75))
+
+    def test_part_number_example_is_cited_to_its_page(self):
+        """The example GBN 200 2GT 60 is printed on p.1431, not on p.1430 with the 2GT table."""
+        import tomllib
+        rows = {d['id']: d for d in tomllib.loads((GEN / 'sources.toml').read_text())['dimension']}
+        self.assertIn('part number example on 1431', rows[2]['page'])
 
     def test_widths(self):
         self.assertEqual({k: v['width_mm'] for k, v in cat.WIDTHS.items()}, {'40': 4, '60': 6, '90': 9})

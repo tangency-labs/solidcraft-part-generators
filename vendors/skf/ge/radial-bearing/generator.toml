@@ -1,6 +1,6 @@
 id = "skf.ge.radial-bearing"
 name = "SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2"
-version = "0.1.0"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "GE5E"
@@ -18,7 +18,7 @@ vendor   = "SKF"
 [[declares.matches]]
 id         = "radial-bearing"
 generator  = "radial-bearing"
-pattern    = '^GE(?P<size>\d{1,2})(?P<suffix>ES|E|CJ2|C)$'
+pattern    = '^GE(?P<size>[1-9]\d?)(?P<suffix>ES|E|CJ2|C)$'
 flags      = "i"
 confidence = "exact"
 params     = { size = "{size}", suffix = "{suffix}" }
@@ -31,10 +31,9 @@ size = { choices = ["4", "5", "6", "8", "10", "12", "15", "17", "20", "25", "30"
 
 [guarantee]
 not_guaranteed = [
-  "The sphere diameter dk is not printed in the catalog product tables, so the ball is appearance, approximate: the sphere is sized so the inner ring is 35 percent of the ring thickness (D - d) / 2 thick at its faces, and the outer ring is cut to the same sphere. The sphere, and the end radii of the rings that follow from it, are never dimension-checked.",
   "The inner ring and the outer ring are two plain revolved bodies: the lubrication groove and hole, the split or the sintered liner of the outer ring, the seals, the edge chamfers and the corner radii r1 and r2 printed on the drawing are not modeled.",
   "The angle of tilt, the basic load ratings and the mass are printed and stored in data/bearings.csv, but are not modeled and not checked.",
   "The catalog prints no GE 5 C: the 5 mm bore is printed only for the steel/steel GE 5 E (5 x 14 x 6 x 4), which has the same outline as the maintenance-free GE 6 C apart from the bore. A GE5C code is refused.",
-  "Only the sizes the SKF catalog prints in these two tables are accepted. The heavy-duty GEH series, the sealed ES-2RS and ES-2LS versions, the ESL multi-groove version, the GE .. CJ2-2RS versions and everything else (rod ends, angular contact and thrust spherical plain bearings) are outside this generator.",
+  "Only the sizes the SKF catalog prints on p.104 (GE .. E, GE .. ES) and p.132 (GE .. C, GE .. CJ2) are accepted. The larger GE .. ES sizes (d 45 to 200, pp.106 and 108), the sealed ES-2RS and ES-2LS versions, the heavy-duty GEH series and the ESL multi-groove version are refused as not modeled. Everything else (rod ends, angular contact and thrust spherical plain bearings) is outside this generator.",
   "The sliding pair (steel/steel or steel/PTFE sintered bronze) is stated in the part properties and is not modeled."
 ]

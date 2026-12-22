@@ -2,6 +2,7 @@
 import csv
 import dataclasses
 import importlib.util
+import itertools
 import json
 from pathlib import Path
 import sys
@@ -9,7 +10,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 GEN = ROOT / 'vendors/skf/ge/radial-bearing'
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
+import rhai_reader
+
 spec = importlib.util.spec_from_file_location('skf_ge_catalogue', GEN / 'src/catalogue.py')
 cat = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = cat
@@ -23,21 +26,14 @@ def load_check():
 
 
 def reader(code):
-    """Mirror the generator.rhai reader from its generated tables only: (part number, row key)."""
-    from runtime import fieldtemplate
-    from runtime.table import read_csv
-    pkg = GEN / 'parametric/radial-bearing'
-    match = fieldtemplate.load(pkg).match(code)
-    if match is None:
+    """Run the design's own generator.rhai (tests/rhai_reader.py): (part number, row key)."""
+    got = rhai_reader.readers(GEN)['radial-bearing'].parse(code)
+    if got is None:
         raise ValueError('no template matches')
-    f = match[1]
-    suffix, size = f['suffix'], str(f['size'])
-    bearings = {r['key']: r for r in read_csv(pkg / 'tables/bearings.csv')}
-    kinds = {r['key']: r for r in read_csv(pkg / 'tables/types.csv')}
-    key = f'GE{size}{suffix}'
-    if key not in bearings:
-        raise ValueError(f"{key}: {size} is not a listed {suffix} size (SKF catalog p.{kinds[suffix]['page']}); listed: {kinds[suffix]['listed']}")
-    return key, key
+    reply, refusal = got
+    if refusal is not None:
+        raise ValueError(refusal)
+    return reply['properties']['part_number'], reply['configuration']
 
 
 def python(code):
@@ -73,6 +69,14 @@ class PrintedValues(unittest.TestCase):
         self.assertEqual((cat.BEARINGS['GE5E']['dyn'], cat.BEARINGS['GE5E']['stat'], cat.BEARINGS['GE5E']['mass']), (3.4, 17, 0.004))
         self.assertEqual((cat.BEARINGS['GE6C']['dyn'], cat.BEARINGS['GE6C']['stat']), (3.6, 9))
         self.assertEqual(cat.BEARINGS['GE60CJ2']['mass'], 1.1)
+
+    def test_sphere_diameter_as_printed(self):
+        """dk is printed on the right-hand pages: p.105 for GE .. E and GE .. ES, p.133 for GE .. C and GE .. CJ2."""
+        steel = {4: 8, 5: 10, 6: 10, 8: 13, 10: 16, 12: 18, 15: 22, 17: 25, 20: 29, 25: 35.5, 30: 40.7, 35: 47, 40: 53}
+        bronze = {4: 8, 6: 10, 8: 13, 10: 16, 12: 18, 15: 22, 17: 25, 20: 29, 25: 35.5, 30: 40.7, 35: 47, 40: 53, 45: 60, 50: 66, 60: 80}
+        for series, page, printed in (('E', 105, steel), ('C', 133, bronze)):
+            got = {r['d']: (r['dk'], r['dk_page']) for r in cat.BEARINGS.values() if r['series'] == series}
+            self.assertEqual(got, {d: (dk, page) for d, dk in printed.items()})
 
     def test_counts(self):
         counts = {}
@@ -114,10 +118,24 @@ class SpecCheck(unittest.TestCase):
         """A bearing built to a deliberately wrong table value fails the check against the printed value."""
         check = load_check()
         part = cat.parse('GE5E')
-        for field, wrong in (('d', 6), ('D', 15), ('B', 7), ('C', 5)):
+        for field, wrong in (('d', 6), ('D', 15), ('B', 7), ('C', 5), ('dk', 10.2)):
             bad = dataclasses.replace(part, **{field: wrong})
             rows = check.evaluate(part, *measurement(bad))
             self.assertTrue([r for r in rows.rows if r[0] is False], field)
+
+    def test_the_sphere_is_checked_against_dk(self):
+        """Up to 0.1.1 the ball followed the ring thickness; every size drawn that way must fail."""
+        check = load_check()
+        for key in cat.BEARINGS:
+            part = cat.parse(key)
+            end = part.d / 2 + .35 * (part.D - part.d) / 2
+            old = dataclasses.replace(part, dk=2 * (end * end + (part.B / 2) ** 2) ** .5)
+            row = [r for r in check.evaluate(part, *measurement(old)).rows if r[1] == 'dk sphere diameter'][0]
+            self.assertIs(row[0], False, key)
+        measured, faces = measurement(part)
+        measured['bodies'].pop()
+        row = [r for r in check.evaluate(part, measured, faces).rows if r[1] == 'dk sphere diameter'][0]
+        self.assertIs(row[0], False)
 
 
 class Recipes(unittest.TestCase):
@@ -131,7 +149,7 @@ class Recipes(unittest.TestCase):
 
     def test_recipe_rows_match_data(self):
         want = {r['key']: {'param:bore_d': self.g(r['d']), 'param:outer_d': self.g(r['D']), 'param:width_b': self.g(r['B']),
-                           'param:width_c': self.g(r['C'])} for r in csv.DictReader((GEN / 'data/bearings.csv').open())}
+                           'param:width_c': self.g(r['C']), 'param:ball_d': self.g(r['dk'])} for r in csv.DictReader((GEN / 'data/bearings.csv').open())}
         self.assertEqual(self.rows(), want)
 
     def test_a_wrong_recipe_value_differs(self):
@@ -139,6 +157,20 @@ class Recipes(unittest.TestCase):
         self.assertEqual(rows['GE5E']['param:width_c'], '4')
         rows['GE5E']['param:width_c'] = '5'
         self.assertNotEqual(rows['GE5E']['param:width_c'], self.g(cat.BEARINGS['GE5E']['C']))
+
+    def test_ring_faces_follow_the_ball(self):
+        """The recipe's own expressions: the ball ends on the ring faces, outside the bore and inside D."""
+        import math
+        text = (GEN / 'parametric/radial-bearing/radial-bearing.recipe.json').read_text()
+        self.assertNotIn('end_ratio', text)
+        for key, row in self.rows().items():
+            v = {k.removeprefix('param:'): float(x) for k, x in row.items()}
+            for width in ('width_b', 'width_c'):
+                expression = f'sqrt(ball_d*ball_d-{width}*{width})/2'
+                self.assertIn(expression, text)
+                end = eval(expression, {'sqrt': math.sqrt}, v)
+                self.assertAlmostEqual(math.hypot(end, v[width] / 2), v['ball_d'] / 2)
+                self.assertTrue(v['bore_d'] / 2 < end < v['outer_d'] / 2, key)
 
     def test_tables_follow_data(self):
         import subprocess
@@ -148,10 +180,11 @@ class Recipes(unittest.TestCase):
 
 class Reader(unittest.TestCase):
     def test_reader_matches_parser(self):
-        """Every suffix with every size 1 to 99: the same part, or the same refusal."""
-        for suffix in ('E', 'ES', 'C', 'CJ2'):
-            for n in range(1, 100):
-                code = f'GE{n}{suffix}'
+        """Every series and suffix with every size 1 to 310: the same part, or the same refusal; only printed codes pass."""
+        accepted = set()
+        for series, suffix in itertools.product(('GE', 'GEH'), ('E', 'ES', 'ES-2RS', 'ES-2LS', 'ESL', 'C', 'CJ2')):
+            for n in range(1, 311):
+                code = f'{series}{n}{suffix}'
                 try:
                     want = ('ok', reader(code))
                 except ValueError as error:
@@ -161,6 +194,41 @@ class Reader(unittest.TestCase):
                 except ValueError as error:
                     got = ('refused', str(error))
                 self.assertEqual(want, got, code)
+                if got[0] == 'ok':
+                    accepted.add(code)
+        self.assertEqual(accepted, set(cat.BEARINGS))
+
+    def test_printed_but_not_modeled(self):
+        """Printed designations that are not drawn say so, with their page."""
+        self.assertEqual(len(cat.UNMODELLED), 95)
+        self.assertFalse(set(cat.UNMODELLED) & set(cat.BEARINGS))
+        for code, page in (('GE45ES', 106), ('GE200ES', 108), ('GE15ES-2RS', 104), ('GE20ES-2LS', 104), ('GE300ES-2LS', 108),
+                           ('GEH120ES-2RS', 106), ('GEH25C', 132)):
+            for read in (python, reader):
+                with self.assertRaises(ValueError, msg=code) as refused:
+                    read(code)
+                self.assertEqual(str(refused.exception), f'{code} (SKF catalog p.{page}) is not modeled')
+
+    def test_spelling(self):
+        """The checker reads and refuses the same spellings as the design."""
+        for code in ('GE 5 E', 'GE-5-E', 'ge5e ', 'GE5 E'):
+            self.assertEqual(python(code), ('GE5E', 'GE5E'), code)
+            self.assertEqual(reader(code), ('GE5E', 'GE5E'), code)
+        for code in ('GE05E', 'GE5EE', 'GEZ3C', 'GE15E\u017f', 'GE\u0665E', 'GE 5  E', 'GE5', 'GE1000ES', 'GE20ES2RS'):
+            for read in (python, reader):
+                with self.assertRaises(ValueError, msg=code):
+                    read(code)
+        for code in ('GE 20 ES-2RS', 'ge20es-2rs'):
+            for read in (python, reader):
+                with self.assertRaisesRegex(ValueError, r'^GE20ES-2RS \(SKF catalog p\.104\) is not modeled$', msg=code):
+                    read(code)
+
+    def test_saved_part_reads_back(self):
+        """fields() gives back what the template printed, with the size as a number."""
+        design = rhai_reader.readers(GEN)['radial-bearing']
+        reply = design.parse('GE35CJ2')[0]
+        fields = design.call('fields', reply['configuration'], reply['parameters'])
+        self.assertEqual(design.templates.print(fields), 'GE35CJ2')
 
     def test_lower_case_is_the_same_part(self):
         self.assertEqual(python('ge5e'), python('GE5E'))

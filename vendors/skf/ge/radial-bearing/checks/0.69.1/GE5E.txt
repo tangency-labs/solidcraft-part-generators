@@ -1,11 +1,12 @@
 == GE5E
-PASS      two closed bodies (inner ring, outer ring)                  spec         2  got          2           [S1 SKF catalog p.104]
-PASS      D outside diameter (Y)                                      spec        14  got    14.0000  +-0.005  [S1 SKF catalog p.104] outer ring
-PASS      D outside diameter (Z)                                      spec        14  got    14.0000  +-0.005  [S1 SKF catalog p.104] outer ring
-PASS      B inner ring width                                          spec         6  got     6.0000  +-0.005  [S1 SKF catalog p.104] inner ring is the widest part
-PASS      d bore                                                      spec         5  got     5.0000  +-0.005  [S1 SKF catalog p.104] smallest cylinder
-PASS      D outside cylinder present                                  spec       yes  got        yes           [S1 SKF catalog p.104] printed 14; cylinders found at diameters 5, 14
-PASS      C outer ring face                                           spec       yes  got        yes           [S1 SKF catalog p.104] printed C 4, ring centered on B 6; 1 planar face(s) at x = 1
-PASS      C outer ring other face                                     spec       yes  got        yes           [S1 SKF catalog p.104] printed C 4, ring centered on B 6; 1 planar face(s) at x = 5
-GAP       sphere diameter dk, edge chamfers, radii, groove and seals  spec not printed  got          -           [S1 SKF catalog p.104] appearance, approximate; never checked
-8/8 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      two closed bodies (inner ring, outer ring)  spec         2  got          2           [S1 SKF catalog p.104]
+PASS      D outside diameter (Y)                      spec        14  got    14.0000  +-0.005  [S1 SKF catalog p.104] outer ring
+PASS      D outside diameter (Z)                      spec        14  got    14.0000  +-0.005  [S1 SKF catalog p.104] outer ring
+PASS      B inner ring width                          spec         6  got     6.0000  +-0.005  [S1 SKF catalog p.104] inner ring is the widest part
+PASS      d bore                                      spec         5  got     5.0000  +-0.005  [S1 SKF catalog p.104] smallest cylinder
+PASS      D outside cylinder present                  spec       yes  got        yes           [S1 SKF catalog p.104] printed 14; cylinders found at diameters 5, 14
+PASS      C outer ring face                           spec       yes  got        yes           [S1 SKF catalog p.104] printed C 4, ring centered on B 6; 1 planar face(s) at x = 1
+PASS      C outer ring other face                     spec       yes  got        yes           [S1 SKF catalog p.104] printed C 4, ring centered on B 6; 1 planar face(s) at x = 5
+PASS      dk sphere diameter                          spec        10  got    10.0000  +-0.005  [S1 SKF catalog p.105] largest diameter of the inner ring
+GAP       edge chamfers, radii, groove and seals      spec not modeled  got          -           [S1 SKF catalog p.104] never checked
+9/9 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -10,12 +10,12 @@ GAP       general L tolerance                        spec       200  got   200.0
 GAP       D g6 lower limit                           spec     49.98  got    50.0000           [S1210 p.210] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
 GAP       D g6 upper limit                           spec     49.99  got    50.0000           [S1210 p.210] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
 GAP       end chamfer C maximum                      spec         1  got     0.0000           [S1210 p.210] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
-PASS      left M12 pilot bore diameter (tap drill)   spec      10.2  got    10.2000  +-0.002  [S261 ISO 261 coarse pitch] Derived: nominal diameter minus pitch.
+PASS      left M12 pilot bore diameter (tap drill)   spec      10.2  got    10.2000  +-0.002  [S2409 p.2409 coarse pitch] Derived: nominal diameter minus pitch, as a drill size; the pilot diameter is not printed.
 GAP       left M12 pilot bore depth and point        spec        30  got    30.0000           [S1210 p.210] DECLARED GAP: Depth is not dimensioned; drill point is modeled flat. Appearance only.
 PASS      left M12 thread present                    spec         1  got          1           [S1210 p.210]
 PASS      left M12 effective thread length M x 2     spec        24  got    24.0000  +-0.01   [S1210 p.210]
 PASS      left M12 thread at end face                spec         0  got     0.0000  +-0.01   [S1210 p.210] The effective thread starts at the tapped end face shown in the drawing.
-PASS      right N16 pilot bore diameter (tap drill)  spec        14  got    14.0000  +-0.002  [S261 ISO 261 coarse pitch] Derived: nominal diameter minus pitch.
+PASS      right N16 pilot bore diameter (tap drill)  spec        14  got    14.0000  +-0.002  [S2431 p.2431 coarse pitch] Derived: nominal diameter minus pitch, as a drill size; the pilot diameter is not printed.
 GAP       right N16 pilot bore depth and point       spec        40  got    40.0000           [S1210 p.210] DECLARED GAP: Depth is not dimensioned; drill point is modeled flat. Appearance only.
 PASS      right N16 thread present                   spec         1  got          1           [S1210 p.210]
 PASS      right N16 effective thread length M x 2    spec        32  got    32.0000  +-0.01   [S1210 p.210]

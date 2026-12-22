@@ -2,14 +2,14 @@
 # status: labelled / published = printed; approximate = appearance, not printed by SKF.
 
 [meta]
-clean_room = "Clean-room: only SKF's public catalog Spherical plain bearings and rod ends (text and printed product tables). No SKF CAD, logos or photos were used and nothing was compared against SKF CAD. The product pages on skf.com are rendered by script and print no table text, so the catalog PDF is the source. The product tables print no sphere diameter dk, so the sphere is appearance."
+clean_room = "Clean-room: only SKF's public catalog Spherical plain bearings and rod ends (text and printed product tables). No SKF CAD, logos or photos were used and nothing was compared against SKF CAD. The product pages on skf.com are rendered by script and print no table text, so the catalog PDF is the source. The product tables print the sphere diameter dk (pp.105 and 133); the model does not follow it yet."
 
 [[source]]
 id = "S1"
 sha256 = "df51e55192dc9ce138e371e2f5047cfbceeba7f2ac6246f92e5bd3d7f24930cb"
 catalogue = "SKF catalogue: Spherical plain bearings and rod ends (copyright SKF Group 2013): Radial spherical plain bearings, steel/steel, metric sizes d 4 - 40 mm (GE .. E, GE .. ES) and Maintenance-free radial spherical plain bearings, steel/PTFE sintered bronze, metric sizes d 4 - 60 mm (GE .. C, GE .. CJ2)"
 url = "https://cdn.skfmediahub.skf.com/api/public/0901d19680154a05/pdf_preview_medium/0901d19680154a05_pdf_preview_medium.pdf"
-pages = "printed p.104 (PDF page 106: GE .. E and GE .. ES) and printed p.132 (PDF page 134: GE .. C and GE .. CJ2)"
+pages = "printed p.104 (PDF page 106: GE .. E and GE .. ES), p.105 (PDF page 107: dk), pp.106 and 108 (PDF pages 108 and 110: designations only), p.132 (PDF page 134: GE .. C and GE .. CJ2) and p.133 (PDF page 135: dk)"
 
 [[dimension]]
 id = 1
@@ -19,7 +19,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "104 table Radial spherical plain bearings, steel/steel (d, D, B, C)"
 status = "labelled"
-note = "data/bearings.csv d, D, B, C for the rows GE .. E and GE .. ES; the sealed ES-2RS, ES-2LS and the heavy-duty GEH rows are not modeled."
+note = "data/bearings.csv d, D, B, C for the rows GE .. E and GE .. ES; the sealed ES-2RS, ES-2LS and the heavy-duty GEH rows are not modeled (data/unmodelled.csv)."
 
 [[dimension]]
 id = 2
@@ -63,10 +63,20 @@ note = "Stated in the part properties; not modeled. The catalog prints no GE 5 C
 
 [[dimension]]
 id = 6
-item = "Sphere diameter dk of the inner ring (not printed in either product table): the model sizes the sphere so the inner ring is 35 percent of the ring thickness (D - d) / 2 thick at its faces and cuts the outer ring to the same sphere"
+item = "Sphere (ball) diameter dk of the inner ring (mm), GE .. E and GE .. ES: GE4E 8; GE5E 10; GE6E 10; GE8E 13; GE10E 16; GE12E 18; GE15ES 22; GE17ES 25; GE20ES 29; GE25ES 35.5; GE30ES 40.7; GE35ES 47; GE40ES 53. GE .. C and GE .. CJ2: GE4C 8; GE6C 10; GE8C 13; GE10C 16; GE12C 18; GE15C 22; GE17C 25; GE20C 29; GE25C 35.5; GE30C 40.7; GE35CJ2 47; GE40CJ2 53; GE45CJ2 60; GE50CJ2 66; GE60CJ2 80"
 value = ""
-source = []
+source = ["S1"]
 source_text = "printed table"
-page = "not printed"
-status = "approximate"
-note = "data/appearance.csv; appearance only, never checked. Lubrication groove, seals, chamfers and radii r1, r2 are not modeled."
+page = "105 and 133 tables Dimensions (dk), the right-hand pages of the tables on 104 and 132"
+status = "labelled"
+note = "data/bearings.csv dk, dk_page. The model is drawn to it. The same tables print r1 and r2 (min) and, on p.105, b, b1 and M; none is modeled."
+
+[[dimension]]
+id = 7
+item = "Designations printed in the same product tables and not modeled: GE 45 ES to GE 200 ES, GE .. ES-2RS (d 15 to 300), GE .. ES-2LS (d 20 to 300), GEH .. ES-2RS and GEH .. ES-2LS (d 20 to 120), GEH .. C (d 10 to 25)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "104, 106, 108 and 132 Designation columns"
+status = "published"
+note = "data/unmodelled.csv; names only, read to refuse the code with its page."

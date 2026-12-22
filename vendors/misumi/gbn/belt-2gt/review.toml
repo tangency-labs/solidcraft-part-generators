@@ -1,0 +1,32 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "aa1eac7d129c967ba7cbc042068bec94dbf0939e"
+sources_hash = "sha256:cfb31dd642ac3d1e73da2fcfd4a232586c3ff2e6f56284ad4d980223177acd24"
+method = "Rendered pages 1430 and 1431 (cited PDF, pinned sha256 matches) and enlarged the profile drawing and the 2GT table. Transcribed all 197 belt numbers and teeth counts from the images and compared the transcription with data/belts.csv by script; read the other tables by eye. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1430 profile table, 2GT row: pitch 2, R1 0.15, R2 1.00, R3 0.555, b 0.40, H 1.38, h 0.75, i 0.63, PLD 0.254. All match. On the enlarged drawing H runs from the flat back to the tooth tip, h from the land to the tip."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "p.1430 2GT table: 197 belt numbers, teeth and lengths transcribed from the three columns; the list equals data/belts.csv and twice the teeth count equals the length in every row. Corrected the citation: the example GBN 200 2GT 60 is printed on p.1431."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1430: 40 (4 mm), 60 (6 mm) and 90 (9 mm) are printed in one merged cell beside each of the three columns, so every length has the three widths."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1430: chloroprene rubber for back and tooth rubber, glass fiber cord, nylon cloth, -10 to 80 C (reference value), 13.0 g/m at 10 mm width. The row words the last two materials as wire and fabric; the substance is the same."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Appearance: the drawing shows teeth and the photo a loop; the straight strip is stated as a simplification in the row and in data/appearance.csv."
