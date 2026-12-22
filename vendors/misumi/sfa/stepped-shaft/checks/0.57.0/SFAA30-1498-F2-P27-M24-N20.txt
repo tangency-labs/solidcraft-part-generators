@@ -14,6 +14,7 @@ PASS      L nominal                                spec      1498  got  1498.000
 GAP       general L tolerance                      spec      1498  got  1498.0000           [S254 US p.254 referring to p.198] DECLARED GAP: not modeled
 GAP       P g6 tolerance                           spec        27  got    27.0000           [S254 US p.254] DECLARED GAP: the drawing prints P g6; the model has the nominal diameter
 GAP       corner radius R, at most                 spec       0.3  got          -           [S254 US p.254] DECLARED GAP: only an upper limit is printed; the corner is modeled sharp
+GAP       stepped section chamfer C, at most       spec       0.2  got          -           [S254 US p.254] DECLARED GAP: printed for D - P of 4 or less; only an upper limit, no chamfer is modeled
 GAP       step concentricity                       spec       0.1  got          -           [S254 US p.254] DECLARED GAP: a manufacturing tolerance, not modeled
 GAP       step perpendicularity                    spec       0.2  got          -           [S254 US p.254] DECLARED GAP: a manufacturing tolerance, not modeled
 PASS      left M24 pilot bore diameter             spec        21  got    21.0000  +-0.002  [S2431 US p.2431 coarse pitch] derived: size less pitch, as a drill size
@@ -29,4 +30,4 @@ PASS      volume                                   spec 1.027e+06  got 1027210.8
 GAP       D g6 upper limit                         spec     29.99  got    30.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
 GAP       D g6 lower limit                         spec     29.98  got    30.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
 GAP       end chamfer C, at most                   spec         1  got          -           [S254 US p.254] DECLARED GAP: only an upper limit is printed; no chamfer is modeled
-20/20 passed, 10 declared gaps (GAP rows: shown, not counted)
+20/20 passed, 11 declared gaps (GAP rows: shown, not counted)

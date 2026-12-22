@@ -22,16 +22,16 @@ pattern = '{bulk: PACKHNTA6|PACKHNTA8|PACKHNTASN6|PACKHNTA5|PACKHNTASN5}\-{m}'
 source = "S1"
 page = "2019 US p.2759"
 status = "needs_review"
-note = "Printed labels win over schematic side artwork; CI pending"
+note = "Printed labels win over schematic side artwork"
 
 [rows."8"]
 source = "S2"
 page = "2019 US p.2799"
 status = "needs_review"
-note = "Printed labels win over conflicting side artwork; CI pending"
+note = "Printed labels win over conflicting side artwork"
 
 [rows."5"]
 source = "S8"
 page = "2019 US p.2714"
 status = "needs_review"
-note = "5 series (2020 extrusion). Printed labels win over schematic side artwork; CI pending"
+note = "5 series (2020 extrusion). Printed labels win over schematic side artwork"

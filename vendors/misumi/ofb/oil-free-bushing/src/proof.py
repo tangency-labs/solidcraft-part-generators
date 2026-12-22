@@ -120,5 +120,5 @@ def notes(code, props, drw):
         f"Front artwork x/y scale ratio: {drw.get('scale_x_vs_y', 1):.6f}. Half-stroke outline uncertainty: {drw.get('stroke_mm', 0)/2:.6f} mm. No drawn-only feature value or back-solve is inferred.",
         'Section X=0 is the existing front face. End treatments and inlet guides remain unmodeled GAPs in the independent checker; this front overlay cannot validate their axial extents.',
         'No independent mass or density is published on printed US p.' + row['page'] + '; no mass check or assumed density.',
-        'SolidCraft insertion, native section extraction and the rendered overlay require CI validation. No public proof is claimed by this hook alone.',
+        'No drawing match is claimed: the overlay is diagnostic only.',
     ]

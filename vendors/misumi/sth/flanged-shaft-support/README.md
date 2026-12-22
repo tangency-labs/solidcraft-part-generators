@@ -1,8 +1,8 @@
 # MISUMI US flanged shaft supports
 
-`misumi.sth.flanged-shaft-support` 0.1.1 models round and square flanges,
+`misumi.sth.flanged-shaft-support` 0.1.2 models round and square flanges,
 with standard, long and thick sleeves. Sources: MISUMI FA 2019 US,
-pp.294–297. Status: needs review. Not made, endorsed or checked by MISUMI.
+pp.294–297. Status: independent AI re-read of the rows, not reviewed by a person. Not made, endorsed or checked by MISUMI.
 
 **Mounting dimensions match MISUMI's table; the outer outline is approximate.** Do not use the outline to check clearance:
 MISUMI prints one shared drawing for all sizes, and our front outline is 2.2 mm

@@ -37,7 +37,7 @@ Section of the inserted part: area 487.600 mm², Iu 24951.0 mm⁴, Iv 24951.0 mm
 
 1. Drawn-only ribs, tabs and curved boundary. Side scales 0.895179 and 0.895214 pt/mm; half-stroke uncertainty 0.274247 mm. No back-solving.
 2. Optional M5 cover taps at 12 from heel are not modeled: depth and pitch are not printed. Set accessories are metadata.
-3. Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. Backside reliefs: not modeled (no drawing on the US page). Mass is a declared gap: the casting omits these reliefs and is expected heavier. HBLFS6 outer diagonal uses a separate drawn intercept, not the printed plate thickness; new CI geometry validation is pending.
+3. Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. Backside reliefs: not modeled (no drawing on the US page). Mass is a declared gap: the casting omits these reliefs and is expected heavier. HBLFS6 outer diagonal uses a separate drawn intercept, not the printed plate thickness.
 
 ## The generator's spec check on the inserted part (17 of 17 pass, 1 declared gaps)
 

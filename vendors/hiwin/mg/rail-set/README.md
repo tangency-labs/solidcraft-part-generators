@@ -1,6 +1,6 @@
 # HIWIN MG miniature rail sets
 
-Version 0.2.0 draft: MGN7/9/12/15 and the wide MGW2/3/7/9/12/14/15 rails with one to four C or H blocks.
+Version 0.2.0: MGN7/9/12/15 and the wide MGW2/3/7/9/12/14/15 rails with one to four C or H blocks.
 Source: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.78, 79, 81, 82, 85, 88 and 89.
 Every data row in `data/` cites its page. No manufacturer CAD or images are included.
 
@@ -96,7 +96,7 @@ also listed in the p.88 table, are not part of this version.
 - MGW7, MGW9 and MGW12: the U-shaped slot drawn from the top around the lubrication port is not modeled.
 - MGW2: the two small round features near the center of the end face are not modeled.
 
-This draft is not Checked. CI must generate the versioned checks and preview.
+CI builds and checks every code; see [PROVENANCE.md](PROVENANCE.md) for the level.
 
 ## Omitted side details
 
