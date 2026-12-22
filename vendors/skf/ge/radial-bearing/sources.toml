@@ -2,7 +2,7 @@
 # status: labelled / published = printed; approximate = appearance, not printed by SKF.
 
 [meta]
-clean_room = "Clean-room: only SKF's public catalog Spherical plain bearings and rod ends (text and printed product tables). No SKF CAD, logos or photos were used and nothing was compared against SKF CAD. The product pages on skf.com are rendered by script and print no table text, so the catalog PDF is the source. The product tables print the sphere diameter dk (pp.105 and 133); the model does not follow it yet."
+clean_room = "Clean-room: only SKF's public catalog Spherical plain bearings and rod ends (text and printed product tables). No SKF CAD, logos or photos were used and nothing was compared against SKF CAD. The product pages on skf.com are rendered by script and print no table text, so the catalog PDF is the source. The product tables print the sphere diameter dk (pp.105 and 133); the model is drawn to it."
 
 [[source]]
 id = "S1"
