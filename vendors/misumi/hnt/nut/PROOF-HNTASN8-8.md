@@ -38,7 +38,7 @@ Section of the inserted part: area 68.438 mm², Iu 179.6 mm⁴, Iv 806.9 mm⁴ (
 2. The page draws one HNTA side view for every HNTA type, scaled to the HNTA8 thickness T = 6.5; HNTASN8 prints T = 6.0. The printed T wins, so the thickness of the drawing and of this part differ by 0.5 mm by construction.
 3. The side artwork is not drawn to one scale: scaled to the printed width, its x/y scale ratio is 0.96 (1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.
 4. Flanks and rounds are the HNTA8 drawn-only values (data/hnta-outline.csv, read once), with the one HNTA8 tip back-solve (measured 0.296566, used 0.19 within uncertainty 0.118109). Nothing else adjusted.
-5. Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modeled. Needs review.
+5. Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modeled.
 
 ## The generator's spec check on the inserted part (9 of 9 pass, 1 declared gaps)
 
