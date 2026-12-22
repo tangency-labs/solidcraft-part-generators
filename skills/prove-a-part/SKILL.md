@@ -170,8 +170,9 @@ The first profile of a second series meets each of these, so do them before the 
 **Changing a number later (a data/ edit) touches more than data/.** The recipe's `config.row` values and its parameter defaults are
 typed in, not read from `data/profiles.csv`, and an old profile's sketch may carry literals (the 2020's groove was +-0.3 / 0.3
 while the newer sketches used `groove_w` / `groove_d`): `tools/tables` does not reach them, and a job built on the old section fails
-every code on the area, volume and feature rows. Grep the recipe for the old number, make the sketch read the parameter, and
-smoke-test one code per profile on a worker (`tools/check <folder> --code <CODE>`, a few minutes) before the full job. The part
+every code on the area, volume and feature rows. `tools/row-check <folder>` compares every row value with `data/` (a new parameter
+needs a line in `runtime/row_maps/<id>.toml`). For literals in sketches, grep the recipe for the old number, make the sketch read
+the parameter, and smoke-test one code per profile on a worker (`tools/check <folder> --code <CODE>`, a few minutes) before the full job. The part
 text is written in two places (`src/ext.py` and the code reader's `describe_part`): change both, and keep each function of the
 reader shallow (SolidCraft refuses expressions nested more than 16 deep inside a function).
 

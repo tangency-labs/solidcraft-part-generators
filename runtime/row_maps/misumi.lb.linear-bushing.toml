@@ -1,0 +1,23 @@
+[[rows]]
+designs = ["compact"]
+data = "compact_sizes.csv"
+same = true
+
+[[rows]]
+designs = ["short"]
+data = "short_sizes.csv"
+same = true
+
+[[rows]]
+designs = ["round_flange", "square_flange"]
+data = "flange_single_sizes.csv"
+same = true
+
+# Sizes without a snap ring groove (groove width 0) keep a groove cutter of the outer diameter, which removes nothing.
+[[rows]]
+designs = ["straight"]
+data = "sizes.csv"
+same = true
+[rows.values]
+groove_d = "groove_d if groove_w > 0 else outer_d"
+groove_span = "groove_span if groove_w > 0 else length / 2"

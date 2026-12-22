@@ -1,0 +1,9 @@
+[[rows]]
+designs = ["cb-screw", "bcb-screw", "flat-screw"]
+data = "screws.csv"
+[rows.values]
+head_d = "A_max"
+head_h = "E"
+socket_af = "B"
+shank_d = "size"
+socket_depth = "C_min"
