@@ -229,7 +229,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 7015 | the 6 series sizes of S36: end tapping | M8, depth 24, on every O6.8 bore: 2, 3, 4, 4, 4 and 4 tapped holes per end on the 3060, 3090, 30120, 6060, 6090 and 60120; the four O4.2 corner holes are not tapped | S2 | 2014 p.2-757 tapping table | published |
 | 7016 | the 6 series sizes of S36: the types, material and fixed lengths | 3060 and 6060: HFS6 clear anodize, HFSB6 black anodize, CAF6 clear coating; 3090, 30120, 6090 and 60120: HFS6 only; all A6N01SS-T5; fixed lengths: KHFS6 3060 1000 and 4000, KHFSB6 and KCAF6 3060 4000, KHFS6 / KHFSB6 / KCAF6 6060 4000, KHFS6 3090, 30120, 6090 and 60120 4000 | S36 | p.573, p.575, p.576 and p.577 type and fixed length tables | labelled |
 | 7017 | HFS6-5050: the half width of the bores' notches | 0.987 mm from the notch axis (0.981 to 0.993 over the twelve notches, mean of the orbit): the notch 1.97 wide, as drawn | S36 | p.579 | measured |
-| 7018 | the 6 series sizes 5050, 50100, 100100 and 606030 of S36: the sections and their drawn-only values | read from the fill outlines of the drawings (the outer loop and every chamber, bore loop and hole; scale 0.857, 0.8625, 0.8615 and 0.8333 pt/mm from the printed 50, 100, 100 and 60), recentred on the outer loop's bounding box and symmetrized: D4 on the 5050 (orbit deviation 0.03 mm at most), D2 on the 50100 (0.20) and the 100100 (0.19, the drawing's two axes differ: its wall between the slots lies 43.3 from the center across the sides and 44.9 across the top and bottom), the diagonal mirror on the 606030 (0.04); the outer loops are the series slot on the printed faces (5050: 4 faces, 2 slots each at +-10; 50100: 2 and 4 slots at +-10 and +-15, +-35; 100100: 4 slots at +-15 and +-35 on each face; 606030: six faces, 8 slots, 5-R2 and the inside R0.3); printed inside: 18 across the central chamber of the 50100, 2 from the outer faces to the chambers of the 606030 | S36 | p.578, p.579 | measured |
+| 7018 | the 6 series sizes 5050, 50100, 100100 and 606030 of S36: the sections and their drawn-only values | read from the fill outlines of the drawings (the outer loop and every chamber, bore loop and hole; scale 0.857, 0.8625, 0.8615 and 0.8333 pt/mm from the printed 50, 100, 100 and 60), recentred on the outer loop's bounding box and symmetrized: D4 on the 5050 (orbit deviation 0.03 mm at most), D2 on the 50100 (0.20) and the 100100 (0.19, the drawing's two axes differ: its wall between the slots lies 43.25 from the center across the sides and 45, the printed 5 inside the face, across the top and bottom), the diagonal mirror on the 606030 (0.04); the outer loops are the series slot on the printed faces (5050: 4 faces, 2 slots each at +-10; 50100: 2 and 4 slots at +-10 and +-15, +-35; 100100: 4 slots at +-15 and +-35 on each face; 606030: six faces, 8 slots, 5-R2 and the inside R0.3); printed inside: 18 and 14 across the central chamber of the 50100 and 5 from the side faces to it, 5 from the top and bottom faces to the chamber of the 100100, 2 from the outer faces to the chambers of the 606030 | S36 | p.578, p.579 | measured |
 | 7019 | the 6 series sizes 5050, 50100, 100100 and 606030: printed area, mass and moments against the section; tapping; types | printed 857 mm2 / 2.32 kg/m / 21.60 and 21.60 x 10^4 mm4 (5050); 1614 / 4.36 / 42.40 and 153.5 (50100); 2043 / 5.52 / 265.2 and 265.2 (100100); 864 / 2.33 / 27.3 and 27.3 (606030); the sections have 859.18, 1611.88, 1813.13 and 866.33 mm2; 4, 4, 4 and 3 tapped holes per end (S2 p.757); HFS6 and HFSB6 in the 5050, 50100 and 100100, HFS6 only in the 606030; fixed lengths 4000 only | S36 | p.578 and p.579 product tables, p.757 | published |
 | 6101 | HFS30A5-20, HFS45A5-20, HFS60A5-20: the printed dimensions | base 20 wide; base to the bore axis 10; 30 / 45 / 60 degrees between the two slot faces; the slot face 10 to the slot center line and 20 long; 30A left wall 2; 4-R1; bores O4.2 (2-O4.2 on the 30A and 45A, one bore on the 60A); reference (8.26) and 10 / 3.5 (30A), (7.1) and 10 / 3 (45A) | S33 | p.2689 drawings HFS30A5-20, HFS45A5-20, HFS60A5-20 | labelled |
 | 6102 | The angled shapes: what the drawing shows and what is followed | every face 10 from the bore axis (60A drawn 10.00; 45A 10.02, 10.53 and 9.98; 30A 10.10, 9.91 and 9.89); the printed numbers win over the drawing for the base face (drawn 10.46 on the 30A, 10.59 on the 45A) and the angle (the 30A drawing shows 25.4 degrees between the faces, the page prints 30); the cavity walls, bosses and flanks are the drawn values; back-solved within u = 0.165 mm (ruling D): 45A left wall inner face 8.0 (drawn 8.113), 30A cap inner face 8.023 (drawn 8.187) | S33 | p.2689 drawings HFS30A5-20, HFS45A5-20, HFS60A5-20 | measured |
@@ -278,7 +278,7 @@ Data tables (every row cites a source id and page):
 - `data/shape.csv`: 638 rows
 - `data/types.csv`: 37 rows
 
-Sources hash: `sha256:3acd8454333ab509d3149245300b1879a353fcdf8804a69d2cf5df4243987706` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:0f011064262773d39add10fa668b18a9be21cadd0da5b0b9757a2166a411efe9` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -825,7 +825,7 @@ Sources hash: `sha256:3acd8454333ab509d3149245300b1879a353fcdf8804a69d2cf5df4243
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 213.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (114 rows agree, 29 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (123 rows agree, 20 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -871,7 +871,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hfs.extrusion",
   "version": "0.20.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:3acd8454333ab509d3149245300b1879a353fcdf8804a69d2cf5df4243987706"
+  "sources_hash": "sha256:0f011064262773d39add10fa668b18a9be21cadd0da5b0b9757a2166a411efe9"
 }
 ```
 
