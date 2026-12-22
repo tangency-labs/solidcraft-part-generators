@@ -12,15 +12,15 @@ This audit uses the supplied catalog pages, not product pages or photographs.
 | Load | C heavy, H super heavy; the dimension tables exclude size 15 H. |
 | Block mounting | A top, B bottom, C top or bottom. HGH/HGL tables list A; HGW tables list A/B/C. |
 | Special block | E in the block field is refused as not modeled; no standard geometry is claimed. |
-| Assembly count | Digits before rail mounting give blocks per rail. Zero is refused. The additional fit restriction includes a 10 mm display gap, an illustration choice rather than a printed ordering restriction. |
+| Assembly count | Digits before rail mounting give blocks per rail. Zero is refused. The blocks must fit the rail at the length of the ordered protection (p.34 Table 2-1-20, p.213 table (1)), with the grease fitting G (pp.38-42) between neighbors. The drawn gap is G plus 5 mm where the rail has room. |
 | Rail mounting | R top, T bottom; the same symbols apply to interchangeable rails. |
-| Rail length | Millimeters; p.37 Table 2-1-27 supplies standard Es and pitch; Eq.2.1 relates length to hole count and end distance. Equal ends and Es as a lower bound are generator conventions, not printed minimum-length rules. |
+| Rail length | Millimeters, 100 to 4000 (p.24 Table 2-1-1); p.37 Table 2-1-27 supplies standard Es and pitch; Eq.2.1 relates length to hole count and end distance. Equal ends and Es as a lower bound are generator conventions, not printed minimum-length rules. |
 | Special rail | E after rail length is refused as not modeled. |
 | Preload | Assemblies Z0/ZA/ZB; interchangeable blocks Z0/ZA. No preload field on interchangeable rails. |
 | Precision | Assemblies C/H/P/SP/UP; interchangeable blocks and rails C/H/P. |
 | Material | No symbol means carbon steel; M stainless, limited by note 5 to HG15C/HG20C/HG25C (rails sizes 15/20/25). |
-| Matched rails | Roman numerals identify matched rails per axis, note 1. All such axes are refused as not modeled. No limit on the number of rails is inferred from the example II. |
-| Dust protection | No symbol means standard end and bottom seals. ZZ, KK and DD are mutually exclusive protection choices, note 2. |
+| Matched rails | Roman numerals (I, V, X) identify matched rails per axis, note 1. All such axes are refused as not modeled. No limit on the number of rails is inferred from the example II. |
+| Dust protection | No symbol means standard end and bottom seals. ZZ, KK and DD are mutually exclusive protection choices, note 2. The high-dust codes SH, ZH, DH, KH, SW and ZW (pp.29, 32-33) are refused as not modeled. |
 | Other accessories | E2 self-lubrication, SE metallic end cap; geometry is not modeled. RC reinforced cap is refused as not modeled. Interchangeable rail accessory vocabulary is RC only. |
 
 The independent Python parser is in `src/catalogue.py`; the insertion reader
@@ -34,6 +34,5 @@ with `+` or `/`. The printed diagram gives field order and symbol vocabulary,
 but does not expressly specify these input conveniences. They are parser
 conventions, not additional claims about manufacturer ordering syntax.
 
-No code, refusal or data row was changed by this audit. Special E geometry,
-matched axes and RC remain outside the modeled scope. Accuracy, preload,
+Special E geometry, matched axes, high-dust codes and RC remain outside the modeled scope. Accuracy, preload,
 seals and accessory suffixes do not establish corresponding physical detail.

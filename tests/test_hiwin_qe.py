@@ -160,8 +160,8 @@ class GrammarCoverage(unittest.TestCase):
             'QEW15CAZBC': 'block requires Z0/ZA',
             'QEW15CAZASP': 'block requires Z0/ZA',
             'QEW15CA0R1000ZAC': 'assembly requires count',
-            'QEW15CA2R1000ZACI': 'assembly requires count',
-            'QEW15CA2R1000ZACV': 'assembly requires count',
+            'QEW15CA2R1000ZACI': 'p.108 note 1: matched rails are counted',
+            'QEW15CA2R1000ZACL': 'assembly requires count',
         }
         for code, reason in cases.items():
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, reason):
@@ -171,7 +171,7 @@ class GrammarCoverage(unittest.TestCase):
         import importlib
         check = importlib.import_module('vendors.hiwin.qe.guideway.src.check')
         for length in (100, 1000, 4000):
-            for code in (f'EGR15R{length}C', f'QEW35CB2R{length}ZAP'):
+            for code in (f'EGR15R{length}C', f'QEW15CB1R{length}ZAP'):
                 part = rail_component(code) if code.startswith(('EGR', 'QER')) else qe.parse(code)
                 spec = next(r for r in check.spec_rows(part)
                             if r['dimension'] == 'rail_length')
@@ -731,3 +731,49 @@ def rail_component(code):
     size, mount, length, suffix = re.fullmatch(r'(?:EG|QE)R(\d{2})([RU])(\d+)(.*)', code).groups()
     assembly = parse(f'QEH{size}CA1{mount}{length}ZA{suffix}')
     return replace(assembly, kind='rail', block=None, count=0, preload='NONE')
+
+
+class QEOfferedCodes(unittest.TestCase):
+    """Fit, block count and matched-rail numerals (S108 note 1, S114, S116-S118)."""
+    FIT = ('p.114: the ordered blocks with their grease fittings do not fit on this rail '
+           '(each block is centered in an equal length of the rail)')
+    DESIGNS = ROOT/'vendors/hiwin/qe/guideway/parametric'
+
+    def refused(self, code):
+        with self.assertRaises(ValueError) as raised:
+            qe.parse(code)
+        return str(raised.exception)
+
+    def test_sets_that_do_not_fit_are_refused(self):
+        for code in ('QEH15SA3R130ZAC', 'QEH15CA4R247ZAC', 'QEH30SA4R310ZAC'):
+            with self.subTest(code=code):
+                self.assertEqual(self.refused(code), self.FIT)
+
+    def test_a_block_with_its_fitting_fits_its_share_of_the_rail(self):
+        for key, row in qe.BLOCKS.items():
+            for count in (2, 3, 4):
+                for length in range(100, 700, 7):
+                    try:
+                        qe.parse(f'{key}{count}R{length}ZAC')
+                    except ValueError as error:
+                        if str(error) != self.FIT:
+                            continue
+                        self.assertLess(length/count, float(row['L'])+float(row['G']))
+                    else:
+                        self.assertGreaterEqual(length/count, float(row['L'])+float(row['G']))
+
+    def test_numerals_have_no_printed_maximum(self):
+        for numeral, rails in (('II', 2), ('IV', 4), ('V', 5), ('IX', 9), ('XIV', 14)):
+            self.assertEqual(qe.parse('QEH15CA2R1000ZAC'+numeral).rails_per_axis, rails)
+        for numeral in ('I', 'IIII', 'VX', 'XXXX'):
+            self.assertIn('p.108 note 1', self.refused('QEH15CA2R1000ZAC'+numeral))
+
+    def test_every_reader_has_the_same_messages(self):
+        messages = [self.refused(code) for code in
+                    ('QEH15CA5R1000ZAC', 'QEH15CA2T1000ZAC', 'QEH15CA2R1000ZACI')]
+        for name in ('qe-guideway', 'qe-single-assembly', 'qe-assembly', 'qe-3-assembly', 'qe-4-assembly'):
+            reader = (self.DESIGNS/name/'generator.rhai').read_text()
+            for message in messages:
+                self.assertIn(message, reader, name)
+            if name != 'qe-guideway':
+                self.assertIn(self.FIT, reader, name)

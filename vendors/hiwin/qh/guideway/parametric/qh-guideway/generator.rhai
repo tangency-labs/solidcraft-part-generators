@@ -193,7 +193,10 @@ fn read_assembly(order, tail, count) {
     if order.accuracy == "" { invalid(rule); };
     tail = tail.sub_string(order.accuracy.len());
     if tail.starts_with("M") { order.material = "M"; tail = tail.sub_string(1); };
-    if tail == "II" || tail == "III" || tail == "IV" { order.axes = tail; tail = ""; };
+    if tail == "I" { invalid("p.94 note 1: a single rail has no symbol, so the numeral I is not a code"); };
+    let letters = tail;
+    for letter in ["I", "V", "X"] { letters.replace(letter, ""); }
+    if letters == "" { order.axes = tail; tail = ""; };
     if tail != "" { invalid(rule); };
     order
 }

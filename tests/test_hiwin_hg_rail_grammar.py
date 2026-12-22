@@ -45,3 +45,37 @@ class RailGrammarTests(unittest.TestCase):
         for prefix in ('c3_', 'c4_'):
             self.assertEqual(commands[prefix+'RailHolePitch']['params']['count1'], 'hole_count')
         self.assertEqual(commands['c4_RailHole']['params']['diameter'], 'dynamic_bore')
+
+
+class OfferedCodes(unittest.TestCase):
+    """Lengths, protected block lengths and dust codes the catalog prints (S7 pp.24, 29, 32-34, 213)."""
+
+    def refused(self, code, exception=None):
+        with self.assertRaises(exception or HG.CodeError) as raised:
+            HG.parse(code)
+        return str(raised.exception)
+
+    def test_shortest_rail_is_100_mm(self):
+        for size in HG.SIZES:
+            self.assertIn('p.24 Table 2-1-1', self.refused(f'HGR{size}R99'))
+        self.assertEqual(HG.parse('HGR15R100').rail_length, 100)
+
+    def test_blocks_must_fit_at_their_protected_length(self):
+        self.assertEqual(HG.parse('HGH25HA1R110Z0C').n_blocks, 1)
+        self.assertIn('do not fit on this rail', self.refused('HGH25HA1R110Z0C+KK'))
+
+    def test_a_grease_fitting_never_reaches_the_next_block(self):
+        self.assertIn('do not fit on this rail', self.refused('HGH25CA2R179Z0C'))
+        self.assertEqual(HG.parse('HGH25CA2R180Z0C').n_blocks, 2)
+
+    def test_numerals_and_high_dust_codes_are_not_modeled(self):
+        for code in ('HGH25CA2R1600ZAPII', 'HGH25CA2R1600ZAPV', 'HGH25CA2R1600ZAPX', 'HGH25CAZAH+SH',
+                     'HGH25CAZAH+ZW'):
+            with self.subTest(code=code):
+                self.refused(code, HG.NotModelled)
+
+    def test_reader_has_the_same_rules(self):
+        reader = (ROOT/'parametric/hg-guideway/generator.rhai').read_text()
+        for code in ('HGR15R60', 'HGH25HA1R110Z0C+KK', 'HGH25CA2R179Z0C', 'HGH25CAZAH+SH'):
+            with self.subTest(code=code):
+                self.assertIn(self.refused(code), reader)

@@ -167,3 +167,5 @@ QHH20CA1R340ZACM
 !HGR25T1600H  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25T1600H with hiwin.hg.guideway (the same catalog rail)
 !HGR25R1600EH  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R1600EH with hiwin.hg.guideway (the same catalog rail)
 !HGR25R1600H+RC  # p.94: HGR rails moved to hiwin.hg.guideway in QH 0.1.7: insert HGR25R1600H+RC with hiwin.hg.guideway (the same catalog rail)
+!QHH25CA2R640ZACV  # p.94 note 1: matched multi-rail axis sets are not modeled
+!QHH25CA2R640ZACI  # p.94 note 1: a single rail has no symbol, so the numeral I is not a code

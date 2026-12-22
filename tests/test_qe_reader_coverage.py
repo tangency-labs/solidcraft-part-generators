@@ -67,6 +67,14 @@ class PrintedGrammar(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, 'U mounting'):
                         qe.parse(code)
                     continue
+                if count and length == 100:
+                    guard = next((x for x in ('ZZ', 'DD', 'KK') if x in option), 'SS')
+                    spec, fitting = qe.PROTECTION[f'QE{key[3:6]}:{guard}'], float(qe.BLOCKS[key]['G'])
+                    fits = float(spec['L_max']) < 100 if count == 1 else float(spec['L'])+fitting <= 100/count
+                    if not fits:
+                        with self.assertRaisesRegex(ValueError, 'p.114: the ordered blocks .* do not fit'):
+                            qe.parse(code)
+                        continue
                 part = qe.parse(code)
                 actual = (part.kind, part.size, part.block, part.count, part.length,
                           part.preload, part.accuracy, part.material, part.rails_per_axis, part.options)

@@ -21,7 +21,7 @@ EGR25R640
 EGR30R1000
 EGR35R840
 EGR15R160M
-!EGW35CA2R220  # two 108 mm blocks with the 10 mm gap do not fit on a 220 mm rail
+!EGW35CA2R220  # two 108 mm blocks leave 4 mm for a 12 mm grease fitting on a 220 mm rail (p.58)
 !EGH20CB  # EGH is mounted from the top only: EGH20CA (the catalog lists EGH-SA / EGH-CA)
 !EGR20T640  # bottom-mounted rail: the catalog prints no tapped-hole dimensions for it
 !EGR15R5000  # rail length 5000 mm above the maximum 4000 mm
@@ -36,3 +36,5 @@ EGW20SA1R500  # p.56 Eq.2.2: nine holes, symmetric E=10 mm
 !EGR30U1000  # U rail: pp.56-59 print no mounting hole dimensions; p.53 gives bolt and cap sizes only
 !EGH15SA1U280ZAC  # U rail: pp.56-59 print no mounting hole dimensions; p.53 gives bolt and cap sizes only
 !EGW30CA1U1000ZAH  # U rail: pp.56-59 print no mounting hole dimensions; p.53 gives bolt and cap sizes only
+!EGH25CA2R500V  # Roman numerals denote matched rails, p.45 note 1; multi-rail axes are not modeled
+!EGH20SA2R111  # two 50 mm blocks leave 11 mm for a 12 mm grease fitting (p.57)

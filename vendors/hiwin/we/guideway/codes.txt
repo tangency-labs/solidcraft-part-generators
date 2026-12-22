@@ -75,3 +75,4 @@ WEW21CC2T780ZBSPII
 !WEH17CAZ0C+ZZ+DD # One dust-protection option
 !WEH19CAZ0C # Size not listed
 !WEW27CC2R121ZAP # Blocks do not fit on the rail
+!WEH17CA2R103ZAC # pp.69,73: two blocks leave less than the grease fitting G between them

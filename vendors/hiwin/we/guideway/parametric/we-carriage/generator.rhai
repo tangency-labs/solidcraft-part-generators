@@ -130,6 +130,18 @@ fn block_parameters(model_code) {
     params
 }
 
+// Even spacing, never closer than a block and the grease fitting G at its end (pp.73-74).
+fn block_spacing(count, total_l, fitting, rail_length) {
+    let used = count * total_l + (count - 1) * fitting;
+    if used > rail_length {
+        refuse("invalid", "pp.69,73-74: the blocks with their grease fittings G between them do not fit on this rail length");
+    }
+    let pitch = rail_length / count;
+    let shortest_pitch = total_l + fitting;
+    if count > 1 && pitch < shortest_pitch { pitch = shortest_pitch; }
+    pitch
+}
+
 fn rail_parameters(part, total_l, total_max, params) {
     let text = part.length_text;
     if text.len() > 4 || text.starts_with("0") {
@@ -148,6 +160,8 @@ fn rail_parameters(part, total_l, total_max, params) {
     if protected_span > rail_length * 1.0 {
         refuse("invalid", "p.69: maximum protected block envelopes cannot fit on this rail length");
     }
+    let fitting = table("blocks", part.model, "nipple_g") * 1.0;
+    let block_pitch = block_spacing(count, total_l * 1.0, fitting, rail_length * 1.0);
     for column in ["rail_row", "hole_d", "hole_h", "cb_d", "cb_h", "hole_pitch"] {
         params[column] = table("rails", rail_key, column).to_string();
     }
@@ -155,8 +169,7 @@ fn rail_parameters(part, total_l, total_max, params) {
     params.end_distance = layout.end_gap.to_string();
     params.hole_count = layout.count.to_string();
     params.block_count = count.to_string();
-    let block_pitch = rail_length * 1.0 / count;
-    let block_y = rail_length * 0.5 / count;
+    let block_y = (rail_length - (count - 1) * block_pitch) / 2.0;
     params.block_pitch = block_pitch.to_string();
     params.block_y = block_y.to_string();
     let blocks = if count == 1 { "1" } else { "n" };

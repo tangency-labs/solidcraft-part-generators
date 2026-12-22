@@ -155,13 +155,13 @@ note = "approximate: omitted ball grooves and end-cap contours; EGH corners and 
 
 [[dimension]]
 id = 1214
-item = "Gap of 10 mm between two blocks on one rail"
+item = "Gap between two blocks on one rail: grease fitting G plus 5 mm, less on a short rail, never less than G"
 value = ""
 source = []
 source_text = "-"
 page = "-"
 status = "approximate"
-note = "approximate (an illustration choice, as for HG)"
+note = "approximate (an illustration choice, as for HG); G is printed on pp.57-59, and a gap of at least G keeps a fitting out of the next block"
 
 [[note]]
 text = "\"Published\" = printed in a catalog table or text. All dimensions are published numbers; the two \"approximate\" rows are"

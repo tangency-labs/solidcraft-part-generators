@@ -61,8 +61,8 @@ fn rail(code) {
     let es = num(table("rails", size, "Es"));
     let invalid = length > limit;
     reject(invalid, "invalid", "rail length: exceeds material maximum, S7 p.37 table 2-1-27");
-    let invalid = length < 2.0*es;
-    reject(invalid, "invalid", "rail length: below twice Es, S7 p.37 table 2-1-27");
+    let invalid = length < 100.0;
+    reject(invalid, "invalid", "rail length: below the catalog minimum 100 mm, S7 p.24 Table 2-1-1");
     let span = length-2.0*es;
     let intervals = floor(span/pitch);
     let count = intervals.to_int()+1;
@@ -107,6 +107,8 @@ fn accessories(tail) {
     let seen = [];
     let dust = false;
     for token in normalized.split("+") {
+        let high_dust = ["SH","ZH","DH","KH","SW","ZW"].contains(token);
+        reject(high_dust, "not_modelled", "high dust-proof accessories SH, ZH, DH, KH, SW and ZW are offered (S7 pp.32-33) but not modeled");
         let allowed = ["ZZ","KK","DD","E2","SE","RC"];
         let known = allowed.contains(token);
         let repeated = seen.contains(token);
@@ -193,14 +195,11 @@ fn block_or_set(code) {
         let invalid = length > 2000.0;
         reject(invalid, "invalid", "rail length: stainless maximum 2000 mm, S7 p.37");
     }
-    let matched = "NONE";
-    if tail.starts_with("I") {
-        matched = matched_field(tail);
-        let consumed = matched.len();
-        tail = tail.sub_string(consumed);
+    let numeral = tail.starts_with("I") || tail.starts_with("V") || tail.starts_with("X");
+    if numeral {
         let invalid = !assembly;
         reject(invalid, "invalid", "matched rails: assembly only, S7 p.23");
-        refuse("not_modelled", "matched rails: multi-rail axes not modeled, S7 p.23 note 1");
+        refuse("not_modelled", "Roman numerals denote matched rails, p.23; multi-rail axes are not modeled");
     }
     let options = accessories(tail);
     if tail.starts_with("+") { tail = ""; }
@@ -220,20 +219,20 @@ fn block_or_set(code) {
         let value = table("auxiliary",stem,label);
         params[key] = value.to_string();
     }
-    let overall = num(table("blocks",stem,"L"));
-    let invalid = assembly && count*overall+(count-1)*10.0 > length;
-    reject(invalid, "invalid", "block count fit: envelopes plus 10 mm display gaps exceed rail, S7 pp.23,38-42");
+    let ordered = ordered_length(size+load, options);
+    let step = ordered+10.0;
     let center = 0.0;
     if assembly {
+        let gap = block_gap(stem, ordered, count, length);
+        step = ordered+gap;
         let gaps = count-1;
-        let step = overall+10.0;
         let occupied = gaps*step;
         let remaining = length-occupied;
         center = remaining/2.0;
     }
     params["block0_centre"] = center.to_string();
     params["block_count"] = count.to_string();
-    params["block_step"] = (overall+10.0).to_string();
+    params["block_step"] = step.to_string();
     let mapping = #{ steel_length: "L1", width: "W", top: "H", bottom: "H1", overall_length: "L", spacing_b: "B", spacing_c: "C", tap_depth: "depth" };
     params = mapped_parameters(params, stem, mapping);
     params["block_bore"] = table("blocks",stem,"bore").to_string();
@@ -275,9 +274,28 @@ fn reject(condition, category, message) {
     if condition { refuse(category, message); }
 }
 
-fn matched_field(tail) {
-    let values = ["IIII","III","II","I"];
-    take_field(tail, values)
+// Overall block length with the ordered dust protection and E2 unit: S7 p.34 Table 2-1-20, p.213 table (1).
+fn ordered_length(key, options) {
+    let column = "SS";
+    for token in ["ZZ","KK","DD"] {
+        if options.contains(token) { column = token; }
+    }
+    if options.contains("E2") { column = "E2_"+column; }
+    num(table("lengths", key, column))
+}
+// Gap between neighboring blocks: the fitting length G plus 5 mm, less on a short rail, never less than G.
+fn block_gap(stem, ordered, count, length) {
+    let rule = "the ordered blocks with their dust protection, E2 unit and grease fittings do not fit on this rail: order fewer blocks or a longer rail, S7 pp.23,34,38-42,213";
+    let invalid = count*ordered > length;
+    reject(invalid, "invalid", rule);
+    let fitting = num(table("auxiliary", stem, "G"));
+    let gap = fitting+5.0;
+    if count == 1 { return gap; }
+    let room = (length-count*ordered)/(count-1);
+    let invalid = room < fitting;
+    reject(invalid, "invalid", rule);
+    if room < gap { gap = room; }
+    gap
 }
 
 fn mapped_parameters(params, stem, mapping) {

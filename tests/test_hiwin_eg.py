@@ -918,3 +918,44 @@ class EgPrintedDimensionCoverage(unittest.TestCase):
                     matches = [r for r in rows if r[1] == label]
                     self.assertEqual(len(matches), 1, label)
                     self.assertIs(matches[0][0], False, label)
+
+
+class EgOfferedCodes(unittest.TestCase):
+    """Blocks with their grease fittings must fit the rail; matched rails are refused for every numeral."""
+
+    def test_a_grease_fitting_never_reaches_the_next_block(self):
+        for table, kind, load in ((eg._EGH, 'H', 'C'), (eg._EGW, 'W', 'C')):
+            for size in eg.SIZES:
+                fitting = eg.num(table[size]['G'])
+                block = eg.parse(f'EG{kind}{size}{load}A1R1000').block['L']
+                for length in range(100, 1000):
+                    try:
+                        step = eg.block_step(kind, size, block, 2, length)
+                    except eg.CodeError as error:
+                        self.assertEqual(str(error), eg.FIT_RULE)
+                        self.assertLess(length, 2*block+fitting)
+                        continue
+                    self.assertGreaterEqual(step-block, fitting-1e-9)
+                    self.assertLessEqual(step+block, length+1e-9)
+                self.assertAlmostEqual(step, block+fitting+5)
+
+    def test_short_rails_are_refused(self):
+        for code in ('EGH20SA2R111', 'EGW35CA2R227'):
+            with self.subTest(code=code), self.assertRaises(eg.CodeError) as raised:
+                eg.parse(code)
+            self.assertEqual(str(raised.exception), eg.FIT_RULE)
+
+    def test_every_numeral_is_refused_as_not_modeled(self):
+        for numeral in ('II', 'IV', 'V', 'VI', 'X'):
+            with self.subTest(numeral=numeral), self.assertRaises(eg.NotModelled):
+                eg.parse('EGH25CA2R500'+numeral)
+
+    def test_reader_and_checker_share_the_rule(self):
+        reader = (DIR / 'parametric/eg-guideway/generator.rhai').read_text()
+        self.assertIn(f'"{eg.FIT_RULE}"', reader)
+        self.assertIn('let gap = fitting+5.0;', reader)
+        self.assertNotIn('block_length+10.0', reader)
+        self.assertIn('tail.starts_with("V") || tail.starts_with("X")', reader)
+        check = (DIR / 'src/check.py').read_text()
+        self.assertIn('from .catalogue import _EGH, _EGW, block_step', check)
+        self.assertNotIn("part.block['L']+10", check)

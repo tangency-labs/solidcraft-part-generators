@@ -917,5 +917,19 @@ class QWDesignTableTests(unittest.TestCase):
             self.compiler.tables('unknown')
 
 
+class MatchedRailNumerals(unittest.TestCase):
+    def test_no_maximum_is_printed(self):
+        """p.120 note 1: a Roman numeral counts the rails on one axis; the template lists the same numerals."""
+        design = tomllib.loads((ROOT/'vendors/hiwin/qw/guideway/parametric/qw-assembly/generator.toml').read_text())
+        listed = design['parameters']['axis']['values']
+        self.assertEqual(len(listed), 38)
+        for numeral in listed:
+            qw.parse('QWH17CA1R960ZAC'+numeral)
+        for numeral in ('I', 'IIII', 'VX', 'XXXX', 'L'):
+            self.assertNotIn(numeral, listed)
+            with self.subTest(numeral=numeral), self.assertRaises(ValueError):
+                qw.parse('QWH17CA1R960ZAC'+numeral)
+
+
 if __name__ == '__main__':
     unittest.main()

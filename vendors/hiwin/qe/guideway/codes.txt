@@ -201,3 +201,6 @@ QEH15CA4R1000ZBPMIII
 !QEH15CA4U1000ZAP # pp.108-118: U hole dimensions are not printed
 !QEH15CA1R121ZAP # p.56 Eq.2.2: end counterbore breaks out
 !QEH15CA1R126ZAP # p.56 Eq.2.2: end counterbore touches rail end
+!QEH15SA3R130ZAC  # p.114, p.116: a third of the rail is shorter than a block with its grease fitting
+!QEH15CA5R1000ZAC  # p.108: more than four blocks per rail are not modeled
+!QEH15CA2R1000ZACI  # p.108 note 1: a single rail has no symbol

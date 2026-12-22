@@ -51,6 +51,29 @@ def rail_layout(length, pitch, diameter):
     return count, end
 
 
+def rail_count(numeral):
+    """p.108 note 1: matched rails on one axis, a Roman numeral from II; a single rail has no symbol. No maximum is printed."""
+    if not numeral:
+        return 1
+    if numeral == 'I' or not re.fullmatch(r'X{0,3}(IX|IV|V?I{0,3})', numeral):
+        raise ValueError('p.108 note 1: matched rails are counted with a Roman numeral of I, V and X from II; a single rail has no symbol')
+    values = {'I': 1, 'V': 5, 'X': 10}
+    return sum(-values[c] if values[c] < values.get(after, 0) else values[c]
+               for c, after in zip(numeral, numeral[1:]+' '))
+
+
+def check_fit(size, load, options, fitting, count, length):
+    """Blocks are drawn centered in equal lengths of the rail; a grease fitting G (pp.116-118) must not reach the next block."""
+    spec = PROTECTION[f'QE{size}{load}:'+next((x for x in options if x in ('ZZ', 'DD', 'KK')), 'SS')]
+    if count == 1:
+        fits = float(spec['L_max']) < length
+    else:
+        fits = float(spec['L'])+fitting <= length/count
+    if not fits:
+        raise ValueError('p.114: the ordered blocks with their grease fittings do not fit on this rail '
+                         '(each block is centered in an equal length of the rail)')
+
+
 def parse(code, **opts):
     code = code.strip().upper().replace(' ', '')
     if code.startswith('EGR'):
@@ -70,7 +93,7 @@ def parse(code, **opts):
     if block not in BLOCKS:
         raise ValueError('pp.116–118: square blocks have top mounting A only')
     tail = core[prefix.end():]
-    assembly = re.fullmatch(r'([1-9][0-9]*)(R|U|T)([0-9]+)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)(II|III|IV)?', tail)
+    assembly = re.fullmatch(r'([1-9][0-9]*)(R|U|T)([0-9]+)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)([IVX]+)?', tail)
     if assembly:
         count,mounting,length,rs,preload,accuracy,material,axes = assembly.groups()
         special += rs
@@ -82,6 +105,7 @@ def parse(code, **opts):
             raise ValueError('p.108: block requires Z0/ZA and C/H/P; assembly requires count, rail and length')
         preload,accuracy,material = single.groups()
         kind,count,length = 'block',1,0
+    rails = rail_count(axes)
     if kind == 'block' and 'RC' in options:
         raise ValueError('p.108: RC requires a rail')
     if kind == 'assembly' and count > 4:
@@ -102,7 +126,8 @@ def parse(code, **opts):
         rail_layout(length, float(row['P']), float(row['D']))
         if mounting == 'T':
             raise ValueError('p.109: bottom mounting rail is offered but no dimension table is supplied in this chapter')
+        check_fit(size, load, options, float(row['G']), count, length)
     return Guideway(code,kind,size,block,count,length,preload,accuracy,options,
                     mounting if kind != 'block' else None,
                     'stainless steel' if material else 'carbon steel',
-                    {None: 1, 'II': 2, 'III': 3, 'IV': 4}[axes])
+                    rails)

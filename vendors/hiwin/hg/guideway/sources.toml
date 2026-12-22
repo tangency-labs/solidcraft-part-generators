@@ -11,7 +11,7 @@ id = "S7"
 catalogue = "HIWIN \"Linear Guideway\" catalog, form G99TE24-2410 (2024), HG Series, Heavy Load Ball Type (section 2-1); page numbers are the printed ones, PDF page = printed + 3"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
-pages = "p.22-23 (2-1-3 model number), p.37 (2-1-12, Table 2-1-27 rail lengths, Eq. 2.1), p.38-43 (2-1-13 dimension tables (1)-(6), including (2) HGL on p.39)"
+pages = "p.22-23 (2-1-3 model number), p.24 (Table 2-1-1 rail length range), p.29 and pp.32-33 (dust protection codes, grease fitting), p.34 (Table 2-1-20 block lengths with protection), p.213 (section 2-13-7 table (1), block lengths with E2), p.37 (2-1-12, Table 2-1-27 rail lengths, Eq. 2.1), p.38-43 (2-1-13 dimension tables (1)-(6), including (2) HGL on p.39)"
 
 [[dimension]]
 id = 76
@@ -135,13 +135,13 @@ note = "The block envelope retains printed W, H and H1. The drawn rail profile i
 
 [[dimension]]
 id = 88
-item = "Gap of 10 mm between two blocks on one rail"
+item = "Gap between two blocks on one rail: grease fitting G plus 5 mm, less on a short rail, never less than G"
 value = ""
 source = []
 source_text = "-"
 page = "-"
 status = "approximate"
-note = "approximate (an illustration choice, as for MGN)"
+note = "approximate (an illustration choice); G is printed on pp.38-42, and a gap of at least G keeps a fitting out of the next block"
 
 [[dimension]]
 id = 89
@@ -218,3 +218,23 @@ text = "Steel corner readings: data/profile.csv block-HGH25A, block-HGL25A and b
 
 [[note]]
 text = "Top recess readings: data/profile.csv block-top-recess records printed p.38 size-25 visible strokes at Y=5..13 mm and Z=39.5 mm, 0.5 mm below printed H=40 mm. Half-stroke uncertainty is 0.181289 mm. These are drawn-only, not printed dimensions. The square steel profile scales lateral positions by B/35 to retain screw lands on every size, and recess depth by W/48. The channel retains the specified 0.3 mm offset; its residual against the seal drawing is not a printed-dimension conflict or an outline pass."
+
+[[dimension]]
+id = 93
+item = "Shortest rail"
+value = "100 mm"
+source = ["S7"]
+source_text = "S7 p.24 Table 2-1-1, rail length 100-4000 mm"
+page = "p.24 Table 2-1-1"
+status = "published"
+note = "Ordering limit, data/params.csv min_len"
+
+[[dimension]]
+id = 94
+item = "Block length with dust protection and self-lubrication"
+value = "data/protection-lengths.csv"
+source = ["S7"]
+source_text = "S7 p.34 Table 2-1-20 (SS, ZZ, DD, KK); p.213 section 2-13-7 table (1) (the same with E2)"
+page = "p.34, p.213"
+status = "published"
+note = "Used only to refuse sets that cannot fit the rail; the block is drawn at its standard length L"
