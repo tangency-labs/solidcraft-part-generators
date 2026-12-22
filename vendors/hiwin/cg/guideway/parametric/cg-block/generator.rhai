@@ -302,8 +302,9 @@ fn block_values(values, item) {
     }
     values = put(values, "tap_depth", depth);
     values = put(values, "flange_t", flange_t);
-    values = put(values, "mid_ratio", num(table("center", "CGW", "depth_h")));
-    values = put(values, "pocket_m", num(table("center", "CGW", "pocket_m")));
+    let center = "CGW" + model.sub_string(3, 2);
+    values = put(values, "mid_depth", num(table("center", center, "depth")));
+    values = put(values, "pocket_m", num(table("center", center, "pocket_m")));
     values = put(values, "pitch_b", num(table("blocks", model, "B")));
     values = put(values, "pitch_c", num(table("blocks", model, "C")));
     values = put(values, "pitch_mid", mid_pitch);

@@ -30,7 +30,7 @@ def block(part):
         **{f'gu{i}': float(shape[f'groove_u{i}']) for i in range(4)}, 'groove_h': float(shape['groove_h']),
         'wing_w': float(SHAPES['CGW']['wing_w']), 'wing_h': float(SHAPES['CGW']['wing_h']),
         'tap_dia': n('nominal_M'), 'tap_depth': float(row['tap_depth'] or n('T1')), 'flange_t': float(row['T1'] or n('T')),
-        'mid_ratio': float(CENTER['CGW']['depth_h']), 'pocket_m': float(CENTER['CGW']['pocket_m']),
+        'mid_depth': float(CENTER['CGW' + size]['depth']), 'pocket_m': float(CENTER['CGW' + size]['pocket_m']),
         'pitch_b': n('B'), 'pitch_c': n('C'), 'pitch_mid': float(row['C1'] or row['C']),
         'port_c': n('K1'), 'port_l': n('K2'), 'port_h': n('H3'), 'nip_len': n('G'), 'nip_h': n('H2'),
     }

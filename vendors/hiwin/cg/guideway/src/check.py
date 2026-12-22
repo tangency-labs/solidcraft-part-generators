@@ -222,9 +222,9 @@ def hole_rows(rows, tag, part, body, faces):
     rows.num(tag + 'T1', flange_t, worst([top - z for zs in reliefs for z in zs], flange_t), TOL, source)
     if not middle:
         return
-    drawn = CENTER['CGW']
+    drawn = CENTER['CGW' + part.size]
     csource = cite(drawn) + ', end and side view' + DRAWN
-    depth, diameter = float(drawn['depth_h'])*float(spec['H']), float(drawn['pocket_m'])*nominal
+    depth, diameter = float(drawn['depth']), float(drawn['pocket_m'])*nominal
     ceilings = inside(-1, mid, diameter/2)
     rows.eq(tag + 'center holes with a pocket', 2, sum(bool(z) for z in ceilings), csource)
     rows.eq(tag + 'center holes with a floor above the channel', 0, sum(bool(z) for z in inside(1, mid, diameter/2)), csource)

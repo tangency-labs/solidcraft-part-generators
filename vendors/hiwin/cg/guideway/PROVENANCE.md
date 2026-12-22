@@ -129,20 +129,20 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 92 | CGW block profile as fractions of W and H: side step depth, chamfers, lower right step, top grooves, flange chamfer | inset_w = 0.005; chamfer_w = 0; corner_w = 0.018; right_step_h = 0; groove_u0 = 0.3; groove_u1 = 0.2935; groove_u2 = 0.1065; groove_u3 = 0.1; groove_h = 0.0104; wing_w = 0.175; wing_h = 0.3645 | S147 | 147 | measured |
 | 93 | Rail section, right half: u = half width / WR, v = height / HR | (0.45, 0.0) (0.5, 0.0485) (0.5, 0.1915) (0.4159, 0.2419) (0.4085, 0.3051) (0.3594, 0.3314) (0.3287, 0.405) (0.295, 0.4397) (0.295, 0.7184) (0.3287, 0.7531) (0.3594, 0.8267) (0.4085, 0.8532) (0.422, 0.8915) (0.4626, 0.895) (0.5, 0.9405) (0.5, 0.9689) (0.4594, 1.0) | S149 | 149 | measured |
 | 94 | Grooves in the base of a top-mounted rail: offsets / WR, depth / HR | 0.2574, 0.2426, 0.1868, 0.1721; depth 0.0158 | S145 | 145 | measured |
-| 95 | CGW CC/HC center-row holes: thread depth / H and pocket diameter / M | depth 0.1345 H, pocket 1.34 M | S148 | 148 | measured |
+| 95 | CGW CC/HC center-row holes: thread depth by size and pocket diameter / M | depth CGW15 2.7; CGW20 2.6; CGW25 3.9; CGW30 4.8; CGW35 6.4; CGW45 6.0 mm; pocket 1.34 M | S148 | 148 | measured |
 
 Data tables (every row cites a source id and page):
 
 - `data/base-groove.csv`: 1 rows
 - `data/blocks.csv`: 42 rows
-- `data/center-holes.csv`: 1 rows
+- `data/center-holes.csv`: 6 rows
 - `data/lengths.csv`: 11 rows
 - `data/profile.csv`: 17 rows
 - `data/rail-lengths.csv`: 6 rows
 - `data/rails.csv`: 6 rows
 - `data/shape.csv`: 3 rows
 
-Sources hash: `sha256:f81580d08516a79fd1e6e02c83b984397a99ee870734f0e5f16ddb300bc313b0` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:4937220ccfa601d6406869a7376dcb43c60283114b9cf72beb1cb9973576dcea` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -160,7 +160,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The rail section and the block channel are measured from the p.149 end view, not printed; balls, retainers and return paths are not modeled
 - The side steps of the blocks (left side at T; CGH and CGL also on the right, lower), the chamfers, the top grooves, the flange chamfers of CGW and the two grooves in the base of a top-mounted rail are measured from the size 15 end views and scaled with W and H
-- The depth and pocket diameter of the two center-row holes of CGW CC and HC blocks are not printed: depth 0.1345 H and pocket 1.34 M, measured from the size 15 view on p.148; check the screw length on the real block. Thread helices and drill points are not modeled
+- The depth and pocket diameter of the two center-row holes of CGW CC and HC blocks are not printed: depth 2.7, 2.6, 3.9, 4.8, 6.4 and 6.0 mm (sizes 15 to 45), the smallest of the scalings of the p.148 views by the printed dimensions of the web, and pocket 1.34 M; check the screw length on the real block. Thread helices and drill points are not modeled
 - End caps, the split of the overall length into body, caps and high dustproof seals, seal outlines, grease fitting shape and diameter, lube ports, relief diameter and cover strip width are appearance, approximate. The end seals and scrapers inside the standard length are not separate bodies
 - The cover strip's end retainers (jigs), bolt caps, the reinforced cap RC and special E blocks and rails are not modeled
 - A cover strip on a bottom-mounted (T) rail is refused
@@ -175,7 +175,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.cg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:f81580d08516a79fd1e6e02c83b984397a99ee870734f0e5f16ddb300bc313b0"
+  "sources_hash": "sha256:4937220ccfa601d6406869a7376dcb43c60283114b9cf72beb1cb9973576dcea"
 }
 ```
 

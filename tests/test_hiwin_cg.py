@@ -187,6 +187,17 @@ def every_block():
     return [m + 'Z0' + 'P' for m in CAT.BLOCKS]
 
 
+class CenterThreads(unittest.TestCase):
+    def test_center_thread_depth_is_the_shallowest_scaling(self):
+        """Not printed: the drawn 8.32 pt scaled by every printed dimension of the web, the smallest per size, rounded down."""
+        module = GEN.module('guideway')
+        drawn = {'H': 61.89, 'T': 13.02, 'T1': 16.89, 'H2': 11.60, 'H3': 10.70}
+        for size in ('15', '20', '25', '30', '35', '45'):
+            row = module.BLOCKS[f'CGW{size}CC']
+            least = min(8.32 / pt * float(row[name]) for name, pt in drawn.items())
+            self.assertEqual(float(module.CENTER['CGW' + size]['depth']), math.floor(least * 10) / 10, size)
+
+
 class Readers(unittest.TestCase):
     def test_python_and_rhai_agree(self):
         codes = every_block() + [m + 'ZAH+DD+CS' for m in CAT.BLOCKS]

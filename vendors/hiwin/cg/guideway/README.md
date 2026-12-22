@@ -18,7 +18,8 @@ Accuracy is C, H or P (SP and UP on matched sets), preload Z0 or ZA (ZB on match
   set in on the right, lower down; the right side of CGW is flush. The set-in depth, the chamfers, the top grooves and the flange
   chamfers are measured from the drawings.
 - Mounting holes: four blind holes (CGH, CGL), four through the flange (CGW CA/HA), or six (CGW CC/HC). The depth of the two middle
-  holes of CC and HC is not printed: it is measured and may differ, so check the screw length on the real block.
+  threads of CC and HC is not printed: it is 2.7, 2.6, 3.9, 4.8, 6.4 and 6.0 mm (sizes 15 to 45), the smallest of several scalings of
+  the p.148 views. Check the screw length on the real block.
 - Rails with counterbored holes (R) or threads in the base (T), and the cover strip.
 
 End caps, seals, grease fitting, ports and strip width are appearance, approximate. Balls are not modeled.

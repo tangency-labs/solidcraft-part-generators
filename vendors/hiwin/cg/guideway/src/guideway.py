@@ -20,7 +20,7 @@ RAILS = _load('rails', 'size')
 LENGTHS = _load('lengths', 'model')
 RAIL_LENGTHS = _load('rail-lengths', 'size')
 SHAPES = _load('shape', 'family')
-CENTER = _load('center-holes', 'family')
+CENTER = _load('center-holes', 'model')
 SIZES = ('15', '20', '25', '30', '35', '45')
 FAMILIES = ('CGH', 'CGL', 'CGW', 'CGR')
 
