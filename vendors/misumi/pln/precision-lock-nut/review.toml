@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "9e8d894eaa0e82f0613cac5150b872f23afefed5"
+sources_hash = "sha256:cf55db53a3ffc22696e584438926973fe4e236d717ee3196f5743512144a05e3"
+method = "Rendered page 1062 (pinned sha256 matches, _001 answers 404) and wrote the letter and face notes before opening the generator. Compared the table and config rows by script, measured the drawing on the page vectors, read the recipe, reader and checker. No geometry was built. Row 4 is left open: the T extension lines on the page end at the slot floor and at the line between the two corners of the slot, not at D; data is unchanged."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1062: 14 rows re-typed from the enlarged table and compared by script (140 cells with rows 2 and pitch): no difference."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1062: m, count and torque, merged cells read by their lines: match."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1062 side view: 0.5 from the raised face to the shoulder, inside B, bearing side only."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1062 front view: four slots at 45 degrees to the first set screw; the d circle is whole."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.1062 side view: the hole axis lies at the middle of the outside wall (5.3 of 10 mm at M20 scale)."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.1062 page vectors: both lower screw axes at 20 degrees below horizontal, so 110 degrees from the top one."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "The page neither draws nor states a nut with two set screws; named as a choice, marked approximate, never checked as a pass."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.1062 lower tables and note: match data/types.csv."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.1062 Part Number Example PLNY8 and the 14 sizes in both types: 28 codes."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Drawing choice, stated as appearance."
