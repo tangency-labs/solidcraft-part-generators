@@ -121,6 +121,7 @@ jobs:
     # and keeps its old walls.
     # QW 0.2.0 (end caps) and WE 0.1.7 follow the same two rules.
     # QH 0.2.0 does the same for the side ports of its blocks; rails have no ports and must stay the same.
+    # SCS 0.2.1 corrects the mounting holes of the D13 B15 through collar in saved parts too: after a link update they are the new size.
     name: held part rebuild (SC 0.69.1)
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
@@ -217,6 +218,9 @@ jobs:
           for code in EGH20CA EGH25SA2R460ZBP EGH30CA1R640Z0C; do
             tools/rebuild-check vendors/hiwin/eg/guideway/parametric/eg-guideway --old-ref "$EG_011" --code "$code" --new-shape
           done
+      - name: MISUMI SCS through collar saved with v0.5.7 gets the corrected mounting holes
+        env: { SCS_057: 1a37f500c41b8b4a23612e5371c4fd0bbf0d03fd }   # v0.5.7
+        run: tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-through --old-ref "$SCS_057" --code PSCSM13-15 --corrected-now
       - name: CRG blocks keep their side walls, new input gets the drawn ones, and CRGW35 gets the measured center holes on a link update
         env: { CRG_010: 90c58c3fbefadcf0f6e6b1fc897cc5007c4eb87a }   # hiwin.crg.guideway/v0.1.0 (this design is the same on main)
         run: |

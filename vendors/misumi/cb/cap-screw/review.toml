@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "f0edb1c011479a41807f94eaf408d2d7fb609051"
-sources_hash = "sha256:a03cca2d291d052d723ae030ae046b6908688369107c2693cd56dbe56fb1c5ef"
-method = "Second read, of rows 1, 4, 7, 10 and 14 as corrected in version 0.1.4. Rendered pages 2378, 2388, 2389 and 2390 from the cited PDFs (sha256 equal to sources.toml), enlarged the four drawings and the four dimension tables, and followed each extension line to the feature it ends at. Transcribed the tables from the images and compared them by script with data/screws.csv, the 17 recipe rows and the parameter defaults; read the recipe sketches and src/check.py for the feature each value drives or measures. The drawings are schematic, so their proportions were measured only to judge the shape. Rows 2, 3, 5, 6, 8, 9, 11, 12 and 13 keep the verdict and note of the first read of the same day: their items, data/types.csv and every older column of data/screws.csv are byte-identical to that read, and the length lists and headers were looked at again on the same renders. No geometry was built."
+commit = "58642f73248e4816156d1db91cf8f53ce6da0f52"
+sources_hash = "sha256:edb1ee8988fe665ec3720acadcccbbad058e486ac3ba8652a65cae1a0b542d2d"
+method = "Second read, of rows 1, 4, 7, 10 and 14 as corrected in version 0.1.4. Rendered pages 2378, 2388, 2389 and 2390 from the cited PDFs (sha256 equal to sources.toml), enlarged the four drawings and the four dimension tables, and followed each extension line to the feature it ends at. Transcribed the tables from the images and compared them by script with data/screws.csv, the 17 recipe rows and the parameter defaults; read the recipe sketches and src/check.py for the feature each value drives or measures. The drawings are schematic, so their proportions were measured only to judge the shape. Rows 2, 3, 5, 6, 8, 9, 11, 12 and 13 keep the verdict and note of the first read of the same day: their items, data/types.csv and every older column of data/screws.csv are byte-identical to that read, and the length lists and headers were looked at again on the same renders. No geometry was built. Version 0.1.5: rows 7, 10 and 15 were read again on pp.2389 and 2390 against the flat head recipe and src/check.py; the other rows are unchanged."
 
 [[row]]
 id = 1
@@ -39,7 +39,7 @@ note = "p.2388 BCB table: 4137 Alloy Steel, 34~44 HRC min., Black Oxide, 10.9. d
 [[row]]
 id = 7
 verdict = "agree"
-note = "p.2389, all 6 values for M4 and M5 match; the FB table was read, not the flanged BCBFB table beside it. E ends at the head top and at the corner where the cone meets the shank, B at two opposite flats, A at the sharp top edge. In the recipe the cone runs from A/2 at x = -E to the shank at x = 0 and socket_af = B; both rows and the defaults (FB4) agree. src/check.py measures E, B and A. The printed 45 degrees is not met by a straight cone through the printed A, E and M: it gives 41.0 degrees (FB4) and 41.8 (FB5). The drawing shows no cylindrical land, and the angle is stated as not modeled."
+note = "p.2389, all 6 values for M4 and M5 match; the FB table was read, not the flanged BCBFB table beside it. E ends at the head top and at the corner where the countersink meets the shank, B at two opposite flats, A at the sharp outer diameter. In the recipe a 90 degree cone runs from A/2 at x = -(A - M)/2 to the shank at x = 0, with a cylinder of diameter A and height E - (A - M)/2 = 0.3 mm above it, so the head spans E exactly; socket_af = B, both rows and the defaults (FB4) agree. src/check.py measures E, B, A, the angle and the rim."
 
 [[row]]
 id = 8
@@ -54,7 +54,7 @@ note = "p.2389 FB table: 4137 Alloy Steel, 32~39 HRC min., Black Oxide, 10.9 Equ
 [[row]]
 id = 10
 verdict = "agree"
-note = "p.2390, all 16 values A min., A max., E (Max.) and B (Nominal) for M2, M3, M4 and M5 match. E ends at the head top and at the corner where the cone meets the shank, B at two opposite flats. The recipe has head_d = A max., head_h = E and socket_af = B in all four rows, and src/check.py measures the same features, A within the printed range. The cone is 45.0 degrees at M3, M4 and M5 as printed, but 39.8 degrees at M2 (PACK-SFB2), where (4.0 - 2)/2 = 1.0 and E is 1.2; the angle is stated as not modeled."
+note = "p.2390, all 16 values A min., A max., E (Max.) and B (Nominal) for M2, M3, M4 and M5 match. The recipe has head_d = A max., head_h = E and socket_af = B in all four rows, with a 90 degree cone to the shank and a rim of E - (A - M)/2: 0.2 mm on PACK-SFB2, none on SFB3 to SFB5, where the rim cylinder is suppressed. src/check.py measures the same features and the angle, A within the printed range."
 
 [[row]]
 id = 11
@@ -75,3 +75,8 @@ note = "p.2390: 304 Stainless Steel or Equivalent and A2-50 Equivalent for SFB a
 id = 14
 verdict = "agree"
 note = "Appearance. No page dimensions a socket depth for CB, FB, SFB or PACK-SFB; C on p.2388 is the only one, and BCB is drawn to it (row 4). The recipes use 0.6 of the head height, which the drawings support in kind (about 0.57 of E on the CB drawing, 0.78 on the FB drawing). Dome: on the drawing the flat top is about 0.65 of the head radius and the curve stands at about 0.95 of it at half the head height; the model has 0.6 and 1.0. The cone is straight from A to the shank, as drawn. All are stated as approximate and none is checked."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "pp.2389 and 2390: both flat head drawings print 45 degrees at the outer corner of the head and draw no rim. A, E, M and 45 degrees hold together only with a rim of E - (A - M)/2: 0.3 mm on FB4 and FB5, 0.2 mm on PACK-SFB2, 0 on SFB3 to SFB5 (A max.). The recipe draws that cone and rim; the socket opens at the head face."

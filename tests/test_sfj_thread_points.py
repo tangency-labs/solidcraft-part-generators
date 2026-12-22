@@ -37,13 +37,20 @@ class ThreadPoints(unittest.TestCase):
         self.assertEqual(len(point), 3)
         self.assertTrue(all(type(v) in (int, float) and math.isfinite(v) for v in point))
 
-    def test_right_threads_start_beyond_every_sold_length(self):
+    def test_threads_start_beyond_every_sold_length(self):
         """SolidCraft starts a thread at the bore end nearest to `from`; a start inside the longest shaft picks the inner end."""
         for design in ('end-tapped-shaft', 'end-stepped-shaft'):
             commands = json.loads((RECIPES / design / f'{design}.recipe.json').read_text())['commands']
             starts = [c['params']['from'][0] for c in commands
                       if c['command'] == 'solid.thread' and c['params']['name'].startswith('TapR')]
-            self.assertTrue(starts and min(starts) >= 1500, design)
+            self.assertTrue(starts and min(starts) > 1500, design)
+        # A left step reaches up to 235 mm past x = 0, so its start point must lie past the longest shaft too.
+        # The shaft with no step ends at x = 0 itself, and starts there.
+        for design, limit in (('end-stepped-shaft', -1500), ('end-tapped-shaft', 1)):
+            commands = json.loads((RECIPES / design / f'{design}.recipe.json').read_text())['commands']
+            starts = [c['params']['from'][0] for c in commands
+                      if c['command'] == 'solid.thread' and c['params']['name'].startswith('TapL')]
+            self.assertTrue(starts and max(starts) < limit, design)
 
     def test_all_seed_and_configuration_points(self):
         count = 0
@@ -77,7 +84,8 @@ class ThreadPoints(unittest.TestCase):
                     start, radius = cylinder(seed)
                     for point in (p['from'], face):
                         self.assertAlmostEqual(math.hypot(*point[1:]), radius)
-                    self.assertAlmostEqual(p['from'][0], start)
+                    # `from` only chooses the bore end: on it, or beyond it away from the bore.
+                    self.assertGreaterEqual((start - p['from'][0])*(1 if left else -1), -1e-9)
                     self.assertAlmostEqual(face[0], start + (.5 if left else -.5))
                     for row in rows:
                         values = dict(seed)
@@ -92,7 +100,7 @@ class ThreadPoints(unittest.TestCase):
                             self.assertGreater(depth, 1.5)
                             # Numeric picks become stored face/end references.
                             # Project their seed offsets onto the row's cylinder.
-                            for point in (p['from'], face):
+                            for point in (face,):
                                 projected = [row_start + point[0] - start, *point[1:]]
                                 self.point(projected)
                                 self.assertAlmostEqual(math.hypot(*projected[1:]), row_radius)

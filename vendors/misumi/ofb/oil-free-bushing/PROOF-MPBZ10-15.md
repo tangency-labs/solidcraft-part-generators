@@ -38,7 +38,7 @@ Section of the inserted part: area 14.626 mm², Iu 302.1 mm⁴, Iv 302.1 mm⁴ (
 2. Front artwork x/y scale ratio: 1.000026. Half-stroke outline uncertainty: 0.103992 mm. No drawn-only feature value or back-solve is inferred.
 3. Section X=0 is the existing front face. End treatments and inlet guides remain unmodeled GAPs in the independent checker; this front overlay cannot validate their axial extents.
 4. No independent mass or density is published on printed US p.442; no mass check or assumed density.
-5. SolidCraft insertion, native section extraction and the rendered overlay require CI validation. No public proof is claimed by this hook alone.
+5. No drawing match is claimed: the overlay is diagnostic only.
 
 ## The generator's spec check on the inserted part (21 of 21 pass, 1 declared gaps)
 

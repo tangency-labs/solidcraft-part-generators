@@ -1,0 +1,36 @@
+[[rows]]
+designs = ["hblfs-bracket"]
+data = "sizes.csv"
+[rows.join.casting]
+data = "casting.csv"
+[rows.values]
+leg = "leg"
+width = "width"
+hole_d = "hole_d"
+hole_from_heel = "hole_from_heel"
+cover_from_heel = "cover_from_heel"
+toe_height = "toe_height"
+tab_projection = "tab_projection"
+rib = "casting.rib"
+tab_length = "casting.tab_length"
+tab_first = "casting.tab_first"
+tab_last = "casting.tab_last"
+curve_mid = "casting.curve_mid"
+outer_toe = "casting.outer_toe"
+outer_round = "casting.outer_round"
+heel_round = "casting.heel_round"
+mouth = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "mouth", "applies*", series_profile)'
+[rows.blank]
+curve_mid = "the 6 Series drawing gives none; the feature that uses it is off in that row"
+
+[[tables]]                                 # the slot of the frame, from the extrusion data
+designs = ["hblfs-bracket"]
+table = "series.csv"
+data = "sizes.csv"
+[tables.values]
+key = "key"
+mouth = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "mouth", "applies*", series_profile)'
+lip = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "lip", "applies*", series_profile)'
+cavity = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "cavity", "applies*", series_profile)'
+depth = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "depth", "applies*", series_profile)'
+core = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "core", "applies*", series_profile)'

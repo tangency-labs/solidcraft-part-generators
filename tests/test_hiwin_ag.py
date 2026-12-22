@@ -207,3 +207,16 @@ class ProofTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class OmittedSideDetailTests(unittest.TestCase):
+    def test_measured_omission_is_disclosed(self):
+        import tomllib
+        manifest = tomllib.loads((BASE / 'generator.toml').read_text())
+        limits = ' '.join(manifest['guarantee']['not_guaranteed'])
+        readme = (BASE / 'README.md').read_text()
+        for term in ['p.210', 'right block side wall', '2x2-hole', '0.55 mm', '1.45 mm', '5.0 mm']:
+            with self.subTest(term=term):
+                self.assertIn(term, limits)
+                self.assertIn(term, readme)
+        self.assertIn('not printed dimensions', limits)

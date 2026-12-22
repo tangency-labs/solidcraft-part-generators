@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "005a1eab39d2d9f3613f10f4ecf815a7961462d1"
-sources_hash = "sha256:1c5d13a9664bcb980a7e3c1db6c1995cc5c13005ee02b218b7c53d129f75e24a"
-method = "Rendered p.210 and p.209 of the cited PDF and read the page images; compared every data cell with the table by eye, and again with tools/table-check (text layer) after the re-read. Followed each letter to its two extension lines and measured the drawn AG20H and AG25C from the PDF line coordinates (0.89141 pt per mm). Laid every rail and channel vertex and edge on the drawn outline. Recomputed the AG30 scaling, the H3 conflicts and all 24 printed rail hole counts. Pages 203, 204, 207 and 208 were read for context. AG25H, AG30C and AG30H are not drawn at their own proportions, so their rows rest on the table alone. No model was built."
+commit = "cf5ec34c3d8a6da6dc9aa00f991ed77f831f40c9"
+sources_hash = "sha256:34239d4cbba3e38c389a8a60078c68fac20bce86ca8561915e12bf607208df1d"
+method = "Rendered p.210 and p.209 of the cited PDF and read the page images; compared every data cell with the table by eye, and again with tools/table-check (text layer) after the re-read. Followed each letter to its two extension lines and measured the drawn AG20H and AG25C from the PDF line coordinates (0.89141 pt per mm). Laid every rail and channel vertex and edge on the drawn outline. Recomputed the AG30 scaling, the H3 conflicts and all 24 printed rail hole counts. Pages 203, 204, 207 and 208 were read for context. AG25H, AG30C and AG30H are not drawn at their own proportions, so their rows rest on the table alone. No model was built. A second reading then wrote its own notes from pp.203, 204, 207 to 210 before opening the data: the 120 cells of the p.210 table matched dimensions.csv by script, the p.209 length lists were read against lengths.csv, and the letters, hole sides and nipple sides were followed into the five recipes by script. It did not re-measure the drawn profile vertices. Row 130, added in 0.1.10, was read separately from an enlarged rendering of the four p.210 front views."
 
 [[row]]
 id = 1
@@ -650,3 +650,8 @@ note = "Marked approximate. No page of the chapter (pp.203, 204, 207-210 read) p
 id = 129
 verdict = "agree"
 note = "p.209 Table 2-12-15: pitch 60, 60, 80 and end distance 20, 20, 20; maximum length 1200 for all three. All 24 printed lengths and hole counts were put through Eq. 2.1: 1180 (19) for AG20 and AG25 gives 20 holes and 1160 (14) for AG30 gives 15. The 1180 cases were missing from data/conflicts.csv and are now declared there; no modeled value changes."
+
+[[row]]
+id = 130
+verdict = "agree"
+note = "p.210: both 2x2-hole front views draw two small half-round notches in the right side wall of the block; neither 2x5-hole view does. On an enlarged rendering the notch centers are about 4.5 pt apart, the mouth about 1.3 pt high and the depth about 0.5 pt, which at 0.891 pt/mm is the recorded 5.0, 1.45 and 0.55 mm. Not printed; not modeled and declared in not_guaranteed."

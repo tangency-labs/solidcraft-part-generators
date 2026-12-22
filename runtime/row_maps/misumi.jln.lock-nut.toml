@@ -1,0 +1,11 @@
+[[rows]]
+designs = ["lock-nut"]
+data = "sizes.csv"
+codes = ["JLN{key}"]
+[rows.values]
+thread_d = "M"
+outer_d = "D1"
+face_d = "D2"
+thickness = "B"
+slot_floor_d = "d"
+slot_w = "S"

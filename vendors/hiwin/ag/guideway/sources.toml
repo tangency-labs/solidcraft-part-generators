@@ -1199,3 +1199,12 @@ status = "labelled"
 source = ["S209"]
 page = "209"
 note = "Table 2-12-15."
+
+[[dimension]]
+id = 130
+item = "Omitted one-sided block detail"
+value = "The two half-round notches on the right block side wall in each p.210 2x2-hole view are omitted; each measures about 0.55 mm deep and 1.45 mm high, with 5.0 mm center spacing. They are not shown in the 2x5-hole views. Measured from the drawing; not printed dimensions. No separate AG30 drawing establishes their size."
+source = ["S210"]
+page = "210: dimension drawing"
+status = "measured"
+note = "Both 2x2-hole views: mouth height 1.289 pt, center spacing 4.457 pt, maximum cubic-curve inset about 0.49 pt; divide by 0.89141 pt/mm (printed B = 34 mm spans 30.31 pt). Stroke 0.475 pt gives half-stroke uncertainty 0.27 mm. These are AG25C proportions; do not infer AG30C notch dimensions. Omitted from released geometry."

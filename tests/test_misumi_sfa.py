@@ -114,7 +114,7 @@ def suppressed(design, values):
     return off
 
 
-def build(design, parameters):
+def build(design, parameters, left_from=None):
     """The replies of inspect.measure, model.faces and model.threads for the recipe with these parameters."""
     values = {}
     for command in recipe(design):
@@ -123,7 +123,7 @@ def build(design, parameters):
     for name, value in parameters.items():
         if name in values:
             values[name] = float(value)
-    off, solids, bores, threads = suppressed(design, values), [], [], []
+    off, solids, bores, threads, pilots = suppressed(design, values), [], [], [], {}
     for command in recipe(design):
         kind, p = command['command'], command['params']
         if p.get('name') in off:
@@ -134,11 +134,18 @@ def build(design, parameters):
             start = number(p['base'][0], values)
             item = (start, start + number(p['height'], values), number(p['diameter'], values))
             (bores if p['operation'] == 'cut' else solids).append(item)
+            pilots[p['name']] = item
         elif kind == 'solid.thread':
             left = p['name'].startswith('TapL')
             at = min(a for a, _, _ in solids) if left else max(b for _, b, _ in solids)
+            # SolidCraft takes the bore end nearest to `from`: the shaft's end face, or the flat bottom.
+            first, last, _ = pilots[p['name'].replace('Tap', 'Pilot')]
+            bottom = last if left else first
+            seed_from = left_from if left and left_from is not None else p['from'][0]
+            inner = abs(seed_from - bottom) < abs(seed_from - at)
+            x0 = (bottom - p['length'] if inner else at) if left else (bottom if inner else at - p['length'])
             threads.append({'designation': p['designation'], 'axis': [1, 0, 0], 'axis_point': [at - 1, 0, 0],
-                            'start': 1 if left else 1 - p['length'], 'end': 1 + p['length'] if left else 1})
+                            'start': x0 - (at - 1), 'end': x0 + p['length'] - (at - 1)})
     low, high = min(a for a, _, _ in solids), max(b for _, b, _ in solids)
     cuts = sorted({round(min(max(x, low), high), 9) for a, b, _ in solids + bores for x in (a, b)})
 
@@ -226,7 +233,8 @@ class Printed(unittest.TestCase):
         self.assertEqual({int(r['key']): (float(r['pitch']), float(r['pilot'])) for r in rows('threads.csv')}, DRILLS)
         self.assertEqual({r['key']: r['value'] for r in rows('rules.csv')},
                          {'step_min': '2', 'step_wall': '3', 'thread_depth': '2', 'n_length': '3', 'lkc_step': '2', 'black_d_max': '30', 'black_l_max': '500',
-                          'concentricity': '0.1', 'perpendicularity': '0.2', 'pilot_depth': '2.5', 'pilot_margin': '4'})
+                          'concentricity': '0.1', 'perpendicularity': '0.2', 'pilot_depth': '2.5', 'pilot_margin': '4',
+                          'step_chamfer': '0.2', 'step_chamfer_gap': '4'})
         for r in rows('sizes.csv'):
             d = int(r['key'].lstrip('ONEBTHD'))
             self.assertEqual((r['r_max'], r['c_max']), ('0.3' if d <= 30 else '0.5', '0.5' if d <= 18 else '1'), r['key'])
@@ -386,14 +394,35 @@ class Readers(unittest.TestCase):
         hyphens = {re.search('// ---- A code that lacks.*?// ---- End of the missing hyphen. ----', t, re.S)[0] for t in texts}
         self.assertEqual(len(hyphens), 1)
 
-    def test_right_threads_start_beyond_every_sold_length(self):
-        """SolidCraft starts a thread at the bore end nearest to `from`. With a base of 500 mm, a 1498 mm shaft got its thread at the inner end."""
-        import json
-        for design in ('both-ends-stepped', 'stepped-tapped-end'):
-            recipe = json.loads((GEN / 'parametric' / design / f'{design}.recipe.json').read_text())
-            commands = recipe['commands'] if isinstance(recipe, dict) else recipe
-            starts = [c['params']['from'][0] for c in commands if c['command'] == 'solid.thread' and c['params']['name'].startswith('TapR')]
-            self.assertTrue(starts and min(starts) >= 1500, design)
+    def test_threads_start_beyond_every_sold_length(self):
+        """SolidCraft starts a thread at the bore end nearest to `from`; a start inside a long step or shaft picks the flat bottom."""
+        longest = max(int(r['y_max']) for r in rows('sizes.csv'))
+        for design in STEPPED:
+            starts = {side: [c['params']['from'][0] for c in recipe(design)
+                             if c['command'] == 'solid.thread' and c['params']['name'].startswith('Tap' + side)] for side in 'LR'}
+            self.assertLess(max(starts['L']), -longest, design)
+            if starts['R']:
+                self.assertGreater(min(starts['R']), longest, design)
+
+    def test_the_step_chamfer_limit_is_recorded_for_a_small_step(self):
+        row = 'stepped section chamfer C, at most'
+        for code, printed in (('SFAA20-400-F25-P16-M10-N10', True), ('SFNA20-400-F25-P16-N10', True),
+                              ('SFAA20-400-F25-P15-M10-N10', False), ('SFAG20-400-F25-P16-M10', False)):
+            design, got = reply(code)
+            names = {r[1] for r in GENERATOR.module('check').evaluate(GENERATOR.parse(code), *build(design, got['parameters'])).rows}
+            self.assertEqual(row in names, printed, code)
+
+    def test_a_long_step_keeps_its_thread_at_the_shaft_end(self):
+        for code in ('SFAG50-400-F112-P40-M10', 'SFAG50-400-F150-P40-M10', 'SFAG50-400-F188-P47-M10'):
+            design, got = reply(code)
+            self.assertEqual(failed(code, design, got['parameters']), set(), code)
+        # The former start point, x = -100, put the thread of a long step on the flat bottom of its bore; the check says so.
+        for code, wrong in (('SFAG50-400-F112-P40-M10', False), ('SFAG50-400-F150-P40-M10', True), ('SFAG50-400-F188-P47-M10', True)):
+            design, got = reply(code)
+            measured = build(design, got['parameters'], left_from=-100)
+            found = GENERATOR.module('check').evaluate(GENERATOR.parse(code), *measured)
+            names = {r[1] for r in found.rows if not r[0]}
+            self.assertEqual('left M10 thread starts at the end face' in names, wrong, (code, names))
 
     def test_static_rules_and_budgets(self):
         for design in STEPPED + ('ring-groove',):
@@ -494,7 +523,8 @@ class Features(unittest.TestCase):
                 point = p['faces'][0]['point']
                 self.assertEqual((point[1], p['from'][1]), (drills[size] / 2,) * 2)
                 self.assertTrue(base < point[0] < base + number(bore['height'], seed))
-                self.assertAlmostEqual(abs(point[0] - p['from'][0]), .5)
+                seed_end = base + 1 if p['name'].startswith('TapL') else base + number(bore['height'], seed) - 1
+                self.assertAlmostEqual(abs(point[0] - seed_end), .5)
 
 
 if __name__ == '__main__':

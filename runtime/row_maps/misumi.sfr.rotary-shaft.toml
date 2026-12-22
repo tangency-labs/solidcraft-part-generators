@@ -1,0 +1,7 @@
+[[rows]]
+designs = ["shaft", "flat-shaft"]
+data = "shafts.csv"
+[rows.values]
+shank_d = "d"
+chamfer = "chamfer"
+flat_h = "flat_h"

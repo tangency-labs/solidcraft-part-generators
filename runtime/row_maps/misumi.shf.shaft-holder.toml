@@ -1,0 +1,136 @@
+# The code reader sends every parameter again from its own tables, so these rows only hold start values; they are compared all the same.
+
+[[rows]]
+designs = ["shst-standard"]
+data = "sizes.csv"
+[rows.values]
+shaft_d = "D"
+foot_length = "L"
+top_extra = "top_extra"
+depth = "T"
+foot_height = "S"
+stem_width = "W"
+hole_pitch = "L1"
+mount_d = "mount_d"
+slit_width = "slit"
+clamp_offset = "E"
+clearance_d = "d2"
+counterbore_d = "d1"
+counterbore_depth = "counter_depth"
+tap_nominal_d = "screw_d"
+
+[[rows]]
+designs = ["shst-wide"]
+data = "wide_sizes.csv"
+[rows.values]
+shaft_d = "D"
+foot_length = "L"
+top_extra = "top_extra"
+depth = "T"
+foot_height = "S"
+stem_width = "W"
+hole_pitch = "L1"
+mount_d = "mount_d"
+slit_width = "slit"
+clamp_offset = "E"
+clearance_d = "d2"
+counterbore_d = "d1"
+counterbore_depth = "counter_depth"
+tap_nominal_d = "screw_d"
+
+[[rows]]
+designs = ["shst-wide-double"]
+data = "wide_sizes.csv"
+[rows.values]
+shaft_d = "D"
+foot_length = "L"
+top_extra = "top_extra"
+depth = "T"
+foot_height = "S"
+stem_width = "W"
+hole_pitch = "L1"
+mount_d = "mount_d"
+slit_width = "slit"
+clamp_offset = "E"
+clearance_d = "d2"
+counterbore_d = "d1"
+counterbore_depth = "counter_depth"
+tap_nominal_d = "screw_d"
+
+[[rows]]
+designs = ["shst-dowel"]
+data = "dowel_sizes.csv"
+[rows.values]
+shaft_d = "D"
+foot_length = "L"
+top_extra = "top_extra"
+depth = "T"
+foot_height = "S"
+stem_width = "W"
+hole_pitch = "L1"
+mount_d = "mount_d"
+slit_width = "slit"
+clamp_offset = "E"
+clearance_d = "d2"
+counterbore_d = "d1"
+counterbore_depth = "counter_depth"
+tap_nominal_d = "screw_d"
+dowel_d = "dowel_d"
+dowel_depth = "dowel_depth"
+
+[[rows]]
+designs = ["shwt-standard"]
+data = "side_sizes.csv"
+[rows.values]
+shaft_d = "D"
+foot_length = "L"
+top_extra = "top_extra"
+depth = "T"
+foot_height = "S"
+stem_width = "W"
+hole_pitch = "L1"
+mount_d = "mount_d"
+slit_width = "slit"
+clamp_offset = "E"
+clearance_d = "d2"
+counterbore_d = "d1"
+counterbore_depth = "counter_depth"
+tap_nominal_d = "screw_d"
+
+[[rows]]
+designs = ["shwt-wide"]
+data = "side_wide_sizes.csv"
+[rows.values]
+shaft_d = "D"
+foot_length = "L"
+top_extra = "top_extra"
+depth = "T"
+foot_height = "S"
+stem_width = "W"
+hole_pitch = "L1"
+mount_d = "mount_d"
+slit_width = "slit"
+clamp_offset = "E"
+clearance_d = "d2"
+counterbore_d = "d1"
+counterbore_depth = "counter_depth"
+tap_nominal_d = "screw_d"
+
+[[rows]]
+designs = ["shwt-wide-double"]
+data = "side_wide_sizes.csv"
+[rows.values]
+shaft_d = "D"
+foot_length = "L"
+top_extra = "top_extra"
+depth = "T"
+foot_height = "S"
+stem_width = "W"
+hole_pitch = "L1"
+mount_d = "mount_d"
+slit_width = "slit"
+clamp_offset = "E"
+clearance_d = "d2"
+counterbore_d = "d1"
+counterbore_depth = "counter_depth"
+tap_nominal_d = "screw_d"
