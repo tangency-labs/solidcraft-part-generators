@@ -1,10 +1,18 @@
 """Cached reads refresh after edits and never share mutable input tables."""
+import os
 from pathlib import Path
 import tempfile
 import unittest
 from runtime.filecache import read_toml
 from runtime.table import read_csv
 from runtime.fieldtemplate import load
+
+
+def edit(path, text):
+    """Rewrite a file and move its time on: two writes within one tick of a runner's file clock get the same time."""
+    before = path.stat().st_mtime_ns
+    path.write_text(text)
+    os.utime(path, ns=(before + 1_000_000_000,) * 2)
 
 
 class CachedFiles(unittest.TestCase):
@@ -20,7 +28,7 @@ class CachedFiles(unittest.TestCase):
                 first = read(path)
                 first.clear()
                 self.assertEqual(read(path), expected)
-                path.write_text(text.replace('1', '2'))
+                edit(path, text.replace('1', '2'))
                 self.assertNotEqual(read(path), expected)
 
     def test_templates_refresh_after_edit(self):
@@ -29,6 +37,6 @@ class CachedFiles(unittest.TestCase):
             text = '[[template]]\npattern = "A{x: int 1..9}"\n'
             path.write_text(text)
             self.assertIsNotNone(load(tmp).match('A1'))
-            path.write_text(text.replace('A', 'B'))
+            edit(path, text.replace('A', 'B'))
             self.assertIsNone(load(tmp).match('A1'))
             self.assertIsNotNone(load(tmp).match('B1'))
