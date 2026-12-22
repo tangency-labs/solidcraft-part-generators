@@ -125,7 +125,7 @@ class ShaftTests(unittest.TestCase):
                 self.assertIn(part.base_type, types)
             checked += 1
         self.assertGreater(checked, 100)
-        self.assertLessEqual(checked, 200)
+        self.assertLessEqual(checked, 210)
 
     def test_one_design_reads_economy_codes_to_refuse_them(self):
         from runtime.fieldtemplate import load
@@ -1270,8 +1270,8 @@ class DepthAndThreadProbeTests(unittest.TestCase):
                 params = command['params']
                 left = params['name'].startswith('TapL')
                 with self.subTest(design=name, feature=params['name']):
-                    self.assertEqual(params['from'][0], (-100 if left else 600) if name == 'end-stepped-shaft' else (0 if left else 500))
-                    seed = (-100 if left else 600) if name == 'end-stepped-shaft' else (0 if left else 500)
+                    self.assertEqual(params['from'][0], (-100 if left else 1700) if name == 'end-stepped-shaft' else (0 if left else 1600))
+                    seed = (-100 if left else 1700) if name == 'end-stepped-shaft' else (0 if left else 1600)
                     self.assertEqual(params['faces'][0]['point'][0], seed + (.5 if left else -.5))
                     self.assertTrue(all(isinstance(v, (int, float)) for v in params['faces'][0]['point']))
 

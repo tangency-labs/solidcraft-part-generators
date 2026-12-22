@@ -1,402 +1,422 @@
 reviewer_kind = "ai"
-reviewer = "Independent catalog reviewer"
-author = "Generator implementation author"
-date = "2026-12-15"
-commit = "b77216b8c322534b3b8448a47eaf4841fd5035bd"
-sources_hash = "sha256:7bcf0e9a61a9ccb2640d4fa162e6bcf146d30d6748c6433f0702a0fb461e48d5"
-method = "Read cited page images and text; compared printed table cells and ordering fields; inspected parameter derivations. No geometry build. Profile coordinates remain unverified."
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "005a1eab39d2d9f3613f10f4ecf815a7961462d1"
+sources_hash = "sha256:76b7bcfaa51344bc9883af9b680bd0d9e865b2e09f589bad7f5cf5f1a2fa89bc"
+method = "Rendered the cited pages 173, 174, 179, 182, 183, 184 and 185 of the cited PDF and read the page images; compared every data cell with the printed tables by eye, and again with tools/table-check (text layer). Measured the size 35 end views on pp.183-185 from the PDF line coordinates (1.0353, 1.0084 and 1.0024 pt per mm) and laid every rail and channel vertex and edge on the drawn lines. Recomputed the channel offset for all sizes. The catalog draws the end view at one size only, so the shape at other sizes is scaled, not read. No model was built."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "Compared Model number fields: block type H/L/W, size 15-65, load C/H, mounting A/C, block count, R rail, length, preload, accuracy, dust protection, cover strip against 173 (S173); printed values agree."
+note = "p.173 model number key read field by field: series and block type, size, load, mounting, block count, rail type R, length, preload, accuracy, dust protection and cover strip. The listed fields and options are the printed ones."
 
 [[row]]
 id = 2
 verdict = "agree"
-note = "Compared Rail length range, mm against 174 (S174); printed values agree."
+note = "p.174 rail length range reads 100 to 4000 mm, equal to the row."
 
 [[row]]
 id = 3
 verdict = "agree"
-note = "Compared CRGH H against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column H: every model cell from size 15 to 65 read on the page image and equal to the data. Column: rail base to block top. Drawn 55 mm on the size 35 end view, equal to the printed value."
 
 [[row]]
 id = 4
 verdict = "agree"
-note = "Compared CRGH H1 against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column H1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: rail base to block underside. Drawn 6.5 mm on the size 35 end view, equal to the printed value."
 
 [[row]]
 id = 5
 verdict = "agree"
-note = "Compared CRGH N against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column N: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block side to the near side of the rail base. Drawn 18 mm on the size 35 end view, equal to the printed value."
 
 [[row]]
 id = 6
 verdict = "agree"
-note = "Compared CRGH W against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column W: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block width. Drawn 70 mm on the size 35 end view, equal to the printed value."
 
 [[row]]
 id = 7
 verdict = "agree"
-note = "Compared CRGH B against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column B: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mounting hole pair across the block. Drawn 50 mm on the size 35 end view, equal to the printed value."
 
 [[row]]
 id = 8
 verdict = "agree"
-note = "Compared CRGH B1 against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column B1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mounting hole to block side. Drawn 10 mm on the size 35 end view, equal to the printed value."
 
 [[row]]
 id = 9
 verdict = "agree"
-note = "Compared CRGH C against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column C: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mounting hole pair along the block. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 10
 verdict = "agree"
-note = "Compared CRGH L1 against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column L1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: steel body length. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 11
 verdict = "agree"
-note = "Compared CRGH L against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column L: every model cell from size 15 to 65 read on the page image and equal to the data. Column: length over the end caps. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 12
 verdict = "agree"
-note = "Compared CRGH K1 against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column K1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: end mounting hole to the grease hole in the top of the end cap, plan view. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 13
 verdict = "agree"
-note = "Compared CRGH K2 against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column K2: every model cell from size 15 to 65 read on the page image and equal to the data. Column: steel body end to the side port center on the end cap. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 14
 verdict = "agree"
-note = "Compared CRGH G against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column G: every model cell from size 15 to 65 read on the page image and equal to the data. Column: grease nipple length beyond the cap. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 15
 verdict = "agree"
-note = "Compared CRGH M, nominal against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column M, nominal: every model cell from size 15 to 65 read on the page image and equal to the data. Column: thread size in the M x l or M column. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 16
 verdict = "agree"
-note = "Compared CRGH thread depth l against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column thread depth l: every model cell from size 15 to 65 read on the page image and equal to the data. Column: depth in the M x l cell. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 17
 verdict = "agree"
-note = "Compared CRGH T against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column T: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block top down to the step in the left side wall. Drawn 12 mm on the size 35 end view, equal to the printed value."
 
 [[row]]
 id = 18
 verdict = "agree"
-note = "Compared CRGH H2 against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column H2: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block top down to the grease nipple center on the end face. Drawn 16 mm on the size 35 end view, equal to the printed value."
 
 [[row]]
 id = 19
 verdict = "agree"
-note = "Compared CRGH H3 against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column H3: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block top down to the side port center. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 20
 verdict = "agree"
-note = "Compared CRGH block mass, kg against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, CRGH rows, column block mass, kg: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mass column. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 21
 verdict = "agree"
-note = "Compared CRGL H against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column H: every model cell from size 15 to 65 read on the page image and equal to the data. Column: rail base to block top. Used as the measuring datum for the size 35 end view, which fits it."
 
 [[row]]
 id = 22
 verdict = "agree"
-note = "Compared CRGL H1 against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column H1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: rail base to block underside. Used as the measuring datum for the size 35 end view, which fits it."
 
 [[row]]
 id = 23
 verdict = "agree"
-note = "Compared CRGL N against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column N: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block side to the near side of the rail base. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 24
 verdict = "agree"
-note = "Compared CRGL W against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column W: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block width. Used as the measuring datum for the size 35 end view, which fits it."
 
 [[row]]
 id = 25
 verdict = "agree"
-note = "Compared CRGL B against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column B: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mounting hole pair across the block. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 26
 verdict = "agree"
-note = "Compared CRGL B1 against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column B1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mounting hole to block side. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 27
 verdict = "agree"
-note = "Compared CRGL C against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column C: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mounting hole pair along the block. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 28
 verdict = "agree"
-note = "Compared CRGL L1 against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column L1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: steel body length. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 29
 verdict = "agree"
-note = "Compared CRGL L against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column L: every model cell from size 15 to 65 read on the page image and equal to the data. Column: length over the end caps. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 30
 verdict = "agree"
-note = "Compared CRGL K1 against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column K1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: end mounting hole to the grease hole in the top of the end cap, plan view. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 31
 verdict = "agree"
-note = "Compared CRGL K2 against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column K2: every model cell from size 15 to 65 read on the page image and equal to the data. Column: steel body end to the side port center on the end cap. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 32
 verdict = "agree"
-note = "Compared CRGL G against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column G: every model cell from size 15 to 65 read on the page image and equal to the data. Column: grease nipple length beyond the cap. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 33
 verdict = "agree"
-note = "Compared CRGL M, nominal against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column M, nominal: every model cell from size 15 to 65 read on the page image and equal to the data. Column: thread size in the M x l or M column. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 34
 verdict = "agree"
-note = "Compared CRGL thread depth l against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column thread depth l: every model cell from size 15 to 65 read on the page image and equal to the data. Column: depth in the M x l cell. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 35
 verdict = "agree"
-note = "Compared CRGL T against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column T: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block top down to the step in the left side wall. The table prints 12 for size 35. The T line on the drawing is about 18 mm long and ends at no block edge, so the drawing does not confirm it; the printed value is kept."
 
 [[row]]
 id = 36
 verdict = "agree"
-note = "Compared CRGL H2 against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column H2: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block top down to the grease nipple center on the end face. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 37
 verdict = "agree"
-note = "Compared CRGL H3 against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column H3: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block top down to the side port center. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 38
 verdict = "agree"
-note = "Compared CRGL block mass, kg against 184, table 2-10-11 (2) (S184); printed values agree."
+note = "p.184 table, CRGL rows, column block mass, kg: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mass column. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 39
 verdict = "agree"
-note = "Compared CRGW H against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column H: every model cell from size 15 to 65 read on the page image and equal to the data. Column: rail base to block top. Used as the measuring datum for the size 35 end view, which fits it."
 
 [[row]]
 id = 40
 verdict = "agree"
-note = "Compared CRGW H1 against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column H1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: rail base to block underside. Used as the measuring datum for the size 35 end view, which fits it."
 
 [[row]]
 id = 41
 verdict = "agree"
-note = "Compared CRGW N against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column N: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block side to the near side of the rail base. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 42
 verdict = "agree"
-note = "Compared CRGW W against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column W: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block width. Used as the measuring datum for the size 35 end view, which fits it."
 
 [[row]]
 id = 43
 verdict = "agree"
-note = "Compared CRGW B against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column B: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mounting hole pair across the block. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 44
 verdict = "agree"
-note = "Compared CRGW B1 against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column B1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mounting hole to block side. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 45
 verdict = "agree"
-note = "Compared CRGW C against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column C: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mounting hole pair along the block. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 46
 verdict = "agree"
-note = "Compared CRGW C1 against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column C1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: center-row hole pair along the block. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 47
 verdict = "agree"
-note = "Compared CRGW L1 against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column L1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: steel body length. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 48
 verdict = "agree"
-note = "Compared CRGW L against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column L: every model cell from size 15 to 65 read on the page image and equal to the data. Column: length over the end caps. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 49
 verdict = "agree"
-note = "Compared CRGW K1 against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column K1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: end mounting hole to the grease hole in the top of the end cap, plan view. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 50
 verdict = "agree"
-note = "Compared CRGW K2 against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column K2: every model cell from size 15 to 65 read on the page image and equal to the data. Column: steel body end to the side port center on the end cap. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 51
 verdict = "agree"
-note = "Compared CRGW G against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column G: every model cell from size 15 to 65 read on the page image and equal to the data. Column: grease nipple length beyond the cap. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 52
 verdict = "agree"
-note = "Compared CRGW M, nominal against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column M, nominal: every model cell from size 15 to 65 read on the page image and equal to the data. Column: thread size in the M x l or M column. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 53
 verdict = "agree"
-note = "Compared CRGW T against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column T: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block top down to the step in the left side wall. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 54
 verdict = "agree"
-note = "Compared CRGW T1 against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column T1: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block top down to the relief face under the flange holes. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 55
 verdict = "agree"
-note = "Compared CRGW H2 against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column H2: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block top down to the grease nipple center on the end face. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 56
 verdict = "agree"
-note = "Compared CRGW H3 against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column H3: every model cell from size 15 to 65 read on the page image and equal to the data. Column: block top down to the side port center. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 57
 verdict = "agree"
-note = "Compared CRGW block mass, kg against 185, table 2-10-11 (3) (S185); printed values agree."
+note = "p.185 table, CRGW rows, column block mass, kg: every model cell from size 15 to 65 read on the page image and equal to the data. Column: mass column. Compared with the table only; not scaled from the drawing."
 
 [[row]]
 id = 58
 verdict = "agree"
-note = "Compared rail WR against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, rail columns, WR: all seven sizes read and equal to the data; the same rail columns on pp.184 and 185 agree. Feature: width of the rail base, between its vertical sides; drawn 34.0 mm for size 35."
 
 [[row]]
 id = 59
 verdict = "agree"
-note = "Compared rail HR against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, rail columns, HR: all seven sizes read and equal to the data; the same rail columns on pp.184 and 185 agree. Feature: rail height; drawn 30.2 mm for size 35."
 
 [[row]]
 id = 60
 verdict = "agree"
-note = "Compared rail HC against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, rail columns, HC: all seven sizes read and equal to the data; the same rail columns on pp.184 and 185 agree. Feature: height over the cover strip."
 
 [[row]]
 id = 61
 verdict = "agree"
-note = "Compared rail D against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, rail columns, D: all seven sizes read and equal to the data; the same rail columns on pp.184 and 185 agree. Feature: counterbore diameter."
 
 [[row]]
 id = 62
 verdict = "agree"
-note = "Compared rail h against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, rail columns, h: all seven sizes read and equal to the data; the same rail columns on pp.184 and 185 agree. Feature: counterbore depth."
 
 [[row]]
 id = 63
 verdict = "agree"
-note = "Compared rail d against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, rail columns, d: all seven sizes read and equal to the data; the same rail columns on pp.184 and 185 agree. Feature: through hole diameter."
 
 [[row]]
 id = 64
 verdict = "agree"
-note = "Compared rail P against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, rail columns, P: all seven sizes read and equal to the data; the same rail columns on pp.184 and 185 agree. Feature: rail hole pitch."
 
 [[row]]
 id = 65
 verdict = "agree"
-note = "Compared rail E against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, rail columns, E: all seven sizes read and equal to the data; the same rail columns on pp.184 and 185 agree. Feature: end distance."
 
 [[row]]
 id = 66
 verdict = "agree"
-note = "Compared rail mass, kg/m against 183, table 2-10-11 (1) (S183); printed values agree."
+note = "p.183 table, rail columns, mass, kg/m: all seven sizes read and equal to the data; the same rail columns on pp.184 and 185 agree. Feature: mass column."
 
 [[row]]
 id = 67
 verdict = "agree"
-note = "Compared SS overall length L against 179, table 2-10-17 (S179); printed values agree."
+note = "p.179 table 2-10-17, SS overall length L: every size and load type cell read on the page image and equal to the data."
 
 [[row]]
 id = 68
 verdict = "agree"
-note = "Compared SS maximum length L against 179, table 2-10-17 (S179); printed values agree."
+note = "p.179 table 2-10-17, SS maximum length L: every size and load type cell read on the page image and equal to the data."
 
 [[row]]
 id = 69
 verdict = "agree"
-note = "Compared ZZ overall length L against 179, table 2-10-17 (S179); printed values agree."
+note = "p.179 table 2-10-17, ZZ overall length L: every size and load type cell read on the page image and equal to the data."
 
 [[row]]
 id = 70
 verdict = "agree"
-note = "Compared ZZ maximum length L against 179, table 2-10-17 (S179); printed values agree."
+note = "p.179 table 2-10-17, ZZ maximum length L: every size and load type cell read on the page image and equal to the data."
 
 [[row]]
 id = 71
 verdict = "agree"
-note = "Compared DD overall length L against 179, table 2-10-17 (S179); printed values agree."
+note = "p.179 table 2-10-17, DD overall length L: every size and load type cell read on the page image and equal to the data."
 
 [[row]]
 id = 72
 verdict = "agree"
-note = "Compared DD maximum length L against 179, table 2-10-17 (S179); printed values agree."
+note = "p.179 table 2-10-17, DD maximum length L: every size and load type cell read on the page image and equal to the data."
 
 [[row]]
 id = 73
 verdict = "agree"
-note = "Compared KK overall length L against 179, table 2-10-17 (S179); printed values agree."
+note = "p.179 table 2-10-17, KK overall length L: every size and load type cell read on the page image and equal to the data."
 
 [[row]]
 id = 74
 verdict = "agree"
-note = "Compared KK maximum length L against 179, table 2-10-17 (S179); printed values agree."
+note = "p.179 table 2-10-17, KK maximum length L: every size and load type cell read on the page image and equal to the data."
 
 [[row]]
 id = 75
 verdict = "agree"
-note = "Compared end seal thickness t1 against 179, table 2-10-15 (S179); printed values agree."
+note = "p.179 table 2-10-15, end seal thickness t1: all seven sizes read and equal to the data."
 
 [[row]]
 id = 76
 verdict = "agree"
-note = "Compared scraper thickness t2 against 179, table 2-10-16 (S179); printed values agree."
+note = "p.179 table 2-10-16, scraper thickness t2: all seven sizes read and equal to the data."
 
 [[row]]
 id = 77
 verdict = "agree"
-note = "Compared installation H1 against 182, table 2-10-21 (S182); printed values agree."
+note = "p.182 table 2-10-21, H1: all seven sizes read and equal to the data, and equal to H1 in the block tables on pp.183-185."
 
 [[row]]
 id = 78
-verdict = "unreadable"
-note = "The p.183 end view is readable, but its schematic strokes do not establish the listed normalized coordinates to three decimals. DRAWINGS.md supplies per-axis scales, but vertex anchors for this coordinate list have not been independently recovered; all profile.csv coordinates remain unverified."
+verdict = "agree"
+note = "pp.183 and 184 end views, size 35: the 15 rail vertices lie within 0.13 mm and the 7 channel vertices within 0.05 mm of the drawn lines, every edge within 0.24 mm (half a stroke). Rail base drawn 34.0 mm, equal to WR, so the base is not narrowed; waist 22.0 mm; height 30.2 mm, equal to HR; block underside 6.5 mm, equal to H1. data/channel.csv recomputed for all sizes: it is the principal flanks offset by 0.3 mm. That offset is the declared modeling clearance, not a reading. p.185 draws the same rail without the small raceway lips."
 
 [[row]]
 id = 79
 verdict = "agree"
-note = "Approximate features are explicitly excluded from catalog dimension guarantees; no printed value is claimed."
+note = "No catalog number is claimed and the row is tagged approximate. This covers the 0.007 W inset of the CRGH and CRGL lower side walls. That inset does not match the drawings on the right: pp.183 and 184 draw the right wall flush with W/2 and step in only the left one. The difference is 0.49 mm at size 35, 0.24 mm at size 15 and 0.88 mm at size 65. It is left as it is and recorded in DRAWINGS.md."
+
+[[row]]
+id = 80
+verdict = "agree"
+note = "Size 35 end views remeasured: CRGH corner 1.507 by 1.507 mm, CRGL 1.497 by 1.497 mm, CRGW 1.81 by 1.81 mm; the CRGW flange underside chamfer reads about 12.5 mm from W/2 against 12.46 mm in the data. All agree with the ratios. The verdict covers these corners only, not the side wall insets in the same file."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "p.185 end view: left wall below the flange stands 0.5 mm inside W/2 and the right wall is flush, as the row says. The verdict covers CRGW only; the CRGH and CRGL side walls are under row 79."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "Every line of data/steps.csv remeasured on pp.183-185: CRGH top flats 0.5 mm deep, CRGL left shoulder transition, the two rail base flats and the CRGW top flats. All agree."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "p.185: the roof line joined to the channel flanks is at 31.10 mm, which is 0.6 mm above HR + 0.3. Agrees for CRGW. pp.183 and 184 draw the CRGH and CRGL roof at about 31.09 mm too, where the model keeps the 0.3 mm clearance; the row does not claim those."

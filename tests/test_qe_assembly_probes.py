@@ -59,7 +59,7 @@ class AssemblyProbes(unittest.TestCase):
         part, measurement = self.fixture()
         faces = [dict(cylinder=dict(radius=d/2, axis=[0, 0, 1], origin=[0, y, 0]))
                  for y in range(-480, 481, 60) for d in (3.5, 6)]
-        with tempfile.TemporaryDirectory(dir='.lane') as directory:
+        with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
             pid = os.getpid()
             (folder / f'qe-rail-Rail.{pid}.measure.res.json').write_text(

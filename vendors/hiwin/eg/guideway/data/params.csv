@@ -4,3 +4,4 @@ max_len_stainless,2000.0,mm,S15,p.56 Table 2-2-22 note 4,labelled
 min_len,100.0,mm,S15,p.46 Table 2-2-1 (rail length 100 ~ 4000),labelled
 stainless_sizes,15,,S15,p.45 note 4 (EG15C),labelled
 grease_width,1,mm,S15,pp.57-59 fitting appearance only; width not published,approximate
+thread_pocket,1.375,x M,S15,p.58 EGW-CA side view and front view,measured

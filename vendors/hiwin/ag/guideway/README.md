@@ -47,4 +47,6 @@ AG20H follows printed H3 = 34 mm as a normal check; the drawing shows about 33.0
 AG25C and AG25H use H - H3 = 39 mm: printed 31, drawn 39 from the same base; it fits when measured from the other rail base.
 AG30C and AG30H use H - H3 = 50.8 mm as an inference from AG25, not a measurement of an AG30 drawing. Printed 31.2 conflicts with inferred 50.8 from the same base; it fits when measured from the other rail base. These four printed values remain CONFLICT rows in `data/conflicts.csv`.
 
+Table 2-12-15 (p.209) prints 19 holes for the 1180 mm AG20 and AG25 rails and 14 for the 1160 mm AG30 rail. Its own equation, L = (n-1)P + 2E, gives 20 and 15, and the model follows the equation.
+
 Seals, balls and retainers are not modeled. See `not_guaranteed` in `generator.toml`.

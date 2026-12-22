@@ -14,7 +14,7 @@ class CoverageTests(unittest.TestCase):
     def test_offline_cli_and_strict(self):
         root = Path(__file__).resolve().parents[1]
         before = {p: p.read_bytes() for p in root.glob('vendors/*/*/*/table-check.pass')}
-        with tempfile.TemporaryDirectory(dir=root / '.lane') as directory:
+        with tempfile.TemporaryDirectory() as directory:
             gen = Path(directory)
             (gen / 'data').mkdir()
             (gen / 'data/fixture.csv').write_text('width,source,extra\n10,S1,20\n')

@@ -5,6 +5,8 @@ import json
 import unittest
 from pathlib import Path
 
+from tests import shape_revision
+
 ROOT = Path(__file__).resolve().parents[1] / 'vendors/hiwin/eg/guideway'
 
 
@@ -20,7 +22,7 @@ class ProfileTests(unittest.TestCase):
         path = ROOT / 'parametric/eg-guideway/eg-guideway.recipe.json'
         self.assertLess(path.stat().st_size, PREVIEW_BYTE_LIMIT)
         commands = json.loads(path.read_text())['commands']
-        lines = [c['params']['points'] for c in commands
+        lines = [c['params']['points'] for c in shape_revision.at(commands, 1)
                  if c['command'] == 'sketch.line']
         for row in rows:
             expression = f"rail_w*{row['u']}/23"

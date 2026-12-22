@@ -1,7 +1,7 @@
 # HIWIN HG guideway
 
 Coverage: HGR top- and bottom-mounted rails, HGH and HGL square blocks, HGW
-flange blocks and single-rail assemblies. Version 0.1.1.
+flange blocks and single-rail assemblies. Version 0.1.2.
 
 Source: HIWIN Linear Guideway, G99TE24-2410 (2024), chapter 2-1,
 printed pp.22-43. Model-number rules are on pp.22-23, rail-length rules on p.37,

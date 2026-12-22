@@ -1,0 +1,652 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "005a1eab39d2d9f3613f10f4ecf815a7961462d1"
+sources_hash = "sha256:1c5d13a9664bcb980a7e3c1db6c1995cc5c13005ee02b218b7c53d129f75e24a"
+method = "Rendered p.210 and p.209 of the cited PDF and read the page images; compared every data cell with the table by eye, and again with tools/table-check (text layer) after the re-read. Followed each letter to its two extension lines and measured the drawn AG20H and AG25C from the PDF line coordinates (0.89141 pt per mm). Laid every rail and channel vertex and edge on the drawn outline. Recomputed the AG30 scaling, the H3 conflicts and all 24 printed rail hole counts. Pages 203, 204, 207 and 208 were read for context. AG25H, AG30C and AG30H are not drawn at their own proportions, so their rows rest on the table alone. No model was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.210 table, AG20H row, H: the cell reads 57, equal to the data value. Feature: bottom rail base to top rail base. Drawn 56.93 mm at the drawing's scale."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.210 table, AG20H row, H1: the cell reads 4.6, equal to the data value. Feature: own rail base to block underside. Drawn 4.60 mm at the drawing's scale."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.210 table, AG20H row, N: the cell reads 42.6, equal to the data value. Feature: block face to the far side of the rail. Drawn 42.60 mm at the drawing's scale."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.210 table, AG20H row, L: the cell reads 92.2, equal to the data value. Feature: over the end cap screw heads. Drawn 92.21 mm at the drawing's scale."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.210 table, AG20H row, L1: the cell reads 65.2, equal to the data value. Feature: steel body length. Drawn 65.20 mm at the drawing's scale."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.210 table, AG20H row, L2: the cell reads 43, equal to the data value. Feature: end cap width. Drawn 43.01 mm at the drawing's scale."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.210 table, AG20H row, K1: the cell reads 5, equal to the data value. Feature: steel body end to the round screw on the cap tab, from the plan view. Drawn 4.99 mm at the drawing's scale."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.210 table, AG20H row, K2: the cell reads 6, equal to the data value. Feature: steel body end to the side screw of the cap. Drawn 6.00 mm at the drawing's scale."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.210 table, AG20H row, B: the cell reads 56, equal to the data value. Feature: outer mounting hole pair. Drawn 56.00 mm at the drawing's scale."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.210 table, AG20H row, B1: the cell reads 4.6, equal to the data value. Feature: mounting hole to block face. Drawn 4.60 mm at the drawing's scale."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "p.210 table, AG20H row, C: the cell reads 24, equal to the data value. Feature: between the two mounting hole rows. Drawn 24.01 mm at the drawing's scale."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "p.210 table, AG20H row, C1: the cell reads 13, equal to the data value. Feature: rail base to the near hole row. Drawn 13.00 mm at the drawing's scale."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "p.210 table, AG20H row, C3: the cell reads 7.2, equal to the data value. Feature: far hole row down to the top of the end cap center tab. Drawn 7.20 mm at the drawing's scale. Cross-check: C4 - C3 is the same height for both load types of a size (29.8, 35.8, 41.8)."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "p.210 table, AG20H row, C4: the cell reads 37, equal to the data value. Feature: rail base to the far hole row. Drawn 37.01 mm at the drawing's scale."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "p.210 table, AG20H row, M: the cell reads 5, equal to the data value. Feature: thread size in the M x l cell. Not scaled: the drawing only shows the thread as a circle."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "p.210 table, AG20H row, l: the cell reads 8, equal to the data value. Feature: thread depth in the M x l cell. Not scaled: the drawing only shows the thread as a circle."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "p.210 table, AG20H row, H2: the cell reads 24, equal to the data value. Feature: own rail base to the end port center. Drawn 24.01 mm at the drawing's scale."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "p.210 table, AG20H row, H3: the cell reads 34, equal to the data value. Feature: rail base to the side screw center. Drawn 32.94 mm at the drawing's scale. The printed value is kept, 1.06 mm above the drawing."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "p.210 table, AG20H row, G: the cell reads 12, equal to the data value. Feature: grease nipple length beyond the cap. Drawn 12.00 mm at the drawing's scale."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "p.210 table, AG20H row, WR: the cell reads 20, equal to the data value. Feature: width of the rail base, between its vertical sides. Drawn 20.00 mm at the drawing's scale."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "p.210 table, AG20H row, HR: the cell reads 17.5, equal to the data value. Feature: rail height. Drawn 17.50 mm at the drawing's scale."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "p.210 table, AG20H row, D: the cell reads 9.5, equal to the data value. Feature: counterbore diameter. Drawn 9.50 mm at the drawing's scale."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "p.210 table, AG20H row, h: the cell reads 8.5, equal to the data value. Feature: counterbore depth. Drawn 8.50 mm at the drawing's scale."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "p.210 table, AG20H row, d: the cell reads 6, equal to the data value. Feature: through hole diameter. Drawn 6.00 mm at the drawing's scale."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "p.210 table, AG20H row, P: the cell reads 60, equal to the data value. Feature: rail hole pitch. Drawn 60.01 mm at the drawing's scale."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "p.210 table, AG25C row, H: the cell reads 70, equal to the data value. Feature: bottom rail base to top rail base. Drawn 70.01 mm at the drawing's scale."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "p.210 table, AG25C row, H1: the cell reads 5.5, equal to the data value. Feature: own rail base to block underside. Drawn 5.58 mm at the drawing's scale."
+
+[[row]]
+id = 28
+verdict = "agree"
+note = "p.210 table, AG25C row, N: the cell reads 40.5, equal to the data value. Feature: block face to the far side of the rail. Drawn 40.50 mm at the drawing's scale."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "p.210 table, AG25C row, L: the cell reads 84, equal to the data value. Feature: over the end cap screw heads. Drawn 84.00 mm at the drawing's scale."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "p.210 table, AG25C row, L1: the cell reads 58, equal to the data value. Feature: steel body length. Drawn 58.00 mm at the drawing's scale."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "p.210 table, AG25C row, L2: the cell reads 46.4, equal to the data value. Feature: end cap width. Drawn 46.40 mm at the drawing's scale."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "p.210 table, AG25C row, K1: the cell reads 4.2, equal to the data value. Feature: steel body end to the round screw on the cap tab, from the plan view. Drawn 4.21 mm at the drawing's scale."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "p.210 table, AG25C row, K2: the cell reads 6, equal to the data value. Feature: steel body end to the side screw of the cap. Drawn 6.00 mm at the drawing's scale."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "p.210 table, AG25C row, B: the cell reads 34, equal to the data value. Feature: outer mounting hole pair. Drawn 34.00 mm at the drawing's scale."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "p.210 table, AG25C row, B1: the cell reads 12, equal to the data value. Feature: mounting hole to block face. Drawn 12.00 mm at the drawing's scale."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "p.210 table, AG25C row, C3: the cell reads 16.2, equal to the data value. Feature: far hole row down to the top of the end cap center tab. Drawn 16.20 mm at the drawing's scale. Cross-check: C4 - C3 is the same height for both load types of a size (29.8, 35.8, 41.8)."
+
+[[row]]
+id = 37
+verdict = "agree"
+note = "p.210 table, AG25C row, C4: the cell reads 52, equal to the data value. Feature: rail base to the far hole row. Drawn 52.01 mm at the drawing's scale."
+
+[[row]]
+id = 38
+verdict = "agree"
+note = "p.210 table, AG25C row, M: the cell reads 6, equal to the data value. Feature: thread size in the M x l cell. Not scaled: the drawing only shows the thread as a circle."
+
+[[row]]
+id = 39
+verdict = "agree"
+note = "p.210 table, AG25C row, l: the cell reads 10, equal to the data value. Feature: thread depth in the M x l cell. Not scaled: the drawing only shows the thread as a circle."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "p.210 table, AG25C row, H2: the cell reads 30, equal to the data value. Feature: own rail base to the end port center. Drawn 30.01 mm at the drawing's scale."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "p.210 table, AG25C row, H3: the cell reads 31, equal to the data value. Feature: rail base to the side screw center. Drawn 38.94 mm at the drawing's scale. Redone: the drawing gives 38.94 from the base the letter starts at and 70 - 38.94 = 31.06 from the other base, so the declared conflict is right."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "p.210 table, AG25C row, G: the cell reads 12, equal to the data value. Feature: grease nipple length beyond the cap. Drawn 12.00 mm at the drawing's scale."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "p.210 table, AG25C row, WR: the cell reads 23, equal to the data value. Feature: width of the rail base, between its vertical sides. Drawn 23.00 mm at the drawing's scale."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "p.210 table, AG25C row, HR: the cell reads 22, equal to the data value. Feature: rail height. Drawn 22.01 mm at the drawing's scale."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "p.210 table, AG25C row, D: the cell reads 11, equal to the data value. Feature: counterbore diameter. Drawn 11.01 mm at the drawing's scale."
+
+[[row]]
+id = 46
+verdict = "agree"
+note = "p.210 table, AG25C row, h: the cell reads 9, equal to the data value. Feature: counterbore depth. Drawn 9.01 mm at the drawing's scale."
+
+[[row]]
+id = 47
+verdict = "agree"
+note = "p.210 table, AG25C row, d: the cell reads 7, equal to the data value. Feature: through hole diameter. Drawn 7.00 mm at the drawing's scale."
+
+[[row]]
+id = 48
+verdict = "agree"
+note = "p.210 table, AG25C row, P: the cell reads 60, equal to the data value. Feature: rail hole pitch. Drawn 60.01 mm at the drawing's scale."
+
+[[row]]
+id = 49
+verdict = "agree"
+note = "p.210 table, AG25H row, H: the cell reads 70, equal to the data value. Feature: bottom rail base to top rail base. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 50
+verdict = "agree"
+note = "p.210 table, AG25H row, H1: the cell reads 5.5, equal to the data value. Feature: own rail base to block underside. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 51
+verdict = "agree"
+note = "p.210 table, AG25H row, N: the cell reads 50.8, equal to the data value. Feature: block face to the far side of the rail. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 52
+verdict = "agree"
+note = "p.210 table, AG25H row, L: the cell reads 104.6, equal to the data value. Feature: over the end cap screw heads. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 53
+verdict = "agree"
+note = "p.210 table, AG25H row, L1: the cell reads 78.6, equal to the data value. Feature: steel body length. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 54
+verdict = "agree"
+note = "p.210 table, AG25H row, L2: the cell reads 46.4, equal to the data value. Feature: end cap width. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 55
+verdict = "agree"
+note = "p.210 table, AG25H row, K1: the cell reads 4.2, equal to the data value. Feature: steel body end to the round screw on the cap tab, from the plan view. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 56
+verdict = "agree"
+note = "p.210 table, AG25H row, K2: the cell reads 6, equal to the data value. Feature: steel body end to the side screw of the cap. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 57
+verdict = "agree"
+note = "p.210 table, AG25H row, B: the cell reads 64, equal to the data value. Feature: outer mounting hole pair. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 58
+verdict = "agree"
+note = "p.210 table, AG25H row, B1: the cell reads 7.3, equal to the data value. Feature: mounting hole to block face. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 59
+verdict = "agree"
+note = "p.210 table, AG25H row, C: the cell reads 26, equal to the data value. Feature: between the two mounting hole rows. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 60
+verdict = "agree"
+note = "p.210 table, AG25H row, C1: the cell reads 18, equal to the data value. Feature: rail base to the near hole row. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 61
+verdict = "agree"
+note = "p.210 table, AG25H row, C3: the cell reads 8.2, equal to the data value. Feature: far hole row down to the top of the end cap center tab. The page has no drawing of this model at its own proportions, so only the cell was compared. Cross-check: C4 - C3 is the same height for both load types of a size (29.8, 35.8, 41.8)."
+
+[[row]]
+id = 62
+verdict = "agree"
+note = "p.210 table, AG25H row, C4: the cell reads 44, equal to the data value. Feature: rail base to the far hole row. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 63
+verdict = "agree"
+note = "p.210 table, AG25H row, M: the cell reads 6, equal to the data value. Feature: thread size in the M x l cell. Not scaled: the drawing only shows the thread as a circle."
+
+[[row]]
+id = 64
+verdict = "agree"
+note = "p.210 table, AG25H row, l: the cell reads 10, equal to the data value. Feature: thread depth in the M x l cell. Not scaled: the drawing only shows the thread as a circle."
+
+[[row]]
+id = 65
+verdict = "agree"
+note = "p.210 table, AG25H row, H2: the cell reads 30, equal to the data value. Feature: own rail base to the end port center. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 66
+verdict = "agree"
+note = "p.210 table, AG25H row, H3: the cell reads 31, equal to the data value. Feature: rail base to the side screw center. The cell is shared with AG25C, whose drawing was measured. Redone: the drawing gives 38.94 from the base the letter starts at and 70 - 38.94 = 31.06 from the other base, so the declared conflict is right."
+
+[[row]]
+id = 67
+verdict = "agree"
+note = "p.210 table, AG25H row, G: the cell reads 12, equal to the data value. Feature: grease nipple length beyond the cap. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 68
+verdict = "agree"
+note = "p.210 table, AG25H row, WR: the cell reads 23, equal to the data value. Feature: width of the rail base, between its vertical sides. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 69
+verdict = "agree"
+note = "p.210 table, AG25H row, HR: the cell reads 22, equal to the data value. Feature: rail height. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 70
+verdict = "agree"
+note = "p.210 table, AG25H row, D: the cell reads 11, equal to the data value. Feature: counterbore diameter. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 71
+verdict = "agree"
+note = "p.210 table, AG25H row, h: the cell reads 9, equal to the data value. Feature: counterbore depth. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 72
+verdict = "agree"
+note = "p.210 table, AG25H row, d: the cell reads 7, equal to the data value. Feature: through hole diameter. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 73
+verdict = "agree"
+note = "p.210 table, AG25H row, P: the cell reads 60, equal to the data value. Feature: rail hole pitch. The cell is shared with AG25C, whose drawing was measured."
+
+[[row]]
+id = 74
+verdict = "agree"
+note = "p.210 table, AG30C row, H: the cell reads 82, equal to the data value. Feature: bottom rail base to top rail base. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 75
+verdict = "agree"
+note = "p.210 table, AG30C row, H1: the cell reads 6, equal to the data value. Feature: own rail base to block underside. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 76
+verdict = "agree"
+note = "p.210 table, AG30C row, N: the cell reads 49, equal to the data value. Feature: block face to the far side of the rail. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 77
+verdict = "agree"
+note = "p.210 table, AG30C row, L: the cell reads 97.4, equal to the data value. Feature: over the end cap screw heads. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 78
+verdict = "agree"
+note = "p.210 table, AG30C row, L1: the cell reads 70, equal to the data value. Feature: steel body length. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "p.210 table, AG30C row, L2: the cell reads 58, equal to the data value. Feature: end cap width. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 80
+verdict = "agree"
+note = "p.210 table, AG30C row, K1: the cell reads 5.25, equal to the data value. Feature: steel body end to the round screw on the cap tab, from the plan view. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "p.210 table, AG30C row, K2: the cell reads 6, equal to the data value. Feature: steel body end to the side screw of the cap. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "p.210 table, AG30C row, B: the cell reads 40, equal to the data value. Feature: outer mounting hole pair. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "p.210 table, AG30C row, B1: the cell reads 15, equal to the data value. Feature: mounting hole to block face. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 84
+verdict = "agree"
+note = "p.210 table, AG30C row, C3: the cell reads 19.2, equal to the data value. Feature: far hole row down to the top of the end cap center tab. The page has no drawing of this model at its own proportions, so only the cell was compared. Cross-check: C4 - C3 is the same height for both load types of a size (29.8, 35.8, 41.8)."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "p.210 table, AG30C row, C4: the cell reads 61, equal to the data value. Feature: rail base to the far hole row. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 86
+verdict = "agree"
+note = "p.210 table, AG30C row, M: the cell reads 6, equal to the data value. Feature: thread size in the M x l cell. Not scaled: the drawing only shows the thread as a circle."
+
+[[row]]
+id = 87
+verdict = "agree"
+note = "p.210 table, AG30C row, l: the cell reads 10, equal to the data value. Feature: thread depth in the M x l cell. Not scaled: the drawing only shows the thread as a circle."
+
+[[row]]
+id = 88
+verdict = "agree"
+note = "p.210 table, AG30C row, H2: the cell reads 35.5, equal to the data value. Feature: own rail base to the end port center. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 89
+verdict = "agree"
+note = "p.210 table, AG30C row, H3: the cell reads 31.2, equal to the data value. Feature: rail base to the side screw center. The page has no drawing of this model at its own proportions, so only the cell was compared. Redone: 82 - 31.2 = 50.8. This is an inference from the AG25 drawing, as the declaration says; AG30 is not drawn."
+
+[[row]]
+id = 90
+verdict = "agree"
+note = "p.210 table, AG30C row, G: the cell reads 12, equal to the data value. Feature: grease nipple length beyond the cap. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 91
+verdict = "agree"
+note = "p.210 table, AG30C row, WR: the cell reads 28, equal to the data value. Feature: width of the rail base, between its vertical sides. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 92
+verdict = "agree"
+note = "p.210 table, AG30C row, HR: the cell reads 26, equal to the data value. Feature: rail height. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 93
+verdict = "agree"
+note = "p.210 table, AG30C row, D: the cell reads 14, equal to the data value. Feature: counterbore diameter. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 94
+verdict = "agree"
+note = "p.210 table, AG30C row, h: the cell reads 12, equal to the data value. Feature: counterbore depth. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 95
+verdict = "agree"
+note = "p.210 table, AG30C row, d: the cell reads 9, equal to the data value. Feature: through hole diameter. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 96
+verdict = "agree"
+note = "p.210 table, AG30C row, P: the cell reads 80, equal to the data value. Feature: rail hole pitch. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 97
+verdict = "agree"
+note = "p.210 table, AG30H row, H: the cell reads 82, equal to the data value. Feature: bottom rail base to top rail base. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 98
+verdict = "agree"
+note = "p.210 table, AG30H row, H1: the cell reads 6, equal to the data value. Feature: own rail base to block underside. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 99
+verdict = "agree"
+note = "p.210 table, AG30H row, N: the cell reads 60.5, equal to the data value. Feature: block face to the far side of the rail. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 100
+verdict = "agree"
+note = "p.210 table, AG30H row, L: the cell reads 120.4, equal to the data value. Feature: over the end cap screw heads. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 101
+verdict = "agree"
+note = "p.210 table, AG30H row, L1: the cell reads 93, equal to the data value. Feature: steel body length. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 102
+verdict = "agree"
+note = "p.210 table, AG30H row, L2: the cell reads 58, equal to the data value. Feature: end cap width. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 103
+verdict = "agree"
+note = "p.210 table, AG30H row, K1: the cell reads 5.25, equal to the data value. Feature: steel body end to the round screw on the cap tab, from the plan view. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 104
+verdict = "agree"
+note = "p.210 table, AG30H row, K2: the cell reads 6, equal to the data value. Feature: steel body end to the side screw of the cap. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 105
+verdict = "agree"
+note = "p.210 table, AG30H row, B: the cell reads 76, equal to the data value. Feature: outer mounting hole pair. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 106
+verdict = "agree"
+note = "p.210 table, AG30H row, B1: the cell reads 8.5, equal to the data value. Feature: mounting hole to block face. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 107
+verdict = "agree"
+note = "p.210 table, AG30H row, C: the cell reads 32, equal to the data value. Feature: between the two mounting hole rows. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 108
+verdict = "agree"
+note = "p.210 table, AG30H row, C1: the cell reads 21, equal to the data value. Feature: rail base to the near hole row. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 109
+verdict = "agree"
+note = "p.210 table, AG30H row, C3: the cell reads 11.2, equal to the data value. Feature: far hole row down to the top of the end cap center tab. The page has no drawing of this model at its own proportions, so only the cell was compared. Cross-check: C4 - C3 is the same height for both load types of a size (29.8, 35.8, 41.8)."
+
+[[row]]
+id = 110
+verdict = "agree"
+note = "p.210 table, AG30H row, C4: the cell reads 53, equal to the data value. Feature: rail base to the far hole row. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 111
+verdict = "agree"
+note = "p.210 table, AG30H row, M: the cell reads 6, equal to the data value. Feature: thread size in the M x l cell. Not scaled: the drawing only shows the thread as a circle."
+
+[[row]]
+id = 112
+verdict = "agree"
+note = "p.210 table, AG30H row, l: the cell reads 10, equal to the data value. Feature: thread depth in the M x l cell. Not scaled: the drawing only shows the thread as a circle."
+
+[[row]]
+id = 113
+verdict = "agree"
+note = "p.210 table, AG30H row, H2: the cell reads 35.5, equal to the data value. Feature: own rail base to the end port center. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 114
+verdict = "agree"
+note = "p.210 table, AG30H row, H3: the cell reads 31.2, equal to the data value. Feature: rail base to the side screw center. The page has no drawing of this model at its own proportions, so only the cell was compared. Redone: 82 - 31.2 = 50.8. This is an inference from the AG25 drawing, as the declaration says; AG30 is not drawn."
+
+[[row]]
+id = 115
+verdict = "agree"
+note = "p.210 table, AG30H row, G: the cell reads 12, equal to the data value. Feature: grease nipple length beyond the cap. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 116
+verdict = "agree"
+note = "p.210 table, AG30H row, WR: the cell reads 28, equal to the data value. Feature: width of the rail base, between its vertical sides. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 117
+verdict = "agree"
+note = "p.210 table, AG30H row, HR: the cell reads 26, equal to the data value. Feature: rail height. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 118
+verdict = "agree"
+note = "p.210 table, AG30H row, D: the cell reads 14, equal to the data value. Feature: counterbore diameter. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 119
+verdict = "agree"
+note = "p.210 table, AG30H row, h: the cell reads 12, equal to the data value. Feature: counterbore depth. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 120
+verdict = "agree"
+note = "p.210 table, AG30H row, d: the cell reads 9, equal to the data value. Feature: through hole diameter. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 121
+verdict = "agree"
+note = "p.210 table, AG30H row, P: the cell reads 80, equal to the data value. Feature: rail hole pitch. The page has no drawing of this model at its own proportions, so only the cell was compared."
+
+[[row]]
+id = 122
+verdict = "agree"
+note = "p.210 upper end view: all 15 vertices lie within 0.10 mm of the drawn rail line and every modeled edge within 0.12 mm. Base width drawn 20.00 mm, equal to WR; head 19.80 mm; waist 13.00 mm. The base is not narrowed."
+
+[[row]]
+id = 123
+verdict = "agree"
+note = "p.210 upper end view: all 10 vertices lie on the outermost drawn line around the rail. The two edges beside the ball grooves are chords: the drawn line has small hollow fillets there, up to 0.44 mm away, which is more than the 0.27 mm half stroke. Drawn-only shape."
+
+[[row]]
+id = 124
+verdict = "agree"
+note = "p.210 lower end view: all 14 vertices within 0.06 mm of the drawn line and every edge within 0.18 mm. Base width drawn 23.00 mm, equal to WR; head 22.84 mm; waist 15.64 mm. The base is not narrowed."
+
+[[row]]
+id = 125
+verdict = "agree"
+note = "p.210 lower end view: all 8 vertices within 0.05 mm and every edge within 0.15 mm of the outermost drawn line around the rail. Drawn-only shape."
+
+[[row]]
+id = 126
+verdict = "agree"
+note = "Arithmetic redone on all 22 AG25 points with 28/23 and 26/22: equal to the points in the ag-30c and ag-30h recipes. Base width 28.00 mm, equal to WR. p.210 draws no AG30 end view, so the shape itself is an assumption, and the row says so."
+
+[[row]]
+id = 127
+verdict = "agree"
+note = "Marked approximate and never checked. p.210 draws a tab, screws, an end port and a nipple on each cap and prints no size for them, except the nipple length G."
+
+[[row]]
+id = 128
+verdict = "agree"
+note = "Marked approximate. No page of the chapter (pp.203, 204, 207-210 read) prints a station spacing."
+
+[[row]]
+id = 129
+verdict = "agree"
+note = "p.209 Table 2-12-15: pitch 60, 60, 80 and end distance 20, 20, 20; maximum length 1200 for all three. All 24 printed lengths and hole counts were put through Eq. 2.1: 1180 (19) for AG20 and AG25 gives 20 holes and 1160 (14) for AG30 gives 15. The 1180 cases were missing from data/conflicts.csv and are now declared there; no modeled value changes."
