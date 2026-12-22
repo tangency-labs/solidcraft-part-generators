@@ -223,12 +223,14 @@ jobs:
           done
           # two holes: 8 mm wide to 14 and 6.8 to 15 mm deep before; 8 mm wide to 8 and 11 to 12 mm deep now
           tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code QWW35CCZAC --corrected-now --saved-change -84.446
-          for code in WEW17CCZ0H+ZZ WEW27CCZ0H+ZZ WEW17CC2R1000ZBUPII+KK+RC; do
-            tools/rebuild-check "$we" --old-ref "$WE_016" --code "$code" --corrected-now
+          # WE shape revision 2 (no step on the right wall) is for new input; a saved WEW17 or WEW27 gets the center holes alone
+          tools/rebuild-check "$we" --old-ref "$WE_016" --code WEW17CCZ0H+ZZ --corrected-now --saved-change -68.889
+          tools/rebuild-check "$we" --old-ref "$WE_016" --code WEW27CCZ0H+ZZ --corrected-now --saved-change -271.495
+          tools/rebuild-check "$we" --old-ref "$WE_016" --code WEW17CC2R1000ZBUPII+KK+RC --corrected-now --saved-change -137.778
+          for code in WEW21CCZ0H+ZZ WEW35CCZ0H+ZZ WEW50CCZ0H+ZZ WEH17CAZAP WEH27CAZAP WEH35CA2R1000ZAP; do
+            tools/rebuild-check "$we" --old-ref "$WE_016" --code "$code" --new-shape
           done
-          for code in WEW21CCZ0H+ZZ WEW35CCZ0H+ZZ WEW50CCZ0H+ZZ WEH27CAZAP; do
-            tools/rebuild-check "$we" --old-ref "$WE_016" --code "$code"
-          done
+          tools/rebuild-check vendors/hiwin/we/guideway/parametric/we-rail --old-ref "$WE_016" --code WER17R110C
       - name: STH 0.1.0 support inserted as STHR-20 stays the same and new input is refused
         env: { STH_010: 0b360ee54fc6e00659683bfedb774dc25ac9284f }   # misumi.sth.flanged-shaft-support 0.1.0
         run: tools/rebuild-check vendors/misumi/sth/flanged-shaft-support/parametric/sth-round --old-ref "$STH_010" --code STHR-20 --refused-now

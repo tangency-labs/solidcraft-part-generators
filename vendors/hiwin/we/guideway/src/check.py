@@ -349,15 +349,20 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
                and abs(f['centroid'][1] - center) < TOL and f['centroid'][2] < z1 - TOL]
     num('channel ceiling (HR)', spec['HR'], ceiling[0] if len(ceiling) == 1 else None)
 
-    # T belongs to the full-width side face, independently on both sides.
-    for side, edge in (('left', x0), ('right', x1)):
+    # Left and right are as seen from the grease nipple end. The nipple is at -Y, so the viewer's left is -X and the right is +X.
+    # Only the left wall steps in below T. The right one stays at W/2 down to the underside (square) or the flange underside (p.74).
+    right_depth = float(spec['T1']) if flange else float(spec['H']) - float(spec['H1'])
+    for label, expected, edge, note in (
+            ('T side left, seen from the nipple end (-X)', spec['T'], x0, ''),
+            ('right side flush with W/2, seen from the nipple end (+X)', right_depth, x1,
+             'Height of the full-width side face: no step at T on this side, as drawn')):
         outer = [f for f in block_faces if f.get('plane_normal')
                  and abs(f['plane_normal'][0]) > .999999
                  and edge is not None and abs(f['centroid'][0] - edge) < TOL]
         # Outer side faces are rectangular over the steel length: their
         # centroids bisect the top-to-step height (QH side-face datum).
         depths = [2 * (z1 - f['centroid'][2]) for f in outer]
-        num('T ' + side, spec['T'], depths[0] if len(depths) == 1 else None)
+        num(label, expected, depths[0] if len(depths) == 1 else None, note=note)
 
     # Mounting holes, located by their own cylindrical walls.
     holes = cylinders_along(block_faces, 2)

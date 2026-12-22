@@ -48,6 +48,10 @@ def configuration(part):
     return f"{model}_{part.fields['rail_mount']}{'1' if part.fields['count'] == '1' else 'n'}"
 
 
+LEFT = 'T side left, seen from the nipple end (-X)'
+RIGHT = 'right side flush with W/2, seen from the nipple end (+X)'
+
+
 def parameters(part):
     """The configuration row, then what the code reader sets for this code."""
     key = configuration(part)
@@ -61,6 +65,8 @@ def parameters(part):
         result.update(rail_length=part.length, end_distance=part.end, hole_count=part.stations,
                       block_count=count, block_pitch=part.length / count, block_y=part.length / (2 * count))
     suppressed = {k[9:] for k, v in values.items() if k.startswith('suppress:') and v}
+    result['shape_revision'] = 2                                  # the reader's; the config rule turns the right step off
+    suppressed.add('SideStepRight')
     return result, suppressed
 
 
@@ -100,6 +106,11 @@ def run(part, expressions=None):
     holes = []
     for command in COMMANDS:
         p = command['params']
+        if p.get('name') == 'SideStepRight' and p['name'] in suppressed:
+            # seen from the nipple end (-Y) the right wall (+X) runs on at W/2, to the flange underside or the block's own
+            body = bodies['Block']
+            foot = body['high'][2] - values['flange_t'] if 'SideCutRight' not in suppressed else body['low'][2]
+            face('Block', plane(0, [body['high'][0], (body['low'][1] + body['high'][1]) / 2, (foot + body['high'][2]) / 2]))
         if not command['command'].startswith('solid.') or p.get('name') in suppressed:
             continue
         if command['command'] == 'solid.box':
@@ -200,7 +211,7 @@ class Recipe(unittest.TestCase):
                         if not (f.get('plane_normal') and abs(f['plane_normal'][0]) > .99
                                 and abs(f['centroid'][0] - edge) < .005)]
                 result = rows(model + 'ZAP', no_step)
-                self.assertIs(next(r for r in result if r[1] == 'T ' + side)[0], False)
+                self.assertIs(next(r for r in result if r[1] == (LEFT if sign < 0 else RIGHT))[0], False)
                 self.assertFalse(any(r[0] is False and 'hole' in r[1] for r in result))
             if model.startswith('WEH'):
                 def bad_thread(bodies, faces):
@@ -209,7 +220,23 @@ class Recipe(unittest.TestCase):
                             f['centroid'][2] += .2
                 result = rows(model + 'ZAP', bad_thread)
                 self.assertTrue(any(r[0] is False and 'Mxl length' in r[1] for r in result))
-                self.assertTrue(all(r[0] is True for r in result if r[1] in ('T left', 'T right')))
+                self.assertTrue(all(r[0] is True for r in result if r[1] in (LEFT, RIGHT)))
+
+    def test_the_released_mirrored_and_stepless_sections_fail(self):
+        """Signed sides: seen from the grease nipple end (-Y) the left wall (-X) ends at T and the right one (+X) does not."""
+        for model in MODELS:
+            spec = catalogue.BLOCKS[model]
+            height, width, step = (float(spec[k]) for k in ('H', 'W', 'T'))
+            full = float(spec['T1']) if model.startswith('WEW') else height - float(spec['H1'])
+            for name, left, right, wanted in (('released, both sides', step, step, {RIGHT}),
+                                              ('mirrored', full, step, {LEFT, RIGHT}),
+                                              ('no step', full, full, {LEFT})):
+                def edit(bodies, faces):
+                    for f in faces['Block']:
+                        if f.get('plane_normal') and abs(f['plane_normal'][0]) > .99 and abs(abs(f['centroid'][0]) - width / 2) < .005:
+                            f['centroid'] = [*f['centroid'][:2], height - (left if f['centroid'][0] < 0 else right) / 2]
+                with self.subTest(model=model, shape=name):
+                    self.assertEqual({r[1] for r in rows(model + 'ZAP', edit) if r[0] is False}, wanted)
 
     def test_every_step_is_inside_the_body(self):
         for model in MODELS:
@@ -230,7 +257,7 @@ class Recipe(unittest.TestCase):
 
     def test_every_printed_cell_has_a_row(self):
         names = {'Mxl': ('front left hole Mxl diameter', 'front left hole Mxl length'), 'M': ('front left hole M',),
-                 'T': ('T left', 'T right'), 'WR': ('rail: WR',), 'HR': ('rail: HR',),
+                 'T': (LEFT,), 'WR': ('rail: WR',), 'HR': ('rail: HR',),
                  'WB': ('rail: station 1 WB',), 'P': ('rail: station 2 P',), 'E': ('rail: first E',),
                  'D': ('rail: station 1 left D',), 'd': ('rail: station 1 left d',),
                  'h': ('rail: station 1 left h',), 'H': ('assembly H',), 'H1': ('assembly H1',),

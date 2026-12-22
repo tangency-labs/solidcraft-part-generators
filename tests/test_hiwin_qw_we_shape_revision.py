@@ -2,6 +2,7 @@
 block keeps everything else. No SolidCraft needed (tools/rebuild-check proves the same on saved designs)."""
 import csv
 import itertools
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -42,6 +43,20 @@ def we_released(cmds):
     return out
 
 
+def hole_volume(values):
+    """mm3 that the two center-row holes of one WE block take away: each is coaxial cylinders from the top, cut at the named depths."""
+    spans = []
+    for c in we.COMMANDS:
+        p = c['params']
+        if p.get('name') in ('MountCenterFrontHole', 'MountCenterFrontHoleLower'):
+            z = rev.number(p['base'][2], values)
+            spans.append((z, z + rev.number(p['height'], values), rev.number(p['diameter'], values) / 2))
+    floor, top = float(values['rail_h']), float(values['block_h'])           # under the rail channel's ceiling there is no block
+    cuts = sorted({floor, top, *(z for s in spans for z in s[:2] if floor < z < top)})
+    return 2 * sum((b - a) * math.pi * max((r for low, high, r in spans if low <= a and high >= b), default=0) ** 2
+                   for a, b in zip(cuts, cuts[1:]))
+
+
 def rule_on(condition, values):
     if condition['type'] == 'all':
         return all(rule_on(c, values) for c in condition['conditions'])
@@ -76,8 +91,7 @@ class SavedParts(unittest.TestCase):
         self.assertEqual(rev.digest(we_released(we.COMMANDS)), WE_RELEASED)
 
     def test_the_default_revision_is_1_and_no_row_sets_it(self):
-        for design in QW_RELEASED:
-            cmds = rev.commands(QW + design)
+        for cmds in [rev.commands(QW + design) for design in QW_RELEASED] + [we.COMMANDS]:
             self.assertEqual([c['params']['expression'] for c in cmds if c['command'] == 'parameters.add' and c['params']['name'] == 'shape_revision'], ['1'])
             self.assertFalse([c for c in cmds if c['command'] == 'config.row' and 'param:shape_revision' in c['params']['values']])
 
@@ -112,6 +126,26 @@ class Corrected(unittest.TestCase):
                     floor = v['assembly_height'] - v['ear']
                     self.assertEqual((new[18], new[19]), ((half, floor + .5), (half - .5, floor)))
                     self.assertEqual(old[20:], new[20:])
+
+    def test_we_revision_2_takes_the_step_off_the_right_wall_only(self):
+        """Seen from the grease nipple end (-Y) right is +X. The rule pair is added after the rows; revision 1 keeps both steps."""
+        rules = [r for c in we.COMMANDS if c['command'] == 'config.rule' for r in c['params']['rules']]
+        self.assertEqual({r['effect']['feature'] for r in rules}, {'SideStepRight'})
+        for revision, off in ((1, False), (2, True)):
+            on = [r['effect']['value'] for r in rules if rule_on(r['condition'], {'shape_revision': revision})]
+            self.assertEqual(on, [off], revision)
+        reader = (ROOT / 'vendors/hiwin/we/guideway/parametric/we-carriage/generator.rhai').read_text()
+        self.assertIn('params.shape_revision = "2";', reader)
+
+    def test_the_saved_change_in_ci_is_the_center_holes(self):
+        """tools/rebuild-check --corrected-now --saved-change: what a link update changes in a saved WEW17CC or WEW27CC block."""
+        workflow = (ROOT / '.github/workflows/generator.yml').read_text()
+        for code, model, blocks in (('WEW17CCZ0H+ZZ', 'WEW17CC', 1), ('WEW27CCZ0H+ZZ', 'WEW27CC', 1), ('WEW17CC2R1000ZBUPII+KK+RC', 'WEW17CC', 2)):
+            given = {'block_y': 100, 'total_l': 150, **{k[6:]: float(v) for k, v in we.CONFIGS[model + '_block'].items() if k.startswith('param:')}}
+            released = we.center(dict(given), we.RELEASED_CENTER)
+            corrected = we.center(dict(given))
+            change = blocks * (hole_volume(released) - hole_volume(corrected))
+            self.assertIn(f'--code {code} --corrected-now --saved-change {change:.3f}', workflow)
 
     def test_qww35_gets_the_measured_center_holes_in_both_revisions(self):
         want = data('qw/guideway/data/flange-details.csv')
