@@ -909,7 +909,7 @@
     }
    ],
    "path": "vendors/misumi/brg/ball-bearing",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49348f6e"
   },
   {
@@ -2316,7 +2316,7 @@
     }
    ],
    "path": "vendors/misumi/lmu/linear-bushing",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045b71ce2"
   },
   {
@@ -2381,7 +2381,7 @@
   {
    "id": "misumi.scs.collar",
    "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2447,7 +2447,7 @@
    ],
    "path": "vendors/misumi/scs/collar",
    "level": "Checked",
-   "sources_hash": "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
+   "sources_hash": "sha256:6ba62c48a42a70010de396e73885e658f938c50d463cfcc7e67014b327d5e9da"
   },
   {
    "id": "misumi.sfj.shaft",
@@ -2779,7 +2779,7 @@
     }
    ],
    "path": "vendors/misumi/sfr/rotary-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:0fd9a3d468bb63ac5c6b25ca86c6c22daedee0bb7a39e8e649700be88f457c40"
   },
   {
