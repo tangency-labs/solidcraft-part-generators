@@ -6,7 +6,8 @@ https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf
   - preload classes and stiffness: section 2-9-6, p.156-157 (Tables 2-9-13, 2-9-14)
   - dust-protection codes and the block length they give: section 2-9-8, p.160-161 (Table 2-9-22)
   - rail standard/maximum lengths, pitch P, end distance Es, L = (n-1)*P + 2*E: section 2-9-12, Table 2-9-29, p.165
-  - block and rail dimensions: section 2-9-13 "Dimensions for RG series" tables (1) RGH-CA/HA p.166, (3) RGW-CC/HC p.168
+  - block and rail dimensions: section 2-9-13 "Dimensions for RG series" tables (1) RGH-CA/HA p.166, (3) RGW-CC/HC p.168,
+    (6) RGR-T, the rail mounted from the bottom, p.171
 Public catalog facts only; no vendor CAD used. The roller tracks of rail and block and the flange outline of the RGW block are
 not given as dimensions, so the generated parts are the catalog envelopes (WR x HR rail; W x L1 x (H - H1) block with the rail
 channel cut out, end caps and seals to the length L) with exact mounting holes.
@@ -45,13 +46,30 @@ RAILS = {}
 for _r in read_csv(DATA / "rails.csv"):
     RAILS[_r["size"]] = dict(WR=num(_r["WR"]), HR=num(_r["HR"]), D=num(_r["D"]), h=num(_r["h"]), d=num(_r["d"]), P=num(_r["P"]),
                              Es=num(_r["Es"]), bolt=_r["bolt"])
+# Rail mounted from the bottom (T), p.171 table (6): the same section and hole pattern with a thread S of depth h (hT here) from the base.
+RAIL_KG_M_BOTTOM = {}
+for _r in read_csv(DATA / "rails-bottom.csv"):
+    RAILS[_r["size"]].update(S=_r["S"], tap=num(_r["S"][1:]), hT=num(_r["hT"]))
+    RAIL_KG_M_BOTTOM[_r["size"]] = num(_r["rail_kg_m"])
 _GREASE = {(_r["series"], _r["size"], _r["load"]): num(_r["G"]) for _r in read_csv(DATA / "supplement.csv")}   # grease fitting G, p.166 / p.168
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 # RGW underside, drawn but not printed (p.168): {name: (value, reading uncertainty)}
 UNDERSIDE = {_r["name"]: (num(_r["value"]), num(_r["uncertainty"])) for _r in read_csv(DATA / "underside.csv")}
+# End caps, drawn but not printed (p.166, p.168): {name: (value, reading uncertainty)}
+END_CAP = {_r["name"]: (num(_r["value"]), num(_r["uncertainty"])) for _r in read_csv(DATA / "end-cap.csv")}
 MAX_LEN = num(_PARAMS["max_len"])      # Table 2-9-29
 MIN_LEN = num(_PARAMS["min_len"])      # Table 2-9-2: rail length 100 ~ 4000
 DUST = {_r["size_load"]: {k: num(_r[k]) for k in ("SS", "ZZ", "DD", "KK")} for _r in read_csv(DATA / "dust.csv")}   # Table 2-9-22
+
+def cap_dims(size: str) -> tuple[float, float]:
+    """(width, top height above the rail base) of the end caps of one size, the same for RGH and RGW.
+
+    The size 35 views on p.166 and p.168 show one cap: 69.4 mm wide with its top 47.2 mm above the rail base. The tables agree for
+    every size: L, L1, K2, H - H2 and H - H3 are equal for RGH and RGW. So the width is taken from the narrower RGH block and the
+    height from the lower RGW block, and the cap never reaches past either steel body.
+    """
+    return (round(num(_RGH[size]["W"]) * END_CAP["width_per_square_width"][0], 6),
+            round(num(_RGW[size]["H"]) * END_CAP["top_per_flange_height"][0], 6))
 
 def block_dims(kind: str, size: str, load: str, mount: str) -> dict:
     """kind H (square) or W (flange); load C (heavy) or H (super heavy); mount A or C. Raises CodeError / NotModelled."""
@@ -96,7 +114,7 @@ class RgSet:
     size: str
     load: str | None
     mount: str | None         # block mounting A/C
-    rail_mount: str | None    # R from the top (counterbore); bottom mounting T is refused
+    rail_mount: str | None    # R from the top (counterbore), T from the bottom (thread)
     n_blocks: int
     rail_length: float
     holes: int
@@ -159,12 +177,6 @@ def _numeral(m, c):
         fixed = re.sub(r"\s+", "", (c[:m.start('rails')] + c[m.end('rails'):]).upper())
         raise CodeError(f'a single rail has no numeral: order {fixed} (p.152)')
 
-def _rail_mount(rm):
-    if rm.upper() == "T":
-        raise NotModelled("RGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalog prints no tapped-hole "
-                          "dimensions for it (the rail columns on p.166-170 are the top-mounted R rail), so it is not drawn")
-    return "R"
-
 def _rail_checks(size, length):
     _size(size)
     if length > MAX_LEN:
@@ -208,7 +220,7 @@ def parse(code: str) -> RgSet:
     c = code.strip()
     m = RAIL.match(c)
     if m:
-        size = m["size"]; length = float(m["length"]); rm = _rail_mount(m["rm"])
+        size = m["size"]; length = float(m["length"]); rm = m["rm"].upper()
         if m['opt'] and m['opt'].upper() != 'RC':
             raise CodeError('a rail ordered alone allows RC only after + (model number p.153)')
         _size(size)
@@ -229,7 +241,7 @@ def parse(code: str) -> RgSet:
         b, dust = _block(m, size)
         if m["eblock"]:
             raise NotModelled(SPECIAL_BLOCK)
-        length = float(m["length"]); rm = _rail_mount(m["rm"])
+        length = float(m["length"]); rm = m["rm"].upper()
         _rail_checks(size, length)
         if m["erail"]:
             raise NotModelled(SPECIAL_RAIL)

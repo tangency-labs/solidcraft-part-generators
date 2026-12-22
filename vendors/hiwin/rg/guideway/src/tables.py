@@ -65,9 +65,9 @@ def tables(design):
         [size, *row.values()] for size, row in RAILS.items()]
     dims = [['key', 'block_width', 'block_height', 'block_bottom', 'block_length',
              'body_length', 'hole_b', 'hole_c', 'hole_axis', 'thread_d', 'thread_depth', 'aux_k1', 'aux_k2', 'aux_g', 'aux_h2', 'aux_h3', 'side_t', 'flange_in',
-             'underside_pad', 'pocket_d', 'pocket_roof']]
+             'underside_pad', 'pocket_d', 'pocket_roof', 'cap_width', 'cap_top']]
     from runtime.table import read_csv
-    from .catalogue import DATA, UNDERSIDE
+    from .catalogue import DATA, UNDERSIDE, cap_dims
     details = read_csv(DATA/'supplement.csv')
     for code in block_configurations():
         part = parse(code)
@@ -85,6 +85,7 @@ def tables(design):
                      b['W']*UNDERSIDE['slope_run_per_width'][0] if flange else 0,
                      0 if flange else 1,
                      round(float(b['M'][1:])*UNDERSIDE['pocket_width_per_thread'][0], 6),
-                     round(b['H']-b['M_depth'] if flange else b['H1']-1, 6)])
+                     round(b['H']-b['M_depth'] if flange else b['H1']-1, 6),
+                     *cap_dims(part.size)])
     out['dimensions.csv'] = dims
     return out

@@ -101,3 +101,9 @@ source = "S17"
 page = "152-168"
 status = "needs_review"
 note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH25CA1T640ZAP"]
+source = "S17"
+page = "152-171"
+status = "needs_review"
+note = "Rail mounted from the bottom, threads of p.171; declared geometry and proof gaps"

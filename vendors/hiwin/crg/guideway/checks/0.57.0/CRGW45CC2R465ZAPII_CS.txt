@@ -49,6 +49,8 @@ PASS      block 1 mounting hole 5 axis position             spec         0  got 
 PASS      block 1 mounting hole 6 axis position             spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 1 B1                                        spec        10  got    10.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 1 T                                         spec        14  got    14.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
+PASS      block 1 right side wall from the center plane     spec        60  got    60.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
+PASS      block 1 left side wall inset below T              spec       0.6  got     0.6000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
 PASS      block 1 T1                                        spec        15  got    15.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 1 K1                                        spec        21  got    21.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 1 K2                                        spec        10  got    10.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
@@ -85,6 +87,8 @@ PASS      block 2 mounting hole 5 axis position             spec         0  got 
 PASS      block 2 mounting hole 6 axis position             spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 2 B1                                        spec        10  got    10.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 2 T                                         spec        14  got    14.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
+PASS      block 2 right side wall from the center plane     spec        60  got    60.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
+PASS      block 2 left side wall inset below T              spec       0.6  got     0.6000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
 PASS      block 2 T1                                        spec        15  got    15.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 2 K1                                        spec        21  got    21.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 2 K2                                        spec        10  got    10.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
@@ -95,4 +99,4 @@ PASS      block 2 maximum L with screw heads and seal lips  spec     156.4  got 
 PASS      block 2 front end seal t1                         spec       3.6  got     3.6000  +-0.005  [S179, G99TE24-2410 (2024), printed p.179]
 PASS      block 2 rear end seal t1                          spec       3.6  got     3.6000  +-0.005  [S179, G99TE24-2410 (2024), printed p.179]
 GAP       block 2 block mass kg                             spec      3.43  got          -           [S185, G99TE24-2410 (2024), printed p.185] DECLARED GAP: the catalog states no density; rollers and internal passages are omitted
-93/93 passed, 3 declared gaps (GAP rows: shown, not counted)
+97/97 passed, 3 declared gaps (GAP rows: shown, not counted)
