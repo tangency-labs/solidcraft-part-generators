@@ -394,7 +394,7 @@ note = "Measured shares, not printed: compared by eye with the enlarged end view
 [[row]]
 id = 78
 verdict = "corrected"
-note = "Corrected, not agreed: the writer had 0.12 H (3.6, 4.3, 5.0, 5.7, 7.2 mm). No depth is printed. The reader measured the vector hidden lines of the p.201 end view: top face to the underside of the web, countersinks included, 4.52 pt, against H 37.39 pt (0.121) and against H2 7.01 pt (0.644). The two scales disagree on a schematic drawing, so by the coordinator decision the smaller applies for each size, rounded down to 0.1 mm: 2.7, 3.9, 4.1, 5.7, 6.4 mm (sizes 20 to 45). The reader made this change to the data itself; nobody else has re-read it."
+note = "Corrected, not agreed: the writer had 0.12 H (3.6, 4.3, 5.0, 5.7, 7.2 mm). No depth is printed. The reader measured the vector hidden lines of the p.201 end view: top face to the underside of the web, countersinks included, 4.52 pt, against H 37.39 pt (0.121) and against H2 7.01 pt (0.644). The two scales disagree on a schematic drawing, so by the coordinator decision the smaller applies for each size, rounded down to 0.1 mm: 2.7, 3.9, 4.1, 5.7, 6.4 mm (sizes 20 to 45). The reader made this change to the data itself. Second reading (2026-12-22, another agent): both scalings recomputed from the p.201 vector lines (web 4.52 pt, H 37.39 pt, H2 7.01 pt); the five values agree and the data, design tables, recipes, reader and checker carry them."
 
 [[row]]
 id = 79
