@@ -32,6 +32,7 @@ part_type = { choices = ["BNFB", "BNFM", "BNFR", "BNFA"] }
 not_guaranteed = [
   "The mounting threads are drawn with the ISO coarse pitch on a tap drill that the page does not print; the thread ell and the hole end flat, without the drill point or run-out the drawing shows below the M2 threads (appearance, approximate).",
   "The bore D and the slot F run through the whole length L; the page draws no hidden line for them in the side view.",
+  "On No. 2505R, 2510S, 2510R, 3232R and 3210R the printed l2 and l3 put the second M2 row 5 mm from the face opposite datum face A, so the M10 thread reaches that face with no wall left.",
   "Edge chamfers and countersinks, which the page does not give, are not drawn.",
   "The tolerance H ±0.1, the perpendicularity 0.02 to datum face A and the surface finishes are not geometry: the nominal values are drawn and checked. The page prints no tolerance for D.",
   "The page's part number example shows no H (BNFB802S). The code writes it after a hyphen, as other MISUMI part numbers do (BNFB802S-20).",

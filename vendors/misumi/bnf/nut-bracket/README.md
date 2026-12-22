@@ -24,4 +24,6 @@ joint units BJS and BJSM of the facing page. `codes.txt` builds every size with 
 The bore lies along X. Datum face A, the end with the nut holes, is at x = -L/2; the mounting face at z = +H; the slot opens toward -z.
 
 - **Printed and checked:** A, H, B, P.C.D., K, M1 x ell (four holes, two on No. 802R), D, l1, F, L, l2, l3 and M2 x ell.
+- **As printed, mind the wall:** on No. 2505R, 2510S, 2510R, 3232R and 3210R the second M2 row is 5 mm from the face opposite datum
+  face A, so the M10 thread reaches that face with no wall left.
 - **Appearance, approximate:** threads are cosmetic on an ISO coarse tap drill that ends flat at ell; no edge chamfers or countersinks.

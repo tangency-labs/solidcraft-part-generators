@@ -70,7 +70,7 @@ note = "data/types.csv"
 
 [[dimension]]
 id = 7
-item = "Part number form <type><No.>-<H>"
+item = "Part number: the example prints <type><No.>; the -<H> suffix that selects H is our form"
 value = ""
 source = ["S1"]
 source_text = "part number example"

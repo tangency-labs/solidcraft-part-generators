@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -30,14 +30,14 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 4 | Four M1 holes on the circle P.C.D. at K above and below the horizontal through the bore axis, tapped ell deep into datum face A; No. 802R (K 0) has two |  | S1 | 810 end view and note below the table | labelled |
 | 5 | Four M2 holes tapped ell deep from the mounting face, l1 apart and centered on the bore axis; the first row l2 from datum face A, the second l3 further |  | S1 | 810 end view and side view | labelled |
 | 6 | Types, material and surface treatment |  | S1 | 810 type table | published |
-| 7 | Part number form <type><No.>-<H> |  | S1 | 810 Part Number Example | labelled |
+| 7 | Part number: the example prints <type><No.>; the -<H> suffix that selects H is our form |  | S1 | 810 Part Number Example | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/sizes.csv`: 43 rows
 - `data/types.csv`: 4 rows
 
-Sources hash: `sha256:8e09183bef1bfff59544f5d629180b7b0bed59c7a905a783b05f092dd693c10c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:4b1ec7e5016b2416ba82e44024f51e697718e74009bd2523e4a84508a677fb85` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -46,7 +46,7 @@ Sources hash: `sha256:8e09183bef1bfff59544f5d629180b7b0bed59c7a905a783b05f092dd6
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (7 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -55,6 +55,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The mounting threads are drawn with the ISO coarse pitch on a tap drill that the page does not print; the thread ell and the hole end flat, without the drill point or run-out the drawing shows below the M2 threads (appearance, approximate).
 - The bore D and the slot F run through the whole length L; the page draws no hidden line for them in the side view.
+- On No. 2505R, 2510S, 2510R, 3232R and 3210R the printed l2 and l3 put the second M2 row 5 mm from the face opposite datum face A, so the M10 thread reaches that face with no wall left.
 - Edge chamfers and countersinks, which the page does not give, are not drawn.
 - The tolerance H ±0.1, the perpendicularity 0.02 to datum face A and the surface finishes are not geometry: the nominal values are drawn and checked. The page prints no tolerance for D.
 - The page's part number example shows no H (BNFB802S). The code writes it after a hyphen, as other MISUMI part numbers do (BNFB802S-20).
@@ -68,7 +69,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.bnf.nut-bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:8e09183bef1bfff59544f5d629180b7b0bed59c7a905a783b05f092dd693c10c"
+  "sources_hash": "sha256:4b1ec7e5016b2416ba82e44024f51e697718e74009bd2523e4a84508a677fb85"
 }
 ```
 
