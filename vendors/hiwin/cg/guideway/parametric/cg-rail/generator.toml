@@ -1,0 +1,19 @@
+format = "solidcraft-generator/2"
+id = "cg-rail"
+name = "HIWIN CG rail"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "cg-rail.sc"
+
+[parameters]
+series = { type = "choice", values = ["CGR"] }
+ordering_code = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."R"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
