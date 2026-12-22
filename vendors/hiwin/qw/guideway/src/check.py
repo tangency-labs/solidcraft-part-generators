@@ -10,6 +10,8 @@ from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .catalogue import BLOCK_PATTERNS, DIMENSIONS, read
 
 TOL = .005
+# Drawn, not printed: measured on the vector end views, each value with its own uncertainty.
+DETAILS = {(r['model'], r['name']): r for r in read('flange-details.csv')}
 
 
 def require_supported(part):
@@ -141,6 +143,56 @@ def side_depth(faces, lo, hi, sign):
     return hi[2] - min(zs) if zs else None
 
 
+def flange_length(faces, lo, hi):
+    """Length of the full-width side faces along the rail, or None unless both sides have one and agree.
+
+    The wide flange belongs to the steel body, so this is L1 and not L.
+    """
+    spans = []
+    for edge in (lo[0], hi[0]):
+        ends = [bounds(face) for face in faces
+                if face.get('plane_normal') and abs(face['plane_normal'][0]) > .999
+                and abs(face['centroid'][0] - edge) < TOL and bounds(face)[0]]
+        if not ends:
+            return None
+        spans.append((min(e[0][1] for e in ends), max(e[1][1] for e in ends)))
+    if any(abs(a - b) > TOL for a, b in zip(*spans)):
+        return None
+    return spans[0][1] - spans[0][0]
+
+
+def cap_width(faces, middle, length1, sign, rail_width):
+    """Distance between the outermost X-normal faces of one end cap (the floors of the screw recesses lie further in)."""
+    sides = {-1: set(), 1: set()}
+    for face in faces:
+        normal, center = face.get('plane_normal'), face.get('centroid')
+        if (normal and center and abs(normal[0]) > .999 and abs(center[0]) > rail_width / 2 + 1
+                and sign * (center[1] - middle) > length1 / 2):
+            sides[1 if center[0] > 0 else -1].add(round(center[0], 4))
+    return max(sides[1]) - min(sides[-1]) if sides[1] and sides[-1] else None
+
+
+def center_hole_rows(rows, part, faces, points, top, bottom):
+    """The middle column of a flange block: a short blind thread, then a wider pocket. T1 is the outer holes' depth."""
+    if (part.model, 'center_thread') not in DETAILS:
+        gap(rows, 'center hole thread depth', '-', 'S130 p.130',
+            'not printed, and the shared view is not drawn at this size; modeled as deep as the outer holes')
+        return
+    for index, point in enumerate(points):
+        want = {k: float(DETAILS[part.model, k]['value']) for k in ('center_thread', 'center_pocket_d', 'center_pocket_end')}
+        row = DETAILS[part.model, 'center_thread']
+        source = f"{row['source']} p.{row['page']}"
+        note = f"measured from the drawing, +/- {row['uncertainty']} mm; not a printed dimension"
+        depths = floor_depths(faces, point[0], point[1], 1, top, bottom) if point else []
+        rows.eq(f'center hole {index+1} floor count', 2, len(depths), source, 'Thread end and pocket floor')
+        rows.num(f'center hole {index+1} thread depth', want['center_thread'], depths[0] if len(depths) == 2 else None, TOL, source, note)
+        rows.num(f'center hole {index+1} pocket floor depth', want['center_pocket_end'], depths[1] if len(depths) == 2 else None, TOL, source, note)
+        wide = sorted(2 * c['radius'] for c in hole_cylinders(faces)
+                      if point and abs(c['axis'][2]) > .999 and abs(c['origin'][0] - point[0]) < TOL
+                      and abs(c['origin'][1] - point[1]) < TOL)
+        rows.num(f'center hole {index+1} pocket diameter', want['center_pocket_d'], wide[-1] if len(wide) == 2 else None, TOL, source, note)
+
+
 def side_underside(faces, lo, hi, sign):
     """Horizontal underside near the outer edge, excluding mounting axes."""
     width = hi[0] - lo[0]
@@ -242,7 +294,8 @@ def evaluate_block(part, measurement, faces, nipple=None):
     rows.num('H', float(spec['H']), top, TOL, source)
     rows.num('H1', float(spec['H1']), lo[2] if ok else None, TOL, source)
 
-    # End-cap joint walls: the two inner Y-normal walls of the grooves are L1 apart.
+    # End-cap joint walls: the two inner Y-normal walls of the grooves are L1 apart. On a flange block the
+    # groove wall continues in the flange's own end face, so the length of the wide flange is measured instead.
     walls = []
     for face in faces:
         normal, centre = face.get('plane_normal'), face.get('centroid')
@@ -251,7 +304,18 @@ def evaluate_block(part, measurement, faces, nipple=None):
                 walls.append(centre[1])
     walls.sort()
     length1 = walls[2] - walls[1] if len(walls) == 4 else None
-    rows.num('L1', float(spec['L1']), length1, TOL, source)
+    if flange:
+        length1 = flange_length(faces, lo, hi) if ok else None
+    rows.num('L1', float(spec['L1']), length1, TOL, source,
+             'Length of the full-width flange' if flange else '')
+    if flange:
+        row = DETAILS[part.model, 'cap_width']
+        note = ('measured from the drawing' if row['status'] == 'measured'
+                else 'drawn cap of the square block of this size; the flange view is not drawn at this size')
+        for name, sign in (('front', -1), ('back', 1)):
+            rows.num('end cap width ' + name, float(row['value']),
+                     cap_width(faces, middle, float(spec['L1']), sign, float(spec['WR'])) if ok else None, TOL,
+                     f"{row['source']} p.{row['page']}", f"{note}, +/- {row['uncertainty']} mm; not a printed dimension")
 
     # Mounting holes: threaded (nominal) cylinders along Z.
     diameter = float(spec['M'].split('x')[0][1:])
@@ -294,6 +358,8 @@ def evaluate_block(part, measurement, faces, nipple=None):
     rows.num('mounting pattern centered on block', 0,
              sum(c[1] for c in centres) / count - middle if valid else None, TOL, source,
              'Drawn-only: the side view centers C on L')
+    if flange and per_row == 3:
+        center_hole_rows(rows, part, faces, [centres[1], centres[4]], top, lo[2] if ok else None)
     if per_row == 3:
         rows.num('middle mounting column X', 0, centres[1][0] if valid else None, TOL, source,
                  'Drawn-only: the plan view centers the middle column')
@@ -310,6 +376,13 @@ def evaluate_block(part, measurement, faces, nipple=None):
         # would accept two different-radius axes at the same end.
         sign = -1 if i == 0 else 1
         offset = sign * (point[1] - middle) if point and ok else None
+        if flange:
+            # The recess is cut into the narrower cap: its wall lies inside the cap's side faces.
+            walls_x = [abs(f['centroid'][0]) for f in faces if f.get('cylinder') and f.get('centroid')
+                       and abs(f['cylinder']['axis'][0]) > .999 and point and abs(f['centroid'][1] - point[1]) < .5]
+            rows.true(f'side screw hole {i+1} in the end cap',
+                      bool(walls_x) and max(walls_x) < float(DETAILS[part.model, 'cap_width']['value']) / 2,
+                      f"{DETAILS[part.model, 'cap_width']['source']} p.{DETAILS[part.model, 'cap_width']['page']}")
         rows.num(f'H3 end {i+1}', float(spec['H3']), top - point[2] if point and ok else None, TOL, source)
         rows.num(f'K2 end {i+1}', float(spec['K2']),
                  offset - length1 / 2 if offset is not None and length1 is not None else None, TOL, source)

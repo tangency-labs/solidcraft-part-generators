@@ -118,6 +118,7 @@ jobs:
     # HFS 0.20.0, HNT 0.6.0 and HBLFS 0.2.0 draw their corrections as shape revision 2; a part inserted before must keep its shape, a new one gets the new one.
     # CRG 0.2.0 draws the right side wall of CRGH and CRGL as shape revision 2 in the same way. The center holes of CRGW35CC and CRGW35HC are the
     # exception: a saved block gets the measured depth when its links are updated. Every other CRGW block stays as it is.
+    # QW 0.2.0 (end caps) and WE 0.1.7 follow the same two rules.
     name: held part rebuild (SC 0.69.1)
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
@@ -195,6 +196,27 @@ jobs:
             tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --corrected-now
           done
           tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code CRGW35CC2R440ZAPII+CS --corrected-now
+      - name: QWW blocks keep their wide end caps, new input gets the drawn ones, and QWW35, WEW17 and WEW27 get the measured center holes on a link update
+        env:
+          QW_013: 005a1eab39d2d9f3613f10f4ecf815a7961462d1   # hiwin.qw.guideway/v0.1.3
+          WE_016: 005a1eab39d2d9f3613f10f4ecf815a7961462d1   # hiwin.we.guideway/v0.1.6
+        run: |
+          qw=vendors/hiwin/qw/guideway/parametric we=vendors/hiwin/we/guideway/parametric/we-carriage
+          for code in QWW17CCZAC QWW21CCZAC QWW27CCZAC; do
+            tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code "$code" --new-shape
+          done
+          tools/rebuild-check "$qw/qw-assembly" --old-ref "$QW_013" --code QWW21CC2R380ZAUP --new-shape
+          # two holes: 8 mm wide to 14 and 6.8 to 15 mm deep before; 8 mm wide to 8 and 11 to 12 mm deep now
+          tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code QWW35CCZAC --corrected-now --saved-change -84.446
+          for code in QWH17CAZAC QWH35CAZAC; do
+            tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code "$code"
+          done
+          for code in WEW17CCZ0H+ZZ WEW27CCZ0H+ZZ WEW17CC2R1000ZBUPII+KK+RC; do
+            tools/rebuild-check "$we" --old-ref "$WE_016" --code "$code" --corrected-now
+          done
+          for code in WEW21CCZ0H+ZZ WEW35CCZ0H+ZZ WEW50CCZ0H+ZZ WEH27CAZAP; do
+            tools/rebuild-check "$we" --old-ref "$WE_016" --code "$code"
+          done
       - name: STH 0.1.0 support inserted as STHR-20 stays the same and new input is refused
         env: { STH_010: 0b360ee54fc6e00659683bfedb774dc25ac9284f }   # misumi.sth.flanged-shaft-support 0.1.0
         run: tools/rebuild-check vendors/misumi/sth/flanged-shaft-support/parametric/sth-round --old-ref "$STH_010" --code STHR-20 --refused-now

@@ -4654,3 +4654,30 @@ status = "derived"
 source = ["S129"]
 page = "129: blind drill termination estimated from the end view scaled by printed height; shared view for sizes 27 and 35"
 note = "Appearance, approximate; not T and not dimension-checked."
+
+[[dimension]]
+id = 521
+item = "QWW35CC center-row holes: thread depth, pocket diameter, pocket depth, mm (data/flange-details.csv)"
+value = "8; 11; 12"
+status = "measured"
+source = ["S130"]
+page = "130, front view (QWW21CC, QWW27CC, QWW35CC), drawn at size 35"
+note = "Hidden lines at the center plane, scaled with W = 120 and H = 35; uncertainty 0.1 mm. Measured from the drawing; not a printed dimension. T1 (14) is the depth of the outer holes only. QWW21CC and QWW27CC share the drawing and have no center depth of their own."
+
+[[dimension]]
+id = 522
+item = "QWW17CC and QWW35CC end cap width, mm (data/flange-details.csv)"
+value = "49.4; 99.4"
+status = "measured"
+source = ["S130"]
+page = "130, front views (QWW17CC; QWW21CC, QWW27CC, QWW35CC)"
+note = "The caps are narrower than the flange, which is L1 long (plan and side views). Uncertainty 0.1 mm; not a printed dimension."
+
+[[dimension]]
+id = 523
+item = "QWW21CC and QWW27CC end cap width, mm (data/flange-details.csv)"
+value = "53.4; 61.4"
+status = "derived"
+source = ["S129"]
+page = "129, cap of the square block of the same size"
+note = "The flange view on p.130 is drawn at size 35 only. The drawn cap of the square block of the same size is used; not a printed dimension."

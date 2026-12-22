@@ -28,6 +28,9 @@ the rail.
 - Rail with blocks: the same two, with the blocks spaced by equal gaps. The spacing is a display choice.
   Assembly H and H1 are also checked relative to the measured rail base, so a displaced rail cannot
   pass solely because the block remains at its absolute design height.
+- Flange blocks: only the steel body, L1 long, has the full width W; the end caps are narrower, as drawn on p.130.
+- Center-row holes of QWW35CC: thread 8 mm deep, then a pocket of 11 mm diameter to 12 mm. Measured from the drawing on p.130;
+  not printed dimensions.
 - Protection options change the overall block length to the p.126 value.
 
 Sections are read from the vector end views on pp.129-130 (`data/sections.csv`) and carry no dimension check. H35 is
@@ -38,10 +41,24 @@ clearance under the flange and the joint grooves are approximate.
 Not modeled: seals and scrapers (p.125), reinforced caps, drill points.
 The installation limits on p.127 describe the mating support, not this part.
 
+## Shape revisions
+
+A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape
+(`docs/designs.md`, "Shape revisions"). `qw-block` and `qw-assembly`:
+
+- 1: as first released; the wide flange of QWW blocks runs over the whole length L.
+- 2 (0.2.0): the wide flange ends with the steel body, L1; the end caps have the drawn width, and the side screw holes sit in them.
+
+One correction is not tied to a revision. The center-row holes of QWW35CC had a thread 14 mm deep; since 0.2.0 it is 8 mm deep with a wider
+pocket below. A block saved earlier gets this when its link is updated, because a screw chosen for the deeper hole bottoms out before it
+clamps. Check the length of the screws you chose for these holes.
+
 ## Declared gaps
 
 - T is the top-to-side-step distance on both sides. T1 is top to flange underside. Neither is a blind hole depth.
-- Outer flange holes pass through to T1; middle holes are blind. Flange thread termination and plain drill extensions are appearance, approximate; the table prints no flange hole depth.
+- Outer flange holes pass through to T1; middle holes are blind. The table prints no flange hole depth. The middle holes of QWW35CC are
+  measured from the drawing. Those of QWW21CC and QWW27CC are modeled as deep as the outer holes and may be too deep: check the screw length
+  on the real block.
 - Square plain drill extension is approximate (6, 8, 9, and 12 mm total depth for sizes 17, 21, 27, and 35), separate from T and above the rail channel. Setback widths follow the drawing section coordinates, remain positive, and are not dimension-checked.
   Cylinder origins and split-face centroids alone do not establish the pocket height.
 - No material density is printed, so block and rail masses are GAP rows.

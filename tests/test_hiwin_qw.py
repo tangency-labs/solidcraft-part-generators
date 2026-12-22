@@ -209,6 +209,9 @@ def body(x0, x1, y0, y1, z0, z1, name='Body'):
     return {'name': name, 'closed': True, 'bbox': {'min': [x0, y0, z0], 'max': [x1, y1, z1]}}
 
 
+CAPS = {'17': 49.4, '21': 53.4, '27': 61.4, '35': 99.4}       # end cap width of the flange block, pp.129-130
+
+
 def fake_rail(part):
     """Faces of an ideal rail built from the checker's own reading of the tables."""
     spec = qw.parse(f'QWH{part.size}CAZAC').spec
@@ -239,6 +242,9 @@ def fake_block(part, start=0.0):
                 faces.append(plane(x, y, v['H'] - v['T'], [0, 0, 1]))
                 if i in (0, per_row - 1):
                     faces += [bore(1.5 * diameter, x, y), plane(x, y, v['H'] - float(spec['T1']), [0, 0, -1])]
+                elif part.size == '35':
+                    # measured on p.130: thread to 8 mm, pocket of diameter 11 from there to 12 mm
+                    faces[-3:] = [bore(diameter, x, y), bore(11, x, y), plane(x, y, v['H'] - 8, [0, 0, -1]), plane(x, y, v['H'] - 12, [0, 0, 1])]
                 else:
                     faces.append(plane(x, y, v['H'] - float(spec['T1']) - 1, [0, 0, 1]))
             else:
@@ -250,8 +256,14 @@ def fake_block(part, start=0.0):
                   plane(-v['W'] / 2 + 1, inner + sign * .3, v['H'] - .1, [0, -sign, 0])]
         if spec['K1'] != '-':
             faces.append(bore(2, 0, middle + sign * (v['C'] / 2 + float(spec['K1']))))
-        for x in (-v['W'] / 2, v['W'] / 2):
-            faces.append(bore(3, x, middle + sign * (v['L1'] / 2 + v['K2']), v['H'] - v['H3'], (1, 0, 0)))
+        side = CAPS[part.size] / 2 if flange else v['W'] / 2
+        for x in (-side, side):
+            y = middle + sign * (v['L1'] / 2 + v['K2'])
+            inward = -1 if x > 0 else 1
+            faces.append(dict(bore(3, x, y, v['H'] - v['H3'], (1, 0, 0)), centroid=[x + inward * .5, y, v['H'] - v['H3']]))
+            faces.append(plane(x + inward, y, v['H'] - v['H3'], [-inward, 0, 0]))
+            if flange:
+                faces.append(plane(x, middle + sign * (v['L1'] + length) / 4, (v['H'] + v['H1']) / 2, [-inward, 0, 0]))
     for sign in (-1, 1):
         x = sign * v['W'] / 2
         f = plane(x, middle, v['H'] - v['T']/2, [sign, 0, 0])
@@ -466,7 +478,9 @@ class QWMeasurementTests(unittest.TestCase):
                         self.assertIn('nominal mounting hole count', self.failures(rows))
                         break
                 self.assertIn('G', self.failures(evaluate(part, measurement, faces, None)))
-                walls = [f for f in faces if abs(f.get('plane_normal', [0, 0, 0])[1]) < .5]
+                # a square block shows L1 at its groove walls, a flange block at the side faces of the wide flange
+                axis = 0 if part.model.startswith('QWW') else 1
+                walls = [f for f in faces if abs(f.get('plane_normal', [0, 0, 0])[axis]) < .5]
                 self.assertIn('L1', self.failures(evaluate(part, measurement, walls, nipple)))
                 moved = copy.deepcopy(faces)
                 for face in moved:

@@ -2595,3 +2595,18 @@ note = "QWH27CA drill end 9 mm: declared approximate. On p.129 the drill lines e
 id = 520
 verdict = "agree"
 note = "QWH35CA drill end 12 mm: declared approximate. No drawing of its own; an estimate from the shared size-27 view."
+
+[[row]]
+id = 521
+verdict = "disagree"
+note = "New and not re-read: needs a new independent look. Look at the hidden lines of the center hole on p.130."
+
+[[row]]
+id = 522
+verdict = "disagree"
+note = "New and not re-read: needs a new independent look. Look at the cap outline below and behind the flange on p.130."
+
+[[row]]
+id = 523
+verdict = "disagree"
+note = "New and not re-read: needs a new independent look. Look at the cap widths on p.129."

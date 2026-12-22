@@ -19,6 +19,7 @@ ROOT = REPO / 'vendors/hiwin/qw/guideway/parametric'
 sys.path.insert(0, str(REPO))
 from runtime import fieldtemplate  # noqa: E402
 from runtime import rhai_depth  # noqa: E402
+from tests.shape_revision import number  # noqa: E402
 DESIGNS = ('qw-block', 'qw-assembly')
 MODELS = [f'QWH{s}CA' for s in ('17', '21', '27', '35')] + [f'QWW{s}CC' for s in ('17', '21', '27', '35')]
 
@@ -34,20 +35,6 @@ def table(design, name):
 
 def parameters(design):
     return {c['params']['name']: c['params'] for c in commands(design) if c['command'] == 'parameters.add'}
-
-
-def number(expression, values):
-    """Arithmetic over parameter names, as the recipe writes it."""
-    def walk(node):
-        if isinstance(node, ast.Constant):
-            return node.value
-        if isinstance(node, ast.Name):
-            return values[node.id]
-        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
-            return -walk(node.operand)
-        ops = {ast.Add: float.__add__, ast.Sub: float.__sub__, ast.Mult: float.__mul__, ast.Div: float.__truediv__}
-        return ops[type(node.op)](float(walk(node.left)), float(walk(node.right)))
-    return float(walk(ast.parse(str(expression), mode='eval').body))
 
 
 def values_for(model, design):
@@ -125,8 +112,8 @@ class RecipeTests(unittest.TestCase):
         def names(value):
             if isinstance(value, list):
                 return set().union(*(names(item) for item in value))
-            tree = ast.parse(str(value), mode='eval')
-            return {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+            text = re.sub(r'\bif\(', 'if_(', re.sub(r'(?<=\d) mm\b', '', str(value)))
+            return {node.id for node in ast.walk(ast.parse(text, mode='eval')) if isinstance(node, ast.Name)} - {'if_', 'ge', 'gt', 'eq'}
 
         for design in DESIGNS:
             cmds = commands(design)
@@ -266,7 +253,11 @@ class RecipeTests(unittest.TestCase):
                 configured = {k.removeprefix('param:') for c in commands(design)
                               if c['command'] == 'config.row' for k in c['params']['values']
                               if k.startswith('param:')}
-                self.assertEqual(declared - assigned - configured, set())
+                # these follow from the others in the recipe itself, so a saved part gets them too; side_d is 3 in every row, the recipe's default
+                derived = {'cap_width', 'side_face', 'center_thread', 'center_pocket_d', 'center_pocket_end', 'side_d'}
+                self.assertEqual(declared - assigned - configured, derived)
+                self.assertEqual(float(parameters(design)['side_d']['expression']), 3)
+                self.assertEqual({float(r['side_d']) for r in table(design, 'blocks').values()}, {3.0})
                 self.assertLessEqual(len(assigned), 64)
                 self.assertEqual(assigned - declared, set())
 
