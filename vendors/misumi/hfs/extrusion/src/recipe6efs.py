@@ -56,8 +56,8 @@ def regenerate():
     points=[(bx+d/2,by)] if len(arcs)==2 and abs(sum(abs(s[4]) for s in arcs)-2*math.pi)<.001 else [_arc_pt(s,.5) for s in arcs]
     assert points,k
     for byp,bzp in points:
-     ti+=1;name=f'Tap{side}{k}_{ti}';names.append(name);x=.5 if side=='L' else 999.5
-     new.append(C('solid.thread',faces=[dict(body=names[1],point=[x,byp,bzp])],single_face_selection=True,designation=sp.tap[0],extent='length',length=sp.tap[1],**{'from':[0 if side=='L' else 1000,byp,bzp]},name=name))
+     ti+=1;name=f'Tap{side}{k}_{ti}';names.append(name);x=.5 if side=='L' else 3999.5
+     new.append(C('solid.thread',faces=[dict(body=names[1],point=[x,byp,bzp])],single_face_selection=True,designation=sp.tap[0],extent='length',length=sp.tap[1],**{'from':[0 if side=='L' else 4000,byp,bzp]},name=name))
      cond=dict(type='all',conditions=[dict(type='parameter',parameter='tap_'+side.lower(),operator='eq',expression='1'),dict(type='parameter',parameter='shape_no',operator='eq',expression=str(no))])
      for on in (True,False):rules.append(dict(id=name+('-on' if on else '-off'),name=name+(' on' if on else ' off'),condition=cond if on else dict(type='not',condition=cond),effect=dict(type='drive_suppression',feature=name,value=not on)))
   rules.append(dict(id='fixed-lengths-'+k,name='K types of '+k+': 4000 mm only',condition=dict(type='all',conditions=[dict(type='parameter',parameter='fixed',operator='eq',expression='1'),dict(type='parameter',parameter='shape_no',operator='eq',expression=str(no))]),effect=dict(type='allow_parameter_values',parameter='length',expressions=['4000 mm']),enforce_on_edit=True))

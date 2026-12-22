@@ -69,7 +69,26 @@ class SavedParts(unittest.TestCase):
         self.cmds = rev.commands(DESIGN)
 
     def test_revision_1_is_the_released_recipe(self):
-        self.assertEqual(rev.digest(rev.released(self.cmds, LAST)), RELEASED)
+        """Up to 0.20.0 the base was 1000 mm long; 0.20.1 made it 4000 mm for every part (test_right_threads_start_beyond_half_of_every_length)."""
+        cmds = rev.released(self.cmds, LAST)
+        for c in cmds:
+            p = c["params"]
+            if c["command"] == "solid.thread" and p["name"].startswith("TapR"):
+                for point in (p["faces"][0]["point"] if "faces" in p else p["face"], p["from"]):
+                    point[0] -= 3000
+            elif c["command"] == "parameters.add" and p["name"] == "length":
+                p["expression"] = "1000"
+            elif c["command"] == "config.row" and p["values"].get("param:length") == "4000":
+                p["values"]["param:length"] = "1000"
+        self.assertEqual(rev.digest(cmds), RELEASED)
+
+    def test_right_threads_start_beyond_half_of_every_length(self):
+        """SolidCraft starts a thread at the bore end nearest to `from`. From 1000 mm, the right thread of a bar over 2000 mm went to its left end."""
+        for design in ("hfs-extrusion", "hfs-other-shapes"):
+            cmds = rev.commands(DESIGN.rsplit("/", 1)[0] + "/" + design)
+            starts = {c["params"]["from"][0] for c in cmds if c["command"] == "solid.thread" and c["params"]["name"].startswith("TapR")}
+            self.assertEqual(starts, {4000}, design)
+            self.assertEqual([c["params"]["expression"] for c in cmds if c["command"] == "parameters.add" and c["params"]["name"] == "length"], ["4000"])
 
     def test_the_moved_5050_bores_have_exact_points(self):
         """SolidCraft 0.55.0 and 0.57.0 refuse the body when these arcs move to points rounded to seven decimals."""
@@ -239,7 +258,7 @@ class Tapping2020(unittest.TestCase):
         self.assertEqual(sorted(t["name"] for t in th), ["TapLR2020_1", "TapRR2020_1"])
         for t in th:
             x, y, z = t["faces"][0]["point"]
-            self.assertEqual((t["designation"], t["length"], t["faces"][0]["body"], x), ("M4", 12.0, "ExtrusionR2020", 0.5 if t["name"][3] == "L" else 999.5))
+            self.assertEqual((t["designation"], t["length"], t["faces"][0]["body"], x), ("M4", 12.0, "ExtrusionR2020", 0.5 if t["name"][3] == "L" else 3999.5))
             self.assertTrue(any(math.dist((y, z), free._arc_pt(a, 0.5)) < 1e-5 for a in arcs))
 
 
