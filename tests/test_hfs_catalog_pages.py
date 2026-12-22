@@ -49,7 +49,7 @@ class CatalogPages(unittest.TestCase):
     def test_hfsr5_2020_tapping_is_known(self):
         """2014 p.757 prints M4 Depth 12 for the HFSR5 2020."""
         for key in ("6106", "6110"):
-            self.assertIn("M4 Depth 12", self.dims[key]["note"])
+            self.assertRegex((self.dims[key]["value"] + self.dims[key]["note"]).lower(), "m4,? depth 12")
 
 
 if __name__ == "__main__":

@@ -1,14 +1,15 @@
 """Re-emit the EFS6 sketches and tapping from the exact section loops.
 
 Run with python3 -m src.recipe6efs from the generator folder (repository on PYTHONPATH).
-No geometry is built here: this writes SolidCraft recipe commands only.
+No geometry is built here: this writes SolidCraft recipe commands only. It worked before the first
+release and refuses the released recipe now (recipe8.py says why).
 """
 import json
 import math
 from pathlib import Path
 from .free import _arc_pt
 
-from .recipe8 import emit_loop
+from .recipe8 import emit_loop, refuse_released
 
 def regenerate():
  G=Path(__file__).resolve().parents[1]
@@ -16,6 +17,7 @@ def regenerate():
  info={k:None for k,p in pr.P.items() if k.startswith("E")}
  # Regenerate sketches, thread faces and suppression rules from their boundaries.
  p=G/'parametric/hfs-other-shapes/hfs-other-shapes.recipe.json';cs=json.loads(p.read_text())['commands']
+ refuse_released(cs)
  features=[];new=[];rules=[]
  C=lambda c,**p:dict(command=c,params=p)
  oldnames=set()

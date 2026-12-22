@@ -7,7 +7,7 @@ reads data/*.csv itself, and tools/check compares the part SolidCraft inserted w
 from __future__ import annotations
 import re
 from dataclasses import dataclass, field
-from .profiles import P, DATA, CONFLICTS, GROOVE_SRC
+from .profiles import P, DATA, CONFLICTS, groove_src
 from runtime import hyphen
 from runtime.table import read_csv, num
 
@@ -93,10 +93,10 @@ def milled_sentence(sp) -> str:
     return (f", milled on the two faces {sp.size_t:g} +-0.05 apart ({sp.mill:g} mm off each; A = {sp.size_a:g}), the section of the HFS5 {sp.base} "
             f"with T along the model's {ax}")
 
-FREE_NOTES = {"3030": ("; the slot floor half width and the four lip-tip rounds are measured from the drawing, not printed dimensions, the slot floor is flat as drawn "
-                       "(this 2014 page shows no slot-floor groove) and the four corner holes sit at the printed 23.2 center distance")}
-_FREE_NOTE_6 = ("; the slot floor half width, the lip-tip rounds, the O4.2 corner holes and the cavity walls and rounds are measured from the drawing, not printed dimensions, the slot floor is flat as drawn "
-                "(this 2014 page shows no slot-floor groove) and where the printed table and the drawing disagree the part follows the drawing (declared source conflicts, see the generator's PROVENANCE)")
+FREE_NOTES = {"3030": ("; the slot floor half width and the four lip-tip rounds are measured from the drawing, not printed dimensions, "
+                       "and the four corner holes sit at the printed 23.2 center distance")}
+_FREE_NOTE_6 = ("; the slot floor half width, the lip-tip rounds, the O4.2 corner holes and the cavity walls and rounds are measured from the drawing, not printed dimensions, "
+                "and where the printed table and the drawing disagree the part follows the drawing (declared source conflicts, see the generator's PROVENANCE)")
 FREE_NOTES.update({k: _FREE_NOTE_6 for k in ("3060", "3090", "30120", "6060", "6090", "60120", "5050", "50100", "100100", "606030")})
 FREE_NOTE = ("; the cavity walls, bosses and rounds of this section are measured from the drawing, not printed dimensions, and where the printed table and the "
              "drawing disagree the part follows the drawing (declared source conflicts, see the generator's PROVENANCE)")
@@ -105,6 +105,15 @@ def free_note(key: str) -> str:
     """The sentence of a free section's part text about what is drawn and not printed (FREE_NOTES, else the other shapes' FREE_NOTE); tools/tables
     writes it into the design's table so the code reader says the same."""
     return FREE_NOTES.get(key, FREE_NOTE)
+
+def groove_tail(key: str) -> str:
+    """What the part text adds to the sentence on the printed slot-floor groove: how this page's own drawing shows it, and the side grooves of the EFS
+    form; tools/tables writes it into the design's table so the code reader says the same."""
+    s = P[key].slot
+    if s.side_d:
+        return (f"(with two side grooves {s.side_at:g} beside it at the printed {s.side_angle:g} degrees; their depth {s.side_d:g} and the flat between "
+                "the grooves are read from the drawing)")
+    return "(this page's section drawing shows a flat floor)" if P[key].series == 6 else "(this page's section drawing shows it smaller)"
 
 END_TAP = {"LTP": "L", "RTP": "R", "TPW": "LR"}
 HELI_TAP = {"LHP", "RHP", "HPW"}
@@ -151,11 +160,11 @@ class Extrusion:
         for side, w in sorted(self.wrench.items()):
             d += f", {side.lower() == 'l' and 'left' or 'right'} wrench access holes x{w['rows']} {w['axis_name']} d{self.wrench_d:g}"
         if self.spec.groove_angle:
-            gpage = GROOVE_SRC[self.spec.groove_sid][1]       # "" when the profile's own page prints it
+            gpage = groove_src(self.profile)[1]       # "" when the profile's own page prints it
             whose = f"the {gpage} " if gpage else "the page's "
             groove = (f"; the slot-floor center groove follows the printed depth {self.spec.slot.groove_d:g} and "
                       f"{self.spec.groove_angle:g} degree angle of {whose}Slot Bottom Details"
-                      + ("" if self.spec.mill_axis else " (this page's section drawing shows it smaller)"))
+                      + ("" if self.spec.mill_axis else " " + groove_tail(self.profile)))
         else:
             groove = ("; the slot-floor center groove is measured from the drawing, not a printed dimension" if self.spec.slot.groove_d else "")
         if self.spec.void and self.spec.void_hw_printed:
@@ -262,8 +271,6 @@ def read_code(code: str) -> Extrusion:
         if sp.mill_axis and a not in END_TAP:
             milled_alteration(a, typ, token)
         if a in END_TAP:
-            if not sp.tap[0]:
-                raise NotModelled(f"{a}: end tapping on the {typ}-{token} is not modeled: the page rings the O3.3 bore for tapping, but the tap size, depth and number per end are on the alteration pages (P.2862), which are not available")
             if set(e.end_tap) & set(END_TAP[a]):
                 raise CodeError(f"end tapping given twice for the same end ({a})")
             e.end_tap = "".join(sorted(set(e.end_tap) | set(END_TAP[a])))

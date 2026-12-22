@@ -12,6 +12,7 @@ sys.path[:0] = [str(ROOT), str(GEN)]
 with patch.dict(sys.modules, {'pypdf': types.SimpleNamespace(PdfReader=None), 'pypdf.generic': types.SimpleNamespace(ContentStream=None)}):
     from src import ext, profiles as pr, proof, free
 from src.recipe8 import emit_loop
+from tests import shape_revision as rev
 from runtime.table import read_csv
 
 SIZES = {'30300':10}
@@ -47,6 +48,7 @@ class EFS6(unittest.TestCase):
 
     def test_committed_sketches_and_conflicts(self):
         recipe=json.loads((GEN/'parametric/hfs-other-shapes/hfs-other-shapes.recipe.json').read_text())['commands']
+        recipe=rev.at(recipe,2)          # the newest shape; the profile sketch has flat slot floors, the Groove feature cuts them
         from runtime.proof.section import _circle
         for size in SIZES:
             key='E'+size;p=pr.P[key]
@@ -54,7 +56,8 @@ class EFS6(unittest.TestCase):
             start=next(i for i,c in enumerate(recipe) if c['command']=='sketch.create' and c['params']['name']=='Profile'+key)
             end=next(i for i in range(start+1,len(recipe)) if recipe[i]['command']=='sketch.finish')
             expected=[];nl=na=0;area=0.;refs={};li=ai=0;offset=0
-            for name,lp in pr.free_of(p).loops.items():
+            section,flat_area=rev.without_grooves(pr,key)
+            for name,lp in section.loops.items():
                 commands,nl,na=emit_loop(lp,nl,na);expected.extend(commands)
                 # Reconstruct from the committed command points, including endpoint references.
                 cmds=recipe[start+1+offset:start+1+offset+len(commands)];offset+=len(commands);rebuilt=[]
@@ -70,15 +73,24 @@ class EFS6(unittest.TestCase):
                         rebuilt.append(('A',c,r,angles[0],sw));ai+=1;ref=f'a{ai}'
                     refs[ref+'.start']=a;refs[ref+'.end']=b
                 area+=(1 if name=='outer' else -1)*free.props(rebuilt)[0]
-            self.assertEqual(recipe[start+1:end],expected)
+            self.assertEqual([c['command'] for c in recipe[start+1:end]],[c['command'] for c in expected])
+            for got,want in zip(recipe[start+1:end],expected):
+                for (name,a),b in zip(sorted(got['params'].items()),(v for _,v in sorted(want['params'].items()))):
+                    pairs=[(a,b)] if name!='points' else list(zip(a,b))
+                    for a,b in pairs:
+                        if isinstance(b,str):
+                            self.assertEqual(a,b)
+                        else:
+                            self.assertLess(math.dist(a,b),2e-7)
             # All reconstructed arc radii must be named, and counts must match the section.
             named={round(float(r['value']),3) for r in read_csv(GEN/'data/series-common.csv') if not r['fills']}
             named.update((p.corner_r,p.slot.tip_r))
             self.assertTrue(set(pr.free_arc_counts(p)) <= named)
             self.assertIn(key,proof.CONFLICT_SWEEP)
             self.assertEqual(pr.free_arc_counts(p),proof.EFS6_SECTION[key]['radii'])
+            self.assertAlmostEqual(area,flat_area,delta=.001)
+            area=pr.expected_area(p)
             self.assertAlmostEqual(area,proof.EFS6_SECTION[key]['area'],delta=.001)
-            self.assertAlmostEqual(area,pr.expected_area(p),delta=.001)
             self.assertEqual(abs(area-p.published_area)>max(.5,p.published_area*.003),(key,'area') in pr.CONFLICTS)
             for lp in pr.free_of(p).loops.values():
                 for a,b in zip(lp,lp[1:]+lp[:1]):
@@ -104,7 +116,7 @@ class EFS6(unittest.TestCase):
                 self.assertTrue(any(on_arc(a) for a in arcs),t['name'])
 
     def test_pooled_density_does_not_leave_hfs6_mass_failures(self):
-        self.assertEqual(pr.density('A6N01SS-T5').value,2.704)
+        self.assertEqual(pr.density('A6N01SS-T5').value,2.703)
         for key,p in pr.P.items():
             if p.series!=6 or key.startswith('E'):
                 continue
@@ -119,7 +131,7 @@ class EFS6(unittest.TestCase):
         d = pr.density('A6N01SS-T5')
         self.assertFalse(any(k.startswith('E') for k in d.used))
         self.assertAlmostEqual(d.lo, 2.702007205, places=8)
-        self.assertAlmostEqual(d.hi, 2.705040262, places=8)
+        self.assertAlmostEqual(d.hi, 2.704111175, places=8)
         self.assertIn(('E30300','mass'), pr.CONFLICTS)
 
     def test_version_lower_bound(self):

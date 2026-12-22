@@ -239,7 +239,7 @@ def free_slot_rows(R, sp, faces):
     planes = {}
     for f in gv:
         nn = f["plane_normal"]; planes.setdefault((round(nn[1], 6), round(nn[2], 6)), (nn[1], nn[2], nn[1] * f["centroid"][1] + nn[2] * f["centroid"][2]))
-    gsrc = f"{pr.GROOVE_SRC[sp.groove_sid][0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'"
+    gsrc = f"{pr.groove_src(sp.key)[0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'"
     R.eq("slot-floor center groove: two flank planes in the first slot", 2, len(planes), gsrc, "printed depth and angle; the width follows")
     if len(planes) == 2:
         (a1, b1, d1), (a2, b2, d2) = planes.values()
@@ -253,6 +253,48 @@ def free_slot_rows(R, sp, faces):
             py = (d * n[1] - b * ff) / dd; pz = (a * ff - d * n[0]) / dd
             us.append((py - fc[0]) * t[0] + (pz - fc[1]) * t[1])
         R.num("slot-floor center groove width", s.groove_w, abs(us[0] - us[1]), 0.005, gsrc, "printed depth and angle; the width follows")
+    if s.side_d:
+        side_groove_rows(R, sp, faces, fc, n, t, gsrc.split(" '")[0])
+
+def side_groove_rows(R, sp, faces, fc, n, t, gsrc):
+    """The groove either side of the center one in the first slot (EFS form): the two flank planes of each, their bottom and the angle between them."""
+    s = sp.slot
+    for name, sg in (("first", 1), ("second", -1)):
+        planes = {}
+        for f in faces:
+            nn = f.get("plane_normal")
+            if not nn:
+                continue
+            u = (f["centroid"][1] - fc[0]) * t[0] + (f["centroid"][2] - fc[1]) * t[1]; v = (f["centroid"][1] - fc[0]) * n[0] + (f["centroid"][2] - fc[1]) * n[1]
+            a = nn[1] * t[0] + nn[2] * t[1]; b = nn[1] * n[0] + nn[2] * n[1]           # the normal in the slot's own axes (u along the floor, v outward)
+            if s.groove_w / 2 < sg * u < s.floor_half and -s.side_d - 1e-3 < v < -1e-6 and abs(a) > 1e-3 and abs(b) > 1e-3:
+                k = 1.0 if b > 0 else -1.0
+                planes.setdefault((round(k * a, 6), round(k * b, 6)), (k * a, k * b, k * (a * u + b * v)))
+        R.eq(f"slot-floor side groove, {name}: two flank planes", 2, len(planes), gsrc, "the EFS form of the slot bottom")
+        if len(planes) == 2:
+            (a1, b1, d1), (a2, b2, d2) = planes.values()
+            det = a1 * b2 - a2 * b1
+            R.num(f"slot-floor side groove, {name}: center from the slot's center line", s.side_at, sg * (d1 * b2 - d2 * b1) / det, 0.005, f"{gsrc} '{s.side_at:g}'")
+            R.num(f"slot-floor side groove, {name}: included angle (degrees)", s.side_angle, 180.0 - math.degrees(math.acos(min(1.0, a1 * a2 + b1 * b2))), 0.05, f"{gsrc} '{s.side_angle:g} deg'")
+            R.num(f"slot-floor side groove, {name}: depth", s.side_d, -(a1 * d2 - a2 * d1) / det, 0.005, f"{gsrc} drawing", "measured from the drawing, not printed")
+
+# printed walls inside a section, measured between two parallel planar faces of the part: (what, normal axis 0 = across, 1 = up, the two planes'
+# places on that axis, a place on the other axis beside both faces, the printed distance, source)
+PRINTED_WALLS = {
+    "60120": [("boss thickness, right", 1, (12.0, 18.0), 15.0, 6.0, "S41 p.2729 '6'"), ("boss thickness, left", 1, (12.0, 18.0), -15.0, 6.0, "S41 p.2729 '6'")],
+    "50100": [("central chamber, wall to wall", 1, (-9.0, 9.0), 10.6, 18.0, "S42 p.2731 '18'")],
+    "606030": [("wall at the end of the lower arm", 1, (-30.0, -28.0), 0.0, 2.0, "S42 p.2730 '2'"), ("wall at the end of the right arm", 0, (28.0, 30.0), 0.0, 2.0, "S42 p.2730 '2'")],
+    "E30300": [("chamber wall to outer face", 0, (12.4, 15.0), 120.0, 2.6, "S41 p.2728 '2.6'"), ("chamber height", 1, (111.0, 129.0), 3.0, 18.0, "S41 p.2728 '18'")]}
+BOSS_60120 = 10.0       # S41 p.2729: the boss of the 60120, from the inner side wall to where the web between the bosses begins
+
+def wall_rows(R, sp, faces):
+    for what, ax, (p1, p2), at, printed, src in PRINTED_WALLS.get(sp.skey if not sp.key.startswith("E") else sp.key, []):
+        def plane(want):
+            c = [f["centroid"][1 + ax] for f in faces if f.get("plane_normal") and abs(abs(f["plane_normal"][1 + ax]) - 1) < 1e-6
+                 and abs(f["centroid"][2 - ax] - at) < 3.0 and abs(f["centroid"][1 + ax] - want) < 0.7]
+            return min(c, key=lambda x: abs(x - want)) if c else None
+        a, b = plane(p1), plane(p2)
+        R.num(what, printed, None if a is None or b is None else abs(b - a), 0.005, src)
 
 def check(e, sc, out):
     sp = e.spec; s = sp.slot; B = e.code; L = e.length; src = sp.page
@@ -269,7 +311,8 @@ def check(e, sc, out):
             {"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": endpt}]}},
             {"command": "component.metadata", "params": {"component": B}},
             {"command": "document.metadata", "params": {}}] + [c for *_, c in pb] + [
-            {"command": "component.properties", "params": {"component": B}}]
+            {"command": "component.properties", "params": {"component": B}}] + (
+            [{"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": [x, 0.0, -16.0]}]}}] if sp.key == "60120" else [])
     r = run_measure(sc, cmds, out, slug(e.code))
     m = r[0]
     faces = r[1]["faces"] if isinstance(r[1], dict) else r[1][0]["faces"]
@@ -295,6 +338,9 @@ def check(e, sc, out):
     # slot depth: the planar floor face of the first top slot against the outer face (from model.faces)
     if sp.free:
         free_slot_rows(R, sp, faces)
+        wall_rows(R, sp, faces)
+        if sp.key == "60120":       # the flat web between two bosses is what they leave of the 38 between the inner side walls
+            R.num("boss length from the inner side wall", BOSS_60120, (38.0 - r[7 + len(pb)]["items"][0]["area_mm2"] / L) / 2, 0.005, "S41 p.2729 '10'")
     else:
         fp = pr.slot_point(sp, "T", sp.slots["T"][0], 0.0, s.depth)
         for side in pr.SIDES:
@@ -311,7 +357,7 @@ def check(e, sc, out):
         planes = {}
         for f in gv:
             n = f["plane_normal"]; planes.setdefault((round(n[1], 6), round(n[2], 6)), (n[1], n[2], n[1] * f["centroid"][1] + n[2] * f["centroid"][2]))
-        gsrc, gnote = ((f"{pr.GROOVE_SRC[sp.groove_sid][0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'", "printed depth and angle; the width follows") if sp.groove_angle
+        gsrc, gnote = ((f"{pr.groove_src(sp.key)[0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'", "printed depth and angle; the width follows") if sp.groove_angle
                        else (f"{src} drawing", "measured from the drawing, not printed"))
         R.eq("slot-floor center groove: two flank planes in the top slot" if sp.groove_angle else "slot-floor center groove: 45 degree planes in the top slot",
              2, len(planes), gsrc, gnote)
