@@ -40,6 +40,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.sth.flanged-shaft-support':
         # Economy codes and the printed types that are not modeled are read only so that they reach their refusal.
         return {p for p in prefixes if p in generator.module('support').MODELED}
+    if generator.id == 'misumi.clbu.bearing-spacer':
+        # The spacers for the outer ring are read only so that they reach their "not modeled" refusal.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
     if generator.id == 'misumi.sfa.stepped-shaft':
         # The precision types (modeled = 0) are read only to be refused.
         return prefixes - {r['key'] for r in read_csv(generator.dir / 'data/types.csv') if r['modeled'] != '1'}
