@@ -1,0 +1,106 @@
+format = "solidcraft-generator/2"
+id = "ring-groove"
+name = "MISUMI US shafts with retaining ring grooves"
+license = "CC0-1.0"
+model = "ring-groove.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SFAR", "SSFAR", "PSFAR", "PSSFAR", "RSFAR", "SFUR", "SSFUR", "PSFUR", "PSSFUR", "PSFGR", "PSSFGR"] }
+# Wider than the catalog on purpose: the code reader names the printed limit that a code breaks.
+size = { type = "int", min = 1, max = 999 }
+length = { type = "decimal", min = 0.1, max = 99999 }
+alts = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
+# A code with a missing hyphen: the digits up to the first hyphen, a tenth, and what follows. Read only to be refused.
+run = { type = "int", min = 1, max = 99999999 }
+tenth = { type = "int", min = 0, max = 9 }
+joined = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size}\-{length}[\-{alts}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{run}[\.{tenth}][\-{joined}]'
+
+[rows."3"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."4"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."5"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."6"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."8"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."10"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."12"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."13"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."15"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."16"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."18"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."20"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."25"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"
+
+[rows."30"]
+source = "S272"
+page = "2019 US p.272"
+status = "needs_review"
+note = "Nominal grooves; tolerances, chamfers and the rings are not modeled"

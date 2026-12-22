@@ -1,0 +1,29 @@
+key,family,tolerance,material,finish,modeled,page
+SFAH,H,g6,52100 bearing steel,none,1,250
+SSFAH,H,g6,440C stainless steel equivalent,none,1,250
+PSFAH,H,g6,52100 bearing steel,hard chrome,1,250
+PSSFAH,H,g6,440C stainless steel equivalent,hard chrome,1,250
+RSFAH,H,g6,52100 bearing steel,low temperature black chrome,1,250
+SFUH,H,h5,52100 bearing steel,none,1,250
+SSFUH,H,h5,440C stainless steel equivalent,none,1,250
+PSFUH,H,h5,52100 bearing steel,hard chrome,1,250
+PSSFUH,H,h5,440C stainless steel equivalent,hard chrome,1,250
+PSFGH,H,f8,1045 carbon steel equivalent,hard chrome,1,250
+PSSFGH,H,f8,304 stainless steel,hard chrome,1,250
+VFAH,H,g6,52100 bearing steel,none,0,250
+VSFAH,H,g6,440C stainless steel equivalent,none,0,250
+VPFAH,H,g6,52100 bearing steel,hard chrome,0,250
+VPSFAH,H,g6,440C stainless steel equivalent,hard chrome,0,250
+VRAH,H,g6,52100 bearing steel,low temperature black chrome,0,250
+VSRAH,H,g6,440C stainless steel equivalent,hard chrome,0,250
+SFAJ,J,g6,52100 bearing steel,none,1,250
+SSFAJ,J,g6,440C stainless steel equivalent,none,1,250
+PSFAJ,J,g6,52100 bearing steel,hard chrome,1,250
+PSSFAJ,J,g6,440C stainless steel equivalent,hard chrome,1,250
+RSFAJ,J,g6,52100 bearing steel,low temperature black chrome,1,250
+SFUJ,J,h5,52100 bearing steel,none,1,250
+SSFUJ,J,h5,440C stainless steel equivalent,none,1,250
+PSFUJ,J,h5,52100 bearing steel,hard chrome,1,250
+PSSFUJ,J,h5,440C stainless steel equivalent,hard chrome,1,250
+PSFGJ,J,f8,1045 carbon steel equivalent,hard chrome,1,250
+PSSFGJ,J,f8,304 stainless steel,hard chrome,1,250

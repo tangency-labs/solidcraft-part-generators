@@ -1,0 +1,8 @@
+name,applies_to,value,note,source,page,status
+ring_t_19,D up to 19,0.6,retaining ring thickness; the groove is as wide; half of it is the groove depth; twice it is the part of the ring inside the seat; four times it is the opening,S1,not printed (appearance only),approximate
+ring_t_32,D up to 32,1,retaining ring thickness; the groove is as wide; half of it is the groove depth; twice it is the part of the ring inside the seat; four times it is the opening,S1,not printed (appearance only),approximate
+ring_t_47,D up to 47,1.5,retaining ring thickness; the groove is as wide; half of it is the groove depth; twice it is the part of the ring inside the seat; four times it is the opening,S1,not printed (appearance only),approximate
+ring_t_62,D up to 62,2,retaining ring thickness; the groove is as wide; half of it is the groove depth; twice it is the part of the ring inside the seat; four times it is the opening,S1,not printed (appearance only),approximate
+na_gap,NA codes,5,free distance between the housing and the parts laid beside it,S1,not printed (appearance only),approximate
+bearing,all codes,plain ring,"each bearing is one plain ring d x D x B without balls, cage, shields, seals or edge radii",S1,not printed (appearance only),approximate
+tap_bottom,block-single and block-double,flat,the drawings show the drill running on below the thread without a dimension; the model ends at the threaded depth with a flat bottom,S1,not printed (appearance only),approximate
