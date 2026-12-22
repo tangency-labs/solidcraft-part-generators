@@ -19,7 +19,7 @@ concurrency:
 jobs:
   check:
     name: spec check (SC ${{ matrix.sc_ver }})
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404   # the nightly takes over 5 hours on 4 vCPU, close to the 6-hour limit
     strategy:
       fail-fast: false
       matrix:
@@ -77,7 +77,7 @@ jobs:
           if-no-files-found: warn   # none while the repository has no generators
   generated-files:
     name: generated files (committed tree)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -113,7 +113,7 @@ jobs:
     # WE 0.1.5 refuses the letter M after the accuracy code; a set inserted with it in 0.1.4 must still rebuild the same.
     # QH 0.1.8 refuses new QHR inserts; a QHR rail inserted with 0.1.7 must still open and rebuild the same.
     name: held part rebuild (SC 0.67.1)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
       SC_VER: "0.67.1"
       QH_016: 3cdb05a69706112c06f042b646fbc11c4b687444   # main with hiwin.qh.guideway 0.1.6

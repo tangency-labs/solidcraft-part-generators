@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   quick:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -72,7 +72,7 @@ jobs:
       - run: tools/workshop --check
       - run: tools/test-workshop
   models:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
       SC_VER: "0.57.0"
     steps:

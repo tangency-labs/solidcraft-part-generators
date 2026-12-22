@@ -15,7 +15,7 @@ on:
         default: "0.57.0"
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
       SC_VER: ${{ inputs.sc_ver }}
       CODES: ${{ inputs.codes }}
