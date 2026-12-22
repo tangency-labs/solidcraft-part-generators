@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from runtime import hyphen
 from runtime.table import read_csv, num
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -22,6 +23,10 @@ CODE = re.compile(r"^(" + "|".join(sorted(TYPES, key=len, reverse=True)) + r")(\
 # SolidCraft's template refuses a leading zero, so this reader does too. L in 0.1 mm steps is printed (p.854) but not modeled.
 TENTHS = re.compile(r"^(?:" + "|".join(sorted(TYPES, key=len, reverse=True)) + r")5-[1-9]\d*\.\d(?:-FC(?:0|[1-9]\d*)-G(?:0|[1-9]\d*))?$", re.I)
 PAGE = 854
+
+
+class NotPrinted(ValueError):
+    """The code is not written as the catalog prints it; one more hyphen may make it a real code."""
 
 
 @dataclass
@@ -51,11 +56,15 @@ class Shaft:
 def parse(code: str, **opts) -> Shaft:
     if opts:
         raise ValueError("MISUMI rotary shafts have no order options")
+    return hyphen.parse(code, read_code, NotPrinted)
+
+
+def read_code(code: str) -> Shaft:
     m = CODE.match(code.strip())
     if not m and TENTHS.match(code.strip()):
         raise ValueError(f"{code.strip().upper()}: lengths in 0.1 mm steps are not modeled, only whole millimeters (2019 US catalog p.{PAGE})")
     if not m:
-        raise ValueError(f"MISUMI rotary shaft: invalid code {code!r}; expected e.g. SFR5-60 or SFR5-60-FC1-G20")
+        raise NotPrinted(f"MISUMI rotary shaft: invalid code {code!r}; expected e.g. SFR5-60 or SFR5-60-FC1-G20")
     typ, size, length = m[1].upper(), m[2], int(m[3])
     fc = int(m[4]) if m[4] is not None else None
     g = int(m[5]) if m[5] is not None else None

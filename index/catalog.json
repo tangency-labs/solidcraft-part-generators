@@ -907,7 +907,7 @@
     }
    ],
    "path": "vendors/misumi/brg/ball-bearing",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49348f6e"
   },
   {
@@ -2313,13 +2313,13 @@
     }
    ],
    "path": "vendors/misumi/lmu/linear-bushing",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045b71ce2"
   },
   {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI US oil-free bushings",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2378,7 +2378,7 @@
   {
    "id": "misumi.scs.collar",
    "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2444,12 +2444,12 @@
    ],
    "path": "vendors/misumi/scs/collar",
    "level": "Checked",
-   "sources_hash": "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
+   "sources_hash": "sha256:6ba62c48a42a70010de396e73885e658f938c50d463cfcc7e67014b327d5e9da"
   },
   {
    "id": "misumi.sfj.shaft",
    "name": "MISUMI US precision linear shafts",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2684,13 +2684,13 @@
     }
    ],
    "path": "vendors/misumi/sfj/shaft",
-   "level": "Checked",
-   "sources_hash": "sha256:0fda1c4679ca992e9f00bf2163b9c30480a36b140f627f72c618f0766e9ddc23"
+   "level": "Reviewed",
+   "sources_hash": "sha256:507f9d5d28192478b35f12927fba21c5b285f2998c9a4616d41040b096953938"
   },
   {
    "id": "misumi.sfr.rotary-shaft",
    "name": "MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2776,13 +2776,13 @@
     }
    ],
    "path": "vendors/misumi/sfr/rotary-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:0fd9a3d468bb63ac5c6b25ca86c6c22daedee0bb7a39e8e649700be88f457c40"
   },
   {
    "id": "misumi.shf.shaft-holder",
    "name": "MISUMI shaft holders",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2878,8 +2878,8 @@
     }
    ],
    "path": "vendors/misumi/shf/shaft-holder",
-   "level": "Checked",
-   "sources_hash": "sha256:8c1d0972ff1129948cb408bf9a33996cd4f330ca35d24ec6635e7228895825f3"
+   "level": "Reviewed",
+   "sources_hash": "sha256:77c102e8e761dc1434ad23a94744901eb79a4d73450d2575ff1049b0cc18cbfb"
   },
   {
    "id": "misumi.sth.flanged-shaft-support",

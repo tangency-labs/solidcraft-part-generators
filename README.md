@@ -69,7 +69,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.1.0 | Checked | 190 | RGH, RGW, RGR |
 | [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.1.5 | Checked | 44 | WER, WEH, WEW |
 | [LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)](vendors/ldo/mgn/rail-set/) | ldo.mgn.rail-set | 0.1.0 | Checked | 13 | SLR, LDO |
-| [MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange](vendors/misumi/brg/ball-bearing/) | misumi.brg.ball-bearing | 0.1.0 | Checked | 15 | B, BR, FL, MFL |
+| [MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange](vendors/misumi/brg/ball-bearing/) | misumi.brg.ball-bearing | 0.1.0 | Reviewed | 15 | B, BR, FL, MFL |
 | [MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws](vendors/misumi/cb/cap-screw/) | misumi.cb.cap-screw | 0.1.1 | Checked | 68 | BCB, CB, FB, SFB, PACK-SFB |
 | [MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide](vendors/misumi/gbn/belt-2gt/) | misumi.gbn.belt-2gt | 0.1.1 | Checked | 10 | GBN |
 | [MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape](vendors/misumi/gpa/timing-pulley/) | misumi.gpa.timing-pulley | 0.1.1 | Checked | 84 | GPA |
@@ -79,12 +79,12 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.5.1 | Checked | 136 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
 | [MISUMI US straight and flanged linear bushings (draft)](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.1 | Checked | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |
 | [MISUMI hex nuts, flat washers and shim rings](vendors/misumi/lbnr/nut-washer-shim/) | misumi.lbnr.nut-washer-shim | 0.1.1 | Checked | 31 | PWF, SPWF, LBNR, SLBNR, KNTR, … |
-| [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.1 | Checked | 8 | LMU, LMUW |
-| [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.1 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
-| [MISUMI US slit, split counterbored and through-hole shaft collars](vendors/misumi/scs/collar/) | misumi.scs.collar | 0.1.1 | Checked | 200 | SCSG, PSCSG, SSCSG, SCSBN, PSCSBN, … |
-| [MISUMI US precision linear shafts](vendors/misumi/sfj/shaft/) | misumi.sfj.shaft | 0.1.0 | Checked | 196 | SFPG, SFPH, SSFPG, SSFPH, PSFPG, … |
-| [MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat](vendors/misumi/sfr/rotary-shaft/) | misumi.sfr.rotary-shaft | 0.1.1 | Checked | 65 | NSFMR, SFMR, PSFMR, SSFMR, NSFHR, … |
-| [MISUMI shaft holders](vendors/misumi/shf/shaft-holder/) | misumi.shf.shaft-holder | 0.1.0 | Checked | 89 | SHST, SHWT |
+| [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.1 | Reviewed | 8 | LMU, LMUW |
+| [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.2 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
+| [MISUMI US slit, split counterbored and through-hole shaft collars](vendors/misumi/scs/collar/) | misumi.scs.collar | 0.1.2 | Checked | 200 | SCSG, PSCSG, SSCSG, SCSBN, PSCSBN, … |
+| [MISUMI US precision linear shafts](vendors/misumi/sfj/shaft/) | misumi.sfj.shaft | 0.1.1 | Reviewed | 196 | SFPG, SFPH, SSFPG, SSFPH, PSFPG, … |
+| [MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat](vendors/misumi/sfr/rotary-shaft/) | misumi.sfr.rotary-shaft | 0.1.2 | Reviewed | 65 | NSFMR, SFMR, PSFMR, SSFMR, NSFHR, … |
+| [MISUMI shaft holders](vendors/misumi/shf/shaft-holder/) | misumi.shf.shaft-holder | 0.1.1 | Reviewed | 89 | SHST, SHWT |
 | [MISUMI US flanged shaft supports](vendors/misumi/sth/flanged-shaft-support/) | misumi.sth.flanged-shaft-support | 0.1.1 | Reviewed | 113 | STHRB, STHRBL, STHR, STHRL, SSTHR, … |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.0 | Checked | 11 | GE |
 
@@ -129,7 +129,7 @@ Every design template must yield non-empty ordering-code prefixes: SolidCraft up
 For a leading choice, list the types the design draws first, within the first 64 prefixes. No other generator's design may
 read your codes (`tests/test_code_ownership.py`). Use US spelling in user-visible text. Run the light checks in
 [Before you push](CONTRIBUTING.md#before-you-push); the spec check runs on GitHub in `generator.yml`, nightly or by hand, on
-SolidCraft 0.55.0, 0.57.0 and 0.67.1.
+SolidCraft 0.55.0, 0.57.0 and 0.69.1.
 
 ## Parts-library release
 

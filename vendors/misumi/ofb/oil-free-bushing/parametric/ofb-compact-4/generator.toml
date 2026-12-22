@@ -8,10 +8,13 @@ model = "ofb-compact-4.sc"
 part_type = { type = "choice", values = ["SHTNZ", "MPTNZ", "MPTNP"] }
 size_code = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9]" }
 length = { type = "int", min = 1, max = 200 }
+joined = { type = "text", min = 2, max = 7, escape = "[A-Za-z0-9]" }
 
 [[template]]
 pattern = '{part_type}{size_code}\-{length}'
 
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
 
 [rows."SHTNZ16"]
 source = "S450"

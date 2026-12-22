@@ -53,5 +53,7 @@ variants GPB, GPK, GPT, GPM and GPP and all alterations. The 2019 US catalog is 
 its current product pages are script-rendered without table text.
 
 - **0.1.1, changed:** a bore with a leading zero (`GPA20GT2060-A-H05`) is refused by the checker as SolidCraft already refused it.
+- **0.1.2, changed:** a code that lacks one hyphen is refused with the code it stands for (`GPA20GT2060A-H5: did you mean GPA20GT2060-A-H5?`), in the same
+  words from SolidCraft and the checker. No accepted code changed.
 
 Not made, endorsed or checked by MISUMI.

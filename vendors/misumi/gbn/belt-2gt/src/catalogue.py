@@ -13,12 +13,17 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from runtime import hyphen
 from runtime.table import read_csv, num
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 BELTS = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "belts.csv")}
 WIDTHS = {r["code"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "widths.csv")}
 CODE = re.compile(r"^GBN([1-9]\d*)-2GT-(\d+)$", re.I)
+
+
+class NotPrinted(ValueError):
+    """The code is not written as the catalog prints it; one more hyphen may make it a real code."""
 
 
 @dataclass
@@ -38,9 +43,13 @@ class Belt:
 def parse(code: str, **opts) -> Belt:
     if opts:
         raise ValueError("MISUMI GBN belts have no order options")
+    return hyphen.parse(code, read_code, NotPrinted)
+
+
+def read_code(code: str) -> Belt:
     m = CODE.match(code.strip())
     if not m:
-        raise ValueError(f"MISUMI GBN 2GT belt: invalid code {code!r}; expected e.g. GBN188-2GT-60 "
+        raise NotPrinted(f"MISUMI GBN 2GT belt: invalid code {code!r}; expected e.g. GBN188-2GT-60 "
                          "(circumferential length in mm, 2GT, width code 40, 60 or 90)")
     length, wc = int(m[1]), m[2]
     belt = BELTS["2GT"]

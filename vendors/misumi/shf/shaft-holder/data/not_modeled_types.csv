@@ -60,6 +60,6 @@ SHPTBN,S308_SIDE,309,needs_review
 SHPTMN,S308_SIDE,309,needs_review
 SHPTSN,S308_SIDE,309,needs_review
 SHPTAN,S308_SIDE,309,needs_review
-SHSTBCL,S312,313,needs_review
-SHSTMCL,S312,313,needs_review
-SHSTSCL,S312,313,needs_review
+SHSTBCL,S312,312,needs_review
+SHSTMCL,S312,312,needs_review
+SHSTSCL,S312,312,needs_review

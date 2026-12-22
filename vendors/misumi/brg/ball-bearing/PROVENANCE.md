@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -44,26 +44,26 @@ Sources hash: `sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.67.1: 106 of 106 dimension rows match, over 15 codes.
+   - SolidCraft 0.69.1: 106 of 106 dimension rows match, over 15 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `B682ZZ` | - | 6/6 | `checks/0.67.1/B682ZZ.txt` |
-   | `B675ZZ` | - | 6/6 | `checks/0.67.1/B675ZZ.txt` |
-   | `B638ZZ` | - | 6/6 | `checks/0.67.1/B638ZZ.txt` |
-   | `B625ZZ` | - | 6/6 | `checks/0.67.1/B625ZZ.txt` |
-   | `BR52ZZ` | - | 6/6 | `checks/0.67.1/BR52ZZ.txt` |
-   | `BR104ZZ` | - | 6/6 | `checks/0.67.1/BR104ZZ.txt` |
-   | `BR148ZZ` | - | 6/6 | `checks/0.67.1/BR148ZZ.txt` |
-   | `FL682ZZ` | - | 8/8 | `checks/0.67.1/FL682ZZ.txt` |
-   | `FL606ZZ` | - | 8/8 | `checks/0.67.1/FL606ZZ.txt` |
-   | `FL6905ZZ` | - | 8/8 | `checks/0.67.1/FL6905ZZ.txt` |
-   | `FL695ZZ` | - | 8/8 | `checks/0.67.1/FL695ZZ.txt` |
-   | `FL623ZZ` | - | 8/8 | `checks/0.67.1/FL623ZZ.txt` |
-   | `MFL104ZZ` | - | 8/8 | `checks/0.67.1/MFL104ZZ.txt` |
-   | `MFL126ZZ` | - | 8/8 | `checks/0.67.1/MFL126ZZ.txt` |
-   | `MFL148ZZ` | - | 8/8 | `checks/0.67.1/MFL148ZZ.txt` |
+   | `B682ZZ` | - | 6/6 | `checks/0.69.1/B682ZZ.txt` |
+   | `B675ZZ` | - | 6/6 | `checks/0.69.1/B675ZZ.txt` |
+   | `B638ZZ` | - | 6/6 | `checks/0.69.1/B638ZZ.txt` |
+   | `B625ZZ` | - | 6/6 | `checks/0.69.1/B625ZZ.txt` |
+   | `BR52ZZ` | - | 6/6 | `checks/0.69.1/BR52ZZ.txt` |
+   | `BR104ZZ` | - | 6/6 | `checks/0.69.1/BR104ZZ.txt` |
+   | `BR148ZZ` | - | 6/6 | `checks/0.69.1/BR148ZZ.txt` |
+   | `FL682ZZ` | - | 8/8 | `checks/0.69.1/FL682ZZ.txt` |
+   | `FL606ZZ` | - | 8/8 | `checks/0.69.1/FL606ZZ.txt` |
+   | `FL6905ZZ` | - | 8/8 | `checks/0.69.1/FL6905ZZ.txt` |
+   | `FL695ZZ` | - | 8/8 | `checks/0.69.1/FL695ZZ.txt` |
+   | `FL623ZZ` | - | 8/8 | `checks/0.69.1/FL623ZZ.txt` |
+   | `MFL104ZZ` | - | 8/8 | `checks/0.69.1/MFL104ZZ.txt` |
+   | `MFL126ZZ` | - | 8/8 | `checks/0.69.1/MFL126ZZ.txt` |
+   | `MFL148ZZ` | - | 8/8 | `checks/0.69.1/MFL148ZZ.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 5.
 

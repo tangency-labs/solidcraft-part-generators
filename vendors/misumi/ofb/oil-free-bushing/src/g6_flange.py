@@ -8,12 +8,12 @@ with (Path(__file__).resolve().parent.parent / 'data/g6-flange-sizes.csv').open(
 
 
 def catalogue(code):
-    from .refusals import refuse_economy
+    from .refusals import NotPrinted, refuse_economy
     normal = code.strip().upper()
     refuse_economy(normal)
     match = re.fullmatch(r'(MPTP|MPTNP)([0-9][0-9A-Z]*)-([1-9][0-9]*)', normal)
     if not match:
-        raise ValueError('expected MPTP or MPTNP<size>-<L>; no alterations listed on 2019 US p.447')
+        raise NotPrinted('expected MPTP or MPTNP<size>-<L>; no alterations listed on 2019 US p.447')
     kind, size, length = match.groups()
     row = SIZES.get((kind, size))
     if row is None:

@@ -93,3 +93,6 @@ PACK-SFB2-6
 !SFB4-6  # SFB4-6: 6 mm is not a listed length (2019 US catalog p.2390); listed: 8, 10, 12, 15, 20, 25, 30
 !PACK-SFB3-6  # PACK-SFB3: not offered here; this generator models PACK-SFB in M2 (2019 US catalog p.2390)
 !PACK-SFB2-8  # PACK-SFB2-8: 8 mm is not a listed length (2019 US catalog p.2390); listed: 4, 5, 6
+!CB312  # CB312: did you mean CB3-12?
+!PACK-SFB26  # PACK-SFB26: did you mean PACK-SFB2-6?
+!PACKSFB2-6  # PACKSFB2-6: did you mean PACK-SFB2-6?

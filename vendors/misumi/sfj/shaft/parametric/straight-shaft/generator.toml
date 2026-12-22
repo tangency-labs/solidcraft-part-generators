@@ -16,6 +16,10 @@ other_type = { type = "choice", values = ["VFJT", "VSFJT", "VPFJT", "VPSFJT", "V
 other = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9.-]" }
 economy = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9.-]" }
 economy_c = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9.-]" }
+# A code with a missing hyphen: the digits up to the first hyphen, a tenth, and what follows. Read only to be refused.
+run = { type = "int", min = 1, max = 99999999 }
+tenth = { type = "int", min = 0, max = 9 }
+joined = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
 
 [[template]]
 pattern = '{part_type}{size}\-{length}[\-{alts}]'
@@ -29,6 +33,8 @@ pattern = 'E\-{economy}'
 [[template]]
 pattern = 'C\-{economy_c}'
 
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{run}[\.{tenth}][\-{joined}]'
 
 [rows."3"]
 source = "S202"

@@ -1,0 +1,25 @@
+== PSFUW10-100-M5-N4
+PASS      one closed shaft                          spec         1  got          1           [S1208 p.208]
+PASS      Y diameter                                spec        10  got    10.0000  +-0.002  [S1208 p.208] Nominal model
+PASS      Z diameter                                spec        10  got    10.0000  +-0.002  [S1208 p.208]
+PASS      stock datum X                             spec         0  got     0.0000  +-0.002  [Recipe convention: D portion starts at X=0, axis on Y=Z=0]
+PASS      stock datum Y                             spec        -5  got    -5.0000  +-0.002  [Recipe convention: D portion starts at X=0, axis on Y=Z=0]
+PASS      stock datum Z                             spec        -5  got    -5.0000  +-0.002  [Recipe convention: D portion starts at X=0, axis on Y=Z=0]
+PASS      L nominal geometry                        spec       100  got   100.0000  +-0.002  [S1208 p.208]
+GAP       general L tolerance                       spec       100  got   100.0000           [S1208 p.208 referring to p.198] DECLARED GAP: General tolerance page is outside the supplied source set.
+GAP       D h5 lower limit                          spec     9.994  got    10.0000           [S1208 p.208] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+GAP       D h5 upper limit                          spec        10  got    10.0000           [S1208 p.208] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+GAP       end chamfer C maximum                     spec       0.5  got     0.0000           [S1208 p.208] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
+PASS      left M5 pilot bore diameter (tap drill)   spec       4.2  got     4.2000  +-0.002  [S2409 p.2409 coarse pitch] Derived: nominal diameter minus pitch, as a drill size; the pilot diameter is not printed.
+GAP       left M5 pilot bore depth and point        spec      12.5  got    12.5000           [S1208 p.208] DECLARED GAP: Depth is not dimensioned; drill point is modeled flat. Appearance only.
+PASS      left M5 thread present                    spec         1  got          1           [S1208 p.208]
+PASS      left M5 effective thread length M x 2     spec        10  got    10.0000  +-0.01   [S1208 p.208]
+PASS      left M5 thread at end face                spec         0  got     0.0000  +-0.01   [S1208 p.208] The effective thread starts at the tapped end face shown in the drawing.
+PASS      right N4 pilot bore diameter (tap drill)  spec       3.3  got     3.3000  +-0.002  [S2409 p.2409 coarse pitch] Derived: nominal diameter minus pitch, as a drill size; the pilot diameter is not printed.
+GAP       right N4 pilot bore depth and point       spec        10  got    10.0000           [S1208 p.208] DECLARED GAP: Depth is not dimensioned; drill point is modeled flat. Appearance only.
+PASS      right N4 thread present                   spec         1  got          1           [S1208 p.208]
+PASS      right N4 effective thread length M x 2    spec         8  got     8.0000  +-0.01   [S1208 p.208]
+PASS      right N4 thread at end face               spec       100  got   100.0000  +-0.01   [S1208 p.208] The effective thread starts at the tapped end face shown in the drawing.
+PASS      thread feature count                      spec         2  got          2           [S1208 p.208]
+PASS      nominal tapped shaft volume               spec      7595  got  7595.2715  +-0.00759527 [Derived from the printed D, L, W, l1] Numerical integration allowance 1 ppm; chamfers omitted, thread cosmetic.
+17/17 passed, 6 declared gaps (GAP rows: shown, not counted)
