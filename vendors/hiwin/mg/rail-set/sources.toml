@@ -233,3 +233,12 @@ source_text = "S4 p.89 end views, hexagon across flats; values in `data/mgw_draw
 page = "89"
 status = "measured"
 note = "Measured from the drawing; not a printed dimension. Drawn as a cylinder; its projection G is printed."
+
+[[dimension]]
+id = 57
+item = "Omitted one-sided block detail"
+value = "MGN left-side wall groove, viewed from the front end, is omitted. The p.88 shared MGN7/9/12 view measures about 0.18 x 0.57, 0.21 x 0.66 and 0.28 x 0.90 mm (depth x height) when scaled to each printed W; these are alternative scales of one drawing, not three independently drawn sizes. The separate MGN15 view measures about 0.20 x 0.80 mm. Measured from the drawing; not printed dimensions."
+source = ["S4"]
+page = "88: dimension drawing"
+status = "measured"
+note = "Shared view: groove depth 0.497 pt, height 1.603 pt, full block width 48.226 pt; scale by W = 17, 20, 27 mm respectively. MGN15: depth 0.483 pt, height 1.829 pt, scale 2.361 pt/mm from H - H1 = 12 mm over 28.34 pt. Round to 0.01 mm; half-stroke uncertainty about 0.08/0.10/0.13 mm for the shared view and 0.10 mm for MGN15. Omitted from released geometry."

@@ -1074,3 +1074,16 @@ class DrawingNotes(unittest.TestCase):
         block = mg.BLOCKS[('15', 'C')]
         scale = 28.34/(block['H'] - block['H1'])
         self.assertAlmostEqual(float(self.rows()[46]['value'].split()[0]), 9.545/scale, places=2)
+
+
+class OmittedSideDetailTests(unittest.TestCase):
+    def test_measured_omission_is_disclosed(self):
+        import tomllib
+        manifest = tomllib.loads((GEN / 'generator.toml').read_text())
+        limits = ' '.join(manifest['guarantee']['not_guaranteed'])
+        readme = (GEN / 'README.md').read_text()
+        for term in ['p.88', 'left-side wall groove', '0.18 x 0.57', '0.21 x 0.66', '0.28 x 0.90', '0.20 x 0.80']:
+            with self.subTest(term=term):
+                self.assertIn(term, limits)
+                self.assertIn(term, readme)
+        self.assertIn('not printed dimensions', limits)

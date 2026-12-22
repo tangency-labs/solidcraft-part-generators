@@ -92,3 +92,12 @@ MGN block (p.88) is not modeled: the released shape is unchanged. MGN2 and MGN3,
 also listed in the p.88 table, are not part of this version.
 
 This draft is not Checked. CI must generate the versioned checks and preview.
+
+## Omitted side details
+
+MGN left-side wall groove, viewed from the front end, is omitted. The p.88 shared MGN7/9/12 view measures about 0.18 x 0.57, 0.21 x 0.66 and 0.28 x 0.90 mm (depth x height) when scaled to each printed W; these are alternative scales of one drawing, not three independently drawn sizes. The separate MGN15 view measures about 0.20 x 0.80 mm. Measured from the drawing; not printed dimensions.
+
+These small asymmetric features may help distinguish the two sides, but the dimension page
+does not identify them as reference-side marks. For mounting, p.16 section 1-11-5
+identifies the block datum as the smooth ground surface D and the rail datum as
+the side indicated by the arrow on the rail top. Do not select a datum from these omissions alone.

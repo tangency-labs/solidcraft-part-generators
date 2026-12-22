@@ -21,7 +21,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S4 | HIWIN "Linear Guideways" catalog, form G99TE24-2410 (c) 2024, MG Series chapter 2-4 (hiwin.com, HIWIN-Linear-Guideway-Catalog-1.pdf, 245 PDF pages) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | printed page numbers (PDF page = printed + 3): p.76 (2-4-2 construction), p.78 (2-4-10 model number), p.85 (2-4-17, Table 2-4-15), p.82 (Table 2-4-9 bolt caps), p.88 2-4-19 dimension tables MGN-C / MGN-H (incl. L Max, G, Gn, H2), p.79 (Table 2-4-1), p.81 (Table 2-4-6), p.89 2-4-19 (2) MGW-C / MGW-H |
 
-22 cited rows (2 approximate, 2 derived, 10 labelled, 3 measured, 5 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+23 cited rows (2 approximate, 2 derived, 10 labelled, 4 measured, 5 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -47,6 +47,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 54 | MGW side groove in the left wall of the steel body, seen from the front end | radius 0.4 mm, depth 0.2 mm; center above the rail base 5.2 mm (MGW9), 11.7 mm (MGW15) | S4 | 89 | measured |
 | 55 | MGW end cap outline inside the steel body: sides, top, bottom | MGW2 and MGW3 0.05, 0.1, 0.05; MGW9 0.25, 0.3, 0.1; MGW14 0.5, 0.5, 0; MGW15 0.5, 0.5, 0.1 mm | S4 | 89 | measured |
 | 56 | MGW14 and MGW15 grease nipple width | 4 mm | S4 | 89 | measured |
+| 57 | Omitted one-sided block detail | MGN left-side wall groove, viewed from the front end, is omitted. The p.88 shared MGN7/9/12 view measures about 0.18 x 0.57, 0.21 x 0.66 and 0.28 x 0.90 mm (depth x height) when scaled to each printed W; these are alternative scales of one drawing, not three independently drawn sizes. The separate MGN15 view measures about 0.20 x 0.80 mm. Measured from the drawing; not printed dimensions. | S4 | 88: dimension drawing | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -58,7 +59,7 @@ Data tables (every row cites a source id and page):
 - `data/mgw_rails.csv`: 7 rows
 - `data/rails.csv`: 4 rows
 
-Sources hash: `sha256:8b07dce186492f162d10f49fa4a1d5a2c3915899348b7b1d1012bdbb72ffc1e1` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b04a7de97964b04d437e1e60f3c5293790c96dc0d2abd1ca36f19971ce9aa0d0` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -97,13 +98,14 @@ Sources hash: `sha256:8b07dce186492f162d10f49fa4a1d5a2c3915899348b7b1d1012bdbb72
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 35.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (11 rows agree, 2 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 48, 49, 50, 51, 52, 53, 54, 55, 56.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (11 rows agree, 2 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 48, 49, 50, 51, 52, 53, 54, 55, 56, 57.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
+- MGN left-side wall groove, viewed from the front end, is omitted. The p.88 shared MGN7/9/12 view measures about 0.18 x 0.57, 0.21 x 0.66 and 0.28 x 0.90 mm (depth x height) when scaled to each printed W; these are alternative scales of one drawing, not three independently drawn sizes. The separate MGN15 view measures about 0.20 x 0.80 mm. Measured from the drawing; not printed dimensions.
 - Awaiting CI geometry and proof validation; not Checked.
 - Ball raceways, chamfers, screws, seal detail and recirculation are not modeled.
 - Seal lip cross sections and the end region cross sections are appearance, approximate; the symmetric split of L Max over both ends is derived.
@@ -127,7 +129,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.mg.rail-set",
   "version": "0.2.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:8b07dce186492f162d10f49fa4a1d5a2c3915899348b7b1d1012bdbb72ffc1e1"
+  "sources_hash": "sha256:b04a7de97964b04d437e1e60f3c5293790c96dc0d2abd1ca36f19971ce9aa0d0"
 }
 ```
 
