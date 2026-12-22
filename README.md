@@ -60,7 +60,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 |------|----|---------|-------|-------------|------------------------|
 | [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.8 | Checked | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
 | [HIWIN CRG roller guideway: rail, block or rail with blocks](vendors/hiwin/crg/guideway/) | hiwin.crg.guideway | 0.1.0 | Checked | 168 | CRGH, CRGL, CRGW, CRGR |
-| [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.1.1 | Checked | 22 | EGH, EGW, EGR |
+| [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.2.0 | Checked | 22 | EGH, EGW, EGR |
 | [HIWIN HG heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/hg/guideway/) | hiwin.hg.guideway | 0.1.1 | Checked | 98 | HGH, HGL, HGW, HGR |
 | [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.1.7 | Checked | 10 | MGN7, MGN9, MGN12, MGN15 |
 | [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.1.1 | Checked | 185 | QEH, QEW |

@@ -137,7 +137,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.1.1",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -237,7 +237,7 @@
    ],
    "path": "vendors/hiwin/eg/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:d6523d5768b52a9addb9800ebfbf90f85b74de6f1cbd4fb7b0f21a294fd46d84"
+   "sources_hash": "sha256:1bcadf99ac5345e200491650108acba5625dca4d5d30c3dae9ec6422b3a2f36b"
   },
   {
    "id": "hiwin.hg.guideway",
