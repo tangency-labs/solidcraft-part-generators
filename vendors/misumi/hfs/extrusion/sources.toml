@@ -26,7 +26,7 @@ id = "S3"
 catalogue = "MISUMI FA catalogue, \"Fastening Location Wrench Access Hole Alterations\""
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_759.pdf"
 sha256 = "98b6215d9d84d8892a35757dcff462166be813f6bfa400d4a2291443d8c87cf2"
-pages = "2-759 (hole position and size table, code method), 2-760 (FL/FR)"
+pages = "2-759 (hole position and size table, code method, 5 series availability), 2-760 (6 and 8 series availability, FL/FR)"
 
 [[source]]
 id = "S5"

@@ -28,6 +28,46 @@ def facing(sp, off):
     assert -off in sp.slots["B"], f"no bottom slot faces the top slot at {off}"
     return -off
 
+def on_shaft(thread):
+    """The thread with start and end as X positions on the extrusion, from its left end, whichever way its axis points.
+
+    SolidCraft counts both along the thread's axis from its axis point, so a tap in the wrong end can carry the numbers of a right one."""
+    axis, at = thread.get("axis"), thread.get("axis_point")
+    if axis is None or at is None:
+        return thread
+    start, end = sorted(at[0] + axis[0] * thread[key] for key in ("start", "end"))
+    return dict(thread, start=start, end=end)
+
+
+def side_hole_rows(R, e, faces):
+    """What the wrench rows do not look at: a hole nobody asked for, one off the section's center line, and one drilled through one wall only."""
+    sp = e.spec
+    holes = [f for f in faces if f.get("cylinder") and abs(abs(f["cylinder"]["axis"][0]) - 1) > 1e-6]
+    asked = []                                                 # (drill direction as an index into x, y, z; position along x)
+    for side in e.wrench:
+        orient = e.wrench[side]["orient"]
+        for name, k in (("H", 1), ("V", 2)):
+            if orient not in (name, "P"):
+                continue
+            xs = ext.wrench_positions(e, side)
+            asked += [(k, x) for x in xs]
+            label = f"wrench {side}" if orient != "P" else f"wrench {side} {'horizontal' if name == 'H' else 'vertical'}"
+            mine = [f for f in holes if abs(abs(f["cylinder"]["axis"][k]) - 1) < 1e-6
+                    and (f["cylinder"]["origin"][0] < e.length / 2 if side == "L" else f["cylinder"]["origin"][0] > e.length / 2)]
+            off = [abs(f["cylinder"]["origin"][3 - k]) for f in mine]
+            R.num(f"{label}: distance off the center line", 0, max(off) if off else None, 0.005, "S3 p.759 drawings")
+            # the slot lips are the only walls beyond the slot floor, so a hole through both sides has wall faces out there on both
+            floor = sp.extent[k - 1] / 2 - sp.slot.depth
+            through = 0
+            for x in xs:
+                at = [f["centroid"][k] for f in mine if abs(f["cylinder"]["origin"][0] - x) < 0.005 and f.get("centroid")]
+                through += bool(at) and min(at) < -floor and max(at) > floor
+            R.eq(f"{label}: holes through both walls", len(xs), through, "S3 p.759 drawings")
+    extra = {(tuple(round(abs(v), 3) for v in f["cylinder"]["axis"]), round(f["cylinder"]["origin"][0], 3)) for f in holes
+             if not any(abs(abs(f["cylinder"]["axis"][k]) - 1) < 1e-6 and abs(f["cylinder"]["origin"][0] - x) < 0.005 for k, x in asked)}
+    R.eq("side holes: none besides the requested wrench holes", 0, len(extra), "S3 p.759")
+
+
 def _dist(B, p, q):
     return {"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": p}, {"type": "face", "body": B, "point": q}]}}
 
@@ -445,7 +485,7 @@ def check(e, sc, out):
     r = run_measure(sc, cmds, out, slug(e.code))
     m = r[0]
     faces = r[1]["faces"] if isinstance(r[1], dict) else r[1][0]["faces"]
-    th = r[2]["threads"]
+    th = [on_shaft(t) for t in r[2]["threads"]]
     endface = r[3]["items"][0]["area_mm2"]
     cm, dm = r[4], r[5]
     R = Rows()
@@ -618,12 +658,17 @@ def check(e, sc, out):
         arcs = [pr.tap_arcs(sp, b) for b in tapped]                  # the lobed bore is four arcs between its lobes or notches, one thread feature on each
         R.eq(f"tap {side}: {thread} threads present", sum(arcs), len(sel), "S2 p.757",
              f"{len(tapped)} tapped hole(s) per end" + (f", {max(arcs)} thread features on the arcs of each bore" if max(arcs) > 1 else ""))
+        for (bx, by, _), n in zip(tapped, arcs):
+            here = [t for t in sel if t.get("axis_point") is not None and math.dist(t["axis_point"][1:3], (bx, by)) < 0.01]
+            R.eq(f"tap {side}: {thread} on the bore at ({bx:g}, {by:g})", n, len(here), "S2 p.757")
         if sel:
             lens = [t["end"] - t["start"] for t in sel]
             if side in e.wrench:
                 R.true(f"tap {side}: depth <= {depth:g} (wrench hole interrupts)", max(lens) <= depth + 0.01, "S2 p.757", f"{max(lens):.2f}")
             else:
                 R.num(f"tap {side}: depth", depth, max(lens), 0.01, f"S2 p.757 '{thread} Depth {depth:g}'")
+    R.eq("threads: none besides the requested end taps", len(e.end_tap) * sum(pr.tap_arcs(sp, b) for b in tapped), len(th), "S2 p.757")
+    side_hole_rows(R, e, faces)
     for side in e.wrench:
         xs = ext.wrench_positions(e, side)
         d = e.wrench_d
