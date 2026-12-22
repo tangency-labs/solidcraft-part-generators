@@ -1,0 +1,120 @@
+format = "solidcraft-generator/2"
+id = "set-flat-shaft"
+name = "MISUMI US single-location set screw flat shafts"
+license = "CC0-1.0"
+model = "set-flat-shaft.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SFJ", "SSFJ", "PSFJ", "PSSFJ", "SFU", "SSFU", "PSFU", "PSSFU", "RSFJ"] }
+size = { type = "int", min = 3, max = 50 }
+length = { type = "decimal", min = 1, max = 1500 }
+# US pp.203-211: one LKC plus the modeled flat tokens, each at most once.
+# Positions are at most 1500 mm; flat lengths are at most 3D (150 mm).
+# The code reader enforces token grammar, exclusions and spacing.
+alts = { type = "text", min = 1, max = 15, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size}-{length}[-{alts}]'
+
+[rows."6"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."8"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."10"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."12"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."13"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."15"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."16"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."18"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."20"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."25"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."30"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."35"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."40"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."50"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+
+[rows."3"]
+source = "S203"
+page = "203"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."4"]
+source = "S203"
+page = "203"
+status = "needs_review"
+note = "End chamfers not modeled"
+
+[rows."5"]
+source = "S203"
+page = "203"
+status = "needs_review"
+note = "End chamfers not modeled"

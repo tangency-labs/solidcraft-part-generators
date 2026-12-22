@@ -1,0 +1,33 @@
+== PSFPU20-100-F12-P12-M6-SC0
+PASS      one closed shaft                          spec         1  got          1           [S1248 p.248]
+PASS      Y diameter                                spec        20  got    20.0000  +-0.002  [S1248 p.248] Nominal model
+PASS      Z diameter                                spec        20  got    20.0000  +-0.002  [S1248 p.248]
+PASS      stock datum X                             spec       -12  got   -12.0000  +-0.002  [Recipe convention: D portion starts at X=0, axis on Y=Z=0]
+PASS      stock datum Y                             spec       -10  got   -10.0000  +-0.002  [Recipe convention: D portion starts at X=0, axis on Y=Z=0]
+PASS      stock datum Z                             spec       -10  got   -10.0000  +-0.002  [Recipe convention: D portion starts at X=0, axis on Y=Z=0]
+PASS      (Y) overall length                        spec       112  got   112.0000  +-0.002  [S1248 p.248] Derived nominal envelope F + L + T; LKC changes manufacturing tolerance only.
+PASS      F step length                             spec        12  got    12.0000  +-0.002  [S1248 p.248]
+PASS      P left step diameter                      spec        12  got    12.0000  +-0.002  [S1248 p.248] Exterior cylindrical face area divided by pi times the independently measured step length.
+GAP       P g6 tolerance                            spec        12  got    12.0000           [S1248 p.248] DECLARED GAP: The drawing specifies P g6; nominal geometry does not verify a manufacturing tolerance.
+GAP       R step relief maximum                     spec       0.3  got     0.0000           [S1248 p.248] DECLARED GAP: Only an upper bound is printed; the step corner is modeled sharp.
+GAP       step concentricity tolerance              spec       0.1  got          -           [S1248 p.248 standard type drawing] DECLARED GAP: Manufacturing tolerance is not modeled; nominal geometry does not verify it. LKC changes length tolerance only; precision V types are outside scope.
+GAP       step perpendicularity tolerance           spec       0.2  got          -           [S1248 p.248 standard type drawing] DECLARED GAP: Manufacturing tolerance is not modeled; nominal geometry does not verify it. LKC changes length tolerance only; precision V types are outside scope.
+PASS      L nominal geometry                        spec       100  got   100.0000  +-0.002  [S1248 p.248]
+GAP       general L tolerance                       spec       100  got   100.0000           [S1248 p.248 referring to p.198] DECLARED GAP: General tolerance page is outside the supplied source set.
+GAP       D h5 lower limit                          spec     19.99  got    20.0000           [S1248 p.248] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+GAP       D h5 upper limit                          spec        20  got    20.0000           [S1248 p.248] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+GAP       end chamfer C maximum                     spec         1  got     0.0000           [S1248 p.248] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
+PASS      left M6 pilot bore diameter (tap drill)   spec         5  got     5.0000  +-0.002  [S261 ISO 261 coarse pitch] Derived: nominal diameter minus pitch.
+GAP       left M6 pilot bore depth and point        spec        15  got    15.0000           [S1248 p.248] DECLARED GAP: Depth is not dimensioned; drill point is modeled flat. Appearance only.
+PASS      left M6 thread present                    spec         1  got          1           [S1248 p.248]
+PASS      left M6 effective thread length M x 2     spec        12  got    12.0000  +-0.01   [S1248 p.248]
+PASS      left M6 thread at end face                spec       -12  got   -12.0000  +-0.01   [S1248 p.248] The effective thread starts at the tapped end face shown in the drawing.
+PASS      thread feature count                      spec         1  got          1           [S1248 p.248]
+PASS      SC wrench width W                         spec        17  got    17.0000  +-0.002  [S1248 p.248 wrench flats table]
+PASS      SC axial length l1 (flat face area)       spec     105.4  got   105.3565  +-0.0105357 [S1248 p.248 wrench flats table] Area of one flat = chord x l1.
+PASS      SC axial length l1                        spec        10  got    10.0000  +-0.002  [S1248 p.248 wrench flats table] Measured flat face area divided by chord width.
+PASS      SC positive Z individual axial length l1  spec        10  got    10.0000  +-0.002  [S1248 p.248 wrench flats table] Each flat face area divided by chord width; W measured separately.
+PASS      SC negative Z individual axial length l1  spec        10  got    10.0000  +-0.002  [S1248 p.248 wrench flats table] Each flat face area divided by chord width; W measured separately.
+GAP       SC axial position                         spec         0  got     0.0000           [S1248 p.248] DECLARED GAP: SC=0 leaves no shoulder to measure from; the volume and face area rows still apply.
+PASS      nominal tapped shaft volume               spec 3.226e+04  got 32264.4788  +-0.0322645 [Derived from the printed D, L, W, l1] Numerical integration allowance 1 ppm; chamfers omitted, thread cosmetic.
+21/21 passed, 10 declared gaps (GAP rows: shown, not counted)

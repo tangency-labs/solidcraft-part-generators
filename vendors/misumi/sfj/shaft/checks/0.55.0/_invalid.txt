@@ -1,0 +1,60 @@
+E-PSFG16-250-FC20-A10	`E-PSFG16-250-FC20-A10` is not a MISUMI US stepped-end shafts ordering code
+E-PSFJ3-10	`E-PSFJ3-10` is not a MISUMI US stepped-end shafts ordering code
+E-PSFJ6-20	`E-PSFJ6-20` is not a MISUMI US stepped-end shafts ordering code
+E-PSFJT12-60-M6	`E-PSFJT12-60-M6` is not a MISUMI US stepped-end shafts ordering code
+E-PSFJT50-200-M30	`E-PSFJT50-200-M30` is not a MISUMI US stepped-end shafts ordering code
+E-PSSFJ30-500-WFC40-A10-E20-LKC	`E-PSSFJ30-500-WFC40-A10-E20-LKC` is not a MISUMI US stepped-end shafts ordering code
+E-SFJ20-300-SC5	`E-SFJ20-300-SC5` is not a MISUMI US stepped-end shafts ordering code
+E-SSFJ10-123.4-LKC-WSC12-X8	`E-SSFJ10-123.4-LKC-WSC12-X8` is not a MISUMI US stepped-end shafts ordering code
+E-PSFJC6-40-M3-SC0	`E-PSFJC6-40-M3-SC0` is not a MISUMI US stepped-end shafts ordering code
+E-SFJC20-300-M10-SC5-FC40-E20	`E-SFJC20-300-M10-SC5-FC40-E20` is not a MISUMI US stepped-end shafts ordering code
+E-PSFJC12-200-M6-SC0-SX20-LKC	`E-PSFJC12-200-M6-SC0-SX20-LKC` is not a MISUMI US stepped-end shafts ordering code
+E-PSFJZ6-50-M3-N3-SC0	`E-PSFJZ6-50-M3-N3-SC0` is not a MISUMI US stepped-end shafts ordering code
+E-PSSFJZ16-300-M8-N6-WSC20-X30-LKC	`E-PSSFJZ16-300-M8-N6-WSC20-X30-LKC` is not a MISUMI US stepped-end shafts ordering code
+E-PSFJW6-50-M3-N3-LKC	`E-PSFJW6-50-M3-N3-LKC` is not a MISUMI US stepped-end shafts ordering code
+E-SSFJW4-60-M2-N2	`E-SSFJW4-60-M2-N2` is not a MISUMI US stepped-end shafts ordering code
+E-PSFJW30-400-M20-N12-SC120-WFC30-A60-E60	`E-PSFJW30-400-M20-N12-SC120-WFC30-A60-E6` is not a MISUMI US stepped-end shafts ordering code
+E-PSFPG8-200-F4-P6-M3-SC0	`E-PSFPG8-200-F4-P6-M3-SC0` is not a MISUMI US stepped-end shafts ordering code
+E-PSSFPG20-500-F10-P12-M8-SC20-SX15-FC30-E50-LFC6-A2	`E-PSSFPG20-500-F10-P12-M8-SC20-SX15-FC30` is not a MISUMI US stepped-end shafts ordering code
+E-SFPG16-300-F8-P10-M6-SC5-LKC	`E-SFPG16-300-F8-P10-M6-SC5-LKC` is not a MISUMI US stepped-end shafts ordering code
+E-PSFPG25-400-F20-P16-MD10-SC30-WFC20-A50-E50	`E-PSFPG25-400-F20-P16-MD10-SC30-WFC20-A5` is not a MISUMI US stepped-end shafts ordering code
+E-PSFPH8-200-F5-P6-M3-T5-SC0	`E-PSFPH8-200-F5-P6-M3-T5-SC0` is not a MISUMI US stepped-end shafts ordering code
+E-PFPGH30-800-F30-P20-M16-T25-SC40	`E-PFPGH30-800-F30-P20-M16-T25-SC40` is not a MISUMI US stepped-end shafts ordering code
+SFJ7-20	diameter not listed on US p.202
+SFJ6-14	only FC-A and LKC are supported (US p.203)
+SFJ6-20.1	only FC-A and LKC are supported (US p.203)
+SFJ6-20-LKC-LKC	duplicate LKC
+RSFJ35-100	diameter not listed for this type on US p.202
+ZSFJ6-100	diameter not listed for this type on US p.202
+ZSFJ12-200	ZSFJ requires a stocked fixed length (US p.202)
+ZSFJ10-100-LKC	ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled
+SFJ3-100-SC0	only FC-A and LKC are supported (US p.203)
+SFJ6-20-SC13	only FC-A and LKC are supported (US p.203)
+SFJ6-20-SC1.5	only FC-A and LKC are supported (US p.203)
+SFJ6-100-FC19-A0	FC must be positive and <= 3xD (US p.203)
+SFJ6-20-FC11-A0	when 1.5xD < FC, FC must be <= L/2 (US p.203)
+SFJ6-100-FC5-A1	A must be 0 or >=2, and A+FC <= L (US p.203)
+SFJ6-100-FC5	FC requires one FC length and one A position (US p.203)
+SFJ6-40-WFC11-A0-E0	only FC-A and LKC are supported (US p.203)
+SFJ6-100-WFC5-A0	only FC-A and LKC are supported (US p.203)
+VFJT12-100-M4	`VFJT12-100-M4` is not a MISUMI US stepped-end shafts ordering code
+SSFJC12-100-M4	wrench flat types require SC (US pp.206, 210)
+SSFJW12-100-M4	both ends tapped types require M and N (US pp.208-211)
+SSFPG12-100-M4	`SSFPG12-100-M4` is not a MISUMI US stepped-end shafts ordering code
+SSFPH12-100-M4	`SSFPH12-100-M4` is not a MISUMI US stepped-end shafts ordering code
+SFJT6-30	`SFJT6-30` is not a MISUMI US stepped-end shafts ordering code
+SFJT6-30-M4	M is not in the thread selection for this diameter (US pp.204-211)
+SFJT3-30-M2	diameter not listed for this tapped type (US pp.204-211)
+SFJT6-19-M3-N3	one end tapped types take M only (US pp.204-207)
+SFJC10-107-M5-SC100	SC + l1 must be <= L (US pp.206, 210)
+SFUT12-100-M3	M3 applies to g6 diameter tolerance only (US p.204 note)
+SFUT6-19-M3	L outside diameter-specific US tapped shaft range (pp.204-211)
+SFJT30-39-M20	L requires M x 2 + N x 2 <= L (US pp.204-211)
+SFJW30-90-M20-N20	tap pilot holes from both ends meet (US pp.208, 210); the through bore is not modeled
+RSFJT35-100-M8	RSFJ tapped types require D <= 30 (US pp.204-211)
+SFJT10-100-M5-SC10	alteration not modeled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)
+SFJT10-100.5-M5	L requires 1 mm increments, or 0.1 mm with LKC (US pp.204-211)
+ZSFJT10-100-M5	`ZSFJT10-100-M5` is not a MISUMI US stepped-end shafts ordering code
+SFJ10-100-M5	only FC-A and LKC are supported (US p.203)
+SFPG20-100-F10-P18-M10-SC5	P outside the diameter-specific range (US pp.248, 252)
+SFPG20-100-F10-P12-M10-SC5	P requires M + 3 <= P (US pp.248, 252)
