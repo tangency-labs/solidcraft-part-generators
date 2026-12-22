@@ -191,7 +191,7 @@ def hollow_probes(sp, x, sp_, u, src, B):
         m = ((s0 - clo + wl) / 2, (s0 + wl + clo) / 2)
     # the foot of that point on the right slot's 45 degree flank (the printed-to-drawn web, square to both faces)
     foot = (m[0] + hl.fweb / math.sqrt(2), m[1] - hl.fweb / math.sqrt(2))
-    out.append(("web between a slot flank and the cavity flank", hl.fweb, f"{src} drawing 1.500; the 4040's printed 1.5 (data/series-common.csv)", _dist(B, _w(x, foot), _w(x, m))))
+    out.append(("web between a slot flank and the cavity flank", hl.fweb, f"{src} drawing 1.500; the series web 1.5 (data/series-common.csv)", _dist(B, _w(x, foot), _w(x, m))))
     return out
 
 def flank_pt(sp, which):
@@ -419,7 +419,7 @@ def check(e, sc, out):
     if sp.cross and round(sp.cross.arm_r, 3) == round(s.tip_r, 3):
         n_tips += 8                                                  # so have the eight rounds of the arm tips
     if not sp.free:
-        R.at_least(f"lip-tip rounds R{s.tip_r:g} (count)", n_tips, len(g.get(round(s.tip_r, 3), [])), f"{src} drawing", "measured; R0.3 printed on S5 p.756")
+        R.at_least(f"lip-tip rounds R{s.tip_r:g} (count)", n_tips, len(g.get(round(s.tip_r, 3), [])), f"{src} drawing", "measured")
     if sp.void and sp.void.r > 0 and round(sp.void.r, 3) != round(s.tip_r, 3):
         R.at_least(f"central cavity rounds R{sp.void.r:g} (count)", 8 * len(sp.void_at), len(g.get(round(sp.void.r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
     for rr, cnt in sorted(hc.items()):

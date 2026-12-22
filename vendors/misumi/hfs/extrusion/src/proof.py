@@ -427,7 +427,7 @@ def dimensions(code, props, drw):
                   f" = {2 * sum(len(v) for v in sp.slots.values())} lip tips + {8 * len(sp.void_at)} cavity corners" if sp.void else ""),
          "tier": 2, "printed": None,
          "drawing": (sum(tip_d) / len(tip_d)) if tip_d else None, "ours": s.tip_r if rd.get(f"{s.tip_r:g}") else None, "tol": 0.05,
-         "note": ("drawn as an arc here" if tip_d else "drawn sharp here") + ", not sized; R0.3 printed in S5 p.756"},
+         "note": ("drawn as an arc here" if tip_d else "drawn sharp here") + ", not sized"},
         {"item": "Cavity wall end / 45 degree flank start (from the face)", "tier": 2, "printed": None, "drawing": c.get("d0"), "ours": o["d0"],
          "tol": 0.05, "not_independent": True, "note": _drawn_note(sp, c.get("d0"))},
         {"item": "Slot floor half width", "tier": 2, "printed": None, "drawing": c.get("floor_half"), "ours": o["floor_half"], "tol": 0.05,
@@ -476,7 +476,7 @@ def dimensions(code, props, drw):
             rows.append({"item": "Leg (face to cavity roof)", "tier": 1, "printed": hl.leg, "drawing": hm_c.get("leg"), "ours": hm_o.get("leg"), "tol": 0.005,
                          "note": "the 3.5 at the top of the outer cavity"})
         rows.append({"item": "Web between a slot flank and the cavity flank", "tier": 2, "printed": None, "drawing": hm_c.get("fweb"), "ours": hm_o.get("fweb"), "tol": 0.05,
-                     "note": f"drawn {hm_c.get('fweb', float('nan')):.3f}, not dimensioned on this page; ours is the series value 1.5 of data/series-common.csv, printed on the 4040 (S1 p.530) and the same slot flank here "
+                     "note": f"drawn {hm_c.get('fweb', float('nan')):.3f}, not dimensioned on this page; ours is the series value 1.5 of data/series-common.csv, drawn 1.506 on the 4040 (S1 p.530) with the same slot flank as here "
                              f"(RULING E: not back-solved; sources.toml rows 5005 to 5007)"})
     if sp.void:
         nb = len(sp.bores)
@@ -788,7 +788,7 @@ def free_notes(code, props, drw):
                  f"End tapping is {sp.tap[0]} depth {sp.tap[1]:g} on the {len(sp.tapped)} O6.8 bore(s) only, from the 2014 table (S2 p.757)" + ("; the four corner holes are not tapped" if any(b[2] < 5 for b in sp.bores) else "") + " (sources.toml rows 7006, 7015).")
     else:
         n.append("Wrench access holes (S3 p.759) are valid alterations on the 5 series; the generator refuses them as not modeled here, so nothing checks a hole."
-                 + (" End tapping is refused too: the page rings the O3.3 bore, but the tap size is on the alteration pages (P.2862), which are not available." if not sp.tap[0] else
+                 + (" End tapping is refused too: the page rings the O3.3 bore, and 2014 p.757 prints M4 Depth 12 for it, but the code reader does not model it yet." if not sp.tap[0] else
                     " End tapping is M5 depth 15 on the ringed bore(s), from the 2014 table (S2); the 2019 alteration pages (P.2862) are not available to confirm it."))
     n.append("The catalog prints no section modulus: the Z values above have nothing to be checked against.")
     return n
@@ -810,7 +810,7 @@ def notes(code, props, drw):
              + f". The 2020 needs at most {floor_interval(P['2020'])[1]:.3f}, the 2060 and 2080 at least {floor_interval(P['2060'])[0]:.3f} and {floor_interval(P['2080'])[0]:.3f}: they pull in opposite directions, so by RULING E 3 the error is not in the floor.") if got else (
              f"Cavity wall end ({s.d0:g}) and slot floor half width ({s.floor_half:g}) are not printed: the series value of data/series-common.csv (RULING E), read from the drawings when the generator was written, so matching it again is not independent evidence.")
     n = [first,
-         f"Lip-tip round R{s.tip_r:g}: not sized on this page; R0.3 is printed on a 5 series section in S5 p.756 (sources.toml row 13).",
+         f"Lip-tip round R{s.tip_r:g}: not sized on this page; R0.3 is measured from the arcs of the 2020 drawing, S1 p.529 (sources.toml row 13).",
          f"Density: the catalog prints none (searched: the extrusion pages, technical pages 2-753 to 2-761, selection pages "
          f"2-513 to 2-525, the metal table), so it is set per stated material ({e.type}: {e.material}): {density_text(dn)}. "
          f"It comes from the printed masses and areas, so the mass per meter is a check of our area against the printed area, not "
@@ -921,7 +921,7 @@ def notes(code, props, drw):
             n.append(f"Three closed cavities: an outer one at each end and a central one holding the four middle bores (O{sp.bores[0][2]:g}, each open into the cavity over its {2 * hl.notch_deg:g} degree sides with R{hl.notch_r:g} rounds). Printed: the core {sp.core:g} x {sp.core:g} about each bore "
                      f"and the leg {hl.leg:g}. Drawn but not dimensioned, so measured from this drawing and marked so in the part text: the web {hl.mweb:g} between the cavities, the R{hl.cav_r:g} on the cavity corners, the R{hl.core_r:g} on the inner corner of each core and the bore openings.")
         w4040 = pr.P["4040"].cross.web; e60, e80 = pr.expected_area_with_fweb(P["4060"], 1.5) - P["4060"].published_area, pr.expected_area_with_fweb(P["4080"], 1.5) - P["4080"].published_area
-        n.append(f"Web between a slot flank and the cavity flank: {hl.fweb:g}, the series value of data/series-common.csv (RULING E): printed {w4040:g} on the 4040 (S1 p.530), drawn 1.500 on this page and on the other two profiles that have it. "
+        n.append(f"Web between a slot flank and the cavity flank: {hl.fweb:g}, the series value of data/series-common.csv (RULING E): {w4040:g} on the 4040 too (drawn 1.506, S1 p.530), drawn 1.500 on this page and on the other two profiles that have it. "
                  f"It was once back-solved per profile from the printed area, to {_fweb_needed(P['4060']):.3f} on the 4060 and {_fweb_needed(P['4080']):.3f} on the 4080; that is refused now: a shared value may not move for one profile alone, "
                  f"and the two pull in opposite directions (at 1.5 the 4060 is {e60:+.2f} mm2, {e60 / P['4060'].published_area * 100:+.2f} %, and the 4080 {e80:+.2f} mm2, {e80 / P['4080'].published_area * 100:+.2f} %), "
                  f"which by RULING E 3 says the error is not in this web. The same holds for the other shared cavity dimensions (sweep below). "
@@ -965,7 +965,7 @@ def notes(code, props, drw):
         n.append("Wrench access holes (S3 p.759) are valid alterations on this profile; the generator refuses them as not modeled, so nothing here checks a hole.")
     tips_x = [-o + sg * s.mouth / 2 for o in sp.slots.get("T", [0.0]) for sg in (1, -1)]
     if drw and not [1 for k, p in drw["segments"] if k == "c" and abs(max(p[0][1], p[3][1]) - sp.h / 2) < 0.05 and min(abs(p[0][0] - tx) for tx in tips_x) < 0.5]:
-        n.append(f"This drawing shows the lip tips sharp, with no arc at the slot mouth; the model rounds them with R{s.tip_r:g} as the 2020 drawing and S5 p.756 show for the 5 series. "
+        n.append(f"This drawing shows the lip tips sharp, with no arc at the slot mouth; the model rounds them with R{s.tip_r:g} as the 2020 drawing shows for the 5 series. "
                  f"The rounds move the outline by at most {s.tip_r * (2 ** 0.5 - 1):.3f} mm at each of the {2 * sum(len(v) for v in sp.slots.values())} tips (under half the drawing's line width) and take {2 * sum(len(v) for v in sp.slots.values()) * s.tip_r ** 2 * (1 - math.pi / 4):.2f} mm2 of section.")
     if sp.key == "2080":
         s40, s60, s80 = (min(P[k].published_i) for k in ("2040", "2060", "2080"))

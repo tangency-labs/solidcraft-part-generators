@@ -70,8 +70,8 @@ keys are `30A20`, `45A20`, `60A20`, `404020`, `R404020` and `R2020` (the type's 
 - **Declared source conflicts** (`data/conflicts.csv`, shown as `CONFLICT`): the 404020's printed area 429 and mass 1.16; the 45A's
   printed Ix and Iy; the R2020's printed area 153, mass 0.42 and moments. For each, the tool in the row shows what moving every
   drawn-only dimension within the uncertainty can and cannot reach.
-- **Not modeled.** Wrench access holes (refused); end tapping on the R2020 (refused: its O3.3 bore is ringed on the page, but the tap size
-  is on the alteration pages, which are not available); `KHFSR5-404020` (the fixed length table has no such row). End tapping on the
+- **Not modeled.** Wrench access holes (refused); end tapping on the R2020 (refused: its O3.3 bore is ringed on the page, and 2014 p.757
+  prints M4 depth 12 for it, but it is not modeled yet); `KHFSR5-404020` (the fixed length table has no such row). End tapping on the
   others is M5 depth 15 on the ringed bores, from the 2014 table (S2), like the 2060 and above. Only `HFS5`, `HFSR5` and `HFS__A5`
   are sold (A6N01SS-T5, clear anodize, one merged cell on the page); the density of this page's figures is its own group (data/materials.csv).
 
@@ -272,7 +272,7 @@ Not guaranteed (also listed in `generator.toml`):
   rows 1906, 2007, 3007), while the 2014 section drawings show it 0.3 × 0.6 (90 degrees).
 - 2040: the central cavity between the two bore cores (walls at ±8, shoulders at ±2, R0.3 rounds), drawn but not dimensioned,
   measured from the drawing (row 2005); its roof and floor follow from the printed bore pitch 20 and core 8 (row 2004). The 2040
-  drawing shows the lip tips sharp; the model rounds them with R0.3 as on the 2020 and in S5 p.756 (0.12 mm at most).
+  drawing shows the lip tips sharp; the model rounds them with R0.3 as on the 2020 (0.12 mm at most).
 - 2060 and 2080 (S31 p.2688): the shoulders (±2) and R0.3 rounds of the central cavities, the cavity wall end (`d0`) and the slot floor
   half width (2.94, as the 2040) are drawn, not dimensioned (rows 4003, 4004); the cavity walls at ±8 follow from the printed leg 2 and
   the cavity roof and floor from the printed bore pitch 20 and core 8. The slot-floor groove follows the page's printed 0.3 depth at 120 degrees (width 1.04), while the same
@@ -512,3 +512,10 @@ can stand for two (`HFS5-40402050: did you mean HFS5-4040-2050 or HFS5-404020-50
 cuts `LAT45` to `RDT45` (2014 p.2-757) are refused as valid but not modeled instead of as unknown. Wrench access holes on the
 `HFS30A5-20`, `HFS45A5-20`, `HFS60A5-20` and `HFSR5-2020` are refused as not offered: the table on 2014 p.2-759 prints a dash for them.
 Every refusal has the same words from SolidCraft and the checker.
+
+Catalog re-read (0.19.2): no part changes. The sizes that are not sold in the US cite the pages that show it (2019 US p.2723, 2725, 2728
+and 2730). The web between a slot flank and the cavity flank and the R0.3 lip tips are measured, not printed: the 1.5 printed on the 4040
+is the rib between two neighboring slots, and the printed R0.3 is the inside corner of the L sections. The 8 series side walls (3, 2.5
+and 5) and the 6 series web 2 are printed. Open, because they change the model: the 6 series slot floors have a printed center groove
+(0.3 deep, 120 degrees, 2019 US p.2723 to 2731) that the model leaves out, and some printed walls of the 50100, 60120, 606030 and
+30300 differ from the drawing by up to 0.33 mm (`review.toml`).
