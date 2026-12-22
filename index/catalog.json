@@ -580,12 +580,12 @@
     "RGW",
     "RGR"
    ],
-   "valid_codes": 181,
+   "valid_codes": 190,
    "matches": [
     {
      "id": "rg-set",
      "generator": "guideway",
-     "pattern": "^RG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*E?\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "pattern": "^RG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
      "flags": "i",
      "confidence": "exact",
      "params": {
@@ -599,7 +599,9 @@
      "examples": [
       "RGH20CA2R1000ZAH",
       "RGW25CC1R640ZAP",
-      "RGH65HA1R1270"
+      "RGH65HA1R1270",
+      "RGH25CA3R1000ZBPII",
+      "RGH25CA4R1021.5ZBSPIII+KK/E2+RC"
      ],
      "negative_examples": [
       "RGH20CA",
@@ -611,7 +613,7 @@
     {
      "id": "rg-block",
      "generator": "guideway",
-     "pattern": "^RG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*E?\\s*(?:Z0|ZA)?\\s*(?:[HP])?\\s*(?:\\+.*)?$",
+     "pattern": "^RG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*(?:Z0|ZA)?\\s*(?:[HP])?\\s*(?:\\+.*)?$",
      "flags": "i",
      "confidence": "exact",
      "params": {
@@ -624,7 +626,7 @@
       "RGW45CC",
       "RGH20CA",
       "RGW25CCZAP",
-      "RGW25CCEZAP+ZZ"
+      "RGW25CCZAP+ZZ"
      ],
      "negative_examples": [
       "RGH20CA2R1000ZAH",

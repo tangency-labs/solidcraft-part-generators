@@ -27,8 +27,8 @@ lengths without building geometry.
 The independent checker reads catalog data and measures envelopes, nominal
 mounting bores, hole patterns, rail pitch, end distances and counterbores,
 plus printed port locations. Tests cover missing evidence and displaced or
-incorrect dimensions. Geometry validation and public proofs require CI and
-maintainer review; no check records or preview are supplied here.
+incorrect dimensions. `checks/` holds the spec check of every code in
+`codes.txt` for each tested SolidCraft version.
 
 ## Gaps
 
