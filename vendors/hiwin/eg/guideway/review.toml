@@ -1,122 +1,137 @@
 reviewer_kind = "ai"
-reviewer = "Independent catalog reviewer"
-author = "Generator author"
-date = "2026-12-15"
-commit = "8ab6f30f06fbb803f3cfcbfdc56279651a76225c"
-sources_hash = "sha256:4166f8327f700bf59a113efa99028aa8750ed447a2f6ba9a18d7d10a20110cca"
-method = "Read supplied PNG pages and text layers; remeasured PDF vector endpoints; compared printed table cells. No SolidCraft build performed."
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "1c7107fc1df597d22ef11128eea7546051b9955d"
+sources_hash = "sha256:1904504da64c8357d6503e5d0699fcf5f4d4d0eef3d1c791d288bb06874f2ffe"
+method = "Rendered printed pages 44-46, 49, 50, 53, 54 and 56-59 and read them as images. Typed the dimension and mass cells of pp.57-59 from the images and compared them by script with egh.csv, egw.csv, rails.csv and masses.csv (275 cells, no difference). Read line endpoints from the PDF vectors of pp.46 and 57-59 to recompute the measured tables and to find the feature each dimension line ends at. data/configurations.csv is an unused derived table, marked needs_review there, and is not part of this sign-off. One row is not signed off (1205). No model was built. Version 0.2.0 changed rows 1203, 1205 and 1223 and added 1226 and 1227 after this review; those five wait for a new independent look."
 
 [[row]]
 id = 1200
 verdict = "corrected"
-note = "U is now refused as not_modelled by reader and checker, including assemblies. Supplied p.53 Table 2-2-15 gives distinct U bolt and cap sizes; pp.56-59 do not print U counterbore diameter, depth or through-hole diameter. No U geometry sign-off is claimed."
+note = "pp.44-45 read as images; diagram (1) and both forms in (2) agree in field order and choices. The item said size 25-35; p.45 lists 15, 20, 25, 30, 35. It also said I-IV rails; note 1 on p.45 gives Roman numerals without a limit. Both texts corrected."
 
 [[row]]
 id = 1201
 verdict = "agree"
-note = "Read p.46 block types, height/length ranges and top/bottom rail types."
+note = "p.46 Table 2-2-1: EGH-SA/CA, EGW-SA/CA and EGW-SB/CB, height 24 to 48, rail 100 to 4000 mm. Table 2-2-2 shows top and bottom rail mounting; the letters R/U and T are on p.45."
 
 [[row]]
 id = 1202
 verdict = "agree"
-note = "Compared every egh.csv envelope and pattern cell against p.57 table (1), including merged SA/CA cells."
+note = "p.57 table (1): all 13 letters for five sizes typed from the image and compared with egh.csv; C is a dash for SA. 2N+WR=W and 2 B1+B=W hold. Drawn at size 25: K1 ends at the port on top of the end cap, K2 and H3 at the screw port on its side, H2 at the fitting axis, G at the fitting tip."
 
 [[row]]
 id = 1203
-verdict = "agree"
-note = "Compared Mxl and T in all five p.57 size rows; T remains a declared GAP."
+verdict = "disagree"
+note = "p.57: M4x6, M5x7, M6x9, M8x12, M8x12 and T 6, 7.5, 8, 9, 10 agree. The note said T has no known meaning; its dimension line ends at the ledge on the left side face, 8.0 mm below the top. Note corrected. The recipe puts that ledge at 6.8, 9.9 and 11.4 mm for sizes 20, 30 and 35 (printed 7.5, 9, 10) and on both sides (drawn on one). Text changed in 0.2.0 after this review (the ledge heights are now stated and the ledge is left as it is): needs a new independent look."
 
 [[row]]
 id = 1204
 verdict = "agree"
-note = "Compared every egw.csv shared envelope and pattern cell against both p.58 and p.59."
+note = "pp.58-59 tables (2) and (3): every cell for five sizes typed from the images; both tables print the same values and egw.csv agrees. 2N+WR=W and 2 B1+B=W hold."
 
 [[row]]
 id = 1205
-verdict = "agree"
-note = "Compared M, T and T1 for all five sizes on p.58; printed T1 is modeled."
+verdict = "disagree"
+note = "p.58: the numbers agree (M5, M6, M8, M10, M10; T 5, 7, 7.5, 7, 10; T1 7, 9, 10, 10, 13), but their use does not. The hidden thread lines run from the top face to 10.0 mm at size 25, which is T1, the flange underside; T ends at 7.5 mm at the ledge on the left side face. The row text is corrected. The reader and the checker still cut and check the tapped hole to T, so the row cannot be signed off until they use T1. Changed in 0.2.0 after this review: the reader, the recipe (shape revision 2) and the checker now use T1. Needs a new independent look."
 
 [[row]]
 id = 1206
-verdict = "agree"
-note = "Compared all five p.59 M diameters; drilling envelope is approximate."
+verdict = "corrected"
+note = "p.59 column M: diameters 4.5, 5.5, 7, 9, 9 agree. The front view ends the hole at T1 with a clearance pocket below; the note now says so and marks the bore below T1 as approximate."
 
 [[row]]
 id = 1207
 verdict = "agree"
-note = "Read 2-M/4-M and short-block C dashes on all three drawings."
+note = "pp.57-59: legends 4-MxL and 2-MxL, 4-M and 2-M; C is a dash on every short row; the short block draws its two holes at mid-length."
 
 [[row]]
 id = 1208
-verdict = "corrected"
-note = "U is now refused as not_modelled by reader and checker, including assemblies. Supplied p.53 Table 2-2-15 gives distinct U bolt and cap sizes; pp.56-59 do not print U counterbore diameter, depth or through-hole diameter. No U geometry sign-off is claimed."
+verdict = "agree"
+note = "pp.57-59 rail columns: WR, HR, D, h, d and bolt agree for five sizes in all three tables. WR ends at the faces of the rail base, which is drawn 23.0 mm wide at size 25, as printed."
 
 [[row]]
 id = 1209
-verdict = "corrected"
-note = "Corrected stale note: p.56 Es=20 applies to standard lengths, not the nonstandard minimum. Re-derived hole count and E from Eq.2.2. Data and geometry unchanged."
+verdict = "agree"
+note = "p.56 Table 2-2-22: P 60, 60, 60, 80, 80 and Es 20 agree; Eq.2.2 gives the printed length for the L(n) pairs. The text asks for E no greater than P/2."
 
 [[row]]
 id = 1210
 verdict = "agree"
-note = "Read p.46 range and p.56 maximum lengths, including stainless note 4."
+note = "p.56: Max. Length 4,000 in all five columns; note 4 limits stainless EGR15 to 2000 mm. p.46 Table 2-2-1 starts the rail length at 100 mm."
 
 [[row]]
 id = 1211
 verdict = "agree"
-note = "Read p.45 note 4 and p.56 stainless rail note."
+note = "p.45 note 4: stainless is available for EG15C."
 
 [[row]]
 id = 1212
 verdict = "agree"
-note = "Read p.49 preload choices and stiffness, and p.54 tolerance dashes. EG15 ZB exists; p.49 recommends no greater than ZA below EG20."
+note = "p.49 Table 2-2-8: Z0, ZA for interchangeable and Z0, ZA, ZB for non-interchangeable. Table 2-2-9 prints ZB stiffness 246 (EG15S) and 429 (EG15C). p.54 prints a dash for EG15 ZB in both tolerance tables. p.49 recommends no more than ZA below size 20."
 
 [[row]]
 id = 1213
 verdict = "corrected"
-note = "Corrected stale box-only approximation description to name measured EGH corners, EGW walls and printed T1. Ball grooves and end-cap contours remain approximate; no full profile match claimed."
+note = "No printed value is claimed. The item still said the rail is a WR x HR box; the recipe draws the profile.csv section. Text corrected."
 
 [[row]]
 id = 1214
 verdict = "agree"
-note = "10 mm spacing is an explicitly approximate illustration choice; no catalog guarantee."
+note = "No printed value is claimed; G is read on pp.57-59 and p.50 allows either end, or the side on request."
 
 [[row]]
 id = 1215
 verdict = "agree"
-note = "1 mm transverse fitting envelope is explicitly approximate; G/H2 remain separate printed datums."
+note = "No printed value is claimed; G and H2 are checked in rows 1202 and 1204."
 
 [[row]]
 id = 1216
 verdict = "agree"
-note = "Read p.58 section and remeasured all A wall numeric cells from its PDF."
+note = "p.58 front view: slope endpoints read from the PDF vectors and scaled by W and H-H1; all five A rows of egw_walls.csv agree within 0.001 mm."
 
 [[row]]
 id = 1217
 verdict = "agree"
-note = "Read p.59 section and independently remeasured all B wall numeric cells."
+note = "p.59 front view: read separately from p.58; all five B rows of egw_walls.csv agree within 0.001 mm."
 
 [[row]]
 id = 1218
 verdict = "agree"
-note = "Read p.57 top corner lines and remeasured run/drop and both uncertainty cells for all five sizes."
+note = "p.57 front view: the steel top corner runs 1.879 by 1.879 points, 1.40 mm at size 25; all five rows and both uncertainty columns agree."
 
 [[row]]
 id = 1219
 verdict = "agree"
-note = "Read p.57 bottom corner lines and remeasured run/rise and both uncertainty cells for all five sizes."
+note = "p.57 front view: the bottom corner runs 2.013 by 2.013 points, 1.50 mm at size 25; all five rows agree. The line is shared with the end cap; the steel line beside it gives 1.43 mm, inside the stated uncertainty."
 
 [[row]]
 id = 1220
 verdict = "agree"
-note = "Re-read with tools/table-check (pypdf text layer): both EGW15 H2 cells on pp.58-59 print 5.5 mm, as does EGH15 p.57."
+note = "pp.58 and 59, EGW15 rows: H2 prints 5.5, and EGH15 on p.57 too."
 
 [[row]]
 id = 1221
 verdict = "agree"
-note = "Remeasured all wall widths/heights, uncertainties and axis ratios from pp.58-59 PDFs; all 70 numeric cells match."
+note = "pp.58-59: heights, uncertainties and axis ratios of all ten rows recomputed from the slope endpoints and the view extents; they agree."
 
 [[row]]
 id = 1222
 verdict = "agree"
-note = "Straight connectors are explicitly approximate replacements for drawn curves; no radius guarantee."
+note = "No printed value is claimed. The straight connectors and shoulder chords are declared as approximate."
+
+[[row]]
+id = 1223
+verdict = "disagree"
+note = "p.58 end view: all profile.csv points lie on drawn lines (largest distance under 0.001 mm); base 23.0 mm. The upper rail line is the seal lip, so the head is 22.8 mm, 0.2 mm (0.9 %) under WR. The free rail on p.46 has size-20 proportions and a wider waist, 15.0 mm at size 20 against 14.3 mm modeled (5 % less). The note now states the drawing size and both differences. Appearance only. Changed in 0.2.0 after this review: the size-20 rail takes the p.46 waist in shape revision 2 (row 1226). Needs a new independent look."
+
+[[row]]
+id = 1224
+verdict = "agree"
+note = "p.57 relief endpoints and p.59 shoulder curve with its control points found in the PDF vectors at the listed coordinates."
+
+[[row]]
+id = 1225
+verdict = "agree"
+note = "pp.58-59: rail relief, lower flange corner and top corner endpoints found in the PDF vectors at the listed coordinates."

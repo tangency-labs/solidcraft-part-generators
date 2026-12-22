@@ -60,7 +60,7 @@ def block_dims(kind: str, size: str, load: str, mount: str) -> dict:
     elif mount == "B":
         d.update(M=f"O{num(row['hole_d_b']):g}", M_depth=None, hole="through", hole_d=num(row["hole_d_b"]))
     else:
-        d.update(M=row["M"], M_depth=num(row["T"]), hole="thread")        # table (2) M and T (thread length)
+        d.update(M=row["M"], M_depth=num(row["T1"]), hole="thread")       # table (2): M through the flange T1; T is the side-face ledge
     return d
 
 # Model number, section 2-2-3: EG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC  (spaces optional). Rail mounting R / U: from the top, T: from the bottom.

@@ -137,7 +137,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.1.1",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -237,12 +237,12 @@
    ],
    "path": "vendors/hiwin/eg/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:d6523d5768b52a9addb9800ebfbf90f85b74de6f1cbd4fb7b0f21a294fd46d84"
+   "sources_hash": "sha256:1bcadf99ac5345e200491650108acba5625dca4d5d30c3dae9ec6422b3a2f36b"
   },
   {
    "id": "hiwin.hg.guideway",
    "name": "HIWIN HG heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -342,8 +342,8 @@
     }
    ],
    "path": "vendors/hiwin/hg/guideway",
-   "level": "Checked",
-   "sources_hash": "sha256:86822976f34f0ec8388d0a6b517a1ddcedd35b7c9143707c5ea2d2be98bc5527"
+   "level": "Reviewed",
+   "sources_hash": "sha256:30c1aa2e21e02634f84eb76dfc71dd83b5821f3d9ba147346ff134669aa369cf"
   },
   {
    "id": "hiwin.mg.rail-set",
@@ -443,7 +443,7 @@
     }
    ],
    "path": "vendors/hiwin/qe/guideway",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:f965057a4df9cd8a089f6b8ae0aa2b80580b7f5ea99bbde1ed614ad423a4e49c"
   },
   {
@@ -496,7 +496,7 @@
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -549,8 +549,8 @@
     }
    ],
    "path": "vendors/hiwin/qw/guideway",
-   "level": "Checked",
-   "sources_hash": "sha256:0a7c594f9d7abcc6625cf7fb01f9ce4bc14756ec54a85cb790419c1ff5437d1c"
+   "level": "Reviewed",
+   "sources_hash": "sha256:0afdd145903f78c222ee641e1f5caa3e06f18e445d9c13be0775cbe26bf792ed"
   },
   {
    "id": "hiwin.rg.guideway",
@@ -2452,7 +2452,7 @@
   {
    "id": "misumi.sfj.shaft",
    "name": "MISUMI US precision linear shafts",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2590,7 +2590,7 @@
     "E",
     "C"
    ],
-   "valid_codes": 196,
+   "valid_codes": 204,
    "matches": [
     {
      "id": "straight-shaft",
