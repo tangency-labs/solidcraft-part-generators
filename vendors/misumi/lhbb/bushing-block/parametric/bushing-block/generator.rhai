@@ -61,7 +61,7 @@ fn resolve(fields) {
     }
     let number = typ + rest;
     let style = table("types", typ, "style").to_string();
-    let offered = table("lists", style, "items");
+    let offered = table("lists", typ, "items");
     let dr = number_of(rest);
     let page = "(2019 US catalog p.400)";
     if !whole(dr) || !listed(offered, dr) {
@@ -69,6 +69,11 @@ fn resolve(fields) {
         if meant != "" { refuse("invalid", number + ": did you mean " + meant + "?"); }
         if !whole(dr) { not_code(number); }
         let text = number + ": dr " + dr;
+        if listed(table("lists", style, "items"), dr) {
+            text += " is not offered as " + typ + ", p.375 lists no " + table("types", typ, "bushing").to_string();
+            text += " bushing above dr " + table("lists", typ, "last").to_string() + " (2019 US catalog p.375); LHBBW" + rest;
+            refuse("invalid", text + " is offered");
+        }
         if table("sizes", dr, "thread") != () {
             if table("sizes", dr, style) != () {
                 text += " is not modeled, the page prints no thread depth for it ";

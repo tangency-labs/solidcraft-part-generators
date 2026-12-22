@@ -11,14 +11,17 @@ cites it. Not made, endorsed or checked by MISUMI.
 | Type | Block | Bushings | dr |
 | --- | --- | --- | --- |
 | `LHBBW` | double | LMU | 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50 |
-| `LHBBWF` | double | LMUF | the same |
-| `SLHBBW` | double | SLMU | the same |
-| `SLHBBWF` | double | SLMUS | the same |
+| `LHBBWF` | double | LMUF | 6, 8, 10, 12, 13, 16, 20, 25, 30 |
+| `SLHBBW` | double | SLMU | 6, 8, 10, 12, 13, 16, 20, 25, 30 |
+| `SLHBBWF` | double | SLMUS | 6, 8, 10, 12, 13, 16, 20, 25, 30 |
 | `LHBBS` | medium long | LMU | 16, 20, 25, 30 |
 | `LHBBL` | long | LMU | 10, 12, 13, 16, 20, 25, 30 |
 
 Refused: dr 5 (printed without a thread depth), any other dr, a dr the type does not offer, and the clamp-lever blocks `LHSSC`, `LHSLC`,
 `LHSSWC` and `LHSLWC` of p.401 (no printed size for their shaft clamp collar). `codes.txt` builds every offered type and dr.
+
+`LHBBWF`, `SLHBBW` and `SLHBBWF` at dr 35, 40 and 50 are refused: p.400 marks those dr as double type but names no bushing sizes of its own,
+and p.375 lists LMUF, SLMU and SLMUS only up to dr 30. `LHBBW` (LMU) is offered at the same dr.
 
 ## What is modeled
 

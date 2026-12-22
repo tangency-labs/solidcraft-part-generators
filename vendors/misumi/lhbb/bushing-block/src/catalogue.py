@@ -39,6 +39,12 @@ def sizes_of(style):
     return [k for k, r in SIZES.items() if r[f"L_{style}"] and r["ell"]]
 
 
+def offered_as(typ):
+    """The dr of a type: those of its block style at which p.375 lists the type's bushing."""
+    kind = TYPES[typ]
+    return [k for k in sizes_of(kind["style"]) if kind["bushing"] in BUSHINGS[k]["listed_as"].split("|")]
+
+
 def _either(names):
     return "|".join(sorted(names, key=len, reverse=True))
 
@@ -88,7 +94,7 @@ def near(typ, rest):
     """The code a slightly different spelling stands for (LHBBW012, LHBBW-012, LHBBW12-L, LHBBWM12), or "". generator.rhai has the same."""
     rest = rest.removeprefix("M").lstrip("0")
     m = re.fullmatch(r"([0-9]+)(?:[\-.]?([LGH]))?", rest)
-    if not m or m[1] not in sizes_of(TYPES[typ]["style"]):
+    if not m or m[1] not in offered_as(typ):
         return ""
     return typ + m[1] + (m[2] or "")
 
@@ -108,11 +114,14 @@ def parse(code: str, **opts) -> Block:
     # One separator may stand before the grease letter. SolidCraft's template takes up to three letters or digits as dr.
     rest = re.sub(r"^([A-Z0-9]{1,3})[ \-_/.]([LGH])$", r"\1\2", rest)
     kind = TYPES[typ]
-    style, offered = kind["style"], sizes_of(kind["style"])
+    style, offered = kind["style"], offered_as(typ)
     parts = REST.fullmatch(rest)
     if not parts or parts[1] not in offered:
         if meant := near(typ, rest):
             raise ValueError(f"{typ}{rest}: did you mean {meant}?")
+        if parts and parts[1] in sizes_of(style):
+            raise ValueError(f"{typ}{rest}: dr {parts[1]} is not offered as {typ}, p.375 lists no {kind['bushing']} bushing above dr "
+                             f"{offered[-1]} (2019 US catalog p.375); LHBBW{rest} is offered")
         if parts and parts[1] in SIZES:
             if SIZES[parts[1]][f"L_{style}"]:
                 raise ValueError(f"{typ}{rest}: dr {parts[1]} is not modeled, the page prints no thread depth for it {PAGE}")

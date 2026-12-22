@@ -50,16 +50,16 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 13 rows
 - `data/types.csv`: 6 rows
 
-Sources hash: `sha256:1a7933ff8eee46ee00a19787b8d8e6c00d31378661c3b13fc2bdaede96a85fd8` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8306da0f494068509781db220929e29654c153e354502b7fa33539ec27d9d12c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (13 rows agree, 0 corrected). NOT counted: rows not signed off: 12.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (13 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: 12.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -73,6 +73,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The chamfers at the two end faces are not drawn.
 - The tolerances h ±0.02, W/2 ±0.02, W1 ±0.2 and L1 ±0.2 (double type) and the printed shaft bore tolerance are not geometry: the nominal values are drawn and checked.
 - Material, surface treatment, operating temperature, load ratings, moments and mass are stated as printed or left out and are never checked. The grease letter does not change the shape.
+- Not offered: LHBBWF, SLHBBW and SLHBBWF at dr 35, 40 and 50, because p.375 lists their bushings only up to dr 30.
 - Not modeled: dr 5 (the page prints no thread depth) and the clamp-lever blocks LHSS and LHSL of p.401 (no printed size for their shaft clamp collar).
 
 ## Stamp stored on a placed part
@@ -82,7 +83,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lhbb.bushing-block",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1a7933ff8eee46ee00a19787b8d8e6c00d31378661c3b13fc2bdaede96a85fd8"
+  "sources_hash": "sha256:8306da0f494068509781db220929e29654c153e354502b7fa33539ec27d9d12c"
 }
 ```
 

@@ -93,7 +93,7 @@ source = ["S2"]
 source_text = "printed table"
 page = "375 table"
 status = "published"
-note = "data/bushings.csv, the same values as misumi.lmu.linear-bushing. p.400 names the bushings LMU, LMUF, SLMU and SLMUS of p.375."
+note = "data/bushings.csv, the same values as misumi.lmu.linear-bushing. p.400 names the bushings LMU, LMUF, SLMU and SLMUS of p.375. p.375 lists LMUF, SLMU and SLMUS up to dr 30 and only LMU and LMUM at 35 to 50, so LHBBWF, SLHBBW and SLHBBWF stop at dr 30."
 
 [[dimension]]
 id = 9

@@ -114,6 +114,11 @@ reason = "from p.375, the same values as misumi.lmu.linear-bushing; pinned in te
 
 [[unchecked]]
 csv = "data/bushings.csv"
+column = "listed_as"
+reason = "the type column of the p.375 single table; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/bushings.csv"
 column = "source"
 reason = "citation metadata, not a printed dimension"
 

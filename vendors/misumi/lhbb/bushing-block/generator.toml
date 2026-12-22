@@ -48,5 +48,6 @@ not_guaranteed = [
   "The chamfers at the two end faces are not drawn.",
   "The tolerances h ±0.02, W/2 ±0.02, W1 ±0.2 and L1 ±0.2 (double type) and the printed shaft bore tolerance are not geometry: the nominal values are drawn and checked.",
   "Material, surface treatment, operating temperature, load ratings, moments and mass are stated as printed or left out and are never checked. The grease letter does not change the shape.",
+  "Not offered: LHBBWF, SLHBBW and SLHBBWF at dr 35, 40 and 50, because p.375 lists their bushings only up to dr 30.",
   "Not modeled: dr 5 (the page prints no thread depth) and the clamp-lever blocks LHSS and LHSL of p.401 (no printed size for their shaft clamp collar)."
 ]

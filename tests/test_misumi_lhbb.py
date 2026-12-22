@@ -31,7 +31,9 @@ DOUBLE = {6: (48, 36), 8: (58, 42), 10: (68, 46), 12: (70, 50), 13: (75, 50), 16
           35: (155, 120), 40: (175, 140), 50: (215, 160)}
 MEDIUM = {16: (100, 74), 20: (115, 84), 25: (160, 118), 30: (170, 130)}
 LONG = {10: (93, 70), 12: (96, 72), 13: (103, 78), 16: (118, 88), 20: (134, 100), 25: (185, 138), 30: (200, 150)}
-STYLES = {'LHBBW': DOUBLE, 'LHBBWF': DOUBLE, 'SLHBBW': DOUBLE, 'SLHBBWF': DOUBLE, 'LHBBS': MEDIUM, 'LHBBL': LONG}
+# p.375 lists LMUF, SLMU and SLMUS bushings up to dr 30 only.
+SMALL = {dr: v for dr, v in DOUBLE.items() if dr <= 30}
+STYLES = {'LHBBW': DOUBLE, 'LHBBWF': SMALL, 'SLHBBW': SMALL, 'SLHBBWF': SMALL, 'LHBBS': MEDIUM, 'LHBBL': LONG}
 LMU = {6: (12, 19), 8: (15, 24), 10: (19, 29), 12: (21, 30), 13: (23, 32), 16: (28, 37), 20: (32, 42), 25: (40, 59), 30: (45, 64), 35: (52, 70),
        40: (60, 80), 50: (80, 100)}
 
@@ -163,6 +165,10 @@ class Printed(unittest.TestCase):
             part = other.parse(f'LMU{dr}')
             self.assertEqual((part.D, part.L), (outer, long))
 
+    def test_bushing_types_listed_on_p375(self):
+        for dr, row in cat.BUSHINGS.items():
+            self.assertEqual(row['listed_as'], 'LMU|LMUF|SLMU|SLMUS' if int(dr) <= 30 else 'LMU', dr)
+
     def test_types_drawing_and_refused(self):
         self.assertEqual({k: (t['style'], t['bushing'], t['holes'], t['temperature']) for k, t in cat.TYPES.items()},
                          {'LHBBW': ('double', 'LMU', '4', '-20 to 80'), 'LHBBWF': ('double', 'LMUF', '4', '-20 to 110'),
@@ -285,7 +291,11 @@ class Codes(unittest.TestCase):
                 if dr in sizes:
                     self.assertEqual(got, (code, None))
                     self.assertEqual(self.same(code + 'H'), (code + 'H', None))
-                elif dr == 5 and sizes is DOUBLE:
+                elif dr in DOUBLE and sizes is SMALL:
+                    bushing = cat.TYPES[typ]['bushing']
+                    self.assertEqual(got[1], f'{code}: dr {dr} is not offered as {typ}, p.375 lists no {bushing} bushing above dr 30 '
+                                             f'(2019 US catalog p.375); LHBBW{dr} is offered')
+                elif dr == 5 and sizes in (DOUBLE, SMALL):
                     self.assertIn('not modeled, the page prints no thread depth', got[1])
                 elif dr in PRINTED or dr == 5:
                     self.assertEqual(got[1], f'{code}: dr {dr} is not offered as {typ} (2019 US catalog p.400); listed: {listed(sizes)}')
