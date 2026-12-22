@@ -5,8 +5,8 @@ three-way corner bracket for HFS5 series extrusion (20 mm square, 6 mm slot). Th
 Source: MISUMI FA catalog 2019 US, printed p.2703 (right half of `2019_US_2702.pdf`), cited in `sources.toml`.
 
 What is printed and modeled: the 19 x 18 x 19 mm outline, the 2 holes of 10 mm and the 3 holes of 5.1 mm (diameter and
-count). The product table (mass 25 g, screw BCB5-15, 3 screws, allowable load 676 N) and the cap's printed values (20 mm edge,
-30 mm across the corners, 2 mm wall) are recorded in `data/` and not modeled. The product table is checked against the
+count). The product table (mass 25 g, screw BCB5-15, 3 screws, allowable load 676 N) and the cap's printed values (edges 30, 20 and 20 mm,
+2 mm wall) are recorded in `data/` and not modeled. The product table is checked against the
 catalog text by `tools/table-check`; the drawing labels are not table cells.
 
 Appearance, approximate (never dimension-checked): hole positions (face centers) and depths, and the solid block itself,
@@ -20,5 +20,8 @@ Left out, with the reason:
 | HBLCS5-B two-way corner bracket and HBLCD5-S stainless set | different parts on the same page |
 | Cap for corner brackets and BCB5-15 screws | separate catalog items; printed values only recorded |
 | OpenBuilds cube and billet angle corner connectors | no MISUMI US table; this lane uses no other maker's pages |
+
+Version 0.1.1 lists every catalog item as a row of `sources.toml` and records the cap's 30 as what the drawing dimensions, an edge,
+not a distance across the corners. No part or accepted code changed.
 
 Not made, endorsed or checked by MISUMI.
