@@ -1957,7 +1957,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.6.0",
+   "version": "0.6.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2198,7 +2198,7 @@
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Reviewed",
-   "sources_hash": "sha256:c4cdab55592fb29326df8f34403f97ef7f56070b39c110d193e2677f9cf5bcb0"
+   "sources_hash": "sha256:e3697e74212c7c2eeba91c1c5a35db97e1b970d9000b637fe78c13e5a0e17cf9"
   },
   {
    "id": "misumi.lb.linear-bushing",
