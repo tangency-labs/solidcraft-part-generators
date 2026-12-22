@@ -1,0 +1,6 @@
+name,applies_to,value,note,source,page,status
+socket_depth_ratio,"HFBCM, SHFBS, HFBMB",0.6,hex socket depth as a fraction of the head height; no depth is printed for the flat heads,S1,not printed (appearance only),approximate
+dome_top_ratio,"HBCBM, SBCB",0.6,button head: radius of the flat top as a fraction of the head radius,S1,not printed (appearance only),approximate
+dome_rim_ratio,"HBCBM, SBCB",0.5,button head: height of the straight rim as a fraction of the head height,S1,not printed (appearance only),approximate
+flat_cone,"HFBCM, SHFBS, HFBMB",rim not drawn,"the page draws a plain cone; a cylindrical rim at diameter A, E - (A - M)/2 high, lets the printed A, E, M and 45 degrees all hold",S1,not printed (appearance only),approximate
+truss_dome,"HCBM, SHCBM, HCBMB",spherical cap,truss head: the spherical cap through the printed D and H; no radius is printed,S1,not printed (appearance only),approximate

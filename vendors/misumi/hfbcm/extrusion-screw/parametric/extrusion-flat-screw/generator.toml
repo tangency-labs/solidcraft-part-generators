@@ -1,0 +1,130 @@
+format = "solidcraft-generator/2"
+id = "extrusion-flat-screw"
+name = "MISUMI HFBCM, SHFBS and HFBMB hexagon socket flat head screws"
+license = "CC0-1.0"
+model = "extrusion-flat-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFBCM", "SHFBS", "HFBMB"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+length = { type = "int", min = 1, max = 999 }
+joined = { type = "text", min = 2, max = 5, escape = "[0-9]" }
+pack = { type = "choice", values = ["SET1"] }
+nohyphen = { type = "bool" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}[\-{pack}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}[\-{pack}]'
+
+[[template]]    # the hyphen before SET1 is missing: refused, with the code it stands for
+pattern = '{part_type}{size_code}\-{length}[SET1:nohyphen]'
+
+[rows."HFBCM3"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."HFBCM4"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."HFBCM5"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."HFBCM6"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."HFBCM8"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."HFBCM10"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."SHFBS3"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."SHFBS4"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."SHFBS5"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."SHFBS6"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."SHFBS8"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."SHFBS10"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."SHFBS12"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."HFBMB3"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."HFBMB4"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."HFBMB5"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."HFBMB6"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
+
+[rows."HFBMB8"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B and thread; socket depth and rim are appearance"
