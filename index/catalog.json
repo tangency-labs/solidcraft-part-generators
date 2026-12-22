@@ -137,7 +137,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -449,7 +449,7 @@
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.10",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -555,7 +555,7 @@
   {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.1.3",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -580,7 +580,7 @@
     "RGW",
     "RGR"
    ],
-   "valid_codes": 190,
+   "valid_codes": 207,
    "matches": [
     {
      "id": "rg-set",
@@ -601,7 +601,8 @@
       "RGW25CC1R640ZAP",
       "RGH65HA1R1270",
       "RGH25CA3R1000ZBPII",
-      "RGH25CA4R1021.5ZBSPIII+KK/E2+RC"
+      "RGH25CA4R1021.5ZBSPIII+KK/E2+RC",
+      "RGW35CC2T1000ZAP"
      ],
      "negative_examples": [
       "RGH20CA",
@@ -648,7 +649,8 @@
      "examples": [
       "RGR15R160",
       "RGR25R640",
-      "RGR65R1270"
+      "RGR65R1270",
+      "RGR25T640"
      ],
      "negative_examples": [
       "RGR15",
@@ -659,7 +661,7 @@
    ],
    "path": "vendors/hiwin/rg/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:f0adce2f7955bfce74d76068946733109cf98963dfe50508506ff3897e6fb19e"
+   "sources_hash": "sha256:9496b9d1e0df01f94c2994dd34d3fe572dc38a2626a1144058a0c56d8b920dde"
   },
   {
    "id": "hiwin.we.guideway",
@@ -1223,7 +1225,7 @@
   {
    "id": "misumi.gpa.timing-pulley",
    "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1277,7 +1279,7 @@
    ],
    "path": "vendors/misumi/gpa/timing-pulley",
    "level": "Reviewed",
-   "sources_hash": "sha256:abf164cb3da38de24c0d4205ab5b7bb7adb5060ed4128c72e96d7ff9298e46bf"
+   "sources_hash": "sha256:905b0172b039d5ffa6f3ede550ce2d4a0ef572f22a2cdb67476c8438d531f536"
   },
   {
    "id": "misumi.hblcr.corner-bracket",
@@ -2110,7 +2112,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings (draft)",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -3158,7 +3160,7 @@
   {
    "id": "misumi.shf.shaft-holder",
    "name": "MISUMI shaft holders",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",

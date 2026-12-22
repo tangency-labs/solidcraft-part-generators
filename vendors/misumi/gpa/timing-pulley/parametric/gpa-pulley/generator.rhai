@@ -60,7 +60,7 @@ fn resolve(fields) {
     let part_number = "GPA" + teeth + "GT2" + width + "-A-H" + bore;
     let desc = "MISUMI GPA 2GT high torque timing pulley, A shape, " + teeth + " teeth, pitch 2 mm, belt width " + belt + " mm, bore " + bore;
     desc += " mm H round hole, P.D. " + pd + " mm, O.D. " + od + " mm, 2019 US catalog p." + page;
-    desc += ". Printed P.D., O.D., body E, flange F, belt width and bore; the teeth are a plain cylinder at the O.D. and the flange rim is straight (appearance, approximate). https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
+    desc += ". Printed P.D., O.D., shoulder E, flange F, belt width and bore; the teeth are a plain cylinder at the O.D. and the flange is a straight disc against them (appearance, approximate). https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ teeth: teeth, width: width, bore: fields.bore };
     let props = #{ part_number: part_number, material: "2000 series aluminum alloy, flanges aluminum alloy", surface: "clear anodize", description: desc };
     #{ configuration: "T" + teeth + "GT2" + width, parameters: params, properties: props }
