@@ -1,21 +1,58 @@
+fn separator(fields) {            // the character written between type and size; the catalog prints none (US pp.294, 296)
+    if fields.hyphen == true { return "-"; }
+    if fields.underscore == true { return "_"; }
+    if fields.slash == true { return "/"; }
+    if fields.dot == true { return "."; }
+    if fields.space == true { return " "; }
+    ""
+}
+fn digit_at(text) {               // position of the first digit, or the length
+    let pos = 0;
+    for ch in text.split("") {
+        if "0123456789".contains(ch) && ch != "" { return pos; }
+        if ch != "" { pos += 1; }
+    }
+    pos
+}
+fn is_size(text) {                // digits, then at most one M
+    let digits = text;
+    if text.ends_with("M") { digits = text.sub_string(0, text.len() - 1); }
+    if digits.len() == 0 { return false; }
+    for ch in digits.split("") {
+        if ch != "" && !("0123456789".contains(ch)) { return false; }
+    }
+    true
+}
 fn resolve(fields) {
-    let code = fields.part_type + fields.code.to_upper();
-    let ordering = code.split("-");
+    let first = fields.part_type;
+    let rest = fields.code.to_upper();
+    let written = first + separator(fields) + rest;      // as typed
+    let joined = first + rest;
+    let pos = digit_at(joined);
+    let typ = joined.sub_string(0, pos);
+    let tail = joined.sub_string(pos);
+    let stray = separator(fields) != "";
+    if stray && digit_at(rest) != 0 { tail = ""; }       // a separator inside the type
+    if !stray && typ.ends_with("-") {                    // the text field took the hyphen: STHRBK-12
+        typ = typ.sub_string(0, typ.len() - 1);
+        stray = true;
+    }
+    let ordering = tail.split("-");
+    let size = ordering[0];
+    if !is_size(size) || typ.contains("-") {
+        refuse("invalid", "ordering rule: type followed by catalog size; alterations not modeled");
+    }
+    let long_sleeve = table("square_types", typ, "long_sleeve");
+    if long_sleeve == () {
+        let kind = table("foreign", typ, "kind");
+        if kind == "sibling" { refuse("invalid", "`" + written + "` is not a MISUMI US square flanged shaft supports ordering code"); }
+        if kind == "not_modelled" { refuse("not_modelled", "valid type, not modeled"); }
+        refuse("invalid", "unknown shaft-support type");
+    }
     if ordering.len() > 2 || (ordering.len() == 2 && ordering[1] != "MB") {
         refuse("invalid", "ordering rule: only one MB accessory alteration is available (US p.295)");
     }
-    let base_code = ordering[0];
-    let pos = 0;
-    for ch in base_code.chars() {
-        if ch >= '0' && ch <= '9' { break; }
-        pos += 1;
-    }
-    let typ = base_code.sub_string(0, pos);
-    let size = base_code.sub_string(pos);
-    let long_sleeve = table("square_types", typ, "long_sleeve");
-    if long_sleeve == () {
-        refuse("invalid", "unknown shaft-support type");
-    }
+    let code = typ + tail;
     let length = table("square_sizes", size, "length");
     if length == () { refuse("invalid", "size not listed in 2019 US p.294"); }
     if (typ == "ATHS") && (size == "8M" || size == "10M") {
@@ -27,15 +64,11 @@ fn resolve(fields) {
         if length == 0 { refuse("invalid", "long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)"); }
         row += "L";
     }
-    if typ.ends_with("T") {
-        let mounting_d = table("mounting_taps", size, "thread_d");
-        if mounting_d == () { refuse("invalid", "tapped mounting holes only for starred sizes 8M, 10M, 12, 15, 16, 20, 25, 30 (US p.294)"); }
-        row += "T";
-    }
     let available = table("square_availability", typ, "sizes").to_string().split("|");
     if !available.contains(size) {
         refuse("invalid", "type/size not available in 2019 US p.294 Available Types table");
     }
+    if stray { refuse("invalid", written + ": did you mean " + code + "?"); }
     let material = table("square_types", typ, "material");
     let surface = table("square_types", typ, "surface");
     let desc = "MISUMI 2019 US p.294; H7 bore. Set-screw taps are nominal M cylinders through the sleeve wall; thread helices not modeled. Not made, endorsed or checked by MISUMI.";
@@ -56,10 +89,6 @@ fn resolve(fields) {
 }
 fn fields(configuration, parameters) {
     let code = parameters.code;
-    let pos = 0;
-    for ch in code.chars() {
-        if ch >= '0' && ch <= '9' { break; }
-        pos += 1;
-    }
+    let pos = digit_at(code);
     #{ part_type: code.sub_string(0, pos), code: code.sub_string(pos) }
 }
