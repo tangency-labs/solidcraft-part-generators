@@ -107,6 +107,8 @@ HELI_TAP = {"LHP", "RHP", "HPW"}
 NOT_MODELLED_ALT = {"SC": "High Precision Cut (tolerance L+-0.2 for L<=1500): recorded, no geometry",
                     "CW": "End face C chamfer (thread chamfer C0.2-0.3): not modeled"}
 WRENCH = re.compile(r"^([LR])([CWE])([HVP])$")
+NO_WRENCH = {"30A20", "45A20", "60A20", "R2020"}      # the p.759 table prints a dash in every column of these
+CUT_45 = re.compile(r"^[LR][ABCD]T45$")          # LAT45 to RDT45, S2 p.757
 WRENCH_ROWS = {"C": 1, "W": 2, "E": 3}
 XDIA = re.compile(r"^X([58])$")                # wrench hole diameter option, 6 series only (S3 p.759 footnote)
 
@@ -185,7 +187,14 @@ class Extrusion:
         return (d + f". Generated from the published catalog dimensions (MISUMI FA catalog {page}){groove}. Product page: "
                 f"https://us.misumi-ec.com/vona2/result/?Keyword={self.type}-{token_of(self.profile)}. Not made, endorsed or checked by MISUMI.")
 
-CODE = re.compile(r"^(K?)([A-Z]+(?:\d{2}(?:A|TR))?[568])-(\d{2,6})(?:-([0-9]+(?:\.[0-9]+)?))?((?:-[A-Z0-9]+)*)$")
+def sizes_of(series: int) -> list:
+    """The sizes of a series drawn here, as the ordering code writes them."""
+    return sorted({token_of(k) for k in PROFILES[series]})
+
+def _mm(x: float) -> str:
+    return str(int(x)) if x == int(x) else repr(x)
+
+CODE = re.compile(r"^(K?)([A-Z]+(?:\d{2}(?:A|TR))?[568])-(\d{2,6})(?:-(0*[1-9][0-9]{0,5}(?:\.[0-9]+)?))?((?:-[A-Z0-9]+)*)$")
 
 def parse(code: str) -> Extrusion:
     raw = code
@@ -201,34 +210,35 @@ def parse(code: str) -> Extrusion:
     if typ in OTHER_TYPES:
         raise NotModelled(f"{typ}: valid {series} series type, but only {sorted(t for t in TYPES if t.endswith(str(series)))} are drawn")
     if typ not in TYPES:
-        raise CodeError(f"unknown {series} series type {typ!r}; known: {sorted(set(TYPES) | OTHER_TYPES)}")
+        raise CodeError(f"unknown {series} series type {typ!r}")
     if prof in NOT_YET[series]:
-        raise NotModelled(f"{typ}-{token}: valid profile of the catalog, not modeled yet; modeled: {sorted(PROFILES[series])}")
+        raise NotModelled(f"{typ}-{token}: valid profile of the catalog, not modeled yet; modeled: {sizes_of(series)}")
     if typ == MILLED_TYPE:
         if prof not in P:
             raise CodeError(f"profile {token!r} not available for {typ} here; modeled sizes of the {typ}: {MILLED_TOKENS}")
     elif prof not in PROFILES[series]:
-        raise CodeError(f"profile {token!r} not available for {typ} here; modeled for the {series} series: {sorted(PROFILES[series])}")
+        raise CodeError(f"profile {token!r} not available for {typ} here; modeled for the {series} series: {sizes_of(series)}")
     if typ not in types_for(prof):
         raise CodeError(f"{typ}-{token}: {typ} is not sold in the {token} profile (the catalog's type table for {token} lists {types_for(prof)})")
     if length_s is None:
         raise CodeError("a length is required: the last number before the alterations, in mm")
     length = float(length_s)
+    code = f"{k}{typ}-{token}-{_mm(length)}{alts_s}"          # 800.0 and 0800 are the part number 800
     fixed = bool(k)
     if fixed:
         sold = FIXED.get((typ, prof))
         if not sold:
             raise CodeError(f"K{typ}-{token}: {typ} {token} is not sold as a fixed-length (K) extrusion")
         if length not in sold:
-            raise CodeError(f"K{typ}-{token} comes only in {sold} mm, not {length:g}")
+            raise CodeError(f"K{typ}-{token} comes only in {sold} mm, not {_mm(length)}")
     else:
         if f"{typ}:{prof}" in FIXED_ONLY:
             raise CodeError(f"{typ}-{token} comes only in the fixed length K{typ}-{token}-{FIXED[(typ, prof)][0]}")
         lo, hi = (L_MIN_MILLED, L_MAX_MILLED) if typ == MILLED_TYPE else (L_MIN, L_MAX)
         if not (lo <= length <= hi):
-            raise CodeError(f"length {length:g} mm outside {lo:g}-{hi:g} mm")
+            raise CodeError(f"length {_mm(length)} mm outside {lo:g}-{hi:g} mm")
         if abs(length / L_STEP - round(length / L_STEP)) > 1e-9:
-            raise CodeError(f"length {length:g} mm is not a multiple of {L_STEP} mm")
+            raise CodeError(f"length {_mm(length)} mm is not a multiple of {L_STEP} mm")
     mat, surf = TYPE_BY_PROFILE.get((typ, prof), TYPES[typ])
     e = Extrusion(code=code, fixed=fixed, type=("K" if fixed else "") + typ, material=mat, surface=surf,
                   profile=prof, length=length)
@@ -253,6 +263,8 @@ def parse(code: str) -> Extrusion:
         elif a in HELI_TAP:
             raise NotModelled(f"{a}: heli-coil end tapping: parsed, not modeled")
         elif WRENCH.match(a):
+            if prof in NO_WRENCH:
+                raise CodeError(f"{a}: wrench access holes are not offered on the {typ}-{token} (S3 p.759)")
             if not sp.wrench_modelled:
                 raise NotModelled(f"{a}: wrench access holes: valid, but not modeled yet on the {token} profile (S3 p.759)")
             side, rows, orient = WRENCH.match(a).groups()
@@ -264,6 +276,8 @@ def parse(code: str) -> Extrusion:
             xdia = float(XDIA.match(a).group(1))
         elif a in ("FL", "FR"):
             pass
+        elif CUT_45.match(a):
+            raise NotModelled(f"{a}: 45 degree cut: valid (S2 p.757), not modeled")
         elif a in NOT_MODELLED_ALT:
             if a == "SC":
                 if length > 1500:

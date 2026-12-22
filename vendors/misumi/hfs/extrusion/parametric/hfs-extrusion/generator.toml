@@ -18,7 +18,7 @@ mill_z = { type = "int", min = 0, max = 1 }
 mill_y = { type = "int", min = 0, max = 1 }
 
 [[template]]
-pattern = '{part_type}-{profile}[-{length: decimal 0..999999}][-{alts}]'
+pattern = '{part_type}\-{profile}[\-{length: decimal 1..999999}][\-{alts}]'
 
 [rows."2020"]
 source = "MISUMI FA catalog S1 (sources.toml), p.529"

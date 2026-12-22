@@ -18,7 +18,7 @@ from runtime.table import read_csv, num
 DATA = Path(__file__).resolve().parent.parent / "data"
 PULLEYS = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "pulleys.csv")}
 WIDTHS = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "widths.csv")}
-CODE = re.compile(r"^GPA(\d+)GT2(\d+)-([A-Z])-H(\d+)$", re.I)
+CODE = re.compile(r"^GPA(\d+)GT2(\d+)-([A-Z])-H([1-9]\d*)$", re.I)
 PAGE = "1340"
 
 

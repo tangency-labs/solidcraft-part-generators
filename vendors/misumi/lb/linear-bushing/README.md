@@ -146,3 +146,6 @@ Code ownership: unsuffixed `LMU<n>` and `LMUW<n>` codes are read by
 `misumi.lmu.linear-bushing`, so this generator's manifest and templates claim
 only the greased forms (`LMU12L`, `LMUW12G`) of those two types. Its reader
 still parses the unsuffixed form for the offline tests.
+
+Version 0.1.1: the grease suffix is one of the printed letters L, G or H (p.374). SolidCraft took any letter or digit, so
+`LMUT60` was built as an LMUT6 and `LHFR12-N` as an LHFR12. A size a type is not printed in is refused with the checker's words.

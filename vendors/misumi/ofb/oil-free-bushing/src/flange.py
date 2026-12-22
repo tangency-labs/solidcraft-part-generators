@@ -25,7 +25,7 @@ def catalogue(code):
         from .bronze_flange import catalogue as bronze_catalogue
         return bronze_catalogue(normal)
     refuse_economy(normal)
-    match = re.fullmatch(r'(MPTZ|MPTSZ|MPTNZ|MPKZ)([1-9][0-9]*)-([1-9][0-9]*)', normal)
+    match = re.fullmatch(r'(MPTZ|MPTSZ|MPTNZ|MPKZ)([0-9][0-9A-Z]*)-([1-9][0-9]*)', normal)
     if not match:
         raise ValueError('expected MPTZ, MPTSZ or MPTNZ<size>-<L>; no alterations listed on 2019 US p.447')
     kind, size, length = match.groups()

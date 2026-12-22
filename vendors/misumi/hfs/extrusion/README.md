@@ -44,7 +44,7 @@ The generator has four pieces. Read them in this order.
 | `SC` | high precision cut: tolerance only, no geometry | S5, S2 |
 | refused, with a message | `LHP` / `RHP` / `HPW` heli-coil tapping, `CW` chamfer, `AV<n>` added wrench holes, 45 degree cuts and the other S5 alterations; wrench codes on the 2040, 4040, 2060 and 2080; the 6 series types and sizes other than the 3030 | S2, S3, S5 |
 
-`generator.toml` holds the code template, `[K:fixed]{part_type}-{profile}[-{length}][-{alts}]`. `generator.rhai`
+`generator.toml` holds the code template, `{part_type}\-{profile}[\-{length}][\-{alts}]`. `generator.rhai`
 (`resolve`) checks the fields against `tables/` and returns the configuration row (`2020`) and the parameter values: `length`,
 `tap_l`, `tap_r`, `wl_rows` / `wl_dir` / `wl_shift` and the same for the right end, and the wrench hole diameter. It also
 writes the part number and the description, which names the source page, links MISUMI's product page and says which values
@@ -505,3 +505,9 @@ Crisscross wrench holes (0.19.0): `LCP` / `LWP` / `LEP` and `RCP` / `RWP` / `REP
 "crisscross" without saying how. The drawings on the same page settle it: each shows a hole in a horizontal and a hole in a
 vertical slot at every H / J / K position, so `P` drills both directions at the same positions. Only codes that were refused
 now build; the `H` and `V` codes keep their model and their check rows.
+
+Code reading (0.19.1): no printed ordering code changes. The hyphens are required, as printed (SolidCraft read `HFS52020-800` as
+`HFS5-2020-800`, which the checker refused), and the part number writes the length one way (`800`, not `800.0` or `0800`). The 45 degree
+cuts `LAT45` to `RDT45` (2014 p.2-757) are refused as valid but not modeled instead of as unknown. Wrench access holes on the
+`HFS30A5-20`, `HFS45A5-20`, `HFS60A5-20` and `HFSR5-2020` are refused as not offered: the table on 2014 p.2-759 prints a dash for them.
+Every refusal has the same words from SolidCraft and the checker.

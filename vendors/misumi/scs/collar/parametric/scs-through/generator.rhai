@@ -1,17 +1,30 @@
 // Registered ; omitted features are declared in the root manifest.
+// "SCS" also starts the longer type names (SCSG, SCSM, SCD ...): the digits class of a text field is not enforced when a code is read, so what is
+// not a plain number is refused with SolidCraft's own no-match text and the design that owns the type gives the reason.
+fn plain_number(text) {
+    if text.starts_with("0") { return false; }
+    for c in text.split("") {
+        if c != "" && !("0123456789".contains(c)) { return false; }
+    }
+    true
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
-    if ["SCSW", "PSCSW", "SSCSW"].contains(typ) {
-        refuse("not_modelled", "M1 tapped mounting threads are not modeled (2019 US p.338)");
+    let bore = fields.bore.to_string();
+    let width = fields.width_code.to_string();
+    if !plain_number(bore) || !plain_number(width) {
+        refuse("invalid", "`" + typ + bore + "-" + width + "` is not a MISUMI two-hole through mounting collar ordering code");
     }
-    let key = fields.bore.to_string() + "-" + fields.width_code.to_string();
+    let key = bore + "-" + width;
+    let widths = table("widths", bore, "widths");
+    if widths == () { refuse("invalid", "D must be listed in the 2019 US p.338 table"); }
+    if !(widths.to_string().split(", ").contains(width)) {
+        refuse("invalid", "B must be one of " + widths.to_string() + " for D" + bore + " (2019 US p.338)");
+    }
+    if bore == "18" { refuse("invalid", "CONFLICT: p.338 D18 tapped-only footnote and shared availability cells"); }
     let types = table("sizes", key, "types");
-    if types == () {
-        refuse("invalid", "D and B must be listed in 2019 US p.338");
-    }
-    let allowed = types.to_string().split("|");
-    if !allowed.contains(typ) {
-        refuse("invalid", "type unavailable for this D and B in 2019 US p.338");
+    if types == () || !(types.to_string().split("|").contains(typ)) {
+        refuse("invalid", typ + " unavailable: p.338 availability columns and starred-width rule");
     }
     let params = #{ part_type: typ, bore: fields.bore.to_string(), width_code: fields.width_code.to_string() };
     let props = #{ part_number: typ + key, description: "two-hole through mounting collar: clamp thread, printed edge chamfers modeled. Bore uses the midpoint of printed positive deviations. Not verified by MISUMI." };

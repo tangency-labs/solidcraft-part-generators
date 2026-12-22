@@ -18,7 +18,7 @@ from runtime.table import read_csv, num
 DATA = Path(__file__).resolve().parent.parent / "data"
 SCREWS = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "screws.csv")}
 TYPES = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "types.csv")}
-CODE = re.compile(r"^(PACK-SFB|SFB|BCB|CB|FB)(\d+)-(\d+)$", re.I)
+CODE = re.compile(r"^(PACK-SFB|SFB|BCB|CB|FB)(\d+)-([1-9]\d*)$", re.I)
 
 
 @dataclass

@@ -29,7 +29,7 @@ WASHERS = _load("washers.csv")
 SHIMS = _load("shims.csv")
 HEX_SIZES = {r["size"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "hex_sizes.csv")}
 
-NUT_CODE = re.compile(r"^(SKNTR|SLBNR|LBNR|KNTR)(\d{1,2})$", re.I)
+NUT_CODE = re.compile(r"^(SKNTR|SLBNR|LBNR|KNTR)(\d{1,2}(?:\.\d)?)$", re.I)
 WASHER_CODE = re.compile(r"^(SPWF|PWF)(\d{1,2}(?:\.\d)?)$", re.I)
 SHIM_CODE = re.compile(r"^(CIMRS|CIMRB|CIMR)(\d{1,2})-(\d{1,2})-(\d(?:\.\d{1,2})?)$", re.I)
 EXPECTED = "expected e.g. SLBNR3, KNTR5, PWF3, SPWF5 or CIMRS3-6-0.5"

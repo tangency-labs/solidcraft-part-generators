@@ -58,19 +58,14 @@ fn check_type(fields) {           // -> series ("5" or "6"); refuses
         let shown = fields.code;
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
-    let types_here = sorted_list(plist("types" + last));
+    let types_here = plist("types" + last);
     let other = plist("other_types");
     if typ in other {
-        let tl = pylist(types_here);
+        let tl = pylist(plist("all_types" + last));
         refuse("not_modelled", `${typ}: valid ${last} series type, but only ${tl} are drawn`);
     }
     if !(typ in types_here) {
-        let all = plist("types5");
-        all += plist("types6");
-        all += plist("types8");
-        all += other;
-        let known = pylist(sorted_list(all));
-        refuse("invalid", `unknown ${last} series type '${typ}'; known: ${known}`);
+        refuse("invalid", `unknown ${last} series type '${typ}'`);
     }
     last
 }
@@ -89,22 +84,22 @@ fn check_profile(typ, size, prof, series) {
         let sizes = sorted_list(plist("milled_sizes"));
         if !(size in sizes) {
             let sz = pylist(sizes);
-            refuse("invalid", `profile '${size}' not available for ${typ} here; modelled sizes of the ${typ}: ${sz}`);
+            refuse("invalid", `profile '${size}' not available for ${typ} here; modeled sizes of the ${typ}: ${sz}`);
         }
         return;
     }
     let profs = sorted_list(plist("profiles" + series));
-    let pl = pylist(profs);
+    let pl = pylist(plist("all_sizes" + series));
     if prof in plist("not_yet" + series) {
-        refuse("not_modelled", `${typ}-${size}: valid profile of the catalogue, not modelled yet; modelled: ${pl}`);
+        refuse("not_modelled", `${typ}-${size}: valid profile of the catalog, not modeled yet; modeled: ${pl}`);
     }
     if !(prof in profs) {
-        refuse("invalid", `profile '${size}' not available for ${typ} here; modelled for the ${series} series: ${pl}`);
+        refuse("invalid", `profile '${size}' not available for ${typ} here; modeled for the ${series} series: ${pl}`);
     }
     let sold = sorted_list(split_bar(param("types_" + prof)));
     if !(typ in sold) {
         let sl = pylist(sold);
-        refuse("invalid", `${typ}-${size}: ${typ} is not sold in the ${size} profile (the catalogue's type table for ${size} lists ${sl})`);
+        refuse("invalid", `${typ}-${size}: ${typ} is not sold in the ${size} profile (the catalog's type table for ${size} lists ${sl})`);
     }
 }
 fn check_length(fields, prof) {   // -> length (float); refuses
@@ -142,6 +137,9 @@ fn check_length(fields, prof) {   // -> length (float); refuses
 fn is_wrench(a) {
     a.len() == 3 && (ch(a, 0) in ["L", "R"]) && (ch(a, 1) in ["C", "W", "E"]) && (ch(a, 2) in ["H", "V", "P"])
 }
+fn is_cut_45(a) {                 // LAT45 to RDT45, S2 p.757
+    a.len() == 5 && (ch(a, 0) in ["L", "R"]) && (ch(a, 1) in ["A", "B", "C", "D"]) && a.sub_string(2) == "T45"
+}
 fn parse_alts(alts, length, fixed, wrench_ok, ctx) {     // -> #{tap_l, tap_r, wrench, xdia, tolerance, notes, seen}
     if alts.len() > 0 && fixed {
         refuse("invalid", "alterations apply to configurable-length extrusions only (fixed-length K types have none)");
@@ -154,8 +152,11 @@ fn parse_alts(alts, length, fixed, wrench_ok, ctx) {     // -> #{tap_l, tap_r, w
     }
     r
 }
-fn wrench_refused(a, size) {
-    refuse("not_modelled", `${a}: wrench access holes: valid, but not modelled yet on the ${size} profile (S3 p.759)`);
+fn wrench_refused(a, typ, size) {
+    if typ in ["HFS30A5", "HFS45A5", "HFS60A5"] || (typ == "HFSR5" && size == "2020") {     // the p.759 table prints a dash in every column of these
+        refuse("invalid", `${a}: wrench access holes are not offered on the ${typ}-${size} (S3 p.759)`);
+    }
+    refuse("not_modelled", `${a}: wrench access holes: valid, but not modeled yet on the ${size} profile (S3 p.759)`);
 }
 // the alterations of the HFSP5 (S35 p.2690): end tapping, the counterbore Z5 / Z6 with XA to XE, the wrench hole D7 with AV to EV. A number: digits, at most one point
 fn is_number_from(a, k) {
@@ -181,10 +182,10 @@ fn is_wrench_drill(a) {
 }
 fn milled_alteration(a, typ) {            // always refuses
     if is_counterbore(a) {
-        refuse("not_modelled", `${a}: counterboring of the ${typ}: valid (S35 p.2690), not modelled: the page prints the diameters and the position range, not the depth or the walls it passes`);
+        refuse("not_modelled", `${a}: counterboring of the ${typ}: valid (S35 p.2690), not modeled: the page prints the diameters and the position range, not the depth or the walls it passes`);
     }
     if is_wrench_drill(a) {
-        refuse("not_modelled", `${a}: wrench hole drilling of the ${typ}: valid (S35 p.2690), not modelled: the page prints the diameter and the position range, not the walls it passes`);
+        refuse("not_modelled", `${a}: wrench hole drilling of the ${typ}: valid (S35 p.2690), not modeled: the page prints the diameter and the position range, not the walls it passes`);
     }
     refuse("invalid", `alteration '${a}' is not listed for the ${typ} on p.2690 (it lists LTP, RTP, TPW, Z5 / Z6 with XA to XE, D7 with AV to EV)`);
 }
@@ -193,17 +194,18 @@ fn parse_one(a, r, length) {              // early returns keep the if-chain fla
     if a == "LTP" || a == "RTP" || a == "TPW" {
         if !r.ctx.tap_ok {
             let tn = r.ctx.typ; let sn = r.ctx.size;
-            refuse("not_modelled", `${a}: end tapping on the ${tn}-${sn} is not modelled: the page rings the O3.3 bore for tapping, but the tap size, depth and number per end are on the alteration pages (P.2862), which are not available`);
+            refuse("not_modelled", `${a}: end tapping on the ${tn}-${sn} is not modeled: the page rings the O3.3 bore for tapping, but the tap size, depth and number per end are on the alteration pages (P.2862), which are not available`);
         }
         return tap(a, r);
     }
-    if a == "LHP" || a == "RHP" || a == "HPW" { refuse("not_modelled", `${a}: heli-coil end tapping: parsed, not modelled`); }
+    if a == "LHP" || a == "RHP" || a == "HPW" { refuse("not_modelled", `${a}: heli-coil end tapping: parsed, not modeled`); }
     if is_wrench(a) {
-        if !r.wrench_ok { wrench_refused(a, r.ctx.size); }
+        if !r.wrench_ok { wrench_refused(a, r.ctx.typ, r.ctx.size); }
         return wrench_option(a, r);
     }
     if a.len() == 2 && ch(a, 0) == "X" && (ch(a, 1) in ["5", "8"]) { r.xdia = parse_float(ch(a, 1)); return r; }
     if a == "FL" || a == "FR" { return r; }
+    if is_cut_45(a) { refuse("not_modelled", `${a}: 45 degree cut: valid (S2 p.757), not modeled`); }
     if a == "SC" { return high_precision(r, length); }
     if a == "CW" { refuse("not_modelled", "CW: End face C chamfer (thread chamfer C0.2-0.3): not modeled"); }
     refuse("invalid", `unknown or unsupported alteration '${a}'`);
@@ -217,7 +219,7 @@ fn tap(a, r) {
 }
 fn wrench_option(a, r) {
     let side = ch(a, 0); let rows = ch(a, 1); let orient = ch(a, 2);
-    if orient == "P" { refuse("not_modelled", `${a}: crisscross (P) layout is ambiguous in the catalogue text; use H or V`); }
+    if orient == "P" { refuse("not_modelled", `${a}: crisscross (P) layout is ambiguous in the catalog text; use H or V`); }
     if side in r.wrench { let sn = side_name(side); refuse("invalid", `two wrench-hole options for the ${sn} end`); }
     r.wrench[side] = #{ rows: if rows == "C" { 1 } else if rows == "W" { 2 } else { 3 }, dir: if orient == "H" { 0 } else { 1 }, shift: 0.0,
                         axis_name: if orient == "H" { "horizontal" } else { "vertical" } };
@@ -330,8 +332,9 @@ fn foreign(fields) {
     if typ in split_bar(param("other_only_types")) { return true; }
     let last = ch(typ, typ.len() - 1);              // a design that draws no profile of a series (the first design: the 6 series) is not asked about its codes
     if (last == "5" || last == "6" || last == "8") && plist("profiles" + last).len() == 0 { return true; }
+    if typ != "HFSP5" && (last == "5" || last == "6" || last == "8") && tok in plist("other_sizes" + last) { return true; }
     if typ in split_bar(param("other_pair_types")) && tok in split_bar(ktext(param("other_pairs_" + typ))) { return true; }
-    false
+    has_letter(tok)
 }
 
 // the code reads the fixed-length K and the type as one choice (so every code starts with a listed prefix);
@@ -350,6 +353,10 @@ fn resolve(fields) {
     if foreign(fields) {
         let shown = fields.code;
         refuse("invalid", "`" + shown + "` is not a MISUMI aluminum extrusions, other shapes (2019 p.2689) and 6 series 3030 to 100100 and 606030 (2014 p.2-571 to p.2-579) ordering code");
+    }
+    if fields.alts != () && "" in fields.alts.split("-") {      // an empty alteration: HFS5-2020-800-LTP- or 800--LTP
+        let shown = fields.code;
+        refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
     let typ = fields.part_type.to_upper();
     let size = ktext(fields.size);

@@ -10,7 +10,7 @@ bore = { type = "text", min = 1, max = 3, escape = "[0-9]" }
 width_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
 
 [[template]]
-pattern = '{part_type: SCSP|PSCSP|SSCSP|SCNPA|SCNPAW}{bore}-{width_code}'
+pattern = '{part_type: SCSP|PSCSP|SSCSP|SCNPA|SCNPAW}{bore}\-{width_code}'
 
 [rows."3-8"]
 source = "US334"

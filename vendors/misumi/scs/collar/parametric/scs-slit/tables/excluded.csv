@@ -1,25 +1,25 @@
 key,reason
-SCS8-10,"valid size, not modeled: parenthesized dimensions require material applicability review"
-PSCS8-10,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SSCS8-10,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSA8-10,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSAW8-10,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSAB8-10,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCS20-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-PSCS20-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SSCS20-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSA20-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSAW20-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSAB20-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCS25-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-PSCS25-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SSCS25-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSA25-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSAW25-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSAB25-15,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCS8-8,"valid size, not modeled: parenthesized dimensions require material applicability review"
-PSCS8-8,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SSCS8-8,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSA8-8,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSAW8-8,"valid size, not modeled: parenthesized dimensions require material applicability review"
-SCSAB8-8,"valid size, not modeled: parenthesized dimensions require material applicability review"
+SCS8-10,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+PSCS8-10,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SSCS8-10,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSA8-10,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSAW8-10,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSAB8-10,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCS20-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+PSCS20-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SSCS20-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSA20-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSAW20-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSAB20-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCS25-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+PSCS25-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SSCS25-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSA25-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSAW25-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSAB25-15,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCS8-8,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+PSCS8-8,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SSCS8-8,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSA8-8,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSAW8-8,CONFLICT: parenthesized alternatives need material applicability review (p.332)
+SCSAB8-8,CONFLICT: parenthesized alternatives need material applicability review (p.332)

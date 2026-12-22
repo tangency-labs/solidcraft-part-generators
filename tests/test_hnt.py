@@ -41,6 +41,13 @@ class HNT(unittest.TestCase):
         def reader(name, fields, types, sizes):
             # Branches follow the corresponding Rhai resolve(), not src readers.
             typ = fields['part_type'].upper()
+            if name == 'hnt-nut' and ('HNTTV' in typ or 'HNTTSN' in typ):
+                page = {'5': '2710', '6': '2756', '8': '2796'}[typ[-1]]
+                raise ValueError(typ + ': valid type, not modeled (2019 US p.' + page + ')')
+            if name == 'hnst-stopper' and typ.startswith('SHNST'):
+                raise ValueError('SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip')
+            if name == 'hnst-stopper' and typ == 'HNST5' and fields.get('m') is None:
+                raise ValueError('HNST5: valid type, not modeled (2019 US p.2711)')
             row = types.get(typ)
             if row is None:
                 raise ValueError(n.REFUSAL)

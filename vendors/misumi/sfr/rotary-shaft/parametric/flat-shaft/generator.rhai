@@ -23,7 +23,7 @@ fn resolve(fields) {
     let name = typ + size + "-" + length.to_string();
     name += "-FC" + fc.to_string() + "-G" + g.to_string();
     if fc < 1 {
-        let text = name + ": FC must be 1 mm or more (2019 US catalog p." + fpage + ")";
+        let text = name + ": FC must be 1 mm or more (this generator's own limit, to stay clear of the end chamfer; the catalog prints none)";
         refuse("invalid", text);
     }
     if g < 1 || g > gmax {

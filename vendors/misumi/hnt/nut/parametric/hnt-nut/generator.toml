@@ -5,11 +5,11 @@ license = "CC0-1.0"
 model = "hnt-nut.sc"
 
 [parameters]
-part_type = { type = "choice", values = ["HNTT6", "HNTT8", "PACK-HNTT6", "PACK-HNTT8", "HNTTSS6", "HNTTSS8", "HNTTZ6", "HNTTZ8", "HNTT5", "PACK-HNTT5", "HNTTSS5", "HNTTZ5"] }
+part_type = { type = "choice", values = ["HNTT6", "HNTT8", "PACK-HNTT6", "PACK-HNTT8", "HNTTSS6", "HNTTSS8", "HNTTZ6", "HNTTZ8", "HNTT5", "PACK-HNTT5", "HNTTSS5", "HNTTZ5", "HNTTV5", "HNTTV6", "HNTTV8", "HNTTSN5", "HNTTSN6", "HNTTSN8", "PACK-HNTTSN5", "PACK-HNTTSN6", "PACK-HNTTSN8"] }
 m = { type = "text", min = 1, max = 3, escape = "[0-9]" }
 
 [[template]]
-pattern = '{part_type}[-{m}]'
+pattern = '{part_type}[\-{m}]'
 
 [rows."6"]
 source = "S1"

@@ -1,17 +1,27 @@
 // Registered ; omitted features are declared in the root manifest.
+// "SCS" also starts the longer type names (SCSG, SCSM, SCD ...): the digits class of a text field is not enforced when a code is read, so what is
+// not a plain number is refused with SolidCraft's own no-match text and the design that owns the type gives the reason.
+fn plain_number(text) {
+    if text.starts_with("0") { return false; }
+    for c in text.split("") {
+        if c != "" && !("0123456789".contains(c)) { return false; }
+    }
+    true
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
-    let key = fields.bore.to_string() + "-" + fields.width_code.to_string();
+    let bore = fields.bore.to_string();
+    let width = fields.width_code.to_string();
+    if !plain_number(bore) || !plain_number(width) {
+        refuse("invalid", "`" + typ + bore + "-" + width + "` is not a MISUMI slit standard collar ordering code");
+    }
+    let key = bore + "-" + width;
     let excluded = table("excluded", typ + key, "reason");
-    if excluded != () {
-        refuse("invalid", excluded.to_string());
-    }
+    if excluded != () { refuse("not_modelled", excluded.to_string()); }
+    let widths = table("widths", bore, "widths");
+    if widths == () || !(widths.to_string().split(", ").contains(width)) { refuse("invalid", "D and B must be listed in 2019 US p.332"); }
     let types = table("sizes", key, "types");
-    if types == () {
-        refuse("invalid", "D and B must be listed in 2019 US p.332");
-    }
-    let allowed = types.to_string().split("|");
-    if !allowed.contains(typ) {
+    if types == () || !(types.to_string().split("|").contains(typ)) {
         refuse("invalid", "type unavailable for this D and B in 2019 US p.332");
     }
     let params = #{ part_type: typ, bore: fields.bore.to_string(), width_code: fields.width_code.to_string() };

@@ -1,6 +1,12 @@
 // Only HNTT and its bulk package; sibling types are outside this package.
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
+    if typ.contains("HNTTV") || typ.contains("HNTTSN") {       // printed types whose nut is not drawn here
+        let page = "2756";
+        if typ.ends_with("5") { page = "2710"; }
+        if typ.ends_with("8") { page = "2796"; }
+        refuse("not_modelled", typ + ": valid type, not modeled (2019 US p." + page + ")");
+    }
     let size = table("types", typ, "size");
     if size == () { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
     size = size.to_string();  // numeric-looking cells come back as numbers

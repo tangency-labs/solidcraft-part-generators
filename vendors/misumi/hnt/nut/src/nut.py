@@ -57,6 +57,10 @@ def parse(code, **opts):
     if code.startswith('SHNST'):
         # Drawn as one isometric sheet clip with three overall sizes and no section: not modelled (LANE-NOTES, README).
         raise ValueError('SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip')
+    match = re.fullmatch(r'((?:HNTTV|(?:PACK-)?HNTTSN)([568]))(?:-[0-9]+)?', code)
+    if match:
+        page = {'5': '2710', '6': '2756', '8': '2796'}[match[2]]
+        raise ValueError(f'{match[1]}: valid type, not modeled (2019 US p.{page})')
     if re.match(r'(?:PACK-)?HNTA', code):
         from .hnta import parse as parse_hnta
         return parse_hnta(code)
