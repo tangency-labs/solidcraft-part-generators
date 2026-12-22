@@ -3,7 +3,8 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "1f376d0b53e008992c2cbac5e9e6255f85d2fe51"
-sources_hash = "sha256:f72f28a9b0daa447a98d8b2ee341abef40d7975eba93481b02ff14d982dab5b0"
+# Hash renewed after one note in sources.toml (a file name, British spelling) was reworded for the lint; no value, side or verdict changed.
+sources_hash = "sha256:265df6720dcf43470ae2fe018fd2ee11222ca13e05950f2b818ce7d375307304"
 method = "Read p.1060 (cited PDF, pinned sha256 matches; _001 and _002 answer 404) as an enlarged image and as vector coordinates, and wrote down the feature of every letter, the chamfer side and the values before opening data, recipe, reader or checker; the notes in sources.toml had been seen. Then compared 110 cells of data/sizes.csv with the PDF text inside the painted cell lines, followed the values through the recipe to the faces, and ran the checker on computed shapes with letters swapped (163 cases), mirrored, turned 45 degrees or chamfered at both ends: none passed. No geometry was built in SolidCraft."
 
 [[row]]

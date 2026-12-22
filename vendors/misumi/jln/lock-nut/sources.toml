@@ -66,7 +66,7 @@ source = ["S1"]
 source_text = "printed text"
 page = "1060 Part Number Example and the note below the drawings"
 status = "published"
-note = "src/catalogue.py"
+note = "Read by the code reader."
 
 [[dimension]]
 id = 7

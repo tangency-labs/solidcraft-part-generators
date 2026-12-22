@@ -40,7 +40,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 11 rows
 - `data/types.csv`: 2 rows
 
-Sources hash: `sha256:f72f28a9b0daa447a98d8b2ee341abef40d7975eba93481b02ff14d982dab5b0` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:265df6720dcf43470ae2fe018fd2ee11222ca13e05950f2b818ce7d375307304` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -97,7 +97,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.jln.lock-nut",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:f72f28a9b0daa447a98d8b2ee341abef40d7975eba93481b02ff14d982dab5b0"
+  "sources_hash": "sha256:265df6720dcf43470ae2fe018fd2ee11222ca13e05950f2b818ce7d375307304"
 }
 ```
 

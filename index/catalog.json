@@ -2253,7 +2253,7 @@
    ],
    "path": "vendors/misumi/jln/lock-nut",
    "level": "Reviewed",
-   "sources_hash": "sha256:f72f28a9b0daa447a98d8b2ee341abef40d7975eba93481b02ff14d982dab5b0"
+   "sources_hash": "sha256:265df6720dcf43470ae2fe018fd2ee11222ca13e05950f2b818ce7d375307304"
   },
   {
    "id": "misumi.lb.linear-bushing",
