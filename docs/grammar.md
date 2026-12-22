@@ -120,6 +120,21 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
+## misumi.afbd.idler
+
+`{type}{W}-{D}` (one bearing in the middle), for example `AFBD9-20`, or `{type}{W}-{Nominal}` (a bearing on both sides), for example `AFBD11-15`.
+Source: MISUMI FA catalog 2019 US, p.1428.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | no flange: AFBD (aluminum alloy), BFBD (carbon steel, black oxide), MFBD (carbon steel, nickel plated), SFBD (stainless steel); flanged: AFDF, BFDF, MFDF, SFDF in the same order | p.1428 type table |
+| W | 9, 10, 11, 11.5, 14, 15, 16, 19, 22, 26, 27, 32, 37, 45, 49, 58, 59 | p.1428 size tables |
+| D or Nominal | the 16 printed pairs with one bearing and the 24 with a bearing on both sides; 20W, 30W, 35W, 40W and 45W mark the second kind where W and D are the same in both | p.1428 size tables |
+
+Refused: any W, D or Nominal the page does not print (the refusal names the printed list, and the right code when only the W at the end is too
+much), a size with a dash for the type, a bearing on both sides in another type than AFBD and AFDF, and the resin idlers TPBSN and TPCFN (not
+modeled). The B, M and S types come in nine sizes with one bearing: 9-25, 11-25, 11.5-25, 15-30, 16-40, 19-35, 19-45, 22-45 and 26-50.
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF
