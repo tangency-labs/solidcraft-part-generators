@@ -29,7 +29,7 @@ class RGLand(unittest.TestCase):
                 values.update({k[6:]: float(value) for k, value in overrides.items()
                                if k.startswith('param:')})
                 if 'block_width' in values:
-                    values['side_in'] = values['block_width']*.01
+                    values['side_in'] = values['block_width']*.007
                 for index, c in enumerate(commands):
                     if c['command'] not in ('sketch.line', 'sketch.polyline'):
                         continue
@@ -43,6 +43,19 @@ class RGLand(unittest.TestCase):
                         with self.subTest(recipe=path.name, row=name,
                                           command=index, segment=segment):
                             self.assertGreater(math.dist(start, end), 1e-9)
+
+    def test_only_the_left_wall_steps_in_seen_from_the_nipple_end(self):
+        """The nipple is at -X, so the viewer's left is +Y: one step per block, on that side, in every design."""
+        for path in (ROOT/'parametric').glob('*/*.recipe.json'):
+            commands = json.loads(path.read_text())['commands']
+            blocks = {p['params']['body_name'] for p in commands if re.fullmatch(r'Block \d', p['params'].get('body_name', ''))}
+            steps = [c['params'] for c in commands if c['params'].get('name', '').endswith(' side step')]
+            with self.subTest(recipe=path.name):
+                self.assertEqual(sorted(p['name'] for p in steps), sorted(b+' side step' for b in blocks))
+                for step in steps:
+                    self.assertEqual(step['corner'][1], 'block_width/2-side_in')
+                for fitting in (c['params'] for c in commands if c['params'].get('name', '').endswith('grease fitting (appearance, approximate)')):
+                    self.assertIn('-block_length/2-aux_g', fitting['base'][0])
 
     def test_defaults_and_every_configuration(self):
         for path in (ROOT/'parametric').glob('*/*.recipe.json'):
@@ -63,7 +76,7 @@ class RGLand(unittest.TestCase):
                 v.update({k[6:]: float(value) for k, value in overrides.items()
                           if k.startswith('param:')})
                 # Dependent parameters are evaluated after configuration overrides.
-                v['side_in'] = v['block_width']*.01
+                v['side_in'] = v['block_width']*.007
                 for c in commands:
                     p = c['params']
                     if c['command'] == 'solid.box':
