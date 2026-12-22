@@ -1,0 +1,69 @@
+format = "solidcraft-generator/2"
+id = "shwt-standard"
+name = "MISUMI SHWT standard side slit support"
+license = "CC0-1.0"
+model = "shwt-standard.sc"
+[parameters]
+code = { type = "text", min = 2, max = 60, escape = "[A-Za-z0-9.-]" }
+[[template]]
+pattern = 'SHWT{code}'
+
+[rows."8"]
+source = "S308_SIDE"
+page = "2019 US p.308"
+status = "needs_review"
+note = "Nominal thread envelope; hardware and helix omitted"
+
+[rows."10"]
+source = "S308_SIDE"
+page = "2019 US p.308"
+status = "needs_review"
+note = "Nominal thread envelope; hardware and helix omitted"
+
+[rows."12"]
+source = "S308_SIDE"
+page = "2019 US p.308"
+status = "needs_review"
+note = "Nominal thread envelope; hardware and helix omitted"
+
+[rows."13"]
+source = "S308_SIDE"
+page = "2019 US p.308"
+status = "needs_review"
+note = "Nominal thread envelope; hardware and helix omitted"
+
+[rows."16"]
+source = "S308_SIDE"
+page = "2019 US p.308"
+status = "needs_review"
+note = "Nominal thread envelope; hardware and helix omitted"
+
+[rows."20"]
+source = "S308_SIDE"
+page = "2019 US p.308"
+status = "needs_review"
+note = "Nominal thread envelope; hardware and helix omitted"
+
+[rows."25"]
+source = "S308_SIDE"
+page = "2019 US p.308"
+status = "needs_review"
+note = "Nominal thread envelope; hardware and helix omitted"
+
+[rows."30"]
+source = "S308_SIDE"
+page = "2019 US p.308"
+status = "needs_review"
+note = "Nominal thread envelope; hardware and helix omitted"
+
+[rows."35"]
+source = "S308_SIDE"
+page = "2019 US p.308"
+status = "needs_review"
+note = "Nominal thread envelope; hardware and helix omitted"
+
+[rows."40"]
+source = "S308_SIDE"
+page = "2019 US p.308"
+status = "needs_review"
+note = "Nominal thread envelope; hardware and helix omitted"

@@ -1,0 +1,577 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "code",
+        "expression": "SHSTM8-25",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slit_extension",
+        "expression": "0",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shaft_d",
+        "expression": "8",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "foot_length",
+        "expression": "42",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "top_extra",
+        "expression": "16",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "depth",
+        "expression": "10",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "foot_height",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "stem_width",
+        "expression": "18",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_pitch",
+        "expression": "30",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_d",
+        "expression": "4.5",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slit_width",
+        "expression": "2",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shaft_height",
+        "expression": "25",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clamp_offset",
+        "expression": "11",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_d",
+        "expression": "4.5",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_d",
+        "expression": "8",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_depth",
+        "expression": "4.5",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tap_nominal_d",
+        "expression": "4",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tap_length",
+        "expression": "9",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "station2_x",
+        "expression": "depth/2",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "station_x",
+        "expression": "depth/2",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "ShaftSupport"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "TProfile"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-foot_length/2",
+            0
+          ],
+          [
+            "foot_length/2",
+            0
+          ],
+          [
+            "foot_length/2",
+            "foot_height"
+          ],
+          [
+            "stem_width/2",
+            "foot_height"
+          ],
+          [
+            "stem_width/2",
+            "shaft_height+top_extra"
+          ],
+          [
+            "-stem_width/2",
+            "shaft_height+top_extra"
+          ],
+          [
+            "-stem_width/2",
+            "foot_height"
+          ],
+          [
+            "-foot_length/2",
+            "foot_height"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "depth",
+        "name": "SupportBlank",
+        "body_name": "ShaftSupport"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "shaft_d",
+        "height": "depth+2",
+        "base": [
+          -1,
+          0,
+          "shaft_height"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ShaftBore"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "depth+2",
+        "width": "slit_width",
+        "height": "top_extra+shaft_d/2+slit_extension",
+        "corner": [
+          -1,
+          "-slit_width/2",
+          "shaft_height-shaft_d/2-slit_extension"
+        ],
+        "operation": "cut",
+        "name": "ClampingSlit"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "foot_height+2",
+        "base": [
+          "station_x",
+          "-hole_pitch/2",
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "LeftMountingHole"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "foot_height+2",
+        "base": [
+          "station_x",
+          "hole_pitch/2",
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "RightMountingHole"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "clearance_d",
+        "height": "stem_width/2+1",
+        "base": [
+          "station_x",
+          0,
+          "shaft_height+clamp_offset"
+        ],
+        "axis": "Y",
+        "operation": "cut",
+        "name": "ClampClearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth+1",
+        "base": [
+          "station_x",
+          "stem_width/2-counterbore_depth",
+          "shaft_height+clamp_offset"
+        ],
+        "axis": "Y",
+        "operation": "cut",
+        "name": "ClampCounterbore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "tap_nominal_d",
+        "height": "tap_length+slit_width/2",
+        "base": [
+          "station_x",
+          "-slit_width/2-tap_length",
+          "shaft_height+clamp_offset"
+        ],
+        "axis": "Y",
+        "operation": "cut",
+        "name": "NominalTappedJaw"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "shaft_d",
+          "foot_length",
+          "top_extra",
+          "depth",
+          "foot_height",
+          "stem_width",
+          "hole_pitch",
+          "mount_d",
+          "slit_width",
+          "shaft_height",
+          "slit_extension",
+          "clamp_offset",
+          "clearance_d",
+          "counterbore_d",
+          "counterbore_depth",
+          "tap_nominal_d",
+          "tap_length",
+          "station_x",
+          "station2_x"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8",
+        "values": {
+          "param:shaft_d": "8",
+          "param:foot_length": "48",
+          "param:top_extra": "18",
+          "param:depth": "15",
+          "param:foot_height": "6",
+          "param:stem_width": "24",
+          "param:hole_pitch": "36",
+          "param:mount_d": "6.6",
+          "param:slit_width": "2",
+          "param:clamp_offset": "11",
+          "param:clearance_d": "6.6",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "6.5",
+          "param:tap_nominal_d": "6",
+          "param:slit_extension": "0",
+          "param:shaft_height": "10",
+          "param:tap_length": "12.0",
+          "param:station_x": "7.5",
+          "param:station2_x": "7.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10",
+        "values": {
+          "param:shaft_d": "10",
+          "param:foot_length": "48",
+          "param:top_extra": "19",
+          "param:depth": "15",
+          "param:foot_height": "6",
+          "param:stem_width": "24",
+          "param:hole_pitch": "36",
+          "param:mount_d": "6.6",
+          "param:slit_width": "2",
+          "param:clamp_offset": "12",
+          "param:clearance_d": "6.6",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "6.5",
+          "param:tap_nominal_d": "6",
+          "param:slit_extension": "0",
+          "param:shaft_height": "10",
+          "param:tap_length": "12.0",
+          "param:station_x": "7.5",
+          "param:station2_x": "7.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12",
+        "values": {
+          "param:shaft_d": "12",
+          "param:foot_length": "48",
+          "param:top_extra": "21",
+          "param:depth": "18",
+          "param:foot_height": "6",
+          "param:stem_width": "24",
+          "param:hole_pitch": "36",
+          "param:mount_d": "6.6",
+          "param:slit_width": "2",
+          "param:clamp_offset": "14",
+          "param:clearance_d": "6.6",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "6.5",
+          "param:tap_nominal_d": "6",
+          "param:slit_extension": "0",
+          "param:shaft_height": "10",
+          "param:tap_length": "12.0",
+          "param:station_x": "9.0",
+          "param:station2_x": "9.0"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "13",
+        "values": {
+          "param:shaft_d": "13",
+          "param:foot_length": "48",
+          "param:top_extra": "21",
+          "param:depth": "18",
+          "param:foot_height": "6",
+          "param:stem_width": "24",
+          "param:hole_pitch": "36",
+          "param:mount_d": "6.6",
+          "param:slit_width": "2",
+          "param:clamp_offset": "14",
+          "param:clearance_d": "6.6",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "6.5",
+          "param:tap_nominal_d": "6",
+          "param:slit_extension": "0",
+          "param:shaft_height": "15",
+          "param:tap_length": "12.0",
+          "param:station_x": "9.0",
+          "param:station2_x": "9.0"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15",
+        "values": {
+          "param:shaft_d": "15",
+          "param:foot_length": "54",
+          "param:top_extra": "23",
+          "param:depth": "20",
+          "param:foot_height": "6",
+          "param:stem_width": "30",
+          "param:hole_pitch": "42",
+          "param:mount_d": "6.6",
+          "param:slit_width": "2",
+          "param:clamp_offset": "16",
+          "param:clearance_d": "6.6",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "6.5",
+          "param:tap_nominal_d": "6",
+          "param:slit_extension": "0",
+          "param:shaft_height": "15",
+          "param:tap_length": "15.0",
+          "param:station_x": "10.0",
+          "param:station2_x": "10.0"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16",
+        "values": {
+          "param:shaft_d": "16",
+          "param:foot_length": "54",
+          "param:top_extra": "23",
+          "param:depth": "20",
+          "param:foot_height": "6",
+          "param:stem_width": "30",
+          "param:hole_pitch": "42",
+          "param:mount_d": "6.6",
+          "param:slit_width": "2",
+          "param:clamp_offset": "16",
+          "param:clearance_d": "6.6",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "6.5",
+          "param:tap_nominal_d": "6",
+          "param:slit_extension": "0",
+          "param:shaft_height": "15",
+          "param:tap_length": "15.0",
+          "param:station_x": "10.0",
+          "param:station2_x": "10.0"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20",
+        "values": {
+          "param:shaft_d": "20",
+          "param:foot_length": "67",
+          "param:top_extra": "29",
+          "param:depth": "25",
+          "param:foot_height": "8",
+          "param:stem_width": "35",
+          "param:hole_pitch": "50",
+          "param:mount_d": "9",
+          "param:slit_width": "2",
+          "param:clamp_offset": "19",
+          "param:clearance_d": "9",
+          "param:counterbore_d": "14",
+          "param:counterbore_depth": "9",
+          "param:tap_nominal_d": "8",
+          "param:slit_extension": "0",
+          "param:shaft_height": "20",
+          "param:tap_length": "17.5",
+          "param:station_x": "12.5",
+          "param:station2_x": "12.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25",
+        "values": {
+          "param:shaft_d": "25",
+          "param:foot_length": "67",
+          "param:top_extra": "31",
+          "param:depth": "30",
+          "param:foot_height": "8",
+          "param:stem_width": "35",
+          "param:hole_pitch": "50",
+          "param:mount_d": "9",
+          "param:slit_width": "2",
+          "param:clamp_offset": "22",
+          "param:clearance_d": "9",
+          "param:counterbore_d": "14",
+          "param:counterbore_depth": "9",
+          "param:tap_nominal_d": "8",
+          "param:slit_extension": "0",
+          "param:shaft_height": "20",
+          "param:tap_length": "17.5",
+          "param:station_x": "15.0",
+          "param:station2_x": "15.0"
+        }
+      }
+    }
+  ]
+}

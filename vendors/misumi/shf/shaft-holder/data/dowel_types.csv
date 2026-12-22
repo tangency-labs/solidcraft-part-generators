@@ -1,0 +1,4 @@
+key,mode,material,finish,source,page,status
+SHSTBK,selectable,1045 carbon steel or equivalent,Black oxide,S307,307,needs_review
+SHSTMK,selectable,1045 carbon steel or equivalent,Electroless nickel plating,S307,307,needs_review
+SHSTSK,selectable,304 stainless steel,NONE,S307,307,needs_review

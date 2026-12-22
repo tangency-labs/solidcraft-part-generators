@@ -1,0 +1,5 @@
+key,mode,material,finish,source,page,status
+SHSTBN,selectable,1045 carbon steel or equivalent,Black oxide,S307,307,needs_review
+SHSTMN,selectable,1045 carbon steel or equivalent,Electroless nickel plating,S307,307,needs_review
+SHSTSN,selectable,304 stainless steel,NONE,S307,307,needs_review
+SHSTAN,selectable,5052 aluminum alloy,Clear anodize,S307,307,needs_review
