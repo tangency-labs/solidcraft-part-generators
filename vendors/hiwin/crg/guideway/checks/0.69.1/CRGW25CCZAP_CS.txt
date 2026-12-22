@@ -29,6 +29,7 @@ PASS      B1                                                                    
 PASS      T                                                                     spec       9.5  got     9.5000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      right side wall from the center plane, seen from the nipple end (-Y)  spec        35  got    35.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
 PASS      left side wall inset below T, seen from the nipple end (+Y)           spec      0.35  got     0.3500  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
+PASS      left step slope, distance from the drawn line (+Y)                    spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
 PASS      left (+Y) bottom chamfer, distance from the drawn line                spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
 PASS      right (-Y) bottom chamfer, distance from the drawn line               spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
 PASS      T1                                                                    spec        10  got    10.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
@@ -41,4 +42,4 @@ PASS      maximum L with screw heads and seal lips                              
 PASS      front end seal t1                                                     spec       2.2  got     2.2000  +-0.005  [S179, G99TE24-2410 (2024), printed p.179]
 PASS      rear end seal t1                                                      spec       2.2  got     2.2000  +-0.005  [S179, G99TE24-2410 (2024), printed p.179]
 GAP       block mass kg                                                         spec      0.72  got          -           [S185, G99TE24-2410 (2024), printed p.185] DECLARED GAP: the catalog states no density; rollers and internal passages are omitted
-41/41 passed, 1 declared gap (GAP rows: shown, not counted)
+42/42 passed, 1 declared gap (GAP rows: shown, not counted)
