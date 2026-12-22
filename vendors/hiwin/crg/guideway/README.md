@@ -1,6 +1,6 @@
 # HIWIN CRG roller guideway
 
-Version 0.1.0. Rail, block, or rail with blocks, inserted from the model number.
+Version 0.2.0. Rail, block, or rail with blocks, inserted from the model number.
 Source: HIWIN Linear Guideway catalog G99TE24-2410 (2024), printed pp.173-186.
 Not made or endorsed by HIWIN.
 
@@ -28,8 +28,15 @@ more than 4 blocks per rail, and blocks that do not fit on the rail.
 - Rail: section profile, length, counterbored holes (D, h, d) at pitch P with
   end distance E, cover strip to height HC.
 - Block: body L1 x W from H1 to H, end caps to length L, rail channel, six
-  mounting holes, side step T, flange thickness T1 at the bolt reliefs, lube
-  ports (K1, K2, H3) and grease fitting (G, H2).
+  mounting holes, side step T (CRGH, CRGW), flange thickness T1 at the bolt
+  reliefs, lube ports (K1, K2, H3) and grease fitting (G, H2). Seen from the
+  grease nipple end, only the left side wall steps in (+Y of the model); the
+  right one (-Y) is flush with W/2. The step is a small slope, 0.5 by 0.5 mm at
+  size 35 (drawn, not printed): below T on CRGH and CRGW, 5 to 5.5 mm below the
+  top on CRGL.
+- Center-row holes of CRGW35CC and CRGW35HC: thread 7.8 mm deep, then a pocket
+  of 14 mm diameter down to the channel. Measured from the drawing on p.185; not
+  printed dimensions.
 
 See [DIMENSIONS.md](DIMENSIONS.md) for every label, its source and how it is read.
 
@@ -42,8 +49,11 @@ low table, 1.07 for the flange table, and 1.15 for the rail alone. Half a stroke
 is 0.1 to 0.2 mm. Nothing is back-solved.
 
 End caps, grease fitting shape and diameter, port diameters and depth, bolt
-relief diameter, side chamfers, cover strip width, the flange center-row hole
-depth and the G + 5 mm running gap between blocks are appearance only. Rollers,
+relief diameter, cap chamfers, cover strip width and the G + 5 mm running gap
+between blocks are appearance only. The center-row holes of the CRGW sizes 15 to
+30 and 45 to 65 are modeled to depth T, because their depth is neither printed nor
+drawn at their scale. They may be too deep: check the screw length on the real
+block. Rollers,
 and thread helices are not modeled. End seals, second seals and scrapers are separate
 bodies with printed t1 or t2 thickness, selected by the protection option. Their lateral outline uses the approximate cap envelope. The checker verifies
 that each axial protection layer meets the preceding seal without a gap or overlap. Small appearance cylinders represent the printed
@@ -51,7 +61,8 @@ maximum-L projections; their diameter and lateral placement are approximate.
 
 ## Declared gaps
 
-Block mass and rail kg/m (no stated density). A gap is never counted as a pass.
+Block mass and rail kg/m (no stated density). T of the CRGL blocks: the drawing on
+p.184 has no edge at that height (DRAWINGS.md, "Side walls"). A gap is never counted as a pass.
 The end jigs (p.186) and mating-surface limits r1, r2, E1, E2 (p.182) are not
 part of the guideway; they are out of scope. Only installation clearance H1 is checked.
 
@@ -63,6 +74,23 @@ boundaries. Python tests exercise exhaustive reader combinations without buildin
 geometry and check recipe parameters against the cited dimensions. SolidCraft
 insertion and independent geometry measurements run in CI. The results are in
 `checks/`, and the `PROOF-*.md` pages show two parts against the catalog drawing.
+
+## Shape revisions
+
+A part saved in a design keeps the shape it was inserted with, also after a link
+update; insert the code again for the newest shape (`docs/designs.md`, "Shape
+revisions"). `crg-block` and `crg-set`:
+
+- 1: as first released. CRGH and CRGL have both side walls set in, the deeper one on
+  the right; CRGW has the set-in wall on the right. Left and right are as seen from the grease nipple end.
+- 2 (0.2.0): the right wall is flush with W/2 and the step is a slope on the left, as pp.183-185 draw it. The bottom
+  chamfers are on their drawn sides; the left flange chamfer of CRGW starts 0.5 mm lower than the right one.
+
+One correction is not tied to a revision. The center-row holes of CRGW35CC and
+CRGW35HC were drilled to 12 mm; since 0.2.0 their thread is 7.8 mm deep with a wider
+pocket below. A block saved earlier gets this when its link is updated, because a
+screw chosen for the deeper hole bottoms out before it clamps. Check the length of
+the screws you chose for these holes.
 
 ## Out of scope
 

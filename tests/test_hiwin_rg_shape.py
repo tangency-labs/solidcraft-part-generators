@@ -85,13 +85,14 @@ def evidence(commands, env, center=0.0):
     box = dict(min=[center-env['body_length']/2, -w/2, low], max=[center+env['body_length']/2, w/2, high])
     for side, word in ((-1, 'left'), (1, 'right')):
         steel += [dict(plane_normal=[0, side, 0], centroid=[center, side*w/2, (step+high)/2]),
-                  dict(plane_normal=[0, side, 0], centroid=[center, side*lower, (low+step)/2]),
-                  dict(plane_normal=[0, 0, -1], centroid=[center, side*(lower+w/2)/2, step]),
+                  # seen from the nipple end (-X) only the left wall (+Y) steps in below T
+                  dict(plane_normal=[0, side, 0], centroid=[center, side*(lower if side > 0 else w/2), (low+step)/2]),
+                  *([dict(plane_normal=[0, 0, -1], centroid=[center, (lower+w/2)/2, step])] if side > 0 else []),
                   dict(plane_normal=[0, 0, -1], centroid=[center, side*(env['rail_width']+w)/4, low])]
         slope = sketch(commands, f'Block 1 {word} flange underside drawn slope', env)[0]
         cut = [f for f in walls(slope, False) if abs(f['plane_normal'][1]) > .1 and abs(f['plane_normal'][2]) > .1][0]
         n, q = cut['plane_normal'], cut['centroid']
-        if n[1]*side*lower+n[2]*low > n[1]*q[1]+n[2]*q[2]:     # the plane cuts the block's lower corner
+        if n[1]*side*(lower if side > 0 else w/2)+n[2]*low > n[1]*q[1]+n[2]*q[2]:     # the plane cuts the block's lower corner
             steel.append(cut)
     radius = env['thread_d']/2
 
@@ -111,7 +112,7 @@ def evidence(commands, env, center=0.0):
             continue                                           # RGH: the cut stays below the block
         side = 1 if a[1] > 0 else -1
         x, r = (a[0]+d[0])/2, abs(d[0]-a[0])/2
-        outer = side*min(abs(b[1]), lower)
+        outer = side*min(abs(b[1]), lower if side > 0 else w/2)
         steel += [dict(plane_normal=[0, 0, -1], centroid=[x, (a[1]+outer)/2, roof]),
                   dict(cylinder=dict(axis=[0, 0, 1], radius=r, origin=[x, a[1], roof]))]
         arc(roof, d, through, a)
@@ -296,7 +297,7 @@ class Underside(unittest.TestCase):
             half = env['body_length']/2
             edges[:] = [e for e in edges if e['start'][2] > low and math.dist(e['start'], e['end']) < 1e-9]
             for side in (-1, 1):
-                a, b = side*(w/2-env['flange_in']), side*(w/2-env['side_in'])
+                a, b = side*(w/2-env['flange_in']), side*(w/2-(env['side_in'] if side > 0 else 0))
                 rise, size = roof-low, math.hypot(roof-low, env['flange_in'])
                 keep += [dict(plane_normal=[0, 0, -1], centroid=[center, (a+b)/2, roof]),
                          dict(plane_normal=[0, side*rise/size, -env['flange_in']/size],

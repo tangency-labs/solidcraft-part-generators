@@ -9,7 +9,7 @@ import tomllib
 # Numeric expression slots in the command interface. Names and selection strings
 # are deliberately excluded; text parameters have literal defaults.
 SLOTS = set('expression expressions minimum maximum points point center start end through radius distance height width length corner base diameter face faces from cb_diameter cb_depth count1 spacing1 dir1'.split())
-BUILTINS = set('mm cm m um in ft deg rad pi e sin cos tan asin acos atan atan2 sqrt abs min max floor ceil round exp ln log pow if ge true false'.split())
+BUILTINS = set('mm cm m um in ft deg rad pi e sin cos tan asin acos atan atan2 sqrt abs min max floor ceil round exp ln log pow true false if lt le gt ge eq ne'.split())
 TOKEN = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|[A-Za-z_]\w*|\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|[^\s]')
 
 
