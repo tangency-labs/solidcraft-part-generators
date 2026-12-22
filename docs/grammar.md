@@ -120,6 +120,19 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
+## misumi.lhbb.bushing-block
+
+`{type}{dr}[L|G|H]`, for example `LHBBW12`, `LHBBL20H`. Source: MISUMI FA catalog 2019 US, p.400.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | LHBBW, LHBBWF, SLHBBW, SLHBBWF (double), LHBBS (medium long), LHBBL (long) | p.400 type table |
+| dr | the shaft diameter in mm: double 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50; medium long 16, 20, 25, 30; long 10, 12, 13, 16, 20, 25, 30 | p.400 size table |
+| grease | none, L, G or H | p.400 part number example |
+
+Refused: dr 5 (printed without a thread depth), any dr the page does not print for the type (the refusal names the printed list), and the
+clamp-lever blocks LHSSC, LHSLC, LHSSWC and LHSLWC (p.401, not modeled). Sizes are written without leading zeros.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.

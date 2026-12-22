@@ -1,0 +1,156 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "2265e8d91340402632614de60b5c695f5213b77d99a95b704c60792bae8c4743"
+catalogue = "MISUMI FA catalog 2019 US: Linear Bushings (Wide Block with Pillow Blocks) / (Tall Block with Clamp Lever)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0400_001.pdf"
+pages = "400 (left page of the PDF) and 401. The later edition _001 is used: it drops the earlier edition's note about dowel holes at dr 50."
+
+[[source]]
+id = "S2"
+sha256 = "d211c3f4ceb83f680bd526139cdab48a1436bc3316b3e054787599e99ad99ad4"
+catalogue = "MISUMI FA catalog 2019 US: Linear Bushings (Straight) Standard Type, Single (LMU) and Double (LMUW)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf"
+pages = "375 (the right page of the 374-375 PDF)"
+
+[[dimension]]
+id = 1
+item = "Block sizes L, L1, h, H, H1, H2, W, W1, W2, M, d, ell, (A), (B), N, P and C by dr, for the Double, Medium Long and Long types"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "400 size table"
+status = "published"
+note = "data/sizes.csv; merged cells read by their painted lines. An empty cell is a printed dash."
+
+[[dimension]]
+id = 2
+item = "h runs from the top face of the end view to the bore axis; H, H1, H2 and ell are measured from the same face"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "400 drawings, end views"
+status = "labelled"
+note = "H to the bottom of the lower boss, H1 to the lower flange faces, H2 to the corner where the side steps inward, ell to the end of the thread."
+
+[[dimension]]
+id = 3
+item = "W/2 runs from the datum side face, on the side away from the grease fitting, to the bore axis; N runs from the other side face of width W to the tip of the fitting"
+value = ""
+source = ["S1"]
+source_text = "drawing and note"
+page = "400 end views and note below the drawings"
+status = "labelled"
+note = "The note says the datum surface is on the other side of the product ID label."
+
+[[dimension]]
+id = 4
+item = "Mounting holes: M tapped from the top face to depth ell, going on as d to the face H1 below the top; 4 holes (Double, Medium Long) or 6 (Long)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "400 drawings (4-M, 4-d, 6-M, 6-d)"
+status = "labelled"
+note = "Each hole has one M leader at the top face and one d leader at the lower flange face."
+
+[[dimension]]
+id = 5
+item = "L1 is centered on L; the third pair of holes of the Long type is at L1/2; its grease fitting is P beyond the middle holes, to the right in the side view"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "400 side views"
+status = "labelled"
+note = "Seen from the fitting side with the top face up. In the Double and Medium Long types the fitting is in the middle."
+
+[[dimension]]
+id = 6
+item = "Lower boss width at its root, 0.54 W, with 45 degree sides"
+value = "0.54"
+source = ["S1"]
+source_text = "vector drawing"
+page = "400 Double end view"
+status = "measured"
+note = "Root 22.24 pt of a W drawn as 41.3 pt. Not a printed dimension. data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "45 degree sides of the top recess; the side step goes inward by C at 45 degrees"
+value = "45"
+source = ["S1"]
+source_text = "vector drawing"
+page = "400 Double end view"
+status = "measured"
+note = "Recess: 1.59 pt across and 1.59 pt deep. The step inward is drawn as 1.59 pt, like the corner chamfer; it has no letter."
+
+[[dimension]]
+id = 8
+item = "The inserted bushings: outside diameter D and length L of LMU{dr}"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "375 table"
+status = "published"
+note = "data/bushings.csv, the same values as misumi.lmu.linear-bushing. p.400 names the bushings LMU, LMUF, SLMU and SLMUS of p.375."
+
+[[dimension]]
+id = 9
+item = "Bushings drawn flush with the end faces as plain sleeves"
+value = ""
+source = ["S1"]
+source_text = "appearance"
+page = "400 side views"
+status = "approximate"
+note = "The page draws them a little inside the end faces, behind retaining rings, with no size."
+
+[[dimension]]
+id = 10
+item = "Grease fitting drawn as a plain cylinder of diameter 6 on the height of the bore axis"
+value = "6"
+source = ["S1"]
+source_text = "appearance"
+page = "400 drawings, A-MT6M1 M6xP1.0"
+status = "approximate"
+note = "The thread is printed; the shape of the fitting is not dimensioned."
+
+[[dimension]]
+id = 11
+item = "Types, bushing, material, surface treatment and ambient temperature"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "400 table above the drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 12
+item = "Offered sizes: dr in parentheses only as Double type, only the starred sizes as Medium Long; dr 5 has no thread depth and is not modeled"
+value = ""
+source = ["S1"]
+source_text = "printed table and notes"
+page = "400 size table and notes"
+status = "published"
+note = "The page has no availability dots; every listed type is taken as offered in every dr of its column."
+
+[[dimension]]
+id = 13
+item = "Part number form <type><dr>, with L, G or H for greased bushings"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "400 Part Number Example"
+status = "published"
+note = "The example shows LHBBW12, LHBBL16, LHBBW12L, LHBBW16G and LHBBL20H."
+
+[[dimension]]
+id = 14
+item = "Clamp-lever blocks LHSSC, LHSLC, LHSSWC and LHSLWC are refused as not modeled"
+value = ""
+source = ["S1"]
+source_text = "appearance"
+page = "401 drawings and table"
+status = "published"
+note = "The shaft clamp collar, its slot and its place in the block have no printed size. data/not_modeled.csv"

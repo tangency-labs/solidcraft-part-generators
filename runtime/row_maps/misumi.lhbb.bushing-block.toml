@@ -1,0 +1,97 @@
+# Every number of the configuration rows against p.400 (data/sizes.csv), one block style at a time, and p.375 (data/bushings.csv).
+
+[[rows]]
+designs = ["bushing-block"]
+match = "double-(?P<size>\\d+)"
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+codes = ["LHBBW{key}"]
+[rows.join.bush]
+data = "bushings.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+length = "L_double"
+pitch = "L1_double"
+h = "h"
+height = "H"
+wing_h = "H1"
+step_h = "H2"
+width = "W"
+pitch_w = "W1"
+recess_w = "A"
+recess_d = "B"
+chamfer = "C"
+tap_d = '3.3 if M == "M4" else 4.2 if M == "M5" else 5.0 if M == "M6" else 6.8 if M == "M8" else 8.5'
+drill_d = "d"
+tap_l = "ell"
+fitting_n = "N"
+offset_p = "0"
+bush_d = "bush.D"
+bush_l = "bush.L"
+dr = "key"
+
+[[rows]]
+designs = ["bushing-block"]
+match = "medium-(?P<size>\\d+)"
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+codes = ["LHBBS{key}"]
+[rows.join.bush]
+data = "bushings.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+length = "L_medium"
+pitch = "L1_medium"
+h = "h"
+height = "H"
+wing_h = "H1"
+step_h = "H2"
+width = "W"
+pitch_w = "W1"
+recess_w = "A"
+recess_d = "B"
+chamfer = "C"
+tap_d = '3.3 if M == "M4" else 4.2 if M == "M5" else 5.0 if M == "M6" else 6.8 if M == "M8" else 8.5'
+drill_d = "d"
+tap_l = "ell"
+fitting_n = "N"
+offset_p = "0"
+bush_d = "bush.D"
+bush_l = "bush.L"
+dr = "key"
+
+[[rows]]
+designs = ["bushing-block"]
+match = "long-(?P<size>\\d+)"
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+codes = ["LHBBL{key}"]
+[rows.join.bush]
+data = "bushings.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+length = "L_long"
+pitch = "L1_long"
+h = "h"
+height = "H"
+wing_h = "H1"
+step_h = "H2"
+width = "W"
+pitch_w = "W1"
+recess_w = "A"
+recess_d = "B"
+chamfer = "C"
+tap_d = '3.3 if M == "M4" else 4.2 if M == "M5" else 5.0 if M == "M6" else 6.8 if M == "M8" else 8.5'
+drill_d = "d"
+tap_l = "ell"
+fitting_n = "N"
+offset_p = "P"
+bush_d = "bush.D"
+bush_l = "bush.L"
+dr = "key"
