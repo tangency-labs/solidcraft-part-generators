@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "aa1eac7d129c967ba7cbc042068bec94dbf0939e"
-sources_hash = "sha256:f2643cb39fc8d04d453fea64ac451fe2c59c5a34de30ca79fbfb14de8f43682f"
-method = "Rendered pages 2735, 2736, 2777, 2778, 2858 and 2859 (five cited PDFs, pinned sha256 match) and enlarged the HBLFS6 and HBLFS8 views. Read every cell of data/ against the images. Measured the drawn-only values again from the vector paths of the same pages with an own script: side views at 25.065/28 and 34.722/43 pt per mm, ribs by solving the isometric offset along the width axis. No geometry was built. JIS H 5302 was not available."
+commit = "f0d87a0c22130e9d70e65aac1c5a50377b705b1b"
+sources_hash = "sha256:65d63fa8ec4b52ae9d6f7f74e7125b5d11e7f46ef45938b02f8afd4f9034199b"
+method = "Two readings on the same day. The first rendered pages 2735, 2736, 2777, 2778, 2858 and 2859 (five cited PDFs, pinned sha256 match), read every cell of data/ against the images and measured the drawn-only values from the vector paths; it found the HBLFS8 rib too thick, which was then corrected. This second reading, by a reviewer who did not make that correction, measured the HBLFS8 rib on p.2777 from the vector strokes with an own script, and read the corrected page citation of data/compatibility.csv on p.2859. All other rows and tables are unchanged since the first reading, checked by script, except that the unused HBLFS6 row 25 and its cell were removed; they keep its verdicts. No geometry was built. JIS H 5302 was not available."
 
 [[row]]
 id = 1
@@ -104,7 +104,7 @@ note = "M5 (when specifying alteration C) at 12 from the heel on pp.2735 and 277
 [[row]]
 id = 20
 verdict = "unreadable"
-note = "The cited address is the front page of the standards body, not a page that prints the value, and it did not load (HTTP 502). No local copy of JIS H 5302 was available, so 2.70 g/cm3 could not be read. The row needs a citation that prints the value."
+note = "The cited address is the front page of the standards body, not a page that prints the value, and it did not load in either reading (HTTP 502). No local copy of JIS H 5302 was available, so 2.70 g/cm3 could not be read. The row needs a citation that prints the value."
 
 [[row]]
 id = 21
@@ -127,11 +127,6 @@ verdict = "agree"
 note = "Measured again on p.2735: 21.017 pt from the heel to the near edge of the second tab, 23.48 mm on both legs."
 
 [[row]]
-id = 25
-verdict = "disagree"
-note = "14 is not on the drawing. The HBLFS6 outer edge is a straight diagonal between intercepts of 3.656, whose middle is at 15.83 from the heel; 14 is half the leg. The HBLFS6 recipe section does not use the value, so no part is wrong. It should be removed for size 6, or set to 15.83, in data/casting.csv and the recipe row together."
-
-[[row]]
 id = 26
 verdict = "agree"
 note = "Measured again on p.2735: the two toe fillets give a radius of 1.32 and 1.38 from chord and turn angle; 1.4 is within the stated 0.274."
@@ -143,8 +138,8 @@ note = "Measured again on p.2735: the dashed inner heel fillet has a tangent len
 
 [[row]]
 id = 28
-verdict = "disagree"
-note = "Measured again on p.2777: 4.38 and 4.22 at the middle of the two rib edge pairs, 4.43 and 4.58 at the pocket mouth, 4.04 at the inner heel corner. 5.5 is outside the stated 0.426 of every reading; the same method gives 2.9 to 3.0 for HBLFS6. The rib of every HBLFS8 and HBLFSB8 code is about 1 mm too thick. Fix data/casting.csv, this row and the recipe row for size 8 together."
+verdict = "agree"
+note = "p.2777 isometric view, measured with an own script before the generator's was opened: 4.48 across the near rib (4.38 to 4.60) and 4.18 across the far rib (4.14 to 4.23), 4.43 and 4.58 from what the base and upright pocket openings leave of the width 30; mean 4.42. The generator's script gives 4.52, 4.20, 4.30 and 4.46, mean 4.37; the two differ in which end of the front base edge sets the scale (0.4630 and 0.4607 pt/mm). Both round to 4.4, well within the stated 0.615. The side view looks along the width and does not show the rib. The former 5.5 lies outside that range."
 
 [[row]]
 id = 29
