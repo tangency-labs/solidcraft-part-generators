@@ -159,16 +159,23 @@ def notes(code, props, drw):
 def recipe_profile(name, width, height):
     """Read the actual sketch expressions for a build-free appearance audit."""
     import json
+    import re
     from pathlib import Path
+    from runtime.table import read_csv
+    from .catalogue import RAILS
     recipe = Path(__file__).resolve().parents[1] / 'parametric/eg-guideway/eg-guideway.recipe.json'
     commands = json.loads(recipe.read_text())['commands']
+    waist = {r['size']: float(r['waist']) for r in read_csv(recipe.parents[2] / 'data/rail_waist.csv')}
+    size = next((s for s, r in RAILS.items() if (r['WR'], r['HR']) == (width, height)), None)
+    newest = re.compile(r'if\(ge\(shape_revision, \d+\), (.*), .*\)')      # the newest shape is the one inserted
     active = False
     for command in commands:
         if command['command'] == 'sketch.create':
             active = command['params']['name'] == name
         if active and command['command'] == 'sketch.line':
-            env = dict(rail_w=width, rail_h=height, block_bottom=0)
-            return [tuple(eval(str(x), {'__builtins__': {}}, env) for x in point)
+            env = dict(rail_w=width, rail_h=height, block_bottom=0,
+                       rail_waist=waist.get(size, width*16.39996/23))
+            return [tuple(eval(newest.sub(r'\1', str(x)), {'__builtins__': {}}, env) for x in point)
                     for point in command['params']['points']]
     raise ValueError(name)
 

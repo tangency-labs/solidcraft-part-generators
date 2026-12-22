@@ -22,7 +22,7 @@ class EgFlange(unittest.TestCase):
             self.assertLess(float(row['upper_height']), part.block['H']-part.block['H1']-float(raw['T1']))
             self.assertLess(float(row['lower_width']), float(row['upper_width']))
             self.assertLess(float(row['upper_width']), part.block['W'])
-            # Top bores end before the flange underside and stay inside W.
+            # T, the side-face ledge, lies above the flange underside; the bores stay inside W.
             diameter = part.block.get('hole_d', float(raw['M'][1:]))
             self.assertLess(part.block['B']/2+diameter/2, part.block['W']/2)
             if row['key'].endswith('A'):
