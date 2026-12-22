@@ -1,0 +1,149 @@
+# The nut table on the left page (p.1060), above the washer table.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1060
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{2}'
+key_header = "No."
+region = [92, 268, 542, 400]
+header_y = [376, 395]
+body_y = [270, 380]
+key_x = [92, 109]
+shared_distance = 200
+merged_columns = ["B", "S", "T"]
+anchors = ["JLNK", "JLNSK"]     # the weight columns of the sets, not modeled
+[table.columns]
+"thread" = "M x Pitch"
+"D1" = "D1"
+"D2" = "D2"
+"B" = "B"
+"d" = "d"
+"S" = "S"
+"T" = "T"
+"weight_steel" = "JLN"
+"weight_stainless" = "JLNS"
+[table.value_templates]
+"thread" = "{M} x {pitch}"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "weight_column"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material_to_20"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material_from_25"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "the name of a drawing label"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "the name of a drawing label"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed in the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "key"
+reason = "types that are only refused; no dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "name"
+reason = "types that are only refused; no dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "nut"
+reason = "types that are only refused; no dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

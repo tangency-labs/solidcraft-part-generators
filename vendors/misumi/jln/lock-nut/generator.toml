@@ -1,0 +1,40 @@
+id = "misumi.jln.lock-nut"
+name = "MISUMI lock nuts for bearings (JLN and JLNS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "JLN30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Lock nut", "Bearing nut", "Slotted round nut", "JLN", "JLNS"]
+keywords = ["nut", "lock nut", "bearing nut", "slotted nut", "round nut", "bearing", "JLN", "JLNS"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "lock-nut"
+generator  = "lock-nut"
+pattern    = '^(?P<type>JLNS?)(?P<size>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["JLN25", "JLNS10"]
+negative_examples = ["JLNK10", "JLNSK10", "JLN"]
+
+[inputs]
+part_type = { choices = ["JLN", "JLNS"] }
+
+[guarantee]
+not_guaranteed = [
+  "The thread is a plain cylinder bore at the printed nominal diameter M (appearance, approximate): no helix, pitch or core diameter. The printed fine pitch and class (JIS B 0211 6H, Class 2) are stated in the part properties only.",
+  "The small chamfer at both ends of the bore is drawn on the page without a size and is left out.",
+  "The outer chamfer is on one end face only, as drawn; its angle of 30 degrees is measured from that end face.",
+  "The catalog prints no tolerances for D1, D2, B, d, S and T, so the nominal values are drawn.",
+  "The printed reference weight is stated in the part properties and is not checked: the page prints no density, and the thread is a plain bore.",
+  "Material is stated as printed and never checked. No surface treatment is printed.",
+  "The sets with the tooth lock washer (JLNK and JLNSK, 2019 US catalog p.1060) are refused as not modeled; the refusal names the nut alone."
+]
