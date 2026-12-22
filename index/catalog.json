@@ -53,7 +53,7 @@
   {
    "id": "hiwin.crg.guideway",
    "name": "HIWIN CRG roller guideway: rail, block or rail with blocks",
-   "version": "0.1.1",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -131,8 +131,8 @@
     }
    ],
    "path": "vendors/hiwin/crg/guideway",
-   "level": "Reviewed",
-   "sources_hash": "sha256:76b7bcfaa51344bc9883af9b680bd0d9e865b2e09f589bad7f5cf5f1a2fa89bc"
+   "level": "Checked",
+   "sources_hash": "sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456dee71b"
   },
   {
    "id": "hiwin.eg.guideway",
