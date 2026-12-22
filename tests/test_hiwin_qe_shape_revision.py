@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 import tomllib
 import unittest
+from unittest import mock
 
 from tests import hiwin_rhai, shape_revision as rev
 from vendors.hiwin.qe.guideway.src import check
@@ -124,6 +125,26 @@ class Checker(unittest.TestCase):
                     self.assertEqual(('T' in got, got['right_steps']), (read, right))
                     if read:
                         self.assertAlmostEqual(got['step_depth'], depth)
+
+    def test_an_assembly_passes_on_the_step_of_every_block(self):
+        part = parse('QEH25CA2R400ZAC')
+        want = check.STEP_DEPTH['QEH']
+        good = {'step_depth': want, 'right_steps': 0}
+        body = {'bbox': {'min': [0, 0, 0], 'max': [1, 1, 1]}}
+        names = ('side step depth, left side seen from the grease nipple end (-X)', 'steps on the right side seen from the nipple end (+X)')
+
+        def rows(*blocks):
+            probes = iter([{}, *blocks])
+            with mock.patch.multiple(check, run_measure=lambda *a, **k: [{'bodies': []}], assembly_measurements=lambda *a: {'W': 1},
+                                     assembly_components=lambda *a: [('Rail', body), ('Block1', body), ('Block2', body)],
+                                     save_assembly_diagnostic=lambda *a: None,
+                                     check=lambda *a, measured, **k: measured.update(next(probes))):
+                got = {row[1]: row[0] for row in check.assembly_check(part, None, 'none').rows}
+            return [got[name] for name in names]
+        self.assertEqual(rows(good, good), ['PASS', 'PASS'])
+        self.assertEqual(rows(good, {'step_depth': .2, 'right_steps': 0}), ['FAIL', 'PASS'])
+        self.assertEqual(rows({'step_depth': want, 'right_steps': 1}, good), ['PASS', 'FAIL'])
+        self.assertEqual(rows(good, {}), ['FAIL', 'FAIL'])
 
 
 if __name__ == '__main__':

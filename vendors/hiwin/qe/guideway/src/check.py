@@ -669,6 +669,10 @@ def assembly_check(part, design, out):
                                 key=lambda value: abs(value-expected[label]))
         else:
             actual.pop(label, None)
+    # The side step has no printed label, so it is passed on by name: the block farthest from the drawing counts.
+    for label, want in (('step_depth', STEP_DEPTH[part.block[:3]]), ('right_steps', 0)):
+        values = [probe.get(label) for probe in components[1:]]
+        actual[label] = None if None in values else max(values, key=lambda value: abs(value-want))
     rows = evaluate(part, actual)
     save_assembly_diagnostic(part, measurement, out, rows)
     return rows
