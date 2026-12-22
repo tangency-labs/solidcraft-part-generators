@@ -1,6 +1,6 @@
 # HIWIN QH quiet heavy-load linear guideway
 
-`hiwin.qh.guideway` 0.1.9: type a model number and get the rail, the block or
+`hiwin.qh.guideway` 0.2.0: type a model number and get the rail, the block or
 the rail with its blocks. Source: HIWIN Linear Guideway catalog G99TE24-2410
 (2024), printed pages 94-106 (PDF page = printed page + 3). Status: needs
 review. Not made, endorsed or checked by HIWIN.
@@ -50,6 +50,17 @@ appearance, approximate, and carry a half-stroke uncertainty of about 0.18 mm
 at size 25. Printed labels win where the drawing differs (the p.103 view draws
 the T step near 13.5 mm on a size where the table prints 8).
 
+The side lubrication ports of the end caps are on the right face of the block
+seen from the grease nipple end (p.103 side view): the -Y face of the model.
+
+## Shape revisions
+
+A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the
+newest shape (`docs/designs.md`, "Shape revisions"). `qh-guideway`:
+
+- 1: as first released; the side ports of the end caps are on the left face seen from the nipple end.
+- 2 (0.2.0): the side ports are on the right face, as p.103 draws them (blocks and rails with blocks).
+
 ## Checks
 
 [Dimension coverage](DIMENSIONS.md) lists every populated block and rail table
@@ -79,6 +90,8 @@ O-ring tables (pp.99-102) are recorded in `data/` for reference.
 
 ## Changes
 
+- **0.2.0, corrected:** the side lubrication ports of new blocks are on the right face seen from the grease nipple end
+  (p.103). Parts already in a design keep their shape; see "Shape revisions".
 - **0.1.9, changed:** every matched-rail numeral (`V`, `VI`, `X` ...) is refused as not modeled, like `II` to `IV`; the
   numeral `I` is refused because a single rail has no symbol (p.94 note 1).
 - **0.1.8, changed:** `QHR` rails are refused: the catalog prints the QH rail's code as `HGR`. A `QHR` rail a design

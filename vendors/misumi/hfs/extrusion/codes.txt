@@ -13,6 +13,15 @@ HFS5-2020-300-LEP-RCV-FR  # three crisscross rows on the left, one vertical row 
 KHFS5-2020-1000
 KHFSB5-2020-4000
 KHFSY5-2020-4000
+# Right end taps beyond 2000 mm: the thread belongs to the right end.
+HFS5-2020-2100-TPW
+HFS5-2020-4000-TPW
+HFS6-3030-2100-RTP
+HFS8-4040-4000-LTP-RTP
+HFS5-4040-2100-TPW
+HFS6-606030-4000-TPW
+EFS6-30300-2100-RTP
+HFS6-3030-4000-LTP
 !KNFS5-2020-4000  # not sold on MISUMI US (2019 US catalog); use HFS5-2020, the same section
 !KNFSB5-2020-4000  # not sold on MISUMI US (2019 US catalog); use HFSB5-2020, the same section
 KCAF5-2020-4000

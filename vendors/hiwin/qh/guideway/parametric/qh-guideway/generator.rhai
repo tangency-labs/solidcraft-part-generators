@@ -385,6 +385,8 @@ fn build(code, order) {
     } else {
         let overall = overall_length(order);
         params.l_over = overall.to_string();
+        // the newest shape (docs/designs.md "Shape revisions"); a block saved before it keeps the recipe's 1
+        params.shape_revision = "2";
         if order.kind == "block" {
             config = "block-" + family;
             params.xc1 = "0";
