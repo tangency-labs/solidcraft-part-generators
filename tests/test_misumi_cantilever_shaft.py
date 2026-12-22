@@ -1,6 +1,7 @@
 import copy
 import csv
 import importlib.util
+import json
 import sys
 import unittest
 from math import sqrt
@@ -189,6 +190,19 @@ class Checker(unittest.TestCase):
             wrong = copy.copy(part)
             wrong.flats = part.Y
             self.assertTrue(failed(part, *model(wrong)), code)
+
+
+class Recipes(unittest.TestCase):
+    def test_every_thread_names_a_face_that_exists_when_it_is_added(self):
+        for path in sorted(GEN.glob('parametric/*/*.recipe.json')):
+            commands = json.loads(path.read_text())['commands']
+            for before, command in zip(commands, commands[1:]):
+                if command['command'] != 'solid.thread':
+                    continue
+                thread, stem = command['params'], before['params']
+                size = int(thread['designation'][1:])
+                self.assertEqual((before['command'], stem.get('diameter')), ('solid.cylinder', size), path.name)
+                self.assertEqual(thread['faces'][0]['point'][1], size / 2, path.name)
 
 
 if __name__ == '__main__':

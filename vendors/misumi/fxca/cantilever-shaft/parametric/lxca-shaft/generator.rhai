@@ -53,7 +53,14 @@ fn reading(text) {
     if typ == "HFXNCA" { return bad(text + ": no HFXNCA is offered: HFXCA has the fixed thread length only"); }
     let length_kind = table("types", typ, "thread");
     if length_kind == () || rest == "" { return bad(wrong); }
-    length_kind = length_kind.to_string();
+    parts_reading(text, typ, rest, length_kind.to_string())
+}
+fn written(y, f, g) {                 // Y is a number, F and G carry their letters
+    if !decimal(y) { return false; }
+    if !f.starts_with("F") || !decimal(tail(f)) { return false; }
+    g.starts_with("G") && decimal(tail(g))
+}
+fn parts_reading(text, typ, rest, length_kind) {
     let page = " (2019 US catalog p.921)";
     let usage = typ + " is ordered as " + typ + "<No.>-<Y>-F<F>-G<G>";
     if length_kind == "configurable" { usage += "-N<N>"; }
@@ -66,68 +73,119 @@ fn reading(text) {
     let y = parts[1];
     let f = parts[2];
     let g = parts[3];
-    if !(decimal(y) && f.starts_with("F") && decimal(tail(f)) && g.starts_with("G") && decimal(tail(g))) { return unread(usage + page); }
-    f = tail(f);
-    g = tail(g);
-    let options = [];
+    if !written(y, f, g) { return unread(usage + page); }
     let n = "";
-    for i in 4..parts.len() {
-        let part = parts[i];
-        if i == 4 && part.starts_with("N") && decimal(tail(part)) { n = tail(part); continue; }
-        options.push(part);
+    let first = 4;
+    if parts.len() > 4 && thread_field(parts[4]) {
+        n = tail(parts[4]);
+        first = 5;
     }
+    let found = size_reading(typ, no, number, page);
+    if found != () { return found; }
+    found = thread_reading(text, typ, rest, length_kind, n, page);
+    if found != () { return found; }
+    let values = [["Y", y, "y"], ["F", tail(f), "f"], ["G", tail(g), "g"], ["N", n, "n"]];
+    found = range_reading(text, typ, no, values, page);
+    if found != () { return found; }
+    let options = [];
+    for i in first..parts.len() { options.push(parts[i]); }
+    option_reading(text, typ, options, page)
+}
+fn thread_field(part) { part.starts_with("N") && decimal(tail(part)) }
+fn size_reading(typ, no, number, page) {
     if table("sizes", no, "D") == () {
         let start = typ + no + ": ";
         if number + "A" == no && table("sizes", number, "D") != () {
-            return bad(start + "no No. " + no + " is listed for " + typ + page + "; did you mean " + typ + number + "?");
+            let message = start + "no No. " + no + " is listed for " + typ + page;
+            return bad(message + "; did you mean " + typ + number + "?");
         }
         return bad(start + "No. " + no + " is not listed for " + typ + page);
     }
     let least = cell("types", typ, "d_least");
     let most = cell("types", typ, "no_most");
-    if count_of(cell("sizes", no, "D")) < count_of(least) { return bad(typ + no + ": " + typ + " is offered for D " + least + " and larger" + page); }
-    if count_of(number) > count_of(most) { return bad(typ + no + ": " + typ + " is offered for No. 3 to " + most + " only" + page); }
-    if length_kind == "configurable" && n == "" { return unread(text + ": " + typ + " needs the thread length, -N<N> after -G<G>" + page); }
+    let size = count_of(cell("sizes", no, "D"));
+    if size < count_of(least) {
+        let message = typ + no + ": " + typ + " is offered for D " + least;
+        return bad(message + " and larger" + page);
+    }
+    if count_of(number) > count_of(most) {
+        let message = typ + no + ": " + typ + " is offered for No. 3 to " + most;
+        return bad(message + " only" + page);
+    }
+    ()
+}
+fn thread_reading(text, typ, rest, length_kind, n, page) {
+    if length_kind == "configurable" && n == "" {
+        let message = text + ": " + typ + " needs the thread length, -N<N> after -G<G>";
+        return unread(message + page);
+    }
     if length_kind == "fixed" && n != "" {
         let message = text + ": " + typ + " has the fixed thread length M x 1.5 and takes no N" + page;
-        let other = typ;
-        if typ.ends_with("XCA") { other = typ.sub_string(0, typ.len() - 3) + "XNCA"; }
-        if other != typ && table("types", other, "thread") != () { message += "; did you mean " + other + rest + "?"; }
-        return bad(message);
+        return bad(message + other_type(typ, rest));
     }
-    for pair in [["Y", y, "y"], ["F", f, "f"], ["G", g, "g"], ["N", n, "n"]] {
-        let letter = pair[0];
-        let value = pair[1];
-        if letter == "N" && value == "" { continue; }
-        if !whole(value) {
-            let why = " is written without a leading zero";
-            if value.contains(".") { why = " takes 1 mm steps"; }
-            return bad(text + ": " + letter + why + page);
-        }
-        let low = cell("sizes", no, pair[2] + "_min");
-        let high = cell("sizes", no, pair[2] + "_max");
-        let size = count_of(value);
-        if value.len() > 9 || size < count_of(low) || size > count_of(high) {
-            return bad(text + ": " + letter + " must be " + low + " to " + high + " for " + typ + no + page);
-        }
+    ()
+}
+fn other_type(typ, rest) {            // the configurable thread type beside a fixed one
+    let other = typ;
+    if typ.ends_with("XCA") { other = typ.sub_string(0, typ.len() - 3) + "XNCA"; }
+    if other == typ || table("types", other, "thread") == () { return ""; }
+    "; did you mean " + other + rest + "?"
+}
+fn range_reading(text, typ, no, values, page) {
+    for pair in values {
+        if pair[0] == "N" && pair[1] == "" { continue; }
+        let found = one_value(text, typ, no, pair, page);
+        if found != () { return found; }
     }
+    ()
+}
+fn one_value(text, typ, no, pair, page) {
+    let letter = pair[0];
+    let value = pair[1];
+    if !whole(value) { return bad(text + ": " + letter + not_whole(value) + page); }
+    let low = cell("sizes", no, pair[2] + "_min");
+    let high = cell("sizes", no, pair[2] + "_max");
+    if !outside(value, low, high) { return (); }
+    let message = text + ": " + letter + " must be " + low;
+    message += " to " + high + " for " + typ + no;
+    bad(message + page)
+}
+fn not_whole(value) {
+    if value.contains(".") { return " takes 1 mm steps"; }
+    " is written without a leading zero"
+}
+fn outside(value, low, high) {
+    if value.len() > 9 { return true; }
+    let size = count_of(value);
+    size < count_of(low) || size > count_of(high)
+}
+fn option_reading(text, typ, options, page) {
     let seen = [];
     for option in options {
         if option == "SET" {
             let message = text + ": SET adds a retaining ring, whose dimensions are not printed, so it is not modeled; ";
             return bad(message + "order the shaft without -SET" + page);
         }
-        if option != "YKC" && option != "WSC" {
-            return unread(text + ": " + option + " is not an alteration of " + typ + "; the page lists YKC, WSC and SET" + page);
-        }
+        if option != "YKC" && option != "WSC" { return not_offered(text, typ, option, page); }
         if option == "WSC" && true { return bad(text + ": WSC applies to the standard and stepped types only" + page); }
-        for had in seen {
-            if had == option { return bad(text + ": duplicate " + option); }
-        }
+        if seen.contains(option) { return bad(text + ": duplicate " + option); }
         seen.push(option);
     }
     ()
 }
+fn not_offered(text, typ, option, page) {
+    let message = text + ": " + option + " is not an alteration of " + typ;
+    message += "; the page lists YKC, WSC and SET";
+    unread(message + page)
+}
+fn zero_led(code) {                   // a number that begins with 0 follows a hyphen
+    for j in 0..code.len() - 2 {
+        let pair = code.sub_string(j, 2);
+        if pair == "-0" && digit_at(code, j + 2) { return true; }
+    }
+    false
+}
+fn digit_at(code, place) { digits(code.sub_string(place, 1)) }
 fn suggest(text) {                    // one hyphen is missing: name the codes it stands for, when any
     let codes = [];
     for i in 1..text.len() {
@@ -135,20 +193,19 @@ fn suggest(text) {                    // one hyphen is missing: name the codes i
         let after = text.sub_string(i, 1);
         if before == "-" || after == "-" { continue; }
         let code = text.sub_string(0, i) + "-" + text.sub_string(i);
-        let zero = false;
-        for j in 0..code.len() - 2 {
-            if code.sub_string(j, 2) == "-0" && digits(code.sub_string(j + 2, 1)) { zero = true; }
-        }
-        if zero || reading(code) != () { continue; }
+        if zero_led(code) || reading(code) != () { continue; }
         codes.push(code);
     }
     if codes.len() == 0 { return false; }
+    refuse("invalid", text + ": did you mean " + listed(codes) + "?");
+}
+fn listed(codes) {
     let names = codes[0];
     for i in 1..codes.len() {
         if i == codes.len() - 1 { names += " or "; } else { names += ", "; }
         names += codes[i];
     }
-    refuse("invalid", text + ": did you mean " + names + "?");
+    names
 }
 fn resolve(fields) {
     let head = "HFXNCA";                // the second template of the round collar has no type field
