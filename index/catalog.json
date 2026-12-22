@@ -1166,6 +1166,97 @@
    "sources_hash": "sha256:a03cca2d291d052d723ae030ae046b6908688369107c2693cd56dbe56fb1c5ef"
   },
   {
+   "id": "misumi.clbu.bearing-spacer",
+   "name": "MISUMI bearing spacers for the inner ring (CLBU and CLBP, with their B, M and S types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing spacer",
+    "Inner ring spacer",
+    "Spacer sleeve",
+    "CLBU",
+    "CLBP"
+   ],
+   "keywords": [
+    "spacer",
+    "bearing spacer",
+    "inner ring spacer",
+    "collar",
+    "sleeve",
+    "bearing"
+   ],
+   "prefixes": [
+    "CLBU",
+    "CLBUB",
+    "CLBUM",
+    "CLBUS",
+    "CLBP",
+    "CLBPB",
+    "CLBPM",
+    "CLBPS",
+    "CLBS",
+    "CLBSB",
+    "CLBSM",
+    "CLBSS",
+    "CLBT",
+    "CLBTB",
+    "CLBTM",
+    "CLBTS"
+   ],
+   "valid_codes": 76,
+   "matches": [
+    {
+     "id": "inner-ring-spacer",
+     "generator": "inner-ring-spacer",
+     "pattern": "^(?P<type>CLB[UP][BMS]?)(?P<d>\\d{1,2})-(?P<outer>\\d{1,2})-(?P<length>\\d{1,3}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "outer_code": "{outer}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "CLBU10-17-33.5",
+      "CLBPM50-60-100"
+     ],
+     "negative_examples": [
+      "CLBU10-17",
+      "CLBS19-25.4",
+      "CLBU10-17-33.55"
+     ]
+    },
+    {
+     "id": "inner-ring-spacer-altered",
+     "generator": "inner-ring-spacer",
+     "pattern": "^(?P<type>CLB[UP][BMS]?)(?P<d>\\d{1,2})-(?P<outer>\\d{1,2})-(?P<length>\\d{1,3}(?:\\.\\d)?)-(?P<alt>LKC|UKC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "outer_code": "{outer}",
+      "length_code": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "CLBU10-17-26.3-LKC",
+      "CLBPB25-28-12.5-UKC"
+     ],
+     "negative_examples": [
+      "CLBU10-17-26.3",
+      "CLBU10-17-26.3-NC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/clbu/bearing-spacer",
+   "level": "Reviewed",
+   "sources_hash": "sha256:eac61aeaebd8213a38a2f3b1d43704956edd3a198013036feeafc2c9dd8d2a06"
+  },
+  {
    "id": "misumi.gbn.belt-2gt",
    "name": "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide",
    "version": "0.1.3",
@@ -3462,97 +3553,6 @@
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
-  },
-  {
-   "id": "misumi.clbu.bearing-spacer",
-   "name": "MISUMI bearing spacers for the inner ring (CLBU and CLBP, with their B, M and S types)",
-   "version": "0.1.0",
-   "kind": "generator",
-   "min_host_version": "0.55.0",
-   "vendor": "MISUMI",
-   "labels": [
-    "Bearing spacer",
-    "Inner ring spacer",
-    "Spacer sleeve",
-    "CLBU",
-    "CLBP"
-   ],
-   "keywords": [
-    "spacer",
-    "bearing spacer",
-    "inner ring spacer",
-    "collar",
-    "sleeve",
-    "bearing"
-   ],
-   "prefixes": [
-    "CLBU",
-    "CLBUB",
-    "CLBUM",
-    "CLBUS",
-    "CLBP",
-    "CLBPB",
-    "CLBPM",
-    "CLBPS",
-    "CLBS",
-    "CLBSB",
-    "CLBSM",
-    "CLBSS",
-    "CLBT",
-    "CLBTB",
-    "CLBTM",
-    "CLBTS"
-   ],
-   "valid_codes": 76,
-   "matches": [
-    {
-     "id": "inner-ring-spacer",
-     "generator": "inner-ring-spacer",
-     "pattern": "^(?P<type>CLB[UP][BMS]?)(?P<d>\\d{1,2})-(?P<outer>\\d{1,2})-(?P<length>\\d{1,3}(?:\\.\\d)?)$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "part_type": "{type}",
-      "d_code": "{d}",
-      "outer_code": "{outer}",
-      "length_code": "{length}"
-     },
-     "examples": [
-      "CLBU10-17-33.5",
-      "CLBPM50-60-100"
-     ],
-     "negative_examples": [
-      "CLBU10-17",
-      "CLBS19-25.4",
-      "CLBU10-17-33.55"
-     ]
-    },
-    {
-     "id": "inner-ring-spacer-altered",
-     "generator": "inner-ring-spacer",
-     "pattern": "^(?P<type>CLB[UP][BMS]?)(?P<d>\\d{1,2})-(?P<outer>\\d{1,2})-(?P<length>\\d{1,3}(?:\\.\\d)?)-(?P<alt>LKC|UKC)$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "part_type": "{type}",
-      "d_code": "{d}",
-      "outer_code": "{outer}",
-      "length_code": "{length}",
-      "alt": "{alt}"
-     },
-     "examples": [
-      "CLBU10-17-26.3-LKC",
-      "CLBPB25-28-12.5-UKC"
-     ],
-     "negative_examples": [
-      "CLBU10-17-26.3",
-      "CLBU10-17-26.3-NC"
-     ]
-    }
-   ],
-   "path": "vendors/misumi/clbu/bearing-spacer",
-   "level": "Reviewed",
-   "sources_hash": "sha256:eac61aeaebd8213a38a2f3b1d43704956edd3a198013036feeafc2c9dd8d2a06"
   }
  ]
 }
