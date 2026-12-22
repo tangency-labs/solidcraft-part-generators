@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+sources_hash = "sha256:0fd9a3d468bb63ac5c6b25ca86c6c22daedee0bb7a39e8e649700be88f457c40"
+method = "Rendered pages 854, 855 and 894 from the two cited PDFs (pinned sha256 matches) at 288 dpi, read them as images and enlarged the shaft drawing and the set screw flat drawing. Compared every cell of data/shafts.csv, data/types.csv and data/appearance.csv and every number in the item texts with the page. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.854 tables (1), (2), (3), row D 5: the merged tolerance cell for D4, D5 and D6 prints 0/-0.030 (h9), 0/-0.012 (h7) and -0.004/-0.012 (g6). d_upper and d_lower of all twelve rows of data/types.csv match, as does d 5 in data/shafts.csv. On the drawing D ends at the outside of the cylinder."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.854: L of D 5 prints 15.0-250.0 in all three tables under the heading 0.1 mm Increment; l_min 15 and l_max 250 match. On the drawing L runs from end face to end face, chamfers included."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.854 straight shaft drawing: the leader 2-C0.5 points at the end edge, so it covers both ends; chamfer 0.5 matches. No angle is printed separately, as the note says; the end_chamfer_shape row marks the 45 degrees approximate."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.854 type table, read row by row: NSFMR, NSFHR, NSFR 1045 with a dash; SFMR, SFHR, SFR black oxide; PSFMR, PSFHR, PSFR electroless nickel plating; SSFMR, SSFHR, SSFR 304 stainless steel with a dash. All twelve material and surface cells match."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.855 Available Types, row D 5: dots from Min. L through the L200.1-300.0 column and dashes above it in the NSFMR/SFMR/PSFMR, SSFMR, NSFHR/SFHR/SFR/PSFHR/PSFR and SSFHR/SSFR blocks; all dashes in the HFR/PHFR block."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.855 Set Screw Flat, drawing enlarged: the FC dimension runs from the end face to the near edge of the flat, G from there to the far edge, and H from the flat to the outline of the full circle on the same side, so H is the depth of the cut. The table prints H 0.5 for D 3-5; the notes print G<=50, 1 mm increments and the code FC10-G3. flat_h 0.5, g_max 50 and flat_page 855 match."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.894 D-Cut table: D runs 6, 8, 10, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30 for NSFRV, SFRV, PSFRV and SSFRV. There is no D 5 row."
