@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sc_ver: ["0.55.0", "0.57.0", "0.67.1"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.67.1: the current release
+        sc_ver: ["0.55.0", "0.57.0", "0.69.1"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.69.1: the current release
     env:
       SC_VER: ${{ matrix.sc_ver }}
     steps:
@@ -115,10 +115,10 @@ jobs:
     # HG 0.1.1, EG 0.1.1 and WE 0.1.6 draw new sets with another gap between blocks; the blocks of a saved set must stay where they are.
     # HG 0.1.1 refuses rails under 100 mm, MG 0.1.7 refuses ZF with accuracy H or P; parts saved with such a code must stay the same.
     # STH 0.1.1 refuses new codes with a hyphen between type and size; a support inserted as STHR-20 with 0.1.0 must still rebuild the same.
-    name: held part rebuild (SC 0.67.1)
+    name: held part rebuild (SC 0.69.1)
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
-      SC_VER: "0.67.1"
+      SC_VER: "0.69.1"
       QH_016: 3cdb05a69706112c06f042b646fbc11c4b687444   # main with hiwin.qh.guideway 0.1.6
       HFS_0179: 6c07785354bccd76f9edc79b6619668642376d9c   # v0.5.6, with misumi.hfs.extrusion 0.17.9
     steps:
