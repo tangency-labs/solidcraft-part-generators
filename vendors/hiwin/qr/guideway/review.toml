@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "6bf6a15fa4e14da4734bd590c1f86eeb1f07fe73"
-sources_hash = "sha256:b8543fe2e020abd600c25af26cb8c65ccbf5fd9eb234b76bbc84d5ff9e95c177"
+sources_hash = "sha256:8c8b6414e67cfd996a5c21e269d247b0bcd08dbd511b2316b95c0d305c07cc56"
 method = "Rendered printed pp.165-166, 171 and 189-201 of the cited catalog file, enlarged the drawings and tables and followed the extension lines before reading data/ or the generator; then compared the rows, and read the README, the checker and the codes. No geometry was built."
 
 [[row]]
@@ -393,8 +393,8 @@ note = "Measured shares, not printed: compared by eye with the enlarged end view
 
 [[row]]
 id = 78
-verdict = "agree"
-note = "Measured first from the vector hidden lines of the p.201 end view: top face to the underside of the web, countersinks included, 4.52 pt against H 37.39 pt = 0.121 H; full-diameter thread alone ends at 0.096 H. The flange holes are drawn the same way and their printed T1 is the countersink-to-countersink extent, so 0.12 H follows the page. The drawing is schematic: scaled by H2 instead, the web would be about 2.7 (size 20), 4.0 (25), 4.2 (30), 5.8 (35) and 6.45 mm (45); it has the proportions of size 35, where both scales agree."
+verdict = "corrected"
+note = "Corrected, not agreed: the writer had 0.12 H (3.6, 4.3, 5.0, 5.7, 7.2 mm). No depth is printed. The reader measured the vector hidden lines of the p.201 end view: top face to the underside of the web, countersinks included, 4.52 pt, against H 37.39 pt (0.121) and against H2 7.01 pt (0.644). The two scales disagree on a schematic drawing, so by the coordinator decision the smaller applies for each size, rounded down to 0.1 mm: 2.7, 3.9, 4.1, 5.7, 6.4 mm (sizes 20 to 45). The reader made this change to the data itself; nobody else has re-read it."
 
 [[row]]
 id = 79

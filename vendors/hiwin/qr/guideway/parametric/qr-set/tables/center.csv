@@ -1,2 +1,6 @@
-family,depth_h,pocket_m,source,page,status
-QRW,0.12,1.4,S201,201,measured
+model,depth,pocket_m,source,page,status
+QRW20,2.7,1.4,S201,201,measured
+QRW25,3.9,1.4,S201,201,measured
+QRW30,4.1,1.4,S201,201,measured
+QRW35,5.7,1.4,S201,201,measured
+QRW45,6.4,1.4,S201,201,measured

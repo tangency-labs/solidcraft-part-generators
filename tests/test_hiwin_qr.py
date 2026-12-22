@@ -277,7 +277,7 @@ class Shapes(unittest.TestCase):
 
     def test_center_thread_depth(self):
         depths = {s: LAYOUT.center_depth(CAT.parse(f'QRW{s}CCZ0H')) for s in CAT.SIZES}
-        self.assertEqual(depths, {'20': 3.6, '25': 4.3, '30': 5.0, '35': 5.7, '45': 7.2})
+        self.assertEqual(depths, {'20': 2.7, '25': 3.9, '30': 4.1, '35': 5.7, '45': 6.4})
 
     def test_the_wrong_part_fails(self):
         model = Model('QRH25CA1R640Z0P')

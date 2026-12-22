@@ -207,7 +207,7 @@ def hole_rows(rows, tag, part, body, faces):
                for o in outer]
     rows.eq(tag + 'flange undersides at the holes', 4, sum(bool(z) for z in reliefs), source)
     rows.num(tag + 'T1', flange_t, worst([top - z for zs in reliefs for z in zs], flange_t), TOL, source)
-    drawn = CENTER['QRW']
+    drawn = CENTER['QRW' + part.size]
     csource = cite(drawn) + ', end view' + DRAWN
     depth, diameter = center_depth(part), float(drawn['pocket_m'])*nominal
     ceilings = inside(-1, mid, diameter/2)

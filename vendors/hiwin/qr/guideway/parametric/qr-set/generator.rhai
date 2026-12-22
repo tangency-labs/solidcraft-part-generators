@@ -294,8 +294,7 @@ fn block_values(values, item) {
         flange_t = num(table("blocks", model, "T1"));
         depth = flange_t;
         mid_pitch = num(table("blocks", model, "C1"));
-        let share = num(table("center", "QRW", "depth_h")) * num(table("blocks", model, "H"));
-        mid_depth = (share * 10.0 + 0.000000001).floor() / 10.0;
+        mid_depth = num(table("center", "QRW" + model.sub_string(3, 2), "depth"));
     } else {
         depth = num(table("blocks", model, "tap_depth"));
         mid_depth = depth;
@@ -303,7 +302,7 @@ fn block_values(values, item) {
     values = put(values, "tap_depth", depth);
     values = put(values, "flange_t", flange_t);
     values = put(values, "mid_depth", mid_depth);
-    values = put(values, "pocket_m", num(table("center", "QRW", "pocket_m")));
+    values = put(values, "pocket_m", num(table("center", "QRW" + model.sub_string(3, 2), "pocket_m")));
     values = put(values, "pitch_b", num(table("blocks", model, "B")));
     values = put(values, "pitch_c", num(table("blocks", model, "C")));
     values = put(values, "pitch_mid", mid_pitch);

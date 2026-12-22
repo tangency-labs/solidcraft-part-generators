@@ -2,17 +2,15 @@
 
 The checker never uses these: it measures the model against the catalog tables. They serve the offline tests.
 """
-import math
-
 from .guideway import BLOCKS, RAILS, SHAPES, CENTER, LENGTHS, END_CAP, block_length, hole_count
 
 
 def center_depth(part):
-    """Thread depth of the two center-row holes: the printed l on QRH and QRL, a measured part of H (rounded down) on QRW."""
+    """Thread depth of the two center-row holes: the printed l on QRH and QRL, the measured value of the size on QRW."""
     row = BLOCKS[part.model]
     if part.family != 'QRW':
         return float(row['tap_depth'])
-    return math.floor(float(CENTER['QRW']['depth_h'])*float(row['H'])*10 + 1e-9)/10
+    return float(CENTER['QRW' + part.size]['depth'])
 
 
 def rail(part):
@@ -40,7 +38,7 @@ def block(part):
         **{f'gu{i}': float(shape[f'groove_u{i}']) for i in range(4)}, 'groove_h': float(shape['groove_h']),
         'wing_w': float(SHAPES['QRW']['wing_w']),
         'tap_dia': n('nominal_M'), 'tap_depth': float(row['tap_depth'] or n('T1')), 'flange_t': float(row['T1'] or n('T')),
-        'mid_depth': center_depth(part), 'pocket_m': float(CENTER['QRW']['pocket_m']),
+        'mid_depth': center_depth(part), 'pocket_m': float(CENTER['QRW' + size]['pocket_m']),
         'pitch_b': n('B'), 'pitch_c': n('C'), 'pitch_mid': float(row['C1'] or row['C']),
         'port_c': n('K1'), 'port_l': n('K2'), 'port_h': n('H3'), 'nip_len': n('G'), 'nip_h': n('H2'),
     }

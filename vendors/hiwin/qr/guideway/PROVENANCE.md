@@ -112,14 +112,14 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 75 | QRH side step set-in, chamfers, top grooves and flange chamfer, as shares of W and H | data/shape.csv | S199 | 199 | measured |
 | 76 | QRL side step set-in, chamfers, top grooves and flange chamfer, as shares of W and H | data/shape.csv | S200 | 200 | measured |
 | 77 | QRW side step set-in, chamfers, top grooves and flange chamfer, as shares of W and H | data/shape.csv | S201 | 201 | measured |
-| 78 | QRW center-row thread depth and pocket diameter | 0.12 H (rounded down to 0.1 mm); 1.4 M | S201 | 201 | measured |
+| 78 | QRW center-row thread depth and pocket diameter | QRW20 2.7; QRW25 3.9; QRW30 4.1; QRW35 5.7; QRW45 6.4 mm; pocket 1.4 M | S201 | 201 | measured |
 | 79 | end cap width as a share of the square block W | 0.9914 | S199 | 199 | measured |
 | 80 | end cap top as a share of the flange block H | 0.9833 | S201 | 201 | measured |
 
 Data tables (every row cites a source id and page):
 
 - `data/blocks.csv`: 27 rows
-- `data/center-holes.csv`: 1 rows
+- `data/center-holes.csv`: 5 rows
 - `data/end-cap.csv`: 2 rows
 - `data/lengths.csv`: 9 rows
 - `data/profile.csv`: 20 rows
@@ -127,7 +127,7 @@ Data tables (every row cites a source id and page):
 - `data/rails.csv`: 5 rows
 - `data/shape.csv`: 3 rows
 
-Sources hash: `sha256:b8543fe2e020abd600c25af26cb8c65ccbf5fd9eb234b76bbc84d5ff9e95c177` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8c8b6414e67cfd996a5c21e269d247b0bcd08dbd511b2316b95c0d305c07cc56` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -136,7 +136,7 @@ Sources hash: `sha256:b8543fe2e020abd600c25af26cb8c65ccbf5fd9eb234b76bbc84d5ff9e
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 20.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (80 rows agree, 0 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (79 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -145,7 +145,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The rail section and the block channel are the RG rail's, measured from the p.166 drawing and scaled, not printed; rollers, retainers and return paths are not modeled
 - The side step of the blocks (left side only, at T), the chamfers, the two shallow top grooves and the flange chamfer of QRW are measured from the size 35 end views on pp.199-201 and scaled with W and H
-- The thread depth and pocket diameter of the two center-row holes of QRW blocks are not printed: depth 0.12 H (rounded down to 0.1 mm) and pocket 1.4 M, measured from the p.201 view; use the shorter screw and check it on the real block. Thread helices and drill points are not modeled
+- The thread depth and pocket diameter of the two center-row holes of QRW blocks are not printed: depth 2.7, 3.9, 4.1, 5.7 and 6.4 mm (sizes 20 to 45), the smaller of two scalings of the p.201 view (by H and by H2), and pocket 1.4 M; use the shorter screw and check it on the real block. Thread helices and drill points are not modeled
 - End caps, the split of the overall length into body, caps and dust protection, seal outlines, grease fitting shape and diameter, lube ports and relief diameter are appearance, approximate. The end seals and scrapers inside the standard length are not separate bodies
 - QR25C standard length: the dimension table (p.199) prints 97.9 mm, the dust protection table (p.195) 97.7 mm for SS; 97.9 is used
 - The E2 self-lubricant module, the reinforced cap RC, rail bolt caps and special E blocks and rails are not modeled
@@ -160,7 +160,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qr.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:b8543fe2e020abd600c25af26cb8c65ccbf5fd9eb234b76bbc84d5ff9e95c177"
+  "sources_hash": "sha256:8c8b6414e67cfd996a5c21e269d247b0bcd08dbd511b2316b95c0d305c07cc56"
 }
 ```
 

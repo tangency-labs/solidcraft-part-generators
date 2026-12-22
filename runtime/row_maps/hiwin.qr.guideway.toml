@@ -62,7 +62,7 @@ tap_depth = 'T1'
 flange_t = 'T1'
 pitch_mid = 'C1'
 [rows.unchecked]
-"mid_depth" = "0.12 H rounded down (center-holes.csv), measured; tests/test_hiwin_qr.py test_center_thread_depth"
+"mid_depth" = "measured per size (center-holes.csv), not printed; tests/test_hiwin_qr.py test_center_thread_depth"
 
 [[rows]]
 designs = ["qr-set"]
@@ -125,4 +125,4 @@ tap_depth = 'T1'
 flange_t = 'T1'
 pitch_mid = 'C1'
 [rows.unchecked]
-"mid_depth" = "0.12 H rounded down (center-holes.csv), measured; tests/test_hiwin_qr.py test_center_thread_depth"
+"mid_depth" = "measured per size (center-holes.csv), not printed; tests/test_hiwin_qr.py test_center_thread_depth"

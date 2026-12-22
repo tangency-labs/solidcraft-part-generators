@@ -45,7 +45,7 @@ block_count = { min = 1, max = 4 }
 not_guaranteed = [
   "The rail section and the block channel are the RG rail's, measured from the p.166 drawing and scaled, not printed; rollers, retainers and return paths are not modeled",
   "The side step of the blocks (left side only, at T), the chamfers, the two shallow top grooves and the flange chamfer of QRW are measured from the size 35 end views on pp.199-201 and scaled with W and H",
-  "The thread depth and pocket diameter of the two center-row holes of QRW blocks are not printed: depth 0.12 H (rounded down to 0.1 mm) and pocket 1.4 M, measured from the p.201 view; use the shorter screw and check it on the real block. Thread helices and drill points are not modeled",
+  "The thread depth and pocket diameter of the two center-row holes of QRW blocks are not printed: depth 2.7, 3.9, 4.1, 5.7 and 6.4 mm (sizes 20 to 45), the smaller of two scalings of the p.201 view (by H and by H2), and pocket 1.4 M; use the shorter screw and check it on the real block. Thread helices and drill points are not modeled",
   "End caps, the split of the overall length into body, caps and dust protection, seal outlines, grease fitting shape and diameter, lube ports and relief diameter are appearance, approximate. The end seals and scrapers inside the standard length are not separate bodies",
   "QR25C standard length: the dimension table (p.199) prints 97.9 mm, the dust protection table (p.195) 97.7 mm for SS; 97.9 is used",
   "The E2 self-lubricant module, the reinforced cap RC, rail bolt caps and special E blocks and rails are not modeled",

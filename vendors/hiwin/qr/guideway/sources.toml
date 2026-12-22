@@ -688,11 +688,11 @@ note = "end view; not printed"
 [[dimension]]
 id = 78
 item = "QRW center-row thread depth and pocket diameter"
-value = "0.12 H (rounded down to 0.1 mm); 1.4 M"
+value = "QRW20 2.7; QRW25 3.9; QRW30 4.1; QRW35 5.7; QRW45 6.4 mm; pocket 1.4 M"
 source = ["S201"]
 page = "201"
 status = "measured"
-note = "no depth is printed; the shallower reading of the end view"
+note = "No depth is printed. The end view is schematic; per size the smaller of two scalings of the drawn hole (by H, 0.121 H; by H2, 0.644 H2), rounded down to 0.1 mm. data/center-holes.csv"
 
 [[dimension]]
 id = 79
