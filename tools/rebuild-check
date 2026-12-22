@@ -6,8 +6,8 @@
 DESIGN is a package folder (vendors/<vendor>/<series>/<name>/parametric/<design>). The check copies DESIGN as it was at
 git REF into a scratch folder, builds its model and inserts CODE with SolidCraft's generator.insert, saving the design. It then
 replaces that folder's contents with DESIGN as it is now (same path, so the saved link points at it), builds the new model,
-runs component.update_links on the saved design and measures it again. Every body must keep its name, volume, bounding box
-and face, edge and vertex counts; otherwise it exits 1 and names the difference.
+runs component.update_links on the saved design and measures it again. Every body must keep its name, volume, bounding box,
+center of mass and face, edge and vertex counts; otherwise it exits 1 and names the difference.
 
 --control OLD=NEW replaces text in the new recipe before the rebuild and inverts the verdict: the rebuilt part must DIFFER.
 Run it once next to the real check to show that the rebuild re-reads the swapped-in model. Needs solidcraft-cli (SC_CLI).
@@ -23,7 +23,7 @@ another place, otherwise the check would prove nothing. In the saved design no b
 
 --new-shape is for a correction drawn as a shape revision (docs/designs.md): CODE is still taken, a part saved with the old version
 keeps its shape and a new one gets another. Steps (2) and (3) are the same; step (1) inserts CODE with the current version into an
-empty design, which must give as many bodies with another volume.
+empty design, which must give as many bodies with another volume or, for a feature that only changes sides, another center of mass.
 """
 import argparse
 import io
@@ -42,6 +42,7 @@ from runtime import model  # noqa: E402
 VOLUME_REL = 1e-9
 LENGTH_MM = 1e-9
 NEW_VOLUME_REL = 1e-6              # --new-shape: a smaller difference is no other shape
+CENTER_MM = 1e-6                   # a body whose center of mass moves more has another shape or place
 SKIP = {".model-stamp"}
 OWN = "Own block"                 # the saved design's own feature with --refused-now, --moved-now and --new-shape
 OWN_LENGTHS = (20, 35, 50)        # mm: as saved, after the first change, after the second
@@ -75,11 +76,19 @@ def refusal(pkg, code):
 
 
 def new_shape(before, after):
-    """What is wrong with CODE as new input: it must give as many bodies as the held part, with another volume."""
+    """What is wrong with CODE as new input: it must give as many bodies as the held part, with another volume or center of mass."""
     if len(after) != len(before):
         return [f"new input gives {len(after)} body(ies), the held part has {len(before)}"]
     a, b = (sum(body["volume_mm3"] for body in bodies.values()) for bodies in (before, after))
-    return [] if abs(a - b) > NEW_VOLUME_REL * abs(a) else [f"new input has the volume of the held part ({a} mm3): the correction is not drawn"]
+    if abs(a - b) > NEW_VOLUME_REL * abs(a) or any(center_moved(before[name], after[name]) for name in set(before) & set(after)):
+        return []
+    return [f"new input has the volume ({a} mm3) and centers of mass of the held part: the correction is not drawn"]
+
+
+def center_moved(a, b):
+    """A feature moved to the other side keeps the volume, the bounding box and every count; only the center of mass tells."""
+    p, q = a["center_of_mass"], b["center_of_mass"]
+    return p != q and (None in (p, q) or max(abs(x - y) for x, y in zip(p, q)) > CENTER_MM)
 
 
 def moved(before, after):
@@ -109,7 +118,7 @@ def run(commands, design=None, save=None):
 
 def measure(design):
     reply = run([{"command": "inspect.measure", "params": {}}], design=design)[0]
-    return {b["name"]: {"volume_mm3": b["volume_mm3"], "bbox": b["bbox"], "faces": b["faces"],
+    return {b["name"]: {"volume_mm3": b["volume_mm3"], "center_of_mass": b.get("center_of_mass"), "bbox": b["bbox"], "faces": b["faces"],
                         "edges": b["edges"], "vertices": b["vertices"]} for b in reply["bodies"]}
 
 
@@ -121,6 +130,8 @@ def differences(before, after):
         a, b = before[name], after[name]
         if abs(a["volume_mm3"] - b["volume_mm3"]) > VOLUME_REL * max(abs(a["volume_mm3"]), 1.0):
             out.append(f"{name}: volume {a['volume_mm3']} -> {b['volume_mm3']} mm3")
+        if center_moved(a, b):
+            out.append(f"{name}: center of mass {a['center_of_mass']} -> {b['center_of_mass']} mm")
         for corner in ("min", "max"):
             for axis, (p, q) in enumerate(zip(a["bbox"][corner], b["bbox"][corner])):
                 if abs(p - q) > LENGTH_MM:

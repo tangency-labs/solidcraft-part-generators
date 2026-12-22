@@ -50,7 +50,8 @@ fn resolve(fields) {
     if types == () || !(types.to_string().split("|").contains(typ)) {
         refuse("invalid", typ + " is unavailable at D" + bore + "-B" + width + " in the 2019 US p.337 availability columns");
     }
-    let params = #{ part_type: typ, bore: fields.bore.to_string(), width_code: fields.width_code.to_string() };
+    // shape_revision: the newest shape (docs/designs.md "Shape revisions"); a part saved before it has none and keeps the recipe's 1
+    let params = #{ part_type: typ, bore: fields.bore.to_string(), width_code: fields.width_code.to_string(), shape_revision: "2" };
     let props = #{ part_number: typ + key, description: "two-hole counterbored collar: clamp thread, printed edge chamfers modeled. Bore uses the midpoint of printed positive deviations. Not verified by MISUMI." };
     #{ configuration: key.to_string(), parameters: params, properties: props }
 }

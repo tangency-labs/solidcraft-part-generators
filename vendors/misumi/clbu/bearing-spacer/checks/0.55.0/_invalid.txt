@@ -1,0 +1,19 @@
+CLBU11-17-5	CLBU11-17-5: d 11 mm is not listed (2019 US catalog p.1064); listed: 3, 4, 5, 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50
+CLBU10-18-5	CLBU10-18-5: D 18 mm is not listed for d 10 mm (2019 US catalog p.1064); listed: 12, 13, 14, 17
+CLBU10-17-5.55	CLBU10-17-5.55: L 5.55 is not a length in 0.1 mm steps, such as 33 or 33.5 (2019 US catalog p.1064)
+CLBU10-17-1.9	CLBU10-17-1.9: L 1.9 mm is outside the printed range 2 to 100 mm (2019 US catalog p.1064)
+CLBUB3-5-50.1	CLBUB3-5-50.1: L 50.1 mm is outside the printed range 1 to 50 mm (2019 US catalog p.1064)
+CLBU8-10-5	CLBU8-10-5: d 8 mm with D 10 mm is not offered in 5000 series aluminum alloy (2019 US catalog p.1064)
+CLBPS50-60-10	CLBPS50-60-10: d 50 mm with D 60 mm is not offered in 304 stainless steel (2019 US catalog p.1064)
+CLBUS25-31-25.1	CLBUS25-31-25.1: L 25.1 mm is not offered in 304 stainless steel, only up to 25 mm (2019 US catalog p.1064)
+CLBPS25-31-50.1	CLBPS25-31-50.1: L 50.1 mm is not offered in 304 stainless steel, only up to 25 mm (2019 US catalog p.1064)
+CLBU10-17-26.3-UKC	CLBU10-17-26.3-UKC: UKC is printed for the positive tolerance types only (2019 US catalog p.1065)
+CLBP10-17-26.3-LKC	CLBP10-17-26.3-LKC: LKC is printed for the negative tolerance types only (2019 US catalog p.1065)
+CLBU10-17-26.3-NC	CLBU10-17-26.3-NC: alteration NC is not printed; printed: LKC, UKC (2019 US catalog p.1065)
+CLBU1017-33.5	CLBU1017-33.5: did you mean CLBU10-17-33.5?
+CLBU10-1733.5	CLBU10-1733.5: did you mean CLBU10-17-33.5?
+CLBU10-17-26.3LKC	CLBU10-17-26.3LKC: did you mean CLBU10-17-26.3-LKC?
+CLBUS-10-175	CLBUS10-175: did you mean CLBUS10-17-5?
+CLBS19-25.4	CLBS: spacers for the outer ring are not modeled, only the inner ring types CLBU, CLBUB, CLBUM, CLBUS, CLBP, CLBPB, CLBPM, CLBPS (2019 US catalog p.1064)
+CLBTM42A-10	CLBTM: spacers for the outer ring are not modeled, only the inner ring types CLBU, CLBUB, CLBUM, CLBUS, CLBP, CLBPB, CLBPM, CLBPS (2019 US catalog p.1064)
+CLBU10-17	`CLBU10-17` is not a MISUMI CLBU and CLBP bearing spacers for the inner ring ordering code

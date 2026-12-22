@@ -1,0 +1,12 @@
+key,value,note,source,page,status
+step_min,2,smallest F and T,S246,"246, 250 and 254",published
+step_wall,3,P requires M + 3 <= P,S246,"246, 250 and 254",published
+thread_depth,2,effective thread length is M x 2 and N x 2,S246,"246, 250 and 254",published
+n_length,3,N x 3 <= L when only the plain end is tapped,S254,254,published
+lkc_step,2,LKC is not applicable when D - P <= 2,S246,"247, 251 and 255",published
+black_d_max,30,black chrome stepped types: D <= 30,S246,"246, 250 and 254",published
+black_l_max,500,black chrome types: L <= 500,S246,"246, 250, 254 and 272",published
+concentricity,0.1,"step to D, standard type",S246,"246, 250 and 254",published
+perpendicularity,0.2,"shoulder to D, standard type",S246,"246, 250 and 254",published
+pilot_depth,2.5,"pilot bore depth M x 2.5 (appearance, approximate): the notes use M x 2.5 + 4 only to warn that a pilot may go through",S246,"246, 250 and 254",approximate
+pilot_margin,4,"per tapped end, in the note on a shorter second thread",S254,254,published

@@ -1,4 +1,6 @@
-"""Independent page 379 round-flange dimensions from native faces and bounds."""
+"""Independent page 379 flange dimensions from native faces and bounds.
+
+The square flange is W across its flats and its four corners are cut by the diameter H, so it also has a coaxial cylinder of diameter H."""
 import math
 from runtime.check import Rows, run_measure, hole_cylinders
 from .bushing import read
@@ -26,10 +28,12 @@ def evaluate(part, measurement, faces, distances):
         dim(key+str(axis), key, hi[axis]-lo[axis] if lo and hi else None)
     cylinders = [c for c in hole_cylinders(faces) if math.dist(c['axis'], [1,0,0]) < 1e-6]
     coaxial = sorted(c['radius'] for c in cylinders if math.hypot(*c['origin'][1:]) < .005)
-    count = 2 if square else 3
+    count = 3  # shaft bore, sleeve and flange rim (on the square flange, its four corners)
     rows.eq('coaxial cylinder count', count, len(coaxial), source)
     dim('shaft_d', 'shaft_d', 2*coaxial[0] if len(coaxial) == count else None)
     dim('outer_d', 'outer_d', 2*coaxial[1] if len(coaxial) == count else None)
+    dim('flange_h corner diameter' if square else 'flange_h rim diameter', 'flange_h',
+        2*coaxial[2] if len(coaxial) == count else None)
     # Group holes by their measured axis lines; do not select by expected diameter.
     groups = []
     for cylinder in cylinders:

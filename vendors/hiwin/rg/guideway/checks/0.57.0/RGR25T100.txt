@@ -1,0 +1,28 @@
+== RGR25T100
+PASS      unique measured body names             spec         1  got          1           [S17 p.152-153 ordering configuration; p.166/168 body envelopes]
+PASS      expected body inventory                spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Includes separately named approximate end components and fittings.
+PASS      Rail closed solid                      spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Missing closure evidence is not a closed solid.
+PASS      rail length                            spec       100  got   100.0000  +-0.005  [S17 p.165 Table 2-9-29 rail length]
+PASS      WR                                     spec        23  got    23.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      HR                                     spec      23.6  got    23.6000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      WR at the rail base                    spec        23  got    23.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Side faces next to the mounting surface, where the WR dimension ends.
+PASS      rail cylindrical walls                 spec         3  got          3           [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S count                           spec         3  got          3           [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 1 diameter                      spec         6  got     6.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 1 center X                      spec        20  got    20.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 1 center Y                      spec         0  got    -0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 2 diameter                      spec         6  got     6.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 2 center X                      spec        50  got    50.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 2 center Y                      spec         0  got    -0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 3 diameter                      spec         6  got     6.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 3 center X                      spec        80  got    80.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 3 center Y                      spec         0  got    -0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail P interval 1                      spec        30  got    30.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 2                      spec        30  got    30.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail E first                           spec        20  got    20.0000  +-0.005  [S17 p.165 Table 2-9-29; L = (n-1)P + 2E]
+PASS      rail E last                            spec        20  got    20.0000  +-0.005  [S17 p.165 Table 2-9-29; L = (n-1)P + 2E]
+PASS      rail S 1 thread depth h from the base  spec        12  got    12.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 2 thread depth h from the base  spec        12  got    12.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 3 thread depth h from the base  spec        12  got    12.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+GAP       RGR rail_kg_m (body volume mm3 shown)  spec      3.36  got 44277.9758           [S17 p.171 table (6)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
+25/25 passed, 1 declared gap (GAP rows: shown, not counted)

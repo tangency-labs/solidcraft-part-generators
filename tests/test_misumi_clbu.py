@@ -154,6 +154,19 @@ class Shape(unittest.TestCase):
         self.assertEqual(changed(move((3,), 0, .05)), {'C chamfer, far end, axial leg'})
         self.assertIn('C chamfer, start end, radial leg', changed(move((1,), 1, .5)))      # no chamfer at all
 
+    def test_swapped_inner_and_outer_diameters_fail(self):
+        # Swap nominal d/D while keeping each feature's specified deviation.
+        # Its bore becomes D+0.2 and its outside d-0.2: both printed features fail.
+        for code in ('CLBUB3-5-25', 'CLBPM50-60-100'):
+            part = GEN.parse(code)
+            bore, outside = (part.outer + .2) / 2, (part.d - .2) / 2
+            c, length = part.chamfer, part.length
+            profile = [(0, bore), (0, outside-c), (c, outside),
+                       (length-c, outside), (length, outside-c), (length, bore)]
+            verdict = results(code, profile)
+            self.assertFalse(verdict['d bore'], code)
+            self.assertFalse(verdict['D outer diameter (Y)'], code)
+
     def test_a_short_spacer_accepts_only_a_chamfer_of_0_2_or_less(self):
         for chamfer, passes in ((.2, True), (.1, True), (.25, False), (0, False)):
             inner, outer, length = 5.1, 8.4, 2.5

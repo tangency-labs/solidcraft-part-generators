@@ -12,7 +12,9 @@ from .catalog import _rows, slit_selection
 def _length_row(rows, label, low, high, observations, source):
     """An unavailable or ambiguous modeled-feature probe fails."""
     basis = ('Derived from printed P and centered mounting pattern; bounds '
-             if label.startswith('mounting offset ') else 'Printed bounds ')
+             if label.startswith('mounting offset ') else
+             'Printed d2 is the width of a seat open to the outside; bounds '
+             if label.startswith('d2 seat ') else 'Printed bounds ')
     note = basis + str(low) + ' to ' + str(high) + ' mm'
     actual = observations.get(label)
     rows.num(label, (low + high) / 2, actual,
@@ -137,6 +139,13 @@ def mounting_requirements(code, family):
     if family == 'counterbored' and spec['holes'] == '3':
         for label in ('d1', 'd2', 't'):
             bounds[label + ' top'] = bounds[label + ' left']
+    if family == 'counterbored':
+        # p.337 draws every screw seat as a U: d2 is the distance between its
+        # straight walls, and the seat keeps that width out through D1.
+        for side in ('left', 'right') + (('top',) if spec['holes'] == '3' else ()):
+            for label in ('d2 seat walls ', 'd2 seat mouth '):
+                bounds[label + side] = bounds['d2 ' + side]
+    if family == 'counterbored' and spec['holes'] == '3':
         bounds['third hole offset'] = (float(spec['P']) * common['third_hole_offset'],) * 2
     if family == 'split-standard':
         for label in ('d', 'R', 'X', 'Y', 'screw axial position', 'counterbore diameter'):
@@ -390,11 +399,20 @@ def planar_observations(faces, family):
                      if aligned(f, axis) and predicate(f)], tol=1e-7)
 
     observations = {}
+    # The walls of an open third-hole seat are X planes too, beyond the slit.
+    three = (family == 'counterbored' and
+             'd1 top' in cylinder_observations(faces, family))
     # Slit walls have opposite X offsets. The screw seat is farther right.
-    xs = coordinates(0)
+    xs = coordinates(0, lambda f: not (three and in_seat_region('top', f['centroid'])))
     negative = [x for x in xs if x < -1e-7]
     positive = [x for x in xs if x > 1e-7]
-    if len(negative) == 1 and positive:
+    if family == 'counterbored':
+        # p.337, seen from the screw seats (z = 0) with the slit down: the clamp screw goes in from the right, and that is -X here.
+        # Y is signed, so a mirrored collar measures a negative Y.
+        if len(negative) + len(positive) == 3 and negative and positive:
+            observations['W'] = positive[0] - negative[-1]
+            observations['Y'] = -(negative[0] if len(negative) == 2 else positive[1])
+    elif len(negative) == 1 and positive:
         observations['W'] = positive[0] - negative[0]
         if len(positive) == 2:
             observations['Y'] = positive[1]
@@ -406,7 +424,9 @@ def planar_observations(faces, family):
                 observations['Y ' + station] = seats[1]
         observations.pop('Y', None)
     if family != 'split-standard':
-        ys = coordinates(1)
+        # The walls of the open left and right seats are Y planes as well.
+        ys = coordinates(1, lambda f: family != 'counterbored' or not any(
+            in_seat_region(side, f['centroid']) for side in ('left', 'right')))
         if len(ys) == 1 and ys[0] > 0:
             observations['Z'] = ys[0]
     zs = coordinates(2)
@@ -426,6 +446,50 @@ def planar_observations(faces, family):
         top = [z for z in top if levels[0]+1e-7 < z < levels[-1]-1e-7]
         if len(top) == 1:
             observations['t top'] = top[0]
+    return observations
+
+
+def in_seat_region(side, point):
+    """Whether a point lies in the quarter of the collar that holds this seat."""
+    x, y = point[:2]
+    if side == 'top':
+        return y > abs(x) + 1e-7
+    return (-x if side == 'left' else x) > abs(y) + 1e-7
+
+
+def seat_observations(faces, edges):
+    """Measure that each p.337 screw seat is open to the outside at width d2.
+
+    Walls: the distance between the two parallel planes beside the seat. Mouth:
+    the width of the seat floor's boundary on the outside cylinder. A closed
+    round counterbore has neither. One that just breaks through the outside
+    has a narrower mouth and no walls, so it fails too.
+    """
+    import math
+    from runtime.check import uniq
+    levels = planar_observations(faces, 'counterbored')
+    outer = cylinder_observations(faces, 'counterbored').get('D1')
+    observations = {}
+    for side in ('left', 'right', 'top'):
+        across = 0 if side == 'top' else 1
+        walls = uniq([f['centroid'][across] for f in faces
+                      if f.get('plane_normal') and f.get('centroid')
+                      and abs(abs(f['plane_normal'][across]) - 1) < 1e-9
+                      and in_seat_region(side, f['centroid'])], tol=1e-7)
+        if len(walls) == 2:
+            observations['d2 seat walls ' + side] = walls[1] - walls[0]
+        floor = levels.get('t ' + side)
+        if floor is None or outer is None:
+            continue
+        mouth = []
+        for edge in edges:
+            points = [edge.get(k) for k in ('start', 'mid', 'end')]
+            if all(p and abs(p[2] - floor) < 1e-7
+                   and abs(math.hypot(*p[:2]) - outer / 2) < 1e-6
+                   and in_seat_region(side, p) for p in points):
+                mouth += [p[across] for p in points]
+        if mouth:
+            observations['d2 seat mouth ' + side] = max(mouth) - min(mouth)
     return observations
 
 
@@ -450,6 +514,8 @@ def check(part, design, out):
     observations.update(cylinder_observations(faces, part.family))
     observations.update(planar_observations(faces, part.family))
     observations.update(chamfer_observations(edges, faces, part.family))
+    if part.family == 'counterbored':
+        observations.update(seat_observations(faces, edges))
     rows = (evaluate_remaining(part.code, part.family, observations)
             if part.family in ('through-holes', 'shoulder') else evaluate(part.code, observations) if part.family == 'slit' else
             evaluate_mounting(part.code, part.family, observations))
