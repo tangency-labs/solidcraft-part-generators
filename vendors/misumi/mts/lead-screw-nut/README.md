@@ -17,7 +17,8 @@ sizes, materials, part number examples). Every data row in `data/` cites it. Not
 | `MTXFR` | round flange, 4 holes, fine pitch | right-hand | brass | 16, 20 | 2 |
 
 `codes.txt` builds every code. d 10 and 12 are marked as MTSPFR only; asked for as MTSPFL or MTSPNR, the refusal names MTSPFR. The page's
-"Available Types" table names more sizes than the dimension tables print; only sizes with a row of dimensions are offered.
+"Available Types" table contradicts the dimension tables: it dashes d 10 to 32 for the compact types and marks d 8, 18, 36, 40 and 50,
+which no table sizes. Only sizes with a row of dimensions are offered.
 
 Refused, with the reason:
 

@@ -1,0 +1,50 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "169bb5c187e8f4539a4fa519e67984381d4fb5fe"
+sources_hash = "sha256:1ec84fc90337c870406e4e6f698dc37788cbe168b03bc7033e8df3b7f9f37da6"
+method = "Rendered p.836-837 (sha256 equal to sources.toml), enlarged the drawings and tables and transcribed every row and letter before reading data/, the generator or the writer's text; slot end centers taken from the page vectors. Then compared data/ and codes.txt, read the parser, checker and recipe, and ran the tests, row-check and table-check --verify. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All nine rows typed from the table and compared, merged cells included. d 10 and 12 carry the star: MTSPFR only."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Seven rows agree, both K columns and both mass columns. The K of MTSQR is across the slot."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Eight MTRFR rows and two MTXFR rows agree, merged cells included."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2-C0.5 on the flange rims, C0.5 on the boss end, R0.4 at the boss. L1 runs from the flange back face to the boss end, T is the flange, D the boss on the +X side only."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Holes at the four quarter points on the round flanges; on MTSPN top and bottom with the flats left and right."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "D is dimensioned across the two flats."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Measured on the vectors: end centers of the top slot at 35.1 degrees each side, of the lower slots at 25 and 85 degrees from the bottom, so 35 each side of 210 and 330."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Appearance only; not measured here against a printed value."
+
+# Refusals, read on the page: MTSER's S has no value in any table or note; MTBLR's set screws, wave spring and groove have no position or
+# size for their joint; MTSFR is named only as what MTRFR replaces for RoHS. All three are rightly refused.
