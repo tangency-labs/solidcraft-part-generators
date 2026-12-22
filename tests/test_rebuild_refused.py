@@ -19,8 +19,8 @@ sys.dont_write_bytecode = before
 DESIGN = 'vendors/misumi/hnt/nut/parametric/hnt-nut'
 
 
-def body(volume, x=0):
-    return {'volume_mm3': volume, 'bbox': {'min': [x, 0, 0], 'max': [x + 1, 1, 1]}, 'faces': 6, 'edges': 12, 'vertices': 8}
+def body(volume, x=0, side=0):
+    return {'volume_mm3': volume, 'center_of_mass': [x + .5, .5 + side, .5], 'bbox': {'min': [x, 0, 0], 'max': [x + 1, 1, 1]}, 'faces': 6, 'edges': 12, 'vertices': 8}
 
 
 class Host:
@@ -83,6 +83,19 @@ class RefusedNow(unittest.TestCase):
     def test_an_own_feature_that_does_not_follow_fails(self):
         with self.assertRaisesRegex(SystemExit, 'expected 3500.0 for 35 mm'):
             self.check(Host(block_follows=False))
+
+
+class MirroredFeature(unittest.TestCase):
+    """A port that changes sides keeps the volume, the box and every count (HIWIN QH 0.2.0)."""
+    def test_a_saved_part_that_is_mirrored_fails(self):
+        self.assertEqual(rebuild.differences({'Cap': body(100)}, {'Cap': body(100)}), [])
+        found = rebuild.differences({'Cap': body(100, side=.1)}, {'Cap': body(100, side=-.1)})
+        self.assertEqual(len(found), 1)
+        self.assertIn('Cap: center of mass', found[0])
+
+    def test_a_mirrored_new_input_is_a_new_shape(self):
+        self.assertEqual(rebuild.new_shape({'Cap': body(100, side=.1)}, {'Cap': body(100, side=-.1)}), [])
+        self.assertIn('the correction is not drawn', rebuild.new_shape({'Cap': body(100)}, {'Cap': body(100, side=1e-9)})[0])
 
 
 class NewShape(RefusedNow):
