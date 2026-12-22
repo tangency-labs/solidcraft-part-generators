@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "78ce27d4360b3f9d6e83d2e699c8727724efe924"
+sources_hash = "sha256:cd40ea9b49f3be140bade6a00aebf15be916b7b919680086af214ee11ad472d1"
+method = "Rendered the cited PDF (pp.1424-1425, sha256 equal to sources.toml), enlarged the three drawings and both 2GT/3GT/5GT tables, followed each extension line to its feature and wrote down every GT row from the images before reading data/ or the generator. A script compared that transcription with all 29 rows of data/sizes.csv and the 29 recipe rows, and recomputed P.D. from teeth and pitch and W = 2 S + n B; read the sketch and features, both readers and src/check.py. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1424 type table: AGTF/BGTF center bearing, AGTFW/BGTFW both sides; 2000 series aluminum with aluminum flange and clear anodize for the A types, 1045 steel with low carbon steel flange and black oxide for the B types; bearings steel or equivalent, press-fitted. data/types.csv agrees."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1425 center bearing table: all 12 GT sizes agree in teeth, belt, d, P.D., O.D., F, E, A, W, S, bearing, count, D, B and the BGTF dot or dash (dash for 40T 2GT and 30T 3GT). 28T and 30T GT5120 print one bearing."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1425 both sides table: all 17 GT sizes agree in d, P.D., O.D., F, E, A, W, Dh, bearing, D, B and the BGTFW column (dots for 5GT only). Two bearings each."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1424 drawings: O.D. tooth zone, F flange rim, E shoulder outside each flange, A between the inner flange faces, W over the shoulder end faces (the flange tips lean out to about the same plane), D seats, d and B on a bearing, S end face to bearing, Dh between the seats. Center type: retaining ring groove right of the bearing, smaller opening on the left. Recipe and checker use the same features."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1425 examples AGTF30GT5090 and AGTFW20-GT3090-4; the alteration table. The second example does contradict the table: 20T GT3090 has d = 5 with 675ZZ bearings, and no row on either page offers that size with d = 4."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Neither a flange thickness nor the diameter of the opening beside a center bearing has a letter or a number on either page; both are marked appearance and are not checked."
