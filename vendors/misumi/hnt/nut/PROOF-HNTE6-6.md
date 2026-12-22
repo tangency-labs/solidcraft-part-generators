@@ -1,20 +1,20 @@
 # Proof: HNTE6-6
 
-Generator `misumi.hnt.nut` 0.4.0, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/shnte-nut/, the way a user gets it.
+Generator `misumi.hnt.nut` 0.6.0, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/shnte-nut/, the way a user gets it.
 
 Source: MISUMI 2019 US p.2757.
 
 This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalog (it is never committed or uploaded):
 
 ```
-SC_CLI=<solidcraft-cli> tools/proof HNTE6-6    # writes .proof/HNTE6-6/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
+SC_CLI=<solidcraft-cli> tools/proof HNTE6-6    # writes .proof/HNTE6-6/proof.pdf (pip install -r requirements-proof.txt; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): nut width 15 (fused into the stopper); stopper thickness and side outline (drawn-only). Listed differences and gaps: 4.
+**Verdict.** NOT all matching: outline distance 1.250 mm from ours to source exceeds tolerance 0.200 mm. Declared gaps (shown, not counted as matching): nut width 15 (fused into the stopper); stopper thickness and side outline (drawn-only). Listed differences and gaps: 4.
 
 ## Outline against the drawing
 
-Over 2814 points of the drawing's outline: max 3.601 mm to ours, 95 % within 3.600 mm, mean 0.5524 mm, leaving out 1 listed place(s); ours to the drawing: max 1.250 mm. The drawing's line is 0.20 mm wide; every point of it is held to half that from ours.
+Ours to source: max 1.250 mm. Catalog lines not modeled: max 3.601 mm (source to ours; 2814 samples). Leaving out 1 listed places; including them: 5.527 mm. Source to ours: 95 % within 3.600 mm, mean 0.5524 mm. The drawing's line is 0.20 mm wide; every point of ours must be within that width of the source.
 
 ## Dimension by dimension
 
@@ -39,7 +39,7 @@ Section of the inserted part: area 60.600 mm², Iu 2127.5 mm⁴, Iv 2709.2 mm⁴
 3. The stopper is drawn from crest_z (drawn-only) up to the printed shoulder; its thickness is not printed. The drawing also shows the thread hole, which is not on the sectioned face (the underside of the stopper): it is left out of the outline summary as a listed place (a 3 mm circle at the nut center), and the figure with it is given too. The two lines across the nut are its neck edges (printed neck width), also not on the sectioned face; they set the remaining maximum, half the nut width less half the neck (3.6 mm for 6, 3.7 mm for 8), not a model error.
 4. Section: the underside of the stopper, z = crest_z: a ring from the stopper outline to the nut footprint. Needs review.
 
-## The generator's spec check on the inserted part (10 of 10 pass, 2 declared gaps)
+## The generator's spec check on the inserted part (12 of 12 pass, 2 declared gaps)
 
 | | Check | Spec | Got | Tol | Source |
 |---|---|---|---|---|---|
@@ -53,8 +53,10 @@ Section of the inserted part: area 60.600 mm², Iu 2127.5 mm⁴, Iv 2709.2 mm⁴
 | PASS | nominal thread hole M6 | 6 | 6.0000 | +-0.005 | S5 2019 US p.2757 |
 | PASS | hole center 0 | 7 | 7.0000 | +-0.005 | S5 2019 US p.2757; centered in drawing |
 | PASS | hole center 1 | 0 | -0.0000 | +-0.005 | S5 2019 US p.2757; centered in drawing |
-| GAP | nut width 15 (fused into the stopper) | 15 | 1196.6181 | - | S5 2019 US p.2757 |
-| GAP | stopper thickness and side outline (drawn-only) | 0 | 1196.6181 | - | S5 2019 US p.2757 |
+| PASS | back round, left | 0.9997 | 0.9997 | +-0.005 | S5 2019 US p.2757 |
+| PASS | back round, right | 0.9997 | 0.9997 | +-0.005 | S5 2019 US p.2757 |
+| GAP | nut width 15 (fused into the stopper) | 15 | 1196.4255 | - | S5 2019 US p.2757 |
+| GAP | stopper thickness and side outline (drawn-only) | 0 | 1196.4255 | - | S5 2019 US p.2757 |
 
 ## Pictures (ours only)
 
