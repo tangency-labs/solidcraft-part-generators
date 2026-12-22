@@ -1967,7 +1967,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings (draft)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2145,8 +2145,8 @@
     }
    ],
    "path": "vendors/misumi/lb/linear-bushing",
-   "level": "Checked",
-   "sources_hash": "sha256:c7a0fa046b9a758c1c0e7d32b8c31e6413bf8b28c405a175995edc52a709eb5e"
+   "level": "Reviewed",
+   "sources_hash": "sha256:52362531c2feec1243839d2da8eb20d160318538ae33af98a14635a272fa6251"
   },
   {
    "id": "misumi.lbnr.nut-washer-shim",

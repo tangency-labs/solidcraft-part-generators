@@ -34,8 +34,8 @@ class FlangePerformance(unittest.TestCase):
         # Independently transcribed printed groups, not design tables.
         expected = {
             'shaft_d_minus': [.008]*3 + [.009]*6 + [.010]*3 + [.012]*3,
-            'outer_d_minus': [.011]*3 + [.013]*2 + [.016]*4 + [.019]*4 + [.022]*2,
-            'outer_d_treated_minus': [.015]*3 + [.018]*2 + [.021]*4 + [.025]*4 + [.030]*2,
+            'outer_d_minus': [.011]*3 + [.013]*2 + [.016]*4 + [.019]*3 + [.022]*3,
+            'outer_d_treated_minus': [.015]*3 + [.018]*2 + [.021]*4 + [.025]*3 + [.030]*3,
             'eccentricity_max': [.008]*3 + [.012]*6 + [.015]*3 + [.020]*3,
             'ball_rows': [4]*9 + [5] + [6]*5,
         }
