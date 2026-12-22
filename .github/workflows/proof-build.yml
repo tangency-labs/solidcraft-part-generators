@@ -29,38 +29,5 @@ jobs:
           tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
           echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
-      - name: Build the designs of the generators the codes belong to
-        run: |
-          dirs=$(python3 -c 'import sys; from runtime import registry; print(" ".join(sorted({str(registry.find(c).dir) for c in sys.argv[1:]})))' $CODES)
-          tools/model $dirs
-          echo "GEN_DIRS=$dirs" >> "$GITHUB_ENV"
-      - name: Preview of each generator
-        run: python3 tools/preview $GEN_DIRS
-      - name: Insert and record
-        run: |
-          for code in $CODES; do
-            python3 - "$code" <<'PY'
-          import json, sys
-          from pathlib import Path
-          from runtime.proof import build as bd, folder
-          code = sys.argv[1].strip().upper(); out = Path(".proof") / folder(code)
-          b = bd.build(code, out)
-          b["shots"] = bd.shots(code, Path(b["host"]), out)
-          (out / "build.json").write_text(json.dumps(b, indent=1, default=str))
-          print(code, "built:", len(b["spec_rows"]), "spec rows,", len(b["shots"]), "shots")
-          PY
-          done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: proof-build-sc-${{ inputs.sc_ver }}
-          path: |
-            .proof/*/build.json
-            .proof/*/*.measure*.json
-            .proof/*/shot-*.png
-          if-no-files-found: error
-          include-hidden-files: true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: preview-sc-${{ inputs.sc_ver }}
-          path: vendors/*/*/*/preview.png
-          if-no-files-found: error
+      - name: Probe
+        run: python3 tools/probe/groove5050.py
