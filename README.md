@@ -75,8 +75,8 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape](vendors/misumi/gpa/timing-pulley/) | misumi.gpa.timing-pulley | 0.1.2 | Reviewed | 84 | GPA |
 | [MISUMI HBLCR5 three-way corner bracket (HFS5 series)](vendors/misumi/hblcr/corner-bracket/) | misumi.hblcr.corner-bracket | 0.1.1 | Reviewed | 2 | HBLCR5-B, HBLCR5-S |
 | [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.1.7 | Checked | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
-| [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.19.1 | Checked | 532 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
-| [MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.5.1 | Checked | 136 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
+| [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.20.0 | Reviewed | 534 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
+| [MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.6.0 | Reviewed | 136 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
 | [MISUMI US straight and flanged linear bushings (draft)](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.2 | Reviewed | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |
 | [MISUMI hex nuts, flat washers and shim rings](vendors/misumi/lbnr/nut-washer-shim/) | misumi.lbnr.nut-washer-shim | 0.1.3 | Reviewed | 31 | PWF, SPWF, LBNR, SLBNR, KNTR, … |
 | [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.1 | Reviewed | 8 | LMU, LMUW |

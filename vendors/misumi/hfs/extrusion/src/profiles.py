@@ -24,6 +24,17 @@ class SlotDim:
     tip_r: float        # round on each lip tip outer corner
     groove_d: float = 0.0   # centre V-groove of the slot floor: depth below the floor (0 = none); measured from the drawing
     groove_w: float = 0.0   # its width at the floor
+    side_at: float = 0.0    # the EFS slot floor has a groove on each side of the center one, this far from it (0 = none)
+    side_d: float = 0.0     # depth of each side groove: measured
+    side_angle: float = 0.0 # its included angle, printed
+
+    @property
+    def side_edges(self) -> tuple:
+        """(u of a side groove's edge toward the center, u of its outer edge) on the floor. The flank toward the center is as steep as the center
+        groove's; the outer one follows from the printed included angle."""
+        inner = math.atan2(self.groove_d, self.groove_w / 2)
+        outer = math.pi - math.radians(self.side_angle) - inner
+        return self.side_at - self.side_d / math.tan(inner), self.side_at + self.side_d / math.tan(outer)
 
     def check(self):
         # the flank is 45 degrees: horizontal run equals vertical run
@@ -189,9 +200,16 @@ TABLE_SRC = {"S1": "S22"}
 # the drawing's reading of it, sources.toml rows)
 BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 45 degrees)", 0.15, 2.939, "11, 12"),
               "45A20": ("distance of the left wall's inner face from the bore axis", 0.165, 8.113, "6102"),
-              "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6102"),
-              "5050": ("half width of the bores' notches (one value for all twelve; the drawn notch sides lie 0.981 to 0.993 from the notch axis, mean 0.987)", 0.30, 0.987, "7017")}
-GROOVE_SRC = {"S41": ("S41 p.2728", ""),"S37": ("S37 p.631", ""),"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", ""), "S36": ("S36 p.573", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
+              "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6102")}
+GROOVE_SRC = {"S41": ("S41 p.2728", ""),"S37": ("S37 p.631", ""),"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", "")}
+# the 2014 pages of the 6 series print no slot bottom; the 2019 US page of each size does (0.3 and 120 degrees on every one)
+GROOVE_SRC6 = {"3030": ("S38 p.2723", "2019 (US) p.2723"), "3060": ("S39 p.2725", "2019 (US) p.2725"), "6060": ("S40 p.2727", "2019 (US) p.2727"),
+               **{k: ("S41 p.2728", "2019 (US) p.2728") for k in ("3090", "30120")}, **{k: ("S41 p.2729", "2019 (US) p.2729") for k in ("6090", "60120")},
+               "606030": ("S42 p.2730", "2019 (US) p.2730"), **{k: ("S42 p.2731", "2019 (US) p.2731") for k in ("5050", "50100", "100100")}}
+def groove_src(key: str) -> tuple:
+    """(source id and page, how the part text names that page, "" = the profile's own page) of the printed groove of one profile."""
+    p = P[key]
+    return GROOVE_SRC6.get(p.skey) or GROOVE_SRC[p.groove_sid]
 P = {}
 # one merged row per profile: data/profiles.csv (the profile's own values) plus data/series-common.csv (RULING E: every shared value is
 # defined there once; a profile row that carries its own value for a shared column is refused)
@@ -199,7 +217,8 @@ ROWS, COMMON = load_rows(DATA / "profiles.csv", DATA / "series-common.csv")
 for _r in ROWS:
     _sd = SlotDim(mouth=num(_r["mouth"]), lip=num(_r["lip"]), cavity=num(_r["cavity"]), d0=num(_r["d0"]),
                   floor_half=num(_r["floor_half"]), depth=num(_r["depth"]), tip_r=num(_r["tip_r"]),
-                  groove_d=num(_r["groove_d"]) or 0.0, groove_w=num(_r["groove_w"]) or 0.0)
+                  groove_d=num(_r["groove_d"]) or 0.0, groove_w=num(_r["groove_w"]) or 0.0,
+                  side_at=num(_r["groove_side_at"]) or 0.0, side_d=num(_r["groove_side_d"]) or 0.0, side_angle=num(_r["groove_side_angle"]) or 0.0)
     _sd.check()
     _ga = num(_r["groove_angle"]) if _r.get("groove_angle") else 0.0
     if _ga:        # printed included angle and depth: the width follows (the table's groove_w is that derived value, checked here)
@@ -267,6 +286,7 @@ _ACCESS = {"hollow_side8": lambda p: p.hollow_side8, "hollow_skin8": lambda p: p
     "corner_r": lambda p: p.corner_r, "mouth": lambda p: p.slot.mouth, "lip": lambda p: p.slot.lip, "cavity": lambda p: p.slot.cavity,
     "depth": lambda p: p.slot.depth, "d0": lambda p: p.slot.d0, "floor_half": lambda p: p.slot.floor_half, "tip_r": lambda p: p.slot.tip_r,
     "groove_d": lambda p: p.slot.groove_d, "groove_w": lambda p: p.slot.groove_w, "groove_angle": lambda p: p.groove_angle,
+    "groove_side_at": lambda p: p.slot.side_at, "groove_side_d": lambda p: p.slot.side_d, "groove_side_angle": lambda p: p.slot.side_angle,
     "core": lambda p: p.core, "pitch": lambda p: p.pitch, "bore_d": lambda p: tuple(sorted({b[2] for i, b in enumerate(list(p.bores) + (list(p.loop_bores) if p.tapped else [])) if not p.tapped or i in p.tapped})),
     "tap_thread": lambda p: p.tap[0], "tap_depth": lambda p: p.tap[1], "wrench_h": lambda p: p.wrench_hjk[0],
     "wrench_j": lambda p: p.wrench_hjk[1], "wrench_k": lambda p: p.wrench_hjk[2], "wrench_d": lambda p: p.wrench_d,
@@ -335,7 +355,12 @@ def slot_local(s: SlotDim):
     floor = [(-f, s.depth, ""), (f, s.depth, "")]
     if s.groove_d:
         gw = s.groove_w / 2
-        floor = [(-f, s.depth, ""), (-gw, s.depth, ""), (0.0, s.depth + s.groove_d, ""), (gw, s.depth, ""), (f, s.depth, "")]
+        half = [(0.0, s.depth + s.groove_d, ""), (gw, s.depth, "")]
+        if s.side_d:
+            a, b = s.side_edges
+            half += [(a, s.depth, ""), (s.side_at, s.depth + s.side_d, ""), (b, s.depth, "")]
+        half.append((f, s.depth, ""))
+        floor = [(-u, v, tag) for u, v, tag in reversed(half[1:])] + half
     return [(-m, 0.0, "mouth"), (-m, s.lip, ""), (-w, s.lip, ""), (-w, s.d0, "")] + floor + [
             (w, s.d0, ""), (w, s.lip, ""), (m, s.lip, ""), (m, 0.0, "mouth")]
 
@@ -922,7 +947,7 @@ if __name__ == "__main__":
 # Catalog text conflicts use model/item; only profile/row conflicts affect section measurements.
 CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "conflicts.csv") if not r.get("item")}   # declared source conflicts
 # the material a declared row holds for ("" = every material). A mass conflict holds only at the density of the material its codes are made of:
-# the 2040's holds at A6N01SS-T5 (2.704) and not at A6063SS-T5 (2.72, which has its own fit), so the mass lookups go through mass_conflict().
+# the 2040's holds at A6N01SS-T5 (2.703) and not at A6063SS-T5 (2.72, which has its own fit), so the mass lookups go through mass_conflict().
 CONFLICT_MATERIAL = {(r["profile"], r["row"]): (r.get("material") or "").strip() for r in read_csv(DATA / "conflicts.csv") if not r.get("item")}
 CONFLICT_ROWS = ("area", "mass", "moments", "moment_smaller", "moment_larger")      # "moments" declares both moments; the other two, one each
 for _k in CONFLICTS:

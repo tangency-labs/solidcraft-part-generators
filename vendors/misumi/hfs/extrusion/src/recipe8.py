@@ -2,11 +2,18 @@
 
 Run with python3 -m src.recipe8 from the generator folder (repository on PYTHONPATH).
 No geometry is built here: this writes SolidCraft recipe commands only.
+
+It worked before the first release. The recipe is released now: a saved part finds its row and features by the ids their order gives them, and its
+shape is held by `shape_revision` (docs/designs.md "Shape revisions"), so the recipe is only added to after its last row and never emitted again.
 """
 import json
 import math
 from pathlib import Path
 from .free import _arc_pt
+
+def refuse_released(cs):
+    if any(c["command"] == "parameters.add" and c["params"]["name"] == "shape_revision" for c in cs):
+        raise SystemExit("this recipe is released and has shape revisions: add corrections after its last row instead (docs/designs.md)")
 
 def emit_loop(segments, nl=0, na=0):
     """Commands and updated entity counts; preserve double precision and explicit closure."""
@@ -36,6 +43,7 @@ def regenerate():
  info={k:None for k,p in pr.P.items() if p.series==8}
  # Regenerate sketches, thread faces and suppression rules from their boundaries.
  p=G/'parametric/hfs-other-shapes/hfs-other-shapes.recipe.json';cs=json.loads(p.read_text())['commands']
+ refuse_released(cs)
  features=[];new=[];rules=[]
  C=lambda c,**p:dict(command=c,params=p)
  oldnames=set()
