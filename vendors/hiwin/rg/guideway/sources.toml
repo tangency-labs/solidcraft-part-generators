@@ -236,7 +236,7 @@ source = ["S17"]
 source_text = "S17 p.171 table (6)"
 page = "p.171 table (6)"
 status = "published"
-note = "published; h runs from the rail base to the end of the thread. S is printed with its pitch, the ISO coarse pitch in every row. WR, HR, P and E equal the top-mounted rail (rows 1607 and 1608); kg/m does not. The end view is drawn as size 35: WR, HR, P and E give one scale of 1.286 pt/mm, and h measures 17.2 mm there, where 17 is printed. The hole is modeled as a blind cylinder of diameter S and depth h; the drill point beyond h and the chamfer at the mouth are drawn without a dimension and left out."
+note = "published; h runs from the rail base to the end of the thread. S is printed with its pitch, the ISO coarse pitch in every row. WR, HR, P and E equal the top-mounted rail (rows 1607 and 1608); kg/m differs except at size 20 (2.76 in both). The end view is drawn as size 35: WR, HR, P and E give one scale of 1.286 pt/mm, and h measures 17.2 mm there, where 17 is printed. The hole is modeled as a blind cylinder of diameter S and depth h; the tap drill beyond h (drawn to 21.2 mm at size 35), its point and the chamfer at the mouth are drawn without a dimension and left out."
 
 [[dimension]]
 id = 1624
