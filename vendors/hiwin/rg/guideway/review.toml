@@ -1,97 +1,107 @@
 reviewer_kind = "ai"
-reviewer = "Independent catalog reviewer"
-author = "Generator contributor"
-date = "2026-12-15"
-commit = "3822342d2debf28a76a29a1b914ff26de73c4b99"
-sources_hash = "sha256:b828e1fee074109387b03a7fe5c0e1c6358420cb493179c68d2cc109d21e0882"
-method = "Cell-by-cell re-read of local catalog page images and text, drawing interpretation and independent arithmetic; no geometry build."
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+sources_hash = "sha256:79bc95fb78778a385b19d48353d19753382246dfe4bc5441a63c7d5d228332c4"
+method = "Rendered pp.152-157, 160, 161, 165-170 of the pinned catalog PDF and read the page images. Typed every table cell of pp.161, 165, 166 and 168 from the images and compared the transcription by script with all 598 cells of the dimension, rail, supplement, dust and length tables. Read the end, side and top views to see which feature each letter ends at. Re-measured the rail outline and the flange underside from the vector strokes of the end views. All rows were read again, whatever the earlier review said. No geometry was built. Two rows on drawn outlines disagreed with the drawing. After the recipes and data were corrected, rows 1605, 1615, 1621 and 1699 were read again against pp.166 and 168 as part of that change. Row 1622 is new and has no independent reading, so the generator is not signed off."
 
 [[row]]
 id = 1600
-verdict = "corrected"
-note = "p.152-153: field order, types, sizes, accessories and Roman numeral count; removed unsupported I-IV limit."
+verdict = "agree"
+note = "p.152 and p.153 number diagrams read field by field: order, block types W/H/L/S/F, sizes, loads, mounting, E, block count, rail R/T, length, preload, precision, roman numeral, ZZ/KK/DD, E2, RC. The block form prints Z0/ZA and H/P, the rail form H/P. No upper limit for the numeral is printed."
 
 [[row]]
 id = 1601
 verdict = "agree"
-note = "p.153 Table 2-9-2 and p.154 Table 2-9-3; heights, length range and mounting types agree."
+note = "p.153 Table 2-9-2: RGH-CA/HA height 28 to 90, RGW-CC/HC 24 to 90, rail length 100 to 4000. p.154 Table 2-9-3: rail from the top and from the bottom."
 
 [[row]]
 id = 1602
 verdict = "agree"
-note = "p.166 table (1): all eight size rows and seven HA variants; merged cells and absent 15HA checked."
+note = "p.166 table (1): all 15 model rows of data/rgh.csv read cell by cell; no RGH15HA row. End, side and top views read for each letter. W - 2N = WR and W - B - 2 B1 = 0 hold for all eight sizes."
 
 [[row]]
 id = 1603
-verdict = "agree"
-note = "p.166 Mxl column: all eight thread sizes and depths; T retained only as supplemental data."
+verdict = "corrected"
+note = "p.166 column Mxl: all eight threads and depths agree. T was described as undefined and unused; the end view shows it ending at the small step on the side face, so the text is corrected. No value changed."
 
 [[row]]
 id = 1604
 verdict = "agree"
-note = "p.168 table (3): all eight size rows and seven HC variants; merged cells and absent 15HC checked."
+note = "p.168 table (3): all 15 model rows of data/rgw.csv read cell by cell; no RGW15HC row. C spans the outer holes, C1 the two holes on the rail axis. W - 2N = WR and W - B - 2 B1 = 0 hold for all eight sizes."
 
 [[row]]
 id = 1605
-verdict = "agree"
-note = "p.168 end view and M/T/T1 columns; nominal bores and declared missing lower bore geometry distinguished."
+verdict = "corrected"
+note = "p.168 columns M, T, T1: all 24 values agree. On the end view T ends at the small step on the side face; the slope starts lower. T1 ends at the bottom of the thread of the outer holes, the roof of the pocket below. Read again after the recipes changed: the text now says that the bore ends at that roof and that the step at T is drawn on one side only. No value changed."
 
 [[row]]
 id = 1606
 verdict = "agree"
-note = "p.166 and p.168 top views: six holes, outer B by C pattern, center C or C1 spacing."
+note = "p.166 top view: 6-Mxl, two columns C apart, three rows, center row in line with the outer rows. p.168 top view: 6-M, four outer holes at C x B and two on the axis C1 apart."
 
 [[row]]
 id = 1607
 verdict = "agree"
-note = "p.166 and p.168: all eight rail rows, WR/HR/D/h/d and bolt sizes agree in both tables."
+note = "p.166 and p.168 rail columns: WR, HR, D, h, d and bolt of all eight sizes read in both tables; both print the same. D and h are the counterbore, d the through hole."
 
 [[row]]
 id = 1608
-verdict = "corrected"
-note = "p.165: pitch and Es agree; L=(n-1)P+2E re-derived. Removed stale invented minimum-E convention from note."
+verdict = "agree"
+note = "p.165 Table 2-9-29: P and Es of all eight sizes; all 73 printed standard and maximum standard lengths satisfy L = (n - 1)P + 2E. The text caps E at P/2 for nonstandard lengths and prints no minimum."
 
 [[row]]
 id = 1609
 verdict = "agree"
-note = "p.153 length range and p.165 Max. Length: 100 and 4000 mm agree."
+note = "p.165 Max. Length 4,000 in all eight columns; p.153 rail length column 100 to 4000."
 
 [[row]]
 id = 1610
 verdict = "agree"
-note = "p.152, p.156 Table 2-9-13 and p.157 Table 2-9-14: Z0/ZA/ZB and interchangeable restrictions agree."
+note = "p.156 Table 2-9-13 lists Z0, ZA, ZB; p.157 Table 2-9-14 prints a ZB stiffness in all 15 rows; p.152 gives Z0/ZA for the interchangeable block."
 
 [[row]]
 id = 1611
 verdict = "agree"
-note = "p.152-156: H/P/SP/UP for sets and H/P for interchangeable components agree; tolerances remain unmodeled."
+note = "pp.154-155 Tables 2-9-4 to 2-9-7 have H, P, SP, UP columns; pp.155-156 Tables 2-9-8 to 2-9-11 have H and P only."
 
 [[row]]
 id = 1612
 verdict = "agree"
-note = "p.160 Table 2-9-18 and p.161 Table 2-9-22: all 60 unparenthesized length cells agree; maximum protrusions excluded explicitly."
+note = "p.161 Table 2-9-22: all 60 values outside the parentheses agree with data/dust.csv. Each ZZ, DD and KK length equals SS plus twice the seal and scraper thicknesses of Tables 2-9-19 and 2-9-20. p.160 defines the four codes."
 
 [[row]]
 id = 1613
 verdict = "agree"
-note = "p.152-153: no material field or M suffix printed."
+note = "pp.152-153: none of the three number diagrams has a material field."
 
 [[row]]
 id = 1614
 verdict = "agree"
-note = "p.153 and p.167/169/170: L/S/F types exist and remain explicitly unmodeled."
+note = "p.153 lists RGL, RGS and RGF; their dimension tables are on p.167, p.169 and p.170."
 
 [[row]]
 id = 1615
-verdict = "agree"
-note = "Approximate construction, no printed-cell match claimed; envelope arithmetic and GAP declarations checked."
+verdict = "corrected"
+note = "Approximate construction, no catalog value. The text describes the modeled outline and a channel 0.3 mm outside it; both now follow the corrected row 1621."
 
 [[row]]
 id = 1616
-verdict = "agree"
-note = "Approximate 10 mm illustration spacing, no catalog dimension claimed."
+verdict = "corrected"
+note = "Approximate spacing, no catalog value. The text said 10 mm; the recipes and the checker use G + 5 mm. Text corrected."
 
 [[row]]
 id = 1620
-verdict = "agree"
-note = "p.166/168: all 30 supplemental rows, shared auxiliary dimensions and masses checked; mass and flange GAPs retained."
+verdict = "corrected"
+note = "p.166 and p.168: K1, K2, G, T, H2, H3 and block kg of all 30 models and rail kg/m agree with data/supplement.csv. K1 runs from the outer hole to the top port, K2 from the end of the steel body to the side screw, H2 to the fitting axis, H3 to the side screw axis, G from the end face. The text said T locates the underside slope; corrected to the side step."
+
+[[row]]
+id = 1621
+verdict = "corrected"
+note = "p.166 end view, 0.5 pt strokes. The former data laid WR x HR on the outer edge of the block end seal, which made the base 0.893 WR wide. The WR extension lines end on the rail base sides, 34.799 pt apart, or 34.00 mm at the scale of size 35. The new data follows the strokes of the rail itself in that size: base and head 34 wide, waist 22.00 between w = 14.307 and 21.599. It lies within 0.194 mm of the strokes; the reading accuracy is 0.244 mm."
+
+[[row]]
+id = 1699
+verdict = "corrected"
+note = "p.168 end view: slope run 11.748 pt, rise 11.749 pt, width 94.278 pt, so 45 degrees and 0.125 W agree. The former text and recipes also had a flat land at H-T1 along the body, which the drawing does not show; it is removed, and the citation of p.166, which shows no slope, with it. The height T1 is the roof of the local pockets, now row 1622."

@@ -1,7 +1,7 @@
 """Independent catalog checks; unresolved requirements remain explicit GAPs."""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
 from runtime.table import read_csv, num
-from .catalogue import DATA, block_gap
+from .catalogue import DATA, UNDERSIDE, block_gap
 import math
 
 
@@ -55,8 +55,7 @@ def mounting_rim_depths(part, measurement, faces, edges):
         positions = [(center+s*b['C']/2, y*b['B']/2)
                      for s in (-1, 1) for y in (-1, 1)]
         positions += [(center+s*(b['C1'] or b['C'])/2, 0) for s in (-1, 1)]
-        remaining = [h for h in hole_cylinders(faces.get(name, []))
-                     if abs(h['axis'][2]) > .999]
+        remaining = mounting_bores(faces.get(name, []))
         for x, y in positions:
             hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2
                        +(h['origin'][1]-y)**2) if remaining else None
@@ -87,41 +86,170 @@ def side_depths(box, faces, side):
     return sorted(ledges, key=lambda z: ledges[z], reverse=True)
 
 
-def flange_underside(box, faces, side, rail_width, step_depth):
-    """Find a unique flat underside between printed rail and block datums.
+def side_wall_width(faces):
+    """Distance between the lowest outward side faces of the rail: its base.
 
-    The centroid need not lie in an arbitrary outer fraction of W. Exclude
-    the body bottom and the T ledge; never select by the expected T1 height.
-    Missing or ambiguous evidence must remain a failing dimension.
+    The rail also has side faces at the waist and the head. The base is the
+    lowest one on each side, chosen by height and never by expected width, so
+    a rail that reaches WR only at its head does not pass.
+    """
+    lowest = {}
+    for face in faces:
+        n, q = face.get('plane_normal'), face.get('centroid')
+        if not n or not q or abs(n[1]) < .999999 or n[1]*q[1] <= 0:
+            continue
+        side = 1 if q[1] > 0 else -1
+        if side not in lowest or q[2] < lowest[side][2]:
+            lowest[side] = q
+    return lowest[1][1]-lowest[-1][1] if len(lowest) == 2 else None
+
+
+def outer_bores(box, faces):
+    """The four mounting bores beside the rail, in the order of the hole rows.
+
+    A pocket's round end is coaxial with its bore: keep the smallest radius on
+    each axis. The bores on the rail axis have no pocket.
+    """
+    bores = mounting_bores(faces)
+    outer = [h for h in bores if abs(h['origin'][1]) > .005]
+    if not box or len(outer) != 4:
+        return []
+    return sorted(outer, key=lambda h: (h['origin'][0], h['origin'][1]))
+
+
+def mounting_bores(faces):
+    """Vertical cylinders, the smallest one on each axis."""
+    bores = []
+    for hole in sorted((h for h in hole_cylinders(faces) if abs(h['axis'][2]) > .999),
+                       key=lambda h: h['radius']):
+        if all(math.dist(hole['origin'][:2], b['origin'][:2]) > .005 for b in bores):
+            bores.append(hole)
+    return bores
+
+
+def pocket_roof_depth(box, faces, bore):
+    """Depth of the one flat roof centered on a bore's X position.
+
+    A land cut along the whole body has its centroid at the block center, not
+    at a bore, and gives no depth here.
+    """
+    x, y, _ = bore['origin']
+    depths = [box['max'][2]-q[2] for n, q in (
+                  (f.get('plane_normal'), f.get('centroid')) for f in faces)
+              if n and q and n[2] < -.999 and q[1]*y > 0 and abs(q[0]-x) < .005
+              and box['min'][2]+.005 < q[2] < box['max'][2]-.005]
+    return depths[0] if len(depths) == 1 else None
+
+
+def pocket_extent(box, edges, bore):
+    """Width, inner reach and openings of the pocket below one bore.
+
+    Everything is read from the edges around the roof: take the bore's lower
+    rim, find the roof outline at that height, and follow connected edges.
+    inner is the reach past the bore axis toward the rail, outer the distance
+    of the open end from the block center. open_below needs an arc on the
+    bore axis with the pocket's own radius in the underside plane.
+    """
+    from runtime.proof.section import Edge
+    x, y, _ = bore['origin']
+    side = 1 if y > 0 else -1
+
+    def circle(points):
+        a, m, b = points
+        if math.dist(a[:2], b[:2]) < 1e-7:
+            return [(a[i]+m[i])/2 for i in (0, 1)], math.dist(a[:2], m[:2])/2
+        try:
+            arc = Edge(a[:2], b[:2], m[:2])
+            return arc.c, arc.r
+        except (ZeroDivisionError, ValueError, TypeError, AttributeError):
+            return None, None
+
+    flat = []
+    for edge in edges:
+        points = [edge.get(k) for k in ('start', 'mid', 'end')]
+        if all(p and len(p) == 3 for p in points) and max(p[2] for p in points)-min(p[2] for p in points) < 1e-6:
+            flat.append(points)
+    def coaxial(points):
+        center, radius = circle(points)
+        return radius if center and math.dist(center, (x, y)) < 1e-4 else None
+    rims = [p[0][2] for p in flat if (r := coaxial(p)) and abs(r-bore['radius']) < 1e-4
+            and p[0][2] < box['max'][2]-.005]
+    if not rims:
+        return None
+    level = max(rims)
+    pool = [p for p in flat if abs(p[0][2]-level) < 1e-6
+            and not ((r := coaxial(p)) and abs(r-bore['radius']) < 1e-4)]
+    outline = [p for p in pool if coaxial(p)]
+    if not outline:
+        return None
+    radius = coaxial(outline[0])
+    pool = [p for p in pool if p not in outline]
+    grown = True
+    while grown:
+        ends = [q for p in outline for q in (p[0], p[2])]
+        near = [p for p in pool if any(math.dist(a, b) < 1e-4 for a in (p[0], p[2]) for b in ends)]
+        pool = [p for p in pool if p not in near]
+        outline += near
+        grown = bool(near)
+    xs = [q[0] for p in outline for q in p]
+    ys = [side*q[1] for p in outline for q in p]
+    below = [p for p in flat if abs(p[0][2]-box['min'][2]) < 1e-6
+             and (r := coaxial(p)) and abs(r-radius) < 1e-4]
+    return dict(width=max(xs)-min(xs), inner=side*y-min(ys), outer=max(ys),
+                open_below=bool(below))
+
+
+def lower_side_face(box, faces, side):
+    """Distance from the center to the outer side face below the T step."""
+    if not box:
+        return None
+    middle = (box['min'][1]+box['max'][1])/2
+    found = [(q[2], side*(q[1]-middle)) for n, q in (
+                 (f.get('plane_normal'), f.get('centroid')) for f in faces)
+             if n and q and n[1]*side > .999 and side*(q[1]-middle) > .3*(box['max'][1]-box['min'][1])]
+    return min(found)[1] if found else None
+
+
+def channel_clearance(rail_faces, body_faces):
+    """Smallest gap between the walls of a rail channel and the rail.
+
+    Each channel wall faces a parallel rail face with the opposite normal on
+    the same side. The signed distance along that normal is the gap; it is
+    negative when the volumes overlap. A wall without such a rail face, or no
+    wall at all, gives None: missing evidence is not a clearance.
+    """
+    def planes(faces):
+        return [(f['plane_normal'], f['centroid']) for f in faces
+                if f.get('plane_normal') and f.get('centroid') and abs(f['plane_normal'][0]) < 1e-6]
+    rail = planes(rail_faces)
+    gaps = []
+    for n, q in planes(body_faces):
+        roof = abs(q[1]) < .005 and n[2] < -.999
+        if not roof and n[1]*q[1] >= -1e-6:
+            continue            # outside of the block, not a channel wall
+        gap = [sum(m[i]*(q[i]-p[i]) for i in (1, 2)) for m, p in rail
+               if sum(m[i]*n[i] for i in (1, 2)) < -.99999
+               and (roof or p[1]*q[1] > 0)]
+        if not gap:
+            return None
+        gaps.append(min(gap, key=abs))
+    return min(gaps) if gaps else None
+
+
+def flange_depth(box, faces, side):
+    """Extrapolate the outward, downward 45 degree plane to full width.
+
+    The rail channel has a parallel wall on the other side of the block, so
+    only a face on the same side as its normal counts.
     """
     if not box:
         return None
     middle = (box['min'][1]+box['max'][1])/2
-    levels = []
-    for face in faces:
-        n = face.get('plane_normal')
-        q = face.get('centroid') or face.get('point')
-        if not n or not q or n[2] >= -.999:
-            continue
-        y = side*(q[1]-middle)
-        depth = box['max'][2]-q[2]
-        if (rail_width/2 < y < (box['max'][1]-box['min'][1])/2
-                and box['min'][2]+.005 < q[2]
-                and depth > step_depth+.005):
-            if not any(abs(depth-other) < .005 for other in levels):
-                levels.append(depth)
-    return levels[0] if len(levels) == 1 else None
-
-
-def flange_depth(box, faces, side):
-    """Extrapolate the outward, downward 45 degree plane to full width."""
-    if not box:
-        return None
     edge = box['min' if side < 0 else 'max'][1]
     depths = []
     for face in faces:
         n, q = face.get('plane_normal'), face.get('centroid')
-        if n and q and n[1]*side > .7 and n[2] < -.7:
+        if n and q and n[1]*side > .7 and n[2] < -.7 and side*(q[1]-middle) > 0:
             z = q[2]-n[1]*(edge-q[1])/n[2]
             depths.append(box['max'][2]-z)
     return sum(depths)/len(depths) if depths else None
@@ -142,7 +270,7 @@ def channel_overhangs(measurement, faces=(), rail_width=None):
     return (low-box['min'][1], box['max'][1]-high)
 
 
-def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(), channel_margins=()):
+def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(), channel_margins=(), edges=None):
     """Only body bounds and measured cylinder axes supply actual dimensions."""
     measured = measurement['bodies']
     bodies = {b['name']: b for b in measured}
@@ -170,6 +298,22 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
         for axis, label, expected in [(0, 'rail length', part.rail_length), (1, 'WR', part.rail['WR']), (2, 'HR', part.rail['HR'])]:
             actual = box['max'][axis]-box['min'][axis] if box else None
             rows.num(label, expected, actual, .005, 'S17 p.165 Table 2-9-29 rail length' if label == 'rail length' else rail_source)
+        rows.num('WR at the rail base', part.rail['WR'], side_wall_width(faces.get('Rail', [])), .005,
+                 rail_source, 'Side faces next to the mounting surface, where the WR dimension ends.')
+        suffixes = ('', ' front end envelope (appearance, approximate)',
+                    ' rear end envelope (appearance, approximate)')
+        for i in range(part.n_blocks):
+            for suffix in suffixes:
+                gap = channel_clearance(faces.get('Rail', []), faces.get(f'Block {i+1}'+suffix, []))
+                rows.at_least(f'Block {i+1}'+suffix+' channel clearance to the rail', .3,
+                              None if gap is None else round(gap, 6), 'S17 p.166 end view; not printed',
+                              'Clearance is drawn, not printed; a negative value is an overlap.')
+        for i in range(part.n_blocks-1):
+            here = bodies.get(f'Block {i+1}'+suffixes[2], {}).get('bbox')
+            there = bodies.get(f'Block {i+2} grease fitting (appearance, approximate)', {}).get('bbox')
+            rows.true(f'Block {i+1} clear of the fitting of Block {i+2}',
+                      bool(here and there) and there['min'][0]-here['max'][0] > .005,
+                      'S17 p.152: blocks per rail; block spacing is not printed')
     for i in range(part.n_blocks):
         box = bodies.get(f'Block {i+1}', {}).get('bbox', {})
         for axis, label in [(0, 'L1'), (1, 'W')]:
@@ -276,7 +420,9 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
     source = block_source
     for i in range(part.n_blocks):
         name = f'Block {i+1}'
-        holes = [h for h in hole_cylinders(faces.get(name, [])) if abs(h['axis'][2]) > .999]
+        # Only RGW has a second cylinder on a bore axis, the round pocket end.
+        holes = (mounting_bores(faces.get(name, [])) if part.series == 'RGW' else
+                 [h for h in hole_cylinders(faces.get(name, [])) if abs(h['axis'][2]) > .999])
         rows.eq(name+' mounting hole count', 6, len(holes), source)
         box = bodies.get(name, {}).get('bbox', {})
         center = (box['min'][0]+box['max'][0])/2 if box else 0
@@ -318,17 +464,10 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                          'S17 p.168 printed H and HR; drawn clearance 0.3 mm, not printed; diagnostic opening depth',
                          'Missing matched bore rims or cylinder.' if actual is None else '')
             else:
-                if part.series == 'RGW':
-                    # T1 is the required nominal thread engagement, not the
-                    # entire opening through a sloped flange.
-                    # Round away kernel float noise (10 measures 9.999999999999996);
-                    # 1e-9 mm is far below any printed tolerance.
-                    rows.at_least(label, b['M_depth'],
-                                  None if actual is None else round(actual, 9), citation,
-                                  'Missing matched bore rims or cylinder.' if actual is None else
-                                  'Full printed T1 must fit in the bore material.')
-                else:
-                    rows.num(label, b['M_depth'], actual, .005, citation)
+                # RGH: blind bore of depth l. RGW: the bore ends at the roof
+                # of its pocket, so its depth is the printed T1.
+                rows.num(label, b['M_depth'], actual, .005, citation,
+                         'Missing matched bore rims or cylinder.' if actual is None else '')
         if part.series == 'RGW':
             omission(name+' center hole thread depth', 0, name,
                      'S17 p.168 end view', 'The catalog prints no center hole thread depth.')
@@ -358,11 +497,15 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                 rows.num(body+' T '+side+' side step', num(block_row['T']),
                          (depths[0] if depths else None), .005, block_row['source']+' '+block_row['page'])
                 if part.series == 'RGW':
-                    rows.num(body+' T1 '+side+' flange underside', part.block['M_depth'],
-                             flange_underside(bodies.get(body, {}).get('bbox'),
-                                              faces.get(body, []), sign, part.rail['WR'],
-                                              num(block_row['T'])),
-                             .005, block_source)
+                    run, spread = UNDERSIDE['slope_run_per_width']
+                    rows.num(body+' '+side+' 45 degree underside slope, depth at full width',
+                             part.block['H']-part.block['H1']-run*part.block['W'],
+                             flange_depth(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign),
+                             spread*part.block['W'], 'S17 p.168 end view',
+                             'Measured from the drawing; not a printed dimension.')
+            if part.series == 'RGW':
+                pocket_rows(rows, part, body, bodies.get(body, {}).get('bbox'),
+                            faces.get(body, []), (edges or {}).get(body, []), block_source)
             for key in ('block_kg',):
                 omission(body+' '+key, num(block_row[key]), body,
                          block_row['source']+' '+block_row['page'],
@@ -377,8 +520,8 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             name = f'Block {i+1}'
             box = bodies.get(name, {}).get('bbox')
             center = (box['min'][0]+box['max'][0])/2 if box else None
-            mounting = [h for h in hole_cylinders(faces.get(name, []))
-                        if abs(h['axis'][2]) > .999 and abs(h['origin'][1]) > .005]
+            mounting = [h for h in mounting_bores(faces.get(name, []))
+                        if abs(h['origin'][1]) > .005]
             for side, end in ((-1, 'front'), (1, 'rear')):
                 cylinders = hole_cylinders(faces.get(name+f' {end} end envelope (appearance, approximate)', []))
                 # K1 starts at the outer mounting-hole row; K2 starts at
@@ -411,6 +554,29 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                      box['max'][2]-(grease['max'][2]+grease['min'][2])/2 if box and grease else None,
                      .005, source)
     return rows
+
+
+def pocket_rows(rows, part, body, box, faces, edges, source):
+    """Roof depth and extent of the open pocket below each outer RGW bore."""
+    ratio, spread = UNDERSIDE['pocket_width_per_thread']
+    thread = float(part.block['M'][1:])
+    drawn = 'S17 p.168 end and side views'
+    note = 'Measured from the drawing; not a printed dimension.'
+    bores = outer_bores(box, faces)
+    for j in range(4):
+        bore = bores[j] if bores else None
+        name = f'{body} pocket {j+1}'
+        extent = pocket_extent(box, edges, bore) if bore else None
+        rows.num(name+' roof depth T1', part.block['M_depth'],
+                 pocket_roof_depth(box, faces, bore) if bore else None, .005, source)
+        rows.num(name+' width along the rail', ratio*thread,
+                 extent and extent['width'], spread*thread, drawn, note)
+        rows.num(name+' reach past the bore axis', ratio*thread/2,
+                 extent and extent['inner'], spread*thread/2, drawn, note)
+        wall = lower_side_face(box, faces, 1 if bore['origin'][1] > 0 else -1) if bore else None
+        rows.true(name+' opens through the side face',
+                  extent is not None and wall is not None and abs(extent['outer']-wall) < .005, drawn)
+        rows.true(name+' opens through the underside', extent is not None and extent['open_below'], drawn)
 
 
 def check(part, design, out):
@@ -446,10 +612,12 @@ def check(part, design, out):
     rail_depth = result[offset].get('distance_mm') if part.kind != 'block' else None
     offset += int(part.kind != 'block')
     depths = ([reply.get('distance_mm') for reply in result[offset:offset+6*part.n_blocks]])
+    edges = {}
     if part.series == 'RGW':
         edges = {f'Block {i+1}': reply.get('edges', [])
                  for i, reply in enumerate(result[offset:offset+part.n_blocks])}
         depths = mounting_rim_depths(part, result[0], faces, edges)
     return evaluate(part, result[0], faces, rail_depth,
                     depths,
-                    channel_overhangs(result[0], rail_width=part.rail['WR']) if part.kind == 'block' else ())
+                    channel_overhangs(result[0], rail_width=part.rail['WR']) if part.kind == 'block' else (),
+                    edges)

@@ -1,4 +1,8 @@
-"""Replay measured RG parts and damage geometry evidence for every PASS row."""
+"""Replay measured RG parts and damage geometry evidence for every PASS row.
+
+The replies were recorded from version 0.1.1, before the rail and the RGW
+underside were corrected. known_failures lists the rows that report its shape.
+"""
 import copy
 import json
 from pathlib import Path
@@ -130,39 +134,20 @@ class RGRealReplies(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 're-record the fixture'):
             self.replay(code, record, record['replies'], requests)
 
-    def test_t1_selection_uses_printed_lateral_datums(self):
-        import sys
-        for code in self.records:
-            if not code.startswith('RGW'):
-                continue
-            generator = registry.find(code)
-            part = generator.parse(code)
-            check = sys.modules[generator.entry('check').__module__]
-            for block in range(part.n_blocks):
-                for side in (-1, 1):
-                    with self.subTest(code=code, block=block, side=side):
-                        b = part.block
-                        box = {'min': [-b['L1']/2, -b['W']/2, b['H1']],
-                               'max': [b['L1']/2, b['W']/2, b['H']]}
-                        y = side*(part.rail['WR']+b['B'])/4
-                        face = {'plane_normal': [0, 0, -1],
-                                'centroid': [0, y, b['H']-b['M_depth']]}
-                        def measured(faces):
-                            return check.flange_underside(box, faces, side,
-                                part.rail['WR'], 9.5)
-                        self.assertAlmostEqual(measured([face]), b['M_depth'])
-                        self.assertIsNone(measured([]))
-                        face['centroid'][2] += .1
-                        self.assertAlmostEqual(measured([face]), b['M_depth']-.1)
-                        other = copy.deepcopy(face)
-                        other['centroid'][2] -= .2
-                        self.assertIsNone(measured([face, other]))
-
-    def test_real_missing_t1_is_not_hidden(self):
+    def test_shape_of_version_0_1_1_fails(self):
+        """Real parts: a rail base of 0.893 WR and one flat land at H-T1 per side."""
         for code, record in self.records.items():
-            if not code.startswith('RGW'):
-                continue
-            rows = self.replay(code, record, record['replies'])
-            t1 = [r for r in rows if ' T1 ' in r[1]]
-            self.assertEqual(len(t1), 2*registry.find(code).parse(code).n_blocks)
-            self.assertTrue(all(r[0] is False for r in t1))
+            rows = {r[1]: r[0] for r in self.replay(code, record, record['replies'])}
+            part = registry.find(code).parse(code)
+            with self.subTest(code=code):
+                if part.kind != 'block':
+                    self.assertIs(rows['WR at the rail base'], False)
+                pockets = [ok for name, ok in rows.items() if ' pocket ' in name]
+                slopes = [ok for name, ok in rows.items() if 'underside slope' in name]
+                blocks = part.n_blocks if part.series == 'RGW' else 0
+                self.assertEqual((len(pockets), len(slopes)), (20*blocks, 2*blocks))
+                self.assertFalse(any(pockets+slopes))
+
+
+if __name__ == '__main__':
+    unittest.main()

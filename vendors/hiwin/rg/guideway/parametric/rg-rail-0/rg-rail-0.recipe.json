@@ -115,144 +115,164 @@
       "params": {
         "points": [
           [
-            "rail_width*(0.000000000/23)",
-            "rail_height*(0.360885227/23.6)"
+            "rail_width*(6/34)",
+            "rail_height*(0/30.2)"
           ],
           [
-            "rail_width*(2.719229565/23)",
-            "rail_height*(0.360885227/23.6)"
+            "rail_width*(6.499/34)",
+            "rail_height*(0.499/30.2)"
           ],
           [
-            "rail_width*(3.020939761/23)",
-            "rail_height*(0.000000000/23.6)"
+            "rail_width*(10.498/34)",
+            "rail_height*(0.499/30.2)"
           ],
           [
-            "rail_width*(3.625777187/23)",
-            "rail_height*(0.000000000/23.6)"
+            "rail_width*(11.001/34)",
+            "rail_height*(0/30.2)"
           ],
           [
-            "rail_width*(3.927487383/23)",
-            "rail_height*(0.360885227/23.6)"
+            "rail_width*(15.5/34)",
+            "rail_height*(0/30.2)"
           ],
           [
-            "rail_width*(6.344121105/23)",
-            "rail_height*(0.360885227/23.6)"
+            "rail_width*(17/34)",
+            "rail_height*(1.502/30.2)"
           ],
           [
-            "rail_width*(6.648015895/23)",
-            "rail_height*(0.000000000/23.6)"
+            "rail_width*(17/34)",
+            "rail_height*(7.959/30.2)"
           ],
           [
-            "rail_width*(9.366359814/23)",
-            "rail_height*(0.000000000/23.6)"
+            "rail_width*(16.673/34)",
+            "rail_height*(8.429/30.2)"
           ],
           [
-            "rail_width*(10.273261694/23)",
-            "rail_height*(1.086118256/23.6)"
+            "rail_width*(15.966/34)",
+            "rail_height*(8.684/30.2)"
           ],
           [
-            "rail_width*(10.273261694/23)",
-            "rail_height*(5.756426756/23.6)"
+            "rail_width*(15.439/34)",
+            "rail_height*(9.436/30.2)"
           ],
           [
-            "rail_width*(10.575385192/23)",
-            "rail_height*(5.133869707/23.6)"
+            "rail_width*(15.439/34)",
+            "rail_height*(9.869/30.2)"
           ],
           [
-            "rail_width*(11.500000000/23)",
-            "rail_height*(5.133869707/23.6)"
+            "rail_width*(11.001/34)",
+            "rail_height*(14.307/30.2)"
           ],
           [
-            "rail_width*(11.500000000/23)",
-            "rail_height*(6.618961527/23.6)"
+            "rail_width*(11.001/34)",
+            "rail_height*(21.599/30.2)"
           ],
           [
-            "rail_width*(7.874931330/23)",
-            "rail_height*(10.956792057/23.6)"
+            "rail_width*(15.44/34)",
+            "rail_height*(26.038/30.2)"
           ],
           [
-            "rail_width*(7.874931330/23)",
-            "rail_height*(15.012952622/23.6)"
+            "rail_width*(15.439/34)",
+            "rail_height*(26.47/30.2)"
           ],
           [
-            "rail_width*(11.500000000/23)",
-            "rail_height*(19.352408443/23.6)"
+            "rail_width*(15.966/34)",
+            "rail_height*(27.222/30.2)"
           ],
           [
-            "rail_width*(11.500000000/23)",
-            "rail_height*(21.725969021/23.6)"
+            "rail_width*(16.672/34)",
+            "rail_height*(27.479/30.2)"
           ],
           [
-            "rail_width*(9.935358084/23)",
-            "rail_height*(23.600000000/23.6)"
+            "rail_width*(17/34)",
+            "rail_height*(27.948/30.2)"
           ],
           [
-            "rail_width*(-9.935358084/23)",
-            "rail_height*(23.600000000/23.6)"
+            "rail_width*(17/34)",
+            "rail_height*(29.197/30.2)"
           ],
           [
-            "rail_width*(-11.500000000/23)",
-            "rail_height*(21.725969021/23.6)"
+            "rail_width*(15.999/34)",
+            "rail_height*(30.2/30.2)"
           ],
           [
-            "rail_width*(-11.500000000/23)",
-            "rail_height*(19.352408443/23.6)"
+            "-rail_width*(15.999/34)",
+            "rail_height*(30.2/30.2)"
           ],
           [
-            "rail_width*(-7.874931330/23)",
-            "rail_height*(15.012952622/23.6)"
+            "-rail_width*(17/34)",
+            "rail_height*(29.197/30.2)"
           ],
           [
-            "rail_width*(-7.874931330/23)",
-            "rail_height*(10.956792057/23.6)"
+            "-rail_width*(17/34)",
+            "rail_height*(27.948/30.2)"
           ],
           [
-            "rail_width*(-11.500000000/23)",
-            "rail_height*(6.618961527/23.6)"
+            "-rail_width*(16.672/34)",
+            "rail_height*(27.479/30.2)"
           ],
           [
-            "rail_width*(-11.500000000/23)",
-            "rail_height*(5.133869707/23.6)"
+            "-rail_width*(15.966/34)",
+            "rail_height*(27.222/30.2)"
           ],
           [
-            "rail_width*(-10.575385192/23)",
-            "rail_height*(5.133869707/23.6)"
+            "-rail_width*(15.439/34)",
+            "rail_height*(26.47/30.2)"
           ],
           [
-            "rail_width*(-10.273261694/23)",
-            "rail_height*(5.756426756/23.6)"
+            "-rail_width*(15.44/34)",
+            "rail_height*(26.038/30.2)"
           ],
           [
-            "rail_width*(-10.273261694/23)",
-            "rail_height*(1.086118256/23.6)"
+            "-rail_width*(11.001/34)",
+            "rail_height*(21.599/30.2)"
           ],
           [
-            "rail_width*(-9.366359814/23)",
-            "rail_height*(0.000000000/23.6)"
+            "-rail_width*(11.001/34)",
+            "rail_height*(14.307/30.2)"
           ],
           [
-            "rail_width*(-6.648015895/23)",
-            "rail_height*(0.000000000/23.6)"
+            "-rail_width*(15.439/34)",
+            "rail_height*(9.869/30.2)"
           ],
           [
-            "rail_width*(-6.344121105/23)",
-            "rail_height*(0.360885227/23.6)"
+            "-rail_width*(15.439/34)",
+            "rail_height*(9.436/30.2)"
           ],
           [
-            "rail_width*(-3.927487383/23)",
-            "rail_height*(0.360885227/23.6)"
+            "-rail_width*(15.966/34)",
+            "rail_height*(8.684/30.2)"
           ],
           [
-            "rail_width*(-3.625777187/23)",
-            "rail_height*(0.000000000/23.6)"
+            "-rail_width*(16.673/34)",
+            "rail_height*(8.429/30.2)"
           ],
           [
-            "rail_width*(-3.020939761/23)",
-            "rail_height*(0.000000000/23.6)"
+            "-rail_width*(17/34)",
+            "rail_height*(7.959/30.2)"
           ],
           [
-            "rail_width*(-2.719229565/23)",
-            "rail_height*(0.360885227/23.6)"
+            "-rail_width*(17/34)",
+            "rail_height*(1.502/30.2)"
+          ],
+          [
+            "-rail_width*(15.5/34)",
+            "rail_height*(0/30.2)"
+          ],
+          [
+            "-rail_width*(11.001/34)",
+            "rail_height*(0/30.2)"
+          ],
+          [
+            "-rail_width*(10.498/34)",
+            "rail_height*(0.499/30.2)"
+          ],
+          [
+            "-rail_width*(6.499/34)",
+            "rail_height*(0.499/30.2)"
+          ],
+          [
+            "-rail_width*(6/34)",
+            "rail_height*(0/30.2)"
           ]
         ],
         "closed": true
