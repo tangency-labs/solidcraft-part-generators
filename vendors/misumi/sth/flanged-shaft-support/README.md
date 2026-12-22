@@ -4,6 +4,10 @@
 with standard, long and thick sleeves. Sources: MISUMI FA 2019 US,
 pp.294–297. Status: needs review. Not made, endorsed or checked by MISUMI.
 
+**Mounting dimensions match MISUMI's table; the outer outline is approximate.** Do not use the outline to check clearance:
+MISUMI prints one shared drawing for all sizes, and our front outline is 2.2 mm
+(`SSTHRNL16`) and 3.0 mm (`STHSL30`) away from it.
+
 ## Coverage
 
 Four recipes cover the ordering types listed in `generator.toml`. Examples:

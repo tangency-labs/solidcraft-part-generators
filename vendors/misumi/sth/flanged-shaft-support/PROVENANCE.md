@@ -589,6 +589,7 @@ Sources hash: `sha256:de7ad2a69b075126bdd19e3d623a4b0eedca9249c122169c6505ec2f56
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
+- Mounting dimensions match MISUMI's table; the outer outline is approximate. Do not use it to check clearance.
 - Material composition and surface treatment are catalog ordering metadata only; support and MB accessory requirements remain runtime GAP rows.
 - Compact, end mounting and slit/clamp geometries are out of scope.
 - Supplied MB screws are metadata only, not modeled. Set-screw taps use nominal M cylinders; thread helices and unprinted entry chamfers are not guaranteed.
