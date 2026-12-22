@@ -58,5 +58,23 @@ class Verdict(unittest.TestCase):
         self.assertTrue(held.verdict({}, {}, None))
 
 
+
+class Refusals(unittest.TestCase):
+    def check(self, error):
+        quiet = mock.patch('builtins.print')
+        with quiet, mock.patch.object(held.model, '_run', return_value=(None, error)), mock.patch.object(held.model, 'build_design'), \
+                mock.patch.object(held.rebuild, 'replace_contents'):
+            return held.check(Path('/old'), Path('vendors/a/b/c/parametric/crg-block'), ['QWW35CC'], {})
+
+    def test_a_code_of_another_design_is_skipped(self):
+        text = 'invalid parameters for `generator.insert`: `QWW35CC` is not a HIWIN CRG block ordering code'
+        self.assertEqual(self.check({'command': 'generator.insert', 'error': text, 'step': 1}), {})   # as SolidCraft sends it
+        self.assertEqual(self.check(text), {})
+
+    def test_any_other_error_stops(self):
+        with self.assertRaises(SystemExit):
+            self.check({'command': 'generator.insert', 'error': 'the sketch does not close', 'step': 1})
+
+
 if __name__ == '__main__':
     unittest.main()

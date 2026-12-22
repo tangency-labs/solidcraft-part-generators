@@ -94,7 +94,9 @@ def plan(ref, old, wanted, per_row, corrected):
             continue
         generator = design.parent.parent
         if generator not in readers:
-            readers[generator] = {code: place(ROOT / generator, code) for code in dict.fromkeys(codes(old, generator) + list(corrected))}
+            readers[generator] = {code: place(ROOT / generator, code) for code in codes(old, generator)}
+            extra = {code: place(ROOT / generator, code) for code in corrected if code not in readers[generator]}
+            readers[generator] |= {code: at for code, at in extra.items() if at[0]}          # a correction only where its code is read
         rows = [(code, row) for code, (name, row) in readers[generator].items()
                 if name in (design.name, None)]
         picked = pick(rows, per_row, corrected)
@@ -147,7 +149,7 @@ def check(old, design, picked, corrected):
         for i, code in enumerate(picked):
             saved = work / f"{i}.sc"
             err = model._run([{"command": "generator.insert", "params": {"generator": str(pkg), "code": code}}], save=saved)[1]
-            if err and model.NO_MATCH in err:
+            if err and model.NO_MATCH in str(err):          # a script error is a dict, a program error is text
                 print(f"skip  {code}: not a code of {design.name}", flush=True)
                 continue
             if err:
