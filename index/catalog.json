@@ -1134,7 +1134,7 @@
     }
    ],
    "path": "vendors/misumi/gpa/timing-pulley",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:905b0172b039d5ffa6f3ede550ce2d4a0ef572f22a2cdb67476c8438d531f536"
   },
   {
@@ -2146,7 +2146,7 @@
     }
    ],
    "path": "vendors/misumi/lb/linear-bushing",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:52362531c2feec1243839d2da8eb20d160318538ae33af98a14635a272fa6251"
   },
   {
@@ -2881,7 +2881,7 @@
     }
    ],
    "path": "vendors/misumi/shf/shaft-holder",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:77c102e8e761dc1434ad23a94744901eb79a4d73450d2575ff1049b0cc18cbfb"
   },
   {
