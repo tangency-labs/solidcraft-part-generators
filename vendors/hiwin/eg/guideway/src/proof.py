@@ -141,7 +141,8 @@ def notes(code, props, drw):
             f"conservative half-stroke uncertainty: {drw['stroke_mm']/2:.4f} mm. "
             'The schematic is not to scale when this ratio differs from 1. No back-solving.',
             'Section at the steel front face X=-L1/2. End hardware and the smallest corner curves '
-            'are omitted; this overlay does not establish a catalog match.',
+            'are omitted. On EGW blocks so is the ledge below T on one side face, a declared gap: that corner, up to 1 mm, is '
+            'the largest outline difference. This overlay does not establish a catalog match.',
             'Mass is a declared GAP; no density or passing mass comparison is claimed.',
         ]
     return [

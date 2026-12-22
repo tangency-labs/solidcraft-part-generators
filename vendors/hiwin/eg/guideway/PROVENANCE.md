@@ -74,7 +74,7 @@ Sources hash: `sha256:1bcadf99ac5345e200491650108acba5625dca4d5d30c3dae9ec6422b3
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 2322 of 2322 dimension rows match, over 22 codes.
+   - SolidCraft 0.69.1: 2328 of 2328 dimension rows match, over 22 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -86,12 +86,12 @@ Sources hash: `sha256:1bcadf99ac5345e200491650108acba5625dca4d5d30c3dae9ec6422b3
    | `EGH30CA1R640Z0C` | - | 117/117 | `checks/0.69.1/EGH30CA1R640Z0C.txt` |
    | `EGH35CA1R840ZAP` | - | 141/141 | `checks/0.69.1/EGH35CA1R840ZAP.txt` |
    | `EGW15CB1R160` | - | 74/74 | `checks/0.69.1/EGW15CB1R160.txt` |
-   | `EGW20SA1R220ZAC` | - | 77/77 | `checks/0.69.1/EGW20SA1R220ZAC.txt` |
-   | `EGW25CA2R640ZAP` | - | 190/190 | `checks/0.69.1/EGW25CA2R640ZAP.txt` |
+   | `EGW20SA1R220ZAC` | - | 78/78 | `checks/0.69.1/EGW20SA1R220ZAC.txt` |
+   | `EGW25CA2R640ZAP` | - | 192/192 | `checks/0.69.1/EGW25CA2R640ZAP.txt` |
    | `EGW25SB1R340` | - | 91/91 | `checks/0.69.1/EGW25SB1R340.txt` |
-   | `EGW30CA1R760ZAH` | - | 134/134 | `checks/0.69.1/EGW30CA1R760ZAH.txt` |
+   | `EGW30CA1R760ZAH` | - | 135/135 | `checks/0.69.1/EGW30CA1R760ZAH.txt` |
    | `EGW35CB2R1000ZBH` | - | 198/198 | `checks/0.69.1/EGW35CB2R1000ZBH.txt` |
-   | `EGW35SA` | - | 37/37 | `checks/0.69.1/EGW35SA.txt` |
+   | `EGW35SA` | - | 38/38 | `checks/0.69.1/EGW35SA.txt` |
    | `EGW15CBZAP` | - | 42/42 | `checks/0.69.1/EGW15CBZAP.txt` |
    | `EGH20CA` | - | 45/45 | `checks/0.69.1/EGH20CA.txt` |
    | `EGR15R160` | - | 30/30 | `checks/0.69.1/EGR15R160.txt` |
@@ -100,7 +100,7 @@ Sources hash: `sha256:1bcadf99ac5345e200491650108acba5625dca4d5d30c3dae9ec6422b3
    | `EGR30R1000` | - | 110/110 | `checks/0.69.1/EGR30R1000.txt` |
    | `EGR35R840` | - | 94/94 | `checks/0.69.1/EGR35R840.txt` |
    | `EGR15R160M` | - | 30/30 | `checks/0.69.1/EGR15R160M.txt` |
-   | `EGW20SA1R500` | - | 117/117 | `checks/0.69.1/EGW20SA1R500.txt` |
+   | `EGW20SA1R500` | - | 118/118 | `checks/0.69.1/EGW20SA1R500.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 13.
 
