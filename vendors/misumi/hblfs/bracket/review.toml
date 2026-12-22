@@ -127,11 +127,6 @@ verdict = "agree"
 note = "Measured again on p.2735: 21.017 pt from the heel to the near edge of the second tab, 23.48 mm on both legs."
 
 [[row]]
-id = 25
-verdict = "disagree"
-note = "14 is not on the drawing. The HBLFS6 outer edge is a straight diagonal between intercepts of 3.656, whose middle is at 15.83 from the heel; 14 is half the leg. The HBLFS6 recipe section does not use the value, so no part is wrong. It should be removed for size 6, or set to 15.83, in data/casting.csv and the recipe row together."
-
-[[row]]
 id = 26
 verdict = "agree"
 note = "Measured again on p.2735: the two toe fillets give a radius of 1.32 and 1.38 from chord and turn angle; 1.4 is within the stated 0.274."
@@ -143,8 +138,8 @@ note = "Measured again on p.2735: the dashed inner heel fillet has a tangent len
 
 [[row]]
 id = 28
-verdict = "disagree"
-note = "Measured again on p.2777: 4.38 and 4.22 at the middle of the two rib edge pairs, 4.43 and 4.58 at the pocket mouth, 4.04 at the inner heel corner. 5.5 is outside the stated 0.426 of every reading; the same method gives 2.9 to 3.0 for HBLFS6. The rib of every HBLFS8 and HBLFSB8 code is about 1 mm too thick. Fix data/casting.csv, this row and the recipe row for size 8 together."
+verdict = "corrected"
+note = "Needs a new independent look: the corrected value has not been re-read by a reviewer, and sources_hash is left at the reviewed files so that the review does not count until it is. The review read 4.38 and 4.22 at the middle of the two rib edge pairs, 4.43 and 4.58 at the pocket mouth and 4.04 at the inner heel corner on p.2777; the table had 5.5. The table, sources.toml and the design (shape revision 2) now hold 4.4 with an uncertainty of .615. It changes every HBLFS8 and HBLFSB8 code."
 
 [[row]]
 id = 29

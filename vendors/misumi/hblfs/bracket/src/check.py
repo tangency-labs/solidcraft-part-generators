@@ -1,11 +1,21 @@
 """Independent catalog checks of the inserted casting, never design tables."""
-from runtime.check import Rows, run_measure, hole_cylinders
+from runtime.check import Rows, run_measure, hole_cylinders, uniq
 from .bracket import SIZES, DATA, read
 
 SPEC = {key: {name: float(row[name]) for name in (
     'leg', 'width', 'hole_d', 'hole_from_heel', 'cover_from_heel',
     'toe_height', 'tab_projection', 'mass_g')} for key, row in SIZES.items()}
+RIB = {r['key']: float(r['rib']) for r in read(DATA / 'casting.csv')}
 DENSITY = float(read(DATA / 'materials.csv')[0]['density_g_cm3'])
+
+
+def rib_walls(faces):
+    """The X positions of the flat casting walls square to the width, from side to side: outer, pocket, pocket, outer.
+
+    The tabs have walls of the same direction, but lie outside the two mounting faces (y > 0 or z < 0).
+    """
+    return sorted(uniq([f['centroid'][0] for f in faces if f.get('plane_normal') and f.get('centroid')
+                        and abs(abs(f['plane_normal'][0])-1) < 1e-9 and f['centroid'][1] < 0 < f['centroid'][2]], tol=1e-6))
 
 
 def evaluate(part, measurement, faces, thickness):
@@ -38,6 +48,10 @@ def evaluate(part, measurement, faces, thickness):
             r.num(label+' width half '+edge, s['width']/2, x, .005, source)
     for label, value in zip(('base', 'upright'), thickness):
         r.num(label+' toe thickness', s['toe_height'], value, .005, source)
+    walls = rib_walls(faces)
+    for label, i in (('left', 0), ('right', 2)):
+        r.num('rib thickness '+label, RIB[part.size], walls[i+1]-walls[i] if len(walls) == 4 else None, .005, source,
+              'measured from the drawing, not printed (data/casting.csv)')
     mass = body.get('volume_mm3')
     mass = None if mass is None else mass * DENSITY / 1000
     r.gap('mass at ADC12 reference density', s['mass_g'], mass, source+'; S6 JIS H 5302',
