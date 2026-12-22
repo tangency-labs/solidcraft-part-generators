@@ -14,7 +14,9 @@ def _length_row(rows, label, low, high, observations, source):
     basis = ('Derived from printed P and centered mounting pattern; bounds '
              if label.startswith('mounting offset ') else
              'Printed d2 is the width of a seat open to the outside; bounds '
-             if label.startswith('d2 seat ') else 'Printed bounds ')
+             if label.startswith('d2 seat ') else
+             'Signed: below the bore axis as drawn, a screw above it is negative. Printed bounds '
+             if label == 'X' else 'Printed bounds ')
     note = basis + str(low) + ' to ' + str(high) + ' mm'
     actual = observations.get(label)
     rows.num(label, (low + high) / 2, actual,
@@ -306,7 +308,9 @@ def cylinder_observations(faces, family):
                     for i in (1, 2))):
             observations.update({'d': 2 * small['radius'], 'R': large['radius'],
                                  'counterbore diameter': 2 * large['radius'],
-                                 'X': abs(small['origin'][1]),
+                                 # p.332 to p.347 draw the clamp screw below the bore axis, on the slit side of the
+                                 # view; that is -Y here, so a screw on the relief-slit side measures a negative X.
+                                 'X': -small['origin'][1],
                                  'screw axial position': small['origin'][2]})
     if family == 'split-standard':
         # Each station must identify its own coaxial clearance and head seat.

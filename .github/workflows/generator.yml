@@ -117,6 +117,7 @@ jobs:
     # STH 0.1.1 refuses new codes with a hyphen between type and size; a support inserted as STHR-20 with 0.1.0 must still rebuild the same.
     # HFS 0.20.0, HNT 0.6.0, HBLFS 0.2.0 and EG 0.2.0 draw their corrections as shape revision 2; a part inserted before must keep its shape, a new one gets the new one.
     # QH 0.2.0 does the same for the side ports of its blocks; rails have no ports and must stay the same.
+    # SCS 0.2.1 corrects the mounting holes of the D13 B15 through collar in saved parts too: after a link update they are the new size.
     name: held part rebuild (SC 0.69.1)
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
@@ -209,6 +210,9 @@ jobs:
           for code in EGW25CA EGW35SA EGW20SA1R220ZAC EGW25CA2R640ZAP EGR20R1000; do
             tools/rebuild-check vendors/hiwin/eg/guideway/parametric/eg-guideway --old-ref "$EG_011" --code "$code" --new-shape
           done
+      - name: MISUMI SCS through collar saved with v0.5.7 gets the corrected mounting holes
+        env: { SCS_057: 1a37f500c41b8b4a23612e5371c4fd0bbf0d03fd }   # v0.5.7
+        run: tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-through --old-ref "$SCS_057" --code PSCSM13-15 --corrected-now
       - name: STH 0.1.0 support inserted as STHR-20 stays the same and new input is refused
         env: { STH_010: 0b360ee54fc6e00659683bfedb774dc25ac9284f }   # misumi.sth.flanged-shaft-support 0.1.0
         run: tools/rebuild-check vendors/misumi/sth/flanged-shaft-support/parametric/sth-round --old-ref "$STH_010" --code STHR-20 --refused-now
