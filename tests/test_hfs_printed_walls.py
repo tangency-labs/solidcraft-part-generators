@@ -151,6 +151,19 @@ class PrintedWalls(unittest.TestCase):
                                     moved = fs[:i] + [{**fs[i], "centroid": [c[0], c[1] + by * n[0], c[2] + by * n[1]]}] + fs[i + 1:]
                                     self.assertIs(next(x[0] for x in rows(p, moved, r) if x[1] == what), False)
 
+    def test_the_pocket_arc_of_an_efs6_chamber_is_not_a_wall(self):
+        """SolidCraft reports the R1.8 pocket in a chamber's roof and floor with a normal square to the wall and a centroid off it: 9.3915 from the
+        chamber's center on 0.69.1 (the arc's own centroid), 9.1786 on 0.55.0 and 0.57.0 (the height of its ends), against the wall at 9."""
+        p = pr.P["E30300"]; fs = faces(section(p))
+        arcs = [f["cylinder"] for f in fs if "cylinder" in f and abs(f["cylinder"]["radius"] - 1.8) < 1e-6]
+        self.assertEqual(len(arcs), 18)                                        # nine chambers 30 apart, a pocket up and down
+        for by in (0.1786, 0.3915):
+            pockets = []
+            for c in arcs:
+                z = c["origin"][2]; mid = 30 * round(z / 30); side = math.copysign(1.0, z - mid)
+                pockets.append({"cylinder": c, "plane_normal": [0.0, 0.0, 1.0], "centroid": [250.0, 0.0, mid + side * (9.0 + by)]})
+            self.assertEqual([r[1] for r in rows(p, fs + pockets) if r[0] is False], [])
+
     def test_a_missing_face_fails(self):
         fs = faces(section(pr.P["50100"]))
         gone = [f for f in fs if not picked(f, (1.0, 7.0), (0.0, 1.0))]

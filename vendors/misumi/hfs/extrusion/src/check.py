@@ -423,9 +423,10 @@ RELEASED_WALLS = {**{("60120", what): 5.875 for what, *_ in PRINTED_WALLS["60120
 
 def _plane(faces, p, n):
     """Where the planar face at the point p with the normal +-n lies along n; None when no face is there. A face can come in pieces (a slot floor on both
-    sides of its groove): the piece farthest from its place counts, so one moved piece cannot hide behind the others."""
+    sides of its groove): the piece farthest from its place counts, so one moved piece cannot hide behind the others. A cylinder is never a wall, though
+    model.faces can report a normal for it (the pocket arc in each EFS6 chamber wall)."""
     want = p[0] * n[0] + p[1] * n[1]; beside = p[1] * n[0] - p[0] * n[1]
-    at = [f["centroid"][1] * n[0] + f["centroid"][2] * n[1] for f in faces if f.get("plane_normal")
+    at = [f["centroid"][1] * n[0] + f["centroid"][2] * n[1] for f in faces if f.get("plane_normal") and not f.get("cylinder")
           and abs(abs(f["plane_normal"][1] * n[0] + f["plane_normal"][2] * n[1]) - 1) < 1e-6
           and abs(f["centroid"][2] * n[0] - f["centroid"][1] * n[1] - beside) < 4.5]
     at = [v for v in at if abs(v - want) < 0.7]
