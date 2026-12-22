@@ -56,5 +56,6 @@ The 2019 US catalog is the newest edition MISUMI serves as a text PDF.
   steps (`SFR5-60.5`) is refused as not modeled, and the FC 0 refusal says the limit is this generator's own.
 - **0.1.2, changed:** a code that lacks one hyphen is refused with the code it stands for (`SFR560: did you mean SFR5-60?`), in the same
   words from SolidCraft and the checker. No accepted code changed.
+- **0.1.3, added:** the proof page (`tools/proof SFR5-60-FC1-G20`), with a dimension line for L, D, C, FC, G and H. No part changed.
 
 Not made, endorsed or checked by MISUMI.

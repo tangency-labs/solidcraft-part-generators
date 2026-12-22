@@ -5,7 +5,7 @@ PASS      D1                                 spec        88  got    88.0000  +-0
 PASS      d                                  spec        11  got    11.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 11.0 to 11.0 mm
 PASS      R                                  spec         9  got     9.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 9.0 to 9.0 mm
 PASS      W                                  spec         3  got     3.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 3.0 to 3.0 mm
-PASS      X                                  spec        32  got    32.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 32.0 to 32.0 mm
+PASS      X                                  spec        32  got    32.0000  +-1e-07  [US337 2019 US p.337] Signed: below the bore axis as drawn, a screw above it is negative. Printed bounds 32.0 to 32.0 mm
 PASS      Y                                  spec        16  got    16.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 16.0 to 16.0 mm
 PASS      Z                                  spec        29  got    29.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 29.0 to 29.0 mm
 PASS      P                                  spec        71  got    71.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 71.0 to 71.0 mm
@@ -19,6 +19,10 @@ PASS      t left                             spec      10.8  got    10.8000  +-1
 PASS      t right                            spec      10.8  got    10.8000  +-1e-07  [US337 2019 US p.337] Printed bounds 10.8 to 10.8 mm
 PASS      screw axial position               spec        11  got    11.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 11.0 to 11.0 mm
 PASS      counterbore diameter               spec        18  got    18.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 18.0 to 18.0 mm
+PASS      d2 seat walls left                 spec      17.5  got    17.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 17.5 to 17.5 mm
+PASS      d2 seat mouth left                 spec      17.5  got    17.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 17.5 to 17.5 mm
+PASS      d2 seat walls right                spec      17.5  got    17.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 17.5 to 17.5 mm
+PASS      d2 seat mouth right                spec      17.5  got    17.5000  +-1e-07  [US337 2019 US p.337] Printed d2 is the width of a seat open to the outside; bounds 17.5 to 17.5 mm
 PASS      chamfer outer bottom radial        spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
 PASS      chamfer outer bottom axial         spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
 PASS      chamfer outer top radial           spec         1  got     1.0000  +-1e-07  [US337 2019 US p.337] Printed bounds 1.0 to 1.0 mm
@@ -34,4 +38,4 @@ GAP       surface roughness, unmarked faces  spec     25 um  got          -     
 PASS      inserted closed bodies             spec         1  got          1           [US337 2019 US p.337]
 PASS      slit walls clamp side              spec       yes  got        yes           [US337 2019 US p.337]
 PASS      slit walls relief side             spec       yes  got        yes           [US337 2019 US p.337]
-32/32 passed, 3 declared gaps (GAP rows: shown, not counted)
+36/36 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -6,7 +6,7 @@ Sources (every number is in data/*.csv, each row citing sources.toml):
   - S3: MISUMI FA catalog 2019 US, p.2390, "Hexagon Socket Cap Screws, Flat Head Stainless Steel" (SFB, PACK-SFB)
 Printed here: A (head diameter), E (head height), B (hex socket across flats), C (minimum socket depth, BCB only), the thread size and
 the list of lengths L. Appearance only (data/appearance.csv, never checked): the socket depth of the other types, the dome of the
-button head and the cone of the flat head. The thread is a plain cylinder at the major diameter. Public catalog pages only; no MISUMI CAD.
+button head and the rim of the flat head. The thread is a plain cylinder at the major diameter. Public catalog pages only; no MISUMI CAD.
 """
 from __future__ import annotations
 import re
@@ -45,6 +45,7 @@ class CapScrew:
     surface: str
     strength_class: str
     package_qty: int
+    cone_half_deg: float | None = None      # flat heads: printed angle of the countersink face to the axis
 
 
 def key_of(part_type: str, size: str) -> str:
@@ -74,7 +75,8 @@ def read_code(code: str) -> CapScrew:
     return CapScrew(code=f"{typ}{int(size)}-{length}", part_type=typ, size=int(size), length=length, key=row["key"],
                     A_min=row["A_min"], A_max=row["A_max"], E=row["E"], E_kind=row["E_kind"], B=row["B"], C_min=row["C_min"] or None,
                     page=str(kind["page"]), source=kind["source"], material=kind["material"], surface=kind["surface"],
-                    strength_class=str(kind["strength_class"]), package_qty=kind["package_qty"])
+                    strength_class=str(kind["strength_class"]), package_qty=kind["package_qty"],
+                    cone_half_deg=kind["cone_half_deg"] or None)
 
 
 if __name__ == "__main__":

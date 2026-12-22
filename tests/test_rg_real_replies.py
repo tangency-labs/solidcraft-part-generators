@@ -1,7 +1,7 @@
 """Replay measured RG parts and damage geometry evidence for every PASS row.
 
-The replies were recorded from version 0.1.1, before the rail and the RGW
-underside were corrected. known_failures lists the rows that report its shape.
+The replies were recorded from version 0.1.1, before the rail, the RGW
+underside and the end caps were corrected. known_failures lists the rows that report its shape.
 """
 import copy
 import json
@@ -23,10 +23,51 @@ def edit(replies, path, value):
     return target, old
 
 
+LEFT = ' T side step left, seen from the nipple end (+Y)'
+RIGHT = ' right side wall from the center plane, seen from the nipple end (-Y)'
+
+
+def drawn_right_wall(record):
+    """The recording is of the step on both walls. Turn it into the drawn shape: the right wall, seen from the nipple end (-Y), runs
+    at W/2 and has no ledge. Faces keep their places in the lists, so the recorded faults still point at them."""
+    record = copy.deepcopy(record)
+    boxes = {b['name']: b['bbox'] for reply in record['replies'] if 'bodies' in reply for b in reply['bodies']}
+    added, rows = [], []
+    for i, request in enumerate(record['requests']):
+        name = request['params'].get('body', '')
+        if request['command'] != 'model.faces' or not (name.startswith('Block ') and name.removeprefix('Block ').isdigit()):
+            continue
+        lo, hi = boxes[name]['min'], boxes[name]['max']
+        for j, face in enumerate(record['replies'][i]['faces']):
+            normal, at = face.get('plane_normal'), face.get('centroid')
+            if not normal or at[1]-(lo[1]+hi[1])/2 > -.3*(hi[1]-lo[1]):
+                continue
+            if normal[1] < -.999 and at[1] > lo[1]+.005:
+                added.append(dict(path=[i, 'faces', j, 'centroid', 1], value=at[1], rows=[name+RIGHT]))
+                at[1] = lo[1]
+                rows.append(name+RIGHT)
+            elif normal[2] < -.999 and lo[2]+.005 < at[2] < hi[2]-.005 and at[1] < lo[1]+.02*(hi[1]-lo[1]):
+                at[2] = lo[2]
+    for fault in record['faults']:
+        fault['rows'] = list(dict.fromkeys(
+            row[:row.index(' T ')]+LEFT if row.endswith(' side step') else row for row in fault['rows']))
+    record['faults'] += added
+    assert len(rows) == len(added)
+    return record
+
+
 class RGRealReplies(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.records = json.loads(FIXTURE.read_text())
+        cls.recorded = json.loads(FIXTURE.read_text())
+        cls.records = {code: drawn_right_wall(record) for code, record in cls.recorded.items()}
+
+    def test_the_recorded_two_sided_step_fails_the_right_wall(self):
+        for code, record in self.recorded.items():
+            rows = {r[1]: r[0] for r in self.replay(code, record, record['replies'])}
+            with self.subTest(code=code):
+                walls = [ok for name, ok in rows.items() if name.endswith(RIGHT)]
+                self.assertEqual(walls, [False]*registry.find(code).parse(code).n_blocks)
 
     def test_fixture_contract(self):
         self.assertLessEqual(FIXTURE.stat().st_size, 200_000)
@@ -147,6 +188,9 @@ class RGRealReplies(unittest.TestCase):
                 blocks = part.n_blocks if part.series == 'RGW' else 0
                 self.assertEqual((len(pockets), len(slopes)), (20*blocks, 2*blocks))
                 self.assertFalse(any(pockets+slopes))
+                # The end caps had the full W and H of the block.
+                caps = [ok for name, ok in rows.items() if ' end cap width' in name or ' end cap top ' in name]
+                self.assertEqual(caps, [False]*4*part.n_blocks)
 
 
 if __name__ == '__main__':

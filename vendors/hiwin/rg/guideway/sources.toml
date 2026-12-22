@@ -11,7 +11,7 @@ id = "S17"
 catalogue = "HIWIN \"Linear Guideway\" catalogue, form G99TE24-2410 (2024), RG Series, High Rigidity Roller Type (section 2-9); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
-pages = "p.152-153 (2-9-3 model number), p.153-154 (2-9-4 Tables 2-9-2 and 2-9-3), p.154-156 (2-9-5 accuracy Tables 2-9-4 to 2-9-11), p.156-157 (2-9-6 preload, Tables 2-9-13, 2-9-14), p.160-161 (2-9-8 dust-proof accessories, Tables 2-9-18, 2-9-22), p.165 (2-9-12, Table 2-9-29), p.166 (2-9-13 table (1) RGH-CA/HA), p.168 (table (3) RGW-CC/HC); p.167, 169, 170 (RGL, RGS, RGF) read but not drawn"
+pages = "p.152-153 (2-9-3 model number), p.153-154 (2-9-4 Tables 2-9-2 and 2-9-3), p.154-156 (2-9-5 accuracy Tables 2-9-4 to 2-9-11), p.156-157 (2-9-6 preload, Tables 2-9-13, 2-9-14), p.160-161 (2-9-8 dust-proof accessories, Tables 2-9-18, 2-9-22), p.165 (2-9-12, Table 2-9-29), p.166 (2-9-13 table (1) RGH-CA/HA), p.168 (table (3) RGW-CC/HC), p.171 (table (6) RGR-T); p.167, 169, 170 (RGL, RGS, RGF) read but not drawn"
 
 [[dimension]]
 id = 1600
@@ -165,13 +165,13 @@ note = "published; refused as not modeled, not as invalid"
 
 [[dimension]]
 id = 1615
-item = "Block envelope W x L1 x (H - H1) with the rail channel cut 0.3 mm outside the modeled rail outline (row 1621); rail drawn with that outline scaled to WR x HR; end components drawn as envelopes to length L"
+item = "Block envelope W x L1 x (H - H1) with the rail channel cut 0.3 mm outside the modeled rail outline (row 1621); rail drawn with that outline scaled to WR x HR; end caps drawn as plain boxes to length L, with the width and height of row 1624"
 value = ""
 source = []
 source_text = "-"
 page = "-"
 status = "approximate"
-note = "approximate (no roller-track, flange or end-cap outline is dimensioned)"
+note = "approximate (no roller-track, flange or end-cap outline is dimensioned; the caps have no chamfers, seals or screws)"
 
 [[dimension]]
 id = 1616
@@ -190,10 +190,10 @@ text = "\"Published\" = printed in a catalogue table or text. All dimensions are
 text = "modelling choices where the catalogue gives no dimension."
 
 [[note]]
-text = "Source count for family RG: 21 rows (1600-1616, 1620-1622 and 1699): 15 published, 1 labelled, 3 measured, 2 approximate (rows 1605 and 1615 carry an approximate part too); one document (S17, the same catalogue as S7 and S15)."
+text = "Source count for family RG: 23 rows (1600-1616, 1620-1624 and 1699): 16 published, 1 labelled, 4 measured, 2 approximate (rows 1605 and 1615 carry an approximate part too); one document (S17, the same catalogue as S7 and S15)."
 
 [[note]]
-text = "Not drawn: the bottom-mounted T rail (no tapped-hole dimensions are printed), the RGL, RGS and RGF blocks, end seals / scrapers / bolt caps beyond the block length of the dust codes, accuracy and preload effects (recorded in the code only)."
+text = "Not drawn: the RGL, RGS and RGF blocks, end seals / scrapers / bolt caps beyond the block length of the dust codes, accuracy and preload effects (recorded in the code only)."
 
 [[dimension]]
 id = 1620
@@ -229,6 +229,26 @@ status = "measured"
 note = "The roof is the printed T1 (row 1605); it is drawn 12.0 mm below the top at the size 35 scale, where 13 is printed, and the printed value is used. The side view shows each pocket 14.00 mm wide at the size 35 hole M10, centered on the hole: 1.4 times the nominal diameter, to 0.27 mm (half a stroke). The end view shows the pocket open through the side face and through the underside; its inner end is round, coaxial with the hole, and reaches 0.7 M past the axis. The same ratio is used for every size."
 
 [[dimension]]
+id = 1623
+item = "Rail RGR-T, mounted from the bottom: WR, HR, thread S (M5, M6, M6, M8, M8, M12, M14, M20), thread depth h (8, 10, 12, 15, 17, 24, 24, 30), P, E and kg/m for sizes 15 to 65"
+value = "data/rails-bottom.csv"
+source = ["S17"]
+source_text = "S17 p.171 table (6)"
+page = "p.171 table (6)"
+status = "published"
+note = "published; h runs from the rail base to the end of the thread. S is printed with its pitch, the ISO coarse pitch in every row. WR, HR, P and E equal the top-mounted rail (rows 1607 and 1608); kg/m differs except at size 20 (2.76 in both). The end view is drawn as size 35: WR, HR, P and E give one scale of 1.286 pt/mm, and h measures 17.2 mm there, where 17 is printed. The hole is modeled as a blind cylinder of diameter S and depth h; the tap drill beyond h (drawn to 21.2 mm at size 35), its point and the chamfer at the mouth are drawn without a dimension and left out."
+
+[[dimension]]
+id = 1624
+item = "End caps of RGH and RGW: width 0.9914 x W of the RGH block of the size, top 0.9833 x H of the RGW block of the size above the rail base, underside at H1"
+value = "data/end-cap.csv"
+source = ["S17"]
+source_text = "S17 p.166 and p.168 top, side and end views, 0.5 pt vector strokes"
+page = "p.166, p.168"
+status = "measured"
+note = "Not printed. Both pages are drawn as size 35. Scale p.168: 0.9428 pt/mm, equal for W 100, H 48, L 124, L1 79 and HR 30.2. Scale p.166: 1.0235 pt/mm, equal for W 70, H 55, L 124, L1 79 and HR 30.2. Top views: the caps span y 186.88 to 252.31 pt on p.168 and 202.17 to 273.20 pt on p.166, 69.4 mm wide in both. Side views: the cap top lies at y 341.04 pt with the rail base at 385.54 on p.168, and at 343.72 with the base at 392.02 on p.166, 47.2 mm above the base in both; that is 0.8 mm below the top of RGW35 and 7.8 mm below the top of RGH35. The underside of the cap is level with the steel at H1. Reading accuracy is half a stroke, 0.27 mm. RGH and RGW therefore share one cap, and the tables agree for every size: L, L1, K2, H - H2 and H - H3 are the same for both. The other sizes are scaled from the width of the narrower RGH block and the height of the lower RGW block, so a cap never reaches past either steel body; there it is approximate. A ratio to the RGW flange (0.694 W) would make the size 30 cap wider than the RGH30 block. The seal plate at the outer end is drawn 0.2 mm narrower per side and is not modeled apart."
+
+[[dimension]]
 id = 1699
 item = "RGW underside slope"
 value = "45 degrees; horizontal run 0.125 W (data/underside.csv)"
@@ -237,3 +257,12 @@ source_text = "S17 p.168 end view, 0.5 pt vector strokes"
 page = "p.168"
 status = "measured"
 note = "The diagonal spans 11.748 by 11.749 pt (right side) over a full width of 94.278 pt: 45 degrees and 0.1246 W, used as 0.125 W to 0.003 W. It runs from the side face, 0.125 W above H1, to the underside at H1 and is as long as the steel body. There is no flat land beside it. The end view is to scale as size 35."
+
+[[dimension]]
+id = 1700
+item = "Side walls of the RGH and RGW block section, seen from the grease nipple end: the left wall steps in below T, the right one is flush with W/2; depth of the step at size 35, mm"
+value = "0.5"
+status = "measured"
+source = ["S17"]
+page = "p.166 and p.168 end views"
+note = "Vector outline: the left side line jogs in by 0.47 to 0.5 pt below T, the right side line runs straight from the top chamfer to the bottom chamfer (RGH) or the 45 degree underside slope (RGW). Uncertainty 0.25 mm (half a stroke). The model draws 0.007 W for all sizes: appearance, approximate."

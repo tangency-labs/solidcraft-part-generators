@@ -1,0 +1,62 @@
+"""tools/held-parts without SolidCraft: which saved parts it takes and what it calls a change."""
+import tempfile
+import unittest
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+from pathlib import Path
+from unittest import mock
+
+loader = SourceFileLoader('held_parts', str(Path(__file__).resolve().parent.parent / 'tools' / 'held-parts'))
+held = module_from_spec(spec_from_loader('held_parts', loader))
+loader.exec_module(held)
+
+
+def body(volume, y=.5, top=1):
+    return {'volume_mm3': volume, 'center_of_mass': [.5, y, .5], 'bbox': {'min': [0, 0, 0], 'max': [1, 1, top]}, 'faces': 6, 'edges': 12, 'vertices': 8}
+
+
+class Choice(unittest.TestCase):
+    ROWS = [(f'{row}{i}', row) for row in 'AB' for i in range(5)] + [('C0', 'C')]
+
+    def test_first_and_last_of_every_row(self):
+        self.assertEqual(held.pick(self.ROWS, 2), ['A0', 'A4', 'B0', 'B4', 'C0'])
+        self.assertEqual(held.pick(self.ROWS, 1), ['A0', 'B0', 'C0'])
+        self.assertEqual(held.pick(self.ROWS, 2, {'A2'}), ['A0', 'A2', 'A4', 'B0', 'B4', 'C0'])
+
+    def test_the_shards_together_are_the_whole_and_keep_a_code_in_one_place(self):
+        work = [('one', ['a', 'b', 'c']), ('two', ['c', 'd', 'e'])]
+        parts = [held.shares(work, i, 3) for i in (1, 2, 3)]
+        self.assertEqual(sorted((d, c) for part in parts for d, codes in part for c in codes), sorted((d, c) for d, codes in work for c in codes))
+        self.assertEqual(sum(any('c' in codes for _, codes in part) for part in parts), 1)
+
+    def test_a_reader_the_evaluator_cannot_run_still_gives_a_group(self):
+        with mock.patch.object(held.rhai_reader, 'read', side_effect=KeyError('ceil')):
+            self.assertEqual(held.place(Path('x'), 'HGH15CA+ZZ'), (None, 'HGH15'))
+
+    def test_the_file_of_corrections(self):
+        with tempfile.NamedTemporaryFile('w', suffix='.txt') as f:
+            f.write('# center holes\nQWW35CC -12.5   # two holes\n\n')
+            f.flush()
+            self.assertEqual(held.read_corrected(f.name), {'QWW35CC': -12.5})
+        self.assertEqual(held.read_corrected(None), {})
+
+
+class Verdict(unittest.TestCase):
+    def test_a_part_that_stays_passes(self):
+        self.assertEqual(held.verdict({'B': body(10)}, {'B': body(10)}, None), [])
+
+    def test_volume_and_mirror_image_fail(self):
+        self.assertTrue(held.verdict({'B': body(10)}, {'B': body(9)}, None))
+        self.assertIn('center of mass', held.verdict({'B': body(10, .4)}, {'B': body(10, .6)}, None)[0])
+
+    def test_a_named_correction_must_have_its_size_and_stay_inside(self):
+        self.assertEqual(held.verdict({'B': body(10)}, {'B': body(8)}, -2), [])
+        self.assertIn('expected -2', held.verdict({'B': body(10)}, {'B': body(10)}, -2)[0])
+        self.assertIn('bbox', held.verdict({'B': body(10)}, {'B': body(8, top=2)}, -2)[0])
+
+    def test_no_body_fails(self):
+        self.assertTrue(held.verdict({}, {}, None))
+
+
+if __name__ == '__main__':
+    unittest.main()

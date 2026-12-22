@@ -1,0 +1,34 @@
+== SSFUR8-80
+PASS      one closed shaft                          spec         1  got          1           [S272 US p.272]
+PASS      D diameter (Y)                            spec         8  got     8.0000  +-0.002  [S272 US p.272] nominal model
+PASS      D diameter (Z)                            spec         8  got     8.0000  +-0.002  [S272 US p.272] nominal model
+PASS      shaft axis Y                              spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      shaft axis Z                              spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      overall length                            spec        86  got    86.0000  +-0.002  [S272 US p.272] L + 2 x N
+PASS      left end                                  spec        -3  got    -3.0000  +-0.002  [recipe convention: L starts at x = 0]
+PASS      N left, end face to inner groove wall     spec         3  got     3.0000  +-0.002  [S272 US p.272]
+PASS      M left groove width                       spec       0.9  got     0.9000  +-0.002  [S272 US p.272] inner wall to outer wall
+PASS      d left groove root diameter               spec         7  got     7.0000  +-0.002  [S272 US p.272] inner edge of the inner wall
+PASS      d left groove root diameter, outer wall   spec         7  got     7.0000  +-0.002  [S272 US p.272]
+PASS      left end face area                        spec     50.27  got    50.2655  +-0.01   [S272 US p.272]
+GAP       M left upper limit                        spec         1  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+GAP       M left lower limit                        spec       0.9  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+GAP       d left upper limit                        spec      7.09  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+GAP       d left lower limit                        spec         7  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+PASS      N right, end face to inner groove wall    spec         3  got     3.0000  +-0.002  [S272 US p.272]
+PASS      M right groove width                      spec       0.9  got     0.9000  +-0.002  [S272 US p.272] inner wall to outer wall
+PASS      d right groove root diameter              spec         7  got     7.0000  +-0.002  [S272 US p.272] inner edge of the inner wall
+PASS      d right groove root diameter, outer wall  spec         7  got     7.0000  +-0.002  [S272 US p.272]
+PASS      right end face area                       spec     50.27  got    50.2655  +-0.01   [S272 US p.272]
+GAP       M right upper limit                       spec         1  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+GAP       M right lower limit                       spec       0.9  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+GAP       d right upper limit                       spec      7.09  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+GAP       d right lower limit                       spec         7  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+PASS      L nominal                                 spec        80  got    80.0000  +-0.002  [S272 US p.272]
+GAP       general L tolerance                       spec        80  got    80.0000           [S272 US p.272 referring to p.198] DECLARED GAP: not modeled
+PASS      threads                                   spec         0  got          0           [S272 US p.272]
+PASS      volume                                    spec      4302  got  4301.6257  +-0.00430163 [derived from the printed lengths and diameters] pilot bores included; no chamfer or corner radius
+GAP       D h5 upper limit                          spec         8  got     8.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
+GAP       D h5 lower limit                          spec     7.994  got     8.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
+GAP       end chamfer C, at most                    spec       0.5  got          -           [S272 US p.272] DECLARED GAP: only an upper limit is printed; no chamfer is modeled
+20/20 passed, 12 declared gaps (GAP rows: shown, not counted)

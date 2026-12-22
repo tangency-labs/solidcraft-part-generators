@@ -1,7 +1,7 @@
 """Independent catalog checks; unresolved requirements remain explicit GAPs."""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
 from runtime.table import read_csv, num
-from .catalogue import DATA, UNDERSIDE, block_gap
+from .catalogue import DATA, END_CAP, RAIL_KG_M_BOTTOM, UNDERSIDE, block_gap, cap_dims
 import math
 
 
@@ -41,6 +41,38 @@ def rim_depth(edges, cylinder, top):
         elif max(heights) < top-1e-7:
             lower.append(max(heights))
     return top-max(lower) if upper and lower else None
+
+
+def base_thread_depth(edges, cylinder, base):
+    """Depth of a blind hole measured from below: its rim in the rail base to its far rim.
+
+    This is rim_depth upside down. A hole without a rim in the base, or one
+    without an end inside the rail, gives None.
+    """
+    def flipped(point):
+        return [point[0], point[1], -point[2]] if isinstance(point, (list, tuple)) and len(point) == 3 else point
+    turned = [{k: flipped(edge.get(k)) for k in ('start', 'mid', 'end')} for edge in edges]
+    return rim_depth(turned, dict(cylinder, origin=flipped(cylinder['origin'])), -base)
+
+
+def end_cap_rows(rows, part, bodies):
+    """Width and height of both end caps of every block, from their measured boxes."""
+    width, top = cap_dims(part.size)
+    ratio, spread = END_CAP['width_per_square_width']
+    wide = spread*width/ratio
+    ratio, spread = END_CAP['top_per_flange_height']
+    high = spread*top/ratio
+    source = 'S17 p.166 and p.168 end, side and top views'
+    note = 'Measured from the drawing; not a printed dimension.'
+    for i in range(part.n_blocks):
+        for end in ('front', 'rear'):
+            name = f'Block {i+1} {end} end cap'
+            box = bodies.get(f'Block {i+1} {end} end envelope (appearance, approximate)', {}).get('bbox')
+            rows.num(name+' width', width, box['max'][1]-box['min'][1] if box else None, wide, source, note)
+            rows.num(name+' offset from the rail axis', 0,
+                     (box['max'][1]+box['min'][1])/2 if box else None, .005, source, note)
+            rows.num(name+' top above the rail base', top, box['max'][2] if box else None, high, source, note)
+            rows.num(name+' underside at H1', part.block['H1'], box['min'][2] if box else None, high, source, note)
 
 
 def mounting_rim_depths(part, measurement, faces, edges):
@@ -277,7 +309,9 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
     rows = Rows()
     block_source = ('S17 p.166 table (1) RGH-CA/HA' if part.series == 'RGH'
                     else 'S17 p.168 table (3) RGW-CC/HC')
-    rail_source = ('S17 p.166 table (1)' if part.kind == 'rail' else block_source)+'; rail dimensions'
+    tapped = part.rail_mount == 'T'
+    rail_source = ('S17 p.171 table (6) RGR-T' if tapped else
+                   'S17 p.166 table (1)' if part.kind == 'rail' else block_source)+'; rail dimensions'
     expected_names = ({'Rail'} if part.kind != 'block' else set())
     for i in range(part.n_blocks):
         expected_names.update(f'Block {i+1}'+suffix for suffix in (
@@ -342,6 +376,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                     ('right', box['max'][1]-rail_box['max'][1] if box and rail_box else None)):
                 rows.num(name+' N '+side+' rail-side overhang', part.block['N'],
                          actual, .005, block_source)
+    end_cap_rows(rows, part, bodies)
     def omission(label, expected, body, source, reason):
         # Like HNT: volume is evidence of a built body, not a dimension proxy.
         volume = bodies.get(body, {}).get('volume_mm3')
@@ -373,7 +408,8 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
     # The mounting-bolt column is text, so the numeric inventory above cannot
     # discover its two printed dimensions. Hardware is not inserted: declare
     # both requirements without treating the rail's bore as bolt evidence.
-    if part.kind != 'block':
+    # Page 171 prints no mounting bolt for the rail mounted from the bottom.
+    if part.kind != 'block' and not tapped:
         rail_row = next(r for r in read_csv(DATA/'rails.csv') if r['size'] == part.size)
         diameter, length = rail_row['bolt'].removeprefix('M').split('x')
         for label, expected in (('nominal diameter', diameter), ('length', length)):
@@ -384,10 +420,14 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
     source = rail_source
     if part.kind != 'block':
         holes = [h for h in hole_cylinders(faces.get('Rail', [])) if abs(h['axis'][2]) > .999]
-        rows.eq('rail cylindrical walls', 2*part.holes, len(holes), source)
-        for key, diameter in [('d', part.rail['d']), ('D', part.rail['D'])]:
+        # R: a through bore d and a counterbore D per hole. T: one blind
+        # thread S per hole, open in the base and closed at the top.
+        walls = 1 if tapped else 2
+        rows.eq('rail cylindrical walls', walls*part.holes, len(holes), source)
+        for index, (key, diameter) in enumerate(
+                [('S', part.rail['tap'])] if tapped else [('d', part.rail['d']), ('D', part.rail['D'])]):
             ordered = sorted(holes, key=lambda h: (round(h['origin'][0], 3), h['radius']))
-            candidates = ordered[(0 if key == 'd' else 1)::2] if len(ordered) == 2*part.holes else []
+            candidates = ordered[index::walls] if len(ordered) == walls*part.holes else []
             rows.eq('rail '+key+' count', part.holes, len(candidates), source)
             for i in range(part.holes):
                 hole = candidates[i] if i < len(candidates) else None
@@ -416,7 +456,14 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                  box['max'][0]-through[-1]['origin'][0] if complete and box else None)]:
             rows.num('rail '+label, expected, actual, .005,
                      'S17 p.165 Table 2-9-29; L = (n-1)P + 2E')
-        rows.num('rail h counterbore depth', part.rail['h'], counterbore_depth, .005, source)
+        if tapped:
+            for i in range(part.holes):
+                rows.num(f'rail S {i+1} thread depth h from the base', part.rail['hT'],
+                         base_thread_depth((edges or {}).get('Rail', []), through[i], box['min'][2])
+                         if complete and box else None, .005, source,
+                         'Measured from below: rim in the rail base to the end of the hole.')
+        else:
+            rows.num('rail h counterbore depth', part.rail['h'], counterbore_depth, .005, source)
     source = block_source
     for i in range(part.n_blocks):
         name = f'Block {i+1}'
@@ -483,8 +530,8 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
     if part.kind != 'block':
         # Rail mass is shared across both block series and load classes.
         rail_row = next(r for r in supplement if r['size'] == part.size)
-        omission('RGR rail_kg_m', num(rail_row['rail_kg_m']), 'Rail',
-                 rail_row['source']+' '+rail_row['page'],
+        omission('RGR rail_kg_m', RAIL_KG_M_BOTTOM[part.size] if tapped else num(rail_row['rail_kg_m']), 'Rail',
+                 'S17 p.171 table (6)' if tapped else rail_row['source']+' '+rail_row['page'],
                  'Mass not represented: roller tracks and internal reliefs are omitted. '
                  'No cited density or mass match is claimed.')
     if part.block:
@@ -492,10 +539,16 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                          and r['series'] == part.series and r['load'] == part.load)
         for i in range(part.n_blocks):
             body = f'Block {i+1}'
+            # Left and right are as seen from the grease nipple end. The nipple is at -X, so the viewer's left is +Y and
+            # the right is -Y. Only the left wall steps in below T (pp.166/168).
+            box = bodies.get(body, {}).get('bbox')
+            depths = side_depths(box, faces.get(body, []), 1)
+            rows.num(body+' T side step left, seen from the nipple end (+Y)', num(block_row['T']),
+                     (depths[0] if depths else None), .005, block_row['source']+' '+block_row['page'])
+            rows.num(body+' right side wall from the center plane, seen from the nipple end (-Y)', part.block['W']/2,
+                     lower_side_face(box, faces.get(body, []), -1), .005, block_row['source']+' '+block_row['page'],
+                     'The lowest side face: flush with W/2, no step on this side; drawn, not a printed dimension.')
             for side, sign in (('left', -1), ('right', 1)):
-                depths = side_depths(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign)
-                rows.num(body+' T '+side+' side step', num(block_row['T']),
-                         (depths[0] if depths else None), .005, block_row['source']+' '+block_row['page'])
                 if part.series == 'RGW':
                     run, spread = UNDERSIDE['slope_run_per_width']
                     rows.num(body+' '+side+' 45 degree underside slope, depth at full width',
@@ -583,7 +636,9 @@ def check(part, design, out):
     names = (['Rail'] if part.kind != 'block' else []) + [f'Block {i+1}'+suffix for i in range(part.n_blocks) for suffix in ('', ' front end envelope (appearance, approximate)', ' rear end envelope (appearance, approximate)', ' grease fitting (appearance, approximate)')]
     commands = [{'command': 'inspect.measure', 'params': {}}]
     commands += [{'command': 'model.faces', 'params': {'body': name}} for name in names]
-    if part.kind != 'block':
+    if part.rail_mount == 'T':
+        commands.append({'command': 'model.edges', 'params': {'body': 'Rail'}})
+    elif part.kind != 'block':
         r = part.rail
         floor = [part.end_distance+(r['d']+r['D'])/4, 0, r['HR']-r['h']]
         top = [part.end_distance+r['D']/2+1, 0, r['HR']]
@@ -609,13 +664,13 @@ def check(part, design, out):
     for name, reply in zip(names, result[1:]):
         faces[name] = reply['faces'] if isinstance(reply, dict) else reply[0]['faces']
     offset = 1+len(names)
-    rail_depth = result[offset].get('distance_mm') if part.kind != 'block' else None
+    rail_depth = result[offset].get('distance_mm') if part.kind != 'block' and part.rail_mount != 'T' else None
+    edges = {'Rail': result[offset].get('edges', [])} if part.rail_mount == 'T' else {}
     offset += int(part.kind != 'block')
     depths = ([reply.get('distance_mm') for reply in result[offset:offset+6*part.n_blocks]])
-    edges = {}
     if part.series == 'RGW':
-        edges = {f'Block {i+1}': reply.get('edges', [])
-                 for i, reply in enumerate(result[offset:offset+part.n_blocks])}
+        edges.update({f'Block {i+1}': reply.get('edges', [])
+                      for i, reply in enumerate(result[offset:offset+part.n_blocks])})
         depths = mounting_rim_depths(part, result[0], faces, edges)
     return evaluate(part, result[0], faces, rail_depth,
                     depths,

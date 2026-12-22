@@ -2,24 +2,24 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "aa1eac7d129c967ba7cbc042068bec94dbf0939e"
-sources_hash = "sha256:abf164cb3da38de24c0d4205ab5b7bb7adb5060ed4128c72e96d7ff9298e46bf"
-method = "Rendered pages 1340 and 1341 (cited PDF, pinned sha256 matches) and enlarged the A shape drawing, the dimension tables and the 2GT selection table. Read every cell of data/pulleys.csv, data/widths.csv and data/appearance.csv against the images and followed the extension lines of each letter. No geometry was built."
+commit = "898d9b561775ba0cba46fa017ac7fc15b0e3ef72"
+sources_hash = "sha256:905b0172b039d5ffa6f3ede550ce2d4a0ef572f22a2cdb67476c8438d531f536"
+method = "Rendered pages 1340 and 1341 (cited PDF, pinned sha256 matches) and enlarged the A shape drawing, the dimension tables and the 2GT selection table. Read every cell of data/pulleys.csv, data/widths.csv and data/appearance.csv against the images and followed the extension lines of each letter. No geometry was built. Second look at 0.1.3 (not by the corrector): wrote the letter-to-feature list from the p.1340 image first, re-read all 84 table values and A, W, and measured the A shape drawing on the page vectors: flange inner faces on the ends of the tooth zone (the A extension lines); O.D., E and F agree at 1.8 pt/mm with the 44 tooth column, A, W and 1.65 within 6 % of the GT2090 values at about 1.5 pt/mm. Read the recipe, reader and checker. No geometry was built. A further look before the first release read the newer 2019_US_1340_001 edition of pp.1340-1341 (dimension tables as in the cited one): 126 table cells and 441 config-row values agree with data/ by script, and the A shape with H bore has no tapped hole or set screw."
 
 [[row]]
 id = 1
-verdict = "agree"
-note = "p.1340 2GT table: 21 tooth counts, P.D., O.D., F and E read column by column (84 values). All match. On the A shape drawing O.D. ends at the tooth tips, F at the flange rim and E at the shoulder that carries the flange; D belongs to the B shape."
+verdict = "corrected"
+note = "p.1340: 21 columns of P.D., O.D., F and E re-read, all match. E ends at the step outside the flange (the shoulder that carries it); 0.1.3 draws it there. The checker measures the shoulder diameter and the position of its two cylinder faces."
 
 [[row]]
 id = 2
-verdict = "agree"
-note = "p.1340 Belt Nominal Width table and header: A 5.0, 7.0, 10.0 and W 8.3, 10.3, 13.3 for GT2040, GT2060 and GT2090. All match. 1.65 is printed on both sides of A and ends at the outer edge of the flange rim."
+verdict = "corrected"
+note = "p.1340: A 5.0, 7.0, 10.0 and W 8.3, 10.3, 13.3 match. The A extension lines end at the flange inner faces and the ends of the tooth zone; 1.65 runs from there to the rim tip. 0.1.3 puts the flanges against the teeth; the checker measures the clear width from the two facing flange faces."
 
 [[row]]
 id = 3
-verdict = "agree"
-note = "p.1340 A shape drawing: t1.0 is dimensioned across the flange sheet. The position is not dimensioned, as the row says; the drawing shows the flange root against the tooth zone with the rim leaning out to W, while the model puts a flat disc at each end. That is declared as an approximation."
+verdict = "corrected"
+note = "p.1340: t1.0 is across the flange sheet. On the vectors the inner face of the sheet lies on the end of the tooth zone and the shoulder runs out past it, as 0.1.3 draws it. The checker measures the four flange face positions."
 
 [[row]]
 id = 4
@@ -33,5 +33,5 @@ note = "p.1340 header: 2000 Series Aluminum Alloy, Aluminum Alloy flange, Clear 
 
 [[row]]
 id = 6
-verdict = "agree"
-note = "Appearance: the tooth groove is drawn with reference sizes that change with the tooth count, and the slanted flange rim has no size. Both are marked approximate in data/appearance.csv."
+verdict = "corrected"
+note = "Appearance, rewritten for 0.1.3: straight flange disc against the teeth for the slanted rim, shoulder E to W (the drawing ends it about 0.3 mm inside). Matches the vectors; marked approximate and never checked."

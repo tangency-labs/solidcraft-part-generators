@@ -1,0 +1,24 @@
+[[rows]]
+designs = ["hex-nut"]
+data = "nuts.csv"
+codes = ["{key}"]
+[rows.values]
+af = "B"
+height = "height"
+bore_d = "size"
+
+[[rows]]
+designs = ["flat-washer"]
+data = "washers.csv"
+codes = ["{key}"]
+[rows.values]
+inner_d = "d"
+outer_d = "D"
+thickness = "t"
+
+[[rows]]
+designs = ["shim-ring"]
+data = "shims.csv"
+codes = ["{key}-{D_list*}-{T_list*}"]
+[rows.values]
+inner_d = "d"

@@ -80,7 +80,24 @@ def outline(code, pdf, spec):
         origin = (0, (p.block['H']+p.block['H1'])/2)
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         size, origin, paths=paths)
-    return map_diagnostic(result, scales(paths, spec, *size))
+    return mirrored(map_diagnostic(result, scales(paths, spec, *size)))
+
+
+def mirrored(result):
+    """The catalog looks from the grease nipple end (-X), a section on an X plane from +X: the drawing's left is +Y."""
+    ox = result['origin_mm'][0]
+
+    def point(q):
+        return (2*ox - q[0], q[1])
+
+    def segments(items):
+        return [[kind, [point(q) for q in points]] for kind, points in items]
+    result['segments'] = segments(result['segments'])
+    result['all_paths_mm'] = [[op, width, segments(items)] for op, width, items in result['all_paths_mm']]
+    result['clip_mm'] = [point(q) for q in result['clip_mm']]
+    a, b, c, d, e, f = result['raster_transform']
+    result['raster_transform'] = [-a, b, c, d, 2*ox - e, f]
+    return result
 
 
 def dimensions(code, props, drw):
@@ -117,16 +134,19 @@ def mass_notes(code):
     rather than supplying a dummy mass that would produce a false difference.
     """
     from runtime.table import read_csv
-    from .catalogue import DATA
+    from .catalogue import DATA, RAIL_KG_M_BOTTOM
     part = parse(code)
     rows = read_csv(DATA/'supplement.csv')
     result = []
     if part.kind != 'block':
         row = next(r for r in rows if r['size'] == part.size)
+        mass, page = row['rail_kg_m'], row['page']
+        if part.rail_mount == 'T':
+            mass, page = RAIL_KG_M_BOTTOM[part.size], 'p.171 table (6)'
         result.append(
-            f"GAP: rail mass per length, printed {row['rail_kg_m']} kg/m "
-            f"({row['source']} {row['page']}); total for {part.rail_length:g} mm "
-            f"is {float(row['rail_kg_m'])*part.rail_length/1000:g} kg. "
+            f"GAP: rail mass per length, printed {mass} kg/m "
+            f"({row['source']} {page}); total for {part.rail_length:g} mm "
+            f"is {float(mass)*part.rail_length/1000:g} kg. "
             'No measured mass: no cited density; roller tracks and reliefs are omitted.')
     if part.block:
         row = next(r for r in rows if r['size'] == part.size

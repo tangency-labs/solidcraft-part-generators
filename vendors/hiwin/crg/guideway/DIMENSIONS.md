@@ -16,7 +16,11 @@ the inserted model from body bounds and faces and compares it with these tables.
 | L | pp.183-185; p.179 for ZZ, DD, KK | front of front cap to back of rear cap |
 | B, C, C1, B1 | pp.183-185 | mounting bore axes and block sides |
 | Mxl, M | pp.183-185 | bore diameter; square blocks also the blind depth l |
-| T | pp.183-185 | top face to the side step |
+| T (CRGH, CRGW) | pp.183, 185 | top face to the step on the left side |
+| T (CRGL) | p.184 | GAP: the drawing has no edge at T |
+| Side walls (drawn) | pp.183-185 | Y of every outer side face: right flush with W/2, left inset below T |
+| Bottom chamfers (drawn, CRGH and CRGL) | pp.183-184 | plane of each chamfer face against the drawn line |
+| Center thread depth, pocket (drawn, CRGW35) | p.185 | top face to the flat pocket ceiling; pocket diameter; no floor left in the hole |
 | T1 (flange) | p.185 | top face to the bolt relief ceiling |
 | K1 | pp.183-185 | outer bore axis to the top lube port |
 | K2 | pp.183-185 | end of L1 to the side lube port |
@@ -47,7 +51,9 @@ not dimensions of the part and are not modeled.
 
 - The end view's T and T1 arrows are read as the side step and, on flange
   blocks, the flange thickness left above the bolt relief.
-- The flange center-row bores (C1) are blind, taken to depth T (approximate).
+- The flange center-row bores (C1) of CRGW35CC and CRGW35HC have a thread 7.8 mm deep
+  and a pocket of 14 mm diameter below it, measured on p.185. For the other CRGW
+  sizes the depth is not known; the bores are blind and taken to depth T (approximate).
 - Square blocks are 6-M x l and flange blocks 6-M, as the drawings label them.
 - The end cap of a square block stops at the height of the low block of the
   same size (the H2 and H3 differences between the two tables equal the height

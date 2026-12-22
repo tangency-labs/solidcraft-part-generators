@@ -1,0 +1,108 @@
+id = "misumi.sfa.stepped-shaft"
+name = "MISUMI US stepped shafts and shafts with retaining ring grooves"
+version = "0.1.2"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SFAH20-100-F25-P16-M10-T20"
+
+[entry]
+parse = "shaft:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Stepped shaft", "Linear shaft", "Retaining ring groove", "SFAG", "SFAH", "SFAR"]
+keywords = ["shaft", "linear motion", "stepped", "tapped", "retaining ring", "ring groove"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "one-end-stepped-tapped"
+generator = "one-end-stepped"
+pattern = '^(?:PSSFAG|PSSFGG|PSSFUG|PSFAG|PSFGG|PSFUG|RSFAG|SSFAG|SSFUG|SFAG|SFUG)[0-9]+-[0-9]+(?:\.[0-9]+)?-F[0-9]+-P[0-9]+-M[0-9]+(?:-LKC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFAG20-400-F25-P16-M10", "SFAG30-400-F25-P16-M10-LKC"]
+negative_examples = ["SFAG20-400", "SFAC20-500-F25-P16"]
+
+[[declares.matches]]
+id = "one-end-stepped"
+generator = "one-end-stepped"
+pattern = '^(?:PSSCGC|PSSFAC|PSSFCU|PSCGC|PSFAC|PSFCU|RSFAC|SSFAC|SSFCU|SFAC|SFCU)[0-9]+-[0-9]+(?:\.[0-9]+)?-F[0-9]+-P[0-9]+(?:-LKC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFAC20-500-F25-P16"]
+negative_examples = ["SFAC20-500-F25-P16-M10", "SFAC20-500"]
+
+[[declares.matches]]
+id = "both-ends-stepped-tapped"
+generator = "both-ends-stepped"
+pattern = '^(?:PSSFAH|PSSFGH|PSSFUH|PSFAH|PSFGH|PSFUH|RSFAH|SSFAH|SSFUH|SFAH|SFUH)[0-9]+-[0-9]+(?:\.[0-9]+)?-F[0-9]+-P[0-9]+-M[0-9]+-T[0-9]+(?:-LKC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFAH20-400-F25-P16-M10-T20", "SFAH20-400-F25-P16-M10-T20-LKC"]
+negative_examples = ["SFAH20-400-F25-P16-M10"]
+
+[[declares.matches]]
+id = "both-ends-stepped"
+generator = "both-ends-stepped"
+pattern = '^(?:PSSFAJ|PSSFGJ|PSSFUJ|PSFAJ|PSFGJ|PSFUJ|RSFAJ|SSFAJ|SSFUJ|SFAJ|SFUJ)[0-9]+-[0-9]+(?:\.[0-9]+)?-F[0-9]+-P[0-9]+-T[0-9]+(?:-LKC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFAJ20-400-F25-P16-T20"]
+negative_examples = ["SFAJ20-400-F25-P16"]
+
+[[declares.matches]]
+id = "stepped-both-ends-tapped"
+generator = "stepped-tapped-end"
+pattern = '^(?:PSSFAA|PSSFGA|PSSFUE|PSFAA|PSFGA|PSFUE|RSFAA|SSFAA|SSFUE|SFAA|SFUE)[0-9]+-[0-9]+(?:\.[0-9]+)?-F[0-9]+-P[0-9]+-M[0-9]+-N[0-9]+(?:-LKC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFAA20-400-F25-P16-M10-N10"]
+negative_examples = ["SFAA20-400-F25-P16-M10"]
+
+[[declares.matches]]
+id = "stepped-plain-end-tapped"
+generator = "stepped-tapped-end"
+pattern = '^(?:PSSFEU|PSSFNA|PSSNGA|PSFEU|PSFNA|PSNGA|RSFNA|SSFEU|SSFNA|SFEU|SFNA)[0-9]+-[0-9]+(?:\.[0-9]+)?-F[0-9]+-P[0-9]+-N[0-9]+(?:-LKC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFNA20-400-F25-P15-N10"]
+negative_examples = ["SFNA20-400-F25-P15"]
+
+[[declares.matches]]
+id = "ring-groove"
+generator = "ring-groove"
+pattern = '^(?:PSSFAR|PSSFGR|PSSFUR|PSFAR|PSFGR|PSFUR|RSFAR|SSFAR|SSFUR|SFAR|SFUR)[0-9]+-[0-9]+(?:-NWC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFAR20-300", "SFAR20-300-NWC"]
+negative_examples = ["SFAR20", "SFAR20-300-LLC"]
+
+[inputs]
+part_type = { choices = ["SFAG", "SSFAG", "PSFAG", "PSSFAG", "RSFAG", "SFUG", "SSFUG", "PSFUG", "PSSFUG", "PSFGG", "PSSFGG", "SFAC", "SSFAC", "PSFAC", "PSSFAC", "RSFAC", "SFCU", "SSFCU", "PSFCU", "PSSFCU", "PSCGC", "PSSCGC", "SFAH", "SSFAH", "PSFAH", "PSSFAH", "RSFAH", "SFUH", "SSFUH", "PSFUH", "PSSFUH", "PSFGH", "PSSFGH", "SFAJ", "SSFAJ", "PSFAJ", "PSSFAJ", "RSFAJ", "SFUJ", "SSFUJ", "PSFUJ", "PSSFUJ", "PSFGJ", "PSSFGJ", "SFAA", "SSFAA", "PSFAA", "PSSFAA", "RSFAA", "SFUE", "SSFUE", "PSFUE", "PSSFUE", "PSFGA", "PSSFGA", "SFNA", "SSFNA", "PSFNA", "PSSFNA", "RSFNA", "SFEU", "SSFEU", "PSFEU", "PSSFEU", "PSNGA", "PSSNGA", "SFAR", "SSFAR", "PSFAR", "PSSFAR", "RSFAR", "SFUR", "SSFUR", "PSFUR", "PSSFUR", "PSFGR", "PSSFGR"] }
+size = { min = 3, max = 50 }
+length = { min = 10, max = 1500 }
+f = { min = 2, max = 188 }
+p = { min = 3, max = 47 }
+m = { min = 3, max = 30 }
+t = { min = 2, max = 188 }
+n = { min = 3, max = 30 }
+
+[guarantee]
+not_guaranteed = [
+  "Every diameter is nominal. The printed limits are stated by the check but not modeled: D (g6, h5 or f8), P (g6), the ring groove width M and root d, the general L tolerance and the tighter L band of LKC.",
+  "The end chamfers C and the corner radius R under a step are left out: the catalog prints only an upper limit for each. The black mark, the surface roughness and the concentricity and perpendicularity of the steps are not modeled.",
+  "Threads are cosmetic on a bore of tap drill size, twice the thread size long as printed.",
+  "Tap pilot bore depth of 2.5 times the thread size with a flat bottom (appearance, approximate): the catalog does not print it.",
+  "A code whose bores would meet, or whose plain-end bore would reach the step, is refused as not modeled; so is a one end stepped, both ends tapped shaft in the range where the catalog lets a thread be shorter (M x 2.5 + 4 + N x 2.5 + 4 >= Y).",
+  "Only the alterations LKC (stepped shafts) and NWC (ring groove at one end) are offered. WSC, FC, WFC, RC, WRC, KC, WKC, NSC, MD, ND, LFC, RFC and LLC are refused.",
+  "The precision types VFAG, VSFAG, VPFAG, VPSFAG, VRAG, VSRAG, VFAH, VSFAH, VPFAH, VPSFAH, VRAH, VSRAH, VFAA, VSFAA, VPFAA, VPSFAA, VRAA, VSRAA are refused as not modeled: their grinding undercuts are printed with upper limits only.",
+  "Material, hardness and surface treatment are part properties only. The machined steps and grooves have no surface treatment, which the model does not show. Retaining rings are not included."
+]

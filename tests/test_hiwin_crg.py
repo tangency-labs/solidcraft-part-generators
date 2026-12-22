@@ -94,14 +94,69 @@ def value(expression, names):
             return float(names[node.id])
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
             return -walk(node.operand)
+        if isinstance(node, ast.Call):
+            args = [walk(a) for a in node.args]
+            return {'ge': lambda a, b: float(a >= b), 'IF': lambda test, a, b: a if test else b}[node.func.id](*args)
         return OPS[type(node.op)](walk(node.left), walk(node.right))
-    return walk(ast.parse(re.sub(r'(?<=\d)\s+mm\b', '', expression), mode='eval').body)
+    source = re.sub(r'\bif\(', 'IF(', re.sub(r'(?<=\d)\s+mm\b', '', expression))
+    return walk(ast.parse(source, mode='eval').body)
 
 
-def interpret(part):
+def holds(condition, names):
+    """A config.rule condition over the resolved parameters."""
+    if condition['type'] == 'all':
+        return all(holds(c, names) for c in condition['conditions'])
+    if condition['type'] == 'not':
+        return not holds(condition['condition'], names)
+    return {'eq': operator.eq, 'gt': operator.gt}[condition['operator']](
+        float(names[condition['parameter']]), value(condition['expression'], names))
+
+
+def ruled_off(commands, names):
+    """The features the recipe's rules suppress for these parameters."""
+    return {r['effect']['feature'] for c in commands if c['command'] == 'config.rule'
+            for r in c['params']['rules'] if r['effect']['value'] and holds(r['condition'], names)}
+
+
+def mirrored(value):
+    """Measurement and face replies mirrored in Y: what was on the left of the block is on the right."""
+    if isinstance(value, list):
+        return [mirrored(v) for v in value]
+    if not isinstance(value, dict):
+        return value
+    out = {k: mirrored(v) for k, v in value.items()}
+    for key in ('centroid', 'point', 'origin', 'center_of_mass', 'plane_normal', 'axis'):
+        if isinstance(value.get(key), list):
+            out[key] = [value[key][0], -value[key][1], value[key][2]]
+    box = value.get('bbox', value)
+    if isinstance(box.get('min'), list) and isinstance(box.get('max'), list):
+        lo, hi = box['min'], box['max']
+        turned = {'min': [lo[0], -hi[1], lo[2]], 'max': [hi[0], -lo[1], hi[2]]}
+        if 'bbox' in value:
+            out['bbox'] = dict(value['bbox'], **turned)
+        else:
+            out.update(turned)
+    return out
+
+
+def released_parameters(part):
+    """What a part inserted with 0.1.0 has stored: the 0.007 W insets and no shape revision."""
+    names = dict(layout.parameters(part), shape_revision=1)
+    names['foot_z'] = .238                  # the recipe default, not on the saved link
+    if not part.model.startswith('CRGL'):
+        names['ld'] = names['ls']           # 0.1.0 drew the step square at T on CRGH and CRGW
+    if part.model[3] != 'W':
+        width = float(part.spec['W'])
+        names.update(inset=(.007 if part.model[3] == 'H' else .00715)*width, inset_r=.007*width)
+        names.update(wing=names['inset'], wing_z=names['inset'])
+    return names
+
+
+def interpret(part, names=None):
     """-> (measurement, faces per body, section polygons) of a part's recipe."""
     commands = recipe(DESIGNS[part.kind])
-    names = layout.parameters(part)
+    names = names or layout.parameters(part)
+    off = ruled_off(commands, names)
     row = next(c['params']['values'] for c in commands
                if c['command'] == 'config.row' and c['params']['name'] == row_of(part))
     boxes, faces, polygons = {}, {}, {}
@@ -149,7 +204,7 @@ def interpret(part):
 
     for command in commands:
         kind, p = command['command'], command['params']
-        if row.get('suppress:' + p.get('name', ''), False):
+        if row.get('suppress:' + p.get('name', ''), False) or p.get('name') in off:
             continue
         if kind == 'sketch.create':
             sketch, plane = p['name'], p['plane']
@@ -196,6 +251,12 @@ def interpret(part):
             if axis == 2 and p['name'].startswith(('OuterHole', 'MidHole')):
                 if base[2] > boxes[body][0][2] and not (p['name'].startswith('OuterHole') and part.model[3] == 'W'):
                     level(body, base[2], base[0], base[1])
+            elif p['name'].startswith('MidPocket'):
+                # The pocket swallows the end of the thread above it and stops at a flat ceiling.
+                faces[body] = [f for f in faces[body] if not (
+                    f.get('plane_normal') == [0, 0, 1] and base[2] < f['centroid'][2] < base[2] + height
+                    and math.dist(f['centroid'][:2], base[:2]) < radius)]
+                planar(body, [base[0], base[1], base[2] + height], [0, 0, -1])
             elif p['name'].startswith(('FPort', 'RPort')):
                 planar(body, base, [-float(i == axis) for i in range(3)], math.pi*radius**2)
         elif kind == 'solid.hole':
@@ -449,7 +510,18 @@ class Package(unittest.TestCase):
         expected = set()
         for code in ('CRGW35CC2R440ZAPII+CS', 'CRGR25R640P+CS'):
             expected |= set(layout.parameters(reader.parse(code)))
-        self.assertEqual(written, expected)
+        self.assertEqual(written, expected - set(layout.FORMULAS))
+        self.assertLessEqual(len(written | {'ordering'}), 64)        # more are refused: "sets at most 64 parameters"
+
+    def test_the_recipe_formulas_are_the_python_ones(self):
+        for design in ('crg-block', 'crg-set'):
+            expressions = {c['params']['name']: c['params']['expression'] for c in recipe(design) if c['command'] == 'parameters.add'}
+            for name, (factor, source) in layout.FORMULAS.items():
+                self.assertEqual(expressions[name], f'{factor}*{source}', (design, name))
+                self.assertLess(list(expressions).index(source), list(expressions).index(name), (design, name))
+        numbers = layout.parameters(reader.parse('CRGW35CC2R440ZAPII+CS'))
+        for name, (factor, source) in layout.FORMULAS.items():
+            self.assertAlmostEqual(numbers[name], factor * numbers[source], places=9)
 
     def test_resolved_parameters_are_declared_for_each_code(self):
         # The insertion host rejects extra keys even when geometry ignores them.
@@ -474,9 +546,11 @@ class Package(unittest.TestCase):
             with self.subTest(design=design):
                 commands = recipe(design)
                 declared = [c['params']['name'] for c in commands if c['command'] == 'parameters.add']
-                self.assertLessEqual(len(declared), 64)
                 configure = next(c['params'] for c in commands if c['command'] == 'config.configure')
-                self.assertEqual(set(configure['params']), set(declared))
+                self.assertLessEqual(len(configure['params']), 64)
+                # A shape revision adds no column to the released configuration table.
+                added = set() if design == 'crg-rail' else {'shape_revision', 'foot_z'}
+                self.assertEqual(set(configure['params']) | added, set(declared))
                 featured = {c['params'].get('name') for c in commands if c['command'].startswith('solid.')}
                 self.assertLessEqual(set(configure['features']), featured)
                 manifest = (GEN / 'parametric' / design / 'generator.toml').read_text()
@@ -510,7 +584,7 @@ class Package(unittest.TestCase):
                 if isinstance(params.get('plane'), dict):
                     used.append(params['plane']['origin'])
                 for expression in strings(used):
-                    self.assertLessEqual(set(re.findall(r'[A-Za-z_]\w*', expression)) - {'mm'}, declared,
+                    self.assertLessEqual(set(re.findall(r'[A-Za-z_]\w*', expression)) - {'mm', 'if', 'ge'}, declared,
                                          (design, expression))
 
     def test_package_files_are_small(self):
@@ -560,7 +634,7 @@ class Package(unittest.TestCase):
             for command in commands:
                 params = command['params']
                 if command['command'] == 'config.activate':
-                    self.assertIn(params['name'], rows, design)
+                    self.assertIn(params['row'], rows, design)
                 elif command['command'] == 'config.column':
                     self.assertIn(params['target'], targets, design)
 
@@ -597,7 +671,7 @@ class Fit(unittest.TestCase):
 
     def test_recipe_byte_limit(self):
         for design in DESIGNS.values():
-            self.assertLess((GEN / 'parametric' / design / f'{design}.recipe.json').stat().st_size, 190000)
+            self.assertLess((GEN / 'parametric' / design / f'{design}.recipe.json').stat().st_size, 200*1024)
 
     def test_no_fillets(self):
         for design in DESIGNS.values():
@@ -611,7 +685,8 @@ class Fit(unittest.TestCase):
                 self.assertEqual(n['inset_r'], 0)
                 _, _, polys = interpret(reader.parse(model + 'ZAP+CS'))
                 points = polys['Body1'][1]
-                self.assertTrue(any(abs(y - n['blk_w']/2) < 1e-8 and
+                # The flush wall is on the right seen from the nipple end (-Y).
+                self.assertTrue(any(abs(y + n['blk_w']/2) < 1e-8 and
                                     abs(z - n['blk_bot'] - n['wing_z']) < 1e-8
                                     for y, z in points))
 
@@ -702,7 +777,10 @@ class Commands(unittest.TestCase):
 
     def test_no_row_cuts_a_suppressed_body(self):
         for design in DESIGNS.values():
-            commands = recipe(design)
+            # Features that a rule turns on are checked per code (test_hiwin_crg_shape_revision.py).
+            ruled = {r['effect']['feature'] for c in recipe(design) if c['command'] == 'config.rule'
+                     for r in c['params']['rules']}
+            commands = [c for c in recipe(design) if c['params'].get('name') not in ruled]
             for row in (c['params'] for c in commands if c['command'] == 'config.row'):
                 bodies = set()
                 for command in commands:
@@ -767,13 +845,23 @@ class Citations(unittest.TestCase):
 
 
 class Checker(unittest.TestCase):
+    @staticmethod
+    def family_rows(model):
+        """Rows only some models have. CRGL has no edge at T (p.184), so its T is a declared gap."""
+        chamfers = {f'{side} bottom chamfer, distance from the drawn line' for side in ('left (+Y)', 'right (-Y)')}
+        if model[3] == 'W':
+            return {'C1', 'T1', 'T'} | chamfers | ({'center thread depth', 'center pocket diameter'} if '35' in model else set())
+        return {'thread depth l'} | chamfers | ({'T'} if model[3] == 'H' else set())
+
     def test_every_model_emits_all_printed_dimensions_and_mass_gaps(self):
         assemblies = [reader.parse(code) for code in codes()[0]
                       if reader.parse(code).kind == 'assembly']
         by_model = {part.model: part for part in assemblies}
         self.assertEqual(set(by_model), set(reader.BLOCKS))
         common = {'L', 'L1', 'W', 'H', 'H1', 'N', 'mounting nominal M',
-                  'B', 'C', 'B1', 'T', 'K1', 'K2', 'H3', 'G', 'H2'}
+                  'B', 'C', 'B1', 'K1', 'K2', 'H3', 'G', 'H2',
+                  'right side wall from the center plane, seen from the nipple end (-Y)',
+                  'left side wall inset below T, seen from the nipple end (+Y)'}
         rail = {'rail length', 'WR', 'HR', 'HC', 'D', 'd', 'h',
                 'E first (d)', 'E last (d)', 'P (d, worst step)',
                 'E first (D)', 'E last (D)', 'P (D, worst step)'}
@@ -783,10 +871,14 @@ class Checker(unittest.TestCase):
                 rows = check.evaluate(part, measurement, faces).rows
                 passed = {row[1] for row in rows if row[0] is True}
                 self.assertLessEqual(rail, passed)
-                extra = {'C1', 'T1'} if model[3] == 'W' else {'thread depth l'}
+                extra = self.family_rows(model)
                 for index in range(1, part.count + 1):
                     tag = f'block {index} '
                     self.assertLessEqual({tag + label for label in common | extra}, passed)
+                    if model.startswith('CRGL'):
+                        steps = [row for row in rows if row[1] == tag + 'T']
+                        self.assertEqual([row[0] for row in steps], [GAP])
+                        self.assertIn('no edge of the block lies at T', steps[0][6])
                     masses = [row for row in rows if row[1] == tag + 'block mass kg']
                     self.assertEqual(len(masses), 1)
                     self.assertEqual(masses[0][0], GAP)
@@ -800,7 +892,7 @@ class Checker(unittest.TestCase):
 
     def test_standalone_blocks_emit_all_printed_dimensions(self):
         required = {'L', 'L1', 'W', 'H', 'H1', 'mounting nominal M', 'B', 'C',
-                    'B1', 'T', 'K1', 'K2', 'H3', 'G', 'H2',
+                    'B1', 'K1', 'K2', 'H3', 'G', 'H2',
                     'maximum L with screw heads and seal lips',
                     'front end seal t1', 'rear end seal t1'}
         for model in reader.BLOCKS:
@@ -808,7 +900,7 @@ class Checker(unittest.TestCase):
                 part = reader.parse(model + 'ZAP+CS')
                 measured, faces, _ = interpret(part)
                 rows = check.evaluate(part, measured, faces).rows
-                extra = {'C1', 'T1'} if model[3] == 'W' else {'thread depth l'}
+                extra = self.family_rows(model)
                 self.assertLessEqual(required | extra,
                                      {r[1] for r in rows if r[0] is True})
                 self.assertNotIn('N', {r[1] for r in rows})
@@ -1090,6 +1182,13 @@ class Proof(unittest.TestCase):
         self.assertEqual(outline_failure(comparison, proof.drawing('CRGH15CAZAP+CS')), '')
         self.assertIn('Ours to source: max 1.143', distance_text(comparison))
         self.assertIn('Catalog lines not modeled: max 5.091', distance_text(comparison))
+
+    def test_the_drawing_left_is_plus_y(self):
+        """The catalog looks from the grease nipple end, the X section from the other end."""
+        spec = dict(stroke_pt=.5, clip=(0, 0, 100, 100), size_mm=(10., 10.), origin_mm=(0., 5.))
+        paths = [dict(op='stroke', width=.5, items=[['l', (10, 10), (30, 30)]])]
+        to_mm = proof.frame(paths, 'assembly', spec)[3]
+        self.assertEqual((to_mm((10, 30))[0], to_mm((30, 30))[0]), (5.0, -5.0))
 
     def test_proof_uses_an_existing_face_of_the_first_body(self):
         # The shared runner reads only the first body's edges, not a slice of

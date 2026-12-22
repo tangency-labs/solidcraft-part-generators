@@ -37,13 +37,14 @@ Not covered, because the 2019 US catalog does not print them (the offered-codes 
 
 ## What is modeled
 
-- One revolved body along X from x = 0 to x = W, the axis through the origin: a flange of the printed diameter F and thickness 1.0
-  at each end, the printed body diameter E between the flanges and the tooth zone, and the tooth zone of length A (belt width
-  nominal) at the printed O.D., starting 1.65 mm from each end. W = A + 2 x 1.65.
-- Printed and checked: W, F, O.D., E, the bore d, the flange thickness and the 1.65 mm. The pitch diameter P.D. is printed and is in the
+- One revolved body along X from x = 0 to x = W, the axis through the origin: the tooth zone of length A at the printed O.D.,
+  starting 1.65 mm from each end; a flange of the printed diameter F and thickness 1.0 directly against each end of it; and outside
+  each flange the shoulder of the printed diameter E that carries it. W = A + 2 x 1.65.
+- Printed and checked: W, F, O.D., E, the bore d, the flange thickness, the 1.65 mm and the clear width A between the flanges. The pitch diameter P.D. is printed and is in the
   part's description.
-- Appearance, approximate (never checked): the teeth (a plain cylinder at O.D.) and the flange rim (straight). The printed tooth
-  groove drawing is not modeled. See `data/appearance.csv`.
+- Appearance, approximate (never checked): the teeth (a plain cylinder at O.D.) and the flange rim (straight; the drawing
+  slants it outward to W, so the outer face of the straight disc lies 0.65 mm inside W). The shoulder E ends at W; the drawing shows
+  its end face about 0.3 mm inside W without a dimension. The printed tooth groove drawing is not modeled. See `data/appearance.csv`.
 
 ## Left out
 
@@ -55,5 +56,8 @@ its current product pages are script-rendered without table text.
 - **0.1.1, changed:** a bore with a leading zero (`GPA20GT2060-A-H05`) is refused by the checker as SolidCraft already refused it.
 - **0.1.2, changed:** a code that lacks one hyphen is refused with the code it stands for (`GPA20GT2060A-H5: did you mean GPA20GT2060-A-H5?`), in the same
   words from SolidCraft and the checker. No accepted code changed.
+- **0.1.3, corrected:** each flange lies directly against the teeth, as drawn on p.1340, so the clear width between the flanges is the
+  printed A (5, 7 or 10 mm). Before, a 0.65 mm wide groove of diameter E lay between flange and teeth and the gap was 1.3 mm too wide.
+  E is now the shoulder outside the flange. No accepted code changed.
 
 Not made, endorsed or checked by MISUMI.

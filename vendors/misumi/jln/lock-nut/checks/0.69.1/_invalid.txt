@@ -1,0 +1,7 @@
+JLN11	JLN11: No. 11 is not listed (2019 US catalog p.1060); listed: 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50
+JLNS8	JLNS8: No. 8 is not listed (2019 US catalog p.1060); listed: 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50
+JLN55	JLN55: No. 55 is not listed (2019 US catalog p.1060); listed: 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50
+JLN010	JLN010: No. 010 is not listed (2019 US catalog p.1060); listed: 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50
+JLNK10	JLNK10: the set with the tooth lock washer is not modeled (2019 US catalog p.1060); the nut alone is JLN10
+JLNSK50	JLNSK50: the set with the tooth lock washer is not modeled (2019 US catalog p.1060); the nut alone is JLNS50
+JLNK11	JLNK11: No. 11 is not listed (2019 US catalog p.1060); listed: 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50

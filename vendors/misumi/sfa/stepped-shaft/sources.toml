@@ -1,0 +1,299 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per printed table column or drawing letter.
+# status: published = printed; derived = computed from printed values; approximate = appearance, not printed.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text, tables and dimension letters). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD."
+edition_note = "MISUMI serves two files of each shaft page. The _001 files (uploaded in September 2020) are newer than the plain ones (July 2019) and print longer L and Y ranges and the smaller P for g6 types; the _001 files are used here. The 2019 US catalog is the newest US edition served as page PDFs."
+conflict_note = "Page 246 contradicts itself for the types with one end stepped and no thread: its type table puts SFCU under g6 and PSCGC and PSSCGC under h5, its ordering table has SFCU under h5 and PSCGC and PSSCGC under f8. The ordering table is used; it matches pages 250 and 254. Both classes have the same P, F and L limits. Page 246 also prints the thread note as an overall length of 'Mx2=(Y)'; pages 250 and 254 print it as 'at most Y', which is used."
+
+[[source]]
+id = "S246"
+sha256 = "d2d1da348e239df349d054fcf70390610de36a41f5a89d3d08d0628f80963136"
+catalogue = "MISUMI FA 2019 US precision linear shafts: one end stepped, one end stepped and tapped"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0246_001.pdf"
+pages = "246 (types, drawings, ordering table) and 247 (ordering code, alterations)"
+
+[[source]]
+id = "S250"
+sha256 = "8f13568e10ebaac2b0e38ca916df1abb66473e39e25782f938d35e257476d828"
+catalogue = "MISUMI FA 2019 US precision linear shafts: both ends stepped, both ends stepped and tapped"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0250_001.pdf"
+pages = "250 (types, drawings, ordering table) and 251 (ordering code, alterations)"
+
+[[source]]
+id = "S254"
+sha256 = "af8e4a8b28642c075527063ce723315e8c9f7fdaa4e36ae7ed13fe53a263517b"
+catalogue = "MISUMI FA 2019 US precision linear shafts: one end stepped with both ends tapped, one end stepped with the plain end tapped"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0254_001.pdf"
+pages = "254 (types, drawings, ordering table) and 255 (ordering code, alterations)"
+
+[[source]]
+id = "S272"
+sha256 = "7b520d3a7c570aa2a269b8b61e756c5fa36130317c53ae2d949501919a8c8c8c"
+catalogue = "MISUMI FA 2019 US precision linear shafts with retaining ring grooves"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0272_001.pdf"
+pages = "272"
+
+[[source]]
+id = "S2409"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M3 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[source]]
+id = "S2431"
+sha256 = "feeb89413f48f2c2f50127218654d6cf58d35e1a8f33513b20c8a4bb6692bfb5"
+catalogue = "MISUMI FA 2019 US round nuts with side holes: coarse pitch, M16 to M30"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2430.pdf"
+pages = "2431"
+
+[[dimension]]
+id = 1
+item = "Diameter D of the L section, stepped shafts: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40 and 50"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "246, 250 and 254, column D"
+status = "published"
+note = "data/sizes.csv key. On the drawings D ends on the outline of the long section."
+
+[[dimension]]
+id = 2
+item = "L of a stepped shaft: the D section alone, from the shoulder of the F step to the shoulder of the T step (both ends stepped) or to the plain end (one end stepped)"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "246, 250 and 254, drawings"
+status = "published"
+note = "The extension lines of L stand on the shoulders; Y is drawn over F, L and T."
+
+[[dimension]]
+id = 3
+item = "L range of each D, stepped shafts (l_min, l_max), and the largest overall length Y (y_max)"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "246, 250 and 254, columns L and (Y) max."
+status = "published"
+note = "data/sizes.csv l_min, l_max, y_max"
+
+[[dimension]]
+id = 4
+item = "F: length of the left step, from its end face to the shoulder; 2 <= F <= P x 5 for g6 types with D of 8 to 30, else P x 4"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "246, 250 and 254, drawings and column F"
+status = "published"
+note = "data/sizes.csv f_factor_g6, f_factor; data/rules.csv step_min"
+
+[[dimension]]
+id = 5
+item = "T: length of the right step, from the shoulder to its end face; the same limits as F"
+value = ""
+source = ["S250"]
+source_text = "printed table or drawing"
+page = "250, drawings and column F, T"
+status = "published"
+note = "data/sizes.csv f_factor_g6, f_factor; data/rules.csv step_min"
+
+[[dimension]]
+id = 6
+item = "P: diameter of the stepped section or sections, g6; range of each D, with the smaller values in parentheses for g6 types only"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "246, 250 and 254, drawings and column P"
+status = "published"
+note = "data/sizes.csv p_min_g6, p_min, p_max. The drawing dimension ends on the outline of the step. Its tolerance is stated, not modeled."
+
+[[dimension]]
+id = 7
+item = "M: coarse thread in the step end or ends, sizes of each D; M + 3 <= P"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "246, 250 and 254, column M (coarse)"
+status = "published"
+note = "data/sizes.csv m_options; data/rules.csv step_wall"
+
+[[dimension]]
+id = 8
+item = "N: coarse thread in the plain end, sizes of each D; N3 at D12, D13 and D15 for g6 types only"
+value = ""
+source = ["S254"]
+source_text = "printed table or drawing"
+page = "254, column N (coarse)"
+status = "published"
+note = "data/sizes.csv n_options, n_g6_only"
+
+[[dimension]]
+id = 9
+item = "Effective thread length M x 2 and N x 2, from the end face"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "246, 250 and 254, drawings"
+status = "published"
+note = "data/rules.csv thread_depth"
+
+[[dimension]]
+id = 10
+item = "Y must hold every thread at twice its size; N x 3 <= L when only the plain end is tapped"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "246, 250 and 254, notes under the ordering tables"
+status = "published"
+note = "data/rules.csv thread_depth, n_length"
+
+[[dimension]]
+id = 11
+item = "LKC: L in 0.1 mm steps with a tolerance of 0.03 (L below 200), 0.05 (below 500) or 0.1 mm; not applicable when D - P <= 2"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "247, 251 and 255, alterations"
+status = "published"
+note = "data/rules.csv lkc_step; the bands are in src/check.py"
+
+[[dimension]]
+id = 12
+item = "Black chrome types (RS prefix): D of 30 or less on stepped shafts, L of 500 or less"
+value = ""
+source = ["S246", "S250", "S254", "S272"]
+source_text = "printed table or drawing"
+page = "246, 250, 254 and 272, notes"
+status = "published"
+note = "data/rules.csv black_d_max, black_l_max"
+
+[[dimension]]
+id = 13
+item = "Chamfer C and corner radius R, upper limits only"
+value = ""
+source = ["S246", "S250", "S254", "S272"]
+source_text = "printed table or drawing"
+page = "246, 250, 254 and 272, columns C and R"
+status = "published"
+note = "data/sizes.csv c_max, r_max; data/grooves.csv c_max. Not modeled."
+
+[[dimension]]
+id = 14
+item = "Concentricity 0.1 and perpendicularity 0.2 of a step, standard types"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "246, 250 and 254, drawings"
+status = "published"
+note = "data/rules.csv concentricity, perpendicularity. Not modeled."
+
+[[dimension]]
+id = 15
+item = "L of a grooved shaft: between the two inner groove walls; with NWC from the inner groove wall to the plain end. Range of each D"
+value = ""
+source = ["S272"]
+source_text = "printed table or drawing"
+page = "272, drawing, column L and alteration NWC"
+status = "published"
+note = "data/grooves.csv l_min, l_max. The largest L plus twice N gives the round overall lengths 900, 1100, 1200, 1400 and 1500 of the other shafts, which confirms the reading."
+
+[[dimension]]
+id = 16
+item = "N: from the shaft end to the inner groove wall"
+value = ""
+source = ["S272"]
+source_text = "printed table or drawing"
+page = "272, drawing and column N"
+status = "published"
+note = "data/grooves.csv end_n. The groove lies inside N."
+
+[[dimension]]
+id = 17
+item = "m: width of the groove, from the inner wall toward the shaft end, with its tolerance"
+value = ""
+source = ["S272"]
+source_text = "printed table or drawing"
+page = "272, drawing and column m"
+status = "published"
+note = "data/grooves.csv groove_m, m_upper, m_lower"
+
+[[dimension]]
+id = 18
+item = "d: diameter of the groove root, with its tolerance"
+value = ""
+source = ["S272"]
+source_text = "printed table or drawing"
+page = "272, drawing and column d"
+status = "published"
+note = "data/grooves.csv root_d, d_upper, d_lower"
+
+[[dimension]]
+id = 19
+item = "Retaining ring that fits the groove, by D"
+value = ""
+source = ["S272"]
+source_text = "printed table or drawing"
+page = "272, column for the applicable ring"
+status = "published"
+note = "data/grooves.csv ring. A property only; the ring is not included."
+
+[[dimension]]
+id = 20
+item = "Tolerance of D for g6, h5 and f8 types; no f8 type below D6"
+value = ""
+source = ["S246", "S250", "S254", "S272"]
+source_text = "printed table or drawing"
+page = "246, 250, 254 and 272, columns D Tol."
+status = "published"
+note = "data/tolerances.csv. Not modeled."
+
+[[dimension]]
+id = 21
+item = "Type names with their tolerance class, material and surface treatment"
+value = ""
+source = ["S246", "S250", "S254", "S272"]
+source_text = "printed table or drawing"
+page = "246, 250, 254 and 272, type and ordering tables"
+status = "published"
+note = "data/types.csv. The precision types (V) are listed with modeled = 0 and are refused."
+
+[[dimension]]
+id = 22
+item = "Pitch of the coarse threads M3 to M30"
+value = ""
+source = ["S2409", "S2431"]
+source_text = "printed table or drawing"
+page = "2409 and 2431"
+status = "published"
+note = "data/threads.csv pitch"
+
+[[dimension]]
+id = 23
+item = "Pilot bore diameter: thread size less pitch, as a drill size"
+value = ""
+source = ["S2409", "S2431"]
+source_text = "printed table or drawing"
+page = "2409 and 2431"
+status = "derived"
+note = "data/threads.csv pilot"
+
+[[dimension]]
+id = 24
+item = "Pilot bore depth: 2.5 times the thread size, flat bottom"
+value = ""
+source = ["S246", "S250", "S254"]
+source_text = "printed table or drawing"
+page = "246, 250 and 254, the notes on bores that may go through"
+status = "approximate"
+note = "data/rules.csv pilot_depth, pilot_margin. The page uses M x 2.5 + 4 only as a warning; the depth of the bore is not printed."
+
+[[dimension]]
+id = 25
+item = "Stepped section chamfer C of 0.2 or less when D - P is 4 or less"
+value = ""
+source = ["S254"]
+source_text = "printed note"
+page = "254, note under the standard ordering table"
+status = "published"
+note = "data/rules.csv step_chamfer, step_chamfer_gap. An upper limit only; not modeled."

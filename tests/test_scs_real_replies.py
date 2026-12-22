@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import unittest
 from unittest.mock import patch
+from tests.scs_seats import open_seats
 from vendors.misumi.scs.collar.src import check as checker
 from vendors.misumi.scs.collar.src.collar import parse
 
@@ -53,11 +54,22 @@ def synthetic_split():
     return fixture
 
 
+def opened(code, fixture=None):
+    """The recorded collar with calculated open seats (shape revision 2); the recording itself has the released round ones."""
+    return open_seats(fixture or FIXTURES[code], parse(code).spec)
+
+
 class RealReplies(unittest.TestCase):
     def test_real_parts(self):
-        for code in ('SCS10-10', 'SCSG10-10'):
+        for code, fixture in (('SCS10-10', FIXTURES['SCS10-10']), ('SCSG10-10', opened('SCSG10-10'))):
             with self.subTest(code=code):
-                self.assertEqual([r[1] for r in replay(code, FIXTURES[code]) if r[0] is False], [])
+                self.assertEqual([r[1] for r in replay(code, fixture) if r[0] is False], [])
+
+    def test_the_released_collar_fails_only_its_seats_and_the_mirrored_screw(self):
+        rows = replay('SCSG10-10', FIXTURES['SCSG10-10'])
+        self.assertEqual({r[1] for r in rows if r[0] is False},
+                         {f'd2 seat {what} {side}' for what in ('walls', 'mouth') for side in ('left', 'right')} | {'Y'})
+        self.assertEqual([r[3] for r in rows if r[1] == 'Y'], [r[3] for r in rows if r[1] == 'Y' and '-' in str(r[3])])
 
     def test_missing_second_body_requires_recording(self):
         with self.assertRaisesRegex(AssertionError, 're-record the fixture'):
@@ -74,7 +86,7 @@ class RealReplies(unittest.TestCase):
                           [r[1] for r in replay('SCSP10-10', changed) if r[0] is False])
 
     def test_synthetic_corrected_three_hole_slit(self):
-        fixture = copy.deepcopy(FIXTURES['PSCSGT8-8'])
+        fixture = opened('PSCSGT8-8')
         for face in fixture['replies'][1]['faces']:
             n = face.get('plane_normal')
             if n and abs(n[0]) > .99 and abs(abs(face['centroid'][0])-.75) < 1e-7:
@@ -82,12 +94,13 @@ class RealReplies(unittest.TestCase):
         self.assertEqual([r[1] for r in replay('PSCSGT8-8', fixture) if r[0] is False], [])
 
     def test_wrong_three_hole_slit_fails(self):
-        rows = replay('PSCSGT8-8', FIXTURES['PSCSGT8-8'])
+        rows = replay('PSCSGT8-8', opened('PSCSGT8-8'))
         self.assertIn('slit walls clamp side', [r[1] for r in rows if r[0] is False])
 
     def test_removed_features_fail_measured_rows(self):
         for code in ('SCS10-10', 'SCSG10-10', 'PSCSGT8-8', 'SCSP10-10'):
-            fixture = synthetic_split() if code == 'SCSP10-10' else copy.deepcopy(FIXTURES[code])
+            fixture = (synthetic_split() if code == 'SCSP10-10' else
+                       copy.deepcopy(FIXTURES[code]) if code == 'SCS10-10' else opened(code))
             if code == 'PSCSGT8-8':
                 for face in fixture['replies'][1]['faces']:
                     n = face.get('plane_normal')
