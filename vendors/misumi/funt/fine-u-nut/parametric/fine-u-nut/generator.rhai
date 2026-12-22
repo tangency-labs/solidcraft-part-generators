@@ -42,6 +42,11 @@ fn near(kind, tail) {
     if parts.len() == 2 && !listed(table("sizes", parts[0], "pitches"), parts[1]) { return ""; }
     typ + parts[0]
 }
+fn not_listed(number, size) {
+    let text = number + ": M" + size;
+    text += " is not listed (2019 US catalog p.1061); listed: ";
+    text + spelled(table("lists", "sizes", "items"))
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_string();
     let size = fields.size_code.to_string().to_upper();
@@ -49,11 +54,7 @@ fn resolve(fields) {
     if !is_size(size) {
         let meant = near(typ, size);
         if meant != "" { refuse("invalid", number + ": did you mean " + meant + "?"); }
-        if whole(size) {
-            let text = number + ": M" + size;
-            text += " is not listed (2019 US catalog p.1061); listed: ";
-            refuse("invalid", text + spelled(table("lists", "sizes", "items")));
-        }
+        if whole(size) { refuse("invalid", not_listed(number, size)); }
         refuse("invalid", "`" + number + "` is not a MISUMI FUNT, FUNTC and FUNTS fine U nuts ordering code");
     }
     let screw = table("sizes", size, "thread").to_string();
