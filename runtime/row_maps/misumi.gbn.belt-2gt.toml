@@ -1,0 +1,6 @@
+[[rows]]
+designs = ["gbn-2gt"]
+data = "widths.csv"
+[rows.values]
+belt_w = "width_mm"
+belt_h = 'cell("belts.csv", "H", "key", "2GT")'

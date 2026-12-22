@@ -1,6 +1,6 @@
 id = "misumi.sfa.stepped-shaft"
 name = "MISUMI US stepped shafts and shafts with retaining ring grooves"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "SFAH20-100-F25-P16-M10-T20"

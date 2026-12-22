@@ -733,7 +733,7 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:mount_pitch": "24",
-          "param:mount_d": "6.6",
+          "param:mount_d": "5.5",
           "param:thread_d": "6",
           "param:edge_c": "0.5"
         }

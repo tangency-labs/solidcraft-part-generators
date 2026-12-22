@@ -1,0 +1,52 @@
+[[rows]]
+designs = ["block-single"]
+data = "block-single.csv"
+find = '{replace(row, "B", "")}'
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+relief_d = "dh"
+bearing_b = "B"
+top_h = "top"
+housing_l = "L"
+hole_pitch = "L1"
+kkc_c = 'cell("alterations.csv", "value", "key^", "KKC", "d_min<=", d, "d_max>=", d)'
+thickness = "T"
+ring_t = 'cell("appearance.csv", "value", "name", "ring_t_19" if D <= 19 else "ring_t_32" if D <= 32 else "ring_t_47" if D <= 47 else "ring_t_62")'
+tap_d = "thread(M)"
+
+[[rows]]
+designs = ["block-double"]
+data = "block-double.csv"
+find = '{replace(row, "B", "")}'
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+relief_d = "dh"
+bearing_b = "B"
+top_h = "top"
+housing_l = "L"
+hole_pitch = "L1"
+kkc_c = 'cell("alterations.csv", "value", "key^", "KKC", "d_min<=", d, "d_max>=", d)'
+hole_inset = "G"
+tap_d = "thread(M)"
+
+[[rows]]
+designs = ["l-shape"]
+data = "l-shape.csv"
+find = '{replace(row, "B", "")}'
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+relief_d = "dh"
+bearing_b = "B"
+top_h = "top"
+housing_l = "L"
+hole_pitch = "L1"
+kkc_c = 'cell("alterations.csv", "value", "key^", "KKC", "d_min<=", d, "d_max>=", d)'
+thickness = "T"
+ring_t = 'cell("appearance.csv", "value", "name", "ring_t_19" if D <= 19 else "ring_t_32" if D <= 32 else "ring_t_47" if D <= 47 else "ring_t_62")'
+foot_w = "W"
+hole_from_back = "W1"
+foot_h = "S"
+mount_d = "d1"
