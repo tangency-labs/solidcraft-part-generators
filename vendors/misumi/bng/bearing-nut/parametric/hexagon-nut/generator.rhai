@@ -1,4 +1,4 @@
-// BNCM and BNCMS hexagon bearing lock nuts: MISUMI 2019 US catalog p.1063, one row per size with a dot.
+// BNCM (coarse) and BNSC (fine thread) hexagon bearing lock nuts: MISUMI 2019 US catalog p.1063, one row per size with a dot.
 fn listed(items, wanted) {
     let found = false;
     for item in items.to_string().split("|") {
@@ -34,11 +34,11 @@ fn problem(typ, size) {
     if offers(typ, size) { return ""; }
     let page = "(2019 US catalog p.1063)";
     let text = typ + size + ": ";
-    let fine = table("sizes", size, "fine");
-    if fine != () && fine != "none" {
-        text += "M" + size + " is printed with a fine thread only ";
-        text += page + "; its code is " + table("types", typ, "pair");
-        return text + size + ", which is not modeled";
+    let pair = table("types", typ, "pair");
+    if offers(pair, size) {
+        text += "M" + size + " is printed with a ";
+        text += table("types", pair, "thread") + " thread only ";
+        return text + page + "; did you mean " + pair + size + "?";
     }
     let meant = near(typ, size);
     if meant != "" {
@@ -66,6 +66,7 @@ fn resolve(fields) {
     let screw = table("sizes", size, "screw");
     let desc = "MISUMI " + number + " bearing lock nut, hexagon, " + main_thread;
     desc += ", 2019 US catalog p.1063. The main thread and the set-screw thread are plain holes at their major diameters, no helix. The set screw and the copper alloy set piece that come with the nut are not modeled. The 120 degrees between the two set-screw holes are measured from the drawing; not a printed dimension.";
+    if typ == "BNSCC" { desc += " The round identification groove in the front of BNSCC is printed without a size and left out."; }
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, size_code: size };
     let props = #{ part_number: number, main_thread: main_thread, set_screw_thread: screw, set_screw: table("types", typ, "set_screw"), material: table("types", typ, "material"), hardness: table("types", typ, "hardness"), surface: table("types", typ, "surface"), description: desc };

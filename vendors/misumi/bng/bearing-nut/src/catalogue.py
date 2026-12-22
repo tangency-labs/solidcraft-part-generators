@@ -1,4 +1,4 @@
-"""MISUMI bearing lock nuts, square (BNG, BNR) and hexagon (BNCM), with their C and S materials: ordering-code parser and catalog dimensions.
+"""MISUMI bearing lock nuts, square (BNG, BNR) and hexagon (BNCM, BNSC), with their C and S materials: ordering-code parser and catalog dimensions.
 
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.1063 "Bearing Lock Nuts".
 Code: <type><M>, as in the printed example BNR12. A size is offered when the page prints a thread for it in the type's column (square) or a
@@ -12,7 +12,7 @@ from pathlib import Path
 from runtime.table import read_csv, num
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-NAME = "MISUMI BNG, BNR and BNCM bearing lock nuts"
+NAME = "MISUMI BNG, BNR, BNCM and BNSC bearing lock nuts"
 PAGE = "(2019 US catalog p.1063)"
 FORMS = ("square", "hexagon")
 
@@ -86,9 +86,6 @@ def problem(typ, size):
     name, pair = typ + size, kind["pair"]
     if pair in TYPES and size in offered(pair):
         return f"{name}: M{size} is printed with a {TYPES[pair]['thread']} thread only {PAGE}; did you mean {pair}{size}?"
-    row = SIZES[kind["form"]].get(size)
-    if kind["form"] == "hexagon" and row and row["fine"]:
-        return f"{name}: M{size} is printed with a fine thread only {PAGE}; its code is {pair}{size}, which is not modeled"
     if meant := near(typ, size):
         written = name if size.startswith("M") else f"{typ}-{size}"     # a type letter read apart from the type: a separator stood there
         return f"{written}: did you mean {meant}?"

@@ -12,8 +12,8 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Templates and the ordering-code prefixes SolidCraft lists for each design:
 
-- `hexagon-nut`: `{part_type}{size_code}`; prefixes: `BNCM`, `BNCMS`.
-- `hexagon-nut`: `{other_type}{size_code}`; prefixes: `BNSC`, `BNSCC`, `BNSCS`, `BNBM`, `BNBMS`, `BNBS`, `BNBSC`, `BNBSS`.
+- `hexagon-nut`: `{part_type}{size_code}`; prefixes: `BNCM`, `BNCMS`, `BNSC`, `BNSCC`, `BNSCS`.
+- `hexagon-nut`: `{other_type}{size_code}`; prefixes: `BNBM`, `BNBMS`, `BNBS`, `BNBSC`, `BNBSS`.
 - `square-nut`: `{part_type}{size_code}`; prefixes: `BNG`, `BNGC`, `BNGS`, `BNR`, `BNRC`, `BNRS`.
 
 ## Based on
@@ -29,7 +29,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1 | Square nut: D, d, F, B, C, S and set-screw thread m of the 17 sizes M3 to M50 |  | S1 | 1063 square table | published |
 | 2 | Hexagon nut, Set Screw columns: D, C, (e), F, B, b and set-screw thread M1 of the 11 sizes M5 to M30 |  | S1 | 1063 hexagon table | published |
 | 3 | Thread and pitch of every size, coarse and fine; a dash means that the size has no such thread |  | S1 | 1063 M x Pitch columns of both tables | published |
-| 4 | Availability of BNCM and BNCMS |  | S1 | 1063 hexagon table, Available Types | published |
+| 4 | Availability of BNCM, BNCMS, BNSC, BNSCC and BNSCS |  | S1 | 1063 hexagon table, Available Types | published |
 | 5 | Collar diameter of the hexagon nut: d 0/-0.2 |  | S1 | 1063 hexagon drawing, Set Screw | labelled |
 | 6 | Set-screw axis of the hexagon nut at b/2 from the plain back face; two holes, each through a flat |  | S1 | 1063 hexagon drawing, b/2 and 2-M1 | labelled |
 | 7 | Angle between the two set-screw holes of the hexagon nut | 120 | S1 | 1063 hexagon drawing, front view | measured |
@@ -41,18 +41,18 @@ Data tables (every row cites a source id and page):
 
 - `data/drawing.csv`: 4 rows
 - `data/hexagon.csv`: 11 rows
-- `data/not_modeled.csv`: 8 rows
+- `data/not_modeled.csv`: 5 rows
 - `data/square.csv`: 17 rows
-- `data/types.csv`: 8 rows
+- `data/types.csv`: 11 rows
 
-Sources hash: `sha256:5c7b67852ef68af9a81bc81f8ee4a4bad7a7319f9c23602fd409d8bc89ba57e3` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:e07abd45f7df4f18dc34140d6f85e2186b7794b68a95662ca731e101f1c28ced` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 23.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -65,11 +65,12 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The set screw and the copper alloy set piece that come with the nut are not modeled.
 - Square nuts: the bevel of the bore edge at the collar end is drawn without a size; it is left out.
 - Square nuts BNGC and BNRC: the identification mark (C) on the side is not modeled; no size is printed.
+- Hexagon nut BNSCC: the round identification groove in front is not modeled; it is not drawn and no size is printed.
 - Hexagon nuts: the 120 degrees between the two set-screw holes are measured from the drawing; not a printed dimension.
 - Set-screw holes start 0.1 x M from the nut axis, inside the bore. For M3, where both holes are 3 mm wide, two slivers at most 0.03 mm thick stay beside the opening (appearance, approximate).
 - The collar of the hexagon nut is drawn at the upper end of its printed limits 0/-0.2. No other tolerance is printed. (e) is a reference dimension.
 - Material, hardness, surface treatment and surface roughness are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check.
-- The hexagonal set screw nuts with a fine thread (BNSC, BNSCC, BNSCS) and the clamping screw nuts (BNBM, BNBMS, BNBS, BNBSC, BNBSS) of the same page are refused as not modeled.
+- The hexagonal clamping screw nuts (BNBM, BNBMS, BNBS, BNBSC, BNBSS) of the same page are refused as not modeled.
 
 ## Stamp stored on a placed part
 
@@ -78,7 +79,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.bng.bearing-nut",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5c7b67852ef68af9a81bc81f8ee4a4bad7a7319f9c23602fd409d8bc89ba57e3"
+  "sources_hash": "sha256:e07abd45f7df4f18dc34140d6f85e2186b7794b68a95662ca731e101f1c28ced"
 }
 ```
 

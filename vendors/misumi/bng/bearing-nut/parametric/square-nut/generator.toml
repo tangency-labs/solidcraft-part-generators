@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "square-nut"
-name = "MISUMI BNG, BNR and BNCM bearing lock nuts"
+name = "MISUMI BNG, BNR, BNCM and BNSC bearing lock nuts"
 license = "CC0-1.0"
 model = "square-nut.sc"
 

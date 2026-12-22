@@ -44,7 +44,7 @@ def drawn_prefixes(generator, prefixes):
         # The spacers for the outer ring are read only so that they reach their "not modeled" refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
     if generator.id == 'misumi.bng.bearing-nut':
-        # The other hexagonal nuts of the page are read only so that they reach their "not modeled" refusal.
+        # The hexagonal clamping screw nuts of the page are read only so that they reach their "not modeled" refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
     if generator.id == 'misumi.sfj.shaft':
         # The same: Economy codes and the types of data/unmodelled.csv are read only to be refused.

@@ -40,13 +40,13 @@ note = "data/square.csv and data/hexagon.csv, columns coarse and fine; an empty 
 
 [[dimension]]
 id = 4
-item = "Availability of BNCM and BNCMS"
+item = "Availability of BNCM, BNCMS, BNSC, BNSCC and BNSCS"
 value = ""
 source = ["S1"]
 source_text = "printed table"
 page = "1063 hexagon table, Available Types"
 status = "published"
-note = "data/hexagon.csv: yes is a dot, no a dash."
+note = "data/hexagon.csv: yes is a dot, no a dash. M5 has a fine thread and a dash under BNSCC."
 
 [[dimension]]
 id = 5

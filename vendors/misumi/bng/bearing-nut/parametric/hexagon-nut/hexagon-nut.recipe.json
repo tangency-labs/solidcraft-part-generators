@@ -26,8 +26,10 @@
 {"command": "config.row", "params": {"name": "M8", "values": {"param:thread_d": "8", "param:collar_d": "13", "param:flats": "19", "param:width": "9", "param:hex_w": "5", "param:chamfer": "0.2", "param:hole_d": "3"}}},
 {"command": "config.row", "params": {"name": "M10", "values": {"param:thread_d": "10", "param:collar_d": "16", "param:flats": "22", "param:width": "10", "param:hex_w": "5", "param:chamfer": "0.2", "param:hole_d": "3"}}},
 {"command": "config.row", "params": {"name": "M12", "values": {"param:thread_d": "12", "param:collar_d": "17", "param:flats": "24", "param:width": "10", "param:hex_w": "6", "param:chamfer": "0.2", "param:hole_d": "4"}}},
+{"command": "config.row", "params": {"name": "M15", "values": {"param:thread_d": "15", "param:collar_d": "21", "param:flats": "27", "param:width": "11", "param:hex_w": "6", "param:chamfer": "0.2", "param:hole_d": "4"}}},
 {"command": "config.row", "params": {"name": "M16", "values": {"param:thread_d": "16", "param:collar_d": "21", "param:flats": "27", "param:width": "11", "param:hex_w": "6", "param:chamfer": "0.2", "param:hole_d": "4"}}},
 {"command": "config.row", "params": {"name": "M20", "values": {"param:thread_d": "20", "param:collar_d": "26", "param:flats": "32", "param:width": "11", "param:hex_w": "6", "param:chamfer": "0.2", "param:hole_d": "4"}}},
 {"command": "config.row", "params": {"name": "M24", "values": {"param:thread_d": "24", "param:collar_d": "33", "param:flats": "41", "param:width": "13", "param:hex_w": "8", "param:chamfer": "0.2", "param:hole_d": "5"}}},
+{"command": "config.row", "params": {"name": "M25", "values": {"param:thread_d": "25", "param:collar_d": "33", "param:flats": "41", "param:width": "13", "param:hex_w": "8", "param:chamfer": "0.2", "param:hole_d": "5"}}},
 {"command": "config.row", "params": {"name": "M30", "values": {"param:thread_d": "30", "param:collar_d": "39", "param:flats": "50", "param:width": "16", "param:hex_w": "10", "param:chamfer": "0.5", "param:hole_d": "6"}}}
 ]}

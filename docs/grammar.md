@@ -108,11 +108,11 @@ material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
 | Field | Allowed values | Source |
 | --- | --- | --- |
-| type | square nuts: BNG, BNGC, BNGS (coarse thread), BNR, BNRC, BNRS (fine thread); hexagon nuts: BNCM, BNCMS (coarse thread). The last letter C is 1045 steel, S stainless steel | p.1063 |
-| M | BNG types 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 30; BNR types 3, 4, 5, 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50; BNCM types 5, 6, 8, 10, 12, 16, 20, 24, 30 | p.1063 M x Pitch and Available Types columns |
+| type | square nuts: BNG, BNGC, BNGS (coarse thread), BNR, BNRC, BNRS (fine thread); hexagon nuts: BNCM, BNCMS (coarse thread), BNSC, BNSCC, BNSCS (fine thread). The last letter C is 1045 steel, S stainless steel | p.1063 |
+| M | BNG types 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 30; BNR types 3, 4, 5, 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50; BNCM types 5, 6, 8, 10, 12, 16, 20, 24, 30; BNSC types 5 (not BNSCC), 6, 8, 10, 12, 15, 20, 25, 30 | p.1063 M x Pitch and Available Types columns |
 
 Refused: a size with a dash for the type (the refusal names the code with the other thread), any other size (with the printed list), and the
-other hexagonal nuts of the page (BNSC and BNB types, not modeled).
+clamping screw nuts of the page (BNB types, not modeled).
 
 ## skf.ge.radial-bearing
 

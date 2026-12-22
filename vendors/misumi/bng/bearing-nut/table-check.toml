@@ -114,6 +114,21 @@ column = "BNCMS"
 reason = "dots and dashes, not numbers; pinned cell by cell in tests/test_misumi_bng.py"
 
 [[unchecked]]
+csv = "data/hexagon.csv"
+column = "BNSC"
+reason = "dots and dashes, not numbers; pinned cell by cell in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/hexagon.csv"
+column = "BNSCC"
+reason = "dots and dashes, not numbers; pinned cell by cell in tests/test_misumi_bng.py"
+
+[[unchecked]]
+csv = "data/hexagon.csv"
+column = "BNSCS"
+reason = "dots and dashes, not numbers; pinned cell by cell in tests/test_misumi_bng.py"
+
+[[unchecked]]
 csv = "data/types.csv"
 column = "key"
 reason = "names and texts, not dimensions; pinned in tests/test_misumi_bng.py"

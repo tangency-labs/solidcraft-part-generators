@@ -31,7 +31,8 @@ SQUARE = {3: (11.5, 4, 10, 5.5, 3, .5, 3), 4: (11.5, 5, 10, 5.5, 3, .5, 3), 5: (
 HEXAGON = {5: (9, .2, 19.6, 17, 9, 5, 3), 6: (10, .2, 19.6, 17, 9, 5, 3), 8: (13, .2, 21.9, 19, 9, 5, 3), 10: (16, .2, 25.4, 22, 10, 5, 3),
            12: (17, .2, 27.7, 24, 10, 6, 4), 15: (21, .2, 31.2, 27, 11, 6, 4), 16: (21, .2, 31.2, 27, 11, 6, 4), 20: (26, .2, 37, 32, 11, 6, 4),
            24: (33, .2, 47.3, 41, 13, 8, 5), 25: (33, .2, 47.3, 41, 13, 8, 5), 30: (39, .5, 57.7, 50, 16, 10, 6)}
-SIZES = {'BNG': list(COARSE), 'BNR': list(FINE), 'BNCM': [m for m in COARSE if m >= 5]}
+SIZES = {'BNG': list(COARSE), 'BNR': list(FINE), 'BNCM': [m for m in COARSE if m >= 5],
+         'BNSCC': [6, 8, 10, 12, 15, 20, 25, 30], 'BNSC': [5, 6, 8, 10, 12, 15, 20, 25, 30]}         # BNSCC first: base() takes the first match
 
 
 def base(typ):
@@ -174,18 +175,20 @@ class Printed(unittest.TestCase):
         self.assertEqual({t: (k['form'], k['thread'], k['pair']) for t, k in cat.TYPES.items()}, {
             'BNG': ('square', 'coarse', 'BNR'), 'BNGC': ('square', 'coarse', 'BNRC'), 'BNGS': ('square', 'coarse', 'BNRS'),
             'BNR': ('square', 'fine', 'BNG'), 'BNRC': ('square', 'fine', 'BNGC'), 'BNRS': ('square', 'fine', 'BNGS'),
-            'BNCM': ('hexagon', 'coarse', 'BNSC'), 'BNCMS': ('hexagon', 'coarse', 'BNSCS')})
+            'BNCM': ('hexagon', 'coarse', 'BNSC'), 'BNCMS': ('hexagon', 'coarse', 'BNSCS'),
+            'BNSC': ('hexagon', 'fine', 'BNCM'), 'BNSCC': ('hexagon', 'fine', 'none'), 'BNSCS': ('hexagon', 'fine', 'BNCMS')})
         self.assertEqual({t: (k['material'][:4], k['hardness'], k['surface'], k['set_screw'][:4]) for t, k in cat.TYPES.items()}, {
-            **dict.fromkeys(('BNG', 'BNR', 'BNCM'), ('1018', 'none printed', 'black oxide', '4137')),
+            **dict.fromkeys(('BNG', 'BNR', 'BNCM', 'BNSC'), ('1018', 'none printed', 'black oxide', '4137')),
             **dict.fromkeys(('BNGC', 'BNRC'), ('1045', '22-28 HRC', 'black oxide', '4137')),
             **dict.fromkeys(('BNGS', 'BNRS'), ('304 ', 'none printed', 'none printed', '304 ')),
-            'BNCMS': ('303 ', 'none printed', 'none printed', '304 ')})
+            'BNSCC': ('1045', '20-24 HRC', 'black oxide', '4137'),
+            **dict.fromkeys(('BNCMS', 'BNSCS'), ('303 ', 'none printed', 'none printed', '304 '))})
 
     def test_the_offered_sizes(self):
         for typ in cat.TYPES:
             self.assertEqual([int(s) for s in cat.offered(typ)], SIZES[base(typ)], typ)
-        self.assertEqual(sum(len(cat.offered(t)) for t in cat.TYPES), 96)
-        self.assertIn('96 codes', (GEN.dir / 'README.md').read_text())
+        self.assertEqual(sum(len(cat.offered(t)) for t in cat.TYPES), 122)
+        self.assertIn('122 codes', (GEN.dir / 'README.md').read_text())
 
 
 class Shape(unittest.TestCase):
@@ -195,7 +198,7 @@ class Shape(unittest.TestCase):
         self.assertEqual(rows['square-nut'], {f'M{m}': dict(zip(('corner_d', 'collar_d', 'flats', 'width', 'hole_c', 'collar_h', 'hole_d'), r), thread_d=m)
                                               for m, r in SQUARE.items()})
         self.assertEqual(rows['hexagon-nut'], {f'M{m}': dict(collar_d=r[0], chamfer=r[1], flats=r[3], width=r[4], hex_w=r[5], hole_d=r[6], thread_d=m)
-                                               for m, r in HEXAGON.items() if m in SIZES['BNCM']})
+                                               for m, r in HEXAGON.items()})
 
     def test_every_offered_code_passes_its_check(self):
         for typ in cat.TYPES:
@@ -274,10 +277,25 @@ class Codes(unittest.TestCase):
                 self.assertEqual(got[0], f'{typ}{m}' if m in SIZES[base(typ)] else None, f'{typ}{m}')
 
     def test_the_thread_is_stated_as_printed(self):
-        for code, thread, screw in (('BNG12', 'M12 x 1.75', 'M4'), ('BNR12', 'M12 x 1.0', 'M4'), ('BNRC50', 'M50 x 1.5', 'M6'), ('BNCMS8', 'M8 x 1.25', 'M3')):
+        for code, thread, screw in (('BNG12', 'M12 x 1.75', 'M4'), ('BNR12', 'M12 x 1.0', 'M4'), ('BNRC50', 'M50 x 1.5', 'M6'), ('BNCMS8', 'M8 x 1.25', 'M3'),
+                                    ('BNSC12', 'M12 x 1.0', 'M4'), ('BNSCC6', 'M6 x 0.75', 'M3'), ('BNSCS25', 'M25 x 1.5', 'M5')):
             props = reply(code)['properties']
             self.assertEqual((props['main_thread'], props['set_screw_thread']), (thread, screw))
             self.assertEqual(GEN.parse(code).thread, thread)
+
+    def test_the_thermal_refined_hexagon_nut(self):
+        """BNSCC: a dash at M5, where the other two fine types have a dot; no coarse type to name; its groove is stated as left out."""
+        listed = 'is not listed for BNSCC (2019 US catalog p.1063); listed: 6, 8, 10, 12, 15, 20, 25, 30'
+        self.assertEqual([self.same(f'{t}5')[0] for t in ('BNSC', 'BNSCC', 'BNSCS')], ['BNSC5', None, 'BNSCS5'])
+        for m in (5, 16, 24):
+            self.assertEqual(self.same(f'BNSCC{m}'), (None, f'BNSCC{m}: size {m} {listed}'))
+        self.assertEqual(self.same('BNSC-C6'), (None, 'BNSC-C6: did you mean BNSCC6?'))
+        self.assertIn('identification groove', reply('BNSCC12')['properties']['description'])
+        self.assertNotIn('identification groove', reply('BNSC12')['properties']['description'])
+
+    def test_a_coarse_and_a_fine_hexagon_nut_have_the_same_shape(self):
+        for m in (5, 12, 30):
+            self.assertEqual(measured(f'BNCM{m}'), measured(f'BNSC{m}'))
 
     def test_one_spelling_per_part(self):
         for code in ('BNR12', 'bnr12', 'BNR-12', 'BNR 12'):
@@ -287,12 +305,14 @@ class Codes(unittest.TestCase):
         page = '(2019 US catalog p.1063)'
         for code, message in (('BNGC15', f'BNGC15: M15 is printed with a fine thread only {page}; did you mean BNRC15?'),
                               ('BNRS16', f'BNRS16: M16 is printed with a coarse thread only {page}; did you mean BNGS16?'),
-                              ('BNCMS25', f'BNCMS25: M25 is printed with a fine thread only {page}; its code is BNSCS25, which is not modeled'),
+                              ('BNCMS25', f'BNCMS25: M25 is printed with a fine thread only {page}; did you mean BNSCS25?'),
+                              ('BNSC16', f'BNSC16: M16 is printed with a coarse thread only {page}; did you mean BNCM16?'),
+                              ('BNSC-C8', 'BNSC-C8: did you mean BNSCC8?'), ('BNSC-M8', 'BNSCM8: did you mean BNSC8?'),
                               ('BNG-M12', 'BNGM12: did you mean BNG12?'), ('BNG-S12', 'BNG-S12: did you mean BNGS12?')):
             self.assertEqual(self.same(code), (None, message))
 
-    def test_the_other_hexagonal_nuts_are_not_modeled(self):
-        self.assertEqual(set(cat.NOT_MODELED), {'BNSC', 'BNSCC', 'BNSCS', 'BNBM', 'BNBMS', 'BNBS', 'BNBSC', 'BNBSS'})
+    def test_the_clamping_screw_nuts_are_not_modeled(self):
+        self.assertEqual(set(cat.NOT_MODELED), {'BNBM', 'BNBMS', 'BNBS', 'BNBSC', 'BNBSS'})
         for typ in cat.NOT_MODELED:
             self.assertIn('are not modeled', self.same(typ + '12')[1])
 
@@ -327,7 +347,7 @@ class Codes(unittest.TestCase):
                 self.assertEqual(hits, want, f'{typ}{m}')
 
     def test_the_registry_gives_the_codes_to_this_generator(self):
-        for code in ('BNG3', 'BNR12', 'BNRC50', 'BNCMS30'):
+        for code in ('BNG3', 'BNR12', 'BNRC50', 'BNCMS30', 'BNSC5', 'BNSCC25'):
             self.assertEqual(registry.find(code).id, ID)
 
 
@@ -345,7 +365,7 @@ class Package(unittest.TestCase):
 
     def test_proof_dimensions_are_the_printed_ones(self):
         proof = GEN.module('proof')
-        for code, across in (('BNR12', 22), ('BNCM12', 24)):
+        for code, across in (('BNR12', 22), ('BNCM12', 24), ('BNSC25', 41)):
             box = measured(code)[0]['bodies'][0]['bbox']
             for row in proof.dimensions(code, None, None, {'properties': {'bodies': [{'bbox': box}]}}):
                 self.assertAlmostEqual(row['ours'], row['printed'], 6, row['item'])
