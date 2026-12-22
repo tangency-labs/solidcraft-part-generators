@@ -1,6 +1,6 @@
 # MISUMI US shaft collars
 
-`misumi.scs.collar` 0.1.0 inserts slit standard, split standard, two- and
+`misumi.scs.collar` 0.1.1 inserts slit standard, split standard, two- and
 three-hole counterbored mounting, two-hole through mounting, and bearing fixing
 shoulder collars. Sources: MISUMI FA catalog 2019 US, pages 332, 334, 337,
 338 and 347. Status: needs review. Not made, endorsed or checked by MISUMI.
@@ -54,3 +54,9 @@ The three-hole drawing dimensions Z only on the 2-Hole Type; three-hole Z is a d
 The table check compares 2,234 of 2,550 cells in the mapped columns of all five dimension
 tables with the catalog PDFs and reports no findings. [The cells it does not compare](TABLE-CHECK-NOTES.md) are listed,
 and two cells are exempt as a cited misprint (`data/conflicts.csv`).
+
+Version 0.1.1 corrects how codes are read; no printed ordering code changes. The hyphen before the width is required, as printed
+(SolidCraft read `SCSG68` as `SCSG6-8`, which the checker refused); a code without it is refused with the code it stands for
+(`SCSG68: did you mean SCSG6-8?`). A refused size now lists the widths its catalog page prints, in
+the same words from SolidCraft and the checker, and a code such as `SCSG12-999` is answered by the counterbored collar (p.337), not by
+the slit one.

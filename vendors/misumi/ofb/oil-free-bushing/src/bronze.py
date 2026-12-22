@@ -19,7 +19,7 @@ def catalogue(code):
     from .refusals import refuse_economy
     normal = code.strip().upper()
     refuse_economy(normal)
-    match = re.fullmatch(r'(SHBZ|SHBR|SHFZ|MPGZ)([1-9][0-9]*)-([1-9][0-9]*)', normal)
+    match = re.fullmatch(r'(SHBZ|SHBR|SHFZ|MPGZ)([0-9][0-9A-Z]*)-([1-9][0-9]*)', normal)
     page = '446' if normal.startswith('MPGZ') else '449'
     if not match:
         raise ValueError('expected SHBZ, SHBR, SHFZ or MPGZ<size>-<L>; no alterations listed on 2019 US p.' + page)

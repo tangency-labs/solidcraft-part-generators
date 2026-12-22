@@ -1,4 +1,7 @@
 """US p.446 MPGZ fits and ordering, independent of native design tables."""
+import csv
+import re
+import tomllib
 import unittest
 from runtime import registry
 
@@ -32,6 +35,19 @@ class CopperShoulder(unittest.TestCase):
                     self.assertEqual(rows[label]['page'], '446')
             self.assertEqual(rows['bore outlet radius']['view'], 'section view')
             self.assertEqual(rows['detail A radius']['view'], 'detail A')
+
+    def test_source_note_claims_only_the_end_details_on_record(self):
+        gen = registry.find('MPGZ6-10')
+        with (gen.dir / 'sources.toml').open('rb') as stream:
+            source = next(s for s in tomllib.load(stream)['source'] if s['id'] == 'S446')
+        with (gen.dir / 'data/copper-shoulder-end-details.csv').open(newline='') as stream:
+            recorded = {row['type'] for row in csv.DictReader(stream)}
+        sentences = [s for s in source['notes'].split('. ') if 'copper-shoulder-end-details.csv' in s]
+        self.assertTrue(sentences)
+        for sentence in sentences:
+            self.assertEqual(set(re.findall(r'\bMP[A-Z]+Z\b', sentence)), recorded)
+        # MPGZ and MPKZ end details are modeled and measured, not declared gaps.
+        self.assertNotIn('gap', source['notes'].lower())
 
     def test_invalid_sizes_lengths_and_alterations(self):
         gen = registry.find('MPGZ6-10')

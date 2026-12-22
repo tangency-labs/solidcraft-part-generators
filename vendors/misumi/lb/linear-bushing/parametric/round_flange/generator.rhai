@@ -6,7 +6,7 @@ fn resolve(fields) {
         refuse("invalid", "ordering rule: shaft size must appear in the page 379 single flange table");
     }
     let grease = "NONE";
-    if fields.grease != () { grease = fields.grease.to_upper(); }
+    if fields.grease_code != () { grease = fields.grease_code.to_upper(); }
     let pn = typ + size;
     if grease != "NONE" { pn += grease; }
     let material = "52100 Bearing Steel";
@@ -14,4 +14,8 @@ fn resolve(fields) {
     let desc = "MISUMI US 2019 catalog p.379. Round flange with four counterbored mounting holes; internal components and undimensioned rounds omitted. Not made, endorsed or checked by MISUMI.";
     #{ configuration: key.to_string(), parameters: #{part_type: typ, size: size, grease: grease}, properties: #{part_number: pn, material: material, grease: grease, description: desc} }
 }
-fn fields(configuration, parameters) { #{part_type: parameters.part_type, size: parameters.size, grease: parameters.grease} }
+fn fields(configuration, parameters) {
+    let read = #{part_type: parameters.part_type, size: parameters.size};
+    if parameters.grease != "NONE" { read.grease_code = parameters.grease; }
+    read
+}

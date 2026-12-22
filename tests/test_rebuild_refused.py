@@ -1,0 +1,84 @@
+"""tools/rebuild-check --refused-now, with a stand-in for SolidCraft: it must fail for each way a saved design could break."""
+import contextlib
+import importlib.machinery
+import importlib.util
+import io
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+LOADER = importlib.machinery.SourceFileLoader('rebuild_check', str(ROOT / 'tools/rebuild-check'))
+SPEC = importlib.util.spec_from_loader('rebuild_check', LOADER)
+rebuild = importlib.util.module_from_spec(SPEC)
+sys.dont_write_bytecode, before = True, sys.dont_write_bytecode
+LOADER.exec_module(rebuild)
+sys.dont_write_bytecode = before
+DESIGN = 'vendors/misumi/hnt/nut/parametric/hnt-nut'
+
+
+def body(volume):
+    return {'volume_mm3': volume, 'bbox': {'min': [0, 0, 0], 'max': [1, 1, 1]}, 'faces': 6, 'edges': 12, 'vertices': 8}
+
+
+class Host:
+    """Follows the block's length and the held part through the commands, like SolidCraft's saved designs."""
+    def __init__(self, accepts=False, part_after_change=100.0, part_after_update=100.0, block_follows=True):
+        self.accepts, self.block_follows = accepts, block_follows
+        self.change, self.update = part_after_change, part_after_update
+        self.length, self.part = 20, 100.0
+
+    def run(self, commands, design=None, save=None):
+        out = []
+        for command in commands:
+            name, params = command['command'], command['params']
+            if name == 'generator.parse':
+                out.append({'ok': True} if self.accepts else {'ok': False, 'message': 'did you mean HNTT6-6?'})
+                continue
+            if name == 'component.update_links':
+                self.part = self.update
+            if name == 'parameters.change':
+                if self.block_follows:
+                    self.length = int(params['expression'].split()[0])
+                if self.part == 100.0:
+                    self.part = self.change
+            out.append({})
+        return out
+
+    def measure(self, design):
+        return {'Nut': body(self.part), rebuild.OWN: body(self.length * 100.0)}
+
+
+class RefusedNow(unittest.TestCase):
+    def check(self, host, *more):
+        argv = ['rebuild-check', str(ROOT / DESIGN), '--old-ref', 'HEAD', '--code', 'HNTT66', '--refused-now', *more]
+        text = io.StringIO()
+        with mock.patch.object(sys, 'argv', argv), mock.patch.object(rebuild, 'run', host.run), \
+             mock.patch.object(rebuild, 'measure', host.measure), mock.patch.object(rebuild, 'old_design'), \
+             mock.patch.object(rebuild.model, 'build_design'), contextlib.redirect_stdout(text), contextlib.redirect_stderr(text):
+            rebuild.main()
+        return text.getvalue()
+
+    def test_an_unchanged_part_and_a_refusal_pass(self):
+        self.assertIn('new input is refused: did you mean HNTT6-6?', self.check(Host()))
+
+    def test_a_code_that_is_still_accepted_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'still accepted'):
+            self.check(Host(accepts=True))
+
+    def test_a_part_that_changes_with_another_feature_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'changed: Nut: volume'):
+            self.check(Host(part_after_change=90.0))
+
+    def test_a_part_that_changes_on_update_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'updated: Nut: volume'):
+            self.check(Host(part_after_update=90.0))
+
+    def test_an_own_feature_that_does_not_follow_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'expected 3500.0 for 35 mm'):
+            self.check(Host(block_follows=False))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -18,7 +18,9 @@ from runtime.table import read_csv, num
 DATA = Path(__file__).resolve().parent.parent / "data"
 SHAFTS = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "shafts.csv")}
 TYPES = {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / "types.csv")}
-CODE = re.compile(r"^(" + "|".join(sorted(TYPES, key=len, reverse=True)) + r")(\d+)-(\d+)(?:-FC(\d+)-G(\d+))?$", re.I)
+CODE = re.compile(r"^(" + "|".join(sorted(TYPES, key=len, reverse=True)) + r")(\d+)-([1-9]\d*)(?:-FC(0|[1-9]\d*)-G(0|[1-9]\d*))?$", re.I)
+# SolidCraft's template refuses a leading zero, so this reader does too. L in 0.1 mm steps is printed (p.854) but not modeled.
+TENTHS = re.compile(r"^(?:" + "|".join(sorted(TYPES, key=len, reverse=True)) + r")5-[1-9]\d*\.\d(?:-FC(?:0|[1-9]\d*)-G(?:0|[1-9]\d*))?$", re.I)
 PAGE = 854
 
 
@@ -50,6 +52,8 @@ def parse(code: str, **opts) -> Shaft:
     if opts:
         raise ValueError("MISUMI rotary shafts have no order options")
     m = CODE.match(code.strip())
+    if not m and TENTHS.match(code.strip()):
+        raise ValueError(f"{code.strip().upper()}: lengths in 0.1 mm steps are not modeled, only whole millimeters (2019 US catalog p.{PAGE})")
     if not m:
         raise ValueError(f"MISUMI rotary shaft: invalid code {code!r}; expected e.g. SFR5-60 or SFR5-60-FC1-G20")
     typ, size, length = m[1].upper(), m[2], int(m[3])
@@ -64,7 +68,7 @@ def parse(code: str, **opts) -> Shaft:
     if fc is not None:
         text = f"{typ}{size}-{length}-FC{fc}-G{g}"
         if fc < 1:
-            raise ValueError(f"{text}: FC must be 1 mm or more (2019 US catalog p.{row['flat_page']})")
+            raise ValueError(f"{text}: FC must be 1 mm or more (this generator's own limit, to stay clear of the end chamfer; the catalog prints none)")
         if not 1 <= g <= row["g_max"]:
             raise ValueError(f"{text}: G {g} mm is outside 1 to {row['g_max']} mm (2019 US catalog p.{row['flat_page']})")
         if fc + g > length:

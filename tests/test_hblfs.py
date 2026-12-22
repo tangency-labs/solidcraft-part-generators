@@ -5,6 +5,7 @@ from pathlib import Path
 import tomllib
 
 from runtime import fieldtemplate
+from tests import rhai_reader
 from runtime.table import read_csv
 import sys
 import types
@@ -84,11 +85,10 @@ class HBLFS(unittest.TestCase):
                     else:
                         with self.assertRaises(ValueError) as checker:
                             b.parse(spelling)
-                        with self.assertRaises(ValueError) as routed:
-                            reader(spelling)
-                        self.assertEqual(str(routed.exception), str(checker.exception))
+                        refusal = str(checker.exception)       # the same words from the real generator.rhai
+                        self.assertEqual(rhai_reader.read(b.DATA.parent, spelling), (None, refusal))
                         if message:
-                            self.assertEqual(str(routed.exception), message)
+                            self.assertEqual(refusal, message)
         self.assertIsNone(templates.match("MADEUP6"))
 
     def test_templates_only_read_catalog_bracket_types(self):

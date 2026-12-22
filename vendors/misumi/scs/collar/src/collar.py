@@ -1,6 +1,7 @@
 """Independent US ordering-code selection for registered designs."""
 from dataclasses import dataclass
 import re
+from runtime import hyphen
 from . import catalog
 from .migration import refusal
 
@@ -13,6 +14,10 @@ class Collar:
 
 
 def parse(code, **opts):
+    return hyphen.parse(code, read_code)
+
+
+def read_code(code):
     code = code.strip().upper()
     message = refusal(code)
     if message:

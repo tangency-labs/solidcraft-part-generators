@@ -52,7 +52,7 @@ def reader(code):
         fc, g = int(f['fc']), int(f['g'])
         name = f'{typ}{size}-{length}-FC{fc}-G{g}'
         if fc < 1:
-            raise ValueError(f"{name}: FC must be 1 mm or more (2019 US catalog p.{row['flat_page']})")
+            raise ValueError(f"{name}: FC must be 1 mm or more (this generator's own limit, to stay clear of the end chamfer; the catalog prints none)")
         if g < 1 or g > gmax:
             raise ValueError(f"{name}: G {g} mm is outside 1 to {gmax} mm (2019 US catalog p.{row['flat_page']})")
         if fc + g > length:

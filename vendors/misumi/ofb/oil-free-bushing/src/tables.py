@@ -72,6 +72,16 @@ def flange_table(rows):
 
 
 def tables(design):
+    result = _tables(design)
+    if design[-2:] in ('-2', '-4'):
+        # The keys of the design with the other hole count: that design answers for them.
+        holes = '4' if design.endswith('-2') else '2'
+        result['other_hole_count.csv'] = [['key', 'holes']] + [
+            [row[0], holes] for row in _tables(design[:-1] + holes)['sizes.csv'][1:]]
+    return result
+
+
+def _tables(design):
     families = {
         'ofb-straight': ('straight-sizes.csv', ('MPBZ', 'MPBZU')),
         'ofb-bronze-straight': ('bronze-sizes.csv', ('SHBZ', 'SHBR')),

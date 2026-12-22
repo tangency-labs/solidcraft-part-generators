@@ -1,6 +1,29 @@
 // Only HNTASN8 and its bulk package (T = 6.0). HNTASN6 is in hnta-nut; no default thread is printed.
+fn threads(typ, size) { table("sizes", size, "threads").split("|") }
+fn is_sold(typ, m) {
+    let size = table("types", typ, "size");
+    if size == () { return false; }
+    let sold = threads(typ, size.to_string());
+    sold.contains(m)
+}
+fn is_digits(text) {
+    for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
+    true
+}
+fn missing_hyphen(typ, tail) {          // HNTT66: names HNTT6-6 when that is sold; always refuses
+    if is_sold(typ, tail) { refuse("invalid", `${typ}${tail}: did you mean ${typ}-${tail}?`); }
+    if table("types", typ, "size") != () && is_digits(tail) { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
+    refuse("invalid", "not an HNTASN ordering code");
+}
+fn missing_pack_hyphen(bulk, m) {     // PACKHNTT6-6: names PACK-HNTT6-6 when that is sold; always refuses
+    let typ = "PACK-" + bulk.sub_string(4);
+    if is_sold(typ, m) { refuse("invalid", `${bulk}-${m}: did you mean ${typ}-${m}?`); }
+    refuse("invalid", "not an HNTT ordering code");
+}
 fn resolve(fields) {
+    if fields.bulk != () { missing_pack_hyphen(fields.bulk.to_upper(), fields.m); }
     let typ = fields.part_type.to_upper();
+    if fields.tail != () { missing_hyphen(typ, fields.tail.to_upper()); }
     let size = table("types", typ, "size");
     if size == () { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
     size = size.to_string();  // numeric-looking cells come back as numbers
@@ -8,7 +31,7 @@ fn resolve(fields) {
     if m == () { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
     m = m.to_string();
     let found = false;
-    for value in table("sizes", size, "threads").split("|") { if value == m { found = true; } }
+    for value in threads(typ, size) { if value == m { found = true; } }
     if !found { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
     let desc = "MISUMI HNTASN8 post-assembly insertion nut (T 6.0), 2019 US catalog p.";
     desc += table("sizes", size, "page").to_string();

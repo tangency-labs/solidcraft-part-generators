@@ -35,6 +35,10 @@ local catalog PDF to write local side and isometric SVG comparisons per size.
 These projections include hidden edges and require manual review; no numerical
 isometric drawing-match guarantee is claimed. Source vectors must remain local.
 
+Version 0.1.6 requires the printed hyphen before an option: SolidCraft read `HBLFS6C` as `HBLFS6-C`, a spelling the catalog's
+part number key (2019 US pp.2736 and 2778) does not print and the checker refused. The refusal names the printed code
+(`HBLFS6C: did you mean HBLFS6-C?`).
+
 Not made, endorsed or checked by MISUMI.
 
 The HBLFS6 diagonal formerly used the printed 4.5 mm plate thickness as its

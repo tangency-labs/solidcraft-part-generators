@@ -1,6 +1,8 @@
 // Only the HNST polyamide stoppers (HNST6, HNST8). The page prints no thread for a stopper, so any "-M" is refused.
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
+    if typ.starts_with("SHNST") { refuse("not_modelled", "SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip"); }
+    if typ == "HNST5" && fields.m == () { refuse("not_modelled", "HNST5: valid type, not modeled (2019 US p.2711)"); }
     let size = table("types", typ, "size");
     if size == () { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
     size = size.to_string();  // numeric-looking cells come back as numbers

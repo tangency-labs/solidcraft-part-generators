@@ -1,6 +1,6 @@
 id = "misumi.ofb.oil-free-bushing"
 name = "MISUMI US oil-free bushings"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "SHBZ10-12"

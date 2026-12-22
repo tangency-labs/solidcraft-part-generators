@@ -34,7 +34,9 @@ def parse(code, **opts):
     if not match:
         raise ValueError('not an HNST ordering code')
     typ, m = match.groups()
-    # The page prints no thread for a stopper: any "-M" is refused, and no size other than 6 and 8 is sold.
+    if typ == 'HNST5' and m is None:
+        raise ValueError('HNST5: valid type, not modeled (2019 US p.2711)')
+    # The pages print no thread for a stopper: any "-M" is refused, and only the sizes 5, 6 and 8 are printed.
     if typ not in TYPES or m is not None:
         raise ValueError(REFUSAL)
     return Stopper(code, typ, TYPES[typ]['size'])

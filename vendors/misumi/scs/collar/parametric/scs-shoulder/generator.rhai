@@ -1,18 +1,54 @@
 // Registered ; omitted features are declared in the root manifest.
+// "SCS" also starts the longer type names (SCSG, SCSM, SCD ...): the digits class of a text field is not enforced when a code is read, so what is
+// not a plain number is refused with SolidCraft's own no-match text and the design that owns the type gives the reason.
+fn plain_number(text) {
+    if text.starts_with("0") { return false; }
+    for c in text.split("") {
+        if c != "" && !("0123456789".contains(c)) { return false; }
+    }
+    true
+}
+fn is_sold(typ, bore, width) {
+    if width.starts_with("0") { return false; }
+    let key = bore + "-" + width;
+    key += if typ.ends_with("LS") { "-long" } else { "-short" };
+    let types = table("sizes", key, "types");
+    if types == () { return false; }
+    let sold = types.split("|");
+    sold.contains(typ)
+}
+fn missing_hyphen(typ, joined) {     // SCSG68: names SCSG6-8, or every code it can stand for; always refuses
+    if !plain_number(joined) { refuse("invalid", "`" + typ + joined + "` is not a MISUMI two-hole bearing fixing collar ordering code"); }
+    let names = ""; let last = "";
+    for i in 1..joined.len() {
+        let bore = joined.sub_string(0, i); let width = joined.sub_string(i);
+        if !is_sold(typ, bore, width) { continue; }
+        if last != "" { names += if names == "" { last } else { ", " + last }; }
+        last = `${typ}${bore}-${width}`;
+    }
+    if last == "" { refuse("invalid", "`" + typ + joined + "` is not a MISUMI two-hole bearing fixing collar ordering code"); }
+    if names != "" { names += " or "; }
+    refuse("invalid", `${typ}${joined}: did you mean ${names}${last}?`);
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
-    let key = fields.bore.to_string() + "-" + fields.width_code.to_string();
-    let length = "short";
-    if typ.ends_with("LS") { length = "long"; }
-    let ordering_code = typ + key;
-    key += "-" + length;
-    let types = table("sizes", key, "types");
-    if types == () {
-        refuse("invalid", "D and Ds must be listed in 2019 US p.347");
+    if fields.joined != () { missing_hyphen(typ, fields.joined.to_upper()); }
+    let bore = fields.bore.to_string();
+    let width = fields.width_code.to_string();
+    if !plain_number(bore) || !plain_number(width) {
+        refuse("invalid", "`" + typ + bore + "-" + width + "` is not a MISUMI two-hole bearing fixing collar ordering code");
     }
-    let allowed = types.to_string().split("|");
-    if !allowed.contains(typ) {
-        refuse("invalid", "type unavailable for this D and Ds in 2019 US p.347");
+    let key = bore + "-" + width;
+    let widths = table("widths", bore, "widths");
+    if widths == () { refuse("invalid", "D must be listed in the 2019 US p.347 table"); }
+    if !(widths.to_string().split(", ").contains(width)) {
+        refuse("invalid", "Ds must be one of " + widths.to_string() + " for D" + bore + " (2019 US p.347)");
+    }
+    let ordering_code = typ + key;
+    key += if typ.ends_with("LS") { "-long" } else { "-short" };
+    let types = table("sizes", key, "types");
+    if types == () || !(types.to_string().split("|").contains(typ)) {
+        refuse("invalid", typ + " unavailable in p.347 availability columns");
     }
     let params = #{ part_type: typ, bore: fields.bore.to_string(), width_code: fields.width_code.to_string() };
     let props = #{ part_number: ordering_code, description: "bearing fixing slit collar: clamp thread, printed edge chamfers modeled. Bore and shoulder use midpoints of printed deviations. Not verified by MISUMI." };

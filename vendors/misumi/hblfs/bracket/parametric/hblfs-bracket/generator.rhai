@@ -1,10 +1,32 @@
 // US catalogue availability; all sold finishes use the same casting.
+fn offered(typ, size, options) {       // the options as one text: C, SET, C-SET
+    let alts = options.split("-");
+    if alts[0] == "C" { alts.remove(0); }
+    if alts.len() == 0 { return true; }
+    let finishes = table("accessories", size.to_string() + "-" + alts[0], "finishes");
+    alts.len() == 1 && finishes != () && !(typ == "HBLFSB6" && finishes == "plain")
+}
+fn suggest(code, meant) { refuse("invalid", code + ": did you mean " + meant + "?"); }
+fn missing_hyphen(typ, size, tail) {   // HBLFS6C: names HBLFS6-C when that is sold; always refuses
+    if offered(typ, size, tail) { suggest(typ + tail, typ + "-" + tail); }
+    for c in tail.split("-")[0].split("") {
+        if c != "" && !("0123456789".contains(c)) { refuse("invalid", "not an HBLFS6 or HBLFS8 ordering code"); }
+    }
+    refuse("invalid", "not sold on MISUMI US (2019 US catalog)");
+}
+fn joined_options(typ, size, options) { // HBLFS6-CSET: names HBLFS6-C-SET
+    for i in 1..options.len() {
+        let split = options.sub_string(0, i) + "-" + options.sub_string(i);
+        if offered(typ, size, split) { suggest(typ + "-" + options, typ + "-" + split); }
+    }
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = table("types", typ, "size");
     if size == () {
         refuse("invalid", "not an HBLFS6 or HBLFS8 ordering code");
     }
+    if fields.tail != () { missing_hyphen(typ, size, fields.tail.to_upper()); }
     let alts = [];
     if fields.alts != () { alts = fields.alts.to_upper().split("-"); }
     if alts.len() > 0 && alts[0] == "C" { alts.remove(0); }
@@ -12,6 +34,7 @@ fn resolve(fields) {
         let key = size.to_string() + "-" + alts[0];
         let finishes = table("accessories", key, "finishes");
         if alts.len() != 1 || finishes == () {
+            joined_options(typ, size, fields.alts.to_upper());
             refuse("invalid", "not sold on MISUMI US (2019 US catalog)");
         }
         if typ == "HBLFSB6" && finishes == "plain" {

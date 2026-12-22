@@ -4,6 +4,8 @@ import re
 
 from .migration import DATA, refusal
 
+PARENTHESIZED = 'CONFLICT: parenthesized alternatives need material applicability review (p.332)'
+
 
 def _rows(name):
     with (DATA / (name + '.csv')).open(newline='', encoding='utf-8') as stream:
@@ -171,7 +173,7 @@ def slit_selection(code):
     if typ not in row['types'].split('|'):
         raise ValueError('type unavailable for this D and B in 2019 US p.332')
     if any('/' in row[k] for k in ('D1', 'M', 'd', 'R', 'X', 'Y')):
-        raise ValueError('CONFLICT: parenthesized alternatives need material applicability review (p.332)')
+        raise ValueError(PARENTHESIZED)
     return dict(row, type=typ)
 
 

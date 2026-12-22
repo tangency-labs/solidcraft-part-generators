@@ -3,6 +3,7 @@ import csv
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from runtime import hyphen
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 SERIES = DATA.parents[2] / 'hfs/extrusion/data/series-common.csv'
@@ -38,6 +39,10 @@ class Nut:
 
 
 def parse(code, **opts):
+    return hyphen.parse(code, read_code)
+
+
+def read_code(code):
     code = code.strip().upper()
     # Version 0.3.0 designs, each with its own geometry: exactly one reader (and one checker module) takes each code.
     if re.match(r'(?:PACK-)?(?:HNTU|SHNTU)', code):
@@ -57,6 +62,10 @@ def parse(code, **opts):
     if code.startswith('SHNST'):
         # Drawn as one isometric sheet clip with three overall sizes and no section: not modelled (LANE-NOTES, README).
         raise ValueError('SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip')
+    match = re.fullmatch(r'((?:HNTTV|(?:PACK-)?HNTTSN)([568]))(?:-[0-9]+)?', code)
+    if match:
+        page = {'5': '2710', '6': '2756', '8': '2796'}[match[2]]
+        raise ValueError(f'{match[1]}: valid type, not modeled (2019 US p.{page})')
     if re.match(r'(?:PACK-)?HNTA', code):
         from .hnta import parse as parse_hnta
         return parse_hnta(code)

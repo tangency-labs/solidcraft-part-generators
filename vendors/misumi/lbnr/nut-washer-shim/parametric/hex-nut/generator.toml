@@ -6,7 +6,7 @@ model = "hex-nut.sc"
 
 [parameters]
 part_type = { type = "choice", values = ["LBNR", "SLBNR", "KNTR", "SKNTR"] }
-size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9.]" }
 
 [[template]]
 pattern = '{part_type}{size_code}'
