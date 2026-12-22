@@ -9,6 +9,6 @@ body_top_w,0.779,x W/2,S104,104,measured
 body_bot_w,0.675,x W/2,S104,104,measured
 nipple_ratio,0.261,x WR,S103,103,measured
 side_port_d,1.5,mm,S103,103,measured
-port_depth,1,mm,S103,103,measured
-pocket_ratio,1.5,x hole,S104,104,measured
-block_gap,5,mm,S103,103,measured
+port_depth,1,mm,S103,103,approximate
+pocket_ratio,1.5,x hole,S104,104,approximate
+block_gap,5,mm,S103,103,approximate

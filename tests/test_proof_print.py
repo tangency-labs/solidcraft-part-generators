@@ -36,7 +36,7 @@ def synthetic(out):
 class ProofPrintTest(unittest.TestCase):
     def setUp(self):
         (ROOT / '.lane').mkdir(exist_ok=True)
-        self.tmp = tempfile.TemporaryDirectory(dir=ROOT / '.lane')
+        self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.out = Path(self.tmp.name)
         self.path = synthetic(self.out)

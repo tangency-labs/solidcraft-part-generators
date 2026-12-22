@@ -236,6 +236,8 @@ Most parts after the first are a new row in a design that already exists. The de
 
 ## 4. Write the code reader and the checker
 
+- **First, a second reading:** someone other than the author of the recipe lists, from the page alone, the feature every printed
+  letter ends at. The checker follows that list, not the recipe (`docs/review.md`, "Letters and features").
 - **Code reader** (`generator.toml` + `generator.rhai`): the template of the ordering code, the parameters it sets, the row it
   picks. Every code the catalog sells but the design doesn't model is **refused with a message** ("valid type, but not
   modelled"), never built as the wrong part, and every code the catalog does **not** sell (a type not listed for that

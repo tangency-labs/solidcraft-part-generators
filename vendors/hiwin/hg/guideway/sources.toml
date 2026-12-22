@@ -161,7 +161,7 @@ source = ["S7"]
 source_text = "S7 p.38 and p.42 front views, p.42 side view (vector coordinates)"
 page = "p.38, p.42"
 status = "approximate"
-note = "drawn-only on the size 25 views (x/y scale ratio 1.000 there, half line width about 0.18 mm); scaled with W or M for other sizes; the body width locates the foot of the drawn sloped face. Appearance only, never checked"
+note = "drawn-only on the size 25 views (x/y scale ratio 1.000 there, half line width about 0.18 mm); scaled with W or M for other sizes; the 0.77 W body width is a single-step stand-in between the drawn sloped face's foot (50.5/70 W) and its upper end (56.4/70 W); the flange cut follows row 92 instead. Appearance only, never checked"
 
 [[note]]
 text = "\"Published\" = printed in a catalog table or text. Dimensions with published status are printed numbers; approximate rows are"
@@ -191,7 +191,7 @@ text = "Auxiliary datums: p.38 plan K1 runs from a mounting-hole axis to the top
 text = "Printed p.38 table (1) source audit: src/audit.py compares all 15 HGH CA/HA rows against the supplied page text, expanding shared cells explicitly. All 390 retained dimension/mass cells agree numerically, including rail dimensions and masses. Dynamic/static load ratings and rated moments are outside the geometric audit. Printed p.39 table (2) HGL also agrees across 286 retained cells (11 CA/HA rows). Printed pp.40-42 HGW tables agree across 405, 420 and 420 retained cells respectively. Printed p.43 table (6) bottom-mounted rails agree across all 56 retained dimension/mass cells; nominal threads are audited, while thread pitch is not modeled. Grammar and rail-length prose were independently re-read against pp.22-23 and p.37; supported-input conventions are distinguished from printed ordering rules. This verifies transcription only, not built geometry or mass."
 
 [[note]]
-text = "Side recess symmetry: front views on printed pp.38-42 show the recess on both sides. Both recipe cuts use the same existing approximate side_step value (row 90); no new drawn-only dimension is inferred. The printed T depth is checked independently on each side."
+text = "Side recess: the front views on printed pp.38-42 draw the recess below T on one side only, the left side of the view, where the T dimension line ends. The right side runs straight from the top chamfer to the lower chamfer (HGH/HGL) or to the flange underside (HGW). The recipe cuts the same recess on both sides with the approximate side_step value (row 90); the second cut is not drawn in the catalog. At size 25 it takes 0.305 mm (HGH/HGL) or 0.697 mm (HGW) off the right face below T."
 
 [[dimension]]
 id = 91
@@ -217,7 +217,7 @@ note = "Drawn, not printed: slope rises 14.917 page points for 3.997 page points
 text = "Steel corner readings: data/profile.csv block-HGH25A, block-HGL25A and block-HGW25A/B/C rows record the short outer diagonal vectors from printed pp.38-42 end views, scaled with printed size-25 W and H-H1. Reading accuracy is half the 0.5 pt stroke. These are drawn-only, not printed dimensions. The recipe scales the p.38 corner leg by W for square blocks and the p.40 corner leg by W for flange blocks; other sizes borrow those size-25 details. Existing flange underside cuts retain their own drawn transitions."
 
 [[note]]
-text = "Top recess readings: data/profile.csv block-top-recess records printed p.38 size-25 visible strokes at Y=5..13 mm and Z=39.5 mm, 0.5 mm below printed H=40 mm. Half-stroke uncertainty is 0.181289 mm. These are drawn-only, not printed dimensions. The square steel profile scales lateral positions by B/35 to retain screw lands on every size, and recess depth by W/48. The channel retains the specified 0.3 mm offset; its residual against the seal drawing is not a printed-dimension conflict or an outline pass."
+text = "Top recess readings: data/profile.csv block-top-recess records printed p.38 size-25 visible strokes: the recess floor runs over Y=5..13 mm at Z=39.5 mm, 0.5 mm below printed H=40 mm, and its walls slope at 45 degrees to Y=4.5 and 13.5 mm at the top face. The recipe draws the walls vertical at Y=5 and 13 mm. Half-stroke uncertainty is 0.181289 mm. These are drawn-only, not printed dimensions. The square steel profile scales lateral positions by B/35 to retain screw lands on every size, and recess depth by W/48. The channel retains the specified 0.3 mm offset; its residual against the seal drawing is not a printed-dimension conflict or an outline pass."
 
 [[dimension]]
 id = 93

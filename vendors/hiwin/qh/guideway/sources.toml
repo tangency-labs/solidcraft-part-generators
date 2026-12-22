@@ -8280,24 +8280,24 @@ id = 1028
 key = "drawn-port_depth"
 source = ["S103"]
 page = "103"
-status = "measured"
-item = "drawn.csv: port_depth = 1 mm; drawn-only, top lubrication port depth; appearance only"
+status = "approximate"
+item = "drawn.csv: port_depth = 1 mm; approximate, top lubrication port depth; not drawn; appearance only"
 
 [[dimension]]
 id = 1029
 key = "drawn-pocket_ratio"
 source = ["S104"]
 page = "104"
-status = "measured"
-item = "drawn.csv: pocket_ratio = 1.5 x hole; drawn-only, underside relief diameter below a flange hole; appearance only"
+status = "approximate"
+item = "drawn.csv: pocket_ratio = 1.5 x hole; approximate, underside relief diameter below a flange hole; p.105 draws a slot 8.6 mm wide that reaches 5.1 mm inward from the axis of the 7 mm hole; appearance only"
 
 [[dimension]]
 id = 1030
 key = "drawn-block_gap"
 source = ["S103"]
 page = "103"
-status = "measured"
-item = "drawn.csv: block_gap = 5 mm; drawn-only, display gap between blocks; not a catalog dimension"
+status = "approximate"
+item = "drawn.csv: block_gap = 5 mm; approximate, display gap between blocks; not a catalog dimension"
 
 [[dimension]]
 id = 1031

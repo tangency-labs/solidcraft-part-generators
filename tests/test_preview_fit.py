@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PreviewFit(unittest.TestCase):
     def setUp(self):
-        self.scratch = tempfile.TemporaryDirectory(dir=ROOT / '.lane')
+        self.scratch = tempfile.TemporaryDirectory()
         self.addCleanup(self.scratch.cleanup)
         self.path = Path(self.scratch.name) / 'preview.png'
 

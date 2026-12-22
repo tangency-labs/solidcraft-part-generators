@@ -20,10 +20,10 @@ this register does not supply replacement values.
 | Block K2, H3 | Side-view port axes to steel end and top, both ends | Same block tables |
 | Block G, H2 | Fitting envelope to cap end and steel top | Same block tables |
 | EGH M×l | Nominal mounting diameter and every blind-hole depth l | p.57 table (1); data/egh.csv |
-| EGW-A M, T | Nominal mounting diameter and every blind-hole depth T | p.58 table (2); data/egw.csv |
+| EGW-A M, T1 | Nominal mounting diameter and every thread depth, from the top face through the flange to T1 | p.58 table (2) and drawing; data/egw.csv |
 | EGW-B clearance diameter | Every through mounting diameter | p.59 table (3); data/egw.csv |
 | EGH T | Declared GAP: profile feature omitted | p.57 table (1); data/egh.csv |
-| EGW-B T | Declared GAP: feature omitted | pp.58–59 tables (2)–(3); data/egw.csv |
+| EGW T | Declared GAP: side-face ledge omitted | pp.58–59 tables (2)–(3); data/egw.csv |
 | Block kg, rail kg/m | Declared GAP: no supported density/complete material volume | Weight columns pp.57–59; data/masses.csv |
 
 End-cap port axes establish printed positioning datums. Port diameters and

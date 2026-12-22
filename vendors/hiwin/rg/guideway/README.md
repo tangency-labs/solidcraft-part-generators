@@ -1,9 +1,9 @@
 # HIWIN RG roller type linear guideway
 
-`hiwin.rg.guideway` 0.1.2 builds catalog envelope models of RGR rails,
+`hiwin.rg.guideway` 0.1.3 builds catalog envelope models of RGR rails,
 RGH-CA/HA square blocks and RGW-CC/HC flange blocks, alone or on a rail.
 Source: HIWIN Linear Guideway G99TE24-2410 (2024), pp.152-168.
-Status: needs review. Not made, endorsed or checked by HIWIN.
+Status: independent AI re-read of every dimension row, not reviewed by a person. Not made, endorsed or checked by HIWIN.
 
 ## Coverage
 
