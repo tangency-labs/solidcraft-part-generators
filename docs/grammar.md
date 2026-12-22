@@ -166,3 +166,15 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.fxhc.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-MA<size>[-YKC][-WSC][-APC]`, `MSC<size>` in place of `MA<size>` for fine thread, for example `FXHC15-20-F22-MSC15-APC`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | FXHC, PFXHC, SFXHC (standard), FXJC, PFXJC, SFXJC (stepped), LXHC, PLXHC, SLXHC (hex) | pp.930-931 |
+| No. | the rows of the type's table; a dash in a type's column is refused | pp.930-931 |
+| Y, F | 1 mm steps within the range of the row, and Y + F at least the Table 1 value of the tapped hole | pp.930-931 |
+| size | the sizes of the row; 15 and 25 are fine thread only (MSC); no fine thread 16 or 24 | pp.930-931 |
+| options | YKC, WSC (not hex), APC, each once | p.931 |

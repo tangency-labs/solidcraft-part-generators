@@ -52,7 +52,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.scs.collar', 'SCSG10-12', 'SCSG1012'),
                 ('misumi.hfs.extrusion', 'HFS5-2020-800', 'HFS52020-800'),
                 ('misumi.hfs.extrusion', 'HFS5-2020-800-LTP', 'HFS5-2020-800LTP'),
-                ('misumi.hfs.extrusion', 'HFS6-3030-500', 'HFS63030-500')):
+                ('misumi.hfs.extrusion', 'HFS6-3030-500', 'HFS63030-500'),
+                ('misumi.fxhc.cantilever-shaft', 'FXHC12-20-F30-MA8', 'FXHC12-20F30-MA8')):
             with self.subTest(code=loose):
                 self.assertTrue(designs(generator, printed))
                 GENERATORS[generator].parse(printed)
