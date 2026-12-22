@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
-reviewer = "Independent catalog AI reviewer"
+reviewer = "Second independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "838cc69074c144832f1f8658e2fc40be650adb19"
-sources_hash = "sha256:1a7933ff8eee46ee00a19787b8d8e6c00d31378661c3b13fc2bdaede96a85fd8"
-method = "Rendered p.400 (_001) and pp.374-375 (sha256 equal to sources.toml), enlarged the end and side views, the size table and p.401, and followed every extension line and leader before reading data/, the generator or the writer's text. A script compared my transcription of all 13 size rows (273 cells) with data/sizes.csv and computed the walls around the bushing seat; read the recipe, the readers and src/check.py. No geometry was built."
+commit = "67960d2921ea5596351468a45188f546d71f71dc"
+sources_hash = "sha256:8306da0f494068509781db220929e29654c153e354502b7fa33539ec27d9d12c"
+method = "First reading at 838cc690 (rows 1-14). Second reading by another reader, only of what changed since 9114b771: rendered p.400 (_001) and p.375, sha256 equal to sources.toml, before reading data/ or the writer's text; read the Part Number column of the p.375 single table and the M, d, ell, h and H1 cells with their merged spans, then ran the recipe by calculation for all 50 offered codes against that transcription. No geometry was built."
 
 [[row]]
 id = 1
@@ -24,7 +24,7 @@ note = "W/2 from the left side face (1.6 finish) to the axis; N from the other W
 [[row]]
 id = 4
 verdict = "agree"
-note = "Each hole: countersink, thread M from the top face to ell, then a bore of the thread's inner diameter (d) to the H1 face with a countersink there. 4-M and 4-d, or 6-M and 6-d. Recipe and checker agree."
+note = "Every hole goes through: thread M from the top face to ell, then d (a little over the thread's inner diameter) to the H1 face. Per dr: 6, 8 M4/3.4/8; 10-16 M5/4.3/12; 20 M6/5.2/12; 25-35 M8/7/18; 40, 50 M10/8.7/25. The recipe's thread length and tap drill are ell deep and the d drill runs from ell past the H1 face on all 50 codes; 4 threads, 6 on the Long type."
 
 [[row]]
 id = 5
@@ -63,8 +63,8 @@ note = "p.400 type table agrees: LMU, LMUF, SLMU, SLMUS singles, aluminum alloy,
 
 [[row]]
 id = 12
-verdict = "disagree"
-note = "DISAGREE for dr 35, 40 and 50 of LHBBWF, SLHBBW and SLHBBWF (9 codes): p.400 names LMUF, SLMU and SLMUS of p.375 as their bushings, and p.375 lists those only for dr 3 to 30 (35 to 50 are LMU and LMUM only). These codes should be refused or the gap shown by another page. The other 50 codes agree; the dr 5 refusal holds (d and ell are printed as dashes)."
+verdict = "agree"
+note = "p.375 single table: LMU-N, LMU, LMUF-N, LMUF, LMUR, LMUM, LMUMF, SLMU and SLMUS cover dr up to 30; 35, 40 and 50 list only LMU and LMUM. LHBBWF, SLHBBW and SLHBBWF at dr 35, 40 and 50 (9 codes) are refused, LHBBW is offered there; 50 codes are accepted. The dr 5 refusal holds (d and ell are dashes)."
 
 [[row]]
 id = 13
