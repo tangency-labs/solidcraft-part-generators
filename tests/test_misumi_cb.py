@@ -91,6 +91,18 @@ class PrintedValues(unittest.TestCase):
             self.assertEqual((row['A_min'], row['A_max'], row['E'], row['B']), values, key)
         self.assertEqual({k for k, r in cat.SCREWS.items() if r['E_kind'] == 'max'}, {'SFB3', 'SFB4', 'SFB5', 'PACKSFB2'})
 
+    def test_sources_name_the_letters_as_drawn(self):
+        """p.2378, 2388, 2389 and 2390 draw E as the head height and B as the hex socket across flats."""
+        import tomllib
+        items = {d['id']: d['item'] for d in tomllib.loads((GEN / 'sources.toml').read_text())['dimension']}
+        for key in (1, 4, 7, 10):
+            self.assertIn('head height E', items[key])
+            self.assertIn('hex socket width across flats B', items[key])
+
+    def test_strength_class_has_its_printed_range(self):
+        """p.2378 prints strength class 12.9 for M3 to M12 only, so CB2 must not state a plain 12.9."""
+        self.assertEqual(cat.parse('CB2-8').strength_class, '12.9 (M3 to M12)')
+
     def test_length_lists(self):
         lengths = lambda key: [int(x) for x in cat.SCREWS[key]['lengths'].split('|')]
         self.assertEqual(lengths('CB2'), [4, 5, 8, 10, 12, 15])

@@ -3,6 +3,12 @@
 Version 0.1.0: hexagon socket head, button head and flat head cap screws from MISUMI's 2019 US catalog, as used in Voron
 printers. Every data row in `data/` cites its source in `sources.toml`. No MISUMI CAD or images are included.
 
+## Known defect
+
+The head height and the hex socket are swapped in every code. The catalog drawings letter the head height E and the socket width across flats B; the model uses B as the head height and E as the socket (CB3-12 has a 2.5 mm head and a 3 mm socket; the catalog prints 3 and 2.5).
+Every code is affected until the three recipes and `src/check.py` are corrected; `review.toml` has the details.
+The text below that calls B the head height and E the socket describes the model, not the catalog.
+
 ## Codes
 
 `<type><M>-<L>`: the type, the thread size M in millimeters, a hyphen and the length L in millimeters under the head
@@ -59,5 +65,8 @@ catalog is the newest edition MISUMI serves as a text PDF; its current product p
 - **0.1.1, changed:** a length with a leading zero (`CB3-012`) is refused by the checker as SolidCraft already refused it.
 - **0.1.2, changed:** a code that lacks one hyphen is refused with the code it stands for (`CB312: did you mean CB3-12?`), in the same
   words from SolidCraft and the checker. No accepted code changed.
+
+- **0.1.3, changed:** `sources.toml` names E and B as the drawings do, and the CB strength class carries the printed range (12.9 for
+  M3 to M12; the page gives no class for M2). No shape or accepted code changed.
 
 Not made, endorsed or checked by MISUMI.

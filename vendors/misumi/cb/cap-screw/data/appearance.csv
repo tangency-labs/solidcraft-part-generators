@@ -1,5 +1,5 @@
 name,applies_to,value,note,source,page,status
-socket_depth_ratio,all types,0.6,hex socket depth as a fraction of the head height; no depth is printed,S1,not printed (appearance only),approximate
+socket_depth_ratio,all types,0.6,hex socket depth as a fraction of the head height; "no depth is printed for CB, FB and SFB; for BCB p.2388 prints C, the minimum depth, which is not used",S1,not printed (appearance only),approximate
 dome_top_ratio,BCB,0.6,button head: radius of the flat top as a fraction of the head radius,S1,not printed (appearance only),approximate
 dome_rim_ratio,BCB,0.5,button head: height of the straight rim as a fraction of the head height,S1,not printed (appearance only),approximate
 flat_cone,"FB, SFB, PACK-SFB",cone to the shank,flat head: straight cone from the printed A at the top to the shank diameter at the seat; the printed 45 degree angle is not modeled,S1,not printed (appearance only),approximate

@@ -1,6 +1,6 @@
 id = "misumi.cb.cap-screw"
 name = "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws"
-version = "0.1.2"
+version = "0.1.3"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "CB3-12"
@@ -52,6 +52,7 @@ length = { min = 3, max = 95 }
 
 [guarantee]
 not_guaranteed = [
+  "Known defect: the head height and the hex socket are swapped in every code. The catalog drawings letter the head height E and the socket width across flats B; the model uses B as the head height and E as the socket (CB3-12 has a 2.5 mm head and a 3 mm socket; the catalog prints 3 and 2.5).",
   "The thread is a plain cylinder at the major diameter M: no helix, pitch, thread run-out or chamfer at the tip. The coarse pitch is printed but not modeled.",
   "The hexagon socket depth is not printed: it is 60 percent of the head height (appearance, approximate) and never dimension-checked. Socket corner rounds and the cone at its bottom are not modeled.",
   "BCB button head: the dome is a straight chamfer between a flat top (60 percent of the head radius) and a straight rim of half the head height (appearance, approximate). The printed A, B and E are checked; the printed C, d and e are not modeled.",
