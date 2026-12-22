@@ -915,7 +915,7 @@
   {
    "id": "misumi.cb.cap-screw",
    "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -947,7 +947,8 @@
     "CB",
     "FB",
     "SFB",
-    "PACK-SFB"
+    "PACK-SFB",
+    "PACKSFB"
    ],
    "valid_codes": 68,
    "matches": [
@@ -1023,7 +1024,7 @@
   {
    "id": "misumi.gbn.belt-2gt",
    "name": "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1080,7 +1081,7 @@
   {
    "id": "misumi.gpa.timing-pulley",
    "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2151,7 +2152,7 @@
   {
    "id": "misumi.lbnr.nut-washer-shim",
    "name": "MISUMI hex nuts, flat washers and shim rings",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2321,7 +2322,7 @@
   {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI US oil-free bushings",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2451,7 +2452,7 @@
   {
    "id": "misumi.sfj.shaft",
    "name": "MISUMI US precision linear shafts",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2692,7 +2693,7 @@
   {
    "id": "misumi.sfr.rotary-shaft",
    "name": "MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
