@@ -1,4 +1,4 @@
-"""tools/rebuild-check --refused-now, --moved-now and --new-shape, with a stand-in for SolidCraft: it must fail for each way a saved design
+"""tools/rebuild-check --refused-now, --moved-now, --new-shape and --corrected-now, with a stand-in for SolidCraft: it must fail for each way a saved design
 could break."""
 import contextlib
 import importlib.machinery
@@ -121,6 +121,56 @@ class NewShape(RefusedNow):
         for more in (('--refused-now',), ('--control', 'a=b')):
             with self.assertRaises(SystemExit):
                 self.check(Host(), *more)
+
+
+class CorrectedNow(NewShape):
+    """A correction that saved parts get too: unchanged until the links are updated, then the same as new input."""
+    OPTION = '--corrected-now'
+
+    def test_an_unchanged_part_and_a_refusal_pass(self):
+        text = self.check(self.host())
+        self.assertIn('then the same as new input:\n  Nut: volume 100.0 -> 90.0 mm3', text)
+
+    @staticmethod
+    def host(new=90.0, x=0, **options):
+        host = Host(new=(new,), **{'part_after_update': 90.0, **options})
+        measure = host.measure
+        host.measure = lambda design: {'Nut': body(new, x)} if design.stem == 'fresh' else measure(design)
+        return host
+
+    def test_a_code_that_is_still_accepted_fails(self):
+        self.check(self.host(accepts=True))            # here it must be accepted
+
+    def test_a_part_that_changes_with_another_feature_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'changed: Nut: volume 100.0 -> 90.0'):
+            self.check(self.host(part_after_change=90.0))
+
+    def test_a_part_that_changes_on_update_fails(self):
+        """Here: a part that does not get the correction, or gets another one."""
+        for volume in (100.0, 95.0):
+            with self.assertRaisesRegex(SystemExit, f'updated: Nut: volume 90.0 -> {volume}'):
+                self.check(self.host(part_after_update=volume))
+
+    def test_an_own_feature_that_does_not_follow_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'expected 3500.0 for 35 mm'):
+            self.check(self.host(block_follows=False))
+
+    def test_new_input_with_the_released_shape_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'proves nothing about a corrected part'):
+            self.check(self.host(new=100.0))
+
+    def test_new_input_with_another_number_of_bodies_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'new input: bodies'):
+            self.check(Host(new=(50.0, 40.0)))
+
+    def test_a_correction_that_changes_the_outside_fails(self):
+        with self.assertRaisesRegex(SystemExit, r'new input: Nut: bbox min\[0\] 0 -> 1 mm'):
+            self.check(self.host(x=1))
+
+    def test_it_is_not_combined_with_the_other_checks(self):
+        for more in (('--refused-now',), ('--new-shape',), ('--control', 'a=b')):
+            with self.assertRaises(SystemExit):
+                self.check(self.host(), *more)
 
 
 class SetHost:

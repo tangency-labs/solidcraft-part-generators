@@ -178,7 +178,8 @@ compares every body (volume, bounding box, faces, edges, vertices); `--control O
 difference. With `--refused-now`, for a spelling that the current version refuses, the saved design also has a block of its own that is
 changed before and after the update: new input must be refused and the held part must stay the same. With `--new-shape`, for a
 corrected shape (`docs/designs.md`, "Shape revisions"), the held part must stay the same in the same way, and CODE as new input must
-give another volume. `--moved-now` makes the same steps
+give another volume. With `--corrected-now`, for the exception that saved parts get too, the held part must stay the same until its links are
+updated and must then equal CODE as new input. `--moved-now` makes the same steps
 for a code whose bodies the current version draws elsewhere, such as blocks at another spacing on a rail: new input must show the move and no
 body of the held part may move.
 The `rebuild` job of `generator.yml` runs these checks.
