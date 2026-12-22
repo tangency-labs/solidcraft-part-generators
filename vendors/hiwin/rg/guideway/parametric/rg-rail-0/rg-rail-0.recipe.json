@@ -82,6 +82,24 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_tap",
+        "expression": "5",
+        "unit": "mm",
+        "comment": "S17 p.171: nominal diameter of the thread S of a rail mounted from the bottom (T)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_tap_depth",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "S17 p.171: thread depth h from the rail base (T)"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "Guideway"
@@ -359,6 +377,40 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "RailTapSeed",
+        "targets": [
+          "Rail"
+        ],
+        "diameter": "rail_tap",
+        "height": "rail_tap_depth+1",
+        "axis": "Z",
+        "base": [
+          "rail_end",
+          "0",
+          "-1"
+        ],
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "features": [
+          "RailTapSeed"
+        ],
+        "dir1": [
+          1,
+          0,
+          0
+        ],
+        "count1": "rail_holes",
+        "spacing1": "rail_pitch",
+        "name": "Rail tapped pattern"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -370,9 +422,16 @@
           "rail_holes",
           "rail_d",
           "rail_cb",
-          "rail_cb_depth"
+          "rail_cb_depth",
+          "rail_tap",
+          "rail_tap_depth"
         ],
-        "features": []
+        "features": [
+          "RailHoleSeed",
+          "Rail mounting pattern",
+          "RailTapSeed",
+          "Rail tapped pattern"
+        ]
       }
     },
     {
@@ -388,7 +447,13 @@
           "param:rail_holes": "5",
           "param:rail_d": "4.5",
           "param:rail_cb": "7.5",
-          "param:rail_cb_depth": "5.7"
+          "param:rail_cb_depth": "5.7",
+          "param:rail_tap": "5",
+          "param:rail_tap_depth": "8",
+          "suppress:RailHoleSeed": false,
+          "suppress:Rail mounting pattern": false,
+          "suppress:RailTapSeed": true,
+          "suppress:Rail tapped pattern": true
         }
       }
     },
@@ -405,7 +470,13 @@
           "param:rail_holes": "33",
           "param:rail_d": "7",
           "param:rail_cb": "11",
-          "param:rail_cb_depth": "9"
+          "param:rail_cb_depth": "9",
+          "param:rail_tap": "6",
+          "param:rail_tap_depth": "12",
+          "suppress:RailHoleSeed": false,
+          "suppress:Rail mounting pattern": false,
+          "suppress:RailTapSeed": true,
+          "suppress:Rail tapped pattern": true
         }
       }
     },
@@ -422,7 +493,13 @@
           "param:rail_holes": "25",
           "param:rail_d": "9",
           "param:rail_cb": "14",
-          "param:rail_cb_depth": "12"
+          "param:rail_cb_depth": "12",
+          "param:rail_tap": "8",
+          "param:rail_tap_depth": "17",
+          "suppress:RailHoleSeed": false,
+          "suppress:Rail mounting pattern": false,
+          "suppress:RailTapSeed": true,
+          "suppress:Rail tapped pattern": true
         }
       }
     },
@@ -439,7 +516,13 @@
           "param:rail_holes": "11",
           "param:rail_d": "14",
           "param:rail_cb": "20",
-          "param:rail_cb_depth": "17"
+          "param:rail_cb_depth": "17",
+          "param:rail_tap": "12",
+          "param:rail_tap_depth": "24",
+          "suppress:RailHoleSeed": false,
+          "suppress:Rail mounting pattern": false,
+          "suppress:RailTapSeed": true,
+          "suppress:Rail tapped pattern": true
         }
       }
     },
@@ -456,7 +539,13 @@
           "param:rail_holes": "13",
           "param:rail_d": "16",
           "param:rail_cb": "23",
-          "param:rail_cb_depth": "20"
+          "param:rail_cb_depth": "20",
+          "param:rail_tap": "14",
+          "param:rail_tap_depth": "24",
+          "suppress:RailHoleSeed": false,
+          "suppress:Rail mounting pattern": false,
+          "suppress:RailTapSeed": true,
+          "suppress:Rail tapped pattern": true
         }
       }
     },
@@ -473,7 +562,36 @@
           "param:rail_holes": "17",
           "param:rail_d": "18",
           "param:rail_cb": "26",
-          "param:rail_cb_depth": "22"
+          "param:rail_cb_depth": "22",
+          "param:rail_tap": "20",
+          "param:rail_tap_depth": "30",
+          "suppress:RailHoleSeed": false,
+          "suppress:Rail mounting pattern": false,
+          "suppress:RailTapSeed": true,
+          "suppress:Rail tapped pattern": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGR25T640",
+        "values": {
+          "param:rail_length": "640.0",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30.0",
+          "param:rail_end": "20.0",
+          "param:rail_holes": "21",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:rail_tap": "6",
+          "param:rail_tap_depth": "12",
+          "suppress:RailHoleSeed": true,
+          "suppress:Rail mounting pattern": true,
+          "suppress:RailTapSeed": false,
+          "suppress:Rail tapped pattern": false
         }
       }
     }

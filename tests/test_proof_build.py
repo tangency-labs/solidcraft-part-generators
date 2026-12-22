@@ -27,6 +27,7 @@ class Build(unittest.TestCase):
 
     def test_build_records_inserted_body_and_geometry(self):
         gen = Mock(manifest={'id': 'example.part', 'version': '2'})
+        gen.module.return_value = types.SimpleNamespace()         # a proof hook without records()
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / 'proof'
             host = Path(folder) / 'host.sc'
@@ -48,6 +49,17 @@ class Build(unittest.TestCase):
                                       edges='edges', faces='faces', properties='props', document_metadata='meta').items():
                 self.assertEqual(result[key], expected)
             self.assertEqual(json.loads((out / 'build.json').read_text()), result)
+
+    def test_extra_commands_come_from_the_hook(self):
+        asked = {'threads': {'command': 'model.threads', 'params': {}}}
+        gen = Mock(pkg='vendors.a.b.c.src')
+        gen.module.return_value = types.SimpleNamespace(records=lambda code: asked)
+        self.assertEqual(build.extra_commands(gen, 'ABC'), asked)
+        gen.module.side_effect = ModuleNotFoundError(name='vendors.a.b.c.src.proof')
+        self.assertEqual(build.extra_commands(gen, 'ABC'), {})    # a generator without a proof hook can still be built
+        gen.module.side_effect = ModuleNotFoundError(name='numpy')
+        with self.assertRaises(ModuleNotFoundError):
+            build.extra_commands(gen, 'ABC')
 
     def test_shots_names_cameras_and_failure_message(self):
         gen = Mock()

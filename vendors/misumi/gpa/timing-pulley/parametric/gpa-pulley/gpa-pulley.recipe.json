@@ -11,7 +11,7 @@
 {"command": "parameters.add", "params": {"name": "edge_gap", "expression": "1.65", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
 {"command": "component.create", "params": {"name": "Timing pulley"}},
 {"command": "sketch.create", "params": {"plane": "XY", "name": "PulleyProfile"}},
-{"command": "sketch.line", "params": {"points": [[0, "bore/2"], [0, "flange_d/2"], ["flange_t", "flange_d/2"], ["flange_t", "body_d/2"], ["edge_gap", "body_d/2"], ["edge_gap", "od/2"], ["edge_gap+belt_a", "od/2"], ["edge_gap+belt_a", "body_d/2"], ["width_w-flange_t", "body_d/2"], ["width_w-flange_t", "flange_d/2"], ["width_w", "flange_d/2"], ["width_w", "bore/2"]], "closed": true}},
+{"command": "sketch.line", "params": {"points": [[0, "bore/2"], [0, "body_d/2"], ["edge_gap-flange_t", "body_d/2"], ["edge_gap-flange_t", "flange_d/2"], ["edge_gap", "flange_d/2"], ["edge_gap", "od/2"], ["edge_gap+belt_a", "od/2"], ["edge_gap+belt_a", "flange_d/2"], ["edge_gap+belt_a+flange_t", "flange_d/2"], ["edge_gap+belt_a+flange_t", "body_d/2"], ["width_w", "body_d/2"], ["width_w", "bore/2"]], "closed": true}},
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.revolve", "params": {"sketch": "PulleyProfile", "axis": "X", "angle": "360 deg", "name": "PulleyRevolve", "body_name": "Pulley"}},
 {"command": "config.configure", "params": {"params": ["teeth", "width", "bore", "od", "body_d", "flange_d", "belt_a", "width_w", "flange_t", "edge_gap"], "features": []}},

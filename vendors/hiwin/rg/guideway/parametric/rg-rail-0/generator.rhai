@@ -36,9 +36,7 @@ fn resolve(fields) {
  require_valid(!rejected, "Rail size must be 15,20,25,30,35,45,55,65 (p.153)");
  pitch = tnum("rails", size, "P");
  let mounting = code.sub_string(5, 1);
- let rejected = mounting == "T";
- require_modeled(!rejected, "Bottom rail mounting T has no printed tapped-hole dimensions (pp.153,166-170)");
- let rejected = mounting != "R";
+ let rejected = mounting != "R" && mounting != "T";
  require_valid(!rejected, "Rail mounting must be R or T (p.153)");
  let tail = code.sub_string(6);
  let digits = "";
@@ -95,7 +93,15 @@ fn resolve(fields) {
  values["rail_cb"] = cell.to_string();
  let cell = table("rails", size, "h");
  values["rail_cb_depth"] = cell.to_string();
- #{ configuration: "RGR15R160", parameters: values, properties: #{ part_number: code,
+ // S17 p.171: the thread S of depth h from below. The configuration row picks
+ // the counterbored holes of R or these tapped holes of T.
+ let cell = table("rails", size, "tap");
+ values["rail_tap"] = cell.to_string();
+ let cell = table("rails", size, "hT");
+ values["rail_tap_depth"] = cell.to_string();
+ let design_row = "RGR15R160";
+ if mounting == "T" { design_row = "RGR25T640"; }
+ #{ configuration: design_row, parameters: values, properties: #{ part_number: code,
  description: "HIWIN RG catalog rail envelope; RC and special rail details not modeled (pp.153,165)" } }
 }
 fn fields(configuration, parameters) {
@@ -107,8 +113,10 @@ fn fields(configuration, parameters) {
  if width == selected { size = candidate; }
  }
  let prefix = "RGR" + size;
+ let row = configuration.to_string();
+ let mounting = row.sub_string(5, 1);
  let length_text = parameters.rail_length.to_string();
- let rail_code = prefix + "R";
+ let rail_code = prefix + mounting;
  rail_code += length_text;
  #{ series: "RGR", ordering_code: rail_code.sub_string(3) }
 }

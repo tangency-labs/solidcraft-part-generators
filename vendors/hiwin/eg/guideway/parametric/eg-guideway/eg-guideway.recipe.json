@@ -4135,7 +4135,7 @@
      "param:centre1": "80.0",
      "param:centre2": "80.0",
      "param:grease_length": "5.7",
-     "param:grease_drop": "7.5",
+     "param:grease_drop": "5.5",
      "param:fastener_offset": "3.5",
      "param:fastener_drop": "6",
      "param:top_fastener_offset": "10.15",
@@ -4419,7 +4419,7 @@
      "suppress:block1ShortMountingBores": true,
      "suppress:block1LongMountingBores": false,
      "param:grease_length": "5.7",
-     "param:grease_drop": "7.5",
+     "param:grease_drop": "5.5",
      "param:fastener_offset": "3.5",
      "param:fastener_drop": "6",
      "param:top_fastener_offset": "10.15",
@@ -4778,6 +4778,10 @@
    "params": {
     "name": "EGH20CA2R1000ZAH_H",
     "values": {
+     "param:bottom_corner_run": "1.312345",
+     "param:bottom_corner_drop": "1.269085",
+     "param:corner_run": "1.224986",
+     "param:corner_drop": "1.184606",
      "param:rail_length": "1000.0",
      "param:rail_w": "20",
      "param:rail_h": "15.5",
@@ -4826,6 +4830,10 @@
    "params": {
     "name": "EGH25SA2R460ZBP_H",
     "values": {
+     "param:bottom_corner_run": "1.499823",
+     "param:bottom_corner_drop": "1.499828",
+     "param:corner_run": "1.399984",
+     "param:corner_drop": "1.399989",
      "param:rail_length": "460.0",
      "param:rail_w": "23",
      "param:rail_h": "18",
@@ -4866,6 +4874,10 @@
    "params": {
     "name": "EGH30CA1R640Z0C_H",
     "values": {
+     "param:bottom_corner_run": "1.874779",
+     "param:bottom_corner_drop": "1.845942",
+     "param:corner_run": "1.749980",
+     "param:corner_drop": "1.723063",
      "param:rail_length": "640.0",
      "param:rail_w": "28",
      "param:rail_h": "23",
@@ -4912,6 +4924,10 @@
    "params": {
     "name": "EGH35CA1R840ZAP_H",
     "values": {
+     "param:bottom_corner_run": "2.187242",
+     "param:bottom_corner_drop": "2.134371",
+     "param:corner_run": "2.041643",
+     "param:corner_drop": "1.992291",
      "param:rail_length": "840.0",
      "param:rail_w": "34",
      "param:rail_h": "27.5",
@@ -4947,6 +4963,10 @@
    "params": {
     "name": "EGW15CB1R160_H",
     "values": {
+     "param:bottom_corner_run": "1.062375",
+     "param:bottom_corner_drop": "1.124871",
+     "param:corner_run": "0.991655",
+     "param:corner_drop": "1.049991",
      "param:rail_length": "160.0",
      "param:rail_w": "15",
      "param:rail_h": "12.5",
@@ -4967,7 +4987,7 @@
      "param:centre1": "80.0",
      "param:centre2": "80.0",
      "param:grease_length": "5.7",
-     "param:grease_drop": "7.5",
+     "param:grease_drop": "5.5",
      "param:fastener_offset": "3.5",
      "param:fastener_drop": "6",
      "param:top_fastener_offset": "10.15",
@@ -5251,7 +5271,7 @@
      "suppress:block1ShortMountingBores": true,
      "suppress:block1LongMountingBores": false,
      "param:grease_length": "5.7",
-     "param:grease_drop": "7.5",
+     "param:grease_drop": "5.5",
      "param:fastener_offset": "3.5",
      "param:fastener_drop": "6",
      "param:top_fastener_offset": "10.15",
@@ -5269,6 +5289,10 @@
    "params": {
     "name": "EGH20CA_H",
     "values": {
+     "param:bottom_corner_run": "1.312345",
+     "param:bottom_corner_drop": "1.269085",
+     "param:corner_run": "1.224986",
+     "param:corner_drop": "1.184606",
      "param:rail_w": "20",
      "param:rail_h": "15.5",
      "param:rail_d": "6",
@@ -5301,6 +5325,10 @@
    "params": {
     "name": "EGW20SA1R500_H",
     "values": {
+     "param:bottom_corner_run": "1.062375",
+     "param:bottom_corner_drop": "1.124871",
+     "param:corner_run": "0.991655",
+     "param:corner_drop": "1.049991",
      "param:rail_length": "500.0",
      "param:rail_end": "10.0",
      "param:rail_count": "9",

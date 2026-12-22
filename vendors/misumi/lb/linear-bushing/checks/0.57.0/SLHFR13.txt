@@ -7,6 +7,7 @@ PASS      flange_h2                 spec        43  got    43.0000  +-0.005  [S1
 PASS      coaxial cylinder count    spec         3  got          3           [S10 p.379]
 PASS      shaft_d                   spec        13  got    13.0000  +-0.0045 [S10 p.379]
 PASS      outer_d                   spec     22.99  got    23.0000  +-0.008  [S10 p.379]
+PASS      flange_h rim diameter     spec        43  got    43.0000  +-0.005  [S10 p.379]
 PASS      mounting hole count       spec         4  got          4           [S10 p.379]
 PASS      hole 1 stepped cylinders  spec         2  got          2           [S10 p.379]
 PASS      mounting_d 1              spec       4.5  got     4.5000  +-0.005  [S10 p.379]
@@ -36,4 +37,4 @@ GAP       ball_rows                 spec         4  got          -           [S1
 GAP       dynamic_n                 spec       510  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
 GAP       static_n                  spec       784  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
 GAP       round_mass_g              spec        88  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
-31/31 passed, 6 declared gaps (GAP rows: shown, not counted)
+32/32 passed, 6 declared gaps (GAP rows: shown, not counted)

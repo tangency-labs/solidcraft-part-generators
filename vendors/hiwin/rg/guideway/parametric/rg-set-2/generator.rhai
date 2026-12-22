@@ -101,15 +101,15 @@ fn resolve(fields) {
  let count = 1;
  let length = 100.0;
  let special_rail = "NONE";
+ let rail_mount = "R";
  if assembly {
  count = parse_int(digits);
  let rejected = count < 1;
  require_valid(!rejected, "block count must be positive (p.152)");
  let consumed = digits.len();
  tail = tail.sub_string(consumed);
- let rejected = tail.starts_with("T");
- require_modeled(!rejected, "bottom rail mounting lacks tapped dimensions (pp.166-170)");
- let rejected = !tail.starts_with("R");
+ if tail.starts_with("T") { rail_mount = "T"; }
+ let rejected = !tail.starts_with("R") && rail_mount != "T";
  require_valid(!rejected, "rail mounting must be R or T (p.152)");
  tail = tail.sub_string(1);
  let number = "";
@@ -195,7 +195,7 @@ fn resolve(fields) {
  let key = code.sub_string(2,5);
  if dust != "NONE" { key += "+" + dust; }
  let values = #{};
- for name in ["block_width","block_height","block_bottom","block_length","body_length","hole_b","hole_c","hole_axis","thread_d","thread_depth","aux_k1","aux_k2","aux_g","aux_h2","aux_h3","side_t","flange_in","underside_pad","pocket_d","pocket_roof"] {
+ for name in ["block_width","block_height","block_bottom","block_length","body_length","hole_b","hole_c","hole_axis","thread_d","thread_depth","aux_k1","aux_k2","aux_g","aux_h2","aux_h3","side_t","flange_in","underside_pad","pocket_d","pocket_roof","cap_width","cap_top"] {
  let value = table("dimensions",key,name);
  let value_type = type_of(value);
  let rejected = value_type == "()";
@@ -236,6 +236,12 @@ fn resolve(fields) {
  rail_values["rail_cb"] = cell.to_string();
  let cell = table("rails", size, "h");
  rail_values["rail_cb_depth"] = cell.to_string();
+ // S17 p.171: the thread S of depth h from below. The configuration row picks
+ // the counterbored holes of R or these tapped holes of T.
+ let cell = table("rails", size, "tap");
+ rail_values["rail_tap"] = cell.to_string();
+ let cell = table("rails", size, "hT");
+ rail_values["rail_tap_depth"] = cell.to_string();
  for name in rail_values.keys() { values[name] = rail_values[name]; }
  values["center_depth"] = values["thread_depth"];
  if kind == "W" {
@@ -255,10 +261,12 @@ fn resolve(fields) {
  }
  let metadata = #{ part_number: code, preload: preload, accuracy: accuracy,
  dust: dust, accessories: accessory, special_block: special_block, special_rail: special_rail,
- matched_rails: matched, block_count: count.to_string(), block_type: kind, load_class: load };
+ matched_rails: matched, block_count: count.to_string(), block_type: kind, rail_mounting: rail_mount, load_class: load };
  let rejected = !assembly || count != 2;
  require_modeled(!rejected, "code belongs to another design (p.152)");
- #{ configuration: "RGH20HA2R1000ZAH", parameters: values, properties: metadata }
+ let design_row = "RGH20HA2R1000ZAH";
+ if rail_mount == "T" { design_row = "RGW35CC2T1000ZAP"; }
+ #{ configuration: design_row, parameters: values, properties: metadata }
 }
 fn fields(configuration, parameters) {
  let code = configuration.to_string();
