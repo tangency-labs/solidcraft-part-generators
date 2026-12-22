@@ -12,7 +12,7 @@ PACKAGE = 'vendors/hiwin/crg/guideway/parametric/'
 # design: the last configuration row and the digest of the recipe of 0.1.0
 RELEASED = {'crg-block': ('WKK', '43da5b4056463f28d665187b0c0de735a6668cc528a8b302cfd77de28bf52688'),
             'crg-set': ('W4KK', '077d20b5b281c391b331e13adf36e4efa2ff1ff38ebfcc3befb13fe0ad601e92')}
-FORMULA_BEFORE = {'relief_dia': '6.4', 'nip_dia': '4.08', 'port_dia': '3.06'}
+FORMULA_BEFORE = {'nip_dia': '4.08', 'port_dia': '3.06'}
 RIGHT, LEFT = 'right side wall from the center plane', 'left side wall inset below T'
 CENTER = ('block cylindrical surface count', 'center holes with a pocket', 'center holes with a floor above the channel',
           'center thread depth', 'center pocket diameter')
@@ -140,6 +140,16 @@ class NewShape(unittest.TestCase):
                 number = wanted[name]
                 self.assertAlmostEqual(float(values[name]), number, places=9, msg=f'{code} {name}')
             self.assertEqual(values.get('shape_revision'), None if part.kind == 'rail' else '2', code)
+
+    def test_no_row_value_stands_in_for_a_value_the_reader_leaves_out(self):
+        """A configuration row's value wins over a recipe formula: CRGW35 got the 8 mm reliefs of size 15 this way."""
+        for code in crg.codes()[0]:
+            design = rhai_reader.read(str(crg.GEN), code)[0]
+            found = rhai_reader.readers(str(crg.GEN))[design].parse(code)[0]
+            row = next(c['params']['values'] for c in rev.commands(PACKAGE + design)
+                       if c['command'] == 'config.row' and c['params']['name'] == found['configuration'])
+            self.assertEqual({k[6:] for k in row if k.startswith('param:')} - set(found['parameters']), set(), code)
+            self.assertLessEqual(len(found['parameters']), 64, code)
 
     def test_the_readers_refuse_what_the_checker_refuses(self):
         for code in crg.codes()[1]:
