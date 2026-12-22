@@ -50,7 +50,7 @@ fn resolve(fields) {
         refuse("invalid", text);
     }
     let desc = "MISUMI " + typ + " hexagon socket cap screw, 2019 US catalog p." + page;
-    desc += ". Printed A, B, E and length L; plain cylinder at the major thread diameter, no helix. Socket depth, head shape details and chamfers are appearance, approximate. https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
+    desc += ". Printed head diameter A, head height E, hex socket B and length L; plain cylinder at the major thread diameter, no helix. Socket depth, head shape details and chamfers are appearance, approximate. https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ size_code: size, length: fields.length };
     let props = #{ part_number: typ + size + "-" + requested, material: table("types", typ, "material"), surface: table("types", typ, "surface"), strength_class: table("types", typ, "strength_class").to_string(), package_quantity: table("types", typ, "package_qty"), description: desc };
     #{ configuration: key, parameters: params, properties: props }

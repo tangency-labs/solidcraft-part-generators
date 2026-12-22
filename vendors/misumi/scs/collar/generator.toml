@@ -1,6 +1,6 @@
 id = "misumi.scs.collar"
 name = "MISUMI US slit, split counterbored and through-hole shaft collars"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "SCS10-10"

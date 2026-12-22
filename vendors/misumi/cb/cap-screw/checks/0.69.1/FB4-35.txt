@@ -2,16 +2,16 @@
 PASS      one closed screw body                                 spec         1  got          1           [S2 2019 US p.2389]
 PASS      A head diameter (Y)                                   spec         8  got     8.0000  +-0.005  [S2 2019 US p.2389]
 PASS      A head diameter (Z)                                   spec         8  got     8.0000  +-0.005  [S2 2019 US p.2389]
-PASS      B head height                                         spec       2.5  got     2.5000  +-0.005  [S2 2019 US p.2389] head top to seat plane
+PASS      E head height                                         spec       2.3  got     2.3000  +-0.005  [S2 2019 US p.2389] head top to seat
 PASS      L overall length including the head                   spec        35  got    35.0000  +-0.005  [S2 2019 US p.2389] flat heads: top face to tip
 PASS      M thread size (plain cylinder at the major diameter)  spec         4  got     4.0000  +-0.005  [S2 2019 US p.2389]
 PASS      hex socket flats                                      spec         6  got          6           [S2 2019 US p.2389]
-PASS      E across flats 0                                      spec       2.3  got     2.3000  +-0.005  [S2 2019 US p.2389]
-PASS      E across flats 1                                      spec       2.3  got     2.3000  +-0.005  [S2 2019 US p.2389]
-PASS      E across flats 2                                      spec       2.3  got     2.3000  +-0.005  [S2 2019 US p.2389]
-PASS      E across flats 3                                      spec       2.3  got     2.3000  +-0.005  [S2 2019 US p.2389]
-PASS      E across flats 4                                      spec       2.3  got     2.3000  +-0.005  [S2 2019 US p.2389]
-PASS      E across flats 5                                      spec       2.3  got     2.3000  +-0.005  [S2 2019 US p.2389]
+PASS      B across flats 0                                      spec       2.5  got     2.5000  +-0.005  [S2 2019 US p.2389]
+PASS      B across flats 1                                      spec       2.5  got     2.5000  +-0.005  [S2 2019 US p.2389]
+PASS      B across flats 2                                      spec       2.5  got     2.5000  +-0.005  [S2 2019 US p.2389]
+PASS      B across flats 3                                      spec       2.5  got     2.5000  +-0.005  [S2 2019 US p.2389]
+PASS      B across flats 4                                      spec       2.5  got     2.5000  +-0.005  [S2 2019 US p.2389]
+PASS      B across flats 5                                      spec       2.5  got     2.5000  +-0.005  [S2 2019 US p.2389]
 GAP       socket depth                                          spec not printed  got          -           [S2 2019 US p.2389] appearance, approximate; never checked
 GAP       thread helix, chamfers, dome and cone shape           spec not printed  got          -           [S2 2019 US p.2389] appearance, approximate; never checked
 13/13 passed, 2 declared gaps (GAP rows: shown, not counted)

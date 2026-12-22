@@ -39,7 +39,8 @@ class SlitStandardTranscription(unittest.TestCase):
                 self.assertEqual(r['source'], 'US332')
                 self.assertEqual(r['page'], '2019 US p.332')
                 self.assertGreater(float(r['D1'].split('/')[0]), float(r['D']))
-                self.assertLessEqual(2 * float(r['R'].split('/')[0]), float(r['B']))
+                if r['R'] != 'BLANK':
+                    self.assertLessEqual(2 * float(r['R'].split('/')[0]), float(r['B']))
                 if r['Z'] != 'NONE':
                     values = list(map(float, r['Z'].split(':')))
                     self.assertEqual(values, sorted(values))
@@ -51,6 +52,14 @@ class SlitStandardTranscription(unittest.TestCase):
                     self.assertNotIn('SCSAB', types)
                 if (r['D'], r['B']) == ('20', '20'):
                     self.assertEqual(types, ['SCS'])
+
+    def test_empty_printed_cell_is_not_filled_in(self):
+        # p.332 prints no counterbore radius R for D8, B8; every other row has one.
+        from vendors.misumi.scs.collar.src.catalog import _rows, slit_selection
+        blank = [(r['D'], r['B']) for r in _rows('slit-standard') if r['R'] == 'BLANK']
+        self.assertEqual(blank, [('8', '8')])
+        with self.assertRaisesRegex(ValueError, 'CONFLICT'):
+            slit_selection('SCS8-8')
 
 
 class SplitStandardCatalog(unittest.TestCase):

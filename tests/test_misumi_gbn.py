@@ -67,6 +67,12 @@ class PrintedValues(unittest.TestCase):
         row = cat.BELTS['2GT']
         self.assertEqual((row['pitch'], row['H'], row['h']), (2, 1.38, 0.75))
 
+    def test_part_number_example_is_cited_to_its_page(self):
+        """The example GBN 200 2GT 60 is printed on p.1431, not on p.1430 with the 2GT table."""
+        import tomllib
+        rows = {d['id']: d for d in tomllib.loads((GEN / 'sources.toml').read_text())['dimension']}
+        self.assertIn('part number example on 1431', rows[2]['page'])
+
     def test_widths(self):
         self.assertEqual({k: v['width_mm'] for k, v in cat.WIDTHS.items()}, {'40': 4, '60': 6, '90': 9})
 

@@ -127,6 +127,11 @@ class HBLFS(unittest.TestCase):
             self.assertEqual(b.catalogue("HBLFS" + size + "-SEC").accessories["screw"],
                              f"HCBST{size}-{length}")
 
+    def test_washer_screw_list_is_cited_to_its_page(self):
+        """The list of captured-washer screws for each bracket is on p.2859, the right half of the cited PDF."""
+        rows = read_csv(b.DATA / "compatibility.csv")
+        self.assertEqual({r["page"] for r in rows}, {"2019 US p.2859"})
+
     def test_sold_and_unsold_are_distinct_from_modelling_status(self):
         for code in ["HBLFS6", "HBLFSB6", "HBLFS8", "HBLFSB8", "HBLFS6-C-SEC"]:
             b.catalogue(code)

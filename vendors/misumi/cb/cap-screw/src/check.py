@@ -1,8 +1,8 @@
 """Spec check of an inserted cap screw against the 2019 US catalog values, read from data/ on their own (never the design's tables).
 
-The screw lies along X: the head's top face at x = -B, its seat at x = 0, the tip at x = L (cap and button heads, L under the head) or
-at x = L - B (flat heads, whose L is the overall length including the head). Printed and checked: A, B, E, L and
-the thread size M. The socket depth, the dome of the button head, the cone of the flat head and the thread helix are appearance
+The screw lies along X: the head's top face at x = -E, its seat at x = 0, the tip at x = L (cap and button heads, L under the head) or
+at x = L - E (flat heads, whose L is the overall length including the head). Printed and checked: head diameter A, head
+height E, hex socket B, L, the thread size M and, for BCB, the minimum socket depth C. The other socket depths, the dome of the button head, the cone of the flat head and the thread helix are appearance
 and are never dimension-checked.
 """
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
@@ -19,11 +19,14 @@ def evaluate(part, measurement, faces):
     range_note = "printed minimum to maximum: the model sits at the maximum" if part.A_max != part.A_min else ""
     for axis, name in ((1, "A head diameter (Y)"), (2, "A head diameter (Z)")):
         rows.num(name, mid, hi[axis] - lo[axis] if lo and hi else None, half, src, range_note)
-    rows.num("B head height", part.B, -lo[0] if lo else None, .005, src, "head top to seat plane")
+    rows.num("E head height", part.E, -lo[0] if lo else None, .005, src,
+             "head top to seat; the model sits at the printed maximum" if part.E_kind == "max" else "head top to seat")
+    ends = [f["centroid"][0] for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) > .999]
     if part.part_type in ("FB", "SFB", "PACK-SFB"):
         rows.num("L overall length including the head", part.length, hi[0] - lo[0] if lo and hi else None, .005, src,
                  "flat heads: top face to tip")
     else:
+        rows.true("seat face at x = 0", any(abs(x) <= .005 for x in ends), src, "the plane that E and L are measured from")
         rows.num("L length under the head", part.length, hi[0] if hi else None, .005, src, "seat plane to tip")
     radii = sorted({round(c["radius"], 4) for c in hole_cylinders(faces) if abs(c["axis"][0]) > .999})
     rows.num("M thread size (plain cylinder at the major diameter)", part.size, 2 * radii[0] if radii else None, .005, src)
@@ -31,12 +34,14 @@ def evaluate(part, measurement, faces):
              for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) < .01]
     rows.eq("hex socket flats", 6, len(flats), src)
     for index, distance in enumerate(flats):
-        if part.E_kind == "max":
-            rows.true(f"E across flats {index} within the printed maximum", 2 * distance <= part.E + .005, src,
-                      f"measured {2 * distance:.4f}, printed maximum {part.E:g}")
-        else:
-            rows.num(f"E across flats {index}", part.E, 2 * distance, .005, src)
-    rows.rows.append((GAP, "socket depth", "not printed", "-", "", src, "appearance, approximate; never checked"))
+        rows.num(f"B across flats {index}", part.B, 2 * distance, .005, src)
+    if part.C_min:
+        floor = [x for x in ends if -part.E + .005 < x < -.005]
+        depth = floor[0] + part.E if len(floor) == 1 else None
+        rows.true("C socket depth at least the printed minimum", depth is not None and depth >= part.C_min - .005, src,
+                  f"measured {depth}, printed minimum {part.C_min:g}")
+    else:
+        rows.rows.append((GAP, "socket depth", "not printed", "-", "", src, "appearance, approximate; never checked"))
     rows.rows.append((GAP, "thread helix, chamfers, dome and cone shape", "not printed", "-", "", src,
                       "appearance, approximate; never checked"))
     return rows

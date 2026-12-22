@@ -131,6 +131,17 @@ class PrintedValues(unittest.TestCase):
                 part = cat.parse(typ + size)
                 self.assertEqual((part.inner_d, part.outer_d, part.thickness), (d, outer, t), typ + size)
 
+    def test_washer_standard_is_printed_for_pwf_only(self):
+        """p.2434 prints JIS B 1256 in the PWF row; the SPWF row has a dash."""
+        self.assertEqual(cat.parse('PWF3').grade, 'JIS B 1256')
+        self.assertEqual(cat.parse('SPWF3').grade, 'not printed')
+
+    def test_nut_sizes_left_out_give_the_right_reason(self):
+        """p.2429: SLBNR M2.5 and M2.6 and KNTR M20 have dots inside their size notes, so dots and notes do not disagree there."""
+        import tomllib
+        rows = {d['id']: d for d in tomllib.loads((GEN / 'sources.toml').read_text())['dimension']}
+        self.assertIn('without a conflict but not offered here: SLBNR M2.5 and M2.6, KNTR M20', rows[2]['note'])
+
     def test_shim_lists(self):
         listed = lambda key, column: str(cat.SHIMS[key][column]).split('|')
         self.assertEqual(listed('CIMRS2', 'D_list'), ['3', '4', '5', '6'])
