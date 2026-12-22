@@ -118,8 +118,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Nominal mounting bores only; thread helices not modeled
 - Rail, block and one/two-block assembly ordering fields exposed; special parts, accessories and multi-rail sets are refused
 - Mass GAP: raceway and recirculation voids are not modeled; block plastic end caps and seals are excluded
-- T, the ledge on the block side face, is not modeled on EGW and not checked on EGH, where the drawn ledge lies at 6.8, 9.9 and 11.4 mm at sizes 20, 30 and 35 (printed T 7.5, 9 and 10); the clearance pocket below the EGW-SA/CA threads (1.375 M) and the size-20 rail waist (15.0 mm) are measured from the drawings on pp.58 and 46, approximate; K1 top-view and K2/H3 side-view end-cap ports have appearance, approximate 1 mm diameter and depth
-- The ledge notch of height T is drawn on one side face of the block (front views, pp.57-59). EGW has no notch in the model; EGH has its side step on both side faces, not on one
+- The clearance pocket below the EGW-SA/CA threads (1.375 M) and the size-20 rail waist (15.0 mm) are measured from the drawings on pp.58 and 46, approximate; K1 top-view and K2/H3 side-view end-cap ports have appearance, approximate 1 mm diameter and depth
 - Block spacing is an approximate illustration choice: a gap of the grease fitting length G plus 5 mm, less on a short rail
 
 ## Stamp stored on a placed part
