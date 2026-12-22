@@ -1,5 +1,6 @@
 """QH 0.2.0 moves the side ports of the end caps to the right face seen from the nipple end (p.103).
 
+0.2.1 puts into the same revision 2 that only the left side steps in below T, seen from the nipple end.
 A part saved before keeps its shape; new block input gets the drawn one (docs/designs.md "Shape revisions").
 """
 import json
@@ -20,8 +21,8 @@ BLOCK_CODES = [c for c in recipe.VALID if recipe.guideway.parse(c).kind != 'rail
 
 
 def as_released(part):
-    """The checker's replies for a part of revision 1: the side ports on the +Y face."""
-    return recipe.ideal(part, side=1)
+    """The checker's replies for a part of revision 1: the side ports on the +Y face and both sides stepped."""
+    return recipe.ideal(part, side=1, steps=(1, -1))
 
 
 def every_size():
@@ -43,9 +44,28 @@ class Recipe(unittest.TestCase):
             if command['command'] == 'config.row':
                 self.assertNotIn('shape_revision', command['params']['values'])
 
-    def test_only_the_side_ports_move(self):
-        changed = [old['params']['name'] for old, new in zip(sr.at(CMDS, 1), sr.at(CMDS, 2)) if old != new]
-        self.assertEqual(changed, PORTS)
+    def test_only_the_side_ports_and_the_right_side_step_move(self):
+        changed = [(old, new) for old, new in zip(sr.at(CMDS, 1), sr.at(CMDS, 2)) if old != new]
+        self.assertEqual([old['params']['name'] for old, _ in changed if old['command'] != 'sketch.line'], PORTS)
+        lines = [(old['params']['points'], new['params']['points']) for old, new in changed if old['command'] == 'sketch.line']
+        self.assertEqual(len(lines), 4)
+        for old, new in lines:
+            moved = [(a, b) for a, b in zip(old, new) if a != b]
+            self.assertEqual(len(moved), 2)
+            self.assertEqual([b[0] for _, b in moved], ['-block_w/2']*2)
+
+    def test_the_right_face_is_plain_and_no_sketch_line_has_no_length(self):
+        for codes in every_size():
+            for code in codes:
+                p = recipe.params(recipe.guideway.parse(code))
+                line = next(c['params'] for c in sr.at(CMDS, 2) if c['command'] == 'sketch.line'
+                            and 'notch_in' in str(c['params']['points']))
+                points = [(recipe.value(u, p), recipe.value(v, p)) for u, v in line['points']]
+                right = [v for u, v in points if abs(u+p['block_w']/2) < 1e-9]
+                with self.subTest(code=code):
+                    self.assertEqual(len(right), 4)
+                    self.assertTrue(all(a != b for a, b in zip(points, points[1:]+points[:1])))
+                    self.assertTrue(right[1] < right[2] < right[3] < right[0])    # h1, a middle point, H - T, the top
 
     def test_the_ports_open_one_face_at_every_size_and_block(self):
         for codes in every_size():
@@ -109,7 +129,20 @@ class Checker(unittest.TestCase):
             part = recipe.guideway.parse(code)
             with self.subTest(code=code):
                 self.assertEqual(self.failed(part, *recipe.ideal(part)), set())
-                self.assertEqual(self.failed(part, *as_released(part)), self.rows(part))
+                self.assertEqual(self.failed(part, *as_released(part)), self.rows(part) | self.steps(part))
+
+    def test_a_two_sided_a_mirrored_and_no_side_step_fail(self):
+        for code in BLOCK_CODES:
+            part = recipe.guideway.parse(code)
+            left = {f'block {i} T, left side seen from the nipple end (+Y)' for i in range(1, part.count+1)}
+            for name, sides, failing in (('two-sided', (1, -1), self.steps(part)),
+                                         ('mirrored', (-1,), self.steps(part) | left), ('none', (), left)):
+                with self.subTest(code=code, shape=name):
+                    failed = self.failed(part, *recipe.ideal(part, steps=sides))
+                    self.assertEqual({row for row in failed if not row.endswith(' T1')}, failing)
+
+    def steps(self, part):
+        return {f'block {i} steps on the right side seen from the nipple end (-Y)' for i in range(1, part.count+1)}
 
     def test_an_unknown_side_fails(self):
         part = recipe.guideway.parse('QHW25CC1R340ZAC')

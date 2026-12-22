@@ -401,10 +401,11 @@ class ConfigurationTests(unittest.TestCase):
                 self.assertEqual(list(csv.reader(stream)), expected, name)
 
 
-def ideal(part, side=-1):
+def ideal(part, side=-1, steps=(1,)):
     """Measurement replies of a part built exactly to the recipe, for the checker.
 
     `side` is the Y sign of the face with the side ports: -1 drawn, +1 as first released.
+    `steps` are the Y signs with the side step: (1,) drawn, (1, -1) as first released.
     """
     p = params(part)
     bodies, faces = [], {}
@@ -436,7 +437,8 @@ def ideal(part, side=-1):
         body(steel, (x-p['l1']/2, -half, p['h1']), (x+p['l1']/2, half, h))
         plane(steel, 1, [x, 0, h])
         plane(steel, -1, [x, 0, 23.4*p['rail_h']/22])
-        plane(steel, -1, [x, half-p['notch_in']/2, h-t])
+        for s in steps:
+            plane(steel, -1, [x, s*(half-p['notch_in']/2), h-t])
         if part.family != 'H':
             plane(steel, -1, [x, p['body_top']+.1, h-p['flange_t']])
         for sx in (-1, 1):
@@ -480,7 +482,8 @@ class CheckerTests(unittest.TestCase):
             names = {r[1] for r in check.evaluate(part, *ideal(part)).rows}
             for label, value_ in row.items():
                 if label not in ('key', 'size', 'source', 'page', 'status') and value_ != 'NONE':
-                    self.assertIn('block 1 '+label, names, key)
+                    side = ', left side seen from the nipple end (+Y)' if label == 'T' else ''
+                    self.assertIn('block 1 '+label+side, names, key)
             for label in ('WR', 'HR', 'D', 'h', 'd', 'P', 'E', 'rail_kg_m'):
                 self.assertIn('rail '+label, names, key)
 
