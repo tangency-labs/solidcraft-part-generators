@@ -26,3 +26,107 @@ lube_d = "Gn"
 lube_drop = "H2"
 max_length = "Lmax"
 nipple_fitted = '1 if G != "" else 0'
+
+# The wide series. A blank end view value means the feature is not fitted.
+[[rows]]
+designs = ["mgw-set"]
+match = '(?:2|3|9|14|15)[CH]'
+data = "mgw_blocks.csv"
+key = "{size}{block}"
+[rows.join.rail]
+data = "mgw_rails.csv"
+key = "{size}"
+find = "{size}"
+[rows.join.look]
+data = "mgw_drawn.csv"
+key = "{size}"
+find = "{size}"
+[rows.values]
+rail_width = "rail.WR"
+rail_height = "rail.HR"
+hole_d = "rail.d"
+cb_d = "rail.D"
+cb_depth = "rail.h"
+pitch = "rail.P"
+row_spacing = 'rail.WB if rail.WB != "" else 0'
+second_row = '1 if rail.WB != "" else 0'
+block_width = "W"
+top_height = "H"
+bottom_height = "H1"
+spacing_b = 'B if B != "" else 0'
+mount_pairs = '1 if B != "" else 0'
+spacing_c = "C"
+thread_d = 'thread(item(Mxl, 0, "-"))'
+thread_depth = 'H - H1 if Mxl == item(Mxl, 0, "x") else item(Mxl, 1, "x")'
+central_length = "L1"
+block_length = "L"
+max_length = "Lmax"
+lube_d = "Gn"
+lube_drop = "H2"
+lube_fitted = '1 if Gn != "" else 0'
+nipple_fitted = '1 if G != "" else 0'
+nipple_length = "G"
+cap_side = "look.cap_side"
+cap_top = "look.cap_top"
+cap_bottom = "look.cap_bottom"
+groove_r = "look.groove_r"
+groove_depth = "look.groove_depth"
+groove_z = "look.groove_z"
+groove_fitted = '1 if look.groove_r != "" else 0'
+[rows.blank]
+lube_d = "no lubrication port is printed; the design keeps an unused start value"
+lube_drop = "no lubrication port is printed; the design keeps an unused start value"
+nipple_length = "no grease nipple is printed; the design keeps an unused start value"
+groove_r = "no groove is measured on this view; the design keeps an unused start value"
+groove_depth = "no groove is measured on this view; the design keeps an unused start value"
+groove_z = "no groove is measured on this view; the design keeps an unused start value"
+[rows.unchecked]
+lip_fitted = "whether an end seal lip is shown is read from the drawing, not from a table"
+
+[[rows]]
+designs = ["mgw-set"]
+match = '(?:7|12)[CH]'
+data = "mgw_blocks.csv"
+key = "{size}{block}"
+[rows.join.rail]
+data = "mgw_rails.csv"
+key = "{size}"
+find = "{size}"
+[rows.values]
+rail_width = "rail.WR"
+rail_height = "rail.HR"
+hole_d = "rail.d"
+cb_d = "rail.D"
+cb_depth = "rail.h"
+pitch = "rail.P"
+row_spacing = 'rail.WB if rail.WB != "" else 0'
+second_row = '1 if rail.WB != "" else 0'
+block_width = "W"
+top_height = "H"
+bottom_height = "H1"
+spacing_b = 'B if B != "" else 0'
+mount_pairs = '1 if B != "" else 0'
+spacing_c = "C"
+thread_d = 'thread(item(Mxl, 0, "-"))'
+thread_depth = 'H - H1 if Mxl == item(Mxl, 0, "x") else item(Mxl, 1, "x")'
+central_length = "L1"
+block_length = "L"
+max_length = "Lmax"
+lube_d = "Gn"
+lube_drop = "H2"
+lube_fitted = '1 if Gn != "" else 0'
+nipple_fitted = '1 if G != "" else 0'
+nipple_length = "G"
+cap_side = "0"
+cap_top = "0"
+cap_bottom = "0"
+groove_fitted = "0"
+[rows.blank]
+lube_d = "no lubrication port is printed; the design keeps an unused start value"
+lube_drop = "no lubrication port is printed; the design keeps an unused start value"
+nipple_length = "no grease nipple is printed; the design keeps an unused start value"
+[rows.unchecked]
+lip_fitted = "whether an end seal lip is shown is read from the drawing, not from a table"
+groove_r = "no view of this size to measure; an unused start value"
+groove_depth = "no view of this size to measure; an unused start value"
+groove_z = "no view of this size to measure; an unused start value"
