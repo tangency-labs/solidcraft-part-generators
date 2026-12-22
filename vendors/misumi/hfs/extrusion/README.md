@@ -181,11 +181,11 @@ apart, 5-R2 and the inside R0.3.
   about the bores, walls 4 from the center and 45 degree arms at the series web from the slot flanks. The notch half width is the drawn 0.987: with the grooves the section
   meets the printed area without the back-solve to 1.051 that revision 1 has (sources.toml 7017). Each bore is tapped on its three arcs: 12 thread features per end.
 - **50100**: three chambers; the eight O6.8 bores are keyholes in the upper and lower chamber outlines, the four outer ones tapped. The central chamber is the printed 18
-  across (2019 US p.2731; drawn 17.92; 7018). Meets its printed area, mass and both moments with no back-solve.
-- **100100**: one large chamber (its wall between the slots lies 43.3 from the center across the sides and 44.9 across the top and bottom, so the drawn section is not square-symmetric, where
+  across (2019 US p.2731; 7018), 14 across its narrow part, its end walls 5 thick (both printed). Meets its printed area, mass and both moments with no back-solve.
+- **100100**: one large chamber (its wall between the slots lies 43.25 from the center across the sides and 45, the printed 5 inside the face, across the top and bottom, so the drawn section is not square-symmetric, where
   the printed moments are equal). Area, mass and moments are declared source conflicts (`data/conflicts.csv`), nothing is tuned.
 - **606030**: an L of three 30 x 30 cells (the upper-left quarter missing): six faces, eight slots, five R2 corners and the inside R0.3, two chambers, three O6.8 bores (three tapped
-  holes per end) and five O4.2 holes. The wall at the end of each arm is the printed 2 (2019 US p.2730; drawn 2.16; 7018). With it and the grooves the printed area is met; the
+  holes per end) and five O4.2 holes. The wall at the end of each arm is the printed 2 (2019 US p.2730; 7018). With it and the grooves the printed area is met; the
   mass is a declared conflict (0.007 kg/m above the printed rounding).
 - **Density**: 2.703 g/cm3, the pool above.
 - **Still refused**: the types NFS6 / NFSB6 (all four sizes) and the 5050's HFSL6, HFSF6 and HFST6.
