@@ -140,6 +140,11 @@ the left flange underside chamfer of CRGW ends at the set-in wall (Z=18.46 at si
 12.0 x 12.0); the right one ends at Z=18.96. Blocks saved with earlier versions have
 the sides the other way round.
 
+The left step is a slope on all three pages: from W/2 down and in to the set-in wall, as
+high as it is wide (size 35: 0.5 by 0.5). On CRGH and CRGW it starts at T (Z=43 and 36) and
+ends 0.5 below (Z=42.5 and 35.5); on CRGL it lies at Z=43 to 42.5. `data/left-step.csv`
+holds its top and height; the width is `side_inset_ratio`.
+
 **T on p.184.** The T dimension line of CRGL is 18 mm long at size 35 (Z=30 to 48) and its
 lower extension line starts at a plain point of the left wall. The printed T is 12 mm
 (Z=36), where neither side has an edge. The left step is at Z=42.5 to 43. With the right

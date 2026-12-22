@@ -20,6 +20,7 @@ reader = importlib.import_module(package.__name__ + '.guideway')
 # chamfers on both sides are wrong on either side, so the recording reads the same after 0.2.0 put the sides right.
 OLD_SHAPE = {f'block {i} {row}' for i in (1, 2) for row in (
     'block cylindrical surface count', 'right side wall from the center plane, seen from the nipple end (-Y)', 'left side wall inset below T, seen from the nipple end (+Y)',
+    'left step slope, distance from the drawn line (+Y)',
     'left (+Y) bottom chamfer, distance from the drawn line', 'right (-Y) bottom chamfer, distance from the drawn line', 'center holes with a pocket',
     'center holes with a floor above the channel', 'center thread depth', 'center pocket diameter')}
 FIXTURES = json.loads((ROOT / 'tests/fixtures/crg_real_replies.json').read_text())

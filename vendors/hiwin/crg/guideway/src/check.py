@@ -5,7 +5,7 @@ tables give only the expected side of each row. A missing body or face fails
 its rows; a label the model does not represent is a declared GAP.
 """
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
-from .guideway import (BLOCKS, CENTER_HOLES, CORNERS, RAILS, INSTALLATION, PROTECTION_LENGTHS,
+from .guideway import (BLOCKS, CENTER_HOLES, CORNERS, LEFT_STEPS, RAILS, INSTALLATION, PROTECTION_LENGTHS,
                        PROTECTION_THICKNESS)
 
 TOL = .005
@@ -74,6 +74,18 @@ def levels(faces, direction=None):
 DRAWN = '; measured from the drawing, not a printed dimension'
 
 
+def left_slopes(part, body, faces):
+    """The sloped faces of the left step: facing +Y and down, out at the side wall and above the bottom chamfers."""
+    if not body:
+        return []
+    spec = BLOCKS[part.model]
+    center = (body['min'][1] + body['max'][1])/2
+    floor = (float(spec['H1']) + float(spec['H']) - float(spec['T']))/2
+    return [(f['plane_normal'], f['centroid']) for f in faces
+            if f.get('plane_normal') and f.get('centroid') and f['plane_normal'][1] > .1 and f['plane_normal'][2] < -.1
+            and f['centroid'][1] - center > .6*float(RAILS[part.size]['WR']) and f['centroid'][2] > floor]
+
+
 def side_rows(rows, tag, part, body, faces):
     """Both side walls below T, and both bottom chamfers, each on its drawn side.
 
@@ -110,13 +122,21 @@ def side_rows(rows, tag, part, body, faces):
     lower = [found for found in wall(1) if found[1]]
     rows.num(tag + 'left side wall inset below T, seen from the nipple end (+Y)', inset,
              sub(width/2, worst(lower, width/2 - inset)), TOL, source)
+    # The step itself is a small slope from the full-width wall down to the set-in one; a square step has no such face.
+    step = LEFT_STEPS[part.model[:4]]
+    top = height - (float(spec['T']) if step['top'] == 'T' else float(step['top'])*height)
+    slope = [(side_y, z) for side_y, z in ((width/2, top), (width/2 - inset, top - float(step['height_ratio'])*height))]
+    errors = [max(abs(n[1]*(y + center - c[1]) + n[2]*(z - c[2])) for y, z in slope)
+              for n, c in left_slopes(part, body, faces)]
+    rows.num(tag + 'left step slope, distance from the drawn line (+Y)', 0, min(errors, default=None), TOL,
+             cite(step) + ', end view' + DRAWN)
     across, up = float(ratio['wing_y_ratio'])*width, float(ratio['wing_z_ratio'])*height
     for name, side, reach in (('left (+Y)', 1, width/2 - inset), ('right (-Y)', -1, right)):
         # The drawn chamfer line, from the underside to the wall on this side.
         foot = width/2 - across
         ends = [(side*foot, low), (side*reach, low + up*(reach - foot)/across)]
         errors = [max(abs(n[1]*(y + center - c[1]) + n[2]*(z - c[2])) for y, z in ends)
-                  for n, c in planes if side*n[1] > .1 and n[2] < -.1 and c[2] < level]
+                  for n, c in planes if side*n[1] > .1 and n[2] < -.1 and c[2] < (low + level)/2]
         rows.num(tag + name + ' bottom chamfer, distance from the drawn line', 0,
                  max(errors, default=None), TOL, source)
 
@@ -327,13 +347,18 @@ def block_rows(rows, part, index, boxes, faces):
         declared_gap(rows, tag + 'T', spec['T'], source,
                      'p.184 draws the right side flush and the left step at another height, so no edge of the block lies at T')
     else:
+        # T ends where the full-width left wall does: the upper edge of the step's slope, at W/2.
+        edge = [z - n[1]*((body['min'][1] + body['max'][1])/2 + float(spec['W'])/2 - y)/n[2]
+                for n, (_, y, z) in left_slopes(part, body, block_faces)]
+        if edge:
+            worst = max(edge, key=lambda z: abs(top-z-float(spec['T'])))
         rows.num(tag + 'T', float(spec['T']), sub(top, worst), TOL, source)
     side_rows(rows, tag, part, body, block_faces)
     if pocketed:
         center_hole_rows(rows, tag, part.model, body, block_faces, mid)
     if flange:
         slots = [z for z, x, y in undersides
-                 if abs(y) < outer_y - TOL
+                 if (left_slopes(part, body, block_faces) or abs(y) < outer_y - TOL)
                  and any(abs(x-o[0]) < radius and y*o[1] > 0 for o in outer)]
         worst = max(slots, key=lambda z: abs(top-z-float(spec['T1'])), default=None)
         rows.num(tag + 'T1', float(spec['T1']), sub(top, worst), TOL, source)

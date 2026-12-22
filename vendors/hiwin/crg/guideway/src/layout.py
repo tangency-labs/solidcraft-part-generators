@@ -47,7 +47,7 @@ def block(model, protection='SS'):
     return {
         **dict(zip(('tu0', 'tu3'), (.3, .1) if flange else (.25, .098571))),
         'ls': n['H']*.104167 if model.startswith('CRGL') else n['T'],
-        'ld': n['H']*.114583 if model.startswith('CRGL') else n['T'],
+        'ld': n['H']*.114583 if model.startswith('CRGL') else n['T'] + n['H']*(.009091 if model.startswith('CRGH') else .010416667),
         'td': n['H']*.009091 if model.startswith('CRGH') else (n['H']*.010411 if model.startswith('CRGL') else n['H']*.010416667),
         'inset_r': corner['right_inset_ratio']*n['W'],
         'corner_y': float(CORNERS[model[:4]]['y_ratio'])*n['W'],

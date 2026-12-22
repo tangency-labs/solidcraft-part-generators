@@ -143,6 +143,8 @@ def released_parameters(part):
     """What a part inserted with 0.1.0 has stored: the 0.007 W insets and no shape revision."""
     names = dict(layout.parameters(part), shape_revision=1)
     names['foot_z'] = .238                  # the recipe default, not on the saved link
+    if not part.model.startswith('CRGL'):
+        names['ld'] = names['ls']           # 0.1.0 drew the step square at T on CRGH and CRGW
     if part.model[3] != 'W':
         width = float(part.spec['W'])
         names.update(inset=(.007 if part.model[3] == 'H' else .00715)*width, inset_r=.007*width)

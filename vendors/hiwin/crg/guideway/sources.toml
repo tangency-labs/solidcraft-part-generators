@@ -730,3 +730,12 @@ source = ["S185"]
 page = "185, end view"
 status = "measured"
 note = "Measured from the drawing; not a printed dimension. The hidden thread lines end at Z=40.200161 mm under H=48, where a wider pocket with walls at Y=-7.000234 and 6.999835 mm begins (1.0024 pt/mm; half of the 0.25 pt hidden line is 0.12 mm). The pocket walls are drawn to Z=32.200211 mm, 1.1 mm above the channel roof, and the drawing does not show what closes them; the model opens the pocket into the channel. T = 12 is the step on the side of the block, not the depth of these holes."
+
+[[dimension]]
+id = 85
+item = "Left step of the block side wall, seen from the grease nipple end: a slope, not a square step (data/left-step.csv)"
+value = "data/left-step.csv"
+source = ["S183", "S184", "S185"]
+page = "183-185, end views"
+status = "measured"
+note = "Vector outline of the size-35 views: the left side line leaves W/2 and runs 0.50 mm in over 0.50 mm down. CRGH: Z 43 to 42.5 (H 55, T 12); CRGW: Z 36 to 35.5 (H 48, T 12); CRGL: Z 43 to 42.5 (5.0 to 5.5 below the top, H 48). The slope starts at T on CRGH and CRGW. Other sizes scale the slope height with H and its width with W. Half-stroke uncertainty 0.24 to 0.25 mm; drawn, not printed."

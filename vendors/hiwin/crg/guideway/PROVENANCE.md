@@ -30,7 +30,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S179 | HIWIN Linear Guideway G99TE24-2410 (2024), tables 2-10-15 through 2-10-17, dust protection | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 179; PDF page index 181; parenthesized lengths include screws and seal lips |
 | S174 | HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-4, table 2-10-1 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 174; PDF page index 176; rail length range 100–4000 mm |
 
-84 cited rows (1 approximate, 77 labelled, 6 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+85 cited rows (1 approximate, 77 labelled, 7 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -118,6 +118,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 82 | Local steel reliefs in size-35 end views | data/steps.csv | S183;S184;S185 | 183-185, end views | measured |
 | 83 | CRGW channel roof rise above the shared HR + 0.3 mm channel | data/corners.csv roof_raise_ratio: 0.6 / 30.2 of HR | S185 | 185 | measured |
 | 84 | CRGW35CC and CRGW35HC center-row holes: thread depth, pocket diameter, mm | thread depth = 7.8; pocket diameter = 14 | S185 | 185, end view | measured |
+| 85 | Left step of the block side wall, seen from the grease nipple end: a slope, not a square step (data/left-step.csv) | data/left-step.csv | S183;S184;S185 | 183-185, end views | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -126,13 +127,14 @@ Data tables (every row cites a source id and page):
 - `data/channel.csv`: 8 rows
 - `data/corners.csv`: 3 rows
 - `data/installation.csv`: 8 rows
+- `data/left-step.csv`: 3 rows
 - `data/profile.csv`: 22 rows
 - `data/protection-lengths.csv`: 60 rows
 - `data/protection-thickness.csv`: 8 rows
 - `data/rails.csv`: 8 rows
 - `data/steps.csv`: 5 rows
 
-Sources hash: `sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456dee71b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:807d151e7f540635a04fe4469dd4856719e418b2cf20f369af14f62c6f2e91ac` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -313,7 +315,7 @@ Sources hash: `sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (82 rows agree, 0 corrected). NOT counted: rows not signed off: 80, 81.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (82 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 85; rows not signed off: 80, 81.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -336,7 +338,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.crg.guideway",
   "version": "0.2.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:89cfab9cd33fc88f0bd9c54d185f922fc11edb33d2183407a389084456dee71b"
+  "sources_hash": "sha256:807d151e7f540635a04fe4469dd4856719e418b2cf20f369af14f62c6f2e91ac"
 }
 ```
 

@@ -262,7 +262,8 @@ fn block_values(values, item) {
     let step_height = num(table("blocks", model, "H"));
     let step_t = num(table("blocks", model, "T"));
     values = put(values, "ls", if model.sub_string(0, 4) == "CRGL" { step_height*0.104167 } else { step_t });
-    values = put(values, "ld", if model.sub_string(0, 4) == "CRGL" { step_height*0.114583 } else { step_t });
+    // the left step is a small slope, 0.5 x 0.5 at size 35: CRGL at its own height (p.184), CRGH and CRGW just below T (pp.183, 185)
+    values = put(values, "ld", if model.sub_string(0, 4) == "CRGL" { step_height*0.114583 } else if model.sub_string(0, 4) == "CRGH" { step_t + step_height*0.009091 } else { step_t + step_height*0.010416667 });
     values = put(values, "tu0", if flange_of(model) { 0.3 } else { 0.25 });
     values = put(values, "tu3", if flange_of(model) { 0.1 } else { 0.098571 });
     values = put(values, "td", if model.sub_string(0, 4) == "CRGH" { step_height*0.009091 } else if model.sub_string(0, 4) == "CRGL" { step_height*0.010411 } else { step_height*0.010416667 });

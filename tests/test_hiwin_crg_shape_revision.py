@@ -17,6 +17,7 @@ RELEASED = {'crg-block': ('WKK', '43da5b4056463f28d665187b0c0de735a6668cc528a8b3
 FORMULA_BEFORE = {'nip_dia': '4.08', 'port_dia': '3.06'}
 RIGHT = 'right side wall from the center plane, seen from the nipple end (-Y)'
 LEFT = 'left side wall inset below T, seen from the nipple end (+Y)'
+SLOPE = 'left step slope, distance from the drawn line (+Y)'
 CHAMFERS = ['left (+Y) bottom chamfer, distance from the drawn line', 'right (-Y) bottom chamfer, distance from the drawn line']
 CENTER = ('block cylindrical surface count', 'center holes with a pocket', 'center holes with a floor above the channel',
           'center thread depth', 'center pocket diameter')
@@ -86,7 +87,7 @@ class SavedParts(unittest.TestCase):
                      'CRGW35HC3R1000ZAPII+DD+CS', 'CRGW35HC4R1000ZAPII+CS'):
             part = crg.reader.parse(code)
             # A saved block keeps its walls, so only their rows may fail; the center holes are right in both.
-            for names, rows in ((None, set()), (crg.released_parameters(part), {RIGHT, LEFT, CHAMFERS[1]})):
+            for names, rows in ((None, set()), (crg.released_parameters(part), {RIGHT, LEFT, SLOPE, CHAMFERS[1]})):
                 wanted = {f'block {i} {row}' for i in range(1, part.count + 1) for row in rows} if part.kind == 'assembly' else rows
                 self.assertEqual(failed(part, names), wanted, code)
                 _, faces, _ = crg.interpret(part, names)
@@ -211,12 +212,25 @@ class Checker(unittest.TestCase):
             measurement, faces, _ = crg.interpret(part)
             rows = crg.check.evaluate(part, crg.mirrored(measurement), crg.mirrored(faces)).rows
             # Both bottom chamfers lie on one mirrored line; the walls tell the sides apart.
-            self.assertEqual({r[1] for r in rows if r[0] is False}, {RIGHT, LEFT}, model)
+            # Without the slope on the left, T has no face on CRGH and CRGW (CRGL declares T a gap); a flange block's T1 goes with it.
+            lost = {'CRGH': {'T'}, 'CRGL': set(), 'CRGW': {'T', 'T1'}}[model[:4]]
+            self.assertEqual({r[1] for r in rows if r[0] is False}, {RIGHT, LEFT, SLOPE} | lost, model)
+
+    def test_a_square_left_step_fails(self):
+        """pp.183-185 draw the step as a 0.5 by 0.5 slope at size 35: CRGH Z 43 to 42.5, CRGW Z 36 to 35.5, CRGL Z 43 to 42.5."""
+        for model in crg.reader.BLOCKS:
+            part = crg.reader.parse(model + 'ZAP+CS')
+            names = crg.layout.parameters(part)
+            self.assertEqual(failed(part, dict(names, ld=names['ls'])), {SLOPE}, model)
+        for code, top, inset in (('CRGH35CA', 43.0, 34.5), ('CRGW35CC', 36.0, 49.5), ('CRGL35CA', 43.0, 34.5)):
+            points = outline(crg.reader.parse(code + 'ZAP+CS'))
+            for got, want in ((points[2], (inset, top - .5)), (points[3], (inset + .5, top))):
+                self.assertLess(max(abs(a - b) for a, b in zip(got, want)), .002, code)
 
     def test_a_wrong_left_side_fails(self):
         part = crg.reader.parse('CRGL35CAZAP+CS')
         names = crg.layout.parameters(part)
-        self.assertEqual(failed(part, dict(names, inset=0.)), {LEFT, CHAMFERS[0]})
+        self.assertEqual(failed(part, dict(names, inset=0.)), {LEFT, SLOPE, CHAMFERS[0]})
         self.assertEqual(failed(part, dict(names, foot_z=0.)), {CHAMFERS[0]})
 
     def test_center_holes_drilled_to_T_fail(self):
