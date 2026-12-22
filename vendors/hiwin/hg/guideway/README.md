@@ -17,6 +17,10 @@ Appearance, approximate (measured on the size 25 views, which are drawn to
 scale, and scaled for other sizes): the depth of the side step, the body width
 below the flange, the end-cap width and the screw clearance under each hole.
 
+Limits (end views, size 25): the side step leaves the face on a 45-degree slope, 0.3 mm on `HGH` and `HGL` (pp.38-39) and 0.7 mm
+on `HGW` (pp.40-42), where the model has a square step; the shallow recesses in the top face have 45-degree walls 0.5 mm deep
+(pp.38-42), which the model does not slope.
+
 Not modeled: block ball raceways, block chamfers, the sloped flange underside, seals,
 screws, detailed end caps, accuracy and preload effects and special options. End
 envelopes are appearance, approximate; their overall length follows printed L.
