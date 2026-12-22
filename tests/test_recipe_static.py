@@ -8,9 +8,7 @@ from runtime.recipe_static import check, check_entries, reader_keys
 
 class RecipeStatic(unittest.TestCase):
     def setUp(self):
-        scratch = Path(__file__).resolve().parents[1] / '.lane'
-        scratch.mkdir(exist_ok=True)
-        self.tmp = tempfile.TemporaryDirectory(dir=scratch)
+        self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.design = Path(self.tmp.name)
         (self.design / 'generator.toml').write_text('model = "part.sc"\n[entry]\nmodule = "generator.rhai"\n')
