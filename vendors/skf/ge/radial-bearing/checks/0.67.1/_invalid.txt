@@ -1,7 +1,0 @@
-GE5C	GE5C: 5 is not a listed C size (SKF catalog p.132); listed: 4, 6, 8, 10, 12, 15, 17, 20, 25, 30
-GE7E	GE7E: 7 is not a listed E size (SKF catalog p.104); listed: 4, 5, 6, 8, 10, 12
-GE15E	GE15E: 15 is not a listed E size (SKF catalog p.104); listed: 4, 5, 6, 8, 10, 12
-GE4ES	GE4ES: 4 is not a listed ES size (SKF catalog p.104); listed: 15, 17, 20, 25, 30, 35, 40
-GE35C	GE35C: 35 is not a listed C size (SKF catalog p.132); listed: 4, 6, 8, 10, 12, 15, 17, 20, 25, 30
-GE65CJ2	GE65CJ2: 65 is not a listed CJ2 size (SKF catalog p.132); listed: 35, 40, 45, 50, 60
-GEH10C	`GEH10C` is not a SKF GE radial spherical plain bearings ordering code

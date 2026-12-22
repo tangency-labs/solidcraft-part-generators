@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
 
 ## Ordering codes
 
@@ -1107,112 +1107,112 @@ Sources hash: `sha256:130b0f74524fdfa528bb9703100414a0569ec6a2baa5d531c0cc20c86e
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.67.1: 2907 of 2907 dimension rows match, over 101 codes.
+   - SolidCraft 0.69.1: 2907 of 2907 dimension rows match, over 101 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `QHH15CAZAC` | - | 20/20 | `checks/0.67.1/QHH15CAZAC.txt` |
-   | `QHH20CAZAC` | - | 20/20 | `checks/0.67.1/QHH20CAZAC.txt` |
-   | `QHH20HAZAC` | - | 20/20 | `checks/0.67.1/QHH20HAZAC.txt` |
-   | `QHH25CAZAC` | - | 20/20 | `checks/0.67.1/QHH25CAZAC.txt` |
-   | `QHH25HAZAC` | - | 20/20 | `checks/0.67.1/QHH25HAZAC.txt` |
-   | `QHH30CAZAC` | - | 20/20 | `checks/0.67.1/QHH30CAZAC.txt` |
-   | `QHH30HAZAC` | - | 20/20 | `checks/0.67.1/QHH30HAZAC.txt` |
-   | `QHH35CAZAC` | - | 20/20 | `checks/0.67.1/QHH35CAZAC.txt` |
-   | `QHH35HAZAC` | - | 20/20 | `checks/0.67.1/QHH35HAZAC.txt` |
-   | `QHH45CAZAC` | - | 20/20 | `checks/0.67.1/QHH45CAZAC.txt` |
-   | `QHH45HAZAC` | - | 20/20 | `checks/0.67.1/QHH45HAZAC.txt` |
-   | `QHW15CAZAC` | - | 20/20 | `checks/0.67.1/QHW15CAZAC.txt` |
-   | `QHW15CBZAC` | - | 21/21 | `checks/0.67.1/QHW15CBZAC.txt` |
-   | `QHW15CCZAC` | - | 21/21 | `checks/0.67.1/QHW15CCZAC.txt` |
-   | `QHW20CAZAC` | - | 20/20 | `checks/0.67.1/QHW20CAZAC.txt` |
-   | `QHW20CBZAC` | - | 21/21 | `checks/0.67.1/QHW20CBZAC.txt` |
-   | `QHW20CCZAC` | - | 21/21 | `checks/0.67.1/QHW20CCZAC.txt` |
-   | `QHW20HAZAC` | - | 20/20 | `checks/0.67.1/QHW20HAZAC.txt` |
-   | `QHW20HBZAC` | - | 21/21 | `checks/0.67.1/QHW20HBZAC.txt` |
-   | `QHW20HCZAC` | - | 21/21 | `checks/0.67.1/QHW20HCZAC.txt` |
-   | `QHW25CAZAC` | - | 20/20 | `checks/0.67.1/QHW25CAZAC.txt` |
-   | `QHW25CBZAC` | - | 21/21 | `checks/0.67.1/QHW25CBZAC.txt` |
-   | `QHW25CCZAC` | - | 21/21 | `checks/0.67.1/QHW25CCZAC.txt` |
-   | `QHW25HAZAC` | - | 20/20 | `checks/0.67.1/QHW25HAZAC.txt` |
-   | `QHW25HBZAC` | - | 21/21 | `checks/0.67.1/QHW25HBZAC.txt` |
-   | `QHW25HCZAC` | - | 21/21 | `checks/0.67.1/QHW25HCZAC.txt` |
-   | `QHW30CAZAC` | - | 20/20 | `checks/0.67.1/QHW30CAZAC.txt` |
-   | `QHW30CBZAC` | - | 21/21 | `checks/0.67.1/QHW30CBZAC.txt` |
-   | `QHW30CCZAC` | - | 21/21 | `checks/0.67.1/QHW30CCZAC.txt` |
-   | `QHW30HAZAC` | - | 20/20 | `checks/0.67.1/QHW30HAZAC.txt` |
-   | `QHW30HBZAC` | - | 21/21 | `checks/0.67.1/QHW30HBZAC.txt` |
-   | `QHW30HCZAC` | - | 21/21 | `checks/0.67.1/QHW30HCZAC.txt` |
-   | `QHW35CAZAC` | - | 20/20 | `checks/0.67.1/QHW35CAZAC.txt` |
-   | `QHW35CBZAC` | - | 21/21 | `checks/0.67.1/QHW35CBZAC.txt` |
-   | `QHW35CCZAC` | - | 21/21 | `checks/0.67.1/QHW35CCZAC.txt` |
-   | `QHW35HAZAC` | - | 20/20 | `checks/0.67.1/QHW35HAZAC.txt` |
-   | `QHW35HBZAC` | - | 21/21 | `checks/0.67.1/QHW35HBZAC.txt` |
-   | `QHW35HCZAC` | - | 21/21 | `checks/0.67.1/QHW35HCZAC.txt` |
-   | `QHW45CAZAC` | - | 20/20 | `checks/0.67.1/QHW45CAZAC.txt` |
-   | `QHW45CBZAC` | - | 21/21 | `checks/0.67.1/QHW45CBZAC.txt` |
-   | `QHW45CCZAC` | - | 21/21 | `checks/0.67.1/QHW45CCZAC.txt` |
-   | `QHW45HAZAC` | - | 20/20 | `checks/0.67.1/QHW45HAZAC.txt` |
-   | `QHW45HBZAC` | - | 21/21 | `checks/0.67.1/QHW45HBZAC.txt` |
-   | `QHW45HCZAC` | - | 21/21 | `checks/0.67.1/QHW45HCZAC.txt` |
-   | `QHH15CA1R340ZAC` | - | 31/31 | `checks/0.67.1/QHH15CA1R340ZAC.txt` |
-   | `QHH20CA1R340ZAC` | - | 31/31 | `checks/0.67.1/QHH20CA1R340ZAC.txt` |
-   | `QHH20HA1R340ZAC` | - | 31/31 | `checks/0.67.1/QHH20HA1R340ZAC.txt` |
-   | `QHH25CA1R340ZAC` | - | 31/31 | `checks/0.67.1/QHH25CA1R340ZAC.txt` |
-   | `QHH25HA1R340ZAC` | - | 31/31 | `checks/0.67.1/QHH25HA1R340ZAC.txt` |
-   | `QHH30CA1R360ZAC` | - | 31/31 | `checks/0.67.1/QHH30CA1R360ZAC.txt` |
-   | `QHH30HA1R360ZAC` | - | 31/31 | `checks/0.67.1/QHH30HA1R360ZAC.txt` |
-   | `QHH35CA1R360ZAC` | - | 31/31 | `checks/0.67.1/QHH35CA1R360ZAC.txt` |
-   | `QHH35HA1R360ZAC` | - | 31/31 | `checks/0.67.1/QHH35HA1R360ZAC.txt` |
-   | `QHH45CA1R465ZAC` | - | 31/31 | `checks/0.67.1/QHH45CA1R465ZAC.txt` |
-   | `QHH45HA1R465ZAC` | - | 31/31 | `checks/0.67.1/QHH45HA1R465ZAC.txt` |
-   | `QHW15CA1R340ZAC` | - | 31/31 | `checks/0.67.1/QHW15CA1R340ZAC.txt` |
-   | `QHW15CB1R340ZAC` | - | 32/32 | `checks/0.67.1/QHW15CB1R340ZAC.txt` |
-   | `QHW15CC1R340ZAC` | - | 32/32 | `checks/0.67.1/QHW15CC1R340ZAC.txt` |
-   | `QHW20CA1R340ZAC` | - | 31/31 | `checks/0.67.1/QHW20CA1R340ZAC.txt` |
-   | `QHW20CB1R340ZAC` | - | 32/32 | `checks/0.67.1/QHW20CB1R340ZAC.txt` |
-   | `QHW20CC1R340ZAC` | - | 32/32 | `checks/0.67.1/QHW20CC1R340ZAC.txt` |
-   | `QHW20HA1R340ZAC` | - | 31/31 | `checks/0.67.1/QHW20HA1R340ZAC.txt` |
-   | `QHW20HB1R340ZAC` | - | 32/32 | `checks/0.67.1/QHW20HB1R340ZAC.txt` |
-   | `QHW20HC1R340ZAC` | - | 32/32 | `checks/0.67.1/QHW20HC1R340ZAC.txt` |
-   | `QHW25CA1R340ZAC` | - | 31/31 | `checks/0.67.1/QHW25CA1R340ZAC.txt` |
-   | `QHW25CB1R340ZAC` | - | 32/32 | `checks/0.67.1/QHW25CB1R340ZAC.txt` |
-   | `QHW25CC1R340ZAC` | - | 32/32 | `checks/0.67.1/QHW25CC1R340ZAC.txt` |
-   | `QHW25HA1R340ZAC` | - | 31/31 | `checks/0.67.1/QHW25HA1R340ZAC.txt` |
-   | `QHW25HB1R340ZAC` | - | 32/32 | `checks/0.67.1/QHW25HB1R340ZAC.txt` |
-   | `QHW25HC1R340ZAC` | - | 32/32 | `checks/0.67.1/QHW25HC1R340ZAC.txt` |
-   | `QHW30CA1R360ZAC` | - | 31/31 | `checks/0.67.1/QHW30CA1R360ZAC.txt` |
-   | `QHW30CB1R360ZAC` | - | 32/32 | `checks/0.67.1/QHW30CB1R360ZAC.txt` |
-   | `QHW30CC1R360ZAC` | - | 32/32 | `checks/0.67.1/QHW30CC1R360ZAC.txt` |
-   | `QHW30HA1R360ZAC` | - | 31/31 | `checks/0.67.1/QHW30HA1R360ZAC.txt` |
-   | `QHW30HB1R360ZAC` | - | 32/32 | `checks/0.67.1/QHW30HB1R360ZAC.txt` |
-   | `QHW30HC1R360ZAC` | - | 32/32 | `checks/0.67.1/QHW30HC1R360ZAC.txt` |
-   | `QHW35CA1R360ZAC` | - | 31/31 | `checks/0.67.1/QHW35CA1R360ZAC.txt` |
-   | `QHW35CB1R360ZAC` | - | 32/32 | `checks/0.67.1/QHW35CB1R360ZAC.txt` |
-   | `QHW35CC1R360ZAC` | - | 32/32 | `checks/0.67.1/QHW35CC1R360ZAC.txt` |
-   | `QHW35HA1R360ZAC` | - | 31/31 | `checks/0.67.1/QHW35HA1R360ZAC.txt` |
-   | `QHW35HB1R360ZAC` | - | 32/32 | `checks/0.67.1/QHW35HB1R360ZAC.txt` |
-   | `QHW35HC1R360ZAC` | - | 32/32 | `checks/0.67.1/QHW35HC1R360ZAC.txt` |
-   | `QHW45CA1R465ZAC` | - | 31/31 | `checks/0.67.1/QHW45CA1R465ZAC.txt` |
-   | `QHW45CB1R465ZAC` | - | 32/32 | `checks/0.67.1/QHW45CB1R465ZAC.txt` |
-   | `QHW45CC1R465ZAC` | - | 32/32 | `checks/0.67.1/QHW45CC1R465ZAC.txt` |
-   | `QHW45HA1R465ZAC` | - | 31/31 | `checks/0.67.1/QHW45HA1R465ZAC.txt` |
-   | `QHW45HB1R465ZAC` | - | 32/32 | `checks/0.67.1/QHW45HB1R465ZAC.txt` |
-   | `QHW45HC1R465ZAC` | - | 32/32 | `checks/0.67.1/QHW45HC1R465ZAC.txt` |
-   | `QHH15CA2R640Z0C` | - | 50/50 | `checks/0.67.1/QHH15CA2R640Z0C.txt` |
-   | `QHH25CA2R640ZBSP` | - | 50/50 | `checks/0.67.1/QHH25CA2R640ZBSP.txt` |
-   | `QHW30CC3R1000ZAUP` | - | 72/72 | `checks/0.67.1/QHW30CC3R1000ZAUP.txt` |
-   | `QHW35HB2R1000ZAH` | - | 52/52 | `checks/0.67.1/QHW35HB2R1000ZAH.txt` |
-   | `QHH45HA4R1620ZAP` | - | 88/88 | `checks/0.67.1/QHH45HA4R1620ZAP.txt` |
-   | `QHW20CB4R700Z0P` | - | 92/92 | `checks/0.67.1/QHW20CB4R700Z0P.txt` |
-   | `QHW15CC2R340ZAC` | - | 52/52 | `checks/0.67.1/QHW15CC2R340ZAC.txt` |
-   | `QHH25CAZAC+ZZ` | - | 20/20 | `checks/0.67.1/QHH25CAZAC_ZZ.txt` |
-   | `QHH25CAZAC+KK` | - | 20/20 | `checks/0.67.1/QHH25CAZAC_KK.txt` |
-   | `QHW25HCZAC+DD` | - | 21/21 | `checks/0.67.1/QHW25HCZAC_DD.txt` |
-   | `QHH45HA2R1620ZAC+KK` | - | 50/50 | `checks/0.67.1/QHH45HA2R1620ZAC_KK.txt` |
-   | `QHW15CBZACM` | - | 21/21 | `checks/0.67.1/QHW15CBZACM.txt` |
-   | `QHH20CA1R340ZACM` | - | 31/31 | `checks/0.67.1/QHH20CA1R340ZACM.txt` |
+   | `QHH15CAZAC` | - | 20/20 | `checks/0.69.1/QHH15CAZAC.txt` |
+   | `QHH20CAZAC` | - | 20/20 | `checks/0.69.1/QHH20CAZAC.txt` |
+   | `QHH20HAZAC` | - | 20/20 | `checks/0.69.1/QHH20HAZAC.txt` |
+   | `QHH25CAZAC` | - | 20/20 | `checks/0.69.1/QHH25CAZAC.txt` |
+   | `QHH25HAZAC` | - | 20/20 | `checks/0.69.1/QHH25HAZAC.txt` |
+   | `QHH30CAZAC` | - | 20/20 | `checks/0.69.1/QHH30CAZAC.txt` |
+   | `QHH30HAZAC` | - | 20/20 | `checks/0.69.1/QHH30HAZAC.txt` |
+   | `QHH35CAZAC` | - | 20/20 | `checks/0.69.1/QHH35CAZAC.txt` |
+   | `QHH35HAZAC` | - | 20/20 | `checks/0.69.1/QHH35HAZAC.txt` |
+   | `QHH45CAZAC` | - | 20/20 | `checks/0.69.1/QHH45CAZAC.txt` |
+   | `QHH45HAZAC` | - | 20/20 | `checks/0.69.1/QHH45HAZAC.txt` |
+   | `QHW15CAZAC` | - | 20/20 | `checks/0.69.1/QHW15CAZAC.txt` |
+   | `QHW15CBZAC` | - | 21/21 | `checks/0.69.1/QHW15CBZAC.txt` |
+   | `QHW15CCZAC` | - | 21/21 | `checks/0.69.1/QHW15CCZAC.txt` |
+   | `QHW20CAZAC` | - | 20/20 | `checks/0.69.1/QHW20CAZAC.txt` |
+   | `QHW20CBZAC` | - | 21/21 | `checks/0.69.1/QHW20CBZAC.txt` |
+   | `QHW20CCZAC` | - | 21/21 | `checks/0.69.1/QHW20CCZAC.txt` |
+   | `QHW20HAZAC` | - | 20/20 | `checks/0.69.1/QHW20HAZAC.txt` |
+   | `QHW20HBZAC` | - | 21/21 | `checks/0.69.1/QHW20HBZAC.txt` |
+   | `QHW20HCZAC` | - | 21/21 | `checks/0.69.1/QHW20HCZAC.txt` |
+   | `QHW25CAZAC` | - | 20/20 | `checks/0.69.1/QHW25CAZAC.txt` |
+   | `QHW25CBZAC` | - | 21/21 | `checks/0.69.1/QHW25CBZAC.txt` |
+   | `QHW25CCZAC` | - | 21/21 | `checks/0.69.1/QHW25CCZAC.txt` |
+   | `QHW25HAZAC` | - | 20/20 | `checks/0.69.1/QHW25HAZAC.txt` |
+   | `QHW25HBZAC` | - | 21/21 | `checks/0.69.1/QHW25HBZAC.txt` |
+   | `QHW25HCZAC` | - | 21/21 | `checks/0.69.1/QHW25HCZAC.txt` |
+   | `QHW30CAZAC` | - | 20/20 | `checks/0.69.1/QHW30CAZAC.txt` |
+   | `QHW30CBZAC` | - | 21/21 | `checks/0.69.1/QHW30CBZAC.txt` |
+   | `QHW30CCZAC` | - | 21/21 | `checks/0.69.1/QHW30CCZAC.txt` |
+   | `QHW30HAZAC` | - | 20/20 | `checks/0.69.1/QHW30HAZAC.txt` |
+   | `QHW30HBZAC` | - | 21/21 | `checks/0.69.1/QHW30HBZAC.txt` |
+   | `QHW30HCZAC` | - | 21/21 | `checks/0.69.1/QHW30HCZAC.txt` |
+   | `QHW35CAZAC` | - | 20/20 | `checks/0.69.1/QHW35CAZAC.txt` |
+   | `QHW35CBZAC` | - | 21/21 | `checks/0.69.1/QHW35CBZAC.txt` |
+   | `QHW35CCZAC` | - | 21/21 | `checks/0.69.1/QHW35CCZAC.txt` |
+   | `QHW35HAZAC` | - | 20/20 | `checks/0.69.1/QHW35HAZAC.txt` |
+   | `QHW35HBZAC` | - | 21/21 | `checks/0.69.1/QHW35HBZAC.txt` |
+   | `QHW35HCZAC` | - | 21/21 | `checks/0.69.1/QHW35HCZAC.txt` |
+   | `QHW45CAZAC` | - | 20/20 | `checks/0.69.1/QHW45CAZAC.txt` |
+   | `QHW45CBZAC` | - | 21/21 | `checks/0.69.1/QHW45CBZAC.txt` |
+   | `QHW45CCZAC` | - | 21/21 | `checks/0.69.1/QHW45CCZAC.txt` |
+   | `QHW45HAZAC` | - | 20/20 | `checks/0.69.1/QHW45HAZAC.txt` |
+   | `QHW45HBZAC` | - | 21/21 | `checks/0.69.1/QHW45HBZAC.txt` |
+   | `QHW45HCZAC` | - | 21/21 | `checks/0.69.1/QHW45HCZAC.txt` |
+   | `QHH15CA1R340ZAC` | - | 31/31 | `checks/0.69.1/QHH15CA1R340ZAC.txt` |
+   | `QHH20CA1R340ZAC` | - | 31/31 | `checks/0.69.1/QHH20CA1R340ZAC.txt` |
+   | `QHH20HA1R340ZAC` | - | 31/31 | `checks/0.69.1/QHH20HA1R340ZAC.txt` |
+   | `QHH25CA1R340ZAC` | - | 31/31 | `checks/0.69.1/QHH25CA1R340ZAC.txt` |
+   | `QHH25HA1R340ZAC` | - | 31/31 | `checks/0.69.1/QHH25HA1R340ZAC.txt` |
+   | `QHH30CA1R360ZAC` | - | 31/31 | `checks/0.69.1/QHH30CA1R360ZAC.txt` |
+   | `QHH30HA1R360ZAC` | - | 31/31 | `checks/0.69.1/QHH30HA1R360ZAC.txt` |
+   | `QHH35CA1R360ZAC` | - | 31/31 | `checks/0.69.1/QHH35CA1R360ZAC.txt` |
+   | `QHH35HA1R360ZAC` | - | 31/31 | `checks/0.69.1/QHH35HA1R360ZAC.txt` |
+   | `QHH45CA1R465ZAC` | - | 31/31 | `checks/0.69.1/QHH45CA1R465ZAC.txt` |
+   | `QHH45HA1R465ZAC` | - | 31/31 | `checks/0.69.1/QHH45HA1R465ZAC.txt` |
+   | `QHW15CA1R340ZAC` | - | 31/31 | `checks/0.69.1/QHW15CA1R340ZAC.txt` |
+   | `QHW15CB1R340ZAC` | - | 32/32 | `checks/0.69.1/QHW15CB1R340ZAC.txt` |
+   | `QHW15CC1R340ZAC` | - | 32/32 | `checks/0.69.1/QHW15CC1R340ZAC.txt` |
+   | `QHW20CA1R340ZAC` | - | 31/31 | `checks/0.69.1/QHW20CA1R340ZAC.txt` |
+   | `QHW20CB1R340ZAC` | - | 32/32 | `checks/0.69.1/QHW20CB1R340ZAC.txt` |
+   | `QHW20CC1R340ZAC` | - | 32/32 | `checks/0.69.1/QHW20CC1R340ZAC.txt` |
+   | `QHW20HA1R340ZAC` | - | 31/31 | `checks/0.69.1/QHW20HA1R340ZAC.txt` |
+   | `QHW20HB1R340ZAC` | - | 32/32 | `checks/0.69.1/QHW20HB1R340ZAC.txt` |
+   | `QHW20HC1R340ZAC` | - | 32/32 | `checks/0.69.1/QHW20HC1R340ZAC.txt` |
+   | `QHW25CA1R340ZAC` | - | 31/31 | `checks/0.69.1/QHW25CA1R340ZAC.txt` |
+   | `QHW25CB1R340ZAC` | - | 32/32 | `checks/0.69.1/QHW25CB1R340ZAC.txt` |
+   | `QHW25CC1R340ZAC` | - | 32/32 | `checks/0.69.1/QHW25CC1R340ZAC.txt` |
+   | `QHW25HA1R340ZAC` | - | 31/31 | `checks/0.69.1/QHW25HA1R340ZAC.txt` |
+   | `QHW25HB1R340ZAC` | - | 32/32 | `checks/0.69.1/QHW25HB1R340ZAC.txt` |
+   | `QHW25HC1R340ZAC` | - | 32/32 | `checks/0.69.1/QHW25HC1R340ZAC.txt` |
+   | `QHW30CA1R360ZAC` | - | 31/31 | `checks/0.69.1/QHW30CA1R360ZAC.txt` |
+   | `QHW30CB1R360ZAC` | - | 32/32 | `checks/0.69.1/QHW30CB1R360ZAC.txt` |
+   | `QHW30CC1R360ZAC` | - | 32/32 | `checks/0.69.1/QHW30CC1R360ZAC.txt` |
+   | `QHW30HA1R360ZAC` | - | 31/31 | `checks/0.69.1/QHW30HA1R360ZAC.txt` |
+   | `QHW30HB1R360ZAC` | - | 32/32 | `checks/0.69.1/QHW30HB1R360ZAC.txt` |
+   | `QHW30HC1R360ZAC` | - | 32/32 | `checks/0.69.1/QHW30HC1R360ZAC.txt` |
+   | `QHW35CA1R360ZAC` | - | 31/31 | `checks/0.69.1/QHW35CA1R360ZAC.txt` |
+   | `QHW35CB1R360ZAC` | - | 32/32 | `checks/0.69.1/QHW35CB1R360ZAC.txt` |
+   | `QHW35CC1R360ZAC` | - | 32/32 | `checks/0.69.1/QHW35CC1R360ZAC.txt` |
+   | `QHW35HA1R360ZAC` | - | 31/31 | `checks/0.69.1/QHW35HA1R360ZAC.txt` |
+   | `QHW35HB1R360ZAC` | - | 32/32 | `checks/0.69.1/QHW35HB1R360ZAC.txt` |
+   | `QHW35HC1R360ZAC` | - | 32/32 | `checks/0.69.1/QHW35HC1R360ZAC.txt` |
+   | `QHW45CA1R465ZAC` | - | 31/31 | `checks/0.69.1/QHW45CA1R465ZAC.txt` |
+   | `QHW45CB1R465ZAC` | - | 32/32 | `checks/0.69.1/QHW45CB1R465ZAC.txt` |
+   | `QHW45CC1R465ZAC` | - | 32/32 | `checks/0.69.1/QHW45CC1R465ZAC.txt` |
+   | `QHW45HA1R465ZAC` | - | 31/31 | `checks/0.69.1/QHW45HA1R465ZAC.txt` |
+   | `QHW45HB1R465ZAC` | - | 32/32 | `checks/0.69.1/QHW45HB1R465ZAC.txt` |
+   | `QHW45HC1R465ZAC` | - | 32/32 | `checks/0.69.1/QHW45HC1R465ZAC.txt` |
+   | `QHH15CA2R640Z0C` | - | 50/50 | `checks/0.69.1/QHH15CA2R640Z0C.txt` |
+   | `QHH25CA2R640ZBSP` | - | 50/50 | `checks/0.69.1/QHH25CA2R640ZBSP.txt` |
+   | `QHW30CC3R1000ZAUP` | - | 72/72 | `checks/0.69.1/QHW30CC3R1000ZAUP.txt` |
+   | `QHW35HB2R1000ZAH` | - | 52/52 | `checks/0.69.1/QHW35HB2R1000ZAH.txt` |
+   | `QHH45HA4R1620ZAP` | - | 88/88 | `checks/0.69.1/QHH45HA4R1620ZAP.txt` |
+   | `QHW20CB4R700Z0P` | - | 92/92 | `checks/0.69.1/QHW20CB4R700Z0P.txt` |
+   | `QHW15CC2R340ZAC` | - | 52/52 | `checks/0.69.1/QHW15CC2R340ZAC.txt` |
+   | `QHH25CAZAC+ZZ` | - | 20/20 | `checks/0.69.1/QHH25CAZAC_ZZ.txt` |
+   | `QHH25CAZAC+KK` | - | 20/20 | `checks/0.69.1/QHH25CAZAC_KK.txt` |
+   | `QHW25HCZAC+DD` | - | 21/21 | `checks/0.69.1/QHW25HCZAC_DD.txt` |
+   | `QHH45HA2R1620ZAC+KK` | - | 50/50 | `checks/0.69.1/QHH45HA2R1620ZAC_KK.txt` |
+   | `QHW15CBZACM` | - | 21/21 | `checks/0.69.1/QHW15CBZACM.txt` |
+   | `QHH20CA1R340ZACM` | - | 31/31 | `checks/0.69.1/QHH20CA1R340ZACM.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 49.
 
