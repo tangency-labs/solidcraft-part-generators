@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "aa1eac7d129c967ba7cbc042068bec94dbf0939e"
+sources_hash = "sha256:abf164cb3da38de24c0d4205ab5b7bb7adb5060ed4128c72e96d7ff9298e46bf"
+method = "Rendered pages 1340 and 1341 (cited PDF, pinned sha256 matches) and enlarged the A shape drawing, the dimension tables and the 2GT selection table. Read every cell of data/pulleys.csv, data/widths.csv and data/appearance.csv against the images and followed the extension lines of each letter. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1340 2GT table: 21 tooth counts, P.D., O.D., F and E read column by column (84 values). All match. On the A shape drawing O.D. ends at the tooth tips, F at the flange rim and E at the shoulder that carries the flange; D belongs to the B shape."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1340 Belt Nominal Width table and header: A 5.0, 7.0, 10.0 and W 8.3, 10.3, 13.3 for GT2040, GT2060 and GT2090. All match. 1.65 is printed on both sides of A and ends at the outer edge of the flange rim."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1340 A shape drawing: t1.0 is dimensioned across the flange sheet. The position is not dimensioned, as the row says; the drawing shows the flange root against the tooth zone with the rim leaning out to W, while the model puts a flat disc at each end. That is declared as an approximation."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1340 2GT selection table, shape A, H column, enlarged: all 21 rows read; the 158 whole-millimeter bores match, with 4.5 left out for 18 and 20 teeth and the 5 absent for 16 teeth."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1340 header: 2000 Series Aluminum Alloy, Aluminum Alloy flange, Clear Anodize, and the note on the B shape under 21 teeth. p.1341 prints the example GPA32GT2060 - A - H8."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Appearance: the tooth groove is drawn with reference sizes that change with the tooth count, and the slanted flange rim has no size. Both are marked approximate in data/appearance.csv."

@@ -1,6 +1,6 @@
 id = "misumi.lbnr.nut-washer-shim"
 name = "MISUMI hex nuts, flat washers and shim rings"
-version = "0.1.2"
+version = "0.1.3"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "SLBNR3"
@@ -56,7 +56,7 @@ t_code = { min = 0.01, max = 1 }
 not_guaranteed = [
   "Nuts: the thread is a plain cylinder bore at the major diameter M: no helix, pitch or chamfer. The coarse pitch is printed but not modeled. The nut is a straight hexagonal prism sized by the printed width across flats B; the printed (e) across corners is a reference value, shown in the check as a declared gap, and the 30 degree chamfer is not modeled.",
   "Nuts: JIS class 1 (LBNR, SLBNR) is modeled at the printed height T and JIS class 3 (KNTR, SKNTR) at the printed height T1, as the catalog drawings label them. Strength class, hardness, plating thickness and mass are stated in the part properties where printed and are not modeled.",
-  "Washers: a plain flat ring of the printed d, D and t with sharp edges. The printed flat washers PWF and SPWF are JIS B 1256 flat washers; no chamfer, burr or edge round is modeled.",
+  "Washers: a plain flat ring of the printed d, D and t with sharp edges. JIS B 1256 is printed for PWF only; no chamfer, burr or edge round is modeled.",
   "Shim rings: a plain flat ring of the chosen d, D and T. The printed tolerances (d +0.3/0, D -0.3/0 and the thickness tolerance by T) are not modeled and not checked. The thickness is accepted for every listed D of a d, as the catalog prints one list of T beside each table.",
-  "Only sizes the 2019 US catalog prints in these tables are accepted: hex nuts SLBNR M2 to M16 and LBNR, KNTR, SKNTR M3 to M16 (M2, M2.5, M2.6, M20 and M24 are left out where the catalog's own size notes and availability dots disagree), flat washers M2 to M24, and every d, D and T of the three shim ring tables. The left-hand, fine, thin and cost-saving-box nut variants, the washers for slotted holes, spring washers, the shim ring packages and the configurable shim rings are outside this generator."
+  "Only sizes the 2019 US catalog prints in these tables are accepted: hex nuts SLBNR M2 to M16 and LBNR, KNTR, SKNTR M3 to M16 (sources.toml row 2 lists the sizes left out: most have availability dots outside the catalog's own size notes; SLBNR M2.5 and M2.6, KNTR M20 and SKNTR M20 and M24 are listed but not offered here), flat washers M2 to M24, and every d, D and T of the three shim ring tables. The left-hand, fine, thin and cost-saving-box nut variants, the washers for slotted holes, spring washers, the shim ring packages and the configurable shim rings are outside this generator."
 ]

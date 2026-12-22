@@ -155,7 +155,7 @@ nut = "Nut"
 [[table]]
 csv = "data/compatibility.csv"
 source = "S5"
-page = 2858
+page = 2859
 pdf_page = 1
 key_template = "{key}"
 row_pattern = 'HBLFS[68]'
@@ -172,7 +172,7 @@ washer_screw = "Hex Socket Head Cap Screws"
 [[table]]
 csv = "data/compatibility.csv"
 source = "S5"
-page = 2858
+page = 2859
 pdf_page = 1
 key_template = "{key}"
 row_pattern = 'HBLFS[68]-C'

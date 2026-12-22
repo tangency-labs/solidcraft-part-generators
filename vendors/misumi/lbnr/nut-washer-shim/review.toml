@@ -1,0 +1,62 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "aa1eac7d129c967ba7cbc042068bec94dbf0939e"
+sources_hash = "sha256:e6f12bddd3c188981e720c0a639530bbeadb6291a8d720f9e8f6d2d2f43a5c36"
+method = "Rendered pages 2429, 2434 and 2346 (three cited PDFs, pinned sha256 match), read every table cell and drawing label as images, and compared all cells of the six files in data/ with them, following merged cells to their ruled edges. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2429 dimension table: 13 sizes, pitch, B, (e), T and T1 read row by row (65 values). All match, and data/nuts.csv takes the right height for each type: the class 1 drawing letters it T, the class 3 drawing T1. B is across the flats, (e) across the corners."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "p.2429 Available Types table and size notes read dot by dot. The dots and notes in the row are right, but the reason for the sizes left out was not: SLBNR M2.5 and M2.6 and KNTR M20 have dots inside their size notes, and SKNTR has no size note. The row and generator.toml now say which sizes conflict and which are simply not offered. Every offered size is on the page."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2429: SWCH Carbon Steel or Equivalent with Trivalent Chromate Plating for LBNR and KNTR, 304 Stainless Steel or Equivalent for SLBNR and SKNTR. 1018 belongs to ANN, not modeled."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.2434 Flat Washers table: 13 sizes, d, D (PWF), D (SPWF) and t read row by row, with the merged D and t cells of 2.5 and 2.6, t 1.6 for 6 and 8 and t 3.0 for 16 and 20 assigned to the right rows. All match."
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "p.2434 type table: PWF Low Carbon Steel Equivalent, Trivalent Chromate, JIS B 1256; SPWF 304 Stainless Steel with a dash. data/types.csv gave SPWF the grade JIS B 1256, which is not printed for it; it now reads not printed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2346 304H table: the D list of all 19 values of d read by column position, joining the two sub-rows of d 2, 3 and 4, and the nine T values in one merged cell. All match."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.2346 Brass, Low Carbon Steel table: the D list of all 19 values of d and T 0.1 to 1.0, with (0.05) for CIMRB only. Both types match, including d 15 to 45 equal to the stainless table."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.2346: d +0.3/0 and D 0/-0.3 on the drawing, tolerances from 0.003 (T 0.01 and 0.02) to 0.05 (T 1.0) for CIMRS, 370~430 HV min., C28000 Brass, Low Carbon Steel Equivalent. All match."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Appearance: the drawings show a thread arc without sizes; the plain bore at M is marked approximate."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Appearance: the drawings show the corner chamfer without a size; the sharp prism is marked approximate and (e) is a reference value."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Appearance: the washer and shim drawings show square edges and print no edge size."

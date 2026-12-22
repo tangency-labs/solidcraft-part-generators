@@ -1,2 +1,2 @@
-key,edge,across_corners,wall,source,page,status
-HBLCR5,20,30,2,S1,2019 US p.2703,labelled
+key,edge_left,edge_right,height,wall,source,page,status
+HBLCR5,30,20,20,2,S1,2019 US p.2703,labelled

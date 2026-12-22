@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+sources_hash = "sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49348f6e"
+method = "Rendered pages 1028 and 1032 (left pages of the two cited PDFs, pinned sha256 matches) at 288 dpi, read all four dimension tables, the headers and the enlarged section drawings as images. Compared every cell of data/bearings.csv, data/types.csv and data/appearance.csv and every number in the item texts with the page, following merged cells to their ruled edges. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1028 first table: 35 part numbers B682ZZ to B638ZZ, d, D and B read row by row; the merged d cells (2, 2.5, 3, 4, 5, 6, 8) and merged B cells (4 for 684, 694, 604; 5 for 624, 634, for 605, 625 and for 686, 696; 6 for 606, 626) are assigned to the right rows. All match. On the drawing D is the outside, d the bore and B the full width of the ring."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1028 Non-Standard Size table: eleven part numbers BR52ZZ to BR148ZZ, d, D and B read row by row, with the merged d cells 2, 4 and 5. All match, including BR72 with B 3.0."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1032 first table: 45 part numbers FL682ZZ to FL6905ZZ, d, D, B, D1 and C read row by row; merged C cells (1 for 694, 604, 624; 1 for 685, 695, 605, 625; 1.2 for 696, 606; 1.5 for 698, 608) and merged B cells (4 for 684, 694, 604; 5 for 686, 696) are assigned to the right rows. All match. On the section drawing B runs over the whole width with the flange, C over the flange alone and D1 is the flange outside. The bore there is lettered r, a misprint; the table column d and p.1028 settle it."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1032 Non-Standard Size table: MFL104ZZ, MFL105ZZ, MFL126ZZ and MFL148ZZ, d, D, B, D1 and C read row by row. All 20 values match."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1028 and p.1032 both print 52100 Bearing Steel and Bearing Accuracy JIS B 1514 Class 0 beside the drawings, and Double Shielded in the title; data/types.csv material, closure and the listed series match."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Appearance, not a printed value. The drawings show balls, cage and pressed shields without sizes, so land ratio 0.3 and recess depth ratio 0.06 have nothing to be compared with; data/appearance.csv marks all three rows approximate and not printed, which is right."

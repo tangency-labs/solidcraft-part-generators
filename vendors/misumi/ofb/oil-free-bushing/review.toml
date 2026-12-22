@@ -1,1322 +1,1657 @@
 reviewer_kind = "ai"
-reviewer = "Independent catalog reviewer"
-author = "Generator author"
-date = "2026-12-15"
-commit = "e516ec537f52c4f8ac9e8cff4a13ddf764441cd6"
-sources_hash = "sha256:915151665f9e76b99f5e4d60d01909275e640ec2c183f2083384827422244cd0"
-method = "Read supplied page images and PDF text; compared CSV rows and derived nominal wall thickness. CSV row ids use file name and type/size or dimension; no dimension ids exist in sources.toml. Native geometry not built."
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
+sources_hash = "sha256:3278eb95f3461fc0555f94d6d057e9d54cda525ee62b1616effd99ca47ed8b86"
+method = "Rendered pages 442, 443, 446, 447, 449 and 450 of the cited PDFs (pinned sha256 matches) at 288 dpi and read the tables, footnotes, side views, section views and details as images, with enlarged crops for the drawings and merged cells. Every data row was read again in full; no verdict was carried over from the earlier review. Each CSV row was held against its printed row, cell by cell. End profile values are chosen inside printed ranges, so they were recomputed from the printed ranges and fits. Row ids are file name, type and size or dimension, because sources.toml has no dimension ids. No geometry was built."
 
 [[row]]
 id = "bronze-end-details:SHBZ:bore end rounds (2)"
 verdict = "agree"
-note = "bronze-end-details.csv:2; SHBZ:bore end rounds (2); source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHBZ: bore end rounds (2) read as .5 to 2 mm; the label and the feature its leader ends on match. The leader ends on the bore edge and the 2- prefix covers both ends."
 
 [[row]]
 id = "bronze-end-details:SHBZ:inlet guide angle"
 verdict = "agree"
-note = "bronze-end-details.csv:3; SHBZ:inlet guide angle; source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHBZ: inlet guide angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "bronze-end-details:SHBZ:inlet guide axial length"
 verdict = "agree"
-note = "bronze-end-details.csv:4; SHBZ:inlet guide axial length; source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHBZ: inlet guide axial length read as 1 to 2.5 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "bronze-end-details:SHBZ:outside end chamfer"
 verdict = "agree"
-note = "bronze-end-details.csv:5; SHBZ:outside end chamfer; source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHBZ: outside end chamfer read as .3 to .5 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "bronze-end-details:SHBR:bore end rounds (2)"
 verdict = "agree"
-note = "bronze-end-details.csv:6; SHBR:bore end rounds (2); source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHBR: bore end rounds (2) read as .5 to 2 mm; the label and the feature its leader ends on match. The leader ends on the bore edge and the 2- prefix covers both ends."
 
 [[row]]
 id = "bronze-end-details:SHBR:inlet guide angle"
 verdict = "agree"
-note = "bronze-end-details.csv:7; SHBR:inlet guide angle; source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHBR: inlet guide angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "bronze-end-details:SHBR:inlet guide axial length"
 verdict = "agree"
-note = "bronze-end-details.csv:8; SHBR:inlet guide axial length; source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHBR: inlet guide axial length read as 1 to 2.5 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "bronze-end-details:SHBR:outside end chamfer"
 verdict = "agree"
-note = "bronze-end-details.csv:9; SHBR:outside end chamfer; source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHBR: outside end chamfer read as .3 to .5 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "bronze-end-details:SHFZ:bore end rounds (2)"
 verdict = "agree"
-note = "bronze-end-details.csv:10; SHFZ:bore end rounds (2); source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHFZ: bore end rounds (2) read as .5 to 2 mm; the label and the feature its leader ends on match. The leader ends on the bore edge and the 2- prefix covers both ends."
 
 [[row]]
 id = "bronze-end-details:SHFZ:inlet guide angle"
 verdict = "agree"
-note = "bronze-end-details.csv:11; SHFZ:inlet guide angle; source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHFZ: inlet guide angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "bronze-end-details:SHFZ:inlet guide axial length"
 verdict = "agree"
-note = "bronze-end-details.csv:12; SHFZ:inlet guide axial length; source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHFZ: inlet guide axial length read as 1 to 2.5 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "bronze-end-details:SHFZ:flange outer chamfers (2)"
 verdict = "agree"
-note = "bronze-end-details.csv:13; SHFZ:flange outer chamfers (2); source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHFZ: flange outer chamfers (2) read as .3 to .5 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "bronze-end-details:SHFZ:shoulder root round"
 verdict = "agree"
-note = "bronze-end-details.csv:14; SHFZ:shoulder root round; source S449, page 449; populated cells compared with cited table/view."
+note = "p.449 section view, SHFZ: shoulder root round read as .3 to .5 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "bronze-flange-sizes:SHTZ:6"
 verdict = "agree"
-note = "bronze-flange-sizes.csv:2; SHTZ:6; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTZ size 6, row read across: d 6 (0.010 to 0.022); D 10 (-0.015 to 0); flange outside 25; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 17; L 15. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "bronze-flange-sizes:SHTZ:8"
 verdict = "agree"
-note = "bronze-flange-sizes.csv:3; SHTZ:8; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTZ size 8, row read across: d 8 (0.013 to 0.028); D 12 (-0.018 to 0); flange outside 27; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 19; L 20, 25. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "bronze-flange-sizes:SHTZ:10"
 verdict = "agree"
-note = "bronze-flange-sizes.csv:4; SHTZ:10; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTZ size 10, row read across: d 10 (0.013 to 0.028); D 14 (-0.018 to 0); flange outside 29; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 21; L 25, 30. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "bronze-flange-sizes:SHTZ:12"
 verdict = "agree"
-note = "bronze-flange-sizes.csv:5; SHTZ:12; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTZ size 12, row read across: d 12 (0.016 to 0.034); D 18 (-0.018 to 0); flange outside 36; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 26; L 25, 30. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "bronze-flange-sizes:SHTZ:16"
 verdict = "agree"
-note = "bronze-flange-sizes.csv:6; SHTZ:16; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTZ size 16, row read across: d 16 (0.016 to 0.034); D 22 (-0.021 to 0); flange outside 40; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 30; L 25, 30, 35, 40. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "bronze-flange-sizes:SHTZ:20"
 verdict = "agree"
-note = "bronze-flange-sizes.csv:7; SHTZ:20; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTZ size 20, row read across: d 20 (0.020 to 0.041); D 28 (-0.021 to 0); flange outside 49; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 38; L 30, 35, 40, 50. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "bronze-flange-sizes:SHTZ:25"
 verdict = "agree"
-note = "bronze-flange-sizes.csv:8; SHTZ:25; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTZ size 25, row read across: d 25 (0.020 to 0.041); D 33 (-0.025 to 0); flange outside 54; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 43; L 30, 35, 40, 50, 60. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "bronze-flange-sizes:SHTZ:30"
 verdict = "agree"
-note = "bronze-flange-sizes.csv:9; SHTZ:30; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTZ size 30, row read across: d 30 (0.020 to 0.041); D 38 (-0.025 to 0); flange outside 63; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 50; L 35, 40, 50, 60, 70. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "bronze-sizes:SHBZ:5"
 verdict = "agree"
-note = "bronze-sizes.csv:2; SHBZ:5; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 5, row read across: d 5 (0.01 to 0.022); D 9 (0.006 to 0.015); L 8, 10, 12, 15. All match."
 
 [[row]]
 id = "bronze-sizes:SHBZ:6"
 verdict = "agree"
-note = "bronze-sizes.csv:3; SHBZ:6; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 6, row read across: d 6 (0.01 to 0.022); D 10 (0.006 to 0.015); L 8, 10, 12, 15, 20. All match."
 
 [[row]]
 id = "bronze-sizes:SHBZ:8"
 verdict = "agree"
-note = "bronze-sizes.csv:4; SHBZ:8; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 8, row read across: d 8 (0.013 to 0.028); D 12 (0.007 to 0.018); L 8, 10, 12, 15, 20, 25. All match."
 
 [[row]]
 id = "bronze-sizes:SHBZ:10"
 verdict = "agree"
-note = "bronze-sizes.csv:5; SHBZ:10; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 10, row read across: d 10 (0.013 to 0.028); D 14 (0.007 to 0.018); L 8, 10, 12, 15, 20, 25. All match."
 
 [[row]]
 id = "bronze-sizes:SHBZ:12"
 verdict = "agree"
-note = "bronze-sizes.csv:6; SHBZ:12; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 12, row read across: d 12 (0.016 to 0.034); D 18 (0.007 to 0.018); L 10, 12, 15, 20, 25. All match."
 
 [[row]]
 id = "bronze-sizes:SHBZ:13"
 verdict = "agree"
-note = "bronze-sizes.csv:7; SHBZ:13; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 13, row read across: d 13 (0.016 to 0.034); D 19 (0.008 to 0.021); L 15, 20. All match."
 
 [[row]]
 id = "bronze-sizes:SHBZ:15"
 verdict = "agree"
-note = "bronze-sizes.csv:8; SHBZ:15; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 15, row read across: d 15 (0.016 to 0.034); D 21 (0.008 to 0.021); L 10, 12, 15, 20, 25. All match."
 
 [[row]]
 id = "bronze-sizes:SHBZ:16"
 verdict = "agree"
-note = "bronze-sizes.csv:9; SHBZ:16; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 16, row read across: d 16 (0.016 to 0.034); D 22 (0.008 to 0.021); L 10, 12, 15, 20, 25, 30, 40. All match."
 
 [[row]]
 id = "bronze-sizes:SHBZ:20"
 verdict = "agree"
-note = "bronze-sizes.csv:10; SHBZ:20; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 20, row read across: d 20 (0.02 to 0.041); D 28 (0.008 to 0.021); L 15, 20, 25, 30, 40, 50. All match."
 
 [[row]]
 id = "bronze-sizes:SHBZ:25"
 verdict = "agree"
-note = "bronze-sizes.csv:11; SHBZ:25; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 25, row read across: d 25 (0.02 to 0.041); D 33 (0.009 to 0.025); L 20, 25, 30, 40, 50. All match."
 
 [[row]]
 id = "bronze-sizes:SHBZ:30"
 verdict = "agree"
-note = "bronze-sizes.csv:12; SHBZ:30; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBZ size 30, row read across: d 30 (0.02 to 0.041); D 38 (0.009 to 0.025); L 25, 30, 40, 50, 60. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:5"
 verdict = "agree"
-note = "bronze-sizes.csv:13; SHBR:5; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 5, row read across: d 5 (0.02 to 0.032); D 9 (0.019 to 0.028); L 8, 10, 12, 15. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:6"
 verdict = "agree"
-note = "bronze-sizes.csv:14; SHBR:6; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 6, row read across: d 6 (0.02 to 0.032); D 10 (0.019 to 0.028); L 8, 10, 12, 15, 20. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:8"
 verdict = "agree"
-note = "bronze-sizes.csv:15; SHBR:8; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 8, row read across: d 8 (0.025 to 0.04); D 12 (0.023 to 0.034); L 8, 10, 12, 15, 20, 25. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:10"
 verdict = "agree"
-note = "bronze-sizes.csv:16; SHBR:10; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 10, row read across: d 10 (0.025 to 0.04); D 14 (0.023 to 0.034); L 8, 10, 12, 15, 20, 25. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:12"
 verdict = "agree"
-note = "bronze-sizes.csv:17; SHBR:12; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 12, row read across: d 12 (0.032 to 0.05); D 18 (0.023 to 0.034); L 10, 12, 15, 20, 25. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:13"
 verdict = "agree"
-note = "bronze-sizes.csv:18; SHBR:13; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 13, row read across: d 13 (0.032 to 0.05); D 19 (0.028 to 0.041); L 15, 20. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:15"
 verdict = "agree"
-note = "bronze-sizes.csv:19; SHBR:15; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 15, row read across: d 15 (0.032 to 0.05); D 21 (0.028 to 0.041); L 10, 12, 15, 20, 25. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:16"
 verdict = "agree"
-note = "bronze-sizes.csv:20; SHBR:16; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 16, row read across: d 16 (0.032 to 0.05); D 22 (0.028 to 0.041); L 10, 12, 15, 20, 25, 30, 40. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:20"
 verdict = "agree"
-note = "bronze-sizes.csv:21; SHBR:20; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 20, row read across: d 20 (0.04 to 0.061); D 28 (0.028 to 0.041); L 15, 20, 25, 30, 40, 50. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:25"
 verdict = "agree"
-note = "bronze-sizes.csv:22; SHBR:25; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 25, row read across: d 25 (0.04 to 0.061); D 33 (0.034 to 0.05); L 20, 25, 30, 40, 50. All match."
 
 [[row]]
 id = "bronze-sizes:SHBR:30"
 verdict = "agree"
-note = "bronze-sizes.csv:23; SHBR:30; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHBR size 30, row read across: d 30 (0.04 to 0.061); D 38 (0.034 to 0.05); L 25, 30, 40, 50, 60. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:5"
 verdict = "agree"
-note = "bronze-sizes.csv:24; SHFZ:5; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 5, row read across: d 5 (0.02 to 0.032); D 9 (0.019 to 0.028); flange outside 14; flange thickness 2; L 10, 12. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:6"
 verdict = "agree"
-note = "bronze-sizes.csv:25; SHFZ:6; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 6, row read across: d 6 (0.02 to 0.032); D 10 (0.019 to 0.028); flange outside 16; flange thickness 2; L 10, 12, 15. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:8"
 verdict = "agree"
-note = "bronze-sizes.csv:26; SHFZ:8; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 8, row read across: d 8 (0.025 to 0.04); D 12 (0.023 to 0.034); flange outside 20; flange thickness 2; L 10, 12, 15, 20. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:10"
 verdict = "agree"
-note = "bronze-sizes.csv:27; SHFZ:10; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 10, row read across: d 10 (0.025 to 0.04); D 14 (0.023 to 0.034); flange outside 22; flange thickness 2; L 10, 12, 15, 20. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:12"
 verdict = "agree"
-note = "bronze-sizes.csv:28; SHFZ:12; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 12, row read across: d 12 (0.032 to 0.05); D 18 (0.023 to 0.034); flange outside 25; flange thickness 3; L 10, 12, 15, 20, 25, 30. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:13"
 verdict = "agree"
-note = "bronze-sizes.csv:29; SHFZ:13; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 13, row read across: d 13 (0.032 to 0.05); D 19 (0.028 to 0.041); flange outside 26; flange thickness 3; L 12, 15, 20. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:15"
 verdict = "agree"
-note = "bronze-sizes.csv:30; SHFZ:15; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 15, row read across: d 15 (0.032 to 0.05); D 21 (0.028 to 0.041); flange outside 28; flange thickness 3; L 10, 12, 15, 20, 25. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:16"
 verdict = "agree"
-note = "bronze-sizes.csv:31; SHFZ:16; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 16, row read across: d 16 (0.032 to 0.05); D 22 (0.028 to 0.041); flange outside 29; flange thickness 3; L 12, 15, 20, 25, 30. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:20"
 verdict = "agree"
-note = "bronze-sizes.csv:32; SHFZ:20; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 20, row read across: d 20 (0.04 to 0.061); D 30 (0.028 to 0.041); flange outside 40; flange thickness 5; L 15, 20, 25, 30, 40. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:25"
 verdict = "agree"
-note = "bronze-sizes.csv:33; SHFZ:25; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 25, row read across: d 25 (0.04 to 0.061); D 35 (0.034 to 0.05); flange outside 45; flange thickness 5; L 30, 40, 50. All match."
 
 [[row]]
 id = "bronze-sizes:SHFZ:30"
 verdict = "agree"
-note = "bronze-sizes.csv:34; SHFZ:30; source S449, page 449; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.449 SHFZ size 30, row read across: d 30 (0.04 to 0.061); D 40 (0.034 to 0.05); flange outside 50; flange thickness 5; L 30, 40, 50. All match."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:6"
 verdict = "agree"
-note = "compact-flange-sizes.csv:2; SHTNZ:6; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTNZ size 6, row read across: d 6 (0.010 to 0.022); D 10 (-0.015 to 0); flange outside 25; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 17; A 17; L 15. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:8"
-verdict = "corrected"
-note = "compact-flange-sizes.csv:3; SHTNZ:8; source S450, page 450; populated cells compared with cited table/view. Main table lengths 20|25 agree with the SHTNZ availability grid. The first read wrongly reported a missing dot; corrected 2026-12-17 from the PDF text and a rendered crop."
+verdict = "agree"
+note = "p.450 SHTNZ size 8, row read across: d 8 (0.013 to 0.028); D 12 (-0.018 to 0); flange outside 27; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 19; A 19; L 20, 25. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:10"
 verdict = "agree"
-note = "compact-flange-sizes.csv:4; SHTNZ:10; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTNZ size 10, row read across: d 10 (0.013 to 0.028); D 14 (-0.018 to 0); flange outside 29; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 21; A 21; L 25, 30. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:12"
 verdict = "agree"
-note = "compact-flange-sizes.csv:5; SHTNZ:12; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTNZ size 12, row read across: d 12 (0.016 to 0.034); D 18 (-0.018 to 0); flange outside 36; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 26; A 26; L 25, 30. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:16"
 verdict = "agree"
-note = "compact-flange-sizes.csv:6; SHTNZ:16; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTNZ size 16, row read across: d 16 (0.016 to 0.034); D 22 (-0.021 to 0); flange outside 40; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 30; F 18; A 24; L 25, 30, 35, 40. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:20"
 verdict = "agree"
-note = "compact-flange-sizes.csv:7; SHTNZ:20; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 SHTNZ size 20, row read across: d 20 (0.020 to 0.041); D 28 (-0.021 to 0); flange outside 49; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 38; F 22; A 31; L 30, 35, 40, 50. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:25"
-verdict = "corrected"
-note = "compact-flange-sizes.csv:8; SHTNZ:25; source S450, page 450; populated cells compared with cited table/view. Main table lengths 30|35|40|50|60 agree with the SHTNZ availability grid. The first read wrongly reported a missing dot; corrected 2026-12-17 from the PDF text and a rendered crop."
+verdict = "agree"
+note = "p.450 SHTNZ size 25, row read across: d 25 (0.020 to 0.041); D 33 (-0.025 to 0); flange outside 54; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 43; F 25; A 35; L 30, 35, 40, 50, 60. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:30"
-verdict = "corrected"
-note = "compact-flange-sizes.csv:9; SHTNZ:30; source S450, page 450; populated cells compared with cited table/view. Main table lengths 35|40|50|60|70 agree with the SHTNZ availability grid. The first read wrongly reported a missing dot; corrected 2026-12-17 from the PDF text and a rendered crop."
+verdict = "agree"
+note = "p.450 SHTNZ size 30, row read across: d 30 (0.020 to 0.041); D 38 (-0.025 to 0); flange outside 63; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 50; F 30; A 40; L 35, 40, 50, 60, 70. All match. The separate grid heads its last two columns L60; the last is read as L70 from the main table."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:flange rim radius"
-verdict = "corrected"
-note = "copper-shoulder-end-details.csv:2; MPGZ:flange rim radius; source S446, page 446; populated cells compared with cited table/view. The leader ends on the front rim of the flange, not on the bore."
+verdict = "agree"
+note = "p.446 section view, MPGZ: flange rim radius read as 1 to 1.5 mm; the label and the feature its leader ends on match. The leader ends on the front rim of the flange, not on the bore."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:shoulder root radius"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:3; MPGZ:shoulder root radius; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 section view, MPGZ: shoulder root radius read as .4 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:detail A radius"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:4; MPGZ:detail A radius; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 detail A, MPGZ: detail A radius read as 1 to 2 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:inlet guide angle"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:5; MPGZ:inlet guide angle; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 section view, MPGZ: inlet guide angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:inlet guide axial length"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:6; MPGZ:inlet guide axial length; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 section view, MPGZ: inlet guide axial length read as 2 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:detail A angle"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:7; MPGZ:detail A angle; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 detail A, MPGZ: detail A angle read as 10 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:detail A extent"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:8; MPGZ:detail A extent; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 detail A, MPGZ: detail A extent read as 0 to 6 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPKZ:flange rim radius"
-verdict = "corrected"
-note = "copper-shoulder-end-details.csv:9; MPKZ:flange rim radius; source S446, page 446; populated cells compared with cited table/view. The leader ends on the front rim of the flange, not on the bore."
+verdict = "agree"
+note = "p.446 section view, MPKZ: flange rim radius read as 1 to 1.5 mm; the label and the feature its leader ends on match. The leader ends on the front rim of the flange, not on the bore."
 
 [[row]]
 id = "copper-shoulder-end-details:MPKZ:shoulder root radius"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:10; MPKZ:shoulder root radius; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 section view, MPKZ: shoulder root radius read as .4 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPKZ:detail A radius"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:11; MPKZ:detail A radius; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 detail A, MPKZ: detail A radius read as 1 to 2 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPKZ:inlet guide angle"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:12; MPKZ:inlet guide angle; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 section view, MPKZ: inlet guide angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPKZ:inlet guide axial length"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:13; MPKZ:inlet guide axial length; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 section view, MPKZ: inlet guide axial length read as 2 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPKZ:detail A angle"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:14; MPKZ:detail A angle; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 detail A, MPKZ: detail A angle read as 10 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPKZ:detail A extent"
 verdict = "agree"
-note = "copper-shoulder-end-details.csv:15; MPKZ:detail A extent; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 detail A, MPKZ: detail A extent read as 0 to 6 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:bore outlet radius"
-verdict = "corrected"
-note = "copper-shoulder-end-details.csv:16; MPGZ:bore outlet radius; source S446, page 446; populated cells compared with cited table/view. Previously omitted; section view prints R1.0-2.0 independently of detail A. Added as a GAP only."
+verdict = "agree"
+note = "p.446 section view, MPGZ: bore outlet radius read as 1 to 2 mm; the label and the feature its leader ends on match. The leader ends on the bore edge at the end away from the flange."
 
 [[row]]
 id = "copper-shoulder-end-details:MPKZ:bore outlet radius"
-verdict = "corrected"
-note = "copper-shoulder-end-details.csv:17; MPKZ:bore outlet radius; source S446, page 446; populated cells compared with cited table/view. Previously omitted; section view prints R1.0-2.0 independently of detail A. Added as a GAP only."
+verdict = "agree"
+note = "p.446 section view, MPKZ: bore outlet radius read as 1 to 2 mm; the label and the feature its leader ends on match. The leader ends on the bore edge at the end away from the flange."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:6"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:2; MPGZ:6; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 6, row read across: d 6 (0.02 to 0.032); D 12 (0.023 to 0.034); flange outside 22; flange thickness 3; L 10, 12. All match. Wall 3.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:8"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:3; MPGZ:8; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 8, row read across: d 8 (0.025 to 0.04); D 14 (0.023 to 0.034); flange outside 25; flange thickness 3; L 10, 12, 15. All match. Wall 3.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:10"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:4; MPGZ:10; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 10, row read across: d 10 (0.025 to 0.04); D 16 (0.023 to 0.034); flange outside 25; flange thickness 3; L 10, 12, 15, 20. All match. Wall 3.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:12"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:5; MPGZ:12; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 12, row read across: d 12 (0.032 to 0.05); D 18 (0.023 to 0.034); flange outside 30; flange thickness 3; L 10, 12, 15, 20, 25. All match. Wall 3.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:13"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:6; MPGZ:13; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 13, row read across: d 13 (0.032 to 0.05); D 19 (0.028 to 0.041); flange outside 30; flange thickness 3; L 12, 15, 20, 25. All match. Wall 3.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:15"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:7; MPGZ:15; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 15, row read across: d 15 (0.032 to 0.05); D 21 (0.028 to 0.041); flange outside 35; flange thickness 3; L 12, 15, 20, 25. All match. Wall 3.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:16"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:8; MPGZ:16; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 16, row read across: d 16 (0.032 to 0.05); D 22 (0.028 to 0.041); flange outside 35; flange thickness 3; L 12, 15, 20, 25, 30. All match. Wall 3.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:18"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:9; MPGZ:18; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 18, row read across: d 18 (0.032 to 0.05); D 24 (0.028 to 0.041); flange outside 40; flange thickness 3; L 14, 20, 25, 30, 35. All match. Wall 3.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:20"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:10; MPGZ:20; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 20, row read across: d 20 (0.04 to 0.061); D 28 (0.028 to 0.041); flange outside 45; flange thickness 5; L 14, 20, 25, 30, 35, 40. All match. Wall 4.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:25"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:11; MPGZ:25; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 25, row read across: d 25 (0.04 to 0.061); D 33 (0.034 to 0.05); flange outside 50; flange thickness 5; L 14, 20, 25, 30, 35, 40. All match. Wall 4.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:30"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:12; MPGZ:30; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 30, row read across: d 30 (0.04 to 0.061); D 38 (0.034 to 0.05); flange outside 55; flange thickness 5; L 20, 25, 30, 35, 40. All match. Wall 4.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:35"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:13; MPGZ:35; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 35, row read across: d 35 (0.05 to 0.075); D 44 (0.034 to 0.05); flange outside 65; flange thickness 5; L 20, 25, 30, 35, 40. All match. Wall 4.5 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:40"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:14; MPGZ:40; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 40, row read across: d 40 (0.05 to 0.075); D 50 (0.034 to 0.05); flange outside 70; flange thickness 7; L 25, 30, 35, 40, 45, 50. All match. Wall 5.0 is not printed here; it is (D - d)/2 and correct."
 
 [[row]]
 id = "copper-shoulder-sizes:MPGZ:50"
 verdict = "agree"
-note = "copper-shoulder-sizes.csv:15; MPGZ:50; source S446, page 446; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.446 MPGZ size 50, row read across: d 50 (0.05 to 0.075); D 62 (0.041 to 0.06); flange outside 90; flange thickness 8; L 30, 35, 40, 45, 50, 60. All match. Wall 6.0 is not printed here; it is (D - d)/2 and correct."
+
+[[row]]
+id = "end-profile-values:MPBZ5"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this 2 mm wall the largest 0.05 step that leaves a 0.2 mm flat beside the 15 deg guide and 10 deg end taper is 1.05, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ6"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this 2 mm wall the largest 0.05 step that leaves a 0.2 mm flat beside the 15 deg guide and 10 deg end taper is 1.05, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ8"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this 2 mm wall the largest 0.05 step that leaves a 0.2 mm flat beside the 15 deg guide and 10 deg end taper is 1.05, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ10"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this 2 mm wall the largest 0.05 step that leaves a 0.2 mm flat beside the 15 deg guide and 10 deg end taper is 1.05, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ12"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ13"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ15"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ16"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ18"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ20"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ20A"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ25"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ25A"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ30"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ32"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ35"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ38"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ40"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ45"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ50"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ55"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ60"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ65"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ70"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ80"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ90"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZ100"
+verdict = "agree"
+note = "p.442 detail A prints R1 to 3, middle 2. At this wall R2 leaves more than the 0.2 mm flat, recomputed. Outer radius 0 is right: the outer edge is printed as chamfer C0.3 to 0.5."
+
+[[row]]
+id = "end-profile-values:MPBZU5"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this 1 mm wall the largest inner 0.05 step that leaves a 0.2 mm flat is 0.5, still inside the printed range, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU6"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this 1 mm wall the largest inner 0.05 step that leaves a 0.2 mm flat is 0.5, still inside the printed range, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU8"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this 1 mm wall the largest inner 0.05 step that leaves a 0.2 mm flat is 0.5, still inside the printed range, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU10"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this 1 mm wall the largest inner 0.05 step that leaves a 0.2 mm flat is 0.5, still inside the printed range, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU12"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU13"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU15"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU16"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU18"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU20"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU25"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU30"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU35"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU40"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:MPBZU50"
+verdict = "agree"
+note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.25. At this wall R0.75 leaves more than the 0.2 mm flat, recomputed."
+
+[[row]]
+id = "end-profile-values:SHFZ5"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:SHFZ6"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:SHFZ8"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:SHFZ10"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:SHFZ12"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:SHFZ13"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:SHFZ15"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:SHFZ16"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:SHFZ20"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:SHFZ25"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:SHFZ30"
+verdict = "unreadable"
+note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ6"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ8"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ10"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ12"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ13"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ15"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ16"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ18"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ20"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ25"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ30"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ35"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ40"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+
+[[row]]
+id = "end-profile-values:MPGZ50"
+verdict = "unreadable"
+note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
 
 [[row]]
 id = "flange-end-details:MPTZ:inlet guide axial length"
 verdict = "agree"
-note = "flange-end-details.csv:2; MPTZ:inlet guide axial length; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 section view, MPTZ: inlet guide axial length read as 1 to 3 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTZ:inlet guide angle"
 verdict = "agree"
-note = "flange-end-details.csv:3; MPTZ:inlet guide angle; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 section view, MPTZ: inlet guide angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTZ:detail A radius"
 verdict = "agree"
-note = "flange-end-details.csv:4; MPTZ:detail A radius; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTZ: detail A radius read as 1 to 3 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTZ:detail A angle"
 verdict = "agree"
-note = "flange-end-details.csv:5; MPTZ:detail A angle; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTZ: detail A angle read as 10 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTZ:detail A extent"
 verdict = "agree"
-note = "flange-end-details.csv:6; MPTZ:detail A extent; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTZ: detail A extent read as 3 to 7 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTZ:detail A opposite-side extent"
 verdict = "agree"
-note = "flange-end-details.csv:7; MPTZ:detail A opposite-side extent; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTZ: detail A opposite-side extent read as 2 to 4 mm; the label and the feature its leader ends on match. It is the shorter of the two axial extents drawn in detail A."
 
 [[row]]
 id = "flange-end-details:MPTSZ:inlet guide axial length"
 verdict = "agree"
-note = "flange-end-details.csv:8; MPTSZ:inlet guide axial length; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 section view, MPTSZ: inlet guide axial length read as 1 to 3 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTSZ:inlet guide angle"
 verdict = "agree"
-note = "flange-end-details.csv:9; MPTSZ:inlet guide angle; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 section view, MPTSZ: inlet guide angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTSZ:detail A radius"
 verdict = "agree"
-note = "flange-end-details.csv:10; MPTSZ:detail A radius; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTSZ: detail A radius read as 1 to 3 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTSZ:detail A angle"
 verdict = "agree"
-note = "flange-end-details.csv:11; MPTSZ:detail A angle; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTSZ: detail A angle read as 10 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTSZ:detail A extent"
 verdict = "agree"
-note = "flange-end-details.csv:12; MPTSZ:detail A extent; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTSZ: detail A extent read as 3 to 7 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTSZ:detail A opposite-side extent"
 verdict = "agree"
-note = "flange-end-details.csv:13; MPTSZ:detail A opposite-side extent; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTSZ: detail A opposite-side extent read as 2 to 4 mm; the label and the feature its leader ends on match. It is the shorter of the two axial extents drawn in detail A."
 
 [[row]]
 id = "flange-end-details:MPTNZ:inlet guide axial length"
 verdict = "agree"
-note = "flange-end-details.csv:14; MPTNZ:inlet guide axial length; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 section view, MPTNZ: inlet guide axial length read as 1 to 3 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTNZ:inlet guide angle"
 verdict = "agree"
-note = "flange-end-details.csv:15; MPTNZ:inlet guide angle; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 section view, MPTNZ: inlet guide angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTNZ:detail A radius"
 verdict = "agree"
-note = "flange-end-details.csv:16; MPTNZ:detail A radius; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTNZ: detail A radius read as 1 to 3 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTNZ:detail A angle"
 verdict = "agree"
-note = "flange-end-details.csv:17; MPTNZ:detail A angle; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTNZ: detail A angle read as 10 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTNZ:detail A extent"
 verdict = "agree"
-note = "flange-end-details.csv:18; MPTNZ:detail A extent; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTNZ: detail A extent read as 3 to 7 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:MPTNZ:detail A opposite-side extent"
 verdict = "agree"
-note = "flange-end-details.csv:19; MPTNZ:detail A opposite-side extent; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 detail A, MPTNZ: detail A opposite-side extent read as 2 to 4 mm; the label and the feature its leader ends on match. It is the shorter of the two axial extents drawn in detail A."
 
 [[row]]
 id = "flange-end-details:SHTZ:inlet guide axial length"
 verdict = "agree"
-note = "flange-end-details.csv:20; SHTZ:inlet guide axial length; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 section view, SHTZ: inlet guide axial length read as 1 to 2.5 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:SHTZ:inlet guide angle"
 verdict = "agree"
-note = "flange-end-details.csv:21; SHTZ:inlet guide angle; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 section view, SHTZ: inlet guide angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:SHTZ:bore end rounds (2)"
-verdict = "corrected"
-note = "flange-end-details.csv:22; SHTZ:bore end rounds (2); source S450, page 450; populated cells compared with cited table/view. The leader ends on the bore edge, not on the shoulder root."
+verdict = "agree"
+note = "p.450 section view, SHTZ: bore end rounds (2) read as 0.5 to 2 mm; the label and the feature its leader ends on match. The leader ends on the bore edge and the 2- prefix covers both ends."
 
 [[row]]
 id = "flange-end-details:SHTNZ:inlet guide axial length"
 verdict = "agree"
-note = "flange-end-details.csv:23; SHTNZ:inlet guide axial length; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 section view, SHTNZ: inlet guide axial length read as 1 to 2.5 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:SHTNZ:inlet guide angle"
 verdict = "agree"
-note = "flange-end-details.csv:24; SHTNZ:inlet guide angle; source S450, page 450; populated cells compared with cited table/view."
+note = "p.450 section view, SHTNZ: inlet guide angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "flange-end-details:SHTNZ:bore end rounds (2)"
-verdict = "corrected"
-note = "flange-end-details.csv:25; SHTNZ:bore end rounds (2); source S450, page 450; populated cells compared with cited table/view. The leader ends on the bore edge, not on the shoulder root."
+verdict = "agree"
+note = "p.450 section view, SHTNZ: bore end rounds (2) read as 0.5 to 2 mm; the label and the feature its leader ends on match. The leader ends on the bore edge and the 2- prefix covers both ends."
 
 [[row]]
 id = "flange-sizes:MPTZ:6"
 verdict = "agree"
-note = "flange-sizes.csv:2; MPTZ:6; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 6, row read across: d 6 (0.010 to 0.022); D 10 (-0.015 to 0); flange outside 25; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 17; L 15, 20. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:8"
 verdict = "agree"
-note = "flange-sizes.csv:3; MPTZ:8; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 8, row read across: d 8 (0.013 to 0.028); D 12 (-0.018 to 0); flange outside 27; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 19; L 20, 25. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:10"
 verdict = "agree"
-note = "flange-sizes.csv:4; MPTZ:10; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 10, row read across: d 10 (0.013 to 0.028); D 14 (-0.018 to 0); flange outside 29; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 21; L 20, 25, 30. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:12"
 verdict = "agree"
-note = "flange-sizes.csv:5; MPTZ:12; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 12, row read across: d 12 (0.016 to 0.034); D 18 (-0.018 to 0); flange outside 36; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 26; L 20, 25, 30. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:13"
 verdict = "agree"
-note = "flange-sizes.csv:6; MPTZ:13; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 13, row read across: d 13 (0.016 to 0.034); D 19 (-0.021 to 0); flange outside 37; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 27; L 20, 25, 30, 35. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:16"
 verdict = "agree"
-note = "flange-sizes.csv:7; MPTZ:16; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 16, row read across: d 16 (0.016 to 0.034); D 22 (-0.021 to 0); flange outside 40; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 30; L 20, 25, 30, 35, 40. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:20"
 verdict = "agree"
-note = "flange-sizes.csv:8; MPTZ:20; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 20, row read across: d 20 (0.020 to 0.041); D 28 (-0.021 to 0); flange outside 49; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 38; L 25, 30, 35, 40, 50. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:25"
 verdict = "agree"
-note = "flange-sizes.csv:9; MPTZ:25; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 25, row read across: d 25 (0.020 to 0.041); D 33 (-0.025 to 0); flange outside 54; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 43; L 30, 35, 40, 50, 60. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:30"
 verdict = "agree"
-note = "flange-sizes.csv:10; MPTZ:30; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 30, row read across: d 30 (0.020 to 0.041); D 38 (-0.025 to 0); flange outside 63; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 50; L 35, 40, 50, 60, 70. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:35"
 verdict = "agree"
-note = "flange-sizes.csv:11; MPTZ:35; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 35, row read across: d 35 (0.025 to 0.050); D 44 (-0.025 to 0); flange outside 69; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 56; L 50, 60, 70. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:40"
 verdict = "agree"
-note = "flange-sizes.csv:12; MPTZ:40; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 40, row read across: d 40 (0.025 to 0.050); D 50 (-0.025 to 0); flange outside 82; flange thickness 10; counterbore depth 5.2; hole 9; counterbore 14; hole circle 66; L 60, 70, 80. All match."
 
 [[row]]
 id = "flange-sizes:MPTZ:50"
 verdict = "agree"
-note = "flange-sizes.csv:13; MPTZ:50; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTZ size 50, row read across: d 50 (0.025 to 0.050); D 62 (-0.030 to 0); flange outside 94; flange thickness 10; counterbore depth 5.2; hole 9; counterbore 14; hole circle 78; L 70, 80, 100. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:6"
 verdict = "agree"
-note = "flange-sizes.csv:14; MPTSZ:6; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 6, row read across: d 6 (0.010 to 0.022); D 10 (-0.015 to 0); flange outside 25; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 17; square width 20; L 15, 20. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:8"
 verdict = "agree"
-note = "flange-sizes.csv:15; MPTSZ:8; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 8, row read across: d 8 (0.013 to 0.028); D 12 (-0.018 to 0); flange outside 27; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 19; square width 22; L 20, 25. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:10"
 verdict = "agree"
-note = "flange-sizes.csv:16; MPTSZ:10; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 10, row read across: d 10 (0.013 to 0.028); D 14 (-0.018 to 0); flange outside 29; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 21; square width 23; L 20, 25, 30. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:12"
 verdict = "agree"
-note = "flange-sizes.csv:17; MPTSZ:12; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 12, row read across: d 12 (0.016 to 0.034); D 18 (-0.018 to 0); flange outside 36; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 26; square width 28; L 20, 25, 30. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:13"
 verdict = "agree"
-note = "flange-sizes.csv:18; MPTSZ:13; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 13, row read across: d 13 (0.016 to 0.034); D 19 (-0.021 to 0); flange outside 37; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 27; square width 29; L 20, 25, 30, 35. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:16"
 verdict = "agree"
-note = "flange-sizes.csv:19; MPTSZ:16; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 16, row read across: d 16 (0.016 to 0.034); D 22 (-0.021 to 0); flange outside 40; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 30; square width 31; L 20, 25, 30, 35, 40. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:20"
 verdict = "agree"
-note = "flange-sizes.csv:20; MPTSZ:20; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 20, row read across: d 20 (0.020 to 0.041); D 28 (-0.021 to 0); flange outside 49; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 38; square width 38; L 25, 30, 35, 40, 50. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:25"
 verdict = "agree"
-note = "flange-sizes.csv:21; MPTSZ:25; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 25, row read across: d 25 (0.020 to 0.041); D 33 (-0.025 to 0); flange outside 54; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 43; square width 42; L 30, 35, 40, 50, 60. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:30"
 verdict = "agree"
-note = "flange-sizes.csv:22; MPTSZ:30; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 30, row read across: d 30 (0.020 to 0.041); D 38 (-0.025 to 0); flange outside 63; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 50; square width 50; L 35, 40, 50, 60, 70. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:35"
 verdict = "agree"
-note = "flange-sizes.csv:23; MPTSZ:35; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 35, row read across: d 35 (0.025 to 0.050); D 44 (-0.025 to 0); flange outside 69; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 56; square width 54; L 50, 60, 70. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:40"
 verdict = "agree"
-note = "flange-sizes.csv:24; MPTSZ:40; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 40, row read across: d 40 (0.025 to 0.050); D 50 (-0.025 to 0); flange outside 82; flange thickness 10; counterbore depth 5.2; hole 9; counterbore 14; hole circle 66; square width 64; L 60, 70, 80. All match."
 
 [[row]]
 id = "flange-sizes:MPTSZ:50"
 verdict = "agree"
-note = "flange-sizes.csv:25; MPTSZ:50; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTSZ size 50, row read across: d 50 (0.025 to 0.050); D 62 (-0.030 to 0); flange outside 94; flange thickness 10; counterbore depth 5.2; hole 9; counterbore 14; hole circle 78; square width 73; L 70, 80, 100. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:6"
 verdict = "agree"
-note = "flange-sizes.csv:26; MPTNZ:6; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 6, row read across: d 6 (0.010 to 0.022); D 10 (-0.015 to 0); flange outside 25; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 17; A 17; L 15, 20. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:8"
 verdict = "agree"
-note = "flange-sizes.csv:27; MPTNZ:8; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 8, row read across: d 8 (0.013 to 0.028); D 12 (-0.018 to 0); flange outside 27; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 19; A 19; L 20, 25. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:10"
 verdict = "agree"
-note = "flange-sizes.csv:28; MPTNZ:10; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 10, row read across: d 10 (0.013 to 0.028); D 14 (-0.018 to 0); flange outside 29; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 21; A 21; L 20, 25, 30. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:12"
 verdict = "agree"
-note = "flange-sizes.csv:29; MPTNZ:12; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 12, row read across: d 12 (0.016 to 0.034); D 18 (-0.018 to 0); flange outside 36; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 26; A 26; L 20, 25, 30. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:13"
 verdict = "agree"
-note = "flange-sizes.csv:30; MPTNZ:13; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 13, row read across: d 13 (0.016 to 0.034); D 19 (-0.021 to 0); flange outside 37; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 27; A 27; L 20, 25, 30, 35. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:16"
 verdict = "agree"
-note = "flange-sizes.csv:31; MPTNZ:16; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 16, row read across: d 16 (0.016 to 0.034); D 22 (-0.021 to 0); flange outside 40; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 30; F 18; A 24; L 20, 25, 30, 35, 40. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:20"
 verdict = "agree"
-note = "flange-sizes.csv:32; MPTNZ:20; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 20, row read across: d 20 (0.020 to 0.041); D 28 (-0.021 to 0); flange outside 49; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 38; F 22; A 31; L 25, 30, 35, 40, 50. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:25"
 verdict = "agree"
-note = "flange-sizes.csv:33; MPTNZ:25; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 25, row read across: d 25 (0.020 to 0.041); D 33 (-0.025 to 0); flange outside 54; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 43; F 25; A 35; L 30, 35, 40, 50, 60. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:30"
 verdict = "agree"
-note = "flange-sizes.csv:34; MPTNZ:30; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 30, row read across: d 30 (0.020 to 0.041); D 38 (-0.025 to 0); flange outside 63; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 50; F 30; A 40; L 35, 40, 50, 60, 70. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:35"
 verdict = "agree"
-note = "flange-sizes.csv:35; MPTNZ:35; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 35, row read across: d 35 (0.025 to 0.050); D 44 (-0.025 to 0); flange outside 69; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 56; F 36; A 43; L 50, 60, 70. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:40"
 verdict = "agree"
-note = "flange-sizes.csv:36; MPTNZ:40; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 40, row read across: d 40 (0.025 to 0.050); D 50 (-0.025 to 0); flange outside 82; flange thickness 10; counterbore depth 5.2; hole 9; counterbore 14; hole circle 66; F 38; A 54; L 60, 70, 80. All match."
 
 [[row]]
 id = "flange-sizes:MPTNZ:50"
 verdict = "agree"
-note = "flange-sizes.csv:37; MPTNZ:50; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNZ size 50, row read across: d 50 (0.025 to 0.050); D 62 (-0.030 to 0); flange outside 94; flange thickness 10; counterbore depth 5.2; hole 9; counterbore 14; hole circle 78; F 50; A 60; L 70, 80, 100. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTP:6"
 verdict = "agree"
-note = "g6-flange-sizes.csv:2; MPTP:6; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTP size 6, row read across: d 6 (.004 to .012); D 10 (-.015 to 0); flange outside 25; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 17; L 15. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTP:8"
 verdict = "agree"
-note = "g6-flange-sizes.csv:3; MPTP:8; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTP size 8, row read across: d 8 (.005 to .014); D 12 (-.018 to 0); flange outside 27; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 19; L 20. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTP:10"
 verdict = "agree"
-note = "g6-flange-sizes.csv:4; MPTP:10; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTP size 10, row read across: d 10 (.005 to .014); D 14 (-.018 to 0); flange outside 29; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 21; L 25. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTP:12"
 verdict = "agree"
-note = "g6-flange-sizes.csv:5; MPTP:12; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTP size 12, row read across: d 12 (.006 to .017); D 18 (-.018 to 0); flange outside 36; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 26; L 25, 30. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTP:13"
 verdict = "agree"
-note = "g6-flange-sizes.csv:6; MPTP:13; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTP size 13, row read across: d 13 (.006 to .017); D 19 (-.021 to 0); flange outside 37; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 27; L 25, 30, 35. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTP:16"
 verdict = "agree"
-note = "g6-flange-sizes.csv:7; MPTP:16; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTP size 16, row read across: d 16 (.006 to .017); D 22 (-.021 to 0); flange outside 40; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 30; L 25, 30, 35, 40. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTP:20"
 verdict = "agree"
-note = "g6-flange-sizes.csv:8; MPTP:20; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTP size 20, row read across: d 20 (.007 to .020); D 28 (-.021 to 0); flange outside 49; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 38; L 30, 35, 40. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTP:25"
 verdict = "agree"
-note = "g6-flange-sizes.csv:9; MPTP:25; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTP size 25, row read across: d 25 (.007 to .020); D 33 (-.025 to 0); flange outside 54; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 43; L 30, 35, 40. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTP:30"
 verdict = "agree"
-note = "g6-flange-sizes.csv:10; MPTP:30; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTP size 30, row read across: d 30 (.007 to .020); D 38 (-.025 to 0); flange outside 63; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 50; L 35, 40, 50. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTNP:6"
 verdict = "agree"
-note = "g6-flange-sizes.csv:11; MPTNP:6; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNP size 6, row read across: d 6 (.004 to .012); D 10 (-.015 to 0); flange outside 25; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 17; A 17; L 15. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTNP:8"
 verdict = "agree"
-note = "g6-flange-sizes.csv:12; MPTNP:8; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNP size 8, row read across: d 8 (.005 to .014); D 12 (-.018 to 0); flange outside 27; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 19; A 19; L 20. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTNP:10"
 verdict = "agree"
-note = "g6-flange-sizes.csv:13; MPTNP:10; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNP size 10, row read across: d 10 (.005 to .014); D 14 (-.018 to 0); flange outside 29; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 21; A 21; L 25. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTNP:12"
 verdict = "agree"
-note = "g6-flange-sizes.csv:14; MPTNP:12; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNP size 12, row read across: d 12 (.006 to .017); D 18 (-.018 to 0); flange outside 36; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 26; A 26; L 25, 30. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTNP:13"
 verdict = "agree"
-note = "g6-flange-sizes.csv:15; MPTNP:13; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNP size 13, row read across: d 13 (.006 to .017); D 19 (-.021 to 0); flange outside 37; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 27; A 27; L 25, 30, 35. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTNP:16"
 verdict = "agree"
-note = "g6-flange-sizes.csv:16; MPTNP:16; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNP size 16, row read across: d 16 (.006 to .017); D 22 (-.021 to 0); flange outside 40; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 30; F 18; A 24; L 25, 30, 35, 40. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTNP:20"
 verdict = "agree"
-note = "g6-flange-sizes.csv:17; MPTNP:20; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNP size 20, row read across: d 20 (.007 to .020); D 28 (-.021 to 0); flange outside 49; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 38; F 22; A 31; L 30, 35, 40. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTNP:25"
 verdict = "agree"
-note = "g6-flange-sizes.csv:18; MPTNP:25; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNP size 25, row read across: d 25 (.007 to .020); D 33 (-.025 to 0); flange outside 54; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 43; F 25; A 35; L 30, 35, 40. All match."
 
 [[row]]
 id = "g6-flange-sizes:MPTNP:30"
 verdict = "agree"
-note = "g6-flange-sizes.csv:19; MPTNP:30; source S447, page 447; populated cells compared with cited table/view."
+note = "p.447 MPTNP size 30, row read across: d 30 (.007 to .020); D 38 (-.025 to 0); flange outside 63; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 50; F 30; A 40; L 35, 40, 50. All match."
 
 [[row]]
 id = "refusals:C-MUBZ5-10:"
 verdict = "unreadable"
-note = "refusals.csv:2; C-MUBZ5-10; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUBZ5-10: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUBZ20-30:"
 verdict = "unreadable"
-note = "refusals.csv:3; C-MUBZ20-30; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUBZ20-30: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUBZ100-100:"
 verdict = "unreadable"
-note = "refusals.csv:4; C-MUBZ100-100; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUBZ100-100: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUBZU35-15:"
 verdict = "unreadable"
-note = "refusals.csv:5; C-MUBZU35-15; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUBZU35-15: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUBZU12-20:"
 verdict = "unreadable"
-note = "refusals.csv:6; C-MUBZU12-20; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUBZU12-20: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUFZ5-10:"
 verdict = "unreadable"
-note = "refusals.csv:7; C-MUFZ5-10; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUFZ5-10: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUFZ100-100:"
 verdict = "unreadable"
-note = "refusals.csv:8; C-MUFZ100-100; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUFZ100-100: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUFZ18-20:"
 verdict = "unreadable"
-note = "refusals.csv:9; C-MUFZ18-20; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUFZ18-20: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUFZU30-30:"
 verdict = "unreadable"
-note = "refusals.csv:10; C-MUFZU30-30; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUFZU30-30: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUFZU12-15:"
 verdict = "unreadable"
-note = "refusals.csv:11; C-MUFZU12-15; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUFZU12-15: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUTZ6-10:"
 verdict = "unreadable"
-note = "refusals.csv:12; C-MUTZ6-10; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUTZ6-10: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUTZ16-30:"
 verdict = "unreadable"
-note = "refusals.csv:13; C-MUTZ16-30; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUTZ16-30: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUTZ50-100:"
 verdict = "unreadable"
-note = "refusals.csv:14; C-MUTZ50-100; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUTZ50-100: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUTSZ6-10:"
 verdict = "unreadable"
-note = "refusals.csv:15; C-MUTSZ6-10; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUTSZ6-10: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUTSZ16-40:"
 verdict = "unreadable"
-note = "refusals.csv:16; C-MUTSZ16-40; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUTSZ16-40: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUTSZ50-100:"
 verdict = "unreadable"
-note = "refusals.csv:17; C-MUTSZ50-100; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUTSZ50-100: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUTNZ6-15:"
 verdict = "unreadable"
-note = "refusals.csv:18; C-MUTNZ6-15; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUTNZ6-15: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUTNZ13-25:"
 verdict = "unreadable"
-note = "refusals.csv:19; C-MUTNZ13-25; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUTNZ13-25: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUTNZ30-70:"
 verdict = "unreadable"
-note = "refusals.csv:20; C-MUTNZ30-70; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUTNZ30-70: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:C-MUTNZ50-80:"
 verdict = "unreadable"
-note = "refusals.csv:21; C-MUTNZ50-80; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "C-MUTNZ50-80: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:E-MUGZ10-15:"
 verdict = "unreadable"
-note = "refusals.csv:22; E-MUGZ10-15; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "E-MUGZ10-15: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:E-MUGZ50-60:"
 verdict = "unreadable"
-note = "refusals.csv:23; E-MUGZ50-60; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "E-MUGZ50-60: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:E-SHBZ10-12:"
 verdict = "unreadable"
-note = "refusals.csv:24; E-SHBZ10-12; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "E-SHBZ10-12: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:E-SHBZ13-20:"
 verdict = "unreadable"
-note = "refusals.csv:25; E-SHBZ13-20; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "E-SHBZ13-20: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:E-SHFZ8-10:"
 verdict = "unreadable"
-note = "refusals.csv:26; E-SHFZ8-10; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "E-SHFZ8-10: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:E-SHFZ30-50:"
 verdict = "unreadable"
-note = "refusals.csv:27; E-SHFZ30-50; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "E-SHFZ30-50: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:E-SHTZ25-35:"
 verdict = "unreadable"
-note = "refusals.csv:28; E-SHTZ25-35; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "E-SHTZ25-35: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:E-SHTNZ10-25:"
 verdict = "unreadable"
-note = "refusals.csv:29; E-SHTNZ10-25; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "E-SHTNZ10-25: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "refusals:E-SHTNZ16-40:"
 verdict = "unreadable"
-note = "refusals.csv:30; E-SHTNZ16-40; S1 availability assertion has no supplied catalog page or saved lookup evidence; all populated cells remain unverified."
+note = "E-SHTNZ16-40: a record of an online part-number lookup (source S1). It holds no dimension and no catalog page shows it, so there was nothing to read it against."
 
 [[row]]
 id = "straight-end-details:MPBZ:outer edge chamfer C"
 verdict = "agree"
-note = "straight-end-details.csv:2; MPBZ:outer edge chamfer C; source S442, page 442; populated cells compared with cited table/view."
+note = "p.442 side view, MPBZ: outer edge chamfer C read as .3 to .5 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "straight-end-details:MPBZ:inlet axial extent"
 verdict = "agree"
-note = "straight-end-details.csv:3; MPBZ:inlet axial extent; source S442, page 442; populated cells compared with cited table/view."
+note = "p.442 side view, MPBZ: inlet axial extent read as 1 to 3 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "straight-end-details:MPBZ:inlet angle"
 verdict = "agree"
-note = "straight-end-details.csv:4; MPBZ:inlet angle; source S442, page 442; populated cells compared with cited table/view."
+note = "p.442 side view, MPBZ: inlet angle read as 15 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "straight-end-details:MPBZ:end radius R"
 verdict = "agree"
-note = "straight-end-details.csv:5; MPBZ:end radius R; source S442, page 442; populated cells compared with cited table/view."
+note = "p.442 detail A both sides, MPBZ: end radius R read as 1 to 3 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "straight-end-details:MPBZ:end angle"
 verdict = "agree"
-note = "straight-end-details.csv:6; MPBZ:end angle; source S442, page 442; populated cells compared with cited table/view."
+note = "p.442 detail A both sides, MPBZ: end angle read as 10 deg; the label and the feature its leader ends on match."
 
 [[row]]
 id = "straight-end-details:MPBZ:end axial extent"
 verdict = "agree"
-note = "straight-end-details.csv:7; MPBZ:end axial extent; source S442, page 442; populated cells compared with cited table/view."
+note = "p.442 detail A both sides, MPBZ: end axial extent read as 0 to 4 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "straight-end-details:MPBZU:outer end radius (two places)"
 verdict = "agree"
-note = "straight-end-details.csv:8; MPBZU:outer end radius (two places); source S443, page 443; populated cells compared with cited table/view."
+note = "p.443 side view, MPBZU: outer end radius (two places) read as .2 to .3 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "straight-end-details:MPBZU:inner end radius (two places)"
 verdict = "agree"
-note = "straight-end-details.csv:9; MPBZU:inner end radius (two places); source S443, page 443; populated cells compared with cited table/view."
+note = "p.443 side view, MPBZU: inner end radius (two places) read as .5 to 1 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "straight-end-details:MPBZU:inlet guide diameter deviation from nominal D"
 verdict = "agree"
-note = "straight-end-details.csv:10; MPBZU:inlet guide diameter deviation from nominal D; source S443, page 443; populated cells compared with cited table/view."
+note = "p.443 side view, MPBZU: inlet guide diameter deviation from nominal D read as -.05 to -.03 mm; the label and the feature its leader ends on match."
 
 [[row]]
 id = "straight-sizes:MPBZ:5"
 verdict = "agree"
-note = "straight-sizes.csv:2; MPBZ:5; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 5, row read across: d 5 (0.010 to 0.022); D 9 (0.006 to 0.015); L 8, 9, 10, 12, 15. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:6"
 verdict = "agree"
-note = "straight-sizes.csv:3; MPBZ:6; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 6, row read across: d 6 (0.010 to 0.022); D 10 (0.006 to 0.015); L 8, 9, 10, 12, 15, 16, 19, 20. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:8"
 verdict = "agree"
-note = "straight-sizes.csv:4; MPBZ:8; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 8, row read across: d 8 (0.013 to 0.028); D 12 (0.007 to 0.018); L 8, 9, 10, 12, 15, 16, 19, 20, 25. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:10"
 verdict = "agree"
-note = "straight-sizes.csv:5; MPBZ:10; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 10, row read across: d 10 (0.013 to 0.028); D 14 (0.007 to 0.018); L 8, 9, 10, 12, 15, 16, 19, 20, 25, 30. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:12"
 verdict = "agree"
-note = "straight-sizes.csv:6; MPBZ:12; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 12, row read across: d 12 (0.016 to 0.034); D 18 (0.007 to 0.018); L 8, 9, 10, 12, 15, 16, 19, 20, 25, 30, 35. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:13"
 verdict = "agree"
-note = "straight-sizes.csv:7; MPBZ:13; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 13, row read across: d 13 (0.016 to 0.034); D 19 (0.008 to 0.021); L 9, 10, 12, 15, 16, 19, 20, 25, 30, 35. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:15"
 verdict = "agree"
-note = "straight-sizes.csv:8; MPBZ:15; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 15, row read across: d 15 (0.016 to 0.034); D 21 (0.008 to 0.021); L 9, 10, 12, 15, 16, 19, 20, 25, 30, 35, 40. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:16"
 verdict = "agree"
-note = "straight-sizes.csv:9; MPBZ:16; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 16, row read across: d 16 (0.016 to 0.034); D 22 (0.008 to 0.021); L 9, 10, 12, 15, 16, 19, 20, 25, 30, 35, 40. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:18"
 verdict = "agree"
-note = "straight-sizes.csv:10; MPBZ:18; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 18, row read across: d 18 (0.016 to 0.034); D 24 (0.008 to 0.021); L 9, 10, 12, 15, 16, 19, 20, 25, 30, 35, 40. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:20"
 verdict = "agree"
-note = "straight-sizes.csv:11; MPBZ:20; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 20, row read across: d 20 (0.020 to 0.041); D 28 (0.008 to 0.021); L 9, 10, 12, 15, 16, 19, 20, 25, 30, 35, 40, 50, 60. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:20A"
 verdict = "agree"
-note = "straight-sizes.csv:12; MPBZ:20A; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 20A, row read across: d 20 (0.020 to 0.041); D 30 (0.008 to 0.021); L 9, 10, 12, 15, 16, 19, 20, 25, 30, 35, 40, 50. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:25"
 verdict = "agree"
-note = "straight-sizes.csv:13; MPBZ:25; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 25, row read across: d 25 (0.020 to 0.041); D 33 (0.009 to 0.025); L 12, 15, 16, 19, 20, 25, 30, 35, 40, 50, 60. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:25A"
 verdict = "agree"
-note = "straight-sizes.csv:14; MPBZ:25A; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 25A, row read across: d 25 (0.020 to 0.041); D 35 (0.009 to 0.025); L 12, 15, 16, 19, 20, 25, 30, 35, 40, 50, 60. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:30"
 verdict = "agree"
-note = "straight-sizes.csv:15; MPBZ:30; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 30, row read across: d 30 (0.020 to 0.041); D 38 (0.009 to 0.025); L 12, 15, 16, 19, 20, 25, 30, 35, 40, 50, 60, 70. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:32"
 verdict = "agree"
-note = "straight-sizes.csv:16; MPBZ:32; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 32, row read across: d 32 (0.025 to 0.050); D 42 (0.009 to 0.025); L 20, 30, 40. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:35"
 verdict = "agree"
-note = "straight-sizes.csv:17; MPBZ:35; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 35, row read across: d 35 (0.025 to 0.050); D 44 (0.009 to 0.025); L 20, 25, 30, 35, 40, 50, 60, 70. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:38"
 verdict = "agree"
-note = "straight-sizes.csv:18; MPBZ:38; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 38, row read across: d 38 (0.025 to 0.050); D 48 (0.009 to 0.025); L 40. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:40"
 verdict = "agree"
-note = "straight-sizes.csv:19; MPBZ:40; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 40, row read across: d 40 (0.025 to 0.050); D 50 (0.009 to 0.025); L 20, 25, 30, 35, 40, 50, 60, 70, 80. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:45"
 verdict = "agree"
-note = "straight-sizes.csv:20; MPBZ:45; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 45, row read across: d 45 (0.025 to 0.050); D 55 (0.011 to 0.030); L 30, 35, 40, 50, 60. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:50"
 verdict = "agree"
-note = "straight-sizes.csv:21; MPBZ:50; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 50, row read across: d 50 (0.025 to 0.050); D 62 (0.011 to 0.030); L 30, 35, 40, 50, 60, 70, 80. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:55"
 verdict = "agree"
-note = "straight-sizes.csv:22; MPBZ:55; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 55, row read across: d 55 (0.030 to 0.060); D 70 (0.011 to 0.030); L 30, 35, 40, 50, 60, 70. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:60"
 verdict = "agree"
-note = "straight-sizes.csv:23; MPBZ:60; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 60, row read across: d 60 (0.030 to 0.060); D 75 (0.011 to 0.030); L 50, 60, 70, 80. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:65"
 verdict = "agree"
-note = "straight-sizes.csv:24; MPBZ:65; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 65, row read across: d 65 (0.030 to 0.060); D 80 (0.011 to 0.030); L 50, 60, 70, 80. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:70"
 verdict = "agree"
-note = "straight-sizes.csv:25; MPBZ:70; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 70, row read across: d 70 (0.030 to 0.060); D 85 (0.013 to 0.035); L 50, 60, 70, 80. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:80"
 verdict = "agree"
-note = "straight-sizes.csv:26; MPBZ:80; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 80, row read across: d 80 (0.030 to 0.060); D 96 (0.013 to 0.035); L 50, 60, 70, 80. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:90"
 verdict = "agree"
-note = "straight-sizes.csv:27; MPBZ:90; source S442, page 442; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.442 MPBZ size 90, row read across: d 90 (0.036 to 0.071); D 110 (0.013 to 0.035); L 80, 90. All match."
 
 [[row]]
 id = "straight-sizes:MPBZ:100"
-verdict = "corrected"
-note = "straight-sizes.csv:28; MPBZ:100; source S442, page 442; the first read missed that length 120 is not printed: the row prints 80 and 100, and 120 is its outer diameter. Removed 2026-12-17 from the PDF text and a rendered crop. Re-derived N=(D-d)/2."
+verdict = "agree"
+note = "p.442 MPBZ size 100, row read across: d 100 (0.036 to 0.071); D 120 (0.013 to 0.035); L 80, 100. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:5"
 verdict = "agree"
-note = "straight-sizes.csv:29; MPBZU:5; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 5, row read across: d 5 (0.010 to 0.022); D 7 (0.006 to 0.015); L 8, 10, 12. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:6"
 verdict = "agree"
-note = "straight-sizes.csv:30; MPBZU:6; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 6, row read across: d 6 (0.010 to 0.022); D 8 (0.006 to 0.015); L 8, 10, 12, 15, 16. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:8"
 verdict = "agree"
-note = "straight-sizes.csv:31; MPBZU:8; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 8, row read across: d 8 (0.013 to 0.028); D 10 (0.006 to 0.015); L 8, 10, 12, 15, 16, 20. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:10"
 verdict = "agree"
-note = "straight-sizes.csv:32; MPBZU:10; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 10, row read across: d 10 (0.013 to 0.028); D 12 (0.007 to 0.018); L 8, 10, 12, 15, 16, 20, 25. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:12"
 verdict = "agree"
-note = "straight-sizes.csv:33; MPBZU:12; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 12, row read across: d 12 (0.016 to 0.034); D 15 (0.007 to 0.018); L 10, 12, 15, 16, 20, 25. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:13"
 verdict = "agree"
-note = "straight-sizes.csv:34; MPBZU:13; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 13, row read across: d 13 (0.016 to 0.034); D 16 (0.007 to 0.018); L 10, 12, 15, 16, 20, 25. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:15"
 verdict = "agree"
-note = "straight-sizes.csv:35; MPBZU:15; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 15, row read across: d 15 (0.016 to 0.034); D 18 (0.007 to 0.018); L 10, 12, 15, 16, 20, 25, 30. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:16"
 verdict = "agree"
-note = "straight-sizes.csv:36; MPBZU:16; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 16, row read across: d 16 (0.016 to 0.034); D 20 (0.008 to 0.021); L 10, 12, 15, 16, 20, 25, 30. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:18"
 verdict = "agree"
-note = "straight-sizes.csv:37; MPBZU:18; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 18, row read across: d 18 (0.016 to 0.034); D 22 (0.008 to 0.021); L 12, 15, 16, 20, 25, 30. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:20"
 verdict = "agree"
-note = "straight-sizes.csv:38; MPBZU:20; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 20, row read across: d 20 (0.020 to 0.041); D 24 (0.008 to 0.021); L 15, 16, 20, 25, 30, 40. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:25"
 verdict = "agree"
-note = "straight-sizes.csv:39; MPBZU:25; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 25, row read across: d 25 (0.020 to 0.041); D 29 (0.008 to 0.021); L 15, 16, 20, 25, 30, 40. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:30"
 verdict = "agree"
-note = "straight-sizes.csv:40; MPBZU:30; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 30, row read across: d 30 (0.020 to 0.041); D 34 (0.009 to 0.025); L 15, 16, 20, 25, 30, 40. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:35"
 verdict = "agree"
-note = "straight-sizes.csv:41; MPBZU:35; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 35, row read across: d 35 (0.025 to 0.050); D 40 (0.009 to 0.025); L 20, 25, 30, 40. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:40"
 verdict = "agree"
-note = "straight-sizes.csv:42; MPBZU:40; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 40, row read across: d 40 (0.025 to 0.050); D 45 (0.009 to 0.025); L 20, 25, 30, 40, 50. All match."
 
 [[row]]
 id = "straight-sizes:MPBZU:50"
 verdict = "agree"
-note = "straight-sizes.csv:43; MPBZU:50; source S443, page 443; populated cells compared with cited table/view. Re-derived N=(D-d)/2."
+note = "p.443 MPBZU size 50, row read across: d 50 (0.025 to 0.050); D 55 (0.011 to 0.030); L 30, 40, 50. All match."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:6"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:2; MPKZ:6; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 6, row read across: d 6 (.010 to .022); D 10 (.006 to .015); flange outside 25; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 17; L 10, 12. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:8"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:3; MPKZ:8; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 8, row read across: d 8 (.013 to .028); D 12 (.007 to .018); flange outside 27; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 19; L 12, 15. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:10"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:4; MPKZ:10; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 10, row read across: d 10 (.013 to .028); D 14 (.007 to .018); flange outside 29; flange thickness 4; counterbore depth 2.2; hole 3.5; counterbore 6; hole circle 21; L 12, 15, 20. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:12"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:5; MPKZ:12; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 12, row read across: d 12 (.016 to .034); D 18 (.007 to .018); flange outside 36; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 26; L 12, 15, 20. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:15"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:6; MPKZ:15; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 15, row read across: d 15 (.016 to .034); D 21 (.008 to .021); flange outside 39; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 29; L 12, 15, 20. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:16"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:7; MPKZ:16; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 16, row read across: d 16 (.016 to .034); D 22 (.008 to .021); flange outside 40; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 30; L 12, 15, 20, 25, 30. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:18"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:8; MPKZ:18; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 18, row read across: d 18 (.016 to .034); D 24 (.008 to .021); flange outside 42; flange thickness 5; counterbore depth 3; hole 4.5; counterbore 7.5; hole circle 32; L 20, 25, 30. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:20"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:9; MPKZ:20; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 20, row read across: d 20 (.020 to .041); D 28 (.008 to .021); flange outside 49; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 38; L 20, 25, 30, 35, 40. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:25"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:10; MPKZ:25; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 25, row read across: d 25 (.020 to .041); D 33 (.009 to .025); flange outside 54; flange thickness 6; counterbore depth 3.7; hole 5.5; counterbore 9; hole circle 43; L 20, 25, 30, 35, 40. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:30"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:11; MPKZ:30; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 30, row read across: d 30 (.020 to .041); D 38 (.009 to .025); flange outside 63; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 50; L 20, 25, 30, 35, 40. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:35"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:12; MPKZ:35; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 35, row read across: d 35 (.025 to .050); D 44 (.009 to .025); flange outside 69; flange thickness 8; counterbore depth 4.2; hole 6.6; counterbore 11; hole circle 56; L 20, 25, 30, 35, 40. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:40"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:13; MPKZ:40; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 40, row read across: d 40 (.025 to .050); D 50 (.009 to .025); flange outside 82; flange thickness 10; counterbore depth 5.2; hole 9; counterbore 14; hole circle 66; L 25, 30, 35, 40, 45. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
 
 [[row]]
 id = "thrust-flange-sizes:MPKZ:50"
 verdict = "agree"
-note = "thrust-flange-sizes.csv:14; MPKZ:50; source S446, page 446; populated cells compared with cited table/view."
+note = "p.446 MPKZ size 50, row read across: d 50 (.025 to .050); D 62 (.011 to .030); flange outside 94; flange thickness 10; counterbore depth 5.2; hole 9; counterbore 14; hole circle 78; L 30, 35, 40, 45. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."

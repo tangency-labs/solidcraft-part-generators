@@ -2,16 +2,16 @@
 PASS      one closed screw body                                 spec         1  got          1           [S3 2019 US p.2390]
 PASS      A head diameter (Y)                                   spec      6.13  got     6.7200  +-0.59   [S3 2019 US p.2390] printed minimum to maximum: the model sits at the maximum
 PASS      A head diameter (Z)                                   spec      6.13  got     6.7200  +-0.59   [S3 2019 US p.2390] printed minimum to maximum: the model sits at the maximum
-PASS      B head height                                         spec         2  got     2.0000  +-0.005  [S3 2019 US p.2390] head top to seat plane
+PASS      E head height                                         spec      1.86  got     1.8600  +-0.005  [S3 2019 US p.2390] head top to seat; the model sits at the printed maximum
 PASS      L overall length including the head                   spec         5  got     5.0000  +-0.005  [S3 2019 US p.2390] flat heads: top face to tip
 PASS      M thread size (plain cylinder at the major diameter)  spec         3  got     3.0000  +-0.005  [S3 2019 US p.2390]
 PASS      hex socket flats                                      spec         6  got          6           [S3 2019 US p.2390]
-PASS      E across flats 0 within the printed maximum           spec       yes  got        yes           [S3 2019 US p.2390] measured 1.8600, printed maximum 1.86
-PASS      E across flats 1 within the printed maximum           spec       yes  got        yes           [S3 2019 US p.2390] measured 1.8600, printed maximum 1.86
-PASS      E across flats 2 within the printed maximum           spec       yes  got        yes           [S3 2019 US p.2390] measured 1.8600, printed maximum 1.86
-PASS      E across flats 3 within the printed maximum           spec       yes  got        yes           [S3 2019 US p.2390] measured 1.8600, printed maximum 1.86
-PASS      E across flats 4 within the printed maximum           spec       yes  got        yes           [S3 2019 US p.2390] measured 1.8600, printed maximum 1.86
-PASS      E across flats 5 within the printed maximum           spec       yes  got        yes           [S3 2019 US p.2390] measured 1.8600, printed maximum 1.86
+PASS      B across flats 0                                      spec         2  got     2.0000  +-0.005  [S3 2019 US p.2390]
+PASS      B across flats 1                                      spec         2  got     2.0000  +-0.005  [S3 2019 US p.2390]
+PASS      B across flats 2                                      spec         2  got     2.0000  +-0.005  [S3 2019 US p.2390]
+PASS      B across flats 3                                      spec         2  got     2.0000  +-0.005  [S3 2019 US p.2390]
+PASS      B across flats 4                                      spec         2  got     2.0000  +-0.005  [S3 2019 US p.2390]
+PASS      B across flats 5                                      spec         2  got     2.0000  +-0.005  [S3 2019 US p.2390]
 GAP       socket depth                                          spec not printed  got          -           [S3 2019 US p.2390] appearance, approximate; never checked
 GAP       thread helix, chamfers, dome and cone shape           spec not printed  got          -           [S3 2019 US p.2390] appearance, approximate; never checked
 13/13 passed, 2 declared gaps (GAP rows: shown, not counted)
