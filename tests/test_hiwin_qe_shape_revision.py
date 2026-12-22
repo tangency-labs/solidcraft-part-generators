@@ -141,10 +141,10 @@ class Checker(unittest.TestCase):
                                      check=lambda *a, measured, **k: measured.update(next(probes))):
                 got = {row[1]: row[0] for row in check.assembly_check(part, None, 'none').rows}
             return [got[name] for name in names]
-        self.assertEqual(rows(good, good), ['PASS', 'PASS'])
-        self.assertEqual(rows(good, {'step_depth': .2, 'right_steps': 0}), ['FAIL', 'PASS'])
-        self.assertEqual(rows({'step_depth': want, 'right_steps': 1}, good), ['PASS', 'FAIL'])
-        self.assertEqual(rows(good, {}), ['FAIL', 'FAIL'])
+        self.assertEqual(rows(good, good), [True, True])
+        self.assertEqual(rows(good, {'step_depth': .2, 'right_steps': 0}), [False, True])
+        self.assertEqual(rows({'step_depth': want, 'right_steps': 1}, good), [True, False])
+        self.assertEqual(rows(good, {}), [False, False])
 
 
 if __name__ == '__main__':
