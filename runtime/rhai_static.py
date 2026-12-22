@@ -76,6 +76,35 @@ def budgets(source):
         (name, depth, 14) for name, depth in functions]
 
 
+def nesting(source):
+    """Levels per function as SolidCraft's parser counts them: three per control block, two per call or collection, one per operator.
+
+    Calibrated on readers it built (15 at most) and one it refused (17, in misumi.sfa.stepped-shaft); its own limit is 16.
+    """
+    clean = _strip(source)
+    results = []
+    for match in re.finditer(r'\bfn\s+(\w+)\s*\([^)]*\)\s*\{', clean):
+        stack, chain, deepest, at = [], 0, 0, match.end()-1
+        for token in re.finditer(r'&&|\|\||[=!<>]=|<<|>>|\*\*|[+*/%&|^-]=|=|\belse\b|[()\[\]{};,+*/%<>!&|^-]', clean[at:]):
+            text = token.group()
+            if text in '([{':
+                block = text == '{' and clean[at+token.start()-1] != '#'
+                stack.append((0, 3) if block else (chain, 2))
+                chain = 0
+            elif text in ')]}':
+                chain = stack.pop()[0]
+                if text == '}': chain = 0
+                if not stack: break
+            elif text in ';,': chain = 0
+            else: chain += 1
+            deepest = max(deepest, sum(kept+cost for kept, cost in stack) + chain)
+        results.append((match[1], deepest, NESTING_LIMIT))
+    return results
+
+
+NESTING_LIMIT = 16
+
+
 MUTATORS = {"trim", "make_upper", "pad", "truncate", "crop", "remove", "clear", "replace"}
 
 
@@ -196,6 +225,8 @@ def check(source):
     try:
         errors = [f"{name}: expression depth {depth} exceeds {limit}"
                   for name, depth, limit in budgets(source) if depth > limit]
+        errors += [f"{name}: nesting {depth} exceeds the parser's {limit}; flatten the blocks"
+                   for name, depth, limit in nesting(source) if depth > limit]
     except ValueError as error:
         errors = [str(error)]
     return errors + mutation_errors(source) + refusal_errors(source)

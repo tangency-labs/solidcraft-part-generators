@@ -47,6 +47,33 @@ def rail_steps(holes):
             for key, value in steps.items()}
 
 
+def flange_threads(faces, top):
+    """Tapped flange holes of EGW-SA/CA, by position: diameter, depth below `top`, and whether a wider pocket opens below.
+
+    The bore is the narrowest vertical cylinder on an axis. Its wall is a full
+    cylinder from the top face down, so its centroid lies at half the depth.
+    A split wall must agree on that depth; otherwise there is no measured depth.
+    SolidCraft gives the centroid of a curved wall to about 0.004 mm only, so the depth
+    is read from the flat face the bore ends at, when one lies within 0.02 mm.
+    """
+    levels = [top-f['centroid'][2] for f in faces if top is not None and f.get('centroid')
+              and f.get('plane_normal') and abs(f['plane_normal'][2]) > .999999]
+    walls = [f for f in faces if f.get('cylinder') and abs(f['cylinder']['axis'][2]) > .999]
+    out = []
+    for hole in hole_cylinders(walls):
+        if any(h['origin'] == hole['origin'] or all(abs(h['origin'][a]-hole['origin'][a]) < .005 for a in (0, 1)) for h in out):
+            continue
+        stack = [f for f in walls if all(abs(f['cylinder']['origin'][a]-hole['origin'][a]) < .005 for a in (0, 1))]
+        radius = min(f['cylinder']['radius'] for f in stack)
+        depths = [2*(top-f['centroid'][2]) for f in stack
+                  if top is not None and f.get('centroid') and abs(f['cylinder']['radius']-radius) < .005]
+        depth = depths[0] if depths and max(depths)-min(depths) < .02 else None
+        if depth is not None:
+            depth = min((v for v in levels if abs(v-depth) < .02), key=lambda v: abs(v-depth), default=depth)
+        out.append(dict(hole, radius=radius, pocket=any(f['cylinder']['radius'] > radius+.005 for f in stack), depth=depth))
+    return sorted(out, key=lambda h: (h['origin'][0], h['origin'][1]))
+
+
 def check(part, design, out):
     block_source = ('S15 p.57 table (1) EGH-SA/CA' if part.series == 'EGH' else
                     'S15 p.59 table (3) EGW-SB/CB' if part.mount == 'B' else
@@ -69,7 +96,7 @@ def check(part, design, out):
                 {'type': 'face', 'body': 'Rail', 'point': [x+r['D']/2+1, 0, r['HR']]},
                 {'type': 'face', 'body': 'Rail', 'point': [x+(r['D']+r['d'])/4, 0, r['HR']-r['h']]}]}})
     mounting_depth_indices = []
-    if part.block and part.mount == 'A':
+    if part.block and part.series == 'EGH':
         for i in range(part.n_blocks):
             centre = 0 if part.kind == 'block' else (
                 part.rail_length/2 + (i-(part.n_blocks-1)/2)*block_step(part.series[2], part.size, part.block['L'], part.n_blocks, part.rail_length))
@@ -190,6 +217,10 @@ def check(part, design, out):
                 reply = reply[0] if reply else {}
             holes = [h for h in hole_cylinders(reply.get('faces', []))
                      if abs(h['axis'][2]) > .999]
+            tapped_flange = part.series == 'EGW' and part.mount == 'A'
+            if tapped_flange:
+                block_top = bodies.get(f'Block {i+1}', {}).get('bbox', {}).get('max', [None]*3)[2]
+                holes = flange_threads(reply.get('faces', []), block_top)
             rows.eq(label+'mounting hole count', part.block['n_holes'], len(holes), block_source)
             nominal = part.block.get('hole_d', float(part.block['M'][1:]))
             # Emit every expected bore even when the kernel finds none. A
@@ -198,6 +229,14 @@ def check(part, design, out):
                 hole = holes[j] if j < len(holes) else None
                 rows.num(label+f'mounting diameter {j+1}', nominal,
                          2*hole['radius'] if hole else None, .005, block_source)
+            if tapped_flange:
+                # The drawn thread ends at the flange underside T1, where the clearance pocket begins.
+                for j in range(part.block['n_holes']):
+                    hole = holes[j] if j < len(holes) else None
+                    rows.num(label+f'thread depth T1 hole {j+1}', part.block['M_depth'],
+                             hole['depth'] if hole else None, .005, block_source)
+                rows.eq(label+'tapped holes open into a pocket', part.block['n_holes'],
+                        sum(h['pocket'] for h in holes), block_source)
             centre = 0 if part.kind == 'block' else (
                 part.rail_length/2 + (i-(part.n_blocks-1)/2)*block_step(part.series[2], part.size, part.block['L'], part.n_blocks, part.rail_length))
             expected_xs = [centre] if part.load == 'S' else [
@@ -315,8 +354,6 @@ def check(part, design, out):
         for block_index in range(part.n_blocks):
             gap_prefix = 'Block ' if block_index == 0 else f'Block {block_index+1} '
             for label in ('T',):
-                if label == 'T' and part.series == 'EGW' and part.mount == 'A':
-                    continue  # Measured mounting depth below.
                 if label == 'T1' and part.series == 'EGH':
                     continue
                 key = ('K1_sa' if part.load == 'S' else 'K1_ca') if label == 'K1' else label
@@ -326,13 +363,12 @@ def check(part, design, out):
                                   '-', '', block_source,
                                   'DECLARED GAP: Feature not modeled in the recipe; '
                                   'no independent geometric measurement is available'))
-        if part.mount == 'A':
+        if part.series == 'EGH':
             for i, indices in enumerate(mounting_depth_indices):
-                depth_label = 'l' if part.series == 'EGH' else 'T'
                 for j, index in enumerate(indices):
                     # Retain the original first-bore label for existing reports.
                     suffix = '' if j == 0 else f' bore {j+1}'
-                    rows.num(f'Block {i+1} mounting depth {depth_label}'+suffix,
+                    rows.num(f'Block {i+1} mounting depth l'+suffix,
                              part.block['M_depth'],
                              minimum_distance(result, index),
                              .005, block_source)

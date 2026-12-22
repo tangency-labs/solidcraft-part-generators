@@ -283,7 +283,9 @@ fn block_values(values, item) {
     values = put(values, "nip_len", num(table("blocks", model, "G")));
     values = put(values, "nip_h", num(table("blocks", model, "H2")));
     values = put(values, "port_h", num(table("blocks", model, "H3")));
-    // relief_dia, nip_dia and port_dia are formulas in the recipe: SolidCraft takes at most 64 parameters from a reader.
+    values = put(values, "relief_dia", 1.6 * num(table("blocks", model, "nominal_M")));
+    // nip_dia and port_dia are formulas in the recipe: SolidCraft takes at most 64 parameters from a reader. Only a parameter without
+    // a value in the configuration rows can be a formula; the row's value would win.
     values
 }
 fn center_hole_note(model) {

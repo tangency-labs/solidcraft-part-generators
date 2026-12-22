@@ -1,0 +1,12 @@
+key,family,tolerance,material,finish,modeled,page
+SFAR,R,g6,52100 bearing steel,none,1,272
+SSFAR,R,g6,440C stainless steel equivalent,none,1,272
+PSFAR,R,g6,52100 bearing steel,hard chrome,1,272
+PSSFAR,R,g6,440C stainless steel equivalent,hard chrome,1,272
+RSFAR,R,g6,52100 bearing steel,low temperature black chrome,1,272
+SFUR,R,h5,52100 bearing steel,none,1,272
+SSFUR,R,h5,440C stainless steel equivalent,none,1,272
+PSFUR,R,h5,52100 bearing steel,hard chrome,1,272
+PSSFUR,R,h5,440C stainless steel equivalent,hard chrome,1,272
+PSFGR,R,f8,1045 carbon steel equivalent,hard chrome,1,272
+PSSFGR,R,f8,304 stainless steel,hard chrome,1,272

@@ -71,7 +71,11 @@ fn rail(code) {
     if size == "25" { base += "640"; }
     if size == "35" { base += "840"; }
     let params = #{ rail_length: length.to_string()+" mm",
-                   rail_end: end_distance.to_string()+" mm", rail_count: count.to_string() };
+                   rail_end: end_distance.to_string()+" mm", rail_count: count.to_string(),
+                   shape_revision: "2" };       // the newest shape (docs/designs.md "Shape revisions"); a part saved before it keeps the recipe's 1
+    // Size 20 has its own rail drawing (p.46); the other sizes keep the waist of the scaled p.58 profile.
+    let waist = table("rail_waist", size, "waist");
+    if waist != () { params.rail_waist = waist.to_string()+" mm"; }
     #{ configuration: base.to_string(), parameters: params,
        properties: #{ part_number: code, description: "HIWIN EG rail, printed dimensions pp.56-59. Raceway profile not modeled. Not made, endorsed or checked by HIWIN." } }
 }
@@ -169,6 +173,7 @@ fn block_or_set(code) {
             params[pair[0]] = tnum("rails", size, pair[1]).to_string()+" mm";
         }
     }
+    params.shape_revision = "2";
     for pair in [["rail_w", "WR"], ["rail_h", "HR"]] {
         params[pair[0]] = tnum("rails", size, pair[1]).to_string()+" mm";
     }
@@ -196,11 +201,18 @@ fn block_or_set(code) {
     params.hole_c = hole_c.to_string()+" mm";
     params.top_fastener_offset = tnum(tbl, size, "K1_"+variant).to_string()+" mm";
     let diameter = parse_float(table(tbl, size, "M").to_string().sub_string(1));
-    let depth = tnum(tbl, size, "T");
+    if mounting == "B" { diameter = tnum(tbl, size, "hole_d_b"); }
+    let depth = 0.0;
     if series == "EGH" { depth = tnum(tbl, size, "l"); }
-    if mounting == "B" {
-        diameter = tnum(tbl, size, "hole_d_b");
+    else {
+        // Flange holes pass through. A clearance pocket ends the EGW-SA/CA thread at the flange underside T1 (p.58).
         depth = tnum(tbl, size, "H")-tnum(tbl, size, "H1");
+        if mounting == "A" {
+            params.pocket_d = (diameter*tnum("params", "thread_pocket", "value")).to_string()+" mm";
+            params.pocket_blocks = count.to_string();
+            params.pocket_pairs = "1";
+            if load == "C" { params.pocket_pairs = "2"; }
+        }
     }
     params.hole_d = diameter.to_string()+" mm";
     params.hole_depth = depth.to_string()+" mm";
