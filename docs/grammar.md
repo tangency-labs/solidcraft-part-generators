@@ -166,3 +166,16 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## MISUMI toothed idlers (`misumi.agtf.toothed-idler`)
+
+`{type}{teeth}{belt}` with a center bearing and `{type}{teeth}-{belt}-{d}` with a bearing on both sides, for example `AGTF40GT2060` and
+`AGTFW30-GT2060-5`. Source: MISUMI FA catalog 2019 US, p.1425.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | AGTF, BGTF (center bearing), AGTFW, BGTFW (both sides) | p.1424 |
+| teeth, belt | the printed pairs of each type; GT2, GT3 and GT5 belts (the generator's README) | p.1425 |
+| d | both sides only: the one shaft diameter printed for the size | p.1425 |
+
+Refused as not modeled: the alterations FC, NFC, LFC and RFC, and the 8YU belts of the same tables.
