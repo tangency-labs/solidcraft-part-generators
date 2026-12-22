@@ -1,0 +1,33 @@
+[[rows]]
+designs = ["ldo-mgn-set"]
+data = "blocks.csv"
+key = "{size}{block}"
+[rows.join.rail]
+data = "rails.csv"
+key = "{size}"
+find = "{size}"
+[rows.join.look]
+data = "appearance.csv"
+key = "{size}{block}"
+find = "{size}{block}"
+[rows.values]
+rail_width = "rail.WR"
+rail_height = "rail.HR"
+hole_d = "rail.d"
+cb_d = "rail.D"
+cb_depth = "rail.h"
+pitch = "rail.P"
+block_width = "W"
+top_height = "H"
+spacing_b = "B"
+spacing_c = "C"
+thread_d = "thread(M)"
+thread_depth = "M_depth"
+central_length = "L1"
+max_length = "L"
+block_length = "L - 2 * look.lip"
+bottom_height = "look.H1"
+lube_d = "look.Gn"
+lube_drop = "look.H2"
+[rows.unchecked]
+nipple_fitted = "LDO shows no grease nipple; 0 leaves it out"

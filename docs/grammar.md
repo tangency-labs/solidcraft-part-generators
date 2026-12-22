@@ -135,6 +135,18 @@ Refused: any W, D or Nominal the page does not print (the refusal names the prin
 much), a size with a dash for the type, a bearing on both sides in another type than AFBD and AFDF, and the resin idlers TPBSN and TPCFN (not
 modeled). The B, M and S types come in nine sizes with one bearing: 9-25, 11-25, 11.5-25, 15-30, 16-40, 19-35, 19-45, 22-45 and 26-50.
 
+## misumi.jln.lock-nut
+
+`{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JLN (steel), JLNS (stainless steel) | p.1060 type table |
+| No. | 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50: the thread size in mm | p.1060 size table |
+
+Refused: any No. the page does not print (the refusal names the printed list), and the sets with the tooth lock washer, JLNK and JLNSK (not
+modeled; the refusal names the nut alone).
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF
