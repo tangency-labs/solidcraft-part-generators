@@ -348,7 +348,7 @@
   {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
-   "version": "0.1.8",
+   "version": "0.1.9",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
