@@ -25,30 +25,54 @@ def bores(n):
         for c in C[i:j]: c['params'] = walk(c['params'], lambda s: (lambda m: float(m[3 - n].replace(' mm', '')) if m else s)(RX.fullmatch(s)))
     return f
 
-def cut(**kw):
-    def f(C):
-        i = next(k for k, c in enumerate(C) if c['params'].get('name') == 'Groove5050' and c['command'] == 'solid.extrude')
-        C[i]['params'].update({k: v for k, v in kw.items() if k != 'offset'})
-        if 'offset' in kw: C[span(C, 'Groove5050Sketch')[0]]['params']['offset'] = kw['offset']
-    return f
+pr = gen.module('profiles'); EX = []
+def _pts(x):
+    if isinstance(x, (list, tuple)):
+        if len(x) == 2 and all(isinstance(v, float) for v in x): EX.append(tuple(x))
+        else:
+            for i in x: _pts(i)
+_pts(pr.free_section(pr.P['5050']))
 
-def off(C):
-    """The groove never switched on for the 5050."""
-    for c in C:
-        for r in c['params'].get('rules', []) if c['command'] == 'config.rule' else []:
-            if r['id'].startswith('Groove5050'):
-                r.update(json.loads(json.dumps(r).replace('"expression": "14"', '"expression": "99"')))
+def each(C, f):
+    i, j = span(C, 'Profile5050')
+    for c in C[i:j]: c['params'] = walk(c['params'], lambda s: (lambda m: f(float(m[1].replace(' mm', '')), float(m[2].replace(' mm', '')), s) if m else s)(RX.fullmatch(s)))
 
-def before(C):
-    """The groove right after the 5050's own extrusion, before its taps."""
-    i, j = span(C, 'Groove5050Sketch')
-    k = next(k for k in range(j, len(C)) if C[k]['params'].get('name') == 'Groove5050' and C[k]['command'] == 'solid.extrude')
-    part = C[i:k + 1]; del C[i:k + 1]
-    e = next(k for k, c in enumerate(C) if c['params'].get('name') == 'Extrusion5050')
-    C[e + 1:e + 1] = part
+def exact(C):
+    """Revision 2 end points with all digits; the middle of an arc is recomputed on its circle."""
+    from math import atan2, cos, sin, pi, hypot
+    i, j = span(C, 'Profile5050'); hit = miss = 0
+    def best(q):
+        e = min(EX, key=lambda e: hypot(e[0] - q[0], e[1] - q[1])); return e if hypot(e[0] - q[0], e[1] - q[1]) < 2e-6 else None
+    for c in C[i:j]:
+        P = c['params']
+        for q in [q for q in P.get('points', []) if isinstance(q, list)] + [P[k] for k in ('end', 'start') if isinstance(P.get(k), list)]:
+            m = [RX.fullmatch(s) if isinstance(s, str) else None for s in q]
+            if not all(m): continue
+            e = best([float(x[1].replace(' mm', '')) for x in m])
+            if e is None: miss += 1; continue
+            hit += 1
+            for k in (0, 1): q[k] = f'if(ge(shape_revision, 2), {e[k]:.15g} mm, {m[k][2]})'
+    print('exact points', hit, 'not found', miss)
 
-V = {'as it is': [], 'groove off': [off], 'bores fixed at 2': [bores(2)], 'bores fixed at 1': [bores(1)],
-     'groove without overhang': [cut(offset='0', distance='length')], 'groove before the taps': [before]}
+def explicit(C):
+    """Every segment names its own start point; none refers to the end of the one before."""
+    i, j = span(C, 'Profile5050'); at = {}; nl = na = 0; first = {}
+    val = lambda q: at[q] if isinstance(q, str) else q
+    for c in C[i:j]:
+        P = c['params']
+        if c['command'] == 'sketch.line':
+            pts = [val(q) for q in P['points']]; drv = 'shape_revision' in json.dumps(pts)
+            for a, b in zip(pts, pts[1:]): nl += 1; at[f'l{nl}.start'] = a; at[f'l{nl}.end'] = b
+            if drv: P['points'] = pts
+        elif c['command'] == 'sketch.arc.three_point':
+            a, b = val(P['start']), val(P['end']); na += 1; at[f'a{na}.start'] = a; at[f'a{na}.end'] = b
+            if 'shape_revision' in json.dumps([a, b]): P['start'], P['end'] = a, b
+
+def plus(C): each(C, lambda n, o, s: f'{o!r} mm + (shape_revision - 1) * {n - o:.7f} mm')
+def same(C): each(C, lambda n, o, s: n if n == o else s)
+
+V = {'as it is': [], 'exact points': [exact], 'explicit starts': [explicit], 'exact and explicit': [exact, explicit],
+     'base plus delta': [plus], 'equal values as plain numbers': [same]}
 for n, fs in V.items():
     d = copy.deepcopy(SRC)
     for f in fs: f(d['commands'])
