@@ -1,82 +1,102 @@
 reviewer_kind = "ai"
-reviewer = "independent catalog review"
-author = "original generator contributor (identity unverified)"
-date = "2026-12-15"
-commit = "1cde85eafe5606c755444b010fdde2563626915c"
-sources_hash = "sha256:8e9233b2f21c46903984dc303e65618666d8fc9311e40950e3544f669bd75db5"
-method = "Read supplied PNG pages 22-23 and 37-43, checked PDF text and supplied extraction, compared retained cells with merged cells expanded, re-evaluated Eq.2.1; no geometry built. Row 90 vector estimates remain unverified."
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "1c7107fc1df597d22ef11128eea7546051b9955d"
+sources_hash = "sha256:30c1aa2e21e02634f84eb76dfc71dd83b5821f3d9ba147346ff134669aa369cf"
+method = "Rendered printed pages 22-24, 29, 32-34, 37-43 and 213 and read them as images. Typed the dimension cells of pp.38-43 from the images and compared them by script with the data files (1122 cells, no difference); read pp.23, 24, 34, 37 and 213 by eye. Took the line endpoints of the size-25 end views on pp.38-43 from the PDF and compared every row of profile.csv, and measured where each dimension line ends. One correction in profile.csv: the four top corners of the p.38 top recess lie at 4.5 and 13.5 mm, not 5 and 13 mm (drawn-only, outside the numbered rows). No model was built."
 
 [[row]]
 id = 76
-verdict = "corrected"
-note = "p.23: all three forms and suffix vocabularies read; replaced unsupported I-IV range with matched Roman numerals without a printed upper bound. Parser conveniences and unsupported combinations are documented in GRAMMAR.md."
+verdict = "agree"
+note = "p.23 read as an image: diagram (1) field order HG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC, and both interchangeable forms in (2). Preload Z0/ZA/ZB and accuracy C/H/P/SP/UP for sets; Z0/ZA and C/H/P for single blocks, C/H/P for single rails. Note 1 gives Roman numerals for a matched set without an upper limit."
 
 [[row]]
 id = 77
-verdict = "corrected"
-note = "pp.38-39 tables (1)-(2): envelopes, patterns and C/H lengths agree, including merged cells; citation now includes HGL."
+verdict = "agree"
+note = "pp.38-39 tables (1) and (2): 8 HGH and 6 HGL size rows typed from the page images, then compared with hgh.csv and hgl.csv; every H, H1, N, W, B, B1, C, L1 and L agrees and HA is empty for size 15. 2N+WR=W and 2 B1+B=W hold for every row. Front view: N ends at the block side and the rail side, H1 at the rail bottom and the block underside."
 
 [[row]]
 id = 78
-verdict = "corrected"
-note = "pp.38-39: nominal threads and depths agree; citation now includes the distinct HGL M4x4 and M6x6 depths."
+verdict = "agree"
+note = "pp.38-39 column Mxl: M4x5, M5x6, M6x8, M8x10, M8x12, M10x17, M12x18, M16x20 for HGH; M4x4, M6x6, M8x10, M8x12, M10x17, M12x18 for HGL."
 
 [[row]]
 id = 79
 verdict = "agree"
-note = "pp.40-42 tables (3)-(5): all retained envelope and mounting-pattern cells agree across A/B/C and both load classes."
+note = "pp.40-42 tables (3)-(5): the envelope, pattern and length cells of all 8 sizes agree, and the three tables print the same values. C is one merged cell for both load classes from size 20 up. 2N+WR=W and 2 B1+B=W hold."
 
 [[row]]
 id = 80
 verdict = "agree"
-note = "pp.40,42: nominal M5 through M16 agree; front views distinguish T1 and T2 hole extents."
+note = "pp.40 and 42 column M: M5, M6, M8, M10, M10, M12, M14, M16. Hidden lines in the front views end at T1 for the CA hole and at T2 for the CC hole."
 
 [[row]]
 id = 81
 verdict = "agree"
-note = "p.41: through diameters 4.5,6,7,9,9,11,14,16 mm agree; front view shows T2 boss."
+note = "p.41 column M prints diameters 4.5, 6, 7, 9, 9, 11, 14, 16. The hidden lines end at T2."
 
 [[row]]
 id = 82
 verdict = "agree"
-note = "pp.38-42: WR,HR,D,h,d,P,E and bolt cells agree for every retained family/load row; dimensions mm, rail masses kg/m."
+note = "pp.38-42 rail columns: WR, HR, D, h, d, P, E and bolt typed for all 8 sizes and equal in the tables. WR ends at the two vertical faces of the rail base; at size 25 the base is drawn 23.0 mm wide and the head 23.0 mm, so the printed width is right for both. HR, D, h and d measure 22, 11, 9 and 7 mm in the p.38 side view."
 
 [[row]]
 id = 83
 verdict = "agree"
-note = "p.43: all eight WR,HR,S,h,P,E and mass rows agree; nominal S retained, helical pitch omitted."
+note = "p.43 table (6): all 8 rows of WR, HR, S, h, P, E agree. h ends at the thread end, not at the drill point. S prints the coarse pitch of each size, which the data leaves out."
 
 [[row]]
 id = 84
-verdict = "corrected"
-note = "p.37: standard Es and P agree; Eq.2.1 independently re-evaluated for all 68 printed L(n) pairs. Corrected note: Es lower bound is a generator policy, not a printed minimum."
+verdict = "agree"
+note = "p.37 Table 2-1-27: P and Es agree for all 8 sizes. Eq.2.1 gives the printed length for the L(n) pairs. The text recommends E no greater than P/2; Es is a standard distance, not a printed minimum."
 
 [[row]]
 id = 85
 verdict = "agree"
-note = "p.37: all eight maximum lengths are 4000 mm; note 4 limits stainless HGR15/20/25 to 2000 mm."
+note = "p.37: Max. Length is 4,000 in all 8 columns; note 4 limits stainless HGR15, HGR20 and HGR25 to 2000 mm."
 
 [[row]]
 id = 86
 verdict = "agree"
-note = "p.23 note 5: stainless HG15C, HG20C, HG25C agrees with params.csv; heavy-load class only."
+note = "p.23 note 5: stainless is available for HG15C, HG20C, HG25C."
 
 [[row]]
 id = 87
 verdict = "agree"
-note = "pp.38-43: W,L,H,H1,WR,HR define envelope differences H-H1 and HR-H1; simplified channel and omitted raceways are expressly approximate, not drawing compliance."
+note = "No printed value is claimed. Checked on the size-25 views that W, H and H1 end where the row uses them. The end cap is drawn lower and narrower than the steel (46.4 mm wide, top 35 mm above the rail bottom), while the recipe draws the square-block cap at full W and H; the row declares that as simplified."
 
 [[row]]
 id = 88
 verdict = "agree"
-note = "No printed source claimed: 10 mm is explicitly an illustration choice, including the assembly fit restriction."
+note = "No printed value is claimed; G is read on pp.38-42 and p.29 allows either end, or the side on request."
 
 [[row]]
 id = 89
 verdict = "agree"
-note = "pp.38-42 front views and tables: every retained T,T1,T2 cell agrees; p.39 HGL T included; empty T1/T2 cells are not invented dimensions."
+note = "pp.38-42: T, T1 and T2 of all 71 block rows agree with the tables, T 10.2 and 16 for HGH/HGL and 10.1 and 15.1 for HGW at sizes 35 and 45 included. Size-25 front views: T ends at the small ledge on the left side face, T1 at the flange underside, T2 at the end of the hole. K1, K2, G, H2, H3 and the block mass in the same file were compared too. K1 is taken as printed (18.5 for 25HA); the p.38 plan view draws the port 19.6 mm from the hole."
 
 [[row]]
 id = 90
-verdict = "unreadable"
-note = "pp.38,42 drawings are readable, but the claimed 0.305/0.697 mm vector readings and scale/half-stroke derivation were not independently reproduced. No printed cells support these estimates. Approximate appearance only; do not treat as independently verified measurements."
+verdict = "corrected"
+note = "Measured again on pp.38, 40 and 42 at size 25: side step 0.30 and 0.70 mm, end cap 46.4 mm, screw clearance 11 mm for M8, all within half a line width. The note said the 0.77 W body width locates the foot of the sloped face; the foot is at 50.5/70 W and the top of the slope at 56.4/70 W, so the note now calls 0.77 W a stand-in. The related note said the side recess is drawn on both sides; it is drawn on one side only and the note now says so. No built part changes."
+
+[[row]]
+id = 91
+verdict = "agree"
+note = "p.43 end view vectors: all 40 points lie on the drawn outline (largest distance under 0.001 mm) and no drawn point is off the polygon. The view has one scale in both directions (width/height 1.0455, printed 23/22). Base 23.0, waist 15.6, head 23.0 and top 16.8 mm; WR ends at the base faces. The base is not narrower than printed."
+
+[[row]]
+id = 92
+verdict = "agree"
+note = "p.40 end view vectors: the slope runs 3.997 by 14.917 points, from 25.27 mm off center at 7.43 mm height to 28.18 mm at 18.29 mm; the lower chamfer ends 22.84 mm off center. The recipe factors 0.360967, 0.402546 and 0.326291 of W give those widths. The fillet of about 5 mm into the flange underside is drawn and not modeled."
+
+[[row]]
+id = 93
+verdict = "agree"
+note = "p.24 Table 2-1-1: rail length 100 to 4000 mm for every HG block type."
+
+[[row]]
+id = 94
+verdict = "agree"
+note = "p.34 Table 2-1-20 and p.213 table (1): all 15 rows by 8 columns read; the CSV holds the first number of each cell, not the maximum in parentheses. The SH, ZH, DH, KH, SW and ZW columns are not in the data."

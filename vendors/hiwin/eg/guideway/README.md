@@ -1,6 +1,6 @@
 # HIWIN EG low-profile guideway
 
-Version 0.1.1, preparatory recipe port. **Not Checked; not ready for publication.**
+Version 0.2.0, preparatory recipe port. **Not Checked; not ready for publication.**
 
 Catalog: HIWIN Linear Guideway G99TE24-2410 (2024), section 2-2,
 printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbench; the 500 mm assembly refusal is corrected
@@ -34,6 +34,16 @@ unverified geometry and do not establish a catalog match.
 No manufacturer CAD or photographs are included. See `not_guaranteed` and
 LANE-NOTES.md for unresolved dimensions, grammar coverage and proof gaps.
 No historical workbench check or review is presented as validation of this recipe.
+
+## Shape revisions
+
+A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape
+(`docs/designs.md`, "Shape revisions"). `eg-guideway`:
+
+- 1: as first released; the tapped holes of `EGW-SA` and `EGW-CA` stop at T (5, 7, 7.5, 7, 10 mm), the ledge on the side face.
+- 2 (0.2.0): those holes are tapped through the flange to its underside T1 (7, 9, 10, 10, 13 mm; p.58) and open into the drawn clearance
+  pocket, 1.375 M in diameter; the waist of the size-20 rail is 15.0 mm instead of 14.3 (p.46). `EGH`, `EGW-SB`, `EGW-CB` and the other
+  rails are unchanged.
 
 Diagnostic overlays cover each rail size and each EGH/EGW block size. Block
 overlays use the front section for the ordered mounting type. Printed W and

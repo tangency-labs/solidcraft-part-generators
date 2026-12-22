@@ -1,2577 +1,2597 @@
 reviewer_kind = "ai"
-reviewer = "Independent catalog reviewer (AI)"
+reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-15"
-commit = "c8ea9ea9184cabde31846275093ae843d2a80bb0"
-sources_hash = "sha256:cef6551c20e388ca4142ae21fee6576ec6a8345283d33a2e14c7274f04e2933b"
-method = "Read supplied catalog pages for printed cells. K1 locates the top port from the mounting row; K2 locates the side screw from L1. No builds performed; appearance coordinates remain unverified."
+date = "2026-12-22"
+commit = "1c7107fc1df597d22ef11128eea7546051b9955d"
+sources_hash = "sha256:0afdd145903f78c222ee641e1f5caa3e06f18e445d9c13be0775cbe26bf792ed"
+method = "Rendered printed pages 120, 121 and 123-130 and read them as images. Typed the size, dimension and mass cells of the two dimension tables from the images and compared them by script with dimensions.csv and the rows here, no difference; compared the smaller tables of pp.124-128 with their files cell by cell. Read the end views from the PDF vectors. They are drawn at sizes 17, 21 and 27 on p.129 and 17 and 35 on p.130, and W and H give the same scale in each. The rail base is as wide as printed at all four sizes and the section points lie on the drawn lines. The seal lip covers the rail there, so the head is 0.1 to 0.2 mm narrower than WR; free rails on pp.126 and 128 have a waist of 62.0 mm at size 35 and 37.0 mm at size 27, against 61.8 and 36.8 mm here. Points derived for shared views were recomputed. No model was built."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "Compared QWH17CA H = 17 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA H = 17 mm, p.129: overall height, rail base to block top. Cell typed from the page image."
 
 [[row]]
 id = 2
 verdict = "agree"
-note = "Compared QWH17CA H1 = 2.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA H1 = 2.5 mm, p.129: rail base to the block underside. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 3
 verdict = "agree"
-note = "Compared QWH17CA N = 8.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA N = 8.5 mm, p.129: rail side face to block side face; 2N + WR = W holds. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 4
 verdict = "agree"
-note = "Compared QWH17CA W = 50 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA W = 50 mm, p.129: block width over both side faces. Cell typed from the page image."
 
 [[row]]
 id = 5
 verdict = "agree"
-note = "Compared QWH17CA B = 29 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA B = 29 mm, p.129: spacing of the two mounting-hole rows across the rail. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 6
 verdict = "agree"
-note = "Compared QWH17CA B1 = 10.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA B1 = 10.5 mm, p.129: mounting-hole row to block side face; 2 B1 + B = W holds. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 7
 verdict = "agree"
-note = "Compared QWH17CA C = 15 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA C = 15 mm, p.129: mounting-hole spacing along the rail. Cell typed from the page image."
 
 [[row]]
 id = 8
 verdict = "agree"
-note = "Compared QWH17CA L1 = 38 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA L1 = 38 mm, p.129: steel body length between the end caps. Cell typed from the page image."
 
 [[row]]
 id = 9
 verdict = "agree"
-note = "Compared QWH17CA L = 51 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA L = 51 mm, p.129: length over the end seals, without the fitting. Cell typed from the page image."
 
 [[row]]
 id = 11
 verdict = "agree"
-note = "Compared QWH17CA K2 = 2.45 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA K2 = 2.45 mm, p.129: end of the steel body to the screw port on the side of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 12
 verdict = "agree"
-note = "Compared QWH17CA G = 4.9 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA G = 4.9 mm, p.129: end seal to the tip of the grease fitting. Cell typed from the page image."
 
 [[row]]
 id = 13
 verdict = "agree"
-note = "Compared QWH17CA M = M4x5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA M = M4x5, p.129: mounting thread and depth; the plan view marks the holes. Cell typed from the page image."
 
 [[row]]
 id = 14
 verdict = "agree"
-note = "Compared QWH17CA T = 6 with printed cell on p.129 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
+note = "QWH17CA T = 6 mm, p.129: top face to the small ledge on the side face. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 15
 verdict = "agree"
-note = "Compared QWH17CA H2 = 4 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA H2 = 4 mm, p.129: top face down to the axis of the end port and fitting. Cell typed from the page image."
 
 [[row]]
 id = 16
 verdict = "agree"
-note = "Compared QWH17CA H3 = 3 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA H3 = 3 mm, p.129: top face down to the side screw port of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 17
 verdict = "agree"
-note = "Compared QWH17CA WR = 33 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA WR = 33 mm, p.129: rail width over the side faces of the base. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 18
 verdict = "agree"
-note = "Compared QWH17CA WB = 18 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA WB = 18 mm, p.129: spacing of the two rail hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 19
 verdict = "agree"
-note = "Compared QWH17CA HR = 9.3 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA HR = 9.3 mm, p.129: rail height, base to top. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 20
 verdict = "agree"
-note = "Compared QWH17CA D = 7.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA D = 7.5 mm, p.129: counterbore diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 21
 verdict = "agree"
-note = "Compared QWH17CA h = 5.3 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA h = 5.3 mm, p.129: counterbore depth from the rail top. Cell typed from the page image."
 
 [[row]]
 id = 22
 verdict = "agree"
-note = "Compared QWH17CA d = 4.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA d = 4.5 mm, p.129: through-hole diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 23
 verdict = "agree"
-note = "Compared QWH17CA P = 40 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA P = 40 mm, p.129: rail hole pitch. Cell typed from the page image."
 
 [[row]]
 id = 24
 verdict = "agree"
-note = "Compared QWH17CA E = 15 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA E = 15 mm, p.129: rail end to the first hole. Cell typed from the page image."
 
 [[row]]
 id = 25
 verdict = "agree"
-note = "Compared QWH17CA block_kg = .12 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA block_kg = .12 kg, p.129: mass column, block. Cell typed from the page image."
 
 [[row]]
 id = 26
 verdict = "agree"
-note = "Compared QWH17CA rail_kg_m = 2.2 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH17CA rail_kg_m = 2.2 kg/m, p.129: mass column, rail. Cell typed from the page image."
 
 [[row]]
 id = 27
 verdict = "agree"
-note = "Compared QWH21CA H = 21 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA H = 21 mm, p.129: overall height, rail base to block top. Cell typed from the page image."
 
 [[row]]
 id = 28
 verdict = "agree"
-note = "Compared QWH21CA H1 = 3 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA H1 = 3 mm, p.129: rail base to the block underside. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 29
 verdict = "agree"
-note = "Compared QWH21CA N = 8.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA N = 8.5 mm, p.129: rail side face to block side face; 2N + WR = W holds. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 30
 verdict = "agree"
-note = "Compared QWH21CA W = 54 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA W = 54 mm, p.129: block width over both side faces. Cell typed from the page image."
 
 [[row]]
 id = 31
 verdict = "agree"
-note = "Compared QWH21CA B = 31 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA B = 31 mm, p.129: spacing of the two mounting-hole rows across the rail. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 32
 verdict = "agree"
-note = "Compared QWH21CA B1 = 11.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA B1 = 11.5 mm, p.129: mounting-hole row to block side face; 2 B1 + B = W holds. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 33
 verdict = "agree"
-note = "Compared QWH21CA C = 19 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA C = 19 mm, p.129: mounting-hole spacing along the rail. Cell typed from the page image."
 
 [[row]]
 id = 34
 verdict = "agree"
-note = "Compared QWH21CA L1 = 41.7 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA L1 = 41.7 mm, p.129: steel body length between the end caps. Cell typed from the page image."
 
 [[row]]
 id = 35
 verdict = "agree"
-note = "Compared QWH21CA L = 59 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA L = 59 mm, p.129: length over the end seals, without the fitting. Cell typed from the page image."
 
 [[row]]
 id = 36
 verdict = "agree"
-note = "Transcription matches the printed page: K1 measures from the mounting row to the top end-cap port, independently of the side screw at K2 and H3."
+note = "QWH21CA K1 = 14.68 mm, p.129: outer mounting-hole row to the port on top of the end cap (from the center line on a short block). Cell typed from the page image."
 
 [[row]]
 id = 37
 verdict = "agree"
-note = "Compared QWH21CA K2 = 3.65 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA K2 = 3.65 mm, p.129: end of the steel body to the screw port on the side of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 38
 verdict = "agree"
-note = "Compared QWH21CA G = 12 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA G = 12 mm, p.129: end seal to the tip of the grease fitting. Cell typed from the page image."
 
 [[row]]
 id = 39
 verdict = "agree"
-note = "Compared QWH21CA M = M5x6 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA M = M5x6, p.129: mounting thread and depth; the plan view marks the holes. Cell typed from the page image."
 
 [[row]]
 id = 40
 verdict = "agree"
-note = "Compared QWH21CA T = 8 with printed cell on p.129 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
+note = "QWH21CA T = 8 mm, p.129: top face to the small ledge on the side face. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 41
 verdict = "agree"
-note = "Compared QWH21CA H2 = 4.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA H2 = 4.5 mm, p.129: top face down to the axis of the end port and fitting. Cell typed from the page image."
 
 [[row]]
 id = 42
 verdict = "agree"
-note = "Compared QWH21CA H3 = 4.2 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA H3 = 4.2 mm, p.129: top face down to the side screw port of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 43
 verdict = "agree"
-note = "Compared QWH21CA WR = 37 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA WR = 37 mm, p.129: rail width over the side faces of the base. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 44
 verdict = "agree"
-note = "Compared QWH21CA WB = 22 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA WB = 22 mm, p.129: spacing of the two rail hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 45
 verdict = "agree"
-note = "Compared QWH21CA HR = 11 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA HR = 11 mm, p.129: rail height, base to top. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 46
 verdict = "agree"
-note = "Compared QWH21CA D = 7.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA D = 7.5 mm, p.129: counterbore diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 47
 verdict = "agree"
-note = "Compared QWH21CA h = 5.3 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA h = 5.3 mm, p.129: counterbore depth from the rail top. Cell typed from the page image."
 
 [[row]]
 id = 48
 verdict = "agree"
-note = "Compared QWH21CA d = 4.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA d = 4.5 mm, p.129: through-hole diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 49
 verdict = "agree"
-note = "Compared QWH21CA P = 50 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA P = 50 mm, p.129: rail hole pitch. Cell typed from the page image."
 
 [[row]]
 id = 50
 verdict = "agree"
-note = "Compared QWH21CA E = 15 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA E = 15 mm, p.129: rail end to the first hole. Cell typed from the page image."
 
 [[row]]
 id = 51
 verdict = "agree"
-note = "Compared QWH21CA block_kg = .2 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA block_kg = .2 kg, p.129: mass column, block. Cell typed from the page image."
 
 [[row]]
 id = 52
 verdict = "agree"
-note = "Compared QWH21CA rail_kg_m = 3 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH21CA rail_kg_m = 3 kg/m, p.129: mass column, rail. Cell typed from the page image."
 
 [[row]]
 id = 53
 verdict = "agree"
-note = "Compared QWH27CA H = 27 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA H = 27 mm, p.129: overall height, rail base to block top. Cell typed from the page image."
 
 [[row]]
 id = 54
 verdict = "agree"
-note = "Compared QWH27CA H1 = 4 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA H1 = 4 mm, p.129: rail base to the block underside. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 55
 verdict = "agree"
-note = "Compared QWH27CA N = 10 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA N = 10 mm, p.129: rail side face to block side face; 2N + WR = W holds. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 56
 verdict = "agree"
-note = "Compared QWH27CA W = 62 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA W = 62 mm, p.129: block width over both side faces. Cell typed from the page image."
 
 [[row]]
 id = 57
 verdict = "agree"
-note = "Compared QWH27CA B = 46 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA B = 46 mm, p.129: spacing of the two mounting-hole rows across the rail. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 58
 verdict = "agree"
-note = "Compared QWH27CA B1 = 8 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA B1 = 8 mm, p.129: mounting-hole row to block side face; 2 B1 + B = W holds. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 59
 verdict = "agree"
-note = "Compared QWH27CA C = 32 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA C = 32 mm, p.129: mounting-hole spacing along the rail. Cell typed from the page image."
 
 [[row]]
 id = 60
 verdict = "agree"
-note = "Compared QWH27CA L1 = 56.6 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA L1 = 56.6 mm, p.129: steel body length between the end caps. Cell typed from the page image."
 
 [[row]]
 id = 61
 verdict = "agree"
-note = "Compared QWH27CA L = 73.2 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA L = 73.2 mm, p.129: length over the end seals, without the fitting. Cell typed from the page image."
 
 [[row]]
 id = 62
 verdict = "agree"
-note = "Compared QWH27CA K1 = 15.45 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA K1 = 15.45 mm, p.129: outer mounting-hole row to the port on top of the end cap (from the center line on a short block). Cell typed from the page image."
 
 [[row]]
 id = 63
 verdict = "agree"
-note = "Compared QWH27CA K2 = 3.15 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA K2 = 3.15 mm, p.129: end of the steel body to the screw port on the side of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 64
 verdict = "agree"
-note = "Compared QWH27CA G = 12 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA G = 12 mm, p.129: end seal to the tip of the grease fitting. Cell typed from the page image."
 
 [[row]]
 id = 65
 verdict = "agree"
-note = "Compared QWH27CA M = M6x6 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA M = M6x6, p.129: mounting thread and depth; the plan view marks the holes. Cell typed from the page image."
 
 [[row]]
 id = 66
 verdict = "agree"
-note = "Compared QWH27CA T = 10 with printed cell on p.129 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
+note = "QWH27CA T = 10 mm, p.129: top face to the small ledge on the side face. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 67
 verdict = "agree"
-note = "Compared QWH27CA H2 = 6 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA H2 = 6 mm, p.129: top face down to the axis of the end port and fitting. Cell typed from the page image."
 
 [[row]]
 id = 68
 verdict = "agree"
-note = "Compared QWH27CA H3 = 5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA H3 = 5 mm, p.129: top face down to the side screw port of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 69
 verdict = "agree"
-note = "Compared QWH27CA WR = 42 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA WR = 42 mm, p.129: rail width over the side faces of the base. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 70
 verdict = "agree"
-note = "Compared QWH27CA WB = 24 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA WB = 24 mm, p.129: spacing of the two rail hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 71
 verdict = "agree"
-note = "Compared QWH27CA HR = 15 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA HR = 15 mm, p.129: rail height, base to top. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 72
 verdict = "agree"
-note = "Compared QWH27CA D = 7.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA D = 7.5 mm, p.129: counterbore diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 73
 verdict = "agree"
-note = "Compared QWH27CA h = 5.3 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA h = 5.3 mm, p.129: counterbore depth from the rail top. Cell typed from the page image."
 
 [[row]]
 id = 74
 verdict = "agree"
-note = "Compared QWH27CA d = 4.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA d = 4.5 mm, p.129: through-hole diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 75
 verdict = "agree"
-note = "Compared QWH27CA P = 60 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA P = 60 mm, p.129: rail hole pitch. Cell typed from the page image."
 
 [[row]]
 id = 76
 verdict = "agree"
-note = "Compared QWH27CA E = 20 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA E = 20 mm, p.129: rail end to the first hole. Cell typed from the page image."
 
 [[row]]
 id = 77
 verdict = "agree"
-note = "Compared QWH27CA block_kg = .35 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA block_kg = .35 kg, p.129: mass column, block. Cell typed from the page image."
 
 [[row]]
 id = 78
 verdict = "agree"
-note = "Compared QWH27CA rail_kg_m = 4.7 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH27CA rail_kg_m = 4.7 kg/m, p.129: mass column, rail. Cell typed from the page image."
 
 [[row]]
 id = 79
 verdict = "agree"
-note = "Compared QWH35CA H = 35 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA H = 35 mm, p.129: overall height, rail base to block top. Cell typed from the page image."
 
 [[row]]
 id = 80
 verdict = "agree"
-note = "Compared QWH35CA H1 = 4 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA H1 = 4 mm, p.129: rail base to the block underside. Cell typed from the page image."
 
 [[row]]
 id = 81
 verdict = "agree"
-note = "Compared QWH35CA N = 15.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA N = 15.5 mm, p.129: rail side face to block side face; 2N + WR = W holds. Cell typed from the page image."
 
 [[row]]
 id = 82
 verdict = "agree"
-note = "Compared QWH35CA W = 100 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA W = 100 mm, p.129: block width over both side faces. Cell typed from the page image."
 
 [[row]]
 id = 83
 verdict = "agree"
-note = "Compared QWH35CA B = 76 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA B = 76 mm, p.129: spacing of the two mounting-hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 84
 verdict = "agree"
-note = "Compared QWH35CA B1 = 12 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA B1 = 12 mm, p.129: mounting-hole row to block side face; 2 B1 + B = W holds. Cell typed from the page image."
 
 [[row]]
 id = 85
 verdict = "agree"
-note = "Compared QWH35CA C = 50 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA C = 50 mm, p.129: mounting-hole spacing along the rail. Cell typed from the page image."
 
 [[row]]
 id = 86
 verdict = "agree"
-note = "Compared QWH35CA L1 = 83 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA L1 = 83 mm, p.129: steel body length between the end caps. Cell typed from the page image."
 
 [[row]]
 id = 87
 verdict = "agree"
-note = "Compared QWH35CA L = 107 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA L = 107 mm, p.129: length over the end seals, without the fitting. Cell typed from the page image."
 
 [[row]]
 id = 88
 verdict = "agree"
-note = "Transcription matches the printed page: K1 measures from the mounting row to the top end-cap port, independently of the side screw at K2 and H3."
+note = "QWH35CA K1 = 21.5 mm, p.129: outer mounting-hole row to the port on top of the end cap (from the center line on a short block). Cell typed from the page image."
 
 [[row]]
 id = 89
 verdict = "agree"
-note = "Compared QWH35CA K2 = 5.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA K2 = 5.5 mm, p.129: end of the steel body to the screw port on the side of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 90
 verdict = "agree"
-note = "Compared QWH35CA G = 12 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA G = 12 mm, p.129: end seal to the tip of the grease fitting. Cell typed from the page image."
 
 [[row]]
 id = 91
 verdict = "agree"
-note = "Compared QWH35CA M = M8x8 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA M = M8x8, p.129: mounting thread and depth; the plan view marks the holes. Cell typed from the page image."
 
 [[row]]
 id = 92
 verdict = "agree"
-note = "Compared QWH35CA T = 13 with printed cell on p.129 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
+note = "QWH35CA T = 13 mm, p.129: top face to the small ledge on the side face. Cell typed from the page image."
 
 [[row]]
 id = 93
 verdict = "agree"
-note = "Compared QWH35CA H2 = 8 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA H2 = 8 mm, p.129: top face down to the axis of the end port and fitting. Cell typed from the page image."
 
 [[row]]
 id = 94
 verdict = "agree"
-note = "Compared QWH35CA H3 = 6.5 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA H3 = 6.5 mm, p.129: top face down to the side screw port of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 95
 verdict = "agree"
-note = "Compared QWH35CA WR = 69 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA WR = 69 mm, p.129: rail width over the side faces of the base. Cell typed from the page image."
 
 [[row]]
 id = 96
 verdict = "agree"
-note = "Compared QWH35CA WB = 40 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA WB = 40 mm, p.129: spacing of the two rail hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 97
 verdict = "agree"
-note = "Compared QWH35CA HR = 19 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA HR = 19 mm, p.129: rail height, base to top. Cell typed from the page image."
 
 [[row]]
 id = 98
 verdict = "agree"
-note = "Compared QWH35CA D = 11 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA D = 11 mm, p.129: counterbore diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 99
 verdict = "agree"
-note = "Compared QWH35CA h = 9 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA h = 9 mm, p.129: counterbore depth from the rail top. Cell typed from the page image."
 
 [[row]]
 id = 100
 verdict = "agree"
-note = "Compared QWH35CA d = 7 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA d = 7 mm, p.129: through-hole diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 101
 verdict = "agree"
-note = "Compared QWH35CA P = 80 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA P = 80 mm, p.129: rail hole pitch. Cell typed from the page image."
 
 [[row]]
 id = 102
 verdict = "agree"
-note = "Compared QWH35CA E = 20 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA E = 20 mm, p.129: rail end to the first hole. Cell typed from the page image."
 
 [[row]]
 id = 103
 verdict = "agree"
-note = "Compared QWH35CA block_kg = 1.1 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA block_kg = 1.1 kg, p.129: mass column, block. Cell typed from the page image."
 
 [[row]]
 id = 104
 verdict = "agree"
-note = "Compared QWH35CA rail_kg_m = 9.7 with printed cell on p.129 (mm, except mass columns kg and kg/m)."
+note = "QWH35CA rail_kg_m = 9.7 kg/m, p.129: mass column, rail. Cell typed from the page image."
 
 [[row]]
 id = 105
 verdict = "agree"
-note = "Compared QWW17CC H = 17 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC H = 17 mm, p.130: overall height, rail base to block top. Cell typed from the page image."
 
 [[row]]
 id = 106
 verdict = "agree"
-note = "Compared QWW17CC H1 = 2.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC H1 = 2.5 mm, p.130: rail base to the block underside. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 107
 verdict = "agree"
-note = "Compared QWW17CC N = 13.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC N = 13.5 mm, p.130: rail side face to block side face; 2N + WR = W holds. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 108
 verdict = "agree"
-note = "Compared QWW17CC W = 60 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC W = 60 mm, p.130: block width over both side faces. Cell typed from the page image."
 
 [[row]]
 id = 109
 verdict = "agree"
-note = "Compared QWW17CC B = 53 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC B = 53 mm, p.130: spacing of the two mounting-hole rows across the rail. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 110
 verdict = "agree"
-note = "Compared QWW17CC B1 = 3.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC B1 = 3.5 mm, p.130: mounting-hole row to block side face; 2 B1 + B = W holds. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 111
 verdict = "agree"
-note = "Compared QWW17CC C = 26 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC C = 26 mm, p.130: mounting-hole spacing along the rail. Cell typed from the page image."
 
 [[row]]
 id = 112
 verdict = "agree"
-note = "Compared QWW17CC L1 = 38 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC L1 = 38 mm, p.130: steel body length between the end caps. Cell typed from the page image."
 
 [[row]]
 id = 113
 verdict = "agree"
-note = "Compared QWW17CC L = 51 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC L = 51 mm, p.130: length over the end seals, without the fitting. Cell typed from the page image."
 
 [[row]]
 id = 115
 verdict = "agree"
-note = "Compared QWW17CC K2 = 2.45 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC K2 = 2.45 mm, p.130: end of the steel body to the screw port on the side of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 116
 verdict = "agree"
-note = "Compared QWW17CC G = 4.9 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC G = 4.9 mm, p.130: end seal to the tip of the grease fitting. Cell typed from the page image."
 
 [[row]]
 id = 117
 verdict = "agree"
-note = "Compared QWW17CC M = M4 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC M = M4, p.130: mounting thread only, no depth printed; the outer threads are drawn down to T1. Cell typed from the page image."
 
 [[row]]
 id = 118
 verdict = "agree"
-note = "Compared QWW17CC T = 5.1 with printed cell on p.130 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
+note = "QWW17CC T = 5.1 mm, p.130: top face to the small ledge on the side face. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 119
 verdict = "agree"
-note = "Compared QWW17CC T1 = 6 with printed cell on p.130 (mm, except mass columns kg and kg/m). T1 runs from the top face to the flange underside."
+note = "QWW17CC T1 = 6 mm, p.130: top face to the underside of the flange. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 120
 verdict = "agree"
-note = "Compared QWW17CC H2 = 4 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC H2 = 4 mm, p.130: top face down to the axis of the end port and fitting. Cell typed from the page image."
 
 [[row]]
 id = 121
 verdict = "agree"
-note = "Compared QWW17CC H3 = 3 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC H3 = 3 mm, p.130: top face down to the side screw port of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 122
 verdict = "agree"
-note = "Compared QWW17CC WR = 33 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC WR = 33 mm, p.130: rail width over the side faces of the base. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 123
 verdict = "agree"
-note = "Compared QWW17CC WB = 18 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC WB = 18 mm, p.130: spacing of the two rail hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 124
 verdict = "agree"
-note = "Compared QWW17CC HR = 9.3 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC HR = 9.3 mm, p.130: rail height, base to top. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 125
 verdict = "agree"
-note = "Compared QWW17CC D = 7.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC D = 7.5 mm, p.130: counterbore diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 126
 verdict = "agree"
-note = "Compared QWW17CC h = 5.3 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC h = 5.3 mm, p.130: counterbore depth from the rail top. Cell typed from the page image."
 
 [[row]]
 id = 127
 verdict = "agree"
-note = "Compared QWW17CC d = 4.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC d = 4.5 mm, p.130: through-hole diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 128
 verdict = "agree"
-note = "Compared QWW17CC P = 40 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC P = 40 mm, p.130: rail hole pitch. Cell typed from the page image."
 
 [[row]]
 id = 129
 verdict = "agree"
-note = "Compared QWW17CC E = 15 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC E = 15 mm, p.130: rail end to the first hole. Cell typed from the page image."
 
 [[row]]
 id = 130
 verdict = "agree"
-note = "Compared QWW17CC block_kg = .13 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC block_kg = .13 kg, p.130: mass column, block. Cell typed from the page image."
 
 [[row]]
 id = 131
 verdict = "agree"
-note = "Compared QWW17CC rail_kg_m = 2.2 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW17CC rail_kg_m = 2.2 kg/m, p.130: mass column, rail. Cell typed from the page image."
 
 [[row]]
 id = 132
 verdict = "agree"
-note = "Compared QWW21CC H = 21 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC H = 21 mm, p.130: overall height, rail base to block top. Cell typed from the page image."
 
 [[row]]
 id = 133
 verdict = "agree"
-note = "Compared QWW21CC H1 = 3 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC H1 = 3 mm, p.130: rail base to the block underside. Cell typed from the page image."
 
 [[row]]
 id = 134
 verdict = "agree"
-note = "Compared QWW21CC N = 15.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC N = 15.5 mm, p.130: rail side face to block side face; 2N + WR = W holds. Cell typed from the page image."
 
 [[row]]
 id = 135
 verdict = "agree"
-note = "Compared QWW21CC W = 68 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC W = 68 mm, p.130: block width over both side faces. Cell typed from the page image."
 
 [[row]]
 id = 136
 verdict = "agree"
-note = "Compared QWW21CC B = 60 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC B = 60 mm, p.130: spacing of the two mounting-hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 137
 verdict = "agree"
-note = "Compared QWW21CC B1 = 4 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC B1 = 4 mm, p.130: mounting-hole row to block side face; 2 B1 + B = W holds. Cell typed from the page image."
 
 [[row]]
 id = 138
 verdict = "agree"
-note = "Compared QWW21CC C = 29 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC C = 29 mm, p.130: mounting-hole spacing along the rail. Cell typed from the page image."
 
 [[row]]
 id = 139
 verdict = "agree"
-note = "Compared QWW21CC L1 = 41.7 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC L1 = 41.7 mm, p.130: steel body length between the end caps. Cell typed from the page image."
 
 [[row]]
 id = 140
 verdict = "agree"
-note = "Compared QWW21CC L = 59 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC L = 59 mm, p.130: length over the end seals, without the fitting. Cell typed from the page image."
 
 [[row]]
 id = 141
 verdict = "agree"
-note = "Transcription matches the printed page: K1 measures from the mounting row to the top end-cap port, independently of the side screw at K2 and H3."
+note = "QWW21CC K1 = 9.68 mm, p.130: outer mounting-hole row to the port on top of the end cap (from the center line on a short block). Cell typed from the page image."
 
 [[row]]
 id = 142
 verdict = "agree"
-note = "Compared QWW21CC K2 = 3.65 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC K2 = 3.65 mm, p.130: end of the steel body to the screw port on the side of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 143
 verdict = "agree"
-note = "Compared QWW21CC G = 12 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC G = 12 mm, p.130: end seal to the tip of the grease fitting. Cell typed from the page image."
 
 [[row]]
 id = 144
 verdict = "agree"
-note = "Compared QWW21CC M = M5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC M = M5, p.130: mounting thread only, no depth printed; the outer threads are drawn down to T1. Cell typed from the page image."
 
 [[row]]
 id = 145
 verdict = "agree"
-note = "Compared QWW21CC T = 7.3 with printed cell on p.130 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
+note = "QWW21CC T = 7.3 mm, p.130: top face to the small ledge on the side face. Cell typed from the page image."
 
 [[row]]
 id = 146
 verdict = "agree"
-note = "Compared QWW21CC T1 = 8 with printed cell on p.130 (mm, except mass columns kg and kg/m). T1 runs from the top face to the flange underside."
+note = "QWW21CC T1 = 8 mm, p.130: top face to the underside of the flange. Cell typed from the page image."
 
 [[row]]
 id = 147
 verdict = "agree"
-note = "Compared QWW21CC H2 = 4.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC H2 = 4.5 mm, p.130: top face down to the axis of the end port and fitting. Cell typed from the page image."
 
 [[row]]
 id = 148
 verdict = "agree"
-note = "Compared QWW21CC H3 = 4.2 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC H3 = 4.2 mm, p.130: top face down to the side screw port of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 149
 verdict = "agree"
-note = "Compared QWW21CC WR = 37 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC WR = 37 mm, p.130: rail width over the side faces of the base. Cell typed from the page image."
 
 [[row]]
 id = 150
 verdict = "agree"
-note = "Compared QWW21CC WB = 22 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC WB = 22 mm, p.130: spacing of the two rail hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 151
 verdict = "agree"
-note = "Compared QWW21CC HR = 11 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC HR = 11 mm, p.130: rail height, base to top. Cell typed from the page image."
 
 [[row]]
 id = 152
 verdict = "agree"
-note = "Compared QWW21CC D = 7.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC D = 7.5 mm, p.130: counterbore diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 153
 verdict = "agree"
-note = "Compared QWW21CC h = 5.3 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC h = 5.3 mm, p.130: counterbore depth from the rail top. Cell typed from the page image."
 
 [[row]]
 id = 154
 verdict = "agree"
-note = "Compared QWW21CC d = 4.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC d = 4.5 mm, p.130: through-hole diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 155
 verdict = "agree"
-note = "Compared QWW21CC P = 50 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC P = 50 mm, p.130: rail hole pitch. Cell typed from the page image."
 
 [[row]]
 id = 156
 verdict = "agree"
-note = "Compared QWW21CC E = 15 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC E = 15 mm, p.130: rail end to the first hole. Cell typed from the page image."
 
 [[row]]
 id = 157
 verdict = "agree"
-note = "Compared QWW21CC block_kg = .23 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC block_kg = .23 kg, p.130: mass column, block. Cell typed from the page image."
 
 [[row]]
 id = 158
 verdict = "agree"
-note = "Compared QWW21CC rail_kg_m = 3 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW21CC rail_kg_m = 3 kg/m, p.130: mass column, rail. Cell typed from the page image."
 
 [[row]]
 id = 159
 verdict = "agree"
-note = "Compared QWW27CC H = 27 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC H = 27 mm, p.130: overall height, rail base to block top. Cell typed from the page image."
 
 [[row]]
 id = 160
 verdict = "agree"
-note = "Compared QWW27CC H1 = 4 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC H1 = 4 mm, p.130: rail base to the block underside. Cell typed from the page image."
 
 [[row]]
 id = 161
 verdict = "agree"
-note = "Compared QWW27CC N = 19 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC N = 19 mm, p.130: rail side face to block side face; 2N + WR = W holds. Cell typed from the page image."
 
 [[row]]
 id = 162
 verdict = "agree"
-note = "Compared QWW27CC W = 80 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC W = 80 mm, p.130: block width over both side faces. Cell typed from the page image."
 
 [[row]]
 id = 163
 verdict = "agree"
-note = "Compared QWW27CC B = 70 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC B = 70 mm, p.130: spacing of the two mounting-hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 164
 verdict = "agree"
-note = "Compared QWW27CC B1 = 5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC B1 = 5 mm, p.130: mounting-hole row to block side face; 2 B1 + B = W holds. Cell typed from the page image."
 
 [[row]]
 id = 165
 verdict = "agree"
-note = "Compared QWW27CC C = 40 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC C = 40 mm, p.130: mounting-hole spacing along the rail. Cell typed from the page image."
 
 [[row]]
 id = 166
 verdict = "agree"
-note = "Compared QWW27CC L1 = 56.6 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC L1 = 56.6 mm, p.130: steel body length between the end caps. Cell typed from the page image."
 
 [[row]]
 id = 167
 verdict = "agree"
-note = "Compared QWW27CC L = 73.2 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC L = 73.2 mm, p.130: length over the end seals, without the fitting. Cell typed from the page image."
 
 [[row]]
 id = 168
 verdict = "agree"
-note = "Compared QWW27CC K1 = 11.45 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC K1 = 11.45 mm, p.130: outer mounting-hole row to the port on top of the end cap (from the center line on a short block). Cell typed from the page image."
 
 [[row]]
 id = 169
 verdict = "agree"
-note = "Compared QWW27CC K2 = 3.15 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC K2 = 3.15 mm, p.130: end of the steel body to the screw port on the side of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 170
 verdict = "agree"
-note = "Compared QWW27CC G = 12 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC G = 12 mm, p.130: end seal to the tip of the grease fitting. Cell typed from the page image."
 
 [[row]]
 id = 171
 verdict = "agree"
-note = "Compared QWW27CC M = M6 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC M = M6, p.130: mounting thread only, no depth printed; the outer threads are drawn down to T1. Cell typed from the page image."
 
 [[row]]
 id = 172
 verdict = "agree"
-note = "Compared QWW27CC T = 8 with printed cell on p.130 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
+note = "QWW27CC T = 8 mm, p.130: top face to the small ledge on the side face. Cell typed from the page image."
 
 [[row]]
 id = 173
 verdict = "agree"
-note = "Compared QWW27CC T1 = 10 with printed cell on p.130 (mm, except mass columns kg and kg/m). T1 runs from the top face to the flange underside."
+note = "QWW27CC T1 = 10 mm, p.130: top face to the underside of the flange. Cell typed from the page image."
 
 [[row]]
 id = 174
 verdict = "agree"
-note = "Compared QWW27CC H2 = 6 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC H2 = 6 mm, p.130: top face down to the axis of the end port and fitting. Cell typed from the page image."
 
 [[row]]
 id = 175
 verdict = "agree"
-note = "Compared QWW27CC H3 = 5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC H3 = 5 mm, p.130: top face down to the side screw port of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 176
 verdict = "agree"
-note = "Compared QWW27CC WR = 42 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC WR = 42 mm, p.130: rail width over the side faces of the base. Cell typed from the page image."
 
 [[row]]
 id = 177
 verdict = "agree"
-note = "Compared QWW27CC WB = 24 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC WB = 24 mm, p.130: spacing of the two rail hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 178
 verdict = "agree"
-note = "Compared QWW27CC HR = 15 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC HR = 15 mm, p.130: rail height, base to top. Cell typed from the page image."
 
 [[row]]
 id = 179
 verdict = "agree"
-note = "Compared QWW27CC D = 7.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC D = 7.5 mm, p.130: counterbore diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 180
 verdict = "agree"
-note = "Compared QWW27CC h = 5.3 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC h = 5.3 mm, p.130: counterbore depth from the rail top. Cell typed from the page image."
 
 [[row]]
 id = 181
 verdict = "agree"
-note = "Compared QWW27CC d = 4.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC d = 4.5 mm, p.130: through-hole diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 182
 verdict = "agree"
-note = "Compared QWW27CC P = 60 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC P = 60 mm, p.130: rail hole pitch. Cell typed from the page image."
 
 [[row]]
 id = 183
 verdict = "agree"
-note = "Compared QWW27CC E = 20 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC E = 20 mm, p.130: rail end to the first hole. Cell typed from the page image."
 
 [[row]]
 id = 184
 verdict = "agree"
-note = "Compared QWW27CC block_kg = .43 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC block_kg = .43 kg, p.130: mass column, block. Cell typed from the page image."
 
 [[row]]
 id = 185
 verdict = "agree"
-note = "Compared QWW27CC rail_kg_m = 4.7 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW27CC rail_kg_m = 4.7 kg/m, p.130: mass column, rail. Cell typed from the page image."
 
 [[row]]
 id = 186
 verdict = "agree"
-note = "Compared QWW35CC H = 35 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC H = 35 mm, p.130: overall height, rail base to block top. Cell typed from the page image."
 
 [[row]]
 id = 187
 verdict = "agree"
-note = "Compared QWW35CC H1 = 4 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC H1 = 4 mm, p.130: rail base to the block underside. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 188
 verdict = "agree"
-note = "Compared QWW35CC N = 25.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC N = 25.5 mm, p.130: rail side face to block side face; 2N + WR = W holds. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 189
 verdict = "agree"
-note = "Compared QWW35CC W = 120 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC W = 120 mm, p.130: block width over both side faces. Cell typed from the page image."
 
 [[row]]
 id = 190
 verdict = "agree"
-note = "Compared QWW35CC B = 107 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC B = 107 mm, p.130: spacing of the two mounting-hole rows across the rail. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 191
 verdict = "agree"
-note = "Compared QWW35CC B1 = 6.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC B1 = 6.5 mm, p.130: mounting-hole row to block side face; 2 B1 + B = W holds. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 192
 verdict = "agree"
-note = "Compared QWW35CC C = 60 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC C = 60 mm, p.130: mounting-hole spacing along the rail. Cell typed from the page image."
 
 [[row]]
 id = 193
 verdict = "agree"
-note = "Compared QWW35CC L1 = 83 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC L1 = 83 mm, p.130: steel body length between the end caps. Cell typed from the page image."
 
 [[row]]
 id = 194
 verdict = "agree"
-note = "Compared QWW35CC L = 107 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC L = 107 mm, p.130: length over the end seals, without the fitting. Cell typed from the page image."
 
 [[row]]
 id = 195
 verdict = "agree"
-note = "Transcription matches the printed page: K1 measures from the mounting row to the top end-cap port, independently of the side screw at K2 and H3."
+note = "QWW35CC K1 = 16.50 mm, p.130: outer mounting-hole row to the port on top of the end cap (from the center line on a short block). Cell typed from the page image."
 
 [[row]]
 id = 196
 verdict = "agree"
-note = "Compared QWW35CC K2 = 5.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC K2 = 5.5 mm, p.130: end of the steel body to the screw port on the side of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 197
 verdict = "agree"
-note = "Compared QWW35CC G = 12 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC G = 12 mm, p.130: end seal to the tip of the grease fitting. Cell typed from the page image."
 
 [[row]]
 id = 198
 verdict = "agree"
-note = "Compared QWW35CC M = M8 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC M = M8, p.130: mounting thread only, no depth printed; the outer threads are drawn down to T1. Cell typed from the page image."
 
 [[row]]
 id = 199
 verdict = "agree"
-note = "Compared QWW35CC T = 11.2 with printed cell on p.130 (mm, except mass columns kg and kg/m). T runs from the top face to the lower edge of the full-width side face, not a hole bottom."
+note = "QWW35CC T = 11.2 mm, p.130: top face to the small ledge on the side face. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 200
 verdict = "agree"
-note = "Compared QWW35CC T1 = 14 with printed cell on p.130 (mm, except mass columns kg and kg/m). T1 runs from the top face to the flange underside."
+note = "QWW35CC T1 = 14 mm, p.130: top face to the underside of the flange. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 201
 verdict = "agree"
-note = "Compared QWW35CC H2 = 8 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC H2 = 8 mm, p.130: top face down to the axis of the end port and fitting. Cell typed from the page image."
 
 [[row]]
 id = 202
 verdict = "agree"
-note = "Compared QWW35CC H3 = 6.5 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC H3 = 6.5 mm, p.130: top face down to the side screw port of the end cap. Cell typed from the page image."
 
 [[row]]
 id = 203
 verdict = "agree"
-note = "Compared QWW35CC WR = 69 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC WR = 69 mm, p.130: rail width over the side faces of the base. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 204
 verdict = "agree"
-note = "Compared QWW35CC WB = 40 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC WB = 40 mm, p.130: spacing of the two rail hole rows across the rail. Cell typed from the page image."
 
 [[row]]
 id = 205
 verdict = "agree"
-note = "Compared QWW35CC HR = 19 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC HR = 19 mm, p.130: rail height, base to top. Cell typed from the page image. The end view is drawn at this size and agrees."
 
 [[row]]
 id = 206
 verdict = "agree"
-note = "Compared QWW35CC D = 11 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC D = 11 mm, p.130: counterbore diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 207
 verdict = "agree"
-note = "Compared QWW35CC h = 9 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC h = 9 mm, p.130: counterbore depth from the rail top. Cell typed from the page image."
 
 [[row]]
 id = 208
 verdict = "agree"
-note = "Compared QWW35CC d = 7 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC d = 7 mm, p.130: through-hole diameter of the rail hole. Cell typed from the page image."
 
 [[row]]
 id = 209
 verdict = "agree"
-note = "Compared QWW35CC P = 80 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC P = 80 mm, p.130: rail hole pitch. Cell typed from the page image."
 
 [[row]]
 id = 210
 verdict = "agree"
-note = "Compared QWW35CC E = 20 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC E = 20 mm, p.130: rail end to the first hole. Cell typed from the page image."
 
 [[row]]
 id = 211
 verdict = "agree"
-note = "Compared QWW35CC block_kg = 1.26 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC block_kg = 1.26 kg, p.130: mass column, block. Cell typed from the page image."
 
 [[row]]
 id = 212
 verdict = "agree"
-note = "Compared QWW35CC rail_kg_m = 9.7 with printed cell on p.130 (mm, except mass columns kg and kg/m)."
+note = "QWW35CC rail_kg_m = 9.7 kg/m, p.130: mass column, rail. Cell typed from the page image."
 
 [[row]]
 id = 213
 verdict = "agree"
-note = "Compared QW17 SS length = 51 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW17 under SS length = 51 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 214
 verdict = "agree"
-note = "Compared QW17 SS max_length = 53 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW17 under SS max_length = 53 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 215
 verdict = "agree"
-note = "Compared QW17 ZZ length = 53 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW17 under ZZ length = 53 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 216
 verdict = "agree"
-note = "Compared QW17 ZZ max_length = 56 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW17 under ZZ max_length = 56 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 217
 verdict = "agree"
-note = "Compared QW17 DD length = 54.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW17 under DD length = 54.2 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 218
 verdict = "agree"
-note = "Compared QW17 DD max_length = 56.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW17 under DD max_length = 56.2 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 219
 verdict = "agree"
-note = "Compared QW17 KK length = 56.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW17 under KK length = 56.2 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 220
 verdict = "agree"
-note = "Compared QW17 KK max_length = 59.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW17 under KK max_length = 59.2 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 221
 verdict = "agree"
-note = "Compared QW21 SS length = 59 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW21 under SS length = 59 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 222
 verdict = "agree"
-note = "Compared QW21 SS max_length = 63 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW21 under SS max_length = 63 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 223
 verdict = "agree"
-note = "Compared QW21 ZZ length = 61 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW21 under ZZ length = 61 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 224
 verdict = "agree"
-note = "Compared QW21 ZZ max_length = 67 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW21 under ZZ max_length = 67 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 225
 verdict = "agree"
-note = "Compared QW21 DD length = 63 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW21 under DD length = 63 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 226
 verdict = "agree"
-note = "Compared QW21 DD max_length = 67 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW21 under DD max_length = 67 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 227
 verdict = "agree"
-note = "Compared QW21 KK length = 65 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW21 under KK length = 65 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 228
 verdict = "agree"
-note = "Compared QW21 KK max_length = 71 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW21 under KK max_length = 71 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 229
 verdict = "agree"
-note = "Compared QW27 SS length = 73.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW27 under SS length = 73.2 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 230
 verdict = "agree"
-note = "Compared QW27 SS max_length = 77.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW27 under SS max_length = 77.2 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 231
 verdict = "agree"
-note = "Compared QW27 ZZ length = 75.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW27 under ZZ length = 75.2 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 232
 verdict = "agree"
-note = "Compared QW27 ZZ max_length = 81.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW27 under ZZ max_length = 81.2 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 233
 verdict = "agree"
-note = "Compared QW27 DD length = 77.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW27 under DD length = 77.2 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 234
 verdict = "agree"
-note = "Compared QW27 DD max_length = 81.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW27 under DD max_length = 81.2 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 235
 verdict = "agree"
-note = "Compared QW27 KK length = 79.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW27 under KK length = 79.2 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 236
 verdict = "agree"
-note = "Compared QW27 KK max_length = 85.2 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW27 under KK max_length = 85.2 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 237
 verdict = "agree"
-note = "Compared QW35 SS length = 107 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW35 under SS length = 107 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 238
 verdict = "agree"
-note = "Compared QW35 SS max_length = 111 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW35 under SS max_length = 111 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 239
 verdict = "agree"
-note = "Compared QW35 ZZ length = 110 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW35 under ZZ length = 110 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 240
 verdict = "agree"
-note = "Compared QW35 ZZ max_length = 116 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW35 under ZZ max_length = 116 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 241
 verdict = "agree"
-note = "Compared QW35 DD length = 111 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW35 under DD length = 111 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 242
 verdict = "agree"
-note = "Compared QW35 DD max_length = 115 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW35 under DD max_length = 115 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 243
 verdict = "agree"
-note = "Compared QW35 KK length = 114 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW35 under KK length = 114 mm, p.126: L over the end seals. Read on the page image and compared."
 
 [[row]]
 id = 244
 verdict = "agree"
-note = "Compared QW35 KK max_length = 120 with printed cell on p.126 (mm, except mass columns kg and kg/m)."
+note = "QW35 under KK max_length = 120 mm, p.126: bracketed maximum length with screws and lips. Read on the page image and compared."
 
 [[row]]
 id = 245
 verdict = "agree"
-note = "Compared QW17 t1 = 1.6 with printed cell on p.125 (mm, except mass columns kg and kg/m)."
+note = "QW17 t1 = 1.6 mm, p.125: end seal thickness. Read on the page image and compared."
 
 [[row]]
 id = 246
 verdict = "agree"
-note = "Compared QW17 t2 = 1 with printed cell on p.125 (mm, except mass columns kg and kg/m)."
+note = "QW17 t2 = 1 mm, p.125: scraper thickness. Read on the page image and compared."
 
 [[row]]
 id = 247
 verdict = "agree"
-note = "Compared QW21 t1 = 2 with printed cell on p.125 (mm, except mass columns kg and kg/m)."
+note = "QW21 t1 = 2 mm, p.125: end seal thickness. Read on the page image and compared."
 
 [[row]]
 id = 248
 verdict = "agree"
-note = "Compared QW21 t2 = 1 with printed cell on p.125 (mm, except mass columns kg and kg/m)."
+note = "QW21 t2 = 1 mm, p.125: scraper thickness. Read on the page image and compared."
 
 [[row]]
 id = 249
 verdict = "agree"
-note = "Compared QW27 t1 = 2 with printed cell on p.125 (mm, except mass columns kg and kg/m)."
+note = "QW27 t1 = 2 mm, p.125: end seal thickness. Read on the page image and compared."
 
 [[row]]
 id = 250
 verdict = "agree"
-note = "Compared QW27 t2 = 1 with printed cell on p.125 (mm, except mass columns kg and kg/m)."
+note = "QW27 t2 = 1 mm, p.125: scraper thickness. Read on the page image and compared."
 
 [[row]]
 id = 251
 verdict = "agree"
-note = "Compared QW35 t1 = 2 with printed cell on p.125 (mm, except mass columns kg and kg/m)."
+note = "QW35 t1 = 2 mm, p.125: end seal thickness. Read on the page image and compared."
 
 [[row]]
 id = 252
 verdict = "agree"
-note = "Compared QW35 t2 = 1.5 with printed cell on p.125 (mm, except mass columns kg and kg/m)."
+note = "QW35 t2 = 1.5 mm, p.125: scraper thickness. Read on the page image and compared."
 
 [[row]]
 id = 253
 verdict = "agree"
-note = "Compared QW17 r1_max = 0.4 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW17 r1_max = 0.4 mm, p.127: largest fillet at the rail shoulder. Read on the page image and compared."
 
 [[row]]
 id = 254
 verdict = "agree"
-note = "Compared QW17 r2_max = 0.4 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW17 r2_max = 0.4 mm, p.127: largest fillet at the block shoulder. Read on the page image and compared."
 
 [[row]]
 id = 255
 verdict = "agree"
-note = "Compared QW17 E1 = 2 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW17 E1 = 2 mm, p.127: shoulder height beside the rail. Read on the page image and compared."
 
 [[row]]
 id = 256
 verdict = "agree"
-note = "Compared QW17 E2 = 4 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW17 E2 = 4 mm, p.127: shoulder height beside the block. Read on the page image and compared."
 
 [[row]]
 id = 257
 verdict = "agree"
-note = "Compared QW17 H1 = 2.5 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW17 H1 = 2.5 mm, p.127: clearance under the block. Read on the page image and compared."
 
 [[row]]
 id = 258
 verdict = "agree"
-note = "Compared QW21 r1_max = 0.4 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW21 r1_max = 0.4 mm, p.127: largest fillet at the rail shoulder. Read on the page image and compared."
 
 [[row]]
 id = 259
 verdict = "agree"
-note = "Compared QW21 r2_max = 0.4 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW21 r2_max = 0.4 mm, p.127: largest fillet at the block shoulder. Read on the page image and compared."
 
 [[row]]
 id = 260
 verdict = "agree"
-note = "Compared QW21 E1 = 2.5 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW21 E1 = 2.5 mm, p.127: shoulder height beside the rail. Read on the page image and compared."
 
 [[row]]
 id = 261
 verdict = "agree"
-note = "Compared QW21 E2 = 5 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW21 E2 = 5 mm, p.127: shoulder height beside the block. Read on the page image and compared."
 
 [[row]]
 id = 262
 verdict = "agree"
-note = "Compared QW21 H1 = 3 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW21 H1 = 3 mm, p.127: clearance under the block. Read on the page image and compared."
 
 [[row]]
 id = 263
 verdict = "agree"
-note = "Compared QW27 r1_max = 0.5 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW27 r1_max = 0.5 mm, p.127: largest fillet at the rail shoulder. Read on the page image and compared."
 
 [[row]]
 id = 264
 verdict = "agree"
-note = "Compared QW27 r2_max = 0.4 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW27 r2_max = 0.4 mm, p.127: largest fillet at the block shoulder. Read on the page image and compared."
 
 [[row]]
 id = 265
 verdict = "agree"
-note = "Compared QW27 E1 = 2.5 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW27 E1 = 2.5 mm, p.127: shoulder height beside the rail. Read on the page image and compared."
 
 [[row]]
 id = 266
 verdict = "agree"
-note = "Compared QW27 E2 = 7 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW27 E2 = 7 mm, p.127: shoulder height beside the block. Read on the page image and compared."
 
 [[row]]
 id = 267
 verdict = "agree"
-note = "Compared QW27 H1 = 4 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW27 H1 = 4 mm, p.127: clearance under the block. Read on the page image and compared."
 
 [[row]]
 id = 268
 verdict = "agree"
-note = "Compared QW35 r1_max = 0.5 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW35 r1_max = 0.5 mm, p.127: largest fillet at the rail shoulder. Read on the page image and compared."
 
 [[row]]
 id = 269
 verdict = "agree"
-note = "Compared QW35 r2_max = 0.5 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW35 r2_max = 0.5 mm, p.127: largest fillet at the block shoulder. Read on the page image and compared."
 
 [[row]]
 id = 270
 verdict = "agree"
-note = "Compared QW35 E1 = 2.5 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW35 E1 = 2.5 mm, p.127: shoulder height beside the rail. Read on the page image and compared."
 
 [[row]]
 id = 271
 verdict = "agree"
-note = "Compared QW35 E2 = 10 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW35 E2 = 10 mm, p.127: shoulder height beside the block. Read on the page image and compared."
 
 [[row]]
 id = 272
 verdict = "agree"
-note = "Compared QW35 H1 = 4 with printed cell on p.127 (mm, except mass columns kg and kg/m)."
+note = "QW35 H1 = 4 mm, p.127: clearance under the block. Read on the page image and compared."
 
 [[row]]
 id = 273
 verdict = "agree"
-note = "Compared QW21 oring_do = 2.5 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW21 oring_do = 2.5 mm, p.124: O-ring inner diameter do. Read on the page image and compared."
 
 [[row]]
 id = 274
 verdict = "agree"
-note = "Compared QW21 oring_width = 1.5 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW21 oring_width = 1.5 mm, p.124: O-ring section W. Read on the page image and compared."
 
 [[row]]
 id = 275
 verdict = "agree"
-note = "Compared QW21 oring_tolerance = 0.15 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW21 oring_tolerance = 0.15 mm, p.124: the printed plus-minus on do and W. Read on the page image and compared."
 
 [[row]]
 id = 276
 verdict = "agree"
-note = "Compared QW21 Tmax = 4.2 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW21 Tmax = 4.2 mm, p.124: largest depth for piercing the top lube hole. Read on the page image and compared."
 
 [[row]]
 id = 277
 verdict = "agree"
-note = "Compared QW27 oring_do = 2.5 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW27 oring_do = 2.5 mm, p.124: O-ring inner diameter do. Read on the page image and compared."
 
 [[row]]
 id = 278
 verdict = "agree"
-note = "Compared QW27 oring_width = 1.5 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW27 oring_width = 1.5 mm, p.124: O-ring section W. Read on the page image and compared."
 
 [[row]]
 id = 279
 verdict = "agree"
-note = "Compared QW27 oring_tolerance = 0.15 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW27 oring_tolerance = 0.15 mm, p.124: the printed plus-minus on do and W. Read on the page image and compared."
 
 [[row]]
 id = 280
 verdict = "agree"
-note = "Compared QW27 Tmax = 5.7 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW27 Tmax = 5.7 mm, p.124: largest depth for piercing the top lube hole. Read on the page image and compared."
 
 [[row]]
 id = 281
 verdict = "agree"
-note = "Compared QW35 oring_do = 4.5 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW35 oring_do = 4.5 mm, p.124: O-ring inner diameter do. Read on the page image and compared."
 
 [[row]]
 id = 282
 verdict = "agree"
-note = "Compared QW35 oring_width = 1.5 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW35 oring_width = 1.5 mm, p.124: O-ring section W. Read on the page image and compared."
 
 [[row]]
 id = 283
 verdict = "agree"
-note = "Compared QW35 oring_tolerance = 0.15 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW35 oring_tolerance = 0.15 mm, p.124: the printed plus-minus on do and W. Read on the page image and compared."
 
 [[row]]
 id = 284
 verdict = "agree"
-note = "Compared QW35 Tmax = 7.6 with printed cell on p.124 (mm, except mass columns kg and kg/m)."
+note = "QW35 Tmax = 7.6 mm, p.124: largest depth for piercing the top lube hole. Read on the page image and compared."
 
 [[row]]
 id = 285
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_a = 3 mm: half width of the bottom relief. Read from the PDF lines of the p.129 end view (QWH17CA view)."
 
 [[row]]
 id = 286
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_b = 3.5 mm: outer half width of the bottom relief. Read from the PDF lines of the p.129 end view (QWH17CA view)."
 
 [[row]]
 id = 287
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_d = 0.5 mm: depth of the bottom relief. Read from the PDF lines of the p.129 end view (QWH17CA view)."
 
 [[row]]
 id = 288
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_c = 0.5 mm: bottom corner chamfer. Read from the PDF lines of the p.129 end view (QWH17CA view)."
 
 [[row]]
 id = 289
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_s = 1.64 mm: height where the base side face ends. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 290
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_t = 15.49 mm: half width of the top face. Read from the PDF lines of the p.129 end view (QWH17CA view)."
 
 [[row]]
 id = 291
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_x0 = 16.36 mm: flank point 0, half width. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 292
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_z0 = 1.94 mm: flank point 0, height. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 293
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_x1 = 14.78 mm: flank point 1, half width. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 294
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_z1 = 3.38 mm: flank point 1, height. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 295
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_x2 = 14.5 mm: flank point 2, half width. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 296
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_z2 = 4.04 mm: flank point 2, height. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 297
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_x3 = 14.5 mm: flank point 3, half width. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 298
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_z3 = 4.61 mm: flank point 3, height. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 299
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_x4 = 14.76 mm: flank point 4, half width. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 300
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_z4 = 5.24 mm: flank point 4, height. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 301
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_x5 = 16.4 mm: flank point 5, half width. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 302
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_z5 = 7.13 mm: flank point 5, height. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 303
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_x6 = 16.4 mm: flank point 6, half width. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 304
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 17 r_z6 = 8.06 mm: flank point 6, height. The point lies on the line of the p.129 end view (QWH17CA view) within 0.02 mm."
 
 [[row]]
 id = 305
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_a = 5 mm: half width of the bottom relief. Read from the PDF lines of the p.129 end view (QWH21CA view)."
 
 [[row]]
 id = 306
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_b = 5.5 mm: outer half width of the bottom relief. Read from the PDF lines of the p.129 end view (QWH21CA view)."
 
 [[row]]
 id = 307
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_d = 0.5 mm: depth of the bottom relief. Read from the PDF lines of the p.129 end view (QWH21CA view)."
 
 [[row]]
 id = 308
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_c = 0.5 mm: bottom corner chamfer. Read from the PDF lines of the p.129 end view (QWH21CA view)."
 
 [[row]]
 id = 309
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_s = 2.51 mm: height where the base side face ends. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 310
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_t = 17.08 mm: half width of the top face. Read from the PDF lines of the p.129 end view (QWH21CA view)."
 
 [[row]]
 id = 311
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_x0 = 18.33 mm: flank point 0, half width. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 312
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_z0 = 2.87 mm: flank point 0, height. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 313
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_x1 = 16.48 mm: flank point 1, half width. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 314
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_z1 = 4.67 mm: flank point 1, height. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 315
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_x2 = 16.17 mm: flank point 2, half width. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 316
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_z2 = 5.41 mm: flank point 2, height. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 317
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_x3 = 16.17 mm: flank point 3, half width. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 318
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_z3 = 5.72 mm: flank point 3, height. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 319
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_x4 = 16.46 mm: flank point 4, half width. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 320
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_z4 = 6.44 mm: flank point 4, height. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 321
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_x5 = 18.47 mm: flank point 5, half width. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 322
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_z5 = 8.66 mm: flank point 5, height. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 323
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_x6 = 18.45 mm: flank point 6, half width. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 324
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 21 r_z6 = 9.38 mm: flank point 6, height. The point lies on the line of the p.129 end view (QWH21CA view) within 0.02 mm."
 
 [[row]]
 id = 325
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_a = 5.5 mm: half width of the bottom relief. Read from the PDF lines of the p.129 end view (shared view, drawn at size 27)."
 
 [[row]]
 id = 326
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_b = 6 mm: outer half width of the bottom relief. Read from the PDF lines of the p.129 end view (shared view, drawn at size 27)."
 
 [[row]]
 id = 327
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_d = 0.5 mm: depth of the bottom relief. Read from the PDF lines of the p.129 end view (shared view, drawn at size 27)."
 
 [[row]]
 id = 328
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_c = 1 mm: bottom corner chamfer. Read from the PDF lines of the p.129 end view (shared view, drawn at size 27)."
 
 [[row]]
 id = 329
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_s = 3.38 mm: height where the base side face ends. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 330
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_t = 18.8 mm: half width of the top face. Read from the PDF lines of the p.129 end view (shared view, drawn at size 27)."
 
 [[row]]
 id = 331
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_x0 = 20.87 mm: flank point 0, half width. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 332
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_z0 = 3.98 mm: flank point 0, height. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 333
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_x1 = 18.72 mm: flank point 1, half width. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 334
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_z1 = 6.14 mm: flank point 1, height. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 335
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_x2 = 18.4 mm: flank point 2, half width. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 336
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_z2 = 6.92 mm: flank point 2, height. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 337
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_x3 = 18.4 mm: flank point 3, half width. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 338
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_z3 = 7.85 mm: flank point 3, height. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 339
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_x4 = 18.72 mm: flank point 4, half width. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 340
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_z4 = 8.63 mm: flank point 4, height. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 341
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_x5 = 20.89 mm: flank point 5, half width. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 342
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_z5 = 10.94 mm: flank point 5, height. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 343
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_x6 = 20.9 mm: flank point 6, half width. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 344
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 27 r_z6 = 12.62 mm: flank point 6, height. The point lies on the line of the p.129 end view (shared view, drawn at size 27) within 0.02 mm."
 
 [[row]]
 id = 345
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_a = 10 mm: half width of the bottom relief. Read from the PDF lines of the p.130 end view (shared view, drawn at size 35)."
 
 [[row]]
 id = 346
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_b = 10.7 mm: outer half width of the bottom relief. Read from the PDF lines of the p.130 end view (shared view, drawn at size 35)."
 
 [[row]]
 id = 347
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_d = 0.7 mm: depth of the bottom relief. Read from the PDF lines of the p.130 end view (shared view, drawn at size 35)."
 
 [[row]]
 id = 348
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_c = 0.8 mm: bottom corner chamfer. Read from the PDF lines of the p.130 end view (shared view, drawn at size 35)."
 
 [[row]]
 id = 349
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_s = 2.39 mm: height where the base side face ends. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 350
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_t = 31.78 mm: half width of the top face. Read from the PDF lines of the p.130 end view (shared view, drawn at size 35)."
 
 [[row]]
 id = 351
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_x0 = 34.06 mm: flank point 0, half width. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 352
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_z0 = 3.44 mm: flank point 0, height. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 353
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_x1 = 31.37 mm: flank point 1, half width. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 354
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_z1 = 5.99 mm: flank point 1, height. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 355
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_x2 = 30.9 mm: flank point 2, half width. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 356
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_z2 = 7.13 mm: flank point 2, height. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 357
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_x3 = 30.9 mm: flank point 3, half width. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 358
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_z3 = 9.56 mm: flank point 3, height. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 359
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_x4 = 31.39 mm: flank point 4, half width. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 360
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_z4 = 10.73 mm: flank point 4, height. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 361
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_x5 = 34.4 mm: flank point 5, half width. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 362
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_z5 = 13.85 mm: flank point 5, height. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 363
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_x6 = 34.4 mm: flank point 6, half width. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 364
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "Rail 35 r_z6 = 16.13 mm: flank point 6, height. The point lies on the line of the p.130 end view (shared view, drawn at size 35) within 0.02 mm."
 
 [[row]]
 id = 365
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_zc = 16.5 mm: height of the center strip on top. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 366
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_a = 1 mm: half width of the center strip on top. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 367
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_b = 2 mm: foot of the center strip. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 368
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_zr = 16.5 mm: height of the top recess floor. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 369
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_c = 7.58 mm: inner foot of the mounting pad. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 370
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_d = 8.53 mm: inner edge of the mounting pad. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 371
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_e1z = 11 mm: height where the drawn side face ends. Read from the PDF lines of the p.129 end view."
 
 [[row]]
 id = 372
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_e2x = 24.7 mm: half width just below the ledge. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 373
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_e2z = 10.7 mm: height just below the ledge. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 374
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_ux = 24.7 mm: half width at the start of the flank. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 375
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_uz = 10.4 mm: height at the start of the flank. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 376
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_p1x = 24.7 mm: half width at the lower flank corner. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 377
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_p1z = 6.75 mm: height of the lower flank corner. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 378
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_p2x = 24.7 mm: half width at the bottom chamfer. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 379
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_p2z = 3.5 mm: height of the bottom chamfer. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 380
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA s_p3x = 23.7 mm: half width of the underside. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 381
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_zc = 20.7 mm: height of the center strip on top. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 382
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_a = 3.28 mm: half width of the center strip on top. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 383
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_b = 3.53 mm: foot of the center strip. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 384
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_zr = 20.5 mm: height of the top recess floor. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 385
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_c = 9.58 mm: inner foot of the mounting pad. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 386
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_d = 10.53 mm: inner edge of the mounting pad. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 387
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_e1z = 13 mm: height where the drawn side face ends. Read from the PDF lines of the p.129 end view."
 
 [[row]]
 id = 388
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_e2x = 26.7 mm: half width just below the ledge. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 389
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_e2z = 12.7 mm: height just below the ledge. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 390
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_ux = 26.7 mm: half width at the start of the flank. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 391
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_uz = 12.4 mm: height at the start of the flank. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 392
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_p1x = 26.7 mm: half width at the lower flank corner. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 393
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_p1z = 8 mm: height of the lower flank corner. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 394
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_p2x = 26.7 mm: half width at the bottom chamfer. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 395
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_p2z = 4 mm: height of the bottom chamfer. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 396
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA s_p3x = 25.7 mm: half width of the underside. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 397
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_zc = 27 mm: height of the center strip on top. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 398
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_a = 6.23 mm: half width of the center strip on top. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 399
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_b = 7.18 mm: foot of the center strip. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 400
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_zr = 26.5 mm: height of the top recess floor. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 401
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_c = 16.08 mm: inner foot of the mounting pad. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 402
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_d = 17.03 mm: inner edge of the mounting pad. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 403
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_e1z = 17 mm: height where the drawn side face ends. Read from the PDF lines of the p.129 end view."
 
 [[row]]
 id = 404
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_e2x = 30.7 mm: half width just below the ledge. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 405
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_e2z = 16.7 mm: height just below the ledge. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 406
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_ux = 30.7 mm: half width at the start of the flank. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 407
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_uz = 16.4 mm: height at the start of the flank. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 408
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_p1x = 30.7 mm: half width at the lower flank corner. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 409
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_p1z = 10.5 mm: height of the lower flank corner. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 410
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_p2x = 30.7 mm: half width at the bottom chamfer. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 411
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_p2z = 5 mm: height of the bottom chamfer. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 412
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA s_p3x = 29.7 mm: half width of the underside. The point lies on the line of the p.129 end view within 0.02 mm."
 
 [[row]]
 id = 413
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_zc = 35 mm: height of the center strip on top. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 414
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_a = 10.23 mm: half width of the center strip on top. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 415
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_b = 11.8 mm: foot of the center strip. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 416
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_zr = 34.33 mm: height of the top recess floor. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 417
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_c = 26.42 mm: inner foot of the mounting pad. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 418
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_d = 27.98 mm: inner edge of the mounting pad. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 419
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_e1z = 21.67 mm: height where the drawn side face ends. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 420
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_e2x = 49.55 mm: half width just below the ledge. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 421
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_e2z = 21.27 mm: height just below the ledge. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 422
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_ux = 49.55 mm: half width at the start of the flank. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 423
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_uz = 20.87 mm: height at the start of the flank. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 424
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_p1x = 49.55 mm: half width at the lower flank corner. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 425
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_p1z = 12.86 mm: height of the lower flank corner. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 426
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_p2x = 49.55 mm: half width at the bottom chamfer. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 427
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_p2z = 5.36 mm: height of the bottom chamfer. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 428
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH35CA s_p3x = 48.05 mm: half width of the underside. Recomputed from the p.129 view of size 27 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 429
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_zc = 17 mm: height of the center strip on top. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 430
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_a = 6.48 mm: half width of the center strip on top. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 431
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_b = 7.43 mm: foot of the center strip. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 432
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_zr = 16.5 mm: height of the top recess floor. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 433
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_c = 17.08 mm: inner foot of the mounting pad. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 434
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_d = 18.03 mm: inner edge of the mounting pad. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 435
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_e1z = 11.9 mm: height where the drawn side face ends. Read from the PDF lines of the p.130 end view."
 
 [[row]]
 id = 436
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_e2x = 29.38 mm: half width just below the ledge. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 437
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_ux = 27.75 mm: half width at the start of the flank. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 438
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_p1x = 25.82 mm: half width at the lower flank corner. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 439
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_p1z = 9.34 mm: height of the lower flank corner. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 440
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_p2x = 24.76 mm: half width at the bottom chamfer. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 441
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_p2z = 3.38 mm: height of the bottom chamfer. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 442
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_p3x = 23.71 mm: half width of the underside. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 443
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_e2z = 11 mm: height just below the ledge. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 444
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC s_uz = 11 mm: height at the start of the flank. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 445
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_zc = 21 mm: height of the center strip on top. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 446
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_a = 6.58 mm: half width of the center strip on top. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 447
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_b = 7.09 mm: foot of the center strip. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 448
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_zr = 20.71 mm: height of the top recess floor. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 449
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_c = 16.51 mm: inner foot of the mounting pad. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 450
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_d = 17.01 mm: inner edge of the mounting pad. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 451
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_e1z = 14.6 mm: height where the drawn side face ends. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 452
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_e2x = 32.6 mm: half width just below the ledge. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 453
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_ux = 32.42 mm: half width at the start of the flank. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 454
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_p1x = 30.06 mm: half width at the lower flank corner. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 455
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_p1z = 10.48 mm: height of the lower flank corner. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 456
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_p2x = 28.62 mm: half width at the bottom chamfer. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 457
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_p2z = 4.35 mm: height of the bottom chamfer. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 458
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_p3x = 27.11 mm: half width of the underside. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 459
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_e2z = 13 mm: height just below the ledge. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 460
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW21CC s_uz = 13 mm: height at the start of the flank. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 461
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_zc = 27 mm: height of the center strip on top. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 462
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_a = 7.47 mm: half width of the center strip on top. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 463
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_b = 8.05 mm: foot of the center strip. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 464
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_zr = 26.64 mm: height of the top recess floor. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 465
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_c = 18.74 mm: inner foot of the mounting pad. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 466
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_d = 19.31 mm: inner edge of the mounting pad. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 467
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_e1z = 19 mm: height where the drawn side face ends. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 468
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_e2x = 38.25 mm: half width just below the ledge. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 469
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_ux = 38.02 mm: half width at the start of the flank. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 470
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_p1x = 35.07 mm: half width at the lower flank corner. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 471
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_p1z = 14.28 mm: height of the lower flank corner. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 472
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_p2x = 33.32 mm: half width at the bottom chamfer. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 473
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_p2z = 5.86 mm: height of the bottom chamfer. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 474
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_p3x = 31.48 mm: half width of the underside. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 475
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_e2z = 17 mm: height just below the ledge. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 476
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW27CC s_uz = 17 mm: height at the start of the flank. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 477
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_zc = 35 mm: height of the center strip on top. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 478
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_a = 12.28 mm: half width of the center strip on top. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 479
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_b = 13.23 mm: foot of the center strip. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 480
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_zr = 34.5 mm: height of the top recess floor. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 481
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_c = 30.78 mm: inner foot of the mounting pad. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 482
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_d = 31.73 mm: inner edge of the mounting pad. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 483
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_e1z = 23.8 mm: height where the drawn side face ends. Read from the PDF lines of the p.130 end view."
 
 [[row]]
 id = 484
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_e2x = 57.72 mm: half width just below the ledge. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 485
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_ux = 57.43 mm: half width at the start of the flank. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 486
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_p1x = 53.59 mm: half width at the lower flank corner. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 487
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_p1z = 18.02 mm: height of the lower flank corner. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 488
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_p2x = 51.22 mm: half width at the bottom chamfer. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 489
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_p2z = 6.54 mm: height of the bottom chamfer. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 490
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_p3x = 48.72 mm: half width of the underside. The point lies on the line of the p.130 end view within 0.02 mm."
 
 [[row]]
 id = 491
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_e2z = 21 mm: height just below the ledge. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 492
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW35CC s_uz = 21 mm: height at the start of the flank. Recomputed from the p.130 view of size 35 by straight interpolation between the printed dimensions; same result."
 
 [[row]]
 id = 493
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA drill diameter 3.3 mm: the inner dashed lines of the mounting hole in the p.129 end view measure the same."
 
 [[row]]
 id = 494
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH17CA fitting 4 mm: the hexagon in the p.129 end view measures 4.0 mm across flats."
 
 [[row]]
 id = 495
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWH17CA side port 3 mm: value kept as a round figure. It was marked measured from the end view; the ports are in the side view, 3.1 mm at size 17 and 3.3 mm inside 3.9 mm at size 21. Status changed to approximate."
 
 [[row]]
 id = 496
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH21CA drill diameter 4.2 mm: the inner dashed lines of the mounting hole in the p.129 end view measure the same."
 
 [[row]]
 id = 497
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWH21CA fitting 8 mm: value kept as a stand-in. It was marked measured, but the drawn fitting is an angled one with a wider head, 10 mm on p.129; status changed to approximate."
 
 [[row]]
 id = 498
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWH21CA side port 3 mm: value kept as a round figure. It was marked measured from the end view; the ports are in the side view, 3.1 mm at size 17 and 3.3 mm inside 3.9 mm at size 21. Status changed to approximate."
 
 [[row]]
 id = 499
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWH27CA drill diameter 5 mm: the inner dashed lines of the mounting hole in the p.129 end view measure the same."
 
 [[row]]
 id = 500
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWH27CA fitting 8 mm: value kept as a stand-in. It was marked measured, but the drawn fitting is an angled one with a wider head, 10 mm on p.129; status changed to approximate."
 
 [[row]]
 id = 501
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWH27CA side port 3 mm: value kept as a round figure. It was marked measured from the end view; the ports are in the side view, 3.1 mm at size 17 and 3.3 mm inside 3.9 mm at size 21. Status changed to approximate."
 
 [[row]]
 id = 502
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWH35CA drill diameter 6.8 mm: value kept. Status and origin corrected: this size has no drawing of its own; the value is the one drawn for the same thread on the other page."
 
 [[row]]
 id = 503
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWH35CA fitting 8 mm: value kept as a stand-in. It was marked measured, but the drawn fitting is an angled one with a wider head, 10 mm on p.129; status changed to approximate."
 
 [[row]]
 id = 504
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWH35CA side port 3 mm: value kept as a round figure. It was marked measured from the end view; the ports are in the side view, 3.1 mm at size 17 and 3.3 mm inside 3.9 mm at size 21. Status changed to approximate."
 
 [[row]]
 id = 505
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC drill diameter 3.3 mm: the inner dashed lines of the mounting hole in the p.130 end view measure the same."
 
 [[row]]
 id = 506
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "agree"
+note = "QWW17CC fitting 4 mm: the hexagon in the p.130 end view measures 4.0 mm across flats."
 
 [[row]]
 id = 507
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWW17CC side port 3 mm: value kept as a round figure. It was marked measured from the end view; the ports are in the side view, 3.1 mm at size 17 and 3.3 mm inside 3.9 mm at size 21. Status changed to approximate."
 
 [[row]]
 id = 508
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWW21CC drill diameter 4.2 mm: value kept. Status and origin corrected: this size has no drawing of its own; the value is the one drawn for the same thread on the other page."
 
 [[row]]
 id = 509
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWW21CC fitting 8 mm: value kept as a stand-in. It was marked measured, but the drawn fitting is an angled one with a wider head, 10 mm on p.129; status changed to approximate."
 
 [[row]]
 id = 510
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWW21CC side port 3 mm: value kept as a round figure. It was marked measured from the end view; the ports are in the side view, 3.1 mm at size 17 and 3.3 mm inside 3.9 mm at size 21. Status changed to approximate."
 
 [[row]]
 id = 511
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWW27CC drill diameter 5 mm: value kept. Status and origin corrected: this size has no drawing of its own; the value is the one drawn for the same thread on the other page."
 
 [[row]]
 id = 512
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWW27CC fitting 8 mm: value kept as a stand-in. It was marked measured, but the drawn fitting is an angled one with a wider head, 10 mm on p.129; status changed to approximate."
 
 [[row]]
 id = 513
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWW27CC side port 3 mm: value kept as a round figure. It was marked measured from the end view; the ports are in the side view, 3.1 mm at size 17 and 3.3 mm inside 3.9 mm at size 21. Status changed to approximate."
 
 [[row]]
 id = 514
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWW35CC drill diameter 6.8 mm: value kept. Status and origin corrected: p.130 draws this size, so it is measured there, not scaled."
 
 [[row]]
 id = 515
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWW35CC fitting 8 mm: value kept as a stand-in. It was marked measured, but the drawn fitting is an angled one with a wider head, 10 mm on p.129; status changed to approximate."
 
 [[row]]
 id = 516
-verdict = "unreadable"
-note = "Not signed off: no printed cell for this appearance coordinate; independent vector measurement/scaling not completed after the printed-dimension stop. Page artwork is readable; this verdict records an unverified numeric reading, not an illegible page."
+verdict = "corrected"
+note = "QWW35CC side port 3 mm: value kept as a round figure. It was marked measured from the end view; the ports are in the side view, 3.1 mm at size 17 and 3.3 mm inside 3.9 mm at size 21. Status changed to approximate."
+
+[[row]]
+id = 517
+verdict = "agree"
+note = "QWH17CA drill end 6 mm: declared approximate. The dashed drill lines on p.129 end at 6.0 mm."
+
+[[row]]
+id = 518
+verdict = "agree"
+note = "QWH21CA drill end 8 mm: declared approximate. The dashed drill lines on p.129 end at 8.0 mm."
+
+[[row]]
+id = 519
+verdict = "agree"
+note = "QWH27CA drill end 9 mm: declared approximate. On p.129 the drill lines end at 8.0 mm and the cone at 9.4 mm; 9 lies between."
+
+[[row]]
+id = 520
+verdict = "agree"
+note = "QWH35CA drill end 12 mm: declared approximate. No drawing of its own; an estimate from the shared size-27 view."
