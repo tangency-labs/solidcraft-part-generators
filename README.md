@@ -82,9 +82,9 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.1 | Checked | 8 | LMU, LMUW |
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.1 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
 | [MISUMI US slit, split counterbored and through-hole shaft collars](vendors/misumi/scs/collar/) | misumi.scs.collar | 0.1.1 | Checked | 200 | SCSG, PSCSG, SSCSG, SCSBN, PSCSBN, … |
-| [MISUMI US precision linear shafts](vendors/misumi/sfj/shaft/) | misumi.sfj.shaft | 0.1.0 | Checked | 196 | SFPG, SFPH, SSFPG, SSFPH, PSFPG, … |
+| [MISUMI US precision linear shafts](vendors/misumi/sfj/shaft/) | misumi.sfj.shaft | 0.1.1 | Reviewed | 196 | SFPG, SFPH, SSFPG, SSFPH, PSFPG, … |
 | [MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat](vendors/misumi/sfr/rotary-shaft/) | misumi.sfr.rotary-shaft | 0.1.1 | Checked | 65 | NSFMR, SFMR, PSFMR, SSFMR, NSFHR, … |
-| [MISUMI shaft holders](vendors/misumi/shf/shaft-holder/) | misumi.shf.shaft-holder | 0.1.0 | Checked | 89 | SHST, SHWT |
+| [MISUMI shaft holders](vendors/misumi/shf/shaft-holder/) | misumi.shf.shaft-holder | 0.1.1 | Reviewed | 89 | SHST, SHWT |
 | [MISUMI US flanged shaft supports](vendors/misumi/sth/flanged-shaft-support/) | misumi.sth.flanged-shaft-support | 0.1.1 | Reviewed | 113 | STHRB, STHRBL, STHR, STHRL, SSTHR, … |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.0 | Checked | 11 | GE |
 
@@ -129,7 +129,7 @@ Every design template must yield non-empty ordering-code prefixes: SolidCraft up
 For a leading choice, list the types the design draws first, within the first 64 prefixes. No other generator's design may
 read your codes (`tests/test_code_ownership.py`). Use US spelling in user-visible text. Run the light checks in
 [Before you push](CONTRIBUTING.md#before-you-push); the spec check runs on GitHub in `generator.yml`, nightly or by hand, on
-SolidCraft 0.55.0, 0.57.0 and 0.67.1.
+SolidCraft 0.55.0, 0.57.0 and 0.69.1.
 
 ## Parts-library release
 

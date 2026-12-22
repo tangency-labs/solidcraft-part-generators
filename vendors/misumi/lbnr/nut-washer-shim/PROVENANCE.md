@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
 
 ## Ordering codes
 
@@ -55,42 +55,42 @@ Sources hash: `sha256:0dbcd45f740d2ebb9e04bbce191755bcf1c141d624496e4d4d83ca3e4f
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.67.1: 141 of 141 dimension rows match, over 31 codes.
+   - SolidCraft 0.69.1: 141 of 141 dimension rows match, over 31 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SLBNR2` | - | 4/4 | `checks/0.67.1/SLBNR2.txt` |
-   | `SLBNR3` | - | 4/4 | `checks/0.67.1/SLBNR3.txt` |
-   | `SLBNR5` | - | 4/4 | `checks/0.67.1/SLBNR5.txt` |
-   | `SLBNR16` | - | 4/4 | `checks/0.67.1/SLBNR16.txt` |
-   | `LBNR3` | - | 4/4 | `checks/0.67.1/LBNR3.txt` |
-   | `LBNR5` | - | 4/4 | `checks/0.67.1/LBNR5.txt` |
-   | `LBNR8` | - | 4/4 | `checks/0.67.1/LBNR8.txt` |
-   | `LBNR16` | - | 4/4 | `checks/0.67.1/LBNR16.txt` |
-   | `KNTR3` | - | 4/4 | `checks/0.67.1/KNTR3.txt` |
-   | `KNTR5` | - | 4/4 | `checks/0.67.1/KNTR5.txt` |
-   | `KNTR16` | - | 4/4 | `checks/0.67.1/KNTR16.txt` |
-   | `SKNTR3` | - | 4/4 | `checks/0.67.1/SKNTR3.txt` |
-   | `SKNTR5` | - | 4/4 | `checks/0.67.1/SKNTR5.txt` |
-   | `SKNTR16` | - | 4/4 | `checks/0.67.1/SKNTR16.txt` |
-   | `PWF2` | - | 5/5 | `checks/0.67.1/PWF2.txt` |
-   | `PWF2.5` | - | 5/5 | `checks/0.67.1/PWF2.5.txt` |
-   | `PWF3` | - | 5/5 | `checks/0.67.1/PWF3.txt` |
-   | `PWF5` | - | 5/5 | `checks/0.67.1/PWF5.txt` |
-   | `PWF24` | - | 5/5 | `checks/0.67.1/PWF24.txt` |
-   | `SPWF3` | - | 5/5 | `checks/0.67.1/SPWF3.txt` |
-   | `SPWF5` | - | 5/5 | `checks/0.67.1/SPWF5.txt` |
-   | `SPWF24` | - | 5/5 | `checks/0.67.1/SPWF24.txt` |
-   | `CIMRS2-3-0.01` | - | 5/5 | `checks/0.67.1/CIMRS2-3-0.01.txt` |
-   | `CIMRS3-6-0.5` | - | 5/5 | `checks/0.67.1/CIMRS3-6-0.5.txt` |
-   | `CIMRS5-10-1.0` | - | 5/5 | `checks/0.67.1/CIMRS5-10-1.0.txt` |
-   | `CIMRS5-12-0.1` | - | 5/5 | `checks/0.67.1/CIMRS5-12-0.1.txt` |
-   | `CIMRS45-55-1.0` | - | 5/5 | `checks/0.67.1/CIMRS45-55-1.0.txt` |
-   | `CIMRB3-5-0.05` | - | 5/5 | `checks/0.67.1/CIMRB3-5-0.05.txt` |
-   | `CIMRB5-16-1.0` | - | 5/5 | `checks/0.67.1/CIMRB5-16-1.0.txt` |
-   | `CIMR3-10-0.5` | - | 5/5 | `checks/0.67.1/CIMR3-10-0.5.txt` |
-   | `CIMR45-55-0.1` | - | 5/5 | `checks/0.67.1/CIMR45-55-0.1.txt` |
+   | `SLBNR2` | - | 4/4 | `checks/0.69.1/SLBNR2.txt` |
+   | `SLBNR3` | - | 4/4 | `checks/0.69.1/SLBNR3.txt` |
+   | `SLBNR5` | - | 4/4 | `checks/0.69.1/SLBNR5.txt` |
+   | `SLBNR16` | - | 4/4 | `checks/0.69.1/SLBNR16.txt` |
+   | `LBNR3` | - | 4/4 | `checks/0.69.1/LBNR3.txt` |
+   | `LBNR5` | - | 4/4 | `checks/0.69.1/LBNR5.txt` |
+   | `LBNR8` | - | 4/4 | `checks/0.69.1/LBNR8.txt` |
+   | `LBNR16` | - | 4/4 | `checks/0.69.1/LBNR16.txt` |
+   | `KNTR3` | - | 4/4 | `checks/0.69.1/KNTR3.txt` |
+   | `KNTR5` | - | 4/4 | `checks/0.69.1/KNTR5.txt` |
+   | `KNTR16` | - | 4/4 | `checks/0.69.1/KNTR16.txt` |
+   | `SKNTR3` | - | 4/4 | `checks/0.69.1/SKNTR3.txt` |
+   | `SKNTR5` | - | 4/4 | `checks/0.69.1/SKNTR5.txt` |
+   | `SKNTR16` | - | 4/4 | `checks/0.69.1/SKNTR16.txt` |
+   | `PWF2` | - | 5/5 | `checks/0.69.1/PWF2.txt` |
+   | `PWF2.5` | - | 5/5 | `checks/0.69.1/PWF2.5.txt` |
+   | `PWF3` | - | 5/5 | `checks/0.69.1/PWF3.txt` |
+   | `PWF5` | - | 5/5 | `checks/0.69.1/PWF5.txt` |
+   | `PWF24` | - | 5/5 | `checks/0.69.1/PWF24.txt` |
+   | `SPWF3` | - | 5/5 | `checks/0.69.1/SPWF3.txt` |
+   | `SPWF5` | - | 5/5 | `checks/0.69.1/SPWF5.txt` |
+   | `SPWF24` | - | 5/5 | `checks/0.69.1/SPWF24.txt` |
+   | `CIMRS2-3-0.01` | - | 5/5 | `checks/0.69.1/CIMRS2-3-0.01.txt` |
+   | `CIMRS3-6-0.5` | - | 5/5 | `checks/0.69.1/CIMRS3-6-0.5.txt` |
+   | `CIMRS5-10-1.0` | - | 5/5 | `checks/0.69.1/CIMRS5-10-1.0.txt` |
+   | `CIMRS5-12-0.1` | - | 5/5 | `checks/0.69.1/CIMRS5-12-0.1.txt` |
+   | `CIMRS45-55-1.0` | - | 5/5 | `checks/0.69.1/CIMRS45-55-1.0.txt` |
+   | `CIMRB3-5-0.05` | - | 5/5 | `checks/0.69.1/CIMRB3-5-0.05.txt` |
+   | `CIMRB5-16-1.0` | - | 5/5 | `checks/0.69.1/CIMRB5-16-1.0.txt` |
+   | `CIMR3-10-0.5` | - | 5/5 | `checks/0.69.1/CIMR3-10-0.5.txt` |
+   | `CIMR45-55-0.1` | - | 5/5 | `checks/0.69.1/CIMR45-55-0.1.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 13.
 

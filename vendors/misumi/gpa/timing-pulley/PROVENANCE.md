@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
 
 ## Ordering codes
 
@@ -43,95 +43,95 @@ Sources hash: `sha256:abf164cb3da38de24c0d4205ab5b7bb7adb5060ed4128c72e96d7ff929
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.67.1: 1260 of 1260 dimension rows match, over 84 codes.
+   - SolidCraft 0.69.1: 1260 of 1260 dimension rows match, over 84 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `GPA20GT2060-A-H5` | - | 15/15 | `checks/0.67.1/GPA20GT2060-A-H5.txt` |
-   | `GPA20GT2090-A-H5` | - | 15/15 | `checks/0.67.1/GPA20GT2090-A-H5.txt` |
-   | `GPA14GT2060-A-H3` | - | 15/15 | `checks/0.67.1/GPA14GT2060-A-H3.txt` |
-   | `GPA14GT2040-A-H3` | - | 15/15 | `checks/0.67.1/GPA14GT2040-A-H3.txt` |
-   | `GPA14GT2090-A-H3` | - | 15/15 | `checks/0.67.1/GPA14GT2090-A-H3.txt` |
-   | `GPA15GT2060-A-H3` | - | 15/15 | `checks/0.67.1/GPA15GT2060-A-H3.txt` |
-   | `GPA15GT2060-A-H4` | - | 15/15 | `checks/0.67.1/GPA15GT2060-A-H4.txt` |
-   | `GPA15GT2040-A-H4` | - | 15/15 | `checks/0.67.1/GPA15GT2040-A-H4.txt` |
-   | `GPA15GT2090-A-H4` | - | 15/15 | `checks/0.67.1/GPA15GT2090-A-H4.txt` |
-   | `GPA16GT2060-A-H3` | - | 15/15 | `checks/0.67.1/GPA16GT2060-A-H3.txt` |
-   | `GPA16GT2060-A-H4` | - | 15/15 | `checks/0.67.1/GPA16GT2060-A-H4.txt` |
-   | `GPA16GT2040-A-H4` | - | 15/15 | `checks/0.67.1/GPA16GT2040-A-H4.txt` |
-   | `GPA16GT2090-A-H4` | - | 15/15 | `checks/0.67.1/GPA16GT2090-A-H4.txt` |
-   | `GPA18GT2060-A-H4` | - | 15/15 | `checks/0.67.1/GPA18GT2060-A-H4.txt` |
-   | `GPA18GT2060-A-H5` | - | 15/15 | `checks/0.67.1/GPA18GT2060-A-H5.txt` |
-   | `GPA18GT2040-A-H5` | - | 15/15 | `checks/0.67.1/GPA18GT2040-A-H5.txt` |
-   | `GPA18GT2090-A-H5` | - | 15/15 | `checks/0.67.1/GPA18GT2090-A-H5.txt` |
-   | `GPA20GT2060-A-H4` | - | 15/15 | `checks/0.67.1/GPA20GT2060-A-H4.txt` |
-   | `GPA20GT2060-A-H6` | - | 15/15 | `checks/0.67.1/GPA20GT2060-A-H6.txt` |
-   | `GPA20GT2040-A-H5` | - | 15/15 | `checks/0.67.1/GPA20GT2040-A-H5.txt` |
-   | `GPA21GT2060-A-H4` | - | 15/15 | `checks/0.67.1/GPA21GT2060-A-H4.txt` |
-   | `GPA21GT2060-A-H6` | - | 15/15 | `checks/0.67.1/GPA21GT2060-A-H6.txt` |
-   | `GPA21GT2040-A-H5` | - | 15/15 | `checks/0.67.1/GPA21GT2040-A-H5.txt` |
-   | `GPA21GT2090-A-H5` | - | 15/15 | `checks/0.67.1/GPA21GT2090-A-H5.txt` |
-   | `GPA22GT2060-A-H4` | - | 15/15 | `checks/0.67.1/GPA22GT2060-A-H4.txt` |
-   | `GPA22GT2060-A-H6` | - | 15/15 | `checks/0.67.1/GPA22GT2060-A-H6.txt` |
-   | `GPA22GT2040-A-H5` | - | 15/15 | `checks/0.67.1/GPA22GT2040-A-H5.txt` |
-   | `GPA22GT2090-A-H5` | - | 15/15 | `checks/0.67.1/GPA22GT2090-A-H5.txt` |
-   | `GPA24GT2060-A-H5` | - | 15/15 | `checks/0.67.1/GPA24GT2060-A-H5.txt` |
-   | `GPA24GT2060-A-H8` | - | 15/15 | `checks/0.67.1/GPA24GT2060-A-H8.txt` |
-   | `GPA24GT2040-A-H7` | - | 15/15 | `checks/0.67.1/GPA24GT2040-A-H7.txt` |
-   | `GPA24GT2090-A-H7` | - | 15/15 | `checks/0.67.1/GPA24GT2090-A-H7.txt` |
-   | `GPA25GT2060-A-H5` | - | 15/15 | `checks/0.67.1/GPA25GT2060-A-H5.txt` |
-   | `GPA25GT2060-A-H8` | - | 15/15 | `checks/0.67.1/GPA25GT2060-A-H8.txt` |
-   | `GPA25GT2040-A-H7` | - | 15/15 | `checks/0.67.1/GPA25GT2040-A-H7.txt` |
-   | `GPA25GT2090-A-H7` | - | 15/15 | `checks/0.67.1/GPA25GT2090-A-H7.txt` |
-   | `GPA26GT2060-A-H5` | - | 15/15 | `checks/0.67.1/GPA26GT2060-A-H5.txt` |
-   | `GPA26GT2060-A-H8` | - | 15/15 | `checks/0.67.1/GPA26GT2060-A-H8.txt` |
-   | `GPA26GT2040-A-H7` | - | 15/15 | `checks/0.67.1/GPA26GT2040-A-H7.txt` |
-   | `GPA26GT2090-A-H7` | - | 15/15 | `checks/0.67.1/GPA26GT2090-A-H7.txt` |
-   | `GPA28GT2060-A-H5` | - | 15/15 | `checks/0.67.1/GPA28GT2060-A-H5.txt` |
-   | `GPA28GT2060-A-H10` | - | 15/15 | `checks/0.67.1/GPA28GT2060-A-H10.txt` |
-   | `GPA28GT2040-A-H8` | - | 15/15 | `checks/0.67.1/GPA28GT2040-A-H8.txt` |
-   | `GPA28GT2090-A-H8` | - | 15/15 | `checks/0.67.1/GPA28GT2090-A-H8.txt` |
-   | `GPA30GT2060-A-H5` | - | 15/15 | `checks/0.67.1/GPA30GT2060-A-H5.txt` |
-   | `GPA30GT2060-A-H11` | - | 15/15 | `checks/0.67.1/GPA30GT2060-A-H11.txt` |
-   | `GPA30GT2040-A-H8` | - | 15/15 | `checks/0.67.1/GPA30GT2040-A-H8.txt` |
-   | `GPA30GT2090-A-H8` | - | 15/15 | `checks/0.67.1/GPA30GT2090-A-H8.txt` |
-   | `GPA32GT2060-A-H5` | - | 15/15 | `checks/0.67.1/GPA32GT2060-A-H5.txt` |
-   | `GPA32GT2060-A-H13` | - | 15/15 | `checks/0.67.1/GPA32GT2060-A-H13.txt` |
-   | `GPA32GT2040-A-H9` | - | 15/15 | `checks/0.67.1/GPA32GT2040-A-H9.txt` |
-   | `GPA32GT2090-A-H9` | - | 15/15 | `checks/0.67.1/GPA32GT2090-A-H9.txt` |
-   | `GPA34GT2060-A-H6` | - | 15/15 | `checks/0.67.1/GPA34GT2060-A-H6.txt` |
-   | `GPA34GT2060-A-H14` | - | 15/15 | `checks/0.67.1/GPA34GT2060-A-H14.txt` |
-   | `GPA34GT2040-A-H10` | - | 15/15 | `checks/0.67.1/GPA34GT2040-A-H10.txt` |
-   | `GPA34GT2090-A-H10` | - | 15/15 | `checks/0.67.1/GPA34GT2090-A-H10.txt` |
-   | `GPA36GT2060-A-H6` | - | 15/15 | `checks/0.67.1/GPA36GT2060-A-H6.txt` |
-   | `GPA36GT2060-A-H14` | - | 15/15 | `checks/0.67.1/GPA36GT2060-A-H14.txt` |
-   | `GPA36GT2040-A-H10` | - | 15/15 | `checks/0.67.1/GPA36GT2040-A-H10.txt` |
-   | `GPA36GT2090-A-H10` | - | 15/15 | `checks/0.67.1/GPA36GT2090-A-H10.txt` |
-   | `GPA38GT2060-A-H6` | - | 15/15 | `checks/0.67.1/GPA38GT2060-A-H6.txt` |
-   | `GPA38GT2060-A-H16` | - | 15/15 | `checks/0.67.1/GPA38GT2060-A-H16.txt` |
-   | `GPA38GT2040-A-H11` | - | 15/15 | `checks/0.67.1/GPA38GT2040-A-H11.txt` |
-   | `GPA38GT2090-A-H11` | - | 15/15 | `checks/0.67.1/GPA38GT2090-A-H11.txt` |
-   | `GPA40GT2060-A-H6` | - | 15/15 | `checks/0.67.1/GPA40GT2060-A-H6.txt` |
-   | `GPA40GT2060-A-H17` | - | 15/15 | `checks/0.67.1/GPA40GT2060-A-H17.txt` |
-   | `GPA40GT2040-A-H12` | - | 15/15 | `checks/0.67.1/GPA40GT2040-A-H12.txt` |
-   | `GPA40GT2090-A-H12` | - | 15/15 | `checks/0.67.1/GPA40GT2090-A-H12.txt` |
-   | `GPA44GT2060-A-H6` | - | 15/15 | `checks/0.67.1/GPA44GT2060-A-H6.txt` |
-   | `GPA44GT2060-A-H19` | - | 15/15 | `checks/0.67.1/GPA44GT2060-A-H19.txt` |
-   | `GPA44GT2040-A-H13` | - | 15/15 | `checks/0.67.1/GPA44GT2040-A-H13.txt` |
-   | `GPA44GT2090-A-H13` | - | 15/15 | `checks/0.67.1/GPA44GT2090-A-H13.txt` |
-   | `GPA48GT2060-A-H8` | - | 15/15 | `checks/0.67.1/GPA48GT2060-A-H8.txt` |
-   | `GPA48GT2060-A-H22` | - | 15/15 | `checks/0.67.1/GPA48GT2060-A-H22.txt` |
-   | `GPA48GT2040-A-H15` | - | 15/15 | `checks/0.67.1/GPA48GT2040-A-H15.txt` |
-   | `GPA48GT2090-A-H15` | - | 15/15 | `checks/0.67.1/GPA48GT2090-A-H15.txt` |
-   | `GPA50GT2060-A-H8` | - | 15/15 | `checks/0.67.1/GPA50GT2060-A-H8.txt` |
-   | `GPA50GT2060-A-H23` | - | 15/15 | `checks/0.67.1/GPA50GT2060-A-H23.txt` |
-   | `GPA50GT2040-A-H16` | - | 15/15 | `checks/0.67.1/GPA50GT2040-A-H16.txt` |
-   | `GPA50GT2090-A-H16` | - | 15/15 | `checks/0.67.1/GPA50GT2090-A-H16.txt` |
-   | `GPA60GT2060-A-H8` | - | 15/15 | `checks/0.67.1/GPA60GT2060-A-H8.txt` |
-   | `GPA60GT2060-A-H29` | - | 15/15 | `checks/0.67.1/GPA60GT2060-A-H29.txt` |
-   | `GPA60GT2040-A-H19` | - | 15/15 | `checks/0.67.1/GPA60GT2040-A-H19.txt` |
-   | `GPA60GT2090-A-H19` | - | 15/15 | `checks/0.67.1/GPA60GT2090-A-H19.txt` |
+   | `GPA20GT2060-A-H5` | - | 15/15 | `checks/0.69.1/GPA20GT2060-A-H5.txt` |
+   | `GPA20GT2090-A-H5` | - | 15/15 | `checks/0.69.1/GPA20GT2090-A-H5.txt` |
+   | `GPA14GT2060-A-H3` | - | 15/15 | `checks/0.69.1/GPA14GT2060-A-H3.txt` |
+   | `GPA14GT2040-A-H3` | - | 15/15 | `checks/0.69.1/GPA14GT2040-A-H3.txt` |
+   | `GPA14GT2090-A-H3` | - | 15/15 | `checks/0.69.1/GPA14GT2090-A-H3.txt` |
+   | `GPA15GT2060-A-H3` | - | 15/15 | `checks/0.69.1/GPA15GT2060-A-H3.txt` |
+   | `GPA15GT2060-A-H4` | - | 15/15 | `checks/0.69.1/GPA15GT2060-A-H4.txt` |
+   | `GPA15GT2040-A-H4` | - | 15/15 | `checks/0.69.1/GPA15GT2040-A-H4.txt` |
+   | `GPA15GT2090-A-H4` | - | 15/15 | `checks/0.69.1/GPA15GT2090-A-H4.txt` |
+   | `GPA16GT2060-A-H3` | - | 15/15 | `checks/0.69.1/GPA16GT2060-A-H3.txt` |
+   | `GPA16GT2060-A-H4` | - | 15/15 | `checks/0.69.1/GPA16GT2060-A-H4.txt` |
+   | `GPA16GT2040-A-H4` | - | 15/15 | `checks/0.69.1/GPA16GT2040-A-H4.txt` |
+   | `GPA16GT2090-A-H4` | - | 15/15 | `checks/0.69.1/GPA16GT2090-A-H4.txt` |
+   | `GPA18GT2060-A-H4` | - | 15/15 | `checks/0.69.1/GPA18GT2060-A-H4.txt` |
+   | `GPA18GT2060-A-H5` | - | 15/15 | `checks/0.69.1/GPA18GT2060-A-H5.txt` |
+   | `GPA18GT2040-A-H5` | - | 15/15 | `checks/0.69.1/GPA18GT2040-A-H5.txt` |
+   | `GPA18GT2090-A-H5` | - | 15/15 | `checks/0.69.1/GPA18GT2090-A-H5.txt` |
+   | `GPA20GT2060-A-H4` | - | 15/15 | `checks/0.69.1/GPA20GT2060-A-H4.txt` |
+   | `GPA20GT2060-A-H6` | - | 15/15 | `checks/0.69.1/GPA20GT2060-A-H6.txt` |
+   | `GPA20GT2040-A-H5` | - | 15/15 | `checks/0.69.1/GPA20GT2040-A-H5.txt` |
+   | `GPA21GT2060-A-H4` | - | 15/15 | `checks/0.69.1/GPA21GT2060-A-H4.txt` |
+   | `GPA21GT2060-A-H6` | - | 15/15 | `checks/0.69.1/GPA21GT2060-A-H6.txt` |
+   | `GPA21GT2040-A-H5` | - | 15/15 | `checks/0.69.1/GPA21GT2040-A-H5.txt` |
+   | `GPA21GT2090-A-H5` | - | 15/15 | `checks/0.69.1/GPA21GT2090-A-H5.txt` |
+   | `GPA22GT2060-A-H4` | - | 15/15 | `checks/0.69.1/GPA22GT2060-A-H4.txt` |
+   | `GPA22GT2060-A-H6` | - | 15/15 | `checks/0.69.1/GPA22GT2060-A-H6.txt` |
+   | `GPA22GT2040-A-H5` | - | 15/15 | `checks/0.69.1/GPA22GT2040-A-H5.txt` |
+   | `GPA22GT2090-A-H5` | - | 15/15 | `checks/0.69.1/GPA22GT2090-A-H5.txt` |
+   | `GPA24GT2060-A-H5` | - | 15/15 | `checks/0.69.1/GPA24GT2060-A-H5.txt` |
+   | `GPA24GT2060-A-H8` | - | 15/15 | `checks/0.69.1/GPA24GT2060-A-H8.txt` |
+   | `GPA24GT2040-A-H7` | - | 15/15 | `checks/0.69.1/GPA24GT2040-A-H7.txt` |
+   | `GPA24GT2090-A-H7` | - | 15/15 | `checks/0.69.1/GPA24GT2090-A-H7.txt` |
+   | `GPA25GT2060-A-H5` | - | 15/15 | `checks/0.69.1/GPA25GT2060-A-H5.txt` |
+   | `GPA25GT2060-A-H8` | - | 15/15 | `checks/0.69.1/GPA25GT2060-A-H8.txt` |
+   | `GPA25GT2040-A-H7` | - | 15/15 | `checks/0.69.1/GPA25GT2040-A-H7.txt` |
+   | `GPA25GT2090-A-H7` | - | 15/15 | `checks/0.69.1/GPA25GT2090-A-H7.txt` |
+   | `GPA26GT2060-A-H5` | - | 15/15 | `checks/0.69.1/GPA26GT2060-A-H5.txt` |
+   | `GPA26GT2060-A-H8` | - | 15/15 | `checks/0.69.1/GPA26GT2060-A-H8.txt` |
+   | `GPA26GT2040-A-H7` | - | 15/15 | `checks/0.69.1/GPA26GT2040-A-H7.txt` |
+   | `GPA26GT2090-A-H7` | - | 15/15 | `checks/0.69.1/GPA26GT2090-A-H7.txt` |
+   | `GPA28GT2060-A-H5` | - | 15/15 | `checks/0.69.1/GPA28GT2060-A-H5.txt` |
+   | `GPA28GT2060-A-H10` | - | 15/15 | `checks/0.69.1/GPA28GT2060-A-H10.txt` |
+   | `GPA28GT2040-A-H8` | - | 15/15 | `checks/0.69.1/GPA28GT2040-A-H8.txt` |
+   | `GPA28GT2090-A-H8` | - | 15/15 | `checks/0.69.1/GPA28GT2090-A-H8.txt` |
+   | `GPA30GT2060-A-H5` | - | 15/15 | `checks/0.69.1/GPA30GT2060-A-H5.txt` |
+   | `GPA30GT2060-A-H11` | - | 15/15 | `checks/0.69.1/GPA30GT2060-A-H11.txt` |
+   | `GPA30GT2040-A-H8` | - | 15/15 | `checks/0.69.1/GPA30GT2040-A-H8.txt` |
+   | `GPA30GT2090-A-H8` | - | 15/15 | `checks/0.69.1/GPA30GT2090-A-H8.txt` |
+   | `GPA32GT2060-A-H5` | - | 15/15 | `checks/0.69.1/GPA32GT2060-A-H5.txt` |
+   | `GPA32GT2060-A-H13` | - | 15/15 | `checks/0.69.1/GPA32GT2060-A-H13.txt` |
+   | `GPA32GT2040-A-H9` | - | 15/15 | `checks/0.69.1/GPA32GT2040-A-H9.txt` |
+   | `GPA32GT2090-A-H9` | - | 15/15 | `checks/0.69.1/GPA32GT2090-A-H9.txt` |
+   | `GPA34GT2060-A-H6` | - | 15/15 | `checks/0.69.1/GPA34GT2060-A-H6.txt` |
+   | `GPA34GT2060-A-H14` | - | 15/15 | `checks/0.69.1/GPA34GT2060-A-H14.txt` |
+   | `GPA34GT2040-A-H10` | - | 15/15 | `checks/0.69.1/GPA34GT2040-A-H10.txt` |
+   | `GPA34GT2090-A-H10` | - | 15/15 | `checks/0.69.1/GPA34GT2090-A-H10.txt` |
+   | `GPA36GT2060-A-H6` | - | 15/15 | `checks/0.69.1/GPA36GT2060-A-H6.txt` |
+   | `GPA36GT2060-A-H14` | - | 15/15 | `checks/0.69.1/GPA36GT2060-A-H14.txt` |
+   | `GPA36GT2040-A-H10` | - | 15/15 | `checks/0.69.1/GPA36GT2040-A-H10.txt` |
+   | `GPA36GT2090-A-H10` | - | 15/15 | `checks/0.69.1/GPA36GT2090-A-H10.txt` |
+   | `GPA38GT2060-A-H6` | - | 15/15 | `checks/0.69.1/GPA38GT2060-A-H6.txt` |
+   | `GPA38GT2060-A-H16` | - | 15/15 | `checks/0.69.1/GPA38GT2060-A-H16.txt` |
+   | `GPA38GT2040-A-H11` | - | 15/15 | `checks/0.69.1/GPA38GT2040-A-H11.txt` |
+   | `GPA38GT2090-A-H11` | - | 15/15 | `checks/0.69.1/GPA38GT2090-A-H11.txt` |
+   | `GPA40GT2060-A-H6` | - | 15/15 | `checks/0.69.1/GPA40GT2060-A-H6.txt` |
+   | `GPA40GT2060-A-H17` | - | 15/15 | `checks/0.69.1/GPA40GT2060-A-H17.txt` |
+   | `GPA40GT2040-A-H12` | - | 15/15 | `checks/0.69.1/GPA40GT2040-A-H12.txt` |
+   | `GPA40GT2090-A-H12` | - | 15/15 | `checks/0.69.1/GPA40GT2090-A-H12.txt` |
+   | `GPA44GT2060-A-H6` | - | 15/15 | `checks/0.69.1/GPA44GT2060-A-H6.txt` |
+   | `GPA44GT2060-A-H19` | - | 15/15 | `checks/0.69.1/GPA44GT2060-A-H19.txt` |
+   | `GPA44GT2040-A-H13` | - | 15/15 | `checks/0.69.1/GPA44GT2040-A-H13.txt` |
+   | `GPA44GT2090-A-H13` | - | 15/15 | `checks/0.69.1/GPA44GT2090-A-H13.txt` |
+   | `GPA48GT2060-A-H8` | - | 15/15 | `checks/0.69.1/GPA48GT2060-A-H8.txt` |
+   | `GPA48GT2060-A-H22` | - | 15/15 | `checks/0.69.1/GPA48GT2060-A-H22.txt` |
+   | `GPA48GT2040-A-H15` | - | 15/15 | `checks/0.69.1/GPA48GT2040-A-H15.txt` |
+   | `GPA48GT2090-A-H15` | - | 15/15 | `checks/0.69.1/GPA48GT2090-A-H15.txt` |
+   | `GPA50GT2060-A-H8` | - | 15/15 | `checks/0.69.1/GPA50GT2060-A-H8.txt` |
+   | `GPA50GT2060-A-H23` | - | 15/15 | `checks/0.69.1/GPA50GT2060-A-H23.txt` |
+   | `GPA50GT2040-A-H16` | - | 15/15 | `checks/0.69.1/GPA50GT2040-A-H16.txt` |
+   | `GPA50GT2090-A-H16` | - | 15/15 | `checks/0.69.1/GPA50GT2090-A-H16.txt` |
+   | `GPA60GT2060-A-H8` | - | 15/15 | `checks/0.69.1/GPA60GT2060-A-H8.txt` |
+   | `GPA60GT2060-A-H29` | - | 15/15 | `checks/0.69.1/GPA60GT2060-A-H29.txt` |
+   | `GPA60GT2040-A-H19` | - | 15/15 | `checks/0.69.1/GPA60GT2040-A-H19.txt` |
+   | `GPA60GT2090-A-H19` | - | 15/15 | `checks/0.69.1/GPA60GT2090-A-H19.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 7.
 

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
 
 ## Ordering codes
 
@@ -42,21 +42,21 @@ Sources hash: `sha256:a7b9a7f60ff43319165b547a66f2362537edf292a34000775e6810345c
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.67.1: 50 of 50 dimension rows match, over 10 codes.
+   - SolidCraft 0.69.1: 50 of 50 dimension rows match, over 10 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `GBN66-2GT-40` | - | 5/5 | `checks/0.67.1/GBN66-2GT-40.txt` |
-   | `GBN300-2GT-40` | - | 5/5 | `checks/0.67.1/GBN300-2GT-40.txt` |
-   | `GBN994-2GT-40` | - | 5/5 | `checks/0.67.1/GBN994-2GT-40.txt` |
-   | `GBN188-2GT-60` | - | 5/5 | `checks/0.67.1/GBN188-2GT-60.txt` |
-   | `GBN66-2GT-60` | - | 5/5 | `checks/0.67.1/GBN66-2GT-60.txt` |
-   | `GBN400-2GT-60` | - | 5/5 | `checks/0.67.1/GBN400-2GT-60.txt` |
-   | `GBN994-2GT-60` | - | 5/5 | `checks/0.67.1/GBN994-2GT-60.txt` |
-   | `GBN66-2GT-90` | - | 5/5 | `checks/0.67.1/GBN66-2GT-90.txt` |
-   | `GBN300-2GT-90` | - | 5/5 | `checks/0.67.1/GBN300-2GT-90.txt` |
-   | `GBN994-2GT-90` | - | 5/5 | `checks/0.67.1/GBN994-2GT-90.txt` |
+   | `GBN66-2GT-40` | - | 5/5 | `checks/0.69.1/GBN66-2GT-40.txt` |
+   | `GBN300-2GT-40` | - | 5/5 | `checks/0.69.1/GBN300-2GT-40.txt` |
+   | `GBN994-2GT-40` | - | 5/5 | `checks/0.69.1/GBN994-2GT-40.txt` |
+   | `GBN188-2GT-60` | - | 5/5 | `checks/0.69.1/GBN188-2GT-60.txt` |
+   | `GBN66-2GT-60` | - | 5/5 | `checks/0.69.1/GBN66-2GT-60.txt` |
+   | `GBN400-2GT-60` | - | 5/5 | `checks/0.69.1/GBN400-2GT-60.txt` |
+   | `GBN994-2GT-60` | - | 5/5 | `checks/0.69.1/GBN994-2GT-60.txt` |
+   | `GBN66-2GT-90` | - | 5/5 | `checks/0.69.1/GBN66-2GT-90.txt` |
+   | `GBN300-2GT-90` | - | 5/5 | `checks/0.69.1/GBN300-2GT-90.txt` |
+   | `GBN994-2GT-90` | - | 5/5 | `checks/0.69.1/GBN994-2GT-90.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 
