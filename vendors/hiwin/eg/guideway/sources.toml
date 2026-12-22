@@ -15,7 +15,7 @@ pages = "p.44-45 (2-2-3 model number), p.46 (2-2-4 Tables 2-2-1 and 2-2-2), p.49
 
 [[dimension]]
 id = 1200
-item = "Model number grammar \"EG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC\": block type W (flange) / H (square), size 25-35, load C (heavy) / S (medium), mounting A (top) / B (bottom), E special block, number of blocks per rail (the digit before R), rail mounting R/U (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, I-IV rails per axis. Also the interchangeable block (\"EGW25CAEZAPM+DD/E2\", preload Z0/ZA, accuracy C/H/P) and rail (\"EGR25R1600EPM+RC\") forms"
+item = "Model number grammar \"EG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC\": block type W (flange) / H (square), size 15-35, load C (heavy) / S (medium), mounting A (top) / B (bottom), E special block, number of blocks per rail (the digit before R), rail mounting R/U (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, Roman numeral for the number of matched rails per axis (no published upper limit). Also the interchangeable block (\"EGW25CAEZAPM+DD/E2\", preload Z0/ZA, accuracy C/H/P) and rail (\"EGR25R1600EPM+RC\") forms"
 value = ""
 source = ["S15"]
 source_text = "S15 2-2-3 p.44-45"
@@ -51,7 +51,7 @@ source = ["S15"]
 source_text = "S15 p.57 \"Mxl\", \"T\""
 page = "p.57 \"Mxl\", \"T\""
 status = "published"
-note = "published; the tapped depth is l of Mxl; T is printed but its meaning is not defined in the text and is not used"
+note = "published; the tapped depth is l of Mxl. T is a side-face datum: in the p.57 front view its dimension line ends at the small ledge on the left side face (8.0 mm below the top at size 25). The recipe scales the ledge height from size 25 with H-H1, so it does not follow the printed T at sizes 20, 30 and 35"
 
 [[dimension]]
 id = 1204
@@ -65,13 +65,13 @@ note = "published; identical for A (tapped) and B (through-hole) mounting"
 
 [[dimension]]
 id = 1205
-item = "EGW-SA / EGW-CA mounting thread M and its length T (M5/5 ... M10/10), T1"
+item = "EGW-SA / EGW-CA mounting thread M (M5 ... M10), side-face datum T (5 ... 10) and flange thickness T1 (7 ... 13)"
 value = ""
 source = ["S15"]
 source_text = "S15 p.58 \"M\", \"T\", \"T1\""
 page = "p.58 \"M\", \"T\", \"T1\""
 status = "published"
-note = "published; T is used as the tapped depth (as for the HG flange blocks); T1 is printed without a definition and is not used"
+note = "published; the p.58 front view draws the tapped hole through the flange to T1 (10.0 mm at size 25), and T ends at the small ledge on the left side face (7.5 mm), so T is not the thread length. Open defect: the reader and the checker still use T as the tapped depth, which makes the hole 2 mm (sizes 15 and 20), 2.5 mm (25) or 3 mm (30 and 35) too short"
 
 [[dimension]]
 id = 1206
@@ -81,7 +81,7 @@ source = ["S15"]
 source_text = "S15 p.59"
 page = "p.59"
 status = "published"
-note = "published; drilled through the whole envelope height (approximate: the flange thickness is not dimensioned as a drilling depth)"
+note = "published; the p.59 front view ends the hole at the flange underside T1, with a wider clearance pocket below it. The recipe drills the printed diameter through the whole envelope height instead (approximate below T1)"
 
 [[dimension]]
 id = 1207
@@ -145,7 +145,7 @@ note = "published; corrected in independent review: ZB is accepted for EG15 (it 
 
 [[dimension]]
 id = 1213
-item = "Simplified block profile within W x L1 x (H - H1), with measured EGH corners or EGW walls and printed T1; rail channel cut to WR x (HR - H1); rail drawn as a WR x HR box"
+item = "Simplified block profile within W x L1 x (H - H1), with measured EGH corners or EGW walls and printed T1; rail and channel sections follow data/profile.csv, scaled to WR and HR"
 value = ""
 source = []
 source_text = "-"
@@ -170,7 +170,7 @@ text = "\"Published\" = printed in a catalog table or text. All dimensions are p
 text = "modelling choices where the catalog gives no dimension."
 
 [[note]]
-text = "Source count for family EG: 23 rows (1200-1222): 13 published, 1 labelled, 4 approximate, 5 measured (row 1206 carries an approximate part too); one document (S15, the same catalog as S7)."
+text = "Source count for family EG: 26 rows (1200-1225): 13 published, 1 labelled, 4 approximate, 8 measured (row 1206 carries an approximate part too); one document (S15, the same catalog as S7)."
 
 [[note]]
 text = "Not drawn: the bottom-mounted T rail (no tapped-hole dimensions are printed), the dust-protection block lengths ZZ / DD / KK (p.53), end seals / scrapers / bolt caps, accuracy and preload effects (recorded in the code only)."
@@ -262,7 +262,7 @@ source = ["S15"]
 source_text = "S15 printed p.58 end view, WR and HR calibration"
 page = "p.58 table (2) and end view"
 status = "measured"
-note = "Vector vertices and four chords per cubic; independent printed WR=23 and HR=18 axes. Reading uncertainty is half the 0.5 pt stroke at the larger axis scale. Other sizes scale to their printed WR and HR. Profile geometry is appearance only and never a dimension check. Drawing-size identification and full outline overlay audit remain pending."
+note = "Vector vertices and four chords per cubic; independent printed WR=23 and HR=18 axes. Reading uncertainty is half the 0.5 pt stroke at the larger axis scale. Other sizes scale to their printed WR and HR. Profile geometry is appearance only and never a dimension check. The p.58 view is drawn at size 25: W, H, T, T1, N and WR all measure as printed at one scale. The rail line above H1 is the inner edge of the seal lip, which hides the rail: it gives a head 22.8 mm wide, 0.2 mm less than WR, and a top 0.1 mm low before scaling. The free rail in Table 2-2-2 on p.46 has the 20 x 15.5 proportions of size 20, with base and head both at WR and a waist of 0.750 WR, where this profile has 0.713 WR."
 
 [[dimension]]
 id = 1224

@@ -1,6 +1,6 @@
 # HIWIN EG low-profile guideway
 
-Version 0.1.1, preparatory recipe port. **Not Checked; not ready for publication.**
+Version 0.1.2, preparatory recipe port. **Not Checked; not ready for publication.**
 
 Catalog: HIWIN Linear Guideway G99TE24-2410 (2024), section 2-2,
 printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbench; the 500 mm assembly refusal is corrected
