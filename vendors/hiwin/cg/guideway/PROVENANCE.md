@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 **Needs SolidCraft 0.57.0 or newer.** Older releases refuse these designs and name the version they need.
 
@@ -142,7 +142,7 @@ Data tables (every row cites a source id and page):
 - `data/rails.csv`: 6 rows
 - `data/shape.csv`: 3 rows
 
-Sources hash: `sha256:3a6bbdf037102c9583200b25bf00c18975054dcf022996344835cfb06399a627` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:f81580d08516a79fd1e6e02c83b984397a99ee870734f0e5f16ddb300bc313b0` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -151,7 +151,7 @@ Sources hash: `sha256:3a6bbdf037102c9583200b25bf00c18975054dcf022996344835cfb063
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 21.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (95 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -175,7 +175,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.cg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:3a6bbdf037102c9583200b25bf00c18975054dcf022996344835cfb06399a627"
+  "sources_hash": "sha256:f81580d08516a79fd1e6e02c83b984397a99ee870734f0e5f16ddb300bc313b0"
 }
 ```
 

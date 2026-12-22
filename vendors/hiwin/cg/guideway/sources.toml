@@ -152,6 +152,7 @@ value = "CGH15CA = 10.8; CGH20CA = 12.45; CGH20HA = 13.45; CGH25CA = 17.4; CGH25
 source = ["S145"]
 page = "145"
 status = "labelled"
+note = "K1 runs from the mounting hole to the port in the top of the end cap; K2 (from the body end to the side port) is another feature, so the two need not agree."
 
 [[dimension]]
 id = 13
@@ -752,6 +753,7 @@ value = "CG15C = 63.8; CG20C = 80.5; CG20H = 96.5; CG25C = 89; CG25H = 106.4; CG
 source = ["S141"]
 page = "141"
 status = "labelled"
+note = "used as printed. Table 2-8-16 (p.140) seal thicknesses do not give the same sum everywhere: DD - SS is 2 x t1 at sizes 15, 20 and 25, but 6.4 at 30 and 35 (2 x 2.8 = 5.6) and 8 at 45 (2 x 2.7 = 5.4). The split is appearance."
 
 [[dimension]]
 id = 88
