@@ -33,7 +33,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "2378 dimension table (M x P, A, E, B)"
 status = "labelled"
-note = "data/screws.csv A_min, A_max, E, B (A_min equals A_max where one value is printed). On the drawing E ends at the head top and the seat, B at two opposite flats of the hexagon. The recipe and src/check.py still use E as the socket and B as the head height: known defect, see review.toml"
+note = "data/screws.csv A_min, A_max, E, B (A_min equals A_max where one value is printed). On the drawing E ends at the head top and the seat, B at two opposite flats of the hexagon."
 
 [[dimension]]
 id = 2
@@ -57,7 +57,7 @@ note = "Stated in the part properties; not modeled."
 
 [[dimension]]
 id = 4
-item = "BCB head diameter A, head height E and hex socket width across flats B: M3 5.7, 1.65, 2; M4 7.6, 2.2, 2.5; M5 9.5, 2.75, 3; M6 10.5, 3.3, 4; M8 14.0, 4.4, 5 (C, d and e are printed too and are not modeled)"
+item = "BCB head diameter A, head height E and hex socket width across flats B: M3 5.7, 1.65, 2; M4 7.6, 2.2, 2.5; M5 9.5, 2.75, 3; M6 10.5, 3.3, 4; M8 14.0, 4.4, 5; minimum socket depth C 1.04, 1.3, 1.56, 2.08, 2.6 (d and e are printed too and are not modeled)"
 value = ""
 source = ["S2"]
 source_text = "printed table"
@@ -123,7 +123,7 @@ source = ["S3"]
 source_text = "printed table"
 page = "2390 dimension table (M x P, A Min./Max., E Max., B Nominal)"
 status = "labelled"
-note = "data/screws.csv A_min, A_max, E (E_kind max), B. The model sits at the maximum A; it uses E as the socket and B as the head height (known defect, see review.toml)."
+note = "data/screws.csv A_min, A_max, E (E_kind max), B. The model sits at the maximum A and the maximum E."
 
 [[dimension]]
 id = 11
@@ -157,9 +157,9 @@ note = "Stated in the part properties; not modeled."
 
 [[dimension]]
 id = 14
-item = "Hex socket depth (60 percent of the modeled head height; for BCB the page prints the minimum depth as C, which the model does not use), button head dome (flat top of 60 percent of the head radius, rim of half the head height), flat head cone shape (straight from A to the shank), thread as a plain cylinder"
+item = "Hex socket depth (60 percent of the modeled head height; BCB uses the printed minimum depth C, row 4), button head dome (flat top of 60 percent of the head radius, rim of half the head height), flat head cone shape (straight from A to the shank), thread as a plain cylinder"
 value = ""
 source = []
-page = "not printed, except the BCB socket depth C (min.) on 2388"
+page = "not printed"
 status = "approximate"
 note = "data/appearance.csv; appearance only, never checked."

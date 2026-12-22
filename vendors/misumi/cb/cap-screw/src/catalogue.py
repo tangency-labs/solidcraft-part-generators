@@ -4,9 +4,9 @@ Sources (every number is in data/*.csv, each row citing sources.toml):
   - S1: MISUMI FA catalog 2019 US, p.2378, "Hexagon Socket Head Cap Screws" (CB)
   - S2: MISUMI FA catalog 2019 US, p.2388 "Hexagon Socket Cap Screws, Button Head" (BCB) and p.2389 "Flat Head" (FB)
   - S3: MISUMI FA catalog 2019 US, p.2390, "Hexagon Socket Cap Screws, Flat Head Stainless Steel" (SFB, PACK-SFB)
-Printed here: A (head diameter), E (hex socket across flats), B (head height), the thread size and the list of lengths L.
-Not printed, so appearance only (data/appearance.csv, never checked): the socket depth, the dome of the button head and the
-cone angle of the flat head. The thread is a plain cylinder at the major diameter. Public catalog pages only; no MISUMI CAD.
+Printed here: A (head diameter), E (head height), B (hex socket across flats), C (minimum socket depth, BCB only), the thread size and
+the list of lengths L. Appearance only (data/appearance.csv, never checked): the socket depth of the other types, the dome of the
+button head and the cone of the flat head. The thread is a plain cylinder at the major diameter. Public catalog pages only; no MISUMI CAD.
 """
 from __future__ import annotations
 import re
@@ -38,6 +38,7 @@ class CapScrew:
     E: float
     E_kind: str
     B: float
+    C_min: float | None
     page: str
     source: str
     material: str
@@ -71,7 +72,7 @@ def read_code(code: str) -> CapScrew:
         raise ValueError(f"{typ}{size}-{length}: {length} mm is not a listed length (2019 US catalog p.{kind['page']}); "
                          f"listed: {', '.join(listed)}")
     return CapScrew(code=f"{typ}{int(size)}-{length}", part_type=typ, size=int(size), length=length, key=row["key"],
-                    A_min=row["A_min"], A_max=row["A_max"], E=row["E"], E_kind=row["E_kind"], B=row["B"],
+                    A_min=row["A_min"], A_max=row["A_max"], E=row["E"], E_kind=row["E_kind"], B=row["B"], C_min=row["C_min"] or None,
                     page=str(kind["page"]), source=kind["source"], material=kind["material"], surface=kind["surface"],
                     strength_class=str(kind["strength_class"]), package_qty=kind["package_qty"])
 
