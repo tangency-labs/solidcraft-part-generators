@@ -1,0 +1,9 @@
+key,name,tolerance_side,column,material,surface,page,l_tolerance
+CLBU,"inner ring spacer, negative L tolerance, aluminum alloy",negative,aluminum,5000 series aluminum alloy,none printed,1064,0/-0.1 mm
+CLBUB,"inner ring spacer, negative L tolerance, carbon steel, black oxide",negative,black_oxide,1018 carbon steel or equivalent,black oxide,1064,0/-0.1 mm
+CLBUM,"inner ring spacer, negative L tolerance, carbon steel, nickel plated",negative,nickel,1018 carbon steel or equivalent,electroless nickel plating,1064,0/-0.1 mm
+CLBUS,"inner ring spacer, negative L tolerance, stainless steel",negative,stainless,304 stainless steel,none printed,1064,0/-0.1 mm
+CLBP,"inner ring spacer, positive L tolerance, aluminum alloy",positive,aluminum,5000 series aluminum alloy,none printed,1064,+0.1/0 mm
+CLBPB,"inner ring spacer, positive L tolerance, carbon steel, black oxide",positive,black_oxide,1018 carbon steel or equivalent,black oxide,1064,+0.1/0 mm
+CLBPM,"inner ring spacer, positive L tolerance, carbon steel, nickel plated",positive,nickel,1018 carbon steel or equivalent,electroless nickel plating,1064,+0.1/0 mm
+CLBPS,"inner ring spacer, positive L tolerance, stainless steel",positive,stainless,304 stainless steel,none printed,1064,+0.1/0 mm
