@@ -5,7 +5,7 @@ size, so the overlay has its own scale per axis, each taken from a printed
 dimension. A block code leaves the rail out of the drawing and a rail code
 keeps only the rail, so like is compared with like.
 """
-from .guideway import parse, BLOCKS, RAILS, PROTECTION_LENGTHS
+from .guideway import parse, BLOCKS, CENTER_HOLES, RAILS, PROTECTION_LENGTHS
 
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
 SIZES = ('15', '20', '25', '30', '35', '45', '55', '65')
@@ -232,6 +232,12 @@ def notes(code, props, drw):
         lines.append('Below T, the size-35 drawing shows a 0.500 mm left side inset and a flush right wall. '
                      'The model uses the drawn left inset (0.005 W) and a flush right wall. '
                      'Printed W and T remain exact.')
+    elif part.kind == 'block':
+        lines.append('Only the left side wall steps in; the right wall is drawn flush with W/2 down to the bottom chamfer, '
+                     'and the model follows the drawing.')
+    if part.kind != 'rail' and part.model in CENTER_HOLES:
+        lines.append('The center-row thread depth (7.8 mm) and the pocket below it (diameter 14 mm) are measured from the '
+                     'hidden lines on p.185; they are not printed dimensions.')
     if part.size == '35':
         if part.kind != 'block':
             lines.append('The drawn rail base has local 0.497 mm steps above Z=0; printed HR remains exact. '

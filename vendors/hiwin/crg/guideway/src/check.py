@@ -5,7 +5,8 @@ tables give only the expected side of each row. A missing body or face fails
 its rows; a label the model does not represent is a declared GAP.
 """
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
-from .guideway import BLOCKS, RAILS, INSTALLATION, PROTECTION_LENGTHS, PROTECTION_THICKNESS
+from .guideway import (BLOCKS, CENTER_HOLES, CORNERS, RAILS, INSTALLATION, PROTECTION_LENGTHS,
+                       PROTECTION_THICKNESS)
 
 TOL = .005
 
@@ -68,6 +69,82 @@ def levels(faces, direction=None):
                 and (direction is None or normal[2]*direction > .999999)):
             found.append((center[2], center[0], center[1]))
     return found
+
+
+DRAWN = '; measured from the drawing, not a printed dimension'
+
+
+def side_rows(rows, tag, part, body, faces):
+    """Both side walls below T, and the bottom chamfers of CRGH and CRGL.
+
+    A plane parallel to the block's length has one Y, so the centroid of a
+    side face is its position. The channel walls lie inside 0.6 WR.
+    """
+    spec, ratio = BLOCKS[part.model], CORNERS[part.model[:4]]
+    source = cite(ratio) + ', end view' + DRAWN
+    width, height, low = float(spec['W']), float(spec['H']), float(spec['H1'])
+    inset = float(ratio['side_inset_ratio'])*width
+    center = (body['min'][1] + body['max'][1])/2 if body else None
+    planes = [(f['plane_normal'], f['centroid']) for f in faces
+              if body and f.get('plane_normal') and f.get('centroid')
+              and abs(f['centroid'][1] - center) > .6*float(RAILS[part.size]['WR'])
+              and f['centroid'][2] < body['max'][2] - TOL]
+    level = height - float(spec['T'])
+
+    def wall(side):
+        """Y of the walls on one side from the center plane, and whether each reaches below T."""
+        return [(side*(c[1] - center), c[2] < level) for n, c in planes if side*n[1] > .999999]
+
+    def worst(found, wanted):
+        """The farthest wall, or nothing when no wall reaches below T."""
+        if not any(below for _, below in found):
+            return None
+        return max((y for y, _ in found), key=lambda y: abs(y - wanted))
+
+    right = width/2 - float(ratio['right_inset_ratio'])*width
+    rows.num(tag + 'right side wall from the center plane', right, worst(wall(1), right), TOL, source)
+    lower = [found for found in wall(-1) if found[1]]
+    rows.num(tag + 'left side wall inset below T', inset,
+             sub(width/2, worst(lower, width/2 - inset)), TOL, source)
+    if part.model[3] == 'W':
+        return
+    across, up = float(ratio['wing_y_ratio'])*width, float(ratio['wing_z_ratio'])*height
+    for name, side, reach in (('right', 1, right), ('left', -1, width/2 - inset)):
+        # The drawn chamfer line, from the underside to the wall on this side.
+        foot = width/2 - across
+        ends = [(side*foot, low), (side*reach, low + up*(reach - foot)/across)]
+        errors = [max(abs(n[1]*(y + center - c[1]) + n[2]*(z - c[2])) for y, z in ends)
+                  for n, c in planes if side*n[1] > .1 and n[2] < -.1 and c[2] < level]
+        rows.num(tag + name + ' bottom chamfer, distance from the drawn line', 0,
+                 max(errors, default=None), TOL, source)
+
+
+def center_hole_rows(rows, tag, model, body, faces, axes):
+    """Center-row thread and the wider pocket below it, where the drawing shows them.
+
+    The depth is read from the flat ceiling of the pocket. A curved wall has
+    no exact centroid, and a drilled floor left in the hole means no pocket.
+    """
+    hole = CENTER_HOLES[model]
+    source = cite(hole) + ', end view' + DRAWN
+    radius, top = float(hole['pocket_diameter'])/2, body['max'][2] if body else None
+
+    def flats(direction):
+        return [[z for z, x, y in levels(faces, direction)
+                 if body and body['min'][2] + TOL < z < top - TOL
+                 and (x - o[0])**2 + (y - o[1])**2 < radius**2] for o in axes]
+
+    ceilings, depth = flats(-1), float(hole['thread_depth'])
+    rows.eq(tag + 'center holes with a pocket', 2, sum(bool(z) for z in ceilings), source)
+    rows.eq(tag + 'center holes with a floor above the channel', 0, sum(bool(z) for z in flats(1)), source)
+    rows.num(tag + 'center thread depth', depth,
+             max((top - z for found in ceilings for z in found), key=lambda d: abs(d - depth), default=None),
+             TOL, source)
+    pockets = [2*max((c['radius'] for c in along(faces, 2)
+                      if abs(c['origin'][0] - o[0]) < TOL and abs(c['origin'][1] - o[1]) < TOL), default=0)
+               for o in axes]
+    rows.num(tag + 'center pocket diameter', 2*radius,
+             max(pockets, key=lambda d: abs(d - 2*radius), default=None), TOL, source)
 
 
 def sub(a, b):
@@ -173,7 +250,8 @@ def block_rows(rows, part, index, boxes, faces):
                  sub(rail['min'][1] if rail else None, low[1] if low else None), TOL, source)
 
     block_faces = faces.get(f'Block {index}', [])
-    rows.eq(tag + 'block cylindrical surface count', 10 if flange else 6,
+    pocketed = part.model in CENTER_HOLES
+    rows.eq(tag + 'block cylindrical surface count', (12 if pocketed else 10) if flange else 6,
             len(hole_cylinders(block_faces)), source)
     cylinders = along(block_faces, 2)
     radius = min((c['radius'] for c in cylinders), default=None)
@@ -243,7 +321,14 @@ def block_rows(rows, part, index, boxes, faces):
     shoulders = [z for z, x, y in undersides if abs(abs(y)-outer_y) < TOL]
     top = high[2] if high else None
     worst = max(shoulders, key=lambda z: abs(top-z-float(spec['T'])), default=None)
-    rows.num(tag + 'T', float(spec['T']), sub(top, worst), TOL, source)
+    if part.model.startswith('CRGL'):
+        declared_gap(rows, tag + 'T', spec['T'], source,
+                     'p.184 draws the right side flush and the left step at another height, so no edge of the block lies at T')
+    else:
+        rows.num(tag + 'T', float(spec['T']), sub(top, worst), TOL, source)
+    side_rows(rows, tag, part, body, block_faces)
+    if pocketed:
+        center_hole_rows(rows, tag, part.model, body, block_faces, mid)
     if flange:
         slots = [z for z, x, y in undersides
                  if abs(y) < outer_y - TOL

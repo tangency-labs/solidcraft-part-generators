@@ -223,15 +223,16 @@ fn block_values(values, item) {
     values = put(values, "corner_y", num(table("corners", model.sub_string(0, 4), "y_ratio")) * width);
     values = put(values, "corner_z", num(table("corners", model.sub_string(0, 4), "z_ratio")) * num(table("blocks", model, "H")));
     let inset = num(table("corners", model.sub_string(0, 4), "side_inset_ratio")) * width;
-    let wing = inset;
-    let wing_z = inset;
+    let wing = num(table("corners", model.sub_string(0, 4), "wing_y_ratio")) * width;
+    let wing_z = num(table("corners", model.sub_string(0, 4), "wing_z_ratio")) * height;
+    // CRGH and CRGL: the left chamfer lies on the drawn chamfer line and ends at the inset wall.
+    let foot_z = wing_z * (1.0 - inset / wing);
     let outer_depth = 0.0;
     let mid_depth = 0.0;
     let mid_pitch = pitch;
     let flange_t = side;
     if flange {
-        wing = num(table("corners", "CRGW", "wing_y_ratio")) * width;
-        wing_z = num(table("corners", "CRGW", "wing_z_ratio")) * num(table("blocks", model, "H"));
+        foot_z = wing_z;
         flange_t = parse_float(table("blocks", model, "T1").to_string());
         mid_pitch = parse_float(table("blocks", model, "C1").to_string());
         outer_depth = flange_t + 0.5;
@@ -268,6 +269,9 @@ fn block_values(values, item) {
     values = put(values, "td", if model.sub_string(0, 4) == "CRGH" { step_height*0.009091 } else if model.sub_string(0, 4) == "CRGL" { step_height*0.010411 } else { step_height*0.010416667 });
     values = put(values, "wing", wing);
     values = put(values, "wing_z", wing_z);
+    values = put(values, "foot_z", foot_z);
+    // docs/designs.md, "Shape revisions": a new part gets the newest shape.
+    values = put(values, "shape_revision", 2);
     values = put(values, "tap_dia", tap);
     values = put(values, "outer_depth", outer_depth);
     values = put(values, "mid_depth", mid_depth);
@@ -283,6 +287,12 @@ fn block_values(values, item) {
     values = put(values, "nip_dia", 0.12 * cap_wide);
     values = put(values, "port_dia", 0.09 * cap_wide);
     values
+}
+fn center_hole_note(model) {
+    if !flange_of(model) { return ""; }
+    let depth = table("center_holes", model, "thread_depth");
+    if type_of(depth) == "()" { return " Depth of the two center-row holes: approximate, not in the catalog."; }
+    " The two center-row threads are " + depth.to_string() + " mm deep: measured from the drawing; not a printed dimension."
 }
 fn placement(values, item) {
     let size = item.size;
@@ -326,6 +336,7 @@ fn resolve(fields) {
     }
     if item.kind != "rail" { row += item.protection; }
     let description = "CRG " + item.kind + ", size " + item.size + ". Simplified from catalog G99TE24-2410; not made or endorsed by HIWIN.";
+    if item.kind != "rail" { description += center_hole_note(item.model); }
     #{ configuration: row, parameters: values, properties: #{ part_number: code, description: description, preload: item.preload, accuracy: item.accuracy, protection: item.protection } }
 }
 fn fields(configuration, parameters) {

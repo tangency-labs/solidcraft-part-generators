@@ -398,18 +398,18 @@ note = "pp.183 and 184 end views, size 35: the 15 rail vertices lie within 0.13 
 
 [[row]]
 id = 79
-verdict = "agree"
-note = "No catalog number is claimed and the row is tagged approximate. This covers the 0.007 W inset of the CRGH and CRGL lower side walls. That inset does not match the drawings on the right: pp.183 and 184 draw the right wall flush with W/2 and step in only the left one. The difference is 0.49 mm at size 35, 0.24 mm at size 15 and 0.88 mm at size 65. It is left as it is and recorded in DRAWINGS.md."
+verdict = "disagree"
+note = "Changed in 0.2.0 and not re-read: needs a new independent look. The review found that the 0.007 W inset of the right side wall of CRGH and CRGL, then covered by this row, is not in the drawings. That wall is now flush (row 81), the bottom chamfers are measured (row 80) and the center-row depth of CRGW35 is measured (row 84). Look at: the list of what is still approximate, above all the center-row depth of the other CRGW sizes."
 
 [[row]]
 id = 80
-verdict = "agree"
-note = "Size 35 end views remeasured: CRGH corner 1.507 by 1.507 mm, CRGL 1.497 by 1.497 mm, CRGW 1.81 by 1.81 mm; the CRGW flange underside chamfer reads about 12.5 mm from W/2 against 12.46 mm in the data. All agree with the ratios. The verdict covers these corners only, not the side wall insets in the same file."
+verdict = "disagree"
+note = "Extended in 0.2.0 and not re-read: needs a new independent look at the bottom chamfers of CRGH and CRGL (wing_y_ratio and wing_z_ratio in data/corners.csv, pp.183 and 184). The upper corners and the CRGW flange underside are unchanged; the review agreed with them: CRGH corner 1.507 by 1.507 mm, CRGL 1.497 by 1.497 mm, CRGW 1.81 by 1.81 mm, flange underside about 12.5 mm from W/2 against 12.46 mm in the data."
 
 [[row]]
 id = 81
-verdict = "agree"
-note = "p.185 end view: left wall below the flange stands 0.5 mm inside W/2 and the right wall is flush, as the row says. The verdict covers CRGW only; the CRGH and CRGL side walls are under row 79."
+verdict = "disagree"
+note = "Corrected in 0.2.0 and not re-read: needs a new independent look at both side walls of CRGH and CRGL (pp.183 and 184) and at the statement that no edge of a CRGL block lies at T. The CRGW part is unchanged and was agreed: the left wall below the flange stands 0.5 mm inside W/2 and the right wall is flush."
 
 [[row]]
 id = 82

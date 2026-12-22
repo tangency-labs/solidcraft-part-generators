@@ -327,6 +327,7 @@ value = "CRGL15CA = 6; CRGL20CA, CRGL20HA = 8; CRGL25CA, CRGL25HA, CRGL30CA, CRG
 source = ["S184"]
 page = "184, table 2-10-11 (2)"
 status = "labelled"
+note = "Recorded only: a declared gap. The end view on p.184 has no edge at T: the right side is flush, the left step lies 5 to 5.5 mm below the top at size 35 (T = 12), and the T dimension line is drawn 18 mm long to a point on the plain left wall."
 
 [[dimension]]
 id = 36
@@ -678,30 +679,30 @@ note = "Drawn-only rail section. Channel coordinates offset the principal rail f
 
 [[dimension]]
 id = 79
-item = "end cap, seal outline, grease fitting, lube port and bolt relief diameters, side chamfers, cover strip width, flange center-row hole depth, block gap"
+item = "end cap and its chamfers, seal outline, grease fitting, lube port and bolt relief diameters, cover strip width, center-row hole depth of the CRGW sizes other than 35, block gap"
 value = ""
 source = []
 page = ""
 status = "approximate"
-note = "Not catalog dimensions."
+note = "Not catalog dimensions. The center-row holes of CRGW15 to 30 and 45 to 65 are modeled to depth T; their depth is neither printed nor drawn at their scale."
 
 [[dimension]]
 id = 80
-item = "block upper corner chamfers and flange underside chamfer"
+item = "block upper corner chamfers, bottom chamfers of CRGH and CRGL, and flange underside chamfer"
 value = "data/corners.csv"
 source = ["S183", "S184", "S185"]
 page = "183-185, end views"
 status = "measured"
-note = "Drawn-only axis ratios, not printed dimensions. CRGH15: 0.7286 mm horizontal, 0.7637 mm vertical; CRGL30: 1.2861 mm horizontal, 1.3120 mm vertical; CRGW15: 0.8458 mm horizontal, 0.8998 mm vertical. Scaled per family by printed W and H. Flange underside: 5.8569 mm horizontal, 6.2308 mm vertical at W=47/H=24; bottom remains printed H1=4 despite schematic 3.2499."
+note = "Drawn-only axis ratios, not printed dimensions. CRGH15: 0.7286 mm horizontal, 0.7637 mm vertical; CRGL30: 1.2861 mm horizontal, 1.3120 mm vertical; CRGW15: 0.8458 mm horizontal, 0.8998 mm vertical. Scaled per family by printed W and H. Flange underside: 5.8569 mm horizontal, 6.2308 mm vertical at W=47/H=24; bottom remains printed H1=4 despite schematic 3.2499. Bottom chamfers at size 35: CRGH (33.499879, 6.500731) to (35.0, 8.000848) mm, CRGL (33.499571, 6.500116) to (35.0, 8.000562) mm on the right; the left one starts at the mirrored point and ends at the inset wall, 1.0 by 1.0 mm. Blocks saved before version 0.2.0 keep a 0.007 W chamfer (shape revision 1, README)."
 
 [[dimension]]
 id = 81
-item = "CRGW lower outer side inset ratio"
-value = "0.005 W"
-source = ["S185"]
-page = "185, end view"
+item = "side walls below T: left inset ratio, right wall flush with W/2"
+value = "left CRGH = 0.00714 W; CRGL = 0.00715 W; CRGW = 0.005 W; right = 0"
+source = ["S183", "S184", "S185"]
+page = "183-185, end views"
 status = "measured"
-note = "Left wall reads Y=-49.500222 mm below T against W/2=50 mm in the size-35 drawing. The right wall is drawn flush and uses zero inset. Printed W and T remain exact."
+note = "Size-35 end views. Left wall below the step: CRGH Y=-34.500121, CRGL Y=-34.499494 (W/2=35), CRGW Y=-49.500222 mm (W/2=50). The right wall is drawn flush with W/2 on all three pages, from the bottom chamfer to the top corner, and uses zero inset. Half-stroke uncertainty 0.24 to 0.25 mm. CRGH and CRGL blocks saved before version 0.2.0 keep a 0.007 W right inset, which no page shows (shape revision 1, README). Printed W remains exact."
 
 [[dimension]]
 id = 82
@@ -720,3 +721,12 @@ source = ["S185"]
 page = "185"
 status = "measured"
 note = "Drawn-only: the size-35 horizontal channel roof is Z=31.099900 mm, versus the former modeled Z=30.5. Raise the roof by 0.6 mm at HR=30.2 and scale that rise with HR for other sizes, as for the raceway profile. The flank coordinates and rail stay unchanged."
+
+[[dimension]]
+id = 84
+item = "CRGW35CC and CRGW35HC center-row holes: thread depth, pocket diameter, mm"
+value = "thread depth = 7.8; pocket diameter = 14"
+source = ["S185"]
+page = "185, end view"
+status = "measured"
+note = "Measured from the drawing; not a printed dimension. The hidden thread lines end at Z=40.200161 mm under H=48, where a wider pocket with walls at Y=-7.000234 and 6.999835 mm begins (1.0024 pt/mm; half of the 0.25 pt hidden line is 0.12 mm). The pocket walls are drawn to Z=32.200211 mm, 1.1 mm above the channel roof, and the drawing does not show what closes them; the model opens the pocket into the channel. T = 12 is the step on the side of the block, not the depth of these holes."
