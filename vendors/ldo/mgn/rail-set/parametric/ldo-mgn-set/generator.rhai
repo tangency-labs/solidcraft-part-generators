@@ -17,8 +17,8 @@ fn resolve(fields) {
     let key = size + block;
     let order = fields.options;
     if type_of(order) == "map" { if order.caps == true { refuse("invalid", "the LDO drawings show no bolt caps"); } }
-    if size != "9" && size != "12" { refuse("invalid", series + key + ": LDO publishes drawings for MGN9 and MGN12, C and H carriages only"); }
-    if series == "SLR" && block != "H" { refuse("invalid", "LDO lists its stainless SLR rails with H carriages only"); }
+    if fields.wide == true { refuse("not_modelled", "SLRW" + key + ": LDO's wide SLRW rails are not modeled"); }
+    if size != "9" && size != "12" { refuse("not_modelled", series + key + " is not modeled: this generator is built from LDO's MGN9 and MGN12 drawings"); }
     let preload = "";
     if fields.preload != () { preload = fields.preload.to_string(); }
     let known_preload = preload == "" || preload == "Z0" || preload == "Z1";
@@ -26,13 +26,13 @@ fn resolve(fields) {
     if !known_preload { refuse("invalid", "LDO names preload Z0 or Z1 on SLR rails only; the MGN drawings print one light-clearance preload"); }
     let count = 1;
     if fields.blocks != () { count = fields.blocks; }
-    if count != 1 { refuse("invalid", "LDO lists one carriage per rail (1R)"); }
+    if count != 1 { refuse("invalid", "LDO lists its size 9 and 12 rails with one carriage (1R)"); }
     let length = fields.rail_mm.to_float();
     let maximum = tnum("rails", size, "max_len");
     if length > maximum { refuse("invalid", "this generator builds " + series + size + " rails up to " + maximum.to_int().to_string() + " mm; LDO prints no maximum"); }
     let pitch = tnum("rails", size, "P");
     let end_min = tnum("rails", size, "Es");
-    let holes = floor((length-2*end_min)/pitch)+1;
+    let holes = ((length-2*end_min)/pitch).floor()+1;
     if holes < 1 { refuse("invalid", "the rail must hold at least one mounting hole"); }
     let end_dist = (length-(holes-1)*pitch)/2;
     if tnum("blocks", key, "L") > length { refuse("invalid", "the carriage is longer than the rail"); }
