@@ -1,0 +1,227 @@
+# Positioned text bands use PDF page coordinates (points). The rail thread (p.171) and block length (p.195) tables are not compared here.
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S199"
+page = 199
+row_page = 199
+pdf_page = 202
+key_template = "{model}"
+row_pattern = 'QRH\d\d(?:CA|HA|CC|HC)'
+key_header = "Model No."
+header_y = [225, 233]
+body_y = [0, 224]
+anchors = ["WR", "HR", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+row_filter = { model = ["QRH30CA", "QRH30HA"] }
+[table.header_bands]
+"Model No." = [248, 255]
+"Rail" = [243, 248]
+"MR" = [243, 248]
+"MP" = [243, 248]
+"MY" = [243, 248]
+"Block" = [243, 248]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"nominal_M" = "Mxl"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}x{tap_depth}"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S199"
+page = 199
+row_page = 199
+pdf_page = 202
+key_template = "{model[3]}{model[4]}{model[5]}{model[6]}"
+row_pattern = '\d\d(?:CA|HA|CC|HC)'
+key_header = "Model No."
+header_y = [225, 233]
+body_y = [0, 224]
+anchors = ["WR", "HR", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+row_filter = { model = ["QRH20CA", "QRH25CA", "QRH25HA", "QRH35CA", "QRH35HA", "QRH45CA", "QRH45HA"] }
+[table.header_bands]
+"Model No." = [248, 255]
+"Rail" = [243, 248]
+"MR" = [243, 248]
+"MP" = [243, 248]
+"MY" = [243, 248]
+"Block" = [243, 248]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"nominal_M" = "Mxl"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}x{tap_depth}"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S199"
+page = 199
+row_page = 199
+pdf_page = 202
+key_template = "QRH{size}CA"
+row_pattern = 'QRH\d\dCA'
+key_header = "Model No."
+header_y = [225, 233]
+body_y = [0, 224]
+anchors = ["C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)", "H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "G", "K1", "K2", "T", "H2", "H3", "Block", "Mxl"]
+row_filter = { size = ["30"] }
+[table.header_bands]
+"Model No." = [248, 255]
+"Rail" = [243, 248]
+"MR" = [243, 248]
+"MP" = [243, 248]
+"MY" = [243, 248]
+"Block" = [243, 248]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S199"
+page = 199
+row_page = 199
+pdf_page = 202
+key_template = "{size}CA"
+row_pattern = '\d\dCA'
+key_header = "Model No."
+header_y = [225, 233]
+body_y = [0, 224]
+anchors = ["C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)", "H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "G", "K1", "K2", "T", "H2", "H3", "Block", "Mxl"]
+row_filter = { size = ["20", "25", "35", "45"] }
+[table.header_bands]
+"Model No." = [248, 255]
+"Rail" = [243, 248]
+"MR" = [243, 248]
+"MP" = [243, 248]
+"MY" = [243, 248]
+"Block" = [243, 248]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S200"
+page = 200
+row_page = 200
+pdf_page = 203
+key_template = "{model}"
+row_pattern = 'QRL\d\d(?:CA|HA|CC|HC)'
+key_header = "Model No."
+header_y = [225, 233]
+body_y = [0, 224]
+anchors = ["WR", "HR", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+row_filter = { model = ["QRL20CA", "QRL25CA", "QRL25HA", "QRL30CA", "QRL30HA", "QRL35CA", "QRL35HA", "QRL45CA", "QRL45HA"] }
+[table.header_bands]
+"Model No." = [248, 255]
+"Rail" = [243, 248]
+"MR" = [243, 248]
+"MP" = [243, 248]
+"MY" = [243, 248]
+"Block" = [243, 248]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"nominal_M" = "Mxl"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}x{tap_depth}"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S201"
+page = 201
+row_page = 201
+pdf_page = 204
+key_template = "{model}"
+row_pattern = 'QRW\d\d(?:CA|HA|CC|HC)'
+key_header = "Model No."
+header_y = [225, 233]
+body_y = [0, 224]
+anchors = ["WR", "HR", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+row_filter = { model = ["QRW20CC", "QRW25CC", "QRW25HC", "QRW30CC", "QRW30HC", "QRW35CC", "QRW35HC", "QRW45CC", "QRW45HC"] }
+[table.header_bands]
+"Model No." = [248, 255]
+"Rail" = [243, 248]
+"MR" = [243, 248]
+"MP" = [243, 248]
+"MY" = [243, 248]
+"Block" = [243, 248]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"C1" = "C1"
+"T1" = "T1"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"nominal_M" = "M"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}"

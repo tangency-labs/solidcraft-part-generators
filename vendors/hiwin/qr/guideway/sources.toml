@@ -1,0 +1,713 @@
+[meta]
+clean_room = "Dimensions read from the public HIWIN catalog pages listed here. No vendor CAD, drawings or photos are included or compared against."
+
+[[source]]
+id = "S165"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), rail pitch, end distance and maximum length (RG rails)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+pages = "165; PDF page index 167"
+
+[[source]]
+id = "S166"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), rail section drawing (RG rails)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+pages = "166; PDF page index 168"
+
+[[source]]
+id = "S171"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), bottom-mounted rail thread"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+pages = "171; PDF page index 173"
+
+[[source]]
+id = "S189"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), QR model numbers; QR and RG share the rails"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+pages = "189; PDF page index 191"
+
+[[source]]
+id = "S190"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), QR block types and rail length range"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+pages = "190; PDF page index 192"
+
+[[source]]
+id = "S195"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), QR dust protection codes and block lengths"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+pages = "195; PDF page index 197"
+
+[[source]]
+id = "S199"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), QRH dimensions"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+pages = "199; PDF page index 201"
+
+[[source]]
+id = "S200"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), QRL dimensions"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+pages = "200; PDF page index 202"
+
+[[source]]
+id = "S201"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), QRW dimensions"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+pages = "201; PDF page index 203"
+
+[[dimension]]
+id = 1
+item = "Model number fields: block type H/L/W, size, load C/H, mounting A/C, block count, R or T rail, length, preload, accuracy, ZZ, DD, KK"
+value = ""
+source = ["S189"]
+page = "189"
+status = "labelled"
+
+[[dimension]]
+id = 2
+item = "QR blocks run on the RG rails"
+value = ""
+source = ["S189"]
+page = "189"
+status = "labelled"
+
+[[dimension]]
+id = 3
+item = "QRH H"
+value = "QRH20CA = 34; QRH25CA = 40; QRH25HA = 40; QRH30CA = 45; QRH30HA = 45; QRH35CA = 55; QRH35HA = 55; QRH45CA = 70; QRH45HA = 70"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 4
+item = "QRH H1"
+value = "QRH20CA = 5; QRH25CA = 5.5; QRH25HA = 5.5; QRH30CA = 6; QRH30HA = 6; QRH35CA = 6.5; QRH35HA = 6.5; QRH45CA = 8; QRH45HA = 8"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 5
+item = "QRH N"
+value = "QRH20CA = 12; QRH25CA = 12.5; QRH25HA = 12.5; QRH30CA = 16; QRH30HA = 16; QRH35CA = 18; QRH35HA = 18; QRH45CA = 20.5; QRH45HA = 20.5"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 6
+item = "QRH W"
+value = "QRH20CA = 44; QRH25CA = 48; QRH25HA = 48; QRH30CA = 60; QRH30HA = 60; QRH35CA = 70; QRH35HA = 70; QRH45CA = 86; QRH45HA = 86"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 7
+item = "QRH B"
+value = "QRH20CA = 32; QRH25CA = 35; QRH25HA = 35; QRH30CA = 40; QRH30HA = 40; QRH35CA = 50; QRH35HA = 50; QRH45CA = 60; QRH45HA = 60"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 8
+item = "QRH B1"
+value = "QRH20CA = 6; QRH25CA = 6.5; QRH25HA = 6.5; QRH30CA = 10; QRH30HA = 10; QRH35CA = 10; QRH35HA = 10; QRH45CA = 13; QRH45HA = 13"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 9
+item = "QRH C"
+value = "QRH20CA = 36; QRH25CA = 35; QRH25HA = 50; QRH30CA = 40; QRH30HA = 60; QRH35CA = 50; QRH35HA = 72; QRH45CA = 60; QRH45HA = 80"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 10
+item = "QRH L1"
+value = "QRH20CA = 57.5; QRH25CA = 66; QRH25HA = 81; QRH30CA = 71; QRH30HA = 93; QRH35CA = 79; QRH35HA = 106.5; QRH45CA = 106; QRH45HA = 139.8"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 11
+item = "QRH L"
+value = "QRH20CA = 86; QRH25CA = 97.9; QRH25HA = 112.9; QRH30CA = 109.8; QRH30HA = 131.8; QRH35CA = 124; QRH35HA = 151.5; QRH45CA = 153.2; QRH45HA = 187"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 12
+item = "QRH G"
+value = "QRH20CA = 5.3; QRH25CA = 12; QRH25HA = 12; QRH30CA = 12; QRH30HA = 12; QRH35CA = 12; QRH35HA = 12; QRH45CA = 12.9; QRH45HA = 12.9"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 13
+item = "QRH K1"
+value = "QRH20CA = 15.8; QRH25CA = 20.75; QRH25HA = 21.5; QRH30CA = 23.5; QRH30HA = 24.5; QRH35CA = 22.5; QRH35HA = 25.25; QRH45CA = 31; QRH45HA = 37.9"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 14
+item = "QRH K2"
+value = "QRH20CA = 6; QRH25CA = 7.25; QRH25HA = 7.25; QRH30CA = 8; QRH30HA = 8; QRH35CA = 10; QRH35HA = 10; QRH45CA = 10; QRH45HA = 10"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 15
+item = "QRH T"
+value = "QRH20CA = 8; QRH25CA = 9.5; QRH25HA = 9.5; QRH30CA = 9.5; QRH30HA = 9.5; QRH35CA = 12; QRH35HA = 12; QRH45CA = 16; QRH45HA = 16"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 16
+item = "QRH H2"
+value = "QRH20CA = 8.3; QRH25CA = 10.2; QRH25HA = 10.2; QRH30CA = 9.5; QRH30HA = 9.5; QRH35CA = 16; QRH35HA = 16; QRH45CA = 20; QRH45HA = 20"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 17
+item = "QRH H3"
+value = "QRH20CA = 8.3; QRH25CA = 10; QRH25HA = 10; QRH30CA = 10.3; QRH30HA = 10.3; QRH35CA = 19.6; QRH35HA = 19.6; QRH45CA = 24; QRH45HA = 24"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 18
+item = "QRH nominal_M"
+value = "QRH20CA = 5; QRH25CA = 6; QRH25HA = 6; QRH30CA = 8; QRH30HA = 8; QRH35CA = 8; QRH35HA = 8; QRH45CA = 10; QRH45HA = 10"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 19
+item = "QRH tap_depth"
+value = "QRH20CA = 8; QRH25CA = 8; QRH25HA = 8; QRH30CA = 10; QRH30HA = 10; QRH35CA = 12; QRH35HA = 12; QRH45CA = 17; QRH45HA = 17"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 20
+item = "QRH block_kg"
+value = "QRH20CA = 0.40; QRH25CA = 0.60; QRH25HA = 0.74; QRH30CA = 0.89; QRH30HA = 1.15; QRH35CA = 1.56; QRH35HA = 2.04; QRH45CA = 3.16; QRH45HA = 4.10"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 21
+item = "QRL H"
+value = "QRL20CA = 30; QRL25CA = 36; QRL25HA = 36; QRL30CA = 42; QRL30HA = 42; QRL35CA = 48; QRL35HA = 48; QRL45CA = 60; QRL45HA = 60"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 22
+item = "QRL H1"
+value = "QRL20CA = 5; QRL25CA = 5.5; QRL25HA = 5.5; QRL30CA = 6; QRL30HA = 6; QRL35CA = 6.5; QRL35HA = 6.5; QRL45CA = 8; QRL45HA = 8"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 23
+item = "QRL N"
+value = "QRL20CA = 12; QRL25CA = 12.5; QRL25HA = 12.5; QRL30CA = 16; QRL30HA = 16; QRL35CA = 18; QRL35HA = 18; QRL45CA = 20.5; QRL45HA = 20.5"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 24
+item = "QRL W"
+value = "QRL20CA = 44; QRL25CA = 48; QRL25HA = 48; QRL30CA = 60; QRL30HA = 60; QRL35CA = 70; QRL35HA = 70; QRL45CA = 86; QRL45HA = 86"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 25
+item = "QRL B"
+value = "QRL20CA = 32; QRL25CA = 35; QRL25HA = 35; QRL30CA = 40; QRL30HA = 40; QRL35CA = 50; QRL35HA = 50; QRL45CA = 60; QRL45HA = 60"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 26
+item = "QRL B1"
+value = "QRL20CA = 6; QRL25CA = 6.5; QRL25HA = 6.5; QRL30CA = 10; QRL30HA = 10; QRL35CA = 10; QRL35HA = 10; QRL45CA = 13; QRL45HA = 13"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 27
+item = "QRL C"
+value = "QRL20CA = 36; QRL25CA = 35; QRL25HA = 50; QRL30CA = 40; QRL30HA = 60; QRL35CA = 50; QRL35HA = 72; QRL45CA = 60; QRL45HA = 80"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 28
+item = "QRL L1"
+value = "QRL20CA = 57.5; QRL25CA = 66; QRL25HA = 81; QRL30CA = 71; QRL30HA = 93; QRL35CA = 79; QRL35HA = 106.5; QRL45CA = 106; QRL45HA = 139.8"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 29
+item = "QRL L"
+value = "QRL20CA = 86; QRL25CA = 97.9; QRL25HA = 112.9; QRL30CA = 109.8; QRL30HA = 131.8; QRL35CA = 124; QRL35HA = 151.5; QRL45CA = 153.2; QRL45HA = 187"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 30
+item = "QRL G"
+value = "QRL20CA = 5.3; QRL25CA = 12; QRL25HA = 12; QRL30CA = 12; QRL30HA = 12; QRL35CA = 12; QRL35HA = 12; QRL45CA = 12.9; QRL45HA = 12.9"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 31
+item = "QRL K1"
+value = "QRL20CA = 15.8; QRL25CA = 20.75; QRL25HA = 21.5; QRL30CA = 23.5; QRL30HA = 24.5; QRL35CA = 22.5; QRL35HA = 25.25; QRL45CA = 31; QRL45HA = 37.9"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 32
+item = "QRL K2"
+value = "QRL20CA = 6; QRL25CA = 7.25; QRL25HA = 7.25; QRL30CA = 8; QRL30HA = 8; QRL35CA = 10; QRL35HA = 10; QRL45CA = 10; QRL45HA = 10"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 33
+item = "QRL T"
+value = "QRL20CA = 8; QRL25CA = 9.5; QRL25HA = 9.5; QRL30CA = 9.5; QRL30HA = 9.5; QRL35CA = 12; QRL35HA = 12; QRL45CA = 16; QRL45HA = 16"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 34
+item = "QRL H2"
+value = "QRL20CA = 4.3; QRL25CA = 6.2; QRL25HA = 6.2; QRL30CA = 6.5; QRL30HA = 6.5; QRL35CA = 9; QRL35HA = 9; QRL45CA = 10; QRL45HA = 10"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 35
+item = "QRL H3"
+value = "QRL20CA = 4.3; QRL25CA = 6; QRL25HA = 6; QRL30CA = 7.3; QRL30HA = 7.3; QRL35CA = 12.6; QRL35HA = 12.6; QRL45CA = 14; QRL45HA = 14"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 36
+item = "QRL nominal_M"
+value = "QRL20CA = 5; QRL25CA = 6; QRL25HA = 6; QRL30CA = 8; QRL30HA = 8; QRL35CA = 8; QRL35HA = 8; QRL45CA = 10; QRL45HA = 10"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 37
+item = "QRL tap_depth"
+value = "QRL20CA = 6; QRL25CA = 8; QRL25HA = 8; QRL30CA = 10; QRL30HA = 10; QRL35CA = 12; QRL35HA = 12; QRL45CA = 17; QRL45HA = 17"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 38
+item = "QRL block_kg"
+value = "QRL20CA = 0.32; QRL25CA = 0.50; QRL25HA = 0.62; QRL30CA = 0.79; QRL30HA = 1.02; QRL35CA = 1.26; QRL35HA = 1.63; QRL45CA = 2.45; QRL45HA = 3.17"
+source = ["S200"]
+page = "200"
+status = "labelled"
+
+[[dimension]]
+id = 39
+item = "QRW H"
+value = "QRW20CC = 30; QRW25CC = 36; QRW25HC = 36; QRW30CC = 42; QRW30HC = 42; QRW35CC = 48; QRW35HC = 48; QRW45CC = 60; QRW45HC = 60"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 40
+item = "QRW H1"
+value = "QRW20CC = 5; QRW25CC = 5.5; QRW25HC = 5.5; QRW30CC = 6; QRW30HC = 6; QRW35CC = 6.5; QRW35HC = 6.5; QRW45CC = 8; QRW45HC = 8"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 41
+item = "QRW N"
+value = "QRW20CC = 21.5; QRW25CC = 23.5; QRW25HC = 23.5; QRW30CC = 31; QRW30HC = 31; QRW35CC = 33; QRW35HC = 33; QRW45CC = 37.5; QRW45HC = 37.5"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 42
+item = "QRW W"
+value = "QRW20CC = 63; QRW25CC = 70; QRW25HC = 70; QRW30CC = 90; QRW30HC = 90; QRW35CC = 100; QRW35HC = 100; QRW45CC = 120; QRW45HC = 120"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 43
+item = "QRW B"
+value = "QRW20CC = 53; QRW25CC = 57; QRW25HC = 57; QRW30CC = 72; QRW30HC = 72; QRW35CC = 82; QRW35HC = 82; QRW45CC = 100; QRW45HC = 100"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 44
+item = "QRW B1"
+value = "QRW20CC = 5; QRW25CC = 6.5; QRW25HC = 6.5; QRW30CC = 9; QRW30HC = 9; QRW35CC = 9; QRW35HC = 9; QRW45CC = 10; QRW45HC = 10"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 45
+item = "QRW C"
+value = "QRW20CC = 40; QRW25CC = 45; QRW25HC = 45; QRW30CC = 52; QRW30HC = 52; QRW35CC = 62; QRW35HC = 62; QRW45CC = 80; QRW45HC = 80"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 46
+item = "QRW C1"
+value = "QRW20CC = 35; QRW25CC = 40; QRW25HC = 40; QRW30CC = 44; QRW30HC = 44; QRW35CC = 52; QRW35HC = 52; QRW45CC = 60; QRW45HC = 60"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 47
+item = "QRW L1"
+value = "QRW20CC = 57.5; QRW25CC = 66; QRW25HC = 81; QRW30CC = 71; QRW30HC = 93; QRW35CC = 79; QRW35HC = 106.5; QRW45CC = 106; QRW45HC = 139.8"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 48
+item = "QRW L"
+value = "QRW20CC = 86; QRW25CC = 97.9; QRW25HC = 112.9; QRW30CC = 109.8; QRW30HC = 131.8; QRW35CC = 124; QRW35HC = 151.5; QRW45CC = 153.2; QRW45HC = 187"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 49
+item = "QRW G"
+value = "QRW20CC = 5.3; QRW25CC = 12; QRW25HC = 12; QRW30CC = 12; QRW30HC = 12; QRW35CC = 12; QRW35HC = 12; QRW45CC = 12.9; QRW45HC = 12.9"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 50
+item = "QRW K1"
+value = "QRW20CC = 13.8; QRW25CC = 15.75; QRW25HC = 24; QRW30CC = 17.5; QRW30HC = 28.5; QRW35CC = 16.5; QRW35HC = 30.25; QRW45CC = 21; QRW45HC = 37.9"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 51
+item = "QRW K2"
+value = "QRW20CC = 6; QRW25CC = 7.25; QRW25HC = 7.25; QRW30CC = 8; QRW30HC = 8; QRW35CC = 10; QRW35HC = 10; QRW45CC = 10; QRW45HC = 10"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 52
+item = "QRW T"
+value = "QRW20CC = 8; QRW25CC = 9.5; QRW25HC = 9.5; QRW30CC = 9.5; QRW30HC = 9.5; QRW35CC = 12; QRW35HC = 12; QRW45CC = 14; QRW45HC = 14"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 53
+item = "QRW T1"
+value = "QRW20CC = 10; QRW25CC = 10; QRW25HC = 10; QRW30CC = 10; QRW30HC = 10; QRW35CC = 13; QRW35HC = 13; QRW45CC = 15; QRW45HC = 15"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 54
+item = "QRW H2"
+value = "QRW20CC = 4.3; QRW25CC = 6.2; QRW25HC = 6.2; QRW30CC = 6.5; QRW30HC = 6.5; QRW35CC = 9; QRW35HC = 9; QRW45CC = 10; QRW45HC = 10"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 55
+item = "QRW H3"
+value = "QRW20CC = 4.3; QRW25CC = 6; QRW25HC = 6; QRW30CC = 7.3; QRW30HC = 7.3; QRW35CC = 12.6; QRW35HC = 12.6; QRW45CC = 14; QRW45HC = 14"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 56
+item = "QRW nominal_M"
+value = "QRW20CC = 6; QRW25CC = 8; QRW25HC = 8; QRW30CC = 10; QRW30HC = 10; QRW35CC = 10; QRW35HC = 10; QRW45CC = 12; QRW45HC = 12"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 57
+item = "QRW block_kg"
+value = "QRW20CC = 0.47; QRW25CC = 0.71; QRW25HC = 0.90; QRW30CC = 1.15; QRW30HC = 1.51; QRW35CC = 1.74; QRW35HC = 2.38; QRW45CC = 3.41; QRW45HC = 4.54"
+source = ["S201"]
+page = "201"
+status = "labelled"
+
+[[dimension]]
+id = 58
+item = "rail WR"
+value = "size 20 = 20; size 25 = 23; size 30 = 28; size 35 = 34; size 45 = 45"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 59
+item = "rail HR"
+value = "size 20 = 21; size 25 = 23.6; size 30 = 28; size 35 = 30.2; size 45 = 38"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 60
+item = "rail D"
+value = "size 20 = 9.5; size 25 = 11; size 30 = 14; size 35 = 14; size 45 = 20"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 61
+item = "rail h"
+value = "size 20 = 8.5; size 25 = 9; size 30 = 12; size 35 = 12; size 45 = 17"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 62
+item = "rail d"
+value = "size 20 = 6; size 25 = 7; size 30 = 9; size 35 = 9; size 45 = 14"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 63
+item = "rail P"
+value = "size 20 = 30; size 25 = 30; size 30 = 40; size 35 = 40; size 45 = 52.5"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 64
+item = "rail E"
+value = "size 20 = 20; size 25 = 20; size 30 = 20; size 35 = 20; size 45 = 22.5"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 65
+item = "rail rail_kg_m"
+value = "size 20 = 2.76; size 25 = 3.08; size 30 = 4.41; size 35 = 6.06; size 45 = 9.97"
+source = ["S199"]
+page = "199"
+status = "labelled"
+
+[[dimension]]
+id = 66
+item = "bottom-mounted rail thread"
+value = "size 20 = 6; size 25 = 6; size 30 = 8; size 35 = 8; size 45 = 12"
+source = ["S171"]
+page = "171"
+status = "labelled"
+
+[[dimension]]
+id = 67
+item = "bottom-mounted rail thread_depth"
+value = "size 20 = 10; size 25 = 12; size 30 = 15; size 35 = 17; size 45 = 24"
+source = ["S171"]
+page = "171"
+status = "labelled"
+
+[[dimension]]
+id = 68
+item = "block length L"
+value = "QR20C = 86; QR25C = 97.9; QR25H = 112.9; QR30C = 109.8; QR30H = 131.8; QR35C = 124; QR35H = 151.5; QR45C = 153.2; QR45H = 187"
+source = ["S195"]
+page = "195"
+status = "labelled"
+note = "L is the value of pp.199-201; table 2-11-18 prints 97.7 for QR25C SS against 97.9 there"
+
+[[dimension]]
+id = 69
+item = "block length L_ZZ"
+value = "QR20C = 88; QR25C = 99.9; QR25H = 114.9; QR30C = 112.8; QR30H = 134.8; QR35C = 127; QR35H = 154.5; QR45C = 156.2; QR45H = 190"
+source = ["S195"]
+page = "195"
+status = "labelled"
+
+[[dimension]]
+id = 70
+item = "block length L_DD"
+value = "QR20C = 90.4; QR25C = 102.3; QR25H = 117.3; QR30C = 114.6; QR30H = 136.6; QR35C = 129; QR35H = 156.5; QR45C = 160.4; QR45H = 194.2"
+source = ["S195"]
+page = "195"
+status = "labelled"
+
+[[dimension]]
+id = 71
+item = "block length L_KK"
+value = "QR20C = 92.4; QR25C = 104.3; QR25H = 119.3; QR30C = 117.6; QR30H = 139.6; QR35C = 132; QR35H = 159.5; QR45C = 163.4; QR45H = 197.2"
+source = ["S195"]
+page = "195"
+status = "labelled"
+
+[[dimension]]
+id = 72
+item = "rail length rule 2E + (n - 1)P, maximum 4000 mm"
+value = "4000"
+source = ["S165"]
+page = "165"
+status = "labelled"
+
+[[dimension]]
+id = 73
+item = "rail length range"
+value = "100 to 4000 mm"
+source = ["S190"]
+page = "190"
+status = "labelled"
+
+[[dimension]]
+id = 74
+item = "rail section, scaled with WR and HR"
+value = "data/profile.csv"
+source = ["S166"]
+page = "166"
+status = "measured"
+note = "the drawing is not dimensioned"
+
+[[dimension]]
+id = 75
+item = "QRH side step set-in, chamfers, top grooves and flange chamfer, as shares of W and H"
+value = "data/shape.csv"
+source = ["S199"]
+page = "199"
+status = "measured"
+note = "end view; not printed"
+
+[[dimension]]
+id = 76
+item = "QRL side step set-in, chamfers, top grooves and flange chamfer, as shares of W and H"
+value = "data/shape.csv"
+source = ["S200"]
+page = "200"
+status = "measured"
+note = "end view; not printed"
+
+[[dimension]]
+id = 77
+item = "QRW side step set-in, chamfers, top grooves and flange chamfer, as shares of W and H"
+value = "data/shape.csv"
+source = ["S201"]
+page = "201"
+status = "measured"
+note = "end view; not printed"
+
+[[dimension]]
+id = 78
+item = "QRW center-row thread depth and pocket diameter"
+value = "0.12 H (rounded down to 0.1 mm); 1.4 M"
+source = ["S201"]
+page = "201"
+status = "measured"
+note = "no depth is printed; the shallower reading of the end view"
+
+[[dimension]]
+id = 79
+item = "end cap width as a share of the square block W"
+value = "0.9914"
+source = ["S199"]
+page = "199"
+status = "measured"
+note = "appearance"
+
+[[dimension]]
+id = 80
+item = "end cap top as a share of the flange block H"
+value = "0.9833"
+source = ["S201"]
+page = "201"
+status = "measured"
+note = "appearance"

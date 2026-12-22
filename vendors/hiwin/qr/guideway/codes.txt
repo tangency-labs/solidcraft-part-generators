@@ -1,0 +1,87 @@
+# One block of every tabulated model, sets covering each block shape, block count, dust protection, rail mounting and rail size,
+# then refusals. The offline tests check every model.
+
+QRH20CAZAP
+QRH25CAZ0H
+QRH25HAZAP+DD
+QRH30CAZ0H+ZZ
+QRH30HAZAP+KK
+QRH35CAZ0P
+QRH35HAZAP
+QRH45CAZ0H
+QRH45HAZAP+DD
+QRL20CAZ0H+ZZ
+QRL25CAZAP+KK
+QRL25HAZ0P
+QRL30CAZAP
+QRL30HAZ0H
+QRL35CAZAP+DD
+QRL35HAZ0H+ZZ
+QRL45CAZAP+KK
+QRL45HAZ0P
+QRW20CCZAP
+QRW25CCZ0H
+QRW25HCZAP+DD
+QRW30CCZ0H+ZZ
+QRW30HCZAP+KK
+QRW35CCZ0P
+QRW35HCZAP
+QRW45CCZ0H
+QRW45HCZAP+DD
+
+QRH25CA1T100ZAP
+QRH20CA1R100Z0H+ZZ
+QRL30HA1R160ZBSPIII+DD
+QRH35HA1T160Z0H+KK
+QRL45CA2R360ZAUP
+QRL20CA2R190ZBH+ZZ
+QRH45HA2T465ZAP+DD
+QRL25HA2R280Z0H+KK
+QRH25CA3R340ZBSPIII
+QRH20CA3T310Z0H+ZZ
+QRL30HA3R480ZAUP+DD
+QRH35HA3R520ZBH+KK
+QRL45CA4T675ZAP
+QRL20CA4R400Z0H+ZZ
+QRH45HA4R885ZBSPIII+DD
+QRL25HA4T550Z0H+KK
+QRW45HC1R255ZAUP
+QRW25CC1R100ZBH+ZZ
+QRW35CC1T160ZAP+DD
+QRW30HC1R160Z0H+KK
+QRW20CC2R190ZBSPIII
+QRW45HC2T465Z0H+ZZ
+QRW25CC2R250ZAUP+DD
+QRW35CC2R320ZBH+KK
+QRW30HC3T440ZAP
+QRW20CC3R310Z0H+ZZ
+QRW45HC3R675ZBSPIII+DD
+QRW25CC3T370Z0H+KK
+QRW35CC4R560ZAUP
+QRW30HC4R600ZBH+ZZ
+QRW20CC4T400ZAP+DD
+QRW45HC4R885Z0H+KK
+QRH25CA2R1600ZAPII+DD
+QRH20CA1R100Z0H
+QRH45CA1R3930Z0H
+
+!QRQ20CAZAP  # p.189: a QR code starts with QRH, QRL or QRW, then the size
+!QRH15CAZAP  # p.189: size must be 20, 25, 30, 35 or 45
+!QRH20HAZAP  # pp.199-201: QRH20HA is not tabulated; the catalog lists QRH20CA
+!QRW20CAZAP  # pp.199-201: QRW20CA is not tabulated; the catalog lists QRW20CC
+!QRH20CCZAP  # pp.199-201: QRH20CC is not tabulated; the catalog lists QRH20CA
+!QRH25CAEZAP  # p.189: an E special block has no standard dimensions; it is not modeled
+!QRH25CAZAC  # p.189: accuracy must be H or P (SP and UP on matched sets only)
+!QRH25CAZBP  # p.189: ZB preload is for matched sets only; a block on its own is Z0 or ZA
+!QRH25CAZASP  # p.189: SP and UP accuracy are for matched sets only; a block on its own is H or P
+!QRH25CAZAP+CS  # p.189: a code ends after the accuracy (and rail count), or with +ZZ, +DD or +KK
+!QRH25CAZAP+E2  # p.189: the E2 self-lubricant module changes the block and is not modeled
+!QRH25CAZAP+RC  # p.189: the reinforced cap RC has no printed dimensions; it is not modeled
+!QRH25CA2R220EZAP  # p.189: an E special rail has no standard dimensions; it is not modeled
+!QRH20CA1R150Z0H  # p.165: an RGR20 rail is 2 x 20 + (n - 1) x 30 mm long with two or more holes, 100 to 4000 mm; 150 is not. Write QRH20CA1R160Z0H
+!QRH20CA1R70Z0H  # p.165: an RGR20 rail is 2 x 20 + (n - 1) x 30 mm long with two or more holes, 100 to 4000 mm; 70 is not. Write QRH20CA1R100Z0H
+!QRH45CA1R100Z0H  # p.165: an RGR45 rail is 2 x 22.5 + (n - 1) x 52.5 mm long with two or more holes, 100 to 4000 mm; 100 is not. Write QRH45CA1R255Z0H
+!QRH20CA1R4020Z0H  # p.165: an RGR20 rail is 2 x 20 + (n - 1) x 30 mm long with two or more holes, 100 to 4000 mm; 4020 is not. Write QRH20CA1R4000Z0H
+!QRH25CA5R1600ZAP  # p.189: assemblies are modeled with 1 to 4 blocks per rail
+!QRH25CA4R220ZAP  # p.195: 4 blocks of 97.9 mm with a G + 5 mm running gap need 442.6 mm; the rail is 220 mm. Write QRH25CA4R460ZAP
+!QRH25CA2R1600ZAPI  # p.189: a single rail has no numeral, as in the other HIWIN series: leave out the I
