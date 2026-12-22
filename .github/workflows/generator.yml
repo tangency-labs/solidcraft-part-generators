@@ -194,6 +194,15 @@ jobs:
           for code in SCSGT6-10 SCSGT40-18; do
             tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-three --old-ref "$SCS_012" --code "$code" --new-shape
           done
+      - name: HFS 0.20.0 tapped bars keep their body when the right thread's start point moves to 2100 mm
+        env: { HFS_0200: fdda4d3ebc25f0bb67e6829d9f2f87a52dda9c9d }   # misumi.hfs.extrusion/v0.20.0
+        run: |
+          for code in HFS5-2020-1000-TPW HFS5-2020-4000-TPW HFS5-4040-2100-TPW; do
+            tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-extrusion --old-ref "$HFS_0200" --code "$code"
+          done
+          for code in HFS6-3030-1500-TPW HFS8-4040-4000-LTP-RTP EFS6-30300-2100-RTP; do
+            tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-other-shapes --old-ref "$HFS_0200" --code "$code"
+          done
       - name: HIWIN EG parts saved before the shape correction keep their shape and new input gets the corrected one
         env: { EG_011: 005a1eab39d2d9f3613f10f4ecf815a7961462d1 }   # hiwin.eg.guideway/v0.1.1
         run: |
