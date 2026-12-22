@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
 
 ## Ordering codes
 
@@ -569,32 +569,32 @@ Sources hash: `sha256:0a7c594f9d7abcc6625cf7fb01f9ce4bc14756ec54a85cb790419c1ff5
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.67.1: 3671 of 3671 dimension rows match, over 21 codes.
+   - SolidCraft 0.69.1: 3671 of 3671 dimension rows match, over 21 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `QWH17CAZAC` | - | 41/41 | `checks/0.67.1/QWH17CAZAC.txt` |
-   | `QWH21CAZ0H` | - | 43/43 | `checks/0.67.1/QWH21CAZ0H.txt` |
-   | `QWH27CAZAP` | - | 52/52 | `checks/0.67.1/QWH27CAZAP.txt` |
-   | `QWH35CAZAC` | - | 52/52 | `checks/0.67.1/QWH35CAZAC.txt` |
-   | `QWW17CCZAC` | - | 39/39 | `checks/0.67.1/QWW17CCZAC.txt` |
-   | `QWW21CCZ0H` | - | 48/48 | `checks/0.67.1/QWW21CCZ0H.txt` |
-   | `QWW27CCZAP` | - | 48/48 | `checks/0.67.1/QWW27CCZAP.txt` |
-   | `QWW35CCZAC` | - | 48/48 | `checks/0.67.1/QWW35CCZAC.txt` |
-   | `QWH27CAZAC+ZZ` | - | 52/52 | `checks/0.67.1/QWH27CAZAC_ZZ.txt` |
-   | `QWW21CCZAH+DD` | - | 48/48 | `checks/0.67.1/QWW21CCZAH_DD.txt` |
-   | `QWH35CAZ0C+KK` | - | 52/52 | `checks/0.67.1/QWH35CAZ0C_KK.txt` |
-   | `QWH17CA2R310ZAC` | - | 255/255 | `checks/0.67.1/QWH17CA2R310ZAC.txt` |
-   | `QWH21CA2R380ZAH` | - | 259/259 | `checks/0.67.1/QWH21CA2R380ZAH.txt` |
-   | `QWH27CA2R460Z0P` | - | 277/277 | `checks/0.67.1/QWH27CA2R460Z0P.txt` |
-   | `QWH35CA2R760ZBSP` | - | 315/315 | `checks/0.67.1/QWH35CA2R760ZBSP.txt` |
-   | `QWW17CC1R190ZAC` | - | 149/149 | `checks/0.67.1/QWW17CC1R190ZAC.txt` |
-   | `QWW21CC2R380ZAUP` | - | 269/269 | `checks/0.67.1/QWW21CC2R380ZAUP.txt` |
-   | `QWW27CC2R460ZAP` | - | 269/269 | `checks/0.67.1/QWW27CC2R460ZAP.txt` |
-   | `QWW35CC2R760ZAC` | - | 307/307 | `checks/0.67.1/QWW35CC2R760ZAC.txt` |
-   | `QWW27CC2R1600ZAPII+KK+RC` | - | 630/630 | `checks/0.67.1/QWW27CC2R1600ZAPII_KK_RC.txt` |
-   | `QWW35CC3R1000Z0H+ZZ` | - | 418/418 | `checks/0.67.1/QWW35CC3R1000Z0H_ZZ.txt` |
+   | `QWH17CAZAC` | - | 41/41 | `checks/0.69.1/QWH17CAZAC.txt` |
+   | `QWH21CAZ0H` | - | 43/43 | `checks/0.69.1/QWH21CAZ0H.txt` |
+   | `QWH27CAZAP` | - | 52/52 | `checks/0.69.1/QWH27CAZAP.txt` |
+   | `QWH35CAZAC` | - | 52/52 | `checks/0.69.1/QWH35CAZAC.txt` |
+   | `QWW17CCZAC` | - | 39/39 | `checks/0.69.1/QWW17CCZAC.txt` |
+   | `QWW21CCZ0H` | - | 48/48 | `checks/0.69.1/QWW21CCZ0H.txt` |
+   | `QWW27CCZAP` | - | 48/48 | `checks/0.69.1/QWW27CCZAP.txt` |
+   | `QWW35CCZAC` | - | 48/48 | `checks/0.69.1/QWW35CCZAC.txt` |
+   | `QWH27CAZAC+ZZ` | - | 52/52 | `checks/0.69.1/QWH27CAZAC_ZZ.txt` |
+   | `QWW21CCZAH+DD` | - | 48/48 | `checks/0.69.1/QWW21CCZAH_DD.txt` |
+   | `QWH35CAZ0C+KK` | - | 52/52 | `checks/0.69.1/QWH35CAZ0C_KK.txt` |
+   | `QWH17CA2R310ZAC` | - | 255/255 | `checks/0.69.1/QWH17CA2R310ZAC.txt` |
+   | `QWH21CA2R380ZAH` | - | 259/259 | `checks/0.69.1/QWH21CA2R380ZAH.txt` |
+   | `QWH27CA2R460Z0P` | - | 277/277 | `checks/0.69.1/QWH27CA2R460Z0P.txt` |
+   | `QWH35CA2R760ZBSP` | - | 315/315 | `checks/0.69.1/QWH35CA2R760ZBSP.txt` |
+   | `QWW17CC1R190ZAC` | - | 149/149 | `checks/0.69.1/QWW17CC1R190ZAC.txt` |
+   | `QWW21CC2R380ZAUP` | - | 269/269 | `checks/0.69.1/QWW21CC2R380ZAUP.txt` |
+   | `QWW27CC2R460ZAP` | - | 269/269 | `checks/0.69.1/QWW27CC2R460ZAP.txt` |
+   | `QWW35CC2R760ZAC` | - | 307/307 | `checks/0.69.1/QWW35CC2R760ZAC.txt` |
+   | `QWW27CC2R1600ZAPII+KK+RC` | - | 630/630 | `checks/0.69.1/QWW27CC2R1600ZAPII_KK_RC.txt` |
+   | `QWW35CC3R1000Z0H+ZZ` | - | 418/418 | `checks/0.69.1/QWW35CC3R1000Z0H_ZZ.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
 
