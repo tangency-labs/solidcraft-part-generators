@@ -9,6 +9,6 @@ body_top_w,0.779,x W/2,S104,104,measured,flange block body half width under the 
 body_bot_w,0.675,x W/2,S104,104,measured,flange block body half width at the bottom; size 25 end view
 nipple_ratio,0.261,x WR,S103,103,measured,grease nipple diameter; size 25 end view
 side_port_d,1.5,mm,S103,103,measured,side lubrication port diameter; appearance only
-port_depth,1,mm,S103,103,measured,top lubrication port depth; appearance only
-pocket_ratio,1.5,x hole,S104,104,measured,underside relief diameter below a flange hole; appearance only
-block_gap,5,mm,S103,103,measured,display gap between blocks; not a catalog dimension
+port_depth,1,mm,S103,103,approximate,top lubrication port depth; not drawn; appearance only
+pocket_ratio,1.5,x hole,S104,104,approximate,underside relief diameter below a flange hole; p.105 draws a slot 8.6 mm wide that reaches 5.1 mm inward from the axis of the 7 mm hole; appearance only
+block_gap,5,mm,S103,103,approximate,display gap between blocks; not a catalog dimension

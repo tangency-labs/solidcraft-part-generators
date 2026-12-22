@@ -93,6 +93,23 @@ class GrammarRegressionTests(unittest.TestCase):
                         self.assertGreaterEqual(float(row[option+'_max']), float(row[option]))
 
 
+class DrawnStatusTests(unittest.TestCase):
+    # The catalog draws no port depth and no block gap, and its flange relief is a slot, not a round pocket.
+    APPROXIMATE = {'port_depth', 'pocket_ratio', 'block_gap'}
+
+    def test_only_shapes_on_the_page_are_called_measured(self):
+        import csv
+        import tomllib
+        folder = Path(qh.__file__).resolve().parent.parent
+        with (folder / 'data/drawn.csv').open() as stream:
+            rows = {row['key']: row['status'] for row in csv.DictReader(stream)}
+        sources = tomllib.loads((folder / 'sources.toml').read_text())['dimension']
+        ledger = {row['key'].removeprefix('drawn-'): row['status'] for row in sources
+                  if str(row.get('key', '')).startswith('drawn-')}
+        self.assertEqual(rows, ledger)
+        self.assertEqual({key for key, status in rows.items() if status == 'approximate'}, self.APPROXIMATE)
+
+
 class MatchedRailNumerals(unittest.TestCase):
     def test_every_numeral_gets_the_catalog_reason(self):
         import importlib

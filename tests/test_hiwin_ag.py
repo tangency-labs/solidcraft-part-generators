@@ -56,6 +56,31 @@ class CatalogTests(unittest.TestCase):
                 self.assertLessEqual(length, int(row['maximum']))
 
 
+class PrintedHoleCountTests(unittest.TestCase):
+    # Table 2-12-15, p.209: the hole count printed in brackets beside each rail length.
+    PRINTED = {
+        '20': {220: 4, 280: 5, 340: 6, 460: 8, 640: 11, 820: 14, 1000: 17, 1180: 19},
+        '25': {220: 4, 280: 5, 340: 6, 460: 8, 640: 11, 820: 14, 1000: 17, 1180: 19},
+        '30': {280: 4, 440: 6, 600: 8, 760: 10, 1000: 13, 1640: 21, 2040: 26, 1160: 14},
+    }
+
+    def test_every_count_that_breaks_the_length_equation_is_declared(self):
+        import csv
+        root = Path(__file__).resolve().parent.parent / 'vendors/hiwin/ag/guideway/data'
+        lengths = {r['size']: r for r in csv.DictReader((root / 'lengths.csv').open())}
+        with (root / 'conflicts.csv').open() as f:
+            declared = {(r['model'], r['printed'], r['other']) for r in csv.DictReader(f) if r['item'] == 'hole count'}
+        broken = set()
+        for size, counts in self.PRINTED.items():
+            row = lengths[size]
+            for length, printed in counts.items():
+                holes = (length - 2 * float(row['end'])) / float(row['pitch']) + 1
+                self.assertEqual(holes, int(holes))
+                if holes != printed:
+                    broken.add((f'AG{size}', f'{length} ({printed})', str(int(holes))))
+        self.assertEqual(declared, broken)
+
+
 class GrammarTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
