@@ -84,6 +84,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI hex nuts, flat washers and shim rings](vendors/misumi/lbnr/nut-washer-shim/) | misumi.lbnr.nut-washer-shim | 0.1.3 | Reviewed | 31 | PWF, SPWF, LBNR, SLBNR, KNTR, … |
 | [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.1 | Reviewed | 8 | LMU, LMUW |
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.3 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
+| [MISUMI precision lock nuts (PLN and PLNY)](vendors/misumi/pln/precision-lock-nut/) | misumi.pln.precision-lock-nut | 0.1.0 | Reviewed | 28 | PLN, PLNY |
 | [MISUMI US slit, split counterbored and through-hole shaft collars](vendors/misumi/scs/collar/) | misumi.scs.collar | 0.2.1 | Checked | 219 | SCSG, PSCSG, SSCSG, SCSBN, PSCSBN, … |
 | [MISUMI US stepped shafts and shafts with retaining ring grooves](vendors/misumi/sfa/stepped-shaft/) | misumi.sfa.stepped-shaft | 0.1.2 | Reviewed | 197 | SFAH, SSFAH, PSFAH, PSSFAH, RSFAH, … |
 | [MISUMI US precision linear shafts](vendors/misumi/sfj/shaft/) | misumi.sfj.shaft | 0.1.4 | Reviewed | 207 | SFPG, SFPH, SSFPG, SSFPH, PSFPG, … |
@@ -91,7 +92,6 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI shaft holders](vendors/misumi/shf/shaft-holder/) | misumi.shf.shaft-holder | 0.1.3 | Reviewed | 89 | SHST, SHWT |
 | [MISUMI US flanged shaft supports](vendors/misumi/sth/flanged-shaft-support/) | misumi.sth.flanged-shaft-support | 0.1.2 | Reviewed | 113 | STHRB, STHRBL, STHR, STHRL, SSTHR, … |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.3 | Reviewed | 11 | GE |
-| [MISUMI precision lock nuts (PLN and PLNY)](vendors/misumi/pln/precision-lock-nut/) | misumi.pln.precision-lock-nut | 0.1.0 | Reviewed | 28 | PLN, PLNY |
 
 <!-- generators:end -->
 
