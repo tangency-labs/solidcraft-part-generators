@@ -1,0 +1,3 @@
+name,applies_to,value,note,source,page,status
+tooth_face,"TBCS, TBCR",flat,the toothed face is drawn flat at the tooth tips (T); no tooth form is printed,S1,not printed (appearance only),approximate
+plate_gap,TBCS,0,gap between the support plate and the tooth tips; no belt thickness or assembled position is printed,S1,not printed (appearance only),approximate

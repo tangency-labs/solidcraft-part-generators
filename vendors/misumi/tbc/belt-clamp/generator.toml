@@ -1,0 +1,47 @@
+id = "misumi.tbc.belt-clamp"
+name = "MISUMI timing belt fittings TBCS and TBCR (belt clamps)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "TBCS-XL037"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Timing belt clamp", "Belt clamp", "Belt fitting", "TBCS", "TBCR"]
+keywords = ["timing belt", "belt clamp", "belt fitting", "belt holder", "open end belt", "XL", "S3M", "T5"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "tbcs-clamp"
+generator  = "tbcs-clamp"
+pattern    = '^(?P<type>TBCS)-(?P<rest>(?:MXL|XL|L|H|S2M|S3M|S5M|S8M|T5|T10)\d{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["TBCS-XL025", "TBCS-S8M300", "TBCS-T10150"]
+negative_examples = ["TBCS-2GT060", "TBCSXL025"]
+
+[[declares.matches]]
+id         = "tbcr-clamp"
+generator  = "tbcr-clamp"
+pattern    = '^(?P<type>TBCR)-(?P<rest>(?:MXL|XL|L|H|S2M|S3M|S5M|S8M|T5|T10)\d{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["TBCR-XL025", "TBCR-S3M060", "TBCR-T5100"]
+negative_examples = ["TBCR-P5M100", "TBCR-XL"]
+
+[inputs]
+part_type = { choices = ["TBCS", "TBCR"] }
+
+[guarantee]
+not_guaranteed = [
+  "The teeth are not modeled: the page prints no tooth form, pitch position or flank. The toothed face is flat at the tooth tips (T1 or T) (appearance, approximate), so the clamping face of the model is flat and h is a part property only.",
+  "TBCS: the support plate is drawn on the rack's tooth face with no gap (appearance, approximate): no belt thickness or assembled position is printed. The included screws and nuts are not drawn.",
+  "Edge breaks, tolerances, material, surface treatment and mass are stated as printed or left out and are never checked. The belt width W is a part property; the belt is not drawn.",
+  "No 2GT or 3GT fitting is listed. S2M and S3M have the same pitch and another tooth form: they are not interchangeable."
+]

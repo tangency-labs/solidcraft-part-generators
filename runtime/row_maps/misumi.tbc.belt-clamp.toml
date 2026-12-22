@@ -1,0 +1,22 @@
+[[rows]]
+designs = ["tbcs-clamp"]
+data = "sizes.csv"
+[rows.values]
+plate_a = "A"
+plate_b = "B"
+plate_t = "T"
+support_t = "T2"
+hole_l = "L"
+hole_p = "P"
+hole_d = "d"
+
+[[rows]]
+designs = ["tbcr-clamp"]
+data = "sizes.csv"
+[rows.values]
+plate_a = "A"
+plate_b = "B"
+plate_t = "T"
+hole_l = "L"
+hole_p = "P"
+hole_d = "d"
