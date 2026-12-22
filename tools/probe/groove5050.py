@@ -1,67 +1,64 @@
-"""Which part of the 5050's shape revision 2 does an older SolidCraft refuse? Builds the profile alone, in variants."""
-import copy, json, os, re, subprocess, sys
+"""Second probe: the full recipe, inserted the way a member does it, with one thing changed at a time."""
+import copy, json, re, sys, tempfile
 from pathlib import Path
-C = json.load(open('vendors/misumi/hfs/extrusion/parametric/hfs-other-shapes/hfs-other-shapes.recipe.json'))['commands']
-RX = re.compile(r'if\(ge\(shape_revision, 2\), (.+?)(?: mm)?, (.+?)(?: mm)?\)')
+sys.path.insert(0, '.')
+from runtime import model, registry
+gen = registry.find('HFS6-5050-500')
+PKG = next(p for p in model.package_dirs(gen) if p.name == 'hfs-other-shapes')
+SRC = json.loads(model.recipe_path(PKG).read_text())
+RX = re.compile(r'if\(ge\(shape_revision, 2\), (.+?), (.+?)\)')
 
-def plain(x, rev):
-    if isinstance(x, str):
-        m = RX.fullmatch(x)
-        return float(m[1 if rev == 2 else 2]) if m else x
-    if isinstance(x, list): return [plain(i, rev) for i in x]
-    if isinstance(x, dict): return {k: plain(v, rev) for k, v in x.items()}
+def span(C, name):
+    i = next(k for k, c in enumerate(C) if c['command'] == 'sketch.create' and c['params'].get('name') == name)
+    return i, next(k for k in range(i, len(C)) if C[k]['command'] == 'sketch.finish')
+
+def walk(x, f):
+    if isinstance(x, str): return f(x)
+    if isinstance(x, list): return [walk(i, f) for i in x]
+    if isinstance(x, dict): return {k: walk(v, f) for k, v in x.items()}
     return x
 
-def sketch(name, rev=2):
-    i = next(k for k, c in enumerate(C) if c['command'] == 'sketch.create' and c['params'].get('name') == name)
-    j = next(k for k in range(i, len(C)) if C[k]['command'] == 'sketch.finish')
-    return [{'command': c['command'], 'params': plain(copy.deepcopy(c['params']), rev)} for c in C[i:j + 1]]
+def bores(n):
+    """The bore points fixed at revision n instead of driven by the parameter."""
+    def f(C):
+        i, j = span(C, 'Profile5050')
+        for c in C[i:j]: c['params'] = walk(c['params'], lambda s: (lambda m: float(m[3 - n].replace(' mm', '')) if m else s)(RX.fullmatch(s)))
+    return f
 
-def cut(sk, off='-1', ln='length + 2', n=''):
-    sk = copy.deepcopy(sk); sk[0]['params'].update(name='G' + n, offset=off)
-    return sk + [{'command': 'solid.extrude', 'params': {'sketch': 'G' + n, 'distance': ln, 'operation': 'cut', 'targets': ['E'], 'name': 'Cut' + n}}]
+def cut(**kw):
+    def f(C):
+        i = next(k for k, c in enumerate(C) if c['params'].get('name') == 'Groove5050' and c['command'] == 'solid.extrude')
+        C[i]['params'].update({k: v for k, v in kw.items() if k != 'offset'})
+        if 'offset' in kw: C[span(C, 'Groove5050Sketch')[0]]['params']['offset'] = kw['offset']
+    return f
 
-def inline(sk):
-    """The groove drawn in the profile's own wall lines (y or z = 16), no Boolean."""
-    out, new, old, made, ref, hits = [], 0, 0, 0, {}, 0
-    h = 0.3 * 3 ** .5
-    fix = lambda p: re.sub(r'^l(\d+)', lambda m: f'l{ref[int(m[1])]}', p) if isinstance(p, str) else p
-    for c in sk:
-        c = copy.deepcopy(c); p = c['params']
-        if c['command'] == 'sketch.line':
-            pts, res = p['points'], [fix(p['points'][0])]
-            for a, b in zip(pts, pts[1:]):
-                if not isinstance(a, str) and not isinstance(b, str):
-                    for ax in (0, 1):
-                        w = 1 - ax
-                        if abs(abs(a[w]) - 16) < 1e-6 and a[w] == b[w] and abs(abs(a[ax] - b[ax]) - 9.174) < 1e-3:
-                            s = 1 if b[ax] > a[ax] else -1; m = 10 if a[ax] > 0 else -10; sg = 1 if a[w] > 0 else -1
-                            for d, y in ((-s * h, 16), (0, 15.7), (s * h, 16)):
-                                q = [0, 0]; q[ax] = m + d; q[w] = sg * y; res.append(q)
-                            new += 3; hits += 1
-                old += 1; new += 1; ref[old] = new; res.append(b)
-            if p.get('closed'): old += 1; new += 1; ref[old] = new
-            p['points'] = res
-        else:
-            for k in ('start', 'end', 'through'):
-                if k in p: p[k] = fix(p[k])
-        out.append(c)
-    assert hits == 8, hits
-    return out
+def off(C):
+    """The groove never switched on for the 5050."""
+    for c in C:
+        for r in c['params'].get('rules', []) if c['command'] == 'config.rule' else []:
+            if r['id'].startswith('Groove5050'):
+                r.update(json.loads(json.dumps(r).replace('"expression": "14"', '"expression": "99"')))
 
-G, P1, P2 = sketch('Groove5050Sketch'), sketch('Profile5050', 1), sketch('Profile5050', 2)
-ex = [{'command': 'solid.extrude', 'params': {'distance': 'length', 'name': 'E', 'body_name': 'E'}}]
-half = lambda a, b: [G[0]] + G[1 + a:1 + b] + [G[-1]]
-one = [x for i in range(8) for x in cut(half(i, i + 1), n=str(i))]
-V = {'profile 2, no groove': P2 + ex, 'profile 1 + groove': P1 + ex + cut(G), 'as released (2 + groove)': P2 + ex + cut(G),
-     '2 + groove, no overhang': P2 + ex + cut(G, '0', 'length'), '2 + eight single cuts': P2 + ex + one,
-     '2, groove in the profile': inline(P2) + ex}
-out = Path('probe-out'); out.mkdir(exist_ok=True)
-for ln in (500, 4000):
-    for n, cmds in V.items():
-        f = out / (re.sub(r'\W+', '-', n) + f'-{ln}.json')
-        f.write_text(json.dumps({'commands': [{'command': 'parameters.add', 'params': {'name': 'length', 'expression': str(ln), 'unit': 'mm'}}] + cmds}))
-        r = subprocess.run([os.environ['SC_CLI'], 'run', str(f), '--save', str(f.with_suffix('.sc')), '--quiet'], capture_output=True, text=True)
-        t = r.stdout + r.stderr
-        msg = next((l for l in t.splitlines() if 'rror' in l or 'fail' in l), '')
-        print(f"{'OK  ' if r.returncode == 0 else 'FAIL'} {ln} {n}: exit {r.returncode}, {t.count('Bad Gap')} gaps {msg[:240]}", flush=True)
+def before(C):
+    """The groove right after the 5050's own extrusion, before its taps."""
+    i, j = span(C, 'Groove5050Sketch')
+    k = next(k for k in range(j, len(C)) if C[k]['params'].get('name') == 'Groove5050' and C[k]['command'] == 'solid.extrude')
+    part = C[i:k + 1]; del C[i:k + 1]
+    e = next(k for k, c in enumerate(C) if c['params'].get('name') == 'Extrusion5050')
+    C[e + 1:e + 1] = part
+
+V = {'as it is': [], 'groove off': [off], 'bores fixed at 2': [bores(2)], 'bores fixed at 1': [bores(1)],
+     'groove without overhang': [cut(offset='0', distance='length')], 'groove before the taps': [before]}
+for n, fs in V.items():
+    d = copy.deepcopy(SRC)
+    for f in fs: f(d['commands'])
+    assert not fs or d != SRC, n
+    model.recipe_path(PKG).write_text(json.dumps(d))
+    if '--dry' in sys.argv: print('variant', n); continue
+    try: model.build_design(PKG, True)
+    except model.ModelError as ex: print(f'FAIL {n}: the recipe itself: {str(ex)[:300]}', flush=True); continue
+    for code in ('HFS6-5050-500', 'KHFS6-5050-4000'):
+        with tempfile.TemporaryDirectory() as t:
+            try: model.insert(gen, code, t); print(f'OK   {n}: {code}', flush=True)
+            except model.ModelError as ex: print(f"FAIL {n}: {code}: {str(ex).count('Bad Gap')} gaps, {str(ex)[-160:]!r}", flush=True)
+model.recipe_path(PKG).write_text(json.dumps(SRC))
