@@ -8,18 +8,18 @@ method = "Rendered pages 1340 and 1341 (cited PDF, pinned sha256 matches) and en
 
 [[row]]
 id = 1
-verdict = "agree"
-note = "p.1340 2GT table: 21 tooth counts, P.D., O.D., F and E read column by column (84 values). All match. On the A shape drawing O.D. ends at the tooth tips, F at the flange rim and E at the shoulder that carries the flange; D belongs to the B shape."
+verdict = "disagree"
+note = "p.1340 2GT table: 21 tooth counts, P.D., O.D., F and E read column by column (84 values). All match. On the A shape drawing O.D. ends at the tooth tips, F at the flange rim and E at the shoulder that carries the flange; D belongs to the B shape. The values are right, but the part used E as the floor of a groove between flange and teeth instead of the shoulder outside the flange. Version 0.1.3 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 2
-verdict = "agree"
-note = "p.1340 Belt Nominal Width table and header: A 5.0, 7.0, 10.0 and W 8.3, 10.3, 13.3 for GT2040, GT2060 and GT2090. All match. 1.65 is printed on both sides of A and ends at the outer edge of the flange rim."
+verdict = "disagree"
+note = "p.1340 Belt Nominal Width table and header: A 5.0, 7.0, 10.0 and W 8.3, 10.3, 13.3 for GT2040, GT2060 and GT2090. All match. 1.65 is printed on both sides of A and ends at the outer edge of the flange rim. The values are right, but the clear width between the flanges was A + 1.3 mm; the drawing shows the flanges directly against the teeth, so it is A. Version 0.1.3 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 3
-verdict = "agree"
-note = "p.1340 A shape drawing: t1.0 is dimensioned across the flange sheet. The position is not dimensioned, as the row says; the drawing shows the flange root against the tooth zone with the rim leaning out to W, while the model puts a flat disc at each end. That is declared as an approximation."
+verdict = "disagree"
+note = "p.1340 A shape drawing: t1.0 is dimensioned across the flange sheet. The position is not dimensioned, as the row says; the drawing shows the flange root against the tooth zone with the rim leaning out to W, while the model puts a flat disc at each end. That is declared as an approximation. The flat disc was placed at the outer end instead of against the tooth zone. Version 0.1.3 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 4
@@ -33,5 +33,5 @@ note = "p.1340 header: 2000 Series Aluminum Alloy, Aluminum Alloy flange, Clear 
 
 [[row]]
 id = 6
-verdict = "agree"
-note = "Appearance: the tooth groove is drawn with reference sizes that change with the tooth count, and the slanted flange rim has no size. Both are marked approximate in data/appearance.csv."
+verdict = "disagree"
+note = "Appearance: the tooth groove is drawn with reference sizes that change with the tooth count, and the slanted flange rim has no size. Both are marked approximate in data/appearance.csv. The approximation described the wrong flange position and is rewritten: a straight disc against the tooth zone, and the shoulder E running out to W. Version 0.1.3 makes this correction; the row needs a new independent look."
