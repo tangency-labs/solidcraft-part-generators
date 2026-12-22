@@ -1,0 +1,265 @@
+# The three nut tables of pp.836 and 837.
+
+[[table]]
+csv = "data/compact.csv"
+source = "S1"
+page = 836
+pdf_page = 1
+key_template = "{printed_d}"
+row_pattern = '\*?\d{2}'
+key_header = "d"
+region = [60, 480, 545, 600]
+header_y = [570, 595]
+body_y = [480, 570]
+key_x = [100, 135]
+shared_distance = 200
+merged_columns = ["P", "T", "K"]
+anchors = ["Allowable Dynamic Thrust (kN)"]
+[table.header_x]
+mass_round = [470, 505]
+mass_two_hole = [505, 545]
+[table.header_bands]
+"@mass_round" = [578, 590]
+[table.columns]
+"P" = "P"
+"D" = "D"
+"L1" = "L1"
+"D1" = "D1"
+"T" = "T"
+"PCD" = "P.C.D."
+"K" = "K"
+
+[[table]]
+csv = "data/slotted.csv"
+source = "S1"
+page = 836
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{2}'
+key_header = "d"
+region = [55, 270, 550, 370]
+header_y = [345, 365]
+body_y = [270, 345]
+key_x = [100, 135]
+shared_distance = 200
+anchors = ["Dynamic Thrust"]
+[table.header_x]
+K_mtser = [370, 390]
+K = [400, 420]
+mass_mtser = [470, 495]
+mass = [505, 530]
+[table.header_bands]
+"@K" = [358, 362]
+"@K_mtser" = [358, 362]
+"@mass_mtser" = [352, 356]
+"@mass" = [352, 356]
+[table.columns]
+"P" = "P"
+"D" = "D"
+"L1" = "L1"
+"D1" = "D1"
+"T" = "T"
+"PCD" = "PCD"
+
+[[table]]
+csv = "data/flanged.csv"
+source = "S1"
+page = 837
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{2}'
+key_header = "d"
+region = [630, 520, 1110, 600]
+header_y = [576, 595]
+body_y = [520, 576]
+key_x = [670, 705]
+shared_distance = 200
+anchors = ["Allowable Dynamic Thrust"]
+[table.columns]
+"P" = "P"
+"D" = "D"
+"L1" = "L1"
+"D1" = "D1"
+"T" = "T"
+"PCD" = "P.C.D."
+"K" = "K"
+"mass" = "Mass"
+
+[[table]]
+csv = "data/fine.csv"
+source = "S1"
+page = 837
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{2}'
+key_header = "d"
+region = [630, 500, 1110, 600]
+header_y = [576, 595]
+body_y = [500, 520]
+key_x = [670, 705]
+shared_distance = 200
+anchors = ["Allowable Dynamic Thrust"]
+[table.columns]
+"P" = "P"
+"D" = "D"
+"L1" = "L1"
+"D1" = "D1"
+"T" = "T"
+"PCD" = "P.C.D."
+"K" = "K"
+"mass" = "Mass"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slotted.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/slotted.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slotted.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "table"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "shape"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "prefix"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hand"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "min_d"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "mass_column"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "key"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "reason"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "near"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "printed in the headings or the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "printed_d"
+reason = "the d cell with its mark, the row key of this comparison"
