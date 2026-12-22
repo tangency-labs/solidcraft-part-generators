@@ -4,7 +4,7 @@
   {
    "id": "hiwin.ag.guideway",
    "name": "HIWIN AG angle linear guideway",
-   "version": "0.1.9",
+   "version": "0.1.8",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -47,8 +47,8 @@
     }
    ],
    "path": "vendors/hiwin/ag/guideway",
-   "level": "Reviewed",
-   "sources_hash": "sha256:1c5d13a9664bcb980a7e3c1db6c1995cc5c13005ee02b218b7c53d129f75e24a"
+   "level": "Checked",
+   "sources_hash": "sha256:5caea40d849942123e79d5196ccb7f6420bc987dc61ed3383654818cbb39e2ff"
   },
   {
    "id": "hiwin.crg.guideway",
@@ -137,7 +137,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.1.2",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -237,7 +237,7 @@
    ],
    "path": "vendors/hiwin/eg/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:1904504da64c8357d6503e5d0699fcf5f4d4d0eef3d1c791d288bb06874f2ffe"
+   "sources_hash": "sha256:1bcadf99ac5345e200491650108acba5625dca4d5d30c3dae9ec6422b3a2f36b"
   },
   {
    "id": "hiwin.hg.guideway",
@@ -348,7 +348,7 @@
   {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
-   "version": "0.1.8",
+   "version": "0.1.7",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -400,8 +400,8 @@
     }
    ],
    "path": "vendors/hiwin/mg/rail-set",
-   "level": "Reviewed",
-   "sources_hash": "sha256:52918e15896fa55588439abb0cc183b03d5d981a8fa2569558bc2f37b1337a18"
+   "level": "Checked",
+   "sources_hash": "sha256:a626b072c75ad657bfa32adffdc7e65cf5b6d6ee76559a49c0f6a63cac8e0f45"
   },
   {
    "id": "hiwin.qe.guideway",
@@ -449,7 +449,7 @@
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.10",
+   "version": "0.1.9",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -490,8 +490,8 @@
     }
    ],
    "path": "vendors/hiwin/qh/guideway",
-   "level": "Reviewed",
-   "sources_hash": "sha256:ffdf96c14a7a6779b9e09a30d5ce3317d008a3ab7157007cfbe46a03ed939916"
+   "level": "Checked",
+   "sources_hash": "sha256:130b0f74524fdfa528bb9703100414a0569ec6a2baa5d531c0cc20c86ec55459"
   },
   {
    "id": "hiwin.qw.guideway",
@@ -555,7 +555,7 @@
   {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.1.3",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -658,8 +658,8 @@
     }
    ],
    "path": "vendors/hiwin/rg/guideway",
-   "level": "Reviewed",
-   "sources_hash": "sha256:f0adce2f7955bfce74d76068946733109cf98963dfe50508506ff3897e6fb19e"
+   "level": "Checked",
+   "sources_hash": "sha256:79bc95fb78778a385b19d48353d19753382246dfe4bc5441a63c7d5d228332c4"
   },
   {
    "id": "hiwin.we.guideway",
@@ -750,7 +750,7 @@
     }
    ],
    "path": "vendors/hiwin/we/guideway",
-   "level": "Reviewed",
+   "level": "Checked",
    "sources_hash": "sha256:651065d25430b9d9f4ee2d72dd090da7984419b8dddee8e56e66ae6c0e0ec619"
   },
   {
@@ -1193,7 +1193,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.1.7",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1238,12 +1238,12 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Checked",
-   "sources_hash": "sha256:f2643cb39fc8d04d453fea64ac451fe2c59c5a34de30ca79fbfb14de8f43682f"
+   "sources_hash": "sha256:65d63fa8ec4b52ae9d6f7f74e7125b5d11e7f46ef45938b02f8afd4f9034199b"
   },
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.19.1",
+   "version": "0.20.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1376,7 +1376,7 @@
     "KHFSY8",
     "EFSB6"
    ],
-   "valid_codes": 532,
+   "valid_codes": 534,
    "matches": [
     {
      "id": "hfs5-2020",
@@ -1716,13 +1716,13 @@
     }
    ],
    "path": "vendors/misumi/hfs/extrusion",
-   "level": "Checked",
-   "sources_hash": "sha256:86524f58570304361f7898c4444ee534480ba4abea36ea5d1a6d452acb4fb450"
+   "level": "Reviewed",
+   "sources_hash": "sha256:0f011064262773d39add10fa668b18a9be21cadd0da5b0b9757a2166a411efe9"
   },
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.5.1",
+   "version": "0.6.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1962,8 +1962,8 @@
     }
    ],
    "path": "vendors/misumi/hnt/nut",
-   "level": "Checked",
-   "sources_hash": "sha256:f738e186423640607eea3c27df469f85042fee95571951b89d072a6333fb7ac2"
+   "level": "Reviewed",
+   "sources_hash": "sha256:c4cdab55592fb29326df8f34403f97ef7f56070b39c110d193e2677f9cf5bcb0"
   },
   {
    "id": "misumi.lb.linear-bushing",

@@ -3,7 +3,7 @@
 from __future__ import annotations
 from runtime.table import read_csv
 from . import ext
-from .profiles import DATA, CONFLICTS, EDITION, GROOVE_SRC, ROWS
+from .profiles import DATA, CONFLICTS, EDITION, groove_src, ROWS
 from .common import SECTION_COLS, LOBED_COLS
 
 # the designs: hfs-extrusion draws the slot-cell profiles from parametric values, hfs-other-shapes the free sections of S33 p.2689 from their sketches
@@ -29,10 +29,11 @@ def tables(design: str) -> dict:
         [c for c in SECTION_COLS if c in ("tap_thread", "tap_depth", "wrench_h", "wrench_j", "wrench_k", "wrench_d", "groove_d", "groove_angle", "wrench_modelled", "mill_d")]
     # source_conflict: 1 when data/conflicts.csv declares the profile's printed area in conflict (the part text says so); 2 when its moments are declared too
     # groove_page: how the part text names the page that prints the groove when it is not the profile's own ("" = its own page)
+    # groove_tail (the free design only): what the part text adds to the sentence on the printed groove (ext.groove_tail)
     # part_note (the free design only): the part text's sentence about what is drawn and not printed (ext.free_note), so the code reader says what the checker says
-    sections = [["key"] + cols + ["source_conflict", "groove_page"] + (["part_note"] if other else []) + ["source", "page", "status"]] + [
-        [r["key"]] + [r[c] for c in cols] + [("2" if (r["key"], "moments") in CONFLICTS else "1") if (r["key"], "area") in CONFLICTS else "", GROOVE_SRC[r["cite"].split(" ", 1)[0]][1]]
-        + ([ext.free_note(r["key"])] if other else [])
+    sections = [["key"] + cols + ["source_conflict", "groove_page"] + (["groove_tail", "part_note"] if other else []) + ["source", "page", "status"]] + [
+        [r["key"]] + [r[c] for c in cols] + [("2" if (r["key"], "moments") in CONFLICTS else "1") if (r["key"], "area") in CONFLICTS else "", groove_src(r["key"])[1]]
+        + ([ext.groove_tail(r["key"]) if ext.P[r["key"]].groove_angle else "", ext.free_note(r["key"])] if other else [])
         + [r["cite"].split(" ", 1)[0], EDITION.get(r["cite"].split(" ", 1)[0], "") + r["cite"].split(" ", 1)[1], "verified"] for r in prof]
     src = lambda r: r["cite"].split(" ", 1)[0]
     lobed = [["key"] + LOBED_COLS + ["source", "page", "status"]] + [

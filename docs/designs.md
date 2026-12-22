@@ -55,6 +55,28 @@ A design changed in SolidCraft's window or over MCP goes back into the recipe wi
 parametric/<design>/` (SolidCraft's `script` export of the design history; it leaves out the configuration table, so the
 `config.*` commands already in the recipe are kept). The recipe, not a saved `.sc`, is what is reviewed and shipped.
 
+## Shape revisions
+
+A part in a saved design never changes shape by itself. `component.update_links` rebuilds it from the current recipe with the parameters
+stored on its link, so a correction to the shape of a released part goes behind one number:
+
+- The recipe has the parameter `shape_revision` (`"unit": ""`) with the default `1`, the shape as released. It is not a column of the
+  configuration table. A part saved before it has no stored value and keeps the default. One number per recipe, not a switch per fix; a
+  recipe gets it with its first correction.
+- A correction is drawn only from its revision on. A changed value is `if(ge(shape_revision, 2), 18 mm, 17.845 mm)`: new, then released.
+  A new feature gets a rule pair that turns it on at `shape_revision` ge 2 and off otherwise. Revision 1 must give exactly the released shape.
+- New sketches and features go after the last `config.row`, and nothing before the rows is added, removed or moved: SolidCraft numbers rows
+  and features in the order they are made, and a saved link finds its row by that number.
+- The code reader passes the newest revision, so new input gets the corrected shape. The checker checks the newest shape only.
+- The next correction raises the number (`ge(shape_revision, 3)`). The generator's README names each revision in one line, and the release
+  note tells members to insert the code again for the new shape.
+
+The part's panel cannot say that a newer shape exists: SolidCraft writes the description when the part is inserted and keeps it through a
+link update, without running the code reader again. The release note is where members read it.
+
+`tools/rebuild-check --new-shape` proves both halves on a design saved with the released version, and a test pins the digest of revision 1
+(`tests/shape_revision.py`).
+
 ## The checker is separate on purpose
 
 `src/` reads `data/*.csv` itself, never the design's `tables/`, and reads the code itself (entry `parse`). `tools/check` inserts

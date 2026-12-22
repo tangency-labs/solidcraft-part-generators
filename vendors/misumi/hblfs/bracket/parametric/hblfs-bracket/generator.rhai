@@ -49,7 +49,8 @@ fn resolve(fields) {
     let desc = "MISUMI 2019 US tabbed bracket. Drawn-only ribs, rounds and tabs; optional cover taps and accessories not modeled. Not made, endorsed or checked by MISUMI.";
     let alt_p = alt_s;
     if alt_p == "" { alt_p = "NONE"; }      // SolidCraft refuses an empty parameter value
-    let params = #{ part_type: typ, alts: alt_p };
+    // shape_revision: the newest shape (docs/designs.md "Shape revisions"); a part saved before it has none and keeps the recipe's 1
+    let params = #{ part_type: typ, alts: alt_p, shape_revision: "2" };
     let props = #{ part_number: pn, material: "ADC12", surface: surface, description: desc };
     #{ configuration: size.to_string(), parameters: params, properties: props }
 }

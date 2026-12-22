@@ -85,7 +85,7 @@ class Recipe(unittest.TestCase):
     # sketches are rebuilt under every row, and the 25 series has its own parameters (core25, pitch25, void25_*), checked against the data
     # in tests/test_hfs_recipe.py.
     def _expected(self, key, name):
-        sh = common.shared_for("2040" if key in ("2525", "2550") else key, read_csv(os.path.join(GEN, "data", "series-common.csv")))
+        sh = common.shared_for("2040" if key in ("2525", "2550") and not name.startswith("wh_") else key, read_csv(os.path.join(GEN, "data", "series-common.csv")))
         for f in self.PARAM[name]:
             if f in sh:
                 return float(sh[f][1].split("|")[0])

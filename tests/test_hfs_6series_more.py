@@ -1,5 +1,5 @@
 """MISUMI HFS extrusion generator, the 6 series sizes 5050, 50100, 100100 and 606030 (S36, 2014 p.2-579 and p.2-578; modeled since 0.14.0): the section of
-each against the printed table (and the declared conflicts exactly where it falls outside, the one ruling-D back-solve of the 5050), the tapped bores
+each against the printed table (and the declared conflicts exactly where it falls outside), the tapped bores
 (four lobed bores of three notches, keyholes in two chambers, plain circles), the L-shaped outline, the density pool, the types and fixed lengths, the
 routing tables, the recipe's features, sketches and rules, the proof hook and the one size still refused. No SolidCraft needed."""
 import csv, json, math, os, re, sys, types, unittest
@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEN = os.path.join(ROOT, "vendors", "misumi", "hfs", "extrusion")
 sys.path.insert(0, ROOT)
 sys.path.insert(0, GEN)
+from tests import shape_revision as rev
 from runtime.table import read_csv
 from runtime.proof import section as sec
 with patch.dict(sys.modules, {"pypdf": types.SimpleNamespace(PdfReader=None), "pypdf.generic": types.SimpleNamespace(ContentStream=None)}):
@@ -17,8 +18,8 @@ NEW = ("5050", "50100", "100100", "606030")
 # size: (area, mass, smaller moment, larger moment) as printed (S36 p.579, p.578)
 PRINTED = {"5050": (857, 2.32, 216000, 216000), "50100": (1614, 4.36, 424000, 1535000), "100100": (2043, 5.52, 2652000, 2652000),
            "606030": (864, 2.33, 273000, 273000)}
-AREA_CONFLICT = {"100100", "606030"}
-MASS_CONFLICT = {"50100", "100100", "606030"}
+AREA_CONFLICT = {"100100"}
+MASS_CONFLICT = {"100100", "606030"}
 MOMENT_CONFLICT = {"100100"}
 TAPPED = {"5050": 4, "50100": 4, "100100": 4, "606030": 3}                  # S2 p.757, per end
 THREADS = {"5050": 12, "50100": 4, "100100": 4, "606030": 3}                # per end: one per arc of the bore wall (the 5050's bores have three notches)
@@ -52,37 +53,31 @@ class Printed(unittest.TestCase):
         for k in MASS_CONFLICT:
             self.assertEqual(pr.CONFLICT_MATERIAL[(k, "mass")], "A6N01SS-T5")
 
-    def test_the_100100_is_far_outside_the_drawing_uncertainty_and_the_606030_between_its_two_outlines(self):
+    def test_the_100100_is_far_outside_the_drawing_uncertainty(self):
         """The 100100 would need its chamber walls moved by more than u = 0.30 mm (half the 0.595 mm line width) to reach the printed area: a declared conflict,
-        not a back-solve. The 606030's printed area lies between the section with the drawn outer loop and the one with the series slot."""
+        not a back-solve."""
         p = pr.P["100100"]; ch = pr.free_of(p).loops["c1"]
         perim = sum(math.dist(s[1], s[2]) for s in ch if s[0] == "L")
         self.assertGreater((p.published_area - pr.expected_area(p)) / perim, 2 * 0.30)
-        a = pr.expected_area(pr.P["606030"])
-        self.assertGreater(a, 864 * 1.003)
-        self.assertLess(a - 14.34, 864 * 0.997)                                         # the drawn outer loop is 14.34 mm2 smaller than the series slot version
 
     def test_the_drawings_own_area_is_in_the_notes_and_the_100100_is_a_table_against_drawing_conflict(self):
         for k, v in (("5050", "856.24"), ("50100", "1598.30"), ("100100", "1815.24"), ("606030", "857.29")):
             self.assertEqual(proof.DRAWN_AREA[k], v)
             self.assertIn(f"drawing's own filled area: {v}", next(r for r in read_csv(pr.DATA / "profiles.csv") if r["key"] == k)["note"])
-        # the 100100's drawing gives what our section gives (within the 8 mm2 of Ø6.8 bores against the drawn Ø6.6 and the series slot), 11 % below the table
-        self.assertLess(abs(pr.expected_area(pr.P["100100"]) - float(proof.DRAWN_AREA["100100"])), 2.0)
+        # the 100100's drawing gives what our section gives (within the 8 mm2 of Ø6.8 bores against the drawn Ø6.6 and the series slot; its flat floors leave out 16 grooves), 11 % below the table
+        self.assertLess(abs(pr.expected_area(pr.P["100100"]) + 16 * 0.3 * 1.0392304845 / 2 - float(proof.DRAWN_AREA["100100"])), 2.0)
         self.assertLess(float(proof.DRAWN_AREA["100100"]) / 2043 - 1, -0.10)
 
-    def test_the_5050_back_solves_one_value_within_the_uncertainty(self):
-        what, u, reading, rows = pr.BACKSOLVED["5050"]
-        used = proof.BACKSOLVED_USED["5050"]
-        self.assertLess(abs(used - reading), u)
-        self.assertEqual([k for k in pr.BACKSOLVED if k in NEW], ["5050"])
-        sides = [r for r in read_csv(pr.DATA / "shape.csv") if r["profile"] == "5050" and r["status"] == "derived"]
-        self.assertTrue(sides)
-        cen = {r["loop"]: (float(r["a"]), float(r["b"])) for r in read_csv(pr.DATA / "shape.csv") if r["profile"] == "5050" and r["kind"] == "C" and r["loop"].startswith("b")}
-        for r in sides:
-            n = (math.cos(math.radians(float(r["a"]))), math.sin(math.radians(float(r["a"])))); c = cen[r["loop"]]
-            self.assertAlmostEqual(abs(float(r["b"]) - (n[0] * c[0] + n[1] * c[1])), used, places=3)
+    def test_the_5050_notches_are_drawn_and_nothing_is_back_solved(self):
+        """The notch half width was fitted to the printed area (1.051) while the model had flat slot floors; with the printed grooves the drawn 0.987 meets it."""
+        self.assertEqual([k for k in pr.BACKSOLVED if pr.P[k].series == 6], [])
+        shape = [r for r in read_csv(pr.DATA / "shape.csv") if r["profile"] == "5050" and r["loop"].startswith("b")]
+        self.assertFalse([r for r in shape if r["status"] == "derived"])
+        cen = {r["loop"]: (float(r["a"]), float(r["b"])) for r in shape if r["kind"] == "C"}
+        at = lambda r: abs(float(r["b"]) - math.cos(math.radians(float(r["a"]))) * cen[r["loop"]][0] - math.sin(math.radians(float(r["a"]))) * cen[r["loop"]][1])
+        sides = [r for r in shape if r["kind"] == "L" and abs(at(r) - 0.987) < 1e-3]
         self.assertEqual(len(sides), 24)                                                # three notches, two sides, four bores
-        self.assertAlmostEqual(pr.expected_area(pr.P["5050"]), 857.0, delta=0.05)
+        self.assertLess(abs(pr.expected_area(pr.P["5050"]) / 857 - 1), 0.003)
 
     def test_the_outline_of_the_606030_is_an_l_of_six_faces(self):
         rows = [r for r in read_csv(pr.DATA / "shape.csv") if r["profile"] == "606030" and r["loop"] == "outer"]
@@ -168,12 +163,12 @@ class Types(unittest.TestCase):
                 self.assertEqual(sorted(e.end_tap), ["L", "R"])
                 self.assertIn("end tapped M8 depth 24", e.description)
 
-    def test_the_density_pool_keeps_2_704_and_the_two_conflicts_are_left_out(self):
+    def test_the_density_pool_is_2_703_and_the_area_conflicts_are_left_out(self):
         g = pr.density("A6N01SS-T5", "")
-        self.assertEqual(g.value, 2.704)
+        self.assertEqual(g.value, 2.703)
         self.assertIn("5050", g.used); self.assertIn("50100", g.used)
-        self.assertIn("100100", g.left_out); self.assertIn("606030", g.left_out)
-        self.assertTrue(g.lo <= 2.704 <= g.hi)
+        self.assertIn("606030", g.used); self.assertIn("100100", g.left_out)
+        self.assertTrue(g.lo <= 2.703 <= g.hi)
         m = next(r for r in read_csv(pr.DATA / "materials.csv") if r["material"] == "A6N01SS-T5")
         self.assertEqual(m["fitted_from"].split("|"), list(g.used))
         self.assertEqual(m["left_out"].split("|"), list(g.left_out))
@@ -220,7 +215,7 @@ class Routing(unittest.TestCase):
 class Recipe(unittest.TestCase):
     def cmds(self):
         with open(os.path.join(GEN, "parametric", "hfs-other-shapes", "hfs-other-shapes.recipe.json")) as f:
-            return json.load(f)["commands"]
+            return rev.at(json.load(f)["commands"], 2)                                    # the newest shape; revision 1 is in tests/test_hfs_shape_revision.py
 
     def test_each_size_has_its_features_once_and_is_on_in_its_own_row_only(self):
         cmds = self.cmds()
@@ -393,10 +388,7 @@ class ProofHook(unittest.TestCase):
                 self.assertIn("S36", notes)
                 if k in MASS_CONFLICT | AREA_CONFLICT:
                     self.assertIn("SOURCE CONFLICT", notes)
-                if k == "5050":
-                    self.assertIn("RULING (D)", notes)
-                else:
-                    self.assertNotIn("RULING (D)", notes)
+                self.assertNotIn("RULING (D)", notes)                                     # nothing is back-solved
                 ind = proof.independent(code, props, {"spec_rows": []})
                 self.assertEqual(sorted(r["published"] for r in ind)[:1], [min(pr.P[k].published_area, *pr.P[k].published_i)])
 

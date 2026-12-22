@@ -220,7 +220,7 @@ def expected(part) -> dict:
     p["mill_y"] = "1" if axis == "Y" else "0"
     if part.spec.free:                       # the second design (the other shapes): the size as the code writes it, no profile or wrench values
         p = {"part_type": p["part_type"], "size": _token(part.profile), "length": part.length, "fixed": p["fixed"], "tap_l": p["tap_l"], "tap_r": p["tap_r"],
-             "mill_z": p["mill_z"]}
+             "mill_z": p["mill_z"], "shape_revision": "2"}          # new input gets the newest shape (docs/designs.md)
     return {"configuration": spec.skey, "parameters": p,
             "properties": {"description": part.description, "material": part.material, "surface": part.surface,
                            "tolerance": part.tolerance, "notes": part.notes, "type_name": part.type}}

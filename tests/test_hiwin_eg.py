@@ -550,18 +550,8 @@ class EgIndependentPositions(unittest.TestCase):
                 rows = self.checker.check(eg.parse(code), None, None).rows
             features = [r for r in rows if r[1] in {
                 'Block '+label for label in ('K1', 'K2', 'T', 'T1', 'H3')}]
-            self.assertEqual(bool(features), not code.startswith('EGW35SA'))
+            self.assertTrue(features)
             self.assertTrue(all(r[0] == GAP and r[3] == '-' for r in features))
-
-    def test_egw_top_depth_measured_and_missing_depth_fails(self):
-        from unittest.mock import patch
-        for depth, expected in ((10, True), (9, False), (None, False)):
-            with patch.object(self.checker, 'run_measure', return_value=[
-                    {'bodies': []}, {'faces': []}, {'distance_mm': depth}]) as measure:
-                rows = self.checker.check(eg.parse('EGW35SA'), None, None).rows
-            self.assertIs(next(r[0] for r in rows if r[1] == 'Block 1 mounting depth T'), expected)
-            self.assertTrue(any(c['command'] == 'inspect.measure' and 'items' in c['params']
-                                for c in measure.call_args.args[1]))
 
     def test_rail_pitch_and_end_distances_measure_each_interval(self):
         from unittest.mock import patch
@@ -607,7 +597,7 @@ class EgIndependentPositions(unittest.TestCase):
 
     def test_every_blind_bore_depth_is_measured(self):
         from unittest.mock import patch
-        for code in ('EGH20CA', 'EGW35SA', 'EGW25CA2R640ZAP'):
+        for code in ('EGH20CA', 'EGH35SA', 'EGH25CA2R640ZAP'):
             part = eg.parse(code)
             count = part.n_blocks * part.block['n_holes']
             face_count = part.n_blocks + (part.kind != 'block')
@@ -889,10 +879,7 @@ class EgPrintedDimensionCoverage(unittest.TestCase):
                             # T/T1 currently have explicit omissions. Never allow
                             # those declarations to turn into successful rows.
                             gap_prefix = 'Block ' if block == 1 else prefix
-                            gaps = ['T'] if series == 'EGH' else []
-                            if series == 'EGW' and mount == 'B':
-                                gaps.append('T')
-                            for dimension in gaps:
+                            for dimension in ('T',):
                                 matches = [r for r in rows if r[1] == gap_prefix+dimension]
                                 self.assertEqual(len(matches), 1)
                                 self.assertEqual(matches[0][0], GAP)
@@ -900,8 +887,8 @@ class EgPrintedDimensionCoverage(unittest.TestCase):
                             self.assertTrue(bores, code)
                             self.assertTrue(all(r[0] is False for r in bores))
                             if mount == 'A':
-                                depth = 'l' if series == 'EGH' else 'T'
-                                matches = [r for r in rows if r[1].startswith(prefix+'mounting depth '+depth)]
+                                depth = 'mounting depth l' if series == 'EGH' else 'thread depth T1'
+                                matches = [r for r in rows if r[1].startswith(prefix+depth)]
                                 self.assertTrue(matches, code)
                                 self.assertTrue(all(r[0] is False for r in matches))
 
