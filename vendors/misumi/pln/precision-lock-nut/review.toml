@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "9e8d894eaa0e82f0613cac5150b872f23afefed5"
-sources_hash = "sha256:cf55db53a3ffc22696e584438926973fe4e236d717ee3196f5743512144a05e3"
-method = "Rendered page 1062 (pinned sha256 matches, _001 answers 404) and wrote the letter and face notes before opening the generator. Compared the table and config rows by script, measured the drawing on the page vectors, read the recipe, reader and checker. No geometry was built. Row 4 is left open: the T extension lines on the page end at the slot floor and at the line between the two corners of the slot, not at D; data is unchanged."
+commit = "f0cd8baa77f4de4988d4cbac7521a2702d14a650"
+sources_hash = "sha256:8156c21ac69818124d5ec5747afb9dc70a5e0be196c4b96197d405dc5971ceb3"
+method = "Rendered page 1062 (pinned sha256 matches, _001 answers 404) and wrote the letter and face notes before opening the generator. Compared the table and config rows by script, measured the drawing on the page vectors, read the recipe, reader and checker. No geometry was built. Row 4 is left open: the T extension lines on the page end at the slot floor and at the line between the two corners of the slot, not at D; data is unchanged. Row 4 signed by a second AI reader: the outer extension line of T starts at the line between the two slot-mouth corners on the enlarged front view; recipe rows compared with data/ and the recipe and checker read. No geometry was built."
 
 [[row]]
 id = 1
@@ -55,3 +55,8 @@ note = "p.1062 Part Number Example PLNY8 and the 14 sizes in both types: 28 code
 id = 11
 verdict = "agree"
 note = "Drawing choice, stated as appearance."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1062 front view: the extension lines of T end at the slot floor and at the line between the corners; with the printed D, S, T and d only M12 and M15 reach inside the raised face, by 0.11 and 0.09 mm."
