@@ -84,6 +84,23 @@ def picked(f, p, n):
         abs((c[1] - p[0]) * n[0] + (c[2] - p[1]) * n[1]) < 0.6 and abs((c[2] - p[1]) * n[0] - (c[1] - p[0]) * n[1]) < 4.5
 
 
+def line(r):
+    """A straight row of data/shape.csv: its point nearest the origin and its normal."""
+    a, b = math.radians(float(r["a"])), float(r["b"])
+    return (b * math.cos(a), b * math.sin(a)), (math.cos(a), math.sin(a))
+
+
+def at_a_printed_face(key, ln):
+    """Is this line one of the two faces of a wall row, square to the row's dimension?"""
+    at, n = ln
+    for what, a, b, *_ in check.PRINTED_WALLS[key]:
+        d = math.dist(a, b)
+        if abs(abs((b[0] - a[0]) * n[0] + (b[1] - a[1]) * n[1]) / d - 1) < 1e-6 and \
+                any(abs((q[0] - at[0]) * n[0] + (q[1] - at[1]) * n[1]) < 1e-6 for q in (a, b)):
+            return True
+    return False
+
+
 class PrintedWalls(unittest.TestCase):
     def test_every_profile_passes(self):
         for k, p in pr.P.items():
@@ -184,15 +201,38 @@ class PrintedWalls(unittest.TestCase):
                 self.assertIn(f"'{printed:g}'", src, (k, w[0]))
 
     def test_every_wall_line_marked_as_printed_is_an_end_of_a_row(self):
-        """Each straight inner boundary that data/shape.csv calls labeled is one of the two faces of a wall row, or of the core 8 row of the 404020 shapes."""
+        """Each straight inner boundary that data/shape.csv calls labeled is one of the two faces of a wall row, or of the core 8 row of the 404020 shapes.
+        The mirror image of such a face counts when its note says so: the catalog prints a number once and draws the same wall on the other sides."""
         for r in read_csv(pr.DATA / "shape.csv"):
             if r["loop"] == "outer" or r["kind"] != "L" or r["status"] != "labelled":
                 continue
-            a = math.radians(float(r["a"])); at = (float(r["b"]) * math.cos(a), float(r["b"]) * math.sin(a))
-            on = [w[0] for w in check.PRINTED_WALLS[r["profile"]] for q in w[1:3] if abs((q[0] - at[0]) * math.cos(a) + (q[1] - at[1]) * math.sin(a)) < 1e-6]
             if r["profile"].endswith("404020") and float(r["a"]) == 0:
                 continue                                                           # free_probes: slot floor to cavity wall, printed 8
-            self.assertTrue(on, (r["profile"], r["loop"], r["seq"]))
+            if at_a_printed_face(r["profile"], line(r)):
+                continue
+            self.assertIn("drawn the same here", r["note"], (r["profile"], r["loop"], r["seq"]))
+            (y, z), (c, s) = line(r)
+            images = [((y * i, z * j), (c * i, s * j)) for i in (1, -1) for j in (1, -1)]
+            if r["profile"] == "6060":                                             # square: the same on all four sides
+                images += [(q[::-1], n[::-1]) for q, n in images]
+            self.assertTrue(any(at_a_printed_face(r["profile"], im) for im in images), (r["profile"], r["loop"], r["seq"]))
+
+    def test_no_boundary_at_a_printed_number_is_called_measured(self):
+        """The other way round: a line at an end of a wall row, the 6 series web, and an arc of a printed bore are cited as printed."""
+        bores = {k: {b[2] / 2 for b in p.loop_bores} for k, p in pr.P.items()}
+        bores["5050"] = {3.4}; bores["R2020"] = {1.65}                             # the printed O6.8 and O3.3, drawn as part of a loop
+        seen = {"L": 0, "F": 0, "C": 0}
+        for r in read_csv(pr.DATA / "shape.csv"):
+            k = r["profile"]
+            if r["loop"] == "outer":
+                continue
+            printed = (r["kind"] == "L" and k in check.PRINTED_WALLS and at_a_printed_face(k, line(r))) or \
+                (r["kind"] == "F" and pr.P[k].series == 6) or (r["kind"] == "C" and float(r["c"]) in bores[k])
+            if printed:
+                seen[r["kind"]] += 1
+                self.assertEqual(r["status"], "labelled", (k, r["loop"], r["seq"], r["note"]))
+        self.assertEqual((seen["F"], seen["C"]), (74, 29))
+        self.assertGreater(seen["L"], 40)
 
 
 if __name__ == "__main__":

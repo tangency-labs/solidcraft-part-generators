@@ -527,6 +527,9 @@ Shape corrections (0.20.0): new 6 series parts have the slot-floor groove the 20
 Checker (0.20.1): every wall, chamber, core and web the catalog prints a number for has its own row in the spec check, measured between the two faces its
 dimension ends at (`PRINTED_WALLS` in `src/check.py`). No part changes.
 
+Labels (0.20.2): 145 boundary elements of `data/shape.csv` that stand at a printed number were called measured and are cited as printed now: walls,
+the 12 / 18 chains, the 12 bore cores, the 6 series web 2 beside a slot flank, and the bore arcs (half the printed Ø6.8 or Ø3.3). No value and no part changes.
+
 ## Shape revisions
 
 A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape

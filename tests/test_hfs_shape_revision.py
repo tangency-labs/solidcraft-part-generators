@@ -190,8 +190,9 @@ class Checker(unittest.TestCase):
                 self.assertTrue([r for r in old if r[0] is False and "groove" in r[1]])
 
     def test_the_printed_chamber_walls_are_cited_as_printed(self):
-        """2014 p.2-579 and 2-578 print 18, 14 and 5 on the 50100, 5 on the 100100 and 2 on the 606030: each wall stands at its number and is not called a reading."""
-        want = {("50100", "c2", 9.0): 4, ("50100", "c2", 7.0): 2, ("50100", "c2", 20.0): 2, ("100100", "c1", 45.0): 2, ("606030", "c1", 28.0): 1, ("606030", "c2", 28.0): 1}
+        """2014 p.2-579 and 2-578 print 18, 14 and 5 on the 50100, 5 on the 100100 and 2 and 12 on the 606030: each wall stands at its number and is not called a reading."""
+        want = {("50100", "c2", 9.0): 4, ("50100", "c2", 7.0): 2, ("50100", "c2", 20.0): 2, ("100100", "c1", 45.0): 2, ("606030", "c1", 28.0): 1, ("606030", "c2", 28.0): 1,
+                ("606030", "c1", 9.0): 1, ("606030", "c2", 9.0): 1}
         got = {}
         for r in read_csv(pr.DATA / "shape.csv"):
             if r["kind"] == "L" and r["status"] == "labelled" and r["loop"] != "outer" and r["profile"] in ("50100", "100100", "606030"):
