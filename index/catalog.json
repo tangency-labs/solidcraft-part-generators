@@ -496,7 +496,7 @@
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -550,7 +550,7 @@
    ],
    "path": "vendors/hiwin/qw/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:4567814338578bd2f3190d3534ca0a7bb2aa4cc67ebbdc4ea0d6f4e7abb40b70"
+   "sources_hash": "sha256:103cf29abe2f1e07e331f788207cb4b25e51b81d5c23f888dd2675bf3e6cebb6"
   },
   {
    "id": "hiwin.rg.guideway",
