@@ -157,9 +157,19 @@ note = "Stated in the part properties; not modeled."
 
 [[dimension]]
 id = 14
-item = "Hex socket depth (60 percent of the modeled head height; BCB uses the printed minimum depth C, row 4), button head dome (flat top of 60 percent of the head radius, rim of half the head height), flat head cone shape (straight from A to the shank), thread as a plain cylinder"
+item = "Hex socket depth (60 percent of the modeled head height; BCB uses the printed minimum depth C, row 4), button head dome (flat top of 60 percent of the head radius, rim of half the head height), thread as a plain cylinder"
 value = ""
 source = []
 page = "not printed"
 status = "approximate"
 note = "data/appearance.csv; appearance only, never checked."
+
+[[dimension]]
+id = 15
+item = "FB, SFB and PACK-SFB countersink: 45 degrees between the conical face and the axis (90 degrees included)"
+value = 45
+source = ["S2", "S3"]
+source_text = "printed on the drawing"
+page = "2389 and 2390 drawings"
+status = "labelled"
+note = "data/types.csv cone_half_deg. The 45 degrees is printed at the outer corner of the head. The drawings show the cone running from that corner to the shank, over a length that would be about 41 degrees, and no cylindrical rim. The printed A, E, M and 45 degrees all hold only with a rim of E - (A - M)/2 at diameter A (FB4 and FB5 0.3 mm, PACK-SFB2 0.2 mm, SFB3 to SFB5 none), so the model draws it."

@@ -10,6 +10,7 @@ from runtime import fieldtemplate as ft
 ROOT = Path(__file__).resolve().parent.parent
 SEED = 20261215
 SAMPLES = 16
+CPU_PER_TEMPLATE = 0.6     # seconds on average; a fixed total would fail with every added family (0.18 on GitHub, 2026-12-22)
 
 
 def parameters(template, rng, sample):
@@ -76,6 +77,7 @@ def mutations(code, rng):
 class RepositoryTemplateProperties(unittest.TestCase):
     def test_round_trips_and_mutations(self):
         started = time.process_time()
+        checked = 0
         rng = random.Random(SEED)
         manifests = sorted(ROOT.glob('vendors/*/*/*/parametric/*/generator.toml'))
         self.assertTrue(manifests, 'No design templates discovered')
@@ -83,6 +85,7 @@ class RepositoryTemplateProperties(unittest.TestCase):
             templates = ft.load(manifest.parent)
             self.assertTrue(templates.templates)
             for index, template in enumerate(templates.templates):
+                checked += 1
                 successful = 0
                 for sample in range(SAMPLES):
                     wanted = parameters(template, rng, sample)
@@ -124,7 +127,8 @@ class RepositoryTemplateProperties(unittest.TestCase):
                                                  (changed, canonical))
                                 self.assertEqual(template.print(template.match(canonical)), canonical)
                 self.assertGreater(successful, 0, template.pattern)
-        self.assertLess(time.process_time() - started, 30, 'The property test must stay cheap (30 s of CPU time)')
+        self.assertLess(time.process_time() - started, CPU_PER_TEMPLATE * checked,
+                        f'The property test must stay cheap ({CPU_PER_TEMPLATE} s of CPU time per template)')
 
     def test_unrepresentable_fields_refuse_printing(self):
         cases = [
