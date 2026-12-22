@@ -1,6 +1,6 @@
 # HIWIN QH quiet heavy-load linear guideway
 
-`hiwin.qh.guideway` 0.2.0: type a model number and get the rail, the block or
+`hiwin.qh.guideway` 0.2.1: type a model number and get the rail, the block or
 the rail with its blocks. Source: HIWIN Linear Guideway catalog G99TE24-2410
 (2024), printed pages 94-106 (PDF page = printed page + 3). Status: needs
 review. Not made, endorsed or checked by HIWIN.
@@ -36,7 +36,7 @@ that datum, so H and H1 are the printed assembly heights.
 | H, H1, W, L1 | steel block body |
 | N | block side minus rail side (assembly only) |
 | B, B1, C, Mxl, M, Ø | four nominal mounting holes; blind to l on square blocks |
-| T | side step below the top face |
+| T | left side step below the top face, seen from the grease nipple end |
 | T1 | flange thickness (flange blocks) |
 | T2 | hole length above the underside relief (CB and CC blocks) |
 | L, end seal t1 | end caps with their end seals |
@@ -60,6 +60,7 @@ newest shape (`docs/designs.md`, "Shape revisions"). `qh-guideway`:
 
 - 1: as first released; the side ports of the end caps are on the left face seen from the nipple end.
 - 2 (0.2.0): the side ports are on the right face, as p.103 draws them (blocks and rails with blocks).
+  From 0.2.1 the same revision also steps in below T on the left side only, as pp.103-106 draw it.
 
 ## Checks
 
@@ -84,12 +85,17 @@ undimensioned profile of another size.
 ## Not guaranteed
 
 Raceways and the block channel, end caps, seals, ports, nipple diameter and the
-underside relief are approximate. Top face recesses, chamfers, screws,
+underside relief are approximate. Limits of the side walls (end views, read at size 25, left and right as seen from the grease
+nipple end): the step below T leaves the face on a 45-degree slope (0.5 mm on `QHH`, p.103), where the model has a square step, and
+the `QHH` view has top chamfers of 2.4 mm (left) and 1.9 mm (right) and bottom chamfers 1.9 mm wide and 1.5 mm high. The `QHW`
+views (pp.104-106) draw the slope and both chamfers too. Top face recesses, chamfers, screws,
 scrapers, seal lips and the ball train are not modeled. Installation, seal and
 O-ring tables (pp.99-102) are recorded in `data/` for reference.
 
 ## Changes
 
+- **0.2.1, corrected:** new blocks step in below T on the left side only, seen from the grease nipple end
+  (pp.103-106). Parts already in a design keep their shape.
 - **0.2.0, corrected:** the side lubrication ports of new blocks are on the right face seen from the grease nipple end
   (p.103). Parts already in a design keep their shape; see "Shape revisions".
 - **0.1.9, changed:** every matched-rail numeral (`V`, `VI`, `X` ...) is refused as not modeled, like `II` to `IV`; the

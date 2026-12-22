@@ -8,6 +8,8 @@ from dataclasses import replace
 from runtime.check import Rows, run_measure, hole_cylinders
 from .guideway import DATA, BLOCKS
 
+with (DATA/'side_step.csv').open(newline='') as f:
+    STEP_DEPTH = {r['key']: float(r['depth']) for r in csv.DictReader(f)}
 with (DATA/'dimensions.csv').open(newline='') as f:
     SPEC = list(csv.DictReader(f))
 
@@ -83,13 +85,19 @@ def evaluate(part, measurements):
         elif measurements.get(name) is not None:
             rows.num(name,float(row['value']),measurements[name],.005,source,
                      'Outer block sides against centered printed WR (no rail body).'
-                     if name == 'N' and part.kind == 'block' else '')
+                     if name == 'N' and part.kind == 'block' else
+                     'Left side seen from the grease nipple end (-X).' if name == 'T' else '')
         else:
             rows.num(name,float(row['value']),None,.005,source,
                      measurements.get('rail_inspection_error',
                                       'Independent model measurement unavailable.')
                      if name in RAIL_DIMENSIONS else
                      'Independent model measurement unavailable.')
+    if any(row['dimension'] == 'T' for row in specs):
+        rows.num('side step depth, left side seen from the grease nipple end (-X)', STEP_DEPTH[part.block[:3]],
+                 measurements.get('step_depth'), .005, 'G99TE24-2410 pp.116-118, drawn-only')
+        rows.eq('steps on the right side seen from the nipple end (+X)', 0,
+                measurements.get('right_steps'), 'G99TE24-2410 pp.116-118')
     return rows
 
 def closed_bounds(measurement):
@@ -311,10 +319,13 @@ def split_measurements(measurement, selector, expected_length=None):
 
 
 def block_step_measurements(part, measurement, faces):
-    """Find downward side lands in all four steel-body quadrants.
+    """Find the downward side lands of the steel body.
 
-    Hole floors face upward and cannot establish T. Missing lands on either
-    side or either end leave the dimension unavailable, never a GAP.
+    Left and right are as seen from the grease nipple end. The nipple is at -Y,
+    so the viewer's left is -X: only that side steps in at T (pp.116-118), and
+    'right_steps' counts lands on the other one. A flange underside (T1) is on
+    both sides. Hole floors face upward and cannot establish T. Missing lands on
+    either end leave the dimension unavailable, never a GAP.
     """
     bounds = closed_bounds(measurement)
     if bounds is None or not isinstance(faces, list):
@@ -325,11 +336,15 @@ def block_step_measurements(part, measurement, faces):
     rail_width = next(float(r['value']) for r in SPEC
                       if r['model'] == part.block and r['dimension'] == 'WR')
     spec = {r['dimension']: float(r['value']) for r in spec_rows(part)}
+    step = STEP_DEPTH[part.block[:3]]
     result = {}
+    right = 0
+    depths = []
     for label in ('T', 'T1'):
         if label not in spec:
             continue
-        groups = {(side, end): [] for side in (-1, 1) for end in (-1, 1)}
+        sides_drawn = (-1,) if label == 'T' else (-1, 1)
+        groups = {(side, end): [] for side in sides_drawn for end in (-1, 1)}
         for face in faces:
             normal = face.get('plane_normal')
             point = face.get('centroid') or face.get('point')
@@ -343,22 +358,31 @@ def block_step_measurements(part, measurement, faces):
             if abs(y-cy) > spec['L1']/2+.005:
                 continue
             # The narrow outer land is T; the broad flange underside is T1.
-            outer = distance > width/2-.2-.005
+            outer = distance > width/2-step-.005
             # The flange is outside the lower steel web. The tunnel roof
             # also faces down, but lies inside the rail width. Neither its
             # arbitrary surface point nor its height identifies a flange.
-            if label == 'T1' and not (width+rail_width)/4-.005 < distance < width/2-.2+.005:
+            if label == 'T1' and not (width+rail_width)/4-.005 < distance < width/2-step+.005:
                 continue
             if (label == 'T') != outer:
+                continue
+            if label == 'T' and x > cx:
+                right += 1
                 continue
             sides = (-1, 1) if abs(x-cx) < .005 else ((-1,) if x < cx else (1,))
             ends = (-1, 1) if abs(y-cy) < .005 else ((-1,) if y < cy else (1,))
             for side in sides:
                 for end in ends:
                     groups[side, end].append(hi[2]-z)
+            if label == 'T':
+                depths.append(2*(width/2-distance))     # the land's centroid lies half its depth inside the side
         if all(groups.values()):
             values = [v for group in groups.values() for v in group]
             result[label] = max(values, key=lambda v: abs(v-spec[label]))
+            if label == 'T':
+                result['step_depth'] = max(depths, key=lambda v: abs(v-step))
+    if faces:
+        result['right_steps'] = right
     return result
 
 
@@ -645,6 +669,10 @@ def assembly_check(part, design, out):
                                 key=lambda value: abs(value-expected[label]))
         else:
             actual.pop(label, None)
+    # The side step has no printed label, so it is passed on by name: the block farthest from the drawing counts.
+    for label, want in (('step_depth', STEP_DEPTH[part.block[:3]]), ('right_steps', 0)):
+        values = [probe.get(label) for probe in components[1:]]
+        actual[label] = None if None in values else max(values, key=lambda value: abs(value-want))
     rows = evaluate(part, actual)
     save_assembly_diagnostic(part, measurement, out, rows)
     return rows

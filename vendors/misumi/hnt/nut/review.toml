@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "638b91b49da77a8502d97315ac3da47c8ccd26a5"
-sources_hash = "sha256:c4cdab55592fb29326df8f34403f97ef7f56070b39c110d193e2677f9cf5bcb0"
+sources_hash = "sha256:e3697e74212c7c2eeba91c1c5a35db97e1b970d9000b637fe78c13e5a0e17cf9"
 method = "Two reads. First read, all rows: the six 2019 US pages were opened (hashes match sources.toml) and every printed size, thread, material, finish, package quantity and L1 cell was compared with the page image; measured values were re-read from the vector outlines. The spring nut values had no dimension rows; rows 105 to 121 were added in that read. Second read, by a reviewer who did not make the correction of 0.6.0: row 69, the only one changed since 0.5.2, measured on p.2757 before the data value was opened (the commit message, which names it, had been read). The other rows and data cells are byte-identical to 0.5.2, keep the verdict of the first read and were not read again. Not done: no part was built and no STEP file was measured."
 
 [[row]]

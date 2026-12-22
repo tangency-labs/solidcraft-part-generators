@@ -39,7 +39,7 @@ Section of the inserted part: area 79.784 mm², Iu 260.1 mm⁴, Iv 1059.1 mm⁴ 
 3. Side artwork x/y scale ratio: 1.450; printed labels win. Outline is a diagnostic GAP.
 4. Small drawn shoulder detents, ball, spring and internal recess are not modeled. Their dimensions are not printed; no mechanism or retention guarantee.
 5. SHNTU8 material CONFLICT: ordering table says 316 stainless steel (sintering), material table and heading say 304. Neither grade is guaranteed.
-6. Section x=0 is the extrusion end face. Nominal cylindrical thread only. CI validation pending.
+6. Section x=0 is the extrusion end face. Nominal cylindrical thread only.
 
 ## The generator's spec check on the inserted part (9 of 9 pass, 1 declared gaps)
 

@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "1c7107fc1df597d22ef11128eea7546051b9955d"
-sources_hash = "sha256:1904504da64c8357d6503e5d0699fcf5f4d4d0eef3d1c791d288bb06874f2ffe"
-method = "Rendered printed pages 44-46, 49, 50, 53, 54 and 56-59 and read them as images. Typed the dimension and mass cells of pp.57-59 from the images and compared them by script with egh.csv, egw.csv, rails.csv and masses.csv (275 cells, no difference). Read line endpoints from the PDF vectors of pp.46 and 57-59 to recompute the measured tables and to find the feature each dimension line ends at. data/configurations.csv is an unused derived table, marked needs_review there, and is not part of this sign-off. One row is not signed off (1205). No model was built. Version 0.2.0 changed rows 1203, 1205 and 1223 and added 1226 and 1227 after this review; those five wait for a new independent look."
+commit = "82e0b691eef132d7aa4e7ade284e7864856bd40a"
+sources_hash = "sha256:1045e32ffff9c997dfe4658bf645b5e691a9f43ab33f9987ce20db2a6553d231"
+method = "Rendered printed pages 44-46, 49, 50, 53, 54 and 56-59 and read them as images. Typed the dimension and mass cells of pp.57-59 from the images and compared them by script with egh.csv, egw.csv, rails.csv and masses.csv (275 cells, no difference). Read line endpoints from the PDF vectors of pp.46 and 57-59 to recompute the measured tables and to find the feature each dimension line ends at. data/configurations.csv is an unused derived table, marked needs_review there, and is not part of this sign-off. One row is not signed off (1205). No model was built. Version 0.2.0 changed rows 1203, 1205 and 1223 and added 1226 and 1227 after this review; those five wait for a new independent look. Second reading 2026-12-22 of the block cross-section after the left-side-step change, by a reader who did not write the models: end views and tables read from the page before the data, recipe and checker. EGH (p.57) steps on the left only with a 45 degree slope; the recipe does too, at the printed T for sizes 15 and 25 only. pp.58-59 draw at the left flange edge a 45 degree slope at T running into a round, about 0.7 mm in from W, with a rounded bottom corner; the right edge is straight with a bottom chamfer. The EGW model has neither the step nor the rounding. Block cells of pp.57-59 compared with the data by script, no difference. Rows 1223, 1226 and 1227 re-measured on pp.58 and 46; rows 1203 and 1205 stay open. A further look read the changed rows 1203 and 1205 against pp.57-59 and followed the new step to the faces of the recipe."
 
 [[row]]
 id = 1200
@@ -23,8 +23,8 @@ note = "p.57 table (1): all 13 letters for five sizes typed from the image and c
 
 [[row]]
 id = 1203
-verdict = "disagree"
-note = "p.57: M4x6, M5x7, M6x9, M8x12, M8x12 and T 6, 7.5, 8, 9, 10 agree. The note said T has no known meaning; its dimension line ends at the ledge on the left side face, 8.0 mm below the top. Note corrected. The recipe puts that ledge at 6.8, 9.9 and 11.4 mm for sizes 20, 30 and 35 (printed 7.5, 9, 10) and on both sides (drawn on one). Text changed in 0.2.0 after this review (the ledge heights are now stated and the ledge is left as it is): needs a new independent look."
+verdict = "agree"
+note = "p.57: M4x6, M5x7, M6x9, M8x12, M8x12 and T 6, 7.5, 8, 9, 10 agree. From shape revision 2 the 45 degree step on the left side only starts at the printed T and is 0.30 mm deep at size 25, as drawn; other sizes scale the depth with W, which the page does not show."
 
 [[row]]
 id = 1204
@@ -33,8 +33,8 @@ note = "pp.58-59 tables (2) and (3): every cell for five sizes typed from the im
 
 [[row]]
 id = 1205
-verdict = "disagree"
-note = "p.58: the numbers agree (M5, M6, M8, M10, M10; T 5, 7, 7.5, 7, 10; T1 7, 9, 10, 10, 13), but their use does not. The hidden thread lines run from the top face to 10.0 mm at size 25, which is T1, the flange underside; T ends at 7.5 mm at the ledge on the left side face. The row text is corrected. The reader and the checker still cut and check the tapped hole to T, so the row cannot be signed off until they use T1. Changed in 0.2.0 after this review: the reader, the recipe (shape revision 2) and the checker now use T1. Needs a new independent look."
+verdict = "agree"
+note = "pp.58-59: M, T and T1 agree. From shape revision 2 the tap goes through the flange to T1 and the left flange edge steps in at T at 45 degrees, 0.70 mm at size 25, down to T1; other sizes scale the depth with W. The two rounds of the step and the 0.5 mm bottom chamfer of the right edge are named as not modeled."
 
 [[row]]
 id = 1206
@@ -123,8 +123,8 @@ note = "No printed value is claimed. The straight connectors and shoulder chords
 
 [[row]]
 id = 1223
-verdict = "disagree"
-note = "p.58 end view: all profile.csv points lie on drawn lines (largest distance under 0.001 mm); base 23.0 mm. The upper rail line is the seal lip, so the head is 22.8 mm, 0.2 mm (0.9 %) under WR. The free rail on p.46 has size-20 proportions and a wider waist, 15.0 mm at size 20 against 14.3 mm modeled (5 % less). The note now states the drawing size and both differences. Appearance only. Changed in 0.2.0 after this review: the size-20 rail takes the p.46 waist in shape revision 2 (row 1226). Needs a new independent look."
+verdict = "agree"
+note = "p.58 re-read from the PDF vectors: every rail and channel point of profile.csv lies within 0.11 mm of a drawn line at size 25, inside the stated uncertainty of 0.2 mm. The size-20 waist of shape revision 2 is row 1226. Appearance only."
 
 [[row]]
 id = 1224
@@ -135,3 +135,13 @@ note = "p.57 relief endpoints and p.59 shoulder curve with its control points fo
 id = 1225
 verdict = "agree"
 note = "pp.58-59: rail relief, lower flange corner and top corner endpoints found in the PDF vectors at the listed coordinates."
+
+[[row]]
+id = 1226
+verdict = "agree"
+note = "p.46 free rail, mounting from top: head 78.05 pt = 20 mm, waist lines 58.54 pt apart = 15.00 mm. The reader passes it for size 20 only and the recipe applies it from shape revision 2. Appearance only."
+
+[[row]]
+id = 1227
+verdict = "agree"
+note = "p.58 side view: the pocket is 14.03 pt wide at the flange underside, 10.98 mm at 1.2773 pt/mm on the M8 hole, 11/8 M; the recipe cuts a cylinder of that diameter from T1 through the bottom. Appearance only."

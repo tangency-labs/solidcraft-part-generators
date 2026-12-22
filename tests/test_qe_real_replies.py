@@ -76,7 +76,15 @@ class RealQEReplies(unittest.TestCase):
                 expected = {'QEH25CAZAC': {'H1'},
                             'QEW25CAZAC': set(),
                             'QEH25CA2R400ZAC': {'H1'}}
-                self.assertEqual({r[1] for r in rows if r[0] is False}, expected[code])
+                # Recorded from the shape with a step on both sides, which p.116-118
+                # do not draw: it must fail the right-hand row (shape revision 2).
+                right = 'steps on the right side seen from the nipple end (+X)'
+                # That build also steps 0.2 mm, where the views draw 0.3 (QEH) and 0.5 (QEW).
+                depth = 'side step depth, left side seen from the grease nipple end (-X)'
+                failed = {r[1] for r in rows if r[0] is False}
+                self.assertEqual({row for row in failed if not row.endswith((right, depth))}, expected[code])
+                for changed in (right, depth):
+                    self.assertTrue(any(row.endswith(changed) for row in failed), changed)
 
     def test_changed_request_requires_recording(self):
         records = copy.deepcopy(self.records['QEH25CAZAC'])
