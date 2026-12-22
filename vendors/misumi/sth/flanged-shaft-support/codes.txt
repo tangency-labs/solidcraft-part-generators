@@ -137,3 +137,20 @@ STHSNL50
 !SSTHSNL12  # type/size not available in 2019 US p.296 Available Types table
 SSTHRNL16
 STHSBNL16
+
+# One refused example per rule and family; the readers and the checker answer alike.
+!STHR-20  # STHR-20: did you mean STHR20?
+!STHR-20-MB  # STHR-20-MB: did you mean STHR20-MB?
+!STHS-20  # STHS-20: did you mean STHS20?
+!STHRBN-15  # STHRBN-15: did you mean STHRBN15?
+!STHSBN-15  # STHSBN-15: did you mean STHSBN15?
+!STHR-7  # size not listed in 2019 US p.294
+!ATHS8M  # 6061 aluminum not available for 8M or 10M (US p.294)
+!STHSBL50  # long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)
+!STHRBNL8  # long sleeve only for starred sizes 12, 16, 20, 25, 30, 35, 40, 50 (US p.296)
+!STHSNL8  # long sleeve only for starred sizes 12, 16, 20, 25, 30, 35, 40, 50 (US p.296)
+!STHRBN15-MB-MB  # ordering rule: only one MB accessory alteration is available (US p.297)
+!STHRB12T  # ordering rule: type followed by catalog size; alterations not modeled
+!STHRBK12  # valid type, not modeled
+!SSTHRB12  # unknown shaft-support type
+!C-STHRB12  # not sold on MISUMI US (2019 US catalog)

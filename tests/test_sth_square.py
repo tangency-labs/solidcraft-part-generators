@@ -8,13 +8,22 @@ s = importlib.import_module(BASE+'support')
 c = importlib.import_module(BASE+'check')
 
 
+def refusal(typ, size, sizes, types):
+    """The rule of the catalog that an unavailable type and size breaks: the most specific one."""
+    if typ == 'ATHS' and size in ('8M', '10M'):
+        return '6061 aluminum not available for 8M or 10M'
+    if types[typ]['long_sleeve'] == 'true' and float(sizes[size]['long_length']) == 0:
+        return 'long sleeve only for starred sizes'
+    return 'Available Types'
+
+
 class SquareSupport(unittest.TestCase):
     def test_square_availability(self):
         for typ in s.SQUARE_TYPES:
             for size in s.SQUARE_SIZES:
                 with self.subTest(code=typ+size):
                     if size not in s.SQUARE_AVAILABILITY[typ]:
-                        with self.assertRaisesRegex(ValueError, 'Available Types'):
+                        with self.assertRaisesRegex(ValueError, refusal(typ, size, s.SQUARE_SIZES, s.SQUARE_TYPES)):
                             s.parse(typ+size)
                     else:
                         if typ in (s.THICK_TYPES | s.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):
@@ -52,7 +61,9 @@ class SquareSupport(unittest.TestCase):
     def test_square_only_availability_exclusions(self):
         for code in ('SSTHS3', 'SSTHS4', 'SSTHS5', 'SSTHS18',
                      'ATHS8M', 'ATHS10M', 'ATHS13', 'ATHS18', 'ATHS30', 'ATHS50'):
-            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'Available Types'):
+            typ = code.rstrip('0123456789M')
+            message = refusal(typ, code[len(typ):], s.SQUARE_SIZES, s.SQUARE_TYPES)
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, message):
                 s.parse(code)
 
     def test_recipe_diagonal_flats_use_printed_k_for_every_row(self):
@@ -75,7 +86,7 @@ class ThickSquareSupport(unittest.TestCase):
             for size in s.THICK_SQUARE_SIZES:
                 with self.subTest(code=typ+size):
                     if size not in s.THICK_SQUARE_AVAILABILITY[typ]:
-                        with self.assertRaisesRegex(ValueError, 'Available Types'):
+                        with self.assertRaisesRegex(ValueError, refusal(typ, size, s.THICK_SQUARE_SIZES, s.THICK_SQUARE_TYPES)):
                             s.parse(typ+size)
                         continue
                     if typ in (s.THICK_TYPES | s.THICK_SQUARE_TYPES) and size in ('10', '12', '13'):

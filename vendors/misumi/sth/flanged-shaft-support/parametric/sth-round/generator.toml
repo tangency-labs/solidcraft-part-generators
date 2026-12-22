@@ -6,8 +6,17 @@ model = "sth-round.sc"
 [parameters]
 part_type = { type = "choice", values = ["STHRB", "STHRBL", "STHR", "STHRL", "SSTHR", "SSTHRL", "ATHR", "BTHR", "STHRBT", "STHRT", "SSTHRT"] }
 code = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9-]" }
+other_root = { type = "choice", values = ["STHC", "STHI", "STHM", "STHP", "STHW", "STHX", "SSTHC", "SSTHI", "SSTHM", "SSTHP", "SSTHW", "SSTHX", "ATHC", "BTHC"] }
+economy = { type = "choice", values = ["STH", "SSTH", "ATH", "BTH"] }
+c_value = { type = "choice", values = ["STH", "SSTH", "ATH", "BTH"] }
+[[template]]    # a separator between type and size is read only to refuse the code with the right one
+pattern = '{part_type}[\-:hyphen][\_:underscore][\/:slash][\.:dot][\ :space]{code}'
+[[template]]    # printed types that are not modeled: refused with that reason
+pattern = '{other_root}[\-:hyphen][\_:underscore][\/:slash][\.:dot][\ :space]{code}'
+[[template]]    # economy codes: refused, with the US standard code when it is known
+pattern = 'E\-{economy}{code}'
 [[template]]
-pattern = '{part_type}{code}'
+pattern = 'C\-{c_value}{code}'
 
 [rows."3"]
 source = "S294"

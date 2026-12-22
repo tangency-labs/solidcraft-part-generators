@@ -1,6 +1,6 @@
 # MISUMI US flanged shaft supports
 
-`misumi.sth.flanged-shaft-support` 0.1.0 models round and square flanges,
+`misumi.sth.flanged-shaft-support` 0.1.1 models round and square flanges,
 with standard, long and thick sleeves. Sources: MISUMI FA 2019 US,
 pp.294–297. Status: needs review. Not made, endorsed or checked by MISUMI.
 
@@ -15,6 +15,11 @@ Four recipes cover the ordering types listed in `generator.toml`. Examples:
 printed type/size table, including long-sleeve restrictions, aluminum finish
 restrictions and the starred tapped-mounting sizes. The optional `-MB` suffix
 records supplied screws; it does not add screw geometry.
+
+Codes are read as the catalog prints them: the size follows the type with
+nothing between them (`STHR10`, `STHR10-MB` on p.294; `STHRBN10`,
+`STHRBN10-MB` on p.296). `STHR-20`, which 0.1.0 inserted as `STHR20`, is
+refused with the right code: `STHR-20: did you mean STHR20?`
 
 `codes.txt` is a deterministic representative cover of every ordering type,
 printed size per family, recipe row, material/finish, accessory and each
@@ -48,9 +53,11 @@ GAPs; side overlays are absent. `checks/` holds the spec check of every code in
 ## Out of scope
 
 Compact, end mounting, slit/clamp and other unmodeled ordering types are
-refused. Economy E-/C- codes and non-US codes are refused without substitution.
-The Python checker retains detailed catalog reasons and any known US
-standard equivalent. Each design advertises only the types it builds.
+refused. Economy E-/C- codes and non-US codes are refused without substitution;
+the refusal names the US standard code when it is known. The code readers
+and the checker give the same reason in the same words. Each design draws only
+its own types; `sth-round` also reads the economy codes and the printed types
+that are not modeled, only to refuse them with their reason.
 Other alterations and unavailable type/size combinations are refused.
 
 ### Thick-sleeve mounting diameters

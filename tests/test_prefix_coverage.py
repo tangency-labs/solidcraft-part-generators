@@ -34,6 +34,9 @@ def drawn_prefixes(generator, prefixes):
         # Economy (E-, C-) and the pending US types are claimed only so that they reach an explicit
         # refusal; the reader rejects them as not modeled, so they have no valid example.
         return prefixes - {'C', 'E'} - set(generator.module('bushing').UNMODELLED)
+    if generator.id == 'misumi.sth.flanged-shaft-support':
+        # Economy codes and the printed types that are not modeled are read only so that they reach their refusal.
+        return {p for p in prefixes if p in generator.module('support').MODELED}
     return prefixes
 
 
