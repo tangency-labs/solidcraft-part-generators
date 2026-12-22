@@ -12,6 +12,7 @@ PACKAGE = 'vendors/hiwin/crg/guideway/parametric/'
 # design: the last configuration row and the digest of the recipe of 0.1.0
 RELEASED = {'crg-block': ('WKK', '43da5b4056463f28d665187b0c0de735a6668cc528a8b302cfd77de28bf52688'),
             'crg-set': ('W4KK', '077d20b5b281c391b331e13adf36e4efa2ff1ff38ebfcc3befb13fe0ad601e92')}
+FORMULA_BEFORE = {'relief_dia': '6.4', 'nip_dia': '4.08', 'port_dia': '3.06'}
 RIGHT, LEFT = 'right side wall from the center plane', 'left side wall inset below T'
 CENTER = ('block cylindrical surface count', 'center holes with a pocket', 'center holes with a floor above the channel',
           'center thread depth', 'center pocket diameter')
@@ -30,7 +31,12 @@ class SavedParts(unittest.TestCase):
     def test_revision_1_is_the_released_recipe(self):
         """Everything up to the last released row, center holes included: the correction of those is only the pockets added after it."""
         for design, (last, digest) in RELEASED.items():
-            self.assertEqual(rev.digest(rev.released(rev.commands(PACKAGE + design), last, more=('foot_z',))), digest, design)
+            commands = rev.commands(PACKAGE + design)
+            for command in commands:                                             # three values became formulas with the same result
+                name = command['params'].get('name') if command['command'] == 'parameters.add' else None
+                if name in FORMULA_BEFORE:
+                    command['params']['expression'] = FORMULA_BEFORE[name]
+            self.assertEqual(rev.digest(rev.released(commands, last, more=('foot_z',))), digest, design)
 
     def test_only_the_center_pockets_are_added_after_the_rows(self):
         for design, (last, _) in RELEASED.items():
@@ -129,8 +135,9 @@ class NewShape(unittest.TestCase):
             self.assertIsNone(refusal, code)
             values = rhai_reader.readers(str(crg.GEN))[design].parse(code)[0]['parameters']
             wanted = crg.layout.parameters(part)
-            self.assertEqual(set(values) - {'ordering'}, set(wanted), code)
-            for name, number in wanted.items():
+            self.assertEqual(set(values) - {'ordering'}, set(wanted) - set(crg.layout.FORMULAS), code)
+            for name in set(wanted) - set(crg.layout.FORMULAS):
+                number = wanted[name]
                 self.assertAlmostEqual(float(values[name]), number, places=9, msg=f'{code} {name}')
             self.assertEqual(values.get('shape_revision'), None if part.kind == 'rail' else '2', code)
 

@@ -487,7 +487,18 @@ class Package(unittest.TestCase):
         expected = set()
         for code in ('CRGW35CC2R440ZAPII+CS', 'CRGR25R640P+CS'):
             expected |= set(layout.parameters(reader.parse(code)))
-        self.assertEqual(written, expected)
+        self.assertEqual(written, expected - set(layout.FORMULAS))
+        self.assertLessEqual(len(written | {'ordering'}), 64)        # more are refused: "sets at most 64 parameters"
+
+    def test_the_recipe_formulas_are_the_python_ones(self):
+        for design in ('crg-block', 'crg-set'):
+            expressions = {c['params']['name']: c['params']['expression'] for c in recipe(design) if c['command'] == 'parameters.add'}
+            for name, (factor, source) in layout.FORMULAS.items():
+                self.assertEqual(expressions[name], f'{factor}*{source}', (design, name))
+                self.assertLess(list(expressions).index(source), list(expressions).index(name), (design, name))
+        numbers = layout.parameters(reader.parse('CRGW35CC2R440ZAPII+CS'))
+        for name, (factor, source) in layout.FORMULAS.items():
+            self.assertAlmostEqual(numbers[name], factor * numbers[source], places=9)
 
     def test_resolved_parameters_are_declared_for_each_code(self):
         # The insertion host rejects extra keys even when geometry ignores them.

@@ -19,6 +19,8 @@ STRIP = .9         # cover strip width, per rail width WR
 RELIEF = 1.6       # bolt relief under a flange, per nominal M
 NIPPLE = .12       # grease nipple diameter, per end cap width
 PORT = .09         # lube port diameter, per end cap width
+# Formulas in the recipe, not sent by the readers: SolidCraft takes at most 64 parameters from a reader.
+FORMULAS = {'relief_dia': (RELIEF, 'tap_dia'), 'nip_dia': (NIPPLE, 'cap_w'), 'port_dia': (PORT, 'cap_w')}
 
 
 def rail(size, length=None):
