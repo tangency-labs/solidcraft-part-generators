@@ -34,7 +34,7 @@ note = "No. 30 to 50 are drawn with all four holes on both brackets: two on the 
 [[row]]
 id = 6
 verdict = "corrected"
-note = "Sizes agree. The side was wrong: both plan views are seen from the countersunk face, and the nearer slot is right of the comb direction in both, which is +y with the fixed plate at z = 0 and the moving plate at z = B. data and recipe had -y."
+note = "Sizes agree; the slot side was wrong. In words: the fixed comb points to -x and its screw-head face looks +z (into the cable space), so its right hand is +y. The moving comb points to +x and its screw-head face looks -z, so its right hand is +y too. The page puts the nearer slot on the right in both plan views, so it is at +y at both ends; data and recipe had -y. 14F draws no countersink: that its views are from the screw-head face is read from the 08F and 16F views. The moving face follows from the side view, plate on the inner circumference."
 
 [[row]]
 id = 7

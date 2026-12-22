@@ -65,5 +65,6 @@ not_guaranteed = [
   "Bracket shapes are appearance only: a flat plate, two side walls and plain comb teeth 8 mm wide. The ears, pivot pins, sloped sides and rounded corners have no printed size.",
   "The page prints the plate thickness only with the countersinks of 08F and 16F (3.0). For 045F and 14F it is drawn as the link wall, (B - A) / 2: do not size a screw length from it.",
   "SE200F, SZ200F, SE300F and SZ300F are refused: the page gives no dimension across the carrier for their round countersunk holes. SE14F-1 and SZ14F-1 are refused: no F is printed.",
+  "The side of the two 14F slots is read, not dimensioned: the page draws no countersink on 14F, so its plan views are taken to show the screw-head face, as those of 08F and 16F do. The moving bracket is drawn mounted on the inner circumference, as in the side view; turned over for the outer circumference its nearer slot is at -y.",
   "Material, weight, temperature range, flammability rating and tolerances are stated or left out and never checked."
 ]

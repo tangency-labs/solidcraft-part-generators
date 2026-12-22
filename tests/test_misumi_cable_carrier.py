@@ -80,13 +80,27 @@ class Codes(unittest.TestCase):
             self.assertEqual(read(code), (None, str(caught.exception)), code)
 
     def test_the_nearer_14F_slot_is_right_of_the_comb_in_both_brackets(self):
-        """p.740 draws both brackets from the countersunk (cable) face with the comb outward, the nearer slot on the right."""
-        part = catalogue.parse('SE14F-3-048-8')
-        (near, near_y), (far, far_y) = part.slots
-        self.assertEqual((near, far), (17, 31))
-        for outward, up in ((-1, 1), (1, -1)):              # fixed: comb -x, cavity +z; moving: comb +x, cavity -z
-            right = -outward * up                           # y of (outward, 0, 0) x (0, 0, up)
-            self.assertEqual((near_y * right > 0, far_y * right < 0), (True, True), (outward, up))
+        """Each bracket of the recipe measured by itself: comb direction, the face the screw head is on (the cable side), and the signed
+        distance of each slot to the right of the comb, right = comb x face."""
+        commands = json.loads((GEN / 'parametric/se14f/se14f.recipe.json').read_text())['commands']
+        params, places = {}, {}
+        for c in commands:
+            p = c['params']
+            if c['command'] == 'parameters.add' and p['unit'] != 'text':
+                params[p['name']] = eval(p['expression'], {}, params)
+            if c['command'] in ('solid.box', 'solid.cylinder'):
+                places[p['name']] = [eval(str(v), {}, params) for v in p.get('corner', p.get('base'))]
+        middle = params['links'] * params['pitch'] / 2
+        for end in ('Fixed', 'Moving'):
+            comb = 1 if places[end + 'Tooth'][0] > middle else -1
+            face = 1 if places[end + 'Plate'][2] + params['plate_t'] / 2 < params['outer_h'] / 2 else -1
+            right = (0, -comb * face, 0)                       # (comb, 0, 0) x (0, 0, face)
+            signed = {}
+            for slot in ('Near', 'Far'):
+                ends = [places[end + 'Slot' + slot + 'End' + side][1] for side in ('Right', 'Left')]
+                signed[slot] = sum(ends) / 2 * right[1]
+            self.assertEqual((signed['Near'], signed['Far']), (params['side_y'] / 2, -params['side_y'] / 2), end)
+            self.assertEqual(right[1], 1, end)                 # the two screw-head faces look opposite ways, so right is +y at both
 
     def test_the_brackets_match_the_recipe_places(self):
         """Every round hole and slot the recipe cuts in the starting row is one the checker expects."""
