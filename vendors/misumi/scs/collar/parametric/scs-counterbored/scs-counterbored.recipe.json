@@ -190,6 +190,15 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "shape_revision",
+        "expression": "1",
+        "unit": "",
+        "comment": "The revision of the shape: 1 = as first released, what a part saved before this parameter keeps; 2 = the d2 screw seats are open to the outside (2019 US p.337). The code reader passes the newest (README, \"Shape revisions\")"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "Two-hole counterbored collar"
@@ -1051,6 +1060,123 @@
           "param:thread_d": "10",
           "param:edge_c": "1"
         }
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "MountLeftSeatOpening",
+        "length": "outer_d/2+1-mount_pitch/2",
+        "width": "mount_head_d",
+        "height": "mount_depth+1",
+        "corner": [
+          "-outer_d/2-1",
+          "-mount_head_d/2",
+          -1
+        ],
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "MountRightSeatOpening",
+        "length": "outer_d/2+1-mount_pitch/2",
+        "width": "mount_head_d",
+        "height": "mount_depth+1",
+        "corner": [
+          "mount_pitch/2",
+          "-mount_head_d/2",
+          -1
+        ],
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "MountLeftSeatOpening",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "MountRightSeatOpening",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "config.rule",
+      "params": {
+        "rules": [
+          {
+            "id": "MountLeftSeatOpening-on",
+            "name": "MountLeftSeatOpening on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "shape_revision",
+              "operator": "ge",
+              "expression": "2"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "MountLeftSeatOpening",
+              "value": false
+            }
+          },
+          {
+            "id": "MountLeftSeatOpening-off",
+            "name": "MountLeftSeatOpening off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "shape_revision",
+                "operator": "ge",
+                "expression": "2"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "MountLeftSeatOpening",
+              "value": true
+            }
+          },
+          {
+            "id": "MountRightSeatOpening-on",
+            "name": "MountRightSeatOpening on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "shape_revision",
+              "operator": "ge",
+              "expression": "2"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "MountRightSeatOpening",
+              "value": false
+            }
+          },
+          {
+            "id": "MountRightSeatOpening-off",
+            "name": "MountRightSeatOpening off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "shape_revision",
+                "operator": "ge",
+                "expression": "2"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "MountRightSeatOpening",
+              "value": true
+            }
+          }
+        ]
       }
     }
   ]

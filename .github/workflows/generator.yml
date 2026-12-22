@@ -115,7 +115,7 @@ jobs:
     # HG 0.1.1, EG 0.1.1 and WE 0.1.6 draw new sets with another gap between blocks; the blocks of a saved set must stay where they are.
     # HG 0.1.1 refuses rails under 100 mm, MG 0.1.7 refuses ZF with accuracy H or P; parts saved with such a code must stay the same.
     # STH 0.1.1 refuses new codes with a hyphen between type and size; a support inserted as STHR-20 with 0.1.0 must still rebuild the same.
-    # HFS 0.20.0 and HNT 0.6.0 draw their corrections as shape revision 2; a part inserted before must keep its shape, a new one gets the new one.
+    # HFS 0.20.0, HNT 0.6.0 and SCS 0.2.0 draw their corrections as shape revision 2; a part inserted before must keep its shape, a new one gets the new one.
     name: held part rebuild (SC 0.69.1)
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
@@ -170,11 +170,18 @@ jobs:
         env:
           HFS_0190: 043d036b141713bc3ff40a25c68ddc0d4a5d1d90    # misumi.hfs.extrusion/v0.19.0 (this design is the same up to 0.19.2)
           HNT_050: 3b889d71ae75b43acf4b62e1dace0207947b7f44     # misumi.hnt.nut/v0.5.0 (this design is the same up to 0.5.2)
+          SCS_012: ccf6a6031211e5b83e1e0158c55f258104708ab0     # misumi.scs.collar/v0.1.2
         run: |
           for code in HFS6-3030-500 HFS6-50100-500 HFS6-60120-500; do
             tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-other-shapes --old-ref "$HFS_0190" --code "$code" --new-shape
           done
           tools/rebuild-check vendors/misumi/hnt/nut/parametric/shnte-nut --old-ref "$HNT_050" --code SHNTE6-6 --new-shape
+          for code in SCSG6-8 SCSG16-12 SCSG50-22; do
+            tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-counterbored --old-ref "$SCS_012" --code "$code" --new-shape
+          done
+          for code in SCSGT6-10 SCSGT40-18; do
+            tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-three --old-ref "$SCS_012" --code "$code" --new-shape
+          done
       - name: STH 0.1.0 support inserted as STHR-20 stays the same and new input is refused
         env: { STH_010: 0b360ee54fc6e00659683bfedb774dc25ac9284f }   # misumi.sth.flanged-shaft-support 0.1.0
         run: tools/rebuild-check vendors/misumi/sth/flanged-shaft-support/parametric/sth-round --old-ref "$STH_010" --code STHR-20 --refused-now
