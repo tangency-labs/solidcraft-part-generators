@@ -14,6 +14,16 @@ fn cell(tbl, key, column) {
     let value = table(tbl, key, column);
     value.to_string()
 }
+// A number from a table; an empty cell is named instead of failing inside SolidCraft.
+fn tnum(tbl, key, column) {
+    let value = table(tbl, key, column);
+    let empty = value == () || value.to_string() == "";
+    if empty {
+        let label = tbl + "/" + key + "/" + column;
+        refuse("invalid", "a table value the reader needs is missing: " + label + " has no value");
+    }
+    number(value)
+}
 fn sized(rest) {
     let size = piece(rest, 0);
     let length = piece(rest, 1);
@@ -141,10 +151,17 @@ fn step_problem(typ, code, page) {
     let g6 = cell("types", typ, "tolerance") == "g6";
     let least = cell("sizes", size, "p_min");
     let times = cell("sizes", size, "f_factor");
-    if g6 { least = cell("sizes", size, "p_min_g6"); times = cell("sizes", size, "f_factor_g6"); }
+    let low = tnum("sizes", size, "p_min");
+    let factor = tnum("sizes", size, "f_factor");
+    if g6 {
+        least = cell("sizes", size, "p_min_g6");
+        times = cell("sizes", size, "f_factor_g6");
+        low = tnum("sizes", size, "p_min_g6");
+        factor = tnum("sizes", size, "f_factor_g6");
+    }
     let most = cell("sizes", size, "p_max");
     let step_p = number(code.p);
-    let outside = step_p < number(least) || step_p > number(most);
+    let outside = step_p < low || step_p > tnum("sizes", size, "p_max");
     if outside { return invalid("P" + between(least, most, typ + size) + on_page); }
     let on_size = size + on_page;
     if order.contains("M") {
@@ -167,7 +184,7 @@ fn step_problem(typ, code, page) {
             return invalid(text + " is for g6 types only" + on_page);
         }
     }
-    let top = number(times) * step_p;
+    let top = factor * step_p;
     let allowed = " must be 2 to P x " + times + " = " + plain(top);
     allowed += " for " + typ + size + on_page;
     let step_f = number(code.f);
@@ -192,15 +209,16 @@ fn length_problem(typ, code, page) {
     if slight { return invalid("LKC does not apply when D - P is 2 or less" + on_next); }
     let least = cell("sizes", size, "l_min");
     let most = cell("sizes", size, "l_max");
+    let high = tnum("sizes", size, "l_max");
     if typ.starts_with("RSF") {
         if diameter > 30.0 { return invalid(typ + " is printed for D of 30 or less" + on_page); }
-        if number(most) > 500.0 { most = "500"; }
+        if high > 500.0 { most = "500"; high = 500.0; }
     }
-    let outside = length < number(least) || length > number(most);
+    let outside = length < tnum("sizes", size, "l_min") || length > high;
     if outside { return invalid("L" + between(least, most, typ + size) + on_page); }
     let y_max = cell("sizes", size, "y_max");
     let total = overall(code);
-    if total > number(y_max) + 0.000001 {
+    if total > tnum("sizes", size, "y_max") + 0.000001 {
         return invalid("the overall length Y = F + L + T must be " + y_max + " or less for D" + size + on_page);
     }
     ()

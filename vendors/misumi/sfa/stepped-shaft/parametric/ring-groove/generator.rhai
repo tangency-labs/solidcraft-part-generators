@@ -13,6 +13,16 @@ fn cell(tbl, key, column) {
     let value = table(tbl, key, column);
     value.to_string()
 }
+// A number from a table; an empty cell is named instead of failing inside SolidCraft.
+fn tnum(tbl, key, column) {
+    let value = table(tbl, key, column);
+    let empty = value == () || value.to_string() == "";
+    if empty {
+        let label = tbl + "/" + key + "/" + column;
+        refuse("invalid", "a table value the reader needs is missing: " + label + " has no value");
+    }
+    number(value)
+}
 fn sized(rest) {
     let size = piece(rest, 0);
     let length = piece(rest, 1);
@@ -61,9 +71,10 @@ fn reading(typ, rest) {
     if off_step(length, 1.0) { return invalid("L takes 1 mm steps (US p.272)"); }
     let least = cell("grooves", size, "l_min");
     let most = cell("grooves", size, "l_max");
-    let capped = typ == "RSFAR" && number(most) > 500.0;
-    if capped { most = "500"; }
-    let outside = length < number(least) || length > number(most);
+    let high = tnum("grooves", size, "l_max");
+    let capped = typ == "RSFAR" && high > 500.0;
+    if capped { most = "500"; high = 500.0; }
+    let outside = length < tnum("grooves", size, "l_min") || length > high;
     if outside { return invalid("L" + between(least, most, typ + size) + " (US p.272)"); }
     ()
 }
