@@ -1,0 +1,11 @@
+key,h_mode,T_mode,housing_material,surface,bearing_material,ring_material,bearings,page
+BGLKB,select,fixed,1045 carbon steel or equivalent,black oxide,steel,spring steel,623|624|605|625|606|626|608|628|6900|6000|6200|6901|6001|6201|6902|6002|6202|6903|6003|6203|6904|6004|6204|6005|6205|6006|6206,991
+BGLK,select,fixed,1045 carbon steel or equivalent,electroless nickel plating,steel,304 stainless steel or equivalent,623|624|605|625|606|626|608|628|6900|6000|6200|6901|6001|6201|6902|6002|6202|6903|6003|6203|6904|6004|6204|6005|6205|6006|6206,991
+BGLKA,select,fixed,2000 series aluminum alloy,clear anodize,steel,304 stainless steel or equivalent,623|624|605|625|606|626|608|628|6900|6000|6200|6901|6001|6201|6902|6002|6202|6903|6003|6203|6904|6004|6204,991
+BGLKSA,select,fixed,2000 series aluminum alloy,clear anodize,stainless steel,304 stainless steel or equivalent,606|626|608|628|6900|6000|6200|6901|6001|6201|6902|6002|6202|6903|6003|6203|6904|6004|6204,991
+BGLKS,select,fixed,304 stainless steel or equivalent,none,stainless steel,304 stainless steel or equivalent,606|626|608|628|6900|6000|6200|6901|6001|6201|6902|6002|6202|6903|6003|6203|6904|6004|6204,991
+BGLFB,configure,fixed,1045 carbon steel or equivalent,black oxide,steel,spring steel,623|624|605|625|606|626|608|628|6900|6000|6200|6901|6001|6201|6902|6002|6202|6903|6003|6203|6904|6004|6204|6005|6205|6006|6206,991
+BGLF,configure,fixed,1045 carbon steel or equivalent,electroless nickel plating,steel,304 stainless steel or equivalent,623|624|605|625|606|626|608|628|6900|6000|6200|6901|6001|6201|6902|6002|6202|6903|6003|6203|6904|6004|6204|6005|6205|6006|6206,991
+BGLFA,configure,fixed,2000 series aluminum alloy,clear anodize,steel,304 stainless steel or equivalent,623|624|605|625|606|626|608|628|6900|6000|6200|6901|6001|6201|6902|6002|6202|6903|6003|6203|6904|6004|6204,991
+BGLFSA,configure,fixed,2000 series aluminum alloy,clear anodize,stainless steel,304 stainless steel or equivalent,606|626|608|628|6900|6000|6200|6901|6001|6201|6902|6002|6202|6903|6003|6203|6904|6004|6204,991
+BGLFS,configure,fixed,304 stainless steel or equivalent,none,stainless steel,304 stainless steel or equivalent,606|626|608|628|6900|6000|6200|6901|6001|6201|6902|6002|6202|6903|6003|6203|6904|6004|6204,991

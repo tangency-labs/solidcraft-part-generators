@@ -61,6 +61,24 @@ pp.1028 (B, BR) and 1032 (FL, MFL).
 `ZZ` is the double shield and is required. Refused: any series the catalog does not print for that type (the refusal names
 the printed list), the stainless SB, SBR, SFL and SMFL, single shielded, rubber sealed and open types.
 
+## misumi.bgb.bearing-housing
+
+`{type}{bearing}{seal}-{h}[-{alteration}]` with one bearing and `{type}{bearing}{seal}-{T}-{h}[-{alteration}]` with two, for example
+`BGBK6000ZZ-30`, `BGBW6000ZZ-25-30` or `BGLF6000ZZ-30-KKC`. Source: MISUMI FA catalog 2019 US, pp.1004 (BGBK, BGBF), 1005 (BGBW, BGBWF, BGBWT)
+and 991 (BGLK, BGLF).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BGBK, BGBF, BGBW, BGLK and BGLF, each with B, nothing, A, SA or S; BGBWF with B or nothing; BGBWT with B, nothing or A | the type tables |
+| bearing | 27 numbers, 623 to 6206, where the Available Types table has a dot for the type | the Available Types tables |
+| seal | ZZ, VV or DD; VV not for 623, 624, 605 and 606 | the Part Number tables |
+| T | BGBW and BGBWF: two listed values per bearing; BGBWT: whole mm in Range(1) or Range(2) | p.1005 |
+| h | BGBK, BGBW and BGLK: listed values; the others: whole mm in the printed range | the Part Number tables |
+| alteration | none, KKC (BGBF, BGBWF and BGLF types) or NA | Alterations |
+
+Refused: KCC (the page does not show the edges), KKC on the h selectable and BGBWT types, two alterations on one code. Numbers are written as
+printed, without leading zeros.
+
 ## misumi.lmu.linear-bushing
 
 `{type}{dr}`, for example `LMU8` or `LMUW8`. Source: MISUMI FA catalog 2019 US, p.375 (the right page of the 374-375 PDF).

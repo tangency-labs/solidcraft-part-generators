@@ -1,0 +1,179 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text, printed tables and drawings). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD. The newest US catalog edition that serves these pages as PDF is 2019; a later edition may differ. All three families are printed in the US catalog, so no page of the Economy catalog is used."
+
+[[source]]
+id = "S1"
+sha256 = "2e781b875c82cd4cc55e858a56f36be050d6fba2d3468fd57166e75a255bb4b3"
+catalogue = "MISUMI FA catalog 2019 US: Bearings with Housings - Bottom Mount, Retained, and Bottom Mount Double Bearings, Unretained"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1004.pdf"
+pages = "1004 (the left page of the PDF: BGBK and BGBF types) and 1005 (the right page: BGBW, BGBWF and BGBWT types)"
+
+[[source]]
+id = "S2"
+sha256 = "9d00fefb413bcd47cd5f505fb67ca8347c8b730f84af21c2a19aadc657fadf7a"
+catalogue = "MISUMI FA catalog 2019 US: Bearings with Housings - L-Shaped, Retained"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0990.pdf"
+pages = "991 (the right page of the PDF: BGLK and BGLF types)"
+
+[[dimension]]
+id = 1
+item = "Bearing d, D and B for the 27 bearing numbers 623 to 6206; the d and D tolerance cells are merged over several rows"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991, 1004 and 1005 part number tables (d, D H7, B)"
+status = "labelled"
+note = "data/block-single.csv, block-double.csv and l-shape.csv: d, D, B, D_upper. On the drawing D spans the bearing seat, which runs from the seat face to the retaining ring face; B spans the bearing and, on the one-bearing types, runs from the seat face to the near side of the retaining ring; on the two-bearing type it runs from each end face to the seat face. Every cell was read from the page image and compared by script with the text of the PDF inside the ruled cell."
+
+[[dimension]]
+id = 2
+item = "Bore dh beside the bearing seat"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991, 1004 and 1005 part number tables (dh) and section views"
+status = "labelled"
+note = "data/*.csv dh. On the one-bearing types its extension lines end on the short bore in the face opposite the retaining ring; on the two-bearing type on the bore between the two seats."
+
+[[dimension]]
+id = 3
+item = "Shoulder 2 mm between the face opposite the retaining ring and the bearing seat"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991 and 1004 section views (the 2 beside B)"
+status = "labelled"
+note = "data/drawing.csv shoulder. It is the depth of the dh bore on the one-bearing types."
+
+[[dimension]]
+id = 4
+item = "Shaft height h: listed values for the h selectable types (BGBK, BGBW, BGLK), 1 mm steps in a range for the h configurable types (BGBF, BGBWF, BGBWT, BGLF)"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991, 1004 and 1005 part number tables (h)"
+status = "labelled"
+note = "data/*.csv h_select, h_min, h_max. From the mounting face, datum A, to the shaft axis."
+
+[[dimension]]
+id = 5
+item = "Overall height H, printed as h + a number"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991, 1004 and 1005 part number tables (H)"
+status = "labelled"
+note = "data/*.csv top."
+
+[[dimension]]
+id = 6
+item = "Housing width L and hole pitch L1"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991, 1004 and 1005 part number tables (L, L1) and front views"
+status = "labelled"
+note = "data/*.csv L, L1. L1 differs between the pages for bearings 624 and 605 (14 and 16 for the bottom mount types, 12 and 14 for the L-shape)."
+
+[[dimension]]
+id = 7
+item = "Housing thickness T of the one-bearing types"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991 and 1004 part number tables (T) and section views"
+status = "labelled"
+note = "data/block-single.csv and l-shape.csv T. On the L-shape T is the upright only."
+
+[[dimension]]
+id = 8
+item = "Housing thickness T of the two-bearing types: two listed values for BGBW and BGBWF, 1 mm steps in Range(1) or Range(2) for BGBWT"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "1005 part number table (T)"
+status = "labelled"
+note = "data/block-double.csv T_select, T_range_1, T_range_2. The two ranges leave out one value (for example 40 between 23-39 and 41-50), so BGBWT refuses it."
+
+[[dimension]]
+id = 9
+item = "Tapped holes M (coarse thread), threaded depth M x 1.5: two holes at T/2 on the one-bearing type, four holes at G from the end faces on the two-bearing type"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "1004 and 1005 part number tables (M, G) and views"
+status = "labelled"
+note = "data/block-single.csv M; data/block-double.csv M, G; data/drawing.csv tap-depth. The depth runs from the mounting face to the end of the thread; the drill below it has no dimension."
+
+[[dimension]]
+id = 10
+item = "L-shape: overall depth W, hole distance W1 and foot thickness S, through holes d1"
+value = ""
+source = ["S2"]
+source_text = "printed table and drawing"
+page = "991 part number table (W, W1, S, d1) and section view"
+status = "labelled"
+note = "data/l-shape.csv. W and W1 both start at the retaining ring face of the upright; S is the height of the foot above the mounting face."
+
+[[dimension]]
+id = 11
+item = "Available Types: which bearing number is sold in which type"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991, 1004 and 1005 Available Types tables"
+status = "published"
+note = "data/types.csv bearings: one entry per printed dot (810 cells compared by script)."
+
+[[dimension]]
+id = 12
+item = "Seals ZZ, VV and DD; VV is not available for 623, 624, 605 and 606; bearings with VV or DD are all made of steel"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991, 1004 and 1005 part number tables (Seal) and notes"
+status = "published"
+note = "data/seals.csv."
+
+[[dimension]]
+id = 13
+item = "Materials and surface treatment by type"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991, 1004 and 1005 type tables"
+status = "published"
+note = "data/types.csv. Stated in the part properties; not modeled."
+
+[[dimension]]
+id = 14
+item = "Alteration KKC: 45 degree chamfer on both top corners, 5 for d 3 to 8, 10 for d 10 to 20, 12 for d 25 and 30; h configurable type only"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991, 1004 and 1005 Alterations"
+status = "labelled"
+note = "data/alterations.csv. The drawing measures KKC as the vertical leg of the chamfer."
+
+[[dimension]]
+id = 15
+item = "Alteration NA: bearings and retaining ring not assembled"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "991, 1004 and 1005 Alterations"
+status = "published"
+note = "The parts are the same; they lie beside the housing (appearance, approximate)."
+
+[[dimension]]
+id = 16
+item = "Retaining ring thickness, opening and groove depth, the plain bearing ring, the flat end of the tapped holes, the place of loose parts"
+value = ""
+source = ["S1", "S2"]
+source_text = "not printed"
+page = "not printed"
+status = "approximate"
+note = "data/appearance.csv. Never dimension-checked."
