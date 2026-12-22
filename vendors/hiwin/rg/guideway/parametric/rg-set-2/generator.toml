@@ -1,0 +1,37 @@
+format = "solidcraft-generator/2"
+id = "rg-set-2"
+name = "HIWIN RG set"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "rg-set-2.sc"
+
+[parameters]
+series = { type = "choice", values = ["RGH", "RGW"] }
+ordering_code = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9+/.]" }
+
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."RGH20HA2R1000ZAH"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGH35CA2R840ZAUP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW20HC2R820ZBP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
+
+[rows."RGW25CC2R640ZAH"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps"
