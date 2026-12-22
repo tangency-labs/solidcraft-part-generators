@@ -175,7 +175,7 @@ def _material(m, size, load):
 
 HIGH_DUST = ('SH', 'ZH', 'DH', 'KH', 'SW', 'ZW')
 HIGH_DUST_RULE = 'high dust-proof accessories SH, ZH, DH, KH, SW and ZW are offered (S7 pp.32-33) but not modeled'
-FIT_RULE = ('the ordered blocks with their dust protection, E2 unit and grease fittings do not fit on this rail: '
+FIT_RULE = ('the ordered blocks with their dust protection and E2 unit are longer than this rail: '
             'order fewer blocks or a longer rail, S7 pp.23,34,38-42,213')
 GAP_BEYOND_G = 5.0      # mm: the drawn gap between neighboring blocks is the fitting length G plus this, where the rail has room
 
@@ -186,17 +186,15 @@ def ordered_length(size, load, options):
     return _ORDERED_LENGTH[size + load][("E2_" if "E2" in tokens else "") + dust]
 
 def block_gap(key, overall, count, length):
-    """Gap between neighboring blocks. A fitting (length G, standard location at a block end, p.29) must not reach the next block."""
-    if count * overall > length:
+    """Drawn gap between neighboring blocks: it holds a fitting (length G) at a block end where the rail has room, otherwise it is
+    the room there is, down to touching. The fitting never decides whether a set fits: p.29 also allows the other end or the side."""
+    room = length - count * overall
+    if room < -1e-9:
         raise CodeError(FIT_RULE)
-    G = _GREASE[key]
-    gap = G + GAP_BEYOND_G
+    gap = _GREASE[key] + GAP_BEYOND_G
     if count == 1:
         return gap
-    room = (length - count * overall) / (count - 1)
-    if room < G:
-        raise CodeError(FIT_RULE)
-    return min(gap, room)
+    return min(gap, max(room, 0.0) / (count - 1))
 
 def _options(m):
     """Catalogue p.23 option vocabulary; valid specials need separate designs."""

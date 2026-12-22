@@ -184,8 +184,8 @@ fn resolve(fields) {
     protection_key += load;
     protection_key += ":";
     protection_key += parsed.protection;
-    let envelope = tnum("protection", protection_key, "L") + tnum("blocks", key, "G");
-    if envelope > length_mm.to_float()/4.0 { refuse("invalid", "p.114: the ordered blocks with their grease fittings do not fit on this rail (each block is centered in an equal length of the rail)"); }
+    let envelope = tnum("protection", protection_key, "L_max");
+    if envelope > length_mm.to_float()/4.0 { refuse("invalid", "p.114: the ordered blocks at their maximum length do not fit on this rail (each block is centered in an equal length of the rail)"); }
     let configuration = key;
     configuration += ":";
     configuration += parsed.protection;

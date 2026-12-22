@@ -12,7 +12,7 @@ This audit uses the supplied catalog pages, not product pages or photographs.
 | Load | C heavy, H super heavy; the dimension tables exclude size 15 H. |
 | Block mounting | A top, B bottom, C top or bottom. HGH/HGL tables list A; HGW tables list A/B/C. |
 | Special block | E in the block field is refused as not modeled; no standard geometry is claimed. |
-| Assembly count | Digits before rail mounting give blocks per rail. Zero is refused. The blocks must fit the rail at the length of the ordered protection (p.34 Table 2-1-20, p.213 table (1)), with the grease fitting G (pp.38-42) between neighbors. The drawn gap is G plus 5 mm where the rail has room. |
+| Assembly count | Digits before rail mounting give blocks per rail. Zero is refused. The blocks must fit the rail at the length of the ordered protection (p.34 Table 2-1-20, p.213 table (1)). The drawn gap is the grease fitting G (pp.38-42) plus 5 mm where the rail has room, otherwise the room there is; the fitting itself refuses no set, because p.29 also allows it at the other end or on the side. |
 | Rail mounting | R top, T bottom; the same symbols apply to interchangeable rails. |
 | Rail length | Millimeters, 100 to 4000 (p.24 Table 2-1-1); p.37 Table 2-1-27 supplies standard Es and pitch; Eq.2.1 relates length to hole count and end distance. Equal ends and Es as a lower bound are generator conventions, not printed minimum-length rules. |
 | Special rail | E after rail length is refused as not modeled. |

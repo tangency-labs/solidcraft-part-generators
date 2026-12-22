@@ -62,15 +62,11 @@ def rail_count(numeral):
                for c, after in zip(numeral, numeral[1:]+' '))
 
 
-def check_fit(size, load, options, fitting, count, length):
-    """Blocks are drawn centered in equal lengths of the rail; a grease fitting G (pp.116-118) must not reach the next block."""
+def check_fit(size, load, options, count, length):
+    """Blocks are drawn centered in equal lengths of the rail, each at least as long as a block (p.114, maximum length)."""
     spec = PROTECTION[f'QE{size}{load}:'+next((x for x in options if x in ('ZZ', 'DD', 'KK')), 'SS')]
-    if count == 1:
-        fits = float(spec['L_max']) < length
-    else:
-        fits = float(spec['L'])+fitting <= length/count
-    if not fits:
-        raise ValueError('p.114: the ordered blocks with their grease fittings do not fit on this rail '
+    if float(spec['L_max']) > length/count:
+        raise ValueError('p.114: the ordered blocks at their maximum length do not fit on this rail '
                          '(each block is centered in an equal length of the rail)')
 
 
@@ -126,7 +122,7 @@ def parse(code, **opts):
         rail_layout(length, float(row['P']), float(row['D']))
         if mounting == 'T':
             raise ValueError('p.109: bottom mounting rail is offered but no dimension table is supplied in this chapter')
-        check_fit(size, load, options, float(row['G']), count, length)
+        check_fit(size, load, options, count, length)
     return Guideway(code,kind,size,block,count,length,preload,accuracy,options,
                     mounting if kind != 'block' else None,
                     'stainless steel' if material else 'carbon steel',

@@ -135,13 +135,13 @@ note = "The block envelope retains printed W, H and H1. The drawn rail profile i
 
 [[dimension]]
 id = 88
-item = "Gap between two blocks on one rail: grease fitting G plus 5 mm, less on a short rail, never less than G"
+item = "Gap between two blocks on one rail: grease fitting G plus 5 mm, less on a short rail"
 value = ""
 source = []
 source_text = "-"
 page = "-"
 status = "approximate"
-note = "approximate (an illustration choice); G is printed on pp.38-42, and a gap of at least G keeps a fitting out of the next block"
+note = "approximate (an illustration choice); G is printed on pp.38-42; p.29 also allows the fitting at the other end or on the side, so it limits no set"
 
 [[dimension]]
 id = 89

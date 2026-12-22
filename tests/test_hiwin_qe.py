@@ -735,7 +735,7 @@ def rail_component(code):
 
 class QEOfferedCodes(unittest.TestCase):
     """Fit, block count and matched-rail numerals (S108 note 1, S114, S116-S118)."""
-    FIT = ('p.114: the ordered blocks with their grease fittings do not fit on this rail '
+    FIT = ('p.114: the ordered blocks at their maximum length do not fit on this rail '
            '(each block is centered in an equal length of the rail)')
     DESIGNS = ROOT/'vendors/hiwin/qe/guideway/parametric'
 
@@ -745,22 +745,27 @@ class QEOfferedCodes(unittest.TestCase):
         return str(raised.exception)
 
     def test_sets_that_do_not_fit_are_refused(self):
-        for code in ('QEH15SA3R130ZAC', 'QEH15CA4R247ZAC', 'QEH30SA4R310ZAC'):
+        for code in ('QEH15SA3R128ZAC', 'QEH15CA4R238ZAC', 'QEH30SA4R270ZAC'):
             with self.subTest(code=code):
                 self.assertEqual(self.refused(code), self.FIT)
 
-    def test_a_block_with_its_fitting_fits_its_share_of_the_rail(self):
-        for key, row in qe.BLOCKS.items():
-            for count in (2, 3, 4):
+    def test_a_fitting_refuses_no_set(self):
+        for code in ('QEH15SA3R130ZAC', 'QEH15CA4R247ZAC', 'QEH30SA4R310ZAC'):
+            self.assertGreater(qe.parse(code).count, 1)
+
+    def test_a_block_at_its_maximum_length_fits_its_share_of_the_rail(self):
+        for key in qe.BLOCKS:
+            longest = float(qe.PROTECTION[f'QE{key[3:6]}:SS']['L_max'])
+            for count in (1, 2, 3, 4):
                 for length in range(100, 700, 7):
                     try:
                         qe.parse(f'{key}{count}R{length}ZAC')
                     except ValueError as error:
                         if str(error) != self.FIT:
                             continue
-                        self.assertLess(length/count, float(row['L'])+float(row['G']))
+                        self.assertLess(length/count, longest)
                     else:
-                        self.assertGreaterEqual(length/count, float(row['L'])+float(row['G']))
+                        self.assertGreaterEqual(length/count, longest)
 
     def test_numerals_have_no_printed_maximum(self):
         for numeral, rails in (('II', 2), ('IV', 4), ('V', 5), ('IX', 9), ('XIV', 14)):

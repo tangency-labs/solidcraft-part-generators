@@ -283,17 +283,16 @@ fn ordered_length(key, options) {
     if options.contains("E2") { column = "E2_"+column; }
     num(table("lengths", key, column))
 }
-// Gap between neighboring blocks: the fitting length G plus 5 mm, less on a short rail, never less than G.
+// Gap between neighboring blocks: the fitting length G plus 5 mm where the rail has room, otherwise the room there is.
 fn block_gap(stem, ordered, count, length) {
-    let rule = "the ordered blocks with their dust protection, E2 unit and grease fittings do not fit on this rail: order fewer blocks or a longer rail, S7 pp.23,34,38-42,213";
-    let invalid = count*ordered > length;
-    reject(invalid, "invalid", rule);
+    let room = length-count*ordered;
+    let invalid = room < -0.000000001;
+    reject(invalid, "invalid", "the ordered blocks with their dust protection and E2 unit are longer than this rail: order fewer blocks or a longer rail, S7 pp.23,34,38-42,213");
     let fitting = num(table("auxiliary", stem, "G"));
     let gap = fitting+5.0;
     if count == 1 { return gap; }
-    let room = (length-count*ordered)/(count-1);
-    let invalid = room < fitting;
-    reject(invalid, "invalid", rule);
+    if room < 0.0 { room = 0.0; }
+    room = room/(count-1);
     if room < gap { gap = room; }
     gap
 }

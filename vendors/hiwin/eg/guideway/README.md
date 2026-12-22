@@ -15,8 +15,9 @@ Special rails and accessories require separate geometry and are refused.
 
 The block and assembly reader accepts the p.45 ordering fields for all five
 sizes, EGH top mounting and EGW top or bottom mounting, with one or two blocks
-per rail. The blocks must fit the rail with a grease fitting G (pp.57-59) between
-neighbors; the drawn gap is G plus 5 mm where the rail has room. Interchangeable blocks permit Z0/ZA and C/H/P; matched assemblies
+per rail. The blocks must not be longer than the rail. The drawn gap between
+neighbors is the grease fitting G (pp.57-59) plus 5 mm where the rail has room, otherwise the room
+there is. The fitting refuses no set: p.50 also allows it at the other end or on the side. Interchangeable blocks permit Z0/ZA and C/H/P; matched assemblies
 also permit ZB and SP/UP. Stainless is limited to EG15C. Special drawings,
 accessories and multi-rail sets require separate geometry and are refused.
 The recipe supplies catalog envelopes, nominal mounting bores and approximate

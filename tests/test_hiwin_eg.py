@@ -921,9 +921,9 @@ class EgPrintedDimensionCoverage(unittest.TestCase):
 
 
 class EgOfferedCodes(unittest.TestCase):
-    """Blocks with their grease fittings must fit the rail; matched rails are refused for every numeral."""
+    """Blocks must not be longer than the rail; matched rails are refused for every numeral."""
 
-    def test_a_grease_fitting_never_reaches_the_next_block(self):
+    def test_the_gap_holds_a_grease_fitting_where_the_rail_has_room(self):
         for table, kind, load in ((eg._EGH, 'H', 'C'), (eg._EGW, 'W', 'C')):
             for size in eg.SIZES:
                 fitting = eg.num(table[size]['G'])
@@ -933,14 +933,18 @@ class EgOfferedCodes(unittest.TestCase):
                         step = eg.block_step(kind, size, block, 2, length)
                     except eg.CodeError as error:
                         self.assertEqual(str(error), eg.FIT_RULE)
-                        self.assertLess(length, 2*block+fitting)
+                        self.assertLess(length, 2*block)
                         continue
-                    self.assertGreaterEqual(step-block, fitting-1e-9)
+                    self.assertAlmostEqual(step-block, min(fitting+5, length-2*block))
                     self.assertLessEqual(step+block, length+1e-9)
                 self.assertAlmostEqual(step, block+fitting+5)
 
-    def test_short_rails_are_refused(self):
-        for code in ('EGH20SA2R111', 'EGW35CA2R227'):
+    def test_a_fitting_refuses_no_set(self):
+        for code in ('EGH20SA2R111', 'EGW35CA2R227', 'EGW35CA2R220'):
+            self.assertEqual(eg.parse(code).n_blocks, 2)
+
+    def test_blocks_longer_than_the_rail_are_refused(self):
+        for code in ('EGW35CA2R211', 'EGH25CA2R160'):
             with self.subTest(code=code), self.assertRaises(eg.CodeError) as raised:
                 eg.parse(code)
             self.assertEqual(str(raised.exception), eg.FIT_RULE)

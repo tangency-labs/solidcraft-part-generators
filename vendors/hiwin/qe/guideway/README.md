@@ -55,9 +55,9 @@ or absent. These limitations prevent a claim of full catalog conformity.
 
 Special E geometry needs a customer drawing. Bottom mounting T has no dimension
 table in this chapter. More than four blocks per rail is refused as
-not modeled. A block longer than the rail is refused, and so are blocks that
-would touch the next one: each is centered in an equal length of the rail, which
-must hold its length L (p.114) and its grease fitting G (pp.116-118). Unlisted sizes, square bottom mounting B, stainless
+not modeled. Each block is centered in an equal length of the rail, which
+must hold its maximum length (p.114); a set that does not fit is refused. The
+grease fitting refuses no set. Unlisted sizes, square bottom mounting B, stainless
 above size 15 and invalid ordering combinations are refused with the catalog rule.
 
 Cap ports follow pp.116–118: K1 locates top ports from the mounting row;

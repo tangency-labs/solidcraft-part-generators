@@ -76,15 +76,14 @@ fn rail(code) {
        properties: #{ part_number: code, description: "HIWIN EG rail, printed dimensions pp.56-59. Raceway profile not modeled. Not made, endorsed or checked by HIWIN." } }
 }
 
-// Distance between neighboring block centers: the gap is the fitting length G plus 5 mm, less on a short rail, never less than G.
+// Distance between neighboring block centers: the gap is the fitting length G plus 5 mm where the rail has room, otherwise the room there is.
 fn block_step(fitting, block_length, count, length) {
-    let rule = "the ordered blocks with their grease fittings do not fit on this rail: order fewer blocks or a longer rail (pp.45,57-59)";
-    let used = count.to_float()*block_length;
-    if used > length { refuse("invalid", rule); }
+    let room = length-count.to_float()*block_length;
+    if room < -0.000000001 { refuse("invalid", "the ordered blocks are longer than this rail: order fewer blocks or a longer rail (pp.45,57-59)"); }
     let gap = fitting+5.0;
     if count > 1 {
-        let room = (length-used)/(count-1).to_float();
-        if room < fitting { refuse("invalid", rule); }
+        if room < 0.0 { room = 0.0; }
+        room = room/(count-1).to_float();
         if room < gap { gap = room; }
     }
     block_length+gap

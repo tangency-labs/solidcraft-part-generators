@@ -594,27 +594,3 @@ class AllRailLengths(unittest.TestCase):
                         end = (length - (count - 1) * pitch) / 2
                     self.assertEqual((count, end), rail_layout(size, length))
                     self.assertEqual(end * 2 > float(fit_d), rail_holes_fit(size, end, mounting))
-
-
-class BlockSpacing(unittest.TestCase):
-    """A grease fitting G (pp.73-74) must not reach the next block."""
-    RULE = 'pp.69,73-74: the blocks with their grease fittings G between them do not fit on this rail length'
-
-    def test_the_gap_between_blocks_holds_the_fitting(self):
-        with self.assertRaises(ValueError) as raised:
-            parse('WEH17CA2R103ZAC')
-        self.assertEqual(str(raised.exception), self.RULE)
-        for model, row in BLOCKS.items():
-            for count in (2, 3, 4):
-                need = count*float(row['L'])+(count-1)*float(row['G'])
-                for length in range(100, 700, 7):
-                    try:
-                        parse(f'{model}{count}R{length}ZAC')
-                    except ValueError:
-                        continue
-                    self.assertGreaterEqual(length, need)
-
-    def test_reader_has_the_rule_and_the_shortest_pitch(self):
-        reader = (ROOT/'vendors/hiwin/we/guideway/parametric/we-carriage/generator.rhai').read_text()
-        self.assertIn(self.RULE, reader)
-        self.assertIn('let shortest_pitch = total_l + fitting;', reader)

@@ -146,8 +146,4 @@ def parse(code, **opts):
         spec['length_page'] = '69'
     if kind == 'assembly' and int(fields['count']) * float(spec['L_max']) > length:
         raise ValueError('p.69: maximum protected block envelopes cannot fit on this rail length')
-    if kind == 'assembly':
-        count = int(fields['count'])
-        if count * float(spec['L']) + (count - 1) * float(spec['G']) > length:
-            raise ValueError('pp.69,73-74: the blocks with their grease fittings G between them do not fit on this rail length')
     return Part(code, kind, size, spec, fields, options, length, stations, end)

@@ -62,11 +62,13 @@ class OfferedCodes(unittest.TestCase):
 
     def test_blocks_must_fit_at_their_protected_length(self):
         self.assertEqual(HG.parse('HGH25HA1R110Z0C').n_blocks, 1)
-        self.assertIn('do not fit on this rail', self.refused('HGH25HA1R110Z0C+KK'))
+        self.assertIn('are longer than this rail', self.refused('HGH25HA1R110Z0C+KK'))
 
-    def test_a_grease_fitting_never_reaches_the_next_block(self):
-        self.assertIn('do not fit on this rail', self.refused('HGH25CA2R179Z0C'))
-        self.assertEqual(HG.parse('HGH25CA2R180Z0C').n_blocks, 2)
+    def test_a_grease_fitting_refuses_no_set(self):
+        self.assertIn('are longer than this rail', self.refused('HGH25CA2R167Z0C'))
+        self.assertEqual(HG.parse('HGH25CA2R168Z0C').n_blocks, 2)
+        for length, gap in ((168, 0), (178, 10), (179, 11), (185, 17), (1000, 17)):
+            self.assertAlmostEqual(HG.block_gap('HGH25CA', 84.0, 2, length), gap)
 
     def test_numerals_and_high_dust_codes_are_not_modeled(self):
         for code in ('HGH25CA2R1600ZAPII', 'HGH25CA2R1600ZAPV', 'HGH25CA2R1600ZAPX', 'HGH25CAZAH+SH',
@@ -76,6 +78,6 @@ class OfferedCodes(unittest.TestCase):
 
     def test_reader_has_the_same_rules(self):
         reader = (ROOT/'parametric/hg-guideway/generator.rhai').read_text()
-        for code in ('HGR15R60', 'HGH25HA1R110Z0C+KK', 'HGH25CA2R179Z0C', 'HGH25CAZAH+SH'):
+        for code in ('HGR15R60', 'HGH25HA1R110Z0C+KK', 'HGH25CA2R167Z0C', 'HGH25CAZAH+SH'):
             with self.subTest(code=code):
                 self.assertIn(self.refused(code), reader)

@@ -24,8 +24,9 @@ designs and runs the checks.
   `SS` names standard protection (no suffix in the ordering code, p.68); `NONE` means no rail option.
 - The roman numeral counts matched rails (none for one rail). One rail is drawn.
 - Refused: special `E` blocks and rails, repeated or conflicting options, `RC` on a lone block, and blocks that do not
-  fit on the rail at their maximum protected length (p.69), or with a grease fitting G (pp.73-74) between neighbors.
-- Blocks are spaced evenly along the rail, never closer than a block length plus G.
+  fit on the rail at their maximum protected length (p.69).
+- Blocks are spaced evenly along the rail. On a short rail they move apart, up to the rail ends, until the gap holds the
+  grease fitting G (pp.73-74) plus 5 mm. The fitting refuses no set.
 
 ## Designs
 

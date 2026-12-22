@@ -130,15 +130,14 @@ fn block_parameters(model_code) {
     params
 }
 
-// Even spacing, never closer than a block and the grease fitting G at its end (pp.73-74).
-fn block_spacing(count, total_l, fitting, rail_length) {
-    let used = count * total_l + (count - 1) * fitting;
-    if used > rail_length {
-        refuse("invalid", "pp.69,73-74: the blocks with their grease fittings G between them do not fit on this rail length");
-    }
+// Even spacing. On a short rail the blocks move apart, up to the rail ends, until the gap holds the fitting G (pp.73-74) plus 5 mm.
+fn block_spacing(count, total_l, total_max, fitting, rail_length) {
     let pitch = rail_length / count;
-    let shortest_pitch = total_l + fitting;
-    if count > 1 && pitch < shortest_pitch { pitch = shortest_pitch; }
+    if count == 1 { return pitch; }
+    let wanted = total_l + fitting + 5.0;
+    let widest = (rail_length - total_max) / (count - 1);
+    if wanted > widest { wanted = widest; }
+    if pitch < wanted { pitch = wanted; }
     pitch
 }
 
@@ -161,7 +160,7 @@ fn rail_parameters(part, total_l, total_max, params) {
         refuse("invalid", "p.69: maximum protected block envelopes cannot fit on this rail length");
     }
     let fitting = table("blocks", part.model, "nipple_g") * 1.0;
-    let block_pitch = block_spacing(count, total_l * 1.0, fitting, rail_length * 1.0);
+    let block_pitch = block_spacing(count, total_l * 1.0, total_max * 1.0, fitting, rail_length * 1.0);
     for column in ["rail_row", "hole_d", "hole_h", "cb_d", "cb_h", "hole_pitch"] {
         params[column] = table("rails", rail_key, column).to_string();
     }

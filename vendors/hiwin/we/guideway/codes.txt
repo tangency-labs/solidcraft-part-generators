@@ -74,5 +74,5 @@ WEW21CC2T780ZBSPII
 !WEW35CC2R1000ZAX # Unknown accuracy
 !WEH17CAZ0C+ZZ+DD # One dust-protection option
 !WEH19CAZ0C # Size not listed
+WEH17CA2R103ZAC # Short rail: two blocks at their maximum length, 51.5 mm (p.69)
 !WEW27CC2R121ZAP # Blocks do not fit on the rail
-!WEH17CA2R103ZAC # pp.69,73: two blocks leave less than the grease fitting G between them

@@ -96,22 +96,19 @@ class EgSet:
     rail: dict | None
     notes: list
 
-FIT_RULE = ("the ordered blocks with their grease fittings do not fit on this rail: order fewer blocks or a longer rail "
-            "(pp.45,57-59)")
+FIT_RULE = "the ordered blocks are longer than this rail: order fewer blocks or a longer rail (pp.45,57-59)"
 GAP_BEYOND_G = 5.0      # mm: the drawn gap between neighboring blocks is the fitting length G plus this, where the rail has room
 
 def block_step(kind: str, size: str, L: float, count: int, length: float) -> float:
-    """Distance between neighboring block centers. A fitting (length G, pp.57-59; standard location at a block end, p.50) must
-    not reach the next block, so the gap is never less than G."""
-    if count * L > length:
+    """Distance between neighboring block centers. The gap holds a fitting (length G, pp.57-59) at a block end where the rail has
+    room, otherwise it is the room there is, down to touching. The fitting never decides whether a set fits: p.50 also allows the
+    other end or the side."""
+    room = length - count * L
+    if room < -1e-9:
         raise CodeError(FIT_RULE)
-    G = num((_EGH if kind == "H" else _EGW)[size]["G"])
-    gap = G + GAP_BEYOND_G
+    gap = num((_EGH if kind == "H" else _EGW)[size]["G"]) + GAP_BEYOND_G
     if count > 1:
-        room = (length - count * L) / (count - 1)
-        if room < G:
-            raise CodeError(FIT_RULE)
-        gap = min(gap, room)
+        gap = min(gap, max(room, 0.0) / (count - 1))
     return L + gap
 
 def holes_for(length: float, P: float, Es: float, diameter: float) -> tuple[int, float]:

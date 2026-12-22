@@ -109,6 +109,7 @@ HGW65HC
 !HGR20R1000+RC  # RC reinforced cap: accessory not modeled, S7 p.23
 !HGR15R60  # rail length 60 mm below the catalog minimum 100 mm (S7 p.24 table 2-1-1)
 !HGH25HA1R110Z0C+KK  # the block is 114.6 mm long with KK (S7 p.34 table 2-1-20), longer than the rail
-!HGH25CA2R179Z0C  # two 84 mm blocks leave 11 mm for a 12 mm grease fitting (S7 p.38)
+HGH25CA2R179Z0C  # short rail: 11 mm between two blocks, less than the usual G plus 5 mm
+!HGH25CA2R167Z0C  # two 84 mm blocks are longer than the 167 mm rail (S7 p.34 table 2-1-20, p.38)
 !HGH25CA2R1600ZAPV  # Roman numerals denote matched rails, p.23; multi-rail axes are not modeled
 !HGH25CAZAH+SH  # high-dust protection, S7 pp.29,32-33: not modeled

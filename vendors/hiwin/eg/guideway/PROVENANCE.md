@@ -38,7 +38,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1211 | Stainless steel only for EG15C |  | S15 | p.45 note 4 | published |
 | 1212 | Preload classes: interchangeable Z0, ZA; non-interchangeable Z0, ZA, ZB, for all sizes 15-35 (Table 2-2-9 prints ZB stiffness for EG15S and EG15C; the "-" in the EG15 ZB column of the tolerance tables only means no tolerance value) |  | S15 | p.49; p.54 Tables 2-2-18, 2-2-19 | published |
 | 1213 | Simplified block profile within W x L1 x (H - H1), with measured EGH corners or EGW walls and printed T1; rail channel cut to WR x (HR - H1); rail drawn as a WR x HR box |  |  | - | approximate |
-| 1214 | Gap between two blocks on one rail: grease fitting G plus 5 mm, less on a short rail, never less than G |  |  | - | approximate |
+| 1214 | Gap between two blocks on one rail: grease fitting G plus 5 mm, less on a short rail |  |  | - | approximate |
 | 1215 | Lubrication fitting transverse envelope width and height | 1 mm |  | - | approximate |
 | 1216 | EGW-A drawn-only straight outer wall endpoint widths, all five sizes | See FRONT-WALLS.md and data/egw_walls.csv; consumed by the recipe | S15 | p.58 table (2) and front section | measured |
 | 1217 | EGW-B drawn-only straight outer wall endpoint widths, all five sizes | See FRONT-WALLS-B.md and data/egw_walls.csv; consumed by the recipe | S15 | p.59 table (3) and front section | measured |
@@ -66,7 +66,7 @@ Data tables (every row cites a source id and page):
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:7b2096fe17b3ec00d27f69bb9fd90f16950bd5c37f892543f6d9fb8f4a3564c1` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d6523d5768b52a9addb9800ebfbf90f85b74de6f1cbd4fb7b0f21a294fd46d84` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -99,7 +99,7 @@ Sources hash: `sha256:7b2096fe17b3ec00d27f69bb9fd90f16950bd5c37f892543f6d9fb8f4a
    | `EGR15R160M` | - | 30/30 | `checks/0.67.1/EGR15R160M.txt` |
    | `EGW20SA1R500` | - | 117/117 | `checks/0.67.1/EGW20SA1R500.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 13.
 
 2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (19 rows agree, 4 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 1223, 1224, 1225.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -115,7 +115,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Rail, block and one/two-block assembly ordering fields exposed; special parts, accessories and multi-rail sets are refused
 - Mass GAP: raceway and recirculation voids are not modeled; block plastic end caps and seals are excluded
 - EGH T and EGW-B T geometry pending; not modeled; K1 top-view and K2/H3 side-view end-cap ports have appearance, approximate 1 mm diameter and depth
-- Block spacing uses an approximate 10 mm illustration gap
+- Block spacing is an approximate illustration choice: a gap of the grease fitting length G plus 5 mm, less on a short rail
 
 ## Stamp stored on a placed part
 
@@ -124,7 +124,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.1",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:7b2096fe17b3ec00d27f69bb9fd90f16950bd5c37f892543f6d9fb8f4a3564c1"
+  "sources_hash": "sha256:d6523d5768b52a9addb9800ebfbf90f85b74de6f1cbd4fb7b0f21a294fd46d84"
 }
 ```
 
