@@ -67,7 +67,7 @@ Data tables (every row cites a source id and page):
 - `data/straight-sizes.csv`: 42 rows
 - `data/thrust-flange-sizes.csv`: 13 rows
 
-Sources hash: `sha256:5745e7d08f05afc3117618f9066fb430d597f9433992c60a503d4002c0634892` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:3278eb95f3461fc0555f94d6d057e9d54cda525ee62b1616effd99ca47ed8b86` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -290,7 +290,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.1",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5745e7d08f05afc3117618f9066fb430d597f9433992c60a503d4002c0634892"
+  "sources_hash": "sha256:3278eb95f3461fc0555f94d6d057e9d54cda525ee62b1616effd99ca47ed8b86"
 }
 ```
 

@@ -66,6 +66,7 @@ last two columns L60; the last is read as L70, the length the main table prints 
 The Economy availability lookup has no catalog page and remains unverified. This review does not establish
 Reviewed status.
 
-Version 0.1.1 corrects refusal texts only; no accepted code changes. A size or length the catalog does not list is refused with the type,
+Version 0.1.1 corrects refusal texts and a source note; no accepted code changes. A size or length the catalog does not list is refused with the type,
 the size, the printed lengths and the page (`MPTP6: L must be one of ... mm (2019 US p.447)`), in the same words from SolidCraft and
-the checker.
+the checker. The source note for p.446 no longer names
+MPSZ end-detail rows or checks, which do not exist, and no longer calls the measured MPGZ and MPKZ end details gaps.
