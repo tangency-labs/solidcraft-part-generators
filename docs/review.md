@@ -82,7 +82,10 @@ deep as the outer ones, end caps as wide as the flange. The checker had the reci
 3. **The checker measures the feature**: the depth of the hole, the width of the cap, the corner of the flange. A row that repeats
    the parameter given to the recipe proves nothing. Read a depth from flat faces; the centroid of a curved wall is only good to
    about 0.004 mm.
-4. **Look hardest at**: thread depth against through holes, center holes against outer holes, steel body against overall length,
+4. **Left and right.** A mirrored part has every number right. Name three directions on the page (up, the end you look from, and the
+   side a screw, port or slit is on) and compare them with the recipe in words. The checker measures that side with its sign, not
+   as a distance. In December 2026 this found a clamp screw and lubrication ports on the wrong side.
+5. **Look hardest at**: thread depth against through holes, center holes against outer holes, steel body against overall length,
    across flats against across corners, height above the seat against total height, seats that are open to one side.
 5. A letter that a feature needs but the page does not give for it is not borrowed from a neighbor. Measure it from the drawing at
    a checked scale and mark it measured, or leave it out and say so.
