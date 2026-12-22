@@ -115,16 +115,21 @@ class Corrected(unittest.TestCase):
             with self.subTest(design=design, model=model):
                 v = qw.values_for(model, design)
                 old, new = (qw.profile(design, 'BlockSection', v, revision) for revision in (1, 2))
-                self.assertEqual(old[:12], new[:12])                       # the left side, as released
+                chamfer = data('qw/guideway/data/flange-details.csv')[model, 'edge_chamfer'] if model.startswith('QWW') else .5
+                self.assertEqual(chamfer, 1 if model == 'QWW35CC' else .5)
+                top = v['assembly_height']
+                for sign, points in ((-1, new[6:8]), (1, new[16:18])):     # both top corners carry the same chamfer
+                    self.assertEqual(sorted(points), sorted([(sign*v['block_width']/2, top - chamfer), (sign*(v['block_width']/2 - chamfer), top)]))
+                self.assertEqual(old[:6] + old[8:12], new[:6] + new[8:12])  # the rest of the left side, as released
                 half = v['block_width']/2
                 self.assertEqual(max(x for x, z in new), half)
                 if model.startswith('QWH'):
                     self.assertEqual({x for x, z in new[18:23]}, {half})
                     self.assertAlmostEqual(new[23][0], half - (v['s_p2x'] - v['s_p3x']))
                     self.assertEqual([z for x, z in old[19:]], [z for x, z in new[19:]])
-                else:                                                      # a 0.5 chamfer at the flange edge, then the underside
+                else:                                                      # the drawn chamfer at the flange edge, then the underside
                     floor = v['assembly_height'] - v['ear']
-                    self.assertEqual((new[18], new[19]), ((half, floor + .5), (half - .5, floor)))
+                    self.assertEqual((new[18], new[19]), ((half, floor + chamfer), (half - chamfer, floor)))
                     self.assertEqual(old[20:], new[20:])
 
     def test_we_revision_2_takes_the_step_off_the_right_wall_only(self):

@@ -230,10 +230,10 @@ SIDE_ROWS = {'left': LEFT_ROW, 'right': RIGHT_ROW}
 
 
 def right_reach(part):
-    """Top face to the lower edge of the right side wall: T1 less the 0.5 chamfer on a flange block (p.130), the drawn chamfer foot
+    """Top face to the lower edge of the right side wall: T1 less the drawn chamfer on a flange block (p.130: 1 on QWW35CC, 0.5 otherwise), the drawn chamfer foot
     on a square one (p.129)."""
     if part.model.startswith('QWW'):
-        return float(part.spec['T1']) - .5
+        return float(part.spec['T1']) - (1 if part.model == 'QWW35CC' else .5)
     with (ROOT / 'vendors/hiwin/qw/guideway/data/sections.csv').open(newline='') as stream:
         foot = next(r for r in csv.DictReader(stream) if r['key'] == part.model and r['name'] == 's_p2z')
     return float(part.spec['H']) - float(foot['value'])
@@ -451,6 +451,15 @@ class QWMeasurementTests(unittest.TestCase):
                 with self.subTest(code=code, shape=name):
                     failed = set(self.failures(self.check.evaluate_block(part, measurement, changed, nipple)))
                     self.assertEqual(failed & {LEFT_ROW, RIGHT_ROW}, wanted)
+
+    def test_the_half_millimetre_chamfer_fails_on_qww35(self):
+        """p.130 draws 1 mm at size 35: a right wall that runs 0.5 further down is wrong."""
+        part = qw.parse('QWW35CCZAC')
+        measurement, faces, nipple = fake_block(part)
+        for face in faces:
+            if 'bbox' in face and face['plane_normal'][0] > 0:
+                face['bbox']['min'][2] = float(part.spec['H']) - (float(part.spec['T1']) - .5)
+        self.assertEqual(self.failures(self.check.evaluate_block(part, measurement, faces, nipple)), [RIGHT_ROW])
 
     def test_T1_requires_both_flange_undersides(self):
         for size in qw.RAILS:

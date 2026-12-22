@@ -261,7 +261,7 @@ class RecipeTests(unittest.TestCase):
                               if c['command'] == 'config.row' for k in c['params']['values']
                               if k.startswith('param:')}
                 # these follow from the others in the recipe itself, so a saved part gets them too; side_d is 3 in every row, the recipe's default
-                derived = {'cap_width', 'side_face', 'center_thread', 'center_pocket_d', 'center_pocket_end', 'side_d', 'out_r', 'lip_z', 'edge_r'}
+                derived = {'cap_width', 'side_face', 'center_thread', 'center_pocket_d', 'center_pocket_end', 'side_d', 'out_r', 'lip_z', 'edge_r', 'edge_c'}
                 self.assertEqual(declared - assigned - configured, derived)
                 self.assertEqual(float(parameters(design)['side_d']['expression']), 3)
                 self.assertEqual({float(r['side_d']) for r in table(design, 'blocks').values()}, {3.0})

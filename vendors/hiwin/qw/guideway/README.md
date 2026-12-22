@@ -25,7 +25,8 @@ the rail.
 - Block: the drawn end outline, the mounting holes (nominal diameter and square thread depth l; side height T and flange underside T1
   and a clearance for bolts from below on flange blocks), end-cap joints L1 apart, top ports (K1, except size 17), side screw holes (K2, H3) and the
   grease fitting stub (G, H2). Seen from the grease nipple end, only the left side wall steps in below T (-X of the
-  model); the right one (+X) is flush with W/2, on flange blocks with a 0.5 mm chamfer at the lower flange edge.
+  model); the right one (+X) is flush with W/2, on flange blocks with a chamfer at the lower flange edge (drawn 1 mm on QWW35CC, 0.5 mm otherwise, the same
+  as the top corners).
 - Rail with blocks: the same two, with the blocks spaced by equal gaps. The spacing is a display choice.
   Assembly H and H1 are also checked relative to the measured rail base, so a displaced rail cannot
   pass solely because the block remains at its absolute design height.

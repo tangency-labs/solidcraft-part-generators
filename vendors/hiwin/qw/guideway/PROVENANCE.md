@@ -555,7 +555,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 521 | QWW35CC center-row holes: thread depth, pocket diameter, pocket depth, mm (data/flange-details.csv) | 8; 11; 12 | S130 | 130, front view (QWW21CC, QWW27CC, QWW35CC), drawn at size 35 | measured |
 | 522 | QWW17CC and QWW35CC end cap width, mm (data/flange-details.csv) | 49.4; 99.4 | S130 | 130, front views (QWW17CC; QWW21CC, QWW27CC, QWW35CC) | measured |
 | 523 | QWW21CC and QWW27CC end cap width, mm (data/flange-details.csv) | 53.4; 61.4 | S129 | 129, cap of the square block of the same size | derived |
-| 524 | Side walls of the block section, seen from the grease nipple end: the left wall steps in below T, the right one is flush with W/2; QWW right flange edge chamfer, mm (data/flange-details.csv) | 0.5 | S129;S130 | 129 and 130, front views | measured |
+| 524 | Side walls of the block section, seen from the grease nipple end: the left wall steps in below T, the right one is flush with W/2; QWW right flange edge chamfer, mm (data/flange-details.csv) | QWW35CC = 1; QWW17CC, QWW21CC, QWW27CC = 0.5 | S129;S130 | 129 and 130, front views | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -569,7 +569,7 @@ Data tables (every row cites a source id and page):
 - `data/seals.csv`: 4 rows
 - `data/sections.csv`: 236 rows
 
-Sources hash: `sha256:5a75ff85ee0d56aed25f64fe699288f647e24f02d3c1cde3c5047ee5111eac21` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:ce218db3c094e27bd5b00532d6250f12ce3874b23a6364a286365248f859ba1f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -603,14 +603,14 @@ Sources hash: `sha256:5a75ff85ee0d56aed25f64fe699288f647e24f02d3c1cde3c5047ee511
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (503 rows agree, 18 corrected). NOT counted: dimension rows not reviewed: 524.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (503 rows agree, 18 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 524.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Seen from the grease nipple end only the left side wall steps in below T (-X of the model) and the right one is flush with W/2 (pp.129-130). The depth of the step and the 0.5 mm chamfer at the right flange edge of QWW blocks are drawn, not printed. The page draws the edge of the step as a slope of about 0.3 mm on QWH and as a round on QWW; the model has a square step on QWH and an approximate slope on QWW.
+- Seen from the grease nipple end only the left side wall steps in below T (-X of the model) and the right one is flush with W/2 (pp.129-130). The depth of the step and the corner chamfers of the side walls (1 mm on QWW35CC, 0.5 mm on the other blocks, including the right flange edge of QWW blocks) are drawn, not printed; QWW21CC and QWW27CC, not drawn at their size, take the 0.5 mm of the square blocks. The page draws the edge of the step as a slope of about 0.3 mm on QWH and as a round on QWW; the model has a square step on QWH and an approximate slope on QWW.
 - Side setback widths, flange corner shape, and plain drill extension below square threads are appearance, approximate, from the end views; no hole-depth check uses T.
 - The center-row holes of QWW35CC (thread 8 mm deep, pocket 11 mm in diameter to 12 mm) and the end cap widths of QWW17CC and QWW35CC are measured from the p.130 drawing, not printed. The caps of QWW21CC and QWW27CC take the drawn width of the square block of their size.
 - The center-row depth of QWW21CC and QWW27CC is neither printed nor drawn at their scale; it is modeled as deep as the outer holes (T1) and may be too deep, so check the screw length on the real block.
@@ -629,7 +629,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qw.guideway",
   "version": "0.2.1",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5a75ff85ee0d56aed25f64fe699288f647e24f02d3c1cde3c5047ee5111eac21"
+  "sources_hash": "sha256:ce218db3c094e27bd5b00532d6250f12ce3874b23a6364a286365248f859ba1f"
 }
 ```
 

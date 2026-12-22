@@ -4685,8 +4685,8 @@ note = "The flange view on p.130 is drawn at size 35 only. The drawn cap of the 
 [[dimension]]
 id = 524
 item = "Side walls of the block section, seen from the grease nipple end: the left wall steps in below T, the right one is flush with W/2; QWW right flange edge chamfer, mm (data/flange-details.csv)"
-value = "0.5"
+value = "QWW35CC = 1; QWW17CC, QWW21CC, QWW27CC = 0.5"
 status = "measured"
 source = ["S129", "S130"]
 page = "129 and 130, front views"
-note = "Vector outline of the front views: the left side line jogs in below T (0.3 mm on the drawn QWH sizes, rounded at the flange edge of QWW blocks), the right side line runs straight from the top chamfer to the bottom chamfer. The flange edge chamfer on the right is as large as the top one, 0.5 mm at the scale of the view. The step depth itself is the drawn section (data/sections.csv s_e2x). Drawn, not printed dimensions."
+note = "Vector outline of the front views: the left side line jogs in below T (0.3 mm on the drawn QWH sizes, rounded at the flange edge of QWW blocks), the right side line runs straight from the top chamfer to the bottom chamfer. The corner chamfers of the side walls (top corners and, on the right, the lower flange edge) are 0.66 pt on the QWW17CC view (1.33 pt/mm: 0.5 mm) and on the size-35 view 0.94 pt (0.9345 pt/mm, W = 120: from x 277.27 to 276.33 pt, y 508.43 to 509.36 at the top and 520.58 to 521.51 at the flange edge: 1.0 mm). The size-35 view is also labelled QWW21CC and QWW27CC but is not drawn at their size; they take 0.5 mm, as drawn on the square blocks of their size (p.129) and on QWW17CC. Uncertainty 0.25 mm on the size-35 view (half a stroke). The step depth itself is the drawn section (data/sections.csv s_e2x). Drawn, not printed dimensions."
