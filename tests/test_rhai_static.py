@@ -25,6 +25,14 @@ class RhaiStaticTests(unittest.TestCase):
             self.assertEqual(not r.check(source), valid)
             self.assertEqual(r.budgets(source)[1][1], 4 + 2*n)
 
+    def test_blocks_weigh_more_than_calls(self):
+        """SolidCraft 0.69.1 refused this shape although the budget of 14 allows it."""
+        inner = 'if place < count { let fits = good; if !fits { code.problem = unread("invalid", usage(typ)); return code; } }'
+        refused = 'fn split_code(typ) { for part in rest { ' + inner + ' } }'
+        self.assertEqual(r.nesting(refused), [('split_code', 17, 16)])
+        self.assertIn('nesting 17', r.check(refused)[0])
+        self.assertEqual(r.check('fn split_code(typ) { ' + inner + ' }'), [])
+
     def test_collections_methods_and_blocks(self):
         for source in ('f(g(x))', 's.method(g(x))', '[[x]]', '#{x: #{y: x}}',
                        'if x { if y { x; } }'):
