@@ -16,7 +16,7 @@ value = "33"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 2
@@ -25,7 +25,7 @@ value = "18"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 3
@@ -34,7 +34,7 @@ value = "9.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 4
@@ -43,7 +43,7 @@ value = "M4x0.7P"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 5
@@ -52,7 +52,7 @@ value = "6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 6
@@ -61,7 +61,7 @@ value = "40"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 7
@@ -70,7 +70,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 8
@@ -79,7 +79,7 @@ value = "2.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 9
@@ -88,7 +88,7 @@ value = "37"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 10
@@ -97,7 +97,7 @@ value = "22"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 11
@@ -106,7 +106,7 @@ value = "11"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 12
@@ -115,7 +115,7 @@ value = "M4x0.7P"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 13
@@ -124,7 +124,7 @@ value = "7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 14
@@ -133,7 +133,7 @@ value = "50"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 15
@@ -142,7 +142,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 16
@@ -151,7 +151,7 @@ value = "3.1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 17
@@ -160,7 +160,7 @@ value = "42"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 18
@@ -169,7 +169,7 @@ value = "24"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 19
@@ -178,7 +178,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 20
@@ -187,7 +187,7 @@ value = "M5x0.8P"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 21
@@ -196,7 +196,7 @@ value = "7.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 22
@@ -205,7 +205,7 @@ value = "60"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 23
@@ -214,7 +214,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 24
@@ -223,7 +223,7 @@ value = "4.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 25
@@ -232,7 +232,7 @@ value = "69"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 26
@@ -241,7 +241,7 @@ value = "40"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 27
@@ -250,7 +250,7 @@ value = "19"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 28
@@ -259,7 +259,7 @@ value = "M6x1P"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 29
@@ -268,7 +268,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 30
@@ -277,7 +277,7 @@ value = "80"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 31
@@ -286,7 +286,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 32
@@ -295,7 +295,7 @@ value = "9.9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 33
@@ -304,7 +304,7 @@ value = "90"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 34
@@ -313,7 +313,7 @@ value = "60"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 35
@@ -322,7 +322,7 @@ value = "24"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 36
@@ -331,7 +331,7 @@ value = "M8x1.25P"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 37
@@ -340,7 +340,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 38
@@ -349,7 +349,7 @@ value = "80"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 39
@@ -358,7 +358,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 40
@@ -367,7 +367,7 @@ value = "15.9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.75"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 41
@@ -376,7 +376,7 @@ value = "17"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 42
@@ -385,7 +385,7 @@ value = "2.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 43
@@ -394,7 +394,7 @@ value = "13.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 44
@@ -403,7 +403,7 @@ value = "60"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 45
@@ -412,7 +412,7 @@ value = "53"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 46
@@ -421,7 +421,7 @@ value = "3.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 47
@@ -430,7 +430,7 @@ value = "26"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 48
@@ -439,7 +439,7 @@ value = "35"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 49
@@ -448,7 +448,7 @@ value = "50.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 50
@@ -457,7 +457,7 @@ value = "3.1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 51
@@ -466,7 +466,7 @@ value = "4.9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 52
@@ -475,7 +475,7 @@ value = "M4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 53
@@ -484,7 +484,7 @@ value = "5.1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 54
@@ -493,7 +493,7 @@ value = "6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 55
@@ -502,7 +502,7 @@ value = "4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 56
@@ -511,7 +511,7 @@ value = "3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 57
@@ -520,7 +520,7 @@ value = "33"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 58
@@ -529,7 +529,7 @@ value = "18"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 59
@@ -538,7 +538,7 @@ value = "9.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 60
@@ -547,7 +547,7 @@ value = "7.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 61
@@ -556,7 +556,7 @@ value = "5.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 62
@@ -565,7 +565,7 @@ value = "4.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 63
@@ -574,7 +574,7 @@ value = "40"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 64
@@ -583,7 +583,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 65
@@ -592,7 +592,7 @@ value = "M4x12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 66
@@ -601,7 +601,7 @@ value = "5.23"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 67
@@ -610,7 +610,7 @@ value = "9.64"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 68
@@ -619,7 +619,7 @@ value = "0.15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 69
@@ -628,7 +628,7 @@ value = "0.062"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 70
@@ -637,7 +637,7 @@ value = "0.062"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 71
@@ -646,7 +646,7 @@ value = "0.13"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 72
@@ -655,7 +655,7 @@ value = "2.2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 73
@@ -664,7 +664,7 @@ value = "21"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 74
@@ -673,7 +673,7 @@ value = "3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 75
@@ -682,7 +682,7 @@ value = "15.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 76
@@ -691,7 +691,7 @@ value = "68"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 77
@@ -700,7 +700,7 @@ value = "60"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 78
@@ -709,7 +709,7 @@ value = "4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 79
@@ -718,7 +718,7 @@ value = "29"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 80
@@ -727,7 +727,7 @@ value = "41.7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 81
@@ -736,7 +736,7 @@ value = "59"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 82
@@ -745,7 +745,7 @@ value = "9.68"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 83
@@ -754,7 +754,7 @@ value = "3.65"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 84
@@ -763,7 +763,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 85
@@ -772,7 +772,7 @@ value = "M5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 86
@@ -781,7 +781,7 @@ value = "7.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 87
@@ -790,7 +790,7 @@ value = "8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 88
@@ -799,7 +799,7 @@ value = "4.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 89
@@ -808,7 +808,7 @@ value = "4.2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 90
@@ -817,7 +817,7 @@ value = "37"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 91
@@ -826,7 +826,7 @@ value = "22"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 92
@@ -835,7 +835,7 @@ value = "11"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 93
@@ -844,7 +844,7 @@ value = "7.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 94
@@ -853,7 +853,7 @@ value = "5.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 95
@@ -862,7 +862,7 @@ value = "4.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 96
@@ -871,7 +871,7 @@ value = "50"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 97
@@ -880,7 +880,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 98
@@ -889,7 +889,7 @@ value = "M4x12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 99
@@ -898,7 +898,7 @@ value = "7.21"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 100
@@ -907,7 +907,7 @@ value = "13.7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 101
@@ -916,7 +916,7 @@ value = "0.23"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 102
@@ -925,7 +925,7 @@ value = "0.10"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 103
@@ -934,7 +934,7 @@ value = "0.10"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 104
@@ -943,7 +943,7 @@ value = "0.23"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 105
@@ -952,7 +952,7 @@ value = "3.0"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 106
@@ -961,7 +961,7 @@ value = "27"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 107
@@ -970,7 +970,7 @@ value = "4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 108
@@ -979,7 +979,7 @@ value = "19"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 109
@@ -988,7 +988,7 @@ value = "80"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 110
@@ -997,7 +997,7 @@ value = "70"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 111
@@ -1006,7 +1006,7 @@ value = "5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 112
@@ -1015,7 +1015,7 @@ value = "40"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 113
@@ -1024,7 +1024,7 @@ value = "51.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 114
@@ -1033,7 +1033,7 @@ value = "72.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 115
@@ -1042,7 +1042,7 @@ value = "10.15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 116
@@ -1051,7 +1051,7 @@ value = "3.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 117
@@ -1060,7 +1060,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 118
@@ -1069,7 +1069,7 @@ value = "M6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 119
@@ -1078,7 +1078,7 @@ value = "8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 120
@@ -1087,7 +1087,7 @@ value = "10"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 121
@@ -1096,7 +1096,7 @@ value = "6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 122
@@ -1105,7 +1105,7 @@ value = "5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 123
@@ -1114,7 +1114,7 @@ value = "42"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 124
@@ -1123,7 +1123,7 @@ value = "24"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 125
@@ -1132,7 +1132,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 126
@@ -1141,7 +1141,7 @@ value = "7.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 127
@@ -1150,7 +1150,7 @@ value = "5.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 128
@@ -1159,7 +1159,7 @@ value = "4.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 129
@@ -1168,7 +1168,7 @@ value = "60"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 130
@@ -1177,7 +1177,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 131
@@ -1186,7 +1186,7 @@ value = "M4x16"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 132
@@ -1195,7 +1195,7 @@ value = "12.4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 133
@@ -1204,7 +1204,7 @@ value = "21.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 134
@@ -1213,7 +1213,7 @@ value = "0.42"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 135
@@ -1222,7 +1222,7 @@ value = "0.17"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 136
@@ -1231,7 +1231,7 @@ value = "0.17"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 137
@@ -1240,7 +1240,7 @@ value = "0.43"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 138
@@ -1249,7 +1249,7 @@ value = "4.7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 139
@@ -1258,7 +1258,7 @@ value = "35"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 140
@@ -1267,7 +1267,7 @@ value = "4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 141
@@ -1276,7 +1276,7 @@ value = "25.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 142
@@ -1285,7 +1285,7 @@ value = "120"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 143
@@ -1294,7 +1294,7 @@ value = "107"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 144
@@ -1303,7 +1303,7 @@ value = "6.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 145
@@ -1312,7 +1312,7 @@ value = "60"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 146
@@ -1321,7 +1321,7 @@ value = "77.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 147
@@ -1330,7 +1330,7 @@ value = "102.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 148
@@ -1339,7 +1339,7 @@ value = "13.35"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 149
@@ -1348,7 +1348,7 @@ value = "5.25"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 150
@@ -1357,7 +1357,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 151
@@ -1366,7 +1366,7 @@ value = "M8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 152
@@ -1375,7 +1375,7 @@ value = "11.2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 153
@@ -1384,7 +1384,7 @@ value = "14"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 154
@@ -1393,7 +1393,7 @@ value = "8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 155
@@ -1402,7 +1402,7 @@ value = "6.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 156
@@ -1411,7 +1411,7 @@ value = "69"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 157
@@ -1420,7 +1420,7 @@ value = "40"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 158
@@ -1429,7 +1429,7 @@ value = "19"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 159
@@ -1438,7 +1438,7 @@ value = "11"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 160
@@ -1447,7 +1447,7 @@ value = "9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 161
@@ -1456,7 +1456,7 @@ value = "7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 162
@@ -1465,7 +1465,7 @@ value = "80"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 163
@@ -1474,7 +1474,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 164
@@ -1483,7 +1483,7 @@ value = "M6x20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 165
@@ -1492,7 +1492,7 @@ value = "29.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 166
@@ -1501,7 +1501,7 @@ value = "49.4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 167
@@ -1510,7 +1510,7 @@ value = "1.48"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 168
@@ -1519,7 +1519,7 @@ value = "0.67"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 169
@@ -1528,7 +1528,7 @@ value = "0.67"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 170
@@ -1537,7 +1537,7 @@ value = "1.26"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 171
@@ -1546,7 +1546,7 @@ value = "9.7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 172
@@ -1555,7 +1555,7 @@ value = "50"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 173
@@ -1564,7 +1564,7 @@ value = "7.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 174
@@ -1573,7 +1573,7 @@ value = "36"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 175
@@ -1582,7 +1582,7 @@ value = "162"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 176
@@ -1591,7 +1591,7 @@ value = "144"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 177
@@ -1600,7 +1600,7 @@ value = "9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 178
@@ -1609,7 +1609,7 @@ value = "80"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 179
@@ -1618,7 +1618,7 @@ value = "112"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 180
@@ -1627,7 +1627,7 @@ value = "140"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 181
@@ -1636,7 +1636,7 @@ value = "20.55"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 182
@@ -1645,7 +1645,7 @@ value = "6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 183
@@ -1654,7 +1654,7 @@ value = "12.9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 184
@@ -1663,7 +1663,7 @@ value = "M10"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 185
@@ -1672,7 +1672,7 @@ value = "14"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 186
@@ -1681,7 +1681,7 @@ value = "18"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 187
@@ -1690,7 +1690,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 188
@@ -1699,7 +1699,7 @@ value = "10.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 189
@@ -1708,7 +1708,7 @@ value = "90"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 190
@@ -1717,7 +1717,7 @@ value = "60"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 191
@@ -1726,7 +1726,7 @@ value = "24"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 192
@@ -1735,7 +1735,7 @@ value = "14"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 193
@@ -1744,7 +1744,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 194
@@ -1753,7 +1753,7 @@ value = "9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 195
@@ -1762,7 +1762,7 @@ value = "80"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 196
@@ -1771,7 +1771,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 197
@@ -1780,7 +1780,7 @@ value = "M8x25"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 198
@@ -1789,7 +1789,7 @@ value = "61.52"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 199
@@ -1798,7 +1798,7 @@ value = "97.1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 200
@@ -1807,7 +1807,7 @@ value = "4.03"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 201
@@ -1816,7 +1816,7 @@ value = "1.96"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 202
@@ -1825,7 +1825,7 @@ value = "1.96"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 203
@@ -1834,7 +1834,7 @@ value = "3.71"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 204
@@ -1843,7 +1843,7 @@ value = "15.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.74"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 205
@@ -1852,7 +1852,7 @@ value = "110|190|310|390|470|550"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 206
@@ -1861,7 +1861,7 @@ value = "40"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 207
@@ -1870,7 +1870,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 208
@@ -1879,7 +1879,7 @@ value = "4000"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 209
@@ -1888,7 +1888,7 @@ value = "3990"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 210
@@ -1897,7 +1897,7 @@ value = "130|230|380|480|580|780"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 211
@@ -1906,7 +1906,7 @@ value = "50"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 212
@@ -1915,7 +1915,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 213
@@ -1924,7 +1924,7 @@ value = "4000"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 214
@@ -1933,7 +1933,7 @@ value = "3980"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 215
@@ -1942,7 +1942,7 @@ value = "220|280|340|460|640|820|1000|1240|1600"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 216
@@ -1951,7 +1951,7 @@ value = "60"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 217
@@ -1960,7 +1960,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 218
@@ -1969,7 +1969,7 @@ value = "4000"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 219
@@ -1978,7 +1978,7 @@ value = "4000"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 220
@@ -1987,7 +1987,7 @@ value = "280|440|600|760|1000|1640|2040|2520|3000"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 221
@@ -1996,7 +1996,7 @@ value = "80"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 222
@@ -2005,7 +2005,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 223
@@ -2014,7 +2014,7 @@ value = "4000"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 224
@@ -2023,7 +2023,7 @@ value = "3960"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 225
@@ -2032,7 +2032,7 @@ value = "280|440|600|760|1000|1640|2040|2520|3000"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 226
@@ -2041,7 +2041,7 @@ value = "80"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 227
@@ -2050,7 +2050,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 228
@@ -2059,7 +2059,7 @@ value = "4000"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 229
@@ -2068,7 +2068,7 @@ value = "3960"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.72"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 230
@@ -2077,7 +2077,7 @@ value = "50.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 231
@@ -2086,7 +2086,7 @@ value = "51.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 232
@@ -2095,7 +2095,7 @@ value = "52.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 233
@@ -2104,7 +2104,7 @@ value = "55.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 234
@@ -2113,7 +2113,7 @@ value = "53.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 235
@@ -2122,7 +2122,7 @@ value = "55"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 236
@@ -2131,7 +2131,7 @@ value = "55.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 237
@@ -2140,7 +2140,7 @@ value = "58.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 238
@@ -2149,7 +2149,7 @@ value = "1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 239
@@ -2158,7 +2158,7 @@ value = "7.65"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 240
@@ -2167,7 +2167,7 @@ value = "1.1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 241
@@ -2176,7 +2176,7 @@ value = "59"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 242
@@ -2185,7 +2185,7 @@ value = "63"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 243
@@ -2194,7 +2194,7 @@ value = "61"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 244
@@ -2203,7 +2203,7 @@ value = "67"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 245
@@ -2212,7 +2212,7 @@ value = "63"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 246
@@ -2221,7 +2221,7 @@ value = "67"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 247
@@ -2230,7 +2230,7 @@ value = "65"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 248
@@ -2239,7 +2239,7 @@ value = "71"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 249
@@ -2248,7 +2248,7 @@ value = "1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 250
@@ -2257,7 +2257,7 @@ value = "7.65"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 251
@@ -2266,7 +2266,7 @@ value = "1.1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 252
@@ -2275,7 +2275,7 @@ value = "72.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 253
@@ -2284,7 +2284,7 @@ value = "77.2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 254
@@ -2293,7 +2293,7 @@ value = "74.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 255
@@ -2302,7 +2302,7 @@ value = "80.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 256
@@ -2311,7 +2311,7 @@ value = "76.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 257
@@ -2320,7 +2320,7 @@ value = "81.2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 258
@@ -2329,7 +2329,7 @@ value = "78.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 259
@@ -2338,7 +2338,7 @@ value = "84.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 260
@@ -2347,7 +2347,7 @@ value = "1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 261
@@ -2356,7 +2356,7 @@ value = "7.65"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 262
@@ -2365,7 +2365,7 @@ value = "1.1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 263
@@ -2374,7 +2374,7 @@ value = "102.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 264
@@ -2383,7 +2383,7 @@ value = "106.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 265
@@ -2392,7 +2392,7 @@ value = "105.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 266
@@ -2401,7 +2401,7 @@ value = "111.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 267
@@ -2410,7 +2410,7 @@ value = "106.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 268
@@ -2419,7 +2419,7 @@ value = "110.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 269
@@ -2428,7 +2428,7 @@ value = "109.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 270
@@ -2437,7 +2437,7 @@ value = "115.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 271
@@ -2446,7 +2446,7 @@ value = "1.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 272
@@ -2455,7 +2455,7 @@ value = "11.15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 273
@@ -2464,7 +2464,7 @@ value = "2.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 274
@@ -2473,7 +2473,7 @@ value = "140"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 275
@@ -2482,7 +2482,7 @@ value = "141.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 276
@@ -2491,7 +2491,7 @@ value = "142"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 277
@@ -2500,7 +2500,7 @@ value = "146.2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 278
@@ -2509,7 +2509,7 @@ value = "145"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 279
@@ -2518,7 +2518,7 @@ value = "146.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 280
@@ -2527,7 +2527,7 @@ value = "147"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 281
@@ -2536,7 +2536,7 @@ value = "151.2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 282
@@ -2545,7 +2545,7 @@ value = "1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 283
@@ -2554,7 +2554,7 @@ value = "14.2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 284
@@ -2563,7 +2563,7 @@ value = "3.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.69"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 285
@@ -2572,7 +2572,7 @@ value = "1.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.68"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 286
@@ -2581,7 +2581,7 @@ value = "2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.68"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 287
@@ -2590,7 +2590,7 @@ value = "2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.68"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 288
@@ -2599,7 +2599,7 @@ value = "2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.68"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 289
@@ -2608,7 +2608,7 @@ value = "2.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.68"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 290
@@ -2617,7 +2617,7 @@ value = "17"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 291
@@ -2626,7 +2626,7 @@ value = "2.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 292
@@ -2635,7 +2635,7 @@ value = "8.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 293
@@ -2644,7 +2644,7 @@ value = "50"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 294
@@ -2653,7 +2653,7 @@ value = "29"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 295
@@ -2662,7 +2662,7 @@ value = "10.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 296
@@ -2671,7 +2671,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 297
@@ -2680,7 +2680,7 @@ value = "35"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 298
@@ -2689,7 +2689,7 @@ value = "50.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 299
@@ -2698,7 +2698,7 @@ value = "3.1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 300
@@ -2707,7 +2707,7 @@ value = "4.9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 301
@@ -2716,7 +2716,7 @@ value = "M4x5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 302
@@ -2725,7 +2725,7 @@ value = "6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 303
@@ -2734,7 +2734,7 @@ value = "4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 304
@@ -2743,7 +2743,7 @@ value = "3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 305
@@ -2752,7 +2752,7 @@ value = "33"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 306
@@ -2761,7 +2761,7 @@ value = "18"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 307
@@ -2770,7 +2770,7 @@ value = "9.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 308
@@ -2779,7 +2779,7 @@ value = "7.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 309
@@ -2788,7 +2788,7 @@ value = "5.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 310
@@ -2797,7 +2797,7 @@ value = "4.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 311
@@ -2806,7 +2806,7 @@ value = "40"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 312
@@ -2815,7 +2815,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 313
@@ -2824,7 +2824,7 @@ value = "M4x12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 314
@@ -2833,7 +2833,7 @@ value = "5.23"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 315
@@ -2842,7 +2842,7 @@ value = "9.64"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 316
@@ -2851,7 +2851,7 @@ value = "0.15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 317
@@ -2860,7 +2860,7 @@ value = "0.062"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 318
@@ -2869,7 +2869,7 @@ value = "0.062"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 319
@@ -2878,7 +2878,7 @@ value = "0.12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 320
@@ -2887,7 +2887,7 @@ value = "2.2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 321
@@ -2896,7 +2896,7 @@ value = "21"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 322
@@ -2905,7 +2905,7 @@ value = "3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 323
@@ -2914,7 +2914,7 @@ value = "8.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 324
@@ -2923,7 +2923,7 @@ value = "54"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 325
@@ -2932,7 +2932,7 @@ value = "31"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 326
@@ -2941,7 +2941,7 @@ value = "11.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 327
@@ -2950,7 +2950,7 @@ value = "19"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 328
@@ -2959,7 +2959,7 @@ value = "41.7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 329
@@ -2968,7 +2968,7 @@ value = "59"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 330
@@ -2977,7 +2977,7 @@ value = "14.68"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 331
@@ -2986,7 +2986,7 @@ value = "3.65"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 332
@@ -2995,7 +2995,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 333
@@ -3004,7 +3004,7 @@ value = "M5x6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 334
@@ -3013,7 +3013,7 @@ value = "8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 335
@@ -3022,7 +3022,7 @@ value = "4.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 336
@@ -3031,7 +3031,7 @@ value = "4.2"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 337
@@ -3040,7 +3040,7 @@ value = "37"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 338
@@ -3049,7 +3049,7 @@ value = "22"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 339
@@ -3058,7 +3058,7 @@ value = "11"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 340
@@ -3067,7 +3067,7 @@ value = "7.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 341
@@ -3076,7 +3076,7 @@ value = "5.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 342
@@ -3085,7 +3085,7 @@ value = "4.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 343
@@ -3094,7 +3094,7 @@ value = "50"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 344
@@ -3103,7 +3103,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 345
@@ -3112,7 +3112,7 @@ value = "M4x12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 346
@@ -3121,7 +3121,7 @@ value = "7.21"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 347
@@ -3130,7 +3130,7 @@ value = "13.7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 348
@@ -3139,7 +3139,7 @@ value = "0.23"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 349
@@ -3148,7 +3148,7 @@ value = "0.10"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 350
@@ -3157,7 +3157,7 @@ value = "0.10"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 351
@@ -3166,7 +3166,7 @@ value = "0.20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 352
@@ -3175,7 +3175,7 @@ value = "3.0"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 353
@@ -3184,7 +3184,7 @@ value = "27"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 354
@@ -3193,7 +3193,7 @@ value = "4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 355
@@ -3202,7 +3202,7 @@ value = "10"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 356
@@ -3211,7 +3211,7 @@ value = "62"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 357
@@ -3220,7 +3220,7 @@ value = "46"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 358
@@ -3229,7 +3229,7 @@ value = "8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 359
@@ -3238,7 +3238,7 @@ value = "32"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 360
@@ -3247,7 +3247,7 @@ value = "51.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 361
@@ -3256,7 +3256,7 @@ value = "72.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 362
@@ -3265,7 +3265,7 @@ value = "14.15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 363
@@ -3274,7 +3274,7 @@ value = "3.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 364
@@ -3283,7 +3283,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 365
@@ -3292,7 +3292,7 @@ value = "M6x6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 366
@@ -3301,7 +3301,7 @@ value = "10"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 367
@@ -3310,7 +3310,7 @@ value = "6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 368
@@ -3319,7 +3319,7 @@ value = "5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 369
@@ -3328,7 +3328,7 @@ value = "42"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 370
@@ -3337,7 +3337,7 @@ value = "24"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 371
@@ -3346,7 +3346,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 372
@@ -3355,7 +3355,7 @@ value = "7.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 373
@@ -3364,7 +3364,7 @@ value = "5.3"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 374
@@ -3373,7 +3373,7 @@ value = "4.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 375
@@ -3382,7 +3382,7 @@ value = "60"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 376
@@ -3391,7 +3391,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 377
@@ -3400,7 +3400,7 @@ value = "M4x16"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 378
@@ -3409,7 +3409,7 @@ value = "12.4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 379
@@ -3418,7 +3418,7 @@ value = "21.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 380
@@ -3427,7 +3427,7 @@ value = "0.42"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 381
@@ -3436,7 +3436,7 @@ value = "0.17"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 382
@@ -3445,7 +3445,7 @@ value = "0.17"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 383
@@ -3454,7 +3454,7 @@ value = "0.35"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 384
@@ -3463,7 +3463,7 @@ value = "4.7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 385
@@ -3472,7 +3472,7 @@ value = "35"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 386
@@ -3481,7 +3481,7 @@ value = "4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 387
@@ -3490,7 +3490,7 @@ value = "15.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 388
@@ -3499,7 +3499,7 @@ value = "100"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 389
@@ -3508,7 +3508,7 @@ value = "76"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 390
@@ -3517,7 +3517,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 391
@@ -3526,7 +3526,7 @@ value = "50"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 392
@@ -3535,7 +3535,7 @@ value = "77.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 393
@@ -3544,7 +3544,7 @@ value = "102.6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 394
@@ -3553,7 +3553,7 @@ value = "18.35"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 395
@@ -3562,7 +3562,7 @@ value = "5.25"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 396
@@ -3571,7 +3571,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 397
@@ -3580,7 +3580,7 @@ value = "M8x8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 398
@@ -3589,7 +3589,7 @@ value = "13"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 399
@@ -3598,7 +3598,7 @@ value = "8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 400
@@ -3607,7 +3607,7 @@ value = "6.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 401
@@ -3616,7 +3616,7 @@ value = "69"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 402
@@ -3625,7 +3625,7 @@ value = "40"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 403
@@ -3634,7 +3634,7 @@ value = "19"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 404
@@ -3643,7 +3643,7 @@ value = "11"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 405
@@ -3652,7 +3652,7 @@ value = "9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 406
@@ -3661,7 +3661,7 @@ value = "7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 407
@@ -3670,7 +3670,7 @@ value = "80"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 408
@@ -3679,7 +3679,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 409
@@ -3688,7 +3688,7 @@ value = "M6x20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 410
@@ -3697,7 +3697,7 @@ value = "29.8"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 411
@@ -3706,7 +3706,7 @@ value = "49.4"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 412
@@ -3715,7 +3715,7 @@ value = "1.48"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 413
@@ -3724,7 +3724,7 @@ value = "0.67"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 414
@@ -3733,7 +3733,7 @@ value = "0.67"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 415
@@ -3742,7 +3742,7 @@ value = "1.1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 416
@@ -3751,7 +3751,7 @@ value = "9.7"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 417
@@ -3760,7 +3760,7 @@ value = "50"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 418
@@ -3769,7 +3769,7 @@ value = "7.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 419
@@ -3778,7 +3778,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 420
@@ -3787,7 +3787,7 @@ value = "130"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 421
@@ -3796,7 +3796,7 @@ value = "100"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 422
@@ -3805,7 +3805,7 @@ value = "15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 423
@@ -3814,7 +3814,7 @@ value = "65"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 424
@@ -3823,7 +3823,7 @@ value = "112"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 425
@@ -3832,7 +3832,7 @@ value = "140"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 426
@@ -3841,7 +3841,7 @@ value = "28.05"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 427
@@ -3850,7 +3850,7 @@ value = "6"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 428
@@ -3859,7 +3859,7 @@ value = "12.9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 429
@@ -3868,7 +3868,7 @@ value = "M10x15"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 430
@@ -3877,7 +3877,7 @@ value = "19.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 431
@@ -3886,7 +3886,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 432
@@ -3895,7 +3895,7 @@ value = "10.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 433
@@ -3904,7 +3904,7 @@ value = "90"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 434
@@ -3913,7 +3913,7 @@ value = "60"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 435
@@ -3922,7 +3922,7 @@ value = "24"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 436
@@ -3931,7 +3931,7 @@ value = "14"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 437
@@ -3940,7 +3940,7 @@ value = "12"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 438
@@ -3949,7 +3949,7 @@ value = "9"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 439
@@ -3958,7 +3958,7 @@ value = "80"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 440
@@ -3967,7 +3967,7 @@ value = "20"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 441
@@ -3976,7 +3976,7 @@ value = "M8x25"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 442
@@ -3985,7 +3985,7 @@ value = "61.52"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 443
@@ -3994,7 +3994,7 @@ value = "97.1"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 444
@@ -4003,7 +4003,7 @@ value = "4.03"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 445
@@ -4012,7 +4012,7 @@ value = "1.96"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 446
@@ -4021,7 +4021,7 @@ value = "1.96"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 447
@@ -4030,7 +4030,7 @@ value = "3.16"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 448
@@ -4039,7 +4039,7 @@ value = "15.5"
 status = "labelled"
 source = ["S1"]
 page = "Printed p.73"
-note = "Printed catalog entry; built-model validation pending."
+note = "Printed catalog entry."
 
 [[dimension]]
 id = 449

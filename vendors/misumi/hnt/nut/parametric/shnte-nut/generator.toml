@@ -19,10 +19,10 @@ pattern = '{part_type}{tail}'
 source = "S5"
 page = "2019 US p.2757"
 status = "needs_review"
-note = "Printed labels; stopper thickness, flank and rounds are drawn-only; CI pending"
+note = "Printed labels; stopper thickness, flank and rounds are drawn-only"
 
 [rows."8"]
 source = "S6"
 page = "2019 US p.2797"
 status = "needs_review"
-note = "Printed labels; stopper thickness, flank and rounds are drawn-only; CI pending"
+note = "Printed labels; stopper thickness, flank and rounds are drawn-only"

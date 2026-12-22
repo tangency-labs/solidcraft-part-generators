@@ -51,7 +51,7 @@ value = 14
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2756 HNTT orthographic drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 2
@@ -60,7 +60,7 @@ value = 15
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2756 HNTT orthographic drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 3
@@ -69,7 +69,7 @@ value = 7.8
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2756 HNTT orthographic drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 4
@@ -78,7 +78,7 @@ value = 6.3
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2756 HNTT orthographic drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 5
@@ -87,7 +87,7 @@ value = 5.5
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2756 HNTT orthographic drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 6
@@ -96,7 +96,7 @@ value = 17
 status = "labelled"
 source = ["S2"]
 page = "2019 US p.2796 HNTT orthographic drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 7
@@ -105,7 +105,7 @@ value = 17
 status = "labelled"
 source = ["S2"]
 page = "2019 US p.2796 HNTT orthographic drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 8
@@ -114,7 +114,7 @@ value = 9.8
 status = "labelled"
 source = ["S2"]
 page = "2019 US p.2796 HNTT orthographic drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 9
@@ -123,7 +123,7 @@ value = 9
 status = "labelled"
 source = ["S2"]
 page = "2019 US p.2796 HNTT orthographic drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 10
@@ -132,7 +132,7 @@ value = 6
 status = "labelled"
 source = ["S2"]
 page = "2019 US p.2796 HNTT orthographic drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 11
@@ -245,7 +245,7 @@ value = 17
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2759 HNTA orthographic drawing and T table"
-note = "Printed requirement; CI validation pending."
+note = "Printed requirement."
 
 [[dimension]]
 id = 22
@@ -254,7 +254,7 @@ value = 11.5
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2759 HNTA orthographic drawing and T table"
-note = "Printed requirement; CI validation pending."
+note = "Printed requirement."
 
 [[dimension]]
 id = 23
@@ -263,7 +263,7 @@ value = 7.8
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2759 HNTA orthographic drawing and T table"
-note = "Printed requirement; CI validation pending."
+note = "Printed requirement."
 
 [[dimension]]
 id = 24
@@ -272,7 +272,7 @@ value = 6.3
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2759 HNTA orthographic drawing and T table"
-note = "Printed requirement; CI validation pending."
+note = "Printed requirement."
 
 [[dimension]]
 id = 25
@@ -281,7 +281,7 @@ value = 5.5
 status = "labelled"
 source = ["S3"]
 page = "2019 US p.2759 HNTA orthographic drawing and T table"
-note = "Printed requirement; CI validation pending."
+note = "Printed requirement."
 
 [[dimension]]
 id = 26
@@ -290,7 +290,7 @@ value = 20
 status = "labelled"
 source = ["S4"]
 page = "2019 US p.2799 HNTA orthographic drawing and T table"
-note = "Printed requirement; CI validation pending."
+note = "Printed requirement."
 
 [[dimension]]
 id = 27
@@ -299,7 +299,7 @@ value = 14.5
 status = "labelled"
 source = ["S4"]
 page = "2019 US p.2799 HNTA orthographic drawing and T table"
-note = "Printed requirement; CI validation pending."
+note = "Printed requirement."
 
 [[dimension]]
 id = 28
@@ -308,7 +308,7 @@ value = 9.8
 status = "labelled"
 source = ["S4"]
 page = "2019 US p.2799 HNTA orthographic drawing and T table"
-note = "Printed requirement; CI validation pending."
+note = "Printed requirement."
 
 [[dimension]]
 id = 29
@@ -317,7 +317,7 @@ value = 6.5
 status = "labelled"
 source = ["S4"]
 page = "2019 US p.2799 HNTA orthographic drawing and T table"
-note = "Printed requirement; CI validation pending."
+note = "Printed requirement."
 
 [[dimension]]
 id = 30
@@ -326,7 +326,7 @@ value = 4.5
 status = "labelled"
 source = ["S4"]
 page = "2019 US p.2799 HNTA orthographic drawing and T table"
-note = "Printed requirement; CI validation pending."
+note = "Printed requirement."
 
 [[dimension]]
 id = 31
@@ -425,7 +425,7 @@ value = 16.5
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2756 HNST views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 42
@@ -434,7 +434,7 @@ value = 16.4
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2756 HNST views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 43
@@ -443,7 +443,7 @@ value = 14.2
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2756 HNST views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 44
@@ -452,7 +452,7 @@ value = 15.2
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2756 HNST views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 45
@@ -461,7 +461,7 @@ value = 3.9
 status = "labelled"
 source = ["S1"]
 page = "2019 US p.2756 HNST views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 46
@@ -470,7 +470,7 @@ value = 20
 status = "labelled"
 source = ["S2"]
 page = "2019 US p.2796 HNST views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 47
@@ -479,7 +479,7 @@ value = 19.4
 status = "labelled"
 source = ["S2"]
 page = "2019 US p.2796 HNST views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 48
@@ -488,7 +488,7 @@ value = 17.2
 status = "labelled"
 source = ["S2"]
 page = "2019 US p.2796 HNST views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 49
@@ -497,7 +497,7 @@ value = 17.2
 status = "labelled"
 source = ["S2"]
 page = "2019 US p.2796 HNST views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 50
@@ -506,7 +506,7 @@ value = 3.6
 status = "labelled"
 source = ["S2"]
 page = "2019 US p.2796 HNST views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 51
@@ -533,7 +533,7 @@ value = 14
 status = "labelled"
 source = ["S5"]
 page = "2019 US p.2757 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 54
@@ -542,7 +542,7 @@ value = 15
 status = "labelled"
 source = ["S5"]
 page = "2019 US p.2757 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 55
@@ -551,7 +551,7 @@ value = 16.5
 status = "labelled"
 source = ["S5"]
 page = "2019 US p.2757 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 56
@@ -560,7 +560,7 @@ value = 16.4
 status = "labelled"
 source = ["S5"]
 page = "2019 US p.2757 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 57
@@ -569,7 +569,7 @@ value = 7.8
 status = "labelled"
 source = ["S5"]
 page = "2019 US p.2757 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 58
@@ -578,7 +578,7 @@ value = 6.3
 status = "labelled"
 source = ["S5"]
 page = "2019 US p.2757 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 59
@@ -587,7 +587,7 @@ value = 5.5
 status = "labelled"
 source = ["S5"]
 page = "2019 US p.2757 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 60
@@ -596,7 +596,7 @@ value = 17.2
 status = "labelled"
 source = ["S6"]
 page = "2019 US p.2797 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 61
@@ -605,7 +605,7 @@ value = 17.2
 status = "labelled"
 source = ["S6"]
 page = "2019 US p.2797 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 62
@@ -614,7 +614,7 @@ value = 20
 status = "labelled"
 source = ["S6"]
 page = "2019 US p.2797 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 63
@@ -623,7 +623,7 @@ value = 19.4
 status = "labelled"
 source = ["S6"]
 page = "2019 US p.2797 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 64
@@ -632,7 +632,7 @@ value = 9.8
 status = "labelled"
 source = ["S6"]
 page = "2019 US p.2797 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 65
@@ -641,7 +641,7 @@ value = 9
 status = "labelled"
 source = ["S6"]
 page = "2019 US p.2797 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 66
@@ -650,7 +650,7 @@ value = 6
 status = "labelled"
 source = ["S6"]
 page = "2019 US p.2797 SHNTE views"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 67
@@ -731,7 +731,7 @@ value = 20
 status = "labelled"
 source = ["S4"]
 page = "2019 US p.2799 HNTA drawing and availability table"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 76
@@ -740,7 +740,7 @@ value = 14.5
 status = "labelled"
 source = ["S4"]
 page = "2019 US p.2799 HNTA drawing and availability table"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 77
@@ -749,7 +749,7 @@ value = 9.8
 status = "labelled"
 source = ["S4"]
 page = "2019 US p.2799 HNTA drawing and availability table"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 78
@@ -767,7 +767,7 @@ value = 4.5
 status = "labelled"
 source = ["S4"]
 page = "2019 US p.2799 HNTA drawing and availability table"
-note = "Printed label; validation pending CI."
+note = "Printed label."
 
 [[dimension]]
 id = 80
@@ -821,7 +821,7 @@ value = 10
 status = "labelled"
 source = ["S7"]
 page = "2019 US p.2710 HNTT drawing and M/E/T table"
-note = "Printed requirement (E is the shoulder, T the total thickness); validation pending CI."
+note = "Printed requirement (E is the shoulder, T the total thickness)."
 
 [[dimension]]
 id = 86
@@ -830,7 +830,7 @@ value = 10
 status = "labelled"
 source = ["S7"]
 page = "2019 US p.2710 HNTT drawing and M/E/T table"
-note = "Printed requirement (E is the shoulder, T the total thickness); validation pending CI."
+note = "Printed requirement (E is the shoulder, T the total thickness)."
 
 [[dimension]]
 id = 87
@@ -839,7 +839,7 @@ value = 5.8
 status = "labelled"
 source = ["S7"]
 page = "2019 US p.2710 HNTT drawing and M/E/T table"
-note = "Printed requirement (E is the shoulder, T the total thickness); validation pending CI."
+note = "Printed requirement (E is the shoulder, T the total thickness)."
 
 [[dimension]]
 id = 88
@@ -848,7 +848,7 @@ value = 4.1
 status = "labelled"
 source = ["S7"]
 page = "2019 US p.2710 HNTT drawing and M/E/T table"
-note = "Printed requirement (E is the shoulder, T the total thickness); validation pending CI."
+note = "Printed requirement (E is the shoulder, T the total thickness)."
 
 [[dimension]]
 id = 89
@@ -857,7 +857,7 @@ value = 3.3
 status = "labelled"
 source = ["S7"]
 page = "2019 US p.2710 HNTT drawing and M/E/T table"
-note = "Printed requirement (E is the shoulder, T the total thickness); validation pending CI."
+note = "Printed requirement (E is the shoulder, T the total thickness)."
 
 [[dimension]]
 id = 90
@@ -911,7 +911,7 @@ value = 15
 status = "labelled"
 source = ["S8"]
 page = "2019 US p.2714 HNTA drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 96
@@ -920,7 +920,7 @@ value = 8
 status = "labelled"
 source = ["S8"]
 page = "2019 US p.2714 HNTA drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 97
@@ -929,7 +929,7 @@ value = 5.8
 status = "labelled"
 source = ["S8"]
 page = "2019 US p.2714 HNTA drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 98
@@ -938,7 +938,7 @@ value = 3.2
 status = "labelled"
 source = ["S8"]
 page = "2019 US p.2714 HNTA drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 99
@@ -947,7 +947,7 @@ value = 2.5
 status = "labelled"
 source = ["S8"]
 page = "2019 US p.2714 HNTA drawing"
-note = "Printed requirement; validation pending CI."
+note = "Printed requirement."
 
 [[dimension]]
 id = 100

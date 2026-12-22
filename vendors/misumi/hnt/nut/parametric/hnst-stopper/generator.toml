@@ -15,10 +15,10 @@ pattern = '{part_type}[\-{m}]'
 source = "S1"
 page = "2019 US p.2756"
 status = "needs_review"
-note = "Printed labels; outer corner rounds are drawn-only; CI pending"
+note = "Printed labels; outer corner rounds are drawn-only"
 
 [rows."8"]
 source = "S2"
 page = "2019 US p.2796"
 status = "needs_review"
-note = "Printed labels; outer corner rounds are drawn-only; CI pending"
+note = "Printed labels; outer corner rounds are drawn-only"
