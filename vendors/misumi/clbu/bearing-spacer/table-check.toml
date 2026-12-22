@@ -193,28 +193,3 @@ reason = "citation metadata, not a printed dimension"
 csv = "data/alterations.csv"
 column = "status"
 reason = "citation metadata, not a printed dimension"
-
-[[unchecked]]
-csv = "data/not_modeled.csv"
-column = "key"
-reason = "types that are only refused; no dimension"
-
-[[unchecked]]
-csv = "data/not_modeled.csv"
-column = "name"
-reason = "types that are only refused; no dimension"
-
-[[unchecked]]
-csv = "data/not_modeled.csv"
-column = "source"
-reason = "citation metadata, not a printed dimension"
-
-[[unchecked]]
-csv = "data/not_modeled.csv"
-column = "page"
-reason = "citation metadata, not a printed dimension"
-
-[[unchecked]]
-csv = "data/not_modeled.csv"
-column = "status"
-reason = "citation metadata, not a printed dimension"

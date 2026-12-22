@@ -130,13 +130,6 @@ fn suggest(kind, tail) {                // the code lacks a hyphen: names every 
     refuse("invalid", typ + rest + ": did you mean " + names + last + "?");
 }
 fn resolve(fields) {
-    if fields.outer_type != () {
-        let other = fields.outer_type.to_string();
-        let text = other + ": spacers for the outer ring are not modeled, only the inner ring types ";
-        text += spelled(table("lists", "types", "items"));
-        text += " (2019 US catalog p." + table("outer_types", other, "page").to_string() + ")";
-        refuse("not_modelled", text);
-    }
     let typ = fields.part_type.to_string();
     if fields.joined != () { suggest(typ, fields.joined.to_upper()); }
     let d = fields.d_code.to_string();

@@ -1,6 +1,6 @@
 # MISUMI bearing spacers for the inner ring
 
-`misumi.clbu.bearing-spacer` 0.1.0: the plain sleeves that keep the inner rings of two ball bearings apart on a shaft (CLBU and CLBP,
+`misumi.clbu.bearing-spacer` 0.1.1: the plain sleeves that keep the inner rings of two ball bearings apart on a shaft (CLBU and CLBP,
 each in four materials). Source: MISUMI FA catalog 2019 US, p.1064 (drawing, tolerances, sizes) and p.1065 (part number example, alterations).
 Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
@@ -38,7 +38,6 @@ A sleeve along the X axis, the first end face at x = 0.
 The catalog lists the bearings each size fits; the part properties repeat them. It notes that a spacer with L less than 3 mm cannot be used
 with the bearings marked with an asterisk (674ZZ and 675ZZ).
 
-## Left out
+## Other generators
 
-The spacers for the outer ring (`CLBS`, `CLBT` and their B, M and S types) are refused as not modeled: p.1065 prints them with the chamfer on
-the bore, and its row for D 37 gives d 34 with Dh 32, which contradict each other.
+The spacers for the outer ring (`CLBS`, `CLBT` and their B, M and S types) are made by `misumi.clbs.bearing-spacer`.
