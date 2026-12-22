@@ -12,7 +12,7 @@ shots  = "shots"
 
 [declares]
 labels   = ["Lock nut", "Bearing nut", "Slotted round nut", "JLN", "JLNS"]
-keywords = ["nut", "lock nut", "bearing nut", "slotted nut", "round nut", "bearing", "JLN", "JLNS"]
+keywords = ["nut", "lock nut", "bearing nut", "slotted nut", "round nut", "bearing"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
