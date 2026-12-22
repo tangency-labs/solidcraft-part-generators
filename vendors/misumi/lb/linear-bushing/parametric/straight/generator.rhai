@@ -27,7 +27,7 @@ fn resolve(fields) {
     if fields.plain_grease != () { grease = fields.plain_grease.to_upper(); }
     let pn = typ + size;
     if grease != "NONE" { pn += grease; }
-    let desc = "MISUMI US 2019 catalog p.375. Straight draft; retaining grooves awaiting CI validation; outer end rounds awaiting CI validation; balls and retainer not modeled. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI US 2019 catalog p.375. Straight sleeve with outer end rounds and, from size 5, two retaining grooves; balls and retainer not modeled. Not made, endorsed or checked by MISUMI.";
     #{ configuration: key.to_string(), parameters: #{part_type: typ, size: size, grease: grease}, properties: #{part_number: pn, material: table("types", typ, "material"), surface: table("types", typ, "finish"), grease: grease, description: desc} }
 }
 fn fields(configuration, parameters) {
