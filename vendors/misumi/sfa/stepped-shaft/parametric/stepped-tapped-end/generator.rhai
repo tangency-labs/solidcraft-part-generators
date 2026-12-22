@@ -226,7 +226,7 @@ fn thread_problem(typ, code, page) {
         return undrawn("not modeled: at M x 2.5 + 4 + N x 2.5 + 4 >= Y the smaller thread may be shorter by an amount that is not printed (US p.254)");
     }
     if bores >= total { return undrawn("not modeled: the tap pilot holes would go through" + on_page); }
-    if 2.5 * tap_n > length {
+    if 2.5 * tap_n >= length {
         return undrawn("not modeled: the pilot hole of N" + code.n + " would run into the step, and the page does not say what is left of it" + on_page);
     }
     ()

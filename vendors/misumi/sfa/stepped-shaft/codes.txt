@@ -141,7 +141,9 @@ SFUE8-25-F24-P6-M3-N4
 SSFUE13-25-F44-P11-M3-N5
 PSFUE18-25-F25-P8-M4-N4
 PSSFUE30-300-F25-P27-M24-N8
-PSFGA50-60-F25-P11-M6-N24
+PSFGA50-61-F25-P11-M6-N24
+SFAA8-1098-F2-P6-M3-N3
+SFAH8-1096-F2-P6-M3-T2
 PSSFGA12-25-F25-P10-M4-N5
 SFAA50-250-F40-P47-M20-N30
 SFAA50-250-F40-P47-M30-N30
@@ -235,6 +237,7 @@ PSSFGR25-135
 !SFUE12-400-F25-P10-M5-N3  # N3 at D12 is for g6 types only (US p.254)
 !SFNA50-60-F20-P40-N24  # N24 needs L of 72 or more: N x 3 <= L (US p.254)
 !SFAA50-60-F20-P40-M16-N16  # not modeled: at M x 2.5 + 4 + N x 2.5 + 4 >= Y the smaller thread may be shorter by an amount that is not printed (US p.254)
+!PSFGA50-60-F25-P11-M6-N24  # not modeled: the pilot hole of N24 would run into the step, and the page does not say what is left of it (US p.254)
 !SFAA50-40-F60-P40-M16-N20  # not modeled: the pilot hole of N20 would run into the step, and the page does not say what is left of it (US p.254)
 !SFAG20-400-F25-P16-M10-WSC5  # alteration WSC5 is not modeled for SFAG; only LKC (US p.247)
 !SFAG20-400-F25-P16-M10-LKC-LKC  # duplicate LKC

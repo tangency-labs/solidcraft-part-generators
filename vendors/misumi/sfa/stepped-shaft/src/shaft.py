@@ -218,7 +218,7 @@ def limits(typ, family, page, row, d, length, values, lkc):
         raise ValueError('not modeled: at M x 2.5 + 4 + N x 2.5 + 4 >= Y the smaller thread may be shorter by an amount that is not printed (US p.254)')
     if bores >= total:
         raise ValueError(f'not modeled: the tap pilot holes would go through (US p.{page})')
-    if RULES['pilot_depth'] * n > length:
+    if RULES['pilot_depth'] * n >= length:
         raise ValueError(f'not modeled: the pilot hole of N{n} would run into the step, and the page does not say what is left of it (US p.{page})')
 
 

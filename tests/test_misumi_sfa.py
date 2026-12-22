@@ -370,7 +370,8 @@ class Readers(unittest.TestCase):
                             ('SFAA50-69-F20-P40-M16-N16', None),
                             ('SFAA50-68-F20-P40-M16-N16', 'the smaller thread may be shorter'),
                             ('SFNA50-60-F20-P40-N24', 'needs L of 72 or more'),
-                            ('SFAA50-40-F60-P40-M16-N20', 'would run into the step')):
+                            ('SFAA50-40-F60-P40-M16-N20', 'would run into the step'),
+                            ('PSFGA50-60-F25-P11-M6-N24', 'would run into the step'), ('PSFGA50-61-F25-P11-M6-N24', None)):
             with self.subTest(code=code):
                 part = self.same(code)
                 message = answer(code)[1]
@@ -384,6 +385,15 @@ class Readers(unittest.TestCase):
         self.assertEqual(len(rules), 1)
         hyphens = {re.search('// ---- A code that lacks.*?// ---- End of the missing hyphen. ----', t, re.S)[0] for t in texts}
         self.assertEqual(len(hyphens), 1)
+
+    def test_right_threads_start_beyond_every_sold_length(self):
+        """SolidCraft starts a thread at the bore end nearest to `from`. With a base of 500 mm, a 1498 mm shaft got its thread at the inner end."""
+        import json
+        for design in ('both-ends-stepped', 'stepped-tapped-end'):
+            recipe = json.loads((GEN / 'parametric' / design / f'{design}.recipe.json').read_text())
+            commands = recipe['commands'] if isinstance(recipe, dict) else recipe
+            starts = [c['params']['from'][0] for c in commands if c['command'] == 'solid.thread' and c['params']['name'].startswith('TapR')]
+            self.assertTrue(starts and min(starts) >= 1500, design)
 
     def test_static_rules_and_budgets(self):
         for design in STEPPED + ('ring-groove',):
