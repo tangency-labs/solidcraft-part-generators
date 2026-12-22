@@ -1,6 +1,6 @@
 # HIWIN RG roller type linear guideway
 
-`hiwin.rg.guideway` 0.1.0 builds catalog envelope models of RGR rails,
+`hiwin.rg.guideway` 0.1.1 builds catalog envelope models of RGR rails,
 RGH-CA/HA square blocks and RGW-CC/HC flange blocks, alone or on a rail.
 Source: HIWIN Linear Guideway G99TE24-2410 (2024), pp.152-168.
 Status: needs review. Not made, endorsed or checked by HIWIN.
@@ -43,6 +43,18 @@ all six retain printed l depth.
 End-component transverse envelopes, grease fitting shapes, port diameters and
 depths and the block spacing are appearance, approximate. Seals, roller
 block raceways and thread helices are not modeled.
+
+## Known defects
+
+The catalog re-read of 2026-12-22 found two drawn features that the recipes do not match. Both need a recipe change.
+
+1. Rail outline (`data/profile.csv`, S17 p.166). Above the base, the profile follows the outer edge of the block end seal, and
+   the whole outline is scaled to the seal's width and height instead of the rail's. The WR extension lines end on the
+   rail base side faces, but the modeled base is 0.893 WR wide (20.55 mm instead of 23 mm for size 25). Only the rail
+   head reaches WR. The block channel is an offset of the same outline.
+2. RGW flange underside (S17 p.168). T1 is the roof of a local clearance pocket below each of the four outer holes. The
+   recipes cut a land at H-T1 along the whole body. In the drawing the side face continues below the T step and a
+   45 degree slope starts at about 0.6 H below the top face and ends 0.125 W further in, at H1.
 
 ## Out of scope
 

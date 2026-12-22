@@ -555,7 +555,7 @@
   {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -659,7 +659,7 @@
    ],
    "path": "vendors/hiwin/rg/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:d357b130c97127f0694a76825179aadff9889517354fad51c0647c91078149e9"
+   "sources_hash": "sha256:57d7d81dd17a73d557ee6156f95ff94cf9c3646378a9ce11f2e7e3e69702077d"
   },
   {
    "id": "hiwin.we.guideway",
@@ -1965,7 +1965,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings (draft)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2143,8 +2143,8 @@
     }
    ],
    "path": "vendors/misumi/lb/linear-bushing",
-   "level": "Checked",
-   "sources_hash": "sha256:c7a0fa046b9a758c1c0e7d32b8c31e6413bf8b28c405a175995edc52a709eb5e"
+   "level": "Reviewed",
+   "sources_hash": "sha256:52362531c2feec1243839d2da8eb20d160318538ae33af98a14635a272fa6251"
   },
   {
    "id": "misumi.lbnr.nut-washer-shim",

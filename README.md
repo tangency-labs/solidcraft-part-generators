@@ -66,7 +66,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.1.0 | Checked | 184 | QEH, QEW |
 | [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.1.8 | Checked | 101 | QH |
 | [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.1.2 | Checked | 21 | QWH, QWW |
-| [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.1.0 | Checked | 190 | RGH, RGW, RGR |
+| [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.1.1 | Checked | 190 | RGH, RGW, RGR |
 | [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.1.5 | Checked | 44 | WER, WEH, WEW |
 | [LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)](vendors/ldo/mgn/rail-set/) | ldo.mgn.rail-set | 0.1.0 | Checked | 13 | SLR, LDO |
 | [MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange](vendors/misumi/brg/ball-bearing/) | misumi.brg.ball-bearing | 0.1.0 | Checked | 15 | B, BR, FL, MFL |
@@ -77,7 +77,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.1.6 | Checked | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
 | [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.19.1 | Checked | 532 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
 | [MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.5.1 | Checked | 136 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
-| [MISUMI US straight and flanged linear bushings (draft)](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.1 | Checked | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |
+| [MISUMI US straight and flanged linear bushings (draft)](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.2 | Reviewed | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |
 | [MISUMI hex nuts, flat washers and shim rings](vendors/misumi/lbnr/nut-washer-shim/) | misumi.lbnr.nut-washer-shim | 0.1.1 | Checked | 31 | PWF, SPWF, LBNR, SLBNR, KNTR, … |
 | [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.1 | Checked | 8 | LMU, LMUW |
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.1 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
