@@ -10,7 +10,7 @@ GAP       general L tolerance                        spec       100  got   100.0
 GAP       D g6 lower limit                           spec     4.988  got     5.0000           [S1204 p.204] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
 GAP       D g6 upper limit                           spec     4.996  got     5.0000           [S1204 p.204] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
 GAP       end chamfer C maximum                      spec       0.2  got     0.0000           [S1204 p.204] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
-PASS      left M2.6 pilot bore diameter (tap drill)  spec       2.1  got     2.1000  +-0.002  [S261 ISO 261 coarse pitch] Derived: nominal diameter minus pitch.
+PASS      left M2.6 pilot bore diameter (tap drill)  spec       2.1  got     2.1000  +-0.002  [S2409 p.2409 coarse pitch] Derived: nominal diameter minus pitch, as a drill size; the pilot diameter is not printed.
 GAP       left M2.6 pilot bore depth and point       spec       6.5  got     6.5000           [S1204 p.204] DECLARED GAP: Depth is not dimensioned; drill point is modeled flat. Appearance only.
 GAP       left M2.6 thread                           spec       2.6  got     0.0000           [S1204 p.204] DECLARED GAP: M2.6 is not an ISO 261 preferred size; the pilot bore is modeled without a thread feature.
 PASS      thread feature count                       spec         0  got          0           [S1204 p.204]
