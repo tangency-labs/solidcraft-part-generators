@@ -1,0 +1,26 @@
+== BFDF26-50
+PASS      closed bodies                                                   spec Bearing 1, Idler  got Bearing 1, Idler           [S1 2019 US p.1428]
+PASS      left end face at x = 0                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.1428]
+PASS      W length of the roller                                          spec        26  got    26.0000  +-0.005  [S1 2019 US p.1428] end face to end face; the flange rims stay inside
+PASS      F flange diameter (Y)                                           spec        58  got    58.0000  +-0.005  [S1 2019 US p.1428]
+PASS      F flange diameter (Z)                                           spec        58  got    58.0000  +-0.005  [S1 2019 US p.1428]
+PASS      D belt surface                                                  spec        50  got    50.0000  +-0.005  [S1 2019 US p.1428] the widest cylinder inside the flange rims
+PASS      A clear width between the flanges at the belt surface           spec        21  got    21.0000  +-0.005  [S1 2019 US p.1428]
+PASS      A left flange: its inner side from the left end face            spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.1428] the section is centered in W
+PASS      F left flange rim: between A and the left end face              spec       yes  got        yes           [S1 2019 US p.1428]
+PASS      F right flange rim: between A and the right end face            spec       yes  got        yes           [S1 2019 US p.1428]
+PASS      bearing seat: ends of the bore of the bearing's outer diameter  spec         2  got          2           [S3 2019 US p.1025]
+PASS      bearing seat: shoulder on the left, S from the left end face    spec       8.5  got     8.5000  +-0.005  [S1 2019 US p.1428]
+PASS      bearing seat: right end face                                    spec        26  got    26.0000  +-0.005  [S1 2019 US p.1428]
+PASS      left opening: smaller than the bearing, wider than its bore     spec       yes  got        yes           [S1 2019 US p.1428] the page draws the shoulder on the left and prints no size for the opening
+PASS      right opening: as wide as the bearing                           spec        30  got    30.0000  +-0.005  [S3 2019 US p.1025]
+PASS      Bearing 1: B width                                              spec         9  got     9.0000  +-0.005  [S1 2019 US p.1428]
+PASS      Bearing 1: d bore                                               spec        10  got    10.0000  +-0.005  [S1 2019 US p.1428]
+PASS      Bearing 1: outer diameter                                       spec        30  got    30.0000  +-0.005  [S3 2019 US p.1025] bearing 6200ZZ
+PASS      S left: left end face to the bearing                            spec       8.5  got     8.5000  +-0.005  [S1 2019 US p.1428]
+PASS      S right: bearing to the right end face                          spec       8.5  got     8.5000  +-0.005  [S1 2019 US p.1428]
+GAP       retaining ring right of the bearing and its groove              spec    RTWN30  got          -           [S1 2019 US p.1428] not modeled: the page prints no size
+GAP       flange thickness and lean, the shoulder that carries it         spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
+GAP       size of the opening beside the bearing                          spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
+GAP       balls, cage, shields and edge radii of the bearing              spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
+20/20 passed, 4 declared gaps (GAP rows: shown, not counted)
