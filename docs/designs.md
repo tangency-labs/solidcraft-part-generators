@@ -86,8 +86,9 @@ link update, without running the code reader again. The release note is where me
 
 `src/` reads `data/*.csv` itself, never the design's `tables/`, and reads the code itself (entry `parse`). `tools/check` inserts
 each code with SolidCraft and runs the check (entry `check`) on the inserted body: faces, edges, holes, bounding box and
-section, against the printed numbers. A mistake in the recipe or the code reader shows up as a failed row; it can't be copied
-into the check, because the check never sees them. `tools/proof` goes one step further, to the catalog drawing itself
+section, against the printed numbers. A mistake in the recipe or the code reader shows up as a failed row, because the check never
+sees them. One kind does not: when the recipe and the checker were written from the same reading of the drawing, both use a right
+number for the wrong feature and agree. So they must come from two readings (`docs/review.md`, "Letters and features"). `tools/proof` goes one step further, to the catalog drawing itself
 (`skills/prove-a-part/SKILL.md`).
 
 Entry points in the generator's `generator.toml`:

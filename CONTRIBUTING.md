@@ -106,6 +106,9 @@ How the repository is organized (commit subjects, versions and tags, CI scope, o
    commit the new `checks/<version>/` files. A design that an older SolidCraft release in CI's matrix cannot build declares
    `min_solidcraft = "X.Y.Z"` in every `parametric/*/generator.toml` of the generator. SolidCraft refuses it on older
    releases and names the version needed, `tools/check` skips them with a SKIP line, and the generator page states it.
+   **The checker and the recipe must not come from the same reading.** One reader says for every printed letter which feature
+   its lines end at, from the page alone; another writes the recipe. The checker follows the first list and measures the feature
+   itself, not the parameter the recipe was given. The PR text holds the list. How: `docs/review.md`, "Letters and features".
 3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`, and the `PROOF-<CODE>.md` that `tools/proof <code> --public` writes.
    If the preview exceeds the package size limit, run `tools/preview-fit <dir> ...` (requires Pillow).
    It tries lossless PNG optimization first, then progressively smaller color palettes, without resizing.
