@@ -31,7 +31,7 @@ The catalog prints the three fields of its part-number example (`GBN 200 2GT 60`
 | L | the circumferential length in mm (also the belt number): only the 197 lengths printed for 2GT, 66 to 994 | p.1430 Type 2GT table |
 | W | the width code: 40 (4 mm), 60 (6 mm) or 90 (9 mm) | p.1430 Belt Nom. Width |
 
-Refused: any length or width code the page does not print (the refusal names the printed list) and the 3GT belts.
+Refused: any length or width code the page does not print (the refusal names the printed list) and the 3GT belts. Numbers are written as printed, without leading zeros.
 
 ## misumi.cb.cap-screw
 
@@ -46,7 +46,7 @@ pp.2378 (CB), 2388 (BCB), 2389 (FB) and 2390 (SFB, PACK-SFB).
 
 L is the length under the head for CB and BCB and the overall length for the flat heads. Refused: any size or length the
 catalog does not print (the refusal names the printed list), the stainless SCB and SBCB, the flanged BCBFB and BCBFS and
-sizes above M8 (M10 and up).
+sizes above M8 (M10 and up). Numbers are written as printed, without leading zeros.
 
 ## misumi.brg.ball-bearing
 
@@ -86,7 +86,7 @@ p.1340 (High Torque Timing Pulleys, 2GT Type).
 | d | the whole-millimeter bores of the A shape, H round hole selection list for that tooth count | the 2GT selection table |
 
 Refused: any tooth count, belt or bore the page does not print (the refusal names the printed list), the B shape, and every other
-bore specification (P, N, C, V, F, Y).
+bore specification (P, N, C, V, F, Y). Numbers are written as printed, without leading zeros.
 
 ## skf.ge.radial-bearing
 

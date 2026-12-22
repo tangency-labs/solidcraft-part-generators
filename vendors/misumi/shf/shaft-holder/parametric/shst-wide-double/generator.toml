@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "shst-wide-double"
+name = "MISUMI SHST wide slit support"
+license = "CC0-1.0"
+model = "shst-wide-double.sc"
+[parameters]
+code = { type = "text", min = 2, max = 60, escape = "[A-Za-z0-9.-]" }
+[[template]]
+pattern = 'SHST{code}'
+
+
+[rows."30"]
+source = "S307"
+page = "2019 US p.307"
+status = "needs_review"
+
+[rows."35"]
+source = "S307"
+page = "2019 US p.307"
+status = "needs_review"
+
+[rows."40"]
+source = "S307"
+page = "2019 US p.307"
+status = "needs_review"
+
+[rows."50"]
+source = "S307"
+page = "2019 US p.307"
+status = "needs_review"

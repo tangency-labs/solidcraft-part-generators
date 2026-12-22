@@ -913,7 +913,7 @@
   {
    "id": "misumi.cb.cap-screw",
    "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1021,7 +1021,7 @@
   {
    "id": "misumi.gbn.belt-2gt",
    "name": "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1078,7 +1078,7 @@
   {
    "id": "misumi.gpa.timing-pulley",
    "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1190,7 +1190,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.1.5",
+   "version": "0.1.6",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1240,7 +1240,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.19.0",
+   "version": "0.19.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1719,7 +1719,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.5.0",
+   "version": "0.5.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1748,6 +1748,10 @@
    "prefixes": [
     "HNST6",
     "HNST8",
+    "HNST5",
+    "SHNST5",
+    "SHNST6",
+    "SHNST8",
     "HNTT6",
     "HNTT8",
     "PACK-HNTT6",
@@ -1760,6 +1764,18 @@
     "PACK-HNTT5",
     "HNTTSS5",
     "HNTTZ5",
+    "HNTTV5",
+    "HNTTV6",
+    "HNTTV8",
+    "HNTTSN5",
+    "HNTTSN6",
+    "HNTTSN8",
+    "PACK-HNTTSN5",
+    "PACK-HNTTSN6",
+    "PACK-HNTTSN8",
+    "PACKHNTT6",
+    "PACKHNTT8",
+    "PACKHNTT5",
     "HNTA6",
     "HNTA8",
     "PACK-HNTA6",
@@ -1779,8 +1795,14 @@
     "HNTASS5",
     "HNTASN5",
     "PACK-HNTASN5",
+    "PACKHNTA6",
+    "PACKHNTA8",
+    "PACKHNTASN6",
+    "PACKHNTA5",
+    "PACKHNTASN5",
     "HNTASN8",
     "PACK-HNTASN8",
+    "PACKHNTASN8",
     "HNTU6",
     "HNTUV6",
     "HNTUZ6",
@@ -1791,12 +1813,16 @@
     "HNTUV8",
     "HNTUZ8",
     "PACK-HNTU8",
+    "PACKHNTU6",
+    "PACKSHNTU6",
+    "PACKHNTU8",
     "SHNTE6",
     "SHNTE8",
     "HNTE6",
     "HNTE8",
     "SHNTU8",
-    "PACK-SHNTU8"
+    "PACK-SHNTU8",
+    "PACKSHNTU8"
    ],
    "valid_codes": 136,
    "matches": [
@@ -1939,7 +1965,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings (draft)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2123,7 +2149,7 @@
   {
    "id": "misumi.lbnr.nut-washer-shim",
    "name": "MISUMI hex nuts, flat washers and shim rings",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2233,7 +2259,7 @@
    ],
    "path": "vendors/misumi/lbnr/nut-washer-shim",
    "level": "Checked",
-   "sources_hash": "sha256:40def76985b9ba983f22da65fdbcd5886c5a06fab5056b5fec1dd231d374ba55"
+   "sources_hash": "sha256:0dbcd45f740d2ebb9e04bbce191755bcf1c141d624496e4d4d83ca3e4f7ba5c7"
   },
   {
    "id": "misumi.lmu.linear-bushing",
@@ -2293,7 +2319,7 @@
   {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI US oil-free bushings",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2347,12 +2373,12 @@
    ],
    "path": "vendors/misumi/ofb/oil-free-bushing",
    "level": "Checked",
-   "sources_hash": "sha256:5745e7d08f05afc3117618f9066fb430d597f9433992c60a503d4002c0634892"
+   "sources_hash": "sha256:3278eb95f3461fc0555f94d6d057e9d54cda525ee62b1616effd99ca47ed8b86"
   },
   {
    "id": "misumi.scs.collar",
    "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2421,9 +2447,250 @@
    "sources_hash": "sha256:b661a8b5e38bafdbaf979c700ecb7cff710931793bedfcee04b55aae45bae133"
   },
   {
+   "id": "misumi.sfj.shaft",
+   "name": "MISUMI US precision linear shafts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear shaft",
+    "SFJ"
+   ],
+   "keywords": [
+    "shaft",
+    "linear motion"
+   ],
+   "prefixes": [
+    "SFPG",
+    "SFPH",
+    "SSFPG",
+    "SSFPH",
+    "PSFPG",
+    "PSFPH",
+    "PSSFPG",
+    "PSSFPH",
+    "RSFPG",
+    "RSFPH",
+    "SFPU",
+    "SFHU",
+    "SSFPU",
+    "SSFHU",
+    "PSFPU",
+    "PSFHU",
+    "PSSFPU",
+    "PSSFHU",
+    "SFJT",
+    "SFJC",
+    "SFJW",
+    "SFJZ",
+    "SSFJT",
+    "SSFJC",
+    "SSFJW",
+    "SSFJZ",
+    "PSFJT",
+    "PSFJC",
+    "PSFJW",
+    "PSFJZ",
+    "PSSFJT",
+    "PSSFJC",
+    "PSSFJW",
+    "PSSFJZ",
+    "SFUT",
+    "SFUC",
+    "SFUW",
+    "SFUZ",
+    "SSFUT",
+    "SSFUC",
+    "SSFUW",
+    "SSFUZ",
+    "PSFUT",
+    "PSFUC",
+    "PSFUW",
+    "PSFUZ",
+    "PSSFUT",
+    "PSSFUC",
+    "PSSFUW",
+    "PSSFUZ",
+    "RSFJT",
+    "RSFJC",
+    "RSFJW",
+    "RSFJZ",
+    "SFJ",
+    "SSFJ",
+    "PSFJ",
+    "PSSFJ",
+    "SFU",
+    "SSFU",
+    "PSFU",
+    "PSSFU",
+    "RSFJ",
+    "ZSFJ",
+    "VFJT",
+    "VSFJT",
+    "VPFJT",
+    "VPSFJT",
+    "VRJT",
+    "PSFGT",
+    "PSSFGT",
+    "VFJC",
+    "VSFJC",
+    "VPFJC",
+    "VPSFJC",
+    "VRJC",
+    "PSFGC",
+    "PSSFGC",
+    "SFHC",
+    "SSFHC",
+    "PSFHC",
+    "PSSFHC",
+    "RSFHC",
+    "PSGHC",
+    "VFJW",
+    "VSFJW",
+    "VPFJW",
+    "VPSFJW",
+    "VRJW",
+    "PSFGW",
+    "PSSFGW",
+    "VFJZ",
+    "VSFJZ",
+    "VPFJZ",
+    "VPSFJZ",
+    "VRJZ",
+    "PSFGZ",
+    "PSSFGZ",
+    "SFHZ",
+    "SSFHZ",
+    "PSFHZ",
+    "PSSFHZ",
+    "RSFHZ",
+    "PSGHZ",
+    "VFPG",
+    "VSFPG",
+    "VPFPG",
+    "VPSFPG",
+    "VRPG",
+    "VSRPG",
+    "PFPGG",
+    "PSFPGG",
+    "VFPH",
+    "VSFPH",
+    "VPFPH",
+    "VPSFPH",
+    "VRPH",
+    "VSRPH",
+    "PFPGH",
+    "PSFPGH",
+    "PSFG",
+    "PSSFG",
+    "E",
+    "C"
+   ],
+   "valid_codes": 196,
+   "matches": [
+    {
+     "id": "straight-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ|ZSFJ)[0-9]+-[0-9.]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "PSFJ6-20",
+      "SFJ20-300"
+     ],
+     "negative_examples": [
+      "SFK6-20",
+      "PSFJ6"
+     ]
+    },
+    {
+     "id": "end-tapped-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[TCWZ][0-9]+-[0-9.]+-M[0-9.]+(?:-.*)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFJT12-60-M6",
+      "SFJZ30-500-M8-N10-SC10-LKC"
+     ],
+     "negative_examples": [
+      "SFJT12-60",
+      "PSFGT12-60-M6"
+     ]
+    },
+    {
+     "id": "end-stepped-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:P?S?SF(?:PG|PU|PH|HU)|RSFP[GH])[0-9]+-[0-9.]+-F[0-9]+-P[0-9]+-M[0-9.]+(?:-T[0-9]+)?-SC[0-9]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFPG20-500-F25-P16-M10-SC10",
+      "SFPH20-400-F25-P16-M10-T20-SC10-LKC"
+     ],
+     "negative_examples": [
+      "SFPG20-500",
+      "PFPGG20-500-F25-P16-M10-SC10"
+     ]
+    },
+    {
+     "id": "wrench-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[0-9]+-[0-9.]+-(?:LKC-)?SC[0-9]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFJ20-300-SC5"
+     ],
+     "negative_examples": [
+      "SFJ20-300",
+      "ZSFJ10-100-SC5"
+     ]
+    },
+    {
+     "id": "set-flat-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[0-9]+-[0-9.]+-.*FC[0-9]+.*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFJ6-100-FC10-A8"
+     ],
+     "negative_examples": [
+      "SFJ6-100",
+      "SFJ6-100-SC5"
+     ]
+    },
+    {
+     "id": "two-set-flat-shaft",
+     "generator": "shaft",
+     "pattern": "^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[0-9]+-[0-9.]+-.*WFC[0-9]+.*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFJ6-100-WFC10-A8-E20"
+     ],
+     "negative_examples": [
+      "SFJ6-100-FC10-A8",
+      "SFJ6-100"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfj/shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:0fda1c4679ca992e9f00bf2163b9c30480a36b140f627f72c618f0766e9ddc23"
+  },
+  {
    "id": "misumi.sfr.rotary-shaft",
    "name": "MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2513,9 +2780,111 @@
    "sources_hash": "sha256:0fd9a3d468bb63ac5c6b25ca86c6c22daedee0bb7a39e8e649700be88f457c40"
   },
   {
+   "id": "misumi.shf.shaft-holder",
+   "name": "MISUMI shaft holders",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft support",
+    "T-shaped",
+    "Slit"
+   ],
+   "keywords": [
+    "shaft",
+    "holder",
+    "SHST"
+   ],
+   "prefixes": [
+    "SHST",
+    "SHWT"
+   ],
+   "valid_codes": 89,
+   "matches": [
+    {
+     "id": "shst-standard",
+     "generator": "holder",
+     "pattern": "^(?:SHST[BMSAD][1-9][0-9]*-[1-9][0-9]*|SHST[BMSAD]H[1-9][0-9]*-[1-9][0-9]*(?:\\.[0-9])?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHSTM8-25",
+      "SHSTB12-15"
+     ],
+     "negative_examples": [
+      "HFS5-2020-500"
+     ]
+    },
+    {
+     "id": "shst-wide",
+     "generator": "holder",
+     "pattern": "^SHST[BMSA]N[1-9][0-9]*-[1-9][0-9]*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHSTMN20-30",
+      "SHSTBN30-40"
+     ],
+     "negative_examples": [
+      "HFS5-2020-500"
+     ]
+    },
+    {
+     "id": "shst-dowel",
+     "generator": "holder",
+     "pattern": "^SHST[BMS]K[1-9][0-9]*-[1-9][0-9]*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHSTBK8-20",
+      "SHSTSK50-80"
+     ],
+     "negative_examples": [
+      "HFS5-2020-500"
+     ]
+    },
+    {
+     "id": "shwt-standard",
+     "generator": "holder",
+     "pattern": "^(?:SHWT[BMSA][1-9][0-9]*-[1-9][0-9]*|SHWT[BMSA]H[1-9][0-9]*-[1-9][0-9]*(?:\\.[0-9])?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHWTM8-25",
+      "SHWTMH8-25.6"
+     ],
+     "negative_examples": [
+      "HFS5-2020-500"
+     ]
+    },
+    {
+     "id": "shwt-wide",
+     "generator": "holder",
+     "pattern": "^SHWT[BMSA]N[1-9][0-9]*-[1-9][0-9]*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHWTMN8-25"
+     ],
+     "negative_examples": [
+      "HFS5-2020-500"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shf/shaft-holder",
+   "level": "Checked",
+   "sources_hash": "sha256:8c1d0972ff1129948cb408bf9a33996cd4f330ca35d24ec6635e7228895825f3"
+  },
+  {
    "id": "misumi.sth.flanged-shaft-support",
    "name": "MISUMI US flanged shaft supports",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2539,6 +2908,28 @@
     "STHRBT",
     "STHRT",
     "SSTHRT",
+    "STHC",
+    "STHI",
+    "STHM",
+    "STHP",
+    "STHW",
+    "STHX",
+    "SSTHC",
+    "SSTHI",
+    "SSTHM",
+    "SSTHP",
+    "SSTHW",
+    "SSTHX",
+    "ATHC",
+    "BTHC",
+    "ESTH",
+    "ESSTH",
+    "EATH",
+    "EBTH",
+    "CSTH",
+    "CSSTH",
+    "CATH",
+    "CBTH",
     "STHSB",
     "STHS",
     "SSTHS",

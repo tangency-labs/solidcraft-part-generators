@@ -56,4 +56,6 @@ CB M2.5, M2.6, M10 and M12, BCB M2, M2.5 and M10, FB and SFB from M6, PACK-SFB f
 dimension table), the stainless SCB and SBCB, the flanged BCBFB and BCBFS, and every other box or pack variant. The 2019 US
 catalog is the newest edition MISUMI serves as a text PDF; its current product pages are script-rendered without table text.
 
+- **0.1.1, changed:** a length with a leading zero (`CB3-012`) is refused by the checker as SolidCraft already refused it.
+
 Not made, endorsed or checked by MISUMI.

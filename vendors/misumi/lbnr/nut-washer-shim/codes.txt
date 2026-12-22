@@ -39,6 +39,7 @@ CIMR45-55-0.1
 
 # Rejected
 !LBNR2  # LBNR2: not offered here; this generator models LBNR in M3, M4, M5, M6, M8, M10, M12, M16 (2019 US catalog p.2429)
+!LBNR2.5  # LBNR2.5: not offered here; this generator models LBNR in M3, M4, M5, M6, M8, M10, M12, M16 (2019 US catalog p.2429)
 !SLBNR20  # SLBNR20: not offered here; this generator models SLBNR in M2, M3, M4, M5, M6, M8, M10, M12, M16 (2019 US catalog p.2429)
 !KNTR24  # KNTR24: not offered here; this generator models KNTR in M3, M4, M5, M6, M8, M10, M12, M16 (2019 US catalog p.2429)
 !PWF7  # PWF7: not offered here; this generator models PWF in M2, M2.5, M2.6, M3, M4, M5, M6, M8, M10, M12, M16, M20, M24 (2019 US catalog p.2434)

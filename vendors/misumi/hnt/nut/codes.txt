@@ -69,7 +69,7 @@ HNST6
 HNST8
 !HNST6-6  # the page prints no thread for a stopper
 !HNST8-8  # not sold on MISUMI US (2019 US catalog)
-!HNST5  # not sold on MISUMI US (2019 US catalog)
+!HNST5  # HNST5: valid type, not modeled (2019 US p.2711)
 SHNTE6-3
 SHNTE6-4
 SHNTE6-5
@@ -96,7 +96,8 @@ PACK-HNTASN8-8
 !PACK-HNTASN8  # not sold on MISUMI US (2019 US catalog)
 !HNTASN8-3  # not sold on MISUMI US (2019 US catalog)
 !PACK-HNTASN8-7  # not sold on MISUMI US (2019 US catalog)
-!SHNST6  # not modeled: isometric sheet clip with no section
+!SHNST5  # SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip
+!SHNST6  # SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip
 !SHNST8  # SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip
 
 HNTE6-3
@@ -181,6 +182,9 @@ HNTASN5-5
 PACK-HNTASN5-3
 PACK-HNTASN5-4
 PACK-HNTASN5-5
+!HNTTV5-5  # HNTTV5: valid type, not modeled (2019 US p.2710)
+!HNTTSN6-6  # HNTTSN6: valid type, not modeled (2019 US p.2756)
+!PACK-HNTTSN8-8  # PACK-HNTTSN8: valid type, not modeled (2019 US p.2796)
 !HNTT5-6  # not sold on MISUMI US (2019 US catalog)
 !HNTT5-2  # not sold on MISUMI US (2019 US catalog)
 !PACK-HNTT5  # not sold on MISUMI US (2019 US catalog)
@@ -191,3 +195,5 @@ PACK-HNTASN5-5
 !HNTAV5-3  # not sold on MISUMI US (2019 US catalog)
 !HNTASS5-4  # not sold on MISUMI US (2019 US catalog)
 !PACK-HNTASN5  # not sold on MISUMI US (2019 US catalog)
+!HNTT66  # HNTT66: did you mean HNTT6-6?
+!PACKHNTT6-6  # PACKHNTT6-6: did you mean PACK-HNTT6-6?

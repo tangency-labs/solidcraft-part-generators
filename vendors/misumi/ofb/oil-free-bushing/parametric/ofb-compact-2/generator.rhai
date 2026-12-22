@@ -3,14 +3,17 @@ fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = fields.size_code.to_upper();
     let key = typ + size;
-    let lengths = table("sizes", key, "lengths");
-    if lengths == () { refuse("invalid", "size not listed on 2019 US pp.447/450"); }
     let requested = fields.length.to_string();
-    let allowed = false;
-    for item in lengths.to_string().split("|") {
-        if item == requested { allowed = true; }
+    // A size that does not start with a digit belongs to a longer type name, and a size with the other hole count to the sibling design: SolidCraft's own no-match text.
+    if !"0123456789".contains(size.sub_string(0, 1)) || table("other_hole_count", key, "holes") != () {
+        refuse("invalid", "`" + key + "-" + requested + "` is not a MISUMI US compact flange oil-free bushings ordering code");
     }
-    if !allowed { refuse("invalid", "L must be a listed discrete length on 2019 US pp.447/450; no alterations"); }
+    let page = #{ SHTNZ: "450", MPTNZ: "447", MPTNP: "447" }[typ];
+    let lengths = table("sizes", key, "lengths");
+    if lengths == () { refuse("invalid", key + ": size not listed on 2019 US p." + page); }
+    if !(lengths.to_string().split("|").contains(requested)) {
+        refuse("invalid", key + ": L must be one of " + lengths.to_string() + " mm (2019 US p." + page + ")");
+    }
     let params = #{ part_type: typ, size_code: size, length: fields.length };
     let material_name = "High Tensile Brass Alloy with embedded graphite";
     if typ == "SHTNZ" { material_name = "Special Bronze Castings; lubrication required"; }

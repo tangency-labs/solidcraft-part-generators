@@ -284,6 +284,7 @@ HFS5-2550-1000-TPW
 !HFS5-2020-100.3  # length 100.3 mm is not a multiple of 0.5 mm
 !HFS5-2020-100-LCH-X5  # X5/X8 is a 6 series option
 !HFS5-2020-50-LEH  # three wrench holes (10, 30, 50 mm) do not fit in 50 mm
+!HFS5-2020-500-LAT45  # 45 degree cut: valid, not modeled (2014 p.2-757)
 !HFS5-2020-100-LHP  # heli-coil tapping: valid, not modeled
 !HFS5-2040-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-2040-2000  # fixed-length (K) extrusions come only in [1000, 4000] mm, not 2000
@@ -483,7 +484,7 @@ HFSR5-2020-50
 KHFSR5-2020-4000
 !KHFSR5-404020-4000  # KHFSR5-404020: HFSR5 404020 is not sold as a fixed-length (K) extrusion
 !HFSR5-2020-500-LTP  # end tapping not modeled on the HFSR5-2020 (the O3.3 bore: tap size unknown)
-!HFS30A5-20-500-LCH  # wrench access holes are not modeled on the other shapes
+!HFS30A5-20-500-LCH  # wrench access holes are not offered on the HFS30A5-20: a dash in the p.759 table
 !HFS30A5-2020-500  # 2020 is not a size of HFS30A5 (it is HFS30A5-20)
 !HFS90A5-20-500  # no such type: 30, 45 and 60 fill the blanks of HFS__A5
 !HFSB5-404020-500  # HFSB5 is not sold in the 404020 (p.2689 lists HFS5)
@@ -754,3 +755,8 @@ KEFS6-30300-4000
 
 # Drawn type discovery-prefix coverage (data/types.csv and data/fixed.csv).
 HFSY5-2020-500
+!HFS52020-800  # HFS52020-800: did you mean HFS5-2020-800?
+!HFS5-2020800  # HFS5-2020800: did you mean HFS5-2020-800?
+!HFS5-2020-800LTP  # HFS5-2020-800LTP: did you mean HFS5-2020-800-LTP?
+!HFS5-2020-800-LTPRTP  # HFS5-2020-800-LTPRTP: did you mean HFS5-2020-800-LTP-RTP?
+!HFS5-40402050  # HFS5-40402050: did you mean HFS5-4040-2050 or HFS5-404020-50?

@@ -1,0 +1,104 @@
+format = "solidcraft-generator/2"
+id = "end-stepped-shaft"
+name = "MISUMI US stepped-end shafts"
+license = "CC0-1.0"
+model = "end-stepped-shaft.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SFPG", "SFPH", "SSFPG", "SSFPH", "PSFPG", "PSFPH", "PSSFPG", "PSSFPH", "RSFPG", "RSFPH", "SFPU", "SFHU", "SSFPU", "SSFHU", "PSFPU", "PSFHU", "PSSFPU", "PSSFHU"] }
+# Wider than the catalog on purpose: the code reader names the printed limit that a code breaks.
+size = { type = "int", min = 1, max = 999 }
+length = { type = "decimal", min = 0.1, max = 99999 }
+step_f = { type = "int", min = 0, max = 9999 }
+step_p = { type = "int", min = 0, max = 999 }
+thread_m = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+step_t = { type = "int", min = 0, max = 9999 }
+sc = { type = "int", min = 0, max = 9999 }
+# US pp.249, 253: LKC is the only modeled alteration; the code reader refuses the others.
+alts = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
+# What follows L in a code that is not ordered F-P-M[-T]-SC.
+tail = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size}\-{length}\-F{step_f}\-P{step_p}\-M{thread_m}[\-T{step_t}]\-SC{sc}[\-{alts}]'
+
+[[template]]
+pattern = '{part_type}{size}\-{length}[\-{tail}]'
+
+[rows."8"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."10"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."12"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."13"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."15"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."16"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."18"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."20"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."25"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."30"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."35"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."40"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"
+
+[rows."50"]
+source = "S1248"
+page = "248"
+status = "needs_review"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled"

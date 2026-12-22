@@ -10,8 +10,8 @@ nut with package quantity 100 in metadata. Omitted threads on plain HNTT6 and
 HNTT8 default to M6 and M8 respectively, as printed. Other thread sizes are
 refused as not sold on MISUMI US (2019 US catalog). HNTTSS6-6 and HNTTSS8-8 are the printed 303 stainless steel equivalents;
 HNTTZ6-6 and HNTTZ8-8 add the printed thread-locking resin coating. They
-share the nut envelope. HNTTSN and HNTTV are explicitly outside this brief;
-they are not claimed to be unsold.
+share the nut envelope. HNTTSN (also PACK-HNTTSN) and HNTTV are printed on the same pages but
+not drawn here: they are refused as valid types, not modeled.
 
 The catalog calls these **pre-assembly** nuts. The plain and resin-coated types are 1010 carbon steel with trivalent
 chromate; HNTTSS is 303 stainless steel equivalent without a listed treatment. No mass or density is printed: there is no mass
@@ -131,6 +131,11 @@ Flank positions and rounds are drawn-only, measured from the vector side view li
 (0.12 from 0.195), the HNTA5 tip round (0.105 from 0.155) and the HNTA5 crest round (0.75 from 0.770) are derived, each inside
 its half-stroke uncertainty, so that the rounds fit between the flank and the printed shoulder.
 
-Left out, with the reason: HNTTV5 and HNTTSN5/PACK-HNTTSN5 (the 6 and 8 series do not offer them either; HNTTSN5 prints a
-different E and T), HNTTBS5 (sheet-metal type, not modeled), HNTF5, HNTAT5, HNTBT5 and the stoppers HNAST5, HNBST5,
+Left out, with the reason: HNTTV5 and HNTTSN5/PACK-HNTTSN5 (printed on p.2710, not modeled, like their 6 and 8 series on pp.2756 and
+2796; HNTTSN5 prints a different E and T), HNTTBS5 (sheet-metal type, not modeled), HNTF5, HNTAT5, HNTBT5 and the stoppers HNAST5, HNBST5,
 HNST5, SHNST5 (stopper or set types), HNTAJ5 and the other siblings. HNTA5-5 has a thin wall near the tap (printed note).
+
+Version 0.5.1 corrects refusals and one loose spelling; no printed ordering code changes. `HNST5` (p.2711), `HNTTV5/6/8`,
+`HNTTSN5/6/8` and `PACK-HNTTSN5/6/8` are printed, so they are refused as not modeled instead of as unsold or unknown. The
+hyphen before M is required, as printed: SolidCraft read `HNTT66` as `HNTT6-6`, which the checker refused. The refusal names the
+printed code (`HNTT66: did you mean HNTT6-6?`).

@@ -1,0 +1,4425 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "SFJT",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "diameter",
+        "expression": "50",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "500",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "alts",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tap_m",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tap_n",
+        "expression": "0",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pilot_l",
+        "expression": "80",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pilot_r",
+        "expression": "80",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flats",
+        "expression": "0",
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flat_at",
+        "expression": "100",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flat_width",
+        "expression": "41",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flat_length",
+        "expression": "20",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Linear shaft"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "ShaftSection"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": "diameter"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "length",
+        "name": "ShaftStock",
+        "body_name": "Shaft"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "flat_length",
+        "width": "diameter",
+        "height": "diameter",
+        "corner": [
+          "flat_at",
+          "-diameter/2",
+          "flat_width/2"
+        ],
+        "operation": "cut",
+        "name": "WrenchFlatTop"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "flat_length",
+        "width": "diameter",
+        "height": "diameter",
+        "corner": [
+          "flat_at",
+          "-diameter/2",
+          "-flat_width/2-diameter"
+        ],
+        "operation": "cut",
+        "name": "WrenchFlatBottom"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 1.6,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL2"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              0.8,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M2",
+        "extent": "length",
+        "length": 4.0,
+        "name": "TapL2",
+        "from": [
+          0,
+          0.8,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL2",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL2",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 2.1,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL2p6"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL2p6",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 2.5,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL3"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              1.25,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M3",
+        "extent": "length",
+        "length": 6.0,
+        "name": "TapL3",
+        "from": [
+          0,
+          1.25,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL3",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL3",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 3.3,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL4"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              1.65,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M4",
+        "extent": "length",
+        "length": 8.0,
+        "name": "TapL4",
+        "from": [
+          0,
+          1.65,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL4",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL4",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.2,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL5"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              2.1,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M5",
+        "extent": "length",
+        "length": 10.0,
+        "name": "TapL5",
+        "from": [
+          0,
+          2.1,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL5",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL5",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 5.0,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL6"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              2.5,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M6",
+        "extent": "length",
+        "length": 12.0,
+        "name": "TapL6",
+        "from": [
+          0,
+          2.5,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL6",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL6",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6.8,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL8"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              3.4,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M8",
+        "extent": "length",
+        "length": 16.0,
+        "name": "TapL8",
+        "from": [
+          0,
+          3.4,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL8",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL8",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.5,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL10"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              4.25,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M10",
+        "extent": "length",
+        "length": 20.0,
+        "name": "TapL10",
+        "from": [
+          0,
+          4.25,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL10",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL10",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 10.2,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL12"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              5.1,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M12",
+        "extent": "length",
+        "length": 24.0,
+        "name": "TapL12",
+        "from": [
+          0,
+          5.1,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL12",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL12",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 14.0,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL16"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              7.0,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M16",
+        "extent": "length",
+        "length": 32.0,
+        "name": "TapL16",
+        "from": [
+          0,
+          7.0,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL16",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL16",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 17.5,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL20"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              8.75,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M20",
+        "extent": "length",
+        "length": 40.0,
+        "name": "TapL20",
+        "from": [
+          0,
+          8.75,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL20",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL20",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 21.0,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL24"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              10.5,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M24",
+        "extent": "length",
+        "length": 48.0,
+        "name": "TapL24",
+        "from": [
+          0,
+          10.5,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL24",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL24",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 26.5,
+        "height": "pilot_l+1",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotL30"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              0.5,
+              13.25,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M30",
+        "extent": "length",
+        "length": 60.0,
+        "name": "TapL30",
+        "from": [
+          0,
+          13.25,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapL30",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotL30",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 1.6,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR2"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              0.8,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M2",
+        "extent": "length",
+        "length": 4.0,
+        "name": "TapR2",
+        "from": [
+          500,
+          0.8,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR2",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR2",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 2.1,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR2p6"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR2p6",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 2.5,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR3"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              1.25,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M3",
+        "extent": "length",
+        "length": 6.0,
+        "name": "TapR3",
+        "from": [
+          500,
+          1.25,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR3",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR3",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 3.3,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR4"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              1.65,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M4",
+        "extent": "length",
+        "length": 8.0,
+        "name": "TapR4",
+        "from": [
+          500,
+          1.65,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR4",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR4",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.2,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR5"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              2.1,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M5",
+        "extent": "length",
+        "length": 10.0,
+        "name": "TapR5",
+        "from": [
+          500,
+          2.1,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR5",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR5",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 5.0,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR6"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              2.5,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M6",
+        "extent": "length",
+        "length": 12.0,
+        "name": "TapR6",
+        "from": [
+          500,
+          2.5,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR6",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR6",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6.8,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR8"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              3.4,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M8",
+        "extent": "length",
+        "length": 16.0,
+        "name": "TapR8",
+        "from": [
+          500,
+          3.4,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR8",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR8",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.5,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR10"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              4.25,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M10",
+        "extent": "length",
+        "length": 20.0,
+        "name": "TapR10",
+        "from": [
+          500,
+          4.25,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR10",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR10",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 10.2,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR12"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              5.1,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M12",
+        "extent": "length",
+        "length": 24.0,
+        "name": "TapR12",
+        "from": [
+          500,
+          5.1,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR12",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR12",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 14.0,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR16"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              7.0,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M16",
+        "extent": "length",
+        "length": 32.0,
+        "name": "TapR16",
+        "from": [
+          500,
+          7.0,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR16",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR16",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 17.5,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR20"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              8.75,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M20",
+        "extent": "length",
+        "length": 40.0,
+        "name": "TapR20",
+        "from": [
+          500,
+          8.75,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR20",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR20",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 21.0,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR24"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              10.5,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M24",
+        "extent": "length",
+        "length": 48.0,
+        "name": "TapR24",
+        "from": [
+          500,
+          10.5,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR24",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR24",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 26.5,
+        "height": "pilot_r+1",
+        "base": [
+          "length-pilot_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "PilotR30"
+      }
+    },
+    {
+      "command": "solid.thread",
+      "params": {
+        "faces": [
+          {
+            "body": "Shaft",
+            "point": [
+              499.5,
+              13.25,
+              0
+            ]
+          }
+        ],
+        "single_face_selection": true,
+        "designation": "M30",
+        "extent": "length",
+        "length": 60.0,
+        "name": "TapR30",
+        "from": [
+          500,
+          13.25,
+          0
+        ]
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "TapR30",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "PilotR30",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "diameter",
+          "length",
+          "tap_m",
+          "tap_n",
+          "pilot_l",
+          "pilot_r",
+          "flats",
+          "flat_at",
+          "flat_width",
+          "flat_length"
+        ],
+        "features": [
+          "WrenchFlatTop",
+          "WrenchFlatBottom",
+          "PilotL2",
+          "TapL2",
+          "PilotL2p6",
+          "PilotL3",
+          "TapL3",
+          "PilotL4",
+          "TapL4",
+          "PilotL5",
+          "TapL5",
+          "PilotL6",
+          "TapL6",
+          "PilotL8",
+          "TapL8",
+          "PilotL10",
+          "TapL10",
+          "PilotL12",
+          "TapL12",
+          "PilotL16",
+          "TapL16",
+          "PilotL20",
+          "TapL20",
+          "PilotL24",
+          "TapL24",
+          "PilotL30",
+          "TapL30",
+          "PilotR2",
+          "TapR2",
+          "PilotR2p6",
+          "PilotR3",
+          "TapR3",
+          "PilotR4",
+          "TapR4",
+          "PilotR5",
+          "TapR5",
+          "PilotR6",
+          "TapR6",
+          "PilotR8",
+          "TapR8",
+          "PilotR10",
+          "TapR10",
+          "PilotR12",
+          "TapR12",
+          "PilotR16",
+          "TapR16",
+          "PilotR20",
+          "TapR20",
+          "PilotR24",
+          "TapR24",
+          "PilotR30",
+          "TapR30"
+        ]
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "4",
+        "values": {
+          "param:diameter": "4",
+          "param:length": "100",
+          "param:tap_m": "2",
+          "param:tap_n": "0",
+          "param:pilot_l": "5.0",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "4",
+          "param:flat_length": "8",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": false,
+          "suppress:TapL2": false,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": true,
+          "suppress:TapL3": true,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "5",
+        "values": {
+          "param:diameter": "5",
+          "param:length": "100",
+          "param:tap_m": "2.6",
+          "param:tap_n": "0",
+          "param:pilot_l": "6.5",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "5",
+          "param:flat_length": "8",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": false,
+          "suppress:PilotL3": true,
+          "suppress:TapL3": true,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6",
+        "values": {
+          "param:diameter": "6",
+          "param:length": "100",
+          "param:tap_m": "3",
+          "param:tap_n": "0",
+          "param:pilot_l": "7.5",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "5",
+          "param:flat_length": "8",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": false,
+          "suppress:TapL3": false,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8",
+        "values": {
+          "param:diameter": "8",
+          "param:length": "100",
+          "param:tap_m": "3",
+          "param:tap_n": "0",
+          "param:pilot_l": "7.5",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "7",
+          "param:flat_length": "8",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": false,
+          "suppress:TapL3": false,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10",
+        "values": {
+          "param:diameter": "10",
+          "param:length": "100",
+          "param:tap_m": "3",
+          "param:tap_n": "0",
+          "param:pilot_l": "7.5",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "8",
+          "param:flat_length": "8",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": false,
+          "suppress:TapL3": false,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12",
+        "values": {
+          "param:diameter": "12",
+          "param:length": "100",
+          "param:tap_m": "3",
+          "param:tap_n": "0",
+          "param:pilot_l": "7.5",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "10",
+          "param:flat_length": "10",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": false,
+          "suppress:TapL3": false,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "13",
+        "values": {
+          "param:diameter": "13",
+          "param:length": "100",
+          "param:tap_m": "3",
+          "param:tap_n": "0",
+          "param:pilot_l": "7.5",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "11",
+          "param:flat_length": "10",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": false,
+          "suppress:TapL3": false,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15",
+        "values": {
+          "param:diameter": "15",
+          "param:length": "100",
+          "param:tap_m": "3",
+          "param:tap_n": "0",
+          "param:pilot_l": "7.5",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "13",
+          "param:flat_length": "10",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": false,
+          "suppress:TapL3": false,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16",
+        "values": {
+          "param:diameter": "16",
+          "param:length": "100",
+          "param:tap_m": "4",
+          "param:tap_n": "0",
+          "param:pilot_l": "10.0",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "14",
+          "param:flat_length": "10",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": true,
+          "suppress:TapL3": true,
+          "suppress:PilotL4": false,
+          "suppress:TapL4": false,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "18",
+        "values": {
+          "param:diameter": "18",
+          "param:length": "100",
+          "param:tap_m": "4",
+          "param:tap_n": "0",
+          "param:pilot_l": "10.0",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "16",
+          "param:flat_length": "10",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": true,
+          "suppress:TapL3": true,
+          "suppress:PilotL4": false,
+          "suppress:TapL4": false,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20",
+        "values": {
+          "param:diameter": "20",
+          "param:length": "100",
+          "param:tap_m": "4",
+          "param:tap_n": "0",
+          "param:pilot_l": "10.0",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "17",
+          "param:flat_length": "10",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": true,
+          "suppress:TapL3": true,
+          "suppress:PilotL4": false,
+          "suppress:TapL4": false,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25",
+        "values": {
+          "param:diameter": "25",
+          "param:length": "100",
+          "param:tap_m": "4",
+          "param:tap_n": "0",
+          "param:pilot_l": "10.0",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "22",
+          "param:flat_length": "10",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": true,
+          "suppress:TapL3": true,
+          "suppress:PilotL4": false,
+          "suppress:TapL4": false,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30",
+        "values": {
+          "param:diameter": "30",
+          "param:length": "100",
+          "param:tap_m": "6",
+          "param:tap_n": "0",
+          "param:pilot_l": "15.0",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "27",
+          "param:flat_length": "15",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": true,
+          "suppress:TapL3": true,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": false,
+          "suppress:TapL6": false,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35",
+        "values": {
+          "param:diameter": "35",
+          "param:length": "100",
+          "param:tap_m": "8",
+          "param:tap_n": "0",
+          "param:pilot_l": "20.0",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "30",
+          "param:flat_length": "15",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": true,
+          "suppress:TapL3": true,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": false,
+          "suppress:TapL8": false,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40",
+        "values": {
+          "param:diameter": "40",
+          "param:length": "200",
+          "param:tap_m": "10",
+          "param:tap_n": "0",
+          "param:pilot_l": "25.0",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "36",
+          "param:flat_length": "20",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": true,
+          "suppress:TapL3": true,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": false,
+          "suppress:TapL10": false,
+          "suppress:PilotL12": true,
+          "suppress:TapL12": true,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50",
+        "values": {
+          "param:diameter": "50",
+          "param:length": "200",
+          "param:tap_m": "12",
+          "param:tap_n": "0",
+          "param:pilot_l": "30.0",
+          "param:pilot_r": "0",
+          "param:flats": "0",
+          "param:flat_at": "40",
+          "param:flat_width": "41",
+          "param:flat_length": "20",
+          "suppress:WrenchFlatTop": true,
+          "suppress:WrenchFlatBottom": true,
+          "suppress:PilotL2": true,
+          "suppress:TapL2": true,
+          "suppress:PilotL2p6": true,
+          "suppress:PilotL3": true,
+          "suppress:TapL3": true,
+          "suppress:PilotL4": true,
+          "suppress:TapL4": true,
+          "suppress:PilotL5": true,
+          "suppress:TapL5": true,
+          "suppress:PilotL6": true,
+          "suppress:TapL6": true,
+          "suppress:PilotL8": true,
+          "suppress:TapL8": true,
+          "suppress:PilotL10": true,
+          "suppress:TapL10": true,
+          "suppress:PilotL12": false,
+          "suppress:TapL12": false,
+          "suppress:PilotL16": true,
+          "suppress:TapL16": true,
+          "suppress:PilotL20": true,
+          "suppress:TapL20": true,
+          "suppress:PilotL24": true,
+          "suppress:TapL24": true,
+          "suppress:PilotL30": true,
+          "suppress:TapL30": true,
+          "suppress:PilotR2": true,
+          "suppress:TapR2": true,
+          "suppress:PilotR2p6": true,
+          "suppress:PilotR3": true,
+          "suppress:TapR3": true,
+          "suppress:PilotR4": true,
+          "suppress:TapR4": true,
+          "suppress:PilotR5": true,
+          "suppress:TapR5": true,
+          "suppress:PilotR6": true,
+          "suppress:TapR6": true,
+          "suppress:PilotR8": true,
+          "suppress:TapR8": true,
+          "suppress:PilotR10": true,
+          "suppress:TapR10": true,
+          "suppress:PilotR12": true,
+          "suppress:TapR12": true,
+          "suppress:PilotR16": true,
+          "suppress:TapR16": true,
+          "suppress:PilotR20": true,
+          "suppress:TapR20": true,
+          "suppress:PilotR24": true,
+          "suppress:TapR24": true,
+          "suppress:PilotR30": true,
+          "suppress:TapR30": true
+        }
+      }
+    },
+    {
+      "command": "config.rule",
+      "params": {
+        "rules": [
+          {
+            "id": "WrenchFlatTop-on",
+            "name": "WrenchFlatTop on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "flats",
+              "operator": "eq",
+              "expression": "1"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "WrenchFlatTop",
+              "value": false
+            }
+          },
+          {
+            "id": "WrenchFlatTop-off",
+            "name": "WrenchFlatTop off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "flats",
+                "operator": "eq",
+                "expression": "1"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "WrenchFlatTop",
+              "value": true
+            }
+          },
+          {
+            "id": "WrenchFlatBottom-on",
+            "name": "WrenchFlatBottom on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "flats",
+              "operator": "eq",
+              "expression": "1"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "WrenchFlatBottom",
+              "value": false
+            }
+          },
+          {
+            "id": "WrenchFlatBottom-off",
+            "name": "WrenchFlatBottom off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "flats",
+                "operator": "eq",
+                "expression": "1"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "WrenchFlatBottom",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL2-on",
+            "name": "PilotL2 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "2 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL2",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL2-off",
+            "name": "PilotL2 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "2 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL2",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL2-on",
+            "name": "TapL2 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "2 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL2",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL2-off",
+            "name": "TapL2 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "2 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL2",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL2p6-on",
+            "name": "PilotL2p6 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "2.6 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL2p6",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL2p6-off",
+            "name": "PilotL2p6 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "2.6 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL2p6",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL3-on",
+            "name": "PilotL3 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "3 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL3",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL3-off",
+            "name": "PilotL3 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "3 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL3",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL3-on",
+            "name": "TapL3 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "3 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL3",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL3-off",
+            "name": "TapL3 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "3 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL3",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL4-on",
+            "name": "PilotL4 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "4 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL4",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL4-off",
+            "name": "PilotL4 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "4 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL4",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL4-on",
+            "name": "TapL4 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "4 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL4",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL4-off",
+            "name": "TapL4 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "4 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL4",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL5-on",
+            "name": "PilotL5 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "5 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL5",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL5-off",
+            "name": "PilotL5 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "5 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL5",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL5-on",
+            "name": "TapL5 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "5 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL5",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL5-off",
+            "name": "TapL5 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "5 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL5",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL6-on",
+            "name": "PilotL6 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "6 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL6",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL6-off",
+            "name": "PilotL6 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "6 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL6",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL6-on",
+            "name": "TapL6 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "6 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL6",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL6-off",
+            "name": "TapL6 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "6 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL6",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL8-on",
+            "name": "PilotL8 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "8 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL8",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL8-off",
+            "name": "PilotL8 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "8 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL8",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL8-on",
+            "name": "TapL8 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "8 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL8",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL8-off",
+            "name": "TapL8 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "8 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL8",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL10-on",
+            "name": "PilotL10 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "10 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL10",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL10-off",
+            "name": "PilotL10 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "10 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL10",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL10-on",
+            "name": "TapL10 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "10 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL10",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL10-off",
+            "name": "TapL10 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "10 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL10",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL12-on",
+            "name": "PilotL12 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "12 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL12",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL12-off",
+            "name": "PilotL12 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "12 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL12",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL12-on",
+            "name": "TapL12 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "12 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL12",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL12-off",
+            "name": "TapL12 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "12 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL12",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL16-on",
+            "name": "PilotL16 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "16 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL16",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL16-off",
+            "name": "PilotL16 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "16 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL16",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL16-on",
+            "name": "TapL16 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "16 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL16",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL16-off",
+            "name": "TapL16 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "16 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL16",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL20-on",
+            "name": "PilotL20 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "20 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL20",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL20-off",
+            "name": "PilotL20 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "20 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL20",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL20-on",
+            "name": "TapL20 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "20 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL20",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL20-off",
+            "name": "TapL20 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "20 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL20",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL24-on",
+            "name": "PilotL24 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "24 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL24",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL24-off",
+            "name": "PilotL24 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "24 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL24",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL24-on",
+            "name": "TapL24 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "24 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL24",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL24-off",
+            "name": "TapL24 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "24 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL24",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotL30-on",
+            "name": "PilotL30 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "30 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL30",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotL30-off",
+            "name": "PilotL30 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "30 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotL30",
+              "value": true
+            }
+          },
+          {
+            "id": "TapL30-on",
+            "name": "TapL30 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_m",
+              "operator": "eq",
+              "expression": "30 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL30",
+              "value": false
+            }
+          },
+          {
+            "id": "TapL30-off",
+            "name": "TapL30 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_m",
+                "operator": "eq",
+                "expression": "30 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapL30",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR2-on",
+            "name": "PilotR2 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "2 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR2",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR2-off",
+            "name": "PilotR2 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "2 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR2",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR2-on",
+            "name": "TapR2 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "2 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR2",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR2-off",
+            "name": "TapR2 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "2 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR2",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR2p6-on",
+            "name": "PilotR2p6 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "2.6 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR2p6",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR2p6-off",
+            "name": "PilotR2p6 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "2.6 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR2p6",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR3-on",
+            "name": "PilotR3 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "3 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR3",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR3-off",
+            "name": "PilotR3 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "3 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR3",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR3-on",
+            "name": "TapR3 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "3 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR3",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR3-off",
+            "name": "TapR3 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "3 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR3",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR4-on",
+            "name": "PilotR4 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "4 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR4",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR4-off",
+            "name": "PilotR4 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "4 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR4",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR4-on",
+            "name": "TapR4 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "4 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR4",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR4-off",
+            "name": "TapR4 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "4 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR4",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR5-on",
+            "name": "PilotR5 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "5 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR5",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR5-off",
+            "name": "PilotR5 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "5 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR5",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR5-on",
+            "name": "TapR5 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "5 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR5",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR5-off",
+            "name": "TapR5 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "5 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR5",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR6-on",
+            "name": "PilotR6 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "6 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR6",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR6-off",
+            "name": "PilotR6 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "6 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR6",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR6-on",
+            "name": "TapR6 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "6 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR6",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR6-off",
+            "name": "TapR6 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "6 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR6",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR8-on",
+            "name": "PilotR8 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "8 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR8",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR8-off",
+            "name": "PilotR8 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "8 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR8",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR8-on",
+            "name": "TapR8 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "8 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR8",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR8-off",
+            "name": "TapR8 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "8 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR8",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR10-on",
+            "name": "PilotR10 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "10 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR10",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR10-off",
+            "name": "PilotR10 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "10 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR10",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR10-on",
+            "name": "TapR10 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "10 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR10",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR10-off",
+            "name": "TapR10 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "10 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR10",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR12-on",
+            "name": "PilotR12 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "12 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR12",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR12-off",
+            "name": "PilotR12 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "12 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR12",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR12-on",
+            "name": "TapR12 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "12 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR12",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR12-off",
+            "name": "TapR12 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "12 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR12",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR16-on",
+            "name": "PilotR16 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "16 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR16",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR16-off",
+            "name": "PilotR16 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "16 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR16",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR16-on",
+            "name": "TapR16 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "16 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR16",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR16-off",
+            "name": "TapR16 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "16 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR16",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR20-on",
+            "name": "PilotR20 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "20 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR20",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR20-off",
+            "name": "PilotR20 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "20 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR20",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR20-on",
+            "name": "TapR20 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "20 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR20",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR20-off",
+            "name": "TapR20 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "20 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR20",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR24-on",
+            "name": "PilotR24 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "24 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR24",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR24-off",
+            "name": "PilotR24 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "24 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR24",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR24-on",
+            "name": "TapR24 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "24 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR24",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR24-off",
+            "name": "TapR24 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "24 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR24",
+              "value": true
+            }
+          },
+          {
+            "id": "PilotR30-on",
+            "name": "PilotR30 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "30 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR30",
+              "value": false
+            }
+          },
+          {
+            "id": "PilotR30-off",
+            "name": "PilotR30 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "30 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "PilotR30",
+              "value": true
+            }
+          },
+          {
+            "id": "TapR30-on",
+            "name": "TapR30 on",
+            "condition": {
+              "type": "parameter",
+              "parameter": "tap_n",
+              "operator": "eq",
+              "expression": "30 mm"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR30",
+              "value": false
+            }
+          },
+          {
+            "id": "TapR30-off",
+            "name": "TapR30 off",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "tap_n",
+                "operator": "eq",
+                "expression": "30 mm"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "TapR30",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "6"
+      }
+    }
+  ]
+}

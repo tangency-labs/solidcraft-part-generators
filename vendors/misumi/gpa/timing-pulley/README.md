@@ -52,4 +52,6 @@ bores, the 4.5 and 6.35 mm bores, the 1.5GT type, the K shape of the 2 mm PowerG
 variants GPB, GPK, GPT, GPM and GPP and all alterations. The 2019 US catalog is the newest edition MISUMI serves as a text PDF;
 its current product pages are script-rendered without table text.
 
+- **0.1.1, changed:** a bore with a leading zero (`GPA20GT2060-A-H05`) is refused by the checker as SolidCraft already refused it.
+
 Not made, endorsed or checked by MISUMI.

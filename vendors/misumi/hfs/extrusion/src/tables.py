@@ -9,6 +9,17 @@ from .common import SECTION_COLS, LOBED_COLS
 # the designs: hfs-extrusion draws the slot-cell profiles from parametric values, hfs-other-shapes the free sections of S33 p.2689 from their sketches
 OTHER = "hfs-other-shapes"
 
+def readings(keep) -> list:
+    """Every type and size the generator makes, whichever design draws it: what a code with a missing hyphen is compared with (generator.rhai is_code)."""
+    rows = [["key", "own", "free", "fixed", "tap_depth", "wrench_h", "wrench_j", "wrench_k", "wrench_d"]]
+    for k, p in ext.P.items():
+        for t in ext.types_for(k):
+            free = f"{t}:{k}" not in ext.FIXED_ONLY
+            wrench = [*p.wrench_hjk, "|".join(str(d) for d in p.wrench_d)] if p.wrench_modelled else [""] * 4
+            rows.append([f"{t}:{ext.token_of(k)}", "1" if k in keep else "0", "1" if free else "0",
+                         "|".join(str(v) for v in ext.FIXED.get((t, k), [])), p.tap[1] if p.tap[0] else "", *wrench])
+    return rows
+
 def tables(design: str) -> dict:
     other = design == OTHER
     keep = [k for k, p in ext.P.items() if p.free == other]                    # the profiles this design draws
@@ -43,6 +54,8 @@ def tables(design: str) -> dict:
     pre = lambda sd: [(f"types{sd}", sorted(mytypes_of[sd])), ("other_types", sorted(set(ext.OTHER_TYPES) | ({"HFSR5"} if not other else set()))) if sd == 5 else None,
                       (f"profiles{sd}", sorted(k for k in mykeys if ext.P[k].series == sd and not ext.P[k].mill_axis)), (f"not_yet{sd}", sorted(ext.NOT_YET[sd]))]
     derived = [d for sd in (5, 6, 8) for d in pre(sd) if d]      # per series: the types, the profiles and the valid profiles not modelled yet (the 6 series has the 3030, 3060, 3090 and 30120 so far)
+    # the lists a refusal prints: the whole generator, so both designs and the checker say the same
+    derived += [(f"all_types{sd}", sorted(ext.TYPES_OF[sd])) for sd in (5, 6, 8)] + [(f"all_sizes{sd}", ext.sizes_of(sd)) for sd in (5, 6, 8)]
     derived += [(f"types_{p}", ext.types_for(p)) for p in sorted(mykeys)]      # the types the catalogue sells in each profile
     derived += [(f"fixed_{t}_{p}", [str(v) for v in ls]) for (t, p), ls in sorted(ext.FIXED.items()) if p in mykeys]   # K lengths (data/fixed.csv)
     # which design owns a code: the (type, size) pairs and the types only the other design sells. A design refuses a code of the other design with the
@@ -53,6 +66,9 @@ def tables(design: str) -> dict:
     # one row per type (other_pairs_<type>: the size tokens), since SolidCraft refuses a table cell over 512 characters
     pair_types = sorted({p.split(":")[0] for p in their_pairs})
     derived += [("other_pair_types", pair_types)] + [(f"other_pairs_{t}", sorted(p.split(":", 1)[1] for p in their_pairs if p.split(":")[0] == t)) for t in pair_types]
+    # the sizes of each series only the other design draws: it answers for them whatever the type
+    sizes = lambda keys, sd: {ext.token_of(k) for k in keys if ext.P[k].series == sd and not ext.P[k].mill_axis}
+    derived += [(f"other_sizes{sd}", sorted(sizes(theirs, sd) - sizes(mykeys, sd))) for sd in (5, 6, 8)]
     derived += [("other_only_types", sorted(their_types - (mytypes - {"HFSR5"} if not other else mytypes)))]
     where = "p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)" if other else "p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688)"
     params += [[n, "|".join(v), "", "S33" if other else "S1", where, "labeled"] for n, v in derived]
@@ -65,7 +81,7 @@ def tables(design: str) -> dict:
         [k, p.size, p.base, p.mill_axis, repr(p.mill), repr(p.size_a), repr(p.size_t), p.page.split(" ", 1)[0], p.edition + p.page.split(" ", 1)[1], "verified"]
         for k, p in sorted(ext.P.items()) if p.mill_axis and k in mykeys]
     params += [["milled_sizes", "|".join(sorted(p.size for p in ext.P.values() if p.mill_axis)), "", "S35", "p.2690 product table", "labeled"]]
-    out = {"sections.csv": sections, "types.csv": types, "params.csv": params}
+    out = {"readings.csv": readings(keep), "sections.csv": sections, "types.csv": types, "params.csv": params}
     if not_sold:
         header = ["key", "type", "size", "message", "source", "page", "status"]
         out["not_sold.csv"] = [header] + [[r[c] for c in header] for r in not_sold]

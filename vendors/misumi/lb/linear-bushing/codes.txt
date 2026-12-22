@@ -1473,3 +1473,5 @@ SLHFS50H
 !SLHFSS12  # valid type, not modeled
 !SLHFSW12  # valid type, not modeled
 !SLHFSWS12  # valid type, not modeled
+!LMUT60  # not a size of the LMUT
+!LMUT6-N  # -N is not a grease code

@@ -7,8 +7,9 @@ model = "short.sc"
 part_type = { type = "choice", values = ["LMUT", "SLMUT"] }
 size = { type = "int", min = 6, max = 20 }
 grease = { type = "text", min = 1, max = 1, escape = "[LGH]" }
+grease_code = { type = "choice", values = ["L", "G", "H"] }
 [[template]]
-pattern = '{part_type}{size}[{grease}]'
+pattern = '{part_type}{size}[{grease_code}]'
 
 [rows."short6"]
 source = "S2"
