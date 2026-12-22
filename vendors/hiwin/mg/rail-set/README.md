@@ -1,7 +1,7 @@
 # HIWIN MG miniature rail sets
 
-Version 0.1.0 draft: MGN7/9/12/15 rails with one to four C or H blocks.
-Source: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.78, 82, 85 and 88.
+Version 0.1.7 draft: MGN7/9/12/15 rails with one to four C or H blocks.
+Source: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.78, 79, 81, 82, 85 and 88.
 Every data row in `data/` cites its page. No manufacturer CAD or images are included.
 
 SolidCraft builds the design from `parametric/mg-set/mg-set.recipe.json`. Python only
@@ -9,8 +9,8 @@ reads the catalog requirements and checks the inserted geometry.
 
 ## What is modeled
 
-- Rail: width, height, counterbored mounting holes, pitch and end distance. Length up
-  to the p.85 single-rail maximum.
+- Rail: width, height, counterbored mounting holes, pitch and end distance. Length from
+  30 mm (p.79 Table 2-4-1) up to the p.85 single-rail maximum.
 - Block: central body (L1), two end regions (L), mounting threads as nominal cylinders
   at B x C, lubrication bores (Gn, H2).
 - Seal lips: a thin body on each end giving the printed L Max. The split is symmetric
@@ -32,7 +32,8 @@ drawn there have no printed dimension and are not modeled, so the overlay is dia
 ## Ordering codes and rail length
 
 The model number is p.78's non-interchangeable form. A single rail has no rails-per-axis
-symbol, so a trailing `I` is refused like `II`. The supported fields and refusals are
+symbol, so a trailing `I` is refused like `II`. Light clearance ZF is offered with normal accuracy C only
+(p.81 Table 2-4-6): ZF with H or P is refused. The supported fields and refusals are
 listed in [the ordering-code grammar](../../../../docs/grammar.md#hiwinmgrail-set).
 The design supports one to four blocks with 10 mm illustration spacing between them;
 this spacing is a design limit, not a printed assembly dimension. Mounting holes follow p.85 Eq.2.4 with the

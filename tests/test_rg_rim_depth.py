@@ -53,9 +53,9 @@ class RGBoreDepthNoise(unittest.TestCase):
         real = checker.evaluate
 
         def evaluate(part, measurement, faces, counterbore_depth=None,
-                     mounting_depths=(), channel_margins=()):
+                     mounting_depths=(), channel_margins=(), edges=None):
             return real(part, measurement, faces, counterbore_depth,
-                        [depth]*6, channel_margins)
+                        [depth]*6, channel_margins, edges)
         replies = [dict(bodies=[])] + [dict(faces=[]) for _ in range(4)] + [dict(edges=[])]
         with patch.object(checker, 'run_measure', return_value=replies), \
                 patch.object(checker, 'evaluate', side_effect=evaluate):

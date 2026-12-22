@@ -35,7 +35,8 @@ fn resolve(fields) {
     desc += table("sizes", size, "page").to_string();
     desc += ". https://us.misumi-ec.com/ Stopper thickness, flank and rounds are drawn-only; printed labels win. Nominal cylindrical thread hole; no helix or lead-in. Not made, endorsed or checked by MISUMI.";
     let material = table("types", typ, "material") + " (main body); " + table("types", typ, "stopper_material") + " (stopper)";
-    let params = #{ part_type: typ, thread_d: m };
+    // shape_revision: the newest shape (docs/designs.md "Shape revisions"); a part saved before it has none and keeps the recipe's 1
+    let params = #{ part_type: typ, thread_d: m, shape_revision: "2" };
     let props = #{ part_number: typ + "-" + m, material: material, surface: table("types", typ, "surface"), package_quantity: "1", description: desc };
     #{ configuration: size, parameters: params, properties: props }
 }

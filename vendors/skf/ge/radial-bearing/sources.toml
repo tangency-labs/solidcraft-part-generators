@@ -9,7 +9,7 @@ id = "S1"
 sha256 = "df51e55192dc9ce138e371e2f5047cfbceeba7f2ac6246f92e5bd3d7f24930cb"
 catalogue = "SKF catalogue: Spherical plain bearings and rod ends (copyright SKF Group 2013): Radial spherical plain bearings, steel/steel, metric sizes d 4 - 40 mm (GE .. E, GE .. ES) and Maintenance-free radial spherical plain bearings, steel/PTFE sintered bronze, metric sizes d 4 - 60 mm (GE .. C, GE .. CJ2)"
 url = "https://cdn.skfmediahub.skf.com/api/public/0901d19680154a05/pdf_preview_medium/0901d19680154a05_pdf_preview_medium.pdf"
-pages = "printed p.104 (PDF page 106: GE .. E and GE .. ES) and printed p.132 (PDF page 134: GE .. C and GE .. CJ2)"
+pages = "printed p.104 (PDF page 106: GE .. E and GE .. ES), pp.106 and 108 (PDF pages 108 and 110: designations only) and printed p.132 (PDF page 134: GE .. C and GE .. CJ2)"
 
 [[dimension]]
 id = 1
@@ -19,7 +19,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "104 table Radial spherical plain bearings, steel/steel (d, D, B, C)"
 status = "labelled"
-note = "data/bearings.csv d, D, B, C for the rows GE .. E and GE .. ES; the sealed ES-2RS, ES-2LS and the heavy-duty GEH rows are not modeled."
+note = "data/bearings.csv d, D, B, C for the rows GE .. E and GE .. ES; the sealed ES-2RS, ES-2LS and the heavy-duty GEH rows are not modeled (data/unmodelled.csv)."
 
 [[dimension]]
 id = 2
@@ -70,3 +70,13 @@ source_text = "printed table"
 page = "not printed"
 status = "approximate"
 note = "data/appearance.csv; appearance only, never checked. Lubrication groove, seals, chamfers and radii r1, r2 are not modeled."
+
+[[dimension]]
+id = 7
+item = "Designations printed in the same product tables and not modeled: GE 45 ES to GE 200 ES, GE .. ES-2RS (d 15 to 300), GE .. ES-2LS (d 20 to 300), GEH .. ES-2RS and GEH .. ES-2LS (d 20 to 120), GEH .. C (d 10 to 25)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "104, 106, 108 and 132 Designation columns"
+status = "published"
+note = "data/unmodelled.csv; names only, read to refuse the code with its page."

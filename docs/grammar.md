@@ -13,9 +13,9 @@ G99TE24-2410 (2024), printed page numbers.
 | size | 7, 9, 12, 15 | p.88 table 2-4-19 (1) |
 | block | C (standard), H (long) | p.78 |
 | blocks | 1 to 4, and they must fit on the rail with 10 mm between them (both are limits of this design) | p.78 |
-| length | whole mm; maximum 600, 1200, 2000, 2000 for sizes 7, 9, 12, 15 | p.85 table 2-4-15 |
+| length | whole mm; minimum 30; maximum 600, 1200, 2000, 2000 for sizes 7, 9, 12, 15 | p.79 table 2-4-1, p.85 table 2-4-15 |
 | preload | none, ZF, Z0, Z1 | p.78 |
-| precision | none, C, H, P | p.78 |
+| precision | none, C, H, P; H and P not with ZF | p.78, p.81 table 2-4-6 |
 | material | none, M, HC, NC | p.78 |
 
 Refused: special block or rail (`E`), any rails-per-axis symbol (a single rail has none), `+` accessories and MGW. Bolt
@@ -90,13 +90,16 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 
 ## skf.ge.radial-bearing
 
-`GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped. Source: SKF
+`GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF
 catalog "Spherical plain bearings and rod ends", printed pp.104 (GE .. E, GE .. ES) and 132 (GE .. C, GE .. CJ2).
 
 | Field | Allowed values | Source |
 | --- | --- | --- |
 | d | the bore in mm, only the sizes the catalog prints for the suffix: E 4, 5, 6, 8, 10, 12; ES 15, 17, 20, 25, 30, 35, 40; C 4, 6, 8, 10, 12, 15, 17, 20, 25, 30; CJ2 35, 40, 45, 50, 60 | the product tables |
 | suffix | E and ES (steel/steel), C and CJ2 (maintenance-free, steel/PTFE sintered bronze) | pp.104, 132 |
+
+Refused as not modeled, with the page: GE .. ES above d 40, ES-2RS, ES-2LS, ESL and the heavy-duty GEH designations (pp.104, 106,
+108, 132). Sizes are written without leading zeros.
 
 Refused: any size the catalog does not print for that suffix (the refusal names the printed list), including `GE5C`, the heavy-duty
 GEH series and the sealed versions.

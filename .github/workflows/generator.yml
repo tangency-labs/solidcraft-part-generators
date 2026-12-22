@@ -112,7 +112,10 @@ jobs:
     # AG 0.1.8 refuses new single-rail codes that end in the numeral I; a set inserted with 0.1.7 must still rebuild the same.
     # WE 0.1.5 refuses the letter M after the accuracy code; a set inserted with it in 0.1.4 must still rebuild the same.
     # QH 0.1.8 refuses new QHR inserts; a QHR rail inserted with 0.1.7 must still open and rebuild the same.
+    # HG 0.1.1, EG 0.1.1 and WE 0.1.6 draw new sets with another gap between blocks; the blocks of a saved set must stay where they are.
+    # HG 0.1.1 refuses rails under 100 mm, MG 0.1.7 refuses ZF with accuracy H or P; parts saved with such a code must stay the same.
     # STH 0.1.1 refuses new codes with a hyphen between type and size; a support inserted as STHR-20 with 0.1.0 must still rebuild the same.
+    # HFS 0.20.0 and HNT 0.6.0 draw their corrections as shape revision 2; a part inserted before must keep its shape, a new one gets the new one.
     name: held part rebuild (SC 0.69.1)
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
@@ -163,6 +166,31 @@ jobs:
           tools/rebuild-check vendors/misumi/hblfs/bracket/parametric/hblfs-bracket --old-ref "$HBLFS_015" --code HBLFS6C --refused-now
           tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-counterbored --old-ref "$SCS_010" --code SCSG68 --refused-now
           tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-extrusion --old-ref "$HFS_0190" --code HFS52020-800 --refused-now
+      - name: MISUMI parts saved before a shape correction keep their shape and new input gets the corrected one
+        env:
+          HFS_0190: 043d036b141713bc3ff40a25c68ddc0d4a5d1d90    # misumi.hfs.extrusion/v0.19.0 (this design is the same up to 0.19.2)
+          HNT_050: 3b889d71ae75b43acf4b62e1dace0207947b7f44     # misumi.hnt.nut/v0.5.0 (this design is the same up to 0.5.2)
+        run: |
+          for code in HFS6-3030-500 HFS6-50100-500 HFS6-60120-500; do
+            tools/rebuild-check vendors/misumi/hfs/extrusion/parametric/hfs-other-shapes --old-ref "$HFS_0190" --code "$code" --new-shape
+          done
+          tools/rebuild-check vendors/misumi/hnt/nut/parametric/shnte-nut --old-ref "$HNT_050" --code SHNTE6-6 --new-shape
       - name: STH 0.1.0 support inserted as STHR-20 stays the same and new input is refused
         env: { STH_010: 0b360ee54fc6e00659683bfedb774dc25ac9284f }   # misumi.sth.flanged-shaft-support 0.1.0
         run: tools/rebuild-check vendors/misumi/sth/flanged-shaft-support/parametric/sth-round --old-ref "$STH_010" --code STHR-20 --refused-now
+      - name: HIWIN blocks saved at the old spacing stay in place and new input has the new spacing
+        env:
+          HG_010: 2f3fa0bfe366efb63077d3fb39b3e1a266737d62   # hiwin.hg.guideway/v0.1.0
+          EG_010: 6d24895e0899aec047dd7b45a6cbcb32ff57d233   # hiwin.eg.guideway/v0.1.0
+          WE_015: dfa40d456d2d94b53b72d566997a3d7db5bdf122   # hiwin.we.guideway/v0.1.5
+        run: |
+          tools/rebuild-check vendors/hiwin/hg/guideway/parametric/hg-guideway --old-ref "$HG_010" --code HGH20CA2R1000ZAH --moved-now
+          tools/rebuild-check vendors/hiwin/eg/guideway/parametric/eg-guideway --old-ref "$EG_010" --code EGH20CA2R1000ZAH --moved-now
+          tools/rebuild-check vendors/hiwin/we/guideway/parametric/we-carriage --old-ref "$WE_015" --code WEH27CA2R167ZAC --moved-now
+      - name: HIWIN parts saved with a code that is no longer offered stay the same and new input is refused
+        env:
+          HG_010: 2f3fa0bfe366efb63077d3fb39b3e1a266737d62   # hiwin.hg.guideway/v0.1.0
+          MG_016: ca06ca5bd83c7632fac4cf249239bfb9439e87ad   # hiwin.mg.rail-set/v0.1.6
+        run: |
+          tools/rebuild-check vendors/hiwin/hg/guideway/parametric/hg-guideway --old-ref "$HG_010" --code HGR15R60 --refused-now
+          tools/rebuild-check vendors/hiwin/mg/rail-set/parametric/mg-set --old-ref "$MG_016" --code MGN9C1R195ZFH --refused-now

@@ -1,7 +1,7 @@
 # HIWIN HG guideway
 
 Coverage: HGR top- and bottom-mounted rails, HGH and HGL square blocks, HGW
-flange blocks and single-rail assemblies. Version 0.1.0.
+flange blocks and single-rail assemblies. Version 0.1.1.
 
 Source: HIWIN Linear Guideway, G99TE24-2410 (2024), chapter 2-1,
 printed pp.22-43. Model-number rules are on pp.22-23, rail-length rules on p.37,
@@ -20,7 +20,8 @@ below the flange, the end-cap width and the screw clearance under each hole.
 Not modeled: block ball raceways, block chamfers, the sloped flange underside, seals,
 screws, detailed end caps, accuracy and preload effects and special options. End
 envelopes are appearance, approximate; their overall length follows printed L.
-Assembly placement and 10 mm spacing are illustration choices. Printed masses
+Assembly placement is an illustration choice: neighboring blocks are drawn with a gap of the grease fitting length
+G plus 5 mm where the rail has room, otherwise with the room there is, down to touching. Printed masses
 are recorded for blocks, top-mounted rails and bottom-mounted rails. Mass remains
 a GAP because balls, seals, end caps and block raceways are omitted. Overlays are
 diagnostic: rail end face (p.43) and the block front view of each family and
@@ -39,10 +40,15 @@ The reader accepts the catalog preload, precision and material suffixes for
 the existing sample geometries. Interchangeable blocks allow Z0/ZA and C/H/P;
 interchangeable rails allow C/H/P, whereas matched assemblies also allow ZB
 and SP/UP (p.23). Stainless suffixes are limited by note 5. Special E parts,
-matched multi-rail axes and RC are explicitly refused. Other accessory suffixes
+matched multi-rail axes, high-dust codes (SH, ZH, DH, KH, SW, ZW) and RC are explicitly refused. Other accessory suffixes
 carry no geometry guarantee. Supported lengths and counts use shared recipe
 configurations. See [GRAMMAR.md](GRAMMAR.md) for the source audit and input
 conventions that the printed ordering diagram does not explicitly specify.
+
+Rails are 100 to 4000 mm long (p.24 Table 2-1-1). The blocks of a set must fit the rail at their ordered length
+(ZZ, DD, KK and E2 make a block longer, p.34 Table 2-1-20 and p.213). The grease fitting does not limit a set: p.29 also
+allows it at the other end or on the side of the block.
+The block is still drawn at its standard length L.
 
 The supported rail-length policy uses equal end distances and Es as a lower
 bound. Es is the printed standard distance, not a catalog minimum; the

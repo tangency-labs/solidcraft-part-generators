@@ -45,7 +45,7 @@ PASS      Block 1 hole 6 center X                                            spe
 PASS      Block 1 hole 6 center Y                                            spec         0  got    -0.0000  +-0.005  [S17 p.166 table (1) RGH-CA/HA]
 PASS      Block 1 T left side step                                           spec        16  got    16.0000  +-0.005  [S17 p.166 table (1)]
 PASS      Block 1 T right side step                                          spec        16  got    16.0000  +-0.005  [S17 p.166 table (1)]
-GAP       Block 1 block_kg (body volume mm3 shown)                           spec      4.13  got 560934.8713           [S17 p.166 table (1)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted; block end components are approximate envelopes with no material split. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
+GAP       Block 1 block_kg (body volume mm3 shown)                           spec      4.13  got 570039.2178           [S17 p.166 table (1)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted; block end components are approximate envelopes with no material split. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
 PASS      Block 1 K1 front axis count                                        spec         1  got          1           [S17 p.166 table (1)]
 PASS      Block 1 K1 front                                                   spec      37.9  got    37.9000  +-0.005  [S17 p.166 table (1)]
 PASS      Block 1 K2 front axis count                                        spec         1  got          1           [S17 p.166 table (1)]

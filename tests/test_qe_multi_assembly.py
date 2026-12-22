@@ -49,5 +49,5 @@ class MultiAssembly(unittest.TestCase):
         for count in (3,4):
             reader = (ROOT/'parametric'/f'qe-{count}-assembly/generator.rhai').read_text()
             self.assertIn(f'parsed.count != "{count}"', reader)
-            self.assertIn(f'envelope >= length_mm/{count}', reader)
-            self.assertIn('equal rail-length cells', reader)
+            self.assertIn(f'envelope > length_mm.to_float()/{count}.0', reader)
+            self.assertIn('each block is centered in an equal length of the rail', reader)

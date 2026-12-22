@@ -1,7 +1,7 @@
 """Diagnostic two-axis scales from catalog vectors, never from model geometry.
 
-The same schematic is reused for all sizes. These measurements quantify that
-reuse; they do not turn the schematic into a dimensioned roller profile.
+One end view, to scale as size 35, is printed for all sizes. These
+measurements quantify that reuse; they do not dimension the roller profile.
 PDF imports are deferred so public-code checks need no PDF packages.
 """
 import math
@@ -42,7 +42,7 @@ def scales(paths, spec, width, height):
     """Measure the selected stroke envelope against printed W and H.
 
     Half a stroke on each axis is the reading uncertainty in millimeters.
-    Keep both scales: averaging them would hide schematic distortion.
+    Keep both scales: averaging them would hide a distortion.
     """
     x0, y0, x1, y1 = spec['clip']
     def in_clip(path, clip):
@@ -105,7 +105,7 @@ def map_diagnostic(result, measured):
 def report(excerpts):
     """Return per-size scale evidence from the supplied single-page excerpts.
 
-    Read each schematic once. Every size retains its own printed W/H frame;
+    Read each drawing once. Every size retains its own printed W/H frame;
     sharing one scale across sizes would conceal the reused drawing's distortion.
     This reports envelope evidence only, not measured roller or flange geometry.
     """

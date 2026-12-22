@@ -673,11 +673,11 @@ note = "Two-axis scales 2.739442, 2.739500 pt/mm from printed shoulder, thicknes
 [[dimension]]
 id = 69
 item = "SHNTE6 back_round"
-value = 0.721477
+value = 0.999716
 status = "measured"
 source = ["S5"]
 page = "2019 US p.2757 SHNTE side view"
-note = "Two-axis scales 2.739442, 2.739500 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.100019 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. No drawing-match claim."
+note = "Two-axis scales 2.739442, 2.739500 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.100019 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. The drawn arc fits a circle of 2.75 pt, 1.00 mm. A part saved before version 0.6.0 keeps 0.721477 (shape revision 1, README). No drawing-match claim."
 
 [[dimension]]
 id = 70
@@ -994,17 +994,155 @@ source = ["S8"]
 page = "2019 US p.2714 HNTA side drawing"
 note = "Two-axis scales 6.106813, 5.680837 pt/mm; half-stroke uncertainty 0.049905 mm. Drawn-only, anisotropic artwork; no drawing-match claim. Measured 0.154525 mm; derived 0.105 (inside the uncertainty) so the crest round (0.75) and the tip round fit on the 0.371854 flank-to-shoulder step."
 
-[[dimensions]]
-source = "S5"
+[[dimension]]
+id = 105
+item = "HNTU6 length"
+value = 16
 status = "labelled"
-note = "2019 US p.2757 spring nut: length 16, width 15, neck 7.8, thickness 6.8, shoulder 6, thread center 5 mm. Availability and materials in the spring nut tables; no default thread or mass printed."
+source = ["S5"]
+page = "2019 US p.2757 HNTU drawing"
+note = "Printed label; the ball side and the small shoulder detents are not modeled."
 
-[[dimensions]]
-source = "S6"
+[[dimension]]
+id = 106
+item = "HNTU6 width"
+value = 15
 status = "labelled"
-note = "2019 US p.2797 spring nut: length 18, width 17, neck 9.8, thickness 9, shoulder 6; L1 6 carbon steel, 5.5 stainless. SHNTU8 material conflict: ordering table 316 versus material table 304."
+source = ["S5"]
+page = "2019 US p.2757 HNTU drawing"
+note = "Printed label; the ball side and the small shoulder detents are not modeled."
 
-[[dimensions]]
-source = "S5/S6"
+[[dimension]]
+id = 107
+item = "HNTU6 neck"
+value = 7.8
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 HNTU drawing"
+note = "Printed label; the ball side and the small shoulder detents are not modeled."
+
+[[dimension]]
+id = 108
+item = "HNTU6 thickness"
+value = 6.8
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 HNTU drawing"
+note = "Printed label; the ball side and the small shoulder detents are not modeled."
+
+[[dimension]]
+id = 109
+item = "HNTU6 shoulder"
+value = 6
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 HNTU drawing"
+note = "Printed label; the ball side and the small shoulder detents are not modeled."
+
+[[dimension]]
+id = 110
+item = "HNTU6 hole_x"
+value = 5
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 HNTU drawing"
+note = "Printed 5 from the end of the nut to the thread center; the same for HNTU6 and SHNTU6."
+
+[[dimension]]
+id = 111
+item = "HNTU8 length"
+value = 18
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 HNTU drawing"
+note = "Printed label; the ball side and the small shoulder detents are not modeled."
+
+[[dimension]]
+id = 112
+item = "HNTU8 width"
+value = 17
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 HNTU drawing"
+note = "Printed label; the ball side and the small shoulder detents are not modeled."
+
+[[dimension]]
+id = 113
+item = "HNTU8 neck"
+value = 9.8
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 HNTU drawing"
+note = "Printed label; the ball side and the small shoulder detents are not modeled."
+
+[[dimension]]
+id = 114
+item = "HNTU8 thickness"
+value = 9
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 HNTU drawing"
+note = "Printed label; the ball side and the small shoulder detents are not modeled."
+
+[[dimension]]
+id = 115
+item = "HNTU8 shoulder"
+value = 6
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 HNTU drawing"
+note = "Printed label; the ball side and the small shoulder detents are not modeled."
+
+[[dimension]]
+id = 116
+item = "HNTU8 hole_x"
+value = 6
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 HNTU drawing and L1 table"
+note = "Printed L1 = 6 in the HNTU8, HNTUV8, HNTUZ8 and PACK-HNTU8 rows."
+
+[[dimension]]
+id = 117
+item = "SHNTU8 hole_x"
+value = 5.5
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 HNTU drawing and L1 table"
+note = "Printed L1 = 5.5 in the SHNTU8 and PACK-SHNTU8 rows. Every other size is the HNTU8 value. The material is printed twice: 316 stainless steel in the ordering tables, 304 in the material table and the heading; declared a conflict."
+
+[[dimension]]
+id = 118
+item = "HNTU6 bottom_half"
+value = 3.821121
 status = "measured"
-note = "Spring nut flank endpoints from PDF vectors, same artwork translated on each page. Two-axis scales average shoulder and total thickness horizontally, neck and width vertically; half-stroke uncertainty 0.285 pt divided by the smaller scale. No back-solve. Small shoulder detents and ball mechanism are omitted diagnostic gaps."
+source = ["S5"]
+page = "2019 US p.2757 HNTU side drawing"
+note = "Flank end point from the vector outline. Two-axis scales 3.340623, 3.182836 pt/mm, each the mean of two printed dimensions (shoulder and thickness; neck and width); uncertainty 0.089543 mm. Drawn-only, no back-solve; both pages use the same artwork, so no drawing-match claim."
+
+[[dimension]]
+id = 119
+item = "HNTU6 crest_z"
+value = 4.473118
+status = "measured"
+source = ["S5"]
+page = "2019 US p.2757 HNTU side drawing"
+note = "Flank end point from the vector outline. Two-axis scales 3.340623, 3.182836 pt/mm, each the mean of two printed dimensions (shoulder and thickness; neck and width); uncertainty 0.089543 mm. Drawn-only, no back-solve; both pages use the same artwork, so no drawing-match claim."
+
+[[dimension]]
+id = 120
+item = "HNTU8 bottom_half"
+value = 4.575259
+status = "measured"
+source = ["S6"]
+page = "2019 US p.2797 HNTU side drawing"
+note = "Flank end point from the vector outline. Two-axis scales 2.934611, 2.65821 pt/mm, each the mean of two printed dimensions (shoulder and thickness; neck and width); uncertainty 0.107215 mm. Drawn-only, no back-solve; both pages use the same artwork, so no drawing-match claim."
+
+[[dimension]]
+id = 121
+item = "HNTU8 crest_z"
+value = 5.091986
+status = "measured"
+source = ["S6"]
+page = "2019 US p.2797 HNTU side drawing"
+note = "Flank end point from the vector outline. Two-axis scales 2.934611, 2.65821 pt/mm, each the mean of two printed dimensions (shoulder and thickness; neck and width); uncertainty 0.107215 mm. Drawn-only, no back-solve; both pages use the same artwork, so no drawing-match claim."

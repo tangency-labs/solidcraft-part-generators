@@ -24,9 +24,9 @@ class ProofFaces(unittest.TestCase):
         paths = list(range(800))
         rail = proof.selected_paths(paths, 'RGR25R1000')
         self.assertTrue(set(range(771, 782)) <= set(rail))
-        self.assertTrue({528, 554, 715, 783, 784, 785} <= set(rail))
+        self.assertTrue({528, 554} <= set(rail))
         self.assertNotIn(573, rail)  # nipple circle
-        self.assertNotIn(782, rail)  # hidden interior line
+        self.assertFalse({715, 782, 783, 784, 785, 786, 787} & set(rail))  # end seal and hidden hole lines
         for code, channel, nipple in [('RGH25CA', 569, 573), ('RGW25CC', 89, 106)]:
             selected = proof.selected_paths(paths, code)
             self.assertIn(channel, selected)

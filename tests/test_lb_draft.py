@@ -326,6 +326,26 @@ class LinearBushingCheck(unittest.TestCase):
 
 
 class LinearBushingLands(unittest.TestCase):
+    def test_groove_spacing_matches_the_printed_page(self):
+        """Page 375, column B, top to bottom; one merged cell covers dr 12 and 13 in both tables."""
+        import tomllib
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        printed = {
+            'single': [8, 11.3, 15.3, 19.4, 20.4, 20.4, 23.3, 27.3, 37.3, 40.8, 45.3, 56.3, 68.8],
+            'double': [18.2, 24.8, 32.8, 41.4, 43.4, 43.4, 49.8, 57.8, 78.3, 85.3, 94.8, 116.8, 142.8],
+        }
+        cited = {r['item']: r['value'] for r in
+                 tomllib.loads((gen.dir / 'sources.toml').read_text())['dimension']}
+        sizes = gen.module('bushing').SIZES
+        for shape, spans in printed.items():
+            for size, span in zip((5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50), spans, strict=True):
+                key = f'{shape}{size}'
+                with self.subTest(size=key):
+                    self.assertEqual(float(sizes[key]['groove_span']), span)
+                    self.assertEqual(cited[key + ' groove_span'], span)
+                    land = (float(sizes[key]['length']) - span)/2 - float(sizes[key]['groove_w'])
+                    self.assertAlmostEqual(cited[key + ' groove_first_end_land'], land)
+
     def test_every_size_has_positive_lands_and_clearance_for_end_rounds(self):
         import json
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')

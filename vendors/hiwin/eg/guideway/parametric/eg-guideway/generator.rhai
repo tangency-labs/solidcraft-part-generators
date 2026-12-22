@@ -76,6 +76,19 @@ fn rail(code) {
        properties: #{ part_number: code, description: "HIWIN EG rail, printed dimensions pp.56-59. Raceway profile not modeled. Not made, endorsed or checked by HIWIN." } }
 }
 
+// Distance between neighboring block centers: the gap is the fitting length G plus 5 mm where the rail has room, otherwise the room there is.
+fn block_step(fitting, block_length, count, length) {
+    let room = length-count.to_float()*block_length;
+    if room < -0.000000001 { refuse("invalid", "the ordered blocks are longer than this rail: order fewer blocks or a longer rail (pp.45,57-59)"); }
+    let gap = fitting+5.0;
+    if count > 1 {
+        if room < 0.0 { room = 0.0; }
+        room = room/(count-1).to_float();
+        if room < gap { gap = room; }
+    }
+    block_length+gap
+}
+
 // Model-number fields are independent of geometry configurations (printed p.45).
 fn block_or_set(code) {
     let series = code.sub_string(0, 3);
@@ -127,7 +140,7 @@ fn block_or_set(code) {
     }
     if assembled {
         // The symbol counts matched rails; this design inserts one rail.
-        if tail.starts_with("I") { refuse("not_modelled", "Matched multi-rail axis sets require multiple rails (p.45 note 1)"); }
+        if tail.starts_with("I") || tail.starts_with("V") || tail.starts_with("X") { refuse("not_modelled", "Matched multi-rail axis sets require multiple rails (p.45 note 1)"); }
     }
     if tail.starts_with("+") { refuse("not_modelled", "Optional dust protection and accessories require separate geometry (p.45 note 2)"); }
     if tail != "" { refuse("invalid", "Unrecognized or out-of-order model-number fields (p.45)"); }
@@ -136,7 +149,8 @@ fn block_or_set(code) {
     let variant = "sa";
     if load == "C" { variant = "ca"; }
     let block_length = tnum(tbl, size, "L_"+variant);
-    if assembled && count.to_float()*block_length+(count-1).to_float()*10.0 > length { refuse("invalid", "Blocks with the approximate 10 mm spacing do not fit on this rail"); }
+    let step = block_length;
+    if assembled { step = block_step(tnum(tbl, size, "G"), block_length, count, length); }
     if count > 2 { refuse("not_modelled", "Recipe supports at most two blocks per rail; p.45 count is otherwise valid"); }
     let base = "EGW35SA";
     if load == "C" { base = "EGH20CA"; }
@@ -191,7 +205,7 @@ fn block_or_set(code) {
     params.hole_d = diameter.to_string()+" mm";
     params.hole_depth = depth.to_string()+" mm";
     let center = length/2.0;
-    let offset = (count-1).to_float()*(block_length+10.0)/2.0;
+    let offset = (count-1).to_float()*step/2.0;
     params.centre1 = (center-offset).to_string()+" mm";
     params.centre2 = (center+offset).to_string()+" mm";
     #{ configuration: base.to_string(), parameters: params,
