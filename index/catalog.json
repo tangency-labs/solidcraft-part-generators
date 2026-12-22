@@ -2523,7 +2523,7 @@
   {
    "id": "misumi.scs.collar",
    "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
-   "version": "0.1.2",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2589,7 +2589,7 @@
    ],
    "path": "vendors/misumi/scs/collar",
    "level": "Checked",
-   "sources_hash": "sha256:6ba62c48a42a70010de396e73885e658f938c50d463cfcc7e67014b327d5e9da"
+   "sources_hash": "sha256:97cecb90436f865c2e524e20982e33f63b28274c5bde8b90c9ce9cc0df1577fb"
   },
   {
    "id": "misumi.sfa.stepped-shaft",
