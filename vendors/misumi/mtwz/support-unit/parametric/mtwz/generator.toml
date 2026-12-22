@@ -1,0 +1,64 @@
+format = "solidcraft-generator/2"
+id = "mtwz"
+name = "MISUMI MTWZ lead screw support unit"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "mtwz.sc"
+
+[parameters]
+plain = { type = "text", min = 1, max = 16, escape = "[A-Za-z0-9-]" }
+dashed = { type = "text", min = 1, max = 16, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = 'MTWZ\-{dashed}'
+
+[[template]]    # no hyphen after MTWZ: the unit alone, or a code with a missing hyphen, which is refused with the one meant
+pattern = 'MTWZ{plain}'
+
+[rows."N"]
+source = "S1"
+page = "822"
+status = "needs_review"
+note = "catalog dimensions; bearing seat position, plate details and end parts are approximate"
+
+[rows."NSET"]
+source = "S1"
+page = "822"
+status = "needs_review"
+note = "catalog dimensions; bearing seat position, plate details and end parts are approximate"
+
+[rows."S"]
+source = "S1"
+page = "822"
+status = "needs_review"
+note = "catalog dimensions; bearing seat position, plate details and end parts are approximate"
+
+[rows."SSET"]
+source = "S1"
+page = "822"
+status = "needs_review"
+note = "catalog dimensions; bearing seat position, plate details and end parts are approximate"
+
+[rows."CP"]
+source = "S1"
+page = "822"
+status = "needs_review"
+note = "catalog dimensions; bearing seat position, plate details and end parts are approximate"
+
+[rows."CPSET"]
+source = "S1"
+page = "822"
+status = "needs_review"
+note = "catalog dimensions; bearing seat position, plate details and end parts are approximate"
+
+[rows."LP"]
+source = "S1"
+page = "822"
+status = "needs_review"
+note = "catalog dimensions; bearing seat position, plate details and end parts are approximate"
+
+[rows."LPSET"]
+source = "S1"
+page = "822"
+status = "needs_review"
+note = "catalog dimensions; bearing seat position, plate details and end parts are approximate"

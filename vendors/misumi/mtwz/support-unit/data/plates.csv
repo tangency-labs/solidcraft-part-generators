@@ -1,0 +1,4 @@
+variant,width,bottom,top_from,height,notch_r,notch_x,clamp_up,pin_up,hole_d,cbore_d,cbore_depth,screw_pitch,screw_up,slot_w,source,page,status
+S,33,1,B,,10,,,0,6.5,10.5,6.5,20,9,2,S1,822,published
+CP,33,1,T,,10,5,15,22,6.5,10.5,6.5,20,9,2,S1,822,published
+LP,52,1,,87.5,15,8,23,30,6.5,10.5,6.5,20,9,2,S1,822,published

@@ -166,3 +166,18 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.mtwz.support-unit
+
+`MTWZ[-{plate}]{Q}[-SET]` or `MTUZ{Q}`, for example `MTWZ15`, `MTWZ-CP15-SET` or `MTUZ10`. Source: MISUMI FA catalog 2019 US, pp.822
+and 823.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MTWZ (fixed side unit with collar and bearing nut), MTUZ (support side unit) | pp.822, 823 |
+| plate | none, S (stop plate), CP (with a compact indicator mount), LP (with a large indicator mount, Q 12 and 15) | pp.822, 823 |
+| Q | 8, 10, 12, 15 | size tables |
+| SET | on MTWZ: with the support side unit | p.823 |
+
+Refused: other Q values, `MTWZ-LP8` and `MTWZ-LP10` (the printed large plate does not fit them), `-SET` on MTUZ (the set is ordered from
+the fixed side), and a code with a missing or extra hyphen (the refusal names the right code).

@@ -1,0 +1,387 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "f021f8620550ce0cb19f94b4a190322158d44813460da78c0531be392926e8fc"
+catalogue = "MISUMI FA catalog 2019 US: Lead Screw Support Units, fixed side and support side"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0822.pdf"
+pages = "822 (left page of the PDF) and 823 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "Part numbers: MTWZ, MTWZ-S, MTWZ-CP, MTWZ-LP with Q and -SET (with the support side unit); MTUZ with R"
+value = ""
+source = ["S1"]
+page = "822 and 823 part number examples and type tables"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "fixed side A"
+value = "Q8 = 52; Q10 = 70; Q12 = 70; Q15 = 80"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 3
+item = "fixed side B"
+value = "Q8 = 48; Q10 = 53; Q12 = 58; Q15 = 62"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 4
+item = "fixed side C"
+value = "Q8 = 25; Q10 = 36; Q12 = 36; Q15 = 41"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 5
+item = "fixed side F"
+value = "Q8 = 38; Q10 = 52; Q12 = 52; Q15 = 60"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 6
+item = "fixed side h"
+value = "Q8 = 30; Q10 = 35; Q12 = 40; Q15 = 40"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 7
+item = "fixed side J"
+value = "Q8 = 35; Q10 = 34; Q12 = 39; Q15 = 39"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 8
+item = "fixed side H"
+value = "Q8 = 20; Q10 = 25; Q12 = 30; Q15 = 30"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 9
+item = "fixed side G"
+value = "Q8 = 13; Q10 = 13; Q12 = 13; Q15 = 17"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 10
+item = "fixed side T"
+value = "Q8 = 60.5; Q10 = 65.5; Q12 = 70.5; Q15 = 70.5"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 11
+item = "fixed side L"
+value = "Q8 = 22; Q10 = 24; Q12 = 24; Q15 = 27"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 12
+item = "fixed side R"
+value = "Q8 = 22; Q10 = 23; Q12 = 23; Q15 = 25"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 13
+item = "fixed side l"
+value = "Q8 = 4.8; Q10 = 4.8; Q12 = 4.8; Q15 = 5.8"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 14
+item = "fixed side X"
+value = "Q8 = 4.5; Q10 = 4.5; Q12 = 4.5; Q15 = 5.5"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 15
+item = "fixed side d"
+value = "Q8 = 6.6; Q10 = 9; Q12 = 9; Q15 = 11"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 16
+item = "fixed side E"
+value = "Q8 = 6; Q10 = 8; Q12 = 10; Q15 = 12"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 17
+item = "fixed side l1"
+value = "Q8 = 24; Q10 = 27; Q12 = 27; Q15 = 31"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 18
+item = "fixed side bearing"
+value = "Q8 = B608ZZ; Q10 = B6000ZZ; Q12 = B6001ZZ; Q15 = B6002ZZ"
+source = ["S1"]
+page = "822 size table"
+status = "published"
+
+[[dimension]]
+id = 19
+item = "support side A"
+value = "Q8 = 52; Q10 = 70; Q12 = 70; Q15 = 80"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 20
+item = "support side B"
+value = "Q8 = 48; Q10 = 53; Q12 = 58; Q15 = 62"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 21
+item = "support side C"
+value = "Q8 = 25; Q10 = 36; Q12 = 36; Q15 = 41"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 22
+item = "support side F"
+value = "Q8 = 38; Q10 = 52; Q12 = 52; Q15 = 60"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 23
+item = "support side h"
+value = "Q8 = 30; Q10 = 35; Q12 = 40; Q15 = 40"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 24
+item = "support side J"
+value = "Q8 = 35; Q10 = 34; Q12 = 39; Q15 = 39"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 25
+item = "support side V"
+value = "Q8 = 22; Q10 = 26; Q12 = 28; Q15 = 32"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 26
+item = "support side T"
+value = "Q8 = 20; Q10 = 20; Q12 = 20; Q15 = 20"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 27
+item = "support side d"
+value = "Q8 = 6.6; Q10 = 9; Q12 = 9; Q15 = 11"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 28
+item = "support side U"
+value = "Q8 = 7; Q10 = 8; Q12 = 8; Q15 = 9"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 29
+item = "support side N"
+value = "Q8 = 6.5; Q10 = 6; Q12 = 6; Q15 = 5.5"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 30
+item = "support side bearing"
+value = "Q8 = B608ZZ; Q10 = B6000ZZ; Q12 = B6001ZZ; Q15 = B6002ZZ"
+source = ["S1"]
+page = "823 size table"
+status = "published"
+
+[[dimension]]
+id = 31
+item = "nut and collar thread_m"
+value = "Q8 = M8x1.0; Q10 = M10x1.0; Q12 = M12x1.0; Q15 = M15x1.0"
+source = ["S1"]
+page = "822 accessory table"
+status = "published"
+
+[[dimension]]
+id = 32
+item = "nut and collar spanner"
+value = "Q8 = 14; Q10 = 17; Q12 = 19; Q15 = 22"
+source = ["S1"]
+page = "822 accessory table"
+status = "published"
+
+[[dimension]]
+id = 33
+item = "nut and collar collar_id"
+value = "Q8 = 8; Q10 = 10; Q12 = 12; Q15 = 15"
+source = ["S1"]
+page = "822 accessory table"
+status = "published"
+
+[[dimension]]
+id = 34
+item = "nut and collar collar_od"
+value = "Q8 = 11.5; Q10 = 14; Q12 = 15; Q15 = 20"
+source = ["S1"]
+page = "822 accessory table"
+status = "published"
+
+[[dimension]]
+id = 35
+item = "nut and collar collar_t"
+value = "Q8 = 3; Q10 = 3; Q12 = 3; Q15 = 3"
+source = ["S1"]
+page = "822 accessory table"
+status = "published"
+
+[[dimension]]
+id = 36
+item = "stop plate S"
+value = "width = 33; bottom = 1; top_from = B; notch_r = 10; pin_up = 0; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2"
+source = ["S1"]
+page = "822 stop plate only views and assembled views"
+status = "labelled"
+note = "an empty notch_x or clamp_up is X or G of the size table; top_from names the size table letter; pin_up 0 means no pin hole"
+
+[[dimension]]
+id = 37
+item = "stop plate CP"
+value = "width = 33; bottom = 1; top_from = T; notch_r = 10; notch_x = 5; clamp_up = 15; pin_up = 22; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2"
+source = ["S1"]
+page = "822 stop plate only views and assembled views"
+status = "labelled"
+note = "an empty notch_x or clamp_up is X or G of the size table; top_from names the size table letter; pin_up 0 means no pin hole"
+
+[[dimension]]
+id = 38
+item = "stop plate LP"
+value = "width = 52; bottom = 1; height = 87.5; notch_r = 15; notch_x = 8; clamp_up = 23; pin_up = 30; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2"
+source = ["S1"]
+page = "822 stop plate only views and assembled views"
+status = "labelled"
+note = "an empty notch_x or clamp_up is X or G of the size table; top_from names the size table letter; pin_up 0 means no pin hole"
+
+[[dimension]]
+id = 39
+item = "M6 screw holes of the fixed unit: spacing 20, depth 12"
+value = "20; 12"
+source = ["S1"]
+page = "822 main body drawing label 2-M6 Depth 12.0"
+status = "labelled"
+
+[[dimension]]
+id = 40
+item = "M6 tap drill"
+value = "5"
+source = ["S1"]
+page = "822"
+status = "approximate"
+note = "not printed"
+
+[[dimension]]
+id = 41
+item = "approximate far_bore_ratio"
+value = "0.76"
+source = ["S1"]
+page = "822 drawings"
+status = "measured"
+note = "not a printed dimension"
+
+[[dimension]]
+id = 42
+item = "approximate recess_add"
+value = "3"
+source = ["S1"]
+page = "822 drawings"
+status = "measured"
+note = "not a printed dimension"
+
+[[dimension]]
+id = 43
+item = "approximate clamp_x"
+value = "4.5"
+source = ["S1"]
+page = "822 drawings"
+status = "measured"
+note = "not a printed dimension"
+
+[[dimension]]
+id = 44
+item = "approximate pin_d"
+value = "6"
+source = ["S1"]
+page = "822 drawings"
+status = "measured"
+note = "not a printed dimension"
+
+[[dimension]]
+id = 45
+item = "approximate clear_d"
+value = "6.5"
+source = ["S1"]
+page = "822 drawings"
+status = "measured"
+note = "not a printed dimension"
+
+[[dimension]]
+id = 46
+item = "approximate support_gap"
+value = "40"
+source = ["S1"]
+page = "822 drawings"
+status = "approximate"
+note = "not a printed dimension"

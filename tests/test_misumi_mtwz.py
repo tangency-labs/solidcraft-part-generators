@@ -1,0 +1,230 @@
+"""MISUMI MTWZ and MTUZ: readers, refusals, recipes and the checker, without SolidCraft.
+
+`Model` builds bounds and faces straight from a design recipe (sketch profiles, cylinders, the slot box), so the checker is run against
+what the recipe says, and against damaged and mirrored copies of it. It is not a solid kernel: it knows only the features these use.
+"""
+import json
+import math
+import re
+import unittest
+
+from runtime import registry
+from runtime.check import GAP
+from tests import rhai_reader
+
+GEN = next(g for g in registry.generators() if g.id == 'misumi.mtwz.support-unit')
+CAT, CHECK = GEN.module('catalogue'), GEN.module('check')
+DESIGN = {'fixed': 'mtwz', 'support': 'mtuz'}
+FIXED = [f'MTWZ{v}{q}{s}' for v in ('', '-S', '-CP', '-LP') for q in CAT.SIZES for s in ('', '-SET')
+         if not (v == '-LP' and q in ('8', '10'))]
+CODES = FIXED + [f'MTUZ{q}' for q in CAT.SIZES]
+
+
+def evaluate(text, values):
+    text = re.sub(r'(\d) mm\b', r'\1', str(text))
+    return eval(text, {'__builtins__': {}}, dict(values))
+
+
+class Model:
+    def __init__(self, code):
+        part = CAT.parse(code)
+        design = DESIGN[part.kind]
+        answer = rhai_reader.readers(GEN.dir)[design].parse(code)[0]
+        path = GEN.dir / 'parametric' / design / f'{design}.recipe.json'
+        commands = [(c['command'], c['params']) for c in json.loads(path.read_text())['commands']]
+        rows = {p['name']: p['values'] for c, p in commands if c == 'config.row'}
+        given = {**{k[6:]: v for k, v in rows[answer['configuration']].items() if k.startswith('param:')}, **answer['parameters']}
+        self.values = {}
+        for command, p in commands:
+            if command == 'parameters.add' and p['unit'] != 'text':
+                self.values[p['name']] = float(given[p['name']]) if p['name'] in given else evaluate(p['expression'], self.values)
+        off = {k[9:] for k, v in rows[answer['configuration']].items() if k.startswith('suppress:') and v}
+        self.part, self.bodies, self.faces, self.cuts, self.threads = part, {}, {}, [], []
+        self.run([(c, p) for c, p in commands if p.get('name') not in off])
+        if 'PlateBlock' in off:
+            self.cuts = [c for c in self.cuts if c[0] != 'Stop plate']
+        self.floors()
+
+    def number(self, x):
+        return float(evaluate(x, self.values))
+
+    def grow(self, name, lo, hi):
+        box = self.bodies.get(name)
+        self.bodies[name] = (lo, hi) if box is None else ([min(a, b) for a, b in zip(box[0], lo)],
+                                                         [max(a, b) for a, b in zip(box[1], hi)])
+
+    def plane(self, body, normal, centroid):
+        self.faces.setdefault(body, []).append({'plane_normal': list(normal), 'centroid': list(centroid), 'surface_type': 'plane'})
+
+    def run(self, commands):
+        sketch = None
+        for command, p in commands:
+            if command == 'sketch.create':
+                sketch = {'x': self.number(p['plane']['origin'][0])}
+            elif command == 'sketch.line':
+                sketch['points'] = [(self.number(a), self.number(b)) for a, b in p['points']]
+            elif command == 'solid.extrude':
+                x, length, points, body = sketch['x'], self.number(p['distance']), sketch['points'], p['body_name']
+                ys, zs = [a for a, _ in points], [b for _, b in points]
+                self.grow(body, [x, min(ys), min(zs)], [x + length, max(ys), max(zs)])
+                area = sum(a[0]*b[1] - b[0]*a[1] for a, b in zip(points, points[1:] + points[:1]))
+                for (ay, az), (by, bz) in zip(points, points[1:] + points[:1]):
+                    ny, nz = bz - az, ay - by
+                    size = math.hypot(ny, nz) * (1 if area > 0 else -1)
+                    self.plane(body, (0, ny/size, nz/size), (x + length/2, (ay + by)/2, (az + bz)/2))
+            elif command == 'solid.cylinder':
+                base = [self.number(v) for v in p['base']]
+                radius, height, axis = self.number(p['diameter'])/2, self.number(p['height']), 'XYZ'.index(p['axis'])
+                if p['operation'] == 'new':
+                    lo = [v - (0 if i == axis else radius) for i, v in enumerate(base)]
+                    hi = [v + (height if i == axis else radius) for i, v in enumerate(base)]
+                    self.grow(p['body_name'], lo, hi)
+                else:
+                    self.cuts.append((p['targets'][0], radius, axis, base, height))
+            elif command == 'solid.box':
+                corner = [self.number(v) for v in p['corner']]
+                size = [self.number(p[k]) for k in ('length', 'width', 'height')]
+                far = [a + b for a, b in zip(corner, size)]
+                for y, way in ((corner[1], 1), (far[1], -1)):
+                    self.plane(p['targets'][0], (0, way, 0), ((corner[0] + far[0])/2, y, (corner[2] + far[2])/2))
+            elif command == 'solid.thread':
+                self.threads.append((p['faces'][0]['body'], [self.number(v) for v in p['faces'][0]['point']], p['length']))
+
+    def floors(self):
+        for body, radius, axis, base, height in self.cuts:
+            unit = [1 if i == axis else 0 for i in range(3)]
+            middle = [base[i] + unit[i]*height/2 for i in range(3)]
+            self.faces.setdefault(body, []).append({'cylinder': {'radius': radius, 'axis': unit, 'origin': base}, 'centroid': middle})
+            lo, hi = self.bodies[body]
+            for end, way in ((base[axis], 1), (base[axis] + height, -1)):
+                if not lo[axis] + .005 < end < hi[axis] - .005:
+                    continue
+                covered = any(o[0] == body and o[2] == axis and o[1] >= radius - 1e-9
+                              and all(abs(o[3][i] - base[i]) < 1e-9 for i in range(3) if i != axis)
+                              and o[3][axis] < end - way*1e-6 < o[3][axis] + o[4]
+                              for o in self.cuts if o != (body, radius, axis, base, height))
+                if not covered:
+                    point = list(base)
+                    point[axis] = end
+                    self.plane(body, [way*v for v in unit], point)
+
+    def measurement(self):
+        return {'bodies': [{'name': n, 'closed': True, 'bbox': {'min': lo, 'max': hi}} for n, (lo, hi) in self.bodies.items()]}
+
+
+def failures(part, measurement, faces):
+    return [row[1] for row in CHECK.evaluate(part, measurement, faces).rows if row[0] not in (True, GAP)]
+
+
+def mirrored(measurement, faces):
+    def flip(v):
+        return [v[0], -v[1], v[2]]
+    bodies = [{**b, 'bbox': {'min': [b['bbox']['min'][0], -b['bbox']['max'][1], b['bbox']['min'][2]],
+                             'max': [b['bbox']['max'][0], -b['bbox']['min'][1], b['bbox']['max'][2]]}}
+              for b in measurement['bodies']]
+    out = {}
+    for name, listed in faces.items():
+        out[name] = [{**f, **({'plane_normal': flip(f['plane_normal']), 'centroid': flip(f['centroid'])} if 'plane_normal' in f else
+                              {'cylinder': {**f['cylinder'], 'axis': flip(f['cylinder']['axis']), 'origin': flip(f['cylinder']['origin'])},
+                               'centroid': flip(f['centroid'])})}
+                     for f in listed]
+    return {'bodies': bodies}, out
+
+
+class Readers(unittest.TestCase):
+    def test_python_and_rhai_agree(self):
+        codes = CODES + ['MTWZ', 'MTWZ9', 'MTWZ-S9-SET', 'MTWZ-LP8', 'MTWZ-LP10-SET', 'MTUZ9', 'MTUZ10-SET', 'MTWZS10', 'MTWZ-S-10',
+                         'MTWZCP12SET', 'MTWZ15SET', 'MTWZ15-S', 'MTWZ-X10', 'MTWZ-SET', 'MTUZ', 'MTAZ10', 'mtwz-cp15-set']
+        for code in codes:
+            with self.subTest(code=code):
+                try:
+                    part, wanted = CAT.parse(code), None
+                except ValueError as error:
+                    wanted = str(error)
+                design, answer = rhai_reader.read(GEN.dir, code)
+                if wanted is None:
+                    self.assertEqual(design, DESIGN[part.kind], answer)
+                    got = rhai_reader.readers(GEN.dir)[design].parse(code)[0]
+                    self.assertEqual(got['configuration'], CAT.row_name(part))
+                    values = CAT.layout(part)
+                    self.assertEqual(set(got['parameters']) - {'ordering'}, set(values))
+                    for name, value in values.items():
+                        self.assertAlmostEqual(float(got['parameters'][name]), float(value), places=9, msg=name)
+                else:
+                    self.assertIsNone(design)
+                    if answer != 'no template':
+                        self.assertEqual(answer, wanted)
+
+    def test_refusals_name_the_code_that_is_offered(self):
+        for code, word in (('MTWZ-LP8', 'MTWZ-CP8'), ('MTWZ-LP10-SET', 'MTWZ-CP10-SET'), ('MTUZ12-SET', 'MTWZ12-SET'),
+                           ('MTWZS10', 'MTWZ-S10'), ('MTWZCP12SET', 'MTWZ-CP12-SET')):
+            with self.subTest(code=code):
+                with self.assertRaises(ValueError) as caught:
+                    CAT.parse(code)
+                self.assertIn(word, str(caught.exception))
+                CAT.parse(word)
+
+
+class Shapes(unittest.TestCase):
+    def test_every_offered_code_passes_its_own_check(self):
+        for code in CODES:
+            with self.subTest(code=code):
+                model = Model(code)
+                self.assertEqual(failures(model.part, model.measurement(), model.faces), [])
+                self.assertEqual(sorted(model.bodies), sorted(CHECK.body_names(model.part)))
+
+    def test_threads_sit_on_a_hole_of_the_model(self):
+        for code in ('MTWZ8', 'MTWZ-S8', 'MTWZ-LP15-SET'):
+            model = Model(code)
+            count = 2 if model.part.variant == 'N' else 3
+            live = [t for t in model.threads if t[0] in model.bodies]
+            self.assertEqual(len(live), count)
+            for body, point, length in live:
+                on = [c for c in model.cuts if c[0] == body and abs(c[1] - 2.5) < 1e-9
+                      and c[3][c[2]] - 1e-9 <= point[c[2]] <= c[3][c[2]] + c[4] + 1e-9
+                      and abs(math.dist([point[i] for i in range(3) if i != c[2]], [c[3][i] for i in range(3) if i != c[2]]) - 2.5) < 1e-9]
+                self.assertTrue(on, (code, body, point))
+                self.assertLessEqual(length, max(c[4] for c in on))
+
+    def test_the_mirror_image_of_a_plate_fails(self):
+        for code in ('MTWZ-S8', 'MTWZ-CP10', 'MTWZ-LP15-SET'):
+            with self.subTest(code=code):
+                model = Model(code)
+                found = failures(model.part, *mirrored(model.measurement(), model.faces))
+                self.assertTrue(any('right (+Y)' in name for name in found), found)
+                self.assertTrue(any('left (-Y)' in name for name in found), found)
+
+    def test_swapped_letters_fail(self):
+        for code, pairs in (('MTWZ-S15', (('A', 'F'), ('B', 'T'), ('C', 'J'), ('h', 'J'), ('H', 'G'), ('L', 'R'), ('l', 'X'), ('d', 'E'))),
+                            ('MTUZ10', (('A', 'F'), ('J', 'h'), ('V', 'F'), ('U', 'N'), ('T', 'd')))):
+            model = Model(code)
+            table = CAT.UNITS if model.part.kind == 'fixed' else CAT.SUPPORT
+            row = dict(table[model.part.q])
+            for a, b in pairs:
+                with self.subTest(code=code, swapped=a + '/' + b):
+                    self.assertNotEqual(row[a], row[b])
+                    try:
+                        table[model.part.q] = {**row, a: row[b], b: row[a]}
+                        self.assertTrue(failures(model.part, model.measurement(), model.faces))
+                    finally:
+                        table[model.part.q] = row
+
+    def test_a_wrong_table_value_fails(self):
+        for code, table, key in (('MTWZ8', CAT.UNITS, 'H'), ('MTWZ12', CAT.UNITS, 'l1'), ('MTWZ-CP10', CAT.ACCESSORY, 'collar_od'),
+                                 ('MTUZ15', CAT.SUPPORT, 'N'), ('MTWZ-S12', CAT.UNITS, 'R')):
+            model = Model(code)
+            row = dict(table[model.part.q])
+            try:
+                table[model.part.q] = {**row, key: str(float(row[key]) + 1)}
+                self.assertTrue(failures(model.part, model.measurement(), model.faces), (code, key))
+            finally:
+                table[model.part.q] = row
+
+    def test_the_wrong_part_fails(self):
+        model = Model('MTWZ-S12')
+        for code in ('MTWZ12', 'MTWZ-CP12', 'MTWZ-S12-SET', 'MTWZ-S10'):
+            self.assertTrue(failures(CAT.parse(code), model.measurement(), model.faces), code)
+
+
+if __name__ == '__main__':
+    unittest.main()
