@@ -160,6 +160,34 @@ class CorrectedNow(NewShape):
                 self.check(self.host(), *more)
 
 
+class SavedChange(unittest.TestCase):
+    """The held part gets one correction (100 to 90 mm3) but keeps its shape revision, so new input (80 mm3) differs from it."""
+    check, OPTION = RefusedNow.check, '--corrected-now'
+
+    def host(self, **options):
+        return CorrectedNow.host(new=80.0, **options)
+
+    def test_the_expected_change_passes(self):
+        self.assertIn('then -10.0 mm3 in volume', self.check(self.host(), '--saved-change', '-10'))
+
+    def test_another_change_or_none_fails(self):
+        for volume in (100.0, 95.0):
+            with self.assertRaisesRegex(SystemExit, 'updated: the volume changed by .* expected -10'):
+                self.check(self.host(part_after_update=volume), '--saved-change', '-10')
+
+    def test_a_change_before_the_update_fails(self):
+        with self.assertRaisesRegex(SystemExit, 'changed: Nut: volume 100.0 -> 90.0'):
+            self.check(self.host(part_after_change=90.0), '--saved-change', '-10')
+
+    def test_new_input_must_differ(self):
+        with self.assertRaisesRegex(SystemExit, 'use --corrected-now alone'):
+            self.check(CorrectedNow.host(), '--saved-change', '-10')
+
+    def test_it_needs_corrected_now(self):
+        with mock.patch.object(self, 'OPTION', '--new-shape'), self.assertRaises(SystemExit):
+            self.check(self.host(), '--saved-change', '-10')
+
+
 class SetHost:
     """A rail with two blocks. The saved design has the second block at 100 mm, new input at `fresh`."""
     def __init__(self, fresh=107, after_change=100, after_update=100, names=('Rail', 'Block 1', 'Block 2')):

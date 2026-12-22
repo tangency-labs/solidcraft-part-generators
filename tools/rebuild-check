@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A part a design already holds must rebuild unchanged when its generator's design changes.
 
-    tools/rebuild-check DESIGN --old-ref REF --code CODE [--refused-now | --moved-now | --new-shape | --corrected-now] [--control OLD=NEW] [--out DIR]
+    tools/rebuild-check DESIGN --old-ref REF --code CODE [--refused-now | --moved-now | --new-shape | --corrected-now [--saved-change MM3]] [--control OLD=NEW] [--out DIR]
 
 DESIGN is a package folder (vendors/<vendor>/<series>/<name>/parametric/<design>). The check copies DESIGN as it was at
 git REF into a scratch folder, builds its model and inserts CODE with SolidCraft's generator.insert, saving the design. It then
@@ -28,6 +28,8 @@ empty design, which must give as many bodies with another volume.
 --corrected-now is for the exception to that rule: a correction that saved parts get too, because the old shape misleads (docs/designs.md,
 "Shape revisions"). Step (1) inserts CODE anew: it must differ from the held part, inside the same outside dimensions. The saved design must
 stay as it is while its links are not updated (step 2); after the update (step 3) the held part must be exactly the new one.
+With --saved-change MM3, for a part that also has a shape revision, the held part gets only the correction: after the update its volume must
+have changed by MM3, worked out from the dimensions, inside the same outside dimensions, and new input must differ from it.
 """
 import argparse
 import io
@@ -45,6 +47,7 @@ from runtime import model  # noqa: E402
 
 VOLUME_REL = 1e-9
 LENGTH_MM = 1e-9
+SAVED_CHANGE_MM3 = 0.01            # --saved-change: a rounded expected value
 NEW_VOLUME_REL = 1e-6              # --new-shape: a smaller difference is no other shape
 SKIP = {".model-stamp"}
 OWN = "Own block"                 # the saved design's own feature with the four checks from --refused-now on
@@ -92,6 +95,18 @@ def corrected(before, fresh, code):
     if not changes:
         raise SystemExit(f"rebuild-check: {code} inserted anew is the held part, so this check proves nothing about a corrected part")
     return changes, [f"new input: {text}" for text in changes if text.startswith("bodies ") or ": bbox " in text]
+
+
+def saved_change(before, after, fresh, mm3):
+    """Problems with a held part that gets the correction but keeps its shape revision: only its volume may change, and by `mm3`."""
+    texts = differences(before, after)
+    out = [text for text in texts if text.startswith("bodies ") or ": bbox " in text]
+    got = sum(b["volume_mm3"] for b in after.values()) - sum(b["volume_mm3"] for b in before.values())
+    if abs(got - mm3) > SAVED_CHANGE_MM3:
+        out.append(f"the volume changed by {got:.4f} mm3, expected {mm3}")
+    if not differences(fresh, after):
+        out.append("the held part is the same as new input: use --corrected-now alone")
+    return out
 
 
 def moved(before, after):
@@ -175,10 +190,13 @@ def main():
     ap.add_argument("--moved-now", action="store_true", help="CODE as new input must have bodies elsewhere, and none may move in the saved design")
     ap.add_argument("--new-shape", action="store_true", help="CODE must stay unchanged in the saved design and get another shape as new input")
     ap.add_argument("--corrected-now", action="store_true", help="CODE must stay as saved until its links are updated and then equal new input, which must differ")
+    ap.add_argument("--saved-change", type=float, metavar="MM3", help="with --corrected-now: the held part gets the correction only, a volume change of MM3")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
     if sum(map(bool, (args.control, args.refused_now, args.moved_now, args.new_shape, args.corrected_now))) > 1:
         ap.error("--control, --refused-now, --moved-now, --new-shape and --corrected-now are separate checks")
+    if args.saved_change is not None and not args.corrected_now:
+        ap.error("--saved-change goes with --corrected-now")
     with_own = args.refused_now or args.moved_now or args.new_shape or args.corrected_now
     design = args.design.resolve().relative_to(ROOT)
     found, message, shifts, new_bodies, changes = [], None, None, None, None
@@ -222,8 +240,11 @@ def main():
                 target = work / f"{step}.sc"
                 run(commands + [change_own(length)], design=saved, save=target)
                 after, problems = split_own(measure(target), length)
-                want = new_bodies if args.corrected_now and step == "updated" else before
-                found += [f"{step}: {text}" for text in problems + differences(want, after)]
+                if args.saved_change is not None and step == "updated":
+                    wrong = saved_change(before, after, new_bodies, args.saved_change)
+                else:
+                    wrong = differences(new_bodies if args.corrected_now and step == "updated" else before, after)
+                found += [f"{step}: {text}" for text in problems + wrong]
                 saved = target
         else:
             rebuilt = work / "rebuilt.sc"
@@ -241,7 +262,8 @@ def main():
     elif found:
         raise SystemExit(("rebuild-check: failed:\n  " if args.new_shape or args.corrected_now else "rebuild-check: the held part changed on rebuild:\n  ") + "\n  ".join(found))
     elif args.corrected_now:
-        print(f"{args.code}: saved with {args.old_ref}, unchanged until its links are updated, then the same as new input:")
+        then = "the same as new input" if args.saved_change is None else f"{args.saved_change} mm3 in volume and nothing outside; new input"
+        print(f"{args.code}: saved with {args.old_ref}, unchanged until its links are updated, then {then}:")
         print("  " + "\n  ".join(changes))
     else:
         print(f"{args.code}: {len(before)} body(ies) rebuilt unchanged from {args.old_ref}")
