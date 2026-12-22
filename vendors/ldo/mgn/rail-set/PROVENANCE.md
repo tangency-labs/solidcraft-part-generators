@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.67.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
 
 ## Ordering codes
 
@@ -51,24 +51,24 @@ Sources hash: `sha256:11fbd91c264ac6acbcc4804b139cf5731ab496346b77b0c7edf60eb6a5
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.67.1: 1543 of 1543 dimension rows match, over 13 codes.
+   - SolidCraft 0.69.1: 1543 of 1543 dimension rows match, over 13 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SLR9H-1R-450` | - | 161/161 | `checks/0.67.1/SLR9H-1R-450.txt` |
-   | `SLR9H-1R-240Z0` | - | 106/106 | `checks/0.67.1/SLR9H-1R-240Z0.txt` |
-   | `LDO-SLR9H-1R-300Z0` | - | 121/121 | `checks/0.67.1/LDO-SLR9H-1R-300Z0.txt` |
-   | `LDO-SLR9H-1R-350Z0` | - | 136/136 | `checks/0.67.1/LDO-SLR9H-1R-350Z0.txt` |
-   | `LDO-SLR9H-1R-400Z0` | - | 146/146 | `checks/0.67.1/LDO-SLR9H-1R-400Z0.txt` |
-   | `LDO-SLR12H-1R-300Z1` | - | 106/106 | `checks/0.67.1/LDO-SLR12H-1R-300Z1.txt` |
-   | `LDO-SLR12H-1R-350Z1` | - | 116/116 | `checks/0.67.1/LDO-SLR12H-1R-350Z1.txt` |
-   | `LDO-SLR12H-1R-400Z1` | - | 126/126 | `checks/0.67.1/LDO-SLR12H-1R-400Z1.txt` |
-   | `LDO-SLR12H-300` | - | 106/106 | `checks/0.67.1/LDO-SLR12H-300.txt` |
-   | `LDO-MGN9H-1R-300` | - | 121/121 | `checks/0.67.1/LDO-MGN9H-1R-300.txt` |
-   | `LDO-MGN9C-1R-200` | - | 96/96 | `checks/0.67.1/LDO-MGN9C-1R-200.txt` |
-   | `LDO-MGN12H-1R-400` | - | 126/126 | `checks/0.67.1/LDO-MGN12H-1R-400.txt` |
-   | `LDO-MGN12C-1R-150` | - | 76/76 | `checks/0.67.1/LDO-MGN12C-1R-150.txt` |
+   | `SLR9H-1R-450` | - | 161/161 | `checks/0.69.1/SLR9H-1R-450.txt` |
+   | `SLR9H-1R-240Z0` | - | 106/106 | `checks/0.69.1/SLR9H-1R-240Z0.txt` |
+   | `LDO-SLR9H-1R-300Z0` | - | 121/121 | `checks/0.69.1/LDO-SLR9H-1R-300Z0.txt` |
+   | `LDO-SLR9H-1R-350Z0` | - | 136/136 | `checks/0.69.1/LDO-SLR9H-1R-350Z0.txt` |
+   | `LDO-SLR9H-1R-400Z0` | - | 146/146 | `checks/0.69.1/LDO-SLR9H-1R-400Z0.txt` |
+   | `LDO-SLR12H-1R-300Z1` | - | 106/106 | `checks/0.69.1/LDO-SLR12H-1R-300Z1.txt` |
+   | `LDO-SLR12H-1R-350Z1` | - | 116/116 | `checks/0.69.1/LDO-SLR12H-1R-350Z1.txt` |
+   | `LDO-SLR12H-1R-400Z1` | - | 126/126 | `checks/0.69.1/LDO-SLR12H-1R-400Z1.txt` |
+   | `LDO-SLR12H-300` | - | 106/106 | `checks/0.69.1/LDO-SLR12H-300.txt` |
+   | `LDO-MGN9H-1R-300` | - | 121/121 | `checks/0.69.1/LDO-MGN9H-1R-300.txt` |
+   | `LDO-MGN9C-1R-200` | - | 96/96 | `checks/0.69.1/LDO-MGN9C-1R-200.txt` |
+   | `LDO-MGN12H-1R-400` | - | 126/126 | `checks/0.69.1/LDO-MGN12H-1R-400.txt` |
+   | `LDO-MGN12C-1R-150` | - | 76/76 | `checks/0.69.1/LDO-MGN12C-1R-150.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 
