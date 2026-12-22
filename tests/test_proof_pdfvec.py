@@ -12,7 +12,7 @@ reader.PdfReader = Mock()
 generic.ContentStream = Mock(side_effect=lambda content, rd: SimpleNamespace(operations=content))
 spec = importlib.util.spec_from_file_location("isolated_pdfvec", Path(__file__).resolve().parents[1] / "runtime/proof/pdfvec.py")
 pdfvec = importlib.util.module_from_spec(spec)
-with patch.dict(sys.modules, {"pypdf": reader, "pypdf.generic": generic}):
+with patch.dict(sys.modules, {"pypdf": None}):          # the module itself loads without the library
     spec.loader.exec_module(pdfvec)
 
 
@@ -37,9 +37,10 @@ class Paths(unittest.TestCase):
         page = Page(content=content)
         if resources is not None:
             page["/Resources"] = resources
-        pdfvec.PdfReader.return_value = SimpleNamespace(pages=[None, page])
-        result = pdfvec.page_paths("drawing.pdf", 1)
-        pdfvec.PdfReader.assert_called_with("drawing.pdf")
+        reader.PdfReader.return_value = SimpleNamespace(pages=[None, page])
+        with patch.dict(sys.modules, {"pypdf": reader, "pypdf.generic": generic}):
+            result = pdfvec.page_paths("drawing.pdf", 1)
+        reader.PdfReader.assert_called_with("drawing.pdf")
         return result
 
     def test_a_path_wholly_outside_the_active_clip_is_not_read(self):
@@ -101,7 +102,7 @@ class Paths(unittest.TestCase):
         # The stub ContentStream accepts the form's explicit operation list.
         form_ops = ops(("m", 0, 0), ("l", 2, 3), ("S",))
         resources = Object({"/XObject": Object({"/form": form, "/image": Object({"/Subtype": "/Image"})})})
-        with patch.object(pdfvec, "ContentStream", side_effect=lambda content, rd:
+        with patch.object(generic, "ContentStream", side_effect=lambda content, rd:
                           SimpleNamespace(operations=form_ops if content is form else content)):
             result = self.paths(ops(("Do", "/missing"), ("Do", "/image"), ("BT",),
                                     ("Do", "/form")), resources)
@@ -114,7 +115,8 @@ class Paths(unittest.TestCase):
         self.assertTrue(pdfvec.in_clip({"items": []}, (0, 0, 0, 0)))
 
     def test_reader_errors_propagate(self):
-        with patch.object(pdfvec, "PdfReader", side_effect=ValueError("invalid PDF")):
+        with patch.dict(sys.modules, {"pypdf": reader, "pypdf.generic": generic}), \
+                patch.object(reader, "PdfReader", side_effect=ValueError("invalid PDF")):
             with self.assertRaisesRegex(ValueError, "invalid PDF"):
                 pdfvec.page_paths("bad.pdf")
 
