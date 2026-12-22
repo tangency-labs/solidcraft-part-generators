@@ -40,16 +40,28 @@ Standalone rail designs use one configuration per size. The reader sets length, 
 count from the p.72 length rule; a feature pattern repeats the nominal mounting holes at the printed pitch.
 Lengths are parameters rather than enumerated configuration rows.
 
+## Shape revisions
+
+- 1: as first released; both side walls of a block step in below T.
+- 2 (0.2.0): the side walls as pp.73-74 draw them: the step is on the left side only, seen from the grease nipple end (-X of
+  the model), and the right wall is flush with W/2. New input gets it; a part saved earlier keeps its walls.
+
 ## What is modeled
 
 - Rails: a rectangular section WR x HR with nominal holes (counterbored for `R`, blind for `T`).
-- Blocks: the printed envelope (W, H, H1, L1, L), the side-face height T on both sides and flange thickness T1, the rail channel, every mounting hole with its
+- Blocks: the printed envelope (W, H, H1, L1, L), the side-face height T of the left wall (seen from the grease nipple end; the right wall has no step and is flush with W/2) and flange thickness T1, the rail channel, every mounting hole with its
   nominal thread diameter and square-block thread length l, the top lubrication ports (K1), the side screw recesses (K2, H3) and the grease nipple
   (G, H2).
 
-T runs from the top to the side step, never to a hole bottom. Flange outer holes pass through to T1; middle holes end blind above the rail channel. Only square blocks print a thread depth (M x l).
+T runs from the top to the side step of the left wall, never to a hole bottom. Flange outer holes pass through to T1; middle holes end blind above the rail channel. Only square blocks print a thread depth (M x l).
 
-Approximate, not checked: side setbacks, the simplified flange corner between T and T1, blind drill extensions and flange middle-hole depths, tap drill and clearance bore diameters, grease nipple, screw and port diameters, and the
+The middle holes of WEW17CC and WEW27CC are measured from the drawing on p.74: thread 3.5 mm deep with a 6 mm pocket to 6 mm, and thread 5.6 mm
+deep with a 9.5 mm pocket to 9.5 mm. Up to 0.1.6 their threads were 6 and 10 mm deep. Blocks saved earlier get the corrected holes when their link
+is updated, because a screw chosen for the deeper hole bottoms out before it clamps: check the length of the screws you chose for these holes.
+The middle holes of WEW21CC, WEW35CC and WEW50CC have no drawing at their scale. They are modeled as deep as the outer holes and may be too deep:
+check the screw length on the real block.
+
+Approximate, not checked: side setbacks, the simplified flange corner between T and T1, blind drill extensions, tap drill and clearance bore diameters, grease nipple, screw and port diameters, and the
 width of the flange block's lower body and end caps (taken as W of the square block of that size; the p.74 views of
 sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm). The steel between the caps is drawn at least 0.5 mm
 clear of the outer flange holes, which makes it narrower on sizes 17 and 35 (48 and 98 mm); HIWIN does not print this

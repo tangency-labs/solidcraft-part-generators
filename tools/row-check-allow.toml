@@ -1,0 +1,4 @@
+# Known open differences of tools/row-check: a design value that is not the table's, already reported and not fixed yet. An entry covers
+# one exact pair of values, is dated, and says why it is open. tools/row-check fails when an entry is no longer needed: delete it in the
+# pull request that fixes the design.
+

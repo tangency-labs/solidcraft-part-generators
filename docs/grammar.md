@@ -131,6 +131,18 @@ material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
 Refused: any other M (the refusal names the printed list). `FUNTM10`, `FUNT08`, `FUNT-C-10` and `FUNT10X0.75` are answered with the code they stand for.
 
+## misumi.jln.lock-nut
+
+`{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JLN (steel), JLNS (stainless steel) | p.1060 type table |
+| No. | 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50: the thread size in mm | p.1060 size table |
+
+Refused: any No. the page does not print (the refusal names the printed list), and the sets with the tooth lock washer, JLNK and JLNSK (not
+modeled; the refusal names the nut alone).
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF

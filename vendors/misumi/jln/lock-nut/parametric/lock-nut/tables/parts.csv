@@ -1,0 +1,23 @@
+key,material,weight
+JLN10,1018 carbon steel or equivalent,3.7 g
+JLN12,1018 carbon steel or equivalent,6.4 g
+JLN15,1018 carbon steel or equivalent,10 g
+JLN17,1018 carbon steel or equivalent,12.4 g
+JLN20,1018 carbon steel or equivalent,19 g
+JLN25,1018 carbon steel or equivalent,25 g
+JLN30,1018 carbon steel or equivalent,40 g
+JLN35,1018 carbon steel or equivalent,53 g
+JLN40,1018 carbon steel or equivalent,85 g
+JLN45,1018 carbon steel or equivalent,119 g
+JLN50,1018 carbon steel or equivalent,146.5 g
+JLNS10,303 stainless steel,4.1 g
+JLNS12,303 stainless steel,6.6 g
+JLNS15,303 stainless steel,10.3 g
+JLNS17,303 stainless steel,13 g
+JLNS20,303 stainless steel,19.5 g
+JLNS25,304 stainless steel,31.2 g
+JLNS30,304 stainless steel,41.1 g
+JLNS35,304 stainless steel,64.3 g
+JLNS40,304 stainless steel,86.5 g
+JLNS45,304 stainless steel,121 g
+JLNS50,304 stainless steel,147 g

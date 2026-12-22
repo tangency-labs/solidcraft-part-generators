@@ -65,7 +65,7 @@ value = "17"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 2
@@ -74,7 +74,7 @@ value = "2.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 3
@@ -83,7 +83,7 @@ value = "8.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 4
@@ -92,7 +92,7 @@ value = "50"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 5
@@ -101,7 +101,7 @@ value = "29"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 6
@@ -110,7 +110,7 @@ value = "10.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 7
@@ -119,7 +119,7 @@ value = "15"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 8
@@ -128,7 +128,7 @@ value = "38"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 9
@@ -137,7 +137,7 @@ value = "51"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 11
@@ -146,7 +146,7 @@ value = "2.45"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 12
@@ -155,7 +155,7 @@ value = "4.9"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 13
@@ -164,7 +164,7 @@ value = "M4x5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 14
@@ -173,7 +173,7 @@ value = "6"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 15
@@ -182,7 +182,7 @@ value = "4"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 16
@@ -191,7 +191,7 @@ value = "3"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 17
@@ -200,7 +200,7 @@ value = "33"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 18
@@ -209,7 +209,7 @@ value = "18"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 19
@@ -218,7 +218,7 @@ value = "9.3"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 20
@@ -227,7 +227,7 @@ value = "7.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 21
@@ -236,7 +236,7 @@ value = "5.3"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 22
@@ -245,7 +245,7 @@ value = "4.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 23
@@ -254,7 +254,7 @@ value = "40"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 24
@@ -263,7 +263,7 @@ value = "15"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 25
@@ -272,7 +272,7 @@ value = ".12"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 26
@@ -281,7 +281,7 @@ value = "2.2"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 27
@@ -290,7 +290,7 @@ value = "21"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 28
@@ -299,7 +299,7 @@ value = "3"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 29
@@ -308,7 +308,7 @@ value = "8.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 30
@@ -317,7 +317,7 @@ value = "54"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 31
@@ -326,7 +326,7 @@ value = "31"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 32
@@ -335,7 +335,7 @@ value = "11.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 33
@@ -344,7 +344,7 @@ value = "19"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 34
@@ -353,7 +353,7 @@ value = "41.7"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 35
@@ -362,7 +362,7 @@ value = "59"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 36
@@ -371,7 +371,7 @@ value = "14.68"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 37
@@ -380,7 +380,7 @@ value = "3.65"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 38
@@ -389,7 +389,7 @@ value = "12"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 39
@@ -398,7 +398,7 @@ value = "M5x6"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 40
@@ -407,7 +407,7 @@ value = "8"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 41
@@ -416,7 +416,7 @@ value = "4.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 42
@@ -425,7 +425,7 @@ value = "4.2"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 43
@@ -434,7 +434,7 @@ value = "37"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 44
@@ -443,7 +443,7 @@ value = "22"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 45
@@ -452,7 +452,7 @@ value = "11"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 46
@@ -461,7 +461,7 @@ value = "7.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 47
@@ -470,7 +470,7 @@ value = "5.3"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 48
@@ -479,7 +479,7 @@ value = "4.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 49
@@ -488,7 +488,7 @@ value = "50"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 50
@@ -497,7 +497,7 @@ value = "15"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 51
@@ -506,7 +506,7 @@ value = ".2"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 52
@@ -515,7 +515,7 @@ value = "3"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 53
@@ -524,7 +524,7 @@ value = "27"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 54
@@ -533,7 +533,7 @@ value = "4"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 55
@@ -542,7 +542,7 @@ value = "10"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 56
@@ -551,7 +551,7 @@ value = "62"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 57
@@ -560,7 +560,7 @@ value = "46"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 58
@@ -569,7 +569,7 @@ value = "8"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 59
@@ -578,7 +578,7 @@ value = "32"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 60
@@ -587,7 +587,7 @@ value = "56.6"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 61
@@ -596,7 +596,7 @@ value = "73.2"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 62
@@ -605,7 +605,7 @@ value = "15.45"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 63
@@ -614,7 +614,7 @@ value = "3.15"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 64
@@ -623,7 +623,7 @@ value = "12"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 65
@@ -632,7 +632,7 @@ value = "M6x6"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 66
@@ -641,7 +641,7 @@ value = "10"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 67
@@ -650,7 +650,7 @@ value = "6"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 68
@@ -659,7 +659,7 @@ value = "5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 69
@@ -668,7 +668,7 @@ value = "42"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 70
@@ -677,7 +677,7 @@ value = "24"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 71
@@ -686,7 +686,7 @@ value = "15"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 72
@@ -695,7 +695,7 @@ value = "7.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 73
@@ -704,7 +704,7 @@ value = "5.3"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 74
@@ -713,7 +713,7 @@ value = "4.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 75
@@ -722,7 +722,7 @@ value = "60"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 76
@@ -731,7 +731,7 @@ value = "20"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 77
@@ -740,7 +740,7 @@ value = ".35"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 78
@@ -749,7 +749,7 @@ value = "4.7"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 79
@@ -758,7 +758,7 @@ value = "35"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 80
@@ -767,7 +767,7 @@ value = "4"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 81
@@ -776,7 +776,7 @@ value = "15.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 82
@@ -785,7 +785,7 @@ value = "100"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 83
@@ -794,7 +794,7 @@ value = "76"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 84
@@ -803,7 +803,7 @@ value = "12"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 85
@@ -812,7 +812,7 @@ value = "50"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 86
@@ -821,7 +821,7 @@ value = "83"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 87
@@ -830,7 +830,7 @@ value = "107"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 88
@@ -839,7 +839,7 @@ value = "21.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 89
@@ -848,7 +848,7 @@ value = "5.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 90
@@ -857,7 +857,7 @@ value = "12"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 91
@@ -866,7 +866,7 @@ value = "M8x8"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 92
@@ -875,7 +875,7 @@ value = "13"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 93
@@ -884,7 +884,7 @@ value = "8"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 94
@@ -893,7 +893,7 @@ value = "6.5"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 95
@@ -902,7 +902,7 @@ value = "69"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 96
@@ -911,7 +911,7 @@ value = "40"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 97
@@ -920,7 +920,7 @@ value = "19"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 98
@@ -929,7 +929,7 @@ value = "11"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 99
@@ -938,7 +938,7 @@ value = "9"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 100
@@ -947,7 +947,7 @@ value = "7"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 101
@@ -956,7 +956,7 @@ value = "80"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 102
@@ -965,7 +965,7 @@ value = "20"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 103
@@ -974,7 +974,7 @@ value = "1.1"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 104
@@ -983,7 +983,7 @@ value = "9.7"
 status = "labelled"
 source = ["S129"]
 page = "129: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 105
@@ -992,7 +992,7 @@ value = "17"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 106
@@ -1001,7 +1001,7 @@ value = "2.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 107
@@ -1010,7 +1010,7 @@ value = "13.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 108
@@ -1019,7 +1019,7 @@ value = "60"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 109
@@ -1028,7 +1028,7 @@ value = "53"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 110
@@ -1037,7 +1037,7 @@ value = "3.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 111
@@ -1046,7 +1046,7 @@ value = "26"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 112
@@ -1055,7 +1055,7 @@ value = "38"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 113
@@ -1064,7 +1064,7 @@ value = "51"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 115
@@ -1073,7 +1073,7 @@ value = "2.45"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 116
@@ -1082,7 +1082,7 @@ value = "4.9"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 117
@@ -1091,7 +1091,7 @@ value = "M4"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 118
@@ -1100,7 +1100,7 @@ value = "5.1"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 119
@@ -1109,7 +1109,7 @@ value = "6"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 120
@@ -1118,7 +1118,7 @@ value = "4"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 121
@@ -1127,7 +1127,7 @@ value = "3"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 122
@@ -1136,7 +1136,7 @@ value = "33"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 123
@@ -1145,7 +1145,7 @@ value = "18"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 124
@@ -1154,7 +1154,7 @@ value = "9.3"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 125
@@ -1163,7 +1163,7 @@ value = "7.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 126
@@ -1172,7 +1172,7 @@ value = "5.3"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 127
@@ -1181,7 +1181,7 @@ value = "4.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 128
@@ -1190,7 +1190,7 @@ value = "40"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 129
@@ -1199,7 +1199,7 @@ value = "15"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 130
@@ -1208,7 +1208,7 @@ value = ".13"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 131
@@ -1217,7 +1217,7 @@ value = "2.2"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 132
@@ -1226,7 +1226,7 @@ value = "21"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 133
@@ -1235,7 +1235,7 @@ value = "3"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 134
@@ -1244,7 +1244,7 @@ value = "15.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 135
@@ -1253,7 +1253,7 @@ value = "68"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 136
@@ -1262,7 +1262,7 @@ value = "60"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 137
@@ -1271,7 +1271,7 @@ value = "4"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 138
@@ -1280,7 +1280,7 @@ value = "29"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 139
@@ -1289,7 +1289,7 @@ value = "41.7"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 140
@@ -1298,7 +1298,7 @@ value = "59"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 141
@@ -1307,7 +1307,7 @@ value = "9.68"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 142
@@ -1316,7 +1316,7 @@ value = "3.65"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 143
@@ -1325,7 +1325,7 @@ value = "12"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 144
@@ -1334,7 +1334,7 @@ value = "M5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 145
@@ -1343,7 +1343,7 @@ value = "7.3"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 146
@@ -1352,7 +1352,7 @@ value = "8"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 147
@@ -1361,7 +1361,7 @@ value = "4.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 148
@@ -1370,7 +1370,7 @@ value = "4.2"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 149
@@ -1379,7 +1379,7 @@ value = "37"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 150
@@ -1388,7 +1388,7 @@ value = "22"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 151
@@ -1397,7 +1397,7 @@ value = "11"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 152
@@ -1406,7 +1406,7 @@ value = "7.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 153
@@ -1415,7 +1415,7 @@ value = "5.3"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 154
@@ -1424,7 +1424,7 @@ value = "4.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 155
@@ -1433,7 +1433,7 @@ value = "50"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 156
@@ -1442,7 +1442,7 @@ value = "15"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 157
@@ -1451,7 +1451,7 @@ value = ".23"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 158
@@ -1460,7 +1460,7 @@ value = "3"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 159
@@ -1469,7 +1469,7 @@ value = "27"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 160
@@ -1478,7 +1478,7 @@ value = "4"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 161
@@ -1487,7 +1487,7 @@ value = "19"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 162
@@ -1496,7 +1496,7 @@ value = "80"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 163
@@ -1505,7 +1505,7 @@ value = "70"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 164
@@ -1514,7 +1514,7 @@ value = "5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 165
@@ -1523,7 +1523,7 @@ value = "40"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 166
@@ -1532,7 +1532,7 @@ value = "56.6"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 167
@@ -1541,7 +1541,7 @@ value = "73.2"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 168
@@ -1550,7 +1550,7 @@ value = "11.45"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 169
@@ -1559,7 +1559,7 @@ value = "3.15"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 170
@@ -1568,7 +1568,7 @@ value = "12"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 171
@@ -1577,7 +1577,7 @@ value = "M6"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 172
@@ -1586,7 +1586,7 @@ value = "8"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 173
@@ -1595,7 +1595,7 @@ value = "10"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 174
@@ -1604,7 +1604,7 @@ value = "6"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 175
@@ -1613,7 +1613,7 @@ value = "5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 176
@@ -1622,7 +1622,7 @@ value = "42"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 177
@@ -1631,7 +1631,7 @@ value = "24"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 178
@@ -1640,7 +1640,7 @@ value = "15"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 179
@@ -1649,7 +1649,7 @@ value = "7.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 180
@@ -1658,7 +1658,7 @@ value = "5.3"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 181
@@ -1667,7 +1667,7 @@ value = "4.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 182
@@ -1676,7 +1676,7 @@ value = "60"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 183
@@ -1685,7 +1685,7 @@ value = "20"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 184
@@ -1694,7 +1694,7 @@ value = ".43"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 185
@@ -1703,7 +1703,7 @@ value = "4.7"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 186
@@ -1712,7 +1712,7 @@ value = "35"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 187
@@ -1721,7 +1721,7 @@ value = "4"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 188
@@ -1730,7 +1730,7 @@ value = "25.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 189
@@ -1739,7 +1739,7 @@ value = "120"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 190
@@ -1748,7 +1748,7 @@ value = "107"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 191
@@ -1757,7 +1757,7 @@ value = "6.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 192
@@ -1766,7 +1766,7 @@ value = "60"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 193
@@ -1775,7 +1775,7 @@ value = "83"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 194
@@ -1784,7 +1784,7 @@ value = "107"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 195
@@ -1802,7 +1802,7 @@ value = "5.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 197
@@ -1811,7 +1811,7 @@ value = "12"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 198
@@ -1820,7 +1820,7 @@ value = "M8"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 199
@@ -1829,7 +1829,7 @@ value = "11.2"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 200
@@ -1838,7 +1838,7 @@ value = "14"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 201
@@ -1847,7 +1847,7 @@ value = "8"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 202
@@ -1856,7 +1856,7 @@ value = "6.5"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 203
@@ -1865,7 +1865,7 @@ value = "69"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 204
@@ -1874,7 +1874,7 @@ value = "40"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 205
@@ -1883,7 +1883,7 @@ value = "19"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 206
@@ -1892,7 +1892,7 @@ value = "11"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 207
@@ -1901,7 +1901,7 @@ value = "9"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 208
@@ -1910,7 +1910,7 @@ value = "7"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 209
@@ -1919,7 +1919,7 @@ value = "80"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 210
@@ -1928,7 +1928,7 @@ value = "20"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 211
@@ -1937,7 +1937,7 @@ value = "1.26"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[dimension]]
 id = 212
@@ -1946,7 +1946,7 @@ value = "9.7"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "Transcribed printed requirement."
 
 [[source]]
 id = "S124"
@@ -4654,3 +4654,39 @@ status = "derived"
 source = ["S129"]
 page = "129: blind drill termination estimated from the end view scaled by printed height; shared view for sizes 27 and 35"
 note = "Appearance, approximate; not T and not dimension-checked."
+
+[[dimension]]
+id = 521
+item = "QWW35CC center-row holes: thread depth, pocket diameter, pocket depth, mm (data/flange-details.csv)"
+value = "8; 11; 12"
+status = "measured"
+source = ["S130"]
+page = "130, front view (QWW21CC, QWW27CC, QWW35CC), drawn at size 35"
+note = "Hidden lines at the center plane, scaled with W = 120 and H = 35; uncertainty 0.1 mm. Measured from the drawing; not a printed dimension. T1 (14) is the depth of the outer holes only. QWW21CC and QWW27CC share the drawing and have no center depth of their own."
+
+[[dimension]]
+id = 522
+item = "QWW17CC and QWW35CC end cap width, mm (data/flange-details.csv)"
+value = "49.4; 99.4"
+status = "measured"
+source = ["S130"]
+page = "130, front views (QWW17CC; QWW21CC, QWW27CC, QWW35CC)"
+note = "The caps are narrower than the flange, which is L1 long (plan and side views). Uncertainty 0.1 mm; not a printed dimension."
+
+[[dimension]]
+id = 523
+item = "QWW21CC and QWW27CC end cap width, mm (data/flange-details.csv)"
+value = "53.4; 61.4"
+status = "derived"
+source = ["S129"]
+page = "129, cap of the square block of the same size"
+note = "The flange view on p.130 is drawn at size 35 only. The drawn cap of the square block of the same size is used; not a printed dimension."
+
+[[dimension]]
+id = 524
+item = "Side walls of the block section, seen from the grease nipple end: the left wall steps in below T, the right one is flush with W/2; QWW right flange edge chamfer, mm (data/flange-details.csv)"
+value = "QWW35CC = 1; QWW17CC, QWW21CC, QWW27CC = 0.5"
+status = "measured"
+source = ["S129", "S130"]
+page = "129 and 130, front views"
+note = "Vector outline of the front views: the left side line jogs in below T (0.3 mm on the drawn QWH sizes, rounded at the flange edge of QWW blocks), the right side line runs straight from the top chamfer to the bottom chamfer. The corner chamfers of the side walls (top corners and, on the right, the lower flange edge) are 0.66 pt on the QWW17CC view (1.33 pt/mm: 0.5 mm) and on the size-35 view 0.94 pt (0.9345 pt/mm, W = 120: from x 277.27 to 276.33 pt, y 508.43 to 509.36 at the top and 520.58 to 521.51 at the flange edge: 1.0 mm). The size-35 view is also labeled QWW21CC and QWW27CC but is not drawn at their size; they take 0.5 mm, as drawn on the square blocks of their size (p.129) and on QWW17CC. Uncertainty 0.25 mm on the size-35 view (half a stroke). The step depth itself is the drawn section (data/sections.csv s_e2x). Drawn, not printed dimensions."

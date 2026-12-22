@@ -1,0 +1,114 @@
+# Row names are sample codes (pp.57-59). The code reader picks one row per arrangement of blocks and sends the sizes itself.
+
+[[rows]]
+designs = ["eg-guideway"]
+match = 'EGH(?P<num>\d\d)(?P<klass>[SC])A.*'
+data = "egh.csv"
+key = '{size}'
+find = '{num}'
+codes = ['{replace(row, "_H", "")}']
+[rows.join.rail]
+data = 'rails.csv'
+key = '{size}'
+find = '{num}'
+[rows.values]
+block_w = 'W'
+block_h = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+fastener_offset = 'K2'
+fastener_drop = 'H3'
+grease_length = 'G'
+grease_drop = 'H2'
+rail_w = 'rail.WR'
+rail_h = 'rail.HR'
+rail_d = 'rail.d'
+rail_cb = 'rail.D'
+rail_depth = 'rail.h'
+rail_pitch = 'rail.P'
+block_length = 'L_ca if klass == "C" else L_sa'
+steel_length = 'L1_ca if klass == "C" else L1_sa'
+top_fastener_offset = 'K1_ca if klass == "C" else K1_sa'
+hole_c = 'C_ca if klass == "C" else 0'
+grease_width = 'cell("params.csv", "value", "name", "grease_width")'
+hole_d = 'thread(M)'
+hole_depth = 'l'
+[rows.unchecked]
+"rail_length" = "the length in the row name; the code reader sends the ordered one"
+"rail_count" = "follows from the length and P"
+"rail_end" = "follows from the length and P"
+"centre?" = "where the row puts its blocks along the rail"
+"flange_thickness" = "only a flange block (EGW) has it"
+"wall_*" = "only a flange block (EGW) has it"
+"bottom_corner_*" = "start value: every row holds size 15, the code reader sends the corners of the size (data/egh_corners.csv, egh_bottom_corners.csv)"
+"corner_*" = "start value: every row holds size 15, the code reader sends the corners of the size (data/egh_corners.csv, egh_bottom_corners.csv)"
+
+[[rows]]
+designs = ["eg-guideway"]
+match = 'EGW(?P<num>\d\d)(?P<klass>[SC])(?P<mount>[AB]).*'
+data = "egw.csv"
+key = '{size}'
+find = '{num}'
+codes = ['{replace(row, "_H", "")}']
+[rows.join.rail]
+data = 'rails.csv'
+key = '{size}'
+find = '{num}'
+[rows.join.wall]
+data = 'egw_walls.csv'
+key = '{key}'
+find = '{num}{mount}'
+[rows.values]
+block_w = 'W'
+block_h = 'H'
+block_bottom = 'H1'
+hole_b = 'B'
+fastener_offset = 'K2'
+fastener_drop = 'H3'
+grease_length = 'G'
+grease_drop = 'H2'
+rail_w = 'rail.WR'
+rail_h = 'rail.HR'
+rail_d = 'rail.d'
+rail_cb = 'rail.D'
+rail_depth = 'rail.h'
+rail_pitch = 'rail.P'
+block_length = 'L_ca if klass == "C" else L_sa'
+steel_length = 'L1_ca if klass == "C" else L1_sa'
+top_fastener_offset = 'K1_ca if klass == "C" else K1_sa'
+hole_c = 'C_ca if klass == "C" else 0'
+grease_width = 'cell("params.csv", "value", "name", "grease_width")'
+hole_d = 'hole_d_b if mount == "B" else thread(M)'
+hole_depth = 'H - H1 if mount == "B" else T'
+flange_thickness = 'T1'
+wall_lower_width = 'wall.lower_width'
+wall_upper_width = 'wall.upper_width'
+wall_lower_height = 'wall.lower_height'
+wall_upper_height = 'wall.upper_height'
+[rows.unchecked]
+"rail_length" = "the length in the row name; the code reader sends the ordered one"
+"rail_count" = "follows from the length and P"
+"rail_end" = "follows from the length and P"
+"centre?" = "where the row puts its blocks along the rail"
+"bottom_corner_*" = "only a square block (EGH) has it"
+"corner_*" = "only a square block (EGH) has it"
+
+[[rows]]
+designs = ["eg-guideway"]
+match = 'EGR(?P<num>\d\d).*'
+data = "rails.csv"
+key = '{size}'
+find = '{num}'
+codes = ['{replace(row, "_H", "")}']
+[rows.values]
+rail_w = 'WR'
+rail_h = 'HR'
+rail_d = 'd'
+rail_cb = 'D'
+rail_depth = 'h'
+rail_pitch = 'P'
+[rows.unchecked]
+"rail_length" = "the length in the row name; the code reader sends the ordered one"
+"rail_count" = "follows from the length and P"
+"rail_end" = "follows from the length and P"
+"*" = "a rail alone: the row draws no block"

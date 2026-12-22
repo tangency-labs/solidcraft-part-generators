@@ -64,4 +64,4 @@ def notes(code, props, drw):
             f"The side artwork is not drawn to one scale: scaled to the printed width, its x/y scale ratio is {drw.get('scale_x_vs_y', 1.0):.2f} "
             '(1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.',
             'Flanks and rounds measured using two printed scales; half-stroke uncertainty in data/hnta-outline.csv. One HNTA8 tip back-solve: measured 0.296566, used 0.19 within uncertainty 0.118109, to fit adjacent rounds.',
-            'Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modeled. Both rows need review.']
+            'Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modeled.']

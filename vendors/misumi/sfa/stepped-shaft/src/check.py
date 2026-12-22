@@ -114,6 +114,9 @@ def stepped_rows(rows, part, faces, across, src):
     length_rows(rows, part, minus(far[0], shoulder[0]), src)
     declared(rows, 'P g6 tolerance', part.p, step, src, 'the drawing prints P g6; the model has the nominal diameter')
     declared(rows, 'corner radius R, at most', part.row['r_max'], None, src, 'only an upper limit is printed; the corner is modeled sharp')
+    if part.family in ('A', 'NA') and part.d - part.p <= RULES['step_chamfer_gap']:
+        declared(rows, 'stepped section chamfer C, at most', RULES['step_chamfer'], None, src,
+                 'printed for D - P of 4 or less; only an upper limit, no chamfer is modeled')
     for label in ('concentricity', 'perpendicularity'):
         declared(rows, 'step ' + label, RULES[label], None, src, 'a manufacturing tolerance, not modeled')
     return disk(part.d) * part.length + disk(part.p) * (part.f + part.t)
