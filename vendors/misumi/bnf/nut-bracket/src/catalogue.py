@@ -1,7 +1,8 @@
 """MISUMI ball screw nut brackets, block type (BNFB, BNFM, BNFR, BNFA): ordering-code parser and catalog dimensions.
 
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.810 (the left page of the file).
-Code: <type><No.>-<H>, for example BNFB802S-20. Public catalog pages only; no MISUMI CAD.
+Code: <type><No.>-<H>, for example BNFB802S-20. The page's part number example prints no H (BNFB802S): the -<H> suffix is our form.
+Public catalog pages only; no MISUMI CAD.
 
 Letters, as p.810 draws them: the top face is the mounting face, H runs from it to the bore axis and B to the bottom face. A is the width,
 with the bore axis at A/2. D is the bore, open downward through a slot F wide. The end view is the datum face A: the four M1 holes are tapped

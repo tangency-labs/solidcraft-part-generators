@@ -6,7 +6,8 @@ holes in the mounting face. Source: MISUMI FA catalog 2019 US, p.810 (the later 
 ## Ordering codes
 
 `<type><No.>-<H>`, for example `BNFB802S-20`. H is the height from the mounting face to the bore axis, one of the numbers the page prints for
-that No. The page's part number example shows no H; it is written after a hyphen, as other MISUMI part numbers write a selected value.
+that No. The page's part number example prints no H (`BNFB802S`). The `-<H>` suffix is our form, not one printed on the page: it follows how other
+MISUMI part numbers write a selected value.
 
 | Type | Material | Surface |
 | --- | --- | --- |
