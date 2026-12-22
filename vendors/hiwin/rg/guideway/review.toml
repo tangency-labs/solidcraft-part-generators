@@ -4,7 +4,7 @@ author = "Original generator contributor"
 date = "2026-12-22"
 commit = "f0d87a0c22130e9d70e65aac1c5a50377b705b1b"
 sources_hash = "sha256:f0adce2f7955bfce74d76068946733109cf98963dfe50508506ff3897e6fb19e"
-method = "Two readings on the same day. The first read every row and table against rendered pp.152-157, 160, 161 and 165-170 and found drawn outlines that did not match; they were then corrected. This second reading, by a reviewer who made neither the generator nor those corrections, took the rows changed since the first (1603, 1605, 1615, 1616, 1620, 1621, 1622, 1699): pp.166 and 168 rendered and enlarged, 280 table cells typed from the images and compared by script, and the rail outline, slope and pockets measured from the vector strokes. The other 13 rows and the six other data tables are unchanged since the first reading, checked by script, and keep its verdicts. The second reading changed explanatory text in four rows and one note, no value; that new text has not been read by anyone else. No geometry was built."
+method = "Two readings on the same day. The first read every row and table against rendered pp.152-157, 160, 161 and 165-170 and found drawn outlines that did not match; they were then corrected. This second reading, by a reviewer who made neither the generator nor those corrections, took the rows changed since the first (1603, 1605, 1615, 1616, 1620, 1621, 1622, 1699): pp.166 and 168 rendered and enlarged, 280 table cells typed from the images and compared by script, and the rail outline, slope and pockets measured from the vector strokes. The other 13 rows and the six other data tables are unchanged since the first reading, checked by script, and keep its verdicts. The second reading changed explanatory text in four rows and one note, no value; that new text has not been read by anyone else. No geometry was built. Version 0.2.0 changed row 1615 and added rows 1623 (rail mounted from the bottom, p.171) and 1624 (end cap width and height, pp.166 and 168) after this review; these three need a new independent look, so the generator is not signed off."
 
 [[row]]
 id = 1600
@@ -83,8 +83,8 @@ note = "p.153 lists RGL, RGS and RGF; their dimension tables are on p.167, p.169
 
 [[row]]
 id = 1615
-verdict = "agree"
-note = "Approximate construction, no catalog value. Checked against the recipes: the channel lies 0.3 mm outside the rail outline of row 1621, and that outline is scaled by the printed WR and HR."
+verdict = "disagree"
+note = "Approximate construction, no catalog value. Checked against the recipes: the channel lies 0.3 mm outside the rail outline of row 1621, and that outline is scaled by the printed WR and HR. Text changed in 0.2.0 after this review: the end caps now have the measured width and height of row 1624 instead of W and H. Needs a new independent look."
 
 [[row]]
 id = 1616
