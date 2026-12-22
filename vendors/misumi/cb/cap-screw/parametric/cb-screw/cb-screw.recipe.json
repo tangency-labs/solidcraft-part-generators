@@ -2,8 +2,8 @@
 {"command": "parameters.add", "params": {"name": "size_code", "expression": "2", "unit": "text", "comment": "Thread size M"}},
 {"command": "parameters.add", "params": {"name": "length", "expression": "10", "unit": "mm", "comment": "Catalog length L under the head"}},
 {"command": "parameters.add", "params": {"name": "head_d", "expression": "3.8", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
-{"command": "parameters.add", "params": {"name": "head_h", "expression": "1.5", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
-{"command": "parameters.add", "params": {"name": "socket_af", "expression": "2", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "head_h", "expression": "2", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "socket_af", "expression": "1.5", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "shank_d", "expression": "2", "unit": "mm", "comment": "Printed catalog value; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "socket_depth_ratio", "expression": "0.6", "unit": "", "comment": "Appearance, approximate: not printed; see data/appearance.csv"}},
 {"command": "component.create", "params": {"name": "Cap screw"}},
@@ -16,10 +16,10 @@
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.extrude", "params": {"distance": "socket_depth_ratio*head_h", "operation": "cut", "name": "HexSocket"}},
 {"command": "config.configure", "params": {"params": ["size_code", "length", "head_d", "head_h", "socket_af", "shank_d"], "features": []}},
-{"command": "config.row", "params": {"name": "CB2", "values": {"param:head_d": "3.8", "param:head_h": "1.5", "param:socket_af": "2", "param:shank_d": "2"}}},
-{"command": "config.row", "params": {"name": "CB3", "values": {"param:head_d": "5.5", "param:head_h": "2.5", "param:socket_af": "3", "param:shank_d": "3"}}},
-{"command": "config.row", "params": {"name": "CB4", "values": {"param:head_d": "7", "param:head_h": "3", "param:socket_af": "4", "param:shank_d": "4"}}},
-{"command": "config.row", "params": {"name": "CB5", "values": {"param:head_d": "8.5", "param:head_h": "4", "param:socket_af": "5", "param:shank_d": "5"}}},
-{"command": "config.row", "params": {"name": "CB6", "values": {"param:head_d": "10", "param:head_h": "5", "param:socket_af": "6", "param:shank_d": "6"}}},
-{"command": "config.row", "params": {"name": "CB8", "values": {"param:head_d": "13", "param:head_h": "6", "param:socket_af": "8", "param:shank_d": "8"}}}
+{"command": "config.row", "params": {"name": "CB2", "values": {"param:head_d": "3.8", "param:head_h": "2", "param:socket_af": "1.5", "param:shank_d": "2"}}},
+{"command": "config.row", "params": {"name": "CB3", "values": {"param:head_d": "5.5", "param:head_h": "3", "param:socket_af": "2.5", "param:shank_d": "3"}}},
+{"command": "config.row", "params": {"name": "CB4", "values": {"param:head_d": "7", "param:head_h": "4", "param:socket_af": "3", "param:shank_d": "4"}}},
+{"command": "config.row", "params": {"name": "CB5", "values": {"param:head_d": "8.5", "param:head_h": "5", "param:socket_af": "4", "param:shank_d": "5"}}},
+{"command": "config.row", "params": {"name": "CB6", "values": {"param:head_d": "10", "param:head_h": "6", "param:socket_af": "5", "param:shank_d": "6"}}},
+{"command": "config.row", "params": {"name": "CB8", "values": {"param:head_d": "13", "param:head_h": "8", "param:socket_af": "6", "param:shank_d": "8"}}}
 ]}

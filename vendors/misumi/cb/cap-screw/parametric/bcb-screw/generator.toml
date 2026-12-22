@@ -19,28 +19,28 @@ pattern = 'BCB{joined}'
 source = "S2"
 page = "2019 US p.2388"
 status = "needs_review"
-note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+note = "Printed A, B, C, E and thread size; head shape details are appearance"
 
 [rows."BCB4"]
 source = "S2"
 page = "2019 US p.2388"
 status = "needs_review"
-note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+note = "Printed A, B, C, E and thread size; head shape details are appearance"
 
 [rows."BCB5"]
 source = "S2"
 page = "2019 US p.2388"
 status = "needs_review"
-note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+note = "Printed A, B, C, E and thread size; head shape details are appearance"
 
 [rows."BCB6"]
 source = "S2"
 page = "2019 US p.2388"
 status = "needs_review"
-note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+note = "Printed A, B, C, E and thread size; head shape details are appearance"
 
 [rows."BCB8"]
 source = "S2"
 page = "2019 US p.2388"
 status = "needs_review"
-note = "Printed A, B, E and thread size; socket depth and head shape details are appearance"
+note = "Printed A, B, C, E and thread size; head shape details are appearance"

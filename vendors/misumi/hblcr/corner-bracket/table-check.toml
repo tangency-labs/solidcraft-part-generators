@@ -103,12 +103,17 @@ reason = "printed as a drawing label, not a table cell"
 
 [[unchecked]]
 csv = "data/cap.csv"
-column = "edge"
+column = "edge_left"
 reason = "printed as a drawing label, not a table cell"
 
 [[unchecked]]
 csv = "data/cap.csv"
-column = "across_corners"
+column = "edge_right"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/cap.csv"
+column = "height"
 reason = "printed as a drawing label, not a table cell"
 
 [[unchecked]]

@@ -7,7 +7,7 @@ in this lane. This is not a checked or drawing-matched release.
 
 The authoritative sources are MISUMI 2019 US pp.2735 and 2777 (the right halves
 of 2019_US_2734.pdf and 2019_US_2776.pdf). Alterations and sets are on pp.2736
-and 2778; captured-washer screw compatibility is on p.2858. Plain and B codes
+and 2778; captured-washer screw compatibility is on p.2859. Plain and B codes
 share geometry; B is black cathodic electrodeposition coating, not anodizing.
 The material is ADC12. Mass uses the reviewer-specified JIS H 5302 reference
 2.70 g/cm3, never a density fitted to modeled volume. Mass is a declared gap, shown as printed versus modeled and excluded from passes
@@ -38,6 +38,11 @@ isometric drawing-match guarantee is claimed. Source vectors must remain local.
 Version 0.1.6 requires the printed hyphen before an option: SolidCraft read `HBLFS6C` as `HBLFS6-C`, a spelling the catalog's
 part number key (2019 US pp.2736 and 2778) does not print and the checker refused. The refusal names the printed code
 (`HBLFS6C: did you mean HBLFS6-C?`).
+
+Known defect: the drawn-only rib thickness of HBLFS8 and HBLFSB8 is 5.5 mm in the model, while the isometric view on p.2777 reads
+4.0 to 4.6 mm (`review.toml` row 28). The recipe has to be corrected.
+
+Version 0.1.7 cites the captured-washer screw list to p.2859, where it is printed. No part or accepted code changed.
 
 Not made, endorsed or checked by MISUMI.
 

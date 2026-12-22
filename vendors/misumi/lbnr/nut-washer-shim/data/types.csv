@@ -4,7 +4,7 @@ SLBNR,hex-nut,"Hex nut, JIS class 1, right-hand thread, stainless steel","M2, M3
 KNTR,hex-nut,"Hex nut, JIS class 3, right-hand thread, carbon steel","M3, M4, M5, M6, M8, M10, M12, M16",SWCH carbon steel or equivalent,trivalent chromate plating,JIS class 3 (height T1),S1,2429,labelled
 SKNTR,hex-nut,"Hex nut, JIS class 3, right-hand thread, stainless steel","M3, M4, M5, M6, M8, M10, M12, M16",304 stainless steel or equivalent,none printed,JIS class 3 (height T1),S1,2429,labelled
 PWF,flat-washer,"Flat washer, low carbon steel","M2, M2.5, M2.6, M3, M4, M5, M6, M8, M10, M12, M16, M20, M24",low carbon steel equivalent,"trivalent chromate, JIS B 1256",JIS B 1256,S2,2434,labelled
-SPWF,flat-washer,"Flat washer, stainless steel","M2, M2.5, M2.6, M3, M4, M5, M6, M8, M10, M12, M16, M20, M24",304 stainless steel,none printed,JIS B 1256,S2,2434,labelled
+SPWF,flat-washer,"Flat washer, stainless steel","M2, M2.5, M2.6, M3, M4, M5, M6, M8, M10, M12, M16, M20, M24",304 stainless steel,none printed,not printed,S2,2434,labelled
 CIMRS,shim-ring,"Shim ring, 304H stainless steel, sold individually","d 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 22, 25, 28, 30, 35, 40 or 45 mm","304H stainless steel, 370 to 430 HV min.",none printed,not printed,S3,2346,labelled
 CIMRB,shim-ring,"Shim ring, C28000 brass, sold individually","d 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 22, 25, 28, 30, 35, 40 or 45 mm",C28000 brass,none printed,not printed,S3,2346,labelled
 CIMR,shim-ring,"Shim ring, low carbon steel equivalent, sold individually","d 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 22, 25, 28, 30, 35, 40 or 45 mm",low carbon steel equivalent,none printed,not printed,S3,2346,labelled

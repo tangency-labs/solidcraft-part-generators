@@ -1,6 +1,6 @@
 id = "misumi.hblcr.corner-bracket"
 name = "MISUMI HBLCR5 three-way corner bracket (HFS5 series)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HBLCR5-B"
@@ -32,7 +32,7 @@ part_type = { choices = ["HBLCR5-B", "HBLCR5-S"] }
 not_guaranteed = [
   "The bracket is one solid block of the printed 19 x 18 x 19 mm outline. The hollow inside, the corner pocket and the feet drawn on the front side are not modeled (appearance, approximate).",
   "The printed 2-10 and 3-5.1 hole diameters and counts are modeled. Their positions (the center of a face) and depths (appearance, approximate) are not printed and never dimension-checked.",
-  "The polyamide cap (printed 20 mm edge, 30 mm across the corners, 2 mm wall) and the three BCB5-15 button head screws are separate catalog items and are not modeled; their printed values are only recorded in data/.",
+  "The polyamide cap (edges printed 30, 20 and 20 mm, 2 mm wall) and the three BCB5-15 button head screws are separate catalog items and are not modeled; their printed values are only recorded in data/.",
   "Mass (25 g) and the allowable load (676 N) are printed and recorded in data/ but are not checked against the solid block, which is heavier than the hollow casting.",
   "HBLCR5-B and HBLCR5-S differ only in the color of the cap, so both codes draw the same bracket.",
   "Only the 5 series (20 mm square HFS5 extrusion) is offered. The HBLCR6 bracket on the next catalog page, the two-way HBLCS5-B and the stainless HBLCD5-S are outside this generator."

@@ -58,7 +58,13 @@ class PrintedValues(unittest.TestCase):
         self.assertEqual((cat.PRODUCT['mass_g'], cat.PRODUCT['screw'], cat.PRODUCT['screw_qty'], cat.PRODUCT['load_n']),
                          (25, 'BCB5-15', 3, 676))
         cap = list(csv.DictReader((GEN / 'data/cap.csv').open()))[0]
-        self.assertEqual((cap['edge'], cap['across_corners'], cap['wall']), ('20', '30', '2'))
+        self.assertEqual((cap['edge_left'], cap['edge_right'], cap['height'], cap['wall']), ('30', '20', '20', '2'))
+
+    def test_every_data_table_has_a_source_row(self):
+        import tomllib
+        notes = ' '.join(d['note'] for d in tomllib.loads((GEN / 'sources.toml').read_text()).get('dimension', []))
+        for path in (GEN / 'data').glob('*.csv'):
+            self.assertIn('data/' + path.name, notes)
 
     def test_two_codes(self):
         self.assertEqual(sorted(cat.TYPES), ['HBLCR5-B', 'HBLCR5-S'])

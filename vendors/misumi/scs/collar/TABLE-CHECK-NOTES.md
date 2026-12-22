@@ -4,6 +4,8 @@
 
 Two exact cells are exempt as a cited misprint (p.332, D=18, B=10 and B=12, column Z prints `13_14`); see `data/conflicts.csv`.
 
+The printed cell for R at D=8, B=8 on p.332 is empty; `data/slit-standard.csv` stores `BLANK`.
+
 ## Cells not compared
 
 Each entry is D/B (or D/Ds on shoulder collars).

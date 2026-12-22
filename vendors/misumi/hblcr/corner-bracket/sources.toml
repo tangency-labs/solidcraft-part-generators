@@ -8,3 +8,72 @@ catalogue = "MISUMI FA catalogue 2019 US: Corner Bracket Set / Corner Blind Brac
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2702.pdf"
 sha256 = "7d0b05ab6609bbdcc808874ed3211ab70c3e7f687ddfbc8e8f14c9c59c519223"
 pages = "2703 (right half of the file; the left half is p.2702); PDF page index 0"
+
+[[dimension]]
+id = 1
+item = "HBLCR5 bracket outline on the back-side view: 19 along the left top edge, 18 along the right top edge, 19 high"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2019 US p.2703 drawing (1), Back Side"
+status = "labelled"
+note = "data/drawing.csv width_x, depth_y, height_z"
+
+[[dimension]]
+id = 2
+item = "HBLCR5 access holes, 2 of diameter 10, on the top face and on the closed side face of the back-side view"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2019 US p.2703 drawing (1), label 2-10"
+status = "labelled"
+note = "data/drawing.csv access_hole_d, access_hole_qty"
+
+[[dimension]]
+id = 3
+item = "HBLCR5 screw holes, 3 of diameter 5.1"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2019 US p.2703 drawing (1), label 3-5.1"
+status = "labelled"
+note = "data/drawing.csv screw_hole_d, screw_hole_qty"
+
+[[dimension]]
+id = 4
+item = "HBLCR5 cap edges 30 (left top edge), 20 (right top edge) and 20 (height), wall 2; the view draws the three edges at equal length"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2019 US p.2703 drawing (2)"
+status = "labelled"
+note = "data/cap.csv; recorded, not modeled"
+
+[[dimension]]
+id = 5
+item = "HBLCR5 mass 25 g, included screw BCB5-15, 3 pieces, allowable load 676 N, one merged row for HBLCR5-B and HBLCR5-S"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2019 US p.2703 product table"
+status = "labelled"
+note = "data/product.csv; recorded, not modeled"
+
+[[dimension]]
+id = 6
+item = "HBLCR5 materials: (1) bracket AG40A zinc alloy, (2) cap polyamide; HBLCR5-B has the black cap, HBLCR5-S the gray cap"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2019 US p.2703 material table and drawing heading"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 7
+item = "Access pocket depth 4, screw holes to the block center, every hole on the center of its face, solid block instead of the hollow casting"
+value = ""
+source = []
+page = "not printed"
+status = "approximate"
+note = "data/appearance.csv; appearance only, never checked"

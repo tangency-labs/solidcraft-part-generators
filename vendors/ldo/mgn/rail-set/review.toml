@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "3574afbaa5b273813d1b69b84d9e053fc36d83f3"
+sources_hash = "sha256:0126c43bb5ca3ba7705953e7f3aed17e1bed61c595d07c5a412757c5b3b02c98"
+method = "Rendered both cited drawings (file hashes equal to sources.toml), read every label on the page images, enlarged the rail and carriage views and followed each dimension line to the feature it ends at. Compared every cell of rails.csv and blocks.csv by eye. Read the rail names in the kit bills of materials from the page text: the Voron 0.2 page from an earlier saved copy, all others from the live pages. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "rails.csv WR, HR: end view prints 9 and 6.5 (S1), 12 and 8 (S2). The vertical label ends at the rail's two sides (width), the horizontal one at its base and top (height)."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "rails.csv d, D, h, P: n-Ø3.5 THRU, Ø6x3.5 DP C-Bore and pitch 20 (S1); n-Ø3.5 THRU, Ø6x4.5 DP C-Bore and pitch 25 (S2). The pitch runs between the first two hole centers; the counterbore opens at the rail top."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Both rail top views print Order Length XXX with 0/-2, and E at both ends without a value. limits.csv Es (5 and 6.25, a quarter pitch) is marked approximate, as it must be."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "blocks.csv, all 4 rows: L ends at the outer faces of the end caps, L1 at the ends of the steel body, C and B at hole centers. H runs from the rail base to the block top, W across the steel body. 4-M3x3 (S1) and 4-M3x3.5 (S2). The MGN12 end views draw the H extension line slightly inside the rail base; the views are not to scale and 13 can only be the assembly height."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Rail, block and holes share the drawn centerline in the top and end views of all four carriages. Recomputed: N 5.5 and B1 2.5 (size 9), N 7.5 and B1 3.5 (size 12)."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "Notes 3, 4 and 8 of both sheets print accuracy class C, Light Clearance Class 4um MAX, Gr15 rail steel, ball size 2.000mm (S1) and 2.387mm (S2). The values agree. Corrected the row's note: the part description states only the rail material, not the class, preload or ball size."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "lengths.csv, all 9 rows, and the names listed as not modeled: found in Voron 2.4 300 Rev D and Rev C (October), 2.4 350 Rev D, Trident 250 and 300 Rev D, Switchwire Rev C (LDO-SLR12H-300, no preload) and Positron V3.2 (SLR9C, SLR12C, SLRW9C). LDO-SLR7H-1R-150Z0 was read from a saved copy of the Voron 0.2 Rev A+ page, not live."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Looked for each item on both sheets: no H1, seal lip, lubrication port or end-region size is printed, and no lubrication port is drawn. appearance.csv marks all of it approximate."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "No maximum length is printed on either sheet. limits.csv max_len is marked as a limit of the generator, not an LDO value."

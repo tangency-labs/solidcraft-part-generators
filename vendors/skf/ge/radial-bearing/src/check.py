@@ -1,8 +1,8 @@
 """Spec check of an inserted GE bearing against the SKF catalog values, read from data/ on their own (never the design's tables).
 
 The bearing lies along X: the inner ring from x = 0 to x = B, the outer ring centered on it (x from (B - C) / 2 to (B + C) / 2).
-Printed and checked: d (the bore), D (the outside diameter), B (the inner ring width) and C (the outer ring width). The sphere
-diameter dk is not printed in the table: the sphere, and with it the ring end radii, are appearance and never dimension-checked.
+Printed and checked: d (the bore), D (the outside diameter), B (the inner ring width), C (the outer ring width) and dk (the sphere
+diameter, on the facing page), the largest diameter of the inner ring.
 """
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
@@ -26,8 +26,11 @@ def evaluate(part, measurement, faces):
         found = [f for f in faces if f.get("plane_normal") and f.get("centroid") and abs(abs(f["plane_normal"][0]) - 1) < .001
                  and lo and abs(f["centroid"][0] - (lo[0] + x)) <= .005]
         rows.true(name, len(found) >= 1, src, f"printed C {part.C:g}, ring centered on B {part.B:g}; {len(found)} planar face(s) at x = {x:g}")
-    rows.rows.append((GAP, "sphere diameter dk, edge chamfers, radii, groove and seals", "not printed", "-", "", src,
-                      "appearance, approximate; never checked"))
+    # The inner ring reaches out to the sphere, the outer ring to D.
+    spheres = [b["bbox"]["max"][1] - b["bbox"]["min"][1] for b in bodies]
+    rows.num("dk sphere diameter", part.dk, min(spheres) if len(spheres) == 2 else None, .005, f"{part.source} SKF catalog p.{part.dk_page}",
+             "largest diameter of the inner ring")
+    rows.rows.append((GAP, "edge chamfers, radii, groove and seals", "not modeled", "-", "", src, "never checked"))
     return rows
 
 

@@ -37,13 +37,13 @@ note = "data/hex_sizes.csv; data/nuts.csv takes B and the height column of the t
 
 [[dimension]]
 id = 2
-item = "Hex nut availability: LBNR and KNTR print dots for M2 to M24, SLBNR for M2 to M20 (not M24) and SKNTR for M3 to M24; the size notes beside the types print LBNR / LBNL (M3-M16), SLBNR (M2-M16) and KNTR / KNTL (M3-M20). The generator offers SLBNR M2 to M16 and LBNR, KNTR and SKNTR M3 to M16, the part both the dots and the notes agree on"
+item = "Hex nut availability: LBNR and KNTR print dots for M2 to M24, SLBNR for M2 to M20 (not M24) and SKNTR for M3 to M24; the size notes beside the types print LBNR / LBNL (M3-M16), SLBNR (M2-M16) and KNTR / KNTL (M3-M20). The generator offers SLBNR M2 to M16 and LBNR, KNTR and SKNTR M3 to M16, a subset of the sizes the page lists; SKNTR has no size note"
 value = ""
 source = ["S1"]
 source_text = "printed table"
 page = "2429 Available Types table and type notes"
 status = "published"
-note = "Left out where dots and notes disagree: LBNR M2, M2.5 and M2.6, KNTR M2, M2.5 and M2.6, SLBNR M2.5, M2.6 and M20, M20 and M24 of every type. The left-hand LBNL, KNTL, SLBNL, fine ANN, SANN and thin TNTR, STNTR types are not modeled"
+note = "Left out because a dot lies outside the printed size note: LBNR M2, M2.5, M2.6, M20 and M24, KNTR M2, M2.5, M2.6 and M24, SLBNR M20. Listed by the page without a conflict but not offered here: SLBNR M2.5 and M2.6, KNTR M20, SKNTR M20 and M24. The left-hand LBNL, KNTL, SLBNL, fine ANN, SANN and thin TNTR, STNTR types are not modeled"
 
 [[dimension]]
 id = 3
@@ -67,7 +67,7 @@ note = "data/washers.csv"
 
 [[dimension]]
 id = 5
-item = "Flat washer materials: PWF low carbon steel equivalent with trivalent chromate treatment, JIS B 1256; SPWF 304 stainless steel"
+item = "Flat washer materials: PWF low carbon steel equivalent with trivalent chromate treatment, JIS B 1256; SPWF 304 stainless steel, no surface treatment and no standard printed"
 value = ""
 source = ["S2"]
 source_text = "printed table"
