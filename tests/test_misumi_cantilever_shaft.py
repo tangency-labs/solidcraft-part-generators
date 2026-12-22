@@ -52,6 +52,10 @@ class Data(unittest.TestCase):
         self.assertEqual(standard['18']['m'], '1.35')
         self.assertEqual([stepped['22'][c] for c in ('V', 'H', 'W')], ['26', '28', '25'])
         self.assertEqual((hexed['18']['B'], hexed['16']['B'], hexed['25A']['B']), ('24', '19', '27'))
+        self.assertNotIn('n_min', stepped['12'])          # the stepped table prints no N
+        # The tolerance cell of d ends above No. 18 on p.921 and below it on p.920.
+        self.assertEqual([(t['17']['d_lower'], t['18']['d_lower']) for t in (standard, stepped, hexed)],
+                         [('-0.11', '-0.11'), ('-0.11', '-0.11'), ('-0.11', '-0.21')])
         # as printed: No. 20 has n 5 in the standard table, 4 in the other two
         self.assertEqual((standard['20']['n'], stepped['20']['n'], hexed['20']['n']), ('5', '4', '4'))
         self.assertEqual((standard['20']['y_max'], stepped['20']['y_max'], hexed['20']['y_max']), ('75', '60', '60'))

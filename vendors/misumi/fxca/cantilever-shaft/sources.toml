@@ -39,7 +39,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "921 table"
 status = "published"
-note = "data/hex.csv. n is 4 for No. 20 and 20A. (C) is a reference value."
+note = "data/hex.csv. n is 4 for No. 20 and 20A. (C) is a reference value. The painted tolerance cell of p.921 puts No. 18 (d 17) with 0/-0.21; p.920 prints 0/-0.11 for No. 18 of the round and stepped types."
 
 [[dimension]]
 id = 4

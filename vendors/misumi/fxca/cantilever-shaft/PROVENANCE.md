@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -42,7 +42,7 @@ Data tables (every row cites a source id and page):
 - `data/stepped.csv`: 26 rows
 - `data/types.csv`: 16 rows
 
-Sources hash: `sha256:3ba2c327b59fd3cc029836689deb550c47ff0a23bacc2d964524637999abd72a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6d54bd9d98598c4548b13062b8b3d49b2d25694220953e390499ca5e925f03d7` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -51,7 +51,7 @@ Sources hash: `sha256:3ba2c327b59fd3cc029836689deb550c47ff0a23bacc2d964524637999
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 16.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (4 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -71,7 +71,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.fxca.cantilever-shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:3ba2c327b59fd3cc029836689deb550c47ff0a23bacc2d964524637999abd72a"
+  "sources_hash": "sha256:6d54bd9d98598c4548b13062b8b3d49b2d25694220953e390499ca5e925f03d7"
 }
 ```
 
