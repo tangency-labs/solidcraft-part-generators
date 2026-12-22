@@ -1,6 +1,6 @@
 # HIWIN EG low-profile guideway
 
-Version 0.1.1, preparatory recipe port. **Not Checked; not ready for publication.**
+Version 0.2.1, preparatory recipe port. **Not Checked; not ready for publication.**
 
 Catalog: HIWIN Linear Guideway G99TE24-2410 (2024), section 2-2,
 printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbench; the 500 mm assembly refusal is corrected
@@ -35,6 +35,16 @@ No manufacturer CAD or photographs are included. See `not_guaranteed` and
 LANE-NOTES.md for unresolved dimensions, grammar coverage and proof gaps.
 No historical workbench check or review is presented as validation of this recipe.
 
+## Shape revisions
+
+A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape
+(`docs/designs.md`, "Shape revisions"). `eg-guideway`:
+
+- 1: as first released; the tapped holes of `EGW-SA` and `EGW-CA` stop at T (5, 7, 7.5, 7, 10 mm), the ledge on the side face.
+- 2 (0.2.0): those holes are tapped through the flange to its underside T1 (7, 9, 10, 10, 13 mm; p.58) and open into the drawn clearance
+  pocket, 1.375 M in diameter; the waist of the size-20 rail is 15.0 mm instead of 14.3 (p.46). `EGH`, `EGW-SB`, `EGW-CB` and the other
+  rails are unchanged.
+
 Diagnostic overlays cover each rail size and each EGH/EGW block size. Block
 overlays use the front section for the ordered mounting type. Printed W and
 the difference H−H1 establish two independent scales; the outline and raster
@@ -56,6 +66,13 @@ bolt and cap sizes, but pp.56-59 do not print U counterbore diameter, depth
 or through-hole diameter. Cap dimensions cannot establish the hole geometry.
 
 Rail and seal-lip profiles are approximate measurements of the S15 p.58 size-25 schematic, scaled to each size’s printed WR and HR; existing block outlines retain their printed W and H datums.
+
+The front views (pp.57-59) draw the ledge notch of height T on one side face only, which side the dimension T is taken from.
+The model does not follow that: `EGW` has no notch on either face, and `EGH` has its side step on both faces. Do not use the
+model to tell the two sides of a block apart.
+
+Configuration rows picked in the model (not through a code) draw shape revision 1: the `EGW-SA`/`EGW-CA` holes stop at T, and
+the two-block sample rows place the blocks closer together than a code does (spacing is an illustration).
 
 The EGH side step uses the p.57 vector offsets 84.9966 to 85.3994,
 scaled against the 64.4233-point block width. EGW top corners use the

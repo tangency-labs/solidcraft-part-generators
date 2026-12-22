@@ -4,4 +4,6 @@ H3,AG25H,31,39,"printed 31, drawn 39 from the same base; it fits when measured f
 H3,AG30C,31.2,50.8,"printed 31.2, inferred 50.8 from the same base from AG25; it fits when measured from the other rail base; no AG30 drawing has these proportions",S210,210,labelled
 H3,AG30H,31.2,50.8,"printed 31.2, inferred 50.8 from the same base from AG25; it fits when measured from the other rail base; no AG30 drawing has these proportions",S210,210,labelled
 standard length,AG30,1640 and 2040,1200,two standard lengths exceed the printed maximum length; they are refused,S209,209,labelled
+hole count,AG20,1180 (19),20,(1180-40)/60+1 is 20 holes; the model follows the printed P and end distance,S209,209,labelled
+hole count,AG25,1180 (19),20,(1180-40)/60+1 is 20 holes; the model follows the printed P and end distance,S209,209,labelled
 hole count,AG30,1160 (14),15,(1160-40)/80+1 is 15 holes; the model follows the printed P and end distance,S209,209,labelled

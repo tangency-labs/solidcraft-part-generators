@@ -42,7 +42,7 @@ class VerdictTest(unittest.TestCase):
             ('schematic', 5, 21, dict(schematic=True), [], [], False, 'information only'),
         ]
         for label, ours, source, meta, spec, independent, failed, expected in cases:
-            with self.subTest(label=label), tempfile.TemporaryDirectory(dir=ROOT / '.lane') as tmp:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
                 out = Path(tmp)
                 build = dict(code='SYNTHETIC', generator='test.proof', generator_version='0.1.0',
                              solidcraft='test', inserted_by='test', spec_rows=spec)

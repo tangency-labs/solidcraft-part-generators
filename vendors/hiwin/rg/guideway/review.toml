@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
-sources_hash = "sha256:79bc95fb78778a385b19d48353d19753382246dfe4bc5441a63c7d5d228332c4"
-method = "Rendered pp.152-157, 160, 161, 165-170 of the pinned catalog PDF and read the page images. Typed every table cell of pp.161, 165, 166 and 168 from the images and compared the transcription by script with all 598 cells of the dimension, rail, supplement, dust and length tables. Read the end, side and top views to see which feature each letter ends at. Re-measured the rail outline and the flange underside from the vector strokes of the end views. All rows were read again, whatever the earlier review said. No geometry was built. Two rows on drawn outlines disagreed with the drawing. After the recipes and data were corrected, rows 1605, 1615, 1621 and 1699 were read again against pp.166 and 168 as part of that change. Row 1622 is new and has no independent reading, so the generator is not signed off."
+commit = "a133e7e2c9e390e4dc6c1ff8a1f1829f93a74288"
+sources_hash = "sha256:9496b9d1e0df01f94c2994dd34d3fe572dc38a2626a1144058a0c56d8b920dde"
+method = "Two readings on the same day. The first read every row and table against rendered pp.152-157, 160, 161 and 165-170 and found drawn outlines that did not match; they were then corrected. This second reading, by a reviewer who made neither the generator nor those corrections, took the rows changed since the first (1603, 1605, 1615, 1616, 1620, 1621, 1622, 1699): pp.166 and 168 rendered and enlarged, 280 table cells typed from the images and compared by script, and the rail outline, slope and pockets measured from the vector strokes. The other 13 rows and the six other data tables are unchanged since the first reading, checked by script, and keep its verdicts. The second reading changed explanatory text in four rows and one note, no value; that new text has not been read by anyone else. No geometry was built. Version 0.2.0 changed row 1615 and added rows 1623 and 1624. A third reading, by an AI reviewer who made none of those changes, took these three: the features of the letters were written down from the page images of pp.166, 168 and 171 before the data, recipes, reader or checker were opened; the caps and the p.171 end view were then measured on the page vectors, the 56 table cells of p.171 compared with data/rails-bottom.csv, and sizes followed through the tables, recipes and checker by reading them. The other rows and tables keep their verdicts. No geometry was built."
 
 [[row]]
 id = 1600
@@ -24,7 +24,7 @@ note = "p.166 table (1): all 15 model rows of data/rgh.csv read cell by cell; no
 [[row]]
 id = 1603
 verdict = "corrected"
-note = "p.166 column Mxl: all eight threads and depths agree. T was described as undefined and unused; the end view shows it ending at the small step on the side face, so the text is corrected. No value changed."
+note = "p.166 image: all eight Mxl cells and T agree. The T extension line ends at the small step on the side face. That step is drawn 17.0 mm below the top at the size 35 scale, where 12 is printed, so the view is not to scale there; the note now says so. No value changed."
 
 [[row]]
 id = 1604
@@ -34,7 +34,7 @@ note = "p.168 table (3): all 15 model rows of data/rgw.csv read cell by cell; no
 [[row]]
 id = 1605
 verdict = "corrected"
-note = "p.168 columns M, T, T1: all 24 values agree. On the end view T ends at the small step on the side face; the slope starts lower. T1 ends at the bottom of the thread of the outer holes, the roof of the pocket below. Read again after the recipes changed: the text now says that the bore ends at that roof and that the step at T is drawn on one side only. No value changed."
+note = "p.168 image: all 24 cells of M, T, T1 agree. T ends at the side step, T1 at the hidden line that is the roof of the outer pockets. At the size 35 scale they measure 10.0 and 12.0 mm, where 12 and 13 are printed; the printed values are used and the note now says so. No value changed."
 
 [[row]]
 id = 1606
@@ -83,25 +83,40 @@ note = "p.153 lists RGL, RGS and RGF; their dimension tables are on p.167, p.169
 
 [[row]]
 id = 1615
-verdict = "corrected"
-note = "Approximate construction, no catalog value. The text describes the modeled outline and a channel 0.3 mm outside it; both now follow the corrected row 1621."
+verdict = "agree"
+note = "Approximate construction, no catalog value. The end caps are two boxes from block_bottom to cap_top, cap_width wide and (L - L1)/2 long, centered on the rail axis, with the rail channel and the appearance ports cut; no chamfers, seals or screws. The channel and rail outline are unchanged since the earlier reading; the outline has its relief slots in the base, as pp.166 and 171 draw them."
 
 [[row]]
 id = 1616
-verdict = "corrected"
-note = "Approximate spacing, no catalog value. The text said 10 mm; the recipes and the checker use G + 5 mm. Text corrected."
+verdict = "agree"
+note = "Approximate spacing, no catalog value. The recipes space the blocks by block length + G + 5 mm, and the code reader reserves the same gap; the text says the same."
 
 [[row]]
 id = 1620
 verdict = "corrected"
-note = "p.166 and p.168: K1, K2, G, T, H2, H3 and block kg of all 30 models and rail kg/m agree with data/supplement.csv. K1 runs from the outer hole to the top port, K2 from the end of the steel body to the side screw, H2 to the fitting axis, H3 to the side screw axis, G from the end face. The text said T locates the underside slope; corrected to the side step."
+note = "p.166 and p.168 images: all 30 rows typed from the page and compared by script, no difference in K1, K2, G, T, H2, H3, block kg or rail kg/m. The note still said that the outer RGW bores pass through the sloped underside; they end at the pocket roof at T1 (rows 1605, 1622). Text corrected, no value changed."
 
 [[row]]
 id = 1621
+verdict = "agree"
+note = "p.166 end view, measured from the strokes. The base sides are 34.798 pt apart, 34.00 mm, and the head is as wide. W, H, H1, WR and HR of size 35 give the same scale, 1.0234 to 1.0235 pt/mm. All 20 points read again: largest difference from data/profile.csv 0.02 mm. The rail recipe divides these points by 34 and multiplies by the printed WR, so the base is WR wide in every size."
+
+[[row]]
+id = 1622
 verdict = "corrected"
-note = "p.166 end view, 0.5 pt strokes. The former data laid WR x HR on the outer edge of the block end seal, which made the base 0.893 WR wide. The WR extension lines end on the rail base sides, 34.799 pt apart, or 34.00 mm at the scale of size 35. The new data follows the strokes of the rail itself in that size: base and head 34 wide, waist 22.00 between w = 14.307 and 21.599. It lies within 0.194 mm of the strokes; the reading accuracy is 0.244 mm."
+note = "p.168, first independent reading. Side view: pocket 13.200 pt wide, 14.00 mm at 0.9428 pt/mm, centered on the hole; the M10 thread measures 10.00 mm, so the ratio is 1.40. End view: the inner end lies 6.600 pt, 7.00 mm or 0.7 M, past the hole axis; the pocket is open through the side face and the underside. The roof is the line T1 ends at. It is drawn at 12.0 mm where 13 is printed; the note now says so. No value changed."
+
+[[row]]
+id = 1623
+verdict = "agree"
+note = "p.171 table (6): all 56 cells (WR, HR, S, h, P, E, kg/m for eight sizes) agree with data/rails-bottom.csv; the printed pitch of S is the ISO coarse pitch in every row. End view: the tapped hole enters from the base, the face with the relief slots; h runs from the base to the end of the full thread; S is the thread. At 1.2856 pt/mm (HR 30.2; WR, P and E give the same) h measures 17.2, the major diameter 8.0 and the minor 6.8. The recipes cut a blind cylinder of diameter S and depth h from the base. The drawing also shows the tap drill running to 21.2 mm, then its point; neither is printed or modeled. The row note's two later corrections were read again against p.171 and the two rail tables: kg/m differs in seven sizes and is 2.76 in both at size 20, and the tap drill is named as left out. No value changed."
+
+[[row]]
+id = 1624
+verdict = "agree"
+note = "Not printed; measured again on the vectors. p.166 1.0235 pt/mm (W 70, H 55, L 124, L1 79) and p.168 0.9428 pt/mm (W 100, H 48, L 124, L1 79), both size 35. Cap width 69.4 in both top views (69.0 to 69.4 between the lines of the end views), against W 70 of RGH and W 100 of RGW. Cap top 47.2 above the rail base, 7.8 below the RGH top and 0.8 below the RGW top; underside level with the steel at H1. L, L1, K2, H - H2 and H - H3 are equal for RGH and RGW in every size. Ratios 69.4/70 and 47.2/48 confirmed; other sizes are scaled, as the row says."
 
 [[row]]
 id = 1699
-verdict = "corrected"
-note = "p.168 end view: slope run 11.748 pt, rise 11.749 pt, width 94.278 pt, so 45 degrees and 0.125 W agree. The former text and recipes also had a flat land at H-T1 along the body, which the drawing does not show; it is removed, and the citation of p.166, which shows no slope, with it. The height T1 is the roof of the local pockets, now row 1622."
+verdict = "agree"
+note = "p.168 end view: on the right the slope runs from (188.523, 379.415) to (200.271, 367.666) pt, 11.748 by 11.749 over a width of 94.278: 45 degrees and 0.1246 W. 0.125 W is within the stated 0.003 W. The side view shows the upper edge of the slope along the whole steel body and no flat land."

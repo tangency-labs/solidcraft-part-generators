@@ -51,6 +51,14 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "flange_h",
+        "expression": "42",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "square_w",
         "expression": "32",
         "unit": "mm"
@@ -105,10 +113,10 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": "outer_d",
-        "height": "length",
+        "diameter": "flange_h",
+        "height": "flange_t",
         "axis": "X",
-        "name": "Sleeve",
+        "name": "SquareFlangeCorners",
         "base": [
           0,
           0,
@@ -120,16 +128,76 @@
     {
       "command": "solid.box",
       "params": {
-        "length": "flange_t",
-        "width": "square_w",
-        "height": "square_w",
+        "length": "flange_t+2",
+        "width": "flange_h",
+        "height": "2*flange_h",
         "corner": [
-          0,
-          "-square_w/2",
-          "-square_w/2"
+          -1,
+          "square_w/2",
+          "-flange_h"
         ],
-        "operation": "add",
-        "name": "SquareFlange"
+        "operation": "cut",
+        "name": "FlangeFlat1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "flange_t+2",
+        "width": "flange_h",
+        "height": "2*flange_h",
+        "corner": [
+          -1,
+          "-square_w/2-flange_h",
+          "-flange_h"
+        ],
+        "operation": "cut",
+        "name": "FlangeFlat2"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "flange_t+2",
+        "width": "2*flange_h",
+        "height": "flange_h",
+        "corner": [
+          -1,
+          "-flange_h",
+          "square_w/2"
+        ],
+        "operation": "cut",
+        "name": "FlangeFlat3"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "flange_t+2",
+        "width": "2*flange_h",
+        "height": "flange_h",
+        "corner": [
+          -1,
+          "-flange_h",
+          "-square_w/2-flange_h"
+        ],
+        "operation": "cut",
+        "name": "FlangeFlat4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "outer_d",
+        "height": "length",
+        "axis": "X",
+        "name": "Sleeve",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "operation": "add"
       }
     },
     {
@@ -274,6 +342,7 @@
           "shaft_d",
           "outer_d",
           "length",
+          "flange_h",
           "square_w",
           "flange_t",
           "mounting_d",
@@ -297,7 +366,8 @@
           "param:counterbore_d": "4.5",
           "param:counterbore_depth": "2.1",
           "param:pitch_d": "13",
-          "param:square_w": "15"
+          "param:square_w": "15",
+          "param:flange_h": "19"
         }
       }
     },
@@ -314,7 +384,8 @@
           "param:counterbore_d": "4.5",
           "param:counterbore_depth": "2.1",
           "param:pitch_d": "14",
-          "param:square_w": "16"
+          "param:square_w": "16",
+          "param:flange_h": "20"
         }
       }
     },
@@ -331,7 +402,8 @@
           "param:counterbore_d": "6",
           "param:counterbore_depth": "3.1",
           "param:pitch_d": "17",
-          "param:square_w": "20"
+          "param:square_w": "20",
+          "param:flange_h": "25"
         }
       }
     },
@@ -348,7 +420,8 @@
           "param:counterbore_d": "6",
           "param:counterbore_depth": "3.1",
           "param:pitch_d": "20",
-          "param:square_w": "22"
+          "param:square_w": "22",
+          "param:flange_h": "28"
         }
       }
     },
@@ -365,7 +438,8 @@
           "param:counterbore_d": "6",
           "param:counterbore_depth": "3.1",
           "param:pitch_d": "24",
-          "param:square_w": "25"
+          "param:square_w": "25",
+          "param:flange_h": "32"
         }
       }
     },
@@ -382,7 +456,8 @@
           "param:counterbore_d": "7.5",
           "param:counterbore_depth": "4.1",
           "param:pitch_d": "29",
-          "param:square_w": "30"
+          "param:square_w": "30",
+          "param:flange_h": "40"
         }
       }
     },
@@ -399,7 +474,8 @@
           "param:counterbore_d": "7.5",
           "param:counterbore_depth": "4.1",
           "param:pitch_d": "32",
-          "param:square_w": "32"
+          "param:square_w": "32",
+          "param:flange_h": "42"
         }
       }
     },
@@ -416,7 +492,8 @@
           "param:counterbore_d": "7.5",
           "param:counterbore_depth": "4.1",
           "param:pitch_d": "33",
-          "param:square_w": "34"
+          "param:square_w": "34",
+          "param:flange_h": "43"
         }
       }
     },
@@ -433,7 +510,8 @@
           "param:counterbore_d": "7.5",
           "param:counterbore_depth": "4.1",
           "param:pitch_d": "38",
-          "param:square_w": "37"
+          "param:square_w": "37",
+          "param:flange_h": "48"
         }
       }
     },
@@ -450,7 +528,8 @@
           "param:counterbore_d": "9",
           "param:counterbore_depth": "5.1",
           "param:pitch_d": "43",
-          "param:square_w": "42"
+          "param:square_w": "42",
+          "param:flange_h": "54"
         }
       }
     },
@@ -467,7 +546,8 @@
           "param:counterbore_d": "9",
           "param:counterbore_depth": "5.1",
           "param:pitch_d": "51",
-          "param:square_w": "50"
+          "param:square_w": "50",
+          "param:flange_h": "62"
         }
       }
     },
@@ -484,7 +564,8 @@
           "param:counterbore_d": "11",
           "param:counterbore_depth": "6.1",
           "param:pitch_d": "60",
-          "param:square_w": "58"
+          "param:square_w": "58",
+          "param:flange_h": "74"
         }
       }
     },
@@ -501,7 +582,8 @@
           "param:counterbore_d": "11",
           "param:counterbore_depth": "6.1",
           "param:pitch_d": "67",
-          "param:square_w": "64"
+          "param:square_w": "64",
+          "param:flange_h": "82"
         }
       }
     },
@@ -518,7 +600,8 @@
           "param:counterbore_d": "14",
           "param:counterbore_depth": "8.1",
           "param:pitch_d": "78",
-          "param:square_w": "75"
+          "param:square_w": "75",
+          "param:flange_h": "96"
         }
       }
     },
@@ -535,7 +618,8 @@
           "param:counterbore_d": "14",
           "param:counterbore_depth": "8.1",
           "param:pitch_d": "98",
-          "param:square_w": "92"
+          "param:square_w": "92",
+          "param:flange_h": "116"
         }
       }
     }

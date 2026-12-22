@@ -140,7 +140,7 @@ accuracy, internal components and mass remain declared GAPs. Undimensioned
 edge rounds are omitted. The shared end-view proof compares the flange rim
 at X=0; it does not prove the axial profile or mounting-hole outlines.
 
-Single square flanges LHFS and SLHFS use the page 379 dimensions and a separate recipe. The four mounting holes lie on the printed pitch circle at 45 degrees to the flange edges. Undimensioned corner rounds are omitted; square flange overlays remain outstanding.
+Single square flanges LHFS and SLHFS use the page 379 dimensions and a separate recipe. The four mounting holes lie on the printed pitch circle at 45 degrees to the flange edges. The flange is W across its flats and its four corners are cut by the diameter H; the checker measures both. Undimensioned edge rounds are omitted; square flange overlays remain outstanding.
 
 Code ownership: unsuffixed `LMU<n>` and `LMUW<n>` codes are read by
 `misumi.lmu.linear-bushing`, so this generator's manifest and templates claim
@@ -153,3 +153,6 @@ Version 0.1.1: the grease suffix is one of the printed letters L, G or H (p.374)
 Version 0.1.2 corrects three cells after a re-read of every row against the catalog pages. Single dr 13 has B = 20.4 mm, not 22
 (p.375, one merged cell for dr 12 and 13), so its first groove lies 4.5 mm from the end, not 3.7. The flanged single dr 35 has
 outside diameter bands of 0/-0.022 mm untreated and 0/-0.030 mm treated, not 0/-0.019 and 0/-0.025 (p.379).
+
+Version 0.1.3 corrects the square flange (`LHFS`, `SLHFS`): its four corners are cut by the printed diameter H, as drawn on p.379.
+Before, it was a plain square W x W, 2.2 to 14.1 mm too large across the diagonal. No accepted code changed.

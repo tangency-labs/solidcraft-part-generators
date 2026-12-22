@@ -1,7 +1,7 @@
 """Replay measured RG parts and damage geometry evidence for every PASS row.
 
-The replies were recorded from version 0.1.1, before the rail and the RGW
-underside were corrected. known_failures lists the rows that report its shape.
+The replies were recorded from version 0.1.1, before the rail, the RGW
+underside and the end caps were corrected. known_failures lists the rows that report its shape.
 """
 import copy
 import json
@@ -147,6 +147,9 @@ class RGRealReplies(unittest.TestCase):
                 blocks = part.n_blocks if part.series == 'RGW' else 0
                 self.assertEqual((len(pockets), len(slopes)), (20*blocks, 2*blocks))
                 self.assertFalse(any(pockets+slopes))
+                # The end caps had the full W and H of the block.
+                caps = [ok for name, ok in rows.items() if ' end cap width' in name or ' end cap top ' in name]
+                self.assertEqual(caps, [False]*4*part.n_blocks)
 
 
 if __name__ == '__main__':

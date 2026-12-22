@@ -4,7 +4,7 @@
   {
    "id": "hiwin.ag.guideway",
    "name": "HIWIN AG angle linear guideway",
-   "version": "0.1.8",
+   "version": "0.1.9",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -47,13 +47,13 @@
     }
    ],
    "path": "vendors/hiwin/ag/guideway",
-   "level": "Checked",
-   "sources_hash": "sha256:5caea40d849942123e79d5196ccb7f6420bc987dc61ed3383654818cbb39e2ff"
+   "level": "Reviewed",
+   "sources_hash": "sha256:1c5d13a9664bcb980a7e3c1db6c1995cc5c13005ee02b218b7c53d129f75e24a"
   },
   {
    "id": "hiwin.crg.guideway",
    "name": "HIWIN CRG roller guideway: rail, block or rail with blocks",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -131,13 +131,13 @@
     }
    ],
    "path": "vendors/hiwin/crg/guideway",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:76b7bcfaa51344bc9883af9b680bd0d9e865b2e09f589bad7f5cf5f1a2fa89bc"
   },
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.1.1",
+   "version": "0.2.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -237,12 +237,12 @@
    ],
    "path": "vendors/hiwin/eg/guideway",
    "level": "Checked",
-   "sources_hash": "sha256:d6523d5768b52a9addb9800ebfbf90f85b74de6f1cbd4fb7b0f21a294fd46d84"
+   "sources_hash": "sha256:1bcadf99ac5345e200491650108acba5625dca4d5d30c3dae9ec6422b3a2f36b"
   },
   {
    "id": "hiwin.hg.guideway",
    "name": "HIWIN HG heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -342,13 +342,13 @@
     }
    ],
    "path": "vendors/hiwin/hg/guideway",
-   "level": "Checked",
-   "sources_hash": "sha256:86822976f34f0ec8388d0a6b517a1ddcedd35b7c9143707c5ea2d2be98bc5527"
+   "level": "Reviewed",
+   "sources_hash": "sha256:30c1aa2e21e02634f84eb76dfc71dd83b5821f3d9ba147346ff134669aa369cf"
   },
   {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
-   "version": "0.1.7",
+   "version": "0.1.8",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -400,8 +400,8 @@
     }
    ],
    "path": "vendors/hiwin/mg/rail-set",
-   "level": "Checked",
-   "sources_hash": "sha256:a626b072c75ad657bfa32adffdc7e65cf5b6d6ee76559a49c0f6a63cac8e0f45"
+   "level": "Reviewed",
+   "sources_hash": "sha256:52918e15896fa55588439abb0cc183b03d5d981a8fa2569558bc2f37b1337a18"
   },
   {
    "id": "hiwin.qe.guideway",
@@ -443,13 +443,13 @@
     }
    ],
    "path": "vendors/hiwin/qe/guideway",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:f965057a4df9cd8a089f6b8ae0aa2b80580b7f5ea99bbde1ed614ad423a4e49c"
   },
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.9",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -490,13 +490,13 @@
     }
    ],
    "path": "vendors/hiwin/qh/guideway",
-   "level": "Checked",
-   "sources_hash": "sha256:130b0f74524fdfa528bb9703100414a0569ec6a2baa5d531c0cc20c86ec55459"
+   "level": "Reviewed",
+   "sources_hash": "sha256:ffdf96c14a7a6779b9e09a30d5ce3317d008a3ab7157007cfbe46a03ed939916"
   },
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -549,13 +549,13 @@
     }
    ],
    "path": "vendors/hiwin/qw/guideway",
-   "level": "Checked",
-   "sources_hash": "sha256:0a7c594f9d7abcc6625cf7fb01f9ce4bc14756ec54a85cb790419c1ff5437d1c"
+   "level": "Reviewed",
+   "sources_hash": "sha256:0afdd145903f78c222ee641e1f5caa3e06f18e445d9c13be0775cbe26bf792ed"
   },
   {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.1.2",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -580,7 +580,7 @@
     "RGW",
     "RGR"
    ],
-   "valid_codes": 190,
+   "valid_codes": 207,
    "matches": [
     {
      "id": "rg-set",
@@ -601,7 +601,8 @@
       "RGW25CC1R640ZAP",
       "RGH65HA1R1270",
       "RGH25CA3R1000ZBPII",
-      "RGH25CA4R1021.5ZBSPIII+KK/E2+RC"
+      "RGH25CA4R1021.5ZBSPIII+KK/E2+RC",
+      "RGW35CC2T1000ZAP"
      ],
      "negative_examples": [
       "RGH20CA",
@@ -648,7 +649,8 @@
      "examples": [
       "RGR15R160",
       "RGR25R640",
-      "RGR65R1270"
+      "RGR65R1270",
+      "RGR25T640"
      ],
      "negative_examples": [
       "RGR15",
@@ -658,8 +660,8 @@
     }
    ],
    "path": "vendors/hiwin/rg/guideway",
-   "level": "Checked",
-   "sources_hash": "sha256:79bc95fb78778a385b19d48353d19753382246dfe4bc5441a63c7d5d228332c4"
+   "level": "Reviewed",
+   "sources_hash": "sha256:9496b9d1e0df01f94c2994dd34d3fe572dc38a2626a1144058a0c56d8b920dde"
   },
   {
    "id": "hiwin.we.guideway",
@@ -750,7 +752,7 @@
     }
    ],
    "path": "vendors/hiwin/we/guideway",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:651065d25430b9d9f4ee2d72dd090da7984419b8dddee8e56e66ae6c0e0ec619"
   },
   {
@@ -829,6 +831,148 @@
    "path": "vendors/ldo/mgn/rail-set",
    "level": "Reviewed",
    "sources_hash": "sha256:0126c43bb5ca3ba7705953e7f3aed17e1bed61c595d07c5a412757c5b3b02c98"
+  },
+  {
+   "id": "misumi.bgb.bearing-housing",
+   "name": "MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing with housing",
+    "Bearing housing",
+    "Bearing block",
+    "BGBK",
+    "BGBF",
+    "BGBW",
+    "BGBWF",
+    "BGBWT",
+    "BGLK",
+    "BGLF"
+   ],
+   "keywords": [
+    "bearing with housing",
+    "bearing holder",
+    "bearing block",
+    "housed bearing",
+    "pillow block",
+    "bottom mount",
+    "double bearing",
+    "L-shaped",
+    "6000ZZ"
+   ],
+   "prefixes": [
+    "BGBWB",
+    "BGBW",
+    "BGBWA",
+    "BGBWSA",
+    "BGBWS",
+    "BGBWFB",
+    "BGBWF",
+    "BGBWTB",
+    "BGBWT",
+    "BGBWTA",
+    "BGBKB",
+    "BGBK",
+    "BGBKA",
+    "BGBKSA",
+    "BGBKS",
+    "BGBFB",
+    "BGBF",
+    "BGBFA",
+    "BGBFSA",
+    "BGBFS",
+    "BGLKB",
+    "BGLK",
+    "BGLKA",
+    "BGLKSA",
+    "BGLKS",
+    "BGLFB",
+    "BGLF",
+    "BGLFA",
+    "BGLFSA",
+    "BGLFS"
+   ],
+   "valid_codes": 105,
+   "matches": [
+    {
+     "id": "block-single",
+     "generator": "block-single",
+     "pattern": "^(?P<type>BGB[KF](?:SA|S|A|B)?)(?P<bearing>\\d{3,4})(?P<seal>ZZ|VV|DD)-(?P<height>\\d{1,3})(?:-(?P<alteration>KKC|NA))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "bearing": "{bearing}",
+      "seal": "{seal}",
+      "height": "{height}",
+      "alteration": "{alteration}"
+     },
+     "examples": [
+      "BGBK6000VV-30",
+      "BGBFS6204ZZ-55",
+      "BGBF6000ZZ-40-KKC"
+     ],
+     "negative_examples": [
+      "BGBK6000ZZ",
+      "BGBW6000ZZ-25-30",
+      "BGBK6000-30"
+     ]
+    },
+    {
+     "id": "block-double",
+     "generator": "block-double",
+     "pattern": "^(?P<type>BGBW(?:FB|F|TB|TA|T|SA|S|A|B)?)(?P<bearing>\\d{3,4})(?P<seal>ZZ|VV|DD)-(?P<thickness>\\d{1,3})-(?P<height>\\d{1,3})(?:-(?P<alteration>KKC|NA))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "bearing": "{bearing}",
+      "seal": "{seal}",
+      "thickness": "{thickness}",
+      "height": "{height}",
+      "alteration": "{alteration}"
+     },
+     "examples": [
+      "BGBW6000ZZ-25-30",
+      "BGBWF6000ZZ-25-35-NA",
+      "BGBWT6206ZZ-100-80"
+     ],
+     "negative_examples": [
+      "BGBW6000ZZ-25",
+      "BGBK6000ZZ-30",
+      "BGBWFA6000ZZ-25-30"
+     ]
+    },
+    {
+     "id": "l-shape",
+     "generator": "l-shape",
+     "pattern": "^(?P<type>BGL[KF](?:SA|S|A|B)?)(?P<bearing>\\d{3,4})(?P<seal>ZZ|VV|DD)-(?P<height>\\d{1,3})(?:-(?P<alteration>KKC|NA))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "bearing": "{bearing}",
+      "seal": "{seal}",
+      "height": "{height}",
+      "alteration": "{alteration}"
+     },
+     "examples": [
+      "BGLK6000DD-30",
+      "BGLFA6904ZZ-45",
+      "BGLF6000ZZ-30-KKC"
+     ],
+     "negative_examples": [
+      "BGLK6000DD",
+      "BGBK6000DD-30",
+      "BGLK6000-30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bgb/bearing-housing",
+   "level": "Checked",
+   "sources_hash": "sha256:c9d8564c8846649203184220a89aa1556824f7beb3b9f42d1451a77a344cbaf2"
   },
   {
    "id": "misumi.brg.ball-bearing",
@@ -1081,7 +1225,7 @@
   {
    "id": "misumi.gpa.timing-pulley",
    "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1135,7 +1279,7 @@
    ],
    "path": "vendors/misumi/gpa/timing-pulley",
    "level": "Reviewed",
-   "sources_hash": "sha256:abf164cb3da38de24c0d4205ab5b7bb7adb5060ed4128c72e96d7ff9298e46bf"
+   "sources_hash": "sha256:905b0172b039d5ffa6f3ede550ce2d4a0ef572f22a2cdb67476c8438d531f536"
   },
   {
    "id": "misumi.hblcr.corner-bracket",
@@ -1193,7 +1337,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.1.7",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1238,12 +1382,12 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Checked",
-   "sources_hash": "sha256:f2643cb39fc8d04d453fea64ac451fe2c59c5a34de30ca79fbfb14de8f43682f"
+   "sources_hash": "sha256:65d63fa8ec4b52ae9d6f7f74e7125b5d11e7f46ef45938b02f8afd4f9034199b"
   },
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.20.0",
+   "version": "0.20.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1376,7 +1520,7 @@
     "KHFSY8",
     "EFSB6"
    ],
-   "valid_codes": 534,
+   "valid_codes": 542,
    "matches": [
     {
      "id": "hfs5-2020",
@@ -1968,7 +2112,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings (draft)",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2381,7 +2525,7 @@
   {
    "id": "misumi.scs.collar",
    "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
-   "version": "0.1.2",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2447,12 +2591,243 @@
    ],
    "path": "vendors/misumi/scs/collar",
    "level": "Checked",
-   "sources_hash": "sha256:6ba62c48a42a70010de396e73885e658f938c50d463cfcc7e67014b327d5e9da"
+   "sources_hash": "sha256:97cecb90436f865c2e524e20982e33f63b28274c5bde8b90c9ce9cc0df1577fb"
+  },
+  {
+   "id": "misumi.sfa.stepped-shaft",
+   "name": "MISUMI US stepped shafts and shafts with retaining ring grooves",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Stepped shaft",
+    "Linear shaft",
+    "Retaining ring groove",
+    "SFAG",
+    "SFAH",
+    "SFAR"
+   ],
+   "keywords": [
+    "shaft",
+    "linear motion",
+    "stepped",
+    "tapped",
+    "retaining ring",
+    "ring groove"
+   ],
+   "prefixes": [
+    "SFAH",
+    "SSFAH",
+    "PSFAH",
+    "PSSFAH",
+    "RSFAH",
+    "SFUH",
+    "SSFUH",
+    "PSFUH",
+    "PSSFUH",
+    "PSFGH",
+    "PSSFGH",
+    "SFAJ",
+    "SSFAJ",
+    "PSFAJ",
+    "PSSFAJ",
+    "RSFAJ",
+    "SFUJ",
+    "SSFUJ",
+    "PSFUJ",
+    "PSSFUJ",
+    "PSFGJ",
+    "PSSFGJ",
+    "VFAH",
+    "VSFAH",
+    "VPFAH",
+    "VPSFAH",
+    "VRAH",
+    "VSRAH",
+    "SFAG",
+    "SSFAG",
+    "PSFAG",
+    "PSSFAG",
+    "RSFAG",
+    "SFUG",
+    "SSFUG",
+    "PSFUG",
+    "PSSFUG",
+    "PSFGG",
+    "PSSFGG",
+    "SFAC",
+    "SSFAC",
+    "PSFAC",
+    "PSSFAC",
+    "RSFAC",
+    "SFCU",
+    "SSFCU",
+    "PSFCU",
+    "PSSFCU",
+    "PSCGC",
+    "PSSCGC",
+    "VFAG",
+    "VSFAG",
+    "VPFAG",
+    "VPSFAG",
+    "VRAG",
+    "VSRAG",
+    "SFAR",
+    "SSFAR",
+    "PSFAR",
+    "PSSFAR",
+    "RSFAR",
+    "SFUR",
+    "SSFUR",
+    "PSFUR",
+    "PSSFUR",
+    "PSFGR",
+    "PSSFGR",
+    "SFAA",
+    "SSFAA",
+    "PSFAA",
+    "PSSFAA",
+    "RSFAA",
+    "SFUE",
+    "SSFUE",
+    "PSFUE",
+    "PSSFUE",
+    "PSFGA",
+    "PSSFGA",
+    "SFNA",
+    "SSFNA",
+    "PSFNA",
+    "PSSFNA",
+    "RSFNA",
+    "SFEU",
+    "SSFEU",
+    "PSFEU",
+    "PSSFEU",
+    "PSNGA",
+    "PSSNGA",
+    "VFAA",
+    "VSFAA",
+    "VPFAA",
+    "VPSFAA",
+    "VRAA",
+    "VSRAA"
+   ],
+   "valid_codes": 194,
+   "matches": [
+    {
+     "id": "one-end-stepped-tapped",
+     "generator": "one-end-stepped",
+     "pattern": "^(?:PSSFAG|PSSFGG|PSSFUG|PSFAG|PSFGG|PSFUG|RSFAG|SSFAG|SSFUG|SFAG|SFUG)[0-9]+-[0-9]+(?:\\.[0-9]+)?-F[0-9]+-P[0-9]+-M[0-9]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFAG20-400-F25-P16-M10",
+      "SFAG30-400-F25-P16-M10-LKC"
+     ],
+     "negative_examples": [
+      "SFAG20-400",
+      "SFAC20-500-F25-P16"
+     ]
+    },
+    {
+     "id": "one-end-stepped",
+     "generator": "one-end-stepped",
+     "pattern": "^(?:PSSCGC|PSSFAC|PSSFCU|PSCGC|PSFAC|PSFCU|RSFAC|SSFAC|SSFCU|SFAC|SFCU)[0-9]+-[0-9]+(?:\\.[0-9]+)?-F[0-9]+-P[0-9]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFAC20-500-F25-P16"
+     ],
+     "negative_examples": [
+      "SFAC20-500-F25-P16-M10",
+      "SFAC20-500"
+     ]
+    },
+    {
+     "id": "both-ends-stepped-tapped",
+     "generator": "both-ends-stepped",
+     "pattern": "^(?:PSSFAH|PSSFGH|PSSFUH|PSFAH|PSFGH|PSFUH|RSFAH|SSFAH|SSFUH|SFAH|SFUH)[0-9]+-[0-9]+(?:\\.[0-9]+)?-F[0-9]+-P[0-9]+-M[0-9]+-T[0-9]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFAH20-400-F25-P16-M10-T20",
+      "SFAH20-400-F25-P16-M10-T20-LKC"
+     ],
+     "negative_examples": [
+      "SFAH20-400-F25-P16-M10"
+     ]
+    },
+    {
+     "id": "both-ends-stepped",
+     "generator": "both-ends-stepped",
+     "pattern": "^(?:PSSFAJ|PSSFGJ|PSSFUJ|PSFAJ|PSFGJ|PSFUJ|RSFAJ|SSFAJ|SSFUJ|SFAJ|SFUJ)[0-9]+-[0-9]+(?:\\.[0-9]+)?-F[0-9]+-P[0-9]+-T[0-9]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFAJ20-400-F25-P16-T20"
+     ],
+     "negative_examples": [
+      "SFAJ20-400-F25-P16"
+     ]
+    },
+    {
+     "id": "stepped-both-ends-tapped",
+     "generator": "stepped-tapped-end",
+     "pattern": "^(?:PSSFAA|PSSFGA|PSSFUE|PSFAA|PSFGA|PSFUE|RSFAA|SSFAA|SSFUE|SFAA|SFUE)[0-9]+-[0-9]+(?:\\.[0-9]+)?-F[0-9]+-P[0-9]+-M[0-9]+-N[0-9]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFAA20-400-F25-P16-M10-N10"
+     ],
+     "negative_examples": [
+      "SFAA20-400-F25-P16-M10"
+     ]
+    },
+    {
+     "id": "stepped-plain-end-tapped",
+     "generator": "stepped-tapped-end",
+     "pattern": "^(?:PSSFEU|PSSFNA|PSSNGA|PSFEU|PSFNA|PSNGA|RSFNA|SSFEU|SSFNA|SFEU|SFNA)[0-9]+-[0-9]+(?:\\.[0-9]+)?-F[0-9]+-P[0-9]+-N[0-9]+(?:-LKC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFNA20-400-F25-P15-N10"
+     ],
+     "negative_examples": [
+      "SFNA20-400-F25-P15"
+     ]
+    },
+    {
+     "id": "ring-groove",
+     "generator": "ring-groove",
+     "pattern": "^(?:PSSFAR|PSSFGR|PSSFUR|PSFAR|PSFGR|PSFUR|RSFAR|SSFAR|SSFUR|SFAR|SFUR)[0-9]+-[0-9]+(?:-NWC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SFAR20-300",
+      "SFAR20-300-NWC"
+     ],
+     "negative_examples": [
+      "SFAR20",
+      "SFAR20-300-LLC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfa/stepped-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:1ce1a2498bbc7cac0dc59f4ea675caff144e575c768982b93c34ba118aec10da"
   },
   {
    "id": "misumi.sfj.shaft",
    "name": "MISUMI US precision linear shafts",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2590,7 +2965,7 @@
     "E",
     "C"
    ],
-   "valid_codes": 196,
+   "valid_codes": 204,
    "matches": [
     {
      "id": "straight-shaft",
@@ -2785,7 +3160,7 @@
   {
    "id": "misumi.shf.shaft-holder",
    "name": "MISUMI shaft holders",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",

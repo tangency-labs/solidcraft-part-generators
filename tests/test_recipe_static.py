@@ -8,9 +8,7 @@ from runtime.recipe_static import check, check_entries, reader_keys
 
 class RecipeStatic(unittest.TestCase):
     def setUp(self):
-        scratch = Path(__file__).resolve().parents[1] / '.lane'
-        scratch.mkdir(exist_ok=True)
-        self.tmp = tempfile.TemporaryDirectory(dir=scratch)
+        self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.design = Path(self.tmp.name)
         (self.design / 'generator.toml').write_text('model = "part.sc"\n[entry]\nmodule = "generator.rhai"\n')
@@ -29,6 +27,11 @@ class RecipeStatic(unittest.TestCase):
         return check(self.design)
 
     def test_valid_recipe(self):
+        self.assertEqual(self.errors(), [])
+
+    def test_a_shape_revision_expression_is_valid(self):
+        self.commands.insert(1, self.cmd('parameters.add', name='shape_revision', expression='1', unit=''))
+        self.commands[2]['params']['length'] = 'if(ge(shape_revision, 2), size/2, size)'
         self.assertEqual(self.errors(), [])
 
     def test_activated_row_exists(self):

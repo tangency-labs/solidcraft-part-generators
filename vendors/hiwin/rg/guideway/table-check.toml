@@ -346,3 +346,34 @@ value_column = "Es"
 # The final parenthesis of the split Es row label falls inside the first value span.
 [table.rules."15"]
 strip_prefix = [")"]
+
+# Rail mounted from the bottom: S is printed with its coarse pitch, h is hT here.
+# The page sets the R of the WR and HR headers as a separate subscript, so they read W and H.
+[[table]]
+csv = "data/rails-bottom.csv"
+source = "S17"
+page = 171
+pdf_page = 174
+key_template = "RGR{size}T"
+row_pattern = "RGR\\d+T"
+key_header = "Model No."
+header_y = [467, 469]
+body_y = [310, 465]
+anchors = ["W", "H", "S", "h", "P", "E", "(kg/m)"]
+[table.header_bands]
+"Model No." = [484, 486]
+[table.columns]
+"WR" = "W"
+"HR" = "H"
+"S" = "S"
+"hT" = "h"
+"P" = "P"
+"Es" = "E"
+"rail_kg_m" = "(kg/m)"
+[table.rules."S"]
+coarse_pitch = true
+
+[[unchecked]]
+csv = "data/end-cap.csv"
+column = "value"
+reason = "Measured from the vector drawings; the catalog prints no end cap dimension."

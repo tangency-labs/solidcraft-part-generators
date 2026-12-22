@@ -8,7 +8,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
 
-**Declared source conflicts** (373 codes): the source's own printed values contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:
+**Declared source conflicts** (381 codes): the source's own printed values contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:
 
 - cross-section area vs published 1109 -- The section built from the drawing gives 1114.315 mm2; printed 1109 mm2; difference +5.315 mm2 (+0.48 %). This is not rounding of the printed figure. Over the section's 769.4 mm of boundary it equals a uniform offset of +0.0069 mm of every edge (+ outward), far below what the drawing's line width can resolve, so no value read off the drawing can reach the catalog figure. No back-solve; the shared-value sweeps (CONFLICT_SWEEP in src/proof.py) show no single shared value reaches it within its reading tolerance. (data/conflicts.csv)
 - cross-section area vs published 1147 -- the printed area 1147 mm2 (band 1143.6 to 1150.4) is not met: ours is 1155.20 mm2 (+8.20, +0.71 %; 4.75 above the band's upper edge, 7.70 above the printed rounding's 1147.5) with every printed dimension, the series values of data/series-common.csv and the cavity read from the vector outline of the drawing (it reproduces the drawn outline to 0.003 mm, both ways). The printed moments are met (+0.04 % and +0.48 %, inside the 1 % band) but the area sits on the same side of them: too much material. The only shared value that would close it is the series web: about 1.93 instead of the drawn 2.0 (1.95 gives 1151.41 here, 1.9 gives 1147.61), but 1.95 takes the 6060 to 966.79 (-0.43 %) and the 3060 to 589.79 (-0.37 %), both outside their bands, so no one value of the series fits every size and none is back-solved (RULING E). Declared, shown as CONFLICT (data/conflicts.csv)
@@ -283,7 +283,7 @@ Sources hash: `sha256:8e8914e05b841263f5c5fb7ca97ad328c5a9e00f62096ab67a29e5ba03
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 19974 of 19974 dimension rows match, over 534 codes.
+   - SolidCraft 0.69.1: 20299 of 20299 dimension rows match, over 542 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -300,6 +300,14 @@ Sources hash: `sha256:8e8914e05b841263f5c5fb7ca97ad328c5a9e00f62096ab67a29e5ba03
    | `KHFS5-2020-1000` | - | 27/27 + 1 conflict | `checks/0.69.1/KHFS5-2020-1000.txt` |
    | `KHFSB5-2020-4000` | - | 26/26 + 1 conflict | `checks/0.69.1/KHFSB5-2020-4000.txt` |
    | `KHFSY5-2020-4000` | - | 26/26 + 1 conflict | `checks/0.69.1/KHFSY5-2020-4000.txt` |
+   | `HFS5-2020-2100-TPW` | - | 30/30 + 1 conflict | `checks/0.69.1/HFS5-2020-2100-TPW.txt` |
+   | `HFS5-2020-4000-TPW` | - | 30/30 + 1 conflict | `checks/0.69.1/HFS5-2020-4000-TPW.txt` |
+   | `HFS6-3030-2100-RTP` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS6-3030-2100-RTP.txt` |
+   | `HFS8-4040-4000-LTP-RTP` | - | 30/30 + 4 conflicts | `checks/0.69.1/HFS8-4040-4000-LTP-RTP.txt` |
+   | `HFS5-4040-2100-TPW` | - | 43/43 + 4 conflicts | `checks/0.69.1/HFS5-4040-2100-TPW.txt` |
+   | `HFS6-606030-4000-TPW` | - | 49/49 + 1 conflict | `checks/0.69.1/HFS6-606030-4000-TPW.txt` |
+   | `EFS6-30300-2100-RTP` | - | 75/75 + 3 conflicts | `checks/0.69.1/EFS6-30300-2100-RTP.txt` |
+   | `HFS6-3030-4000-LTP` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS6-3030-4000-LTP.txt` |
    | `KCAF5-2020-4000` | - | 26/26 + 1 conflict | `checks/0.69.1/KCAF5-2020-4000.txt` |
    | `CAF5-2020-200-SC` | - | 27/27 + 1 conflict | `checks/0.69.1/CAF5-2020-200-SC.txt` |
    | `HFS5-2040-500` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS5-2040-500.txt` |

@@ -1,0 +1,65 @@
+id = "misumi.bgb.bearing-housing"
+name = "MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BGBK6000ZZ-30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Bearing with housing", "Bearing housing", "Bearing block", "BGBK", "BGBF", "BGBW", "BGBWF", "BGBWT", "BGLK", "BGLF"]
+keywords = ["bearing with housing", "bearing holder", "bearing block", "housed bearing", "pillow block", "bottom mount", "double bearing", "L-shaped", "6000ZZ"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "block-single"
+generator  = "block-single"
+pattern    = '^(?P<type>BGB[KF](?:SA|S|A|B)?)(?P<bearing>\d{3,4})(?P<seal>ZZ|VV|DD)-(?P<height>\d{1,3})(?:-(?P<alteration>KKC|NA))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", bearing = "{bearing}", seal = "{seal}", height = "{height}", alteration = "{alteration}" }
+examples          = ["BGBK6000VV-30", "BGBFS6204ZZ-55", "BGBF6000ZZ-40-KKC"]
+negative_examples = ["BGBK6000ZZ", "BGBW6000ZZ-25-30", "BGBK6000-30"]
+
+[[declares.matches]]
+id         = "block-double"
+generator  = "block-double"
+pattern    = '^(?P<type>BGBW(?:FB|F|TB|TA|T|SA|S|A|B)?)(?P<bearing>\d{3,4})(?P<seal>ZZ|VV|DD)-(?P<thickness>\d{1,3})-(?P<height>\d{1,3})(?:-(?P<alteration>KKC|NA))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", bearing = "{bearing}", seal = "{seal}", thickness = "{thickness}", height = "{height}", alteration = "{alteration}" }
+examples          = ["BGBW6000ZZ-25-30", "BGBWF6000ZZ-25-35-NA", "BGBWT6206ZZ-100-80"]
+negative_examples = ["BGBW6000ZZ-25", "BGBK6000ZZ-30", "BGBWFA6000ZZ-25-30"]
+
+[[declares.matches]]
+id         = "l-shape"
+generator  = "l-shape"
+pattern    = '^(?P<type>BGL[KF](?:SA|S|A|B)?)(?P<bearing>\d{3,4})(?P<seal>ZZ|VV|DD)-(?P<height>\d{1,3})(?:-(?P<alteration>KKC|NA))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", bearing = "{bearing}", seal = "{seal}", height = "{height}", alteration = "{alteration}" }
+examples          = ["BGLK6000DD-30", "BGLFA6904ZZ-45", "BGLF6000ZZ-30-KKC"]
+negative_examples = ["BGLK6000DD", "BGBK6000DD-30", "BGLK6000-30"]
+
+[inputs]
+part_type = { choices = ["BGBKB", "BGBK", "BGBKA", "BGBKSA", "BGBKS", "BGBFB", "BGBF", "BGBFA", "BGBFSA", "BGBFS", "BGBWB", "BGBW", "BGBWA", "BGBWSA", "BGBWS", "BGBWFB", "BGBWF", "BGBWTB", "BGBWT", "BGBWTA", "BGLKB", "BGLK", "BGLKA", "BGLKSA", "BGLKS", "BGLFB", "BGLF", "BGLFA", "BGLFSA", "BGLFS"] }
+bearing = { choices = ["623", "624", "605", "625", "606", "626", "608", "628", "6900", "6000", "6200", "6901", "6001", "6201", "6902", "6002", "6202", "6903", "6003", "6203", "6904", "6004", "6204", "6005", "6205", "6006", "6206"] }
+seal = { choices = ["ZZ", "VV", "DD"] }
+thickness = { min = 20, max = 100 }
+height = { min = 15, max = 80 }
+alteration = { choices = ["KKC", "NA"] }
+
+[guarantee]
+not_guaranteed = [
+  "Each bearing is one plain ring with the printed d, D and B (appearance, approximate): the balls, the cage, the shields or seals and the edge radii are not modeled. The seals ZZ, VV and DD have the same shape and differ in the part properties only.",
+  "The retaining ring of the BGBK, BGBF, BGLK and BGLF types is drawn without a dimension on the page: its thickness, its opening (drawn at the top), the depth it reaches into the housing and the matching groove are (appearance, approximate). The groove starts at the printed distance B from the seat face, and that is checked.",
+  "The tapped holes of the bottom mount types are plain holes at the nominal diameter M without a helix, as deep as the printed M x 1.5. The page draws the drill running on below the thread without a dimension; it is left out and the hole ends flat (appearance, approximate).",
+  "With the alteration NA the bearings and the retaining ring lie beside the housing on the shaft axis; where they lie is (appearance, approximate).",
+  "Printed tolerances (D H7, h +-0.02, B +0.1/0 or 0/-0.1, L +0.2/0), parallelism, concentricity, surface roughness and the bearing accuracy class are not modeled: the part has the nominal sizes.",
+  "Left out because the page is not clear: the alteration KCC (C2 chamfer; no drawing of the edges), KKC on the T and h configurable types BGBWTB, BGBWT and BGBWTA (printed for the h configurable type only), and two alterations on one code (printed as alternatives).",
+  "Material, surface treatment, bearing material and retaining ring material are stated in the part properties as printed and are not modeled. The page states that bearings with the rubber seals VV and DD are always steel, also in the stainless types."
+]

@@ -11,7 +11,7 @@ fn resolve(fields) {
     if grease != "NONE" { pn += grease; }
     let material = "52100 Bearing Steel";
     if typ == "SLHFS" { material = "440C Stainless Steel Equivalent"; }
-    let desc = "MISUMI US 2019 catalog p.379. Square flange with four counterbored mounting holes; internal components and undimensioned corner rounds omitted. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI US 2019 catalog p.379. Square flange with its corners cut by the diameter H and four counterbored mounting holes; internal components and undimensioned edge rounds omitted. Not made, endorsed or checked by MISUMI.";
     #{ configuration: key.to_string(), parameters: #{part_type: typ, size: size, grease: grease}, properties: #{part_number: pn, material: material, grease: grease, description: desc} }
 }
 fn fields(configuration, parameters) {

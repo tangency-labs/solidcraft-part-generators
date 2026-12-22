@@ -141,5 +141,5 @@ PASS      Rail h bore 14                           spec       8.5  got     8.500
 PASS      Rail h bore 15                           spec       8.5  got     8.5000  +-0.005  [S15 p.57 table (1) rail dimensions]
 PASS      Rail h bore 16                           spec       8.5  got     8.5000  +-0.005  [S15 p.57 table (1) rail dimensions]
 PASS      Rail h bore 17                           spec       8.5  got     8.5000  +-0.005  [S15 p.57 table (1) rail dimensions]
-GAP       Rail mass kg/m (model volume mm3 shown)  spec      2.08  got 255974.4832           [S15 p.57 table (1) rail dimensions Weight] DECLARED GAP: No cited material density is available; raceway material removal is not modeled. Envelope volume cannot establish catalog rail mass
+GAP       Rail mass kg/m (model volume mm3 shown)  spec      2.08  got 258083.4627           [S15 p.57 table (1) rail dimensions Weight] DECLARED GAP: No cited material density is available; raceway material removal is not modeled. Envelope volume cannot establish catalog rail mass
 142/142 passed, 1 declared gap (GAP rows: shown, not counted)

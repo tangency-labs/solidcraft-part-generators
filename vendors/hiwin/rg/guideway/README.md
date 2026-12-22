@@ -1,9 +1,11 @@
 # HIWIN RG roller type linear guideway
 
-`hiwin.rg.guideway` 0.1.2 builds catalog envelope models of RGR rails,
+`hiwin.rg.guideway` 0.2.0 builds catalog envelope models of RGR rails
+(mounted from the top, R, or from the bottom, T),
 RGH-CA/HA square blocks and RGW-CC/HC flange blocks, alone or on a rail.
-Source: HIWIN Linear Guideway G99TE24-2410 (2024), pp.152-168.
-Status: needs review. Not made, endorsed or checked by HIWIN.
+Source: HIWIN Linear Guideway G99TE24-2410 (2024), pp.152-171.
+Status: independent AI re-read of the rows of version 0.1.3, not reviewed by a person;
+the end caps and the bottom-mounted rail are new in 0.2.0 and need their own re-read. Not made, endorsed or checked by HIWIN.
 
 ## Coverage
 
@@ -22,11 +24,16 @@ and X only.
 option examples. Python tests exercise the full suffix grammar and computed
 lengths without building geometry.
 
+Bottom-mounted rails (RGR25T640, RGW35CC2T1000ZAP) have the thread S of depth h
+from the rail base (p.171), with the section, pitch and end distance of the
+top-mounted rail.
+
 ## Checks
 
 The independent checker reads catalog data and measures envelopes, nominal
 mounting bores, hole patterns, rail pitch, end distances and counterbores,
-plus printed port locations. Tests cover missing evidence and displaced or
+plus printed port locations, the width and height of both end caps, and the
+thread and depth of every bottom-mounted rail hole, measured from below. Tests cover missing evidence and displaced or
 incorrect dimensions. `checks/` holds the spec check of every code in
 `codes.txt` for each tested SolidCraft version.
 
@@ -39,7 +46,7 @@ lower bore diameter are not printed and remain GAPs; the wider lower bore is
 omitted. RGH p.166 labels all six blind holes 6-M×l; all six have the printed
 depth l.
 
-End-component transverse envelopes, grease fitting shapes, port diameters and
+End cap details, grease fitting shapes, port diameters and
 depths and the block spacing are appearance, approximate. Seals, roller
 block raceways and thread helices are not modeled.
 
@@ -53,6 +60,11 @@ have no printed dimension of their own and are measured there:
   their printed WR and HR, so their chamfers, waist and flanks are approximate.
 - RGW underside slope (`data/underside.csv`, p.168): 45 degrees, from the side
   face 0.125 W above H1 down to the underside at H1, to 0.003 W.
+- End caps (`data/end-cap.csv`, pp.166 and 168, to 0.3 mm): 69.4 mm wide, with
+  the top 47.2 mm above the rail base, in the RGH35 and in the RGW35 views. The
+  tables show one cap per size too: L, L1, K2, H - H2 and H - H3 are equal for
+  RGH and RGW. Other sizes take 0.9914 of the RGH width and 0.9833 of the RGW
+  height, so there the cap is approximate. Side and top ports lie on its faces.
 - RGW pockets (p.168): one below each of the four outer holes. The printed T1 is
   the roof. The pocket is 1.4 times the nominal thread diameter wide (to 0.027
   times it), round and coaxial with the hole at its inner end, and open through
@@ -68,7 +80,7 @@ drawings show it on one side only, about 0.005 W deep.
 
 ## Out of scope
 
-RGL, RGS and RGF body types and bottom-mounted T rails are refused. Stainless
+RGL, RGS and RGF body types are refused. Stainless
 codes, unsupported precision/preload combinations, unknown accessories and
 more than 4 blocks per rail are refused with catalog-specific rules.
 The special block or rail E has no printed dimensions and is refused. E2 and RC
@@ -82,7 +94,7 @@ step.
 
 `tests/fixtures/rg_real_replies.json` holds measurements of parts built from
 version 0.1.1, whose rail base was 0.893 WR wide and whose RGW underside had one
-flat land at H-T1 along the body. The tests keep them as evidence that the
+flat land at H-T1 along the body. Its end caps had the full W and H of the block. The tests keep them as evidence that the
 checker reports those shapes; they do not show the current recipes. Standalone N
 uses measured block outer sides and the centered printed WR datum; assemblies
 use both measured rail sides. Neither uses the offset channel walls. Center

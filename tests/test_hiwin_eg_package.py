@@ -20,8 +20,12 @@ class EgPackage(unittest.TestCase):
         rows = [c['params'] for c in commands if c['command'] == 'config.row'
                 and c['params']['name'].startswith('EGW15')]
         self.assertTrue(rows)
+        with (PACKAGE / 'data/egw.csv').open(newline='') as stream:
+            h2 = {row['size']: float(row['H2']) for row in csv.DictReader(stream)}
+        self.assertEqual(h2['15'], 5.5)                                     # both printed tables, pp.58 and 59
         for row in rows:
-            self.assertEqual(float(row['values']['param:grease_drop']), 7.5)
+            if 'param:grease_drop' in row['values']:
+                self.assertEqual(float(row['values']['param:grease_drop']), h2['15'])
 
     def test_valid_codes_are_never_refused_by_tables(self):
         valid = set()
@@ -100,7 +104,7 @@ class EgPackage(unittest.TestCase):
                         self.assertIn(prefix, ('param', 'suppress'))
                         self.assertIn(target, parameters if prefix == 'param' else features)
                 elif kind == 'config.activate':
-                    self.assertIn(params['name'], rows)
+                    self.assertIn(params['row'], rows)
                 elif kind == 'config.column':
                     target = params['target']
                     self.assertIn(target, parameters | features)
@@ -141,7 +145,7 @@ class EgPackage(unittest.TestCase):
             commands = json.loads(path.read_text())['commands']
             declared = {c['params']['name'] for c in commands
                         if c['command'] == 'parameters.add'}
-            units = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad'}
+            units = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad', 'if', 'ge'}       # and the two functions of a shape revision
             self.assertFalse(declared & units)
             for command in commands:
                 kind = command['command']

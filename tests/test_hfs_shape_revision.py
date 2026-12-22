@@ -69,7 +69,20 @@ class SavedParts(unittest.TestCase):
         self.cmds = rev.commands(DESIGN)
 
     def test_revision_1_is_the_released_recipe(self):
-        self.assertEqual(rev.digest(rev.released(self.cmds, LAST)), RELEASED)
+        """0.20.1 moved the start point of the right threads for every part (test_right_threads_start_beyond_half_of_every_length)."""
+        cmds = rev.released(self.cmds, LAST)
+        for c in cmds:
+            if c["command"] == "solid.thread" and c["params"]["name"].startswith("TapR"):
+                c["params"]["from"][0] -= 1100
+        self.assertEqual(rev.digest(cmds), RELEASED)
+
+    def test_right_threads_start_beyond_half_of_every_length(self):
+        """SolidCraft starts a thread at the bore end nearest to `from`. From 1000 mm, the right thread of a bar over 2000 mm went to its left end."""
+        for design in ("hfs-extrusion", "hfs-other-shapes"):
+            cmds = rev.commands(DESIGN.rsplit("/", 1)[0] + "/" + design)
+            starts = {c["params"]["from"][0] for c in cmds if c["command"] == "solid.thread" and c["params"]["name"].startswith("TapR")}
+            self.assertEqual(starts, {2100}, design)
+            self.assertEqual([c["params"]["expression"] for c in cmds if c["command"] == "parameters.add" and c["params"]["name"] == "length"], ["1000"])   # longer bases make SolidCraft refuse the 5050 profile
 
     def test_the_moved_5050_bores_have_exact_points(self):
         """SolidCraft 0.55.0 and 0.57.0 refuse the body when these arcs move to points rounded to seven decimals."""

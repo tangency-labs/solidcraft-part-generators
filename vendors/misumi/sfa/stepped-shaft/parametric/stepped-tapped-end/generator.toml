@@ -1,0 +1,109 @@
+format = "solidcraft-generator/2"
+id = "stepped-tapped-end"
+name = "MISUMI US shafts with one end stepped and the plain end tapped"
+license = "CC0-1.0"
+model = "stepped-tapped-end.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SFAA", "SSFAA", "PSFAA", "PSSFAA", "RSFAA", "SFUE", "SSFUE", "PSFUE", "PSSFUE", "PSFGA", "PSSFGA", "SFNA", "SSFNA", "PSFNA", "PSSFNA", "RSFNA", "SFEU", "SSFEU", "PSFEU", "PSSFEU", "PSNGA", "PSSNGA", "VFAA", "VSFAA", "VPFAA", "VPSFAA", "VRAA", "VSRAA"] }
+# Wider than the catalog on purpose: the code reader names the printed limit that a code breaks.
+size = { type = "int", min = 1, max = 999 }
+length = { type = "decimal", min = 0.1, max = 99999 }
+step_f = { type = "int", min = 0, max = 9999 }
+step_p = { type = "int", min = 0, max = 999 }
+thread_m = { type = "int", min = 0, max = 999 }
+thread_n = { type = "int", min = 0, max = 999 }
+# What follows L in a code that is not in the printed order.
+tail = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9.-]" }
+alts = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
+# A code with a missing hyphen: the digits up to the first hyphen, a tenth, and what follows. Read only to be refused.
+run = { type = "int", min = 1, max = 99999999 }
+tenth = { type = "int", min = 0, max = 9 }
+joined = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size}\-{length}\-F{step_f}\-P{step_p}[\-M{thread_m}]\-N{thread_n}[\-{alts}]'
+
+[[template]]
+pattern = '{part_type}{size}\-{length}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{run}[\.{tenth}][\-{joined}]'
+
+[rows."8"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."10"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."12"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."13"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."15"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."16"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."18"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."20"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."25"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."30"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."35"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."40"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
+
+[rows."50"]
+source = "S254"
+page = "2019 US p.254"
+status = "needs_review"
+note = "Threads are cosmetic on a drill-size bore; bore depth, chamfers and corner radii are not modeled as printed values"
