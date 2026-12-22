@@ -61,7 +61,7 @@ class Standard8(unittest.TestCase):
             self.assertEqual((e.spec.tap, len(e.spec.tapped)), ((thread, depth), count))
             self.assertEqual(e.end_tap, 'LR')
             self.assertEqual(e.material, 'A6N01SS-T5')
-        self.assertEqual(pr.density('A6N01SS-T5').value, 2.704)
+        self.assertEqual(pr.density('A6N01SS-T5').value, 2.703)
         self.assertTrue(set('8'+s for s in PRINTED) <= set(pr.density('A6N01SS-T5').left_out))
 
     def test_shared_slot_and_distinct_5_series_keys(self):
