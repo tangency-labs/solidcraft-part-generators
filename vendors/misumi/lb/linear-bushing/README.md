@@ -149,3 +149,7 @@ still parses the unsuffixed form for the offline tests.
 
 Version 0.1.1: the grease suffix is one of the printed letters L, G or H (p.374). SolidCraft took any letter or digit, so
 `LMUT60` was built as an LMUT6 and `LHFR12-N` as an LHFR12. A size a type is not printed in is refused with the checker's words.
+
+Version 0.1.2 corrects three cells after a re-read of every row against the catalog pages. Single dr 13 has B = 20.4 mm, not 22
+(p.375, one merged cell for dr 12 and 13), so its first groove lies 4.5 mm from the end, not 3.7. The flanged single dr 35 has
+outside diameter bands of 0/-0.022 mm untreated and 0/-0.030 mm treated, not 0/-0.019 and 0/-0.025 (p.379).
