@@ -70,6 +70,18 @@ class Refusals(unittest.TestCase):
         text = 'invalid parameters for `generator.insert`: `QWW35CC` is not a HIWIN CRG block ordering code'
         self.assertEqual(self.check({'command': 'generator.insert', 'error': text, 'step': 1}), {})   # as SolidCraft sends it
         self.assertEqual(self.check(text), {})
+        self.assertEqual(self.check({'error': 'invalid parameters for `generator.insert`: This design accepts assemblies only'}), {})
+
+    def test_a_code_nobody_took_is_named(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old, g = Path(tmp), Path('vendors/a/b/c')
+            for name in ('one', 'two'):
+                (old / g / 'parametric' / name).mkdir(parents=True)
+                (old / g / 'parametric' / name / 'generator.toml').touch()
+            one = g / 'parametric' / 'one'
+            work, results = [(one, ['A', 'B', 'C'])], {one: {'A': []}}
+            self.assertEqual(held.untaken(old, work, {g: {'one'}}, results, {'C': 1}), (['B'], ['C']))
+            self.assertEqual(held.untaken(old, work, {g: {'one', 'two'}}, results, {}), ([], ['B', 'C']))
 
     def test_any_other_error_stops(self):
         with self.assertRaises(SystemExit):
