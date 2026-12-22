@@ -67,7 +67,7 @@ def block_dims(kind: str, size: str, load: str, mount: str) -> dict:
 SET = re.compile(
     r"^EG(?P<kind>[HW])\s*(?P<size>\d{2})\s*(?P<load>[CS])\s*(?P<mount>[AB])\s*(?P<eblock>E)?\s*(?P<n>\d+)\s*"
     r"(?P<rm>[RUT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<preload>Z0|ZA|ZB)?\s*(?P<prec>SP|UP|[CHP])?\s*"
-    r"(?P<mat>M)?\s*(?P<rails>I{1,4})?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
+    r"(?P<mat>M)?\s*(?P<rails>[IVX]+)?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
 RAIL = re.compile(
     r"^EGR\s*(?P<size>\d{2})\s*(?P<rm>[RUT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<prec>[CHP])?\s*"
     r"(?P<mat>M)?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
@@ -95,6 +95,21 @@ class EgSet:
     block: dict | None
     rail: dict | None
     notes: list
+
+FIT_RULE = "the ordered blocks are longer than this rail: order fewer blocks or a longer rail (pp.45,57-59)"
+GAP_BEYOND_G = 5.0      # mm: the drawn gap between neighboring blocks is the fitting length G plus this, where the rail has room
+
+def block_step(kind: str, size: str, L: float, count: int, length: float) -> float:
+    """Distance between neighboring block centers. The gap holds a fitting (length G, pp.57-59) at a block end where the rail has
+    room, otherwise it is the room there is, down to touching. The fitting never decides whether a set fits: p.50 also allows the
+    other end or the side."""
+    room = length - count * L
+    if room < -1e-9:
+        raise CodeError(FIT_RULE)
+    gap = num((_EGH if kind == "H" else _EGW)[size]["G"]) + GAP_BEYOND_G
+    if count > 1:
+        gap = min(gap, max(room, 0.0) / (count - 1))
+    return L + gap
 
 def holes_for(length: float, P: float, Es: float, diameter: float) -> tuple[int, float]:
     """Symmetric Eq.2.2 placement, p.56; Es describes standard lengths only.
@@ -187,8 +202,7 @@ def parse(code: str) -> EgSet:
         nb = int(m["n"])
         if nb < 1:
             raise CodeError("a set has at least one block (the digit before R is the number of blocks per rail)")
-        if nb * b["L"] + (nb - 1) * BLOCK_GAP > length:
-            raise CodeError(f"{nb} blocks of {b['L']:g} mm with {BLOCK_GAP:g} mm gaps do not fit on a {length:g} mm rail")
+        block_step(m["kind"].upper(), size, b["L"], nb, length)
         if nb > 2:
             raise NotModelled("Recipe supports at most two blocks per rail; p.45 count is otherwise valid")
         notes = []
@@ -211,5 +225,3 @@ def parse(code: str) -> EgSet:
                      material=mat, options=_options(m["opt"]), block=b, rail=RAILS[size], notes=notes)
     raise CodeError(f"{code!r}: expected a set EG<H|W><size><C|S><A|B><n>R<length>[Z0|ZA|ZB][C|H|P], e.g. EGH20CA2R1000ZAH, "
                     "a rail EGR<size>R<length>, e.g. EGR25R1600, or a block EGW25CA")
-
-BLOCK_GAP = 10.0    # mm between neighboring blocks on one rail: an illustration choice, not a catalog value

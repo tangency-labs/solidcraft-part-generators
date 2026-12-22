@@ -16,6 +16,12 @@ fn known_suffix(suffix) {
     }
     false
 }
+// The suffix without a trailing rails-per-axis numeral (p.78 note 1).
+fn without_numeral(suffix) {
+    let size = suffix.len();
+    while size > 0 && "IVX".contains(suffix.sub_string(size - 1, 1)) { size -= 1; }
+    suffix.sub_string(0, size)
+}
 fn tnum(tbl, row, col) {
     let value = table(tbl, row, col);
     if value == () {
@@ -36,20 +42,24 @@ fn resolve(fields) {
     if count < 1 || count > 4 { refuse("invalid", "supported block count is one to four"); }
     let maximum = tnum("rails", size, "max_len");
     if length > maximum { refuse("invalid", "MGNR" + size + " max single length is " + maximum.to_int().to_string() + " mm"); }
+    if length < 30.0 { refuse("invalid", "p.79 table 2-4-1: the shortest MGN rail is 30 mm"); }
     let pitch = tnum("rails", size, "P");
     let end_min = tnum("rails", size, "Es");
     let holes = floor((length-2*end_min)/pitch)+1;
-    if holes < 1 { refuse("invalid", "p.85 rail must accommodate mounting holes"); }
     let end_dist = (length-(holes-1)*pitch)/2;
     // Code matching ignores case, but a text field keeps the case typed.
     let suffix = fields.suffix;
     let ordered = "";
     if suffix != () { suffix = suffix.to_upper(); ordered = suffix; }
     let standard_suffix = known_suffix(suffix);
-    if !standard_suffix && (suffix.starts_with("E") || suffix.ends_with("I")) {
+    let matched = !standard_suffix && known_suffix(without_numeral(suffix));
+    if !standard_suffix && (suffix.starts_with("E") || matched) {
         refuse("not_modelled", "p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol");
     }
     if !standard_suffix { refuse("invalid", "p.78 MGN set model-number grammar: unsupported suffix"); }
+    if material_suffixes("ZFH", ordered) || material_suffixes("ZFP", ordered) {
+        refuse("invalid", "p.81 table 2-4-6: light clearance ZF is offered with normal accuracy C only; order Z0 or Z1 for H and P");
+    }
     let bl = tnum("blocks", key, "L");
     if count*bl+(count-1)*10 > length { refuse("invalid", "blocks do not fit on rail (10 mm illustration spacing)"); }
     // Bolt caps come with the rail and have no model-number symbol: an insert option.

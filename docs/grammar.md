@@ -13,9 +13,9 @@ G99TE24-2410 (2024), printed page numbers.
 | size | 7, 9, 12, 15 | p.88 table 2-4-19 (1) |
 | block | C (standard), H (long) | p.78 |
 | blocks | 1 to 4, and they must fit on the rail with 10 mm between them (both are limits of this design) | p.78 |
-| length | whole mm; maximum 600, 1200, 2000, 2000 for sizes 7, 9, 12, 15 | p.85 table 2-4-15 |
+| length | whole mm; minimum 30; maximum 600, 1200, 2000, 2000 for sizes 7, 9, 12, 15 | p.79 table 2-4-1, p.85 table 2-4-15 |
 | preload | none, ZF, Z0, Z1 | p.78 |
-| precision | none, C, H, P | p.78 |
+| precision | none, C, H, P; H and P not with ZF | p.78, p.81 table 2-4-6 |
 | material | none, M, HC, NC | p.78 |
 
 Refused: special block or rail (`E`), any rails-per-axis symbol (a single rail has none), `+` accessories and MGW. Bolt

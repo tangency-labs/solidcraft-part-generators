@@ -1,6 +1,6 @@
 # HIWIN QE quiet low-profile guideway
 
-`hiwin.qe.guideway` 0.1.0 models blocks and assemblies of one through
+`hiwin.qe.guideway` 0.1.1 models blocks and assemblies of one through
 four blocks. Source: HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6,
 printed pages 108-118. Status: needs review. Not made, endorsed or checked by HIWIN.
 
@@ -11,8 +11,8 @@ A/B, short S and standard C loads, sizes 15/20/25/30/35. Assemblies use
 R mounting and lengths 100-4000 mm. Standalone EGR rails belong to
 `hiwin.eg.guideway`; p.108 prints EGR, with no QER ordering code. Stainless M applies
 only to size 15, with rails up to 2000 mm (p.56 note 4). Block preload is Z0/ZA and assembly preload also permits ZB;
-accuracy is C/H/P, with SP/UP for assemblies. Rail set suffixes II/III/IV
-are metadata. ZZ/DD/KK protection selects the printed envelope; RC is metadata.
+accuracy is C/H/P, with SP/UP for assemblies. Rail set suffixes (II, III,
+IV and up, p.108 note 1) are metadata. ZZ/DD/KK protection selects the printed envelope; RC is metadata.
 
 All five recipes use the same split-block construction: steel body, two end caps,
 two seals and a grease nipple. The steel retains nominal mounting bores and steps.
@@ -54,8 +54,10 @@ or absent. These limitations prevent a claim of full catalog conformity.
 ## Out of scope
 
 Special E geometry needs a customer drawing. Bottom mounting T has no dimension
-table in this chapter. More than four blocks per rail and overlapping block
-arrangements are refused. Unlisted sizes, square bottom mounting B, stainless
+table in this chapter. More than four blocks per rail is refused as
+not modeled. Each block is centered in an equal length of the rail, which
+must hold its maximum length (p.114); a set that does not fit is refused. The
+grease fitting refuses no set. Unlisted sizes, square bottom mounting B, stainless
 above size 15 and invalid ordering combinations are refused with the catalog rule.
 
 Cap ports follow pp.116–118: K1 locates top ports from the mounting row;

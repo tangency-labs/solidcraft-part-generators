@@ -20,6 +20,10 @@ class SharedRailLayout(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, 'touches or breaks out'):
                             qe.parse(code)
                         continue
+                    if float(qe.PROTECTION[f'QE{size}C:SS']['L_max']) > length/count:
+                        with self.assertRaisesRegex(ValueError, 'p.114: the ordered blocks .* do not fit'):
+                            qe.parse(code)
+                        continue
                     part = qe.parse(code)
                     self.assertEqual(qe.rail_layout(length, pitch, diameter), (holes, end))
                     self.assertGreater(end, 0)

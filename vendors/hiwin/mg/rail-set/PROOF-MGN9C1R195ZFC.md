@@ -1,20 +1,20 @@
-# Proof: MGN9C1R195ZFH
+# Proof: MGN9C1R195ZFC
 
-Generator `hiwin.mg.rail-set` 0.1.0, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/mg-set/, the way a user gets it.
+Generator `hiwin.mg.rail-set` 0.1.7, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/mg-set/, the way a user gets it.
 
 Source: HIWIN G99TE24-2410 printed p.88 table (1), end view.
 
 This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalog (it is never committed or uploaded):
 
 ```
-SC_CLI=<solidcraft-cli> tools/proof MGN9C1R195ZFH    # writes .proof/MGN9C1R195ZFH/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
+SC_CLI=<solidcraft-cli> tools/proof MGN9C1R195ZFC    # writes .proof/MGN9C1R195ZFC/proof.pdf (pip install -r requirements-proof.txt; a Chromium)
 ```
 
-**Verdict.** Everything else checked matches within its stated tolerance. Declared gaps (shown, not counted as matching): Block 1 mass kg (volume mm3 shown); rail mass kg/m (volume mm3 shown). Listed differences and gaps: 5.
+**Verdict.** NOT all matching: outline distance 0.756 mm from ours to source exceeds tolerance 0.191 mm. Declared gaps (shown, not counted as matching): Block 1 mass kg (volume mm3 shown); rail mass kg/m (volume mm3 shown). Listed differences and gaps: 5.
 
 ## Outline against the drawing
 
-Over 12261 points of the drawing's outline: max 0.024 mm to ours, 95 % within 0.020 mm, mean 0.0047 mm, leaving out 52 listed place(s); ours to the drawing: max 0.756 mm. The drawing's line is 0.19 mm wide; every point of it is held to half that from ours.
+Ours to source: max 0.756 mm. Catalog lines not modeled: max 0.024 mm (source to ours; 12261 samples). Leaving out 52 listed places; including them: 1.194 mm. Source to ours: 95 % within 0.020 mm, mean 0.0047 mm. The drawing's line is 0.19 mm wide; every point of ours must be within that width of the source.
 
 ## Dimension by dimension
 
@@ -184,8 +184,8 @@ Section of the inserted part: area 58.500 mm², Iu 206.0 mm⁴, Iv 394.9 mm⁴ (
 
 ## Pictures (ours only)
 
-![proof-mgn9c1r195zfh-section.png](shots/proof-mgn9c1r195zfh-section.png)
-![proof-mgn9c1r195zfh-part.png](shots/proof-mgn9c1r195zfh-part.png)
-![proof-mgn9c1r195zfh-end.png](shots/proof-mgn9c1r195zfh-end.png)
+![proof-mgn9c1r195zfc-section.png](shots/proof-mgn9c1r195zfc-section.png)
+![proof-mgn9c1r195zfc-part.png](shots/proof-mgn9c1r195zfc-part.png)
+![proof-mgn9c1r195zfc-end.png](shots/proof-mgn9c1r195zfc-end.png)
 
-`proof-mgn9c1r195zfh-section.png`: the end face of the inserted part from its exact edges. The others: SolidCraft's own renderer.
+`proof-mgn9c1r195zfc-section.png`: the end face of the inserted part from its exact edges. The others: SolidCraft's own renderer.

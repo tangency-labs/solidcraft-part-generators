@@ -31,11 +31,14 @@ for _r in read_csv(DATA / "rails.csv"):
 for _r in read_csv(DATA / "caps.csv"):
     CAP_SIZES[_r["size"]] = dict(D=num(_r["D"]), H=num(_r["H"]))
 
+MIN_LEN = 30.0      # p.79 table 2-4-1: MGN rail length 30 to 2000 mm
+ZF_RULE = "p.81 table 2-4-6: light clearance ZF is offered with normal accuracy C only; order Z0 or Z1 for H and P"
+
 # Model number (non-interchangeable set), p.78 example: "MGN 12 C E 2 R1600 E Z1 P M II + SS/U/EL+RC/-O"
 CODE = re.compile(
     r"^MGN\s*(?P<size>\d+)\s*(?P<block>[CH])\s*(?P<eblock>E)?\s*(?P<n_blocks>\d+)\s*R\s*(?P<length>\d+)"
     r"\s*(?P<erail>E)?\s*(?P<preload>ZF|Z0|Z1)?\s*(?P<precision>[CHP])?\s*(?P<material>M|HC|NC)?"
-    r"\s*(?P<rails>I{1,4})?\s*(?:\+\s*(?P<options>.*))?$", re.I)
+    r"\s*(?P<rails>[IVX]+)?\s*(?:\+\s*(?P<options>.*))?$", re.I)
 
 @dataclass
 class MgnSet:
@@ -85,9 +88,11 @@ def parse(code: str, caps: bool = False) -> MgnSet:
     L = float(m["length"])
     if L > rail["max_len"]:
         raise ValueError(f"MGNR{size} max single length is {rail['max_len']} mm")
+    if L < MIN_LEN:
+        raise ValueError("p.79 table 2-4-1: the shortest MGN rail is 30 mm")
+    if (m["preload"] or "").upper() == "ZF" and (m["precision"] or "").upper() in ("H", "P"):
+        raise ValueError(ZF_RULE)
     n, E = holes_for(L, rail["P"], rail["Es"])
-    if n < 1:
-        raise ValueError("p.85 rail must accommodate mounting holes")
     count = int(m["n_blocks"])
     block_length = BLOCKS[(size, block)]['L']
     if count*block_length+(count-1)*10 > L:
@@ -109,6 +114,6 @@ def parse(code: str, caps: bool = False) -> MgnSet:
 
 if __name__ == "__main__":
     import json, sys
-    for c in sys.argv[1:] or ["MGN12H2R500Z0C", "MGN 12 C E 2 R1600 E Z1 P M II + SS/U/EL+RC/-O", "MGN9C1R195ZFH"]:
+    for c in sys.argv[1:] or ["MGN12H2R500Z0C", "MGN 12 C E 2 R1600 E Z1 P M II + SS/U/EL+RC/-O", "MGN9C1R195ZFC"]:
         s = parse(c)
         print(json.dumps({k: v for k, v in asdict(s).items() if k not in ("block", "rail")}))
