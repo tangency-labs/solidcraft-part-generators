@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "005a1eab39d2d9f3613f10f4ecf815a7961462d1"
+commit = "680c1a89e64049dee630fa282c5b3e14d088a68f"
 sources_hash = "sha256:52918e15896fa55588439abb0cc183b03d5d981a8fa2569558bc2f37b1337a18"
-method = "Rendered printed pp.76, 78, 82, 85 and 88 of the pinned PDF and read every cited cell on the page images. Typed the MGN7 to MGN15 block and rail cells of p.88 and the p.85 rows from the images into a separate list and compared it by script with blocks.csv and rails.csv; read caps.csv against p.82 by eye. Judged from the drawings which feature each letter ends at. Measured the p.88 end views (MGN7/9/12 view at size 9, and MGN15) and the MGN15 nipple on the drawing. MGN7 and MGN12 have no end view to their own scale, so their profile rests on the printed cells. No model was built in this review."
+method = "Rendered printed pp.76, 78, 82, 85 and 88 of the pinned PDF and read every cited cell on the page images. Typed the MGN7 to MGN15 block and rail cells of p.88 and the p.85 rows from the images into a separate list and compared it by script with blocks.csv and rails.csv; read caps.csv against p.82 by eye. Judged from the drawings which feature each letter ends at. Measured the p.88 end views (MGN7/9/12 view at size 9, and MGN15) and the MGN15 nipple on the drawing. MGN7 and MGN12 have no end view to their own scale, so their profile rests on the printed cells. No model was built in this review. A second reading then wrote its own notes from pp.76, 78, 82, 85 and 88 before opening the data: the p.88 block and rail cells matched by script, the p.85 lengths and p.82 caps were read against the tables, and every config-row value matched the tables by script. The p.88 end views also draw a small notch in the rail base, which the model does not have."
 
 [[row]]
 id = 31
