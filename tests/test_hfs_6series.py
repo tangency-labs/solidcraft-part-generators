@@ -39,7 +39,7 @@ class SeriesValues(unittest.TestCase):
     def test_the_3030_has_its_own_printed_values(self):
         s = pr.P["3030"]
         self.assertEqual((s.corner_r, s.slot.mouth, s.slot.lip, s.slot.cavity, s.slot.depth, s.core), (2.0, 8.0, 2.0, 16.5, 9.0, 12.0))
-        self.assertEqual((s.slot.groove_d, s.slot.groove_w, s.groove_angle), (0.0, 0.0, 0))
+        self.assertEqual((s.slot.groove_d, s.slot.groove_w, s.groove_angle), (0.3, 1.0392304845, 120))      # 2019 US p.2723
         self.assertEqual(s.tap, ("M8", 24.0))
         self.assertEqual(pr.shared_mismatches(6), [])
         self.assertEqual(pr.shared_mismatches(5), [])
@@ -89,21 +89,23 @@ class Free(unittest.TestCase):
         self.assertEqual([(e.a, e.b) for e in el], [(270.0, 15.0), (0.0, 15.0), (90.0, 15.0), (180.0, 15.0)])
         self.assertTrue(all(len(e.slots) == 1 for e in el))
 
-    def test_the_section_meets_the_printed_table_without_a_back_solve_or_a_conflict(self):
+    def test_the_section_meets_the_printed_moments_and_misses_the_area_by_its_grooves(self):
         s = pr.P["3030"]
         area = pr.expected_area(s)
-        self.assertLess(abs(area / s.published_area - 1), 0.003)               # the checker's 0.3 % band
+        self.assertGreater(abs(area / s.published_area - 1), 0.003)            # the checker's 0.3 % band: 331.72 against 333
+        grooves = 4 * s.slot.groove_d * s.slot.groove_w / 2
+        self.assertLess(abs((area + grooves) / s.published_area - 1), 0.003)   # inside it without them
         for i in sorted(pr.expected_moments(s)):
             self.assertLess(abs(i / s.published_i[0] - 1), 0.01)                # the 1 % band
-        self.assertNotIn(("3030", "area"), pr.CONFLICTS)
+        self.assertIn(("3030", "area"), pr.CONFLICTS)
         self.assertNotIn(("3030", "moments"), pr.CONFLICTS)
         self.assertFalse(pr.moment_conflict("3030", "smaller"))
         self.assertFalse(pr.moment_conflict("3030", "larger"))
 
     def test_the_mass_follows_from_the_pooled_density(self):
         d = pr.density("A6N01SS-T5", "")
-        self.assertIn("3030", d.used)
-        self.assertEqual(d.value, 2.704)                                       # the pooled 2014 group, the S36 sizes included
+        self.assertIn("3030", d.left_out)                                      # its area is a declared conflict
+        self.assertEqual(d.value, 2.703)                                       # the pooled 2014 group, the S36 sizes included
         s = pr.P["3030"]
         self.assertLess(abs(pr.expected_area(s) * d.value / 1000 - s.published_mass), 0.05)    # half a unit of the printed 0.9
 
@@ -140,11 +142,11 @@ class Codes(unittest.TestCase):
             with self.subTest(type=t), self.assertRaises(ext.NotModelled):
                 ext.parse(f"{t}-3030-500")
 
-    def test_the_3030_part_text_says_what_is_drawn_and_that_there_is_no_groove(self):
+    def test_the_3030_part_text_says_what_is_drawn_and_where_the_groove_is_printed(self):
         d = ext.parse("HFS6-3030-500").description
-        self.assertIn("the slot floor is flat as drawn", d)
+        self.assertIn("this page's section drawing shows a flat floor", d)
         self.assertIn("23.2 center distance", d)
-        self.assertNotIn("center groove follows", d)
+        self.assertIn("center groove follows the printed depth 0.3 and 120 degree angle of the 2019 (US) p.2723", d)
         self.assertIn("center groove follows", ext.parse("HFS5-404020-500").description)       # the other shapes keep theirs
 
 
@@ -176,12 +178,12 @@ class CheckerAndProofHook(unittest.TestCase):
         props = self._props("3030")
         rows = {r["item"]: r for r in proof.dimensions("HFS6-3030-500", props, None)}
         for item in ("Slot mouth", "Slot cavity width", "Lip thickness", "Slot depth (face to floor)", "Bore diameter O6.8", "Core between opposite slot floors",
-                     "Corner holes O4.2: distance between centers", "Slot floor half width", "Slot-floor center groove depth (none)"):
+                     "Corner holes O4.2: distance between centers", "Slot floor half width", "Slot-floor center groove depth", "Slot-floor center groove width at the floor (from the printed 120 degrees)"):
             self.assertIn(item, rows)
         for r in rows.values():
             if r["printed"] is not None:
                 self.assertAlmostEqual(r["ours"], r["printed"], delta=r["tol"], msg=r["item"])
-        self.assertFalse([i for i in rows if "center groove width" in i])               # no groove rows on a flat floor
+        self.assertFalse([i for i in rows if "side groove" in i])                       # only the EFS form has them
         self.assertAlmostEqual(rows["Slot floor half width"]["ours"], 4.587, places=3)
         self.assertAlmostEqual(rows["Cavity wall end / 45 degree flank start (from the face)"]["ours"], 5.337, places=3)
 
@@ -194,12 +196,14 @@ class CheckerAndProofHook(unittest.TestCase):
         props = self._props("3030")
         notes = " ".join(proof.notes("HFS6-3030-500", props, None))
         self.assertIn("sources.toml row 7003", notes)
-        self.assertIn("flat", notes)
+        self.assertIn("2019 (US) p.2723 prints its depth (0.3) and its angle (120 degrees included)", notes)
+        self.assertIn("The 2014 section drawing shows a flat floor", notes)
         ind = proof.independent("HFS6-3030-500", props, {"spec_rows": []})
         self.assertEqual([r["published"] for r in ind], [333.0, 28300.0, 28300.0])
         for r in ind:
-            self.assertLess(abs(r["ours"] / r["published"] - 1) * 100, r["tol_pct"])
-            self.assertNotIn("conflict", r)
+            area = r["published"] == 333.0
+            self.assertEqual(abs(r["ours"] / r["published"] - 1) * 100 < r["tol_pct"], not area)
+            self.assertEqual("conflict" in r, area)
         self.assertEqual(proof.GROOVE_ROW["3030"], 7010)
 
     def test_the_drawing_is_the_3030_on_p571(self):

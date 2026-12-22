@@ -1193,7 +1193,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.1.7",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1238,12 +1238,12 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Checked",
-   "sources_hash": "sha256:f2643cb39fc8d04d453fea64ac451fe2c59c5a34de30ca79fbfb14de8f43682f"
+   "sources_hash": "sha256:65d63fa8ec4b52ae9d6f7f74e7125b5d11e7f46ef45938b02f8afd4f9034199b"
   },
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.19.1",
+   "version": "0.20.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1376,7 +1376,7 @@
     "KHFSY8",
     "EFSB6"
    ],
-   "valid_codes": 532,
+   "valid_codes": 534,
    "matches": [
     {
      "id": "hfs5-2020",
@@ -1716,13 +1716,13 @@
     }
    ],
    "path": "vendors/misumi/hfs/extrusion",
-   "level": "Checked",
-   "sources_hash": "sha256:86524f58570304361f7898c4444ee534480ba4abea36ea5d1a6d452acb4fb450"
+   "level": "Reviewed",
+   "sources_hash": "sha256:0f011064262773d39add10fa668b18a9be21cadd0da5b0b9757a2166a411efe9"
   },
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.5.1",
+   "version": "0.6.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1962,8 +1962,8 @@
     }
    ],
    "path": "vendors/misumi/hnt/nut",
-   "level": "Checked",
-   "sources_hash": "sha256:f738e186423640607eea3c27df469f85042fee95571951b89d072a6333fb7ac2"
+   "level": "Reviewed",
+   "sources_hash": "sha256:c4cdab55592fb29326df8f34403f97ef7f56070b39c110d193e2677f9cf5bcb0"
   },
   {
    "id": "misumi.lb.linear-bushing",

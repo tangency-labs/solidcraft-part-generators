@@ -2,6 +2,7 @@
 never from the design's tables. Faces are measured as the separation along their normal (hnta_check.plane_gap), through the
 entry module (src/check.py) so that the inserted body is found under its renamed name."""
 from runtime.check import Rows, hole_cylinders
+from . import shnte
 from .hnta_check import plane_gap
 
 
@@ -73,6 +74,11 @@ def evaluate_shnte(part, measurement, faces, gaps):
     rows.num('nominal thread hole M'+str(part.m), part.m, 2*hole['radius'] if hole else None, .005, src)
     for axis, expected in [(0, s['length']/2), (1, 0)]:
         rows.num('hole center '+str(axis), expected, hole['origin'][axis] if hole else None, .005, src+'; centered in drawing')
+    back = shnte.OUTLINE[(part.size, 'back_round')]
+    rounds = [h for h in hole_cylinders(faces) if abs(h['axis'][0]) > .999 and h['origin'][2] < s['thickness']/2]        # the two lower long edges
+    for side, sign in (('left', -1), ('right', 1)):
+        got = [h['radius'] for h in rounds if sign*h['origin'][1] > 0]
+        rows.num('back round, '+side, back, got[0] if len(got) == 1 else None, .005, src, 'measured from the drawing, not printed (data/shnte-outline.csv)')
     volume = bodies[0].get('volume_mm3') if bodies else None
     rows.gap('nut width '+format(s['width'], 'g')+' (fused into the stopper)', s['width'], volume, src,
              'The printed width is the plateau the stopper surrounds; the stopper fuses to it, so no face of that width is left to measure. No tuned value.')

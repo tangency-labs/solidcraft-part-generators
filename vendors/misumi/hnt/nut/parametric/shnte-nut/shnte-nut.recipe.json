@@ -102,8 +102,17 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "shape_revision",
+        "expression": "1",
+        "unit": "",
+        "comment": "The revision of the shape: 1 = as first released, what a part saved before this parameter keeps; 2 = back round of the 6 series 1.0 mm. The code reader passes the newest (README, \"Shape revisions\")"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "back_round",
-        "expression": "0.721477",
+        "expression": "if(ge(shape_revision, 2), 0.999716 mm, 0.721477 mm)",
         "unit": "mm",
         "comment": "Catalog or drawn-only value; see sources.toml"
       }
@@ -329,7 +338,7 @@
           "param:thread_d": "6",
           "param:bottom_half": "4.969775",
           "param:crest_z": "2.087652",
-          "param:back_round": "0.721477",
+          "param:back_round": "if(ge(shape_revision, 2), 0.999716 mm, 0.721477 mm)",
           "param:tip_round": "0.200404"
         }
       }
