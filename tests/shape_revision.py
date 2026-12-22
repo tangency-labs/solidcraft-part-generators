@@ -5,6 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 _IF = re.compile(r"if\(ge\(shape_revision, (\d+)\), (-?[0-9.]+(?:e-?\d+)?) mm, (-?[0-9.]+(?:e-?\d+)?) mm\)")
 
+_IF_ANY = re.compile(r"if\(ge\(shape_revision, (\d+)\), ([^,]+), ([^,]+)\)")            # expressions over other parameters, without a comma
+
 
 def commands(package):
     """The recipe of one design folder."""
@@ -16,6 +18,9 @@ def _value(v, revision):
         m = _IF.fullmatch(v)
         if m:
             return float(m.group(2 if revision >= int(m.group(1)) else 3))
+        m = _IF_ANY.fullmatch(v)
+        if m:
+            return m.group(2 if revision >= int(m.group(1)) else 3)
         assert "shape_revision" not in v or v == "shape_revision", f"unknown form of an expression over shape_revision: {v}"
         return v
     if isinstance(v, list):
@@ -36,10 +41,11 @@ def added(cmds, last_row):
     return cmds[i + 1:]
 
 
-def released(cmds, last_row):
-    """What a saved part gets: revision 1, without the parameter itself and without the commands added after the last released row."""
+def released(cmds, last_row, more=()):
+    """What a saved part gets: revision 1, without the parameter itself (and `more`, parameters only a later revision uses) and without the commands
+    added after the last released row."""
     n = len(cmds) - len(added(cmds, last_row))
-    return [c for c in at(cmds[:n], 1) if not (c["command"] == "parameters.add" and c["params"]["name"] == "shape_revision")]
+    return [c for c in at(cmds[:n], 1) if not (c["command"] == "parameters.add" and c["params"]["name"] in ("shape_revision", *more))]
 
 
 def digest(cmds):
