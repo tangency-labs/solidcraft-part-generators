@@ -1,7 +1,7 @@
-key,table,shape,prefix,hand,min_d,material,mass_column,page
-MTSPFR,compact,round,SPF,right,10,Brass,mass_round,836
-MTSPFL,compact,round,SPF,left,14,Brass,mass_round,836
-MTSPNR,compact,two_hole,SPN,right,14,Brass,mass_two_hole,836
-MTSQR,slotted,slotted,SQ,right,14,C6782,mass,836
-MTRFR,flanged,round,RF,right,10,Brass,mass,837
-MTXFR,fine,round,XF,right,16,Brass,mass,837
+key,table,shape,prefix,hand,min_d,material,mass_column,source,page,status
+MTSPFR,compact,round,SPF,right,10,Brass,mass_round,S1,836,published
+MTSPFL,compact,round,SPF,left,14,Brass,mass_round,S1,836,published
+MTSPNR,compact,two_hole,SPN,right,14,Brass,mass_two_hole,S1,836,published
+MTSQR,slotted,slotted,SQ,right,14,C6782,mass,S1,836,published
+MTRFR,flanged,round,RF,right,10,Brass,mass,S1,837,published
+MTXFR,fine,round,XF,right,16,Brass,mass,S1,837,published

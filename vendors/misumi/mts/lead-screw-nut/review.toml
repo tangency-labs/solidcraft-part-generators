@@ -3,7 +3,8 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "169bb5c187e8f4539a4fa519e67984381d4fb5fe"
-sources_hash = "sha256:1ec84fc90337c870406e4e6f698dc37788cbe168b03bc7033e8df3b7f9f37da6"
+# Hash renewed after source, page and status columns were added to data/ for the lint; no value changed, checked cell by cell.
+sources_hash = "sha256:3a56f18069bd02d8b5ae3f64d0afc8419e06c1f8fca5d9304f3807ee2265a181"
 method = "Rendered p.836-837 (sha256 equal to sources.toml), enlarged the drawings and tables and transcribed every row and letter before reading data/, the generator or the writer's text; slot end centers taken from the page vectors. Then compared data/ and codes.txt, read the parser, checker and recipe, and ran the tests, row-check and table-check --verify. No geometry was built."
 
 [[row]]

@@ -43,7 +43,7 @@ Data tables (every row cites a source id and page):
 - `data/slotted.csv`: 7 rows
 - `data/types.csv`: 6 rows
 
-Sources hash: `sha256:1ec84fc90337c870406e4e6f698dc37788cbe168b03bc7033e8df3b7f9f37da6` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:3a56f18069bd02d8b5ae3f64d0afc8419e06c1f8fca5d9304f3807ee2265a181` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -74,7 +74,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.mts.lead-screw-nut",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1ec84fc90337c870406e4e6f698dc37788cbe168b03bc7033e8df3b7f9f37da6"
+  "sources_hash": "sha256:3a56f18069bd02d8b5ae3f64d0afc8419e06c1f8fca5d9304f3807ee2265a181"
 }
 ```
 

@@ -1,8 +1,8 @@
-key,reason,near,page
-MTSER,tapped,,836
-MTBLR,anti_backlash,,837
-MTSFR,renamed,MTRFR,837
-MTSPNL,right_only,MTSPNR,836
-MTSQL,right_only,MTSQR,836
-MTRFL,right_only,MTRFR,837
-MTXFL,right_only,MTXFR,837
+key,reason,near,source,page,status
+MTSER,tapped,,S1,836,published
+MTBLR,anti_backlash,,S1,837,published
+MTSFR,renamed,MTRFR,S1,837,published
+MTSPNL,right_only,MTSPNR,S1,836,derived
+MTSQL,right_only,MTSQR,S1,836,derived
+MTRFL,right_only,MTRFR,S1,837,derived
+MTXFL,right_only,MTXFR,S1,837,derived
