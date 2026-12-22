@@ -102,8 +102,7 @@ fn resolve(fields) {
     params.tap_length = tap_length.to_string();
     params.dowel_d = num(table("sizes", size, "dowel_d")).to_string();
     params.dowel_depth = num(table("sizes", size, "dowel_depth")).to_string();
-    params.slit_extension = "0";
-    if size == "3" || size == "4" { params.slit_extension = "4"; }
+    params.slit_below_center = "0";     // the slit ends inside the bore
     let props = #{ part_number: code, material: table("types",typ,"material"), surface: table("types",typ,"finish"), description: "MISUMI 2019 US p.307. Clamp hardware omitted. https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf Not made, endorsed or checked by MISUMI." };
     #{ configuration: size.to_string(), parameters: params, properties: props }
 }

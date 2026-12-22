@@ -213,8 +213,8 @@ note = "p.307, SHST D5: column counterbore depth l reads 3.5."
 
 [[row]]
 id = 42
-verdict = "agree"
-note = "p.307, SHST D5: column C reads 1.5."
+verdict = "disagree"
+note = "p.307, SHST D5: column C reads 1.5. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 43
@@ -283,8 +283,8 @@ note = "p.307, SHST D6: column counterbore depth l reads 3.5."
 
 [[row]]
 id = 56
-verdict = "agree"
-note = "p.307, SHST D6: column C reads 1.5."
+verdict = "disagree"
+note = "p.307, SHST D6: column C reads 1.5. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 57
@@ -353,8 +353,8 @@ note = "p.307, SHST D8: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 70
-verdict = "agree"
-note = "p.307, SHST D8: column C reads 2."
+verdict = "disagree"
+note = "p.307, SHST D8: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 71
@@ -423,8 +423,8 @@ note = "p.307, SHST D10: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 84
-verdict = "agree"
-note = "p.307, SHST D10: column C reads 2."
+verdict = "disagree"
+note = "p.307, SHST D10: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 85
@@ -493,8 +493,8 @@ note = "p.307, SHST D12: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 98
-verdict = "agree"
-note = "p.307, SHST D12: column C reads 2."
+verdict = "disagree"
+note = "p.307, SHST D12: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 99
@@ -563,8 +563,8 @@ note = "p.307, SHST D13: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 112
-verdict = "agree"
-note = "p.307, SHST D13: column C reads 2."
+verdict = "disagree"
+note = "p.307, SHST D13: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 113
@@ -633,8 +633,8 @@ note = "p.307, SHST D15: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 126
-verdict = "agree"
-note = "p.307, SHST D15: column C reads 2."
+verdict = "disagree"
+note = "p.307, SHST D15: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 127
@@ -703,8 +703,8 @@ note = "p.307, SHST D16: column counterbore depth l reads 4.5."
 
 [[row]]
 id = 140
-verdict = "agree"
-note = "p.307, SHST D16: column C reads 2."
+verdict = "disagree"
+note = "p.307, SHST D16: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 141
@@ -773,8 +773,8 @@ note = "p.307, SHST D18: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 154
-verdict = "agree"
-note = "p.307, SHST D18: column C reads 2."
+verdict = "disagree"
+note = "p.307, SHST D18: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 155
@@ -843,8 +843,8 @@ note = "p.307, SHST D20: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 168
-verdict = "agree"
-note = "p.307, SHST D20: column C reads 2."
+verdict = "disagree"
+note = "p.307, SHST D20: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 169
@@ -913,8 +913,8 @@ note = "p.307, SHST D25: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 182
-verdict = "agree"
-note = "p.307, SHST D25: column C reads 2."
+verdict = "disagree"
+note = "p.307, SHST D25: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 183
@@ -983,8 +983,8 @@ note = "p.307, SHST D30: column counterbore depth l reads 9."
 
 [[row]]
 id = 196
-verdict = "agree"
-note = "p.307, SHST D30: column C reads 3."
+verdict = "disagree"
+note = "p.307, SHST D30: column C reads 3. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 197
@@ -1053,8 +1053,8 @@ note = "p.307, SHST D35: column counterbore depth l reads 9."
 
 [[row]]
 id = 210
-verdict = "agree"
-note = "p.307, SHST D35: column C reads 3."
+verdict = "disagree"
+note = "p.307, SHST D35: column C reads 3. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 211
@@ -1123,8 +1123,8 @@ note = "p.307, SHST D40: column counterbore depth l reads 9."
 
 [[row]]
 id = 224
-verdict = "agree"
-note = "p.307, SHST D40: column C reads 3."
+verdict = "disagree"
+note = "p.307, SHST D40: column C reads 3. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 225
@@ -1193,8 +1193,8 @@ note = "p.307, SHST D50: column counterbore depth l reads 13."
 
 [[row]]
 id = 238
-verdict = "agree"
-note = "p.307, SHST D50: column C reads 3."
+verdict = "disagree"
+note = "p.307, SHST D50: column C reads 3. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 256
@@ -1383,8 +1383,8 @@ note = "p.307, Wide SHST D8: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 293
-verdict = "agree"
-note = "p.307, Wide SHST D8: column C reads 2."
+verdict = "disagree"
+note = "p.307, Wide SHST D8: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 295
@@ -1483,8 +1483,8 @@ note = "p.307, Wide SHST D10: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 314
-verdict = "agree"
-note = "p.307, Wide SHST D10: column C reads 2."
+verdict = "disagree"
+note = "p.307, Wide SHST D10: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 316
@@ -1593,8 +1593,8 @@ note = "p.307, Wide SHST D12: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 337
-verdict = "agree"
-note = "p.307, Wide SHST D12: column C reads 2."
+verdict = "disagree"
+note = "p.307, Wide SHST D12: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 339
@@ -1703,8 +1703,8 @@ note = "p.307, Wide SHST D13: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 360
-verdict = "agree"
-note = "p.307, Wide SHST D13: column C reads 2."
+verdict = "disagree"
+note = "p.307, Wide SHST D13: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 362
@@ -1808,8 +1808,8 @@ note = "p.307, Wide SHST D15: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 382
-verdict = "agree"
-note = "p.307, Wide SHST D15: column C reads 2."
+verdict = "disagree"
+note = "p.307, Wide SHST D15: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 384
@@ -1913,8 +1913,8 @@ note = "p.307, Wide SHST D16: column counterbore depth l reads 6.5."
 
 [[row]]
 id = 404
-verdict = "agree"
-note = "p.307, Wide SHST D16: column C reads 2."
+verdict = "disagree"
+note = "p.307, Wide SHST D16: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 406
@@ -2018,8 +2018,8 @@ note = "p.307, Wide SHST D20: column counterbore depth l reads 9."
 
 [[row]]
 id = 426
-verdict = "agree"
-note = "p.307, Wide SHST D20: column C reads 2."
+verdict = "disagree"
+note = "p.307, Wide SHST D20: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 428
@@ -2123,8 +2123,8 @@ note = "p.307, Wide SHST D25: column counterbore depth l reads 9."
 
 [[row]]
 id = 448
-verdict = "agree"
-note = "p.307, Wide SHST D25: column C reads 2."
+verdict = "disagree"
+note = "p.307, Wide SHST D25: column C reads 2. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 450
@@ -2228,8 +2228,8 @@ note = "p.307, Wide SHST D30: column counterbore depth l reads 9."
 
 [[row]]
 id = 470
-verdict = "agree"
-note = "p.307, Wide SHST D30: column C reads 3."
+verdict = "disagree"
+note = "p.307, Wide SHST D30: column C reads 3. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 472
@@ -2328,8 +2328,8 @@ note = "p.307, Wide SHST D35: column counterbore depth l reads 9."
 
 [[row]]
 id = 491
-verdict = "agree"
-note = "p.307, Wide SHST D35: column C reads 3."
+verdict = "disagree"
+note = "p.307, Wide SHST D35: column C reads 3. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 493
@@ -2428,8 +2428,8 @@ note = "p.307, Wide SHST D40: column counterbore depth l reads 9."
 
 [[row]]
 id = 512
-verdict = "agree"
-note = "p.307, Wide SHST D40: column C reads 3."
+verdict = "disagree"
+note = "p.307, Wide SHST D40: column C reads 3. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 513
@@ -2528,8 +2528,8 @@ note = "p.307, Wide SHST D50: column counterbore depth l reads 13."
 
 [[row]]
 id = 532
-verdict = "agree"
-note = "p.307, Wide SHST D50: column C reads 3."
+verdict = "disagree"
+note = "p.307, Wide SHST D50: column C reads 3. The width is right, but the slit was cut to the bottom of the bore and left a notch there; the drawing shows it at the top only. Version 0.1.2 makes this correction; the row needs a new independent look."
 
 [[row]]
 id = 533
