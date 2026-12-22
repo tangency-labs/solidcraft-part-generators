@@ -1,0 +1,919 @@
+# Printed catalog cells only; coverage limits and findings are in LANE-NOTES.md.
+
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = ["3", "4", "5", "30", "35", "40", "50"]}
+key_template = "{key}"
+row_pattern = "\\d+"
+key_header = "D"
+region = [130, 150, 280, 440]
+header_y = [425, 427]
+body_y = [150, 420]
+key_x = [135, 145]
+columns = {l_min = "L", l_max = "L"}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+anchors = ["g6", "h5", "f8"]
+header_bands = {L = [437, 439], D = [437, 439]}
+
+[[table]]
+csv = "data/flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+key_template = "{key}"
+row_pattern = "\\d+"
+key_header = "D"
+region = [815, 489, 850, 565]
+header_y = [562, 564]
+body_y = [490, 560]
+columns = {width = "W"}
+anchors = ["˜"]
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "3"}
+key_template = "3Œ5"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "4"}
+key_template = "3Œ5"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "5"}
+key_template = "3Œ5"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "6"}
+key_template = "6Œ18"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "8"}
+key_template = "6Œ18"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "10"}
+key_template = "6Œ18"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "12"}
+key_template = "6Œ18"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "13"}
+key_template = "6Œ18"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "15"}
+key_template = "6Œ18"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "16"}
+key_template = "6Œ18"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "18"}
+key_template = "6Œ18"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "20"}
+key_template = "20Œ40"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "25"}
+key_template = "20Œ40"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "30"}
+key_template = "20Œ40"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "35"}
+key_template = "20Œ40"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "40"}
+key_template = "20Œ40"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/set-flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = "50"}
+key_template = "50"
+row_pattern = "3Œ5|6Œ18|20Œ40|50"
+key_header = "D"
+region = [800, 410, 845, 436]
+header_y = [434, 436]
+body_y = [410, 432]
+columns = {depth = "h"}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1248"
+page = 248
+pdf_page = 1
+row_filter = {key = "PG8"}
+key_template = "8"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 236.3]
+header_y = [226.10000000000002, 226.5]
+body_y = [58, 224.3]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [234.3, 235.3], D = [226.10000000000002, 226.5], "M (Coarse Threads)" = [231.3, 232.3]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {}, p_max = {}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1248"
+page = 248
+pdf_page = 1
+row_filter = {key = "PG10"}
+key_template = "10"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 236.3]
+header_y = [226.10000000000002, 226.5]
+body_y = [58, 224.3]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [234.3, 235.3], D = [226.10000000000002, 226.5], "M (Coarse Threads)" = [231.3, 232.3]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1248"
+page = 248
+pdf_page = 1
+row_filter = {key = "PG12"}
+key_template = "12"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 236.3]
+header_y = [226.10000000000002, 226.5]
+body_y = [58, 224.3]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [234.3, 235.3], D = [226.10000000000002, 226.5], "M (Coarse Threads)" = [231.3, 232.3]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1248"
+page = 248
+pdf_page = 1
+row_filter = {key = "PG13"}
+key_template = "13"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 236.3]
+header_y = [226.10000000000002, 226.5]
+body_y = [58, 224.3]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [234.3, 235.3], D = [226.10000000000002, 226.5], "M (Coarse Threads)" = [231.3, 232.3]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1248"
+page = 248
+pdf_page = 1
+row_filter = {key = "PG15"}
+key_template = "15"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 236.3]
+header_y = [226.10000000000002, 226.5]
+body_y = [58, 224.3]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [234.3, 235.3], D = [226.10000000000002, 226.5], "M (Coarse Threads)" = [231.3, 232.3]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1248"
+page = 248
+pdf_page = 1
+row_filter = {key = "PG16"}
+key_template = "16"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 236.3]
+header_y = [226.10000000000002, 226.5]
+body_y = [58, 224.3]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [234.3, 235.3], D = [226.10000000000002, 226.5], "M (Coarse Threads)" = [231.3, 232.3]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1248"
+page = 248
+pdf_page = 1
+row_filter = {key = "PG35"}
+key_template = "35"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 236.3]
+header_y = [226.10000000000002, 226.5]
+body_y = [58, 224.3]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [234.3, 235.3], D = [226.10000000000002, 226.5], "M (Coarse Threads)" = [231.3, 232.3]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1248"
+page = 248
+pdf_page = 1
+row_filter = {key = "PG40"}
+key_template = "40"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 236.3]
+header_y = [226.10000000000002, 226.5]
+body_y = [58, 224.3]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [234.3, 235.3], D = [226.10000000000002, 226.5], "M (Coarse Threads)" = [231.3, 232.3]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1248"
+page = 248
+pdf_page = 1
+row_filter = {key = "PG50"}
+key_template = "50"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 236.3]
+header_y = [226.10000000000002, 226.5]
+body_y = [58, 224.3]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [234.3, 235.3], D = [226.10000000000002, 226.5], "M (Coarse Threads)" = [231.3, 232.3]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1252"
+page = 252
+pdf_page = 1
+row_filter = {key = "PH8"}
+key_template = "8"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 229.7]
+header_y = [219.5, 219.89999999999998]
+body_y = [58, 217.7]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [227.7, 228.7], D = [219.5, 219.89999999999998], "M (Coarse Threads)" = [224.7, 225.7]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {}, p_max = {}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1252"
+page = 252
+pdf_page = 1
+row_filter = {key = "PH10"}
+key_template = "10"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 229.7]
+header_y = [219.5, 219.89999999999998]
+body_y = [58, 217.7]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [227.7, 228.7], D = [219.5, 219.89999999999998], "M (Coarse Threads)" = [224.7, 225.7]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1252"
+page = 252
+pdf_page = 1
+row_filter = {key = "PH12"}
+key_template = "12"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 229.7]
+header_y = [219.5, 219.89999999999998]
+body_y = [58, 217.7]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [227.7, 228.7], D = [219.5, 219.89999999999998], "M (Coarse Threads)" = [224.7, 225.7]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1252"
+page = 252
+pdf_page = 1
+row_filter = {key = "PH13"}
+key_template = "13"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 229.7]
+header_y = [219.5, 219.89999999999998]
+body_y = [58, 217.7]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [227.7, 228.7], D = [219.5, 219.89999999999998], "M (Coarse Threads)" = [224.7, 225.7]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1252"
+page = 252
+pdf_page = 1
+row_filter = {key = "PH15"}
+key_template = "15"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 229.7]
+header_y = [219.5, 219.89999999999998]
+body_y = [58, 217.7]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [227.7, 228.7], D = [219.5, 219.89999999999998], "M (Coarse Threads)" = [224.7, 225.7]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1252"
+page = 252
+pdf_page = 1
+row_filter = {key = "PH16"}
+key_template = "16"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 229.7]
+header_y = [219.5, 219.89999999999998]
+body_y = [58, 217.7]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [227.7, 228.7], D = [219.5, 219.89999999999998], "M (Coarse Threads)" = [224.7, 225.7]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1252"
+page = 252
+pdf_page = 1
+row_filter = {key = "PH35"}
+key_template = "35"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 229.7]
+header_y = [219.5, 219.89999999999998]
+body_y = [58, 217.7]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [227.7, 228.7], D = [219.5, 219.89999999999998], "M (Coarse Threads)" = [224.7, 225.7]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1252"
+page = 252
+pdf_page = 1
+row_filter = {key = "PH40"}
+key_template = "40"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 229.7]
+header_y = [219.5, 219.89999999999998]
+body_y = [58, 217.7]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [227.7, 228.7], D = [219.5, 219.89999999999998], "M (Coarse Threads)" = [224.7, 225.7]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/step.csv"
+source = "S1252"
+page = 252
+pdf_page = 1
+row_filter = {key = "PH50"}
+key_template = "50"
+row_pattern = "\\d+"
+key_header = "D"
+region = [155, 58, 495, 229.7]
+header_y = [219.5, 219.89999999999998]
+body_y = [58, 217.7]
+key_x = [158, 168]
+columns = {p_min = "P", p_max = "P", y_max = "(Y)"}
+header_bands = {"(Y)" = [227.7, 228.7], D = [219.5, 219.89999999999998], "M (Coarse Threads)" = [224.7, 225.7]}
+anchors = ["L", "W", "SC", "˜", "M (Coarse Threads)"]
+rules = {p_min = {range_part = "min"}, p_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ3"}
+key_template = "3"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ4"}
+key_template = "4"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ5"}
+key_template = "5"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ6"}
+key_template = "6"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ8"}
+key_template = "8"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ10"}
+key_template = "10"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ12"}
+key_template = "12"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ13"}
+key_template = "13"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ15"}
+key_template = "15"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ16"}
+key_template = "16"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ18"}
+key_template = "18"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ20"}
+key_template = "20"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ25"}
+key_template = "25"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/stock.csv"
+source = "S202"
+page = 202
+pdf_page = 1
+row_filter = {key = "RSFJ30"}
+key_template = "30"
+row_pattern = "\\d+"
+key_header = "D Tol. g6"
+region = [350, 200, 520, 440]
+header_y = [424, 426]
+body_y = [200, 420]
+key_x = [355, 370]
+columns = {l_min = "L", l_max = "L"}
+header_bands = {L = [433, 434]}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/tap.csv"
+source = "S1204"
+page = 204
+pdf_page = 1
+row_filter = {key = "T4"}
+key_template = "4"
+row_pattern = "\\d+"
+key_header = "D"
+region = [195, 58, 270, 226.5]
+header_y = [216.3, 216.7]
+header_bands = {D = [216.3, 216.7], L = [223.5, 224.5]}
+body_y = [58, 214.5]
+key_x = [195, 210]
+columns = {l_min = "L", l_max = "L"}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/tap.csv"
+source = "S1204"
+page = 204
+pdf_page = 1
+row_filter = {key = "T5"}
+key_template = "5"
+row_pattern = "\\d+"
+key_header = "D"
+region = [195, 58, 270, 226.5]
+header_y = [216.3, 216.7]
+header_bands = {D = [216.3, 216.7], L = [223.5, 224.5]}
+body_y = [58, 214.5]
+key_x = [195, 210]
+columns = {l_min = "L", l_max = "L"}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/tap.csv"
+source = "S1208"
+page = 208
+pdf_page = 1
+row_filter = {key = "W4"}
+key_template = "4"
+row_pattern = "\\d+"
+key_header = "D"
+region = [195, 58, 270, 219.5]
+header_y = [209.3, 209.7]
+header_bands = {D = [209.3, 209.7], L = [216.5, 217.5]}
+body_y = [58, 207.5]
+key_x = [195, 210]
+columns = {l_min = "L", l_max = "L"}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/tap.csv"
+source = "S1208"
+page = 208
+pdf_page = 1
+row_filter = {key = "W5"}
+key_template = "5"
+row_pattern = "\\d+"
+key_header = "D"
+region = [195, 58, 270, 219.5]
+header_y = [209.3, 209.7]
+header_bands = {D = [209.3, 209.7], L = [216.5, 217.5]}
+body_y = [58, 207.5]
+key_x = [195, 210]
+columns = {l_min = "L", l_max = "L"}
+rules = {l_min = {range_part = "min"}, l_max = {range_part = "max"}}
+
+[[table]]
+csv = "data/flats.csv"
+source = "S203"
+page = 203
+pdf_page = 1
+row_filter = {key = ["6", "8", "10", "12", "13", "15", "16", "30", "35", "40", "50"]}
+key_template = "{key}"
+row_pattern = "6|8|10|12|13|15|16|30|35|40|50"
+key_header = "D"
+region = [815, 489, 850, 565]
+header_y = [562, 564]
+body_y = [490, 560]
+columns = {flat_length = "˜"}
+anchors = ["W"]
+merged_columns = ["flat_length"]
+shared_distance = 40

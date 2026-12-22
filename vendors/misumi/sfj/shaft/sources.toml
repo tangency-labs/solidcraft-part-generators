@@ -1,0 +1,6071 @@
+[meta]
+clean_room = "Supplied MISUMI US catalog pages only; no CAD or web access. Workbench used only to identify variant families."
+edition_note = "2019 US replaces ASEAN Economy codes."
+
+[[source]]
+id = "S202"
+sha256 = "9fbd0f759753a0f1ef32aedc99d8b991e14bef699214b1e76bf667cfe8e044b1"
+catalogue = "MISUMI FA 2019 US straight precision linear shafts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf"
+pages = "202"
+
+[[source]]
+id = "S203"
+sha256 = "9fbd0f759753a0f1ef32aedc99d8b991e14bef699214b1e76bf667cfe8e044b1"
+catalogue = "MISUMI FA 2019 US straight shaft alterations"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf"
+pages = "203"
+
+[[source]]
+id = "S204"
+catalogue = "MISUMI US ordering-code resolution supplied with the task; availability only, not dimensions"
+url = "https://us.misumi-ec.com/"
+pages = "Ordering-code lookup checked 2026-12-11"
+
+[[dimension]]
+id = 1
+item = "D3 l_min"
+value = "10"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "D3 l_max"
+value = "400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 3
+item = "D3 g6_upper"
+value = "-0.002"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 4
+item = "D3 g6_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 5
+item = "D3 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 6
+item = "D3 h5_lower"
+value = "-0.004"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 7
+item = "D3 c_max"
+value = "0.2"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 8
+item = "D4 l_min"
+value = "10"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 9
+item = "D4 l_max"
+value = "400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 10
+item = "D4 g6_upper"
+value = "-0.004"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 11
+item = "D4 g6_lower"
+value = "-0.012"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 12
+item = "D4 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 13
+item = "D4 h5_lower"
+value = "-0.005"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 14
+item = "D4 c_max"
+value = "0.2"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 15
+item = "D5 l_min"
+value = "10"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 16
+item = "D5 l_max"
+value = "400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 17
+item = "D5 g6_upper"
+value = "-0.004"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 18
+item = "D5 g6_lower"
+value = "-0.012"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 19
+item = "D5 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 20
+item = "D5 h5_lower"
+value = "-0.005"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 21
+item = "D5 c_max"
+value = "0.2"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 22
+item = "D6 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 23
+item = "D6 l_max"
+value = "900"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 24
+item = "D6 g6_upper"
+value = "-0.004"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 25
+item = "D6 g6_lower"
+value = "-0.012"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 26
+item = "D6 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 27
+item = "D6 h5_lower"
+value = "-0.005"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 28
+item = "D6 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 29
+item = "D8 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 30
+item = "D8 l_max"
+value = "1100"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 31
+item = "D8 g6_upper"
+value = "-0.005"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 32
+item = "D8 g6_lower"
+value = "-0.014"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 33
+item = "D8 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 34
+item = "D8 h5_lower"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 35
+item = "D8 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 36
+item = "D10 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 37
+item = "D10 l_max"
+value = "1200"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 38
+item = "D10 g6_upper"
+value = "-0.005"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 39
+item = "D10 g6_lower"
+value = "-0.014"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 40
+item = "D10 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 41
+item = "D10 h5_lower"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 42
+item = "D10 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 43
+item = "D12 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 44
+item = "D12 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 45
+item = "D12 g6_upper"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 46
+item = "D12 g6_lower"
+value = "-0.017"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 47
+item = "D12 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 48
+item = "D12 h5_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 49
+item = "D12 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 50
+item = "D13 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 51
+item = "D13 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 52
+item = "D13 g6_upper"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 53
+item = "D13 g6_lower"
+value = "-0.017"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 54
+item = "D13 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 55
+item = "D13 h5_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 56
+item = "D13 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 57
+item = "D15 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 58
+item = "D15 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 59
+item = "D15 g6_upper"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 60
+item = "D15 g6_lower"
+value = "-0.017"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 61
+item = "D15 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 62
+item = "D15 h5_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 63
+item = "D15 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 64
+item = "D16 l_min"
+value = "30"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 65
+item = "D16 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 66
+item = "D16 g6_upper"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 67
+item = "D16 g6_lower"
+value = "-0.017"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 68
+item = "D16 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 69
+item = "D16 h5_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 70
+item = "D16 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 71
+item = "D18 l_min"
+value = "30"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 72
+item = "D18 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 73
+item = "D18 g6_upper"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 74
+item = "D18 g6_lower"
+value = "-0.017"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 75
+item = "D18 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 76
+item = "D18 h5_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 77
+item = "D18 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 78
+item = "D20 l_min"
+value = "30"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 79
+item = "D20 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 80
+item = "D20 g6_upper"
+value = "-0.007"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 81
+item = "D20 g6_lower"
+value = "-0.02"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 82
+item = "D20 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 83
+item = "D20 h5_lower"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 84
+item = "D20 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 85
+item = "D25 l_min"
+value = "35"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 86
+item = "D25 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 87
+item = "D25 g6_upper"
+value = "-0.007"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 88
+item = "D25 g6_lower"
+value = "-0.02"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 89
+item = "D25 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 90
+item = "D25 h5_lower"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 91
+item = "D25 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 92
+item = "D30 l_min"
+value = "35"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 93
+item = "D30 l_max"
+value = "1500"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 94
+item = "D30 g6_upper"
+value = "-0.007"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 95
+item = "D30 g6_lower"
+value = "-0.02"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 96
+item = "D30 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 97
+item = "D30 h5_lower"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 98
+item = "D30 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 99
+item = "D35 l_min"
+value = "35"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 100
+item = "D35 l_max"
+value = "1500"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 101
+item = "D35 g6_upper"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 102
+item = "D35 g6_lower"
+value = "-0.025"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 103
+item = "D35 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 104
+item = "D35 h5_lower"
+value = "-0.011"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 105
+item = "D35 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 106
+item = "D40 l_min"
+value = "50"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 107
+item = "D40 l_max"
+value = "1500"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 108
+item = "D40 g6_upper"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 109
+item = "D40 g6_lower"
+value = "-0.025"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 110
+item = "D40 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 111
+item = "D40 h5_lower"
+value = "-0.011"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 112
+item = "D40 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 113
+item = "D50 l_min"
+value = "65"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 114
+item = "D50 l_max"
+value = "1500"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 115
+item = "D50 g6_upper"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 116
+item = "D50 g6_lower"
+value = "-0.025"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 117
+item = "D50 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 118
+item = "D50 h5_lower"
+value = "-0.011"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 119
+item = "D50 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 120
+item = "LKC increment and length tolerance"
+value = "0.1 mm increment; ±0.03 below 200; ±0.05 below 500; ±0.1 otherwise"
+source = ["S203"]
+page = "203, LKC alteration table"
+status = "published"
+
+[[dimension]]
+id = 121
+item = "RSFJ3 l_min"
+value = "10"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 122
+item = "RSFJ3 l_max"
+value = "400"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 123
+item = "RSFJ4 l_min"
+value = "10"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 124
+item = "RSFJ4 l_max"
+value = "400"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 125
+item = "RSFJ5 l_min"
+value = "10"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 126
+item = "RSFJ5 l_max"
+value = "400"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 127
+item = "RSFJ6 l_min"
+value = "20"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 128
+item = "RSFJ6 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 129
+item = "RSFJ8 l_min"
+value = "20"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 130
+item = "RSFJ8 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 131
+item = "RSFJ10 l_min"
+value = "20"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 132
+item = "RSFJ10 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 133
+item = "RSFJ12 l_min"
+value = "20"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 134
+item = "RSFJ12 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 135
+item = "RSFJ13 l_min"
+value = "25"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 136
+item = "RSFJ13 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 137
+item = "RSFJ15 l_min"
+value = "25"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 138
+item = "RSFJ15 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 139
+item = "RSFJ16 l_min"
+value = "30"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 140
+item = "RSFJ16 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 141
+item = "RSFJ18 l_min"
+value = "30"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 142
+item = "RSFJ18 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 143
+item = "RSFJ20 l_min"
+value = "30"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 144
+item = "RSFJ20 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 145
+item = "RSFJ25 l_min"
+value = "35"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 146
+item = "RSFJ25 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 147
+item = "RSFJ30 l_min"
+value = "35"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 148
+item = "RSFJ30 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 149
+item = "ZSFJ10 l_min"
+value = "100"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 150
+item = "ZSFJ10 l_max"
+value = "100"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 151
+item = "ZSFJ10 fixed_lengths"
+value = "100"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 152
+item = "ZSFJ12 l_min"
+value = "100"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 153
+item = "ZSFJ12 l_max"
+value = "300"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 154
+item = "ZSFJ12 fixed_lengths"
+value = "100|300"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 155
+item = "ZSFJ20 l_min"
+value = "200"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 156
+item = "ZSFJ20 l_max"
+value = "300"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 157
+item = "ZSFJ20 fixed_lengths"
+value = "200|300"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 158
+item = "D6 SC wrench width W"
+value = "5"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 159
+item = "D6 SC axial length l1"
+value = "8"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 160
+item = "D8 SC wrench width W"
+value = "7"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 161
+item = "D8 SC axial length l1"
+value = "8"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 162
+item = "D10 SC wrench width W"
+value = "8"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 163
+item = "D10 SC axial length l1"
+value = "8"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 164
+item = "D12 SC wrench width W"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 165
+item = "D12 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 166
+item = "D13 SC wrench width W"
+value = "11"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 167
+item = "D13 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 168
+item = "D15 SC wrench width W"
+value = "13"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 169
+item = "D15 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 170
+item = "D16 SC wrench width W"
+value = "14"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 171
+item = "D16 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 172
+item = "D18 SC wrench width W"
+value = "16"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 173
+item = "D18 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 174
+item = "D20 SC wrench width W"
+value = "17"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 175
+item = "D20 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 176
+item = "D25 SC wrench width W"
+value = "22"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 177
+item = "D25 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 178
+item = "D30 SC wrench width W"
+value = "27"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 179
+item = "D30 SC axial length l1"
+value = "15"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 180
+item = "D35 SC wrench width W"
+value = "30"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 181
+item = "D35 SC axial length l1"
+value = "15"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 182
+item = "D40 SC wrench width W"
+value = "36"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 183
+item = "D40 SC axial length l1"
+value = "20"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 184
+item = "D50 SC wrench width W"
+value = "41"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 185
+item = "D50 SC axial length l1"
+value = "20"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 186
+item = "D3 FC/WFC depth h"
+value = "0.5"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 187
+item = "D4 FC/WFC depth h"
+value = "0.5"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 188
+item = "D5 FC/WFC depth h"
+value = "0.5"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 189
+item = "D6 FC/WFC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 190
+item = "D8 FC/WFC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 191
+item = "D10 FC/WFC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 192
+item = "D12 FC/WFC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 193
+item = "D13 FC/WFC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 194
+item = "D15 FC/WFC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 195
+item = "D16 FC/WFC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 196
+item = "D18 FC/WFC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 197
+item = "D20 FC/WFC depth h"
+value = "2"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 198
+item = "D25 FC/WFC depth h"
+value = "2"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 199
+item = "D30 FC/WFC depth h"
+value = "2"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 200
+item = "D35 FC/WFC depth h"
+value = "2"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 201
+item = "D40 FC/WFC depth h"
+value = "2"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 202
+item = "D50 FC/WFC depth h"
+value = "3"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 203
+item = "WFC ordering constraints"
+value = "WFC,A,E integer mm; 0<WFC<=3D; if WFC>1.5D then 2WFC<=L/2; A,E=0 or >=2; machined areas separated by >2 mm"
+source = ["S203"]
+page = "203, two-location set screw flat table and multiple alteration note"
+status = "published"
+
+[[dimension]]
+id = 204
+item = "WFC relative orientation"
+value = "random; coplanar depiction is appearance only, not a guaranteed angle"
+source = ["S203"]
+page = "203, two-location set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 205
+item = "WSC ordering inequality conflicts with the axial dimension chain"
+value = "Printed WSC+W+l1+2<L; drawing uses WSC, l1, l1, X along L"
+source = ["S203"]
+page = "203, wrench flats at two locations"
+status = "published"
+note = "CONFLICT: W is transverse width, X is the right axial offset. The printed inequality does not constrain X or include both axial cut lengths. No replacement rule or angle is inferred. WSC is refused pending source clarification."
+
+[[source]]
+id = "S1204"
+sha256 = "6513149b62d6485cc4fbc6d2a50cfeee193126b3e0d2f1fcd213e40e535b4d79"
+catalogue = "MISUMI FA 2019 US tapped shafts: type table, thread selection and length ranges"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0204_001.pdf"
+pages = "204"
+
+[[source]]
+id = "S1206"
+sha256 = "ef8e4e78655243dd61ca0c0096ad421e5c6279e291a1b1560c6ecda647c4a1d2"
+catalogue = "MISUMI FA 2019 US tapped shafts: type table, thread selection and length ranges"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0206_001.pdf"
+pages = "206"
+
+[[source]]
+id = "S1208"
+sha256 = "f6eccbe15d3592079c0de470466645618c9db56cc0ac9077aef3bb4c1446c5f3"
+catalogue = "MISUMI FA 2019 US tapped shafts: type table, thread selection and length ranges"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0208_001.pdf"
+pages = "208"
+
+[[source]]
+id = "S1210"
+sha256 = "d422104e9be58d90f0c0ee7c1852b3f593dfd53ae2e5a38b276d8835e02cf491"
+catalogue = "MISUMI FA 2019 US tapped shafts: type table, thread selection and length ranges"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0210_001.pdf"
+pages = "210"
+
+[[source]]
+id = "S1248"
+sha256 = "f85cdb8ccb19f334289dd8eb79556eacd02617b41bdb051ee6333b8d7ef89ca8"
+catalogue = "MISUMI FA 2019 US stepped and tapped shafts with wrench flats"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0248_001.pdf"
+pages = "248"
+
+[[source]]
+id = "S1252"
+sha256 = "6252f0517dd68155b0f3952e77fec286b6b3403562415bcbbbce391662b1ba08"
+catalogue = "MISUMI FA 2019 US stepped and tapped shafts with wrench flats"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0252_001.pdf"
+pages = "252"
+
+[[source]]
+id = "S1202"
+sha256 = "9fbd0f759753a0f1ef32aedc99d8b991e14bef699214b1e76bf667cfe8e044b1"
+catalogue = "MISUMI FA 2019 US shafts type table (availability only)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf"
+pages = "202"
+
+[[source]]
+id = "S261"
+catalogue = "ISO 261 metric coarse pitch series; tap drill = nominal diameter minus pitch"
+url = "https://www.iso.org/standard/4165.html"
+pages = "coarse pitch series"
+
+[[dimension]]
+id = 206
+item = "T4 l_min"
+value = "20"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 207
+item = "T4 l_min_g6"
+value = "20"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 208
+item = "T4 l_max"
+value = "300"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 209
+item = "T4 m_options"
+value = "2"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 210
+item = "T5 l_min"
+value = "20"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 211
+item = "T5 l_min_g6"
+value = "20"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 212
+item = "T5 l_max"
+value = "400"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 213
+item = "T5 m_options"
+value = "2.6|3"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 214
+item = "T6 l_min"
+value = "20"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 215
+item = "T6 l_min_g6"
+value = "15"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 216
+item = "T6 l_max"
+value = "900"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 217
+item = "T6 m_options"
+value = "3"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 218
+item = "T8 l_min"
+value = "20"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 219
+item = "T8 l_min_g6"
+value = "15"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 220
+item = "T8 l_max"
+value = "1100"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 221
+item = "T8 m_options"
+value = "3|4|5"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 222
+item = "T10 l_min"
+value = "20"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 223
+item = "T10 l_min_g6"
+value = "15"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 224
+item = "T10 l_max"
+value = "1200"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 225
+item = "T10 m_options"
+value = "3|4|5|6"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 226
+item = "T12 l_min"
+value = "20"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 227
+item = "T12 l_min_g6"
+value = "15"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 228
+item = "T12 l_max"
+value = "1400"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 229
+item = "T12 m_options"
+value = "3|4|5|6|8"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 230
+item = "T12 m_g6_only"
+value = "3"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 231
+item = "T13 l_min"
+value = "25"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 232
+item = "T13 l_min_g6"
+value = "15"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 233
+item = "T13 l_max"
+value = "1400"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 234
+item = "T13 m_options"
+value = "3|4|5|6|8"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 235
+item = "T13 m_g6_only"
+value = "3"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 236
+item = "T15 l_min"
+value = "25"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 237
+item = "T15 l_min_g6"
+value = "15"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 238
+item = "T15 l_max"
+value = "1400"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 239
+item = "T15 m_options"
+value = "3|4|5|6|8|10"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 240
+item = "T15 m_g6_only"
+value = "3"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 241
+item = "T16 l_min"
+value = "30"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 242
+item = "T16 l_min_g6"
+value = "15"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 243
+item = "T16 l_max"
+value = "1400"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 244
+item = "T16 m_options"
+value = "4|5|6|8|10"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 245
+item = "T18 l_min"
+value = "30"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 246
+item = "T18 l_min_g6"
+value = "30"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 247
+item = "T18 l_max"
+value = "1400"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 248
+item = "T18 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 249
+item = "T20 l_min"
+value = "30"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 250
+item = "T20 l_min_g6"
+value = "30"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 251
+item = "T20 l_max"
+value = "1400"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 252
+item = "T20 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 253
+item = "T25 l_min"
+value = "35"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 254
+item = "T25 l_min_g6"
+value = "35"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 255
+item = "T25 l_max"
+value = "1400"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 256
+item = "T25 m_options"
+value = "4|5|6|8|10|12|16"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 257
+item = "T30 l_min"
+value = "35"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 258
+item = "T30 l_min_g6"
+value = "35"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 259
+item = "T30 l_max"
+value = "1500"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 260
+item = "T30 m_options"
+value = "6|8|10|12|16|20"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 261
+item = "T35 l_min"
+value = "35"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 262
+item = "T35 l_min_g6"
+value = "35"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 263
+item = "T35 l_max"
+value = "1500"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 264
+item = "T35 m_options"
+value = "8|10|12|16|20|24"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 265
+item = "T40 l_min"
+value = "50"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 266
+item = "T40 l_min_g6"
+value = "50"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 267
+item = "T40 l_max"
+value = "1500"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 268
+item = "T40 m_options"
+value = "10|12|16|20|24|30"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 269
+item = "T50 l_min"
+value = "65"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 270
+item = "T50 l_min_g6"
+value = "65"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 271
+item = "T50 l_max"
+value = "1500"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 272
+item = "T50 m_options"
+value = "12|16|20|24|30"
+source = ["S1204"]
+page = "204, standard type table"
+status = "published"
+
+[[dimension]]
+id = 273
+item = "C6 l_min"
+value = "20"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 274
+item = "C6 l_min_g6"
+value = "15"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 275
+item = "C6 l_max"
+value = "900"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 276
+item = "C6 m_options"
+value = "3"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 277
+item = "C8 l_min"
+value = "20"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 278
+item = "C8 l_min_g6"
+value = "15"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 279
+item = "C8 l_max"
+value = "1100"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 280
+item = "C8 m_options"
+value = "3|4|5"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 281
+item = "C10 l_min"
+value = "20"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 282
+item = "C10 l_min_g6"
+value = "15"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 283
+item = "C10 l_max"
+value = "1200"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 284
+item = "C10 m_options"
+value = "3|4|5|6"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 285
+item = "C12 l_min"
+value = "20"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 286
+item = "C12 l_min_g6"
+value = "15"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 287
+item = "C12 l_max"
+value = "1400"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 288
+item = "C12 m_options"
+value = "3|4|5|6|8"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 289
+item = "C12 m_g6_only"
+value = "3"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 290
+item = "C13 l_min"
+value = "25"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 291
+item = "C13 l_min_g6"
+value = "15"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 292
+item = "C13 l_max"
+value = "1400"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 293
+item = "C13 m_options"
+value = "3|4|5|6|8"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 294
+item = "C13 m_g6_only"
+value = "3"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 295
+item = "C15 l_min"
+value = "25"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 296
+item = "C15 l_min_g6"
+value = "15"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 297
+item = "C15 l_max"
+value = "1400"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 298
+item = "C15 m_options"
+value = "3|4|5|6|8|10"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 299
+item = "C15 m_g6_only"
+value = "3"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 300
+item = "C16 l_min"
+value = "30"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 301
+item = "C16 l_min_g6"
+value = "15"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 302
+item = "C16 l_max"
+value = "1400"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 303
+item = "C16 m_options"
+value = "4|5|6|8|10"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 304
+item = "C18 l_min"
+value = "30"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 305
+item = "C18 l_min_g6"
+value = "30"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 306
+item = "C18 l_max"
+value = "1400"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 307
+item = "C18 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 308
+item = "C20 l_min"
+value = "30"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 309
+item = "C20 l_min_g6"
+value = "30"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 310
+item = "C20 l_max"
+value = "1400"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 311
+item = "C20 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 312
+item = "C25 l_min"
+value = "35"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 313
+item = "C25 l_min_g6"
+value = "35"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 314
+item = "C25 l_max"
+value = "1400"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 315
+item = "C25 m_options"
+value = "4|5|6|8|10|12|16"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 316
+item = "C30 l_min"
+value = "35"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 317
+item = "C30 l_min_g6"
+value = "35"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 318
+item = "C30 l_max"
+value = "1500"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 319
+item = "C30 m_options"
+value = "6|8|10|12|16|20"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 320
+item = "C35 l_min"
+value = "35"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 321
+item = "C35 l_min_g6"
+value = "35"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 322
+item = "C35 l_max"
+value = "1500"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 323
+item = "C35 m_options"
+value = "8|10|12|16|20|24"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 324
+item = "C40 l_min"
+value = "50"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 325
+item = "C40 l_min_g6"
+value = "50"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 326
+item = "C40 l_max"
+value = "1500"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 327
+item = "C40 m_options"
+value = "10|12|16|20|24|30"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 328
+item = "C50 l_min"
+value = "65"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 329
+item = "C50 l_min_g6"
+value = "65"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 330
+item = "C50 l_max"
+value = "1500"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 331
+item = "C50 m_options"
+value = "12|16|20|24|30"
+source = ["S1206"]
+page = "206, standard type table"
+status = "published"
+
+[[dimension]]
+id = 332
+item = "W4 l_min"
+value = "20"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 333
+item = "W4 l_min_g6"
+value = "20"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 334
+item = "W4 l_max"
+value = "300"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 335
+item = "W4 m_options"
+value = "2"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 336
+item = "W5 l_min"
+value = "20"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 337
+item = "W5 l_min_g6"
+value = "20"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 338
+item = "W5 l_max"
+value = "400"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 339
+item = "W5 m_options"
+value = "2.6|3"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 340
+item = "W6 l_min"
+value = "20"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 341
+item = "W6 l_min_g6"
+value = "15"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 342
+item = "W6 l_max"
+value = "900"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 343
+item = "W6 m_options"
+value = "3"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 344
+item = "W8 l_min"
+value = "20"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 345
+item = "W8 l_min_g6"
+value = "15"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 346
+item = "W8 l_max"
+value = "1100"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 347
+item = "W8 m_options"
+value = "3|4|5"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 348
+item = "W10 l_min"
+value = "20"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 349
+item = "W10 l_min_g6"
+value = "15"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 350
+item = "W10 l_max"
+value = "1200"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 351
+item = "W10 m_options"
+value = "3|4|5|6"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 352
+item = "W12 l_min"
+value = "20"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 353
+item = "W12 l_min_g6"
+value = "15"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 354
+item = "W12 l_max"
+value = "1400"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 355
+item = "W12 m_options"
+value = "3|4|5|6|8"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 356
+item = "W12 m_g6_only"
+value = "3"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 357
+item = "W13 l_min"
+value = "25"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 358
+item = "W13 l_min_g6"
+value = "15"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 359
+item = "W13 l_max"
+value = "1400"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 360
+item = "W13 m_options"
+value = "3|4|5|6|8"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 361
+item = "W13 m_g6_only"
+value = "3"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 362
+item = "W15 l_min"
+value = "25"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 363
+item = "W15 l_min_g6"
+value = "15"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 364
+item = "W15 l_max"
+value = "1400"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 365
+item = "W15 m_options"
+value = "3|4|5|6|8|10"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 366
+item = "W15 m_g6_only"
+value = "3"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 367
+item = "W16 l_min"
+value = "30"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 368
+item = "W16 l_min_g6"
+value = "16"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 369
+item = "W16 l_max"
+value = "1400"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 370
+item = "W16 m_options"
+value = "4|5|6|8|10"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 371
+item = "W18 l_min"
+value = "30"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 372
+item = "W18 l_min_g6"
+value = "30"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 373
+item = "W18 l_max"
+value = "1400"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 374
+item = "W18 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 375
+item = "W20 l_min"
+value = "30"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 376
+item = "W20 l_min_g6"
+value = "30"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 377
+item = "W20 l_max"
+value = "1400"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 378
+item = "W20 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 379
+item = "W25 l_min"
+value = "35"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 380
+item = "W25 l_min_g6"
+value = "35"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 381
+item = "W25 l_max"
+value = "1400"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 382
+item = "W25 m_options"
+value = "4|5|6|8|10|12|16"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 383
+item = "W30 l_min"
+value = "35"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 384
+item = "W30 l_min_g6"
+value = "35"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 385
+item = "W30 l_max"
+value = "1500"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 386
+item = "W30 m_options"
+value = "6|8|10|12|16|20"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 387
+item = "W35 l_min"
+value = "35"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 388
+item = "W35 l_min_g6"
+value = "35"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 389
+item = "W35 l_max"
+value = "1500"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 390
+item = "W35 m_options"
+value = "8|10|12|16|20|24"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 391
+item = "W40 l_min"
+value = "50"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 392
+item = "W40 l_min_g6"
+value = "50"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 393
+item = "W40 l_max"
+value = "1500"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 394
+item = "W40 m_options"
+value = "10|12|16|20|24|30"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 395
+item = "W50 l_min"
+value = "65"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 396
+item = "W50 l_min_g6"
+value = "65"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 397
+item = "W50 l_max"
+value = "1500"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 398
+item = "W50 m_options"
+value = "12|16|20|24|30"
+source = ["S1208"]
+page = "208, standard type table"
+status = "published"
+
+[[dimension]]
+id = 399
+item = "Z6 l_min"
+value = "20"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 400
+item = "Z6 l_min_g6"
+value = "15"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 401
+item = "Z6 l_max"
+value = "900"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 402
+item = "Z6 m_options"
+value = "3"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 403
+item = "Z8 l_min"
+value = "20"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 404
+item = "Z8 l_min_g6"
+value = "15"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 405
+item = "Z8 l_max"
+value = "1100"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 406
+item = "Z8 m_options"
+value = "3|4|5"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 407
+item = "Z10 l_min"
+value = "20"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 408
+item = "Z10 l_min_g6"
+value = "15"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 409
+item = "Z10 l_max"
+value = "1200"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 410
+item = "Z10 m_options"
+value = "3|4|5|6"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 411
+item = "Z12 l_min"
+value = "20"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 412
+item = "Z12 l_min_g6"
+value = "15"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 413
+item = "Z12 l_max"
+value = "1400"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 414
+item = "Z12 m_options"
+value = "3|4|5|6|8"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 415
+item = "Z12 m_g6_only"
+value = "3"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 416
+item = "Z13 l_min"
+value = "25"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 417
+item = "Z13 l_min_g6"
+value = "15"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 418
+item = "Z13 l_max"
+value = "1400"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 419
+item = "Z13 m_options"
+value = "3|4|5|6|8"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 420
+item = "Z13 m_g6_only"
+value = "3"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 421
+item = "Z15 l_min"
+value = "25"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 422
+item = "Z15 l_min_g6"
+value = "15"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 423
+item = "Z15 l_max"
+value = "1400"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 424
+item = "Z15 m_options"
+value = "3|4|5|6|8|10"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 425
+item = "Z15 m_g6_only"
+value = "3"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 426
+item = "Z16 l_min"
+value = "30"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 427
+item = "Z16 l_min_g6"
+value = "16"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 428
+item = "Z16 l_max"
+value = "1400"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 429
+item = "Z16 m_options"
+value = "4|5|6|8|10"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 430
+item = "Z18 l_min"
+value = "30"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 431
+item = "Z18 l_min_g6"
+value = "30"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 432
+item = "Z18 l_max"
+value = "1400"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 433
+item = "Z18 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 434
+item = "Z20 l_min"
+value = "30"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 435
+item = "Z20 l_min_g6"
+value = "30"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 436
+item = "Z20 l_max"
+value = "1400"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 437
+item = "Z20 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 438
+item = "Z25 l_min"
+value = "35"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 439
+item = "Z25 l_min_g6"
+value = "35"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 440
+item = "Z25 l_max"
+value = "1400"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 441
+item = "Z25 m_options"
+value = "4|5|6|8|10|12|16"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 442
+item = "Z30 l_min"
+value = "35"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 443
+item = "Z30 l_min_g6"
+value = "35"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 444
+item = "Z30 l_max"
+value = "1500"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 445
+item = "Z30 m_options"
+value = "6|8|10|12|16|20"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 446
+item = "Z35 l_min"
+value = "35"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 447
+item = "Z35 l_min_g6"
+value = "35"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 448
+item = "Z35 l_max"
+value = "1500"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 449
+item = "Z35 m_options"
+value = "8|10|12|16|20|24"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 450
+item = "Z40 l_min"
+value = "50"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 451
+item = "Z40 l_min_g6"
+value = "50"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 452
+item = "Z40 l_max"
+value = "1500"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 453
+item = "Z40 m_options"
+value = "10|12|16|20|24|30"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 454
+item = "Z50 l_min"
+value = "65"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 455
+item = "Z50 l_min_g6"
+value = "65"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 456
+item = "Z50 l_max"
+value = "1500"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 457
+item = "Z50 m_options"
+value = "12|16|20|24|30"
+source = ["S1210"]
+page = "210, standard type table"
+status = "published"
+
+[[dimension]]
+id = 458
+item = "M2 pitch"
+value = "0.4"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 459
+item = "M2 tap drill"
+value = "1.6"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 460
+item = "M2.6 pitch"
+value = "0.45"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 461
+item = "M2.6 tap drill"
+value = "2.1"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 462
+item = "M3 pitch"
+value = "0.5"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 463
+item = "M3 tap drill"
+value = "2.5"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 464
+item = "M4 pitch"
+value = "0.7"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 465
+item = "M4 tap drill"
+value = "3.3"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 466
+item = "M5 pitch"
+value = "0.8"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 467
+item = "M5 tap drill"
+value = "4.2"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 468
+item = "M6 pitch"
+value = "1"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 469
+item = "M6 tap drill"
+value = "5"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 470
+item = "M8 pitch"
+value = "1.25"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 471
+item = "M8 tap drill"
+value = "6.8"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 472
+item = "M10 pitch"
+value = "1.5"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 473
+item = "M10 tap drill"
+value = "8.5"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 474
+item = "M12 pitch"
+value = "1.75"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 475
+item = "M12 tap drill"
+value = "10.2"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 476
+item = "M16 pitch"
+value = "2"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 477
+item = "M16 tap drill"
+value = "14"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 478
+item = "M20 pitch"
+value = "2.5"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 479
+item = "M20 tap drill"
+value = "17.5"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 480
+item = "M24 pitch"
+value = "3"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 481
+item = "M24 tap drill"
+value = "21"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 482
+item = "M30 pitch"
+value = "3.5"
+source = ["S261"]
+page = "ISO 261 coarse series"
+status = "published"
+
+[[dimension]]
+id = 483
+item = "M30 tap drill"
+value = "26.5"
+source = ["S261"]
+page = "nominal diameter minus pitch; 2.1 for M2.6"
+status = "derived"
+
+[[dimension]]
+id = 484
+item = "tapped end effective thread length"
+value = "M x 2"
+source = ["S1204"]
+page = "204, drawing label Mx2"
+status = "published"
+
+[[dimension]]
+id = 485
+item = "tapped end pilot bore depth"
+value = "min(M x 2.5, L)"
+source = ["S1204"]
+page = "204, through-hole note; a threshold does not specify a blind pilot depth"
+status = "approximate"
+
+[[dimension]]
+id = 486
+item = "PG8 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 487
+item = "PG8 l_max"
+value = "1098"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 488
+item = "PG8 y_max"
+value = "1100"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 489
+item = "PG8 p_min"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 490
+item = "PG8 p_min_g6"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 491
+item = "PG8 p_max"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 492
+item = "PG8 f_factor_g6"
+value = "5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 493
+item = "PG8 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 494
+item = "PG8 m_options"
+value = "3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 495
+item = "PG8 r_max"
+value = "0.3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 496
+item = "PG10 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 497
+item = "PG10 l_max"
+value = "1198"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 498
+item = "PG10 y_max"
+value = "1200"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 499
+item = "PG10 p_min"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 500
+item = "PG10 p_min_g6"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 501
+item = "PG10 p_max"
+value = "8"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 502
+item = "PG10 f_factor_g6"
+value = "5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 503
+item = "PG10 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 504
+item = "PG10 m_options"
+value = "3|4|5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 505
+item = "PG10 r_max"
+value = "0.3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 506
+item = "PG12 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 507
+item = "PG12 l_max"
+value = "1398"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 508
+item = "PG12 y_max"
+value = "1400"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 509
+item = "PG12 p_min"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 510
+item = "PG12 p_min_g6"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 511
+item = "PG12 p_max"
+value = "10"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 512
+item = "PG12 f_factor_g6"
+value = "5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 513
+item = "PG12 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 514
+item = "PG12 m_options"
+value = "3|4|5|6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 515
+item = "PG12 r_max"
+value = "0.3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 516
+item = "PG13 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 517
+item = "PG13 l_max"
+value = "1398"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 518
+item = "PG13 y_max"
+value = "1400"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 519
+item = "PG13 p_min"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 520
+item = "PG13 p_min_g6"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 521
+item = "PG13 p_max"
+value = "11"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 522
+item = "PG13 f_factor_g6"
+value = "5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 523
+item = "PG13 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 524
+item = "PG13 m_options"
+value = "3|4|5|6|8"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 525
+item = "PG13 r_max"
+value = "0.3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 526
+item = "PG15 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 527
+item = "PG15 l_max"
+value = "1398"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 528
+item = "PG15 y_max"
+value = "1400"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 529
+item = "PG15 p_min"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 530
+item = "PG15 p_min_g6"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 531
+item = "PG15 p_max"
+value = "13"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 532
+item = "PG15 f_factor_g6"
+value = "5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 533
+item = "PG15 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 534
+item = "PG15 m_options"
+value = "3|4|5|6|8|10"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 535
+item = "PG15 r_max"
+value = "0.3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 536
+item = "PG16 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 537
+item = "PG16 l_max"
+value = "1398"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 538
+item = "PG16 y_max"
+value = "1400"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 539
+item = "PG16 p_min"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 540
+item = "PG16 p_min_g6"
+value = "6"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 541
+item = "PG16 p_max"
+value = "14"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 542
+item = "PG16 f_factor_g6"
+value = "5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 543
+item = "PG16 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 544
+item = "PG16 m_options"
+value = "3|4|5|6|8|10"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 545
+item = "PG16 r_max"
+value = "0.3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 546
+item = "PG18 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 547
+item = "PG18 l_max"
+value = "1398"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 548
+item = "PG18 y_max"
+value = "1400"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 549
+item = "PG18 p_min"
+value = "8"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 550
+item = "PG18 p_min_g6"
+value = "7"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 551
+item = "PG18 p_max"
+value = "16"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 552
+item = "PG18 f_factor_g6"
+value = "5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 553
+item = "PG18 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 554
+item = "PG18 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 555
+item = "PG18 r_max"
+value = "0.3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 556
+item = "PG20 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 557
+item = "PG20 l_max"
+value = "1398"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 558
+item = "PG20 y_max"
+value = "1400"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 559
+item = "PG20 p_min"
+value = "8"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 560
+item = "PG20 p_min_g6"
+value = "7"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 561
+item = "PG20 p_max"
+value = "17"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 562
+item = "PG20 f_factor_g6"
+value = "5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 563
+item = "PG20 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 564
+item = "PG20 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 565
+item = "PG20 r_max"
+value = "0.3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 566
+item = "PG25 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 567
+item = "PG25 l_max"
+value = "1398"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 568
+item = "PG25 y_max"
+value = "1400"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 569
+item = "PG25 p_min"
+value = "8"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 570
+item = "PG25 p_min_g6"
+value = "7"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 571
+item = "PG25 p_max"
+value = "22"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 572
+item = "PG25 f_factor_g6"
+value = "5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 573
+item = "PG25 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 574
+item = "PG25 m_options"
+value = "4|5|6|8|10|12|16"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 575
+item = "PG25 r_max"
+value = "0.3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 576
+item = "PG30 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 577
+item = "PG30 l_max"
+value = "1498"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 578
+item = "PG30 y_max"
+value = "1500"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 579
+item = "PG30 p_min"
+value = "9"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 580
+item = "PG30 p_min_g6"
+value = "8"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 581
+item = "PG30 p_max"
+value = "27"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 582
+item = "PG30 f_factor_g6"
+value = "5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 583
+item = "PG30 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 584
+item = "PG30 m_options"
+value = "5|6|8|10|12|16|20|24"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 585
+item = "PG30 r_max"
+value = "0.3"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 586
+item = "PG35 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 587
+item = "PG35 l_max"
+value = "1498"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 588
+item = "PG35 y_max"
+value = "1500"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 589
+item = "PG35 p_min"
+value = "9"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 590
+item = "PG35 p_min_g6"
+value = "9"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 591
+item = "PG35 p_max"
+value = "32"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 592
+item = "PG35 f_factor_g6"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 593
+item = "PG35 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 594
+item = "PG35 m_options"
+value = "5|6|8|10|12|16|20|24"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 595
+item = "PG35 r_max"
+value = "0.5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 596
+item = "PG40 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 597
+item = "PG40 l_max"
+value = "1498"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 598
+item = "PG40 y_max"
+value = "1500"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 599
+item = "PG40 p_min"
+value = "11"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 600
+item = "PG40 p_min_g6"
+value = "11"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 601
+item = "PG40 p_max"
+value = "37"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 602
+item = "PG40 f_factor_g6"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 603
+item = "PG40 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 604
+item = "PG40 m_options"
+value = "6|8|10|12|16|20|24|30"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 605
+item = "PG40 r_max"
+value = "0.5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 606
+item = "PG50 l_min"
+value = "25"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 607
+item = "PG50 l_max"
+value = "1498"
+source = ["S1248"]
+page = "248, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 608
+item = "PG50 y_max"
+value = "1500"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 609
+item = "PG50 p_min"
+value = "11"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 610
+item = "PG50 p_min_g6"
+value = "11"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 611
+item = "PG50 p_max"
+value = "47"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 612
+item = "PG50 f_factor_g6"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 613
+item = "PG50 f_factor_h5"
+value = "4"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 614
+item = "PG50 m_options"
+value = "6|8|10|12|16|20|24|30"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 615
+item = "PG50 r_max"
+value = "0.5"
+source = ["S1248"]
+page = "248, standard type table"
+status = "published"
+
+[[dimension]]
+id = 616
+item = "PH8 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 617
+item = "PH8 l_max"
+value = "1096"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 618
+item = "PH8 y_max"
+value = "1100"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 619
+item = "PH8 p_min"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 620
+item = "PH8 p_min_g6"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 621
+item = "PH8 p_max"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 622
+item = "PH8 f_factor_g6"
+value = "5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 623
+item = "PH8 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 624
+item = "PH8 m_options"
+value = "3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 625
+item = "PH8 r_max"
+value = "0.3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 626
+item = "PH10 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 627
+item = "PH10 l_max"
+value = "1196"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 628
+item = "PH10 y_max"
+value = "1200"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 629
+item = "PH10 p_min"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 630
+item = "PH10 p_min_g6"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 631
+item = "PH10 p_max"
+value = "8"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 632
+item = "PH10 f_factor_g6"
+value = "5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 633
+item = "PH10 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 634
+item = "PH10 m_options"
+value = "3|4|5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 635
+item = "PH10 r_max"
+value = "0.3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 636
+item = "PH12 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 637
+item = "PH12 l_max"
+value = "1396"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 638
+item = "PH12 y_max"
+value = "1400"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 639
+item = "PH12 p_min"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 640
+item = "PH12 p_min_g6"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 641
+item = "PH12 p_max"
+value = "10"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 642
+item = "PH12 f_factor_g6"
+value = "5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 643
+item = "PH12 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 644
+item = "PH12 m_options"
+value = "3|4|5|6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 645
+item = "PH12 r_max"
+value = "0.3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 646
+item = "PH13 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 647
+item = "PH13 l_max"
+value = "1396"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 648
+item = "PH13 y_max"
+value = "1400"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 649
+item = "PH13 p_min"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 650
+item = "PH13 p_min_g6"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 651
+item = "PH13 p_max"
+value = "11"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 652
+item = "PH13 f_factor_g6"
+value = "5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 653
+item = "PH13 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 654
+item = "PH13 m_options"
+value = "3|4|5|6|8"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 655
+item = "PH13 r_max"
+value = "0.3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 656
+item = "PH15 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 657
+item = "PH15 l_max"
+value = "1396"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 658
+item = "PH15 y_max"
+value = "1400"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 659
+item = "PH15 p_min"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 660
+item = "PH15 p_min_g6"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 661
+item = "PH15 p_max"
+value = "13"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 662
+item = "PH15 f_factor_g6"
+value = "5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 663
+item = "PH15 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 664
+item = "PH15 m_options"
+value = "3|4|5|6|8|10"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 665
+item = "PH15 r_max"
+value = "0.3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 666
+item = "PH16 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 667
+item = "PH16 l_max"
+value = "1396"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 668
+item = "PH16 y_max"
+value = "1400"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 669
+item = "PH16 p_min"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 670
+item = "PH16 p_min_g6"
+value = "6"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 671
+item = "PH16 p_max"
+value = "14"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 672
+item = "PH16 f_factor_g6"
+value = "5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 673
+item = "PH16 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 674
+item = "PH16 m_options"
+value = "3|4|5|6|8|10"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 675
+item = "PH16 r_max"
+value = "0.3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 676
+item = "PH18 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 677
+item = "PH18 l_max"
+value = "1396"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 678
+item = "PH18 y_max"
+value = "1400"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 679
+item = "PH18 p_min"
+value = "8"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 680
+item = "PH18 p_min_g6"
+value = "7"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 681
+item = "PH18 p_max"
+value = "16"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 682
+item = "PH18 f_factor_g6"
+value = "5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 683
+item = "PH18 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 684
+item = "PH18 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 685
+item = "PH18 r_max"
+value = "0.3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 686
+item = "PH20 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 687
+item = "PH20 l_max"
+value = "1396"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 688
+item = "PH20 y_max"
+value = "1400"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 689
+item = "PH20 p_min"
+value = "8"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 690
+item = "PH20 p_min_g6"
+value = "7"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 691
+item = "PH20 p_max"
+value = "17"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 692
+item = "PH20 f_factor_g6"
+value = "5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 693
+item = "PH20 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 694
+item = "PH20 m_options"
+value = "4|5|6|8|10|12"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 695
+item = "PH20 r_max"
+value = "0.3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 696
+item = "PH25 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 697
+item = "PH25 l_max"
+value = "1396"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 698
+item = "PH25 y_max"
+value = "1400"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 699
+item = "PH25 p_min"
+value = "8"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 700
+item = "PH25 p_min_g6"
+value = "7"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 701
+item = "PH25 p_max"
+value = "22"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 702
+item = "PH25 f_factor_g6"
+value = "5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 703
+item = "PH25 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 704
+item = "PH25 m_options"
+value = "4|5|6|8|10|12|16"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 705
+item = "PH25 r_max"
+value = "0.3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 706
+item = "PH30 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 707
+item = "PH30 l_max"
+value = "1496"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 708
+item = "PH30 y_max"
+value = "1500"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 709
+item = "PH30 p_min"
+value = "9"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 710
+item = "PH30 p_min_g6"
+value = "8"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 711
+item = "PH30 p_max"
+value = "27"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 712
+item = "PH30 f_factor_g6"
+value = "5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 713
+item = "PH30 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 714
+item = "PH30 m_options"
+value = "5|6|8|10|12|16|20|24"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 715
+item = "PH30 r_max"
+value = "0.3"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 716
+item = "PH35 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 717
+item = "PH35 l_max"
+value = "1496"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 718
+item = "PH35 y_max"
+value = "1500"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 719
+item = "PH35 p_min"
+value = "9"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 720
+item = "PH35 p_min_g6"
+value = "9"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 721
+item = "PH35 p_max"
+value = "32"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 722
+item = "PH35 f_factor_g6"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 723
+item = "PH35 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 724
+item = "PH35 m_options"
+value = "5|6|8|10|12|16|20|24"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 725
+item = "PH35 r_max"
+value = "0.5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 726
+item = "PH40 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 727
+item = "PH40 l_max"
+value = "1496"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 728
+item = "PH40 y_max"
+value = "1500"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 729
+item = "PH40 p_min"
+value = "11"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 730
+item = "PH40 p_min_g6"
+value = "11"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 731
+item = "PH40 p_max"
+value = "37"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 732
+item = "PH40 f_factor_g6"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 733
+item = "PH40 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 734
+item = "PH40 m_options"
+value = "6|8|10|12|16|20|24|30"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 735
+item = "PH40 r_max"
+value = "0.5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 736
+item = "PH50 l_min"
+value = "25"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 737
+item = "PH50 l_max"
+value = "1496"
+source = ["S1252"]
+page = "252, standard type table, (Y) maximum less the minimum step length"
+status = "derived"
+
+[[dimension]]
+id = 738
+item = "PH50 y_max"
+value = "1500"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 739
+item = "PH50 p_min"
+value = "11"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 740
+item = "PH50 p_min_g6"
+value = "11"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 741
+item = "PH50 p_max"
+value = "47"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 742
+item = "PH50 f_factor_g6"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 743
+item = "PH50 f_factor_h5"
+value = "4"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 744
+item = "PH50 m_options"
+value = "6|8|10|12|16|20|24|30"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 745
+item = "PH50 r_max"
+value = "0.5"
+source = ["S1252"]
+page = "252, standard type table"
+status = "published"
+
+[[dimension]]
+id = 746
+item = "PG standard type concentricity tolerance"
+value = "0.1"
+source = ["S1248"]
+page = "248, standard type drawing"
+status = "published"
+
+[[dimension]]
+id = 747
+item = "PG standard type perpendicularity tolerance"
+value = "0.2"
+source = ["S1248"]
+page = "248, standard type drawing"
+status = "published"
+
+[[dimension]]
+id = 748
+item = "PH standard type concentricity tolerance"
+value = "0.1"
+source = ["S1252"]
+page = "252, standard type drawing"
+status = "published"
+
+[[dimension]]
+id = 749
+item = "PH standard type perpendicularity tolerance"
+value = "0.2"
+source = ["S1252"]
+page = "252, standard type drawing"
+status = "published"

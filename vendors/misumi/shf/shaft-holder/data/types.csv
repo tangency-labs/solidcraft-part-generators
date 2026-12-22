@@ -1,0 +1,11 @@
+key,mode,material,finish,source,page,status
+SHSTB,selectable,1045 carbon steel or equivalent,Black oxide,S307,307,needs_review
+SHSTBH,H,1045 carbon steel or equivalent,Black oxide,S307,307,needs_review
+SHSTM,selectable,1045 carbon steel or equivalent,Electroless nickel plating,S307,307,needs_review
+SHSTMH,H,1045 carbon steel or equivalent,Electroless nickel plating,S307,307,needs_review
+SHSTS,selectable,304 stainless steel,NONE,S307,307,needs_review
+SHSTSH,H,304 stainless steel,NONE,S307,307,needs_review
+SHSTA,selectable,Aluminum alloy 6000 series,Clear anodize,S307,307,needs_review
+SHSTAH,H,Aluminum alloy 6000 series,Clear anodize,S307,307,needs_review
+SHSTD,selectable,Aluminum alloy 6000 series,Black anodize,S307,307,needs_review
+SHSTDH,H,Aluminum alloy 6000 series,Black anodize,S307,307,needs_review

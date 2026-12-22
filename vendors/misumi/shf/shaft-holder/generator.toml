@@ -1,0 +1,67 @@
+id = "misumi.shf.shaft-holder"
+name = "MISUMI shaft holders"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SHSTM8-25"
+[entry]
+parse = "holder:parse"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Shaft support", "T-shaped", "Slit"]
+keywords = ["shaft", "holder", "SHST"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "shst-standard"
+generator = "holder"
+pattern = '^(?:SHST[BMSAD][1-9][0-9]*-[1-9][0-9]*|SHST[BMSAD]H[1-9][0-9]*-[1-9][0-9]*(?:\.[0-9])?)$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SHSTM8-25", "SHSTB12-15"]
+negative_examples = ["HFS5-2020-500"]
+[inputs]
+type = { choices = ["SHWTBN", "SHWTMN", "SHWTSN", "SHWTAN", "SHWTB", "SHWTM", "SHWTS", "SHWTA", "SHWTBH", "SHWTMH", "SHWTSH", "SHWTAH", "SHSTB", "SHSTM", "SHSTS", "SHSTA", "SHSTD", "SHSTBH", "SHSTMH", "SHSTSH", "SHSTAH", "SHSTDH", "SHSTBN", "SHSTMN", "SHSTSN", "SHSTAN", "SHSTBK", "SHSTMK", "SHSTSK"] }
+[guarantee]
+not_guaranteed = ["Through tapped-jaw extents are not measured; nominal thread envelopes do not establish thread fit.", "Economy-code availability and suggested replacements have not been verified against the cited catalog pages.", "SHA geometry is not modeled.", "Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.", "No mass or density is printed for this type.", "SHWT: nominal tap depths that reach below the stock have no blind floor; depth measurement is a declared GAP."]
+
+[[declares.matches]]
+id = "shst-wide"
+generator = "holder"
+pattern = '^SHST[BMSA]N[1-9][0-9]*-[1-9][0-9]*$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SHSTMN20-30", "SHSTBN30-40"]
+negative_examples = ["HFS5-2020-500"]
+
+[[declares.matches]]
+id = "shst-dowel"
+generator = "holder"
+pattern = '^SHST[BMS]K[1-9][0-9]*-[1-9][0-9]*$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SHSTBK8-20", "SHSTSK50-80"]
+negative_examples = ["HFS5-2020-500"]
+
+[[declares.matches]]
+id = "shwt-standard"
+generator = "holder"
+pattern = '^(?:SHWT[BMSA][1-9][0-9]*-[1-9][0-9]*|SHWT[BMSA]H[1-9][0-9]*-[1-9][0-9]*(?:\.[0-9])?)$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SHWTM8-25", "SHWTMH8-25.6"]
+negative_examples = ["HFS5-2020-500"]
+
+[[declares.matches]]
+id = "shwt-wide"
+generator = "holder"
+pattern = '^SHWT[BMSA]N[1-9][0-9]*-[1-9][0-9]*$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SHWTMN8-25"]
+negative_examples = ["HFS5-2020-500"]
