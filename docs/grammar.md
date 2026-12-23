@@ -675,3 +675,12 @@ Refused as not modeled: the alterations FC, HL, LKC, ND and MD.
 
 Refused: a code without a color, other colors, sizes that are not listed (for 2080 the page says to use two HFC5-2040). A missing hyphen is
 answered with the code it stands for.
+
+## misumi.hxf.magnet-with-holder
+
+`<type><D>`, for example `HXUMN16` or `HXMN-S20`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HXF, HXU, HXUM, HXUS, HXUMN, HXUSN, HXUMNH, HX, HXM, HXMN, HXMN-S, HXSNS, HXMNH (p.2480); HXG, HXGS, HXD, HXK, HXE (p.2481) | type tables |
+| D | per type: 4 to 25; the samarium-cobalt types (HXU, HXUM, HXUS, HX, HXM) start at 6 | size tables |

@@ -1,0 +1,97 @@
+[[rows]]
+designs = ["flush-magnet"]
+data = "flush.csv"
+key = "{key}"
+[rows.values]
+od = "key"
+body_l = "L"
+d1 = "d1"
+d2 = "d2"
+seat_h = "B"
+cbore = "B"
+
+[[rows]]
+designs = ["ringed-magnet"]
+data = "ringed.csv"
+key = "{key}"
+[rows.values]
+od = "key"
+body_l = "L"
+d1 = "d1"
+d2 = "d2"
+seat_h = "B"
+cbore = "H"
+
+[[rows]]
+designs = ["thin-magnet"]
+data = "thin.csv"
+key = "{key}"
+[rows.values]
+od = "key"
+body_l = "L"
+d1 = "d1"
+d2 = "d2"
+seat_h = "B"
+cbore = "H"
+
+[[rows]]
+designs = ["eccentric-magnet"]
+data = "eccentric.csv"
+key = "{key}"
+[rows.values]
+od = "key"
+body_l = "L"
+d1 = "d1"
+d2 = "d2"
+seat_h = "B"
+cbore = "H"
+tap_off = "S"
+
+[[rows]]
+designs = ["covered-magnet"]
+data = "covered.csv"
+key = "{key}"
+[rows.values]
+od = "key"
+body_l = "L"
+d1 = "d1"
+d2 = "d2"
+seat_h = "B"
+cbore = "H"
+
+[[rows]]
+designs = ["blind-magnet"]
+data = "blind.csv"
+key = "{key}"
+[rows.values]
+od = "key"
+body_l = "L"
+d1 = "d1"
+d2 = "d2"
+seat_h = "B"
+cbore = "H"
+
+[[rows]]
+designs = ["pole-magnet"]
+data = "pole.csv"
+key = "{key}"
+[rows.values]
+od = "key"
+body_l = "L"
+d1 = "d1"
+d2 = "d2"
+seat_h = "H"
+cbore = "H"
+pole_w = "W"
+
+[[rows]]
+designs = ["cup-magnet"]
+data = "cup.csv"
+key = "{key}"
+[rows.values]
+od = "key"
+body_l = "L"
+d1 = "d1"
+d2 = "d2"
+seat_h = "B+0.3"
+cbore = "B+0.3"
