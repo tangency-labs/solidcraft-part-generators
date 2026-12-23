@@ -118,10 +118,8 @@ def _screw_problem(typ, size, rest, name, page):
             return f"{name}: the alteration {m[1]} is not modeled {page}"
         return f"{name}: {extra[0]} is not a printed option {page}"
     thread = int(length) - int(value.get("F", "0")) - int(value.get("S", "0"))
-    nut = NUTS[row["d"]]["A"]
-    if thread < nut:
-        return (f"{name}: the steps leave {thread} mm of thread, less than the nut length A {nut:g} mm; "
-                f"not offered by this generator {page}")
+    if thread < 1:                      # L includes F and S; the screw between them is what the nut runs on
+        return f"{name}: the steps leave no thread between them; L includes them {page}"
     return ""
 
 

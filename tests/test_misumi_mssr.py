@@ -190,6 +190,10 @@ class Shape(unittest.TestCase):
                 with self.subTest(code=line.code):
                     self.assertEqual(failures(line.code, build(line.code)), set())
 
+    def test_a_thread_shorter_than_the_nut(self):
+        for code in ('MSSRA1236-69-S45-Q9', 'MSSRW1236-51-F30-V6-S20-Q6'):
+            self.assertEqual(failures(code, build(code)), set(), code)
+
     def test_swapped_step_lengths_and_diameters_fail(self):
         code = 'MSSRW812-300-F6-V4-S10-Q5'
         other = build('MSSRW812-300-F10-V4-S6-Q5')
@@ -262,9 +266,10 @@ class Codes(unittest.TestCase):
                     code = f'MSSRW{size}-{high}-F{s}-V{v}-S2-Q{v}'
                     self.assertEqual(self.same(code)[1] is None, ok, code)
 
-    def test_the_nut_needs_its_own_length_of_thread(self):
-        self.assertIsNone(self.same('MSSRA1236-70-S45-Q9')[1])                     # 25 mm left
-        self.assertIsNotNone(self.same('MSSRA1236-69-S45-Q9')[1])
+    def test_only_a_screw_without_thread_is_refused_for_its_steps(self):
+        self.assertIsNone(self.same('MSSRA1236-69-S45-Q9')[1])                     # thread shorter than the nut: offered
+        self.assertIsNone(self.same('MSSRW1236-51-F30-V6-S20-Q6')[1])              # 1 mm left
+        self.assertIn('no thread', self.same('MSSRW1236-50-F30-V6-S20-Q6')[1])
 
     def test_both_readers_agree_on_garbled_codes(self):
         rng = random.Random(850)

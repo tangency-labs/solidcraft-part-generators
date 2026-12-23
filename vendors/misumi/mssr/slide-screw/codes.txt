@@ -77,6 +77,7 @@ MSSRA824-350-S11-Q4
 MSSRA824-350-S24-Q6
 MSSRW1236-550-F45-V9-S45-Q9
 MSSRW812-40-F11-V4-S11-Q4
+MSSRW1236-51-F30-V6-S20-Q6
 !MSSRA403-100-S5-Q2.5  # MSSRA403-100-S5-Q2.5: size 403 (D and lead) is not listed (2019 US catalog p.850); listed: 401, 402, 601, 602, 609, 618, 801, 802, 812, 824, 1002, 1015, 1030, 1202, 1218, 1236
 !MSSRA812  # MSSRA812: written MSSRA812-<L>-S<S>-Q<Q> (2019 US catalog p.850)
 !MSSRA812-300  # MSSRA812-300: written MSSRA812-<L>-S<S>-Q<Q> (2019 US catalog p.850)
@@ -92,7 +93,7 @@ MSSRW812-40-F11-V4-S11-Q4
 !MSSRW824-300-F12-V4-S10-Q5  # MSSRW824-300-F12-V4-S10-Q5: F 12 mm with V 4 is not offered here: the page's footnote says less than 3 times it, so only up to 11 mm is accepted (2019 US catalog p.850)
 !MSSRA401-30-S8-Q2.5  # MSSRA401-30-S8-Q2.5: S 8 mm is outside the printed range 2 to 7.5 mm for Q 2.5 (2019 US catalog p.850)
 !MSSRW812-300-S10-Q5  # MSSRW812-300-S10-Q5: written MSSRW812-<L>-F<F>-V<V>-S<S>-Q<Q> (2019 US catalog p.850)
-!MSSRW1236-50-F20-V6-S8-Q6  # MSSRW1236-50-F20-V6-S8-Q6: the steps leave 22 mm of thread, less than the nut length A 25 mm; not offered by this generator (2019 US catalog p.850)
+!MSSRW1236-50-F30-V6-S20-Q6  # MSSRW1236-50-F30-V6-S20-Q6: the steps leave no thread between them; L includes them (2019 US catalog p.850)
 !MSSRA812-300-S10-Q5-AQ13.3  # MSSRA812-300-S10-Q5-AQ13.3: the alteration AQ is not modeled (2019 US catalog p.850)
 !MSSRA812-300-S10-Q5-LKC  # MSSRA812-300-S10-Q5-LKC: LKC is not a printed option (2019 US catalog p.850)
 !MSSR812  # MSSR812: written MSSR812-<L> (2019 US catalog p.851)

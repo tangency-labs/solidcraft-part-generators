@@ -110,8 +110,9 @@ def screw_rows(rows, part, box, edges, nut_box):
                    and (x < shoulder if sign < 0 else x > shoulder)]       # this journal only: V may equal Q
         got = abs(only(tangent) - shoulder) if only(tangent) is not None else None
         rows.num(f"R0.3 at the {side} journal root", 0.3, got, TOL, src)
-    on_thread = bool(nut_box) and nut_box["min"][0] >= part.f - TOL and nut_box["max"][0] <= part.length - part.s + TOL
-    rows.true("nut lies on the screw between the steps", on_thread, src, "its position along the screw is not dimensioned")
+    middle = (nut_box["min"][0] + nut_box["max"][0]) / 2 if nut_box else None
+    rows.true("nut centered on the threaded length", middle is not None and abs(middle - (part.f + part.length - part.s) / 2) < TOL,
+              src, "its position is not dimensioned; on a short thread it reaches over the journals")
 
 
 def along(thread, index):

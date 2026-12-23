@@ -23,7 +23,7 @@ source = ["S850"]
 source_text = "printed table or drawing"
 page = "850 table, and the same L ranges and starts on 851"
 status = "published"
-note = "data/sizes.csv"
+note = "data/sizes.csv. Sizes 1218 and 1236 go to L 550 in both tables; the availability grid of p.850 has no column above L 500 and marks nothing as unavailable there, so 550 stands."
 
 [[dimension]]
 id = 2
@@ -63,7 +63,7 @@ source = ["S850"]
 source_text = "printed table or drawing"
 page = "850 note below the table"
 status = "published"
-note = "Read as F or S at most 11 mm with V or Q 4; 12 and above is refused, not guessed."
+note = "Read as F or S at most 11 mm with V or Q 4: the words are less than, and the asterisk stands on the F line of the table, so it is read for F as for S."
 
 [[dimension]]
 id = 6

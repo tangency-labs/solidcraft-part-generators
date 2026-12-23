@@ -110,9 +110,8 @@ fn problem(size, rest) {
     if wrong != "" { return wrong; }
     if parts.len() > 3 { return extra_problem(name, size, parts[3]); }
     let free = parse_int(length) - parse_int(s_text);
-    if free < tnum("sizes", size, "nut_a") {
-        let text = name + ": the steps leave " + free.to_string() + " mm of thread, less than the nut length A ";
-        return text + table("sizes", size, "nut_a").to_string() + " mm; not offered by this generator " + page();
+    if free < 1 {
+        return name + ": the steps leave no thread between them; L includes them " + page();
     }
     ""
 }
