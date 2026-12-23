@@ -1,6 +1,6 @@
 # MISUMI US oil-free bushings
 
-Generator `misumi.ofb.oil-free-bushing`, version `0.1.3`, uses the cited
+Generator `misumi.ofb.oil-free-bushing`, version `0.1.4`, uses the cited
 2019 MISUMI US catalog tables, without manufacturer CAD.
 
 ## Coverage
@@ -73,3 +73,6 @@ MPSZ end-detail rows or checks, which do not exist, and no longer calls the meas
 
 Version 0.1.2: a code that lacks one hyphen is refused with the code it stands for (`MPTZ1020: did you mean MPTZ10-20?`), in the same
 words from SolidCraft and the checker. No accepted code changed.
+
+Version 0.1.4 leaves the `end_outer_r` cell of the SHFZ and MPGZ rows empty: their pages (p.449, p.446) print no outer end
+radius, and no part ever used the number. No part or accepted code changed.
