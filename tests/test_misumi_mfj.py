@@ -401,7 +401,7 @@ class Clearances(unittest.TestCase):
         # SolidCraft refused the whole script for parse_float(cell()) in a list inside a loop and an if
         for path in sorted(GEN.dir.glob('parametric/*/generator.rhai')):
             depth = {name: deep for name, deep, _ in rhai_static.nesting(path.read_text())}
-            self.assertLessEqual(depth['keyway'], 12, path.parent.name)
+            self.assertLess(depth['keyway'], rhai_static.NESTING_LIMIT, path.parent.name)
 
 
 if __name__ == '__main__':
