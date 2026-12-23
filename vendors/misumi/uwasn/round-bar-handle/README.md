@@ -20,4 +20,5 @@ The legs lie along X, symmetric about x = 0; z = 0 is the mounting face and the 
 - **Printed and checked:** the bar diameter, L, L1, L2, P, the grip height or clearance, the tabs' width, thickness and holes, the
   pedestals' length, width, thickness, holes and countersink diameters, and the threads with their depth.
 - **Scaled or assumed (appearance, approximate):** the bend radius, the tab corner radius, the pedestal ends and countersink angle.
-- **Not offered:** UPFN, HHDS, TSPF and USAST from the same pages: the outline of their grip cross section is not printed.
+- **Not offered:** UPFN, HHDS and TSPF from the same pages (their grip outline is not printed) and USAST (not modeled yet: the page prints a 12 by 8
+  grip section and calls it oval, without its curve).

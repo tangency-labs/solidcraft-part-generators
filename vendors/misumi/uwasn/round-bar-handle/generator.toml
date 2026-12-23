@@ -55,5 +55,5 @@ not_guaranteed = [
   "The pedestals of UWANG and UWANSG are drawn with full round ends and 90 degree countersinks (appearance, approximate): the page prints their length, width, thickness and hole diameters only. They are shipped uninstalled and can be turned; they are placed along the grip.",
   "Thread inserts, the pedestal screws, edge rounds and tolerances are not modeled, and the page prints no hole depth beyond the thread depth.",
   "Material, surface treatment, allowable load and mass are not checked.",
-  "UPFN, HHDS and TSPF (p.3240) and USAST (p.3241) are not offered: the page does not print the outline of their grip cross section."
+  "Not offered: UPFN, HHDS and TSPF (p.3240), whose grip outline is not printed, and USAST (p.3241), not modeled yet (the page prints a 12 by 8 grip section and calls it oval, without its curve)."
 ]
