@@ -208,7 +208,11 @@ class _Reading:
         if alt == "MC":
             fits = [v for v in MC_SIZES if m <= LIMITS["mc_part"] * v and v < m]
             if value not in fits:
-                self.refuse(f"MC{value} is not offered for D {self.d}: {', '.join(f'MC{v}' for v in fits)}")
+                listed = ", ".join(f"MC{v}" for v in fits)
+                if value < LIMITS["mc_min"] or m > LIMITS["mc_part"] * value or value >= m:
+                    self.refuse(f"MC{value} is not offered for D {self.d}, the page prints D/3 to below D, 3 or more; drawn: {listed}")
+                self.refuse(f"MC{value} is not modeled: the page prints no list, and M{value} is no first or second choice coarse thread; "
+                            f"drawn for D {self.d}: {listed}")
             return value, l1
         if self.dicoat:
             self.refuse("FC is not for Dicoat treatment")

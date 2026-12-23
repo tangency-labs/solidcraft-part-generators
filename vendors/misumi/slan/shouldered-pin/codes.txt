@@ -139,6 +139,8 @@ SLANAB10T-P12.0-B12-L15-A60-MC8
 SLANAB16-P18.0-B12-L15-A60-MC6
 SLANAB12-P14.0-B12-L15-A60-MC10
 SLANAB16-P18.0-B12-L15-A60-MC12
+SLANAB10-P12.0-B12-L15-A60-MC7
+SLANAB16-P18.0-B12-L15-A60-MC14
 SLANDA6-P7.1-B10-L10-A60-E2-KC
 # Refused.
 !SLANAA7-P6.8-B14-L8-A30-E2  # SLANAA7-P6.8-B14-L8-A30-E2: D 7 is not listed; listed: 6, 8, 10, 10T, 12, 16 (2019 US catalog p.1650)
@@ -185,10 +187,9 @@ SLANDA6-P7.1-B10-L10-A60-E2-KC
 !SLANAA6-P7.1-B14-L8-A30-E2-KD  # SLANAA6-P7.1-B14-L8-A30-E2-KD: KD needs H - P of 2 or more; H is 9 (2019 US catalog p.1650)
 !SLANAA6-P6.8-B14-L8-A30-E2-MK  # SLANAA6-P6.8-B14-L8-A30-E2-MK: MK is not modeled: the page does not print where the four grooves lie (2019 US catalog p.1650)
 !SLANAA6-P6.8-B14-L8-A30-E2-RTC1  # SLANAA6-P6.8-B14-L8-A30-E2-RTC1: RTC is not modeled: the page does not print the length of the 0.1 mm step behind the radius (2019 US catalog p.1650)
-!SLANAA6-P6.8-B14-L8-A30-E2-MC6  # SLANAA6-P6.8-B14-L8-A30-E2-MC6: MC6 is not offered for D 6: MC3, MC4, MC5 (2019 US catalog p.1650)
-!SLANAA6-P6.8-B14-L8-A30-E2-MC2  # SLANAA6-P6.8-B14-L8-A30-E2-MC2: MC2 is not offered for D 6: MC3, MC4, MC5 (2019 US catalog p.1650)
-!SLANAA10-P6.8-B14-L10-A30-E2-MC3  # SLANAA10-P6.8-B14-L10-A30-E2-MC3: MC3 is not offered for D 10: MC4, MC5, MC6, MC8 (2019 US catalog p.1650)
-!SLANAA10-P6.8-B14-L10-A30-E2-MC7  # SLANAA10-P6.8-B14-L10-A30-E2-MC7: MC7 is not offered for D 10: MC4, MC5, MC6, MC8 (2019 US catalog p.1650)
+!SLANAA6-P6.8-B14-L8-A30-E2-MC6  # SLANAA6-P6.8-B14-L8-A30-E2-MC6: MC6 is not offered for D 6, the page prints D/3 to below D, 3 or more; drawn: MC3, MC4, MC5 (2019 US catalog p.1650)
+!SLANAA6-P6.8-B14-L8-A30-E2-MC2  # SLANAA6-P6.8-B14-L8-A30-E2-MC2: MC2 is not offered for D 6, the page prints D/3 to below D, 3 or more; drawn: MC3, MC4, MC5 (2019 US catalog p.1650)
+!SLANAA10-P6.8-B14-L10-A30-E2-MC3  # SLANAA10-P6.8-B14-L10-A30-E2-MC3: MC3 is not offered for D 10, the page prints D/3 to below D, 3 or more; drawn: MC4, MC5, MC6, MC7, MC8 (2019 US catalog p.1650)
 !SLATAB8-P7.5-B15-A60-MC5  # SLATAB8-P7.5-B15-A60-MC5: MC is for the threaded types only (2019 US catalog p.1651)
 !SLANAA6-P6.8-B14-L8-A30-E2-FC5  # SLANAA6-P6.8-B14-L8-A30-E2-FC5: FC5 is not offered for D 6: 6 to 18 in 1 mm steps (2019 US catalog p.1650)
 !SLANAA6-P6.8-B14-L8-A30-E2-FC19  # SLANAA6-P6.8-B14-L8-A30-E2-FC19: FC19 is not offered for D 6: 6 to 18 in 1 mm steps (2019 US catalog p.1650)
@@ -202,3 +203,5 @@ SLANDA6-P7.1-B10-L10-A60-E2-KC
 !SLANAA6-6.8-14-8-30-2  # not a MISUMI shouldered locating pin ordering code; write it as SLANAA6-P6.8-B14-L8-A30-E2, SLATAB8-P7.5-B15-A60 or R-SANAB10-P4.5-B10-L5-A60-KD (2019 US catalog pp.1650-1651)
 !SLANAA6-P6.8-L8-B14-A30-E2  # not a MISUMI shouldered locating pin ordering code; write it as SLANAA6-P6.8-B14-L8-A30-E2, SLATAB8-P7.5-B15-A60 or R-SANAB10-P4.5-B10-L5-A60-KD (2019 US catalog pp.1650-1651)
 !SLANAC6-P6.8-B14-L8-A30-E2  # not a MISUMI shouldered locating pin ordering code; write it as SLANAA6-P6.8-B14-L8-A30-E2, SLATAB8-P7.5-B15-A60 or R-SANAB10-P4.5-B10-L5-A60-KD (2019 US catalog pp.1650-1651)
+!SLANAB12-P14.0-B12-L15-A60-MC9  # SLANAB12-P14.0-B12-L15-A60-MC9: MC9 is not modeled: the page prints no list, and M9 is no first or second choice coarse thread; drawn for D 12: MC4, MC5, MC6, MC7, MC8, MC10 (2019 US catalog p.1650)
+!SLANAB16-P18.0-B12-L15-A60-MC15  # SLANAB16-P18.0-B12-L15-A60-MC15: MC15 is not modeled: the page prints no list, and M15 is no first or second choice coarse thread; drawn for D 16: MC6, MC7, MC8, MC10, MC12, MC14 (2019 US catalog p.1650)

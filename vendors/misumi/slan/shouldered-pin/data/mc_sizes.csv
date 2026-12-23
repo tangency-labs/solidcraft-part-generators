@@ -1,8 +1,10 @@
 key,M,source,page,status
-M3,3,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first choice coarse sizes in it)",derived
-M4,4,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first choice coarse sizes in it)",derived
-M5,5,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first choice coarse sizes in it)",derived
-M6,6,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first choice coarse sizes in it)",derived
-M8,8,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first choice coarse sizes in it)",derived
-M10,10,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first choice coarse sizes in it)",derived
-M12,12,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first choice coarse sizes in it)",derived
+M3,3,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first and second choice whole coarse sizes of ISO 261 in it)",derived
+M4,4,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first and second choice whole coarse sizes of ISO 261 in it)",derived
+M5,5,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first and second choice whole coarse sizes of ISO 261 in it)",derived
+M6,6,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first and second choice whole coarse sizes of ISO 261 in it)",derived
+M7,7,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first and second choice whole coarse sizes of ISO 261 in it)",derived
+M8,8,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first and second choice whole coarse sizes of ISO 261 in it)",derived
+M10,10,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first and second choice whole coarse sizes of ISO 261 in it)",derived
+M12,12,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first and second choice whole coarse sizes of ISO 261 in it)",derived
+M14,14,S1,"1650 and 1651 (MC: a range is printed, not a list; these are the first and second choice whole coarse sizes of ISO 261 in it)",derived

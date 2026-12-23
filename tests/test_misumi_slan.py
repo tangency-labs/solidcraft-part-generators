@@ -284,6 +284,13 @@ class Printed(unittest.TestCase):
                          ('SLANAB16-P13.0-B8-L12-A60-FC41', False), ('SLANAB10T-P5.0-B8-L10-A60-FC30', True)):
             self.assertEqual(python(code)[1] is None, ok, code)
 
+    def test_mc_takes_the_first_and_second_choice_sizes_in_the_printed_range(self):
+        for code in ('SLANAB10-P8.0-B8-L10-A60-MC7', 'SLANAB16-P13.0-B8-L12-A60-MC14'):
+            self.assertIsNone(python(code)[1], code)
+        for code, words in (('SLANAB12-P9.0-B8-L10-A60-MC9', 'not modeled'), ('SLANAB12-P9.0-B8-L10-A60-MC3', 'not offered'),
+                            ('SLANAB12-P9.0-B8-L10-A60-MC12', 'not offered')):
+            self.assertIn(words, python(code)[1], code)
+
     def test_printed_formula_of_e(self):
         part = GEN.parse('SLATAB8-P7.5-B15-A60')
         self.assertAlmostEqual(checker.tip_length(part), 3.75 / math.tan(math.pi / 6) + 1.5 - 1.5 / .5, 9)

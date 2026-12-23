@@ -202,7 +202,15 @@ fn smaller_thread(t, m, value) {
         offered += "MC" + text;
         if size == value { found = true; }
     }
-    if !found { refused(t, "MC" + value.to_string() + " is not offered for D " + t.d + ": " + offered); }
+    if found { return; }
+    let name = "MC" + value.to_string();
+    if value < limit("mc_min").to_int() || m > part * value || value >= m {
+        let why = name + " is not offered for D " + t.d + ", the page prints D/3 to below D, 3 or more; drawn: ";
+        refused(t, why + offered);
+    }
+    let why = name + " is not modeled: the page prints no list, and M" + value.to_string() + " is no first or second choice coarse thread; ";
+    why += "drawn for D " + t.d + ": " + offered;
+    refused(t, why);
 }
 fn longer_thread(t, m, value) {
     if t.dicoat { refused(t, "FC is not for Dicoat treatment"); }

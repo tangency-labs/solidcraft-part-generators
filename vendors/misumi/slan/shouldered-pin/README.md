@@ -12,7 +12,7 @@ or checked by MISUMI.
 
 After the type: A round or D diamond, then the tip: A tapered (with `-E`) or B tapered and rounded (without). A D of 10T has the longer thread
 (threaded) or the shorter shank (set screw). One alteration may follow: `-KC` (flange flat on top, diamond), `-KD` (flange flat, round), `-SC`
-(two wrench flats), `-MC<size>` (smaller thread) or `-FC<length>` (shorter thread), the last two on threaded types.
+(two wrench flats), `-MC<size>` (smaller thread) or `-FC<length>` (another thread length), the last two on threaded types.
 
 ## What is modeled
 
@@ -23,4 +23,4 @@ The pin lies on the X axis, mounting end at x = 0, tip toward +X. Diamond lands 
 - **Inside a printed reference range:** the relief at the flange (0.5 to 1 long, 0.05 to 0.15 under P). The place inside the range is chosen.
 - **Not drawn:** center holes, the chamfer of the mounting end, the relief under the flange and the undercut behind the thread. On the types with
   an undercut the usable thread is shorter than l1.
-- **Refused:** MK and RTC (the page prints no position for them), two alterations together, and MC sizes other than M3, M4, M5, M6, M8, M10, M12.
+- **Refused:** MK and RTC (the page prints no position for them), two alterations together, and MC sizes other than M3, M4, M5, M6, M7, M8, M10, M12, M14 (the page prints a range, no list).

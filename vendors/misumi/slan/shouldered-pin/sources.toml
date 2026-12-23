@@ -109,7 +109,7 @@ source = ["S1"]
 source_text = "alteration table"
 page = "1650, 1651"
 status = "derived"
-note = "data/mc_sizes.csv: the page prints a range, these are the first choice coarse sizes in it"
+note = "data/mc_sizes.csv: the page prints a range, these are the first and second choice whole coarse sizes of ISO 261 in it"
 
 [[dimension]]
 id = 11
