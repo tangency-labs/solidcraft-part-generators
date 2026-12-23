@@ -166,3 +166,15 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.sdsj.d-cut-collar
+
+`{type}{D}-{B}`, for example `SDSJ16-8` or `SSCDNJ30-12`. Source: MISUMI FA catalog 2019 US, p.360.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SDSJ, PSDSJ, SSCDSJ (slit); SDNJ, PSDNJ, SSCDNJ (split) | type tables |
+| D | 10, 12, 15, 16, 20, 25, 30 | size table |
+| B | 8 (D 10 to 20), 10 (D 25), 12 (D 30) | size table |
+
+Refused: any other D or B. A code without B or without a hyphen is answered with the real code.
