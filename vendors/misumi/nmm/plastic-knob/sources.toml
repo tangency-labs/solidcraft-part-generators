@@ -136,4 +136,4 @@ source = ["S1"]
 source_text = "proportions read from the drawings"
 page = "3220 and 3221 drawings"
 status = "approximate"
-note = "data/appearance.csv and the butterfly profile in the recipe; looks only, never checked."
+note = "data/appearance.csv; looks only, never checked. The butterfly outline is a plain plate with a V notch, not a tracing."

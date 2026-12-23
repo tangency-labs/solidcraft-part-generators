@@ -157,6 +157,13 @@ class Printed(unittest.TestCase):
         s = cat.SIZES[name]
         return s['D'], s['d'], s['H'], s['S'], s['lf']
 
+    def test_butterfly_outline_is_the_printed_plate_with_one_notch(self):
+        text = (GEN.dir / 'parametric/butterfly-knob/butterfly-knob.recipe.json').read_text()
+        sketch = next(c['params'] for c in json.loads(text)['commands'] if c['command'] == 'sketch.line')
+        notch = f"-head_h+{cat.APPEARANCE['butterfly_notch']:g}"
+        self.assertEqual(sketch['points'], [[notch, 0], ['-head_h', 'span/4'], ['-head_h', 'span/2'], ['-boss_s', 'span/2'],
+                                            ['-boss_s', '-span/2'], ['-head_h', '-span/2'], ['-head_h', '-span/4']])
+
     def test_rows(self):
         self.assertEqual(self.size('NMF5-17'), (17, 10, 15, None, 7))
         self.assertEqual(self.size('NMF6-21'), (21, 12, 18, None, 11))

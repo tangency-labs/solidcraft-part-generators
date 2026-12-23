@@ -11,3 +11,4 @@ cross_notch,0.34,notch radius as a part of D,S1,3221,approximate
 five_bottom,0.81,diameter at the notch bottoms as a part of D,S1,3221,approximate
 five_notch,0.225,notch radius as a part of D,S1,3221,approximate
 six_notch,0.43,notch radius as a part of D; the notch bottoms are the printed D1,S1,3221,approximate
+butterfly_notch,1.8,depth of the front notch of the butterfly knob in mm; scaled against 17 and 5 (the smaller result),S1,3220,approximate
