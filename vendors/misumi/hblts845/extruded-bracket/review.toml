@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-23"
-commit = "707f80b8d41d2d16b347bc217328e45258d65fe2"
-sources_hash = "sha256:b1605b9b27e5fb7dbd9e1fe42ab1ddb9fe4412b901fd6b7bc13b8e420f8b6c51"
-method = "Read pp.2820 and 2821 (cited PDF, pinned sha256 matches) with the figures enlarged before the notes and data; measured the HBLTSW8 dimension lines from the page vectors. No geometry was built."
+commit = "eae95ae18416d11dad0670f5d089bbd6ca0a20c5"
+sources_hash = "sha256:35a2b3a8d9ad02092d12740ae2a8831e30144f3933f5f9e86b1d634afd419df3"
+method = "Read pp.2820 and 2821 (cited PDF, pinned sha256 matches) with the figures enlarged before the notes and data; measured the HBLTSW8 dimension lines from the page vectors. No geometry was built. Later the same day row 8 was corrected (four bores the page does not draw removed, key_off with them); that correction has not yet had its own re-read."
 
 [[row]]
 id = 1
@@ -43,5 +43,5 @@ note = "HBLTSW8: the horizontal 12 gives the largest points per mm (0.491; 85 gi
 
 [[row]]
 id = 8
-verdict = "agree"
-note = "Diagonal wall, holes, counterbores and keyhole offset compared roughly with the drawn lines; all agree to within 1 mm."
+verdict = "corrected"
+note = "Changed after the first pass, which agreed: the keyhole offset is no feature. One access bore a screw; the second circle of the front view is the other leg's bore (k_out less 67.5 and 22.5), and the section's hidden lines show two bores a leg. FootKeyhole1/2, UprightKeyhole1/2 and key_off removed; diagonal wall, hole and counterbore unchanged."
