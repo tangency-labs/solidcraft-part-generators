@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "345503970c4408c3be59e7ec292abeafd0845632"
+sources_hash = "sha256:e2de56cef4534bb7d17943803d7f4907841c85b8c7578428b4829685f3fb5cfe"
+method = "Rendered p.2394/2395 (2019 US, pinned sha256) large and enlarged the three drawings and every table; noted the faces of each letter, both head shapes, the sockets, fillet, footnotes, dots and dashes before opening the generator. Then by script: 604 dimension and recipe-row cells against that reading, 218 extra low dots, 95 hexalobular dots and 49 hex socket lengths against the PDF text itself, and scaled chamfer, dome and recess values against the drawing's vector lines. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2394: A across the head, B across the hex flats, t from the top face to the socket floor, (e) from the underside to the full-thread line, r under the head; 8 sizes, CBSTS r and M10 A in parentheses. t max exceeds the head height, so the socket runs into the shank as drawn; built at the printed maximum."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2394: *1.5 from the top face to the underside, with the two footnotes (M2 1.1 and M2.5 1.3 on CBSS, CBSA, CBSTS; M3 1.3 on CBSS, CBSM, CBSA, CBSR, not CBSTS)."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2394: all 218 dots read from the PDF by row and column equal the data; dashed cells are not offered."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.2395 right: A, B, E, t max, (e) max, r min and 49 lengths. (e) is drawn ending at the same x as t; it is the thread run-out as on p.2394 (there the two end at different x). It cannot bound the socket floor: E + (e) exceeds t max at M2, M2.5 and M3. The socket stays inside the shank diameter at every size."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2395 left: A, E to the top of the domed face, socket number, t min, r max, 95 dots. M2.6 here, M2.5 in the other two tables; pitches as printed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2395 both drawings: the angle is at the outer edge of the TOP face, measured from that face. Not the underside."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Recess diameters reproduce as the smaller scaling against A and M. Chamfer width and dome height agree with the vector lines to within 0.1 (never larger than the scaling against E for the dome); never checked."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.2395: the lobe outline is not dimensioned and 30 degrees is a choice inside 20 to 42; both labeled appearance."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.2394 and p.2395 type tables and notes, including Note 1 (CBSTS tensile strength 400 N/mm2) and CBSM not RoHS compliant."

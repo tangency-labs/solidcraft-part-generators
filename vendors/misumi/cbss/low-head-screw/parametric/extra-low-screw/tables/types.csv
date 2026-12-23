@@ -1,0 +1,6 @@
+key,name,material,surface,hardness,strength_class,page,sizes_text
+CBSS,Extra low head hexagon socket cap screw,4137 alloy steel,black oxide,32 to 39 HRC min.,10.9 (head 5.8; M10 head 4.8),2394,"2, M2.5, M3, M4, M5, M6, M8, M10"
+CBSM,Extra low head hexagon socket cap screw,4137 alloy steel,"bright chromate plating, not RoHS compliant",32 to 39 HRC min.,10.9 (head 5.8),2394,"3, M4, M5, M6, M8"
+CBSA,Extra low head hexagon socket cap screw,4137 alloy steel,trivalent chromate,32 to 39 HRC min.,10.9 (head 5.8; M10 head 4.8),2394,"2, M2.5, M3, M4, M5, M6, M8, M10"
+CBSR,Extra low head hexagon socket cap screw,4137 alloy steel,low temperature black chrome plating,32 to 39 HRC min.,10.9 (head 5.8),2394,"3, M4, M5, M6, M8"
+CBSTS,"Extra low head hexagon socket cap screw, stainless steel",304 stainless steel,not printed,not printed,tensile strength 400 N/mm2,2394,"2, M2.5, M3, M4, M5, M6, M8, M10"

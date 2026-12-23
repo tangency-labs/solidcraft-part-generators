@@ -1,0 +1,53 @@
+format = "solidcraft-generator/2"
+id = "ultra-low-lobe-screw"
+name = "MISUMI CBSSE, CBSKE and CBSTSE ultra low head hexalobular socket screws"
+license = "CC0-1.0"
+model = "ultra-low-lobe-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CBSSE", "CBSKE", "CBSTSE"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9.]" }
+length = { type = "int", min = 1, max = 999 }
+joined = { type = "text", min = 2, max = 6, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."M2"]
+source = "S1"
+page = "2019 US p.2395"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."M2.6"]
+source = "S1"
+page = "2019 US p.2395"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."M3"]
+source = "S1"
+page = "2019 US p.2395"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."M4"]
+source = "S1"
+page = "2019 US p.2395"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."M5"]
+source = "S1"
+page = "2019 US p.2395"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."M6"]
+source = "S1"
+page = "2019 US p.2395"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
