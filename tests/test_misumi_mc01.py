@@ -238,6 +238,22 @@ class Check(unittest.TestCase):
                     self.assertEqual(row[0], checker.GAP, row[1])
 
 
+    def test_unprinted_positions_are_gaps(self):
+        """p.1791 MC04-8: 52.2 + 10.8 = the reach 63 and meet at the arm bend, so neither places the slot; the inner end center is
+        63 - 17/2 - 42.9 from the base edge. No bolt bottom at base level has a printed dimension of its own."""
+        for code in ('MC04-8', 'MC04-S8'):
+            row = cat.FLANGE[code]
+            self.assertAlmostEqual(row['slot_in'], 63 - 17 / 2 - 42.9)
+            self.assertAlmostEqual(52.2 + 10.8, row['reach'])
+            rows = checker.evaluate(GEN.parse(code), *BUILT[code]).rows
+            self.assertEqual([r[0] for r in rows if r[1] == 'arm slot, inner end'], [checker.GAP], code)
+        for code, row in cat.FLANGE.items():
+            if row['tip_bottom'] == 0:
+                for r in checker.evaluate(GEN.parse(code), *BUILT[code]).rows:
+                    if r[1] == 'spindle head or pad bottom above the base':
+                        self.assertEqual(r[0], checker.GAP, code)
+
+
 class Recipes(unittest.TestCase):
     def test_thread_point_lies_on_the_rod(self):
         for design, steps in STEPS.items():

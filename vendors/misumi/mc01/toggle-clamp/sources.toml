@@ -116,4 +116,4 @@ source = ["S2"]
 source_text = "not printed"
 page = "1790-1791"
 status = "approximate"
-note = "data/flange.csv and data/straight.csv, column scaled; never checked"
+note = "data/flange.csv and data/straight.csv, column scaled; never checked. MC04-8 slot_in = reach 63 - half the arm width 8.5 - slot length 42.9, which assumes the drawn concentric arm tip"
