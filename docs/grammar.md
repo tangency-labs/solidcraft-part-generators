@@ -633,3 +633,15 @@ and 1445 (open end).
 
 Refused: a belt type the type does not come in, an unlisted width, a dash in the tension column, teeth outside the range. A missing
 hyphen is answered with the code.
+
+## misumi.ul.round-wire-spring
+
+`{type}{D}-{L}`, for example `UL16-80` or `UTT6-35`. Source: MISUMI FA catalog 2019 US, pp.2540 and 2541.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | UL, UTT | p.2540 |
+| D | outside diameter: UL 2, 3, 4, 5, 6, 8, 10, 12, 13, 16, 20; UTT 3, 4, 5, 6, 8, 10, 13, 16, 20 | pp.2540 and 2541 |
+| L | free length, as listed for the type and D (`data/sizes.csv`), 5 to 80 | pp.2540 and 2541 |
+
+The alteration `-LKC` is printed and refused as not modeled.
