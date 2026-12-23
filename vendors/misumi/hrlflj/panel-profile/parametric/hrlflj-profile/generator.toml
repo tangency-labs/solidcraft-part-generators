@@ -1,0 +1,94 @@
+format = "solidcraft-generator/2"
+id = "hrlflj-profile"
+name = "MISUMI panel rails, rail connectors, sheet holders and sliding door extrusions"
+license = "CC0-1.0"
+model = "hrlflj-profile.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HRLFLJ2", "HRLFLJ3", "HRLCN5", "HRLCN6", "HRLCN8", "HRLCS5", "HRLCS6", "HRLCS8", "HFHRF5", "HFHRF6", "HFHRT6", "HRLSP", "HRLFL"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}[\-{rest}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows.HRLFLJ2]
+source = "S1"
+page = "2019 US p.2910"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HRLFLJ3]
+source = "S1"
+page = "2019 US p.2910"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HRLCN5]
+source = "S1"
+page = "2019 US p.2910"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HRLCN6]
+source = "S1"
+page = "2019 US p.2910"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HRLCN8]
+source = "S1"
+page = "2019 US p.2910"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HRLCS5]
+source = "S1"
+page = "2019 US p.2910"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HRLCS6]
+source = "S1"
+page = "2019 US p.2910"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HRLCS8]
+source = "S1"
+page = "2019 US p.2910"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HRLSP]
+source = "S1"
+page = "2019 US p.2910"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HRLFL]
+source = "S2"
+page = "2019 US p.2981"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HFHRF5]
+source = "S2"
+page = "2019 US p.2981"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HFHRF6]
+source = "S2"
+page = "2019 US p.2981"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
+
+[rows.HFHRT6]
+source = "S2"
+page = "2019 US p.2981"
+status = "needs_review"
+note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
