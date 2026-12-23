@@ -166,3 +166,18 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.mfj.oldham-coupling
+
+`{type}{D}-{d1}-{d2}[-KLH{b}][-KRH{b}]`, for example `MFJ44-15-20`, `MFJ55-LDC19.5-RDC21` or `MFJWK55-22-26-KLH8`. Source: MISUMI FA
+catalog 2019 US, pp.1110 and 1111.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MFJ, MFJWK (set screw), MFJC (clamping), MFJGWK (high rigidity set screw) | pp.1110, 1111 |
+| D | 44, 55, 70; MFJGWK 45, 55, 70 | the dimension tables |
+| d1, d2 | a listed bore of D, or `LDC`/`RDC` and a size in the printed range, in 0.1 mm steps (MFJGWK 1 mm); d1 at most d2 | the dimension tables and Alterations |
+| KLH, KRH | b 8 on a 22 mm bore, b 10 on a 30 mm bore; keyed types, not with LDC or RDC | Alterations |
+
+Refused: any D or bore the page does not list (the refusal names the list), LK and RK, the types MFJCLK, MFJCRK, MFJCWK, MFJCGWK and
+MFJS as not modeled. A missing hyphen is answered with the code.

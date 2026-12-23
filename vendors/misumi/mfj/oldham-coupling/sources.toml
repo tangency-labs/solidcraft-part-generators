@@ -1,0 +1,92 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = computed from printed values and the drawing; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "a3c2abd0cd017b58ec4d10bdd55c6d7009cbd9d3be57a30ee6d6516c28f4d7e3"
+catalogue = "MISUMI FA catalog 2019 US: Couplings (Oldham), Large Shaft Diameter and High Rigidity"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1110.pdf"
+pages = "1110 (left page of the PDF) and 1111 (right page)"
+
+[[dimension]]
+id = 1
+item = "MFJ, MFJWK and MFJC: bores d1 and d2, D, d3, L, l, F, M and A per D; LDC and RDC ranges and 0.1 mm step"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1110 set screw and clamping tables, Alterations"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "MFJGWK: bores, D, d3, L, l, F and M per D; LDC and RDC ranges and 1 mm step"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1111 set screw table, Alterations"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 3
+item = "MFJS spacer for MFJ and MFJC: D1, T, d3, slot width W and depth G per D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1110 Spacers table and drawing"
+status = "published"
+note = "data/spacers.csv. One slot on each face, the two at 90 degrees."
+
+[[dimension]]
+id = 4
+item = "Keyway width b and depth t per bore range"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1111 Keyway Dimension table"
+status = "published"
+note = "data/keyways.csv. t is measured from the bore surface."
+
+[[dimension]]
+id = 5
+item = "Keyway width alteration KLH and KRH: b and t for 22 and 30 mm bores"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1110 Alterations table"
+status = "published"
+note = "data/klh.csv"
+
+[[dimension]]
+id = 6
+item = "Types, materials and screws; part number form <type><D>-<d1>-<d2>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1110 and 1111 type tables and Part Number examples"
+status = "published"
+note = "data/types.csv. data/not_modeled.csv lists the types of the same pages that are refused."
+
+[[dimension]]
+id = 7
+item = "Drawn lengths of the four figures (PDF points)"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1110 and 1111 drawings"
+status = "derived"
+note = "data/figure.csv, measured on the drawings; used only through data/scaled.csv."
+
+[[dimension]]
+id = 8
+item = "Hub tongue width and length, MFJC slit width, screw clearance bore, head bore and head seat"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1110 and 1111 drawings"
+status = "derived"
+note = "data/scaled.csv. Not printed. The drawn size is scaled against every printed length of the same figure in that direction, the smallest result rounded down to 0.1 mm; the tongue width of MFJ and MFJC is held to the printed spacer slot W. Appearance, approximate."
