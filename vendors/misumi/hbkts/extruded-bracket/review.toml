@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "3b4843039eb284634a9d440f2e6ec1a732633a4f"
+sources_hash = "sha256:a6a7bb31cda1a09f7be49599a056fca8eef8b1f4195a3fc17bf97d3ead805b5b"
+method = "Read p.2696 and p.2697 (cited PDF, pinned sha256 matches) with the figures enlarged before the notes and data; compared the tables by eye and the HBLUS5 figure from its vector paths. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Read from the eight isometrics: legs, 5 thick, 12/14/19 wide, holes at 25 or 30 and 30 plus 20, boss hole at 12 by 12. All cells of thick.csv match."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "5 is from the face at the 5 mm cover plate (away from the drawn end face), 7 from the end face; the application view shows the foot hole on the same line. The checker signs both legs."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Both isometrics: 51, 41, 9, 14, dia 5.5, 12, dia 4.2."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "6 wide; 1 and 0.4 both from the leg contact face, which also matches the printed 5 and 12 at the section view scale."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Appearance. Plausible against the section views; not re-measured to 0.1."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Appearance. Boss 9.4 is within the reading of the HBLTSW5 isometric (9.4 to 9.7). The ramp values were not re-measured."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "HBLUS5 took cavity and web from the HBKUS5 section view. Now from its own isometric: 4.8, 34.4, 39.4."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Every cell of types.csv against the printed tables: match."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Both alteration tables copied cell by cell: match. The C list prints HBLUS5 twice; NBLTS5 is in neither."

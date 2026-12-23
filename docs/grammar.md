@@ -923,6 +923,18 @@ pp.1480 and 1481 (Spur Gears, Pressure Angle 20 degrees, Module 1.5).
 Refused: tooth counts p.1481 does not list, stainless steel at 15, 32 and 80 teeth, keyway bores in shape K, bore 9N, any face width
 but 15.
 
+## misumi.hbkts.extruded-bracket
+
+`{type}[-{alteration}]`, for example `HBKTS5` or `HBLTS5-4-SET`. Source: MISUMI FA catalog 2019 US, pp.2696 and 2697.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HBKTST5, HBKTS5, HBKTSB5, NBLTS5, HBLTS5, HBLTS5-4, HBLTSB5, CHBLTS5, HBLTV5, HBLTVB5, HBKUS5, HBKUSB5, HBLUS5, HBLTH5, HBLTHB5, HBLTSW5, HBLTVW5, HBLTF5 | pp.2696 and 2697 part tables |
+| alteration | one of C, SET, SST, SEU, SSU, SEP, SSP, SEC as p.2697 lists them for the type; none on NBLTS5 | p.2697 alteration tables |
+
+Refused: a type without the 5 or a code with a missing hyphen (the refusal gives the code meant), `-4` on any type but HBLTS5, and
+an alteration that p.2697 does not list for the type.
+
 ## misumi.hblts845.extruded-bracket
 
 `{type}[-{alteration}]`, for example `HBLTSW8` or `HBLTD8-45-C`. Source: MISUMI FA catalog 2019 US, pp.2820 and 2821.

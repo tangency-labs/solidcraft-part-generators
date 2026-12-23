@@ -1,0 +1,49 @@
+id = "misumi.hbkts.extruded-bracket"
+name = "MISUMI one-slot extruded brackets, 5 series (HBKTS5, HBLTS5, HBLTV5, HBKUS5, HBLUS5, HBLTH5, HBLTSW5, HBLTF5)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HBKTS5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Extruded bracket", "HBKTS5", "HBLTS5", "NBLTS5", "HBKUS5", "HBLUS5", "HBLTSW5"]
+keywords = ["bracket", "aluminum frame", "extrusion bracket", "slot 6", "20 series", "one slot"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hbkts-thick"
+generator  = "hbkts-thick"
+pattern    = '^(?:(?:HBLTS5(?:-4)?|CHBLTS5|HBLTV5|HBKTS5|HBLTH5|HBLTF5)(?:-(?:C|SET|SST|SEU|SSU|SEP|SSP|SEC))?|(?:HBLTVB5|HBLTHB5)(?:-(?:C|SET|SEU|SEP))?|HBKTST5(?:-(?:SET|SST|SEU|SSU|SEP|SSP|SEC))?|(?:HBLTSB5|HBKTSB5)(?:-(?:SET|SEU|SEP))?|(?:HBLTSW5|HBLTVW5)(?:-(?:C|SET|SST|SEU|SSU|SEP|SSP))?|NBLTS5)$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLTS5", "HBLTS5-4-SET", "HBKTSB5", "HBLTF5-C"]
+negative_examples = ["HBLTS", "NBLTS5-SET", "HBKTST5-C", "HBLTSW5-SEC", "HBLTS845-6L"]
+
+[[declares.matches]]
+id         = "hbkts-ultra"
+generator  = "hbkts-ultra"
+pattern    = '^(?:(?:HBKUS5|HBLUS5)(?:-(?:C|SET|SST|SEU|SSU|SEP|SSP|SEC))?|HBKUSB5(?:-(?:SET|SEU|SEP))?)$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBKUS5", "HBLUS5-C", "HBKUSB5-SET"]
+negative_examples = ["HBKUS", "HBKUSB5-C", "HBLUSB5"]
+
+[inputs]
+type = { choices = ["HBKTST5", "HBKTS5", "HBKTSB5", "NBLTS5", "HBLTS5", "HBLTS5-4", "HBLTSB5", "CHBLTS5", "HBLTV5", "HBLTVB5", "HBKUS5", "HBKUSB5", "HBLUS5", "HBLTH5", "HBLTHB5", "HBLTSW5", "HBLTVW5", "HBLTF5"] }
+
+[guarantee]
+not_guaranteed = [
+  "The ramps to the screw boss, the boss outside diameter and the opening of its slot are not printed: scaled from the figures (appearance, approximate). The lips of the boss are simplified.",
+  "HBKUS5, HBKUSB5 and HBLUS5: the diagonal web, the cavity walls and the boss are not printed: scaled from the section view of HBKUS5, and for HBLUS5 from its own isometric (appearance, approximate).",
+  "Tab lengths and chamfers of the tabbed types are not printed: scaled from the section views (appearance, approximate).",
+  "Small rounds that the figures show without a printed radius are left sharp.",
+  "The C alteration (M5 cover taps) is stated in the part properties; no thread depth is printed and no taps are drawn. Screw and nut sets are accessories and are not part of the solid.",
+  "Mass is a declared gap. Material and surface treatment are stated as printed and never checked; none is printed for the material of HBLTV5 and HBLTVB5 or the surface of HBLTV5."
+]
