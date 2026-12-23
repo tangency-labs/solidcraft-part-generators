@@ -1,0 +1,16 @@
+key,value
+chamfer,0.5
+chamfer_step,0.2
+step_gap,2
+round_r,0.2
+f_min,2
+f_factor,5
+lkc_below,800
+lkc_fine_below,500
+lkc_fine,0.05
+lkc_coarse,0.1
+ckc_small_d,22
+ckc_small_l,450
+ckc_large_l,600
+ckc_value,0.02
+uc_min,1

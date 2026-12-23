@@ -31,6 +31,16 @@ EXPECTED_CLASHES = {
        "SHTB is a set screw type and its field for a missing hyphen also takes letters; its reader refuses every size that has letters."
        for type_ in ("SHTBT", "SHTBM", "SHTBS", "SHTBA")
        for size in ("815", "1020", "1220", "1320", "1625", "2025", "2030", "2530", "3030")},
+
+    **{("misumi.sfrhp.stepped-rotary-shaft", code, "vendors/misumi/sfr/rotary-shaft/parametric/flat-shaft"):
+       "SFR is a straight shaft type and the field for a code without a hyphen also takes letters, so the template reads SFR + HP25-200-F25-P15; "
+       "its reader always refuses such a code."
+       for code in ("NSFRMHP6-15-F2-P3", "SFRMHP8-498-F2-P7", "SSFRMHP12-898-F2-P3", "SFRMGP20-24-F2-P11",
+                     "NSFRMHP35-998-F2-P18", "SFRHP8-498-F2-P7", "SSFRHP12-898-F2-P3", "NSFRHP30-998-F2-P16",
+                     "SFRHP35-40-F80-P16", "PSFRHP40-998-F2-P39", "NSFRP6-498-F2-P3", "PSFRP10-15-F30-P6", "NSFRP13-15-F60-P12",
+                     "SFRP16-15-F2-P4", "PSFRP17-998-F2-P16", "SSFRP20-998-F2-P5", "SSFRP35-40-F2-P34", "NSFRP50-40-F2-P16",
+                     "SFRHP25-200-F25-P15", "SFRP6-25-F6-P3-SC0", "NSFRP8-25-F6-P7-SC3", "NSFRP13-25-F6-P4-SC3",
+                     "SFRP16-25-F6-P4-SC0", "NSFRP22-34-F6-P6-SC3", "SFRP30-34-F6-P8-SC0")},
 }
 
 

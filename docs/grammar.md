@@ -1081,3 +1081,20 @@ of the stopper bolts (`STRB10-LC41`). Source: MISUMI FA catalog 2019 US, pp.1696
 
 Refused: any size or length the page does not print for the type (the refusal names the list and, where there is one, the near
 code), and STCC, which the table marks with a dash.
+
+## misumi.sfrhp.stepped-rotary-shaft
+
+`{type}{D}-{L}-F{F}-P{P}[-{alteration}]`, for example `SFRHP25-200-F25-P15` or `SFRHP25-200-F25-P15-SC10`. Source: MISUMI FA catalog 2019 US,
+pp.870 and 871.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFRMHP (D h9, P h7), SFRMGP (h9, g6), SFRHP (h7, h7), SFRP (g6, g6), each also with N (no finish), P (nickel plated) or S (stainless steel) in front; HFRP (g6, g6, alloy steel) | p.870 |
+| D | h9 types 6, 8, 10, 12, 15, 20, 25, 30, 35; h7 types also 17, 40, 50; g6 types also 13, 16, 18, 22; SSFRMHP and SSFRMGP not 6; SSFRP not 13, 16, 18, 22; HFRP 15, 20, 25, 30, 35, 40, 50 | p.870 ordering tables |
+| L | the thick part alone, 0.1 mm steps in the range of D: from 15, 24 or 40 to 498, 798, 898 or 998 mm | p.870 ordering tables |
+| F | length of the step, 0.1 mm steps, 2 mm to P x 5; L + F at most the printed Y | p.870 ordering tables |
+| P | whole mm, from the smallest value of D to less than D | p.870 ordering tables |
+| alteration | one of LKC (L less than 800), CKC (not h9; L up to 450 or 600), UC (whole mm from 1, D up to 12), SC (whole mm from 0); UC and SC count from the shoulder and their cut must end within L | p.871 |
+
+Refused: any D, L, F or P the page does not print (the refusal names the range, and for a D the types that have it), the other printed
+alterations as not modeled, and more than one alteration.
