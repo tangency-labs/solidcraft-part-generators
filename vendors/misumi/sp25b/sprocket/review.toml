@@ -1,0 +1,67 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "ff88d951c70d154d5f9bdd94f7192fc0462e45dc"
+sources_hash = "sha256:eb9335c1348aef1a85794bdea0b6fcaed46c6019b84a819564b9078d2bb78e79"
+method = "Rendered 2019 US p.1512 and p.1513 (pinned file; no _001 or _002 on the server) and enlarged the drawings and tables. Read the figures, footnotes and every table and typed them before opening data/, readers, recipe or checker; only the lines of sources.toml that name a page had been seen. Then by script: 816 cells of data/sizes.csv, the 102 masses and the stock dots against that typing, and Dp of every row against pitch / sin(180 / teeth). Keyways, screws, widths, types and notes compared by eye. Recipe and reader followed by calculation and by the family's tests. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "pp.1512, 1513: 102 rows. L from the free face of the plate to the hub end, l from the hub end to the tap axis, H the hub. SP35B36 has an empty cell in the in-stock column."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1513: GD 17, 20, 23, 26, 29 for 9 to 13 teeth, a dash from 14. 4.4 runs from the hub-side face of the plate toward the hub end."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "pp.1512, 1513: every S and N bore of every row. BSP35B has no S. Every row has a dot under N, so every listed bore is offered."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "pp.1512, 1513: the two keyway tables and the 10K note. t2 is measured from the bore circle on the center line."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1513: the note and the asterisk at 25 of BSP35B17."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "pp.1512, 1513: 2.8, 4.3, 4.4, pitches 6.35 and 9.525, rollers 3.3 and 5.08."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "The 120 degrees and the axial place are printed. Detail N shows the hub alone and names no viewing end, so the side of the second hole is chosen: now under not_guaranteed and not checked."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "pp.1512, 1513: 0.5 mm."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "pp.1512, 1513: materials, induction hardened tips for SP35B and BSP35B, black oxide for BSP35B."
+
+[[row]]
+id = 10
+verdict = "corrected"
+note = "p.1513: SP35B9 prints 27.5, BSP35B9 27.85. The other 101 rows follow pitch / sin(180 / teeth), so 27.5 is a misprint. SP35B9 was refused and is now made with 27.85; no other value of the row depends on Dp."
+
+[[row]]
+id = 11
+verdict = "corrected"
+note = "Not printed. Now the usual tap drill as in other released families; 4.8 for M6 with a 5 mm keyway, where 5.0 would just touch the walls. Never checked."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "No tooth profile is printed. Roller seat on Dp and 30 degree flanks are named as chosen and never checked."
