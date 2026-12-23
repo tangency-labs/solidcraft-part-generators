@@ -113,7 +113,7 @@ source = ["S2"]
 source_text = "printed table"
 page = "457 upper size table"
 status = "published"
-note = "data/tall_compact_sizes.csv"
+note = "data/tall_compact_sizes.csv. The label For M4 Screws spans dr 10 to 20, also the 9 x 7 counterbores that p.456 gives to M5 screws; kept as printed, not geometry."
 
 [[dimension]]
 id = 11
@@ -163,7 +163,7 @@ source = ["S2"]
 source_text = "drawing"
 page = "457 side views"
 status = "labelled"
-note = "S of Double is twice S of Single. The wide figure draws the bushing equal to D; the tall figure a little smaller, without a size."
+note = "S of Double is twice S of Single. The wide figure draws the bushing equal to D; the tall figure a little smaller, without a size: there it is drawn at D, appearance, never checked."
 
 [[dimension]]
 id = 16

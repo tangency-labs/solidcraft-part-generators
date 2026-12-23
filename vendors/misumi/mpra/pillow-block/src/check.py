@@ -183,7 +183,12 @@ def bushing_rows(rows, part, shape):
         name = f'Bushing{i + 1}'
         radii = coaxial(shape.faces.get(name, []))
         rows.num(f'dr shaft bore of {name}', part.bore, 2 * radii[0] if len(radii) == 2 else None, TOL, src)
-        rows.num(f'D outside of {name}', v['D'], 2 * radii[1] if len(radii) == 2 else None, TOL, src)
+        outside = 2 * radii[1] if len(radii) == 2 else None
+        if part.family == 'tall_compact':      # p.457 draws this bushing inside D and prints no size for it: never a pass
+            rows.gap(f'outside of {name}', v['D'], outside, src, 'no size is printed; drawn at D, appearance; never checked')
+            rows.true(f'{name} fits in the housing bore D', outside is not None and outside <= v['D'] + TOL, src)
+        else:
+            rows.num(f'D outside of {name}', v['D'], outside, TOL, src)
         rows.num(f'S -X end of {name}', -v['S'] / 2 + i * long, shape.end(name, 'min', X), TOL, src, 'S is centered on L')
         rows.num(f'S +X end of {name}', -v['S'] / 2 + (i + 1) * long, shape.end(name, 'max', X), TOL, src)
 

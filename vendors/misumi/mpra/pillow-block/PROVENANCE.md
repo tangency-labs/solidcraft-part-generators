@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -59,7 +59,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 12 rows
 - `data/wide_compact_sizes.csv`: 6 rows
 
-Sources hash: `sha256:4c9857efe4c8b2b36734235ec194b8676e5975422ef6ea809e37e985b8fbcc3f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8c57db60522088ee6b719726703959fb43aa8bec52ee440468bce2f5555b7df5` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -68,7 +68,7 @@ Sources hash: `sha256:4c9857efe4c8b2b36734235ec194b8676e5975422ef6ea809e37e985b8
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (18 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -78,7 +78,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - MPRA, MPSA, MPCA and MPBA are one body with the shaft bore d through the whole length. The page prints no outside diameter for the bushing and no size for the wider openings at its ends, so the bushing is not a body of its own there; its printed length S is stated in the part's text only.
 - The housing relief of MPRA, MPSA and MPCA beyond L1 is drawn at the middle of its printed limits (D - 0.2 up to D 26, D - 0.4 from D 30): chosen within the limits.
 - The retaining rings and their grooves, the seals of the -S forms (0.3 mm thick, no diameter printed) and the graphite plugs are not drawn: the pages print no size for them.
-- The bushings of MHCTS, MHCTW, MHCAS and MHCAW are plain sleeves with the outside diameter of the housing bore D. The tall figure draws the bushing a little smaller than D, without a size.
+- The bushings of MHCTS, MHCTW, MHCAS and MHCAW are plain sleeves with the outside diameter of the housing bore D. The tall figure draws the bushing of MHCTS and MHCTW a little smaller than D, without a size: there the outside diameter is appearance and never checked.
 - Threads are cosmetic, with the ISO coarse pitch, on a tap drill that the pages do not print. The thread t of MHCAS and MHCAW is printed as a least depth and drawn at that depth.
 - The groove at the flange root and the small edge chamfers and rounds are drawn on the pages without a size and are left out.
 - Dimensions are nominal: the printed tolerances of d, dr, D, h, W/2, W1, L1 and L2 and the perpendicularity of the flange are not geometry.
@@ -91,7 +91,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.mpra.pillow-block",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:4c9857efe4c8b2b36734235ec194b8676e5975422ef6ea809e37e985b8fbcc3f"
+  "sources_hash": "sha256:8c57db60522088ee6b719726703959fb43aa8bec52ee440468bce2f5555b7df5"
 }
 ```
 

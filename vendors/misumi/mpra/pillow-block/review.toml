@@ -1,0 +1,102 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "260ed65ff780280242c362506f631a8989ff6d94"
+sources_hash = "sha256:8c57db60522088ee6b719726703959fb43aa8bec52ee440468bce2f5555b7df5"
+method = "Read the 456-457 spread with drawings and tables enlarged before the writer's data and notes; typed an own copy of the four size tables and compared 483 cells by script. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All nine rows and every column match an own copy of the table."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Extension lines of L, L1 and T followed on the enlarged side view."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "The counterbore is in the face away from the boss."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Two holes to d 13 on A, four from d 16 on F across and A along."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "K is flat to flat with the holes toward the corners; D+6 is flat to flat."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Limits match; the check accepts the printed range only, a value on a limit passes."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "All nine rows match an own copy of the table."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "h, H and ell from the face with M1; counterbores on the face opposite the W/2 datum."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Both views agree; no thread depth is printed."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "All cells match. For M4 Screws is printed over the 9 x 7 counterbores too; kept as printed."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Places match the enlarged figure."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "All cells match; L1 of Single is 32 at dr 16 and 20."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "h1 is from the axis to the counterbore floor, level with the top of chamfer C on every size. At dr 10, W2 = d1/2: the counterbore touches the side face in one point, as printed."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "A and (1) match."
+
+[[row]]
+id = 15
+verdict = "corrected"
+note = "The tall figure draws the bushing inside D without a size; the check no longer passes D as its outside diameter."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "Matches both pages."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "The note is printed on p.457 only; p.456 prints No Seal."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "The four examples match."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "None of these has a printed size."

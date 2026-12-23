@@ -32,6 +32,8 @@ The bore lies along X.
 - **Printed and checked:** every letter of the four size tables, except S of the four steel types.
 - **Two or three bodies for the aluminum blocks:** `Housing`, `Bushing1` and, for double, `Bushing2`. The steel types are one body, `Main`: the page
   prints no outside diameter for their bushing.
+- **Appearance:** the outside diameter of the MHCTS and MHCTW bushings. The tall figure draws it a little inside D and prints no size; it is drawn at D
+  and is never a pass of the check.
 - **Chosen:** the housing relief beyond L1 is at the middle of its printed limits; threads are cosmetic, on an ISO coarse tap drill.
 - **Left out, printed without a size:** retaining rings and their grooves, seals, graphite plugs, the wider openings at the bore ends of the steel
   types, the groove at the flange root, and small edge chamfers and rounds.

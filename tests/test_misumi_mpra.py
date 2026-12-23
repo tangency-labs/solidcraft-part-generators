@@ -435,6 +435,15 @@ class Shape(unittest.TestCase):
         for diameter in (29.8, 29.4, 30):
             self.assertIn(row, failed('MPRA16', relief_d=diameter))
 
+    def test_an_unprinted_bushing_outside_is_never_a_pass(self):
+        """p.457 draws the bushing of the tall compact blocks inside D, without a size; only the wide figure draws it at D."""
+        for code, passed in (('MHCTS16', False), ('MHCTW30', False), ('MHCAS16', True), ('MHCAW30', True)):
+            part, shape = GEN.parse(code), solid(code)
+            rows = checker.evaluate(part, *measured(part, shape)).rows
+            named = [r for r in rows if r[1].endswith('outside of Bushing1')]
+            with self.subTest(code=code):
+                self.assertEqual([r[0] is True for r in named], [passed])
+
     def test_the_mirror_image_fails(self):
         def mirror(axis):
             def after(measurement, faces, edges, threads):
