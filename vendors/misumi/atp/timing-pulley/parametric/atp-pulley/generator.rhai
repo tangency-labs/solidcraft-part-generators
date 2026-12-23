@@ -1,5 +1,15 @@
 // MISUMI H type timing pulleys ATP, ATPA, ATPB, ATPK, ATPN, ATPT, ATPP: MISUMI 2019 US catalog p.1360 and p.1361.
 // The toothed body is x = 0 to W; the hub of the B and D shapes is x = W to L. The messages are the checker's (src/catalogue.py).
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
 fn page() { "2019 US catalog p.1360" }
 fn bad(text) { refuse("invalid", text); }
 fn no(text) { refuse("not_modelled", text); }
@@ -163,7 +173,7 @@ fn near_bore(spec, value, low, high, head) {
 }
 fn check_bore(name, head, teeth, shape, spec, value) {
     let side = if shape == "A" { "a" } else { "b" };
-    let ends = table("teeth", "T" + teeth, column(spec, side)).to_string().split(":");
+    let ends = cell("teeth", "T" + teeth, column(spec, side)).split(":");
     let low = ends[0];
     let high = ends[1];
     let inside = if inch_spec(spec) {
@@ -207,7 +217,7 @@ fn check_keyway(name, head, value) {
 
 fn check_stepped(name, teeth, spec, shape, bore, found, w, overall) {
     let side = if shape == "A" { "a" } else { "b" };
-    let ends = table("teeth", "T" + teeth, "v_z_" + side).to_string().split(":");
+    let ends = cell("teeth", "T" + teeth, "v_z_" + side).split(":");
     let z = found["Z"];
     let j = found["J"];
     if z < ends[0].parse_float() || z > ends[1].parse_float() {
@@ -228,7 +238,7 @@ fn check_step(name, large, a, small, b) {
     if a - b < 2.0 { bad(name + ": " + large + " - " + small + " must be at least 2 (" + page() + ")"); }
 }
 fn check_both(name, teeth, spec, bore, found, w) {
-    let ends = table("teeth", "T" + teeth, "y_qr").to_string().split(":");
+    let ends = cell("teeth", "T" + teeth, "y_qr").split(":");
     for letter in ["Q", "R"] {
         let v = found[letter];
         if v < ends[0].parse_float() || v > ends[1].parse_float() {
@@ -302,22 +312,22 @@ fn resolve(fields) {
     let found = read_extras(name, head, spec, parts);
     check_bore(name, head, teeth, shape, spec, value);
     let bore = bore_mm(spec, value);
-    let w = table("widths", width, "part_w").to_float();
+    let w = parse_float(cell("widths", width, "part_w"));
     let overall = w;
     if shape != "A" { overall = hub_length(width, count).to_float(); }
     if spec == "N" { check_keyway(name, head, value); }
     if spec == "P" || spec == "N" { check_thread(name, head, bore); }
     if spec == "V" || spec == "F" { check_stepped(name, teeth, spec, shape, bore, found, w, overall); }
     if spec == "Y" || spec == "WB" { check_both(name, teeth, spec, bore, found, w); }
-    let p = screws(steps(spec, found), spec, shape, bore, table("teeth", "T" + teeth, "od").to_float(), table("teeth", "T" + teeth, "hub_d").to_float(), w, overall);
+    let p = screws(steps(spec, found), spec, shape, bore, parse_float(cell("teeth", "T" + teeth, "od")), parse_float(cell("teeth", "T" + teeth, "hub_d")), w, overall);
     p.bore = bore;
     p.key_on = 0;
     p.key_b = 6.0;
     p.key_t = 2.8;
     if spec == "N" {
         p.key_on = 1;
-        p.key_b = table("keyways", value, "b").to_float();
-        p.key_t = table("keyways", value, "t").to_float();
+        p.key_b = parse_float(cell("keyways", value, "b"));
+        p.key_t = parse_float(cell("keyways", value, "t"));
     }
     p.overall = overall;
     p.flanged = if shape == "D" { 0 } else { 1 };
