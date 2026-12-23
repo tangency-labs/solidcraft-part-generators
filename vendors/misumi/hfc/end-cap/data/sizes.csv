@@ -1,0 +1,13 @@
+key,number,extrusion,shape,width,height,thickness,corner_r,big_r,angle,mitre_mid,h_ref,pins,pin_h,blade_h,source,page,status
+HFC5-2020,2020,HFS5-2020,flat,20,20,2.5,1,1,,,,5,5.3,,S1,2721,labelled
+HFC5-2040,2040,HFS5-2040,flat,20,40,3,1,1,,,,2,8,,S1,2721,labelled
+HFC5-2060,2060,HFS5-2060,flat,60,20,3,1.5,1.5,,,,3,7,,S1,2721,labelled
+HFC5-4040,4040,HFS5-4040,flat,40,40,3,1,1,,,,4,7,,S1,2721,labelled
+HFC5-4060,4060,HFS5-4060,flat,60,40,3,1,1,,,,4,6,,S1,2721,labelled
+HFC5-404020,404020,HFS5-404020,l,40,40,3,1,1,,,,3,6,,S1,2721,labelled
+HFC5-2525,2525,HFS5-2525,flat,25,25,2.5,1,1,,,,4,5.5,,S1,2721,labelled
+HFC5-2550,2550,HFS5-2550,flat,50,25,3,1,1,,,,2,7,,S1,2721,labelled
+HFC30A5,HFC30A5,HFS30A5-20,angle,20,,3,1,1,30,10,23.29,3,8,7,S1,2721,labelled
+HFC45A5,HFC45A5,HFS45A5-20,angle,20,,3,1,1,45,10,23.73,3,8,,S1,2721,labelled
+HFC60A5,HFC60A5,HFS60A5-20,angle,20,,3,1,1,60,10,23.29,3,8,7,S1,2721,labelled
+HFCR5-2020,HFCR5-2020,HFSR5-2020,round,20,20,3,1,15,,,,3,7,,S1,2721,labelled

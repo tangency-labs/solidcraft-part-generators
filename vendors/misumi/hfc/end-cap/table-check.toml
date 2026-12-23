@@ -1,0 +1,318 @@
+# The part number table of p.2721. The sizes are drawing labels (read by eye), so the map covers the printed rows and colors.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2721
+pdf_page = 1
+key_template = "{number}"
+key_header = "No."
+row_pattern = '\d{4}|\d{6}|HFC(30|45|60)A5|HFCR5-2020'
+region = [620, 90, 850, 245]
+header_y = [235, 240]
+body_y = [90, 232]
+key_x = [640, 730]
+[table.columns]
+extrusion = "Extrusions"
+
+[[table]]
+csv = "data/colors.csv"
+source = "S1"
+page = 2721
+pdf_page = 1
+key_template = "{key}"
+key_header = "Color"
+row_pattern = '[BS]'
+region = [730, 145, 790, 245]
+header_y = [240, 243]
+body_y = [150, 180]
+key_x = [740, 749]
+[table.columns]
+color = "Color"
+[table.value_templates]
+color = "{key}({color})"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the part number; its printed No. is the number column"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "number"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "shape"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "width"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "height"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "thickness"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "corner_r"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "big_r"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "angle"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "mitre_mid"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "h_ref"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "pins"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "pin_h"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "blade_h"
+reason = "a drawing label or worked out from one; no table"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "key"
+reason = "outline vertex worked out from the drawing labels; no table"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "half_w"
+reason = "outline vertex worked out from the drawing labels; no table"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "y_right"
+reason = "outline vertex worked out from the drawing labels; no table"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "y_left"
+reason = "outline vertex worked out from the drawing labels; no table"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "tr_x"
+reason = "outline vertex worked out from the drawing labels; no table"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "tr_y"
+reason = "outline vertex worked out from the drawing labels; no table"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "tl_x"
+reason = "outline vertex worked out from the drawing labels; no table"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "tl_y"
+reason = "outline vertex worked out from the drawing labels; no table"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/outline.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "key"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "pins"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "x1"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "y1"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "d1"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "h1"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "x2"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "y2"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "d2"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "h2"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "x3"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "y3"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "d3"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "h3"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "x4"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "y4"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "d4"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "h4"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "x5"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "y5"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "d5"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "h5"
+reason = "pins scaled or read from the drawing; no table"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/pins.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

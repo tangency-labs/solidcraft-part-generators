@@ -605,3 +605,15 @@ only; SC runs from the body face at the M end.
 | M, N | the threads listed for D | pp.2220, 2221 |
 
 Refused as not modeled: the alterations FC, HL, LKC, ND and MD.
+
+## misumi.hfc.end-cap
+
+`{type}-{color}`, for example `HFC5-4040-B` or `HFC30A5-S`. Source: MISUMI FA catalog 2019 US, p.2721.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HFC5-2020, -2040, -2060, -4040, -4060, -404020, -2525, -2550; HFC30A5, HFC45A5, HFC60A5; HFCR5-2020 | p.2721 part number table |
+| color | B (black), S (light gray); required | p.2721 |
+
+Refused: a code without a color, other colors, sizes that are not listed (for 2080 the page says to use two HFC5-2040). A missing hyphen is
+answered with the code it stands for.
