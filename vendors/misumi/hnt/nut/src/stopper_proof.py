@@ -5,10 +5,10 @@ outline to the nut's footprint. Both are single planar faces with an outer and a
 from . import hnst, shnte
 
 DRAWINGS = {
-    ('hnst', '6'): dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf', page=0, clip=[255, 460, 292, 497], stroke_pt=.567),
-    ('hnst', '8'): dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf', page=0, clip=[252, 479, 290, 518], stroke_pt=.578),
-    ('shnte', '6'): dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf', page=0, clip=[865, 118, 921, 171], stroke_pt=.548),
-    ('shnte', '8'): dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf', page=0, clip=[822, 125, 878, 180], stroke_pt=.567),
+    ('hnst', '6'): dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756_001.pdf', page=0, clip=[255, 460, 292, 497], stroke_pt=.567),
+    ('hnst', '8'): dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796_001.pdf', page=0, clip=[252, 479, 290, 518], stroke_pt=.578),
+    ('shnte', '6'): dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756_001.pdf', page=0, clip=[865, 118, 921, 171], stroke_pt=.548),
+    ('shnte', '8'): dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796_001.pdf', page=0, clip=[822, 125, 878, 180], stroke_pt=.567),
 }
 
 
