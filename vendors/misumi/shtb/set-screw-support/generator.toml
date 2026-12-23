@@ -1,0 +1,41 @@
+id = "misumi.shtb.set-screw-support"
+name = "MISUMI T-shaped shaft supports with set screw (SHTB)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SHTB12-25"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft support", "T-shaped shaft support", "Set screw shaft support", "SHTB", "SHTBN"]
+keywords = ["shaft support", "shaft holder", "T-shaped", "set screw", "linear shaft", "dowel hole", "SHT"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "set-screw"
+generator  = "set-screw"
+pattern    = '^(?P<type>SHT(?:[BMS][KN]?|[BMSA]H?))(?P<d>\d{1,2})-(?P<height>\d{2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHTB8-25", "SHTMH15-25.6", "SHTBN35-50", "SHTSK20-30"]
+negative_examples = ["SHTB8", "SHSTB8-25", "SHTBT10-20"]
+
+[inputs]
+part_type = { choices = ["SHTB", "SHTM", "SHTS", "SHTA", "SHTBH", "SHTMH", "SHTSH", "SHTAH", "SHTBK", "SHTMK", "SHTSK", "SHTBN", "SHTMN", "SHTSN"] }
+d_code = { choices = ["3", "4", "5", "6", "8", "10", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40", "50"] }
+height = { min = 10, max = 80 }
+
+[guarantee]
+not_guaranteed = [
+  "The set screw thread M is cosmetic on a bore of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only. It has no printed depth: the hole runs from the top face into the shaft bore.",
+  "The dowel hole of the K types is drawn in the front view only: its place along T (the middle) is appearance, approximate, and never checked. It ends flat at l1; the drawn drill point has no number and is left out.",
+  "Tolerances are not modeled; the part has the nominal sizes: D H7, H +-0.02, bore parallel to the mounting face 0.02, front face perpendicular 0.05/100.",
+  "The page prints no edge chamfers or rounds; the edges are sharp.",
+  "The set screws that come with the part are named in the part properties and not modeled.",
+  "Material, surface treatment and surface roughness are stated as printed or left out and never checked. The page prints no weight, so there is no mass check."
+]

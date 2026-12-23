@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "11019e5a92fe0a83c1018545abb4c8610a81cc309c2be090d36c99ec23b9e59f"
+catalogue = "MISUMI FA catalog 2019 US: Shaft Collars, Set Screw, Standard, Wide and Compact Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0330.pdf"
+pages = "330 (left page of the PDF) and 331 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "Standard type: B, the * marks, D1, d1, C, the set screw and the available types of D 3 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "330 upper table and the three notes beside it"
+status = "published"
+note = "data/standard.csv; D 18 and D 20 share one printed line. The star note prints SCCN, PSCCN and SCCN: the repeated name is read as SSCCN, the third column."
+
+[[dimension]]
+id = 2
+item = "Wide type: B, the * marks, D1, d1, C, the set screw, the H7 limit and the available types of D 5 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "330 lower table and the notes beside it"
+status = "published"
+note = "data/wide.csv, one row per printed line; C is one cell for D 5 to 25 and one for D 30 to 50."
+
+[[dimension]]
+id = 3
+item = "Compact type: B, D1, d1, C, the set screw and the available types of D 3 to 40"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "331 table"
+status = "published"
+note = "data/compact.csv; an empty d1 is a printed dash (2-C on both outer edges, the B = 5, 6 drawing)."
+
+[[dimension]]
+id = 4
+item = "Bore limits +0.01 to +0.05, tolerances of D1 and B, the 30 degree angle of the chamfer from d1, the limits of the knob alterations"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "330 and 331 drawings, and the alteration table of p.330"
+status = "labelled"
+note = "data/drawing.csv. The angle stands between the end face and the chamfer; its length along the axis is (D1 - d1) / 2 * tan 30."
+
+[[dimension]]
+id = 5
+item = "Types, materials, surface treatments and accessories"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "330 and 331 tables above the drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 6
+item = "Tap drill diameter M3 2.5, M4 3.3, M5 4.2, M6 5, M8 6.8, M10 8.5"
+value = ""
+source = ["S1"]
+source_text = "not printed; the usual drill for the printed coarse thread"
+page = "330 and 331 set screw columns"
+status = "approximate"
+note = "data/tap.csv; appearance, approximate."

@@ -1,0 +1,62 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "e4db00ceeb29b4579b112213663a1bddea178e59"
+sources_hash = "sha256:0acff055da0b30ca862ec076b257143140835eca0f7cdce07f091fa3b214e6b0"
+method = "Rendered the spread pp.970-971 (cited PDF; _001 and _002 are not on the server) and enlarged both drawings and every table. Wrote down the faces of every letter, the side of every one-sided feature, the hole counts and patterns, the tables, the dots, dashes and notes before opening the generator. Compared data/, readers, recipes, checker and codes with that reading. By script: the 738 accepted codes against the dots and the seal note (no difference), and mounting hole, counterbore, spigot and flange clearances for every size row. Corrected one recipe fault that is not a catalog value: the seed values while the short double M10 threads are made. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.970 table: eight sizes, merged cells followed to their ruled edges; D H7 +0.021 to d 17 and +0.025 from d 20, D3 g7 limits change after d 12 and at d 30."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.970: B, T and T1 start at the end face away from the pocket (the pilot end on pilot types); B and B1 end at the far face of the thrust part; D2 is the pocket, D1 the thrust part in it. Counterbores on the pocket face. Two M5 set screws through the flats W, at right angles to the line of the A holes. The bore steps from d to dz on the T1 face in the drawing; no dimension says so and the checker lists it as never checked."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.970 With Pilot: the printed 2 runs from the pilot end to the mounting face, on the side away from the pocket. Printed once, on the one drawing for every d; the page has no separate sentence about it."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.971 table: fourteen bearings; d1, H1 and M groups end at 6001, 6003, 6004 and 6006; F only from 6904; D1 g7 and D H7 limits followed cell by cell."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.971: lip 2 with the dh bore at the spigot end, the bearings behind it, ring and groove toward the counterbore face, which is on the flange opposite the spigot. The note puts the groove start at (B x 2) behind the lip; it ends 'there may be up to max.' with no number, and none is printed elsewhere on the spread."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.971 front views: round and square have four holes on P.C.D.; the square corners point along the hole axes; compact has flats W, two holes for d 6 to 17 and four (A x F) for d 20 to 30."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "pp.970, 971 Available Types: 36 thrust and 120 short double type and size pairs. For d 17 to 30 the p.970 size table's type column omits BGCS while the Available Types table prints its dots; the dots are followed (stated in README.md)."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.971: VV not available for 606 (footnote, although its dot row is full); VV and DD bearings are all steel, the stainless types included."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "pp.970, 971 type tables: housing material, surface treatment, bearing material and set screw material by type."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.971: NA, bearings and retaining rings shipped unassembled. p.970 prints no alteration."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Neither the set screw bore (only M5 is printed) nor the ring or groove sizes appear on the spread; d2 is printed for the mounting threads only. All are marked approximate and never dimension-checked."

@@ -1,0 +1,102 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = measured from the drawing; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (drawings and printed tables). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD."
+
+[[source]]
+id = "S1"
+sha256 = "33cddc4e7d8d889fa8cc99b835025fe554d00f01d5ac1fabcd60229aa5e675f2"
+catalogue = "MISUMI FA catalog 2019 US: Hexagon Socket Cap Screws, Extra Low Head (p.2394) and Ultra Low Hexagon Socket Head Cap Screws (p.2395)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2394_001.pdf"
+pages = "2394 (left page of the PDF) and 2395 (right page)"
+
+[[dimension]]
+id = 1
+item = "Extra low head: A, hex B, socket depth t (maximum), thread run-out (e) (maximum), fillet r (minimum; CBSTS the value in parentheses; CBSTS M10 A 15) by thread size"
+value = ""
+source = ["S1"]
+source_text = "printed table or drawing"
+page = "2394 dimension table (M x P, A, B, t max., (e) max., r)"
+status = "labelled"
+note = "data/extra_low.csv. t runs from the head top face to the socket floor; (e) from the underside to the start of the full thread."
+
+[[dimension]]
+id = 2
+item = "Extra low head height 1.5; 1.1 (M2) and 1.3 (M2.5) on CBSS, CBSA, CBSTS; 1.3 (M3) on CBSS, CBSM, CBSA, CBSR"
+value = ""
+source = ["S1"]
+source_text = "printed table or drawing"
+page = "2394 drawing label *1.5 and its two footnotes"
+status = "labelled"
+note = "data/extra_low.csv head_h: head top face to underside."
+
+[[dimension]]
+id = 3
+item = "Extra low lengths L per type and size (the dotted cells)"
+value = ""
+source = ["S1"]
+source_text = "printed table or drawing"
+page = "2394 Part Number table (Type, M - L)"
+status = "published"
+note = "data/extra_low.csv lengths"
+
+[[dimension]]
+id = 4
+item = "Ultra low hex socket: A, B, E, t (maximum), (e) (maximum), r (minimum) and L"
+value = ""
+source = ["S1"]
+source_text = "printed table or drawing"
+page = "2395 right table and r table"
+status = "labelled"
+note = "data/ultra_hex.csv"
+
+[[dimension]]
+id = 5
+item = "Ultra low hexalobular: A, E, socket number, depth t (minimum), r (maximum) and L per type"
+value = ""
+source = ["S1"]
+source_text = "printed table or drawing"
+page = "2395 left table and r table"
+status = "labelled"
+note = "data/ultra_lobe.csv"
+
+[[dimension]]
+id = 6
+item = "Ultra low heads: the edge of the top face stands 20 to 42 degrees to the face"
+value = ""
+source = ["S1"]
+source_text = "printed table or drawing"
+page = "2395 both drawings"
+status = "labelled"
+note = "The model draws 30 degrees (data/appearance.csv); the check asks only for 20 to 42."
+
+[[dimension]]
+id = 7
+item = "Chamfer width, dome height and hexalobular recess diameter: not printed"
+value = ""
+source = ["S1"]
+source_text = "printed table or drawing"
+page = "2395 drawings"
+status = "derived"
+note = "data/scaled.csv: the smallest scaling against every printed length of the same figure in that direction, rounded down to 0.1 mm. Never verified."
+
+[[dimension]]
+id = 8
+item = "Lobe outline of the hexalobular recess and the 30 degree choice"
+value = ""
+source = ["S1"]
+source_text = "printed table or drawing"
+page = "2395 drawings"
+status = "approximate"
+note = "data/appearance.csv; appearance only."
+
+[[dimension]]
+id = 9
+item = "Materials, surface treatments, hardness and strength class by type"
+value = ""
+source = ["S1"]
+source_text = "printed table or drawing"
+page = "2394 and 2395 type tables"
+status = "published"
+note = "data/types.csv; stated in the part properties, not modeled."

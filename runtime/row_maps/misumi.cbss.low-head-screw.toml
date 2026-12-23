@@ -1,0 +1,53 @@
+[[rows]]
+designs = ["extra-low-screw"]
+data = "extra_low.csv"
+key = "{key}"
+[rows.values]
+head_d = "A"
+head_h = "head_h"
+socket_af = "B"
+socket_depth = "t_max"
+shank_d = "size"
+fillet_r = "r_min"
+
+[[rows]]
+designs = ["ultra-low-hex-screw"]
+match = "M(?P<s>.+)"
+data = "ultra_hex.csv"
+key = "{size}"
+find = "{s}"
+[rows.join.chamfer]
+data = "scaled.csv"
+key = "{key}"
+find = "hex-{s}"
+[rows.values]
+head_d = "A"
+head_h = "E"
+socket_af = "B"
+socket_depth = "t_max"
+shank_d = "size"
+fillet_r = "r_min"
+cham_w = "chamfer.value"
+
+[[rows]]
+designs = ["ultra-low-lobe-screw"]
+match = "M(?P<s>.+)"
+data = "ultra_lobe.csv"
+key = "{size}"
+find = "{s}"
+[rows.join.dome]
+data = "scaled.csv"
+key = "{key}"
+find = "dome-{s}"
+[rows.join.recess]
+data = "scaled.csv"
+key = "{key}"
+find = "recess-{s}"
+[rows.values]
+head_d = "A"
+head_h = "E"
+socket_depth = "t_min"
+shank_d = "size"
+fillet_r = "r_max"
+dome_h = "dome.value"
+recess_d = "recess.value"

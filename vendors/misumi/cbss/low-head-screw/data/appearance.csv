@@ -1,0 +1,3 @@
+key,value,note,source,page,status
+chamfer_angle,30,degrees from the head top face on both ultra low designs; the catalog prints 20 to 42,S1,2395,approximate
+lobe_root_ratio,0.75,inner to outer radius of the six point star that stands for the hexalobular recess,S1,2395,approximate

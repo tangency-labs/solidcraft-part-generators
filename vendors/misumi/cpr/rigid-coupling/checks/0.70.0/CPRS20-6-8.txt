@@ -1,0 +1,33 @@
+== CPRS20-6-8
+PASS      one closed body                                                                            spec ['Coupling']  got ['Coupling']           [S1 2019 US p.1125]
+PASS      left end face at x = 0                                                                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1125]
+PASS      L overall length                                                                           spec        30  got    30.0000  +-0.005  [S1 2019 US p.1125]
+PASS      D to the top (+Z)                                                                          spec        10  got    10.0000  +-0.005  [S1 2019 US p.1125]
+PASS      D to the bottom (-Z)                                                                       spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.1125]
+PASS      D to the back (+Y)                                                                         spec        10  got    10.0000  +-0.005  [S1 2019 US p.1125]
+PASS      D outside                                                                                  spec       yes  got        yes           [S1 2019 US p.1125] diameter 20: [(19.999999999999993, 15.000000000000002), (6.0, 7.518419290559054), (7.999999999999997, 22.486456950660717)]
+PASS      d1 bore at the left end                                                                    spec       yes  got        yes           [S1 2019 US p.1125] diameter 6: [(6.0, 7.518419290559054), (7.999999999999997, 22.486456950660717)]
+PASS      d2 bore at the right end                                                                   spec       yes  got        yes           [S1 2019 US p.1125] diameter 8: [(6.0, 7.518419290559054), (7.999999999999997, 22.486456950660717)]
+PASS      no bore other than d1 and d2                                                               spec       yes  got        yes           [S1 2019 US p.1125] [(6.0, 7.518419290559054), (7.999999999999997, 22.486456950660717)]
+PASS      left end, set screw at F toward +Z, up                                                     spec       yes  got        yes           [S1 2019 US p.1125] a hole at x = 7
+PASS      left end, set screw at F toward -Y, toward the viewer                                      spec       yes  got        yes           [S1 2019 US p.1125] a hole at x = 7
+PASS      right end, set screw at F toward +Z, up                                                    spec       yes  got        yes           [S1 2019 US p.1125] a hole at x = 23
+PASS      right end, set screw at F toward -Y, toward the viewer                                     spec       yes  got        yes           [S1 2019 US p.1125] a hole at x = 23
+PASS      no other radial hole                                                                       spec       yes  got        yes           [S1 2019 US p.1125] []
+PASS      4 threads                                                                                  spec         4  got          4           [S1 2019 US p.1125]
+PASS      left end, set screw at F toward +Z, up: one M3 thread                                      spec    ['M3']  got     ['M3']           [S1 2019 US p.1125]
+PASS      left end, set screw at F toward +Z, up: thread reaches the outer surface                   spec       yes  got        yes           [S1 2019 US p.1125] near 10: 9.999999288495973
+PASS      left end, set screw at F toward +Z, up: thread runs through to the inside                  spec       yes  got        yes           [S1 2019 US p.1125] between 2.72718 and 3: 2.9999992884959727
+PASS      left end, set screw at F toward -Y, toward the viewer: one M3 thread                       spec    ['M3']  got     ['M3']           [S1 2019 US p.1125]
+PASS      left end, set screw at F toward -Y, toward the viewer: thread reaches the outer surface    spec       yes  got        yes           [S1 2019 US p.1125] near 10: 9.99999928849596
+PASS      left end, set screw at F toward -Y, toward the viewer: thread runs through to the inside   spec       yes  got        yes           [S1 2019 US p.1125] between 2.72718 and 3: 2.9999992884959603
+PASS      right end, set screw at F toward +Z, up: one M3 thread                                     spec    ['M3']  got     ['M3']           [S1 2019 US p.1125]
+PASS      right end, set screw at F toward +Z, up: thread reaches the outer surface                  spec       yes  got        yes           [S1 2019 US p.1125] near 10: 9.999999288495975
+PASS      right end, set screw at F toward +Z, up: thread runs through to the inside                 spec       yes  got        yes           [S1 2019 US p.1125] between 3.79967 and 4: 3.9999992884959745
+PASS      right end, set screw at F toward -Y, toward the viewer: one M3 thread                      spec    ['M3']  got     ['M3']           [S1 2019 US p.1125]
+PASS      right end, set screw at F toward -Y, toward the viewer: thread reaches the outer surface   spec       yes  got        yes           [S1 2019 US p.1125] near 10: 9.999999288495957
+PASS      right end, set screw at F toward -Y, toward the viewer: thread runs through to the inside  spec       yes  got        yes           [S1 2019 US p.1125] between 3.79967 and 4: 3.9999992884959568
+GAP       end chamfers                                                                               spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
+GAP       where along L the two bores meet                                                           spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
+GAP       thread helix and pitch                                                                     spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
+28/28 passed, 3 declared gaps (GAP rows: shown, not counted)

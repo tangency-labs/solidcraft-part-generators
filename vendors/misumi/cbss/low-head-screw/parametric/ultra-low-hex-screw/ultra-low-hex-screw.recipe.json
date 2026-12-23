@@ -1,0 +1,338 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "CBSTSR",
+    "unit": "text",
+    "comment": "Type"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "size_code",
+    "expression": "2",
+    "unit": "text",
+    "comment": "Thread size M"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "length",
+    "expression": "8",
+    "unit": "mm",
+    "comment": "Catalog length L under the head"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_d",
+    "expression": "4",
+    "unit": "mm",
+    "comment": "Printed A, head outside diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_h",
+    "expression": "0.5",
+    "unit": "mm",
+    "comment": "Printed head height (E, or the 1.5 label and its footnotes)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "socket_af",
+    "expression": "1.27",
+    "unit": "mm",
+    "comment": "Printed B, hex across flats"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "socket_depth",
+    "expression": "1.2",
+    "unit": "mm",
+    "comment": "Printed t at its limit (maximum, or minimum for hexalobular)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shank_d",
+    "expression": "2",
+    "unit": "mm",
+    "comment": "Thread size M"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fillet_r",
+    "expression": "0.1",
+    "unit": "mm",
+    "comment": "Printed r at its limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cham_w",
+    "expression": "0.3",
+    "unit": "mm",
+    "comment": "Scaled from the drawing: top face chamfer width; not verified"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Ultra low head screw"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "ScrewProfile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "length",
+      0
+     ],
+     [
+      "-head_h",
+      0
+     ],
+     [
+      "-head_h",
+      "head_d/2-cham_w"
+     ],
+     [
+      "-head_h+cham_w/sqrt(3)",
+      "head_d/2"
+     ],
+     [
+      0,
+      "head_d/2"
+     ],
+     [
+      0,
+      "shank_d/2+fillet_r"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": "l5.end",
+    "through": [
+     "fillet_r*(1-sqrt(2)/2)",
+     "shank_d/2+fillet_r*(1-sqrt(2)/2)"
+    ],
+    "end": [
+     "fillet_r",
+     "shank_d/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      "length",
+      "shank_d/2"
+     ],
+     "l1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "ScrewProfile",
+    "axis": "X",
+    "angle": "360 deg",
+    "name": "ScrewRevolve",
+    "body_name": "Screw"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SocketSection",
+    "offset": "-head_h"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "socket_af/sqrt(3)",
+      0
+     ],
+     [
+      "socket_af/(2*sqrt(3))",
+      "socket_af/2"
+     ],
+     [
+      "-socket_af/(2*sqrt(3))",
+      "socket_af/2"
+     ],
+     [
+      "-socket_af/sqrt(3)",
+      0
+     ],
+     [
+      "-socket_af/(2*sqrt(3))",
+      "-socket_af/2"
+     ],
+     [
+      "socket_af/(2*sqrt(3))",
+      "-socket_af/2"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "socket_depth",
+    "operation": "cut",
+    "name": "HexSocket"
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "size_code",
+     "length",
+     "head_d",
+     "head_h",
+     "socket_af",
+     "socket_depth",
+     "shank_d",
+     "fillet_r",
+     "cham_w"
+    ],
+    "features": []
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M2",
+    "values": {
+     "param:head_d": "4",
+     "param:head_h": "0.5",
+     "param:socket_af": "1.27",
+     "param:socket_depth": "1.2",
+     "param:shank_d": "2",
+     "param:fillet_r": "0.1",
+     "param:cham_w": "0.3"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M2.5",
+    "values": {
+     "param:head_d": "5",
+     "param:head_h": "0.6",
+     "param:socket_af": "1.27",
+     "param:socket_depth": "1.5",
+     "param:shank_d": "2.5",
+     "param:fillet_r": "0.1",
+     "param:cham_w": "0.4"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M3",
+    "values": {
+     "param:head_d": "6.0",
+     "param:head_h": "0.8",
+     "param:socket_af": "1.5",
+     "param:socket_depth": "2.0",
+     "param:shank_d": "3",
+     "param:fillet_r": "0.1",
+     "param:cham_w": "0.5"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M4",
+    "values": {
+     "param:head_d": "8.0",
+     "param:head_h": "0.9",
+     "param:socket_af": "2.0",
+     "param:socket_depth": "2.5",
+     "param:shank_d": "4",
+     "param:fillet_r": "0.2",
+     "param:cham_w": "0.6"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M5",
+    "values": {
+     "param:head_d": "9.0",
+     "param:head_h": "1.0",
+     "param:socket_af": "2.5",
+     "param:socket_depth": "3.0",
+     "param:shank_d": "5",
+     "param:fillet_r": "0.2",
+     "param:cham_w": "0.8"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M6",
+    "values": {
+     "param:head_d": "10",
+     "param:head_h": "1.2",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "4.0",
+     "param:shank_d": "6",
+     "param:fillet_r": "0.25",
+     "param:cham_w": "0.9"
+    }
+   }
+  }
+ ]
+}

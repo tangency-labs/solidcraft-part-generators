@@ -1,0 +1,39 @@
+# The printed numbers of every configuration row against p.1125 (data/*_sizes.csv), the scaled ones against data/*_scaled.csv.
+[[rows]]
+designs = ["set-screw"]
+data = "set_screw_sizes.csv"
+key = "{D}"
+codes = ["CPR{key}-8-8"]
+[rows.join.scaled]
+data = "set_screw_scaled.csv"
+key = "{D}"
+find = "{row}"
+[rows.values]
+D = 'D'
+L = 'L'
+F = 'F'
+screw_m = 'thread(M)'
+pilot = '2.5 if thread(M) == "3" else (3.3 if thread(M) == "4" else 4.2)'
+c = 'scaled.chamfer'
+
+[[rows]]
+designs = ["clamp"]
+data = "clamp_sizes.csv"
+key = "{D}"
+codes = ["CPRC{key}-8-8"]
+[rows.join.scaled]
+data = "clamp_scaled.csv"
+key = "{D}"
+find = "{row}"
+[rows.values]
+D = 'D'
+L = 'L'
+F = 'F'
+A = 'A'
+t = 't'
+screw_m = 'thread(M)'
+clear = 'thread(M)'
+pilot = '2.05 if thread(M) == "2.5" else (2.5 if thread(M) == "3" else (3.3 if thread(M) == "4" else (4.2 if thread(M) == "5" else 5.0)))'
+c = 'scaled.chamfer'
+slit = 'scaled.slit'
+relief = 'scaled.relief'

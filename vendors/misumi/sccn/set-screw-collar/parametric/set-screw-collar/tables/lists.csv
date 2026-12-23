@@ -1,0 +1,7 @@
+key,items
+standard,3|4|5|6|8|10|12|13|15|16|18|20|25|30|35|40|50
+wide,5|6|8|10|12|13|15|20|25|30|35|40|50
+compact,3|4|5|6|8|10|12|13|15|20|25|30|35|40
+standard_types,SCCN|PSCCN|SSCCN|SCCA|SCCAW|SCCAB
+wide_types,SCC|PSCC|SSCC
+compact_types,SCCJ|PSCCJ|SSCCJ

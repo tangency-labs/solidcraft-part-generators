@@ -1,0 +1,15 @@
+key,design,shape,housing_material,surface,bearing_material,screw_material,sizes,source,page,status
+BGCSB,thrust,standard,1045 carbon steel or equivalent,black oxide,,4137 alloy steel or equivalent,7|9|12|14|17|20|25|30,S1,970,published
+BGCS,thrust,standard,1045 carbon steel or equivalent,electroless nickel plating,,304 stainless steel or equivalent,7|9|12|14|17|20|25|30,S1,970,published
+SBGCS,thrust,standard,304 stainless steel or equivalent,none,,304 stainless steel or equivalent,7|9|12|14,S1,970,published
+BGCTB,thrust,pilot,1045 carbon steel or equivalent,black oxide,,4137 alloy steel or equivalent,7|9|12|14|17|20|25|30,S1,970,published
+BGCT,thrust,pilot,1045 carbon steel or equivalent,electroless nickel plating,,304 stainless steel or equivalent,7|9|12|14|17|20|25|30,S1,970,published
+BGREB,short-double,round,1045 carbon steel or equivalent,black oxide,steel,,606|608|6900|6000|6901|6001|6902|6002|6903|6003|6904|6004|6005|6006,S1,971,published
+BGRE,short-double,round,1045 carbon steel or equivalent,electroless nickel plating,steel,,606|608|6900|6000|6901|6001|6902|6002|6903|6003|6904|6004|6005|6006,S1,971,published
+SBGRE,short-double,round,304 stainless steel or equivalent,none,stainless steel,,606|608|6900|6000|6901|6001|6902|6002|6903|6003|6904|6004,S1,971,published
+BGSEB,short-double,square,1045 carbon steel or equivalent,black oxide,steel,,606|608|6900|6000|6901|6001|6902|6002|6903|6003|6904|6004|6005|6006,S1,971,published
+BGSE,short-double,square,1045 carbon steel or equivalent,electroless nickel plating,steel,,606|608|6900|6000|6901|6001|6902|6002|6903|6003|6904|6004|6005|6006,S1,971,published
+SBGSE,short-double,square,304 stainless steel or equivalent,none,stainless steel,,606|608|6900|6000|6901|6001|6902|6002|6903|6003|6904|6004,S1,971,published
+BGCEB,short-double,compact,1045 carbon steel or equivalent,black oxide,steel,,606|608|6900|6000|6901|6001|6902|6002|6903|6003|6904|6004|6005|6006,S1,971,published
+BGCE,short-double,compact,1045 carbon steel or equivalent,electroless nickel plating,steel,,606|608|6900|6000|6901|6001|6902|6002|6903|6003|6904|6004|6005|6006,S1,971,published
+SBGCE,short-double,compact,304 stainless steel or equivalent,none,stainless steel,,606|608|6900|6000|6901|6001|6902|6002|6903|6003|6904|6004,S1,971,published

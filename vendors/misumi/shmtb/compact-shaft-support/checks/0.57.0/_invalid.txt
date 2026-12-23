@@ -1,0 +1,25 @@
+SHMTB7-10	SHMTB7-10: D 7 mm is not listed for SHMTB (2019 US catalog p.310); listed: 6, 8, 10, 12, 15, 16, 20, 25, 30, 35, 40
+SHMTB6-20	SHMTB6-20: H 20 mm is not listed for SHMTB6 (2019 US catalog p.310); listed: 5, 10, 15
+SHMTB40-20	SHMTB40-20: H 20 mm is not listed for SHMTB40 (2019 US catalog p.310); listed: 25, 30, 35
+SHMTB10-10.0	SHMTB10-10.0: H 10.0 mm is not listed for SHMTB10 (2019 US catalog p.310); listed: 10, 15, 20; order SHMTB10-10
+SHMTB10-12.5	SHMTB10-12.5: H 12.5 mm is not listed for SHMTB10 (2019 US catalog p.310); listed: 10, 15, 20
+SHMTBN6-10	SHMTBN6-10: D 6 mm is not listed for SHMTBN (2019 US catalog p.310); listed: 8, 10, 12, 15, 16, 20, 25, 30, 35, 40
+SHMTSN8-25	SHMTSN8-25: H 25 mm is not listed for SHMTSN8 (2019 US catalog p.310); listed: 10, 15, 20
+SHMWB6-20	SHMWB6-20: H 20 mm is not listed for SHMWB6 (2019 US catalog p.310); listed: 5, 10, 15
+SHMWB13-20	SHMWB13-20: D 13 mm is not listed for SHMWB (2019 US catalog p.310); listed: 6, 8, 10, 12, 15, 16, 20, 25, 30, 35, 40
+SHMPB6-5	SHMPB6-5: H 5 mm is not listed for SHMPB6 (2019 US catalog p.311); listed: 10, 15, 20, 25
+SHMPB8-30	SHMPB8-30: H 30 mm is not listed for SHMPB8 (2019 US catalog p.311); listed: 10, 15, 20, 25
+SHMPBK6-15	SHMPBK6-15: D 6 mm is not listed for SHMPBK (2019 US catalog p.311); listed: 8, 10, 12, 15, 16, 20, 25, 30, 35, 40; without dowel hole order SHMPB6-15
+SHMPBK8-10	SHMPBK8-10: H 10 mm is printed in parentheses, for the types without dowel hole only (2019 US catalog p.311); order SHMPB8-10
+SHMPMK20-15	SHMPMK20-15: H 15 mm is printed in parentheses, for the types without dowel hole only (2019 US catalog p.311); order SHMPM20-15
+SHMPSK40-25	SHMPSK40-25: H 25 mm is printed in parentheses, for the types without dowel hole only (2019 US catalog p.311); order SHMPS40-25
+SHMPBN6-10	SHMPBN6-10: D 6 mm is not listed for SHMPBN (2019 US catalog p.311); listed: 8, 10, 12, 15, 16, 20, 25, 30, 35, 40
+SHMPBN8-30	SHMPBN8-30: H 30 mm is not listed for SHMPBN8 (2019 US catalog p.311); listed: 10, 15, 20, 25
+SHMTBK10-10	SHMTBK is not a printed type: the set screw type has no dowel hole version; nearest: SHMTB (2019 US catalog p.310)
+SHMTBH10-10	SHMTBH is not a printed type: no configurable height is printed; nearest: SHMTB (2019 US catalog p.310)
+SHMWBN10-10	SHMWBN is not a printed type: no wide side slit type is printed; nearest: SHMWB (2019 US catalog p.310)
+SHMWMK10-10	SHMWMK is not a printed type: the side slit type has no dowel hole version; nearest: SHMWM (2019 US catalog p.310)
+SHMWSK10-10	SHMWSK is not a printed type: the side slit type has no dowel hole version; nearest: SHMWS (2019 US catalog p.310)
+SHMPBNK10-15	SHMPBNK is not a printed type: the wide type has no dowel hole version; nearest: SHMPBN (2019 US catalog p.311)
+SHMTB1010	SHMTB1010: did you mean SHMTB10-10?
+SHMPBK815	SHMPBK815: did you mean SHMPBK8-15?

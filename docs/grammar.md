@@ -134,6 +134,22 @@ and 991 (BGLK, BGLF).
 Refused: KCC (the page does not show the edges), KKC on the h selectable and BGBWT types, two alterations on one code. Numbers are written as
 printed, without leading zeros.
 
+## misumi.bgc.bearing-housing
+
+`{type}{d}` for the thrust types, for example `BGCSB20`, and `{type}{bearing}{seal}[-NA]` for the short double types, for example
+`BGRE6000VV-NA`. Source: MISUMI FA catalog 2019 US, pp.970 (thrust) and 971 (short double bearings, retained).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | thrust: BGCSB, BGCS, SBGCS, BGCTB, BGCT; short double: BGRE, BGSE, BGCE, each with B, nothing or a leading S | the type tables |
+| d | 7, 9, 12, 14, 17, 20, 25, 30 (SBGCS: 7 to 14) | p.970 Available Types |
+| bearing | 606, 608, 6900, 6000, 6901, 6001, 6902, 6002, 6903, 6003, 6904, 6004, 6005, 6006 (the S types: up to 6004) | p.971 |
+| seal | ZZ, VV or DD; VV not for 606 | p.971 |
+| alteration | none or NA (bearings and retaining ring not assembled; short double only) | p.971 Alterations |
+
+Refused: any other d or bearing (the refusal names the printed list), a type with a dash in the Available Types table (with the type
+that is offered), a short double code without its seal, and any other alteration.
+
 ## misumi.bnf.nut-bracket
 
 `{type}{No.}-{H}`, for example `BNFB802S-20`. Source: MISUMI FA catalog 2019 US, p.810.
@@ -518,6 +534,21 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
 
+## misumi.bgr.bearing-housing
+
+`{type}{bearing}{seal}[-NA]`, for example `BGRR6000ZZ` or `BGCR6903DD-NA`. Source: MISUMI FA catalog 2019 US, pp.966-967 (standard with
+pilot, retained).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BGRR, BGSR, BGCR, each with B or nothing; BARR, BASR, BACR, each also with a leading S; SBGRR, SBGSR, SBGCR | p.966 type table |
+| bearing | 623 to 6210, the printed list (square: not 6010 and 6210; BA types: up to 6204; S types: 606 to 6204) | pp.966-967 tables |
+| seal | ZZ, VV or DD; VV not for 623, 624, 605, 606; ZZ only for 6010 and 6210 | pp.966-967 |
+| alteration | none or NA (bearing and retaining ring not assembled) | p.967 Alterations |
+
+Refused: any other bearing (the refusal names the printed list), a type with a dash in the Available Types table (with the types that
+are offered), a code without its seal, VV or DD where not offered, and any other alteration.
+
 ## misumi.fxca.cantilever-shaft
 
 `<type><No.>-<Y>-F<F>-G<G>[-N<N>][-YKC][-WSC]`, for example `FXCA12-12-F15-G6` or `LXNCA20-25-F30-G10-N40`.
@@ -770,7 +801,6 @@ the code without it.
 | D | the table's rows; 6T, 8T, 10T, 12T, 13T, 16T, 20T carry the smaller thread | pp.1580, 1581 |
 | P, L, B | the listed values or ranges of the D row; the diamond has a higher least L and, on some D, a lower most B | pp.1580, 1581 |
 | alteration | RC with D-P 2 or more; LAC inside its table; not both; none on TB | p.1581 |
-
 
 ## misumi.tns.chain-tensioner
 

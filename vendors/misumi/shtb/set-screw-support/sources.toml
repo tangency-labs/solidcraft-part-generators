@@ -1,0 +1,86 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e55e20f5208f0dfba9a13fcfe018159ffd33a7eb976a03730ca6e44ff2c0b8dc"
+catalogue = "MISUMI FA catalog 2019 US: Shaft Supports (T-Shaped, Machined)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf"
+pages = "306 (left page of the PDF: set screw type; the slit types of the right page, 307, are misumi.shf.shaft-holder's); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M3 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Standard type, D 3 to 50: listed H, H1 as H + a number, L, T, S, W, set screw M, L1, d, Q and l1"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "306 upper table and drawings"
+status = "labelled"
+note = "data/standard-sizes.csv; merged cells read by the painted cell lines. H and H1 start at the mounting face A. heights_no_dowel are the H printed in parentheses."
+
+[[dimension]]
+id = 2
+item = "Configurable H of the H types: a range per D in 0.1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "306 upper table, Height Configurable Type 0.1 mm Inc."
+status = "published"
+note = "data/standard-sizes.csv h_min and h_max; both ends are printed with one decimal and are taken as offered."
+
+[[dimension]]
+id = 3
+item = "Wide type, D 8 to 50: listed H, H1, L, T, S, W, set screw M, L1 and d"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "306 lower table and drawings"
+status = "labelled"
+note = "data/wide-sizes.csv. d is printed as 9 for D 20 to 25 and 6.6 for D 30 to 35."
+
+[[dimension]]
+id = 4
+item = "Wide type: D 8 to 25 one set screw and 2 mounting holes, D 30 to 50 two set screws and 4 holes, T/2 apart"
+value = ""
+source = ["S1"]
+source_text = "drawing labels D8-25 and D30-50, M, 2-M, 2-d, 4-d, T/2, and the note"
+page = "306 wide type drawings"
+status = "labelled"
+note = "data/wide-sizes.csv screws and holes; the pairs are drawn centered in T."
+
+[[dimension]]
+id = 5
+item = "Types, materials, surface treatments and accessories; the dowel hole types for D 8 to 40, not for heights in parentheses"
+value = ""
+source = ["S1"]
+source_text = "printed table and notes"
+page = "306 type tables and the notes below the upper table"
+status = "published"
+note = "data/types.csv. data/not-printed-types.csv names types that are not in these tables and are refused with the nearest one."
+
+[[dimension]]
+id = 6
+item = "Part number form <type><D>-<H>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "306 Part Number Example"
+status = "published"
+note = "SHTB8-25, SHTMH15-25.6, SHTBN35-50"
+
+[[dimension]]
+id = 7
+item = "Coarse pitch of M3, M4, M6 and M8, and the tap drill bore: thread size less pitch, as a drill size"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2409"
+status = "derived"
+note = "data/threads.csv"

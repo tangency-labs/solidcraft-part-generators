@@ -1,0 +1,12 @@
+BGRR6000	BGRR6000: the seal is missing: did you mean BGRR6000ZZ, BGRR6000VV or BGRR6000DD? (2019 US catalog pp.966-967)
+BGRR606VV	BGRR606VV: bearing 606 is not available with the seal VV; did you mean BGRR606ZZ or BGRR606DD? (2019 US catalog pp.966-967)
+BGCR623VV	BGCR623VV: bearing 623 is not available with the seal VV; did you mean BGCR623ZZ or BGCR623DD? (2019 US catalog pp.966-967)
+BGRR6010DD	BGRR6010DD: the size table prints ZZ only for bearing 6010 (the Available Types table lists ZZ, VV and DD together), so DD is left out; did you mean BGRR6010ZZ? (2019 US catalog pp.966-967)
+BGCRB6210VV	BGCRB6210VV: the size table prints ZZ only for bearing 6210 (the Available Types table lists ZZ, VV and DD together), so VV is left out; did you mean BGCRB6210ZZ? (2019 US catalog pp.966-967)
+BGSR6010ZZ	BGSR6010ZZ: the Available Types table has a dash for BGSR at bearing 6010; did you mean BGRR6010ZZ or BGCR6010ZZ? (2019 US catalog pp.966-967)
+SBGRR625ZZ	SBGRR625ZZ: the Available Types table has a dash for SBGRR at bearing 625; did you mean BGRRB625ZZ, BGRR625ZZ or BARR625ZZ? (2019 US catalog pp.966-967)
+BACR6805DD	BACR6805DD: the Available Types table has a dash for BACR at bearing 6805; did you mean BGCRB6805DD or BGCR6805DD? (2019 US catalog pp.966-967)
+BGRR6000-VV	BGRR6000-VV: did you mean BGRR6000VV?
+BGRR6000VVNA	BGRR6000VVNA: did you mean BGRR6000VV-NA?
+BGRR6000VV-KC	BGRR6000VV-KC: the only alteration the page prints is NA: BGRR6000VV-NA (2019 US catalog pp.966-967)
+BGSRBX	BGSRBX: expected a code like BGSRB6000ZZ: the type, a bearing number, the seal ZZ, VV or DD, then -NA if wanted (2019 US catalog pp.966-967)

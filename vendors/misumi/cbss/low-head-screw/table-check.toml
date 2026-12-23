@@ -1,0 +1,395 @@
+# The three dimension tables of the spread, compared cell by cell with data/. The dotted M-L matrices are pinned in tests/test_misumi_cbss.py.
+
+[[table]]
+csv = "data/extra_low.csv"
+source = "S1"
+page = 2394
+pdf_page = 1
+row_filter = { part_type = "CBSS" }
+key_template = "{size}x{pitch}"
+row_pattern = '[\d.]+x[\d.]+'
+key_header = "M x P"
+region = [405, 590, 548, 695]
+body_y = [590, 672]
+merged_columns = ["A"]
+[table.columns]
+A = "A"
+B = "B"
+t_max = "t"
+e_max = "(e)"
+
+[table.rules.A]
+multiline = true
+by_key = { "10x1.5" = { parenthetical_maximum = true } }
+
+[[table]]
+csv = "data/extra_low.csv"
+source = "S1"
+page = 2394
+pdf_page = 1
+row_filter = { part_type = "CBSA" }
+key_template = "{size}x{pitch}"
+row_pattern = '[\d.]+x[\d.]+'
+key_header = "M x P"
+region = [405, 590, 548, 695]
+body_y = [590, 672]
+anchors = ["A"]
+[table.columns]
+B = "B"
+t_max = "t"
+e_max = "(e)"
+
+[[table]]
+csv = "data/extra_low.csv"
+source = "S1"
+page = 2394
+pdf_page = 1
+row_filter = { part_type = "CBSTS" }
+key_template = "{size}x{pitch}"
+row_pattern = '[\d.]+x[\d.]+'
+key_header = "M x P"
+region = [405, 590, 548, 695]
+body_y = [590, 672]
+anchors = ["A"]
+[table.columns]
+B = "B"
+t_max = "t"
+e_max = "(e)"
+
+[[table]]
+csv = "data/extra_low.csv"
+source = "S1"
+page = 2394
+pdf_page = 1
+row_filter = { part_type = "CBSM" }
+key_template = "{size}x{pitch}"
+row_pattern = '[\d.]+x[\d.]+'
+key_header = "M x P"
+region = [405, 590, 548, 695]
+body_y = [590, 672]
+merged_columns = ["A"]
+[table.columns]
+A = "A"
+B = "B"
+t_max = "t"
+e_max = "(e)"
+
+[table.rules.A]
+multiline = true
+by_key = { "10x1.5" = { parenthetical_maximum = true } }
+
+[[table]]
+csv = "data/extra_low.csv"
+source = "S1"
+page = 2394
+pdf_page = 1
+row_filter = { part_type = "CBSR" }
+key_template = "{size}x{pitch}"
+row_pattern = '[\d.]+x[\d.]+'
+key_header = "M x P"
+region = [405, 590, 548, 695]
+body_y = [590, 672]
+merged_columns = ["A"]
+[table.columns]
+A = "A"
+B = "B"
+t_max = "t"
+e_max = "(e)"
+
+[table.rules.A]
+multiline = true
+by_key = { "10x1.5" = { parenthetical_maximum = true } }
+
+[[table]]
+csv = "data/ultra_hex.csv"
+source = "S1"
+page = 2395
+pdf_page = 1
+key_template = "{size}x{pitch}"
+row_pattern = 'M?[\d.]+[x×][\d.]+'
+key_header = "M x P"
+region = [865, 240, 1110, 560]
+body_y = [240, 535]
+[table.columns]
+A = "A"
+B = "B"
+E = "E"
+t_max = "t"
+e_max = "(e)"
+
+[[table]]
+csv = "data/ultra_lobe.csv"
+source = "S1"
+page = 2395
+pdf_page = 1
+key_template = "M{size}×{pitch}"
+row_pattern = 'M?[\d.]+[x×][\d.]+'
+key_header = "M × P"
+anchors = ["Number", "CBSSE"]
+header_y = [505, 530]
+region = [610, 240, 830, 525]
+body_y = [240, 505]
+[table.columns]
+A = "A"
+E = "E"
+t_min = "t"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "key"
+reason = "appearance choice, not a printed cell"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "value"
+reason = "appearance choice, not a printed cell"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "note"
+reason = "appearance choice, not a printed cell"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "source"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "page"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "status"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/extra_low.csv"
+column = "key"
+reason = "row name made from type and size"
+
+[[unchecked]]
+csv = "data/extra_low.csv"
+column = "part_type"
+reason = "column head of the dotted matrix; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/extra_low.csv"
+column = "head_h"
+reason = "a drawing label and its footnotes; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/extra_low.csv"
+column = "r_min"
+reason = "merged cells with a second value in parentheses; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/extra_low.csv"
+column = "lengths"
+reason = "dotted matrix cells; pinned cell by cell in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/extra_low.csv"
+column = "source"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/extra_low.csv"
+column = "page"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/extra_low.csv"
+column = "status"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "measured from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "design"
+reason = "measured from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "size"
+reason = "measured from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "name"
+reason = "measured from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "measured from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "type tables and drawing notes; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "type tables and drawing notes; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "type tables and drawing notes; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "type tables and drawing notes; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "type tables and drawing notes; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "type tables and drawing notes; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "strength_class"
+reason = "type tables and drawing notes; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/ultra_hex.csv"
+column = "key"
+reason = "row name made from type and size"
+
+[[unchecked]]
+csv = "data/ultra_hex.csv"
+column = "r_min"
+reason = "small r table; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/ultra_hex.csv"
+column = "lengths"
+reason = "dotted matrix cells; pinned cell by cell in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/ultra_hex.csv"
+column = "source"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/ultra_hex.csv"
+column = "page"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/ultra_hex.csv"
+column = "status"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/ultra_lobe.csv"
+column = "key"
+reason = "row name made from type and size"
+
+[[unchecked]]
+csv = "data/ultra_lobe.csv"
+column = "socket_number"
+reason = "a driver name, not a dimension; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/ultra_lobe.csv"
+column = "r_max"
+reason = "small r table; pinned in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/ultra_lobe.csv"
+column = "lengths"
+reason = "dotted matrix cells; pinned cell by cell in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/ultra_lobe.csv"
+column = "lengths_stainless"
+reason = "dotted matrix cells; pinned cell by cell in tests/test_misumi_cbss.py"
+
+[[unchecked]]
+csv = "data/ultra_lobe.csv"
+column = "source"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/ultra_lobe.csv"
+column = "page"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/ultra_lobe.csv"
+column = "status"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/extra_low.csv"
+column = "size"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/extra_low.csv"
+column = "pitch"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ultra_hex.csv"
+column = "size"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ultra_hex.csv"
+column = "pitch"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ultra_lobe.csv"
+column = "size"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ultra_lobe.csv"
+column = "pitch"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"

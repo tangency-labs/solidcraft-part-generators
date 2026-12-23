@@ -1,0 +1,12 @@
+key,design,name,material,surface,hardness,strength_class,source,page,status
+CBSS,extra-low-screw,Extra low head hexagon socket cap screw,4137 alloy steel,black oxide,32 to 39 HRC min.,10.9 (head 5.8; M10 head 4.8),S1,2394,published
+CBSM,extra-low-screw,Extra low head hexagon socket cap screw,4137 alloy steel,"bright chromate plating, not RoHS compliant",32 to 39 HRC min.,10.9 (head 5.8),S1,2394,published
+CBSA,extra-low-screw,Extra low head hexagon socket cap screw,4137 alloy steel,trivalent chromate,32 to 39 HRC min.,10.9 (head 5.8; M10 head 4.8),S1,2394,published
+CBSR,extra-low-screw,Extra low head hexagon socket cap screw,4137 alloy steel,low temperature black chrome plating,32 to 39 HRC min.,10.9 (head 5.8),S1,2394,published
+CBSTS,extra-low-screw,"Extra low head hexagon socket cap screw, stainless steel",304 stainless steel,not printed,not printed,tensile strength 400 N/mm2,S1,2394,published
+CBSTSR,ultra-low-hex-screw,"Ultra low head hexagon socket cap screw, stainless steel",304 stainless steel,not printed,not printed,not printed,S1,2395,published
+CBSTNR,ultra-low-hex-screw,Ultra low head hexagon socket cap screw,4137 alloy steel,nickel plating (white),HV 320 to 380,not printed,S1,2395,published
+CBSTBR,ultra-low-hex-screw,Ultra low head hexagon socket cap screw,4137 alloy steel,nickel plating (black),HV 320 to 380,not printed,S1,2395,published
+CBSSE,ultra-low-lobe-screw,Ultra low head hexalobular socket cap screw,"cold forged carbon steel wire (SWCH 12 to 18, JIS), carburized",nickel plating,HV 400 min.,not printed,S1,2395,published
+CBSKE,ultra-low-lobe-screw,Ultra low head hexalobular socket cap screw,"cold forged carbon steel wire (SWCH 12 to 18, JIS), carburized",black nickel plating,HV 400 min.,not printed,S1,2395,published
+CBSTSE,ultra-low-lobe-screw,"Ultra low head hexalobular socket cap screw, stainless steel",304 stainless steel or equivalent,not printed,not printed,not printed,S1,2395,published
