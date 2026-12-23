@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 import sys
+import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -472,6 +473,11 @@ class Codes(unittest.TestCase):
 
 
 class Package(unittest.TestCase):
+    def test_the_manifest_states_what_the_page_says_of_the_pilot_hole(self):
+        # p.305, beside the wide split type: "Pilot hole for tapped hole M may be through."
+        manifest = tomllib.loads((GEN.dir / 'generator.toml').read_text())
+        self.assertIn('may be through', ' '.join(manifest['guarantee']['not_guaranteed']))
+
     def test_tables_follow_the_data(self):
         for design in (SET, SLIT, SPLIT):
             for name, rows in GEN.module('tables').tables(design).items():
