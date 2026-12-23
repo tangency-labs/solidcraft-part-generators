@@ -64,6 +64,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.hptss.sheet-bracket':
         # Part numbers with a size the page does not print, and stainless forms it does not list, are read only so that they reach their refusal.
         return prefixes - set(generator.module('catalogue').REFUSED)
+
+    if generator.id == 'misumi.hblss.bracket':
+        # HBLSP5 and the black HBLSTB5, which the page does not print, are read only so that they reach their refusal.
+        return prefixes & {row['stem'] for row in generator.module('catalogue').TYPES.values()}
     if generator.id == 'misumi.hblts845.extruded-bracket':
         # The other brackets of the same spread are read only so that they reach their "does not make it" refusal.
         return prefixes - {row['stem'] for row in generator.module('catalogue').NOT_MADE.values()}

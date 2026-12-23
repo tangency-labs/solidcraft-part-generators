@@ -947,6 +947,25 @@ an alteration that p.2697 does not list for the type.
 Refused: HPTSD5, HPTLN5, HPTUL5 and HPTWUL5 with their stainless forms, because the page leaves out a size they need (the refusal names it);
 SHPTLD5, SHPTTD5 and SHPTGS5, which the page does not list; any other alteration.
 
+## misumi.hblss.bracket
+
+`{type}[-{alteration}]` for a thin or block bracket, for example `HBLSS5` or `HBLST5-P`; `HFBL5-{No.}-{L}[-{set}]` for a reinforcement
+strut, for example `HFBL5-2020-300-SET`; `HBLPL5-4040[-DC{diameter}]` for the plate bracket, for example `HBLPL5-4040-DC12`. Source: MISUMI
+FA catalog 2019 US, pp.2700 and 2701.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HBLSS5, HBLSSB5, HBLSD5, HBLSDB5, HBLST5, HBLBL5 | pp.2700 and 2701 part tables |
+| alteration | one of SET, SST, SEU, SSU, SEP, SSP (only SET, SEU, SEP on the black HBLSSB5 and HBLSDB5), or P on HBLST5 | p.2700 alteration tables |
+| No. | 2020, 2040, 4020 | p.2701 part table |
+| L | 100 to 500 mm in 1 mm steps, the outer leg | p.2701 part table |
+| set | one of SET, SST, SEU, SSU, SEP, SSP | p.2701 alteration table |
+| diameter | 10 to 20 mm in 1 mm steps | p.2701 Through Hole table |
+
+Refused: HBLSP5 (only the depth of its slot tabs is printed), HBLSD5-P (the page gives P for HBLST5), C and SEC on the struts (named in the part
+number key, defined nowhere on the page), two alterations in one code, an L or DC outside its range, and a code that lacks a hyphen, L or
+`4040` (the refusal gives the code meant).
+
 ## misumi.hblts845.extruded-bracket
 
 `{type}[-{alteration}]`, for example `HBLTSW8` or `HBLTD8-45-C`. Source: MISUMI FA catalog 2019 US, pp.2820 and 2821.

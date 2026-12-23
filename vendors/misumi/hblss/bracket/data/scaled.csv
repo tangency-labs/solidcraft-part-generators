@@ -1,0 +1,10 @@
+key,shape,name,value,drawn_low,drawn_high,what,source,page,status
+HBLSS5-upright_t,HBLSS5,upright_t,3,3.00,3.75,thickness of the upright; the 3 is printed at the foot only,S1,2700,derived
+HBLSD5-upright_t,HBLSD5,upright_t,3,3.01,3.76,thickness of the upright; the 3 is printed at the foot only,S1,2700,derived
+HBLST5-upright_t,HBLST5,upright_t,3,3.00,3.04,thickness of the upright; the 3 is printed at the foot only,S1,2700,derived
+HBLST5-P-upright_t,HBLST5-P,upright_t,3,3.00,3.04,the bracket is HBLST5 with other holes: its upright,S1,2700,derived
+HBLST5-P-foot_1,HBLST5-P,foot_1,11.9,11.97,12.04,first foot hole from the far left end; no number printed,S1,2700,derived
+HBLST5-P-foot_2,HBLST5-P,foot_2,31.8,31.88,32.06,second foot hole from the far left end; no number printed,S1,2700,derived
+HBLBL5-lower_wall,HBLBL5,lower_wall,3,3.00,3.01,wall between the vertical bore and the underside; the 3 is printed at the closed end only,S1,2701,derived
+HFBL5-2040-pitch,HFBL5-2040,pitch,19.8,19.89,19.89,distance between the two rows of holes,S1,2701,derived
+HBLPL5-4040-back_depth,HBLPL5-4040,back_depth,5.5,5.51,5.52,depth of the counterbores in the back; the 5.5 is printed at a front one,S1,2701,derived
