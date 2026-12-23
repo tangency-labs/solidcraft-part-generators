@@ -166,3 +166,15 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.msv.dowel-pin
+
+`{type}{D}-{L}`, for example `MSV2-6` or `MSTM8-30`. Source: MISUMI FA catalog 2019 US, pp.2450 and 2451.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MSV, MSVC (solid); MSTP, MSTPC, MSTPCS (tapped, rounded end); MST, MSTM, MSTMS (tapped, chamfered); THS, THSS (hollow); MTT (taper) | drawings and type tables |
+| D | the sizes printed for the type, from 1 to 20 | size tables |
+| L | a length printed in the row of the type and D, from 5 to 80 | size tables |
+
+Refused: any D or L the page does not print (the refusal names the printed list), and MSTPCS6-10, whose thread depth the page leaves unclear.

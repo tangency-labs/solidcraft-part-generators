@@ -1,0 +1,65 @@
+format = "solidcraft-generator/2"
+id = "hollow-pin"
+name = "MISUMI THS and THSS hollow dowel pins, one end tapped"
+license = "CC0-1.0"
+model = "hollow-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["THS", "THSS"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9.]" }
+length_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length_code}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."THS6"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."THS8"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."THS10"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."THS12"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."THSS6"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."THSS8"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."THSS10"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."THSS12"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"

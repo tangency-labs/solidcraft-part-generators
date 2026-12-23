@@ -1,0 +1,8 @@
+key,design,l2,radial,source,page,status
+tapped-pin-0.3,tapped-pin,0.3,0.1,S1,2451,approximate
+tapped-pin-0.5,tapped-pin,0.5,0.3,S1,2451,approximate
+tapped-pin-1.0,tapped-pin,1.0,0.6,S1,2451,approximate
+tapped-pin-1.5,tapped-pin,1.5,0.9,S1,2451,approximate
+hollow-pin-0.3,hollow-pin,0.3,0.1,S1,2451,approximate
+hollow-pin-0.5,hollow-pin,0.5,0.2,S1,2451,approximate
+hollow-pin-1.0,hollow-pin,1.0,0.5,S1,2451,approximate
