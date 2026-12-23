@@ -4065,7 +4065,7 @@
   {
    "id": "misumi.hblts845.extruded-bracket",
    "name": "MISUMI extruded brackets for 8-45 extrusions (HBLTSW8, HBLDSWT8-45, HBLTS845, NBLTD8-45, HBLTD8-45, HBLUD8-45)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -4135,7 +4135,7 @@
    ],
    "path": "vendors/misumi/hblts845/extruded-bracket",
    "level": "Reviewed",
-   "sources_hash": "sha256:b1605b9b27e5fb7dbd9e1fe42ab1ddb9fe4412b901fd6b7bc13b8e420f8b6c51"
+   "sources_hash": "sha256:35a2b3a8d9ad02092d12740ae2a8831e30144f3933f5f9e86b1d634afd419df3"
   },
   {
    "id": "misumi.hdh.bearing-unit",
