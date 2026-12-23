@@ -109,6 +109,9 @@ class Grammar(unittest.TestCase):
 
                 ('misumi.shsp.bottom-mount-support', 'SHSPB1025', 'SHSPB10-25'),
                 ('misumi.shsp.bottom-mount-support', 'SHSWB20HC41.5', 'SHSWB20-HC41.5'),
+
+                ('misumi.hinge.leaf-hinge', 'HHPNLK845', 'HHPNLK8-45'),
+                ('misumi.hinge.leaf-hinge', 'HHPNRK8-S', 'HHPNRK-S8'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
                 ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
                 ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),

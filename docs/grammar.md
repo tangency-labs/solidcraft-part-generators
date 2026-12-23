@@ -295,6 +295,19 @@ flange or differs from the other tables of the same flange) and -SET on a suppor
 Refused: any other d or D (with the printed list), CFUC and CFRC (the low dust form is printed with a seal only), and d 12 and above,
 which p.1071 changed to new part types (named in the refusal, not modeled).
 
+## misumi.hinge.leaf-hinge
+
+`{type}{No.}`, for example `SHPSNA6`, `HHPNL6`, `HHPNRK-B8-45` or `HHPNDLK845-5`. Source: MISUMI FA catalog 2019 US, pp.2940 and 2941.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SHPSNA, SHHPSZ (no hand); left-hand HHPNL, HHPNLK, HHPNLK-B, HHPNLK-S, HHPNDLK; right-hand HHPNR, HHPNRK, HHPNRK-B, HHPNRK-S, HHPNDRK | the type tables |
+| No. | SHPSNA, HHPNL, HHPNR: 5, 6, 8; SHHPSZ: 6, 8, 8-45; HHPNLK, HHPNRK with -B and -S: 5-25, 6, 8, 8-45; HHPNDLK, HHPNDRK: 6-5, 8-5, 845-5, 8-6, 845-6 | the size tables |
+
+Left-hand: seen from the front with the pin pointing up, the left half carries the pin. Refused: any No. the page does not print for the type
+(the refusal names the printed list, the type that has the size, or the code with the hyphen in its place), and the alterations -SET and -SST
+(screws and nuts are not modeled; the refusal names the hinge alone).
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.
