@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "ded1a399cc1ade2c2b1b306165419265acef60f5"
+sources_hash = "sha256:69c731d24b2b22c744249a5675cbf5b41d8ea83d09f6e3cf3ad5d61af11b4064"
+method = "Rendered and enlarged pp.2706 to 2708 and wrote down every part number, letter, direction and T before opening the generator; then compared every cell of data/, the refusals, the codes and the check against that reading, and ran the generator's tests. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Strips: 36 and 80 long, 18 wide, 4-R1.5, 2 and 4 holes of 5.5 at pitch 20, symmetric about the drawn center line. The row across the strip has no number."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "HPTLS5: 85 by 85, 18 wide, holes 9 from the outer edge, 10 and 28 from each free end. HPTLD5: 80 by 80, 38 wide, 9 and 20 both ways. 5-C3, inside corner sharp. Heel at the lower left."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "100 by 100 with 18 at both ends of the 45 degree edge; 3-C2 at the square corner and the two far ends; top row and left column 9 from their edge, holes at 9+19 and 9+19+63."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "HPTTS5: 100 by 90, 18 wide, stem 50 from the right end, holes 10 from the bar ends, 9 from the top, 10 and 10+30 from the stem end. HPTTD5: 110 by 80, 38 wide, 9 and 20; the stem has no position number and stays unchecked."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Round holes in the foot, slots in the upright for HPTBS5 and HPTBD5; lower slot center 11 and 10 from the underside, 5.5 long. HPTBDW5 reads 10, 7.5, 15, 3 from the bend side in both legs, so the long slot is nearest the bend. The page draws both slots equally long; the printed numbers stand. R1.5 is on both free ends of each leg; the front view of HPTBS5 draws the upright corners sharp against the printed count of 4."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "135 by 135, both 100 to the lower right skin, so the slope is 45 degrees; holes 7 and 7+20 from the bend points, 9 from the side of 18, 4-C3 at the two free ends."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "T reads 2.3, 3.2, 2, 3 as in data/ (text layer and enlarged tables). The mass, one for steel and stainless steel, is below what outline and T give for steel for HPTLS5, HPTTS5 and HPTCUL5; it does not prove another T, so T stays as printed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "The outer and inner arcs of the three side views were read again from the page's vector paths: 1.42/1.43 and 0.72/0.71 (HPTBS5, HPTBD5), 1.40/1.39 and 0.70 (HPTBDW5) PDF points. 1.3 and 0.6 mm stand as scaled, never checked."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "HPTSD5: no number for the pitch across the plate. HPTLN5: no number for the third hole, which is not drawn where the upright's is. HPTUL5 and HPTWUL5: no end widths; the flange height 8 stands beside HPTWUL5 only. SHPTLD5, SHPTTD5 and SHPTGS5 appear in no material table, drawing title, size table or set list. 19 offered and 8 refused are the 27 part numbers of the three pages."

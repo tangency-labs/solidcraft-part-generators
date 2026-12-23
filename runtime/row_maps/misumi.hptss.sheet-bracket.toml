@@ -1,0 +1,53 @@
+# One row per printed part number; a parameter has the name of its data column.
+[[rows]]
+designs = ["hptss-strip"]
+data = "strip.csv"
+same = true
+
+[[rows]]
+designs = ["hptss-corner"]
+data = "corner.csv"
+same = true
+[rows.values]
+end_at = "end"
+[rows.blank]
+cross = "HPTLS5 has one line of holes on each leg"
+
+[[rows]]
+designs = ["hptss-gusset"]
+data = "gusset.csv"
+same = true
+
+[[rows]]
+designs = ["hptss-tee"]
+data = "tee.csv"
+same = true
+[rows.blank]
+bar_pitch = "HPTTS5 has one line of holes in the bar"
+stem_side = "the stem holes of HPTTS5 lie on the stem axis"
+stem_cross = "HPTTS5 has one line of holes in the stem"
+
+[[rows]]
+designs = ["hptss-angle"]
+data = "angle.csv"
+same = true
+[rows.values]
+bend_ro = 'cell("scaled.csv", "value", "name", "bend_ro")'
+bend_ri = 'cell("scaled.csv", "value", "name", "bend_ri")'
+[rows.blank]
+hole_d = "HPTBDW5 has no round holes"
+hole_at = "HPTBDW5 has no round holes"
+hole_side = "printed for HPTBS5 only"
+hole_pitch = "printed for HPTBD5 only"
+slot_pitch = "HPTBS5 has one slot"
+up_gap = "only HPTBDW5 has two slots in line"
+up_short = "only HPTBDW5 has two slots in line"
+foot_start = "only HPTBDW5 has slots in the foot"
+foot_long = "only HPTBDW5 has slots in the foot"
+foot_gap = "only HPTBDW5 has slots in the foot"
+foot_short = "only HPTBDW5 has slots in the foot"
+
+[[rows]]
+designs = ["hptss-brace"]
+data = "brace.csv"
+same = true

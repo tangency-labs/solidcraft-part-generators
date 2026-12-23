@@ -1,0 +1,20 @@
+key,design,shape,material,surface,mass_g,screw,screw_qty,nut,nut_qty,set_screw,set_nut,alt_page,source,page,status
+HPTSS5,strip,strip with 2 holes,low carbon steel,bright chromate plating,11,M5-8,2,M5,2,CBM,HNTT,2707,S1,2706,published
+SHPTSS5,strip,strip with 2 holes,304 stainless steel,none printed,11,M5-8,2,M5,2,SCB,HNTTSN,2707,S1,2706,published
+HPTSSL5,strip,strip with 4 holes,low carbon steel,bright chromate plating,22,M5-8,4,M5,4,CBM,HNTT,2707,S1,2706,published
+SHPTSSL5,strip,strip with 4 holes,304 stainless steel,none printed,22,M5-8,4,M5,4,SCB,HNTTSN,2707,S1,2706,published
+HPTLS5,corner,L plate with 4 holes,low carbon steel,bright chromate plating,46,M5-8,4,M5,4,CBM,HNTT,2707,S1,2706,published
+SHPTLS5,corner,L plate with 4 holes,304 stainless steel,none printed,46,M5-8,4,M5,4,SCB,HNTTSN,2707,S1,2706,published
+HPTLD5,corner,wide L plate with 8 holes,low carbon steel,bright chromate plating,81,M5-8,8,M5,8,CBM,HNTT,2707,S1,2706,published
+HPTCUL5,gusset,gusset plate with 4 holes,low carbon steel,trivalent chromate,95,M5-8,4,M5,4,CBM,HNTT,2707,S1,2707,published
+SHPTCUL5,gusset,gusset plate with 4 holes,304 stainless steel,none printed,95,M5-8,4,M5,4,SCB,HNTTSN,2707,S1,2707,published
+HPTTS5,tee,T plate with 4 holes,low carbon steel,bright chromate plating,52,M5-8,4,M5,4,CBM,HNTT,2708,S2,2708,published
+SHPTTS5,tee,T plate with 4 holes,304 stainless steel,none printed,52,M5-8,4,M5,4,SCB,HNTTSN,2708,S2,2708,published
+HPTTD5,tee,wide T plate with 8 holes,low carbon steel,bright chromate plating,97,M5-8,8,M5,8,CBM,HNTT,2708,S2,2708,published
+HPTBS5,angle,"bent angle, 1 hole and 1 slot",low carbon steel,bright chromate plating,10,M5-8,2,M5,2,CBM,HNTT,2708,S2,2708,published
+SHPTBS5,angle,"bent angle, 1 hole and 1 slot",304 stainless steel,none printed,10,M5-8,2,M5,2,SCB,HNTTSN,2708,S2,2708,published
+HPTBD5,angle,"bent angle, 2 holes and 2 slots",low carbon steel,bright chromate plating,21,M5-8,4,M5,4,CBM,HNTT,2708,S2,2708,published
+SHPTBD5,angle,"bent angle, 2 holes and 2 slots",304 stainless steel,none printed,21,M5-8,4,M5,4,SCB,HNTTSN,2708,S2,2708,published
+HPTBDW5,angle,"bent angle, 8 slots",low carbon steel,bright chromate plating,58,M5-8,8,M5,8,CBM,HNTT,2708,S2,2708,published
+SHPTBDW5,angle,"bent angle, 8 slots",304 stainless steel,none printed,58,M5-8,8,M5,8,SCB,HNTTSN,2708,S2,2708,published
+HPTGS5,brace,diagonal brace with 4 holes,low carbon steel,bright chromate plating,64,M5-8,4,M5,4,CBM,HNTT,2708,S2,2708,published

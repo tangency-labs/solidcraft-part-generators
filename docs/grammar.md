@@ -935,6 +935,18 @@ but 15.
 Refused: a type without the 5 or a code with a missing hyphen (the refusal gives the code meant), `-4` on any type but HBLTS5, and
 an alteration that p.2697 does not list for the type.
 
+## misumi.hptss.sheet-bracket
+
+`{type}[-SET]`, for example `HPTSS5` or `SHPTBDW5-SET`. Source: MISUMI FA catalog 2019 US, pp.2706, 2707 and 2708.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | steel: HPTSS5, HPTSSL5, HPTLS5, HPTLD5, HPTCUL5, HPTTS5, HPTTD5, HPTBS5, HPTBD5, HPTBDW5, HPTGS5; stainless steel: SHPTSS5, SHPTSSL5, SHPTLS5, SHPTCUL5, SHPTTS5, SHPTBS5, SHPTBD5, SHPTBDW5 | part tables |
+| SET | the screws and nuts for the bracket come with it; the shape is the same | pp.2707 and 2708 alteration tables |
+
+Refused: HPTSD5, HPTLN5, HPTUL5 and HPTWUL5 with their stainless forms, because the page leaves out a size they need (the refusal names it);
+SHPTLD5, SHPTTD5 and SHPTGS5, which the page does not list; any other alteration.
+
 ## misumi.hblts845.extruded-bracket
 
 `{type}[-{alteration}]`, for example `HBLTSW8` or `HBLTD8-45-C`. Source: MISUMI FA catalog 2019 US, pp.2820 and 2821.

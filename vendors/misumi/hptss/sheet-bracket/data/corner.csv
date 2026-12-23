@@ -1,0 +1,4 @@
+key,plate_t,leg,band,chamfer,hole_d,side,cross,end,pitch,source,page,status
+HPTLS5,3.2,85,18,3,5.5,9,,10,28,S1,2706,labelled
+SHPTLS5,2,85,18,3,5.5,9,,10,28,S1,2706,labelled
+HPTLD5,2.3,80,38,3,5.5,9,20,9,20,S1,2706,labelled
