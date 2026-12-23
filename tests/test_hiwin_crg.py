@@ -510,7 +510,7 @@ class Package(unittest.TestCase):
         expected = set()
         for code in ('CRGW35CC2R440ZAPII+CS', 'CRGR25R640P+CS'):
             expected |= set(layout.parameters(reader.parse(code)))
-        self.assertEqual(written, expected - set(layout.FORMULAS))
+        self.assertEqual(written, expected - set(layout.FORMULAS) - set(layout.CENTER_FORMULAS))
         self.assertLessEqual(len(written | {'ordering'}), 64)        # more are refused: "sets at most 64 parameters"
 
     def test_the_recipe_formulas_are_the_python_ones(self):
@@ -549,7 +549,7 @@ class Package(unittest.TestCase):
                 configure = next(c['params'] for c in commands if c['command'] == 'config.configure')
                 self.assertLessEqual(len(configure['params']), 64)
                 # A shape revision adds no column to the released configuration table.
-                added = set() if design == 'crg-rail' else {'shape_revision', 'foot_z'}
+                added = set() if design == 'crg-rail' else {'shape_revision', 'foot_z', 'mid_large', 'mid_thread'}
                 self.assertEqual(set(configure['params']) | added, set(declared))
                 featured = {c['params'].get('name') for c in commands if c['command'].startswith('solid.')}
                 self.assertLessEqual(set(configure['features']), featured)

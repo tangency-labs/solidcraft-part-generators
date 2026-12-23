@@ -261,7 +261,9 @@ def fake_block(part, start=0.0):
                     # measured on p.130: thread to 8 mm, pocket of diameter 11 from there to 12 mm
                     faces[-3:] = [bore(diameter, x, y), bore(11, x, y), plane(x, y, v['H'] - 8, [0, 0, -1]), plane(x, y, v['H'] - 12, [0, 0, 1])]
                 else:
-                    faces.append(plane(x, y, v['H'] - float(spec['T1']) - 1, [0, 0, 1]))
+                    # QWW21CC and QWW27CC: the scaled thread depth, then the approximate drill 1 mm further
+                    depth = {'21': 4.5, '27': 5.7}[part.size]
+                    faces[-1:] = [plane(x, y, v['H'] - depth, [0, 0, 1]), plane(x, y, v['H'] - depth - 1, [0, 0, 1])]
             else:
                 thread = float(spec['M'].split('x')[1])
                 faces += [plane(x, y, v['H'] - thread, [0, 0, 1]), plane(x, y, v['H'] - v['T'], [0, 0, 1])]

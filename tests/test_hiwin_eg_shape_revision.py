@@ -34,7 +34,7 @@ CORRECTED = {
 # The code readers a saved part can come from: hiwin.eg.guideway v0.1.0, v0.1.1 and v0.2.0, and the current one.
 READERS = ('6d24895e0899aec047dd7b45a6cbcb32ff57d233', '005a1eab39d2d9f3613f10f4ecf815a7961462d1',
            'e98eb657df811532a26b02e26c7453dee1d9d18d', None)
-NEW = ('rail_waist', 'pocket_d', 'pocket_blocks', 'pocket_pairs')                   # parameters that came with revision 2
+NEW = ('rail_waist', 'pocket_d', 'pocket_blocks', 'pocket_pairs', 'ledge_t', 'ledge_blocks')   # parameters that came with revision 2
 T = {'15': 5, '20': 7, '25': 7.5, '30': 7, '35': 10}                                # S15 p.58 column T: the ledge on the side face
 T1 = {'15': 7, '20': 9, '25': 10, '30': 10, '35': 13}                               # column T1: the flange, and the end of the drawn thread
 
@@ -128,15 +128,26 @@ class ShapeRevision(unittest.TestCase):
         self.assertFalse(set(configured) & {'shape_revision', *NEW})
         self.assertFalse([c for c in self.cmds if c['command'] == 'config.row' and {f'param:{p}' for p in ('shape_revision', *NEW)} & set(c['params']['values'])])
 
-    def test_every_added_feature_is_a_pocket_that_revision_1_keeps_off(self):
+    def test_every_added_feature_is_a_cut_that_revision_1_keeps_off(self):
         added = rev.added(self.cmds, LAST)
         pockets = [c['params'] for c in added if c['command'] == 'solid.cylinder']
-        self.assertEqual({c['command'] for c in added}, {'config.activate', 'solid.cylinder', 'timeline.suppress', 'config.rule'})
-        self.assertEqual([c['params'] for c in added if c['command'] == 'timeline.suppress'], [{'feature': p['name'], 'suppressed': True} for p in pockets])
+        steps = [c['params'] for c in added if c['command'] == 'solid.extrude']
+        features = pockets+steps
+        self.assertEqual([p['operation'] for p in features], ['cut']*len(features))
+        self.assertEqual({c['command'] for c in added}, {'config.activate', 'solid.cylinder', 'sketch.create', 'sketch.line', 'sketch.finish',
+                                                         'solid.extrude', 'timeline.suppress', 'config.rule'})
+        self.assertEqual([c['params'] for c in added if c['command'] == 'timeline.suppress'], [{'feature': p['name'], 'suppressed': True} for p in features])
         rules = next(c for c in added if c['command'] == 'config.rule')['params']['rules']
-        for values in ({'shape_revision': 1, 'pocket_blocks': 2, 'pocket_pairs': 2}, {**self.defaults, 'shape_revision': 2}):
+        for values in ({'shape_revision': 1, 'pocket_blocks': 2, 'pocket_pairs': 2, 'ledge_blocks': 2}, {**self.defaults, 'shape_revision': 2}):
             on = [r['effect'] for r in rules if holds(r['condition'], values)]
-            self.assertEqual(on, [{'type': 'drive_suppression', 'feature': p['name'], 'value': True} for p in pockets])
+            self.assertEqual(on, [{'type': 'drive_suppression', 'feature': p['name'], 'value': True} for p in features])
+
+    def test_a_flange_block_gets_the_left_step_at_the_printed_t(self):
+        for code, blocks, t in (('EGW25CA', 1, 7.5), ('EGW35SA2R1000', 2, 10), ('EGH25CA', 0, 8)):
+            with self.subTest(code=code):
+                sent = read(code)['parameters']
+                self.assertEqual(mm(sent['ledge_t']), t)
+                self.assertEqual(int(sent.get('ledge_blocks', 0)), blocks)
 
     def drilled(self, code):
         """The pockets that revision 2 cuts for a code: (body, x, y, diameter, bottom, top)."""
@@ -253,10 +264,55 @@ class ThreadDepthCheck(unittest.TestCase):
         self.assertAlmostEqual(depth(flat(5)), 9.9924, 9)                     # no flat end near it: the wall's own depth
         self.assertAlmostEqual(depth(flat(26.05), flat(5)), 9.9924, 9)        # a face 0.05 away is not the end of this bore
 
-    def test_missing_walls_fail_and_t_is_a_declared_gap(self):
+    def test_missing_walls_and_step_faces_fail(self):
         rows = self.rows('EGW35SA', lambda *a: [])
         self.assertEqual([r[0] for r in rows if 'thread depth T1' in r[1]], [False, False])
-        self.assertEqual([r[0] for r in rows if r[1] == 'Block T'], [check.GAP])
+        self.assertEqual([r[0] for r in rows if r[1] == 'Block 1 T, left side seen from the nipple end (+Y)'], [False])
+
+
+class SideStep(unittest.TestCase):
+    """0.2.2 and 0.2.3, in the same revision 2: a block steps in only on the left side seen from the grease nipple end, at the printed T (pp.57-59)."""
+
+    def points(self, revision):
+        cmds = rev.at(rev.commands(DESIGN), revision)
+        return [c['params']['points'] for c in cmds if c['command'] == 'sketch.line'
+                and 'bottom_corner_run' in str(c['params']['points'])]
+
+    def test_the_right_wall_goes_straight_and_the_left_step_moves_to_t(self):
+        old, new = self.points(1), self.points(2)
+        self.assertEqual(len(old), 2)
+        for before, after in zip(old, new):
+            self.assertEqual(len(before), len(after))
+            moved = [(a, b) for a, b in zip(before, after) if a != b]
+            self.assertEqual(len(moved), 4)
+            self.assertEqual([b[0] for a, b in moved if a[0].startswith('-')], ['-block_w/2']*2)
+            self.assertEqual([b[1] for a, b in moved if not a[0].startswith('-')],
+                             ['block_h-ledge_t-block_w*0.4028/64.4233', 'block_h-ledge_t'])
+
+    def test_the_flange_step_starts_at_t_on_the_left(self):
+        cuts = [c['params'] for c in rev.commands(DESIGN) if c['command'] == 'sketch.line'
+                and 'ledge_t' in str(c['params']['points']) and 'block_w/2+1' in str(c['params']['points'])]
+        self.assertEqual(len(cuts), 2)
+        for cut in cuts:
+            self.assertEqual(cut['points'][2:], [['block_w/2+1', 'block_h-ledge_t+1'],
+                                                 ['block_w/2-block_w*0.894/93.2313', 'block_h-ledge_t-block_w*0.894/93.2313']])
+
+    def test_the_checker_wants_the_left_step_only(self):
+        lo, hi = [0, -21, 6], [50, 21, 30]
+        step = 42*check.STEP_RATIO
+
+        def faces(*sides):
+            chamfers = [dict(plane_normal=[0, s*.7, -.7], centroid=[25, s*20.5, 6.5]) for s in (1, -1)]
+            return chamfers+[dict(plane_normal=[0, s*.707, -.707], centroid=[25, s*(21-step/2), 22]) for s in sides]
+        for name, sides, left, right in (('drawn', (1,), [(step, 22+step/2)], 0), ('released', (1, -1), [(step, 22+step/2)], 1),
+                                         ('mirrored', (-1,), [], 1), ('none', (), [], 0)):
+            with self.subTest(shape=name):
+                got_left, got_right = check.side_steps(faces(*sides), lo, hi)
+                self.assertEqual((len(got_left), got_right), (len(left), right))
+                for a, b in zip(got_left, left):
+                    self.assertAlmostEqual(a[0], b[0])
+                    self.assertAlmostEqual(a[1], b[1])
+        self.assertEqual(check.side_steps([], lo, hi), (None, None))
 
 
 if __name__ == '__main__':

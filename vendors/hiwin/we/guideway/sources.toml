@@ -4057,7 +4057,7 @@ value = "5.6; 9.5; 9.5"
 status = "measured"
 source = ["S1"]
 page = "74, front view (WEW27CC, WEW21CC, WEW35CC, WEW50CC), drawn at size 27"
-note = "Hidden lines at the center plane, scaled with W = 80 and H = 27; uncertainty 0.1 mm. Measured from the drawing; not a printed dimension. T1 (10) is the depth of the outer holes only. The other three sizes share the drawing and have no center depth of their own."
+note = "Hidden lines at the center plane, scaled with W = 80 and H = 27; uncertainty 0.1 mm. Measured from the drawing; not a printed dimension. T1 (10) is the depth of the outer holes only. The other three sizes share the drawing; theirs are scaled (id 452)."
 
 [[dimension]]
 id = 451
@@ -4067,3 +4067,12 @@ status = "measured"
 source = ["S1"]
 page = "73 and 74, front views"
 note = "Vector outline of the front views at the drawn sizes (17, 21, 27): the left side line jogs in below T (rounded at the flange edge of WEW blocks), the right side line is straight, with a small chamfer at its ends that is not modeled. The step depth stays the .006 W appearance value. Drawn, not a printed dimension."
+
+[[dimension]]
+id = 452
+item = "WEW21CC, WEW35CC and WEW50CC center-row thread depth, mm (data/center-holes.csv)"
+value = "4.1; 5.6; 9.7"
+source = ["S1"]
+page = "74, front view drawn at size 27"
+status = "derived"
+note = "No depth is printed and the view is drawn for another size. The drawn depth is scaled by every printed height of the same figure (side view included where it is drawn at the same scale; widths do not count), the smallest result is taken and rounded down to 0.1 mm."

@@ -5,7 +5,7 @@ tables. They serve the offline tests (the parts must fit together for every
 size) since the Rhai reader only runs inside SolidCraft.
 """
 import csv
-from .guideway import DATA
+from .guideway import DATA, CENTER_HOLES
 
 with (DATA / "channel.csv").open(newline="") as stream:
     CHANNEL = {r["size"]: r for r in csv.DictReader(stream)}
@@ -21,6 +21,8 @@ NIPPLE = .12       # grease nipple diameter, per end cap width
 PORT = .09         # lube port diameter, per end cap width
 # Formulas in the recipe, not sent by the readers: SolidCraft takes at most 64 parameters from a reader.
 FORMULAS = {'nip_dia': (NIPPLE, 'cap_w'), 'port_dia': (PORT, 'cap_w')}
+# recipe formulas over the block's printed width and height, so a saved block gets the depth too; no row and no reader sets them
+CENTER_FORMULAS = ('mid_large', 'mid_thread')
 
 
 def rail(size, length=None):
@@ -44,6 +46,10 @@ def block(model, protection='SS'):
     corner = {k: float(v) for k, v in CORNERS[model[:4]].items() if k.endswith('_ratio')}
     inset, wing = corner['side_inset_ratio']*n['W'], corner['wing_y_ratio']*n['W']
     wing_z = corner['wing_z_ratio']*n['H']
+    hole = CENTER_HOLES.get(model, {})
+    # a size the end view is not drawn for has its own center-row depth and no pocket
+    scaled = None if not hole or hole['pocket_diameter'] else float(hole['thread_depth'])
+    mid_depth = n['T'] if flange else depth
     return {
         **dict(zip(('tu0', 'tu3'), (.3, .1) if flange else (.25, .098571))),
         'ls': n['H']*.104167 if model.startswith('CRGL') else n['T'],
@@ -63,7 +69,9 @@ def block(model, protection='SS'):
         'shape_revision': SHAPE_REVISION, 'tap_dia': n['nominal_M'],
         # A flange hole runs on into the relief, so no faces coincide.
         'outer_depth': depth + .5 if flange else depth,
-        'mid_depth': n['T'] if flange else depth, 'pitch_b': n['B'], 'pitch_c': n['C'],
+        'mid_depth': mid_depth, 'pitch_b': n['B'], 'pitch_c': n['C'],
+        'mid_large': scaled if scaled and size in ('45', '55', '65') else mid_depth,
+        'mid_thread': scaled or mid_depth,
         'pitch_mid': float(row['C1']) if flange else n['C'], 'port_c': n['K1'], 'port_l': n['K2'],
         'nip_len': n['G'], 'nip_h': n['H2'], 'port_h': n['H3'], 'relief_dia': RELIEF*n['nominal_M'],
         'nip_dia': NIPPLE*cap, 'port_dia': PORT*cap}
