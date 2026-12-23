@@ -4,7 +4,7 @@ author = "Original generator contributor"
 date = "2026-12-23"
 commit = "8198ccc779fc51b380a64ca8fb8330223d1e374d"
 sources_hash = "sha256:d99c3920faecf6a9ccfbcb169dfc0f11a1201e4f44d4729e699f530c89848514"
-method = "Rendered the cited spread (pinned sha256 matches) and read the four drawings and the wrench example before the lane's notes: lengths with the pin out, diameters, stroke, thread ends, sockets, collar and flats. Compared the size tables by eye and the loads against the page text by script, and measured the JJPPN drawing for the rod. No geometry was built."
+method = "Rendered the cited spread (pinned sha256 matches) and read the four drawings and the wrench example before the lane's notes: lengths with the pin out, diameters, stroke, thread ends, sockets, collar and flats. Compared the size tables by eye and the loads against the page text by script, and measured the JJPPN drawing for the rod. No geometry was built. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: p.1761 Hex Nose drawing enlarged: the nose is a ball of radius R over the hex, as the recipe now cuts it. The check's wall area of the PJTP pin follows from d, S, W and T; W, T, d or S off by 0.1, one flat missing or moved flats fail, as do a cone nose, a flat tip and R off by 0.1. No row changed."
 
 [[row]]
 id = 1
