@@ -27,3 +27,7 @@ A straight solid strip along X of the overall length (teeth x pitch), the total 
 - **Printed and checked:** the length, H (the polyurethane S3M, S5M and S8M have their own H) and the width.
 - **Not modeled:** teeth (h, L, Lr, l, radii and angles are printed), pitch line, core wire, cloth, joint, end faces and materials. A long
   belt is drawn straight, not as a loop.
+
+The page has no legend for a dash in a tension cell. A rubber unit mass is printed for H, but no rubber H width has a tension, so
+`TBOG-H...` is refused. The part number example LTBR-H200-300 disagrees with the Available Types table, which prints no dot for H
+under LTBR; the table is followed.

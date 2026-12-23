@@ -124,8 +124,8 @@ class Readers(unittest.TestCase):
             self.assertEqual(python(code)[0] is None, line.startswith("!"), code)
 
     def test_refusals_say_why(self):
-        for code, text in (("TBOG-H100-100", "dash for the rubber tension"), ("TBOG-XL025-100", "dash for the rubber tension"),
-                           ("HTBOG-S3M060-100", "dash for the rubber tension"), ("TBO-S3M060-100", "did you mean HTBO-S3M060-100?"),
+        for code, text in (("TBOG-H100-100", "no rubber tension for"), ("TBOG-XL025-100", "no rubber tension for"),
+                           ("HTBOG-S3M060-100", "no rubber tension for"), ("TBO-S3M060-100", "did you mean HTBO-S3M060-100?"),
                            ("HTBO-XL050-100", "did you mean TBO-XL050-100?"), ("TBOG-T5100-100", "TBOG is not offered for T5"),
                            ("LTBN-T5100-200", "LTBN is not offered for T5"), ("LTBR-H200-300", "LTBR is not offered for H"),
                            ("TBO-L150-100", "L has no width 150"), ("TBO-H100-44", "takes 45 to 1574 teeth"),
@@ -135,6 +135,13 @@ class Readers(unittest.TestCase):
             self.assertIsNone(python(code)[0], code)
             self.assertIn(text, python(code)[1], code)
             self.assertEqual(python(code), solidcraft(code), code)
+
+    def test_the_dash_and_the_contradicting_example_are_named(self):
+        for code, text in (("TBOG-H100-100", "it prints a rubber unit mass for H"), ("HTBOG-S5M250-100", "the page prints no rubber tension"),
+                           ("LTBR-H200-300", "part number example LTBR-H200-300 on that page disagrees")):
+            self.assertIn(text, python(code)[1], code)
+            self.assertEqual(python(code), solidcraft(code), code)
+        self.assertNotIn("unit mass", python("TBOG-L100-100")[1])
 
     def test_overall_length_and_thickness(self):
         for code, length, height in (("TBO-H100-1100", 13970.0, 4.3), ("HTBOG-S5M100-500", 2500.0, 3.61), ("HTBO-S5M100-500", 2500.0, 3.2),

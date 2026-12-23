@@ -36,7 +36,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "1444 and 1445 ordering tables"
 status = "published"
-note = "data/widths.csv. A dash in the tension cell of a material is read as not offered."
+note = "data/widths.csv. The page has no legend, price or stock table for the dash in a tension cell; a width with a dash is read as not offered in that material. The unit mass table agrees for rubber S3M, T5, T10, AT5 and AT10 (dashes) but prints a rubber mass for H."
 
 [[dimension]]
 id = 4

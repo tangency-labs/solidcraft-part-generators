@@ -32,5 +32,5 @@ not_guaranteed = [
   "The belt is one solid straight strip of the overall length (teeth x pitch), the printed total thickness H and the printed width; a long belt is not drawn as a loop.",
   "The teeth, tooth height h, flank angle, widths L, Lr and l, radii, pitch line, core wire, cloth lining, joint and the half pitch at the end faces are not modeled.",
   "Materials, allowable tension, unit mass, friction and operating temperature are not modeled.",
-  "A width whose tension cell shows a dash for the material is refused: the page prints no other availability mark for open end belts.",
+  "A width whose tension cell shows a dash for the material is refused: the page has no legend for the dash and nothing else on it shows that width in the material. It prints a rubber unit mass for H although no rubber H width has a tension.",
 ]

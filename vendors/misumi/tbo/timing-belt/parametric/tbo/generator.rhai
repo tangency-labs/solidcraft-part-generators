@@ -51,7 +51,11 @@ fn reason(maker, belt, width, teeth) {
     if !has(belts, belt) {
         let text = name + ": " + maker + " is not offered for ";
         text += belt + " " + page;
-        return text + "; offered: " + spelled(belts);
+        text += "; offered: " + spelled(belts);
+        if maker == "LTBR" && belt == "H" {
+            text += ". The part number example LTBR-H200-300 on that page disagrees with the table, which prints no dot for it";
+        }
+        return text;
     }
     let row = series + "-" + belt;
     let listed = table("listed", row, "codes");
@@ -62,9 +66,12 @@ fn reason(maker, belt, width, teeth) {
     }
     let key = belt + width;
     if table("widths", key, column).to_string() != "yes" {
-        let text = name + ": the table prints a dash for the ";
-        text += column + " tension of " + key;
-        return text + ", so this belt is not offered " + page;
+        let text = name + ": the page prints no " + column;
+        text += " tension for " + key;
+        text += ", only a dash, and nothing else on it shows that width in ";
+        text += column + ", so it is not offered " + page;
+        if column == "rubber" && belt == "H" { text += "; it prints a rubber unit mass for H, but no rubber width"; }
+        return text;
     }
     let low = table("profiles", row, "teeth_min");
     let high = table("profiles", row, "teeth_max");

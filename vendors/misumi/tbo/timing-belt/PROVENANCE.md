@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -38,7 +38,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 9 rows
 - `data/widths.csv`: 41 rows
 
-Sources hash: `sha256:5330e896a299a7d3c0fd122b3154408816d596dcbb048c07ebba95d86b08c503` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8aabaf6ed5bf6a067122272309024da43102feec4428da9ddf58838895f33fdd` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -47,7 +47,7 @@ Sources hash: `sha256:5330e896a299a7d3c0fd122b3154408816d596dcbb048c07ebba95d86b
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (6 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -57,7 +57,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The belt is one solid straight strip of the overall length (teeth x pitch), the printed total thickness H and the printed width; a long belt is not drawn as a loop.
 - The teeth, tooth height h, flank angle, widths L, Lr and l, radii, pitch line, core wire, cloth lining, joint and the half pitch at the end faces are not modeled.
 - Materials, allowable tension, unit mass, friction and operating temperature are not modeled.
-- A width whose tension cell shows a dash for the material is refused: the page prints no other availability mark for open end belts.
+- A width whose tension cell shows a dash for the material is refused: the page has no legend for the dash and nothing else on it shows that width in the material. It prints a rubber unit mass for H although no rubber H width has a tension.
 
 ## Stamp stored on a placed part
 
@@ -66,7 +66,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.tbo.timing-belt",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5330e896a299a7d3c0fd122b3154408816d596dcbb048c07ebba95d86b08c503"
+  "sources_hash": "sha256:8aabaf6ed5bf6a067122272309024da43102feec4428da9ddf58838895f33fdd"
 }
 ```
 

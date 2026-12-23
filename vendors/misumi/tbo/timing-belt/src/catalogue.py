@@ -71,12 +71,19 @@ def reason(maker, belt, width, teeth):
     page = f"(2019 US catalog p.{PAGES[series]})"
     belts = kind["belts"].split("|")
     if belt not in belts:
-        return f"{name}: {maker} is not offered for {belt} {page}; offered: {', '.join(belts)}"
+        message = f"{name}: {maker} is not offered for {belt} {page}; offered: {', '.join(belts)}"
+        if maker == "LTBR" and belt == "H":
+            message += ". The part number example LTBR-H200-300 on that page disagrees with the table, which prints no dot for it"
+        return message
     listed = listed_widths(belt, series)
     if width not in listed:
         return f"{name}: {belt} has no width {width} {page}; listed: {', '.join(listed)}"
     if width not in widths_of(belt, column):
-        return f"{name}: the table prints a dash for the {column} tension of {belt}{width}, so this belt is not offered {page}"
+        message = (f"{name}: the page prints no {column} tension for {belt}{width}, only a dash, and nothing else on it shows that "
+                   f"width in {column}, so it is not offered {page}")
+        if column == "rubber" and belt == "H":
+            message += "; it prints a rubber unit mass for H, but no rubber width"
+        return message
     row = PROFILES[f"{series}-{belt}"]
     if not int(row["teeth_min"]) <= int(teeth) <= int(row["teeth_max"]):
         return f"{name}: {belt} takes {row['teeth_min']} to {row['teeth_max']} teeth {page}"
