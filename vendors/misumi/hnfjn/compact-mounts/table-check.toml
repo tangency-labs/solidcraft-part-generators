@@ -1,0 +1,484 @@
+# p.2930, the left page of the PDF. The mount table's rows are keyed by the mass of the HNFJN type, printed once in every row.
+[[table]]
+csv = "data/mounts.csv"
+source = "S1"
+page = 2930
+pdf_page = 1
+key_template = "{mass_n}"
+row_pattern = '\d{2,3}'
+key_header = "(kN)"
+region = [40, 420, 545, 535]
+header_y = [510, 532]
+body_y = [425, 508]
+key_x = [475, 505]
+merged_columns = ["D"]
+shared_distance = 200
+anchors = ["Type", "M", "Extrusions*", "@mass_n"]
+[table.header_x]
+"mass_n" = [478, 495]
+"D" = [95, 110]
+"H_HNFJN" = [280, 300]
+"H_HNFJR" = [310, 332]
+"l1" = [355, 362]
+"l2" = [386, 394]
+"B" = [414, 424]
+"mass_r" = [510, 530]
+[table.columns]
+"D" = "@D"
+"H_HNFJN" = "@H_HNFJN"
+"H_HNFJR" = "@H_HNFJR"
+"l1" = "@l1"
+"l2" = "@l2"
+"B" = "@B"
+"load_kn" = "(kN)"
+"mass_r" = "@mass_r"
+
+# The component table of the door caster kits, keyed by No.
+[[table]]
+csv = "data/door.csv"
+source = "S1"
+page = 2930
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[68]'
+key_header = "No."
+region = [40, 85, 545, 125]
+header_y = [105, 122]
+body_y = [86, 104]
+key_x = [75, 95]
+merged_columns = ["T", "D", "H"]
+shared_distance = 20
+[table.columns]
+"B" = "B"
+"W" = "W"
+"T" = "T"
+"d" = "d"
+"D" = "D"
+"H" = "H"
+"screw" = "Mounting Screw"
+"nut" = "Nut"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "key"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "top_drop"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "slope_z"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "fil_u1"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "fil_u2"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "fil_z2"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "fil_u3"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "fil_z3"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "end_u"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "end_z"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "back_z"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "back_mid_u"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "back_mid_z"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "flare_lo"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "flare_hi"
+reason = "scaled from the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/anchor-drawn.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "key"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "height"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "hole_x"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "end_x"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "foot_w"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "half_w"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "top_w"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "foot_t"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "leg_t"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "ledge"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "relief"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "hole_d"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "slot_w"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "slot_lo"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "slot_len"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "hole_gap"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "face_w"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "foot_hole"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "r_top"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "r_end"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "mass_g"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "extrusion"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "screw"
+reason = "printed labels on the drawings and the small tables of p.2931, not one size table; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/anchor.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/door.csv"
+column = "key"
+reason = "the upper table of the kit, merged cells; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/door.csv"
+column = "extrusion"
+reason = "the upper table of the kit, merged cells; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/door.csv"
+column = "load_n"
+reason = "the upper table of the kit, merged cells; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/door.csv"
+column = "mass_g"
+reason = "the upper table of the kit, merged cells; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/door.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/door.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/door.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels and scaled values, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels and scaled values, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels and scaled values, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mounts.csv"
+column = "key"
+reason = "printed as merged, shared or listed cells; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/mounts.csv"
+column = "pitch"
+reason = "printed as merged, shared or listed cells; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/mounts.csv"
+column = "A"
+reason = "printed as merged, shared or listed cells; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/mounts.csv"
+column = "extrusion"
+reason = "printed as merged, shared or listed cells; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/mounts.csv"
+column = "mass_n"
+reason = "printed as merged, shared or listed cells; pinned in tests/test_misumi_hnfjn.py"
+
+[[unchecked]]
+csv = "data/mounts.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mounts.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mounts.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/pad.csv"
+column = "key"
+reason = "appearance proportions, not table cells"
+
+[[unchecked]]
+csv = "data/pad.csv"
+column = "rim_f"
+reason = "appearance proportions, not table cells"
+
+[[unchecked]]
+csv = "data/pad.csv"
+column = "top_f"
+reason = "appearance proportions, not table cells"
+
+[[unchecked]]
+csv = "data/pad.csv"
+column = "cone_f"
+reason = "appearance proportions, not table cells"
+
+[[unchecked]]
+csv = "data/pad.csv"
+column = "neck_f"
+reason = "appearance proportions, not table cells"
+
+[[unchecked]]
+csv = "data/pad.csv"
+column = "neck_over"
+reason = "appearance proportions, not table cells"
+
+[[unchecked]]
+csv = "data/pad.csv"
+column = "nut_place"
+reason = "appearance proportions, not table cells"
+
+[[unchecked]]
+csv = "data/pad.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/pad.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/pad.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "type names and text from the page, not a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "type names and text from the page, not a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "type names and text from the page, not a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "type names and text from the page, not a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "type names and text from the page, not a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "reason"
+reason = "type names and text from the page, not a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mounts.csv"
+column = "M"
+reason = "the M cell stands too close to the list of A to be read apart; pinned in tests/test_misumi_hnfjn.py"
