@@ -13,7 +13,6 @@ flange points to -y, where the front view is seen from. The mounting face is z =
 """
 import math
 
-from .catalogue import THREADS
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
 
@@ -133,10 +132,11 @@ def evaluate(part, measurement, faces, threads=()):
         # The left face is machined: sharp edges, so its area is the plain L section with the R1 of the other edges.
         left = [p for p in planes(f, 0, -1) if abs(p[0][0]) < TOL]
         area = T * (high_z - low_z) - 2 * CORNER if cap else W * S + T * (high_z - S) - (0 if base else 2 * CORNER)
-        if design == "slit":
-            area -= math.pi / 4 * THREADS[f"{s['M']:g}"]["pilot"] ** 2
-        rows.num(f"{tag}left face area, its edges sharp", area, sum(p[1] or 0 for p in left) if left else None, .02, src,
-                 "R1 is drawn on the right only")
+        got = sum(p[1] or 0 for p in left) if left else None
+        if design == "slit":                # the tapped hole opens here: add its measured opening back, the tap drill is not a printed size
+            _, dias = at(holes(cylinders[n], 0), (0, -T / 2, H + s["E"]), 0)
+            got = got + math.pi / 4 * dias[0] ** 2 if got is not None and len(dias) == 3 else None
+        rows.num(f"{tag}left face area, its edges sharp", area, got, .02, src, "R1 is drawn on the right only")
         rows.eq(f"{tag}R1 edges, on the right and along L", expected_rounds(part, n), rounds_of(cylinders[n]), src)
 
         bore = [h for h in holes(cylinders[n], 1)]

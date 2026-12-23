@@ -65,7 +65,7 @@ def reply(part, mirrored=False, **moved):
     s.update(moved)
     design, L, A, H, H1, T, S, W = part.design, s['L'], s['A'], s['H'], s['H1'], s['T'], s['S'], s['W']
     C, split, M = s.get('C', 0), design == 'split', s['M']
-    pilot = cat.THREADS[f'{M:g}']['pilot']
+    pilot = s.get('drill', cat.THREADS[f'{M:g}']['pilot'])      # `drill`: another tap drill than the catalogue's
     corner = 1 - math.pi / 4
     faces, threads, bodies = {}, [], []
     x_of = lambda x: L - x if mirrored else x
@@ -230,6 +230,53 @@ class Recipes(unittest.TestCase):
             self.assertEqual(recipe_static.check(GEN.dir / 'parametric' / design), [], design)
 
 
+    def test_plain_constructions(self):
+        for design in cat.DESIGNS:
+            for c in recipe(design):
+                p = c['params']
+                self.assertNotEqual(c['command'], 'sketch.fillet', design)
+                self.assertNotEqual(p.get('operation'), 'intersect', (design, p.get('name')))
+                self.assertNotEqual(p.get('direction'), 'symmetric', (design, p.get('name')))
+
+    def test_each_thread_is_added_on_a_part_of_its_own_size_row(self):
+        for design in cat.DESIGNS:
+            now, defaults, rows, threads = {}, {}, [], []
+            for c in recipe(design):
+                name, p = c['command'], c['params']
+                if name == 'parameters.add' and p['unit'] == 'mm':
+                    defaults[p['name']] = now[p['name']] = p['expression']
+                elif name == 'parameters.change':
+                    now[p['name']] = p['expression']
+                elif name == 'solid.thread':
+                    threads.append((p, dict(now)))
+                elif name == 'config.configure':
+                    self.assertEqual(now, defaults, design)
+                elif name == 'config.row':
+                    rows.append(p['values'])
+            self.assertTrue(threads)
+            for p, sizes in threads:
+                own = f"suppress:{p['name']}"
+                matching = [r for r in rows if not r[own]]
+                self.assertIn(sizes, [{n: r.get(f'param:{n}', defaults[n]) for n in defaults} for r in matching], (design, p['name']))
+                v = {n: float(x) for n, x in sizes.items()}
+                point = p['faces'][0]['point']
+                drill = cat.THREADS[p['designation'][1:]]['pilot']
+                if design == 'shklb-slit':                                   # along x, in the left half
+                    off = math.hypot(point[1] + v['block_t'] / 2, point[2] - v['height'] - v['screw_e'])
+                    self.assertTrue(0 < point[0] < v['bore_x'] - v['slit_c'] / 2, (design, p['name']))
+                else:                                                        # along z
+                    screw = v['bore_x']
+                    if design == 'shklb-side-slit':
+                        screw += v['screw_e']
+                    if design == 'shklb-split':
+                        screw += v['screw_e'] / 2 * (-1 if 'Left' in p['name'] else 1)
+                    off = math.hypot(point[0] - screw, point[1] + v['block_t'] / 2)
+                    low, high = ((v['height'] + v['shaft_d'] / 2, v['top_h1']) if design == 'shklb-standard' else
+                                 (v['height'] - v['slit_c'] / 2 - v['thread_depth'], v['height'] - v['slit_c'] / 2))
+                    self.assertTrue(low < point[2] < high, (design, p['name']))
+                self.assertAlmostEqual(off, drill / 2, delta=.001, msg=(design, p['name']))
+
+
 class Check(unittest.TestCase):
     CODES = [f'SHK{k}BT{d}' for k in 'LSWP' for d in SIZES]
 
@@ -242,6 +289,12 @@ class Check(unittest.TestCase):
             found = failures(GEN.parse(code), mirrored=True)
             self.assertTrue(any('left face area' in n for n in found), (code, found))
             self.assertTrue(any('R1 edges' in n for n in found), (code, found))
+
+    def test_no_tap_drill_is_verified(self):
+        for d in SIZES:
+            part = GEN.parse(f'SHKSBT{d}')
+            drill = cat.THREADS[f"{part.spec['M']:g}"]['pilot'] - .2
+            self.assertEqual(failures(part, drill=drill), [], d)
 
     def test_swapped_letters_fail(self):
         for code, letters in (('SHKLBT8', ('W', 'W1')), ('SHKLBT20', ('H', 'W')), ('SHKSBT12', ('E', 'A')), ('SHKWBT16', ('E', 'L1')),

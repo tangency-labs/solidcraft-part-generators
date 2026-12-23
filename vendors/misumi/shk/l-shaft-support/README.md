@@ -24,7 +24,17 @@ type for and a D that is not listed are refused with the reason.
 
 The left face of the printed front view is x = 0, the back face y = 0 with the flange toward -y, the mounting face z = 0. The shaft lies along y.
 
-- **Printed and checked:** D, H, H1, L, A, T, S, W, W1, L1, d, M, E, d2, d1, l, C, the C1 chamfers and the R1 edges.
+- **Printed and checked:** D, H, H1, L, A, T, S, W, W1, L1, d, M, E, d2, d1, l, C and the R1 edges. The two C1 chamfers are counted, their size is not measured.
 - **The left face is machined:** its edges are sharp; R1 is on the right hand edges and the edges along L.
 - **Scaled, not checked:** the thread and drill depths below the slit of the side slit and split types (`data/drawing.csv`).
 - **Not modeled:** the cast characters on the back (no depth is printed), the screws, tolerances, roughness, material and surface treatment.
+
+## Printed oddities, stated as printed
+
+- **Standard type mass:** the printed sizes give 14 to 16 % (D 8 to 16) and 43 to 52 % (D 20 to 30) less than the printed mass at 7.85 g/cm3.
+  The same calculation agrees within 5 % for the other three types. The standard masses would agree within 2 % with T 12, 16, 20 and W 22, 32, 40,
+  the slit type's columns. The page prints T 10, 10, 12 and W 20, 26, 30, and those are built. Check a real part before relying on the standard
+  type's T and W.
+- **Side slit accessory:** the type table prints a hex socket set screw; the drawing shows a counterbored hole and the photo a cap screw.
+- **Counterbore on the R1 edge:** on the slit type D 8 to 16, the side slit D 8 and the split D 8 the counterbore touches the start of the R1
+  round at one point.
