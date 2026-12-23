@@ -13,7 +13,6 @@ HABLBS5
 !HBLTBA20-SET2  # the page prints and draws no width for the opening above the threaded wall
 !HBLTBA20-SET  # the page prints and draws no width for the opening above the threaded wall
 !HBLTBA20-SET3  # the page prints and draws no width for the opening above the threaded wall
-!HBLTBA20SET1  # the page prints and draws no width for the opening above the threaded wall
 !HBLTBA20-SET4  # the page prints and draws no width for the opening above the threaded wall
 !HBLTBBN20  # the page's two views put the anti-spin boss on opposite sides
 !HBLTBBN20-SET  # the page's two views put the anti-spin boss on opposite sides

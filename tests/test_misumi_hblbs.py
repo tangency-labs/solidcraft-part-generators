@@ -94,8 +94,9 @@ class Model:
                 point = at(p['faces'][0]['point'])
                 axis = max(range(3), key=lambda i: abs(source[i]))
                 body = p['faces'][0]['body']
-                drill = next(r for r in self.rounds if r[0] == axis and abs(math.dist(
-                    [point[i] for i in range(3) if i != axis], r[1:3]) - r[3]) < 1e-6)
+                # the point is a number: it picks the face once, and the thread then stays on it when a parameter changes
+                drill = min((r for r in self.rounds if r[0] == axis), key=lambda r: abs(math.dist(
+                    [point[i] for i in range(3) if i != axis], r[1:3]) - r[3]))
                 line = list(point)
                 for i, v in zip([i for i in range(3) if i != axis], drill[1:3]):
                     line[i] = v
@@ -306,6 +307,18 @@ class Check(unittest.TestCase):
                     if 'cylinder' in face:
                         face['cylinder']['origin'][axis] = leg - face['cylinder']['origin'][axis]
                 self.assertTrue(failures('HABLBS5', (m, f, threads)))
+
+    def test_thread_points_are_numbers_on_a_drilled_wall(self):
+        """SolidCraft accepts only finite numbers as a face point, and a hole must be there when the recipe is built."""
+        for design in ('hblbs-blind', 'hblbs-post', 'hblbs-sheet'):
+            steps = json.loads((GEN.dir / 'parametric' / design / f'{design}.recipe.json').read_text())['commands']
+            start = {c['params']['name']: float(c['params']['expression']) for c in steps
+                     if c['command'] == 'parameters.add' and c['params']['unit'] == 'mm'}
+            points = [f['point'] for c in steps if c['command'] == 'solid.thread' for f in c['params']['faces']]
+            self.assertTrue(points and all(isinstance(v, float) for p in points for v in p), design)
+            if design == 'hblbs-blind':
+                self.assertGreater(start['leg'], start['hole1'] + start['pitch'])
+                self.assertEqual(steps[-1], {'command': 'config.activate', 'params': {'row': 'short'}})
 
     def test_missing_thread_and_extra_face_fail(self):
         measurement, faces, threads = built('HBLBS5')
