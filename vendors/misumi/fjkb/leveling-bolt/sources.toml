@@ -59,7 +59,7 @@ source = ["S1"]
 source_text = "drawing label"
 page = "3181, the three drawings"
 status = "labelled"
-note = "data/drawing.csv"
+note = "data/drawing.csv. J equals H on M12 to M24, where the 30 degree chamfer would only touch the flats of the square: it is built on M30 only, and J and the angle are not checked on the others."
 
 [[dimension]]
 id = 6

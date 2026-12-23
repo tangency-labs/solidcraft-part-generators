@@ -44,7 +44,7 @@ Data tables (every row cites a source id and page):
 - `data/squared.csv`: 6 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:5fa6ac50a733f89abfa4b5b46e1d68c4168d4c2d39f002ce81df7758f386199a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:7962478d04505bce71f40b3580e610aa14c2cf28e2f6c3f64d4a2078c54e11e4` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -61,9 +61,10 @@ Sources hash: `sha256:5fa6ac50a733f89abfa4b5b46e1d68c4168d4c2d39f002ce81df7758f3
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - The threads are cosmetic on a cylinder at the printed M, with the printed pitch; the thread core diameter and the thread end rounds and chamfers drawn without a size are not modeled.
-- The loose nut drawn on every bolt is a second body: a plain hexagon of the printed B and T with a plain bore at M. Its place on the thread, its chamfers and the thread in its bore are appearance, approximate, and never checked. The chamfers of the flange of FJKF are not modeled either.
+- The loose nut drawn on every bolt is a second body: a plain hexagon of the printed B and T with a plain bore at M. Its place on the thread, its chamfers and the thread in its bore are appearance, approximate, and never checked. The chamfers of the flange of FJKF and of the end of the hexagon end are not modeled either.
 - Hexagon end types (FJKC, FJKCF, FJKCS): the axial length of the cone from the hexagon to the thread (2.4 mm) and of the chamfer between the thread and the pilot (1.7 mm) have no printed dimension. They are scaled from the drawing against the printed 10 and 6 and never checked.
 - F, the height of the spherical tip on the square end types, follows from SR and d; the page prints it rounded (up to 0.33 mm more, on FJKBB30). It is not checked.
+- Square end types M12 to M24: the page prints J equal to H, so the end circle of the 30 degree chamfer would only touch the four flats. The chamfer is left out: the end face is the square with its corners trimmed to K, and J and the 30 degrees are not checked there.
 - FJKBB30 prints K = 25 mm, more than the 24.04 mm the corners of its H = 17 mm square reach: the corners stay sharp and K is not checked. The 30 degree chamfer of that square end has no circular edge there and is not checked either.
 - FJKBB20 is built with the pitch the page prints for it, 2.5 mm, in both the Coarse and the Fine column, although the type is listed as fine thread. Confirm the pitch with the maker before ordering a mating part.
 - Lengths are drawn at their nominal value. Load capacity and mass are printed values in the part properties; material, hardness and surface treatment are stated and not modeled.
@@ -75,7 +76,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.fjkb.leveling-bolt",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5fa6ac50a733f89abfa4b5b46e1d68c4168d4c2d39f002ce81df7758f386199a"
+  "sources_hash": "sha256:7962478d04505bce71f40b3580e610aa14c2cf28e2f6c3f64d4a2078c54e11e4"
 }
 ```
 

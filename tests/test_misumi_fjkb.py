@@ -106,8 +106,8 @@ def built(code, **changed):
         thickness = v['nut_t']
         faces += prism_faces(polygon[0], start + thickness / 2)
         faces += [{'plane_normal': [sign, 0, 0], 'centroid': [x, 0, 0]} for sign, x in ((-1, 0), (-1, start), (1, start + thickness))]
-        hidden = round(v['face_x'] - thickness / 2, 9)
-        edges = {(r, x) for r, x in edges if x != hidden} | {(major, round(start, 9))}
+        trimmed = round(v['flange_r'], 9) if 'flange_r' in v else None
+        edges = {(r, x) for r, x in edges if r != trimmed}
     nut, _, bore, at = sketch(design, 'NutSection', v)
     nut_faces = prism_faces(nut[0], at + v['nut_t'] / 2) + [cylinder(bore[0] / 2)]
     half = v['nut_af'] / math.sqrt(3)
@@ -171,6 +171,28 @@ class Shape(unittest.TestCase):
         for code in valid_codes():
             with self.subTest(code=code):
                 self.assertEqual(failed(code, built(code)), set())
+
+    def test_the_square_cut_never_only_touches_the_end_face_or_the_chamfer(self):
+        """J = H on M12 to M24: a 30 degree chamfer from J would only touch the four flats, so it is left out there."""
+        for code in valid_codes():
+            if GEN.parse(code).design != 'squared-bolt':
+                continue
+            design, v = values(code)
+            end = sketch(design, 'BoltProfile', v)[0][0][2][1]      # radius of the end face
+            with self.subTest(code=code):
+                self.assertGreater(abs(end - v['sq_af'] / 2), .2)
+        found = results('FJKB12', built('FJKB12'))
+        self.assertEqual({found['J end face diameter'], found['30 degree chamfer on the square end'], found['K diameter across the trimmed corners']},
+                         {'GAP', True})
+        self.assertIs(results('FJKBB30', built('FJKBB30'))['J end face diameter'], True)
+
+    def test_the_flange_is_not_united_onto_the_round_at_the_pilot(self):
+        """The round at the pilot root is tangent to the flange face: it is drawn in one profile with the flange, then trimmed to a hexagon."""
+        self.assertEqual([c['params']['operation'] for c in recipe('flanged-bolt')
+                          if c['command'] == 'solid.extrude' and c['params']['name'] == 'Flange'], ['cut'])
+        design, v = values('FJKF16-100')
+        profile = [p for line in sketch(design, 'BoltProfile', v)[0] for p in line]
+        self.assertIn((v['face_x'], v['nut_af'] / math.sqrt(3) + 1), profile)
 
     def test_the_arcs_have_the_printed_radii_and_are_tangent(self):
         def circle(a, b, c):

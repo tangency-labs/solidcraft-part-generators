@@ -127,14 +127,22 @@ def squared_rows(rows, part, length, faces, circles, threads, src):
     num(rows, "l from the square end face to the thread", r["l"], start, src)
     half = [(radius, x) for radius, x in circles if start is not None and x <= start + TOL and radius < major - 1e-4]
     face = one([radius for radius, x in half if abs(x) < TOL])
-    num(rows, "J end face diameter", r["J"], 2 * face if face else None, src)
+    chamfered = r["J"] < r["H"]      # J = H: a chamfer from J would only touch the flats, so it is left out
+    if chamfered:
+        num(rows, "J end face diameter", r["J"], 2 * face if face else None, src)
+    else:
+        never(rows, "J end face diameter", r["J"], src, "J equals H, the chamfer is left out and the end face is trimmed at K")
     num(rows, "H across the flats of the square, corners at the sides and top", r["H"], across(flats(faces), SQUARE), src)
     if r["K"] < r["H"] * math.sqrt(2):
         outer = one([radius for radius, x in half if x > TOL])
         num(rows, "K diameter across the trimmed corners", r["K"], 2 * outer if outer else None, src)
-        knee = min((x for radius, x in half if x > TOL), default=None)
-        angle = math.degrees(math.atan2(outer - face, knee)) if outer and face and knee else None
-        rows.num("30 degree chamfer on the square end", 30, angle, .01, src)
+        if chamfered:
+            knee = min((x for radius, x in half if x > TOL), default=None)
+            angle = math.degrees(math.atan2(outer - face, knee)) if outer and face and knee else None
+            rows.num("30 degree chamfer on the square end", 30, angle, .01, src)
+        else:
+            rows.true("end face trimmed at K, no chamfer", face and outer and abs(face - outer) < 1e-4, src)
+            never(rows, "30 degree chamfer on the square end", 30, src, "J equals H: it would only touch the flats, so it is left out")
     else:
         never(rows, "K diameter", r["K"], src, f"it is more than the {r['H'] * math.sqrt(2):.2f} mm the corners of an H {r['H']} square reach")
         never(rows, "30 degree chamfer on the square end", 30, src, "no circular edge is left where K is beyond the corners")

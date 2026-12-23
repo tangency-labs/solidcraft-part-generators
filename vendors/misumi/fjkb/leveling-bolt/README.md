@@ -25,7 +25,7 @@ code where there is one (`FJKB30` names `FJKBB30`, `FJKBF12100` names `FJKBF12-1
 The bolt lies along X with the end you turn at x = 0 and the top of the spherical tip at x = L, so L includes both ends. The loose nut is a
 second body.
 
-- **Square end:** end face of diameter J, a 30 degree chamfer, a square of H across the flats with its corners trimmed to K, up to l; the
+- **Square end:** end face of diameter J and a 30 degree chamfer (M30 only, see below), a square of H across the flats with its corners trimmed to K, up to l; the
   thread; a 60 degree chamfer down to the pilot d, its foot E from the top of the tip; the round r at the root and at the tip edge; the
   sphere SR. The corners of the square point up and to the sides.
 - **Hexagon end:** a hexagon of A across the flats, 10 long, corners up and down; the thread; a chamfer; the pilot d, 6 to the top of the
@@ -40,6 +40,9 @@ Threads are cosmetic, with the printed pitch.
 - The place of the loose nut, its chamfers and the thread in its bore; the chamfers of the flange; thread end rounds and chamfers drawn
   without a size.
 - Hexagon end: the cone from the hexagon to the thread (2.4 mm) and the thread end chamfer (1.7 mm) are scaled from the drawing.
+- Square end M12 to M24: the page prints J equal to H, so the 30 degree chamfer would only touch the flats. It is left out, and J and the
+  angle are not checked there.
+- The chamfer drawn on the end face of the hexagon end.
 - F on the square end follows from SR and d; the page prints it rounded.
 - `FJKBB30`: the printed K 25 is beyond the 24.04 mm the corners of an H 17 square reach, so the corners stay sharp.
 - `FJKBB20`: the page prints the pitch 2.5 in both its Coarse and its Fine column; it is built as printed. Confirm the pitch with the maker.
