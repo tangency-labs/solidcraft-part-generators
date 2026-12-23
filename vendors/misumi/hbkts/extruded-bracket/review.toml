@@ -53,28 +53,28 @@ note = "Both alteration tables copied cell by cell: match. The C list prints HBL
 
 [[holes]]
 codes = '(HBLTS5|HBLTS5-4|HBLTS5-4-SEC|NBLTS5|HBLTSB5|CHBLTS5|HBLTV5|HBKTST5|HBKTS5|HBKTSB5|HBLTH5|HBLTHB5|HBKUS5|HBKUSB5|HBLUS5)(-(SET|SEU|SEP|SSP))?'
-holes = 2
+holes = 3
 source = "S1"
 page = "2696"
-note = "one screw hole in each leg; the open C-shaped screw channel is a groove (HBLTH5 is printed on 2697)"
+note = "one screw hole in each leg, plus the round slotted screw channel of diameter 4.2 (HBLTH5 is printed on 2697)"
 
 [[holes]]
 codes = '(HBLTS5|HBLTVB5|HBKTS5|HBLUS5)-C'
-holes = 4
-source = "S1"
-page = "2697"
-note = "two screw holes plus the added M5 tap at each end of the open screw channel"
-
-[[holes]]
-codes = '(HBLTSW5|HBLTVW5)(-SSP)?'
-holes = 4
-source = "S1"
-page = "2697"
-note = "two screw holes in each leg; the screw channel is a groove"
-
-[[holes]]
-codes = 'HBLTF5'
 holes = 3
 source = "S1"
 page = "2697"
-note = "two screw holes in the long leg and one in the short leg; the screw channel is a groove"
+note = "one screw hole in each leg, plus the round slotted screw channel; the M5 cover taps at its ends are the same bore (stated as not drawn)"
+
+[[holes]]
+codes = '(HBLTSW5|HBLTVW5)(-SSP)?'
+holes = 5
+source = "S1"
+page = "2697"
+note = "two screw holes in each leg, plus the round slotted screw channel"
+
+[[holes]]
+codes = 'HBLTF5'
+holes = 4
+source = "S1"
+page = "2697"
+note = "two screw holes in the long leg and one in the short leg, plus the round slotted screw channel"
