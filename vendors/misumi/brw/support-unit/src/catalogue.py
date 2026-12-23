@@ -1,4 +1,5 @@
-"""MISUMI round support units: C-BRW (fixed side), C-BRW...-SET (both sides), C-BUR, BUR, BURM, BURR (support side).
+"""MISUMI round support units: C-BRW (fixed side), C-BRW...-SET (both sides), C-BUR, BUR, BURM, BURR (support side) and BTR, BTRM
+(support side with a retaining ring inside).
 
 Sources (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, pp.808-809; S2, p.802. Public
 catalog pages only; no MISUMI CAD.
@@ -8,7 +9,9 @@ pilot's length: the mounting face of the flange is at x = F. H is the flange, so
 of the four through holes d1 are in the far face, at x = L. The flange is a square B wide with its corners on the circle A; the holes are on
 its diagonals on the circle P.C.D. Fixed side: T1 runs from x = 0 to the bearing face, E from the bearing face to the end of the nut, L1
 from x = L to the end of the nut; T is the width across the flats of the nut and M its fine thread; the oil seal value is the shaft
-diameter of the seal at x = 0. Support side: V is the bore that holds the bearing, d the bearing bore.
+diameter of the seal at x = 0. Support side: V is the bore that holds the bearing, d the bearing bore; on BTR and BTRM, C runs from the face at x = L to the deeper wall
+of the groove of the inside retaining ring. The page prints no groove width or depth: both are scaled from the drawing against its C
+(half of it, rounded down to 0.1 mm).
 """
 from __future__ import annotations
 import re
@@ -21,9 +24,12 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 NAME = "MISUMI round support units"
 TAP = {"M6 x 0.75": 5.25, "M8 x 1.0": 7.0, "M10 x 1.0": 9.0, "M12 x 1.0": 11.0, "M15 x 1.0": 14.0, "M20 x 1.0": 19.0}   # not printed
 GAP = 10                                    # between the two units of a SET; appearance
-# Printed rows that are not made: the page's own drawing and table do not agree.
-LEFT_OUT = {no: "p.808 prints the pilot D 57 for No. 15S and 15, wider than the flange width B 52 that the drawing shows around it"
-            for no in ("15S", "15")}
+# Printed rows that are not made: the pilot diameter cannot be trusted.
+_WIDE = ("p.808 prints the pilot D 57 for No. 15S and 15, wider than the flange width B 52 that the drawing shows around it; "
+         "ask MISUMI for the diameter")
+LEFT_OUT = {"15S": _WIDE, "15": _WIDE,
+            "20": "p.808 prints the pilot D 50 for No. 20, but C-BUR20 (p.809) and BRW20 (p.800) print 57 on the same flange; "
+                  "ask MISUMI for the diameter"}
 
 
 def _load(name):
@@ -33,6 +39,7 @@ def _load(name):
 TYPES = _load("types.csv")
 TABLES = {s: _load(f"{s}.csv") for s in ("brw", "cbur", "bur")}
 SETS = {k: r["support"] for k, r in _load("sets.csv").items()}
+TABLES["btr"] = {k: r for k, r in TABLES["bur"].items() if k != "25"}     # p.802: no size 25 with the inside ring
 
 
 def numbers(typ):
@@ -85,6 +92,12 @@ class Support:
     ell: float
     bearing: str
     ring: str
+    C: float = 0.0               # BTR, BTRM: face at L to the deeper wall of the ring groove
+
+    @property
+    def groove(self):
+        """Width and depth of the inside ring's groove, scaled; 0 without one."""
+        return int(self.C * 5 + 1e-9) / 10
 
 
 @dataclass
@@ -101,7 +114,7 @@ class Unit:
 
 
 def _row(cls, row, **text):
-    values = {k: float(row[k]) for k in cls.__dataclass_fields__ if k != "no" and k not in text}
+    values = {k: float(row[k]) for k in cls.__dataclass_fields__ if k not in ("no", "C") and k not in text}
     return cls(no=row["key"], **values, **text)
 
 
@@ -112,7 +125,9 @@ def fixed_row(no):
 
 def support_row(series, no):
     row = TABLES[series][no]
-    return _row(Support, row, bearing=row["bearing"], ring=row["ring"])
+    unit = _row(Support, row, bearing=row["bearing"], ring=row["ring"])
+    unit.C = float(row["C"]) if series == "btr" else 0.0
+    return unit
 
 
 CODE = re.compile(r"(C-BRW|CBRW|C-BUR|CBUR|BURM|BURR|BUR|BTRM|BTR)(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9 ._/\-]{0,39})", re.I | re.A)
@@ -130,8 +145,6 @@ def parse(code: str, **opts) -> Unit:
     number = typ + rest
     if typ in ("CBRW", "CBUR"):
         raise ValueError(f"{number}: did you mean C-{typ[1:]}{rest}?")
-    if typ in ("BTR", "BTRM"):
-        raise ValueError(f"{number}: BTR and BTRM, with a retaining ring inside, are not made here (2019 US catalog p.802)")
     loose = re.fullmatch(r"([0-9]{1,3}S?)[ ._/]?SET", rest)
     if loose:
         raise ValueError(f"{number}: did you mean {typ}{loose[1]}-SET?")
@@ -150,7 +163,7 @@ def parse(code: str, **opts) -> Unit:
         for other in (bare, bare + "S", bare.removesuffix("S")):
             if other in numbers(typ):
                 raise ValueError(f"{number}: did you mean {typ}{other}{suffix}?")
-        page = {"brw": 808, "cbur": 809, "bur": 802}[series]
+        page = {"brw": 808, "cbur": 809, "bur": 802, "btr": 802}[series]
         raise ValueError(f"{number}: No. {no} is not listed for {typ}; listed: {', '.join(table)} (2019 US catalog p.{page})")
     if typ == "C-BRW" and no in LEFT_OUT:
         raise ValueError(f"{number}: not made here: {LEFT_OUT[no]}")
@@ -160,7 +173,7 @@ def parse(code: str, **opts) -> Unit:
         support = support_row("cbur", SETS[no])
     elif series != "brw":
         support = support_row(series, no)
-    key = typ + no + suffix if series != "bur" else "BUR" + no
+    key = {"bur": "BUR", "btr": "BTR"}.get(series, typ) + no + suffix
     return Unit(code=typ + no + suffix, part_type=typ, key=key, fixed=fixed, support=support, material=kind["material"],
                 surface=kind["surface"], page=table[no]["page"], source=table[no]["source"])
 
@@ -172,5 +185,5 @@ def offset(part):
 
 if __name__ == "__main__":
     import sys
-    for c in sys.argv[1:] or ["C-BRW10", "C-BRW10-SET", "BUR25"]:
+    for c in sys.argv[1:] or ["C-BRW10", "C-BRW10-SET", "BTR20"]:
         print(parse(c))

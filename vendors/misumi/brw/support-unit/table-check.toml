@@ -105,12 +105,12 @@ key_template = "{key}"
 row_pattern = '(10|12|15|20|25|6)'
 key_header = "No."
 region = [40, 336, 545, 420]
-header_y = [412, 420]
+header_y = [406, 422]
 body_y = [338, 402]
 key_x = [90, 104]
 shared_distance = 200
-body_x = [108, 363]
-merged_columns = ["d", "L", "H", "F", "D", "A", "PCD", "B", "V", "d1", "d2", "ell"]
+body_x = [108, 380]
+merged_columns = ["d", "L", "H", "F", "D", "A", "PCD", "B", "V", "d1", "d2", "ell", "C"]
 [table.header_x]
 d = [111, 121]
 L = [132, 141]
@@ -124,6 +124,7 @@ V = [282, 292]
 d1 = [303, 314]
 d2 = [325, 335]
 ell = [346, 357]
+C = [367, 378]
 [table.columns]
 d = "d"
 L = "L"
@@ -137,6 +138,7 @@ V = "V"
 d1 = "d1"
 d2 = "d2"
 ell = "ell"
+C = "C"
 
 [[unchecked]]
 csv = "data/brw.csv"

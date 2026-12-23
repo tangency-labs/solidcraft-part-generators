@@ -23,7 +23,15 @@ fn listed_for(typ) {
     }
     listed
 }
-fn left_out(typ, no) { typ == "C-BRW" && (no == "15" || no == "15S") }
+fn left_out(typ, no) { typ == "C-BRW" && (no == "15" || no == "15S" || no == "20") }
+fn why_left_out(no) {
+    if no == "20" {
+        let text = "p.808 prints the pilot D 50 for No. 20, but C-BUR20 (p.809) and BRW20 (p.800) print 57 on the same flange; ";
+        return text + "ask MISUMI for the diameter";
+    }
+    let text = "p.808 prints the pilot D 57 for No. 15S and 15, wider than the flange width B 52 that the drawing shows around it; ";
+    text + "ask MISUMI for the diameter"
+}
 // The No. without leading zeros, with an S added and with its S taken off.
 fn near_numbers(no) {
     let bare = no;
@@ -59,9 +67,6 @@ fn refuse_type(typ, number, rest) {
         let meant = "C-" + typ.sub_string(1) + rest;
         refuse("invalid", number + ": did you mean " + meant + "?");
     }
-    if typ == "BTR" || typ == "BTRM" {
-        refuse("invalid", number + ": BTR and BTRM, with a retaining ring inside, are not made here (2019 US catalog p.802)");
-    }
 }
 // "10SET" and "10 SET" lack the hyphen of "10-SET".
 fn refuse_loose_set(typ, number, rest) {
@@ -82,7 +87,8 @@ fn describe(code) {
     desc
 }
 fn configuration(typ, no, suffix) {
-    if table("types", typ, "series").to_string() == "bur" { return "BUR" + no; }
+    let series = table("types", typ, "series").to_string();
+    if series == "bur" || series == "btr" { return series.to_upper() + no; }
     typ + no + suffix
 }
 fn answer(typ, no, suffix) {
@@ -96,8 +102,7 @@ fn answer(typ, no, suffix) {
 fn made(typ, number, no, suffix) {
     if !listed_for(typ).contains(no) { refuse_number(typ, number, no, suffix); }
     if left_out(typ, no) {
-        let why = "p.808 prints the pilot D 57 for No. 15S and 15, wider than the flange width B 52 that the drawing shows around it";
-        refuse("invalid", number + ": not made here: " + why);
+        refuse("invalid", number + ": not made here: " + why_left_out(no));
     }
     answer(typ, no, suffix)
 }

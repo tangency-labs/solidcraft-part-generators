@@ -129,6 +129,12 @@ def evaluate(part, measurement, faces, edges, threads):
         outline(rows, bodies, faces, edges, ("Support housing",), unit, y0, label, src)
         rows.true(f"{label}V bore through the whole length",
                   levels(edges.get("Support housing", []), y0, 0, unit.V / 2) == level(0, unit.L), src)
+        if unit.C:
+            r = unit.V / 2 + unit.groove
+            found = levels(edges.get("Support housing", []), y0, 0, r)
+            rows.num(f"{label}C, face at L to the deeper wall of the ring groove", unit.C, unit.L - found[0] if found else None, TOL, src)
+            rows.true(f"{label}ring groove in the V bore, width and depth", found == level(unit.L - unit.C, unit.L - unit.C + unit.groove),
+                      src, "width and depth scaled from the drawing")
         found = along_x(faces.get("Support bearing", []), y0, 0)
         rows.num(f"{label}d bore of the bearing", unit.d, found[0] if found else None, TOL, src)
         rows.num(f"{label}V, outer diameter of the bearing", unit.V, found[-1] if found else None, TOL, src)

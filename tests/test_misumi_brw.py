@@ -145,14 +145,15 @@ def failed(code, change=None, after=None):
 
 
 def offered():
-    fixed = ['C-BRW' + n for n in LISTED['brw'].split() if n not in ('15', '15S')]
+    fixed = ['C-BRW' + n for n in LISTED['brw'].split() if n not in ('15', '15S', '20')]
     return (fixed + [c + '-SET' for c in fixed] + ['C-BUR' + n for n in LISTED['cbur'].split()]
-            + [t + n for t in ('BUR', 'BURM', 'BURR') for n in LISTED['bur'].split()])
+            + [t + n for t in ('BUR', 'BURM', 'BURR') for n in LISTED['bur'].split()]
+            + [t + n for t in ('BTR', 'BTRM') for n in LISTED['bur'].split() if n != '25'])
 
 
 class Printed(unittest.TestCase):
     def test_listed_numbers(self):
-        self.assertEqual({s: ' '.join(rows) for s, rows in cat.TABLES.items()}, LISTED)
+        self.assertEqual({s: ' '.join(rows) for s, rows in cat.TABLES.items()}, dict(LISTED, btr='6 10 12 15 20'))
 
     def test_columns_typed_a_second_time(self):
         for series, columns in COLUMNS.items():
@@ -164,6 +165,10 @@ class Printed(unittest.TestCase):
             # p.808 itself: T1 and E together reach the nut end, as L and L1 do; F and H make L.
             u = cat.fixed_row(no)
             self.assertEqual((u.T1 + u.E, u.F + u.H), (u.L + u.L1, u.L), no)
+
+    def test_the_inside_ring_of_p802(self):
+        self.assertEqual([row['C'] for row in cat.TABLES['bur'].values()], ['3', '3', '3', '4', '4.5', '4.5'])
+        self.assertEqual([GEN.parse('BTR' + n).support.groove for n in cat.TABLES['btr']], [1.5, 1.5, 1.5, 2.0, 2.2])
 
     def test_the_sets_of_p809(self):
         self.assertEqual(cat.SETS, {'6': '6', '8S': '6', '8': '6', '10S': '10', '10': '10', '12': '12', '15': '15', '15S': '15', '20': '20'})
@@ -203,6 +208,28 @@ class Shape(unittest.TestCase):
         numbers, solids, threads = built('C-BRW8-SET')
         self.assertEqual((solids['SupportPilot']['base'], solids['SupportPilot']['radius']), ([0, 41.5, 0], 11))
         self.assertEqual(solids['SupportBearingBore']['radius'], 3)
+
+    def test_btr20_followed_by_hand(self):
+        _, solids, _ = built('BTR20')
+        groove = solids['SupportRingGroove']
+        self.assertEqual((groove['base'][0], groove['height'], round(groove['radius'], 3)), (15.5, 2.2, 25.7))
+        self.assertEqual(solids['SupportBearing']['base'][0] + solids['SupportBearing']['height'], 15.5)
+        self.assertNotIn('SupportRingGroove', built('BUR20')[1])
+
+    def test_the_groove_of_the_inside_ring(self):
+        def moved(numbers, solids, threads):
+            solids['SupportRingGroove']['base'][0] = numbers['C']                  # measured from the pilot end instead
+        self.assertIn('C, face at L to the deeper wall of the ring groove', failed('BTR10', moved))
+
+        def gone(numbers, solids, threads):
+            del solids['SupportRingGroove']
+        self.assertIn('C, face at L to the deeper wall of the ring groove', failed('BTRM15', gone))
+        for code in ('BTR6', 'BTR20'):
+            part = GEN.parse(code).support
+            n = built(code)[0]
+            self.assertLess(part.V + 2 * part.groove, part.D, code)
+            self.assertLess(part.V / 2 + part.groove, n['sPCD'] / 2 - n['sd2'] / 2, code)
+            self.assertGreaterEqual(n['sbx'], 0, code)
 
     def test_walls_stay_around_the_holes_and_parts_stay_apart(self):
         for code in offered():
@@ -244,9 +271,9 @@ class Shape(unittest.TestCase):
         self.assertIn('T1, pilot end to the bearing face', failed('C-BRW12', edit('Bearing', move('base', 0, 1))))
         self.assertIn('oil seal shaft diameter', failed('C-BRW8S', edit('SealBore', lambda i: i.update(radius=5.75))))
         self.assertIn('T nut across the flats, z', failed('C-BRW12', edit('Nut4FlatTop', move('low', 2, .5))))
-        self.assertIn('L1, far face of the flange to the nut end', failed('C-BRW20', edit('Nut6', longer(1))))
+        self.assertIn('L1, far face of the flange to the nut end', failed('C-BRW12', edit('Nut4', longer(1))))
         self.assertIn('hole at y +, z +: d2 counterbore ell deep in the face at L',
-                      failed('C-BRW20', edit('PlateCounterboreA', move('base', 0, 1))))
+                      failed('C-BRW12', edit('PlateCounterboreA', move('base', 0, 1))))
         self.assertIn('hole at y -, z +: d1 on the P.C.D. diagonal, from the mounting face to the counterbore',
                       failed('C-BRW6', edit('ThroughB', move('base', 1, 1))))
         self.assertIn('V bore through the whole length', failed('C-BUR12', edit('SupportBore', lambda i: i.update(radius=14))))
@@ -324,8 +351,10 @@ class Codes(unittest.TestCase):
                 self.assertEqual(self.same(code), (None, message))
 
     def test_the_rows_left_out(self):
-        for code in ('C-BRW15', 'C-BRW15S', 'C-BRW15-SET', 'C-BRW15S-SET'):
+        for code in ('C-BRW15', 'C-BRW15S', 'C-BRW15-SET', 'C-BRW15S-SET', 'C-BRW20', 'C-BRW20-SET'):
             self.assertIn('not made here', self.same(code)[1])
+            self.assertIn('ask MISUMI', self.same(code)[1])
+        self.assertIn('C-BUR20 (p.809) and BRW20 (p.800) print 57', self.same('C-BRW20')[1])
         self.assertEqual(self.same('C-BRW015')[1], 'C-BRW015: No. 015 is not listed for C-BRW; listed: 6, 8S, 8, 10S, 10, 12, 15S, 15, '
                          '20 (2019 US catalog p.808)')
 

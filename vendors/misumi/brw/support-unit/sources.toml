@@ -15,6 +15,13 @@ catalogue = "MISUMI FA catalog 2019 US: Support Units (Round), Standard Type / S
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0802.pdf"
 pages = "802-803 (one PDF page)"
 
+[[source]]
+id = "S3"
+sha256 = "6361bf56bbcc8f351203ccaf54bab02c8f685b3bf88ae5e1e69ff61140162e31"
+catalogue = "MISUMI FA catalog 2019 US: Support Units (Round), Fixed Side, Standard Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0800.pdf"
+pages = "800-801 (one PDF page)"
+
 [[dimension]]
 id = 1
 item = "C-BRW: every letter of the nine printed rows"
@@ -43,7 +50,7 @@ source = ["S2"]
 source_text = "printed table"
 page = "802 size table"
 status = "published"
-note = "data/bur.csv. The C column belongs to the inside ring of BTR and BTRM and is not taken."
+note = "data/bur.csv. C belongs to BTR and BTRM; they are not listed in size 25."
 
 [[dimension]]
 id = 4
@@ -134,3 +141,33 @@ source_text = "printed table"
 page = "802"
 status = "published"
 note = "data/types.csv"
+
+[[dimension]]
+id = 13
+item = "BTR, BTRM: C runs from the face with the counterbores to the deeper wall of the groove of the inside retaining ring (4)"
+value = ""
+source = ["S2"]
+source_text = "drawing"
+page = "802 Retaining Ring section"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 14
+item = "BTR, BTRM: width and depth of the ring groove"
+value = ""
+source = ["S2"]
+source_text = "scaled from the drawing"
+page = "802 Retaining Ring section"
+status = "approximate"
+note = "Not printed. Both are drawn as half of C; rounded down to 0.1 mm per size."
+
+[[dimension]]
+id = 15
+item = "C-BRW No. 20 is refused: BRW20 and C-BUR20 print D 57 where C-BRW20 prints 50"
+value = ""
+source = ["S1", "S3"]
+source_text = "printed tables"
+page = "800, 808, 809"
+status = "published"
+note = "Only used to refuse; no value of p.800 is drawn."

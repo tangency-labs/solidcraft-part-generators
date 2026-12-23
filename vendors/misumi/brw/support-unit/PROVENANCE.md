@@ -20,8 +20,9 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S1 | MISUMI FA catalog 2019 US: Support Units (Fixed Side, Round) and (Support Side, Round), Standard | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0808_001.pdf | 808-809 (one PDF page) |
 | S2 | MISUMI FA catalog 2019 US: Support Units (Round), Standard Type / Support Side Type | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0802.pdf | 802-803 (one PDF page) |
+| S3 | MISUMI FA catalog 2019 US: Support Units (Round), Fixed Side, Standard Type | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0800.pdf | 800-801 (one PDF page) |
 
-12 cited rows (6 labelled, 6 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+15 cited rows (1 approximate, 7 labelled, 7 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -37,6 +38,9 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 10 | SET part numbers: which support unit goes with each fixed unit |  | S1 | 809 SET Part | published |
 | 11 | Types, material and surface treatment |  | S1 | 808-809 | published |
 | 12 | BUR, BURM, BURR material and surface treatment |  | S2 | 802 | published |
+| 13 | BTR, BTRM: C runs from the face with the counterbores to the deeper wall of the groove of the inside retaining ring (4) |  | S2 | 802 Retaining Ring section | labelled |
+| 14 | BTR, BTRM: width and depth of the ring groove |  | S2 | 802 Retaining Ring section | approximate |
+| 15 | C-BRW No. 20 is refused: BRW20 and C-BUR20 print D 57 where C-BRW20 prints 50 |  | S1;S3 | 800, 808, 809 | published |
 
 Data tables (every row cites a source id and page):
 
@@ -44,16 +48,16 @@ Data tables (every row cites a source id and page):
 - `data/bur.csv`: 6 rows
 - `data/cbur.csv`: 5 rows
 - `data/sets.csv`: 9 rows
-- `data/types.csv`: 5 rows
+- `data/types.csv`: 7 rows
 
-Sources hash: `sha256:77e397647105236ddcc4ba0c1b01baf971c34cf670b7c7bad42485b17233f43f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:11197c670e8d14d94ef9d4c2f0e9e7f1be423acfb9263dd7edcccd23bf66fe0c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 16.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -62,11 +66,10 @@ Sources hash: `sha256:77e397647105236ddcc4ba0c1b01baf971c34cf670b7c7bad42485b172
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- C-BRW No. 15S and 15 (and their SETs) are refused: p.808 prints the pilot D 57 for them, wider than the flange width B 52.
-- C-BRW No. 20 (and its SET) is made with the pilot D 50 as printed; the support unit of the same flange (C-BUR20) prints D 57. Check the frame bore before machining.
 - Fixed side: the bearing pair is one plain ring with bore d from T1; its outer diameter and width are appearance, approximate, as are the oil seal section, the collar, the cover bore, the cover's split from the housing flange (No. 10 to 20, at half of H), and the nut's length and outline. The nut thickness is scaled from the drawing, not printed.
 - Support side: the bearing is one plain ring with bore d and outer diameter V; its width and place along V are appearance, approximate.
-- The cover screws and their holes, the spanner holes of the flush covers (No. 6 and 8), the second collar and second oil seal, the nut's set screw and set piece, the retaining ring and the R0.3 corner are not drawn.
+- BTR and BTRM: the groove of the inside retaining ring is where C puts its deeper wall; its width and depth are scaled from the drawing (half of C, rounded down to 0.1 mm), not printed. The ring itself is not drawn.
+- The cover screws and their holes, the spanner holes of the flush covers (No. 6 and 8), the second collar and second oil seal, the nut's set screw and set piece, the retaining rings and the R0.3 corner are not drawn.
 - In a SET the support unit stands beside the fixed unit, 10 mm clear of it; that place is not a catalog dimension.
 - Nut threads are cosmetic on a tap drill the page does not print.
 - Tolerances (g6, H7) and surface finishes are not geometry: the nominal values are drawn and checked.
@@ -79,7 +82,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.brw.support-unit",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:77e397647105236ddcc4ba0c1b01baf971c34cf670b7c7bad42485b17233f43f"
+  "sources_hash": "sha256:11197c670e8d14d94ef9d4c2f0e9e7f1be423acfb9263dd7edcccd23bf66fe0c"
 }
 ```
 

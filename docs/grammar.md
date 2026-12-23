@@ -126,12 +126,12 @@ material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
 | Field | Allowed values | Source |
 | --- | --- | --- |
-| type | C-BRW (fixed side), C-BUR (support side), BUR, BURM, BURR (support side) | pp.808-809, p.802 |
-| No. | C-BRW: 6, 8S, 8, 10S, 10, 12, 20; C-BUR: 6, 10, 12, 15, 20; BUR, BURM, BURR: 6, 10, 12, 15, 20, 25 | size tables |
+| type | C-BRW (fixed side), C-BUR (support side), BUR, BURM, BURR (support side), BTR, BTRM (support side with a retaining ring inside) | pp.808-809, p.802 |
+| No. | C-BRW: 6, 8S, 8, 10S, 10, 12; C-BUR: 6, 10, 12, 15, 20; BUR, BURM, BURR: 6, 10, 12, 15, 20, 25; BTR, BTRM: 6, 10, 12, 15, 20 | size tables |
 | -SET | C-BRW only: the fixed unit and the support unit of the SET table | p.809 |
 
-Refused: any other No. (the refusal names the printed list, or the near number), C-BRW15 and C-BRW15S (the printed pilot D 57 is wider than
-the flange width B 52), BTR and BTRM, and -SET on a support-side type.
+Refused: any other No. (the refusal names the printed list, or the near number), C-BRW15S, 15 and 20 (the printed pilot D is wider than the
+flange or differs from the other tables of the same flange) and -SET on a support-side type.
 
 ## misumi.jln.lock-nut
 

@@ -47,12 +47,6 @@ page = "2019 US p.808"
 status = "needs_review"
 note = "Printed row 12 of C-BRW"
 
-[rows."C-BRW20"]
-source = "S1"
-page = "2019 US p.808"
-status = "needs_review"
-note = "Printed row 20 of C-BRW"
-
 [rows."C-BRW6-SET"]
 source = "S1"
 page = "2019 US pp.808-809"
@@ -88,12 +82,6 @@ source = "S1"
 page = "2019 US pp.808-809"
 status = "needs_review"
 note = "Printed row 12 of C-BRW"
-
-[rows."C-BRW20-SET"]
-source = "S1"
-page = "2019 US pp.808-809"
-status = "needs_review"
-note = "Printed row 20 of C-BRW"
 
 [rows."C-BUR6"]
 source = "S1"
@@ -160,3 +148,33 @@ source = "S2"
 page = "2019 US p.802"
 status = "needs_review"
 note = "Printed row 25 of BUR"
+
+[rows."BTR6"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 6 of BTR"
+
+[rows."BTR10"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 10 of BTR"
+
+[rows."BTR12"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 12 of BTR"
+
+[rows."BTR15"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 15 of BTR"
+
+[rows."BTR20"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 20 of BTR"
