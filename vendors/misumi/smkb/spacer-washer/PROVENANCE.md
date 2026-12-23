@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -60,7 +60,7 @@ Sources hash: `sha256:e3d3c39403b11125b1416438663d1e6c0b8c9ff0593a006a67f82bc398
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 42.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (6 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -69,7 +69,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Toleranced diameters are drawn at the middle of their printed limits (D, V and D1 of TASC, WL and KWS as sources.toml says); every other size at its nominal value. A real part may lie anywhere inside the limits.
 - Chamfers printed as 'or less' (TASC C0.2, KWS C0.5) are not drawn: the edges are sharp.
-- The weld seam inside SGP and STPG collars (and TASC, where the bead is removed) is not drawn: no place or size of it is dimensioned.
+- The weld seam inside SGP and STPG collars (and TASC, where the bead is removed) is not drawn. The page prints a 0.5 to 1 mm rise for SGP and SGPBB, so their real bore is narrower than d at the seam; the place and width of the seam are not printed.
 - SMKB has no printed chamfer and none is drawn; the page warns that its roundness may be slightly deformed.
 - 2-C0.5 of the slotted washers is drawn on the two edges of D; the edges of the slot and of the pilot D1 are sharp.
 - The direction of a slot, flat or offset hole in space is a convention of this model; a washer can be turned over.
