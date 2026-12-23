@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -52,7 +52,7 @@ Data tables (every row cites a source id and page):
 - `data/unit_frames.csv`: 2 rows
 - `data/units.csv`: 6 rows
 
-Sources hash: `sha256:57f92b71c35a6832cf105d478308ca3d5b43a34f33333680e3be3ee2503a3e3a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:1477ecfa7799868dd69a4d6c92c1a0c4c74fc9a22d7cf945e0a91d59944bcb9d` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -61,7 +61,7 @@ Sources hash: `sha256:57f92b71c35a6832cf105d478308ca3d5b43a34f33333680e3be3ee250
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 5.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (7 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -70,8 +70,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The sub balls, spacers, springs and inner parts are not modeled: the body is solid with a seat the size of the main ball. Rounded and chamfered edges, seams, grooves and the hex chamfer of the BCHL rollers are not drawn (appearance, approximate).
 - BCHW and BCHY: p.1201 puts the h1 arrows on the lip below the ball, but its drawings, which are to scale, show the lip H - h - h1 high and the ball standing h1 out of it. The lip is drawn as scaled and the ball stands h1 out (our reading).
-- BCHT: the length of the D body (30.4) is not printed and is scaled from the drawing. The lip is a plain cylinder of D1.
-- BCHY: the flange thickness (1.7), the flange width across the hole axis (50.2), the hole diameter 2-a (5.2; a is not printed) are scaled from the drawings, and the outline of the flange is appearance.
+- BCHT: the length of the D body (30.5) is not printed and is scaled from the drawing. The lip is a plain cylinder of D1.
+- BCHY: the flange thickness (1.7), the flange width across the hole axis (50.0), the hole diameter 2-a (5.3; a is not printed) are scaled from the drawings, and the outline of the flange is appearance.
 - BCHH: the flange thickness (5.5) is not printed and is scaled from the drawing.
 - BCHC and BCHE: the lip is a plain cylinder of D1 (the drawing tapers it, no angle printed) and the dome behind the flange is a spherical cap with the printed base B and height h2.
 - Stud ends are square; the turned relief at the root of a stud is not drawn. The BCHG, BCHO and BCHH slot is drawn in one orientation.
@@ -85,7 +85,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.bch.ball-roller",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:57f92b71c35a6832cf105d478308ca3d5b43a34f33333680e3be3ee2503a3e3a"
+  "sources_hash": "sha256:1477ecfa7799868dd69a4d6c92c1a0c4c74fc9a22d7cf945e0a91d59944bcb9d"
 }
 ```
 
