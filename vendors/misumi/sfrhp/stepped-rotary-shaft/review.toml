@@ -1,0 +1,87 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "30607848dc95d21dfeaf829318ed4e83f970e861"
+sources_hash = "sha256:bd2a6ac70ed72191e3197017fc3fb1a65cb59e0d93f1481e1152461ca6d992c0"
+method = "Read pp.870 and 871 (cited PDF, pinned sha256 matches) enlarged before the notes and data, and p.853 for what the alterations send there; compared the tables by eye. Every sample code of this family was given to the straight shaft reader. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "17 types and their D match the type table, the ordering tables and the dot grid. D 13, 16, 18 and 22 are dotted under a head shared by h7 and g6 but are not in ordering table (3), so refused for h7: agree. The P cell beside the four N types is empty; heads (1) and (2) name the P class, (3) and (4) name only the ground class, now said in the note."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "D of all 37 size rows match the three ordering tables."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Every L range matches."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "F from the step end face to the shoulder; 2 to P x 5."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Every smallest P matches; D 6 prints 3, 4, 5."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Every (Y) max. matches, D 12 printing 900 in tables (1), (2), (4) and 1000 in table (3)."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "C-0.5 at the outer end of the step; 2-C0.5 on both ends of D."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "The note is about the chamfer at the step, the shoulder edge of D."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "R0.2 in the inside corner of step and shoulder."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "All six rows of the tolerance table match."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "All five rows match the table on p.870."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "W for all 16 D and the merged l2 cells match; SC + l2 at most L, SC 0 or from 1."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "d and l1 match; UC from 1, UC + l1 at most L, not for D 13 or more."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "LKC and CKC limits match."
+
+[[row]]
+id = 15
+verdict = "corrected"
+note = "All 19 printed alteration codes are listed. Keyway and ring groove sizes are printed on p.853, not on this spread; FC, WFC and SFC lack only a smallest distance and a limit against L. Said in the note."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "0.2 mm is inside the printed 0.2 or less; marked as a choice."
