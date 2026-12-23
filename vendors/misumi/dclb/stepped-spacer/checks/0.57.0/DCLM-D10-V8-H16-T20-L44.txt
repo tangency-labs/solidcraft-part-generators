@@ -1,0 +1,21 @@
+== DCLM-D10-V8-H16-T20-L44
+PASS      one closed spacer body                         spec         1  got          1           [S1 2019 US p.2323]
+PASS      first end face at x = 0                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.2323]
+PASS      overall length T + L                           spec        64  got    64.0000  +-0.005  [S1 2019 US p.2323]
+PASS      coaxial cylinder diameters                     spec         4  got          4           [S1 2019 US p.2323]
+PASS      H flange diameter                              spec        16  got    16.0000  +-0.005  [S1 2019 US p.2323] nominal; printed H 0/-0.2
+PASS      flange (H), T from the first end: begins at x  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2323]
+PASS      flange (H), T from the first end: length       spec        20  got    20.0000  +-0.005  [S1 2019 US p.2323]
+PASS      D spigot diameter                              spec        10  got    10.0000  +-0.005  [S1 2019 US p.2323] nominal; printed h7
+PASS      spigot (D), L after the flange: begins at x    spec        20  got    20.0000  +-0.005  [S1 2019 US p.2323]
+PASS      spigot (D), L after the flange: length         spec        44  got    44.0000  +-0.005  [S1 2019 US p.2323]
+PASS      V bore diameter                                spec         8  got     8.0000  +-0.005  [S1 2019 US p.2323] nominal; printed H7
+PASS      central relief diameter                        spec       8.3  got     8.3000  +-0.2    [S1 2019 US p.2323] printed limits V +0.1 to +0.5; drawn at their middle
+PASS      H7 effective length, first end (V x 2)         spec        16  got    16.0000  +-0.005  [S1 2019 US p.2323]
+PASS      H7 effective length, far end (V x 2)           spec        16  got    16.0000  +-0.005  [S1 2019 US p.2323]
+PASS      bore H7 lengths reach both end faces           spec       yes  got        yes           [S1 2019 US p.2323]
+PASS      circular edges, so no chamfer or extra step    spec        10  got         10           [S1 2019 US p.2323]
+GAP       edge chamfers                                  spec C0.5 or less  got          -           [S1 2019 US p.2323] not modeled; never checked
+GAP       surface roughness                              spec   printed  got          -           [S1 2019 US p.2323] not geometry; never checked
+GAP       tolerances and fit classes                     spec D h7, V H7, H 0/-0.2, T +-0.05, L 0/-0.1 mm  got          -           [S1 2019 US p.2323] not geometry; never checked
+16/16 passed, 3 declared gaps (GAP rows: shown, not counted)
