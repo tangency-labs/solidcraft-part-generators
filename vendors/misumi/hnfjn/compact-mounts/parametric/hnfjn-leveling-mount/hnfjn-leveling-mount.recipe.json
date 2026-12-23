@@ -32,7 +32,7 @@
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.extrude", "params": {"sketch": "HexSection", "distance": "hex_l", "operation": "join", "name": "LowerHex", "targets": ["Main"]}},
 {"command": "solid.cylinder", "params": {"diameter": "thread_d", "height": "stud_a+0.5", "base": [0, 0, "h-0.5"], "axis": "Z", "operation": "join", "name": "Stud", "targets": ["Main"]}},
-{"command": "solid.thread", "params": {"faces": [{"body": "Main", "point": ["thread_d/2", 0, "h+1"]}], "single_face_selection": true, "designation": "thread_size", "extent": "full", "name": "StudThread"}},
+{"command": "solid.thread", "params": {"faces": [{"body": "Main", "point": [4.0, 0.0, 18.7]}], "single_face_selection": true, "designation": "thread_size", "extent": "full", "name": "StudThread"}},
 {"command": "sketch.create", "params": {"plane": "XY", "name": "NutSection", "offset": "nut_z"}},
 {"command": "sketch.line", "params": {"points": [["hex_af/sqrt(3)", 0], ["hex_af/(2*sqrt(3))", "hex_af/2"], ["0-hex_af/(2*sqrt(3))", "hex_af/2"], ["0-hex_af/sqrt(3)", 0], ["0-hex_af/(2*sqrt(3))", "0-hex_af/2"], ["hex_af/(2*sqrt(3))", "0-hex_af/2"]], "closed": true}},
 {"command": "sketch.circle.center", "params": {"center": [0, 0], "diameter": "thread_d"}},

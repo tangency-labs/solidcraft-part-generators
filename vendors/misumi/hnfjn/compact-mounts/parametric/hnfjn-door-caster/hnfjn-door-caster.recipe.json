@@ -38,7 +38,7 @@
 {"command": "solid.cylinder", "params": {"diameter": "axle_d", "height": "fork_w+2", "base": ["wheel_x", "0-fork_w/2-1", "axle_z"], "axis": "Y", "operation": "join", "name": "Axle (appearance, approximate)", "targets": ["Main"]}},
 {"command": "solid.cylinder", "params": {"diameter": "wheel_d", "height": "wheel_w", "base": ["wheel_x", "0-wheel_w/2", "axle_z"], "axis": "Y", "operation": "join", "name": "Wheel", "targets": ["Main"]}},
 {"command": "solid.cylinder", "params": {"diameter": "stud_d", "height": "stud_len+0.5", "base": ["stud_x", 0, -0.5], "axis": "Z", "operation": "join", "name": "Stud (appearance, approximate)", "targets": ["Main"]}},
-{"command": "solid.thread", "params": {"faces": [{"body": "Main", "point": ["stud_x+stud_d/2", 0, "plate_t+4"]}], "single_face_selection": true, "designation": "M8", "extent": "full", "name": "StudThread"}},
+{"command": "solid.thread", "params": {"faces": [{"body": "Main", "point": [24.5, 0.0, 10.0]}], "single_face_selection": true, "designation": "M8", "extent": "full", "name": "StudThread"}},
 {"command": "config.configure", "params": {"params": ["plate_b", "plate_t", "hole_d", "wheel_d", "caster_h"], "features": []}},
 {"command": "config.row", "params": {"name": "6", "values": {"param:plate_b": "30", "param:plate_t": "6", "param:hole_d": "7", "param:wheel_d": "50", "param:caster_h": "68"}}},
 {"command": "config.row", "params": {"name": "8", "values": {"param:plate_b": "40", "param:plate_t": "6", "param:hole_d": "8.5", "param:wheel_d": "50", "param:caster_h": "68"}}},
