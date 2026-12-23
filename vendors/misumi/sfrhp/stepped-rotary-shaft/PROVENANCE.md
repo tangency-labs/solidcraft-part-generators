@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -53,7 +53,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 37 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:0f0491f84efdadfbde3ca43f1d6a2734142a43536f7a4441dfcdbc3b2098f969` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:bd2a6ac70ed72191e3197017fc3fb1a65cb59e0d93f1481e1152461ca6d992c0` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -62,7 +62,7 @@ Sources hash: `sha256:0f0491f84efdadfbde3ca43f1d6a2734142a43536f7a4441dfcdbc3b20
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 44.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (14 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -84,7 +84,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfrhp.stepped-rotary-shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:0f0491f84efdadfbde3ca43f1d6a2734142a43536f7a4441dfcdbc3b2098f969"
+  "sources_hash": "sha256:bd2a6ac70ed72191e3197017fc3fb1a65cb59e0d93f1481e1152461ca6d992c0"
 }
 ```
 

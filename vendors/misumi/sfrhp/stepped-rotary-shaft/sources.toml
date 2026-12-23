@@ -18,7 +18,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "870 type table, ordering tables and their notes; 871 Available Types"
 status = "published"
-note = "data/types.csv. SSFRMHP and SSFRMGP have no D 6; SSFRP has no D 13, 16, 18 and 22; HFRP has only the sizes marked with an asterisk. The P cell beside the four N types is empty in the type table; the heads of the ordering tables give their class."
+note = "data/types.csv. SSFRMHP and SSFRMGP have no D 6; SSFRP has no D 13, 16, 18 and 22; HFRP has only the sizes marked with an asterisk. The P cell beside the four N types is empty in the type table; the heads of the ordering tables give their class. Heads (1) and (2) name the P tolerance; heads (3) and (4) name only the class of the ground type, which the filled cells of the type table repeat for D and P."
 
 [[dimension]]
 id = 2
@@ -158,7 +158,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "871 alterations"
 status = "published"
-note = "data/alterations.csv"
+note = "data/alterations.csv The sizes the alterations KC, WKC, KZ, PKC, PP, PV, TL, TR and TF send to p.853 are printed there (keyway b, t and r; ring groove d and m); this generator does not read that page, so they are not modeled yet. FC, WFC and SFC print their sizes on p.871 but no smallest distance and no limit against L."
 
 [[dimension]]
 id = 16
