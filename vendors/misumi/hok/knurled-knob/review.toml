@@ -1,0 +1,67 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "9833167b5709993cf903da4255a73461a27764bc"
+sources_hash = "sha256:2cdef70464d64a43f2cca4f376e139cefe462842590db9c86986ad4005999411"
+method = "Rendered pp.3210 and 3211 (one PDF page, pinned S1) and enlarged every figure and table. Read every letter to the feature its lines end at and typed the tables from the images before opening data/, recipes, readers or checker; 345 cells of data/ compared by script, no difference. Then read the readers, recipes, checker and codes and corrected the keyway, the square hole on tapped types and the cross slit. No geometry was built in SolidCraft. p.2409 (coarse pitches) was not re-read; the pitches were compared with the ISO coarse series."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.3210: all handwheel sizes and masses, the small d marked for HOK and HOKN only, H = A + S, Lr the blind bore from the hub end."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.3210: h1, W, X, Y, d1, d2, M1 of D 40, 50, 63; dash for 80."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.3210: 1.5 across the slot along the hub, view from the hub end."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "The slit is drawn ending at the far wall of the bore. 14.9 fits that for D 40 (the drawn size). The former 14.9 and 16.1 for D 50 and 63 did not; their cross slit is now left out."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The label reads h/2; the screw axis is drawn at h1/2 (5 mm at D 40), and h/2 would open the d1 seat through the hub end."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.3210: 13 types with handle, tap, materials and finishes; the dash for a stainless wheel with handle and without tap."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "p.3210: HC and SC ranges and C as typed. KC and SC with set screw were refused; both are printed and are now offered. None applies to the slit types."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.3211: 6 thin and 22 thick rows, D, d, A, T, H, S, l and L; figures for plain, stepped, threaded and tapped."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.3211: 28 knob types with material and surface treatment."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.3211: MC on NKMS only, M6, M8, M10, at S/2 from the boss end."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Coarse pitches of M3 to M10 as ISO; drills are nominal less pitch, approximate and never checked. p.2409 itself not re-read."
+
+[[row]]
+id = 12
+verdict = "corrected"
+note = "p.3210: KC lists, M, b and t. The lower line of t ends where the walls meet the bore (measured in the enlarged key drawing), not at the top of the bore."

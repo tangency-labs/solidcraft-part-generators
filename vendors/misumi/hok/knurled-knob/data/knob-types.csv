@@ -1,0 +1,29 @@
+key,design,group,step,L_form,material,surface,source,page,status
+NOB,hok-threaded-knob,thin,plain,stock,1215 carbon steel,buff polished chrome plating,S1,3211,published
+NOOS,hok-threaded-knob,thin,plain,stock,303 stainless steel,brushed finish,S1,3211,published
+NOBB,hok-threaded-knob,thin,plain,stock,1215 carbon steel,black oxide,S1,3211,published
+NOOSF,hok-threaded-knob,thin,plain,every mm,303 stainless steel,brushed finish,S1,3211,published
+NOM,hok-tapped-knob,thin,plain,,1215 carbon steel,buff polished chrome plating,S1,3211,published
+NOMS,hok-tapped-knob,thin,plain,,303 stainless steel,none,S1,3211,published
+NOMB,hok-tapped-knob,thin,plain,,1215 carbon steel,black oxide,S1,3211,published
+NKB,hok-threaded-knob,thin,stepped,stock,1215 carbon steel,buff polished chrome plating,S1,3211,published
+NKOS,hok-threaded-knob,thin,stepped,stock,303 stainless steel,brushed finish,S1,3211,published
+NKBB,hok-threaded-knob,thin,stepped,stock,1215 carbon steel,black oxide,S1,3211,published
+NKOSF,hok-threaded-knob,thin,stepped,every mm,303 stainless steel,brushed finish,S1,3211,published
+NKM,hok-tapped-knob,thin,stepped,,1215 carbon steel,buff polished chrome plating,S1,3211,published
+NKMS,hok-tapped-knob,thin,stepped,,303 stainless steel,none,S1,3211,published
+NKMB,hok-tapped-knob,thin,stepped,,1215 carbon steel,black oxide,S1,3211,published
+NOBA,hok-threaded-knob,thick,plain,stock,1212 carbon steel,buff polished chrome plating,S1,3211,published
+NOOSA,hok-threaded-knob,thick,plain,stock,303 stainless steel,brushed finish,S1,3211,published
+NOBAB,hok-threaded-knob,thick,plain,stock,1212 carbon steel,black oxide,S1,3211,published
+NOOSAF,hok-threaded-knob,thick,plain,every mm,303 stainless steel,brushed finish,S1,3211,published
+NOMA,hok-tapped-knob,thick,plain,,1212 carbon steel,buff polished chrome plating,S1,3211,published
+NOMSA,hok-tapped-knob,thick,plain,,303 stainless steel,brushed finish,S1,3211,published
+NOMAB,hok-tapped-knob,thick,plain,,1212 carbon steel,black oxide,S1,3211,published
+NKBA,hok-threaded-knob,thick,stepped,stock,1212 carbon steel,buff polished chrome plating,S1,3211,published
+NKOSA,hok-threaded-knob,thick,stepped,stock,303 stainless steel,brushed finish,S1,3211,published
+NKBAB,hok-threaded-knob,thick,stepped,stock,1212 carbon steel,black oxide,S1,3211,published
+NKOSAF,hok-threaded-knob,thick,stepped,every mm,303 stainless steel,brushed finish,S1,3211,published
+NKMA,hok-tapped-knob,thick,stepped,,1212 carbon steel,buff polished chrome plating,S1,3211,published
+NKMSA,hok-tapped-knob,thick,stepped,,303 stainless steel,brushed finish,S1,3211,published
+NKMAB,hok-tapped-knob,thick,stepped,,1212 carbon steel,black oxide,S1,3211,published

@@ -1,0 +1,75 @@
+id = "misumi.hok.knurled-knob"
+name = "MISUMI knurled handwheels and knurled knobs (HOK, HBK, HOKP, NOB, NKB, NOBA, NKBA and their types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HOK50-10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Knurled handwheel", "Knurled knob", "Thick knurled knob", "HOK", "NOB", "NKB"]
+keywords = ["handwheel", "knob", "knurled", "thumb screw", "clamping knob", "handle", "stud", "tapped"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "knurled-handwheel"
+generator  = "hok-handwheel"
+pattern    = '^(?P<type>H[OB]KN?[WS]?)(?P<rim>40|50|63|80)(?:-(?P<bore>(?:[HKS]C)?\d{1,2}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rim_d = "{rim}", bore = "{bore}" }
+examples          = ["HOK40-6", "HBKNW40-8", "HBK50-HC10", "HOK40"]
+negative_examples = ["HOK45-8", "HOKP63-12", "NOB3-10"]
+
+[[declares.matches]]
+id         = "knurled-handwheel-slit"
+generator  = "hok-slit-handwheel"
+pattern    = '^(?P<type>HOKN?P)(?P<rim>40|50|63)(?:-(?P<bore>\d{1,2}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rim_d = "{rim}", bore = "{bore}" }
+examples          = ["HOKP63-12", "HOKNP40-8"]
+negative_examples = ["HOKP80-16", "HOK63-12"]
+
+[[declares.matches]]
+id         = "knurled-knob-stud"
+generator  = "hok-threaded-knob"
+pattern    = '^(?P<type>N[OK](?:BB?|OSF?|BAB?|OSAF?))(?P<m>3|4|5|6|8|10)-(?P<length>\d{1,2})(?:-(?P<head>\d{1,2}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", thread = "{m}", length = "{length}", head = "{head}" }
+examples          = ["NOB3-10", "NOBA4-6-7", "NKOSAF6-17-13"]
+negative_examples = ["NOB7-10", "NOB3", "NKMS6-MC"]
+
+[[declares.matches]]
+id         = "knurled-knob-tapped"
+generator  = "hok-tapped-knob"
+pattern    = '^(?P<type>N[OK]M(?:[SB]|A|SA|AB)?)(?P<m>3|4|5|6|8|10)(?:-(?P<rest>\d{1,2}|MC))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", thread = "{m}", rest = "{rest}" }
+examples          = ["NOM3", "NKMS6-MC", "NKMA10-40"]
+negative_examples = ["NOM7", "NOB3-10"]
+
+[inputs]
+length = { min = 6, max = 40 }
+
+[guarantee]
+not_guaranteed = [
+  "Knurls are not modeled: every head and rim is a plain cylinder of the printed outer diameter D. The page prints no knurl size.",
+  "Edge chamfers and rounds of the head, rim, boss and stud end are drawn without a size and are left out (appearance).",
+  "HOKP40 and HOKNP40: the depth of the cross slit (W) is not printed. It is scaled from the drawing against every printed vertical length, smallest result, rounded down to 0.1 mm: 14.9 mm from the top of the hub. Not a printed dimension, never checked.",
+  "HOKP and HOKNP of D 50 and 63: the cross slit is left out. Its depth is not printed and the scaled values (14.9 and 16.1 mm) do not fit the drawing, which ends the slit at the far wall of the bore. These parts have the slot along the hub and the screw holes but no cross slit, so they would not clamp.",
+  "HOKP and HOKNP: the clamp screw is drawn in the middle of h1. The label on the drawing reads h/2, but the drawing, which is to scale for D 40, shows h1/2 (5 mm); h/2 (3.25 mm) would put the 8.5 mm screw seat through the hub end.",
+  "HOKP and HOKNP: the narrow relief slot below the bore, with its sloped end, is drawn without a depth and is left out. The slot along the hub is drawn up to the cross slit.",
+  "The blind bore of the standard handwheels ends flat at the printed Lr; the drill point and the short step behind it are drawn without a size and are left out, so the real hole is deeper.",
+  "The handle is a plain cylinder of the printed B and G that touches the rim. Its screw, the hole in the rim and the small gap to the rim are not printed and are left out.",
+  "Set screws, clamp screws and handle screws are not modeled, only their threads. Tap drill diameters are nominal diameter less coarse pitch (appearance, approximate).",
+  "The stud is drawn with the full thread diameter over the length l without full thread; the page draws a run-out there without a diameter.",
+  "Bores and square holes are drawn at their nominal value (H8; SC +0.1/0 or +0.15/0). The printed mass, surface treatment and material are never checked.",
+  "SC (square hole) on a type with set screw: the page gives these types a set screw but does not draw it with the square hole. It is kept at its printed place, on top at h, where it meets a corner of the hole as drawn.",
+]

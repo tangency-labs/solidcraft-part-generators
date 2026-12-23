@@ -1,0 +1,14 @@
+key,design,handle,tapped,small_d,untapped,material,surface,handle_material,source,page,status
+HOK,hok-handwheel,with,yes,yes,HBK,5056 aluminum alloy,black anodize,nylon 6 (black),S1,3210,published
+HBK,hok-handwheel,with,no,no,,5056 aluminum alloy,black anodize,nylon 6 (black),S1,3210,published
+HOKW,hok-handwheel,with,yes,no,HBKW,5056 aluminum alloy,clear anodize,nylon 6 (white),S1,3210,published
+HBKW,hok-handwheel,with,no,no,,5056 aluminum alloy,clear anodize,nylon 6 (white),S1,3210,published
+HOKS,hok-handwheel,with,yes,no,,304 stainless steel,none,304 stainless steel,S1,3210,published
+HOKN,hok-handwheel,without,yes,yes,HBKN,5056 aluminum alloy,black anodize,none,S1,3210,published
+HBKN,hok-handwheel,without,no,no,,5056 aluminum alloy,black anodize,none,S1,3210,published
+HOKNW,hok-handwheel,without,yes,no,HBKNW,5056 aluminum alloy,clear anodize,none,S1,3210,published
+HBKNW,hok-handwheel,without,no,no,,5056 aluminum alloy,clear anodize,none,S1,3210,published
+HOKNS,hok-handwheel,without,yes,no,HBKNS,304 stainless steel,none,none,S1,3210,published
+HBKNS,hok-handwheel,without,no,no,,304 stainless steel,none,none,S1,3210,published
+HOKP,hok-slit-handwheel,with,yes,no,,5056 aluminum alloy,black anodize,nylon 6 (black),S1,3210,published
+HOKNP,hok-slit-handwheel,without,yes,no,,5056 aluminum alloy,black anodize,none,S1,3210,published

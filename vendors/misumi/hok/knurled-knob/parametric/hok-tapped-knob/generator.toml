@@ -1,0 +1,366 @@
+format = "solidcraft-generator/2"
+id = "hok-tapped-knob"
+name = "MISUMI knurled knobs with a tapped hole (NOM, NKM, NOMA, NKMA and their types)"
+license = "CC0-1.0"
+model = "hok-tapped-knob.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NOM", "NOMS", "NOMB", "NKM", "NKMS", "NKMB", "NOMA", "NOMSA", "NOMAB", "NKMA", "NKMSA", "NKMAB"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."plain-3"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-4"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-5"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-6"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-8"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-10"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-3-5"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-3-6"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-3-8"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-3-12"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-4-7"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-4-9"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-4-11"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-4-17"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-5-8"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-5-10"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-5-12"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-5-26"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-6-10"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-6-13"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-6-15"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-6-25"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-8-12"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-8-15"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-8-30"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-10-16"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-10-20"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."plain-10-40"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-3"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-4"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-5"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-6"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-8"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-10"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-3-5"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-3-6"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-3-8"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-3-12"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-4-7"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-4-9"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-4-11"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-4-17"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-5-8"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-5-10"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-5-12"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-5-26"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-6-10"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-6-13"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-6-15"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-6-25"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-8-12"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-8-15"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-8-30"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-10-16"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-10-20"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-10-40"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-6-MC"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-8-MC"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
+
+[rows."stepped-10-MC"]
+source = "S1"
+page = "2019 US p.3211"
+status = "needs_review"
+note = "Printed sizes; tapped through; knurl and edge chamfers left out"
