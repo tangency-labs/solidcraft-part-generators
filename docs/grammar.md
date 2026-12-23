@@ -528,3 +528,16 @@ Refused: any D or L the page does not print (the refusal names the printed list)
 | B | 8 (D 10 to 20), 10 (D 25), 12 (D 30) | size table |
 
 Refused: any other D or B. A code without B or without a hyphen is answered with the real code.
+
+## misumi.cpdw.disc-coupling
+
+`<type><D>-<d1>-<d2>` for a clamping disc coupling, for example `CPDW40-12-14` or `CPDD40-LDC8.5-14`. Source: MISUMI FA catalog 2019 US, p.1096.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `CPDW`, `CPDT` (hubs of one diameter), `CPDD`, `CPDS` (flanged hubs) | p.1096 |
+| D | 19, 25, 32, 40, 50 (`CPDW`, `CPDT`); 32, 40, 50, 63 (`CPDD`, `CPDS`) | p.1096 size tables |
+| d1, d2 | a bore the size table lists for D, written as printed, or `LDC<size>` / `RDC<size>` in 0.1 mm steps inside the printed range; d1 ≤ d2 | p.1096 |
+
+Refused: an unlisted D or bore (naming the printed list and, inside the range, the `LDC` or `RDC` spelling), d1 larger than d2 (with the
+swapped code), `LDC` in the second place or `RDC` in the first, and the keyways `LK` and `RK` as not modeled.

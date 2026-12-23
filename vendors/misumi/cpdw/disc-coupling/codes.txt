@@ -1,0 +1,34 @@
+# MISUMI disc couplings CPDW, CPDT, CPDD, CPDS, 2019 US p.1096: each size with its smallest and largest bore pair, LDC and RDC, and what is refused.
+CPDW19-4-8
+CPDW25-6-12
+CPDW32-8-15
+CPDW40-8-20
+CPDW50-14-25
+CPDT19-4-8
+CPDT25-6-12
+CPDT32-8-15
+CPDT40-8-20
+CPDT50-14-25
+CPDD32-6-10
+CPDD40-8-14
+CPDD50-12-20
+CPDD63-15-25
+CPDS32-6-10
+CPDS40-8-14
+CPDS50-12-20
+CPDS63-15-25
+CPDW40-12-14
+CPDW40-LDC8.5-RDC19.5
+CPDT25-6.35-8
+CPDD40-LDC8-14
+CPDS32-LDC7.5-10
+!CPDW40-14-12  # CPDW40-14-12: the smaller bore comes first (d1 ≤ d2): did you mean CPDW40-12-14?
+!CPDW19-7.5-8  # CPDW19-7.5-8: bore d1 7.5 mm is not listed for CPDW19; listed: 4, 5, 6, 7, 8 (2019 US catalog p.1096); another size in 0.1 mm steps is ordered as LDC7.5
+!CPDW19-LDC3.9-8  # CPDW19-LDC3.9-8: LDC3.9 is not in the printed range 4 to 8 mm for D 19, in 0.1 mm steps (2019 US catalog p.1096)
+!CPDW19-4-LDC8  # CPDW19-4-LDC8: LDC belongs to the first bore and RDC to the second (2019 US catalog p.1096)
+!CPDD40-8-14-RK5  # CPDD40-8-14-RK5: keyways (LK, RK) are not modeled; codes with plain, LDC and RDC bores are (2019 US catalog p.1096)
+!CPDW30-8-8  # CPDW30-8-8: D 30 is not listed for CPDW; listed: 19, 25, 32, 40, 50 (2019 US catalog p.1096)
+!CPDD19-4-8  # CPDD19-4-8: D 19 is not listed for CPDD; listed: 32, 40, 50, 63 (2019 US catalog p.1096)
+!CPDS40-6-14  # CPDS40-6-14: bore d1 6 mm is not listed for CPDS40; listed: 8, 10, 11, 12, 14 (2019 US catalog p.1096)
+!CPDW40-12  # `CPDW40-12` is not a MISUMI disc coupling ordering code; write <type><D>-<d1>-<d2>, such as CPDW40-12-14
+!CPDW25-8.0-10  # CPDW25-8.0-10: write d1 as 8, as printed (2019 US catalog p.1096)
