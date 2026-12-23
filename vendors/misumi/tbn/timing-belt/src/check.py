@@ -18,6 +18,9 @@ def evaluate(part, measurement):
         rows.num(name, 0, lo[axis] if lo else None, .005, src)
     rows.num("L belt circumference length (X)", part.length, hi[0] - lo[0] if lo and hi else None, .005, src,
              "straight strip of the printed length")
+    if part.printed != part.length:
+        rows.gap("L as the table prints it", part.printed, hi[0] - lo[0] if lo and hi else None, src,
+                 "the table's teeth x pitch is taken instead")
     rows.num("H total thickness (Y)", part.H, hi[1] - lo[1] if lo and hi else None, .005, src)
     rows.num("nominal width (Z)", part.width, hi[2] - lo[2] if lo and hi else None, .005, src)
     rows.true("length is the printed teeth x pitch", abs(part.length - part.teeth * part.pitch) < .0101, src,

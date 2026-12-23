@@ -194,3 +194,18 @@ reason = "the profile table, the width columns and the left-out codes, read by e
 csv = "data/unclear.csv"
 column = "reason"
 reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/taken.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/taken.csv"
+column = "length"
+reason = "computed as teeth x pitch, not printed; pinned in tests/test_misumi_timing_belt.py"
+
+[[unchecked]]
+csv = "data/taken.csv"
+column = "note"
+reason = "words of this repository"

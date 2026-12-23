@@ -14,7 +14,6 @@ from runtime import hyphen
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 NAME = "MISUMI TBN / TUN timing belt"
-REACH = 400                            # how far a belt number is searched on each side for the nearest offered one
 
 
 def _load(name):
@@ -25,6 +24,7 @@ def _load(name):
 BELTS = _load("belts.csv")
 TYPES = _load("types.csv")
 UNCLEAR = _load("unclear.csv")
+TAKEN = _load("taken.csv")               # lengths taken as teeth x pitch where the table prints another
 WIDTHS = {r["code"]: r for r in _load("widths.csv").values()}
 
 START = re.compile(r"^(TBN|TUN)[ \-_/.]?(.*)$", re.I)
@@ -50,6 +50,7 @@ class Belt:
     material: str
     page: str
     source: str = "S1"
+    printed: float = 0.0              # the length the table prints
 
 
 def page_of(family):
@@ -63,18 +64,20 @@ def widths_of(row, maker):
 
 def offered(maker, number, family, width):
     key = f"{number}{family}"
-    return key in BELTS and width in widths_of(BELTS[key], maker) and f"{maker}{key}-{width}" not in UNCLEAR
+    return (key in BELTS and width in widths_of(BELTS[key], maker) and f"{maker}{key}-{width}" not in UNCLEAR
+            and f"{maker}-{family}-{width}" not in UNCLEAR)
+
+
+def numbers(maker, family, width):
+    """The belt numbers offered in this width, rising."""
+    return sorted(int(r["belt_no"]) for r in BELTS.values() if r["family"] == family and offered(maker, int(r["belt_no"]), family, width))
 
 
 def nearest(maker, number, family, width):
     """The offered codes of this width with the closest belt numbers below and above."""
-    found = []
-    for step in (-1, 1):
-        for delta in range(1, REACH + 1):
-            other = number + step * delta
-            if other > 0 and offered(maker, other, family, width):
-                found.append(f"{maker}{other}{family}-{width}")
-                break
+    listed = numbers(maker, family, width)
+    near = [n for n in listed if n < number][-1:] + [n for n in listed if n > number][:1]
+    found = [f"{maker}{n}{family}-{width}" for n in near]
     return "; nearest offered: " + ", ".join(found) if found else ""
 
 
@@ -93,6 +96,8 @@ def problem(maker, rest):
     listed = TYPES[kind]["widths"].split("|")
     if width not in listed:
         return f"{name}: {maker} {family} has no width {width} {page}; listed: {', '.join(listed)}"
+    if f"{kind}-{width}" in UNCLEAR:
+        return f"{name} is left out: {UNCLEAR[f'{kind}-{width}']['reason']} {page}"
     if belt not in BELTS:
         return f"{name}: {belt} is not a listed belt number {page}" + nearest(maker, int(number), family, width)
     if name in UNCLEAR:
@@ -139,8 +144,8 @@ def _belt(maker, rest):
     number, family, width = REST.match(rest).groups()
     row, kind = BELTS[number + family], TYPES[f"{maker}-{family}"]
     return Belt(code=maker + rest, maker=maker, family=family, belt=number + family, width_code=width,
-                width=float(WIDTHS[width]["width_mm"]), length=float(row["length"]), teeth=int(row["teeth"]),
-                pitch=float(kind["pitch"]), H=float(kind["H"]), material=kind["material"], page=row["page"], source=row["source"])
+                width=float(WIDTHS[width]["width_mm"]), length=float(TAKEN.get(number + family, row)["length"]), teeth=int(row["teeth"]),
+                pitch=float(kind["pitch"]), H=float(kind["H"]), material=kind["material"], page=row["page"], source=row["source"], printed=float(row["length"]))
 
 
 if __name__ == "__main__":

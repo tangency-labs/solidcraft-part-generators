@@ -3,11 +3,4 @@ TBN194XL-050,the page prints a dot and a dash in the same cell
 TBN196XL-050,the page prints a dot and a dash in the same cell
 TBN198XL-050,the page prints a dot and a dash in the same cell
 TBN200XL-050,the page prints a dot and a dash in the same cell
-TBN487MXL-019,"the table prints 487 teeth and 989.56 mm, but 487 x 2.032 is 989.584"
-TBN487MXL-025,"the table prints 487 teeth and 989.56 mm, but 487 x 2.032 is 989.584"
-TBN487MXL-037,"the table prints 487 teeth and 989.56 mm, but 487 x 2.032 is 989.584"
-TBN487MXL-050,"the table prints 487 teeth and 989.56 mm, but 487 x 2.032 is 989.584"
-TBN240H-075,"the table prints 48 teeth and 609.50 mm, but 48 x 12.7 is 609.6"
-TBN240H-100,"the table prints 48 teeth and 609.50 mm, but 48 x 12.7 is 609.6"
-TBN240H-150,"the table prints 48 teeth and 609.50 mm, but 48 x 12.7 is 609.6"
-TBN240H-200,"the table prints 48 teeth and 609.50 mm, but 48 x 12.7 is 609.6"
+TBN-XL-019,the XL table prints no width in mm for the code 019; 4.8 mm is printed only beside the MXL table

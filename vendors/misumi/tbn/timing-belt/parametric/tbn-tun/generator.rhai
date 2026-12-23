@@ -41,34 +41,28 @@ fn page_of(family) {
     if family == "MXL" { return "1434"; }
     "1435"
 }
-fn offered(maker, belt, width) {
-    let column = maker.to_lower();
-    let printed = table("belts", belt, column);
-    if printed == () || !has(printed, width) { return false; }
-    let name = maker + belt;
-    name += "-" + width;
-    table("unclear", name, "reason") == ()
-}
-fn neighbor(maker, number, family, width, way) {
-    let delta = 1;
-    while delta <= 400 {
-        let other = number + way * delta;
-        let belt = other.to_string() + family;
-        if other > 0 && offered(maker, belt, width) {
-            let code = maker + belt;
-            return code + "-" + width;
-        }
-        delta += 1;
-    }
-    ""
-}
 fn nearest(maker, number, family, width) {
-    let below = neighbor(maker, number, family, width, -1);
-    let above = neighbor(maker, number, family, width, 1);
-    if below == "" && above == "" { return ""; }
-    let text = "; nearest offered: " + below;
-    if below != "" && above != "" { text += ", "; }
-    text + above
+    let row = maker + "-" + family;
+    row += "-" + width;
+    let listed = table("offered", row, "numbers");
+    if listed == () { return ""; }
+    let below = "";
+    let above = "";
+    for item in listed.to_string().split("|") {
+        let other = parse_int(item);
+        if other < number { below = item; }
+        if other > number && above == "" { above = item; }
+    }
+    let tail = family + "-";
+    tail += width;
+    let text = "";
+    if below != "" { text = maker + below + tail; }
+    if above != "" {
+        if text != "" { text += ", "; }
+        text += maker + above + tail;
+    }
+    if text == "" { return ""; }
+    "; nearest offered: " + text
 }
 // Why the catalog does not offer the code, or "" when it does; () when it is not written as a code. The checker gives the same words.
 fn problem(maker, rest) {
@@ -86,6 +80,12 @@ fn problem(maker, rest) {
         let text = name + ": " + maker + " " + family;
         text += " has no width " + width + " " + page;
         return text + "; listed: " + spelled(widths);
+    }
+    let whole = kind + "-" + width;
+    let why = table("unclear", whole, "reason");
+    if why != () {
+        let text = name + " is left out: " + why.to_string();
+        return text + " " + page;
     }
     if table("belts", belt, "length") == () {
         let text = name + ": " + belt + " is not a listed belt number " + page;
@@ -142,7 +142,12 @@ fn resolve(fields) {
     let desc = "MISUMI " + number + " endless timing belt, 2019 US catalog p." + page_of(code.family);
     desc += ". Printed circumference length, nominal width and total thickness H; drawn as a straight solid strip, ";
     desc += "teeth and loop are not modeled. https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
-    let params = #{ maker: maker, belt: belt, width: width, belt_len: parse_float(table("belts", belt, "length").to_string()),
+    let length = table("belts", belt, "length");
+    if table("taken", belt, "length") != () {
+        length = table("taken", belt, "length");
+        desc += " Note: " + table("taken", belt, "note").to_string() + ".";
+    }
+    let params = #{ maker: maker, belt: belt, width: width, belt_len: parse_float(length.to_string()),
         belt_h: parse_float(table("types", kind, "H").to_string()) };
     let props = #{ part_number: number, material: material, description: desc };
     #{ configuration: "W" + width, parameters: params, properties: props }

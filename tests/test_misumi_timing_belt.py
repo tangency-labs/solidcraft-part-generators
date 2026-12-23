@@ -63,7 +63,7 @@ def accepted():
     for key, row in cat.BELTS.items():
         for maker in ("TBN", "TUN"):
             for width in cat.widths_of(row, maker):
-                if f"{maker}{key}-{width}" not in cat.UNCLEAR:
+                if cat.offered(maker, int(row["belt_no"]), row["family"], width):
                     yield f"{maker}{key}-{width}"
 
 
@@ -72,7 +72,7 @@ class Printed(unittest.TestCase):
         self.assertEqual(collections.Counter(r["family"] for r in cat.BELTS.values()), {"MXL": 164, "XL": 99, "L": 40, "H": 56})
         dots = collections.Counter((r["family"], maker, w) for r in cat.BELTS.values() for maker in ("TBN", "TUN") for w in cat.widths_of(r, maker))
         self.assertEqual(sum(dots.values()), 1734)
-        self.assertEqual(len(list(accepted())), 1726)
+        self.assertEqual(len(list(accepted())), 1635)
         self.assertEqual((dots["MXL", "TBN", "050"], dots["MXL", "TUN", "037"], dots["XL", "TUN", "031"], dots["L", "TBN", "150"],
                           dots["H", "TBN", "200"]), (98, 68, 56, 26, 45))
 
@@ -114,7 +114,8 @@ class Readers(unittest.TestCase):
     def test_refusals_say_why(self):
         for code, text in (("TUN225H-075", "not offered for H"), ("TUN210L-150", "TUN L has no width 150"),
                            ("TBN210L-025", "has no width 025"), ("TBN46MXL-025", "TBN45MXL-025, TBN48MXL-025"),
-                           ("TBN194XL-050", "a dot and a dash"), ("TBN487MXL-025", "989.584"), ("TBN240H-100", "609.6"),
+                           ("TBN194XL-050", "a dot and a dash"), ("TBN60XL-019", "no width in mm"), ("TBN61XL-019", "no width in mm"),
+                           ("TBN2000XL-025", "nearest offered: TBN860XL-025"),
                            ("TUN400MXL-025", "no dot"), ("TUN564XL-031", "widths printed for it: none"),
                            ("TBN109L-150", "nearest offered: TBN135L-150"), ("TBN45MXL-050", "TBN90MXL-050"),
                            ("TBN210MXL025", "did you mean TBN210MXL-025?"), ("TBN210MXL-25", "has no width 25"),
@@ -122,6 +123,19 @@ class Readers(unittest.TestCase):
             self.assertEqual(python(code), solidcraft(code), code)
             self.assertIsNone(python(code)[0], code)
             self.assertIn(text, python(code)[1], code)
+
+    def test_two_lengths_are_teeth_times_pitch(self):
+        for code, length, printed in (("TBN487MXL-025", 989.584, 989.56), ("TBN240H-100", 609.6, 609.50)):
+            self.assertEqual((python(code), solidcraft(code)), ((code, None), (code, None)), code)
+            part = GEN.parse(code)
+            self.assertEqual((part.length, part.printed), (length, printed), code)
+            reply = READERS["tbn-tun"].parse(code)[0]
+            self.assertEqual(reply["parameters"]["belt_len"], length, code)
+            self.assertIn(f"{printed:.2f}", reply["properties"]["description"], code)
+            self.assertEqual(failures(code, built(code)), [], code)
+            short = built(code)
+            short["bodies"][0]["bbox"]["max"][0] = printed
+            self.assertIn("L belt circumference length (X)", failures(code, short), code)
 
     def test_the_page_examples_and_one_separator(self):
         for code in ("TBN210MXL-025", "TUN210L-050", "tbn 210mxl-025"):

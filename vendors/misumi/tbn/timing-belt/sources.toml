@@ -40,11 +40,11 @@ note = "data/widths.csv"
 
 [[dimension]]
 id = 4
-item = "Codes left out: a cell with both a dot and a dash, and two rows whose teeth x pitch is not the printed length"
+item = "Codes left out: a cell with both a dot and a dash, and the XL code 019, whose width in mm the XL table does not print"
 value = ""
 source = ["S1"]
 source_text = "printed table"
-page = "1434 (487MXL); 1435 (194XL to 200XL TBN 050, 240H)"
+page = "1435 (194XL to 200XL TBN 050; XL width column)"
 status = "published"
 note = "data/unclear.csv"
 
@@ -56,3 +56,13 @@ source = []
 page = "not printed"
 status = "approximate"
 note = "Appearance, approximate, never checked."
+
+[[dimension]]
+id = 6
+item = "Length of 487MXL and 240H: teeth x pitch (989.584 and 609.6 mm), where the table prints 989.56 and 609.50"
+value = ""
+source = ["S1"]
+source_text = "computed from printed values"
+page = "1434 (487MXL, profile table pitch); 1435 (240H, part number note on belt numbers)"
+status = "derived"
+note = "data/taken.csv. MXL belt numbers name the teeth (487); H belt numbers name the length in tenths of an inch (240 = 609.6 mm)."

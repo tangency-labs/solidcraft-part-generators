@@ -12,16 +12,22 @@ nominal length in tenths of an inch.
 | Type | Pitch | H rubber / polyurethane | TBN widths | TUN widths |
 | --- | --- | --- | --- | --- |
 | MXL | 2.032 | 1.11 / 1.22 | 019, 025, 037, 050 | 025, 037 |
-| XL | 5.08 | 2.27 | 019, 025, 037, 050 | 025, 031, 037, 050 |
+| XL | 5.08 | 2.27 | 025, 037, 050 | 025, 031, 037, 050 |
 | L | 9.525 | 3.61 | 050, 075, 100, 150 | 050, 075, 100 |
 | H | 12.7 | 4.59 | 075, 100, 150, 200 | none |
 
-A code is accepted where the page prints a dot for that belt and width: 1726 codes. Everything else is refused with the reason and, where
+A code is accepted where the page prints a dot for that belt and width: 1635 codes. Everything else is refused with the reason and, where
 there is one, the nearest belt number on each side that has the width. Left out although partly printed:
 
 - `TBN194XL-050`, `TBN196XL-050`, `TBN198XL-050`, `TBN200XL-050`: the cell shows a dot and a dash.
-- `TBN487MXL-*`: the row prints 487 teeth and 989.56 mm; 487 x 2.032 is 989.584.
-- `TBN240H-*`: the row prints 48 teeth and 609.50 mm; 48 x 12.7 is 609.6.
+- XL with the width code `019`: the column has dots, but the XL table prints no width in mm for it (4.8 mm stands beside the MXL table only).
+
+Two belts are offered with a length that is not the printed one:
+
+| Belt | Drawn (teeth x pitch) | Printed |
+| --- | --- | --- |
+| `TBN487MXL` | 989.584 mm (487 teeth, the belt number) | 989.56 mm |
+| `TBN240H` | 609.6 mm (48 teeth; belt number 240 = 24.0 in) | 609.50 mm |
 
 ## What is modeled
 
@@ -30,5 +36,3 @@ the nominal width along Z, as the 2GT belts are drawn.
 
 - **Printed and checked:** the length, H, the width and that the length is the printed teeth count times the pitch.
 - **Not modeled:** the teeth (h, 2θ, Lr, Rr, Ra are printed), the core wire, the loop around pulleys, materials and mass.
-
-The metric width of the code 019 is printed beside the MXL table only; the XL TBN 019 column uses the same code.

@@ -10,8 +10,6 @@ TUN77MXL-037
 TUN500MXL-037
 TBN90MXL-050
 TBN550MXL-050
-TBN60XL-019
-TBN860XL-019
 TBN60XL-025
 TBN860XL-025
 TBN60XL-037
@@ -50,13 +48,14 @@ TBN225H-200
 TBN1700H-200
 TBN210MXL-025
 TUN210L-050
+TBN487MXL-025
+TBN240H-100
 !TUN225H-075  # no polyurethane H belt
 !TUN210L-150  # no TUN L width 150
 !TBN210L-025  # no L width 025
 !TBN46MXL-025  # no 46 teeth MXL belt
 !TBN194XL-050  # dot and dash in one cell
-!TBN487MXL-025  # teeth and length disagree
-!TBN240H-100  # teeth and length disagree
+!TBN60XL-019  # the XL table prints no width for 019
 !TUN400MXL-025  # empty cell
 !TUN564XL-031  # empty cell
 !TBN109L-150  # dash

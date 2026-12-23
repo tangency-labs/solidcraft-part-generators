@@ -177,4 +177,5 @@ Refused as not modeled: the precision types (`V` prefix), every other alteration
 | number | the belt numbers listed for the type | pp.1434, 1435 |
 | width | a width code whose column has a dot for that belt | pp.1434, 1435 |
 
-Refused: a cell with a dot and a dash (`TBN194XL` to `TBN200XL` in `050`), and `487MXL` and `240H`, whose teeth and length do not agree.
+Refused: a cell with a dot and a dash (`TBN194XL` to `TBN200XL` in `050`), and XL in width `019`, which the XL table gives no width in
+mm for. `487MXL` and `240H` are drawn teeth x pitch long (989.584 and 609.6 mm), not the printed 989.56 and 609.50.

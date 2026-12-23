@@ -32,5 +32,6 @@ not_guaranteed = [
   "The belt is one solid straight strip of the printed belt circumference length (the core wire length), the printed total thickness H and the printed nominal width.",
   "The teeth, tooth height h, flank angle, tip width Lr, radii Rr and Ra, the core wire and the loop around pulleys are not modeled.",
   "Materials, unit mass and operating temperature are not modeled.",
-  "The metric width of the XL TBN code 019 (4.8 mm) is printed only beside the MXL table of the same page.",
+  "TBN487MXL and TBN240H are drawn teeth x pitch long (989.584 and 609.6 mm); the table prints 989.56 and 609.50.",
+  "XL belts with the width code 019 are left out: the XL table prints no width in mm for it.",
 ]
