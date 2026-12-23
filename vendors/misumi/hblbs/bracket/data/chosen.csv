@@ -1,6 +1,4 @@
 name,value,meaning,source,page,status
 tap_drill,3.3,drill of the M4 threads; no drill is printed,S1,2704,derived
-sink_angle,90,angle of the countersink for the included flat head screw; no angle is printed,S1,2704,derived
-channel_w,8.7,"width of the opening in the lower arm of HBLTBA20; no width is drawn, taken as wide as the counterbore it gives access to",S1,2705,derived
 nut_a,12,"place of the first nut beside the body, along the width; a layout only",S1,2704,derived
 nut_b,24,"place of the second nut beside the body, along the width; a layout only",S1,2704,derived

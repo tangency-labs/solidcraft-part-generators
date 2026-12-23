@@ -1,5 +1,5 @@
 id = "misumi.hblbs.bracket"
-name = "MISUMI blind, post-assembly and free angle brackets for HFS5 (HBLBS5 family)"
+name = "MISUMI blind and post-assembly brackets for HFS5 (HBLBS5 family)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
@@ -11,8 +11,8 @@ check  = "check:check"
 shots  = "shots"
 
 [declares]
-labels   = ["Blind bracket", "Post-assembly insertion bracket", "Free angle bracket"]
-keywords = ["bracket", "blind bracket", "hidden bracket", "pivot bracket", "aluminum extrusion", "slot 6"]
+labels   = ["Blind bracket", "Post-assembly insertion bracket"]
+keywords = ["bracket", "blind bracket", "hidden bracket", "aluminum extrusion", "slot 6"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
@@ -45,27 +45,15 @@ params     = { part_type = "{type}" }
 examples          = ["HABLBS5"]
 negative_examples = ["HABLBS6"]
 
-[[declares.matches]]
-id         = "hblbs-pivot"
-generator  = "hblbs-pivot"
-pattern    = '^(?P<type>HBLTBA20)(?:-SET[12])?$'
-flags      = "i"
-confidence = "exact"
-params     = { part_type = "{type}" }
-examples          = ["HBLTBA20", "HBLTBA20-SET2"]
-negative_examples = ["HBLTBA30", "HBLTBA20-SET3"]
-
 [inputs]
-part_type = { choices = ["HBLBS5", "SHBLBS5", "HBLBSL5", "SHBLBSL5", "HBLPBS5", "HABLBS5", "HBLTBA20"] }
-alt = { choices = ["SET1", "SET2"] }
+part_type = { choices = ["HBLBS5", "SHBLBS5", "HBLBSL5", "SHBLBSL5", "HBLPBS5", "HABLBS5"] }
 
 [guarantee]
 not_guaranteed = [
   "Blind brackets: the depth of the tongues (1.6 mm, 1.7 mm on the long type), the inner radius (2.1 mm, 0.7 mm on the long type), the length of the side flanges and the thickness of the long type (4.9 mm) are scaled from the drawings, not printed.",
   "HBLPBS5: the two bend radii are scaled from the drawing.",
   "HABLBS5: the slants of the steps, the lower width and chamfer of the nuts are scaled. The two nuts are laid out beside the body; their seat in the slot is not shown.",
-  "HBLTBA20: the countersink and pivot hole diameters and the depth of the M4 thread are scaled; the 90 degree countersink and the width of the opening above the thread (appearance, approximate) are chosen. The small unprinted edge rounds of the casting are left out.",
-  "Threads are cosmetic on a 3.3 mm drill. Set screws, the included screw and the screws and nuts of the SET1 and SET2 sets are not modeled; only the ordering code carries the set.",
-  "HBLTBBN20 is refused: the two views of the page put its anti-spin boss on opposite sides.",
+  "Threads are cosmetic on a 3.3 mm drill. Set screws are not modeled.",
+  "HBLTBA20 is refused: the page prints and draws no width for the opening above its threaded wall. HBLTBBN20 is refused: the two views of the page put its anti-spin boss on opposite sides.",
   "Material, surface treatment, mass and allowable load are stated as printed or left out and are never checked."
 ]

@@ -1,5 +1,5 @@
-key,config,material,surface,mass_g,screw,screw_qty,sets,page
-HBLBS5,short,1045 carbon steel or equivalent,trivalent chromate,11,set screw M4 x 5,2,,2704
-SHBLBS5,short,CF-8 stainless steel cast,none printed,11,set screw M4 x 5,2,,2704
-HBLBSL5,long,1045 carbon steel or equivalent,trivalent chromate,17,set screw M4 x 5,4,,2704
-SHBLBSL5,long,CF-8 stainless steel cast,none printed,17,set screw M4 x 5,4,,2704
+key,config,material,surface,mass_g,screw,screw_qty,page
+HBLBS5,short,1045 carbon steel or equivalent,trivalent chromate,11,set screw M4 x 5,2,2704
+SHBLBS5,short,CF-8 stainless steel cast,none printed,11,set screw M4 x 5,2,2704
+HBLBSL5,long,1045 carbon steel or equivalent,trivalent chromate,17,set screw M4 x 5,4,2704
+SHBLBSL5,long,CF-8 stainless steel cast,none printed,17,set screw M4 x 5,4,2704

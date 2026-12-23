@@ -1,4 +1,4 @@
-"""MISUMI blind, post-assembly and free angle brackets for HFS5: ordering-code parser and catalog dimensions.
+"""MISUMI blind and post-assembly brackets for HFS5: ordering-code parser and catalog dimensions.
 
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, pp.2704 and 2705.
 data/<shape>.csv holds printed values, data/<shape>-scaled.csv values scaled from the drawings, data/chosen.csv values the page
@@ -12,10 +12,10 @@ from pathlib import Path
 from runtime.table import read_csv, num
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-NAME = "MISUMI HBLBS5 family of blind, post-assembly and free angle brackets"
-SHAPE = {"hblbs-blind": "blind", "hblbs-sheet": "sheet", "hblbs-post": "post", "hblbs-pivot": "pivot"}
+NAME = "MISUMI HBLBS5 family of blind and post-assembly brackets"
+SHAPE = {"hblbs-blind": "blind", "hblbs-sheet": "sheet", "hblbs-post": "post"}
 DESIGN_NAME = {"hblbs-blind": "MISUMI blind brackets for HFS5", "hblbs-sheet": "MISUMI sheet metal blind bracket for HFS5",
-               "hblbs-post": "MISUMI post-assembly insertion blind bracket for HFS5", "hblbs-pivot": "MISUMI free angle brackets for HFS5"}
+               "hblbs-post": "MISUMI post-assembly insertion blind bracket for HFS5"}
 
 
 def _load(name, key="key"):
@@ -23,8 +23,9 @@ def _load(name, key="key"):
 
 
 TYPES = _load("types.csv")
+NOT_OFFERED = _load("not-offered.csv")      # types on the page that are not made, with the reason
 CHOSEN = {k: r["value"] for k, r in _load("chosen.csv", "name").items()}
-TYPE = re.compile(rf"^({'|'.join(sorted(TYPES, key=len, reverse=True))})(?:([ \-_/.])(?=[A-Z0-9]))?([A-Z0-9][A-Z0-9\-]*)?$", re.I)
+TYPE = re.compile(rf"^({'|'.join(sorted([*TYPES, *NOT_OFFERED], key=len, reverse=True))})(?:([ \-_/.])(?=[A-Z0-9]))?([A-Z0-9][A-Z0-9\-]*)?$", re.I)
 
 
 @dataclass
@@ -54,22 +55,13 @@ def values(design, config):
 
 
 def problem(typ, alt):
-    """Why the code is not made, or "" when it is. The generator.rhai files give the same words."""
-    kind = TYPES[typ]
+    """Why the code is not made, or "" when it is. The generator.rhai files give the same words for the types they make."""
     name = typ + (f"-{alt}" if alt else "")
-    page = f"(2019 US catalog p.{kind['page']})"
-    if not kind["config"]:
-        return (f"{name}: not made. The page's two views of {typ} put the anti-spin boss on opposite sides of the part, "
-                f"so its side is not known {page}")
-    if not alt:
-        return ""
-    if not kind["sets"]:
-        return f"{name}: no alteration is printed for {typ} {page}"
-    if alt in ("SET", "SET3"):
-        meant = typ + ("-SET1" if alt == "SET" else "-SET2")
-        return f"{name}: {alt} is printed for HBLTBBN20 only; did you mean {meant}? {page}"
-    if alt not in str(kind["sets"]).split("|"):
-        return f"{name}: alteration {alt} is not printed; printed: {', '.join(str(kind['sets']).split('|'))} {page}"
+    if typ in NOT_OFFERED:
+        row = NOT_OFFERED[typ]
+        return f"{name}: not made: {row['reason']} (2019 US catalog p.{row['page']})"
+    if alt:
+        return f"{name}: no alteration is printed for {typ} (2019 US catalog p.{TYPES[typ]['page']})"
     return ""
 
 
@@ -80,10 +72,10 @@ def parse(code: str, **opts) -> Bracket:
     if not (m := TYPE.match(text)):
         raise ValueError(f"`{text}` is not a {NAME} ordering code")
     typ, separator, rest = m[1], m[2], m[3] or ""
+    if typ in NOT_OFFERED:
+        raise ValueError(problem(typ, rest))
     kind = TYPES[typ]
     if rest and not separator:
-        if not problem(typ, rest):
-            raise ValueError(f"{typ}{rest}: did you mean {typ}-{rest}?")
         raise ValueError(f"`{typ}{rest}` is not a {DESIGN_NAME[kind['design']]} ordering code")
     if message := problem(typ, rest):
         raise ValueError(message)
@@ -94,5 +86,5 @@ def parse(code: str, **opts) -> Bracket:
 
 if __name__ == "__main__":
     import sys
-    for c in sys.argv[1:] or ["HBLBS5", "HBLTBA20-SET1"]:
+    for c in sys.argv[1:] or ["HBLBS5", "HABLBS5"]:
         print(parse(c))

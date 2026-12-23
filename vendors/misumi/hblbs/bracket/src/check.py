@@ -1,13 +1,10 @@
 """Spec check of an inserted bracket of the HBLBS5 family against MISUMI 2019 US pp.2704 and 2705, read from data/ on its own.
 
 Frames. Blind, sheet metal and post-assembly brackets: the two legs run along +Y (base) and +Z (upright), their outer faces are
-y = 0 and z = 0, and the width lies along X around x = 0. Free angle bracket: the mounting face is x = 0, the arms point to +X,
-z = 0 is the bottom edge of the face and the pivot axis lies along Z.
+y = 0 and z = 0, and the width lies along X around x = 0.
 Each body is compared with the complete list of its flat faces across X, Y and Z, its round faces, its threads and its box, so a
 swapped letter, a feature on the wrong side or a mirrored part fails. Values the page does not print are shown as GAP rows.
 """
-import math
-
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
 TOL = .005
@@ -92,32 +89,9 @@ def _post(v):
     return out
 
 
-def _pivot(v):
-    half, height, plate, reach, pivot = v["plate_w"] / 2, v["plate_h"], v["plate_t"], v["reach"], v["pivot"]
-    top = height - v["top_t"]
-    low1 = top - v["gap"]
-    low0 = low1 - v["low_t"]
-    floor = low0 + v["wall"]
-    open_w, gap, span = v["channel_w"] / 2, v["rib_gap"] / 2, v["rib_span"] / 2
-    planes = [(0, -v["rib_h"], "outer face of the anti-spin boss"), (0, 0, "mounting face"), (0, v["cbore_from"], "counterbore floor"),
-              (0, plate, "inner face of the plate"), (1, -half, "side -Y"), (1, half, "side +Y"), (1, -open_w, "opening side -Y"),
-              (1, open_w, "opening side +Y"), (1, -span, "boss, outer side -Y"), (1, -gap, "boss gap -Y"), (1, gap, "boss gap +Y"),
-              (1, span, "boss, outer side +Y"), (2, 0, "bottom of the plate"), (2, low0, "underside of the lower arm"),
-              (2, floor, "top of the threaded wall"), (2, low1, "top of the lower arm"), (2, height - v["rib_len"], "lower end of the boss"),
-              (2, top, "underside of the upper arm"), (2, height, "top face")]
-    end = reach - v["end_r"]
-    low_end = (reach - v["end_low_r"], low0 + v["end_low_r"])
-    rounds = [(2, end, 0, v["end_r"], "round end of the arms"), (1, plate + v["gap_r"], top - v["gap_r"], v["gap_r"], "radius below the upper arm"),
-              (1, low_end[0], low_end[1], v["end_low_r"], "radius at the end of the lower arm"), (0, 0, height / 2, v["bore_d"] / 2, "screw bore"),
-              (0, 0, height / 2, v["cbore_d"] / 2, "counterbore"), (2, pivot, 0, v["pivot_hole_d"] / 2, "pivot hole"),
-              (2, pivot, 0, v["tap_drill"] / 2, "tap hole")]
-    return {"Main": (planes, rounds, [("pivot M4", (pivot, 0, None), 2, low0, floor)],
-                     ([-v["rib_h"], -half, 0], [reach, half, height]))}
-
-
-EXPECTED = {"hblbs-blind": _blind, "hblbs-sheet": _sheet, "hblbs-post": _post, "hblbs-pivot": _pivot}
+EXPECTED = {"hblbs-blind": _blind, "hblbs-sheet": _sheet, "hblbs-post": _post}
 SCALED = {"hblbs-blind": ("tongue", "fillet", "flange_len"), "hblbs-sheet": ("bend_out", "bend_in"),
-          "hblbs-post": ("slant", "nut_low_w", "nut_chamfer"), "hblbs-pivot": ("sink_d", "pivot_hole_d", "wall", "channel_w")}
+          "hblbs-post": ("slant", "nut_low_w", "nut_chamfer")}
 
 
 def _nudged(part):
@@ -137,8 +111,8 @@ def _unprinted(rows):
         rows.rows[-1] = (GAP, name, spec, got, tol, src, "rests on a scaled or chosen value; never checked against a printed value")
 
 
-def evaluate(part, measurement, faces, threads, edges=()):
-    """faces: body name -> its model.faces; threads: model.threads; edges: model.edges of the body Main."""
+def evaluate(part, measurement, faces, threads):
+    """faces: body name -> its model.faces; threads: model.threads."""
     rows = Rows()
     src = f"{part.source} 2019 US p.{part.page}"
     v = part.values
@@ -186,23 +160,8 @@ def evaluate(part, measurement, faces, threads, edges=()):
                 heights = [f["centroid"][2] for f in faces.get(body, []) if f.get("plane_normal") and abs(f["plane_normal"][0]) > .99999
                            and abs(abs(f["centroid"][0] - at) - width / 2) <= TOL]
                 rows.true(f"{body}: {name}", heights and all((h < v["nut_step"]) == below for h in heights), src)
-    if part.design == "hblbs-pivot":
-        for x, diameter, name in ((0, v["bore_d"], "screw bore opens on the mounting face"),
-                                  (v["plate_t"], v["cbore_d"], "counterbore opens on the inner face of the plate")):
-            rows.true(f"Main: {name}", any(all(abs(p[0] - x) <= TOL and abs(math.hypot(p[1], p[2] - v["plate_h"] / 2) - diameter / 2) <= TOL
-                                               for p in (e["start"], e["mid"], e["end"]))
-                                           for e in edges if e.get("mid")), src)
-    if part.design == "hblbs-pivot":
-        circles = []
-        for edge in edges:
-            points = [edge.get(k) for k in ("start", "mid", "end")]
-            if all(points) and all(abs(p[2] - v["plate_h"]) <= TOL for p in points):
-                circles.append(all(abs(math.hypot(p[0] - v["pivot"], p[1]) - v["sink_d"] / 2) <= TOL for p in points))
-        rows.true("Main: countersink mouth on the top face at the pivot", any(circles), src)
-        _unprinted(rows)
     for key in SCALED[part.design]:
-        note = "chosen, not on the page" if key == "channel_w" else "scaled from the drawing"
-        rows.rows.append((GAP, key, f"{v[key]:g}", "-", "", src, note + "; never checked against a printed value"))
+        rows.rows.append((GAP, key, f"{v[key]:g}", "-", "", src, "scaled from the drawing; never checked against a printed value"))
     rows.rows.append((GAP, "set screws, screws, nuts of the sets, tap drill", "-", "-", "", src, "not modeled or not printed"))
     return rows
 
@@ -214,9 +173,8 @@ def _reply(result, key):
 
 def check(part, design, out):
     names = list(EXPECTED[part.design](part.values))
-    commands = [{"command": "inspect.measure", "params": {}}, {"command": "model.threads", "params": {}},
-                {"command": "model.edges", "params": {"body": "Main"}}]
+    commands = [{"command": "inspect.measure", "params": {}}, {"command": "model.threads", "params": {}}]
     commands += [{"command": "model.faces", "params": {"body": n}} for n in names]
     result = run_measure(design, commands, out, "hblbs-bracket")
-    faces = {n: _reply(result[3 + i], "faces") for i, n in enumerate(names)}
-    return evaluate(part, result[0], faces, _reply(result[1], "threads"), _reply(result[2], "edges"))
+    faces = {n: _reply(result[2 + i], "faces") for i, n in enumerate(names)}
+    return evaluate(part, result[0], faces, _reply(result[1], "threads"))

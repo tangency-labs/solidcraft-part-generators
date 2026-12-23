@@ -237,24 +237,7 @@ def _built(code, changes):
     part = cat.parse(code)
     model = Model(part.design, part.config, dict(changes))
     measurement, faces = model.measure()
-    edges = []
-    if part.design == 'hblbs-pivot':
-        for axis, y, z, r in model.rounds:
-            if axis != 0:
-                continue
-            for x in sorted(model.stations[0]):
-                def corner(angle):
-                    a, b, c, d = (model.inside('Main', [x + dx, y + (r + dr) * math.cos(angle), z + (r + dr) * math.sin(angle)])
-                                  for dr in (-E, E) for dx in (-E, E))
-                    return not (a == b == c == d or a == b and c == d or a == c and b == d)
-                if all(corner(angle) for angle in (1.2, 1.9, 4.7)):
-                    edges.append({k: [x, y + r * math.cos(a), z + r * math.sin(a)] for k, a in (('start', 1.2), ('mid', 1.9), ('end', 4.7))})
-        v = part.values
-        d = dict(changes).get('sink_d', v['sink_d'])
-        z = v['plate_h']
-        if model.inside('Main', [v['pivot'] + d / 2 + .01, 0, z - .001]) and not model.inside('Main', [v['pivot'] + d / 2 - .01, 0, z - .001]):
-            edges += [{'start': [v['pivot'] + d / 2, 0, z], 'mid': [v['pivot'], d / 2, z], 'end': [v['pivot'] - d / 2, 0, z]}]
-    return measurement, faces, model.threads, edges
+    return measurement, faces, model.threads
 
 
 def built(code, **changes):
@@ -276,12 +259,6 @@ class Printed(unittest.TestCase):
         self.assertEqual([post[k] for k in ('leg', 'width', 'end_t', 'end_len', 'mid_t', 'back', 'round_in', 'round_out')],
                          [27, 6, 2, 15, 5.8, 5.8, 1, 1])
         self.assertEqual([post[k] for k in ('nut_w', 'nut_top_w', 'nut_len', 'nut_h', 'nut_step')], [7.8, 5.8, 15, 3, 1.6])
-        pivot = cat.parse('HBLTBA20').values
-        self.assertEqual([pivot[k] for k in ('plate_w', 'plate_h', 'plate_t', 'reach', 'pivot', 'end_r', 'top_t', 'gap', 'low_t')],
-                         [20, 20, 6, 23, 17, 10, 2.4, 7.8, 7.3])
-        self.assertEqual([pivot[k] for k in ('gap_r', 'end_low_r', 'bore_d', 'cbore_d', 'cbore_from', 'rib_h', 'rib_len', 'rib_span',
-                                             'rib_gap')], [4, 3, 5.5, 8.7, 2.2, 0.8, 3, 5.8, 2])
-
     def test_scaled_tongue_takes_the_smallest_scale_of_its_drawing(self):
         # HBLBS5 draws the tongue 2.70 pt and the printed 23 37.8 pt: 1.64 mm. HBLBSL5 draws 2.14 pt and 10 as 12.34 pt: 1.73 mm.
         self.assertEqual([cat.parse(c).values['tongue'] for c in ('HBLBS5', 'HBLBSL5')], [1.6, 1.7])
@@ -294,7 +271,7 @@ class Printed(unittest.TestCase):
         rows = {r['key']: r for r in csv.DictReader((GEN.dir / 'data/types.csv').open())}
         self.assertEqual({k: (r['mass_g'], r['load_n']) for k, r in rows.items()},
                          {'HBLBS5': ('11', '196'), 'SHBLBS5': ('11', '196'), 'HBLBSL5': ('17', '274'), 'SHBLBSL5': ('17', '274'),
-                          'HBLPBS5': ('6', '190'), 'HABLBS5': ('11', '190'), 'HBLTBA20': ('10.8', ''), 'HBLTBBN20': ('10.8', '')})
+                          'HBLPBS5': ('6', '190'), 'HABLBS5': ('11', '190')})
 
 
 class Check(unittest.TestCase):
@@ -308,42 +285,36 @@ class Check(unittest.TestCase):
                  ('HBLBS5', dict(flange_len=15)), ('HBLBSL5', dict(pitch=12)), ('HBLBSL5', dict(fillet=2.2)),
                  ('HBLPBS5', dict(neck_w=4.5)), ('HBLPBS5', dict(neck_len=4.5)), ('HBLPBS5', dict(bend_in=1.0, bend_out=0.4)),
                  ('HABLBS5', dict(end_t=1.6)), ('HABLBS5', dict(mid_t=6, back=5.8)), ('HABLBS5', dict(nut_w=5.8, nut_top_w=7.8)),
-                 ('HABLBS5', dict(nut_step=1.4)), ('HBLTBA20', dict(top_t=7.3, low_t=2.4)), ('HBLTBA20', dict(rib_span=8.7)),
-                 ('HBLTBA20', dict(bore_d=8.7, cbore_d=5.5)), ('HBLTBA20', dict(pivot=15)), ('HBLTBA20', dict(sink_d=7))]
+                 ('HABLBS5', dict(nut_step=1.4))]
         for code, changes in cases:
             with self.subTest(code=code, changes=changes):
                 self.assertTrue(failures(code, built(code, **changes)))
 
-    def test_a_mirrored_free_angle_bracket_fails(self):
-        measurement, faces, threads, edges = built('HBLTBA20')
-        for axis in (0, 2):
+    def test_a_mirrored_post_assembly_bracket_fails(self):
+        measurement, faces, threads = built('HABLBS5')
+        for axis in (1, 2):
             with self.subTest(axis=axis):
-                m, f, t = copy.deepcopy((measurement, faces, threads))
-                top = 20 if axis == 2 else 0
+                m, f = copy.deepcopy((measurement, faces))
+                leg = 27
                 for body in m['bodies']:
-                    low, high = body['bbox']['min'][axis], body['bbox']['max'][axis]
-                    body['bbox']['min'][axis], body['bbox']['max'][axis] = top - high, top - low
+                    if body['name'] == 'Main':
+                        low, high = body['bbox']['min'][axis], body['bbox']['max'][axis]
+                        body['bbox']['min'][axis], body['bbox']['max'][axis] = leg - high, leg - low
                 for face in f['Main']:
-                    for key in ('centroid',):
-                        if key in face:
-                            face[key][axis] = top - face[key][axis]
+                    if 'centroid' in face:
+                        face['centroid'][axis] = leg - face['centroid'][axis]
                     if 'cylinder' in face:
-                        face['cylinder']['origin'][axis] = top - face['cylinder']['origin'][axis]
-                for thread in t:
-                    thread['axis_point'][axis] = top - thread['axis_point'][axis]
-                    thread['axis'][axis] = -thread['axis'][axis]
-                self.assertTrue(failures('HBLTBA20', (m, f, t, edges)))
+                        face['cylinder']['origin'][axis] = leg - face['cylinder']['origin'][axis]
+                self.assertTrue(failures('HABLBS5', (m, f, threads)))
 
     def test_missing_thread_and_extra_face_fail(self):
-        measurement, faces, threads, edges = built('HBLBS5')
-        self.assertTrue(failures('HBLBS5', (measurement, faces, threads[1:], edges)))
+        measurement, faces, threads = built('HBLBS5')
+        self.assertTrue(failures('HBLBS5', (measurement, faces, threads[1:])))
         faces['Main'].append({'plane_normal': [1, 0, 0], 'centroid': [1.0, 0, 0]})
-        self.assertIn('Main: no other flat face across an axis', failures('HBLBS5', (measurement, faces, threads, edges)))
+        self.assertIn('Main: no other flat face across an axis', failures('HBLBS5', (measurement, faces, threads)))
 
     def test_nothing_that_rests_on_a_scaled_value_passes(self):
-        for code, part_of_name in (('HBLBS5', 'back face of the side flanges'), ('HBLBSL5', 'inner face (Y)'), ('HBLPBS5', 'inner bend radius'),
-                                   ('HBLTBA20', 'top of the threaded wall'), ('HBLTBA20', 'opening side'), ('HBLTBA20', 'countersink mouth'),
-                                   ('HBLTBA20', 'pivot hole'), ('HBLTBA20', 'thread pivot M4, to')):
+        for code, part_of_name in (('HBLBS5', 'back face of the side flanges'), ('HBLBSL5', 'inner face (Y)'), ('HBLPBS5', 'inner bend radius')):
             with self.subTest(code=code, row=part_of_name):
                 found = [r[0] for r in checker.evaluate(cat.parse(code), *built(code)).rows if part_of_name in r[1]]
                 self.assertTrue(found)
@@ -394,13 +365,15 @@ class Readers(unittest.TestCase):
                     cat.parse(code)
 
     def test_reasons(self):
-        self.assertIn('opposite sides', self.message('HBLTBBN20'))
-        self.assertIn('opposite sides', self.message('HBLTBBN20-SET'))
-        self.assertIn('did you mean HBLTBA20-SET1?', self.message('HBLTBA20-SET'))
-        self.assertIn('did you mean HBLTBA20-SET2?', self.message('HBLTBA20-SET3'))
-        self.assertIn('did you mean HBLTBA20-SET1?', self.message('HBLTBA20SET1'))
-        self.assertIn('printed: SET1, SET2', self.message('HBLTBA20-SET4'))
         self.assertIn('no alteration is printed', self.message('HBLBS5-SET'))
+        # No design makes the free angle brackets, so only the Python reader words the reason.
+        for code, reason in (('HBLTBA20', 'no width for the opening'), ('HBLTBA20-SET1', 'no width for the opening'),
+                             ('HBLTBA20SET1', 'no width for the opening'), ('HBLTBBN20', 'opposite sides'),
+                             ('HBLTBBN20-SET', 'opposite sides')):
+            with self.subTest(code=code):
+                with self.assertRaisesRegex(ValueError, reason):
+                    cat.parse(code)
+                self.assertIsNone(rhai(code)[0])
 
 
 if __name__ == '__main__':

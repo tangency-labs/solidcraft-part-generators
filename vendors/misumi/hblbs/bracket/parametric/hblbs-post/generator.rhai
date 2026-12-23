@@ -1,42 +1,12 @@
 // MISUMI post-assembly insertion blind bracket for HFS5: MISUMI 2019 US catalog p.2704. src/brackets.py gives the same words.
 fn problem(typ, alt) {
-    let name = typ;
-    if alt != "" { name += "-" + alt; }
-    let page = "(2019 US catalog p." + table("types", typ, "page").to_string() + ")";
-    let config = table("types", typ, "config");
-    if config == () || config.to_string() == "" {
-        let text = name + ": not made. The page's two views of " + typ;
-        text += " put the anti-spin boss on opposite sides of the part, ";
-        return text + "so its side is not known " + page;
-    }
     if alt == "" { return ""; }
-    let printed = table("types", typ, "sets");
-    if printed == () || printed.to_string() == "" {
-        return name + ": no alteration is printed for " + typ + " " + page;
-    }
-    if alt == "SET" || alt == "SET3" {
-        let meant = typ + "-SET2";
-        if alt == "SET" { meant = typ + "-SET1"; }
-        let text = name + ": " + alt + " is printed for HBLTBBN20 only; ";
-        return text + "did you mean " + meant + "? " + page;
-    }
-    let found = false;
-    let listed = "";
-    for item in printed.to_string().split("|") {
-        if item == alt { found = true; }
-        if listed != "" { listed += ", "; }
-        listed += item;
-    }
-    if !found { return name + ": alteration " + alt + " is not printed; printed: " + listed + " " + page; }
-    ""
+    let page = "(2019 US catalog p." + table("types", typ, "page").to_string() + ")";
+    typ + "-" + alt + ": no alteration is printed for " + typ + " " + page
 }
 fn unknown(code) { refuse("invalid", "`" + code + "` is not a MISUMI post-assembly insertion blind bracket for HFS5 ordering code"); }
 fn missing_hyphen(typ, tail) {      // always refuses
-    if problem(typ, tail) != "" { unknown(typ + tail); }
-    let text = typ + tail;
-    text += ": did you mean ";
-    text += typ + "-" + tail;
-    refuse("invalid", text + "?");
+    unknown(typ + tail);
 }
 fn resolve(fields) {
     let typ = fields.part_type.to_string().to_upper();

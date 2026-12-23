@@ -17,7 +17,7 @@ source = ["S1"]
 source_text = "drawing table"
 page = "2019 US p.2704 and 2705 tables"
 status = "published"
-note = "data/types.csv"
+note = "data/types.csv; types on the page that are not made, with the reason, in data/not-offered.csv"
 
 [[dimension]]
 id = 2
@@ -111,27 +111,7 @@ note = "data/post-scaled.csv"
 
 [[dimension]]
 id = 11
-item = "HBLTBA20: plate 20 x 20 x 6, reach 23, pivot at 17, R10, arms 2.4 and 7.3 with 7.8 between, R4, R3, 5.5 bore, 8.7 counterbore from 2.2, boss 0.8 x 3, 5.8 over both ribs, 2 between"
-value = ""
-source = ["S1"]
-source_text = "drawing labels"
-page = "2019 US p.2705 HBLTBA20 views"
-status = "labelled"
-note = "data/pivot.csv"
-
-[[dimension]]
-id = 12
-item = "HBLTBA20: countersink mouth 7.9, pivot hole 4.4, threaded wall 2.1"
-value = ""
-source = ["S1"]
-source_text = "measured from the drawing; not a printed dimension"
-page = "2019 US p.2705 HBLTBA20 views"
-status = "measured"
-note = "data/pivot-scaled.csv"
-
-[[dimension]]
-id = 13
-item = "Not given by the page: tap drill 3.3, countersink angle 90, width of the opening above the HBLTBA20 thread 8.7, places of the loose nuts"
+item = "Not given by the page: tap drill 3.3, places of the loose nuts"
 value = ""
 source = ["S1"]
 source_text = "not on the page; chosen"

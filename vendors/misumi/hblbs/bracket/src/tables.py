@@ -1,7 +1,7 @@
 """Reader tables of the designs, written from data/ (tools/tables): the types each design makes."""
 from .brackets import TYPES
 
-COLUMNS = ["key", "config", "material", "surface", "mass_g", "screw", "screw_qty", "sets", "page"]
+COLUMNS = ["key", "config", "material", "surface", "mass_g", "screw", "screw_qty", "page"]
 
 
 def tables(design):
