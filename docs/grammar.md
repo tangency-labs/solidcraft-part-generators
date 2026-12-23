@@ -618,3 +618,18 @@ Refused as not modeled: the alterations FC, HL, LKC, ND and MD.
 
 Refused: a cell with a dot and a dash (`TBN194XL` to `TBN200XL` in `050`), and XL in width `019`, which the XL table gives no width in
 mm for. `487MXL` and `240H` are drawn teeth x pitch long (989.584 and 609.6 mm), not the printed 989.56 and 609.50.
+
+## misumi.tbo.timing-belt
+
+`{type}-{belt}{width}-{teeth}`, for example `TBO-H100-1100` or `LTBJ-AT5150-800`. Source: MISUMI FA catalog 2019 US, pp.1444 (long)
+and 1445 (open end).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | TBOG, TBO, HTBOG, HTBO, PTBOG, TTBO (open end); LTBJ, LTBN, LTBR (long) | pp.1444, 1445 |
+| belt | the belt types of the type: XL, L, H; S3M, S5M, S8M; P5M, P8M; T5, T10, AT5, AT10 | pp.1444, 1445 |
+| width | a listed width code; open end only where the material has a tension value | pp.1444, 1445 |
+| teeth | the printed range of the belt type, open end or long | pp.1444, 1445 |
+
+Refused: a belt type the type does not come in, an unlisted width, a dash in the tension column, teeth outside the range. A missing
+hyphen is answered with the code.

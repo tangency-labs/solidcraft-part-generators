@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Ray"
+date = "2026-12-23"
+commit = "20fc72c528b05b6fbe4b3d322f7ad3ae074f8a4b"
+sources_hash = "sha256:8aabaf6ed5bf6a067122272309024da43102feec4428da9ddf58838895f33fdd"
+method = "Rendered pp.1444-1445 and noted every table, drawing and example before reading data/, the generator or the writer's text. Then compared data/, the readers, the recipe and the checker by reading and ran the tests and row-check. No SolidCraft build or person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Pitch, H (with the polyurethane values in parentheses for S3M, S5M, S8M), h, i and widths of the separate long belt table agree; h plus i is H wherever both are printed."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Teeth ranges agree for every belt type, open and long; the last number of the code is the number of teeth."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Widths, width codes, dashes and dots agree. The page has no legend, price or stock table for the dash, and no example settles it. The rubber unit mass is dashed for S3M, T5, T10, AT5, AT10 (agrees) but printed for H, where no rubber width has a tension; the dash is followed and the message says the page prints no value."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Nine types, materials and belt types agree; LTBN L, H, T10 and LTBR T5, T10 by the dots. The part number example LTBR-H200-300 contradicts the dots and the both sides unit mass; the dots are followed and the message says so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Overall length is teeth x pitch; the part number form agrees with the examples."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Open belts are cut lengths; the long belts are joined into a loop and drawn straight, which is declared."
