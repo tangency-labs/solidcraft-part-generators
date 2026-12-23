@@ -1,0 +1,49 @@
+id = "misumi.dclb.stepped-spacer"
+name = "MISUMI stepped spacers and simultaneous grinding spacers (DCL, MCL and DWSS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "DCLS-D25.5-V12.5-H33.5-T10.7-L40.2"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Stepped spacer", "Grinding spacer", "Ground spacer", "DCLB", "DCLS", "MCLB", "DWSSB", "DWSSS"]
+keywords = ["spacer", "stepped spacer", "ground spacer", "shoulder spacer", "flanged spacer", "sleeve"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "stepped-spacer"
+generator  = "stepped-spacer"
+pattern    = '^(?P<type>[DM]CL[BMS])-(?P<rest>D\d{1,2}(?:\.\d)?-V\d{1,2}(?:\.\d)?-H\d{1,2}(?:\.\d)?-T\d{1,2}(?:\.\d)?-L\d{1,2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", after = "{rest}" }
+examples          = ["DCLS-D25.5-V12.5-H33.5-T10.7-L40.2", "MCLB-D10-V4-H14-T5-L20"]
+negative_examples = ["DCLS-D25.5-V12.5-L40.2", "DCLK-D10-V4-H14-T5-L20", "DCLB-D10-V4-H14-T5"]
+
+[[declares.matches]]
+id         = "grinding-spacer"
+generator  = "grinding-spacer"
+pattern    = '^(?P<type>DWSSK[BM]|DWSS[BMS])-(?P<rest>D\d{1,2}(?:\.\d)?-V\d{1,2}(?:\.\d)?-L\d{1,3}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", after = "{rest}" }
+examples          = ["DWSSS-D35.5-V12.5-L58.4", "DWSSKM-D10-V0-L20"]
+negative_examples = ["DWSSS-D35.5-V12.5", "DWSSK-D10-V4-L20", "DWSSB-D20-V8-H26-T5-L30"]
+
+[inputs]
+part_type = { choices = ["DCLB", "DCLM", "DCLS", "MCLB", "MCLM", "MCLS", "DWSSB", "DWSSM", "DWSSS", "DWSSKB", "DWSSKM"] }
+length = { min = 1, max = 100 }
+
+[guarantee]
+not_guaranteed = [
+  "Edge chamfers are not modeled (appearance): p.2323 prints C0.5 or less, p.2322 C0.1 to 0.2 for D 16 or less and C0.5 or less for D 20 or more, and nothing for D 16.5 to 19.5. All edges are sharp.",
+  "Stepped spacers are drawn at the nominal D, V, H, T and L. The printed tolerances (D h7, V H7, H 0/-0.2, T +-0.05, L 0/-0.1 or +0.1/0) are stated in the part properties and are not geometry.",
+  "The central relief of p.2323 (V 8 or more and L + T over V x 4) is drawn at V + 0.3, the middle of its printed V +0.1 to +0.5; its corners are drawn sharp. A real relief may lie anywhere inside those limits.",
+  "Simultaneous grinding spacers: the printed bore limits V +0.1 to +0.3 leave out the nominal value, so the bore is drawn at V + 0.2; D (0/-0.2) and L (+-0.05) are drawn at the nominal value. The L variation within one order (ground together), surface roughness and hardness are not geometry.",
+  "Material and surface treatment are stated as printed and are not checked. The catalog prints no weight, so there is no mass check."
+]

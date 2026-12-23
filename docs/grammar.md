@@ -120,6 +120,22 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
+## misumi.dclb.stepped-spacer
+
+`{type}-D{D}-V{V}-H{H}-T{T}-L{L}` (DCLB, DCLM, DCLS, MCLB, MCLM, MCLS) and `{type}-D{D}-V{V}-L{L}` (DWSSB, DWSSM, DWSSS,
+DWSSKB, DWSSKM), for example `DCLS-D25.5-V12.5-H33.5-T10.7-L40.2` or `DWSSS-D35.5-V12.5-L58.4`. Source: MISUMI FA catalog 2019 US,
+pp.2322 and 2323.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D | 0.5 mm steps: 5 to 50 (stepped), 4 to 50 (grinding), DWSSKB and DWSSKM to 30 | tables |
+| V | stepped: 0.5 mm steps inside the range of the D row and at most D - 2, 4 or 6; grinding: 0, 2, 2.6, or 0.5 mm steps from 3 | tables |
+| H | 0.5 mm steps inside the range of the D row and from D + 2 to D + 6 or D + 10 | p.2323 |
+| T | 1 to 20 in 0.1 mm steps | p.2323 |
+| L | 0.1 mm steps: 1 to 50 (stepped), 1 to 50 or 100 (grinding), DWSSS from 2 | tables |
+
+Refused besides: stepped L + T over V x 8; grinding L over V x 8 (not applied to V 0) and D - V under the printed value for L.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.
