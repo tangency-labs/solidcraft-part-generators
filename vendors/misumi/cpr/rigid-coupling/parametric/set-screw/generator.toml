@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "set-screw"
+id = "cpr-set-screw"
 name = "MISUMI rigid set screw couplings (CPR, CPRS)"
 license = "CC0-1.0"
 model = "set-screw.sc"

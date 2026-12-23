@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "clamp"
+id = "cpr-clamp"
 name = "MISUMI rigid clamping couplings (CPRC, CPRSC)"
 license = "CC0-1.0"
 model = "clamp.sc"
