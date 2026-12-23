@@ -3,6 +3,7 @@
 `Model` builds bounds and faces straight from a design recipe (sketch profiles, cylinders, boxes), so the checker is run against what
 the recipe says, and against damaged and mirrored copies of it. It is not a solid kernel: it knows only the features these recipes use.
 """
+import copy
 import dataclasses
 import json
 import math
@@ -274,6 +275,34 @@ class Shapes(unittest.TestCase):
             model = Model(code)
             for _ in with_row(model.part.model, lambda row: {**row, key: str(float(row[key]) + 1)}):
                 self.assertTrue(failures(model.part, model.measurement(), model.faces), (code, key))
+
+    def test_the_bottom_chamfer_is_read_as_a_plane_and_never_counted(self):
+        """The hole relief of QRW breaks out through the slope, which moves the face's centroid along it."""
+        model = Model('QRW45CCZ0H')
+        low = model.measurement()['bodies'][0]['bbox']['min'][2]
+
+        def slopes(faces):
+            return [f for name, listed in faces.items() if name != 'Rail' for f in listed
+                    if 'plane_normal' in f and f['plane_normal'][2] < -.7 and abs(f['plane_normal'][1]) > .7
+                    and f['centroid'][2] < low + 16 and abs(f['centroid'][1]) > 44]
+
+        def rows(faces):
+            return [r for r in CHECK.evaluate(model.part, model.measurement(), faces).rows if 'bottom chamfer' in r[1]]
+
+        def moved(by_y, by_z):
+            faces = copy.deepcopy(model.faces)
+            for f in slopes(faces):
+                out = 1 if f['plane_normal'][1] > 0 else -1
+                f['centroid'] = [f['centroid'][0], f['centroid'][1] + out*by_y, f['centroid'][2] + by_z]
+            return faces
+
+        self.assertEqual(len(slopes(model.faces)), 2)
+        self.assertEqual([(r[0], r[3]) for r in rows(moved(.4, .4))], [(GAP, '0.0000')]*2)      # up the slope
+        self.assertEqual([(r[0], r[3]) for r in rows(moved(.4, -.4))], [(GAP, '0.5657')]*2)     # off the drawn plane: shown
+        gone = copy.deepcopy(model.faces)
+        for name in gone:
+            gone[name] = [f for f in gone[name] if f not in slopes(model.faces)]
+        self.assertEqual([r[0] for r in rows(gone)], [False, False])                            # no chamfer still fails
 
     def test_center_thread_depth(self):
         depths = {s: LAYOUT.center_depth(CAT.parse(f'QRW{s}CCZ0H')) for s in CAT.SIZES}
