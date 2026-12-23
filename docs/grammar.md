@@ -359,6 +359,18 @@ no longer prints. The refusal names the stainless steel code with the same dimen
 Refused: any value outside the lists or conditions (with the printed limit), FWSAA above D 60 (the footnote prints it as FWASSA), CC/WCC
 with CV/WCV, VKC with WVE, DKC with HKC, and two shape alterations (not modeled).
 
+## misumi.uwasn.round-bar-handle
+
+`{type}{L}`, for example `UWASN110`. Source: MISUMI FA catalog 2019 US, pp.3240 and 3241.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | UGFN (rubber, M4 in the legs); UWASN, UWASNB, UWANSS (mounting tabs); UWANG, UWANSG (turnable pedestals, M5); USAST, USASTS (oval grip, mounting tabs) | pp.3240, 3241 type tables |
+| L | UGFN 40, 53, 70; tab types 110, 120, 125, 160, 200, 250; pedestal types 80, 100, 110, 120, 125, 160, 200, 250; oval grip types as the tab types | pp.3240, 3241 size tables |
+
+Refused: any other L (with the printed list), and UWASNSS or UWANGS, which the page prints as UWANSS and UWANSG (named in the refusal).
+UPFN, HHDS and TSPF on the same pages are not offered. USASTSS, which the page prints as USASTS, is refused by name.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.
