@@ -1,0 +1,15 @@
+[[rows]]
+designs = ["mc01-flange-clamp"]
+data = "flange.csv"
+key = "{key}"
+same = true
+[rows.values]
+part_number = "key"
+
+[[rows]]
+designs = ["mc01-straight-clamp"]
+data = "straight.csv"
+key = "{key}"
+same = true
+[rows.values]
+part_number = "key"

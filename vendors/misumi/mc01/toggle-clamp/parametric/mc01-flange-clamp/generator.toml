@@ -1,0 +1,126 @@
+format = "solidcraft-generator/2"
+id = "mc01-flange-clamp"
+name = "MISUMI MC01, MC01H and MC04 toggle clamps, flange base"
+license = "CC0-1.0"
+model = "mc01-flange-clamp.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MC01", "MC01H", "MC04"] }
+no_code = { type = "text", min = 1, max = 6, escape = "[0-9A-Za-z]" }
+
+[[template]]
+pattern = '{part_type}-{no_code}'
+
+[rows."MC01-1"]
+source = "S1"
+page = "2019 US p.1780"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01-S1"]
+source = "S1"
+page = "2019 US p.1780"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01-2"]
+source = "S1"
+page = "2019 US p.1780"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01-S2"]
+source = "S1"
+page = "2019 US p.1780"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01-2B"]
+source = "S1"
+page = "2019 US p.1780"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01-3"]
+source = "S1"
+page = "2019 US p.1780"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01-S3"]
+source = "S1"
+page = "2019 US p.1780"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01-4"]
+source = "S1"
+page = "2019 US p.1781"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01-S4"]
+source = "S1"
+page = "2019 US p.1781"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01-10"]
+source = "S1"
+page = "2019 US p.1781"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01H-3"]
+source = "S1"
+page = "2019 US p.1781"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC01H-4"]
+source = "S1"
+page = "2019 US p.1781"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC04-6"]
+source = "S2"
+page = "2019 US p.1791"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC04-S6"]
+source = "S2"
+page = "2019 US p.1791"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC04-7"]
+source = "S2"
+page = "2019 US p.1791"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC04-S7"]
+source = "S2"
+page = "2019 US p.1791"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC04-8"]
+source = "S2"
+page = "2019 US p.1791"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC04-S8"]
+source = "S2"
+page = "2019 US p.1791"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"
+
+[rows."MC04-9"]
+source = "S2"
+page = "2019 US p.1791"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/flange.csv, column scaled"

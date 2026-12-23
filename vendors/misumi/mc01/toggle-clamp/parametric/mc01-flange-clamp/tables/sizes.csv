@@ -1,0 +1,20 @@
+key,style,force_n,mass_g,material,page
+MC01-1,horizontal,264.6,30,"1018 carbon steel or equivalent, trivalent chromate",1780
+MC01-S1,horizontal,264.6,30,304 stainless steel,1780
+MC01-2,horizontal,264.6,35,"1018 carbon steel or equivalent, trivalent chromate",1780
+MC01-S2,horizontal,264.6,35,304 stainless steel,1780
+MC01-2B,horizontal,400,60,"1018 carbon steel or equivalent, trivalent chromate",1780
+MC01-3,horizontal,882,130,"1018 carbon steel or equivalent, trivalent chromate",1780
+MC01-S3,horizontal,882,130,304 stainless steel,1780
+MC01-4,horizontal,2352,265,"1018 carbon steel or equivalent, trivalent chromate",1781
+MC01-S4,horizontal,2352,265,304 stainless steel,1781
+MC01-10,horizontal,3400,640,"1018 carbon steel or equivalent, trivalent chromate",1781
+MC01H-3,horizontal,900,150,"1018 carbon steel or equivalent, trivalent chromate",1781
+MC01H-4,horizontal,2270,290,"1018 carbon steel or equivalent, trivalent chromate",1781
+MC04-6,vertical,294,40,"1018 carbon steel or equivalent, trivalent chromate",1791
+MC04-S6,vertical,294,40,304 stainless steel,1791
+MC04-7,vertical,980,200,"1018 carbon steel or equivalent, trivalent chromate",1791
+MC04-S7,vertical,980,200,304 stainless steel,1791
+MC04-8,vertical,1470,370,"1018 carbon steel or equivalent, trivalent chromate",1791
+MC04-S8,vertical,1470,370,304 stainless steel,1791
+MC04-9,vertical,1960,420,"1018 carbon steel or equivalent, trivalent chromate",1791

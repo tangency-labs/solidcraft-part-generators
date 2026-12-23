@@ -1,0 +1,119 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = read from the drawing or appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e49271ac18283f2ef1e5d5687bf3315f994158e8360d4779fdefbfc2cb12fa86"
+catalogue = "MISUMI FA catalog 2019 US: Toggle Clamps"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1780_002.pdf"
+pages = "1780-1781"
+
+[[source]]
+id = "S2"
+sha256 = "a6561da30e5d99c69cf718dabb155f5b3d769120868b1481ef1a185d9a95c7ac"
+catalogue = "MISUMI FA catalog 2019 US: Toggle Clamps"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1790_001.pdf"
+pages = "1790-1791"
+
+[[dimension]]
+id = 1
+item = "Base plates: width, depth, thickness, hole or slot size and pitches"
+value = ""
+source = ["S1"]
+source_text = "drawing label and table"
+page = "1780-1781"
+status = "labelled"
+note = "data/flange.csv"
+
+[[dimension]]
+id = 2
+item = "Arm underside height, arm thickness, reach to the base edge, slot width, spindle thread, stud top height or length"
+value = ""
+source = ["S1"]
+source_text = "drawing label and table"
+page = "1780-1781"
+status = "labelled"
+note = "data/flange.csv; the blue 43 and 44 mm heights are the printed values"
+
+[[dimension]]
+id = 3
+item = "Pivot height of MC01-1, -2, -2B and handle lengths in parentheses (reference)"
+value = ""
+source = ["S1"]
+source_text = "drawing label and table"
+page = "1780-1781"
+status = "labelled"
+note = "data/flange.csv"
+
+[[dimension]]
+id = 4
+item = "Vertical handle flange base types: base, holes, arm, spindle and handle top height"
+value = ""
+source = ["S2"]
+source_text = "drawing label and table"
+page = "1790-1791"
+status = "labelled"
+note = "data/flange.csv"
+
+[[dimension]]
+id = 5
+item = "Long arm straight base types: side plates, holes, arm, slot, spindle length and handle top height"
+value = ""
+source = ["S2"]
+source_text = "drawing label and table"
+page = "1790-1791"
+status = "labelled"
+note = "data/straight.csv"
+
+[[dimension]]
+id = 6
+item = "Tightening force, weight, material"
+value = ""
+source = ["S1"]
+source_text = "drawing label and table"
+page = "1780-1781"
+status = "published"
+note = "data/flange.csv"
+
+[[dimension]]
+id = 7
+item = "Tightening force, weight, material"
+value = ""
+source = ["S2"]
+source_text = "drawing label and table"
+page = "1790-1791"
+status = "published"
+note = "data/flange.csv and data/straight.csv"
+
+[[dimension]]
+id = 8
+item = "Codes that are refused with the right code"
+value = ""
+source = ["S1"]
+source_text = "drawing label and table"
+page = "1780-1781"
+status = "published"
+note = "data/near.csv"
+
+[[dimension]]
+id = 9
+item = "Readings of the drawing and appearance sizes: every column named in scaled"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "1780-1781"
+status = "approximate"
+note = "data/flange.csv, column scaled; smallest scaling against the printed lengths, rounded down to 0.1 mm; never checked"
+
+[[dimension]]
+id = 10
+item = "Readings of the drawing and appearance sizes: every column named in scaled"
+value = ""
+source = ["S2"]
+source_text = "not printed"
+page = "1790-1791"
+status = "approximate"
+note = "data/flange.csv and data/straight.csv, column scaled; never checked"
