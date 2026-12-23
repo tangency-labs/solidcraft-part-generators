@@ -120,6 +120,21 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
+## misumi.fws.metal-washer
+
+`{type}-D{D}-V{V}-T{T}[-{alteration}[-{alteration}]]`, for example `FWSSC-D71-V50.0-T10.0`. Source: MISUMI FA catalog 2019 US, pp.2310 and 2311.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | FWS, FWSSC, FWSSB, FWSSM, FWSSR, FWSA, FWSSA, FWSSAB, FWSBB, FWSSS, FWSSSR, FWSUS (standard); FWAS, FWASC, FWASB, FWASM, FWASR, FWSAA, FWASA, FWASS, FWASSR, FWASU (precision) | p.2310 type table |
+| D | 4-20 in 0.5 steps, 21-100 in 1 mm steps; a smaller top for the 316, aluminum and 304 precision types | pp.2310, 2311 |
+| V | 0, 2, 2.6, 3-90 in 0.5 steps, inside the D/V machining conditions | pp.2310, 2311 |
+| T | 1-10 in 0.1 steps; 5-10 above D 60; at least 2 for aluminum, 316 stainless and brass | pp.2310, 2311 |
+| alteration | KC, SC, WSC, VKC, DKC, HKC, CC, WCC, CV, WCV, WVE with their printed conditions; two only as VKC with DKC or HKC | p.2311 |
+
+Refused: any value outside the lists or conditions (with the printed limit), FWSAA above D 60 (the footnote names FWASSA, not a listed
+type), and any other pair of alterations.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.

@@ -1,0 +1,98 @@
+format = "solidcraft-generator/2"
+id = "metal-washer"
+name = "MISUMI configurable metal washers"
+license = "CC0-1.0"
+model = "metal-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FWS", "FWSSC", "FWSSB", "FWSSM", "FWSSR", "FWSA", "FWSSA", "FWSSAB", "FWSBB", "FWSSS", "FWSSSR", "FWSUS", "FWAS", "FWASC", "FWASB", "FWASM", "FWASR", "FWSAA", "FWASA", "FWASS", "FWASSR", "FWASU"] }
+d_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+v_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+t_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+alt = { type = "text", min = 1, max = 10, escape = "[A-Za-z0-9.]" }
+alt2 = { type = "text", min = 1, max = 10, escape = "[A-Za-z0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]
+pattern = '{part_type}\-D{d_code}\-V{v_code}\-T{t_code}[\-{alt}][\-{alt2}]'
+
+[[template]]    # anything else after a type: refused with the printed form
+pattern = '{part_type}{joined}'
+
+[rows."solid"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."solid-SC"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."solid-WSC"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."solid-CC"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."solid-WCC"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."bored"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."bored-SC"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."bored-WSC"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."bored-CC"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."bored-WCC"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."bored-KC"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."bored-CV"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
+
+[rows."bored-WCV"]
+source = "S1"
+page = "2019 US pp.2310-2311"
+status = "needs_review"
+note = "Feature switches only; D, V, T and the alteration values come from the code"
