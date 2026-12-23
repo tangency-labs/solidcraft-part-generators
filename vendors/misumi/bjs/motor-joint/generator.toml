@@ -1,0 +1,39 @@
+id = "misumi.bjs.motor-joint"
+name = "MISUMI motor joint units for AC servo motors (BJS, BJSM)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BJS12C"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Motor joint unit", "Motor mount", "Servo motor bracket", "Ball screw motor mount", "BJS", "BJSM"]
+keywords = ["ball screw", "servo motor", "motor mount", "joint unit", "motor bracket", "coupling housing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "motor-joint"
+generator  = "motor-joint"
+pattern    = '^(?P<type>BJSM|BJS)(?P<no>\d{1,2}[A-C])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{no}" }
+examples          = ["BJS8A", "BJS10B", "BJSM12C", "BJSM20A"]
+negative_examples = ["BJS", "BJSM", "BJ8A", "C-BRW10", "BNFB802S"]
+
+[inputs]
+part_type = { choices = ["BJS", "BJSM"] }
+
+[guarantee]
+not_guaranteed = [
+  "The support unit is its printed envelope (W2, B2), a spigot in the D2 bore and the bores d and D3. Its flange corners are drawn square, the spigot is as long as the wall, and its bearings, seals and screws are not modeled (appearance, approximate).",
+  "The screw holes for the support unit in the frame are not dimensioned on p.811 and are left out.",
+  "The wrench relief of No. 20A in the motor wall has no printed size and is left out.",
+  "The collar and the bearing nut are supplied loose and are not modeled.",
+  "Tap drill sizes of the motor screw holes are ISO coarse, not printed; blind holes end flat at the printed depth.",
+  "Tolerances (G6, G7, E -0.05), geometric tolerances, finishes, material and surface treatment are not geometry: nominal values are drawn, material is never checked."
+]

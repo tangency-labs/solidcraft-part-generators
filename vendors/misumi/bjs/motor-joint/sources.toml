@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "3622eee7df440c1dcfc25281c5cee96ce4a85a899d1a2bc50e45923b115a5f2e"
+catalogue = "MISUMI FA catalog 2019 US: Joint Units for AC Servo Motors"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0810_001.pdf"
+pages = "811 (right page of the PDF); newest file, _002 does not exist"
+
+[[dimension]]
+id = 1
+item = "Table row of every No.: d, B1, B2, D1, D2, D3, E, F, H1, H2, J, K, L, N, Q, S, T1, T2, W1, W2, X1, X2, Y1, Y2, P.C.D., M1, M2, d1, depth"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "811"
+status = "published"
+note = "data/sizes.csv; J = B1 - 2N, F = K + 2Q = T2 + 2S and B1 = T1 + 2L hold on every row"
+
+[[dimension]]
+id = 2
+item = "Which No. are sold as BJS and as BJSM"
+value = ""
+source = ["S1"]
+source_text = "footnote: marked sizes are for BJS"
+page = "811"
+status = "published"
+note = "data/offered.csv"
+
+[[dimension]]
+id = 3
+item = "Materials and surfaces of frame and support unit"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "811"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 4
+item = "4-C1, 2-C2, 4-R5, C 0.5 and the 56 x 16 counterbore of BJS20A"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "811"
+status = "labelled"
+note = "data/drawing.csv; the counterbore inset is labeled BJS20A and applies to BJSM20A, the same body"
+
+[[dimension]]
+id = 5
+item = "Support unit flange corners and spigot length"
+value = ""
+source = ["S1"]
+source_text = "drawn without a size"
+page = "811"
+status = "approximate"
+note = "square W2 corners; spigot as long as the wall"
+
+[[dimension]]
+id = 6
+item = "Tap drill of the motor screw holes"
+value = ""
+source = ["S1"]
+source_text = "not printed; ISO coarse"
+page = "811"
+status = "approximate"
+note = "data/tap.csv; blind holes are exactly as deep as the printed thread"
+
+[[dimension]]
+id = 7
+item = "No. 15B is refused: W1 70 equals D1 70"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "811"
+status = "published"
+note = "every other row prints W1 = K"
