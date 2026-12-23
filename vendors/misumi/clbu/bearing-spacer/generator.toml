@@ -45,6 +45,6 @@ not_guaranteed = [
   "The printed limits of the bore (d +0.1 to +0.3) and of the outer diameter (D -0.1 to -0.3) leave out the nominal value, so both are drawn at the middle of their limits: d + 0.2 and D - 0.2 mm. L is drawn at its nominal value, which is one end of its limits. A real part may lie anywhere inside the limits.",
   "For L less than 3 mm the catalog prints C0.2 or less for the edge chamfer; the largest value, 0.2 mm, is drawn. The check accepts any chamfer above 0 and up to 0.2 mm there, and C0.5 for every other length.",
   "(Ds), the end face diameter, is a printed reference dimension; it is shown in the check as a declared gap because it leaves out the tolerance of D.",
-  "The LKC and UKC alterations change the printed length tolerance only; they are stated in the part properties and do not change the shape.",
+  "The LKC and UKC alterations change the printed length tolerance only; they do not change the shape; only the ordering code carries them.",
   "Surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
 ]
