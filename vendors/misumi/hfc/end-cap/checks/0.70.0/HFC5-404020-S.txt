@@ -1,0 +1,22 @@
+== HFC5-404020-S
+PASS      one closed cap body                              spec         1  got          1           [S1 2019 US p.2721]
+PASS      outer face at z = 0                              spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2721]
+PASS      plate thickness                                  spec         3  got     3.0000  +-0.005  [S1 2019 US p.2721] outer face to the face the pins stand on
+PASS      lower side at 20 from the origin                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.2721]
+PASS      right side at 20 from the origin                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.2721]
+PASS      upper side at 0 from the origin                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2721]
+PASS      right side at 0 from the origin                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2721]
+PASS      upper side at 20 from the origin                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.2721]
+PASS      left side at 20 from the origin                  spec        20  got    20.0000  +-0.005  [S1 2019 US p.2721]
+PASS      side faces that are not a side of the outline    spec         0  got          0           [S1 2019 US p.2721]
+PASS      corner rounds                                    spec         6  got          6           [S1 2019 US p.2721]
+PASS      R1 lower left corner                             spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 lower right corner                            spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 right leg top corner                          spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 inner corner                                  spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 upper leg right corner                        spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 top left corner                               spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      press-in pins 6 above the plate                  spec         3  got          3           [S1 2019 US p.2721]
+GAP       press-in pin shape, diameter and place           spec not printed  got          -           [S1 2019 US p.2721] appearance, approximate; never checked
+GAP       fit on HFS5-404020, polyamide, color Light Gray  spec   printed  got          -           [S1 2019 US p.2721] not geometry; never checked
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

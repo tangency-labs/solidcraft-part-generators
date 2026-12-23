@@ -1,0 +1,23 @@
+== RGEAL2.5N-300-WMC5
+PASS      one closed rack body                                                   spec         1  got          1           [S1506 2019 US p.1506]
+PASS      datum end at x = 0, front face at y = 0, bottom at z = 0               spec         0  got     0.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      L overall length                                                       spec       300  got   300.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      W width                                                                spec        25  got    25.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      H height to the tips                                                   spec        30  got    30.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      P pitch (module x pi against the printed P)                            spec     7.854  got     7.8540  +-0.001  [S1506 2019 US p.1506]
+PASS      tip lands on the front face                                            spec        38  got         38           [S1506 2019 US p.1506] first crest P/2 from the datum end
+PASS      tip land ends from x = 0                                               spec         0  got     0.0000  +-0.0001 [S1506 2019 US p.1506] crests at P/2 + i x P; tooth thickness P/2 on the pitch line
+PASS      tooth flanks on the front face                                         spec       yes  got        yes           [S1506 2019 US p.1506] 77 flanks
+PASS      flank angle from upright: 20 deg pressure angle                        spec         0  got     0.0000  +-0.001  [S1506 2019 US p.1506]
+PASS      flanks cross the pitch line h a quarter pitch from each gap center     spec         0  got     0.0000  +-0.0001 [S1506 2019 US p.1506]
+GAP       tooth depth below the pitch line and root shape                        spec not printed  got          -           [S1506 2019 US p.1506] standard tooth form (1.25 x module), not printed; never checked
+PASS      tapped holes                                                           spec         2  got          2           [S1506 2019 US p.1506]
+PASS      datum end tap: position and depth M x 2                                spec       yes  got        yes           [S1506 2019 US p.1506] z = 13.75, x 0 to 10
+PASS      datum end tap: thread                                                  spec        M5  got         M5           [S1506 2019 US p.1506]
+PASS      far end tap: position and depth M x 2                                  spec       yes  got        yes           [S1506 2019 US p.1506] z = 13.75, x 290 to 300
+PASS      far end tap: thread                                                    spec        M5  got         M5           [S1506 2019 US p.1506]
+GAP       tap drills, and the position of bottom and end holes across the width  spec not printed  got          -           [S1506 2019 US p.1506] appearance; never checked
+PASS      cylinder faces along X (one per hole and diameter)                     spec         1  got          1           [S1506 2019 US p.1506]
+PASS      cylinder faces along Y (one per hole and diameter)                     spec         0  got          0           [S1506 2019 US p.1506]
+PASS      cylinder faces along Z (one per hole and diameter)                     spec         0  got          0           [S1506 2019 US p.1506]
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

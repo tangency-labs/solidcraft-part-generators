@@ -1,0 +1,420 @@
+format = "solidcraft-generator/2"
+id = "bearing-collar"
+name = "MISUMI bearing fixing collars, set screw type"
+license = "CC0-1.0"
+model = "bearing-collar.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SCSBR", "SCSBS", "PSCSBR", "PSCSBS", "SSCSBR", "SSCSBS", "SCSRAW", "SCSSAW"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+ds_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+lock = { type = "text", min = 1, max = 4, escape = "[A-Za-z]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{ds_code}[\-{lock}]'
+
+[[template]]    # a hyphen is missing or something follows: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."3-5S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."3-5L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."3-6S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."3-6L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."4-6S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."4-6L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."4-7S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."4-7L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."5-7S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."5-7L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."5-8S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."5-8L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."6-8S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."6-8L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."6-9S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."6-9L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."8-11S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."8-11L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."8-12S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."8-12L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."10-13S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."10-13L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."10-14S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."10-14L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."10-16S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."10-16L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."12-15S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."12-15L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."12-16S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."12-16L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."12-18S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."12-18L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."15-18S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."15-18L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."15-19S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."15-19L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."15-21S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."15-21L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."17-20L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."17-21L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."17-23L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."20-23S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."20-23L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."20-24S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."20-24L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."20-27S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."20-27L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."25-28S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."25-28L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."25-29S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."25-29L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."25-31S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."25-31L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."25-32S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."25-32L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."30-33S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."30-33L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."30-35S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."30-35L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."30-38S"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."30-38L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."35-38L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."35-41L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."35-43L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."40-43L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."40-45L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."40-48L"]
+source = "S1"
+page = "2019 US p.344"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"

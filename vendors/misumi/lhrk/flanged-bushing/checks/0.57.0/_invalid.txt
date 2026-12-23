@@ -1,0 +1,16 @@
+LHRK3	LHRK3: LHRK is printed for dr 6, 8, 10, 12 and 16 mm (2019 US catalog p.380)
+LHRK13	LHRK13: LHRK is printed for dr 6, 8, 10, 12 and 16 mm (2019 US catalog p.380)
+LHSK20	LHSK20: LHSK is printed for dr 6, 8, 10, 12 and 16 mm (2019 US catalog p.380)
+LHCK5	LHCK5: LHCK is printed for dr 6, 8, 10, 12 and 16 mm (2019 US catalog p.380)
+LHCKM20	LHCKM20: LHCKM is printed for dr 6, 8, 10, 12 and 16 mm (2019 US catalog p.380)
+LHRK06	LHRK06: write the shaft size without a leading zero: LHRK6
+LHRK12K	LHRK12K: a code here is the type, the shaft size dr and at most one grease letter L, G or H (2019 US catalog pp.380-381)
+LHRK12-M4	LHRK12-M4: a code here is the type, the shaft size dr and at most one grease letter L, G or H (2019 US catalog pp.380-381)
+LHFRWR3	LHFRWR3: LHFRWR is printed for dr 6, 8, 10, 12, 13, 16, 20, 25 and 30 mm (2019 US catalog p.381; black chrome sizes p.374)
+LHFSWR5	LHFSWR5: LHFSWR is printed for dr 6, 8, 10, 12, 13, 16, 20, 25 and 30 mm (2019 US catalog p.381; black chrome sizes p.374)
+LHFCWR35	LHFCWR35: LHFCWR is printed for dr 6, 8, 10, 12, 13, 16, 20, 25 and 30 mm (2019 US catalog p.381; black chrome sizes p.374)
+LHFCWR50	LHFCWR50: LHFCWR is printed for dr 6, 8, 10, 12, 13, 16, 20, 25 and 30 mm (2019 US catalog p.381; black chrome sizes p.374)
+LHFRW7	LHFRW7: LHFRW is printed for dr 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40 and 50 mm (2019 US catalog p.381)
+LHZCW60	LHZCW60: LHZCW is printed for dr 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40 and 50 mm (2019 US catalog p.381)
+LHFRW012	LHFRW012: write the shaft size without a leading zero: LHFRW12
+LHFRW12LL	LHFRW12LL: a code here is the type, the shaft size dr and at most one grease letter L, G or H (2019 US catalog pp.380-381)

@@ -66,7 +66,7 @@ class HNT(unittest.TestCase):
                 if m == 'NONE':
                     raise ValueError(n.REFUSAL)
             m = str(m)
-            if name in ('hntu-nut', 'shntu8-nut'):
+            if name in ('hntu-nut', 'shntu8-nut', 'hntp-nut'):
                 sold = row['threads'].split('|')
             else:
                 sold = sizes[size]['threads'].split('|')

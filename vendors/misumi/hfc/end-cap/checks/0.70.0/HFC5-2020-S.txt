@@ -1,0 +1,18 @@
+== HFC5-2020-S
+PASS      one closed cap body                            spec         1  got          1           [S1 2019 US p.2721]
+PASS      outer face at z = 0                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2721]
+PASS      plate thickness                                spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.2721] outer face to the face the pins stand on
+PASS      lower side at -0 from the origin               spec        -0  got    -0.0000  +-0.005  [S1 2019 US p.2721]
+PASS      right side at 10 from the origin               spec        10  got    10.0000  +-0.005  [S1 2019 US p.2721]
+PASS      upper side at 20 from the origin               spec        20  got    20.0000  +-0.005  [S1 2019 US p.2721]
+PASS      left side at 10 from the origin                spec        10  got    10.0000  +-0.005  [S1 2019 US p.2721]
+PASS      side faces that are not a side of the outline  spec         0  got          0           [S1 2019 US p.2721]
+PASS      corner rounds                                  spec         4  got          4           [S1 2019 US p.2721]
+PASS      R1 lower left corner                           spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 lower right corner                          spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 top right corner                            spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 top left corner                             spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+GAP       5.3 of the corner pins                         spec       5.3  got     5.3000           [S1 2019 US p.2721] DECLARED GAP: its extension lines end on the outer face, the figure draws 5.3 above the plate: the shorter reading is built
+GAP       press-in pin shape, diameter and place         spec not printed  got          -           [S1 2019 US p.2721] appearance, approximate; never checked
+GAP       fit on HFS5-2020, polyamide, color Light Gray  spec   printed  got          -           [S1 2019 US p.2721] not geometry; never checked
+13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

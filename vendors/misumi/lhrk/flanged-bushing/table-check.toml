@@ -1,0 +1,390 @@
+# Both size tables of the spread (pp.380 and 381), one pdf page. Multi-line headers are not unique texts, so every column is anchored on the
+# origin of one printed cell of it (header_x with its own header band). Merged cells are bounded by the painted rules. A "0 over -x" limit
+# cell is read as its two lines.
+
+[[table]]
+csv = "data/single_sizes.csv"
+source = "S1"
+page = 380
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "dr"
+key_x = [45, 58]
+region = [40, 335, 545, 430]
+header_y = [390, 420]
+body_y = [335, 388]
+shared_distance = 200
+merged_columns = ["flange_t", "mounting_d", "counterbore_d", "counterbore_depth", "counterbore_r", "eccentricity_max", "ball_rows", "perpendicularity_max"]
+# the two D tolerance columns, so that their cells are not read into the neighbours
+anchors = ["No Surface", "Surface"]
+[table.columns]
+outer_d = "outer_d"
+length = "length"
+flange_h = "flange_h"
+flange_t = "flange_t"
+mounting_d = "mounting_d"
+counterbore_d = "counterbore_d"
+counterbore_depth = "counterbore_depth"
+counterbore_r = "counterbore_r"
+pitch_d = "pitch_d"
+square_w = "square_w"
+compact_f = "compact_f"
+compact_a = "compact_a"
+eccentricity_max = "eccentricity_max"
+ball_rows = "ball_rows"
+perpendicularity_max = "perpendicularity_max"
+dynamic_n = "dynamic_n"
+static_n = "static_n"
+round_mass_g = "round_mass_g"
+square_mass_g = "square_mass_g"
+compact_mass_g = "compact_mass_g"
+[table.header_x]
+outer_d = [80, 86]
+length = [152, 156]
+flange_h = [182, 186]
+flange_t = [196, 200]
+mounting_d = [207, 211]
+counterbore_d = [222, 226]
+counterbore_depth = [233, 237]
+counterbore_r = [248, 252]
+pitch_d = [262, 266]
+square_w = [278, 282]
+compact_f = [292, 296]
+compact_a = [306, 310]
+eccentricity_max = [325, 329]
+ball_rows = [356, 360]
+perpendicularity_max = [383, 387]
+dynamic_n = [420, 424]
+static_n = [447, 451]
+round_mass_g = [473, 477]
+square_mass_g = [498, 502]
+compact_mass_g = [523, 527]
+[table.header_bands]
+"@outer_d" = [380.3, 380.9]
+"@length" = [380.3, 380.9]
+"@flange_h" = [380.3, 380.9]
+"@flange_t" = [375.0, 375.6]
+"@mounting_d" = [375.0, 375.6]
+"@counterbore_d" = [375.0, 375.6]
+"@counterbore_depth" = [375.0, 375.6]
+"@counterbore_r" = [375.0, 375.6]
+"@pitch_d" = [380.3, 380.9]
+"@square_w" = [380.3, 380.9]
+"@compact_f" = [380.3, 380.9]
+"@compact_a" = [380.3, 380.9]
+"@eccentricity_max" = [360.2, 360.8]
+"@ball_rows" = [360.2, 360.8]
+"@perpendicularity_max" = [360.2, 360.8]
+"@dynamic_n" = [380.3, 380.9]
+"@static_n" = [380.3, 380.9]
+"@round_mass_g" = [380.3, 380.9]
+"@square_mass_g" = [380.3, 380.9]
+"@compact_mass_g" = [380.3, 380.9]
+[table.rules.flange_t]
+[table.rules.mounting_d]
+[table.rules.counterbore_d]
+[table.rules.counterbore_depth]
+[table.rules.counterbore_r]
+[table.rules.eccentricity_max]
+[table.rules.ball_rows]
+[table.rules.perpendicularity_max]
+[table.rules.compact_f]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/double_sizes.csv"
+source = "S1"
+page = 381
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "dr"
+key_x = [610, 622]
+region = [610, 165, 1110, 310]
+header_y = [276, 305]
+body_y = [165, 273]
+shared_distance = 200
+merged_columns = ["flange_t", "mounting_d", "counterbore_d", "counterbore_depth", "eccentricity_max", "ball_rows", "perpendicularity_max"]
+# the two D tolerance columns, so that their cells are not read into the neighbours
+anchors = ["No", "Surface", "±0.3"]
+[table.columns]
+outer_d = "outer_d"
+length = "length"
+flange_h = "flange_h"
+flange_t = "flange_t"
+mounting_d = "mounting_d"
+counterbore_d = "counterbore_d"
+counterbore_depth = "counterbore_depth"
+pitch_d = "pitch_d"
+square_w = "square_w"
+compact_f = "compact_f"
+compact_a = "compact_a"
+eccentricity_max = "eccentricity_max"
+ball_rows = "ball_rows"
+perpendicularity_max = "perpendicularity_max"
+dynamic_n = "dynamic_n"
+static_n = "static_n"
+static_moment_nm = "static_moment_nm"
+round_mass_g = "round_mass_g"
+square_mass_g = "square_mass_g"
+compact_mass_g = "compact_mass_g"
+[table.header_x]
+outer_d = [646, 650]
+length = [716, 720]
+flange_h = [747, 751]
+flange_t = [760, 764]
+mounting_d = [773, 776]
+counterbore_d = [786, 789]
+counterbore_depth = [799, 803]
+pitch_d = [814, 818]
+square_w = [830, 834]
+compact_f = [845, 849]
+compact_a = [861, 865]
+eccentricity_max = [881, 885]
+ball_rows = [910, 914]
+perpendicularity_max = [933, 937]
+dynamic_n = [969, 973]
+static_n = [992, 996]
+static_moment_nm = [1014, 1018]
+round_mass_g = [1040, 1044]
+square_mass_g = [1066, 1070]
+compact_mass_g = [1088, 1092]
+[table.header_bands]
+"No" = [289.5, 290.5]
+"Surface" = [286.5, 287.5]
+"±0.3" = [221.6, 222.6]
+"@outer_d" = [269.3, 269.9]
+"@length" = [269.3, 269.9]
+"@flange_h" = [269.3, 269.9]
+"@flange_t" = [265.9, 266.5]
+"@mounting_d" = [265.9, 266.5]
+"@counterbore_d" = [265.9, 266.5]
+"@counterbore_depth" = [265.9, 266.5]
+"@pitch_d" = [269.3, 269.9]
+"@square_w" = [269.3, 269.9]
+"@compact_f" = [269.3, 269.9]
+"@compact_a" = [269.3, 269.9]
+"@eccentricity_max" = [262.5, 263.1]
+"@ball_rows" = [242.1, 242.7]
+"@perpendicularity_max" = [262.5, 263.1]
+"@dynamic_n" = [269.3, 269.9]
+"@static_n" = [269.3, 269.9]
+"@static_moment_nm" = [269.3, 269.9]
+"@round_mass_g" = [269.3, 269.9]
+"@square_mass_g" = [269.3, 269.9]
+"@compact_mass_g" = [269.3, 269.9]
+[table.rules.flange_t]
+[table.rules.mounting_d]
+[table.rules.counterbore_d]
+[table.rules.counterbore_depth]
+[table.rules.eccentricity_max]
+[table.rules.ball_rows]
+[table.rules.perpendicularity_max]
+[table.rules.compact_f]
+empty_dash = "Š"
+
+[[unchecked]]
+csv = "data/single_sizes.csv"
+column = "key"
+reason = "the printed dr: the row key of this comparison"
+
+[[unchecked]]
+csv = "data/single_sizes.csv"
+column = "shaft_d"
+reason = "the printed dr: the row key of this comparison"
+
+[[unchecked]]
+csv = "data/single_sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/single_sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/single_sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/single_sizes.csv"
+column = "shaft_d_minus"
+reason = "two-line limit cells over several rows, between row shading paths; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/single_sizes.csv"
+column = "outer_d_minus"
+reason = "two-line limit cells over several rows, between row shading paths; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/single_sizes.csv"
+column = "outer_d_minus_treated"
+reason = "two-line limit cells over several rows, between row shading paths; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/single_sizes.csv"
+column = "length_tolerance"
+reason = "two-line limit cells over several rows, between row shading paths; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/double_sizes.csv"
+column = "key"
+reason = "the printed dr: the row key of this comparison"
+
+[[unchecked]]
+csv = "data/double_sizes.csv"
+column = "shaft_d"
+reason = "the printed dr: the row key of this comparison"
+
+[[unchecked]]
+csv = "data/double_sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/double_sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/double_sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/double_sizes.csv"
+column = "shaft_d_minus"
+reason = "two-line limit cells over several rows, between row shading paths; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/double_sizes.csv"
+column = "outer_d_minus"
+reason = "two-line limit cells over several rows, between row shading paths; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/double_sizes.csv"
+column = "outer_d_minus_treated"
+reason = "two-line limit cells over several rows, between row shading paths; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/double_sizes.csv"
+column = "length_tolerance"
+reason = "two-line limit cells over several rows, between row shading paths; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "shape"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "style"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "printed"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "citation"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness_hrc_min"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "treated"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "balls"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "retainer"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "seal"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "ambient_max_c"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "the type tables above the drawings and p.374, not a size table; pinned in tests/test_misumi_lhrk.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "a drawing label, not a table cell"

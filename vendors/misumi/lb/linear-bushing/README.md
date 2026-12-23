@@ -105,6 +105,8 @@ pages 392–403, with a source and printed page per type. Long-pilot long types
 and housed bushings remain outside the implemented geometry. Both readers
 recognize these names and refuse them as "valid type, not modeled". This
 recognition does not validate a shaft size or ordering option.
+The compact and long flanged types of pp.380-381 are not on that list:
+`misumi.lhrk.flanged-bushing` reads them.
 The wide blocks `LHBBW`, `LHBBWF`, `SLHBBW`, `SLHBBWF`, `LHBBS` and `LHBBL` are not on that list: `misumi.lhbb.bushing-block` reads them. Sources cite the
 original US PDF filenames, including the `_001` suffix where supplied.
 

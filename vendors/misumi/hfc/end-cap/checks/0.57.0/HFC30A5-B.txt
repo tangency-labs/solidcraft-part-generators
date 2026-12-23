@@ -1,0 +1,24 @@
+== HFC30A5-B
+PASS      one closed cap body                                          spec         1  got          1           [S1 2019 US p.2721]
+PASS      outer face at z = 0                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.2721]
+PASS      plate thickness                                              spec         3  got     3.0000  +-0.005  [S1 2019 US p.2721] outer face to the face the pins stand on
+PASS      lower side at -0 from the origin                             spec        -0  got    -0.0000  +-0.005  [S1 2019 US p.2721]
+PASS      right side at 10 from the origin                             spec        10  got    10.0000  +-0.005  [S1 2019 US p.2721]
+GAP       side facing -30 degrees at 5 from the origin                 spec         5  got     5.0000           [S1 2019 US p.2721] DECLARED GAP: worked out from the reference height; never checked
+GAP       side facing 60 degrees at 18.66 from the origin              spec     18.66  got    18.6603           [S1 2019 US p.2721] DECLARED GAP: worked out from the reference height; never checked
+GAP       side facing 150 degrees at 15 from the origin                spec        15  got    15.0000           [S1 2019 US p.2721] DECLARED GAP: worked out from the reference height; never checked
+PASS      left side at 10 from the origin                              spec        10  got    10.0000  +-0.005  [S1 2019 US p.2721]
+PASS      slanted arm width                                            spec        20  got    20.0000  +-0.005  [S1 2019 US p.2721]
+PASS      end face of the slanted arm, 30 degrees from the lower side  spec         1  got          1           [S1 2019 US p.2721]
+PASS      side faces that are not a side of the outline                spec         0  got          0           [S1 2019 US p.2721]
+PASS      corner rounds                                                spec         4  got          4           [S1 2019 US p.2721]
+PASS      R1 lower left corner                                         spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 lower right corner                                        spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 top right corner                                          spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 top left corner                                           spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+GAP       (23.29) height of the angled cap                             spec     23.29  got    23.2943           [S1 2019 US p.2721] DECLARED GAP: a reference dimension in parentheses; never checked
+PASS      press-in pins 8 above the plate                              spec         2  got          2           [S1 2019 US p.2721]
+PASS      press-in pins 7 above the plate                              spec         1  got          1           [S1 2019 US p.2721]
+GAP       press-in pin shape, diameter and place                       spec not printed  got          -           [S1 2019 US p.2721] appearance, approximate; never checked
+GAP       fit on HFS30A5-20, polyamide, color Black                    spec   printed  got          -           [S1 2019 US p.2721] not geometry; never checked
+16/16 passed, 6 declared gaps (GAP rows: shown, not counted)

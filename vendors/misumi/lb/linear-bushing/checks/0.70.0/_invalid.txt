@@ -1,0 +1,277 @@
+LMU7	`LMU7` is not a MISUMI US compact straight linear bushings ordering code
+SLMU50	not sold on MISUMI US (2019 US catalog): size not in type table
+LMU12-STEP	`LMU12-STEP` is not a MISUMI US compact straight linear bushings ordering code
+E-LB6TUU	not sold on MISUMI US (2019 US catalog)
+E-LB20TUU	not sold on MISUMI US (2019 US catalog)
+E-LB12DUU	not sold on MISUMI US (2019 US catalog)
+E-LB30DMUU	not sold on MISUMI US (2019 US catalog)
+E-LBF20LUU	not sold on MISUMI US (2019 US catalog)
+E-LBFZ10UU	not sold on MISUMI US (2019 US catalog)
+E-LBFM50UU	not sold on MISUMI US (2019 US catalog)
+E-LBK16LUU	not sold on MISUMI US (2019 US catalog)
+E-LBKZ6UU	not sold on MISUMI US (2019 US catalog)
+E-LBKM35LUU	not sold on MISUMI US (2019 US catalog)
+E-LBF25DUU	not sold on MISUMI US (2019 US catalog)
+E-LBF20DUU	not sold on MISUMI US (2019 US catalog)
+E-LBK12DMUU	not sold on MISUMI US (2019 US catalog)
+E-LB25TUU	not sold on MISUMI US (2019 US catalog)
+E-LB10UU	not sold on MISUMI US (2019 US catalog)
+E-LBFZ40UU	not sold on MISUMI US (2019 US catalog)
+E-LBF10TUU	not sold on MISUMI US (2019 US catalog)
+E-LBFM20DUU	not sold on MISUMI US (2019 US catalog)
+E-LBK35DUU	not sold on MISUMI US (2019 US catalog)
+E-LBH5UU	not sold on MISUMI US (2019 US catalog)
+E-LBH10LUU	not sold on MISUMI US (2019 US catalog)
+E-LBHZ20UU	not sold on MISUMI US (2019 US catalog)
+E-LBHM50LUU	not sold on MISUMI US (2019 US catalog)
+E-LBH16DUU	not sold on MISUMI US (2019 US catalog)
+E-LBH30DMUU	not sold on MISUMI US (2019 US catalog)
+E-LBFP20LUU	not sold on MISUMI US (2019 US catalog)
+E-LBFPM10UU	not sold on MISUMI US (2019 US catalog)
+E-LBFP30DMUU	not sold on MISUMI US (2019 US catalog)
+E-LBKP6UU	not sold on MISUMI US (2019 US catalog)
+E-LBKPM40LUU	not sold on MISUMI US (2019 US catalog)
+E-LBKP12DMUU	not sold on MISUMI US (2019 US catalog)
+E-LBHP16LUU	not sold on MISUMI US (2019 US catalog)
+E-LBHPM8UU	not sold on MISUMI US (2019 US catalog)
+E-LBHP25DMUU	not sold on MISUMI US (2019 US catalog)
+E-LBFC20LUU	not sold on MISUMI US (2019 US catalog)
+E-LBFCM40LUU	not sold on MISUMI US (2019 US catalog)
+E-LBFC30DMUU	not sold on MISUMI US (2019 US catalog)
+E-LBKC12LUU	not sold on MISUMI US (2019 US catalog)
+E-LBKCM16LUU	not sold on MISUMI US (2019 US catalog)
+E-LBKC25DMUU	not sold on MISUMI US (2019 US catalog)
+E-LBHC10LUU	not sold on MISUMI US (2019 US catalog)
+E-LBHCM40LUU	not sold on MISUMI US (2019 US catalog)
+E-LBHC6DMUU	not sold on MISUMI US (2019 US catalog)
+E-LBH5LUU	not sold on MISUMI US (2019 US catalog)
+E-LBHM5UU	not sold on MISUMI US (2019 US catalog)
+E-LBHZ35UU	not sold on MISUMI US (2019 US catalog)
+E-LBH13DUU	not sold on MISUMI US (2019 US catalog)
+E-LBHM20DUU	not sold on MISUMI US (2019 US catalog)
+E-LBH20TUU	not sold on MISUMI US (2019 US catalog)
+E-LBFP35UU	not sold on MISUMI US (2019 US catalog)
+E-LBFPM20DMUU	not sold on MISUMI US (2019 US catalog)
+E-LBKP20DUU	not sold on MISUMI US (2019 US catalog)
+E-LBFC20UU	not sold on MISUMI US (2019 US catalog)
+E-LBKCM20DMUU	not sold on MISUMI US (2019 US catalog)
+E-LBHC50LUU	not sold on MISUMI US (2019 US catalog)
+E-LBHS20UU	not sold on MISUMI US (2019 US catalog)
+E-LBFP13LUU	not sold on MISUMI US (2019 US catalog)
+LHCKW12	valid type, not modeled
+LHCKWM12	valid type, not modeled
+LHFC12	valid type, not modeled
+LHFC-N12	valid type, not modeled
+LHFCD12	valid type, not modeled
+LHFCF12	valid type, not modeled
+LHFCM12	valid type, not modeled
+LHFCMF12	valid type, not modeled
+LHFCR12	valid type, not modeled
+LHFR-N12	valid type, not modeled
+LHFRD12	valid type, not modeled
+LHFRDM12	valid type, not modeled
+LHFRF12	valid type, not modeled
+LHFRM12	valid type, not modeled
+LHFRR12	valid type, not modeled
+LHICD12	valid type, not modeled
+LHICK12	valid type, not modeled
+LHICKW12	valid type, not modeled
+LHICW12	valid type, not modeled
+LHICWF12	valid type, not modeled
+LHICWM12	valid type, not modeled
+LHICWMF12	valid type, not modeled
+LHIFC12	valid type, not modeled
+LHIFCF12	valid type, not modeled
+LHIFCM12	valid type, not modeled
+LHIFCMF12	valid type, not modeled
+LHIFR12	valid type, not modeled
+LHIFRF12	valid type, not modeled
+LHIFRM12	valid type, not modeled
+LHIFRMF12	valid type, not modeled
+LHIFS12	valid type, not modeled
+LHIFSF12	valid type, not modeled
+LHIFSM12	valid type, not modeled
+LHIFSMF12	valid type, not modeled
+LHIRD12	valid type, not modeled
+LHIRK12	valid type, not modeled
+LHIRKW12	valid type, not modeled
+LHIRW12	valid type, not modeled
+LHIRWF12	valid type, not modeled
+LHIRWM12	valid type, not modeled
+LHIRWMF12	valid type, not modeled
+LHISD12	valid type, not modeled
+LHISK12	valid type, not modeled
+LHISKW12	valid type, not modeled
+LHISW12	valid type, not modeled
+LHISWF12	valid type, not modeled
+LHISWM12	valid type, not modeled
+LHISWMF12	valid type, not modeled
+LHITC12	valid type, not modeled
+LHITR12	valid type, not modeled
+LHITS12	valid type, not modeled
+LHKCL12	valid type, not modeled
+LHKCNL12	valid type, not modeled
+LHKICL12	valid type, not modeled
+LHKICNL12	valid type, not modeled
+LHKIRL12	valid type, not modeled
+LHKIRLF12	valid type, not modeled
+LHKIRNL12	valid type, not modeled
+LHKIRNLF12	valid type, not modeled
+LHKISL12	valid type, not modeled
+LHKISLF12	valid type, not modeled
+LHKISNL12	valid type, not modeled
+LHKISNLF12	valid type, not modeled
+LHKRL12	valid type, not modeled
+LHKRLF12	valid type, not modeled
+LHKRNL12	valid type, not modeled
+LHKRNLF12	valid type, not modeled
+LHKSL12	valid type, not modeled
+LHKSLF12	valid type, not modeled
+LHKSNL12	valid type, not modeled
+LHKSNLF12	valid type, not modeled
+LHMCD12	valid type, not modeled
+LHMCKW12	valid type, not modeled
+LHMCW12	valid type, not modeled
+LHMCWF12	valid type, not modeled
+LHMCWM12	valid type, not modeled
+LHMCWMF12	valid type, not modeled
+LHMRD12	valid type, not modeled
+LHMRKW12	valid type, not modeled
+LHMRW12	valid type, not modeled
+LHMRWF12	valid type, not modeled
+LHMRWM12	valid type, not modeled
+LHMRWMF12	valid type, not modeled
+LHMSD12	valid type, not modeled
+LHMSKW12	valid type, not modeled
+LHMSW12	valid type, not modeled
+LHMSWF12	valid type, not modeled
+LHMSWM12	valid type, not modeled
+LHMSWMF12	valid type, not modeled
+LHQCW12	valid type, not modeled
+LHQRW12	valid type, not modeled
+LHRKW12	valid type, not modeled
+LHRKWM12	valid type, not modeled
+LHSKW12	valid type, not modeled
+LHSKWM12	valid type, not modeled
+LHTC12	valid type, not modeled
+LHTCF12	valid type, not modeled
+LHTR12	valid type, not modeled
+LHTRF12	valid type, not modeled
+LHTS12	valid type, not modeled
+LHTSF12	valid type, not modeled
+LHZC12	valid type, not modeled
+LHZR12	valid type, not modeled
+LHZS12	valid type, not modeled
+LMUD12	valid type, not modeled
+LMUDM12	valid type, not modeled
+SLHFC12	valid type, not modeled
+SLHFCS12	valid type, not modeled
+SLHFRS12	valid type, not modeled
+SLHICW12	valid type, not modeled
+SLHICWS12	valid type, not modeled
+SLHIFC12	valid type, not modeled
+SLHIFCS12	valid type, not modeled
+SLHIFR12	valid type, not modeled
+SLHIFRS12	valid type, not modeled
+SLHIFS12	valid type, not modeled
+SLHIFSS12	valid type, not modeled
+SLHIRW12	valid type, not modeled
+SLHIRWS12	valid type, not modeled
+SLHISW12	valid type, not modeled
+SLHISWS12	valid type, not modeled
+SLHKIRLFS12	valid type, not modeled
+SLHKISLFS12	valid type, not modeled
+SLHKRLFS12	valid type, not modeled
+SLHKSLFS12	valid type, not modeled
+SLHMCW12	valid type, not modeled
+SLHMCWS12	valid type, not modeled
+SLHMRW12	valid type, not modeled
+SLHMRWS12	valid type, not modeled
+SLHMSW12	valid type, not modeled
+SLHMSWS12	valid type, not modeled
+LMU-N35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUF-N35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUF35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUW-N35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUWF35	not sold on MISUMI US (2019 US catalog): size not in type table
+SLMUS35	not sold on MISUMI US (2019 US catalog): size not in type table
+SLMUWS35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUMF35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUWMF50	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUM12-TAP	`LMUM12-TAP` is not a MISUMI US compact straight linear bushings ordering code
+LMUR35	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUWR50	not sold on MISUMI US (2019 US catalog): size not in type table
+LMUR12-TAP	`LMUR12-TAP` is not a MISUMI US compact straight linear bushings ordering code
+LMUWR3	ordering rule: page 374 black chrome double shaft sizes are 5–30 mm
+LMUWR4	ordering rule: page 374 black chrome double shaft sizes are 5–30 mm
+LHKMCL12	valid type, not modeled
+LHKMCNL12	valid type, not modeled
+LHKMRL12	valid type, not modeled
+LHKMRLF12	valid type, not modeled
+LHKMRNL12	valid type, not modeled
+LHKMRNLF12	valid type, not modeled
+LHKMSL12	valid type, not modeled
+LHKMSLF12	valid type, not modeled
+LHKMSNL12	valid type, not modeled
+LHKMSNLF12	valid type, not modeled
+SLHKMRLFS12	valid type, not modeled
+SLHKMSLFS12	valid type, not modeled
+LHSS12	valid type, not modeled
+LHSSF12	valid type, not modeled
+LHSSK12	valid type, not modeled
+SLHSS12	valid type, not modeled
+SLHSSF12	valid type, not modeled
+LHSSKW12	valid type, not modeled
+LHSSW12	valid type, not modeled
+LHSSWF12	valid type, not modeled
+SLHSSW12	valid type, not modeled
+SLHSSWF12	valid type, not modeled
+LHSSD12	valid type, not modeled
+LHSSL12	valid type, not modeled
+LHSSS12	valid type, not modeled
+LHGS12	valid type, not modeled
+LHGW12	valid type, not modeled
+LHSSLN12	valid type, not modeled
+LHSSN12	valid type, not modeled
+LHSSWN12	valid type, not modeled
+LHBBLN12	valid type, not modeled
+LHBBN12	valid type, not modeled
+LHBBWN12	valid type, not modeled
+LHBB12	valid type, not modeled
+LHBBD12	valid type, not modeled
+LHBBF12	valid type, not modeled
+SLHBB12	valid type, not modeled
+SLHBBF12	valid type, not modeled
+LHSLC12	valid type, not modeled
+LHSLWC12	valid type, not modeled
+LHSSC12	valid type, not modeled
+LHSSWC12	valid type, not modeled
+LHBBC12	valid type, not modeled
+LHBBWC12	valid type, not modeled
+LHBLC12	valid type, not modeled
+LHBLWC12	valid type, not modeled
+LHRC12	valid type, not modeled
+LHRCM12	valid type, not modeled
+LHRCW12	valid type, not modeled
+LHRCWM12	valid type, not modeled
+LHRLC12	valid type, not modeled
+LHRLCM12	valid type, not modeled
+LHRLCW12	valid type, not modeled
+LHRLCWM12	valid type, not modeled
+LMUT7	ordering rule: short shaft sizes are 6, 8, 10, 12, 13, 16 and 20 mm
+SLMUT25	`SLMUT25` is not a MISUMI US compact straight linear bushings ordering code
+LMUT12-TAP	`LMUT12-TAP` is not a MISUMI US compact straight linear bushings ordering code
+LMK7	ordering rule: compact shaft sizes are 6, 8, 10, 12 and 16 mm
+LMKW20	`LMKW20` is not a MISUMI US compact straight linear bushings ordering code
+LHFR7	ordering rule: shaft size must appear in the page 379 single flange table
+LHFR12-TAP	`LHFR12-TAP` is not a MISUMI US compact straight linear bushings ordering code
+LHFS-N12	valid type, not modeled
+LHFSD12	valid type, not modeled
+LHFSDM12	valid type, not modeled
+LHFSF12	valid type, not modeled
+LHFSM12	valid type, not modeled
+LHFSMF12	valid type, not modeled
+LHFSR12	valid type, not modeled
+SLHFSS12	valid type, not modeled
+LMUT60	`LMUT60` is not a MISUMI US compact straight linear bushings ordering code
+LMUT6-N	`LMUT6-N` is not a MISUMI US compact straight linear bushings ordering code

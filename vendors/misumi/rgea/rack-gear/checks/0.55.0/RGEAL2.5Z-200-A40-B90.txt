@@ -1,0 +1,22 @@
+== RGEAL2.5Z-200-A40-B90
+PASS      one closed rack body                                                spec         1  got          1           [S1506 2019 US p.1506]
+PASS      datum end at x = 0, front face at y = 0, bottom at z = 0            spec         0  got     0.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      L overall length                                                    spec       200  got   200.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      W width                                                             spec        25  got    25.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      H height to the tips                                                spec        30  got    30.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      P pitch (module x pi against the printed P)                         spec     7.854  got     7.8540  +-0.001  [S1506 2019 US p.1506]
+PASS      tip lands on the front face                                         spec        26  got         26           [S1506 2019 US p.1506] first crest P/2 from the datum end
+PASS      tip land ends from x = 0                                            spec         0  got     0.0000  +-0.0001 [S1506 2019 US p.1506] crests at P/2 + i x P; tooth thickness P/2 on the pitch line
+PASS      tooth flanks on the front face                                      spec       yes  got        yes           [S1506 2019 US p.1506] 51 flanks
+PASS      flank angle from upright: 20 deg pressure angle                     spec         0  got     0.0000  +-0.001  [S1506 2019 US p.1506]
+PASS      flanks cross the pitch line h a quarter pitch from each gap center  spec         0  got     0.0000  +-0.0001 [S1506 2019 US p.1506]
+GAP       tooth depth below the pitch line and root shape                     spec not printed  got          -           [S1506 2019 US p.1506] standard tooth form (1.25 x module), not printed; never checked
+PASS      tapped holes                                                        spec         0  got          0           [S1506 2019 US p.1506]
+PASS      cylinder faces along X (one per hole and diameter)                  spec         0  got          0           [S1506 2019 US p.1506]
+PASS      cylinder faces along Y (one per hole and diameter)                  spec         4  got          4           [S1506 2019 US p.1506]
+PASS      cylinder faces along Z (one per hole and diameter)                  spec         0  got          0           [S1506 2019 US p.1506]
+PASS      counterbore hole 1: d1 from the floor to the back face              spec [6.5, 25.0]  got [6.5, 25.0]           [S1506 2019 US p.1506] x = 40, z = h/2
+PASS      counterbore hole 1: d2 from the front face, Z1 deep                 spec [0.0, 6.5]  got [0.0, 6.5]           [S1506 2019 US p.1506]
+PASS      counterbore hole 2: d1 from the floor to the back face              spec [6.5, 25.0]  got [6.5, 25.0]           [S1506 2019 US p.1506] x = 130, z = h/2
+PASS      counterbore hole 2: d2 from the front face, Z1 deep                 spec [0.0, 6.5]  got [0.0, 6.5]           [S1506 2019 US p.1506]
+19/19 passed, 1 declared gap (GAP rows: shown, not counted)

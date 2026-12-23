@@ -1,0 +1,26 @@
+== LRGEA1.0HT-980-K6-B150
+PASS      one closed rack body                                                   spec         1  got          1           [S1506 2019 US p.1506]
+PASS      datum end at x = 0, front face at y = 0, bottom at z = 0               spec         0  got     0.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      L overall length                                                       spec       980  got   980.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      W width                                                                spec        10  got    10.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      H height to the tips                                                   spec        12  got    12.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      P pitch (module x pi against the printed P)                            spec     3.142  got     3.1416  +-0.001  [S1506 2019 US p.1506]
+PASS      tip lands on the front face                                            spec       312  got        312           [S1506 2019 US p.1506] first crest P/2 from the datum end
+PASS      tip land ends from x = 0                                               spec         0  got     0.0000  +-0.0001 [S1506 2019 US p.1506] crests at P/2 + i x P; tooth thickness P/2 on the pitch line
+PASS      tooth flanks on the front face                                         spec       yes  got        yes           [S1506 2019 US p.1506] 624 flanks
+PASS      flank angle from upright: 20 deg pressure angle                        spec         0  got     0.0000  +-0.001  [S1506 2019 US p.1506]
+PASS      flanks cross the pitch line h a quarter pitch from each gap center     spec         0  got     0.0000  +-0.0001 [S1506 2019 US p.1506]
+GAP       tooth depth below the pitch line and root shape                        spec not printed  got          -           [S1506 2019 US p.1506] standard tooth form (1.25 x module), not printed; never checked
+PASS      tapped holes                                                           spec         0  got          0           [S1506 2019 US p.1506]
+GAP       tap drills, and the position of bottom and end holes across the width  spec not printed  got          -           [S1506 2019 US p.1506] appearance; never checked
+PASS      bottom hole 1: position and depth M x 1.5 (plain hole)                 spec [0.0, 4.5]  got [0.0, 4.5]           [S1506 2019 US p.1506] x = 115
+PASS      bottom hole 2: position and depth M x 1.5 (plain hole)                 spec [0.0, 4.5]  got [0.0, 4.5]           [S1506 2019 US p.1506] x = 265
+PASS      bottom hole 3: position and depth M x 1.5 (plain hole)                 spec [0.0, 4.5]  got [0.0, 4.5]           [S1506 2019 US p.1506] x = 415
+PASS      bottom hole 4: position and depth M x 1.5 (plain hole)                 spec [0.0, 4.5]  got [0.0, 4.5]           [S1506 2019 US p.1506] x = 565
+PASS      bottom hole 5: position and depth M x 1.5 (plain hole)                 spec [0.0, 4.5]  got [0.0, 4.5]           [S1506 2019 US p.1506] x = 715
+PASS      bottom hole 6: position and depth M x 1.5 (plain hole)                 spec [0.0, 4.5]  got [0.0, 4.5]           [S1506 2019 US p.1506] x = 865
+GAP       thread M3 of the 6 mounting holes                                      spec        M3  got          -           [S1506 2019 US p.1506] named in the description; no thread feature
+PASS      cylinder faces along X (one per hole and diameter)                     spec         0  got          0           [S1506 2019 US p.1506]
+PASS      cylinder faces along Y (one per hole and diameter)                     spec         0  got          0           [S1506 2019 US p.1506]
+PASS      cylinder faces along Z (one per hole and diameter)                     spec         6  got          6           [S1506 2019 US p.1506]
+21/21 passed, 3 declared gaps (GAP rows: shown, not counted)

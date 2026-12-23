@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "ca6120ee63ad130801427c85ff07808ceb032754"
+sources_hash = "sha256:a3eae4cfe6ce128766e9c892570914596dc4fca6f57dfb6356400a2009581476"
+method = "Rendered page 322/323 (the cited PDF) and enlarged the four drawings and four tables. Wrote down the faces of every letter, the side of every one-sided feature, every hole and the whole of each table from the images before opening data/, recipes, readers or checker. Then by script: 672 cells of data/ and the reader tables against that reading, and every type and D at every listed H and at HC next to both ends (818 codes) through both code readers and the recipe rows to the parameter values (10520 values, none different), with the checker run on calculated faces. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.322 standard: H from the bottom face to the bore axis, H1 bottom to top, H2 bottom to the axes of the two plain holes d (through T, no counterbore), L1 between those axes, centered on the bore, L width, T thickness. The set screw goes from the top face down into the bore on the middle of L and T. All 12 rows, every listed H and every blank cell, set screw 4 up to D 16 and 6 above."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.322 with slit: slit of width C from the bore up to the top face, centered. Screw across it at E above the bore axis, on the middle of T; d2 and d1 x l from the right face, thread M from the slit face to the left, with its printed depth. All 12 rows, H 20 up to D 13."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.323 side slit: slit of height C from the bore to the right face, centered on the bore axis. Upright screw at E right of the bore axis, on the center line of the right mounting hole (E = L1/2 in every row); counterbore in the top face, thread M below the slit. All 12 rows, H 30 to 50 at D 18 and 20."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.323 split: parted level at the bore axis with a gap C. Two upright screws on the same center lines as the mounting holes, L1 apart, counterbored from the top face and threaded below the gap. All 12 rows. Bore D +0.1/0."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "pp.322 and 323: T 16 (15) and 22 (20), the values in parentheses named for SHYA, SHUA and SHZA by the note under each table; T 12 has one value."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "pp.322 and 323: the 14 types, materials, finishes (none printed for the stainless types) and accessories, merged cells followed. SHQ prints only B and M; none of the four type tables prints SHQS, SHQA, SHYK, SHUK or SHZK."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Part Number Example and Alterations on both pages: type, D, -H or -HC; 0.1 mm steps; H min < HC < H max, strict at both ends."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.2409 was not opened again in this review. The pitches 0.7, 1 and 1.25 are the ISO coarse pitches of M4, M6 and M8 and the drill sizes follow from them. The set screw's bare 4 and 6 are read as M4 and M6, as the column is headed Set Screw M. Drills are never counted as verified."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Vector strokes of the drawings: 2.12 past a 10.56 point thread (with slit), 1.84 past 9.22 (side slit and split), and the printed lengths in the drill's direction. The smallest scaling rounded down agrees in all rows; adding the thread depth and the bore D of the side views to the lengths changes none."

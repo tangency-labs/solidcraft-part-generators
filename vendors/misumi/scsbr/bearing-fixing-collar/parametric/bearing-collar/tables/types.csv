@@ -1,0 +1,9 @@
+key,shoulder,material,surface,thread_lock
+SCSBR,short,1045 carbon steel or equivalent,black oxide,yes
+SCSBS,long,1045 carbon steel or equivalent,black oxide,yes
+PSCSBR,short,1045 carbon steel or equivalent,electroless nickel plating,yes
+PSCSBS,long,1045 carbon steel or equivalent,electroless nickel plating,yes
+SSCSBR,short,304 stainless steel or equivalent,none,yes
+SSCSBS,long,304 stainless steel or equivalent,none,yes
+SCSRAW,short,2000 series aluminum alloy,clear anodize,no
+SCSSAW,long,2000 series aluminum alloy,clear anodize,no

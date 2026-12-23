@@ -1,0 +1,19 @@
+== RGEAMR2.0-500-N
+PASS      one closed rack body                                                spec         1  got          1           [S1504 2019 US p.1505]
+PASS      datum end at x = 0, front face at y = 0, bottom at z = 0            spec         0  got     0.0000  +-1e-05  [S1504 2019 US p.1505]
+PASS      L overall length                                                    spec       505  got   505.0000  +-1e-05  [S1504 2019 US p.1505]
+PASS      W width                                                             spec        20  got    20.0000  +-1e-05  [S1504 2019 US p.1505]
+PASS      H height to the tips                                                spec        25  got    25.0000  +-1e-05  [S1504 2019 US p.1505]
+PASS      P pitch (module x pi against the printed P)                         spec     6.283  got     6.2832  +-0.001  [S1504 2019 US p.1505]
+PASS      tip lands on the front face                                         spec        81  got         81           [S1504 2019 US p.1505] first crest P/2 from the datum end
+PASS      tip land ends from x = 0                                            spec         0  got     0.0000  +-0.0001 [S1504 2019 US p.1505] crests at P/2 + i x P; tooth thickness P/2 on the pitch line
+GAP       printed number of effective teeth and the far end                   spec        79  got    80.0000           [S1504 2019 US p.1505] DECLARED GAP: the economy type prints no tooth position
+PASS      tooth flanks on the front face                                      spec       yes  got        yes           [S1504 2019 US p.1505] 161 flanks
+PASS      flank angle from upright: 20 deg pressure angle                     spec         0  got     0.0000  +-0.001  [S1504 2019 US p.1505]
+PASS      flanks cross the pitch line h a quarter pitch from each gap center  spec         0  got     0.0000  +-0.0001 [S1504 2019 US p.1505]
+GAP       tooth depth below the pitch line and root shape                     spec not printed  got          -           [S1504 2019 US p.1505] standard tooth form (1.25 x module), not printed; never checked
+PASS      tapped holes                                                        spec         0  got          0           [S1504 2019 US p.1505]
+PASS      cylinder faces along X (one per hole and diameter)                  spec         0  got          0           [S1504 2019 US p.1505]
+PASS      cylinder faces along Y (one per hole and diameter)                  spec         0  got          0           [S1504 2019 US p.1505]
+PASS      cylinder faces along Z (one per hole and diameter)                  spec         0  got          0           [S1504 2019 US p.1505]
+15/15 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,39 @@
+id = "misumi.scsbr.bearing-fixing-collar"
+name = "MISUMI shaft collars for bearing fixing, set screw type"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SCSBS20-24"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft collar", "Bearing fixing collar", "SCSBR", "SCSBS", "SCSRAW", "SCSSAW"]
+keywords = ["shaft collar", "bearing collar", "bearing retainer", "shoulder collar", "set collar", "set screw collar"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "bearing-collar"
+generator  = "bearing-collar"
+pattern    = '^(?P<type>(?:SCSB|PSCSB|SSCSB)[RS]|SCS[RS]AW)(?P<size>\d{1,2})-(?P<ds>\d{1,2})(?:-(?P<lock>YC))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", ds_code = "{ds}", lock = "{lock}" }
+examples          = ["SCSBS12-18", "SCSRAW4-7", "SCSBS20-23-YC"]
+negative_examples = ["SCSBS12", "SCS12-18"]
+
+[inputs]
+part_type = { choices = ["SCSBR", "SCSBS", "PSCSBR", "PSCSBS", "SSCSBR", "SSCSBS", "SCSRAW", "SCSSAW"] }
+
+[guarantee]
+not_guaranteed = [
+  "The bore is drawn at D + 0.03, the middle of the printed limits +0.01 to +0.05. D1, Ds, b and B are drawn at their nominal values; their tolerances are not modeled.",
+  "The drawings show a small chamfer on the outer edge of the shoulder with no size. It is not modeled: the edge is sharp.",
+  "The 90 degrees between the two set screws is as the front view draws it; no number is printed and it is never checked.",
+  "Appearance, approximate: the threads M are cosmetic on a bore at the usual tap drill (M3 2.5, M4 3.3, M5 4.2, M6 5, M8 6.8, M10 8.5), which is not printed.",
+  "The set screws listed as accessories, and the thread locking coating of YC, are not modeled.",
+  "Surface roughness, squareness, material and surface treatment are stated as printed and are never checked. The catalog prints no weight, so there is no mass check.",
+]

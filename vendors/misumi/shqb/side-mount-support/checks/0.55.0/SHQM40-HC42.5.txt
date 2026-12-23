@@ -1,0 +1,31 @@
+== SHQM40-HC42.5
+PASS      closed bodies                                     spec Shaft support  got Shaft support           [S1 2019 US p.322]
+PASS      T back face at x = 0                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.322]
+PASS      T front face                                      spec        22  got    22.0000  +-0.005  [S1 2019 US p.322]
+PASS      L left side                                       spec       -25  got   -25.0000  +-0.005  [S1 2019 US p.322]
+PASS      L right side                                      spec        25  got    25.0000  +-0.005  [S1 2019 US p.322]
+PASS      bottom face at z = 0                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.322]
+PASS      H1 bottom face to the top face                    spec      72.5  got    72.5000  +-0.005  [S1 2019 US p.322] H + 30
+PASS      D shaft bore                                      spec        40  got    40.0000  +-0.005  [S1 2019 US p.322]
+PASS      H bottom face to the bore axis                    spec      42.5  got    42.5000  +-0.005  [S1 2019 US p.322]
+PASS      bore axis on the middle of L                      spec         0  got    -0.0000  +-0.005  [S1 2019 US p.322]
+PASS      mounting holes                                    spec         2  got          2           [S1 2019 US p.322]
+PASS      left mounting hole: L1 / 2 from the bore axis     spec       -16  got   -16.0000  +-0.005  [S1 2019 US p.322]
+PASS      left mounting hole: H2 above the bottom face      spec        10  got    10.0000  +-0.005  [S1 2019 US p.322]
+PASS      left mounting hole: d                             spec         9  got     9.0000  +-0.005  [S1 2019 US p.322]
+PASS      right mounting hole: L1 / 2 from the bore axis    spec        16  got    16.0000  +-0.005  [S1 2019 US p.322]
+PASS      right mounting hole: H2 above the bottom face     spec        10  got    10.0000  +-0.005  [S1 2019 US p.322]
+PASS      right mounting hole: d                            spec         9  got     9.0000  +-0.005  [S1 2019 US p.322]
+PASS      set screw hole on the middle of L and T, along Z  spec       yes  got        yes           [S1 2019 US p.322]
+PASS      set screw thread M                                spec        M6  got         M6           [S1 2019 US p.322]
+PASS      set screw thread opens at the top face            spec      72.5  got    72.5000  +-0.01   [S1 2019 US p.322]
+PASS      set screw thread runs down to the bore            spec        10  got    10.0000  +-0.01   [S1 2019 US p.322] H1 - H - D/2
+PASS      threads in all                                    spec         1  got          1           [S1 2019 US p.322]
+GAP       set screw tap drill diameter                      spec not printed  got          -           [S1 2019 US p.322] appearance, approximate; never checked
+PASS      Shaft support: volume                             spec 4.911e+04  got 49107.7076  +-0.491077 [S1 2019 US p.322] derived from the printed letters and the drilled holes as measured: no other material or cut
+GAP       D tolerance                                       spec        H7  got          -           [S1 2019 US p.322] DECLARED GAP: printed, stated or left out, not modeled
+GAP       surface roughness                                 spec 1.6 / 6.3 / 25  got          -           [S1 2019 US p.322] DECLARED GAP: printed, stated or left out, not modeled
+GAP       material                                          spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.322] DECLARED GAP: printed, stated or left out, not modeled
+GAP       surface treatment                                 spec electroless nickel plating  got          -           [S1 2019 US p.322] DECLARED GAP: printed, stated or left out, not modeled
+GAP       accessories                                       spec 1 hex socket set screw (stainless steel)  got          -           [S1 2019 US p.322] DECLARED GAP: printed, stated or left out, not modeled
+23/23 passed, 6 declared gaps (GAP rows: shown, not counted)

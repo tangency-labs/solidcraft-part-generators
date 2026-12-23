@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+bore_lower,0.01,lower deviation of the bore D,S1,344,labelled
+bore_upper,0.05,upper deviation of the bore D,S1,344,labelled
+shoulder_lower,-0.2,"lower deviation of the shoulder Ds, the upper one is 0",S1,344,labelled
+chamfer,0.5,C of D 3 to 25; the two edges of the D1 body and both ends of the bore,S1,344,labelled
+chamfer_large,1,C of D 30 to 40,S1,344,labelled
+chamfer_large_from,30,the D from which chamfer_large applies,S1,344,labelled
+screw_angle,90,between the two set screws as the front view draws them; no number is printed,S1,344,derived

@@ -1,0 +1,106 @@
+# Every row of data/standard.csv and data/configurable.csv builds at least once; the hole machinings and alterations rotate.
+# RGEAS1.0-300-Z: the counterbore would touch the root line, so the root is drawn 0.01 mm higher (1.24 x module).
+RGEA1.0-100-N
+RGEAR1.0-100-N
+RGEA1.0-300-ST
+RGEAR1.0-300-N
+RGEA1.0-500-N
+RGEAR1.0-500-N
+RGEA1.5-100-N
+RGEAR1.5-100-N
+RGEA1.5-300-N
+RGEAR1.5-300-N
+RGEA1.5-500-ST
+RGEAR1.5-500-N
+RGEA2.0-100-N
+RGEAR2.0-100-N
+RGEA2.0-300-ST
+RGEAR2.0-300-N
+RGEA2.0-500-N
+RGEAR2.0-500-N
+RGEA2.5-100-N
+RGEAR2.5-100-N
+RGEA2.5-300-N
+RGEAR2.5-300-N
+RGEA2.5-500-ST
+RGEAR2.5-500-N
+RGEA3.0-100-N
+RGEAR3.0-100-N
+RGEA3.0-300-ST
+RGEAR3.0-300-N
+RGEA3.0-500-N
+RGEAR3.0-500-N
+RGEAB0.5-300-N
+RGEAB0.8-300-N
+RGEAS0.5-300-N
+RGEAS0.8-300-N
+RGEAM0.5-300-N
+RGEAM0.8-300-N
+RGEAS1.0-300-N
+RGEAS1.0-500-A
+RGEAS1.5-300-ST
+RGEAS1.5-500-Z
+RGEAS2.0-500-N
+RGEAS2.0-1000-A
+RGEAS2.5-500-ST
+RGEAS2.5-1000-Z
+RGEAS3.0-500-N
+RGEAS3.0-1000-A
+RGEAM1.0-300-ST
+RGEAM1.0-500-Z
+RGEAMR1.0-500-N
+RGEAMR1.5-500-N
+RGEAMR2.0-500-N
+RGEAMR2.5-500-N
+RGEAMR3.0-500-N
+RGEAL1.0N-480
+RGEAL1.5HT-100-A35
+RGEAL2.0ST-300-A50-B100-C100
+RGEAL2.5Z-200-A40-B90
+RGEAL3.0N-480
+RGEABL0.5N-20
+RGEABL0.8N-280
+RGEASL0.5N-20
+RGEASL0.8N-280
+RGEAML0.5N-20
+RGEAML0.8N-280
+RGEASL1.0ST-300-A50-B100-C100
+RGEASL1.5N-480
+RGEASL2.0HT-100-A35
+RGEASL2.5ST-300-A50-B100-C100
+RGEASL3.0Z-200-A40-B90
+RGEAML1.0N-480
+LRGEA1.0HT-980-K6-B150
+LRGEA1.5ST-980-K2-B150
+LRGEA2.0Z-980-K6-B150
+LRGEA2.5N-980
+LRGEA3.0HT-980-K6-B150
+LRGEAS1.5ST-980-K2-B150
+LRGEAS2.0Z-980-K6-B150
+LRGEAS2.5N-980
+LRGEAS3.0HT-980-K6-B150
+RGEAS1.0-300-Z
+RGEA3.0-500-A
+RGEAS3.0-1000-ST
+RGEAS1.5-500-N-MC4
+RGEA2.0-300-Z-WMC6
+RGEAM1.0-500-ST-MC3
+RGEAL2.0Z-300-A50-B100-C100-MC4
+RGEAML1.0Z-450-A50-B150-C150
+LRGEA1.0HT-600-K3-B200-WMC3
+LRGEA3.0Z-980-K12-B80
+RGEAL2.5N-300-WMC5
+!RGEA1-500-A  # the module is written 1.0, as in RGEA1.0
+!RGEA1.0-500-HT  # bottom tapped holes are written A on this page, not HT
+!RGEA1.0-100-A  # hole machining A is not offered for RGEA1.0-100; offered: N
+!RGEAB1.0-300-N  # RGEAB is not offered in module 1.0; offered: 0.5, 0.8
+!RGEAM1.5-500-N  # RGEAM is not offered in module 1.5; offered: 0.5, 0.8, 1.0
+!RGEAL1.0A-300  # bottom tapped holes are written HT on this page, not A
+!RGEASL1.0Z-300-A50  # write the hole machining after the module, one of N, HT, ST for RGEASL1.0
+!LRGEA2.0ST-1800-K8-B200  # L 1800 mm is outside the printed range 500 to 980 mm; the drawing heading says 980 or 1980 and the example ...
+!LRGEA2.0ST-600-K12-B54  # F = (L - B x (K - 1)) / 2 must be at least 15 mm
+!RGEAL2.0HT-300-A100-B100-C96  # the positions add to 296 mm; the page requires at most L less 5 mm
+!RGEAS1.0-300-N-MC4  # M4 is not available for module 1.0 in 304 stainless steel
+!RGEAS0.5-300-N-MC3  # MC is printed for module 1.0 to 3.0 only
+!RGEAL3.0Z-100-A5  # a hole would open an end face or run into the next hole; our own limit, not the catalog's: that part is ...
+!RGEAL2.0HT-300-A29-MC4  # with MC the page requires A of at least 30 mm

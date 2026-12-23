@@ -1,0 +1,53 @@
+id = "misumi.rgea.rack-gear"
+name = "MISUMI rack gears (RGEA standard lengths, RGEAL and LRGEA configurable lengths)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RGEA2.0-300-Z"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Rack gear", "Gear rack", "Rack and pinion", "RGEA", "RGEAS", "RGEAL", "LRGEA"]
+keywords = ["rack gear", "gear rack", "rack", "pinion rack", "linear gear"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rack"
+generator  = "rack"
+pattern    = '^(?P<type>RGEA(?:R|S|B|M|MR)?)(?P<tail>(?:0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0)-\d{3,4}-(?:N|A|ST|Z)(?:-W?MC\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", tail = "{tail}" }
+examples          = ["RGEA1.0-500-A", "RGEAS1.5-500-N-MC4", "RGEAR1.0-500-N"]
+negative_examples = ["RGEA1.0-500", "RGEA1.0"]
+
+[[declares.matches]]
+id         = "rack-configurable"
+generator  = "rack"
+pattern    = '^(?P<type>RGEAL|RGEABL|RGEASL|RGEAML|LRGEA|LRGEAS)(?P<tail>(?:0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0)(?:N|HT|ST|Z)-\d{2,3}(?:-A\d{1,3}(?:-B\d{1,3})?(?:-C\d{1,3})?|-K\d{1,2}-B\d{2,3})?(?:-W?MC\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", tail = "{tail}" }
+examples          = ["RGEAML1.0Z-450-A50-B150-C150", "RGEAL2.0Z-300-A50-B100-C100-MC4", "LRGEA2.0ST-900-K5-B200"]
+negative_examples = ["RGEAL2.0-300", "LRGEA2.0ST"]
+
+[inputs]
+part_type = { choices = ["RGEA", "RGEAR", "RGEAS", "RGEAB", "RGEAM", "RGEAMR", "RGEAL", "RGEABL", "RGEASL", "RGEAML", "LRGEA", "LRGEAS"] }
+module = { choices = ["0.5", "0.8", "1.0", "1.5", "2.0", "2.5", "3.0"] }
+
+[guarantee]
+not_guaranteed = [
+  "The tooth depth below the pitch line is not printed: it is drawn as the standard tooth form (not printed): full depth, 1.25 x module below the pitch line for the printed 20 degrees and module, with a sharp root, and is never checked. For the 6.5 counterbore of RGEAS1.0-300-Z and -500-Z it is drawn at 1.24 x module, so that 0.01 mm of material stays between counterbore and root.",
+  "Where the printed L of RGEA and RGEAR is not a whole number of pitches (nominal 100 in every module and nominal 300 in modules 2.0 to 3.0), the datum end is cut at P/2 as drawn and L is as printed, so the far end does not end at P/2 and the printed number of effective teeth is not checked.",
+  "The economy types RGEAR and RGEAMR have no printed tooth position along the length; the teeth start as on the machined types.",
+  "The configurable types have one machined end, at x = 0; where the teeth stand at the other end is not printed.",
+  "The position of the end taps (MC, WMC) across the width is not printed; they are drawn at the middle.",
+  "Accumulated pitch error, P tolerance, accuracy class, material and surface treatment are not geometry and are never checked; the page says MC nylon dimensions may change with the operating environment. Tap drills are derived from the coarse pitch and never checked.",
+  "Hole machinings with more than three holes (the number-of-holes types, and six holes on the 1000 mm RGEAS) show plain tap drill holes: the thread is named in the description and there is no thread feature.",
+  "Our own limit, not the catalog's: hole positions that would open an end face or run into the next hole, and two end taps that would meet, are refused.",
+  "Number-of-holes lengths above 980 mm are refused: the table ends at 980, while the drawing heading says 980 or 1980 and the example uses 1800."
+]

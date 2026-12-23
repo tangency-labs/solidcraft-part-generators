@@ -1,0 +1,5 @@
+key,shape,reason,nearest,source,page,status
+SHSBN,set-screw,the wide set screw type has no stainless version,SHSB,S1,318,published
+SHSAN,set-screw,the wide set screw type has no aluminum version,SHSA,S1,318,published
+SHSBAN,slit,the wide slit type has no aluminum version,SHSBA,S1,319,published
+SHSBKN,slit,the wide slit type has no aluminum version,SHSBK,S1,319,published

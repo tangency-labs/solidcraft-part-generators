@@ -1,0 +1,19 @@
+key,size,threads,material,surface,package_qty,source,page,status
+HNTP5,5,3|4|5,1010 carbon steel,trivalent chromate,1,S9,2716,labelled
+HNTPV5,5,5,1010 carbon steel,trivalent chromate; thread-locking adhesive,1,S9,2716,labelled
+HNTPZ5,5,5,1010 carbon steel,trivalent chromate; thread-locking resin,1,S9,2716,labelled
+SHNTP5,s5,3|4|5,316 stainless steel (sintering),none,1,S9,2716,labelled
+PACK-HNTP5,5,3|4|5,1010 carbon steel,trivalent chromate,100,S12,2720,labelled
+PACK-SHNTP5,s5,3|4|5,316 stainless steel (sintering),none,100,S9,2716,labelled
+HNTP6,6,3|4|5|6,1010 carbon steel,trivalent chromate,1,S10,2760,labelled
+HNTPV6,6,6,1010 carbon steel,trivalent chromate; thread-locking adhesive,1,S10,2760,labelled
+HNTPZ6,6,6,1010 carbon steel,trivalent chromate; thread-locking resin,1,S10,2760,labelled
+SHNTP6,s6,3|4|5|6,316 stainless steel (sintering),none,1,S10,2760,labelled
+PACK-HNTP6,6,3|4|5|6,1010 carbon steel,trivalent chromate,100,S12,2720,labelled
+PACK-SHNTP6,s6,3|4|5|6,316 stainless steel (sintering),none,100,S10,2760,labelled
+HNTP8,8,3|4|5|6|8,1010 carbon steel,trivalent chromate,1,S11,2800,labelled
+HNTPV8,8,8,1010 carbon steel,trivalent chromate; thread-locking adhesive,1,S11,2800,labelled
+HNTPZ8,8,8,1010 carbon steel,trivalent chromate; thread-locking resin,1,S11,2800,labelled
+SHNTP8,s8,4|5|6|8,316 stainless steel (sintering),none,1,S11,2800,labelled
+PACK-HNTP8,8,4|5|6|8,1010 carbon steel,trivalent chromate,100,S12,2720,labelled
+PACK-SHNTP8,s8,4|5|6|8,316 stainless steel (sintering),none,100,S11,2800,labelled

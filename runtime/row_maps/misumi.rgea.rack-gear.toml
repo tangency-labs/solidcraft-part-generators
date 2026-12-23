@@ -1,0 +1,10 @@
+# The configuration rows are the printed cross sections (module, W, H, h). Everything else is set by the code reader per code.
+[[rows]]
+designs = ["rack"]
+data = "sections.csv"
+key = "{key}"
+[rows.values]
+mod_m = "module"
+wid = "W"
+tip_h = "H"
+pitch_h = "h"

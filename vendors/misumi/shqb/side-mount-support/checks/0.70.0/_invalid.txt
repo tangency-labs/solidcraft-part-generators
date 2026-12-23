@@ -1,0 +1,20 @@
+SHQS16-25	SHQS is not a printed type: the standard type is not printed in stainless steel; nearest: SHQM (2019 US catalog p.322)
+SHQA16-25	SHQA is not a printed type: the standard type is not printed in aluminum; nearest: SHQM (2019 US catalog p.322)
+SHYK12-30	SHYK is not a printed type: the slit type is not printed in black anodize; nearest: SHYA (2019 US catalog p.322)
+SHUK10-25	SHUK is not a printed type: the side slit type is not printed in black anodize; nearest: SHUA (2019 US catalog p.323)
+SHZK16-30	SHZK is not a printed type: the split type is not printed in black anodize; nearest: SHZA (2019 US catalog p.323)
+SHQB9-25	SHQB9-25: D 9 mm is not listed for SHQB (2019 US catalog p.322); listed: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40
+SHQB45-40	SHQB45-40: D 45 mm is not listed for SHQB (2019 US catalog p.322); listed: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40
+SHQB8-20	SHQB8-20: H 20 mm is not listed for SHQB8 (2019 US catalog p.322); listed: 25, 30
+SHQB10-27	SHQB10-27: H 27 mm is not listed for SHQB10 (2019 US catalog p.322); listed: 25, 30; order SHQB10-HC27
+SHQB10-25.0	SHQB10-25.0: H 25.0 mm is not listed for SHQB10 (2019 US catalog p.322); listed: 25, 30; order SHQB10-25
+SHQB10-HC30	SHQB10-HC30: HC must be more than 25 and less than 30 mm for D 10 (2019 US catalog p.322); order SHQB10-30
+SHQB10-HC27.55	SHQB10-HC27.55: HC 27.55 is not a height in 0.1 mm steps, such as 35 or 35.6 (2019 US catalog p.322)
+SHYM8-40	SHYM8-40: H 40 mm is not listed for SHYM8 (2019 US catalog p.322); listed: 20, 25, 30
+SHYS40-30	SHYS40-30: H 30 mm is not listed for SHYS40 (2019 US catalog p.322); listed: 40, 50, 60
+SHUB8-20	SHUB8-20: H 20 mm is not listed for SHUB8 (2019 US catalog p.323); listed: 25, 30
+SHUB18-25	SHUB18-25: H 25 mm is not listed for SHUB18 (2019 US catalog p.323); listed: 30, 40, 50
+SHUB20-41.5	SHUB20-41.5: H 41.5 mm is not listed for SHUB20 (2019 US catalog p.323); listed: 30, 40, 50; order SHUB20-HC41.5
+SHZB30-30	SHZB30-30: H 30 mm is not listed for SHZB30 (2019 US catalog p.323); listed: 40, 50, 60
+SHZB8-HC25	SHZB8-HC25: HC must be more than 25 and less than 30 mm for D 8 (2019 US catalog p.323); order SHZB8-25
+SHQB1025	SHQB1025: did you mean SHQB10-25?

@@ -469,6 +469,21 @@ Refused: any size, length, D or T the pages do not print (the refusal names the 
 Refused: any D or H the page does not print (the refusal names the printed list and, inside the HC range, the HC code), HC at or outside the ends
 of its range, HC on the wide type, and types the page does not print, such as SHSPAN or SHSWK (the refusal names the nearest type).
 
+## misumi.shqb.side-mount-support
+
+`{type}{D}-{H}` or, with the altered mounting height, `{type}{D}-HC{height}`, for example `SHQM16-25`, `SHYS12-30`, `SHUA10-25` or
+`SHZM16-HC35.6`. Source: MISUMI FA catalog 2019 US, pp.322 (standard, with slit) and 323 (side slit, split).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard: SHQB, SHQM; with slit: SHYB, SHYM, SHYS, SHYA; side slit: SHUB, SHUM, SHUS, SHUA; split: SHZB, SHZM, SHZS, SHZA | pp.322, 323 |
+| D | 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40 | the size tables |
+| H | the heights printed for that D in the table of that shape; the lists differ between the four tables | the size tables |
+| HC | 0.1 mm steps, more than the lowest and less than the highest H of D | Part Number Alterations |
+
+Refused: any D or H the page does not print (the refusal names the printed list and, inside the HC range, the HC code), HC at or outside the ends
+of its range, and types the page does not print, such as SHQS or SHUK (the refusal names the nearest type).
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF
@@ -533,6 +548,35 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.shsc.shaft-support
+
+`{type}{D}-{H}` or `{type}{D}-HC{height}`, for example `SHBM16-25` or `SHSBS20-HC41.5`. Source: MISUMI FA catalog 2019 US, pp.318 and 319.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | set screw: SHSC, SHBM, SHSB, SHSA, wide SHSCN, SHBMN; slit: SHSBB, SHSBM, SHSBS, SHSBA, SHSBK, wide SHSBBN, SHSBMN, SHSBSN | pp.318, 319 type tables |
+| D | 8 to 40 as printed; wide 10, 12, 16, 20, 25, 30, 35, 40 | pp.318, 319 size tables |
+| H | the listed values of the D | pp.318, 319 size tables |
+| HC | standard types: 0.1 mm steps, H min < HC < H max | pp.318, 319 alterations |
+
+Refused: any D or H the page does not print (the refusal names the list, and the HC code when the height lies inside the range), HC with a wide
+type, H and HC together, and wide types the page does not print (SHSBN, SHSAN, SHSBAN, SHSBKN).
+
+## misumi.rgea.rack-gear
+
+`{type}{module}-{nominal}-{holes}[-{alteration}]` (p.1504), `{type}{module}{holes}-{L}[-A{a}[-B{b}[-C{c}]]][-{alteration}]` (RGEAL types,
+p.1506) or `{type}{module}{holes}-{L}[-K{k}-B{b}][-{alteration}]` (LRGEA types, p.1506), for example `RGEA1.0-500-A`,
+`RGEAL2.0Z-300-A50-B100-C100-MC4` or `LRGEA2.0ST-900-K5-B200`. Source: MISUMI FA catalog 2019 US, pp.1504 and 1506.
+
+| Field | Values | Page |
+| --- | --- | --- |
+| type | RGEA, RGEAR (economy), RGEAS, RGEAB, RGEAM, RGEAMR (economy); RGEAL, RGEABL, RGEASL, RGEAML; LRGEA, LRGEAS | tables |
+| module | 0.5, 0.8, 1.0, 1.5, 2.0, 2.5, 3.0, as each type offers | tables |
+| nominal | 100, 300, 500 or 1000, as printed per type and module | p.1504 |
+| holes | N, A, ST, Z (p.1504); N, HT, ST, Z (p.1506) | Available Types and tables |
+| L, A, B, C, K | whole mm; L 20 to 480 (280 for module 0.5 and 0.8 without holes) or 500 to 980; A, B, C 5 to 475; K 2 to 6 or 12; B 50 to 500 | p.1506 |
+| alteration | MC or WMC with M 3, 4 (module 1.0) or 4, 5, 6 (1.5 to 3.0) | alterations |
 
 ## misumi.bgr.bearing-housing
 
@@ -640,6 +684,20 @@ the fixed side), and a code with a missing or extra hyphen (the refusal names th
 
 Refused: any D or L the page does not print (the refusal names the printed list), and MSTPCS6-10, whose thread depth the page leaves unclear.
 
+## misumi.scsbr.bearing-fixing-collar
+
+`{type}{D}-{Ds}`, with `-YC` for thread locking set screws, for example `SCSBS12-18` or `SCSBS20-23-YC`. Source: MISUMI FA catalog 2019 US,
+p.344.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SCSBR, PSCSBR, SSCSBR, SCSRAW (short shoulder); SCSBS, PSCSBS, SSCSBS, SCSSAW (long) | type table |
+| D, Ds | a pair with a dot in the type's column, D 3 to 40 | size table |
+| YC | optional; not for SCSRAW or SCSSAW | alterations |
+
+Refused: any other D or Ds, a dash in the size table (short types at D 17, 35 and 40; aluminum types at a Ds marked `*`; a few others),
+and `-YC` on an aluminum type, each with the codes offered instead. A code without Ds or without a hyphen is answered with the real code.
+
 ## misumi.sdsj.d-cut-collar
 
 `{type}{D}-{B}`, for example `SDSJ16-8` or `SSCDNJ30-12`. Source: MISUMI FA catalog 2019 US, p.360.
@@ -692,6 +750,18 @@ only; SC runs from the body face at the M end.
 | M, N | the threads listed for D | pp.2220, 2221 |
 
 Refused as not modeled: the alterations FC, HL, LKC, ND and MD.
+
+## misumi.hfc.end-cap
+
+`{type}-{color}`, for example `HFC5-4040-B` or `HFC30A5-S`. Source: MISUMI FA catalog 2019 US, p.2721.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HFC5-2020, -2040, -2060, -4040, -4060, -404020, -2525, -2550; HFC30A5, HFC45A5, HFC60A5; HFCR5-2020 | p.2721 part number table |
+| color | B (black), S (light gray); required | p.2721 |
+
+Refused: a code without a color, other colors, sizes that are not listed (for 2080 the page says to use two HFC5-2040). A missing hyphen is
+answered with the code it stands for.
 
 ## misumi.tbn.timing-belt
 

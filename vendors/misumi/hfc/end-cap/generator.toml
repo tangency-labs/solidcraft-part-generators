@@ -1,0 +1,68 @@
+id = "misumi.hfc.end-cap"
+name = "MISUMI press-in extrusion end caps, 5 series (HFC5, HFC30A5, HFC45A5, HFC60A5, HFCR5)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HFC5-4040-B"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Extrusion end cap", "End cap", "HFC5", "HFC30A5", "HFC45A5", "HFC60A5", "HFCR5"]
+keywords = ["end cap", "extrusion cap", "extrusion end cap", "profile cap", "2020 end cap", "4040 end cap", "aluminum extrusion"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "cap"
+generator  = "cap"
+pattern    = '^(?P<family>HFC5)-(?P<number>2020|2040|2060|4040|4060|2525|2550)-(?P<color>B|S)$'
+flags      = "i"
+confidence = "exact"
+params     = { family = "{family}", number = "{number}", color = "{color}" }
+examples          = ["HFC5-2020-B", "HFC5-2550-S"]
+negative_examples = ["HFC5-2020", "HFC5-2080-B", "HFC6-3030-B"]
+
+[[declares.matches]]
+id         = "angled-cap"
+generator  = "cap"
+pattern    = '^(?P<angled>HFC(?:30|45|60)A5)-(?P<color>B|S)$'
+flags      = "i"
+confidence = "exact"
+params     = { angled = "{angled}", color = "{color}" }
+examples          = ["HFC30A5-B", "HFC60A5-S"]
+negative_examples = ["HFC30A5", "HFC90A5-B"]
+
+[[declares.matches]]
+id         = "r-cap"
+generator  = "cap"
+pattern    = '^(?P<family>HFCR5)-(?P<number>2020)-(?P<color>B|S)$'
+flags      = "i"
+confidence = "exact"
+params     = { family = "{family}", number = "{number}", color = "{color}" }
+examples          = ["HFCR5-2020-B"]
+negative_examples = ["HFCR5-4040-B"]
+
+[[declares.matches]]
+id         = "l-cap"
+generator  = "l-cap"
+pattern    = '^(?P<family>HFC5)-(?P<leg>404020)-(?P<color>B|S)$'
+flags      = "i"
+confidence = "exact"
+params     = { family = "{family}", leg = "{leg}", color = "{color}" }
+examples          = ["HFC5-404020-B"]
+negative_examples = ["HFC5-404020", "HFC5-606030-B"]
+
+[inputs]
+color = { choices = ["B", "S"] }
+
+[guarantee]
+not_guaranteed = [
+  "The press-in pins are (appearance, approximate). Their lengths are the printed dimensions above the plate; their diameters and places are scaled from the drawing, rounded down to 0.1 mm, and drawn as plain round pins (the flat pins of HFC30A5 and HFC60A5 too). The page says their shape and number may be changed.",
+  "HFC5-2020 pin lengths: the extension lines of the printed 5.3 end on the pin tip and the outer face, while the figure draws a 5.3 mm pin above the 2.5 mm plate. The shorter reading is built (corner pins 2.8 mm above the plate, center pin 2.4 mm, scaled) and never checked.",
+  "Left out because no size is printed: the rounds of the outer face edge, the shallow pocket and ribs on the pin side, the splits and barbs of the pins and the recesses around the pins of the angled caps.",
+  "(23.29) and (23.73), the heights of the angled caps, are printed reference dimensions. They fix where the two 20 mm arms meet (10 mm above the lower edge at the middle, drawn at that value) and are never checked, nor are the places of the slanted arm that follow from them.",
+  "Color and material (polyamide) are stated in the part properties and never checked. The catalog prints no weight."
+]

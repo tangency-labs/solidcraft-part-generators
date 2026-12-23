@@ -89,6 +89,17 @@ class RhaiStaticTests(unittest.TestCase):
             self.assertTrue(errors[0].startswith('line 2: '))
             self.assertIn(repr(kind), errors[0])
 
+    def test_design_ids(self):
+        """SolidCraft reads `id` as 3 to 64 lower-case letters, digits and dashes and refuses the whole package otherwise."""
+        import re
+        root = Path(__file__).resolve().parent.parent
+        files = sorted(root.glob('vendors/*/*/*/parametric/*/generator.toml'))
+        self.assertTrue(files)
+        for path in files:
+            found = re.search(r'^id = "([^"]*)"', path.read_text(), re.M)
+            with self.subTest(path=str(path.relative_to(root))):
+                self.assertTrue(found and re.fullmatch(r'[a-z0-9-]{3,64}', found[1]), found and found[1])
+
     def test_design_table_cells(self):
         """SolidCraft refuses the whole package: "table `offered`: a cell has more than 512 characters"."""
         root = Path(__file__).resolve().parents[1]

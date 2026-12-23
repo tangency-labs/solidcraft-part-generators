@@ -1,0 +1,42 @@
+== LRGEA3.0Z-980-K12-B80
+PASS      one closed rack body                                                spec         1  got          1           [S1506 2019 US p.1506]
+PASS      datum end at x = 0, front face at y = 0, bottom at z = 0            spec         0  got     0.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      L overall length                                                    spec       980  got   980.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      W width                                                             spec        30  got    30.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      H height to the tips                                                spec        35  got    35.0000  +-1e-05  [S1506 2019 US p.1506]
+PASS      P pitch (module x pi against the printed P)                         spec     9.424  got     9.4248  +-0.001  [S1506 2019 US p.1506]
+PASS      tip lands on the front face                                         spec       104  got        104           [S1506 2019 US p.1506] first crest P/2 from the datum end
+PASS      tip land ends from x = 0                                            spec         0  got     0.0000  +-0.0001 [S1506 2019 US p.1506] crests at P/2 + i x P; tooth thickness P/2 on the pitch line
+PASS      tooth flanks on the front face                                      spec       yes  got        yes           [S1506 2019 US p.1506] 208 flanks
+PASS      flank angle from upright: 20 deg pressure angle                     spec         0  got     0.0000  +-0.001  [S1506 2019 US p.1506]
+PASS      flanks cross the pitch line h a quarter pitch from each gap center  spec         0  got     0.0000  +-0.0001 [S1506 2019 US p.1506]
+GAP       tooth depth below the pitch line and root shape                     spec not printed  got          -           [S1506 2019 US p.1506] standard tooth form (1.25 x module), not printed; never checked
+PASS      tapped holes                                                        spec         0  got          0           [S1506 2019 US p.1506]
+PASS      cylinder faces along X (one per hole and diameter)                  spec         0  got          0           [S1506 2019 US p.1506]
+PASS      cylinder faces along Y (one per hole and diameter)                  spec        24  got         24           [S1506 2019 US p.1506]
+PASS      cylinder faces along Z (one per hole and diameter)                  spec         0  got          0           [S1506 2019 US p.1506]
+PASS      counterbore hole 1: d1 from the floor to the back face              spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 50, z = h/2
+PASS      counterbore hole 1: d2 from the front face, Z1 deep                 spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 2: d1 from the floor to the back face              spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 130, z = h/2
+PASS      counterbore hole 2: d2 from the front face, Z1 deep                 spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 3: d1 from the floor to the back face              spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 210, z = h/2
+PASS      counterbore hole 3: d2 from the front face, Z1 deep                 spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 4: d1 from the floor to the back face              spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 290, z = h/2
+PASS      counterbore hole 4: d2 from the front face, Z1 deep                 spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 5: d1 from the floor to the back face              spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 370, z = h/2
+PASS      counterbore hole 5: d2 from the front face, Z1 deep                 spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 6: d1 from the floor to the back face              spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 450, z = h/2
+PASS      counterbore hole 6: d2 from the front face, Z1 deep                 spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 7: d1 from the floor to the back face              spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 530, z = h/2
+PASS      counterbore hole 7: d2 from the front face, Z1 deep                 spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 8: d1 from the floor to the back face              spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 610, z = h/2
+PASS      counterbore hole 8: d2 from the front face, Z1 deep                 spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 9: d1 from the floor to the back face              spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 690, z = h/2
+PASS      counterbore hole 9: d2 from the front face, Z1 deep                 spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 10: d1 from the floor to the back face             spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 770, z = h/2
+PASS      counterbore hole 10: d2 from the front face, Z1 deep                spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 11: d1 from the floor to the back face             spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 850, z = h/2
+PASS      counterbore hole 11: d2 from the front face, Z1 deep                spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+PASS      counterbore hole 12: d1 from the floor to the back face             spec [11.0, 30.0]  got [11.0, 30.0]           [S1506 2019 US p.1506] x = 930, z = h/2
+PASS      counterbore hole 12: d2 from the front face, Z1 deep                spec [0.0, 11.0]  got [0.0, 11.0]           [S1506 2019 US p.1506]
+39/39 passed, 1 declared gap (GAP rows: shown, not counted)

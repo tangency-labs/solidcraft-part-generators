@@ -75,7 +75,7 @@ class LinearBushingDraft(unittest.TestCase):
         for typ in mod.UNMODELLED:
             code = typ + '12'
             with self.subTest(code=code):
-                with self.assertRaisesRegex(ValueError, '^valid type, not modeled$'):
+                with self.assertRaisesRegex(ValueError, r'^valid type, not modeled( \(misumi\.lhrk\.flanged-bushing makes it\))?$'):
                     mod.parse(code)
                 self.assertIsNotNone(templates.match(code))
         self.assertNotIn('LMST', mod.UNMODELLED)  # Shaft accessory reference.

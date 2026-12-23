@@ -1,0 +1,35 @@
+# Every cap once in each color (2019 US p.2721).
+HFC5-2020-B
+HFC5-2020-S
+HFC5-2040-B
+HFC5-2040-S
+HFC5-2060-B
+HFC5-2060-S
+HFC5-4040-B
+HFC5-4040-S
+HFC5-4060-B
+HFC5-4060-S
+HFC5-404020-B
+HFC5-404020-S
+HFC5-2525-B
+HFC5-2525-S
+HFC5-2550-B
+HFC5-2550-S
+HFC30A5-B
+HFC30A5-S
+HFC45A5-B
+HFC45A5-S
+HFC60A5-B
+HFC60A5-S
+HFCR5-2020-B
+HFCR5-2020-S
+# Refused, with the reason both readers give.
+!HFC5-2020  # HFC5-2020: the color is part of the code: HFC5-2020-B (black) or HFC5-2020-S (light gray) (2019 US catalog p.2721)
+!HFC5-404020  # HFC5-404020: the color is part of the code: HFC5-404020-B (black) or HFC5-404020-S (light gray) (2019 US catalog p.2721)
+!HFC30A5-W  # HFC30A5-W: color W is not listed (2019 US catalog p.2721); listed: B (black), S (light gray)
+!HFC5-2080-B  # HFC5-2080-B: no 2080 cap is listed; the page says to use two HFC5-2040 on HFS5-2080 (2019 US catalog p.2721)
+!HFC5-3030-B  # HFC5-3030-B: size 3030 is not listed (2019 US catalog p.2721); listed: 2020, 2040, 2060, 4040, 4060, 404020, 2525, 2550
+!HFCR5-4040-B  # HFCR5-4040-B: the only R cap listed is HFCR5-2020 (2019 US catalog p.2721)
+!HFC5-2020B  # HFC5-2020B: did you mean HFC5-2020-B?
+!HFC30A5B  # HFC30A5B: did you mean HFC30A5-B?
+!HFC52020-S  # HFC52020-S: did you mean HFC5-2020-S?

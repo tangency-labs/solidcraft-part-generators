@@ -1,0 +1,38 @@
+== SHUS35-60
+PASS      closed bodies                                                                            spec Shaft support  got Shaft support           [S1 2019 US p.323]
+PASS      T back face at x = 0                                                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.323]
+PASS      T front face                                                                             spec        22  got    22.0000  +-0.005  [S1 2019 US p.323]
+PASS      L left side                                                                              spec       -35  got   -35.0000  +-0.005  [S1 2019 US p.323]
+PASS      L right side                                                                             spec        35  got    35.0000  +-0.005  [S1 2019 US p.323]
+PASS      bottom face at z = 0                                                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.323]
+PASS      H1 bottom face to the top face                                                           spec        84  got    84.0000  +-0.005  [S1 2019 US p.323] H + 24
+PASS      D shaft bore                                                                             spec        35  got    35.0000  +-0.005  [S1 2019 US p.323]
+PASS      H bottom face to the bore axis                                                           spec        60  got    60.0000  +-0.005  [S1 2019 US p.323]
+PASS      bore axis on the middle of L                                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.323]
+PASS      mounting holes                                                                           spec         2  got          2           [S1 2019 US p.323]
+PASS      left mounting hole: L1 / 2 from the bore axis                                            spec       -24  got   -24.0000  +-0.005  [S1 2019 US p.323]
+PASS      left mounting hole: H2 above the bottom face                                             spec        10  got    10.0000  +-0.005  [S1 2019 US p.323]
+PASS      left mounting hole: d                                                                    spec         9  got     9.0000  +-0.005  [S1 2019 US p.323]
+PASS      right mounting hole: L1 / 2 from the bore axis                                           spec        24  got    24.0000  +-0.005  [S1 2019 US p.323]
+PASS      right mounting hole: H2 above the bottom face                                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.323]
+PASS      right mounting hole: d                                                                   spec         9  got     9.0000  +-0.005  [S1 2019 US p.323]
+PASS      slit on the right side only, lower wall                                                  spec     right  got      right           [S1 2019 US p.323] right as printed: +Y, seen from the front face
+PASS      slit on the right side only, upper wall                                                  spec     right  got      right           [S1 2019 US p.323] right as printed: +Y, seen from the front face
+PASS      C height of the slit                                                                     spec         3  got     3.0000  +-0.005  [S1 2019 US p.323]
+PASS      C centered on the bore axis                                                              spec        60  got    60.0000  +-0.005  [S1 2019 US p.323]
+PASS      E clamp screw axis right of the bore axis, on the middle of T                            spec       yes  got        yes           [S1 2019 US p.323]
+PASS      right clamp screw: d2 clearance hole                                                     spec         9  got     9.0000  +-0.005  [S1 2019 US p.323]
+PASS      right clamp screw: d1 counterbore                                                        spec        14  got    14.0000  +-0.005  [S1 2019 US p.323]
+PASS      right clamp screw: l counterbore depth                                                   spec         9  got     9.0000  +-0.005  [S1 2019 US p.323]
+PASS      right clamp thread M, below the slit: thread                                             spec        M8  got         M8           [S1 2019 US p.323]
+PASS      right clamp thread M, below the slit: thread depth                                       spec        16  got    16.0000  +-0.01   [S1 2019 US p.323]
+PASS      right clamp thread M, below the slit: drill reaches the printed thread depth             spec       yes  got        yes           [S1 2019 US p.323]
+GAP       right clamp thread M, below the slit: tap drill, its diameter and depth past the thread  spec not printed  got          -           [S1 2019 US p.323] appearance, approximate; never checked
+PASS      threads in all                                                                           spec         1  got          1           [S1 2019 US p.323]
+PASS      Shaft support: volume                                                                    spec 1.014e+05  got 101365.3885  +-1.01365 [S1 2019 US p.323] derived from the printed letters and the drilled holes as measured: no other material or cut
+GAP       D tolerance                                                                              spec H7; may become H8 depending on the machining condition  got          -           [S1 2019 US p.323] DECLARED GAP: printed, stated or left out, not modeled
+GAP       surface roughness                                                                        spec 1.6 / 6.3 / 25  got          -           [S1 2019 US p.323] DECLARED GAP: printed, stated or left out, not modeled
+GAP       material                                                                                 spec 304 stainless steel  got          -           [S1 2019 US p.323] DECLARED GAP: printed, stated or left out, not modeled
+GAP       surface treatment                                                                        spec none printed  got          -           [S1 2019 US p.323] DECLARED GAP: printed, stated or left out, not modeled
+GAP       accessories                                                                              spec 1 hex socket head cap screw (stainless steel)  got          -           [S1 2019 US p.323] DECLARED GAP: printed, stated or left out, not modeled
+30/30 passed, 6 declared gaps (GAP rows: shown, not counted)

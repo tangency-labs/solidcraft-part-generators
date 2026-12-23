@@ -1,0 +1,106 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = computed from printed values; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, logos or photos, nothing compared against MISUMI CAD, and no page image in the repository."
+
+[[source]]
+id = "S1504"
+sha256 = "3e022f3951e4419b28b8188c882436692af97c65ca3df38d1d27a81725b6b63d"
+catalogue = "MISUMI FA catalog 2019 US: Rack Gears (L Dimension Standard), pressure angle 20 degrees"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1504.pdf"
+pages = "1505 (the file holds pages 1504 and 1505; the rack gears are on the right-hand page, printed 1505)"
+
+[[source]]
+id = "S1506"
+sha256 = "8ba8547ad735e7463159c37f8759867d96cca29f434381671f48f48f7a21d349"
+catalogue = "MISUMI FA catalog 2019 US: Rack Gears (L Dimension Configurable / One End Machined)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1506_001.pdf"
+pages = "1506"
+
+[[source]]
+id = "S2409"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Standard racks: module, nominal, effective teeth, L, P, W, H, h, hole pitch B, M, d1, d2, Z1, number of holes K and the hole machinings offered; economy values in parentheses"
+value = ""
+source = ["S1504"]
+source_text = "printed table"
+page = "1505 table and Available Types"
+status = "published"
+note = "data/standard.csv, data/sections.csv. The merged cells and the dots were read from the rendered page."
+
+[[dimension]]
+id = 2
+item = "Configurable racks: types, modules, L ranges, P, W, H, h, d1, d2, Z1, M, hole machinings and K ranges"
+value = ""
+source = ["S1506"]
+source_text = "printed table"
+page = "1506 Hole Position Configurable and Number of Holes Configurable tables"
+status = "published"
+note = "data/configurable.csv, data/sections.csv. The number-of-holes table ends at L 980; the drawing heading says 980 or 1980 and the example uses 1800, so lengths above 980 are refused."
+
+[[dimension]]
+id = 3
+item = "Drawing: datum end at P/2 before the first crest; both ends on the standard racks, one end on the configurable ones. h is the height of the pitch line and H of the tips, from the bottom"
+value = ""
+source = ["S1504", "S1506"]
+source_text = "drawing label"
+page = "1505 Both Ends Machined Type drawings and Enlarged View of End Face; 1506 the same"
+status = "labelled"
+note = "The printed L of RGEA and RGEAR at nominal 100, and of modules 2.0 to 3.0 at nominal 300, is not a whole number of pitches. L is kept as printed, the datum end as drawn, and the far end follows."
+
+[[dimension]]
+id = 4
+item = "Holes: side holes and counterbores from the front face at h/2, bottom holes from below, M depth M x 1.5; F = (L - B x (K - 1)) / 2; positions A, B, C from the machined end, limits A+B+C at most L-5 and F at least 15"
+value = ""
+source = ["S1504", "S1506"]
+source_text = "drawing label"
+page = "1505 and 1506 hole drawings and notes"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 5
+item = "End taps MC and WMC: M by module, depth M x 2 at height h/2, their A, F and L-A-B-C limits, and no M4 in stainless steel at module 1.0"
+value = ""
+source = ["S1504", "S1506"]
+source_text = "printed table"
+page = "1505 and 1506 Part Number Alterations"
+status = "published"
+note = "data/alterations.csv, data/drawing.csv. The side of the single end tap is the datum end, as drawn. Its position across the width is not printed; drawn at the middle."
+
+[[dimension]]
+id = 6
+item = "Tooth flanks: straight, 20 degrees, tooth thickness half the pitch on the pitch line"
+value = ""
+source = ["S1504"]
+source_text = "derivation"
+page = "1505 pressure angle and module"
+status = "derived"
+note = "Basic rack of the printed module and pressure angle, without backlash."
+
+[[dimension]]
+id = 7
+item = "Coarse pitch and tap drill of M3 to M10"
+value = ""
+source = ["S2409"]
+source_text = "printed table"
+page = "2409 M x P (Coarse) table"
+status = "derived"
+note = "data/threads.csv; tap drill = nominal minus pitch, never checked."
+
+[[dimension]]
+id = 8
+item = "Tooth depth 1.25 x module below the pitch line, sharp root"
+value = "1.25"
+source = []
+source_text = "drawing"
+page = "not printed as a dimension"
+status = "approximate"
+note = "Standard tooth form, not printed: full depth, 1.25 x module, for the printed 20 degrees and module. The page's drawings are schematic. Drawn at 1.24 x module for RGEAS1.0-Z so the counterbore does not touch the root. Never checked."

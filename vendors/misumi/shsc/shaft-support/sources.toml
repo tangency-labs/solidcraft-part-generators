@@ -1,0 +1,96 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "dcdd9596c248b906ebf872d2b4b3dee70d183281ff61213d5d26c48ebf7aca21"
+catalogue = "MISUMI FA catalog 2019 US: Shaft Supports (Bottom Mount, Machined)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0318.pdf"
+pages = "318-319 (one spread); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M4 to M8"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Set screw type and wide set screw type: listed H, H1 as H + a number, L, T (in parentheses for aluminum), L1, set screw M and M1 per D"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "318 tables and drawings"
+status = "labelled"
+note = "data/set-screw-sizes.csv and data/set-screw-wide-sizes.csv; merged cells read by the drawn cell lines. H and H1 start at the mounting face A."
+
+[[dimension]]
+id = 2
+item = "Slit type and wide slit type: listed H, H1, L, T, L1, E, M and its depth, M1, d, d1, l and slit width C per D"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "319 tables and drawings"
+status = "labelled"
+note = "data/slit-sizes.csv and data/slit-wide-sizes.csv. M Through (wide D 10-16) is an empty depth. Wide D 10 prints H1 = H + 19 and D 12 H + 18."
+
+[[dimension]]
+id = 3
+item = "Mounting taps from the mounting face, thread depth M1 x 1.5; two on T/2, or four T/2 apart on the wide D 30-40"
+value = ""
+source = ["S1"]
+source_text = "drawings"
+page = "318-319"
+status = "labelled"
+note = "The bores end flat at the thread depth: the drawn deeper drill has no number."
+
+[[dimension]]
+id = 4
+item = "Set screws from the top face into the bore on the middle of L; two, T/2 apart, on the wide D 30-40"
+value = ""
+source = ["S1"]
+source_text = "drawings and note"
+page = "318"
+status = "labelled"
+note = "Front and side views; the note names two set screws."
+
+[[dimension]]
+id = 5
+item = "Slit from the top face into the bore, centered on the bore axis; screw axis E above the bore axis; counterbore d1 x l in the right side face, d through the right leg, M in the left leg with the printed depth from the slit face"
+value = ""
+source = ["S1"]
+source_text = "drawings"
+page = "319"
+status = "measured"
+note = "Sides and the centered slit are drawn, not dimensioned; C, E, d, d1, l and the depth are printed."
+
+[[dimension]]
+id = 6
+item = "Types, materials, surface treatments and accessories"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "318-319 type tables"
+status = "published"
+note = "data/types.csv. data/not-printed-types.csv names types that are not in these tables and are refused with the nearest one. The note beside each wide table gives D 30-40 two screws (two set screws on p.318, against the head cap screw of its accessory column)."
+
+[[dimension]]
+id = 7
+item = "Part number form <type><D>-<H> and the HC alteration: 0.1 mm steps, H min < HC < H max, not for the wide types"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "318-319 Part Number Example and Alterations"
+status = "published"
+note = "p.318 says not available for Stocked Items - Wide Type, p.319 not for Wide Type; refused on every wide type."
+
+[[dimension]]
+id = 8
+item = "Coarse pitch of M4, M6 and M8, and the tap drill bore: thread size less pitch"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2409"
+status = "derived"
+note = "data/threads.csv"
