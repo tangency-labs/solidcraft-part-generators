@@ -1,0 +1,11 @@
+key,form,grade,material,hardness,surface,sizes
+CBDBR,standard,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12
+FCBDBR,config,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12|13|15
+CBDBRH,standard,standard,1045 carbon steel or equivalent,40 to 45 HRC min.,black oxide,4|5|6|8|10|12
+FCBDBRH,config,standard,1045 carbon steel or equivalent,40 to 45 HRC min.,black oxide,4|5|6|8|10|12|13|15
+CBDR,standard,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12
+FCBDR,config,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12|13|15
+CBDGBR,standard,precision,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12
+FCBDGBR,config,precision,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12|15
+CBDGR,standard,precision,303 stainless steel or equivalent,,none,4|5|6|8|10|12
+FCBDGR,config,precision,303 stainless steel or equivalent,,none,4|5|6|8|10|12|15

@@ -1,0 +1,108 @@
+id = "misumi.cbd.fulcrum-pin"
+name = "MISUMI fulcrum pins (shoulder screws), standard and configurable"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CBDR8-10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Fulcrum pin", "Shoulder screw", "Pivot screw", "CBD", "CBDR", "FCBD"]
+keywords = ["fulcrum pin", "shoulder screw", "shoulder bolt", "pivot pin", "pivot screw", "neck bolt", "hex socket", "slotted", "wrench flats", "hex head"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "cbd-fulcrum-slot-standard"
+generator  = "cbd-fulcrum-slot"
+pattern    = '^(?P<type>CBBDH|CBBD|CBDG|CBD)(?P<rest>\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["CBBD4-1", "CBBD6-10", "CBBD10-5"]
+negative_examples = ["CBBD6", "FCBBD6-10.0-A10-E3.0-F6"]
+
+[[declares.matches]]
+id         = "cbd-fulcrum-slot-config"
+generator  = "cbd-fulcrum-slot"
+pattern    = '^(?P<type>FCBBDH|FCBBD|FCBD)(?P<rest>\d{1,2}-\d{1,2}(?:\.\d)?-A\d{1,2}-E\d(?:\.\d)?-F\d{1,2}(?:-PC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FCBBD4-1.0-A6-E2.0-F3", "FCBBD6-20.0-A12-E4.0-F8-PC", "FCBBD10-1.0-A16-E3.0-F6"]
+negative_examples = ["FCBBD6-10", "CBBD6-10"]
+
+[[declares.matches]]
+id         = "cbd-fulcrum-socket-standard"
+generator  = "cbd-fulcrum-socket"
+pattern    = '^(?P<type>CBDBRH|CBDGBR|CBDBR|CBDGR|CBDR)(?P<rest>\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["CBDBR5-5", "CBDBR8-20", "CBDBR12-6"]
+negative_examples = ["CBDBR6", "FCBDBR6-10.0-A10-E3.0-F6"]
+
+[[declares.matches]]
+id         = "cbd-fulcrum-socket-config"
+generator  = "cbd-fulcrum-socket"
+pattern    = '^(?P<type>FCBDBRH|FCBDGBR|FCBDBR|FCBDGR|FCBDR)(?P<rest>\d{1,2}-\d{1,2}(?:\.\d)?-A\d{1,2}-E\d(?:\.\d)?-F\d{1,2}(?:-PC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FCBDBR4-5.0-A6-E2.0-F3", "FCBDBR6-20.0-A12-E4.0-F8", "FCBDBR10-7.0-A16-E3.0-F6-PC"]
+negative_examples = ["FCBDBR6-10", "CBDBR6-10"]
+
+[[declares.matches]]
+id         = "cbd-fulcrum-flats-standard"
+generator  = "cbd-fulcrum-flats"
+pattern    = '^(?P<type>CBDBWH|CBDBW|CBDW)(?P<rest>\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["CBDBW4-1", "CBDBW6-10", "CBDBW10-5"]
+negative_examples = ["CBDBW6", "FCBDBW6-10.0-A10-E3.0-F6"]
+
+[[declares.matches]]
+id         = "cbd-fulcrum-flats-config"
+generator  = "cbd-fulcrum-flats"
+pattern    = '^(?P<type>FCBDBWH|FCBDBW|FCBDW)(?P<rest>\d{1,2}-\d{1,2}(?:\.\d)?-A\d{1,2}-E\d(?:\.\d)?-F\d{1,2}(?:-PC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FCBDBW5-1.0-A8-E2.0-F3", "FCBDBW8-20.0-A16-E4.0-F10-PC", "FCBDBW12-1.0-A18-E3.0-F8"]
+negative_examples = ["FCBDBW6-10", "CBDBW6-10"]
+
+[[declares.matches]]
+id         = "cbd-fulcrum-hex-standard"
+generator  = "cbd-fulcrum-hex"
+pattern    = '^(?P<type>CBDBL|CBDL)(?P<rest>\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["CBDBL5-1", "CBDBL8-20", "CBDBL12-6"]
+negative_examples = ["CBDBL6", "FCBDBL6-10.0-A10-E3.0-F6"]
+
+[[declares.matches]]
+id         = "cbd-fulcrum-hex-config"
+generator  = "cbd-fulcrum-hex"
+pattern    = '^(?P<type>FCBDBL|FCBDL)(?P<rest>\d{1,2}-\d{1,2}(?:\.\d)?-E\d(?:\.\d)?-F\d{1,2}(?:-PC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FCBDBL4-1.0-E2.0-F3-PC", "FCBDBL6-20.0-E4.0-F8", "FCBDBL10-1.0-E3.0-F6"]
+negative_examples = ["FCBDBL6-10", "CBDBL6-10"]
+
+[inputs]
+part_type = { choices = ["CBBD", "FCBBD", "CBBDH", "FCBBDH", "CBD", "FCBD", "CBDG", "CBDBR", "FCBDBR", "CBDBRH", "FCBDBRH", "CBDR", "FCBDR", "CBDGBR", "FCBDGBR", "CBDGR", "FCBDGR", "CBDBW", "FCBDBW", "CBDBWH", "FCBDBWH", "CBDW", "FCBDW", "CBDBL", "FCBDBL", "CBDL", "FCBDL"] }
+
+[guarantee]
+not_guaranteed = [
+  "The threads are cosmetic: no helix is cut, and the chamfer at the thread tip is drawn without a size and left out. M2.6 (D4) has no thread feature: its stud is a plain cylinder.",
+  "The hex socket has a flat bottom at the printed depth h1; the drill point under it has no printed size and is left out.",
+  "Hex head types: the chamfer drawn on the outer face of the head has no size and is left out.",
+  "The PC relief has the nominal f (printed +0/-0.2) and sharp corners.",
+  "D, L tolerances, the g6 limits of the precision types, surface finish, material, hardness and mass are stated or left out and never checked."
+]

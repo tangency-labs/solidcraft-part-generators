@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parent.parent
 EXPECTED_CLASHES = {
     ("misumi.afbd.idler", "SFBD9-25", "vendors/misumi/cb/cap-screw/parametric/flat-screw"):
         "SFB is a cap screw type and a text field also takes letters, so the template reads size D9; its reader always refuses that size.",
+    **{("misumi.cbd.fulcrum-pin", code, "vendors/misumi/cb/cap-screw/parametric/cb-screw"):
+       "CB is a cap screw type and its size field also takes letters, so the template reads size D4 to D8; its reader refuses those sizes."
+       for code in ("CBD4-1", "CBD6-10")},
 }
 
 

@@ -1,0 +1,56 @@
+[[rows]]
+designs = ["cbd-fulcrum-slot"]
+data = "sizes.csv"
+key = "{D}"
+[rows.values]
+shaft_d = "D"
+m_d = "dia"
+run_l = "run_l"
+thread_sel = "thread"
+relief_g = "relief_g"
+relief_d = "relief_d"
+slot_w = "slot_w"
+slot_h = "slot_h"
+head_c = "C"
+
+[[rows]]
+designs = ["cbd-fulcrum-socket"]
+data = "sizes.csv"
+key = "{D}"
+[rows.values]
+shaft_d = "D"
+m_d = "dia"
+run_l = "run_l"
+thread_sel = "thread"
+relief_g = "relief_g"
+relief_d = "relief_d"
+sock_b = "sock_b"
+sock_h = "sock_h1"
+head_c = "C"
+
+[[rows]]
+designs = ["cbd-fulcrum-flats"]
+data = "sizes.csv"
+key = "{D}"
+[rows.values]
+shaft_d = "D"
+m_d = "dia"
+run_l = "run_l"
+thread_sel = "thread"
+relief_g = "relief_g"
+relief_d = "relief_d"
+flat_w = "flat_w"
+head_c = "C"
+
+[[rows]]
+designs = ["cbd-fulcrum-hex"]
+data = "sizes.csv"
+key = "{D}"
+[rows.values]
+shaft_d = "D"
+m_d = "dia"
+run_l = "run_l"
+thread_sel = "thread"
+relief_g = "relief_g"
+relief_d = "relief_d"
+hex_af = "hex_af"
