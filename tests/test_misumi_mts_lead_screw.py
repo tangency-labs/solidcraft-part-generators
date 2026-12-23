@@ -189,6 +189,11 @@ class Shape(unittest.TestCase):
         for side in ('R, left', 'Q, right', 'E, right'):
             self.assertIn(f'R0.3 at the foot of {side}', failed(K, corner_r=.31))
 
+    def test_the_profile_stays_on_one_side_of_the_axis(self):
+        for code in (A, B, K):
+            radii = [r for _, *points in outline(code, signed=True) for _, r in points]
+            self.assertTrue(min(radii) >= 0 or max(radii) <= 0, code)
+
     def test_every_arc_turns_the_same_way_on_every_type(self):
         """A sketch arc keeps the way it turns when its points move, so a mirrored profile draws the other three quarters."""
         def turns(code):

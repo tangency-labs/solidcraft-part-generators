@@ -12,6 +12,7 @@ TOL = .005
 with (DATA / 'profile.csv').open(newline='') as _stream:
     PROFILE = list(csv.DictReader(_stream))
 DRAWN = '; measured from the drawing, not a printed dimension'
+SCALED = 'scaled from the drawing; never checked'
 
 
 def cite(row):
@@ -102,9 +103,13 @@ def rail_rows(rows, part, boxes, faces):
     else:
         rows.num('h', float(spec['h']), worst([top - z for zs in found for z in zs], float(spec['h'])), TOL, source)
     depth = float(PROFILE[1]['v'])*float(spec['HR'])
-    grooves = [c for n, c in planes(faces.get('Rail', [])) if n[2] < -.999999 and box and abs(c[2] - low - depth) < TOL]
-    rows.true('base grooves of the rail section', {c[1] > 0 for c in grooves} == {True, False},
-              cite(PROFILE[1]) + ', end view' + DRAWN)
+    # a groove is a shallow face over the base, looking down, one each side of the center line; its depth is only shown
+    grooves = [c for n, c in planes(faces.get('Rail', [])) if n[2] < -.999999 and box and low + TOL < c[2] < low + .1*(top - low)
+               and abs(c[1]) > .1*float(spec['WR'])]
+    both = {c[1] > 0 for c in grooves} == {True, False}
+    rows.gap('base grooves of the rail section, distance from the drawn depth', 0,
+             max(abs(c[2] - low - depth) for c in grooves) if both else None, cite(PROFILE[1]) + ', end view' + DRAWN,
+             SCALED + ' (only that there is a groove each side)')
     rows.rows.append((GAP, 'rail mass kg/m', spec['rail_kg_m'], '-', '', source, 'DECLARED GAP: the catalog states no density'))
 
 
@@ -121,19 +126,21 @@ def side_rows(rows, tag, part, body, faces):
 
     def slopes(side):
         """45 degree faces near the side wall of one side (+1 left) that face outwards and down, well above the bottom chamfer."""
-        return [c for n, c in found if side*n[1] > .7 and n[2] < -.7 and side*(c[1] - center) > half - inset - TOL
+        return [c for n, c in found if side*n[1] > .7 and n[2] < -.7 and side*(c[1] - center) > .9*half
                 and c[2] > low + .3*(height - low)]
 
     for name, side, depth in (('left (+Y)', 1, float(spec['T'])), ('right (-Y)', -1, None)):
-        walls = [side*(c[1] - center) for n, c in found if side*n[1] > .999999 and side*(c[1] - center) > half - inset - TOL]
+        walls = [side*(c[1] - center) for n, c in found if side*n[1] > .999999 and side*(c[1] - center) > .9*half]
         rows.num(f'{tag}{name} side wall at W/2', half, max(walls, default=None), TOL, source)
         if depth is None:
             rows.eq(f'{tag}{name} side wall without a step', 0, len(slopes(side)), source)
             continue
-        measured = [height - (c[2] + inset/2) for c in slopes(side)]
+        # The slope is at 45 degrees, so it is as high as the model's own set-in is wide; T is printed, the set-in is not.
+        inner = closest([w for w in walls if w < max(walls) - TOL], half - inset)
+        step = None if inner is None else max(walls) - inner
+        measured = [None if step is None else height - (c[2] + step/2) for c in slopes(side)]
         rows.num(f'{tag}{name} T, top of the step below the top face', depth, worst(measured, depth), TOL, cite(spec))
-        rows.num(f'{tag}{name} set-in wall', half - inset,
-                 closest([w for w in walls if w < half - TOL], half - inset), TOL, source)
+        rows.gap(f'{tag}{name} set-in wall', half - inset, inner, source, SCALED + ' (only that there is a set-in)')
     under = [(n, c) for n, c in found
              if abs(n[0]) < 1e-6 and n[2] < 0 and abs(abs(n[1]) - abs(n[2])) < 1e-6 and c[2] < low + .45*height]
     for name, side in (('left (+Y)', 1), ('right (-Y)', -1)):
@@ -148,14 +155,17 @@ def side_rows(rows, tag, part, body, faces):
         # The distance of the drawn point from the face's plane. The centroid lies in that plane but not mid-slope: on QRW the
         # relief of the mounting holes breaks out through the slope.
         errors = [abs(n[1]*(c[1] - center - mid[0]) + n[2]*(c[2] - mid[1])) for n, c in under
-                  if side*n[1] > 0 and side*(c[1] - center) > foot - TOL]
+                  if side*n[1] > 0 and side*(c[1] - center) > .6*half]
         rows.gap(f'{tag}{name} bottom chamfer, distance from the drawn position', 0, min(errors, default=None), source,
-                 'scaled from the drawing; never checked (only that a 45 degree face is there)')
+                 SCALED + ' (only that a 45 degree face is there)')
     groove = height - float(shape['groove_h'])*height
-    mids = sorted(c[1] - center for n, c in found if n[2] > .999999 and abs(c[2] - groove) < TOL)
+    # shallow faces under the top face, looking up, one each side; where they lie is only shown
+    mids = sorted(c[1] - center for n, c in found if n[2] > .999999 and .95*height < c[2] < height - TOL)
     offset = (float(shape['groove_u1']) + float(shape['groove_u2']))/2*width
-    rows.num(tag + 'two grooves in the top face, distance from the drawn positions', 0,
-             max(abs(mids[0] + offset), abs(mids[-1] - offset)) if len(mids) > 1 else None, TOL, source)
+    depths = [abs(c[2] - groove) for n, c in found if n[2] > .999999 and .95*height < c[2] < height - TOL]
+    rows.gap(tag + 'two grooves in the top face, distance from the drawn positions', 0,
+             max([abs(mids[0] + offset), abs(mids[-1] - offset)] + depths) if mids and mids[0] < 0 < mids[-1] else None, source,
+             SCALED + ' (only that there is a groove each side)')
 
 
 def hole_rows(rows, tag, part, body, faces):
@@ -215,13 +225,15 @@ def hole_rows(rows, tag, part, body, faces):
     drawn = CENTER['QRW' + part.size]
     csource = cite(drawn) + ', end view' + DRAWN
     depth, diameter = center_depth(part), float(drawn['pocket_m'])*nominal
-    ceilings = inside(-1, mid, diameter/2)
+    ceilings = inside(-1, mid, nominal)
     rows.eq(tag + 'center holes with a pocket', 2, sum(bool(z) for z in ceilings), csource)
-    rows.eq(tag + 'center holes with a floor above the channel', 0, sum(bool(z) for z in inside(1, mid, diameter/2)), csource)
-    rows.num(tag + 'center thread depth', depth, worst([top - z for zs in ceilings for z in zs], depth), TOL, csource)
+    rows.eq(tag + 'center holes with a floor above the channel', 0, sum(bool(z) for z in inside(1, mid, nominal)), csource)
+    rows.gap(tag + 'center thread depth', depth, worst([top - z for zs in ceilings for z in zs], depth), csource, SCALED)
     pockets = [2*max((c['radius'] for c in along(faces, 2) if abs(c['origin'][0] - o[0]) < TOL and abs(c['origin'][1] - o[1]) < TOL),
                      default=0) for o in mid]
-    rows.num(tag + 'center pocket diameter', diameter, worst(pockets, diameter), TOL, csource)
+    wider = len(pockets) == 2 and min(pockets) > nominal + TOL
+    rows.gap(tag + 'center pocket diameter', diameter, worst(pockets, diameter) if wider else None, csource,
+             SCALED + ' (only that the pocket is wider than the hole)')
 
 
 def block_rows(rows, part, index, boxes, faces):

@@ -51,7 +51,7 @@ Sources hash: `sha256:cd40ea9b49f3be140bade6a00aebf15be916b7b919680086af214ee11a
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The teeth are not modeled: the tooth zone is a plain cylinder at the printed O.D. over the printed width A between the flanges (appearance, approximate). The tooth groove, the pitch and the tooth count are not drawn; P.D. is in the part properties and is not a feature.
+- The teeth are not modeled: the tooth zone is a plain cylinder at the printed O.D. over the printed width A between the flanges (appearance, approximate). The tooth groove, the pitch and the tooth count are not drawn; P.D. is not a feature and is not stored on the part.
 - Each flange is a straight 1.0 mm disc of the printed diameter F against the end of the tooth zone (appearance, approximate). The drawing leans the rim outward to the overall width W; the lean, the thickness and the edge rounds are not modeled, so the outer side of each disc lies inside the end faces.
 - Each bearing is one plain ring of the printed d, D and B (appearance, approximate): balls, cage, shields and edge radii are not modeled.
 - The opening beside a center bearing, on the side away from the retaining ring, has no printed size: it is drawn 1 mm smaller than D (appearance, approximate).

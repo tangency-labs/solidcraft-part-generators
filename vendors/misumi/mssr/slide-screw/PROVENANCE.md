@@ -65,7 +65,7 @@ Sources hash: `sha256:9f0d67fe0ca6924be1c57dd95edab6318059356d1e78dbc06fb0844e7c
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The screw and nut threads are not modeled: the screw is a plain cylinder of D and the nut bore is D. Lead, number of starts and the right hand are stated in the part properties.
+- The screw and nut threads are not modeled: the screw is a plain cylinder of D and the nut bore is D. Lead, number of starts and the right hand are not stored on the part.
 - The nut is drawn in the middle of the screw between the steps; its position is not a catalog dimension. It is a separate body.
 - Chamfers drawn on the journal ends and the possible center holes in machined ends are not modeled.
 - D1 is drawn at its nominal value (printed 0/-0.2) and the journals V and Q at nominal (h7).

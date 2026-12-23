@@ -35,7 +35,7 @@ A sleeve along the X axis, the first end face at x = 0.
 - **Approximate:** the chamfer for L less than 3 mm, drawn at the largest printed value, 0.2 mm.
 - **Not checked:** (Ds), a reference dimension on the drawing; surface roughness, material and surface treatment.
 
-The catalog lists the bearings each size fits; the part properties repeat them. It notes that a spacer with L less than 3 mm cannot be used
+The catalog lists the bearings each size fits; they are not stored on the part. It notes that a spacer with L less than 3 mm cannot be used
 with the bearings marked with an asterisk (674ZZ and 675ZZ).
 
 ## Other generators

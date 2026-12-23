@@ -29,8 +29,8 @@ One body along the X axis, the plain back face at x = 0 and the collar end face 
 - **Printed and checked, hexagon nut:** B, F, the hexagon thickness b, the collar D (d 0/-0.2 in the drawing), its chamfer C, the thread size M, and
   two set-screw holes M1 at b/2 from the back face, each in a flat.
 - **Measured from the drawing, not a printed dimension:** the 120 degrees between the two set-screw holes of the hexagon nut.
-- **Threads:** plain holes at the major diameter, like the other MISUMI nuts here. So `BNG12` and `BNR12` have the same shape, and so do `BNCM12` and `BNSC12`; the part
-  properties state the thread as printed, `M12 x 1.75` and `M12 x 1.0`.
+- **Threads:** plain holes at the major diameter, like the other MISUMI nuts here. So `BNG12` and `BNR12` have the same shape, and so do `BNCM12` and `BNSC12`. The printed
+  threads, `M12 x 1.75` and `M12 x 1.0`, are not stored on the part: the ordering code identifies them.
 - **Approximate:** the start of the set-screw holes inside the bore. It leaves nothing behind, except in the M3 nuts: two slivers at most 0.03 mm thick.
 
 ## Left out

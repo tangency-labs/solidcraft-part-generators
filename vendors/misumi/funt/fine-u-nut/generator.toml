@@ -31,7 +31,7 @@ size_code = { choices = ["8", "10", "12", "15", "17", "20", "25", "30", "35", "4
 
 [guarantee]
 not_guaranteed = [
-  "The thread is a plain hole at the printed nominal size M: no helix, pitch or lead-in chamfer. The fine pitch and the accuracy (JIS 6H, class 2) are stated in the part properties.",
+  "The thread is a plain hole at the printed nominal size M: no helix, pitch or lead-in chamfer. The fine pitch and the accuracy (JIS 6H, class 2) are not stored on the part.",
   "Friction ring (appearance, approximate): the page names it and gives it no size. It is drawn as a flat ring in one body with the nut, (H - h) / 3 thick, with its hole at the nominal thread size. The real ring is a separate piece of 301 stainless steel that reaches into the thread and grips it.",
   "Clamp (appearance, approximate): only its height H - h is printed. Its outer diameter is drawn equal to D1, as in the side view, and its opening at M + (D1 - M) / 3. The small bevel on its outer edge has no size and is left out.",
   "Chamfer on the ring side of the main body (appearance, approximate): the page prints 30 degrees on the seat side only; the other side is drawn as its mirror image.",

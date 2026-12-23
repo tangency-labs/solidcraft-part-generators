@@ -92,7 +92,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Knurled nuts and side hole nuts: the knurl is not modeled; a real part is rough on its rim. The edge chamfers of the knurled nuts have no printed size and are not modeled.
 - Cylindrical nuts (RBNT): the tapped cross hole is drawn at the middle of L, as the drawing shows it; no dimension for its place is printed. The slot runs along the hole axis, as drawn.
 - Round nuts with side holes: the four wrench holes and the four tapped holes are drawn at the middle of T, as the drawing shows them. The wrench holes have a flat bottom at the printed depth b; the drill point beyond it is not modeled.
-- Tolerances, material, hardness, surface treatment, strength class and mass are stated in the part properties where printed and are never checked. A PACK code makes one nut of the pack.
+- Tolerances, material, hardness, surface treatment, strength class and mass are not stored on the part and are never checked. A PACK code makes one nut of the pack.
 - All nine nut tables of the two pages are read; CRNTS, SCRNT and SCRNTS sizes with no availability mark are refused.
 
 ## Stamp stored on a placed part

@@ -15,7 +15,8 @@ length that does not fit is refused with the nearest one that does. Size 20 has 
 ## What is modeled
 
 - Blocks along X with the grease fitting at -X. Seen from the fitting end, the left side (+Y) is set in below T; the right side is flush.
-  The set-in depth, the chamfers, the top grooves and the flange chamfer are measured from the drawings.
+  The set-in depth, the chamfers, the top grooves and the flange chamfer are measured from the drawings, as is the rail section; the check
+  shows them and does not count them.
 - Mounting holes: six on every block. QRH and QRL: blind, to the printed thread depth. QRW: the outer four through the flange (T1), the
   two on the center line from the top. Their depth is not printed: it is 2.7, 3.9, 4.1, 5.7 and 6.4 mm for sizes 20 to 45, the smaller of two scalings of the p.201 view. Check the screw length on the real block.
 - The rail with counterbored holes (R) or threads in the base (T).
