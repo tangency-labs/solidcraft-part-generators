@@ -25,7 +25,7 @@
 {"command": "solid.extrude", "params": {"distance": "stroke", "operation": "new", "body_name": "Plunger", "name": "HexPin"}},
 {"command": "sketch.create", "params": {"plane": "XY", "name": "NoseCut"}},
 {"command": "sketch.arc.three_point", "params": {"start": [0, 0], "through": ["nose_r-nose_r/sqrt(2)", "nose_r/sqrt(2)"], "end": ["nose_r", "nose_r"]}},
-{"command": "sketch.line", "params": {"points": ["a1.end", ["nose_r", "hex_h"], [-1, "hex_h"], [-1, 0], "a1.start"]}},
+{"command": "sketch.line", "params": {"points": ["a1.start", ["nose_r", "hex_h"], [-1, "hex_h"], [-1, 0], "a1.end"]}},
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.revolve", "params": {"sketch": "NoseCut", "axis": "X", "angle": "360 deg", "operation": "cut", "targets": ["Plunger"], "name": "BallNose"}},
 {"command": "solid.cylinder", "params": {"diameter": 12, "height": "thread_l", "base": ["stroke", 0, 0], "axis": "X", "operation": "join", "name": "BodyM12", "targets": ["Plunger"]}},

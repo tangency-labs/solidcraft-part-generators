@@ -293,6 +293,22 @@ class Geometry(unittest.TestCase):
             family = GEN.parse(code)
             self.assertAlmostEqual(checker.middle_of(family, 'd pin, out by S', 0, family.values['stroke']), middle, delta=.003)
 
+    def test_the_nose_profile_closes_on_the_ends_of_its_arc(self):
+        # SolidCraft keeps an arc anticlockwise, whatever order it was typed in; with the names the other way round
+        # it closed the profile with a straight line from the tip and cut a cone instead of the ball
+        steps = [c for c in steps_of('pjr-plunger')]
+        at = next(i for i, c in enumerate(steps) if c['command'] == 'sketch.arc.three_point')
+        arc, chain = steps[at]['params'], steps[at + 1]['params']['points']
+        for r in (2.2, 2.9, 4.1):
+            values = {'nose_r': r}
+            a, m, b = ([number(c, values) for c in arc[k]] for k in ('start', 'through', 'end'))
+            turn = (m[0] - a[0]) * (b[1] - m[1]) - (m[1] - a[1]) * (b[0] - m[0])
+            ends = {'a1.start': a, 'a1.end': b} if turn > 0 else {'a1.start': b, 'a1.end': a}
+            first, last = ([number(c, values) for c in p] if isinstance(p, list) else ends[p] for p in (chain[0], chain[-1]))
+            second = [number(c, {**values, 'hex_h': 9}) for c in chain[1]]
+            self.assertEqual(first[0], second[0], 'the side of the cutter drops straight from the arc')
+            self.assertEqual((first, last), ([r, r], [0, 0]))
+
     def test_the_check_fails_for_swapped_letters(self):
         for code, a, b in (('JJPPN4-3.5', 'm', 'l2'), ('JJPPN4-3.5', 'l1', 'l'), ('JJPPN4-3.5', 'tip_d', 'boss_d'), ('PJLTP16-20', 'l', 'l1'),
                            ('PJLTP16-20', 'l2', 't'), ('PJLTP16-20', 'w', 'pin_d'), ('PJLH10-10', 'l', 'l1'), ('PJLH10-10', 'stroke', 'pin_d'),
