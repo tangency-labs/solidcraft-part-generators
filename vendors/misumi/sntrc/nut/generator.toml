@@ -1,0 +1,112 @@
+id = "misumi.sntrc.nut"
+name = "MISUMI nuts: compact, domed, tall, knurled, flanged, cylindrical and round (SNTRC, FNT, NT, FRNT, FRNUT, RBNT, RNSB, CRNT)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CRNT16"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Nut", "Acorn nut", "Flange nut", "Knurled nut", "Round nut", "Coupling nut"]
+keywords = ["nut", "hex nut", "thin nut", "domed nut", "cap nut", "tall nut", "coupling nut", "knurled nut", "thumb nut", "flange nut", "barrel nut", "cross dowel", "round nut"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hex-nut"
+generator  = "hex-nut"
+pattern    = '^(?P<type>PACK-SNTRCS|PACK-SNTRC|SNTRCS|SNTRC)(?P<rest>\d{1,2}(?:-\d{1,2}){0,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SNTRC5", "PACK-SNTRCS12"]
+negative_examples = ["SNTRC", "FNT5"]
+
+[[declares.matches]]
+id         = "acorn-nut"
+generator  = "acorn-nut"
+pattern    = '^(?P<type>FNT)(?P<rest>\d{1,2}(?:-\d{1,2}){0,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FNT20"]
+negative_examples = ["FNT", "SNT6"]
+
+[[declares.matches]]
+id         = "tall-nut"
+generator  = "tall-nut"
+pattern    = '^(?P<type>NTFLS|NTFL|SNT|NT)(?P<rest>\d{1,2}(?:-\d{1,2}){0,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["NT6", "NTFLS6-10"]
+negative_examples = ["NT", "SNTRC6"]
+
+[[declares.matches]]
+id         = "knurled-nut"
+generator  = "knurled-nut"
+pattern    = '^(?P<type>FRNTS|FRNT)(?P<rest>\d{1,2}(?:-\d{1,2}){0,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FRNT8-30-10"]
+negative_examples = ["FRNT8", "FRNUT8"]
+
+[[declares.matches]]
+id         = "flange-nut"
+generator  = "flange-nut"
+pattern    = '^(?P<type>FRSNUT|FRNUT)(?P<rest>\d{1,2}(?:-\d{1,2}){0,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FRNUT5", "FRSNUT4"]
+negative_examples = ["FRNUT", "FRNT5"]
+
+[[declares.matches]]
+id         = "cylindrical-nut"
+generator  = "cylindrical-nut"
+pattern    = '^(?P<type>RBNT)(?P<rest>\d{1,2}(?:-\d{1,2}){0,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["RBNT10"]
+negative_examples = ["RBNT", "RNSB10"]
+
+[[declares.matches]]
+id         = "socket-nut"
+generator  = "socket-nut"
+pattern    = '^(?P<type>RNSB|RNSM|RNLB|RNLM)(?P<rest>\d{1,2}(?:-\d{1,2}){0,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["RNSB6", "RNLM10"]
+negative_examples = ["RNSB", "RBNT6"]
+
+[[declares.matches]]
+id         = "side-hole-nut"
+generator  = "side-hole-nut"
+pattern    = '^(?P<type>SCRNTS|CRNTS|SCRNT|CRNT)(?P<rest>\d{1,2}(?:-\d{1,2}){0,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["CRNT10", "SCRNTS16"]
+negative_examples = ["CRNT", "RBNT10"]
+
+[inputs]
+part_type = { choices = ["SNTRC", "SNTRCS", "PACK-SNTRC", "PACK-SNTRCS", "FNT", "NT", "SNT", "NTFL", "NTFLS", "FRNT", "FRNTS", "FRNUT", "FRSNUT", "RBNT", "RNSB", "RNSM", "RNLB", "RNLM", "CRNT", "CRNTS", "SCRNT", "SCRNTS"] }
+
+[guarantee]
+not_guaranteed = [
+  "Threads are cosmetic on a bore of the tap drill size (nominal diameter less pitch), which the pages do not print. The nominal diameter and pitch are the printed ones; the side holes M1 are threaded with the coarse pitch.",
+  "Hex nuts, flanged nuts: the drawn chamfers, the thread countersinks and the fillet between hexagon and flange are not modeled; the pages print no size for them. The corner sizes (e) and (C) are reference values.",
+  "Domed nuts (FNT): A and T are printed minimums and are drawn at that value; the dome is a cylinder of diameter A up to the center of a hemisphere whose apex is at H (the drawing names SR without a number). The radius r, the 30 degree chamfer and the weld are not modeled.",
+  "Flanged nuts: T1 is a printed minimum and is drawn at that value.",
+  "Knurled nuts and side hole nuts: the knurl is not modeled; a real part is rough on its rim. The edge chamfers of the knurled nuts have no printed size and are not modeled.",
+  "Cylindrical nuts (RBNT): the tapped cross hole is drawn at the middle of L, as the drawing shows it; no dimension for its place is printed. The slot runs along the hole axis, as drawn.",
+  "Round nuts with side holes: the four wrench holes and the four tapped holes are drawn at the middle of T, as the drawing shows them. The wrench holes have a flat bottom at the printed depth b; the drill point beyond it is not modeled.",
+  "Tolerances, material, hardness, surface treatment, strength class and mass are stated in the part properties where printed and are never checked. A PACK code makes one nut of the pack.",
+  "All nine nut tables of the two pages are read; CRNTS, SCRNT and SCRNTS sizes with no availability mark are refused."
+]

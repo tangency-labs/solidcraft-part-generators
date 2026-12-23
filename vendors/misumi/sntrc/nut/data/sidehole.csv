@@ -1,0 +1,7 @@
+key,pitch,fine_pitch,D,T,d,b,wrench,M1,C,types,source,page,status
+10,1.5,1.0,25,8,4.6,5,4,4,0.5,CRNT|CRNTS|SCRNT|SCRNTS,S1,2431,labelled
+12,1.75,1.0,30,10,5.8,6,5,5,0.5,CRNT|CRNTS|SCRNT|SCRNTS,S1,2431,labelled
+16,2,1.5,38,12,6.9,7,6,6,1,CRNT|CRNTS|SCRNT|SCRNTS,S1,2431,labelled
+20,2.5,-,45,16,9.2,8,8,6,1,CRNT,S1,2431,labelled
+24,3,-,50,18,9.2,9,8,8,1,CRNT,S1,2431,labelled
+30,3.5,-,60,20,11.5,10,10,8,1,CRNT,S1,2431,labelled

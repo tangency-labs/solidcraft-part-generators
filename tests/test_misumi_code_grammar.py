@@ -82,6 +82,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.clbs.bearing-spacer', 'CLBS1925.4', 'CLBS19-25.4'),
                 ('misumi.clbs.bearing-spacer', 'CLBS19-25.4LKC', 'CLBS19-25.4-LKC'),
                 ('misumi.clbu.bearing-spacer', 'CLBU1017-33.5', 'CLBU10-17-33.5'),
+                ('misumi.sntrc.nut', 'NTFL610', 'NTFL6-10'),
+                ('misumi.sntrc.nut', 'FRNT8-3010', 'FRNT8-30-10'),
                 ('misumi.clbu.bearing-spacer', 'CLBU10-17-26.3LKC', 'CLBU10-17-26.3-LKC'),
                 ('misumi.afbd.idler', 'AFBD920', 'AFBD9-20'),
                 ('misumi.afbd.idler', 'AFDF11.525', 'AFDF11.5-25'),
