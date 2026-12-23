@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -39,7 +39,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 7 | Alterations and the brackets they apply to | C, SET, SST, SEU, SSU, SEP, SSP; Z5 refused | S1 | 2702 alteration table | published |
 | 8 | Angled brackets: walls, strut or diagonal, screw boss, webs, outer corner radius |  | S1 | 2702 isometrics | measured |
 | 9 | Tap drill of M4 and M6 | 3.3, 5.0 |  | not printed | approximate |
-| 10 | Shallow square recess in the outer face of the end plate |  |  | not printed | approximate |
+| 10 | Shallow square recess in the inner face of the end plate, the one the uprights stand on |  |  | not printed | approximate |
 
 Data tables (every row cites a source id and page):
 
@@ -53,7 +53,7 @@ Data tables (every row cites a source id and page):
 - `data/tap.csv`: 2 rows
 - `data/types.csv`: 12 rows
 
-Sources hash: `sha256:8b4a531ad883d8e6f619ea1121ae0e9e1a641c946d574ba147e485afa494e383` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:0bd9a3bfffa52e33e0a63b80db260398fab3b040267fdbefbbbe4a4825b30a42` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -62,7 +62,7 @@ Sources hash: `sha256:8b4a531ad883d8e6f619ea1121ae0e9e1a641c946d574ba147e485afa4
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 15.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (8 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -70,7 +70,7 @@ Sources hash: `sha256:8b4a531ad883d8e6f619ea1121ae0e9e1a641c946d574ba147e485afa4
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Angled brackets: the wall of the arms, the strut or diagonal, the screw boss, the webs that hold it and the radius of the outer corner are not printed: scaled from the drawing, rounded down (approximate). Small rounds inside are left sharp.
-- Corner blind brackets: the shallow square recess drawn in the outer face of the end plate has no printed size and is left out.
+- Corner blind brackets: the shallow square recess drawn in the inner face of the end plate, the one the uprights stand on, has no printed size and is left out.
 - Tap drills are not printed: from the coarse pitch of M4 and M6.
 - A leg on the middle of its plate edge, and the one hole of a 14 mm wide bracket on the middle of the width, are drawn so without a number.
 - Set screws, and the screws and nuts of the set codes, are not part of the solid.
@@ -83,7 +83,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hblcs.frame-bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:8b4a531ad883d8e6f619ea1121ae0e9e1a641c946d574ba147e485afa494e383"
+  "sources_hash": "sha256:0bd9a3bfffa52e33e0a63b80db260398fab3b040267fdbefbbbe4a4825b30a42"
 }
 ```
 
