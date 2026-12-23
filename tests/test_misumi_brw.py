@@ -222,6 +222,19 @@ class Shape(unittest.TestCase):
         self.assertEqual(solids['SupportBearing']['base'][0] + solids['SupportBearing']['height'], 15.5)
         self.assertNotIn('SupportRingGroove', built('BUR20')[1])
 
+    def test_a_groove_the_page_does_not_list_fails(self):
+        self.assertNotIn('SupportRingGroove', built('BUR20')[1])
+
+        def extra(numbers, solids, threads):
+            body = next(s for s in solids.values() if s['cut'] and s['body'] == 'Support housing'
+                        and s['kind'] == 'cylinder' and abs(s['radius'] - numbers['V'] / 2) < 1e-9)
+            solids['Extra'] = dict(body, radius=body['radius'] + 1, base=[numbers['L'] / 2, *body['base'][1:]], height=1.5)
+        self.assertEqual(failed('BUR20', extra), {'groove walls in the V bore'})
+
+        def one_wall(numbers, solids, threads):
+            solids['SupportRingGroove']['height'] = numbers['L']                   # open at the far face: no second wall
+        self.assertIn('groove walls in the V bore', failed('BTR10', one_wall))
+
     def test_the_groove_of_the_inside_ring(self):
         def moved(numbers, solids, threads):
             solids['SupportRingGroove']['base'][0] = numbers['C']                  # measured from the pilot end instead
