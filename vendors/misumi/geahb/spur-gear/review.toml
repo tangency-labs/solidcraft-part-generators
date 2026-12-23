@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-23"
-commit = "8e6eb536d6dfb9c695a536f08dac6a61f3984559"
+commit = "eeb284da94fb92cb155137a29f06616c1c99c534"
 sources_hash = "sha256:5254fc3479ab15a298bd47144a260b00f7d52e7d7c7dad2fb3be29d531cc9eed"
-method = "Rendered and enlarged 2019 US pp.1480-1481 (pinned sha256 matches) and read them before the writer's notes: every cell of the dimension table and Available Types, the shape drawings and their extension lines, the notes. Compared data/ with that reading. Read the keyway table on European p.1498 and the M x P table on p.2409 the same way. Recomputed the involute by unwinding the base circle for all tooth counts in data/: the three-point arc stays within 0.02 mm; at 12 teeth the thickness on the pitch circle is 2.322 against pi x m / 2 = 2.356, inside twice that, and 2.357 at 120 teeth. No geometry was built."
+method = "Rendered and enlarged 2019 US pp.1480-1481 (pinned sha256 matches) and read them before the writer's notes: every cell of the dimension table and Available Types, the shape drawings and their extension lines, the notes. Compared data/ with that reading. Read the keyway table on European p.1498 and the M x P table on p.2409 the same way. Recomputed the involute by unwinding the base circle for all tooth counts in data/: the three-point arc stays within 0.02 mm; at 12 teeth the thickness on the pitch circle is 2.322 against pi x m / 2 = 2.356, inside twice that, and 2.357 at 120 teeth. No geometry was built. The keyway and tapped hole in shape K, added afterwards, was read separately on 2026-12-23 (p.1480 table, K drawing, bore box and list; European p.1505)."
 
 [[row]]
 id = 1
@@ -55,3 +55,8 @@ note = "Checked against an independently drawn involute; arc error at most 0.019
 id = 10
 verdict = "agree"
 note = "Listed as appearance; the page prints no sizes for these."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Shape K at 12 and 13 teeth with keyway and tap: rows 12 and 13 print keyway 8N, shapes A and K, H = D, L 30, l1 15, l2 4, M4; the K drawing shows the tapped hole in the hub; the US list and European p.1505 (box and list) print Keyway + Tap for shape K, only the US box prints (Shape B). The tapped hole is over the keyway as drawn in the box, l2 from the hub end; the keyway corner stays inside the root diameter."

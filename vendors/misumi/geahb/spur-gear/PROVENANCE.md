@@ -55,7 +55,7 @@ Sources hash: `sha256:5254fc3479ab15a298bd47144a260b00f7d52e7d7c7dad2fb3be29d531
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 25.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (9 rows agree, 1 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (10 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
