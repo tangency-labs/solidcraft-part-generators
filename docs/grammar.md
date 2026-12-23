@@ -425,3 +425,15 @@ the fixed side), and a code with a missing or extra hyphen (the refusal names th
 | L | a length printed in the row of the type and D, from 5 to 80 | size tables |
 
 Refused: any D or L the page does not print (the refusal names the printed list), and MSTPCS6-10, whose thread depth the page leaves unclear.
+
+## misumi.sdsj.d-cut-collar
+
+`{type}{D}-{B}`, for example `SDSJ16-8` or `SSCDNJ30-12`. Source: MISUMI FA catalog 2019 US, p.360.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SDSJ, PSDSJ, SSCDSJ (slit); SDNJ, PSDNJ, SSCDNJ (split) | type tables |
+| D | 10, 12, 15, 16, 20, 25, 30 | size table |
+| B | 8 (D 10 to 20), 10 (D 25), 12 (D 30) | size table |
+
+Refused: any other D or B. A code without B or without a hyphen is answered with the real code.

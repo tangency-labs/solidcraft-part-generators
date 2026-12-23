@@ -1,0 +1,20 @@
+# One row per printed D.
+[[rows]]
+designs = ["slit-collar", "split-collar"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+size_code = "D"
+outer_d = "D1"
+width = "B"
+flat_h = "H"
+screw_x = "X"
+seat_y = "Y"
+clear_d = "d"
+seat_r = "R"
+pitch_p = "P"
+slit_w = "W"
+[rows.unchecked]
+bore_d = "D plus the middle of the printed limits, data/drawing.csv; pinned in tests/test_misumi_d_cut_collar.py"
+edge_c = "the drawing note C0.5 (D10-25) and C1 (D30), data/drawing.csv; pinned in the tests"
+relief_z = "the lower bound of the printed Z, which is a range for two sizes; pinned in the tests"

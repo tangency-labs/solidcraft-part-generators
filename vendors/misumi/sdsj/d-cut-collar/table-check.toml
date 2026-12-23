@@ -1,0 +1,176 @@
+# The one size table of p.360. Columns are bands of x; merged cells are bounded by the painted lines.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 360
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '[0-9]+'
+key_header = "@D"
+key_x = [115, 140]
+header_y = [286, 320]
+body_y = [195, 281]
+region = [95, 195, 540, 320]
+shared_distance = 200
+merged_columns = ["B", "D1", "M", "d", "R", "H", "M1", "P", "h", "W", "X", "Y", "Z"]
+[table.header_bands]
+"@D" = [286, 292]
+"@B" = [286, 320]
+"@D1" = [286, 320]
+"@M" = [286, 320]
+"@d" = [286, 320]
+"@R" = [286, 320]
+"@H" = [286, 320]
+"@M1" = [286, 320]
+"@P" = [286, 320]
+"@h" = [286, 320]
+"@W" = [286, 320]
+"@X" = [286, 320]
+"@Y" = [286, 320]
+"@Z" = [286, 320]
+[table.header_x]
+B = [150, 165]
+D1 = [182, 198]
+M = [212, 222]
+d = [244, 252]
+R = [273, 286]
+H = [304, 314]
+M1 = [336, 346]
+P = [367, 377]
+h = [397, 408]
+W = [427, 437]
+X = [457, 468]
+Y = [490, 500]
+Z = [518, 528]
+D = [122, 135]
+[table.columns]
+B = "B"
+D1 = "D"
+M = "M"
+d = "d"
+R = "R"
+H = "H"
+M1 = "M"
+P = "P"
+h = "h"
+W = "W"
+X = "X"
+Y = "Y"
+Z = "Z"
+D = "D"
+
+[table.rules.Z.by_key."10"]
+csv_range = "-"
+[table.rules.Z.by_key."12"]
+csv_range = "-"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the same number as D"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "key"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "drill"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "source"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "page"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "status"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables beside the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed in the type tables beside the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables beside the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables beside the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "printed in the type tables beside the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "printed in the type tables beside the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "printed in the type tables beside the drawings, pinned in the tests"

@@ -1,0 +1,50 @@
+id = "misumi.sdsj.d-cut-collar"
+name = "MISUMI D cut compact shaft collars (slit and split)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SDSJ16-8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft collar", "D cut collar", "Split collar", "Slit collar", "SDSJ", "SDNJ"]
+keywords = ["shaft collar", "clamp collar", "d cut", "compact collar", "split collar", "set collar", "stopper"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "slit-collar"
+generator  = "slit-collar"
+pattern    = '^(?P<type>(?:SD|PSD|SSCD)SJ)(?P<size>\d{2})-(?P<width>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", width_code = "{width}" }
+examples          = ["SDSJ16-8", "SSCDSJ30-12"]
+negative_examples = ["SDSJ16", "SDS16-8"]
+
+[[declares.matches]]
+id         = "split-collar"
+generator  = "split-collar"
+pattern    = '^(?P<type>(?:SD|PSD|SSCD)NJ)(?P<size>\d{2})-(?P<width>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", width_code = "{width}" }
+examples          = ["SDNJ10-8", "PSDNJ25-10"]
+negative_examples = ["SDNJ10", "SDN10-8"]
+
+[inputs]
+part_type = { choices = ["SDSJ", "PSDSJ", "SSCDSJ", "SDNJ", "PSDNJ", "SSCDNJ"] }
+
+[guarantee]
+not_guaranteed = [
+  "The bore is drawn at D + 0.03, the middle of the printed limits +0.01 to +0.05. D1, B and H are drawn at their nominal values; their tolerances are not modeled.",
+  "Z, the blind end of the relief of the slit types, is printed as a range for D 10 (8 to 10) and D 12 (9 to 10); the lower bound is drawn.",
+  "Appearance, approximate: the threads M and M1 are cosmetic on a bore at the usual tap drill (M3 2.5, M4 3.3, M5 4.2), which is not printed. M1 is threaded to the printed h; below it the tap drill runs on into the bore, as the view draws it (at D 10 it also opens the side of the bore).",
+  "The screw head seat of the split types is open to the outside with straight walls 2R apart, as the split view draws it; the slit types have a round seat of radius R.",
+  "The C chamfers are cut on the outside circle and the bore of both faces. The straight edges of the flat are drawn sharp: the front view draws no chamfer line there, although the side view cuts its top corners.",
+  "The clamp screws listed as accessories are not modeled. The halves of a split collar are two bodies.",
+  "Surface roughness, material and surface treatment are stated as printed and are never checked. The catalog prints no weight, so there is no mass check.",
+]
