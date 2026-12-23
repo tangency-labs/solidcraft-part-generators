@@ -1,0 +1,82 @@
+# Every offered code.
+MTSNR8
+MTSNR10
+MTSNR12
+MTSNR14
+MTSNR16
+MTSNR18
+MTSNR20
+MTSNR22
+MTSNR25
+MTSNR28
+MTSNR32
+MTSNR36
+MTSNR40
+MTSNR50
+MTSNL10
+MTSNL12
+MTSNL14
+MTSNL16
+MTSNL18
+MTSNL20
+MTSNL22
+MTSNL25
+MTSNL28
+MTSNL32
+MTSNL36
+MTSNL40
+MTSNL50
+MTSGR10
+MTSGR12
+MTSGR14
+MTSGR16
+MTSGR18
+MTSGR20
+MTSGR22
+MTSGR25
+MTSGR28
+MTSGR32
+MTSGR36
+MTSGR40
+MTSGR50
+MTSGL10
+MTSGL12
+MTSGL14
+MTSGL16
+MTSGL18
+MTSGL20
+MTSGL22
+MTSGL25
+MTSGL28
+MTSGL32
+MTSGL36
+MTSGL40
+MTSGL50
+MTSCR14
+MTSCR16
+MTSCR20
+MTSCR22
+MTSCR25
+MTSCR28
+MTSCR32
+# Refused, with the reason both readers give.
+!MTSFR8  # MTSFR8 is not modeled: the round flange table prints no pilot diameter D (2019 US catalog p.834)
+!MTSFR10  # MTSFR10 is not modeled: the round flange table prints no pilot diameter D (2019 US catalog p.834); did you mean MTRFR10, its RoHS compliant version (p.837)?
+!MTSFR16  # MTSFR16 is not modeled: the round flange table prints no pilot diameter D (2019 US catalog p.834); did you mean MTRFR16, its RoHS compliant version (p.837)?
+!MTSFR22  # MTSFR22 is not modeled: the round flange table prints no pilot diameter D (2019 US catalog p.834)
+!MTSFR50  # MTSFR50 is not modeled: the round flange table prints no pilot diameter D (2019 US catalog p.834)
+!MTSFR9  # MTSFR9: d 9 is not listed (2019 US catalog p.834); listed: 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 50
+!MTSFL8  # MTSFL8 is not listed: d 8 comes with right-hand thread only (2019 US catalog p.834)
+!MTSFL16  # MTSFL16 is not modeled: the round flange table prints no pilot diameter D (2019 US catalog p.834)
+!MTSFL9  # MTSFL9: d 9 is not listed (2019 US catalog p.834); listed: 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 50
+!MTSNL8  # MTSNL8 is not listed: d 8 comes with right-hand thread only (2019 US catalog p.835); did you mean MTSNR8?
+!MTSCL16  # MTSCL16 is not listed: MTSCR comes with right-hand thread only (2019 US catalog p.835); did you mean MTSCR16?
+!MTSCL18  # MTSCL18: d 18 is not listed (2019 US catalog p.835); listed: 14, 16, 20, 22, 25, 28, 32
+!MTSGR8  # MTSGR8: d 8 is not listed (2019 US catalog p.835); listed: 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 50
+!MTSGL8  # MTSGL8: d 8 is not listed (2019 US catalog p.835); listed: 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 50
+!MTSCR12  # MTSCR12: d 12 is not listed (2019 US catalog p.835); listed: 14, 16, 20, 22, 25, 28, 32
+!MTSCR18  # MTSCR18: d 18 is not listed (2019 US catalog p.835); listed: 14, 16, 20, 22, 25, 28, 32
+!MTSCR40  # MTSCR40: d 40 is not listed (2019 US catalog p.835); listed: 14, 16, 20, 22, 25, 28, 32
+!MTSNR24  # MTSNR24: d 24 is not listed (2019 US catalog p.835); listed: 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 50
+!MTSNL15  # MTSNL15: d 15 is not listed (2019 US catalog p.835); listed: 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 50
+!MTSGR016  # MTSGR016: d 016 is not listed (2019 US catalog p.835); listed: 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 50

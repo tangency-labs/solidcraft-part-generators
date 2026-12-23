@@ -1,0 +1,53 @@
+[[rows]]
+designs = ["mtsfr-flanged-nut"]
+match = 'N(?P<size>\d+)'
+data = "two_hole.csv"
+find = "{size}"
+codes = ["MTSNR{key}", "MTSNL{key}"]
+[rows.values]
+d = "key"
+pitch = "P"
+pilot_d = "D"
+length = "L1"
+flange_d = "D1"
+flange_t = "T"
+pcd = "PCD"
+hole_d = "K"
+flat_w = "D"
+square_w = "D1"        # no square on this flange: only keeps the switched-off sketch valid
+
+[[rows]]
+designs = ["mtsfr-flanged-nut"]
+match = 'G(?P<size>\d+)'
+data = "four_hole.csv"
+find = "{size}"
+codes = ["MTSGR{key}", "MTSGL{key}"]
+[rows.values]
+d = "key"
+pitch = "P"
+pilot_d = "D"
+length = "L1"
+flange_d = "D1"
+flange_t = "T"
+pcd = "PCD"
+hole_d = "K"
+flat_w = "W"
+square_w = "D1"        # no square on this flange: only keeps the switched-off sketch valid
+
+[[rows]]
+designs = ["mtsfr-flanged-nut"]
+match = 'C(?P<size>\d+)'
+data = "square.csv"
+find = "{size}"
+codes = ["MTSCR{key}"]
+[rows.values]
+d = "key"
+pitch = "P"
+pilot_d = "D"
+length = "L1"
+flange_d = "D1"
+flange_t = "T"
+pcd = "PCD"
+hole_d = "K"
+flat_w = "W1"          # no flats on the square flange: only keeps the switched-off cuts valid
+square_w = "W1"
