@@ -97,6 +97,6 @@ not_guaranteed = [
   "The threads are cosmetic, with the coarse pitch, on a tap drill of the nominal size less the pitch (appearance, approximate). p.2921 prints neither pitch nor tap drill.",
   "HAJPC6060 and HAJPCS6060: the counterbores open at the drawn face (+Z). The page does not say which face lies against the extrusion.",
   "Edge chamfers, corner rounds, countersinks at the threads and tolerances are not printed and not drawn.",
-  "Mass, material and surface treatment are stated as printed and never checked. The printed 1.03 kg of HAJPC8 and HAJPC5050 is one cell shared with HAJPC6060 and is too low for their larger size; the printed 0.53 kg of HAJPD5 and 2.1 kg of HAJPD8 are higher than their printed dimensions give.",
+  "Mass, material and surface treatment are stated as printed and never checked. The printed 1.03 kg of HAJPC8 and HAJPC5050 is one cell shared with HAJPC6060 and is too low for their larger size; the printed 0.53 kg of HAJPD5 and 2.1 kg of HAJPD8 are higher than their printed dimensions give (they would fit a 9 mm No. 5 and a 16 mm No. 8 plate; the printed T is drawn, so measure the thickness if it matters).",
   "Not modeled: the complete units HAJPS, HAJPSSS, HCHPS, HCHPSS, HDHPS, HDHPSS, HAJCHP and HAJCHPS of p.2920 (plate with leveling mount, caster, screws and nuts)."
 ]

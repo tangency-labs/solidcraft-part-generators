@@ -30,3 +30,4 @@ hole layouts, and L1 to L9 mean something else in each; every layout is a design
   you make a part that depends on that distance.**
 - **Approximate:** the threads are cosmetic; the coarse pitch and the tap drill are not on the page.
 - **Not checked:** mass, material and surface treatment. The printed mass does not fit the printed size for HAJPC8, HAJPC5050, HAJPD5 and HAJPD8.
+  For HAJPD5 and HAJPD8 it would fit 9 mm and 16 mm of thickness instead of the printed 6 and 12; measure the plate if the thickness matters.

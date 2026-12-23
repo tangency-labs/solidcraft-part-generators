@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -60,7 +60,7 @@ Sources hash: `sha256:845fe83e5b7593c024ec98100eb9a4d64b69c45c31b949c9b5684b7c61
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 17.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (10 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -73,7 +73,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The threads are cosmetic, with the coarse pitch, on a tap drill of the nominal size less the pitch (appearance, approximate). p.2921 prints neither pitch nor tap drill.
 - HAJPC6060 and HAJPCS6060: the counterbores open at the drawn face (+Z). The page does not say which face lies against the extrusion.
 - Edge chamfers, corner rounds, countersinks at the threads and tolerances are not printed and not drawn.
-- Mass, material and surface treatment are stated as printed and never checked. The printed 1.03 kg of HAJPC8 and HAJPC5050 is one cell shared with HAJPC6060 and is too low for their larger size; the printed 0.53 kg of HAJPD5 and 2.1 kg of HAJPD8 are higher than their printed dimensions give.
+- Mass, material and surface treatment are stated as printed and never checked. The printed 1.03 kg of HAJPC8 and HAJPC5050 is one cell shared with HAJPC6060 and is too low for their larger size; the printed 0.53 kg of HAJPD5 and 2.1 kg of HAJPD8 are higher than their printed dimensions give (they would fit a 9 mm No. 5 and a 16 mm No. 8 plate; the printed T is drawn, so measure the thickness if it matters).
 - Not modeled: the complete units HAJPS, HAJPSSS, HCHPS, HCHPSS, HDHPS, HDHPSS, HAJCHP and HAJCHPS of p.2920 (plate with leveling mount, caster, screws and nuts).
 
 ## Stamp stored on a placed part
