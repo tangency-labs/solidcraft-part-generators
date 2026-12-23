@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "815a0cf2ddfff47da0197c0ae0aba9ec94d935b1"
+sources_hash = "sha256:1438650f1677260f7ef3da22e6ff6efe4bda43ce82984353cfe1c43ec01cc6db"
+method = "Rendered pages 1110 and 1111 (cited PDF, pinned sha256 matches) and read the drawings before the lane's description: hub sides, tongue directions, set screws, keyways, slits and screw sides. Compared the size tables by eye, measured the drawn lines from the page's vectors and recomputed data/scaled.csv from data/figure.csv and data/sizes.csv by script. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1110 set screw and clamping tables: bores, D, d3, L, l, F, M and A of all six rows, and the LDC and RDC ranges, match."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1111 set screw table and Alterations: all three MFJGWK rows and their 1 mm ranges match."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1110 Spacers: D1, T, d3, W and G of 44, 55 and 70 match. The page draws no clearance between the spacer and the hubs; the 1 mm each side that follows from L - 2l - T is an assumption and is now stated as one."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1111 Keyway Dimension: the four bore ranges with b and t match; t is drawn from the bore surface."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1110 Alterations: b 8 at 22 and b 10 at 30, t 3.3."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.1110 and 1111 type tables and examples: types, materials, screws and the code form match. MFJCLK, MFJCRK, MFJCWK and MFJCGWK are drawn and tabled on the pages and are refused as not modeled."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The drawn lengths measured again from the vectors of the set screw, clamp and end views match data/figure.csv; the MFJGWK figure was checked by eye."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Recomputed: data/scaled.csv follows from the figure and size tables; the D 70 tongue width of MFJ and MFJC is held to the spacer slot W = 15, as stated. No screw bore reaches a shaft bore: the earlier statement that the head bore cuts into the largest bores was wrong and is removed."
