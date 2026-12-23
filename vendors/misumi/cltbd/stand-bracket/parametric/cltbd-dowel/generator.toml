@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "cltbd-dowel"
+name = "MISUMI side mounting cast bracket with dowel holes for stands (CLPBD, CLPMD)"
+license = "CC0-1.0"
+model = "cltbd-dowel.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CLPBD", "CLPMD"] }
+d_code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, P, h, H, E, d, d1, Z, MA and W; relief width scaled"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, P, h, H, E, d, d1, Z, MA and W; relief width scaled"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, P, h, H, E, d, d1, Z, MA and W; relief width scaled"

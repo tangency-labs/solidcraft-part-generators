@@ -1,0 +1,19 @@
+key,design,sizes,material,surface,accessories,source,page,status
+CLTBD,cltbd-cast,20|25|30|35|40|50,65-45-12 S.G. cast iron,black oxide or phosphate conversion coating,hex socket head cap screws,S1,2250,published
+CLTMD,cltbd-cast,20|25|30|35|40|50,65-45-12 S.G. cast iron,electroless nickel plating,hex socket head cap screws (stainless steel),S1,2250,published
+CLPBD,cltbd-dowel,20|25|30,65-45-12 S.G. cast iron,black oxide or phosphate conversion coating,hex socket head cap screws and dowel pins,S1,2250,published
+CLPMD,cltbd-dowel,20|25|30,65-45-12 S.G. cast iron,electroless nickel plating,hex socket head cap screws (stainless steel) and dowel pins,S1,2250,published
+CLNB,cltbd-slotted,20|25|30|40,1018 carbon steel or equivalent,black oxide,hex socket head cap screws,S1,2250,published
+CLNM,cltbd-slotted,20|25|30|35|40|50,1018 carbon steel or equivalent,electroless nickel plating,hex socket head cap screws (stainless steel),S1,2250,published
+CLNA,cltbd-slotted,20|25|50,aluminum alloy,clear anodize,hex socket head cap screws (stainless steel),S1,2250,published
+CLNS,cltbd-slotted,20|25,304 stainless steel,none printed,hex socket head cap screws (stainless steel),S1,2250,published
+CLCB,cltbd-compact,20|25|30|35|40|50,1018 carbon steel or equivalent,black oxide,hex socket head cap screws,S1,2251,published
+CLCNM,cltbd-compact,20|25|30|35|40|50,1018 carbon steel or equivalent,electroless nickel plating,hex socket head cap screws (stainless steel),S1,2251,published
+CLCBM,cltbd-compact,20|25|30|35|40|50,aluminum alloy,black anodize,hex socket head cap screws,S1,2251,published
+CLCAM,cltbd-compact,20|25|30|35|40|50,aluminum alloy,clear anodize,hex socket head cap screws (stainless steel),S1,2251,published
+CLCS,cltbd-compact,20|25|30,304 stainless steel,none printed,hex socket head cap screws (stainless steel),S1,2251,published
+CLHB,cltbd-block,10|12|15,1018 carbon steel or equivalent,black oxide,hex socket head cap screws,S1,2251,published
+CLHNM,cltbd-block,10|12|15,1018 carbon steel or equivalent,electroless nickel plating,hex socket head cap screws (stainless steel),S1,2251,published
+CLHBM,cltbd-block,10|12|15|20|25|30,aluminum alloy,black anodize,hex socket head cap screws,S1,2251,published
+CLHAM,cltbd-block,10|12|15|20|25|30,aluminum alloy,clear anodize,hex socket head cap screws (stainless steel),S1,2251,published
+CLHS,cltbd-block,10|12|15|20|25|30,304 stainless steel,none printed,hex socket head cap screws (stainless steel),S1,2251,published

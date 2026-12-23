@@ -102,6 +102,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.shsp.bottom-mount-support':
         # A type the page does not print is read only so that it reaches its refusal, which names the nearest type.
         return prefixes - set(generator.module('catalogue').NOT_PRINTED)
+    if generator.id == 'misumi.cltbd.stand-bracket':
+        # A type the pages do not print is read only so that it reaches its refusal, which names the nearest type.
+        return prefixes - set(generator.module('catalogue').NOT_PRINTED)
     if generator.id == 'misumi.shqb.side-mount-support':
         # A type the page does not print is read only so that it reaches its refusal, which names the nearest type.
         return prefixes - set(generator.module('catalogue').NOT_PRINTED)

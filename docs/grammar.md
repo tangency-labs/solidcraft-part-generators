@@ -571,6 +571,19 @@ Refused: any size, length, D or T the pages do not print (the refusal names the 
 Refused: any D or H the page does not print (the refusal names the printed list and, inside the HC range, the HC code), HC at or outside the ends
 of its range, HC on the wide type, and types the page does not print, such as SHSPAN or SHSWK (the refusal names the nearest type).
 
+## misumi.cltbd.stand-bracket
+
+`{type}{D}`, for example `CLTBD20`, `CLPMD30`, `CLNA20`, `CLCNM50` or `CLHB10`. Source: MISUMI FA catalog 2019 US, pp.2250 (cast, cast with dowel
+holes, slotted) and 2251 (compact, block).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | cast: CLTBD, CLTMD; with dowel holes: CLPBD, CLPMD; slotted: CLNB, CLNM, CLNA, CLNS; compact: CLCB, CLCNM, CLCBM, CLCAM, CLCS; block: CLHB, CLHNM, CLHBM, CLHAM, CLHS | pp.2250, 2251 |
+| D | 20, 25, 30, 35, 40, 50; CLPBD, CLPMD and CLCS up to 30; CLNB 20, 25, 30, 40; CLNA 20, 25, 50; CLNS 20, 25; CLHB and CLHNM 10, 12, 15; the other block types 10, 12, 15, 20, 25, 30 | the size tables, their type column and the notes |
+
+Refused: any D the pages do not offer for the type (the refusal names the types that have it), CLHB20 (the example and the note of p.2251 contradict
+each other), and types the pages do not print, such as CLNNM or CLCM (the refusal names the nearest type).
+
 ## misumi.shqb.side-mount-support
 
 `{type}{D}-{H}` or, with the altered mounting height, `{type}{D}-HC{height}`, for example `SHQM16-25`, `SHYS12-30`, `SHUA10-25` or
