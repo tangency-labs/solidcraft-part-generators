@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "c83867e6f375721d5c8ec5fac7bd7d70d275fea4"
+sources_hash = "sha256:338170d72c51b8fe15030f4b406a22211a07588dc89b4555a171ccea9b6dee03"
+method = "Rendered the spread pp.2480-2481 (pinned sha256 matches) and enlarged every figure and table; read the HXGS dimension arrows from the PDF vectors. Wrote down what every letter ends at and typed every table from the images before opening data/, recipes, readers or checker. Then by script: 275 cells of data/ and 438 recipe and reader-table cells against that typing, and the 129 offered codes against the printed rows and dashes. No difference. Read the checker and corrected how it judged the unprinted tap drill and the printed ranges. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2480: nine HXF sizes, L, M x P, d1, d2 and B, merged cells followed. B runs from the floor under the magnet to the front face; the magnet face is flush."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2480: nine sizes of L, M x P, d1, d2, B and H. The force and flux cells of HXU, HXUM and HXUS are dashes at D 4 and 5, so those six codes are refused."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2480: nine sizes of L, M x P, d1, d2, B and H. D 4 and 5 are dashes for HX and HXM. D 10 has B 1.5 and H 1."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.2481: Dh7 lower limits, L, d1, d2, B, H and W. HXG has H = B + W. HXGS prints dashes for H and W."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2481: HXD, HXK and HXE rows. S is 0.5 at D 8 and 1.0 at D 10 to 16, drawn in the front view from the holder axis to the hole axis."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "pp.2480-2481: materials, plating, 80 or 150 C, brass ring. HXMN-S is S in front; every other type is N in front. The only adhesive printed is the heat-resistant one of HXUMNH and HXMNH, with no thickness."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "pp.2480-2481: C0.5 back, C0.2 or C0.3 front as listed. HXF is drawn with a small unlabeled round at the front edge; with no size it stays sharp."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "pp.2480-2481: the values agree; HXK 0.1 to 0.3 spans the cover (3), so it is the cover thickness. The checker judged the ring, cover and HXK magnet against the middle of the range; it now takes the measured value inside the range."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "pp.2480-2481: B ends at the front face for HXF, HXU, HX, HXD, HXK and HXE. On HXGS both arrowheads of B stop at the pocket floor and the magnet face, 0.3 behind the front. On HXG B is the magnet and W the pole piece."
+
+[[row]]
+id = 10
+verdict = "corrected"
+note = "No drill size is printed. The checker had it inside the holder's face areas, circle edges and volume; it now reads the hole off the part, holds it only under the thread size, and reports it as never checked."

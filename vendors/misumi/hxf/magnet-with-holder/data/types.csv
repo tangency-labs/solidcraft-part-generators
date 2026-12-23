@@ -1,0 +1,19 @@
+key,design,table,material,surface,magnet,magnet_surface,heat_c,ring,front,back,sizes,source,page,status
+HXF,flush-magnet,flush,1215 carbon steel equivalent,Electroless nickel plating,Neodymium magnet,Nickel plating,80,C3603BD brass,N,S,4|5|6|8|10|13|16|20|25,S1,2480,labelled
+HXU,ringed-magnet,ringed,12L14 carbon steel,none,Samarium-cobalt magnet,none,80,C3603BD brass,N,S,6|8|10|13|16|20|25,S1,2480,labelled
+HXUM,ringed-magnet,ringed,12L14 carbon steel,Electroless nickel plating,Samarium-cobalt magnet,none,80,C3603BD brass,N,S,6|8|10|13|16|20|25,S1,2480,labelled
+HXUS,ringed-magnet,ringed,416 stainless steel,none,Samarium-cobalt magnet,none,80,C3603BD brass,N,S,6|8|10|13|16|20|25,S1,2480,labelled
+HXUMN,ringed-magnet,ringed,12L14 carbon steel,Electroless nickel plating,Neodymium magnet,Nickel plating,80,C3603BD brass,N,S,4|5|6|8|10|13|16|20|25,S1,2480,labelled
+HXUSN,ringed-magnet,ringed,416 stainless steel,none,Neodymium magnet,Nickel plating,80,C3603BD brass,N,S,4|5|6|8|10|13|16|20|25,S1,2480,labelled
+HXUMNH,ringed-magnet,ringed,1213 carbon steel,Electroless nickel plating,Heat-resistant neodymium magnet,Nickel plating,150,C3603BD brass,N,S,4|5|6|8|10|13|16|20|25,S1,2480,labelled
+HX,thin-magnet,thin,12L14 carbon steel,none,Samarium-cobalt magnet,none,80,none,N,S,6|8|10|13|16|20|25,S1,2480,labelled
+HXM,thin-magnet,thin,12L14 carbon steel,Electroless nickel plating,Samarium-cobalt magnet,none,80,none,N,S,6|8|10|13|16|20|25,S1,2480,labelled
+HXMN,thin-magnet,thin,12L14 carbon steel,Electroless nickel plating,Neodymium magnet,Nickel plating,80,none,N,S,4|5|6|8|10|13|16|20|25,S1,2480,labelled
+HXMN-S,thin-magnet,thin,12L14 carbon steel,Electroless nickel plating,Neodymium magnet,Nickel plating,80,none,S,N,4|5|6|8|10|13|16|20|25,S1,2480,labelled
+HXSNS,thin-magnet,thin,SUS416 stainless steel,none,Neodymium magnet,Nickel plating,80,none,N,S,4|5|6|8|10|13|16|20|25,S1,2480,labelled
+HXMNH,thin-magnet,thin,1213 carbon steel,Electroless nickel plating,Heat-resistant neodymium magnet,Nickel plating,150,none,N,S,4|5|6|8|10|13|16|20|25,S1,2480,labelled
+HXE,eccentric-magnet,eccentric,1213 carbon steel,Electroless nickel plating,Neodymium magnet,Nickel plating,80,none,N,S,8|10|13|16,S1,2481,labelled
+HXK,covered-magnet,covered,12L14 carbon steel,Electroless nickel plating,Neodymium magnet,Nickel plating,80,none,N,S,8|10|13|16,S1,2481,labelled
+HXD,blind-magnet,blind,416 stainless steel,none,Neodymium magnet,Nickel plating,80,none,N,S,6|8|10|13,S1,2481,labelled
+HXG,pole-magnet,pole,12L14 carbon steel,Electroless nickel plating,Neodymium magnet,Nickel plating,80,C36000 brass,N,S,6|8|10|13|16,S1,2481,labelled
+HXGS,cup-magnet,cup,12L14 carbon steel,Electroless nickel plating,Neodymium magnet,Nickel plating,80,C36000 brass,N,S,6|8|10|13|16,S1,2481,labelled

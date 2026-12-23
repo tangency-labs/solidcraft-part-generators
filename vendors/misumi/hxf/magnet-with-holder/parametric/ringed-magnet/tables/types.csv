@@ -1,0 +1,7 @@
+key,material,surface,magnet,heat_c,front,back,sizes
+HXU,12L14 carbon steel,none,Samarium-cobalt magnet,80,N,S,6|8|10|13|16|20|25
+HXUM,12L14 carbon steel,Electroless nickel plating,Samarium-cobalt magnet,80,N,S,6|8|10|13|16|20|25
+HXUS,416 stainless steel,none,Samarium-cobalt magnet,80,N,S,6|8|10|13|16|20|25
+HXUMN,12L14 carbon steel,Electroless nickel plating,Neodymium magnet,80,N,S,4|5|6|8|10|13|16|20|25
+HXUSN,416 stainless steel,none,Neodymium magnet,80,N,S,4|5|6|8|10|13|16|20|25
+HXUMNH,1213 carbon steel,Electroless nickel plating,Heat-resistant neodymium magnet,150,N,S,4|5|6|8|10|13|16|20|25
