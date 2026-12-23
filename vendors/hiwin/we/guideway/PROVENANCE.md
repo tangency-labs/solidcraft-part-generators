@@ -494,7 +494,7 @@ Sources hash: `sha256:7b351930ef2e2794e0aa60788f6d8da10550b2d4f72ea503766a8b593e
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 11942 of 11942 dimension rows match, over 45 codes.
+   - SolidCraft 0.69.1: 11972 of 11972 dimension rows match, over 45 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -505,25 +505,25 @@ Sources hash: `sha256:7b351930ef2e2794e0aa60788f6d8da10550b2d4f72ea503766a8b593e
    | `WER17T1000C+RC` | - | 211/211 | `checks/0.69.1/WER17T1000C_RC.txt` |
    | `WEW17CC2R1000ZBUPII+KK+RC` | - | 837/837 | `checks/0.69.1/WEW17CC2R1000ZBUPII_KK_RC.txt` |
    | `WEH21CAZAP` | - | 63/63 | `checks/0.69.1/WEH21CAZAP.txt` |
-   | `WEW21CCZ0H+ZZ` | - | 78/78 | `checks/0.69.1/WEW21CCZ0H_ZZ.txt` |
+   | `WEW21CCZ0H+ZZ` | - | 80/80 | `checks/0.69.1/WEW21CCZ0H_ZZ.txt` |
    | `WER21R1000P` | - | 535/535 | `checks/0.69.1/WER21R1000P.txt` |
    | `WER21T1000C+RC` | - | 171/171 | `checks/0.69.1/WER21T1000C_RC.txt` |
-   | `WEW21CC2R1000ZBUPII+KK+RC` | - | 695/695 | `checks/0.69.1/WEW21CC2R1000ZBUPII_KK_RC.txt` |
+   | `WEW21CC2R1000ZBUPII+KK+RC` | - | 699/699 | `checks/0.69.1/WEW21CC2R1000ZBUPII_KK_RC.txt` |
    | `WEH27CAZAP` | - | 73/73 | `checks/0.69.1/WEH27CAZAP.txt` |
    | `WEW27CCZ0H+ZZ` | - | 84/84 | `checks/0.69.1/WEW27CCZ0H_ZZ.txt` |
    | `WER27R1000P` | - | 457/457 | `checks/0.69.1/WER27R1000P.txt` |
    | `WER27T1000C+RC` | - | 147/147 | `checks/0.69.1/WER27T1000C_RC.txt` |
    | `WEW27CC2R1000ZBUPII+KK+RC` | - | 629/629 | `checks/0.69.1/WEW27CC2R1000ZBUPII_KK_RC.txt` |
    | `WEH35CAZAP` | - | 73/73 | `checks/0.69.1/WEH35CAZAP.txt` |
-   | `WEW35CCZ0H+ZZ` | - | 78/78 | `checks/0.69.1/WEW35CCZ0H_ZZ.txt` |
+   | `WEW35CCZ0H+ZZ` | - | 80/80 | `checks/0.69.1/WEW35CCZ0H_ZZ.txt` |
    | `WER35R1000P` | - | 353/353 | `checks/0.69.1/WER35R1000P.txt` |
    | `WER35T1000C+RC` | - | 115/115 | `checks/0.69.1/WER35T1000C_RC.txt` |
-   | `WEW35CC2R1000ZBUPII+KK+RC` | - | 513/513 | `checks/0.69.1/WEW35CC2R1000ZBUPII_KK_RC.txt` |
+   | `WEW35CC2R1000ZBUPII+KK+RC` | - | 517/517 | `checks/0.69.1/WEW35CC2R1000ZBUPII_KK_RC.txt` |
    | `WEH50CAZAP` | - | 73/73 | `checks/0.69.1/WEH50CAZAP.txt` |
-   | `WEW50CCZ0H+ZZ` | - | 78/78 | `checks/0.69.1/WEW50CCZ0H_ZZ.txt` |
+   | `WEW50CCZ0H+ZZ` | - | 80/80 | `checks/0.69.1/WEW50CCZ0H_ZZ.txt` |
    | `WER50R1000P` | - | 353/353 | `checks/0.69.1/WER50R1000P.txt` |
    | `WER50T1000C+RC` | - | 115/115 | `checks/0.69.1/WER50T1000C_RC.txt` |
-   | `WEW50CC2R1000ZBUPII+KK+RC` | - | 513/513 | `checks/0.69.1/WEW50CC2R1000ZBUPII_KK_RC.txt` |
+   | `WEW50CC2R1000ZBUPII+KK+RC` | - | 517/517 | `checks/0.69.1/WEW50CC2R1000ZBUPII_KK_RC.txt` |
    | `WEW27CC2R1600ZAPXI` | - | 881/881 | `checks/0.69.1/WEW27CC2R1600ZAPXI.txt` |
    | `WER17R150C` | - | 119/119 | `checks/0.69.1/WER17R150C.txt` |
    | `WER21T180H` | - | 43/43 | `checks/0.69.1/WER21T180H.txt` |
@@ -538,11 +538,11 @@ Sources hash: `sha256:7b351930ef2e2794e0aa60788f6d8da10550b2d4f72ea503766a8b593e
    | `WEH17CAZ0C+ZZ` | - | 67/67 | `checks/0.69.1/WEH17CAZ0C_ZZ.txt` |
    | `WEH21CAZ0H+KK` | - | 67/67 | `checks/0.69.1/WEH21CAZ0H_KK.txt` |
    | `WEH27CAZAP+DD` | - | 73/73 | `checks/0.69.1/WEH27CAZAP_DD.txt` |
-   | `WEW35CCZ0C+KK` | - | 78/78 | `checks/0.69.1/WEW35CCZ0C_KK.txt` |
+   | `WEW35CCZ0C+KK` | - | 80/80 | `checks/0.69.1/WEW35CCZ0C_KK.txt` |
    | `WEH17CA1R110ZAH` | - | 162/162 | `checks/0.69.1/WEH17CA1R110ZAH.txt` |
    | `WEH35CA2T1000ZAP+RC` | - | 265/265 | `checks/0.69.1/WEH35CA2T1000ZAP_RC.txt` |
-   | `WEW50CC3R1960Z0UP+ZZ` | - | 901/901 | `checks/0.69.1/WEW50CC3R1960Z0UP_ZZ.txt` |
-   | `WEW21CC2T780ZBSPII` | - | 291/291 | `checks/0.69.1/WEW21CC2T780ZBSPII.txt` |
+   | `WEW50CC3R1960Z0UP+ZZ` | - | 907/907 | `checks/0.69.1/WEW50CC3R1960Z0UP_ZZ.txt` |
+   | `WEW21CC2T780ZBSPII` | - | 295/295 | `checks/0.69.1/WEW21CC2T780ZBSPII.txt` |
    | `WEH17CA2R103ZAC` | - | 223/223 | `checks/0.69.1/WEH17CA2R103ZAC.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 20.

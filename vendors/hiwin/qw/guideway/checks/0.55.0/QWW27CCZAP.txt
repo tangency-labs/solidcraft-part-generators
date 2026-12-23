@@ -26,8 +26,8 @@ PASS      mounting row alignment 1.3                                spec        
 PASS      B row 2                                                   spec        70  got    70.0000  +-0.005  [S130 p.130]
 PASS      B1 left row 2                                             spec         5  got     5.0000  +-0.005  [S130 p.130]
 PASS      B1 right row 2                                            spec         5  got     5.0000  +-0.005  [S130 p.130]
-PASS      mounting row alignment 2.2                                spec         0  got    -0.0000  +-0.005  [S130 p.130]
-PASS      mounting row alignment 2.3                                spec         0  got    -0.0000  +-0.005  [S130 p.130]
+PASS      mounting row alignment 2.2                                spec         0  got     0.0000  +-0.005  [S130 p.130]
+PASS      mounting row alignment 2.3                                spec         0  got     0.0000  +-0.005  [S130 p.130]
 PASS      C column 1                                                spec        40  got    40.0000  +-0.005  [S130 p.130]
 PASS      mounting column alignment 1                               spec         0  got     0.0000  +-0.005  [S130 p.130]
 PASS      C column 2                                                spec        40  got    40.0000  +-0.005  [S130 p.130]
@@ -35,8 +35,11 @@ PASS      mounting column alignment 2                               spec        
 PASS      C column 3                                                spec        40  got    40.0000  +-0.005  [S130 p.130]
 PASS      mounting column alignment 3                               spec         0  got     0.0000  +-0.005  [S130 p.130]
 PASS      mounting pattern centered on block                        spec         0  got     0.0000  +-0.005  [S130 p.130] Drawn-only: the side view centers C on L
-GAP       center hole thread depth                                  spec         -  got          -           [S130 p.130] DECLARED GAP: not printed, and the shared view is not drawn at this size; modeled as deep as the outer holes
-PASS      middle mounting column X                                  spec         0  got     0.0000  +-0.005  [S130 p.130] Drawn-only: the plan view centers the middle column
+PASS      center hole 1 floor count                                 spec         2  got          2           [S130 p.130] Thread end and the floor below it
+PASS      center hole 1 thread depth                                spec       5.7  got     5.7000  +-0.005  [S130 p.130] scaled from the view drawn for another size, +/- 0.1 mm; not a printed dimension
+PASS      center hole 2 floor count                                 spec         2  got          2           [S130 p.130] Thread end and the floor below it
+PASS      center hole 2 thread depth                                spec       5.7  got     5.7000  +-0.005  [S130 p.130] scaled from the view drawn for another size, +/- 0.1 mm; not a printed dimension
+PASS      middle mounting column X                                  spec         0  got    -0.0000  +-0.005  [S130 p.130] Drawn-only: the plan view centers the middle column
 PASS      side screw axis count                                     spec         2  got          2           [S130 p.130]
 PASS      side screw hole 1 in the end cap                          spec       yes  got        yes           [S129 p.129]
 PASS      H3 end 1                                                  spec         5  got     5.0000  +-0.005  [S130 p.130]
@@ -62,4 +65,4 @@ GAP       Tmax                                                      spec       5
 GAP       t1                                                        spec         2  got          -           [S125 p.125] DECLARED GAP: accessory feature not modeled
 GAP       t2                                                        spec         1  got          -           [S125 p.125] DECLARED GAP: accessory feature not modeled
 GAP       maximum protection projection length                      spec      77.2  got          -           [S126 p.126] DECLARED GAP: screw and lip projection not modeled
-52/52 passed, 11 declared gaps (GAP rows: shown, not counted)
+56/56 passed, 10 declared gaps (GAP rows: shown, not counted)
