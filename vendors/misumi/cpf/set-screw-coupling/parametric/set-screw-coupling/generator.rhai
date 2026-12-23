@@ -169,7 +169,11 @@ fn either(codes) {
     let text = "";
     let count = codes.len();
     for i in 0..count {
-        if i > 0 { text += if i == count - 1 { " or " } else { ", " }; }
+        if i > 0 {
+            let joint = ", ";
+            if i == count - 1 { joint = " or "; }
+            text += joint;
+        }
         text += codes[i];
     }
     text
