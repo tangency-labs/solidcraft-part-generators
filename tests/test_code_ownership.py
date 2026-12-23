@@ -9,7 +9,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # (owner generator id, code, foreign design path relative to ROOT): reason.
 # Exceptions must describe an unavoidable overlap in valid ordering codes.
-EXPECTED_CLASHES = {}
+EXPECTED_CLASHES = {
+    ("misumi.afbd.idler", "SFBD9-25", "vendors/misumi/cb/cap-screw/parametric/flat-screw"):
+        "SFB is a cap screw type and a text field also takes letters, so the template reads size D9; its reader always refuses that size.",
+}
 
 
 class CodeOwnership(unittest.TestCase):
