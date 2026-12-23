@@ -1,0 +1,59 @@
+id = "misumi.hblcs.frame-bracket"
+name = "MISUMI corner blind brackets (HBLBCA, HBLBCB) and 45 / 135 degree angled brackets (HBL45T, HBL135T) for 5 and 6 series"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HBLBCB5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Corner blind bracket", "Angled bracket", "HBLBCA", "HBLBCB", "HBL45T", "HBL135T"]
+keywords = ["bracket", "aluminum frame", "extrusion bracket", "end cap", "three-way corner", "45 degree", "135 degree"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hblcs-blind-corner"
+generator  = "hblcs-blind-corner"
+pattern    = '^S?HBLBC[AB][56]$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLBCA5", "SHBLBCB6"]
+negative_examples = ["HBLBCA", "HBLBCA8", "HBLCS5-B"]
+
+[[declares.matches]]
+id         = "hblcs-angle-45"
+generator  = "hblcs-angle-45"
+pattern    = '^HBL45T(?:S5(?:-C)?|[SD]5(?:-(?:SET|SST|SEU|SSU|SEP|SSP))?)$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBL45TS5", "HBL45TS5-C", "HBL45TD5-SET"]
+negative_examples = ["HBL45TS6", "HBL45TD5-C"]
+
+[[declares.matches]]
+id         = "hblcs-angle-135"
+generator  = "hblcs-angle-135"
+pattern    = '^HBL135T(?:S5(?:-C)?|[SD]5(?:-(?:SET|SST|SEU|SSU|SEP|SSP))?)$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBL135TS5", "HBL135TS5-C", "HBL135TD5-SSP"]
+negative_examples = ["HBL135TS5-Z5", "HBL135TD5-C"]
+
+[inputs]
+type = { choices = ["HBLBCA5", "HBLBCB5", "HBLBCA6", "HBLBCB6", "SHBLBCA5", "SHBLBCB5", "SHBLBCA6", "SHBLBCB6", "HBL45TS5", "HBL45TD5", "HBL135TS5", "HBL135TD5"] }
+
+[guarantee]
+not_guaranteed = [
+  "Angled brackets: the wall of the arms, the strut or diagonal, the screw boss, the webs that hold it and the radius of the outer corner are not printed: scaled from the drawing, rounded down (approximate). Small rounds inside are left sharp.",
+  "Corner blind brackets: the shallow square recess drawn in the outer face of the end plate has no printed size and is left out.",
+  "Tap drills are not printed: from the coarse pitch of M4 and M6.",
+  "A leg on the middle of its plate edge, and the one hole of a 14 mm wide bracket on the middle of the width, are drawn so without a number.",
+  "Set screws, and the screws and nuts of the set codes, are not part of the solid.",
+  "Mass is a declared gap; material, surface treatment and load are stated as printed and never checked."
+]

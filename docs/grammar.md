@@ -775,6 +775,18 @@ but 15.
 Refused: a code without its hand or without `-45` (the refusal gives the code meant), HBLDSWT8-45-C, any other alteration, and
 HBLTDW8-45 and HBLUDW8-45, which this generator does not make.
 
+## misumi.hblcs.frame-bracket
+
+`{type}[-{alteration}]`, for example `HBLBCA5` or `HBL45TS5-C`. Source: MISUMI FA catalog 2019 US, pp.2702, 2703 and 2750.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | corner blind brackets HBLBCA5, HBLBCB5, HBLBCA6, HBLBCB6, with S in front for stainless steel; angled brackets HBL45TS5, HBL45TD5, HBL135TS5, HBL135TD5 | pp.2702, 2703 and 2750 part tables |
+| alteration | angled brackets only, one of SET, SST, SEU, SSU, SEP, SSP; C on HBL45TS5 and HBL135TS5 | p.2702 alteration table |
+
+Refused: a code without its size or its hyphen (the refusal gives the code meant), Z5 (no counterbore size is printed), and the corner bracket
+sets HBLCS5-B, HBLCS6-B, HBLCD5-S and HBLCD6-S (the inside of the casting is not printed). HBLCR5 belongs to `misumi.hblcr.corner-bracket`.
+
 ## misumi.bch.ball-roller
 
 `{type}{No.}` for a ball roller, for example `BCHG24`, and `{type}{length}` for a ball roller unit, for example `BUHL400`. Source:

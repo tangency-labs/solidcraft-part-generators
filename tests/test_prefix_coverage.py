@@ -65,6 +65,10 @@ def drawn_prefixes(generator, prefixes):
         # The other brackets of the same spread are read only so that they reach their "does not make it" refusal.
         return prefixes - {row['stem'] for row in generator.module('catalogue').NOT_MADE.values()}
 
+    if generator.id == 'misumi.hblcs.frame-bracket':
+        # The corner bracket sets of the same pages are read only so that they reach their "is not made" refusal.
+        return prefixes - {key[:-1] for key in generator.module('catalogue').NOT_MADE}
+
     if generator.id == 'misumi.cpf.set-screw-coupling':
         # The jaw and spider couplings of the facing page are read only so that they reach their "not modeled" refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)

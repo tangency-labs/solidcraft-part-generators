@@ -1,0 +1,114 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "7d0b05ab6609bbdcc808874ed3211ab70c3e7f687ddfbc8e8f14c9c59c519223"
+catalogue = "MISUMI FA catalog 2019 US: Angled Brackets (p.2702), Corner Bracket Set / Corner Blind Brackets for HFS5 (p.2703)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2702.pdf"
+pages = "2702 (left page of the PDF) and 2703 (right page)"
+
+[[source]]
+id = "S2"
+sha256 = "82e9bd401450d98065eccf2dbedc9a86eddbc2d87316a677679f1192b6fa9cd4"
+catalogue = "MISUMI FA catalog 2019 US: Corner Brackets / Corner Blind Brackets for HFS6 (p.2750)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2750.pdf"
+pages = "2750 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "HBLBCA5 and HBLBCB5: plate, leg section, lengths, hole place and thread"
+value = "20 x 20, 5, 4-R1, 5.3, 9, 1.5 / 1.5 / 2, 3, 12, 6, M4"
+source = ["S1"]
+source_text = "drawing label"
+page = "2703 Corner Blind Brackets, two-way and three-way drawing"
+status = "labelled"
+note = "data/blind.csv. 3 and 12 run from the plate to the start of the wide part and on to the tip; 6 from the tip to the hole. The section, from the inside outward: 1.5 narrow part above, 1.5 wide part, 2 narrow part below."
+
+[[dimension]]
+id = 2
+item = "HBLBCA6 and HBLBCB6: plate, leg section, lengths, hole place and thread"
+value = "30 x 30, 5, 4-R1, 7.4, 15, 3 / 2, 5, 20, 10, M6"
+source = ["S2"]
+source_text = "drawing label"
+page = "2750 Corner Blind Brackets, two-way and three-way drawing"
+status = "labelled"
+note = "data/blind.csv. The wide part, 3 thick, reaches the inside; the narrow part, 2 thick, is on the outside and alone crosses the gap of 5."
+
+[[dimension]]
+id = 3
+item = "Sides of the corner blind brackets"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing"
+page = "2703 and 2750 drawings"
+status = "labelled"
+note = "Two-way: the upright stands at the plate edge opposite the horizontal leg. Three-way: uprights at two adjacent edges, each opposite its horizontal leg. The narrow part faces outward; horizontal legs are flush with both faces of the plate, uprights with its edge. Every leg is drawn on the middle of its edge (no number: a declared gap)."
+
+[[dimension]]
+id = 4
+item = "HBL45TS5 and HBL45TD5: arms, thickness, holes, width"
+value = "80, 70, 9, dia 5.5, 12, dia 4.2, 14 / 34, 7-20-7, 45 degrees"
+source = ["S1"]
+source_text = "drawing label"
+page = "2702 Angled Brackets, HBL45TS5 and HBL45TD5 isometrics"
+status = "labelled"
+note = "data/angle.csv. The extension lines of 80 and 70 start at the extreme of the round outer corner, not at the sharp corner of the two mounting faces: the drawn lines miss that corner by 2.1 mm on both figures. 12 runs from each mounting face to the axis of the 4.2 hole."
+
+[[dimension]]
+id = 5
+item = "HBL135TS5 and HBL135TD5: arms, thickness, flat ends, holes, width"
+value = "70, 60, 9, 20, dia 5.5, 12, dia 4.2, 14 / 34, 7-20-7, 135 degrees"
+source = ["S1"]
+source_text = "drawing label"
+page = "2702 Angled Brackets, HBL135TS5 and HBL135TD5 isometrics"
+status = "labelled"
+note = "data/angle.csv. 70 and 60 start at the sharp corner of the two mounting faces. 20 runs from the end of an arm to the start of the straight diagonal."
+
+[[dimension]]
+id = 6
+item = "Mass, screws, nuts, allowable load, material, surface treatment"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "2702, 2703 and 2750 tables"
+status = "published"
+note = "data/types.csv. Set screws of the corner blind brackets and screw sets of the angled ones are not part of the solid."
+
+[[dimension]]
+id = 7
+item = "Alterations and the brackets they apply to"
+value = "C, SET, SST, SEU, SSU, SEP, SSP; Z5 refused"
+source = ["S1"]
+source_text = "printed table"
+page = "2702 alteration table"
+status = "published"
+note = "data/alterations.csv and data/refused.csv. C is printed for HBL45TS5 and HBL135TS5 only: M5 on both sides, depth 15; the bracket is 14 wide, so the thread runs all the way through the 4.2 hole. Z5: the holes lie 45 and 45 on the diagonal, but no diameter or depth is printed."
+
+[[dimension]]
+id = 8
+item = "Angled brackets: walls, strut or diagonal, screw boss, webs, outer corner radius"
+value = ""
+source = ["S1"]
+source_text = "measured from the figure"
+page = "2702 isometrics"
+status = "measured"
+note = "data/scaled.csv. Line positions from the vector drawing, in the plane of the profile, against every printed length of the same figure in that direction; the smallest result, rounded down to 0.1 mm."
+
+[[dimension]]
+id = 9
+item = "Tap drill of M4 and M6"
+value = "3.3, 5.0"
+source = []
+page = "not printed"
+status = "approximate"
+note = "data/tap.csv. Nominal diameter less the coarse pitch, rounded to the usual drill; never checked."
+
+[[dimension]]
+id = 10
+item = "Shallow square recess in the outer face of the end plate"
+value = ""
+source = []
+page = "not printed"
+status = "approximate"
+note = "Drawn on p.2703 and p.2750 without a size; left out."
