@@ -2,10 +2,11 @@
 
 Frame: axis Z, the flat face at z = 0, the D1 body to z = b, the shoulder Ds from there to z = B (short) or B1 (long). Checked: one body
 named Collar; D1, b and the whole width; the shoulder on the +Z side with its diameter; the bore; the three flat faces; the C chamfers on
-both edges of the D1 body and both ends of the bore; two threads M, radial at b/2, one toward +X and one toward +Y.
+both edges of the D1 body and both ends of the bore; two threads M, radial at b/2, in two different directions. The angle between them is only drawn, so it is a GAP row.
 """
 import math
 
+from .catalogue import DRAWING
 from runtime.check import GAP, Rows, run_measure
 
 TOL = .002
@@ -40,19 +41,23 @@ def flats(faces):
     out = []
     for face in faces:
         normal, at = face.get("plane_normal"), face.get("centroid")
-        if face.get("surface_type", "plane") == "plane" and normal and at and abs(normal[2]) > .999999:
+        if face.get("surface_type") == "plane" and normal and at and abs(normal[2]) > .999999:
             out.append(round(at[2], 3))
     return " ".join(f"{z:g}" for z in sorted(set(out)))
 
 
 def run_of(thread):
-    """(direction, low end, high end) of a radial thread: the direction is the collar axis it runs along, "" when it runs along none."""
-    ends = [[p + a * thread[k] for p, a in zip(thread["axis_point"], thread["axis"])] for k in ("start", "end")]
-    for i, name in ((0, "X"), (1, "Y")):
-        if abs(thread["axis"][i]) > .999999:
-            low, high = sorted(e[i] for e in ends)
-            return ("+" if low + high > 0 else "-") + name, low, high
-    return "", 0.0, 0.0
+    """(unit direction in XY, inner end, outer end, distance of its line from the collar axis) of a radial thread, the ends measured
+    along the direction; None when the thread is not square to the collar axis."""
+    ax, ay, az = thread["axis"]
+    if abs(az) > 1e-6:
+        return None
+    x, y = thread["axis_point"][:2]
+    ends = [(x + ax * thread[k], y + ay * thread[k]) for k in ("start", "end")]
+    mid = [sum(e[i] for e in ends) for i in (0, 1)]
+    way = 1 if mid[0] * ax + mid[1] * ay >= 0 else -1
+    low, high = sorted(way * (e[0] * ax + e[1] * ay) for e in ends)
+    return (way * ax, way * ay), low, high, abs(x * ay - y * ax)
 
 
 def evaluate(part, bodies, faces, edges, threads):
@@ -81,15 +86,23 @@ def evaluate(part, bodies, faces, edges, threads):
             ("D1 edge, flat face", 0, c, outer - c, outer), ("D1 edge, shoulder side", part.body, part.body - c, outer - c, outer),
             ("bore, flat face", 0, c, bore + c, bore), ("bore, shoulder end", part.width, part.width - c, bore + c, bore)):
         rows.true(f"C {c:g} chamfer, {label}", ring(on_face, face) and ring(around, behind), src)
-    runs = sorted((run_of(t), t) for t in threads)
-    rows.eq("set screw threads and where they point", f"{part.m}@+X {part.m}@+Y",
-            " ".join(f"{t.get('designation')}@{run[0]}" for run, t in runs), src, "90 degrees apart as the front view draws them")
-    for (direction, start, end), thread in runs:
-        name = f"thread toward {direction}"
+    rows.eq("set screw threads", f"{part.m} {part.m}", " ".join(str(t.get("designation")) for t in threads), src)
+    ways = []
+    for i, thread in enumerate(threads, 1):
+        name, run = f"thread {i}", run_of(thread)
+        rows.true(f"{name}: radial", run, src)
+        if not run:
+            continue
+        way, start, end, side = run
+        ways.append(way)
         rows.num(f"{name}: at b/2", part.body / 2, thread["axis_point"][2], TOL, src)
-        side = thread["axis_point"][1 if direction.endswith("X") else 0]
         rows.num(f"{name}: on the collar axis", 0, side, TOL, src)
         rows.true(f"{name}: through the wall from the bore to D1", -TOL < start < bore + TOL and end > outer - .5, src)
+    angle = None
+    if len(ways) == 2:
+        angle = math.degrees(math.acos(max(-1.0, min(1.0, ways[0][0] * ways[1][0] + ways[0][1] * ways[1][1]))))
+    rows.true("two set screw holes in different directions", angle is not None and angle > 1, src)
+    rows.gap("degrees between the set screws", DRAWING["screw_angle"], angle, src, "drawn in the front view, no number printed; never checked")
     rows.rows.append((GAP, f"tap drill bore for {part.m}", "not printed", "-", "", src, "appearance, approximate; never checked"))
     return rows
 

@@ -22,7 +22,7 @@ TYPES = "SCSBR SCSBS PSCSBR PSCSBS SSCSBR SSCSBS SCSRAW SCSSAW".split()
 DOTS = """
 3  *5 xxxxxx--  *6 xx--xx--
 4  *6 xxxxxx--   7 xxxxxxxx
-5  *7 xxxxxx--  *8 xxxxxxxx
+5  *7 xxxxxx--  *8 xxxxxx--
 6  *8 xxxxxx--   9 xxxxxxxx
 8  *11 xxxxxx--  12 xxxxxxxx
 10  13 xxxxxxxx  14 xxxxxxxx  *16 xxxxxx--
@@ -35,6 +35,8 @@ DOTS = """
 35  *38 -x-x-x--  *41 -x-x-x--  *43 -x-x-x--
 40  *43 -x---x--  *45 -x---x--  *48 -x-x-x--
 """
+# 5 *8 is printed with dots under SCSRAW and SCSSAW, against the note "* marked sizes not available for SCSRAW or SCSSAW":
+# the two printed statements disagree, so the aluminum types are not offered for it.
 # D: B, B1, D1, set screw, length, b
 SIZES = """
 3  8    11   10 M3  3 7
@@ -180,7 +182,7 @@ class Readers(unittest.TestCase):
         for code, text in (("SCSBS9-12", "D 9 mm is not listed"), ("SCSBS8-10", "listed: 11, 12"),
                            ("SCSBR17-20", "offered for this size: SCSBS17-20, PSCSBS17-20"),
                            ("PSCSBR3-6", "prints a dash"), ("SSCSBS17-20", "prints a dash"), ("PSCSBS40-45", "prints a dash"),
-                           ("SCSRAW3-5", "marked *"), ("SCSSAW30-33", "marked *"), ("SCSRAW4-7-YC", "order SCSRAW4-7"),
+                           ("SCSRAW3-5", "marked *"), ("SCSRAW5-8", "marked *"), ("SCSSAW5-8", "marked *"), ("SCSSAW30-33", "marked *"), ("SCSRAW4-7-YC", "order SCSRAW4-7"),
                            ("SCSBS12", "offered: SCSBS12-15, SCSBS12-16, SCSBS12-18"), ("SCSBS1218", "did you mean SCSBS12-18?"),
                            ("SCSBS12-18-XY", "ordering code"), ("SCSBS12-18YC", "did you mean SCSBS12-18-YC?")):
             self.assertEqual(python(code), solidcraft(code), code)
@@ -236,8 +238,9 @@ class Shape(unittest.TestCase):
 
     def test_mirror_images_fail(self):
         for code in ("SCSBR3-5", "SCSBS12-18", "SCSBS40-48"):
-            for axis in (0, 1, 2):
-                self.assertNotEqual(failures(code, mirrored(axis, built(code))), [], (code, axis))
+            self.assertNotEqual(failures(code, mirrored(2, built(code))), [], code)
+            for axis in (0, 1):      # two radial holes mirrored across the axis are the same part, turned
+                self.assertEqual(failures(code, mirrored(axis, built(code))), [], (code, axis))
 
     def test_swapped_letters_fail(self):
         for code, one, two in (("SCSBS12-18", "ds", "d1"), ("SCSBR12-18", "body", "width"), ("SCSBS12-18", "ds", "bore")):
@@ -259,10 +262,24 @@ class Shape(unittest.TestCase):
         shape = lambda t: (bodies, faces, edges, t)
         self.assertTrue(failures("SCSBS12-18", shape(threads[:1])))
         for change in (lambda t: t.update(designation="M4"), lambda t: t["axis_point"].__setitem__(2, 5.0),
-                       lambda t: t.update(axis=[-v for v in t["axis"]])):
+                       lambda t: t["axis_point"].__setitem__(1, 1.0), lambda t: t.update(end=t["end"] - 2),
+                       lambda t: t.update(axis=[0.6, 0.0, 0.8]), lambda t: t.update(threads[1])):
             moved = copy.deepcopy(threads)
             change(moved[0])
             self.assertTrue(failures("SCSBS12-18", shape(moved)))
+
+    def test_the_drawn_angle_is_a_gap_not_a_pass(self):
+        bodies, faces, edges, threads = built("SCSBS12-18")
+        threads[0].update(axis=[-0.5, -0.75 ** 0.5, 0.0])         # any two radial holes: no angle is printed
+        rows = checker.evaluate(GEN.parse("SCSBS12-18"), bodies, faces, edges, threads).rows
+        self.assertEqual([r[1] for r in rows if r[0] is False], [])
+        angle = [r for r in rows if "between the set screws" in r[1]]
+        self.assertEqual([r[0] for r in angle], [checker.GAP])
+
+    def test_only_planes_are_flats(self):
+        bodies, faces, edges, threads = built("SCSBS12-18")
+        unnamed = {"plane_normal": [0, 0, 1], "centroid": [0, 0, 3.0]}       # no surface_type: not known to be a plane
+        self.assertEqual(failures("SCSBS12-18", (bodies, faces + [unnamed], edges, threads)), [])
 
 
 if __name__ == "__main__":

@@ -37,14 +37,14 @@ Data tables (every row cites a source id and page):
 - `data/tap.csv`: 6 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:6ca13ee7f28a7dc677613a72a07be79ce2992d99e3bd6a1da4bc9b1b150472b0` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:4e319d46b72e74b272da494635ffcfae0ab2a0b155366c7f7555bb86c58f8bbd` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -55,7 +55,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The bore is drawn at D + 0.03, the middle of the printed limits +0.01 to +0.05. D1, Ds, b and B are drawn at their nominal values; their tolerances are not modeled.
 - The drawings show a small chamfer on the outer edge of the shoulder with no size. It is not modeled: the edge is sharp.
-- The 90 degrees between the two set screws is as the front view draws it; no number is printed.
+- The 90 degrees between the two set screws is as the front view draws it; no number is printed and it is never checked.
 - Appearance, approximate: the threads M are cosmetic on a bore at the usual tap drill (M3 2.5, M4 3.3, M5 4.2, M6 5, M8 6.8, M10 8.5), which is not printed.
 - The set screws listed as accessories, and the thread locking coating of YC, are not modeled.
 - Surface roughness, squareness, material and surface treatment are stated as printed and are never checked. The catalog prints no weight, so there is no mass check.
@@ -67,7 +67,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.scsbr.bearing-fixing-collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6ca13ee7f28a7dc677613a72a07be79ce2992d99e3bd6a1da4bc9b1b150472b0"
+  "sources_hash": "sha256:4e319d46b72e74b272da494635ffcfae0ab2a0b155366c7f7555bb86c58f8bbd"
 }
 ```
 

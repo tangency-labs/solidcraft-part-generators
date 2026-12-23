@@ -4,7 +4,7 @@ key,D,Ds,printed_D,printed_Ds,star,B,B1,D1,M,L,b,bearings,SCSBR,SCSBS,PSCSBR,PSC
 4-6,4,6,4,*6,yes,8,11,12,M3,3,7,"674ZZ(7),684ZZ(9)",yes,yes,yes,yes,yes,yes,no,no,S1,344,published
 4-7,4,7,4,7,no,8,11,12,M3,3,7,"694ZZ(11),604ZZ(12),624ZZ(13)",yes,yes,yes,yes,yes,yes,yes,yes,S1,344,published
 5-7,5,7,5,*7,yes,8,11,14,M4,3,7,675ZZ(8),yes,yes,yes,yes,yes,yes,no,no,S1,344,published
-5-8,5,8,5,*8,yes,8,11,14,M4,3,7,"685ZZ(11),695ZZ(13),605ZZ(14),625ZZ(16)",yes,yes,yes,yes,yes,yes,yes,yes,S1,344,published
+5-8,5,8,5,*8,yes,8,11,14,M4,3,7,"685ZZ(11),695ZZ(13),605ZZ(14),625ZZ(16)",yes,yes,yes,yes,yes,yes,no,no,S1,344,published
 6-8,6,8,6,*8,yes,8,11,15,M4,3,7,"676ZZ(10),686ZZ(13)",yes,yes,yes,yes,yes,yes,no,no,S1,344,published
 6-9,6,9,6,9,no,8,11,15,M4,3,7,"696ZZ(15),606ZZ(17),626ZZ(19)",yes,yes,yes,yes,yes,yes,yes,yes,S1,344,published
 8-11,8,11,8,*11,yes,10,12.5,16,M4,3,8.5,"678ZZ(12),688ZZ(16)",yes,yes,yes,yes,yes,yes,no,no,S1,344,published

@@ -4,7 +4,7 @@ key,B,B1,D1,b,M,L,star,SCSBR,SCSBS,PSCSBR,PSCSBS,SSCSBR,SSCSBS,SCSRAW,SCSSAW
 4-6,8,11,12,7,M3,3,yes,yes,yes,yes,yes,yes,yes,no,no
 4-7,8,11,12,7,M3,3,no,yes,yes,yes,yes,yes,yes,yes,yes
 5-7,8,11,14,7,M4,3,yes,yes,yes,yes,yes,yes,yes,no,no
-5-8,8,11,14,7,M4,3,yes,yes,yes,yes,yes,yes,yes,yes,yes
+5-8,8,11,14,7,M4,3,yes,yes,yes,yes,yes,yes,yes,no,no
 6-8,8,11,15,7,M4,3,yes,yes,yes,yes,yes,yes,yes,no,no
 6-9,8,11,15,7,M4,3,no,yes,yes,yes,yes,yes,yes,yes,yes
 8-11,10,12.5,16,8.5,M4,3,yes,yes,yes,yes,yes,yes,yes,no,no

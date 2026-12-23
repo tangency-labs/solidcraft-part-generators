@@ -76,6 +76,7 @@ SCSBS20-23-YC
 !SSCSBS17-20  # SSCSBS is not offered for D 17 Ds 20, the table prints a dash (2019 US catalog p.344); offered for this size: SCSBS17-20, PSCSBS17-20
 !PSCSBS40-43  # PSCSBS is not offered for D 40 Ds 43, the table prints a dash (2019 US catalog p.344); offered for this size: SCSBS40-43, SSCSBS40-43
 !SCSRAW3-5  # Ds 5 is marked *, not available for SCSRAW or SCSSAW (2019 US catalog p.344); offered for this size: SCSBR3-5, SCSBS3-5, PSCSBR3-5, PSCSBS3-5, SSCSBR3-5, SSCSBS3-5
+!SCSRAW5-8  # Ds 8 is marked *, not available for SCSRAW or SCSSAW (2019 US catalog p.344); offered for this size: SCSBR5-8, SCSBS5-8, PSCSBR5-8, PSCSBS5-8, SSCSBR5-8, SSCSBS5-8
 !SCSSAW30-33  # Ds 33 is marked *, not available for SCSRAW or SCSSAW (2019 US catalog p.344); offered for this size: SCSBR30-33, SCSBS30-33, PSCSBR30-33, PSCSBS30-33, SSCSBR30-33, SSCSBS30-33
 !SCSRAW4-7-YC  # the thread lock alteration YC is not offered for SCSRAW or SCSSAW (2019 US catalog p.344); order SCSRAW4-7
 !SCSBS12  # Ds is missing; offered: SCSBS12-15, SCSBS12-16, SCSBS12-18

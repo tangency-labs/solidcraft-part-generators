@@ -16,7 +16,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "344 size table; many cells are merged"
 status = "published"
-note = "data/sizes.csv; merged cells read by the painted cell lines."
+note = "data/sizes.csv; merged cells read by the painted cell lines. D 5 Ds 8 is printed with * (not for SCSRAW or SCSSAW) and also with dots under both: the two disagree, so the aluminum types are not offered for it."
 
 [[dimension]]
 id = 2
