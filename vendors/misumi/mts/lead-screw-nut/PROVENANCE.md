@@ -59,7 +59,7 @@ Sources hash: `sha256:3a56f18069bd02d8b5ae3f64d0afc8419e06c1f8fca5d9304f3807ee22
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The threaded hole is a plain bore at d minus the pitch (appearance, approximate): the minor diameter is drawn, not printed, and there is no thread form. The hand of the thread changes only the properties: a left-hand and a right-hand nut have the same solid.
+- The threaded hole is a plain bore at d minus the pitch (appearance, approximate): the minor diameter is drawn, not printed, and there is no thread form. The hand of the thread changes only the description: a left-hand and a right-hand nut have the same solid.
 - The identification mark drawn on the MTRFR flange has no size and is left out.
 - The flats of the MTSPNR flange are sharp: the page draws the C0.5 on the round rim only.
 - The fit h8 of the pilot D is stated; the nominal D is drawn. No other tolerance is printed.
