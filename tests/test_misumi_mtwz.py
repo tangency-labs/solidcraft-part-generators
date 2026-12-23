@@ -8,7 +8,7 @@ import math
 import re
 import unittest
 
-from runtime import registry
+from runtime import registry, rhai_static
 from runtime.check import GAP
 from tests import rhai_reader, thread_picks
 
@@ -163,6 +163,12 @@ class Readers(unittest.TestCase):
                     CAT.parse(code)
                 self.assertIn(word, str(caught.exception))
                 CAT.parse(word)
+
+
+class ReaderDepth(unittest.TestCase):
+    def test_readers_stay_under_solidcrafts_expression_depth(self):
+        for path in GEN.dir.glob('parametric/*/generator.rhai'):
+            self.assertEqual([x for x in rhai_static.nesting(path.read_text()) if x[1] >= x[2]], [], path.parent.name)
 
 
 class Shapes(unittest.TestCase):
