@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "knurled-nut"
+id = "sntrc-knurled-nut"
 name = "MISUMI knurled nuts (FRNT, FRNTS)"
 license = "CC0-1.0"
 model = "knurled-nut.sc"

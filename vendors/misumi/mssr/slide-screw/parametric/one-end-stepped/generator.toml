@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "one-end-stepped"
+id = "mssr-one-end-stepped"
 name = "MISUMI MSSRA slide screw, one end stepped, with resin nut"
 license = "CC0-1.0"
 model = "one-end-stepped.sc"

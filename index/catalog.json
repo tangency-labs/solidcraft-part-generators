@@ -51,6 +51,91 @@
    "sources_hash": "sha256:34239d4cbba3e38c389a8a60078c68fac20bce86ca8561915e12bf607208df1d"
   },
   {
+   "id": "hiwin.cg.guideway",
+   "name": "HIWIN CG ball guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "CG",
+    "CGH",
+    "CGL",
+    "CGW",
+    "CGR",
+    "Linear guideway",
+    "Linear rail"
+   ],
+   "keywords": [
+    "linear guideway",
+    "linear rail",
+    "linear block",
+    "carriage",
+    "cover strip"
+   ],
+   "prefixes": [
+    "CGH",
+    "CGL",
+    "CGW",
+    "CGR"
+   ],
+   "valid_codes": 82,
+   "matches": [
+    {
+     "id": "cg-block",
+     "generator": "guideway",
+     "pattern": "^CG[HLW](?:15|20|25|30|35|45)(?:CA|HA|CC|HC)(?:Z0|ZA)[CHP](?:\\+DD(?:\\+CS)?)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "CGH25CAZAP+DD",
+      "CGW15CCZ0C"
+     ],
+     "negative_examples": [
+      "CGH25CA",
+      "CGH25CA1R400ZAP",
+      "CGR15R160P"
+     ]
+    },
+    {
+     "id": "cg-rail",
+     "generator": "guideway",
+     "pattern": "^CGR(?:15|20|25|30|35|45)[RT][1-9][0-9]{1,3}[CHP](?:\\+CS)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "CGR25R1180P+CS",
+      "CGR15T160H"
+     ],
+     "negative_examples": [
+      "CGR15",
+      "CGH15CAZAP"
+     ]
+    },
+    {
+     "id": "cg-set",
+     "generator": "guideway",
+     "pattern": "^CG[HLW](?:15|20|25|30|35|45)(?:CA|HA|CC|HC)[1-4][RT][1-9][0-9]{1,3}(?:Z0|ZA|ZB)(?:SP|UP|C|H|P)(?:X{1,3}(?:IX|IV|V?I{0,3})|IX|IV|VI{0,3}|III?)?(?:\\+DD)?(?:\\+CS)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "CGH25CA2R1600ZAPII+DD+CS",
+      "CGW15CC1T160Z0C"
+     ],
+     "negative_examples": [
+      "CGH15CAZAP",
+      "CGH15CA2R400ZAPI"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/cg/guideway",
+   "level": "Reviewed",
+   "sources_hash": "sha256:4937220ccfa601d6406869a7376dcb43c60283114b9cf72beb1cb9973576dcea"
+  },
+  {
    "id": "hiwin.crg.guideway",
    "name": "HIWIN CRG roller guideway: rail, block or rail with blocks",
    "version": "0.2.1",
@@ -522,6 +607,73 @@
    "sources_hash": "sha256:7123f73aff723ea8f88576362c1fcde8976d6ee2afa21c4052ea71c1226cdb30"
   },
   {
+   "id": "hiwin.qr.guideway",
+   "name": "HIWIN QR roller guideway: block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "QR",
+    "QRH",
+    "QRL",
+    "QRW",
+    "Linear guideway",
+    "Linear rail"
+   ],
+   "keywords": [
+    "linear guideway",
+    "linear rail",
+    "linear block",
+    "carriage",
+    "roller guideway"
+   ],
+   "prefixes": [
+    "QRH",
+    "QRL",
+    "QRW"
+   ],
+   "valid_codes": 62,
+   "matches": [
+    {
+     "id": "qr-block",
+     "generator": "guideway",
+     "pattern": "^QR[HLW](?:20|25|30|35|45)(?:CA|HA|CC|HC)(?:Z0|ZA)[HP](?:\\+(?:ZZ|DD|KK))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "QRH25CAZAP+DD",
+      "QRW20CCZ0H"
+     ],
+     "negative_examples": [
+      "QRH25CA",
+      "QRH25CA1R400ZAP",
+      "RGR25R1240P"
+     ]
+    },
+    {
+     "id": "qr-set",
+     "generator": "guideway",
+     "pattern": "^QR[HLW](?:20|25|30|35|45)(?:CA|HA|CC|HC)[1-4][RT][1-9][0-9]{1,3}(?:Z0|ZA|ZB)(?:SP|UP|H|P)(?:X{1,3}(?:IX|IV|V?I{0,3})|IX|IV|VI{0,3}|III?)?(?:\\+(?:ZZ|DD|KK))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "QRH25CA2R1600ZAPII+DD",
+      "QRW20CC1T160Z0H"
+     ],
+     "negative_examples": [
+      "QRH25CAZAP",
+      "QRH25CA2R400ZAPI"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/qr/guideway",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8c8b6414e67cfd996a5c21e269d247b0bcd08dbd511b2316b95c0d305c07cc56"
+  },
+  {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
    "version": "0.2.4",
@@ -928,6 +1080,187 @@
    "sources_hash": "sha256:cd673a84490aad49c4f52974fd7d1c5d48d972c08322e838d1225f93ac735793"
   },
   {
+   "id": "misumi.agtf.toothed-idler",
+   "name": "MISUMI toothed idlers with bearings for 2GT, 3GT and 5GT belts (AGTF, BGTF, AGTFW, BGTFW)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Toothed idler",
+    "GT2 idler",
+    "2GT idler",
+    "Timing belt idler",
+    "AGTF",
+    "AGTFW"
+   ],
+   "keywords": [
+    "idler",
+    "toothed idler",
+    "GT2",
+    "2GT",
+    "3GT",
+    "5GT",
+    "timing belt idler",
+    "flanged idler",
+    "idler with bearing",
+    "Voron"
+   ],
+   "prefixes": [
+    "AGTF",
+    "BGTF",
+    "AGTFW",
+    "BGTFW"
+   ],
+   "valid_codes": 45,
+   "matches": [
+    {
+     "id": "toothed-idler",
+     "generator": "toothed-idler",
+     "pattern": "^(?P<type>[AB]GTFW?)(?P<rest>\\d{2}-?GT\\d{4}(?:-\\d{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "AGTF40GT2060",
+      "AGTFW30-GT2060-5",
+      "BGTF20GT5120",
+      "BGTFW36-GT5150-15"
+     ],
+     "negative_examples": [
+      "AGTF40",
+      "APTF20P5M100",
+      "AGTF40GT2060-A"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/agtf/toothed-idler",
+   "level": "Reviewed",
+   "sources_hash": "sha256:cd40ea9b49f3be140bade6a00aebf15be916b7b919680086af214ee11ad472d1"
+  },
+  {
+   "id": "misumi.azf.counterbored-bumper",
+   "name": "MISUMI counterbored urethane bumpers (AZF, AZA, AZE and ZVULF types) and their collars (AZC, AZM, AZS)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Counterbored bumper",
+    "Urethane bumper",
+    "Machine foot",
+    "Bumper collar",
+    "AZFS",
+    "AZC"
+   ],
+   "keywords": [
+    "bumper",
+    "foot",
+    "machine foot",
+    "urethane",
+    "rubber foot",
+    "counterbored",
+    "collar",
+    "flanged sleeve"
+   ],
+   "prefixes": [
+    "AZFS",
+    "AZFH",
+    "AZFM",
+    "AZFL",
+    "AZFY",
+    "AZFHE",
+    "AZFME",
+    "AZFLE",
+    "AZFAN",
+    "AZAH",
+    "AZAM",
+    "ZVULFH",
+    "ZVULFM",
+    "AZEFH",
+    "AZEFM",
+    "AZFHH",
+    "AZC",
+    "AZM",
+    "AZS"
+   ],
+   "valid_codes": 91,
+   "matches": [
+    {
+     "id": "bumper",
+     "generator": "bumper",
+     "pattern": "^(?P<type>AZF(?:HE|ME|LE|AN|HH|[SHMLY])|AZA[HM]|AZEF[HM]|ZVULF[HM])-(?P<d>D\\d{1,3})-(?P<v>V\\d{1,2})-(?P<h>H\\d{1,3})-(?P<cb>G\\d{1,2})-(?P<l>L\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "v_code": "{v}",
+      "h_code": "{h}",
+      "bore_code": "{cb}",
+      "l_code": "{l}"
+     },
+     "examples": [
+      "ZVULFH-D22-V5-H10-G10-L38",
+      "AZFHE-D30-V6-H8-G12-L20"
+     ],
+     "negative_examples": [
+      "AZFS-D22",
+      "AZFS-D22-V5-H10-G10-L38-N"
+     ]
+    },
+    {
+     "id": "bumper-colored",
+     "generator": "bumper",
+     "pattern": "^(?P<type>AZF[SHMLY]|AZA[HM])-(?P<d>D\\d{1,3})-(?P<v>V\\d{1,2})-(?P<h>H\\d{1,3})-(?P<cb>G\\d{1,2})-(?P<l>L\\d{1,3})-(?P<color>[NB])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "v_code": "{v}",
+      "h_code": "{h}",
+      "bore_code": "{cb}",
+      "l_code": "{l}",
+      "color_code": "{color}"
+     },
+     "examples": [
+      "AZFS-D22-V5-H10-G10-L38-N",
+      "AZAM-D30-V6-H8-G12-L20-B"
+     ],
+     "negative_examples": [
+      "ZVULFH-D22-V5-H10-G10-L38",
+      "AZFS-D22-V5-H10-G10-L38-X"
+     ]
+    },
+    {
+     "id": "collar",
+     "generator": "collar",
+     "pattern": "^(?P<type>AZ[CMS])(?P<size>3|4A?|5|6|8A?|10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "AZC4A",
+      "AZS8"
+     ],
+     "negative_examples": [
+      "AZC",
+      "AZC7"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/azf/counterbored-bumper",
+   "level": "Reviewed",
+   "sources_hash": "sha256:b54dd9a40a5e741fbb451a8c0bc5d2eff82abfa62b68f359c9226a03a40c3681"
+  },
+  {
    "id": "misumi.bgb.bearing-housing",
    "name": "MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)",
    "version": "0.1.1",
@@ -1128,6 +1461,160 @@
    "sources_hash": "sha256:4b1ec7e5016b2416ba82e44024f51e697718e74009bd2523e4a84508a677fb85"
   },
   {
+   "id": "misumi.bng.bearing-nut",
+   "name": "MISUMI bearing lock nuts, square and hexagon (BNG, BNR, BNCM and BNSC, with their C and S types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing lock nut",
+    "Bearing nut",
+    "Square lock nut",
+    "Hexagon lock nut",
+    "BNG",
+    "BNR",
+    "BNCM",
+    "BNSC"
+   ],
+   "keywords": [
+    "nut",
+    "bearing nut",
+    "lock nut",
+    "bearing lock nut",
+    "square nut",
+    "hexagon nut",
+    "set screw",
+    "bearing"
+   ],
+   "prefixes": [
+    "BNCM",
+    "BNCMS",
+    "BNSC",
+    "BNSCC",
+    "BNSCS",
+    "BNBM",
+    "BNBMS",
+    "BNBS",
+    "BNBSC",
+    "BNBSS",
+    "BNG",
+    "BNGC",
+    "BNGS",
+    "BNR",
+    "BNRC",
+    "BNRS"
+   ],
+   "valid_codes": 57,
+   "matches": [
+    {
+     "id": "square-nut-coarse",
+     "generator": "square-nut",
+     "pattern": "^(?P<type>BNG[CS]?)(?P<m>[34568]|1[026]|2[04]|30)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{m}"
+     },
+     "examples": [
+      "BNG3",
+      "BNGC12",
+      "BNGS30"
+     ],
+     "negative_examples": [
+      "BNG15",
+      "BNR12",
+      "BNG12.5"
+     ]
+    },
+    {
+     "id": "square-nut-fine",
+     "generator": "square-nut",
+     "pattern": "^(?P<type>BNR[CS]?)(?P<m>[34568]|1[0257]|2[05]|3[05]|40|50)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{m}"
+     },
+     "examples": [
+      "BNR12",
+      "BNRC17",
+      "BNRS50"
+     ],
+     "negative_examples": [
+      "BNR16",
+      "BNG12",
+      "BNR45"
+     ]
+    },
+    {
+     "id": "hexagon-nut-coarse",
+     "generator": "hexagon-nut",
+     "pattern": "^(?P<type>BNCMS?)(?P<m>[568]|1[026]|2[04]|30)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{m}"
+     },
+     "examples": [
+      "BNCM12",
+      "BNCMS30"
+     ],
+     "negative_examples": [
+      "BNCM15",
+      "BNSC12",
+      "BNCM3"
+     ]
+    },
+    {
+     "id": "hexagon-nut-fine",
+     "generator": "hexagon-nut",
+     "pattern": "^(?P<type>BNSCS?)(?P<m>[568]|1[025]|2[05]|30)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{m}"
+     },
+     "examples": [
+      "BNSC12",
+      "BNSCS5"
+     ],
+     "negative_examples": [
+      "BNSC16",
+      "BNCM12",
+      "BNSCS3"
+     ]
+    },
+    {
+     "id": "hexagon-nut-fine-1045",
+     "generator": "hexagon-nut",
+     "pattern": "^(?P<type>BNSCC)(?P<m>[68]|1[025]|2[05]|30)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{m}"
+     },
+     "examples": [
+      "BNSCC6",
+      "BNSCC25"
+     ],
+     "negative_examples": [
+      "BNSCC5",
+      "BNSCC24",
+      "BNSC12"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bng/bearing-nut",
+   "level": "Reviewed",
+   "sources_hash": "sha256:e07abd45f7df4f18dc34140d6f85e2186b7794b68a95662ca731e101f1c28ced"
+  },
+  {
    "id": "misumi.brg.ball-bearing",
    "name": "MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange",
    "version": "0.1.0",
@@ -1210,9 +1697,152 @@
    "sources_hash": "sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49348f6e"
   },
   {
+   "id": "misumi.brw.support-unit",
+   "name": "MISUMI support units, round (C-BRW, C-BRW-SET, C-BUR, BUR, BURM, BURR, BTR, BTRM)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Support unit",
+    "Ball screw support",
+    "Fixed side support unit",
+    "Support side unit",
+    "C-BRW",
+    "C-BUR",
+    "BUR",
+    "BURM",
+    "BURR",
+    "BTR",
+    "BTRM"
+   ],
+   "keywords": [
+    "ball screw",
+    "support unit",
+    "round support unit",
+    "fixed side",
+    "support side",
+    "bearing block",
+    "ball screw end support"
+   ],
+   "prefixes": [
+    "C-BRW",
+    "CBRW",
+    "C-BUR",
+    "CBUR",
+    "BUR",
+    "BURM",
+    "BURR",
+    "BTR",
+    "BTRM"
+   ],
+   "valid_codes": 45,
+   "matches": [
+    {
+     "id": "support-unit",
+     "generator": "support-unit",
+     "pattern": "^(?P<type>C-BRW|C-BUR|BURM|BURR|BUR|BTRM|BTR)(?P<no>\\d{1,3}S?(-SET)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{no}"
+     },
+     "examples": [
+      "C-BRW10",
+      "C-BRW12-SET",
+      "C-BUR15",
+      "BURM25",
+      "BTR20"
+     ],
+     "negative_examples": [
+      "C-BRW",
+      "BRW15",
+      "BSWG10",
+      "BNFB802S-20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/brw/support-unit",
+   "level": "Reviewed",
+   "sources_hash": "sha256:505f11c7f31f499e83faebd6c44865f6dd488eb80d8b18123be8e03a4eeb3579"
+  },
+  {
+   "id": "misumi.bsq.support-unit",
+   "name": "MISUMI support units, square, fixed side (BSQ, BSV, BSA, BSWG, BSWD)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Support unit",
+    "Ball screw support",
+    "Fixed side support unit",
+    "BSQ",
+    "BSQM",
+    "BSV",
+    "BSVM",
+    "BSA",
+    "BSAM",
+    "BSWG",
+    "BSWGN",
+    "BSWD"
+   ],
+   "keywords": [
+    "ball screw",
+    "support unit",
+    "fixed side",
+    "bearing block",
+    "ball screw end support",
+    "low profile support unit",
+    "urethane damper",
+    "dowel hole"
+   ],
+   "prefixes": [
+    "BSQ",
+    "BSQM",
+    "BSV",
+    "BSVM",
+    "BSA",
+    "BSAM",
+    "BSWG",
+    "BSWGN",
+    "BSWD"
+   ],
+   "valid_codes": 66,
+   "matches": [
+    {
+     "id": "support-unit",
+     "generator": "support-unit",
+     "pattern": "^(?P<type>BSQM|BSQ|BSVM|BSV|BSAM|BSA|BSWGN|BSWG|BSWD)(?P<no>\\d{1,4}S?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{no}"
+     },
+     "examples": [
+      "BSQM8",
+      "BSV10S",
+      "BSA12",
+      "BSWG10",
+      "BSWD1022"
+     ],
+     "negative_examples": [
+      "BSQ",
+      "BSX10",
+      "BNFB802S-20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bsq/support-unit",
+   "level": "Reviewed",
+   "sources_hash": "sha256:6b93c954e4d2b96f1db0803692a634e04fd05c9d3c41270beeb573d4aa0c1080"
+  },
+  {
    "id": "misumi.cb.cap-screw",
    "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
-   "version": "0.1.5",
+   "version": "0.1.6",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1317,6 +1947,88 @@
    "path": "vendors/misumi/cb/cap-screw",
    "level": "Reviewed",
    "sources_hash": "sha256:edb1ee8988fe665ec3720acadcccbbad058e486ac3ba8652a65cae1a0b542d2d"
+  },
+  {
+   "id": "misumi.cfu.cam-follower",
+   "name": "MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Track roller",
+    "Stud type track roller",
+    "CFUR",
+    "CFFR"
+   ],
+   "keywords": [
+    "cam follower",
+    "track roller",
+    "stud roller",
+    "needle roller",
+    "bearing"
+   ],
+   "prefixes": [
+    "CFUR",
+    "CFURS",
+    "CFURC",
+    "CFU",
+    "CFUS",
+    "CFFR",
+    "CFFRS",
+    "CFFRC",
+    "CFR",
+    "CFRS"
+   ],
+   "valid_codes": 18,
+   "matches": [
+    {
+     "id": "crowned-cam-follower",
+     "generator": "crowned-cam-follower",
+     "pattern": "^(?P<type>CFUR[SC]?|CFUS?)(?P<d>\\d{1,2})-(?P<outer>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "outer_code": "{outer}"
+     },
+     "examples": [
+      "CFUR10-22",
+      "CFUS5-13"
+     ],
+     "negative_examples": [
+      "CFUR10",
+      "CFUH12-30",
+      "CFFR10-22"
+     ]
+    },
+    {
+     "id": "flat-cam-follower",
+     "generator": "flat-cam-follower",
+     "pattern": "^(?P<type>CFFR[SC]?|CFRS?)(?P<d>\\d{1,2})-(?P<outer>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "outer_code": "{outer}"
+     },
+     "examples": [
+      "CFFRC10-26",
+      "CFR6-16"
+     ],
+     "negative_examples": [
+      "CFFR10",
+      "CFFH12-30",
+      "CFUR10-22"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cfu/cam-follower",
+   "level": "Reviewed",
+   "sources_hash": "sha256:92c90c17ce124079cecb6e07cdc557496b739d31e089c2b9552c6fda70a715e4"
   },
   {
    "id": "misumi.clbs.bearing-spacer",
@@ -1483,6 +2195,67 @@
    "sources_hash": "sha256:9d25ca081f8ecf932080e68565827496b44afa86fcefb55010d47b442310e713"
   },
   {
+   "id": "misumi.cpdw.disc-coupling",
+   "name": "MISUMI disc couplings, clamping (CPDW, CPDT, CPDD, CPDS)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Disc coupling",
+    "Shaft coupling",
+    "Servo coupling",
+    "CPDW",
+    "CPDT",
+    "CPDD",
+    "CPDS"
+   ],
+   "keywords": [
+    "coupling",
+    "disc coupling",
+    "disc clamping",
+    "shaft coupling",
+    "servo motor coupling",
+    "double disc",
+    "single disc",
+    "clamp coupling"
+   ],
+   "prefixes": [
+    "CPDW",
+    "CPDT",
+    "CPDD",
+    "CPDS"
+   ],
+   "valid_codes": 23,
+   "matches": [
+    {
+     "id": "disc-coupling",
+     "generator": "disc-coupling",
+     "pattern": "^(?P<type>CPD[WTDS])(?P<rest>\\d{2}-(?:LDC)?\\d{1,2}(?:\\.\\d{1,2})?-(?:RDC)?\\d{1,2}(?:\\.\\d{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "CPDW40-12-14",
+      "CPDT25-6.35-8",
+      "CPDD40-LDC8.5-14",
+      "CPDS63-20-25"
+     ],
+     "negative_examples": [
+      "CPDW40",
+      "CPDW40-12",
+      "CPSWSK16-8-8"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cpdw/disc-coupling",
+   "level": "Reviewed",
+   "sources_hash": "sha256:6ec2b4d10734b36970821bf7f16eaa936e087575cdd1ff0d247c53e61c72d933"
+  },
+  {
    "id": "misumi.funt.fine-u-nut",
    "name": "MISUMI fine U nuts (FUNT, FUNTC and FUNTS self-locking bearing nuts)",
    "version": "0.1.0",
@@ -1537,6 +2310,218 @@
    "path": "vendors/misumi/funt/fine-u-nut",
    "level": "Reviewed",
    "sources_hash": "sha256:3397f07ba83cbf22a213c7ce7679ffb1f1de04cb5dada6a6382a55151541e250"
+  },
+  {
+   "id": "misumi.fxca.cantilever-shaft",
+   "name": "MISUMI cantilever shafts with pilot and retaining ring groove",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Idler shaft",
+    "Pivot pin",
+    "FXCA",
+    "FXDA",
+    "LXCA"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "idler shaft",
+    "idler axle",
+    "pivot pin",
+    "fulcrum pin",
+    "threaded pilot",
+    "retaining ring groove"
+   ],
+   "prefixes": [
+    "FXCA",
+    "PFXCA",
+    "SFXCA",
+    "HFXCA",
+    "FXNCA",
+    "PFXNCA",
+    "SFXNCA",
+    "HFXNCA",
+    "FXDA",
+    "PFXDA",
+    "SFXDA",
+    "LXCA",
+    "PLXCA",
+    "SLXCA",
+    "LXNCA",
+    "PLXNCA",
+    "SLXNCA",
+    "SLXNC"
+   ],
+   "valid_codes": 92,
+   "matches": [
+    {
+     "id": "fxca-shaft",
+     "generator": "fxca-shaft",
+     "pattern": "^(?P<type>FXCA|PFXCA|SFXCA|HFXCA|FXNCA|PFXNCA|SFXNCA)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+(?:-N\\d+)?(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXCA12-12-F15-G6",
+      "FXNCA20A-25-F30-G10-N40-WSC",
+      "HFXCA6-12-F15-G5-YKC"
+     ],
+     "negative_examples": [
+      "FXCA12-12-F15",
+      "FXDA12-12-F15-G6",
+      "FXCA12-12-F15-G6-SET"
+     ]
+    },
+    {
+     "id": "fxda-shaft",
+     "generator": "fxda-shaft",
+     "pattern": "^(?P<type>FXDA|PFXDA|SFXDA)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXDA12-12-F15-G6",
+      "SFXDA10A-20-F30-G5-WSC"
+     ],
+     "negative_examples": [
+      "FXDA12-12-F15-G6-N20",
+      "FXCA12-12-F15-G6"
+     ]
+    },
+    {
+     "id": "lxca-shaft",
+     "generator": "lxca-shaft",
+     "pattern": "^(?P<type>LXCA|PLXCA|SLXCA|LXNCA|PLXNCA|SLXNCA)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+(?:-N\\d+)?(?:-YKC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "LXCA12-12-F15-G6",
+      "LXNCA20-25-F30-G10-N40"
+     ],
+     "negative_examples": [
+      "LXCA12-12-F15-G6-WSC",
+      "SLXNC12-12-F15-G6-N20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxca/cantilever-shaft",
+   "level": "Reviewed",
+   "sources_hash": "sha256:6d54bd9d98598c4548b13062b8b3d49b2d25694220953e390499ca5e925f03d7"
+  },
+  {
+   "id": "misumi.fxhc.cantilever-shaft",
+   "name": "MISUMI cantilever shafts, bolt mount with threaded end",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Idler shaft",
+    "Pivot pin",
+    "FXHC",
+    "FXJC",
+    "LXHC"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "idler shaft",
+    "idler axle",
+    "pivot pin",
+    "fulcrum pin",
+    "bolt mount shaft",
+    "tapped mount",
+    "threaded end"
+   ],
+   "prefixes": [
+    "FXHC",
+    "PFXHC",
+    "SFXHC",
+    "FXJC",
+    "PFXJC",
+    "SFXJC",
+    "LXHC",
+    "PLXHC",
+    "SLXHC"
+   ],
+   "valid_codes": 73,
+   "matches": [
+    {
+     "id": "fxhc-shaft",
+     "generator": "fxhc-shaft",
+     "pattern": "^(?P<type>FXHC|PFXHC|SFXHC)(?P<rest>\\d+A?-\\d+-F\\d+-(?:MA|MSC)\\d+(?:-YKC|-WSC|-APC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXHC12-5-F15-MA8",
+      "FXHC15-20-F22-MSC15-APC",
+      "SFXHC10-20-F30-MA6-YKC-WSC"
+     ],
+     "negative_examples": [
+      "FXHC12-5-F15",
+      "FXJC12-20-F15-MA8",
+      "FXHC12-5-F15-MA8-SET"
+     ]
+    },
+    {
+     "id": "fxjc-shaft",
+     "generator": "fxjc-shaft",
+     "pattern": "^(?P<type>FXJC|PFXJC|SFXJC)(?P<rest>\\d+A?-\\d+-F\\d+-(?:MA|MSC)\\d+(?:-YKC|-WSC|-APC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXJC12-20-F30-MA8",
+      "PFXJC8-20-F30-MA6-APC"
+     ],
+     "negative_examples": [
+      "FXJC12-20-F30",
+      "FXHC12-20-F30-MA8"
+     ]
+    },
+    {
+     "id": "lxhc-shaft",
+     "generator": "lxhc-shaft",
+     "pattern": "^(?P<type>LXHC|PLXHC|SLXHC)(?P<rest>\\d+A?-\\d+-F\\d+-(?:MA|MSC)\\d+(?:-YKC|-APC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "LXHC10-20-F35-MA6",
+      "SLXHC25A-20-F30-MSC25-APC"
+     ],
+     "negative_examples": [
+      "LXHC10-20-F35-MA6-WSC",
+      "LXHC10-20-F35"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxhc/cantilever-shaft",
+   "level": "Reviewed",
+   "sources_hash": "sha256:7409ae455612ccb89ffdd951df1af5162931f45f9e4a416884d5c9405c2a22ef"
   },
   {
    "id": "misumi.gbn.belt-2gt",
@@ -1754,13 +2739,186 @@
     }
    ],
    "path": "vendors/misumi/hblfs/bracket",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:cee4f9fa614e79f55cd14444fd2538b5b04d69bf3cecace4104b50a367d791f9"
+  },
+  {
+   "id": "misumi.hfbcm.extrusion-screw",
+   "name": "MISUMI screws for aluminum extrusions: HFBCM flat head, HBCBM button head and HCBM truss head screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat head screw",
+    "Button head screw",
+    "Truss head screw",
+    "HFBCM",
+    "HBCBM",
+    "HCBM"
+   ],
+   "keywords": [
+    "extrusion screw",
+    "FHCS",
+    "BHCS",
+    "truss screw",
+    "countersunk",
+    "button head",
+    "machine screw",
+    "hex socket",
+    "M5",
+    "2020 extrusion"
+   ],
+   "prefixes": [
+    "HBCBM",
+    "SBCB",
+    "HFBCM",
+    "SHFBS",
+    "HFBMB",
+    "HCBM",
+    "SHCBM",
+    "HCBMB"
+   ],
+   "valid_codes": 92,
+   "matches": [
+    {
+     "id": "extrusion-flat-screw",
+     "generator": "extrusion-flat-screw",
+     "pattern": "^(?P<type>HFBCM|SHFBS|HFBMB)(?P<size>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "HFBCM4-6",
+      "SHFBS5-45",
+      "HFBMB3-12"
+     ],
+     "negative_examples": [
+      "HFBCM4",
+      "HCBM5-12",
+      "HFBCM4-6-SET1"
+     ]
+    },
+    {
+     "id": "extrusion-flat-screw-pack",
+     "generator": "extrusion-flat-screw",
+     "pattern": "^(?P<type>HFBCM|SHFBS|HFBMB)(?P<size>\\d{1,2})-(?P<length>\\d{1,2})-(?P<pack>SET1)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}",
+      "pack": "{pack}"
+     },
+     "examples": [
+      "HFBCM4-6-SET1",
+      "SHFBS5-45-SET1",
+      "HFBMB3-12-SET1"
+     ],
+     "negative_examples": [
+      "HFBCM4-6"
+     ]
+    },
+    {
+     "id": "extrusion-button-screw",
+     "generator": "extrusion-button-screw",
+     "pattern": "^(?P<type>HBCBM|SBCB)(?P<size>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "HBCBM6-20",
+      "SBCB4-12",
+      "SBCB12-35"
+     ],
+     "negative_examples": [
+      "SBCB4",
+      "HFBCM4-6",
+      "HBCBM6-20-SET1"
+     ]
+    },
+    {
+     "id": "extrusion-button-screw-pack",
+     "generator": "extrusion-button-screw",
+     "pattern": "^(?P<type>HBCBM|SBCB)(?P<size>\\d{1,2})-(?P<length>\\d{1,2})-(?P<pack>SET1)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}",
+      "pack": "{pack}"
+     },
+     "examples": [
+      "HBCBM6-20-SET1",
+      "SBCB4-12-SET1",
+      "SBCB12-35-SET1"
+     ],
+     "negative_examples": [
+      "HBCBM6-20"
+     ]
+    },
+    {
+     "id": "extrusion-truss-screw",
+     "generator": "extrusion-truss-screw",
+     "pattern": "^(?P<type>HCBM|SHCBM|HCBMB)(?P<size>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "HCBM5-12",
+      "SHCBM3-6",
+      "HCBMB4-8"
+     ],
+     "negative_examples": [
+      "HCBM5",
+      "HBCBM5-10",
+      "HCBM5-12-SET1"
+     ]
+    },
+    {
+     "id": "extrusion-truss-screw-pack",
+     "generator": "extrusion-truss-screw",
+     "pattern": "^(?P<type>HCBM|SHCBM|HCBMB)(?P<size>\\d{1,2})-(?P<length>\\d{1,2})-(?P<pack>SET1)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}",
+      "pack": "{pack}"
+     },
+     "examples": [
+      "HCBM5-12-SET1",
+      "SHCBM3-6-SET1",
+      "HCBMB4-8-SET1"
+     ],
+     "negative_examples": [
+      "HCBM5-12"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hfbcm/extrusion-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:5a5a220a5e78064c573be19be6ff5ae51aef57c75844f8c5e6027a450d677eb1"
   },
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.20.3",
+   "version": "0.20.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1893,7 +3051,7 @@
     "KHFSY8",
     "EFSB6"
    ],
-   "valid_codes": 542,
+   "valid_codes": 552,
    "matches": [
     {
      "id": "hfs5-2020",
@@ -2234,7 +3392,406 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Reviewed",
-   "sources_hash": "sha256:9a97a3d7f85cca9ae46582bb767205e58ccef7c89beb8efa023d0ad1c1b51d1f"
+   "sources_hash": "sha256:ea0e03bdf820a24edf4a7b1a837753d66fe5fb84e898ab08cbe719f8e2fa0c14"
+  },
+  {
+   "id": "misumi.hhsoy.hinge",
+   "name": "MISUMI hinges: offset holes HHSOY, stepped HHPSSD and HHSD, spring HHSP, torque HHPT and HHPTF",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Hinge",
+    "Stepped hinge",
+    "Spring hinge",
+    "Torque hinge",
+    "HHSOY",
+    "HHPSSD",
+    "HHSD",
+    "HHSP",
+    "HHPT",
+    "HHPTF"
+   ],
+   "keywords": [
+    "hinge",
+    "stepped hinge",
+    "offset hinge",
+    "spring loaded hinge",
+    "torque hinge",
+    "friction hinge",
+    "door",
+    "lid",
+    "enclosure",
+    "stainless"
+   ],
+   "prefixes": [
+    "HHPTF",
+    "HHPTFB",
+    "HHSD",
+    "HHSOY",
+    "HHSP",
+    "HHPSSD",
+    "HHPT"
+   ],
+   "valid_codes": 22,
+   "matches": [
+    {
+     "id": "offset-hinge",
+     "generator": "offset-hinge",
+     "pattern": "^(?P<type>HHSOY)(?P<size>40|50)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHSOY40",
+      "HHSOY50"
+     ],
+     "negative_examples": [
+      "HHSOY75",
+      "HHSOY45"
+     ]
+    },
+    {
+     "id": "long-offset-hinge",
+     "generator": "long-offset-hinge",
+     "pattern": "^(?P<type>HHSOY)(?P<size>75)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHSOY75"
+     ],
+     "negative_examples": [
+      "HHSOY40",
+      "HHSOY7"
+     ]
+    },
+    {
+     "id": "stepped-hinge",
+     "generator": "stepped-hinge",
+     "pattern": "^(?P<type>HHPSSD)(?P<size>5|6)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHPSSD5",
+      "HHPSSD6"
+     ],
+     "negative_examples": [
+      "HHPSSD8",
+      "HHSD5"
+     ]
+    },
+    {
+     "id": "double-stepped-hinge",
+     "generator": "double-stepped-hinge",
+     "pattern": "^(?P<type>HHSD)(?P<size>1\\.2|2\\.3|3\\.2|5)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHSD1.2",
+      "HHSD3.2",
+      "HHSD5"
+     ],
+     "negative_examples": [
+      "HHSD2",
+      "HHPSSD5"
+     ]
+    },
+    {
+     "id": "spring-hinge",
+     "generator": "spring-hinge",
+     "pattern": "^(?P<type>HHSP)(?P<size>25|38|51)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHSP38",
+      "HHSP51"
+     ],
+     "negative_examples": [
+      "HHSP20",
+      "HHSP50"
+     ]
+    },
+    {
+     "id": "small-spring-hinge",
+     "generator": "small-spring-hinge",
+     "pattern": "^(?P<type>HHSP)(?P<size>20)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHSP20"
+     ],
+     "negative_examples": [
+      "HHSP25",
+      "HHSP2"
+     ]
+    },
+    {
+     "id": "torque-hinge",
+     "generator": "torque-hinge",
+     "pattern": "^(?P<type>HHPT)(?P<size>3|7|15)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHPT7",
+      "HHPT15"
+     ],
+     "negative_examples": [
+      "HHPTF8",
+      "HHPT8"
+     ]
+    },
+    {
+     "id": "adjustable-torque-hinge",
+     "generator": "adjustable-torque-hinge",
+     "pattern": "^(?P<type>HHPTFB|HHPTF)(?P<size>8-6|6|8)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHPTF8",
+      "HHPTFB8-6"
+     ],
+     "negative_examples": [
+      "HHPT7",
+      "HHPTF86"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hhsoy/hinge",
+   "level": "Reviewed",
+   "sources_hash": "sha256:eb0b26c2b3397ff1957821662b58b79fc6562f4b5836f24e33d0399fdb52d978"
+  },
+  {
+   "id": "misumi.hinge.leaf-hinge",
+   "name": "MISUMI hinges for aluminum extrusions: SHPSNA, SHHPSZ and detachable HHPNL/R, HHPNLK/RK, HHPNDLK/DRK",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Hinge",
+    "Detachable hinge",
+    "Lift-off hinge",
+    "Door hinge",
+    "SHPSNA",
+    "SHHPSZ",
+    "HHPNL",
+    "HHPNR"
+   ],
+   "keywords": [
+    "hinge",
+    "detachable hinge",
+    "lift-off hinge",
+    "door hinge",
+    "enclosure",
+    "door",
+    "aluminum extrusion",
+    "left-hand",
+    "right-hand"
+   ],
+   "prefixes": [
+    "HHPNL",
+    "HHPNR",
+    "HHPNLK",
+    "HHPNLK-B",
+    "HHPNLK-S",
+    "HHPNDLK",
+    "HHPNRK",
+    "HHPNRK-B",
+    "HHPNRK-S",
+    "HHPNDRK",
+    "SHHPSZ",
+    "SHPSNA"
+   ],
+   "valid_codes": 46,
+   "matches": [
+    {
+     "id": "slotted-hinge",
+     "generator": "slotted-hinge",
+     "pattern": "^(?P<type>SHPSNA)(?P<size>5|6|8)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "SHPSNA5",
+      "SHPSNA8"
+     ],
+     "negative_examples": [
+      "SHPSNA",
+      "SHPSNA8-45"
+     ]
+    },
+    {
+     "id": "heavy-hinge",
+     "generator": "heavy-hinge",
+     "pattern": "^(?P<type>SHHPSZ)(?P<size>6|8-45|8)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "SHHPSZ6",
+      "SHHPSZ8-45"
+     ],
+     "negative_examples": [
+      "SHHPSZ5",
+      "SHHPSZ6-SET"
+     ]
+    },
+    {
+     "id": "aluminum-hinge-left",
+     "generator": "aluminum-hinge-left",
+     "pattern": "^(?P<type>HHPNL)(?P<size>5|6|8)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHPNL6"
+     ],
+     "negative_examples": [
+      "HHPNR6",
+      "HHPNLK6"
+     ]
+    },
+    {
+     "id": "aluminum-hinge-right",
+     "generator": "aluminum-hinge-right",
+     "pattern": "^(?P<type>HHPNR)(?P<size>5|6|8)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHPNR6"
+     ],
+     "negative_examples": [
+      "HHPNL6",
+      "HHPNRK6"
+     ]
+    },
+    {
+     "id": "cast-hinge-left",
+     "generator": "cast-hinge-left",
+     "pattern": "^(?P<type>HHPNLK(?:-[BS])?)(?P<size>5-25|6|8-45|8)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHPNLK5-25",
+      "HHPNLK-B6",
+      "HHPNLK-S8-45"
+     ],
+     "negative_examples": [
+      "HHPNLK5",
+      "HHPNRK6"
+     ]
+    },
+    {
+     "id": "cast-hinge-right",
+     "generator": "cast-hinge-right",
+     "pattern": "^(?P<type>HHPNRK(?:-[BS])?)(?P<size>5-25|6|8-45|8)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHPNRK5-25",
+      "HHPNRK-B6",
+      "HHPNRK-S8-45"
+     ],
+     "negative_examples": [
+      "HHPNRK5",
+      "HHPNLK6"
+     ]
+    },
+    {
+     "id": "mixed-hinge-left",
+     "generator": "cast-hinge-left",
+     "pattern": "^(?P<type>HHPNDLK)(?P<size>6-5|8-5|845-5|8-6|845-6)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHPNDLK6-5",
+      "HHPNDLK845-6"
+     ],
+     "negative_examples": [
+      "HHPNDLK6",
+      "HHPNDRK6-5"
+     ]
+    },
+    {
+     "id": "mixed-hinge-right",
+     "generator": "cast-hinge-right",
+     "pattern": "^(?P<type>HHPNDRK)(?P<size>6-5|8-5|845-5|8-6|845-6)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "HHPNDRK6-5",
+      "HHPNDRK845-6"
+     ],
+     "negative_examples": [
+      "HHPNDRK6",
+      "HHPNDLK6-5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hinge/leaf-hinge",
+   "level": "Reviewed",
+   "sources_hash": "sha256:53a2d831efd97e6668deeb9c3985122230c0a1854949e769aa45a6bf785fbbef"
   },
   {
    "id": "misumi.hnt.nut",
@@ -2629,7 +4186,134 @@
     "LMU",
     "LMUW",
     "E",
-    "C"
+    "C-LMU",
+    "C-LMUW",
+    "C-LHBB",
+    "C-LHBBC",
+    "C-LHBBD",
+    "C-LHBBF",
+    "C-LHBBLN",
+    "C-LHBBN",
+    "C-LHBBWC",
+    "C-LHBBWN",
+    "C-LHBLC",
+    "C-LHBLWC",
+    "C-LHCK",
+    "C-LHCKM",
+    "C-LHCKW",
+    "C-LHCKWM",
+    "C-LHFC",
+    "C-LHFC-N",
+    "C-LHFCD",
+    "C-LHFCF",
+    "C-LHFCM",
+    "C-LHFCMF",
+    "C-LHFCR",
+    "C-LHFCW",
+    "C-LHFCW-N",
+    "C-LHFCWF",
+    "C-LHFCWM",
+    "C-LHFCWMF",
+    "C-LHFCWR",
+    "C-LHFR-N",
+    "C-LHFRD",
+    "C-LHFRDM",
+    "C-LHFRF",
+    "C-LHFRM",
+    "C-LHFRR",
+    "C-LHFRW",
+    "C-LHFRW-N",
+    "C-LHFRWF",
+    "C-LHFRWM",
+    "C-LHFRWR",
+    "C-LHFS",
+    "C-LHFS-N",
+    "C-LHFSD",
+    "C-LHFSDM",
+    "C-LHFSF",
+    "C-LHFSM",
+    "C-LHFSMF",
+    "C-LHFSR",
+    "C-LHFSW",
+    "C-LHFSW-N",
+    "C-LHFSWF",
+    "C-LHFSWM",
+    "C-LHFSWMF",
+    "C-LHFSWR",
+    "C-LHGS",
+    "C-LHGW",
+    "C-LHICD",
+    "C-LHICK",
+    "C-LHICKW",
+    "C-LHICW",
+    "C-LHICWF",
+    "C-LHICWM",
+    "C-LHICWMF",
+    "C-LHIFC",
+    "C-SLHBBF",
+    "C-SLHFC",
+    "C-SLHFCS",
+    "C-SLHFCW",
+    "C-SLHFCWS",
+    "C-SLHFRS",
+    "C-SLHFRW",
+    "C-SLHFRWS",
+    "C-SLHFS",
+    "C-SLHFSS",
+    "C-SLHFSW",
+    "C-SLHFSWS",
+    "C-SLHICW",
+    "C-SLHICWS",
+    "C-SLHIFC",
+    "C-SLHIFCS",
+    "C-SLHIFR",
+    "C-SLHIFRS",
+    "C-SLHIFS",
+    "C-SLHIFSS",
+    "C-SLHIRW",
+    "C-SLHIRWS",
+    "C-SLHISW",
+    "C-SLHISWS",
+    "C-SLHKIRLFS",
+    "C-SLHKISLFS",
+    "C-SLHKMRLFS",
+    "C-SLHKMSLFS",
+    "C-SLHKRLFS",
+    "C-SLHKSLFS",
+    "C-SLHMCW",
+    "C-SLHMCWS",
+    "C-SLHMRW",
+    "C-SLHMRWS",
+    "C-SLHMSW",
+    "C-SLHMSWS",
+    "C-SLHSS",
+    "C-SLHSSF",
+    "C-SLHSSW",
+    "C-SLHSSWF",
+    "C-SLMU",
+    "C-SLMUS",
+    "C-SLMUW",
+    "C-SLMUWS",
+    "C-LB",
+    "C-LBF",
+    "C-LBFC",
+    "C-LBFCM",
+    "C-LBFM",
+    "C-LBFP",
+    "C-LBFPM",
+    "C-LBFZ",
+    "C-LBH",
+    "C-LBHC",
+    "C-LBHCM",
+    "C-LBHM",
+    "C-LBHP",
+    "C-LBHPM",
+    "C-LBHS",
+    "C-LBHZ",
+    "C-LBK",
+    "C-LBKC",
+    "C-LBKCM",
+    "C-LBKM"
    ],
    "valid_codes": 1162,
    "matches": [
@@ -2978,6 +4662,699 @@
    "sources_hash": "sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045b71ce2"
   },
   {
+   "id": "misumi.mssr.slide-screw",
+   "name": "MISUMI miniature slide screws with resin nut (MSSRA, MSSRW, MSSR, MSSRN) and the nut bracket MSSRH",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Slide screw",
+    "Lead screw",
+    "Slide screw nut",
+    "MSSRA",
+    "MSSRW",
+    "MSSR",
+    "MSSRN",
+    "MSSRH"
+   ],
+   "keywords": [
+    "slide screw",
+    "lead screw",
+    "resin nut",
+    "leadscrew",
+    "nut bracket"
+   ],
+   "prefixes": [
+    "MSSRW",
+    "MSSRN",
+    "MSSRH",
+    "MSSRA",
+    "MSSR"
+   ],
+   "valid_codes": 78,
+   "matches": [
+    {
+     "id": "one-end",
+     "generator": "one-end-stepped",
+     "pattern": "^MSSRA(?P<size>\\d{3,4})-(?P<rest>\\d{1,4}-S\\d+-Q\\d(\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_code": "{size}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "MSSRA812-300-S10-Q5"
+     ],
+     "negative_examples": [
+      "MSSRA812",
+      "MSSRW812-300"
+     ]
+    },
+    {
+     "id": "both-ends",
+     "generator": "both-ends-stepped",
+     "pattern": "^MSSRW(?P<size>\\d{3,4})-(?P<rest>\\d{1,4}-F\\d+-V\\d(\\.\\d)?-S\\d+-Q\\d(\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_code": "{size}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "MSSRW1202-250-F20-V6-S8-Q6"
+     ],
+     "negative_examples": [
+      "MSSRW1202-250",
+      "MSSRA812-300-S10-Q5"
+     ]
+    },
+    {
+     "id": "straight",
+     "generator": "straight",
+     "pattern": "^MSSR(?P<size>\\d{3,4})-(?P<rest>\\d{1,4})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_code": "{size}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "MSSR812-300"
+     ],
+     "negative_examples": [
+      "MSSR812",
+      "MSSRA812-300-S10-Q5"
+     ]
+    },
+    {
+     "id": "nut",
+     "generator": "nut",
+     "pattern": "^MSSRN(?P<size>\\d{3,4})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_code": "{size}"
+     },
+     "examples": [
+      "MSSRN812"
+     ],
+     "negative_examples": [
+      "MSSRN812-300",
+      "MSSR812-300"
+     ]
+    },
+    {
+     "id": "bracket",
+     "generator": "nut-bracket",
+     "pattern": "^MSSRH(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_code": "{size}"
+     },
+     "examples": [
+      "MSSRH8"
+     ],
+     "negative_examples": [
+      "MSSRH",
+      "MSSRN812"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/mssr/slide-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:9f0d67fe0ca6924be1c57dd95edab6318059356d1e78dbc06fb0844e7c3d6a44"
+  },
+  {
+   "id": "misumi.msv.dowel-pin",
+   "name": "MISUMI dowel pins (MSV, MSTP, MST, THS and MTT types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Dowel pin",
+    "Taper pin",
+    "Locating pin",
+    "MSV",
+    "MSTP",
+    "MSTM",
+    "THS",
+    "MTT"
+   ],
+   "keywords": [
+    "dowel",
+    "dowel pin",
+    "taper pin",
+    "locating pin",
+    "alignment pin",
+    "tapped dowel pin"
+   ],
+   "prefixes": [
+    "THS",
+    "THSS",
+    "MSTP",
+    "MSTPC",
+    "MSTPCS",
+    "MSV",
+    "MSVC",
+    "MTT",
+    "MST",
+    "MSTM",
+    "MSTMS"
+   ],
+   "valid_codes": 69,
+   "matches": [
+    {
+     "id": "straight-pin",
+     "generator": "straight-pin",
+     "pattern": "^(?P<type>MSVC?)(?P<size>\\d{1,2}(?:\\.5)?)-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "MSV2-6",
+      "MSVC1.5-10"
+     ],
+     "negative_examples": [
+      "MSV2",
+      "MSTP5-10"
+     ]
+    },
+    {
+     "id": "radius-tapped-pin",
+     "generator": "radius-tapped-pin",
+     "pattern": "^(?P<type>MSTP(?:CS|C)?)(?P<size>\\d{1,2}(?:\\.5)?)-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "MSTP5-10",
+      "MSTPCS8-20"
+     ],
+     "negative_examples": [
+      "MSTP5",
+      "MSTM5-10"
+     ]
+    },
+    {
+     "id": "tapped-pin",
+     "generator": "tapped-pin",
+     "pattern": "^(?P<type>MSTMS|MSTM|MST)(?P<size>\\d{1,2}(?:\\.5)?)-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "MSTM8-30",
+      "MSTMS6-20"
+     ],
+     "negative_examples": [
+      "MSTM8",
+      "MSTP5-10"
+     ]
+    },
+    {
+     "id": "hollow-pin",
+     "generator": "hollow-pin",
+     "pattern": "^(?P<type>THSS?)(?P<size>\\d{1,2}(?:\\.5)?)-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "THSS12-40",
+      "THS6-15"
+     ],
+     "negative_examples": [
+      "THS6",
+      "MTT8-30"
+     ]
+    },
+    {
+     "id": "taper-pin",
+     "generator": "taper-pin",
+     "pattern": "^(?P<type>MTT)(?P<size>\\d{1,2}(?:\\.5)?)-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "MTT10-50",
+      "MTT8-30"
+     ],
+     "negative_examples": [
+      "MTT10",
+      "THS6-15"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/msv/dowel-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:08c6644932e798bc9d725d969050b657049e739b3de27f16060cd094e3d1a235"
+  },
+  {
+   "id": "misumi.mts.lead-screw",
+   "name": "MISUMI lead screws with stepped ends (MTSRK, MTSLK, MTSWK and MTSYK, with their finishes)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw",
+    "Right and left-hand lead screw",
+    "Stepped lead screw",
+    "MTSRK",
+    "MTSLK",
+    "MTSWKA",
+    "MTSWKB",
+    "MTSYKA",
+    "MTSYKB"
+   ],
+   "keywords": [
+    "lead screw",
+    "slide screw",
+    "screw shaft",
+    "left-hand",
+    "right and left-hand",
+    "stepped",
+    "linear motion"
+   ],
+   "prefixes": [
+    "MTSRK",
+    "MTSBRK",
+    "RMTSRK",
+    "MTSTRK",
+    "MTSLK",
+    "MTSBLK",
+    "RMTSLK",
+    "MTSTLK",
+    "MTSWKA",
+    "MTSBWKA",
+    "RMTSWKA",
+    "MTSYKA",
+    "MTSBYKA",
+    "MTSWKB",
+    "MTSBWKB",
+    "RMTSWKB",
+    "MTSYKB",
+    "MTSBYKB",
+    "MTSWK",
+    "MTSBWK",
+    "RMTSWK",
+    "MTSYK",
+    "MTSBYK",
+    "MTSWYKB",
+    "RMTSYKA",
+    "RMTSYKB",
+    "MTSTWKA",
+    "MTSTWKB",
+    "MTSTYKA",
+    "MTSTYKB",
+    "MTSRW"
+   ],
+   "valid_codes": 94,
+   "matches": [
+    {
+     "id": "one-thread",
+     "generator": "lead-screw",
+     "pattern": "^(?P<type>MTS[BT]?[RL]K|RMTS[RL]K)(?P<rest>\\d{2}-\\d{2,4}-F\\d{1,3}-R\\d{1,2}-T\\d{1,3}-Q\\d{1,2}-S\\d{1,3}-E\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "MTSRK16-456-F37-R10-T20-Q12-S10-E9",
+      "MTSTLK12-80-F2-R9-T2-Q7-S2-E4"
+     ],
+     "negative_examples": [
+      "MTSRK16-456",
+      "MTSRK16-456-F37-R10-T20-Q12-S10-E9-X150"
+     ]
+    },
+    {
+     "id": "right-and-left-a",
+     "generator": "lead-screw",
+     "pattern": "^(?P<type>MTSB?[WY]KA|RMTSWKA)(?P<rest>\\d{2}-\\d{2,4}-F\\d{1,3}-R\\d{1,2}-T\\d{1,3}-Q\\d{1,2}-S\\d{1,3}-E\\d{1,2}-X\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X150"
+     ],
+     "negative_examples": [
+      "MTSWKA16-456-F37-R10-T20-Q12-S10-E9"
+     ]
+    },
+    {
+     "id": "right-and-left-b",
+     "generator": "lead-screw",
+     "pattern": "^(?P<type>MTSB?[WY]KB|RMTSWKB)(?P<rest>\\d{2}-\\d{2,4}-F\\d{1,3}-E\\d{1,2}-G\\d{1,3}-V\\d{1,2}-S\\d{1,3}-R\\d{1,2}-X\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "MTSBWKB20-582-F10-E10-G15-V12-S25-R15-X200"
+     ],
+     "negative_examples": [
+      "MTSBWKB20-582-F10-R10-T15-Q12-S25-E9-X200"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/mts/lead-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:5cd955fd73916e5077bc70e84a3867bcb823c93ca98778a5778a0d4d9fefdb56"
+  },
+  {
+   "id": "misumi.mts.lead-screw-nut",
+   "name": "MISUMI brass lead screw nuts (MTSPF, MTSPN, MTSQ, MTRF and MTXF)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw nut",
+    "Trapezoidal nut",
+    "MTSPFR",
+    "MTSPFL",
+    "MTSPNR",
+    "MTSQR",
+    "MTRFR",
+    "MTXFR"
+   ],
+   "keywords": [
+    "nut",
+    "lead screw",
+    "lead screw nut",
+    "brass nut",
+    "flanged nut",
+    "slide screw",
+    "linear motion"
+   ],
+   "prefixes": [
+    "MTSPFR",
+    "MTSPFL",
+    "MTSPNR",
+    "MTSQR",
+    "MTRFR",
+    "MTXFR",
+    "MTSER",
+    "MTBLR",
+    "MTSFR",
+    "MTSPNL",
+    "MTSQL",
+    "MTRFL",
+    "MTXFL"
+   ],
+   "valid_codes": 40,
+   "matches": [
+    {
+     "id": "lead-screw-nut",
+     "generator": "lead-screw-nut",
+     "pattern": "^(?P<type>MTSPFR|MTSPFL|MTSPNR|MTSQR|MTRFR|MTXFR)(?P<size>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "MTSPFR20",
+      "MTSQR32"
+     ],
+     "negative_examples": [
+      "MTSER28",
+      "MTBLR20",
+      "MTSPFR"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/mts/lead-screw-nut",
+   "level": "Reviewed",
+   "sources_hash": "sha256:3a56f18069bd02d8b5ae3f64d0afc8419e06c1f8fca5d9304f3807ee2265a181"
+  },
+  {
+   "id": "misumi.mtwz.support-unit",
+   "name": "MISUMI lead screw support units (MTWZ fixed side, its stop plate and indicator mount sets, MTUZ support side)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "MTWZ",
+    "MTUZ",
+    "Lead screw support unit",
+    "Screw support"
+   ],
+   "keywords": [
+    "lead screw support",
+    "support unit",
+    "bearing block",
+    "fixed side",
+    "support side",
+    "stop plate"
+   ],
+   "prefixes": [
+    "MTUZ",
+    "MTWZ"
+   ],
+   "valid_codes": 32,
+   "matches": [
+    {
+     "id": "mtwz",
+     "generator": "support-unit",
+     "pattern": "^MTWZ(?:-S|-CP)?(?:8|10|12|15)(?:-SET)?$|^MTWZ-LP(?:12|15)(?:-SET)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "MTWZ15",
+      "MTWZ-CP15-SET",
+      "MTWZ-S8"
+     ],
+     "negative_examples": [
+      "MTWZ9",
+      "MTWZ-LP10",
+      "MTUZ10"
+     ]
+    },
+    {
+     "id": "mtuz",
+     "generator": "support-unit",
+     "pattern": "^MTUZ(?:8|10|12|15)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "MTUZ15",
+      "MTUZ8"
+     ],
+     "negative_examples": [
+      "MTUZ10-SET",
+      "MTWZ10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/mtwz/support-unit",
+   "level": "Reviewed",
+   "sources_hash": "sha256:6b61c8582682e5ec36de3b7226ef75b3c3623db2dd90ecebd3622c02024ef6ac"
+  },
+  {
+   "id": "misumi.neth.circular-post",
+   "name": "MISUMI circular posts, thread length and diameter configurable (NETH, NETL, NETPS, PETP, SETH types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Circular post",
+    "Standoff",
+    "Threaded post",
+    "NETH",
+    "NETL",
+    "NETPS",
+    "PETP",
+    "SETH"
+   ],
+   "keywords": [
+    "circular post",
+    "round standoff",
+    "threaded standoff",
+    "male female standoff",
+    "post with wrench flats"
+   ],
+   "prefixes": [
+    "NETL",
+    "NETLS",
+    "ETKL",
+    "ETKLS",
+    "PETL",
+    "PETLS",
+    "SETL",
+    "SETLS",
+    "NETPS",
+    "ETKPS",
+    "PETP",
+    "PETPS",
+    "SETP",
+    "SETPS",
+    "NETP",
+    "ETKP",
+    "NETH",
+    "NETHS",
+    "ETKH",
+    "ETKHS",
+    "PETH",
+    "PETHS",
+    "SETH",
+    "SETHS"
+   ],
+   "valid_codes": 67,
+   "matches": [
+    {
+     "id": "tapped-post",
+     "generator": "tapped-post",
+     "pattern": "^(?P<type>(?:NETH|ETKH|PETH|SETH)S?)(?P<rest>\\d[0-9.]*-[0-9.]+-F[0-9.]+-[A-Z0-9.\\-]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "NETH12-100-F30-M8-N6",
+      "SETHS8-50-F20-SC10-M5-N4"
+     ],
+     "negative_examples": [
+      "NETH12",
+      "NETL12-100-F30-M8-N6"
+     ]
+    },
+    {
+     "id": "stud-post",
+     "generator": "stud-post",
+     "pattern": "^(?P<type>(?:NETL|ETKL|PETL|SETL)S?|(?:PETP|SETP)S?|NETPS|ETKPS)(?P<rest>\\d[0-9.]*-[0-9.]+-F[0-9.]+-[A-Z0-9.\\-]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "ETKLS12-300-F40-SC150-M5-N8",
+      "NETPS12-300-F40-G20-SC150-M8-N8"
+     ],
+     "negative_examples": [
+      "NETPS12",
+      "NETH12-100-F30-M8-N6"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/neth/circular-post",
+   "level": "Reviewed",
+   "sources_hash": "sha256:9ec56eae78a6870b02c05160e42b31168d983d3b618da5fdb51e0a50d15941f7"
+  },
+  {
+   "id": "misumi.nhxc.countersunk-magnet",
+   "name": "MISUMI countersunk neodymium magnets (NHXCC, NHXCS)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Magnet",
+    "Countersunk magnet",
+    "Neodymium magnet",
+    "NHXCC",
+    "NHXCS"
+   ],
+   "keywords": [
+    "magnet",
+    "countersunk magnet",
+    "neodymium",
+    "screw magnet",
+    "door magnet",
+    "lid magnet"
+   ],
+   "prefixes": [
+    "NHXCC",
+    "NHXCCH",
+    "NHXCS",
+    "NHXCSH"
+   ],
+   "valid_codes": 48,
+   "matches": [
+    {
+     "id": "round-magnet",
+     "generator": "round-magnet",
+     "pattern": "^(?P<type>NHXCCH|NHXCC)(?P<rest>\\d{1,2}-\\d(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "NHXCC8-3",
+      "NHXCCH12-4.5"
+     ],
+     "negative_examples": [
+      "NHXCC8",
+      "NHXCS8-3"
+     ]
+    },
+    {
+     "id": "square-magnet",
+     "generator": "square-magnet",
+     "pattern": "^(?P<type>NHXCSH|NHXCS)(?P<rest>\\d{1,2}-\\d(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "NHXCS8-3",
+      "NHXCSH20-5.5"
+     ],
+     "negative_examples": [
+      "NHXCS8",
+      "NHXCC8-3"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/nhxc/countersunk-magnet",
+   "level": "Reviewed",
+   "sources_hash": "sha256:f92bede5cb983d55ac92ba037257ea2aedb6292bcbfcd260d6ebc5fa85294056"
+  },
+  {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI US oil-free bushings",
    "version": "0.1.4",
@@ -3094,6 +5471,123 @@
    "sources_hash": "sha256:8156c21ac69818124d5ec5747afb9dc70a5e0be196c4b96197d405dc5971ceb3"
   },
   {
+   "id": "misumi.sbpp.set-screw",
+   "name": "MISUMI soft tip set screws (SBPP, SBCP, SBCT), cap set screws (CBPP, CBCP) and crush pads (SEPN)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Set screw",
+    "Soft tip set screw",
+    "Grub screw",
+    "Cap set screw",
+    "Crush pad",
+    "SBPP",
+    "SBCP",
+    "SBCT",
+    "CBPP",
+    "CBCP",
+    "SEPN"
+   ],
+   "keywords": [
+    "set screw",
+    "grub screw",
+    "soft tip",
+    "brass tip",
+    "nylon tip",
+    "polyacetal",
+    "hex socket",
+    "crush pad",
+    "shaft fixing"
+   ],
+   "prefixes": [
+    "CBPP",
+    "CBCP",
+    "CBPPS",
+    "CBCPS",
+    "SEPN",
+    "SEPNS",
+    "PACK-SEPN",
+    "PACK-SEPNS",
+    "SBPP",
+    "SBCP",
+    "SBCT",
+    "SBPPS",
+    "SBCPS",
+    "SBCTS"
+   ],
+   "valid_codes": 50,
+   "matches": [
+    {
+     "id": "set-screw",
+     "generator": "set-screw",
+     "pattern": "^(?P<type>SB(?:PP|CP|CT)S?)(?P<size>\\d{1,2})-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "SBPP10-50",
+      "SBCTS5-8",
+      "SBCP3-5"
+     ],
+     "negative_examples": [
+      "SBPP10",
+      "SBCB3-8",
+      "CBPP3-10"
+     ]
+    },
+    {
+     "id": "cap-set-screw",
+     "generator": "cap-set-screw",
+     "pattern": "^(?P<type>CB(?:PP|CP)S?)(?P<size>\\d{1,2})-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "CBPP3-10",
+      "CBCPS8-40"
+     ],
+     "negative_examples": [
+      "CB3-10",
+      "CBPP3",
+      "SBPP3-10"
+     ]
+    },
+    {
+     "id": "crush-pad",
+     "generator": "crush-pad",
+     "pattern": "^(?P<type>PACK-SEPNS?|SEPNS?)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "SEPN5",
+      "PACK-SEPN4",
+      "SEPNS3"
+     ],
+     "negative_examples": [
+      "SEPN",
+      "SEPN5-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sbpp/set-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:e11cd03be7b8be132060b8c8e06df6e57237c900a4df067062e51211f38be43d"
+  },
+  {
    "id": "misumi.scs.collar",
    "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
    "version": "0.2.1",
@@ -3163,6 +5657,204 @@
    "path": "vendors/misumi/scs/collar",
    "level": "Checked",
    "sources_hash": "sha256:97cecb90436f865c2e524e20982e33f63b28274c5bde8b90c9ce9cc0df1577fb"
+  },
+  {
+   "id": "misumi.sdsj.d-cut-collar",
+   "name": "MISUMI D cut compact shaft collars (slit and split)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft collar",
+    "D cut collar",
+    "Split collar",
+    "Slit collar",
+    "SDSJ",
+    "SDNJ"
+   ],
+   "keywords": [
+    "shaft collar",
+    "clamp collar",
+    "d cut",
+    "compact collar",
+    "split collar",
+    "set collar",
+    "stopper"
+   ],
+   "prefixes": [
+    "SDSJ",
+    "PSDSJ",
+    "SSCDSJ",
+    "SDNJ",
+    "PSDNJ",
+    "SSCDNJ"
+   ],
+   "valid_codes": 42,
+   "matches": [
+    {
+     "id": "slit-collar",
+     "generator": "slit-collar",
+     "pattern": "^(?P<type>(?:SD|PSD|SSCD)SJ)(?P<size>\\d{2})-(?P<width>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "width_code": "{width}"
+     },
+     "examples": [
+      "SDSJ16-8",
+      "SSCDSJ30-12"
+     ],
+     "negative_examples": [
+      "SDSJ16",
+      "SDS16-8"
+     ]
+    },
+    {
+     "id": "split-collar",
+     "generator": "split-collar",
+     "pattern": "^(?P<type>(?:SD|PSD|SSCD)NJ)(?P<size>\\d{2})-(?P<width>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "width_code": "{width}"
+     },
+     "examples": [
+      "SDNJ10-8",
+      "PSDNJ25-10"
+     ],
+     "negative_examples": [
+      "SDNJ10",
+      "SDN10-8"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sdsj/d-cut-collar",
+   "level": "Reviewed",
+   "sources_hash": "sha256:f3cd622da056e4818198601a8049d1f8c9b06f529080857a53c0c6535ed1c156"
+  },
+  {
+   "id": "misumi.se.cable-carrier",
+   "name": "MISUMI cable carriers with slit",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cable carrier",
+    "Cable chain",
+    "Drag chain",
+    "SE14F",
+    "SZ14F"
+   ],
+   "keywords": [
+    "cable carrier",
+    "cable chain",
+    "drag chain",
+    "energy chain",
+    "cable track",
+    "slit cable carrier"
+   ],
+   "prefixes": [
+    "SE045F",
+    "SZ045F",
+    "SE08F",
+    "SZ08F",
+    "SE14F",
+    "SZ14F",
+    "SE16F",
+    "SZ16F",
+    "SE200F",
+    "SZ200F",
+    "SE300F",
+    "SZ300F"
+   ],
+   "valid_codes": 43,
+   "matches": [
+    {
+     "id": "se045f",
+     "generator": "se045f",
+     "pattern": "^(?P<type>S[EZ]045F)-(?P<rest>16-\\d{3}-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SE045F-16-018-10",
+      "SZ045F-16-038-31"
+     ],
+     "negative_examples": [
+      "SE045F-16-018",
+      "SE08F-16-028-10"
+     ]
+    },
+    {
+     "id": "se08f",
+     "generator": "se08f",
+     "pattern": "^(?P<type>S[EZ]08F)-(?P<rest>(?:16|20|30|40|50)-\\d{3}-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SE08F-16-028-10",
+      "SZ08F-50-048-40"
+     ],
+     "negative_examples": [
+      "SE08F-16-028",
+      "SE08F-25-028-10"
+     ]
+    },
+    {
+     "id": "se14f",
+     "generator": "se14f",
+     "pattern": "^(?P<type>S[EZ]14F)-(?P<rest>[234]-\\d{3}-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SE14F-3-048-20",
+      "SZ14F-2-100-33"
+     ],
+     "negative_examples": [
+      "SE14F-1-048-20",
+      "SE14F-3-048"
+     ]
+    },
+    {
+     "id": "se16f",
+     "generator": "se16f",
+     "pattern": "^(?P<type>S[EZ]16F)-(?P<rest>[234]-\\d{3}-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SE16F-2-060-10",
+      "SZ16F-4-100-33"
+     ],
+     "negative_examples": [
+      "SE200F-1-055-10",
+      "SE16F-1-060-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/se/cable-carrier",
+   "level": "Reviewed",
+   "sources_hash": "sha256:4172f45821bcb94feaf14be674fa20b698cb5ff424f5f17113523984c078730c"
   },
   {
    "id": "misumi.sfa.stepped-shaft",
@@ -3398,7 +6090,7 @@
   {
    "id": "misumi.sfj.shaft",
    "name": "MISUMI US precision linear shafts",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -3534,7 +6226,70 @@
     "PSFG",
     "PSSFG",
     "E",
-    "C"
+    "C-SFJ",
+    "C-SSFJ",
+    "C-PSFJ",
+    "C-PSSFJ",
+    "C-SFU",
+    "C-SSFU",
+    "C-PSFU",
+    "C-PSSFU",
+    "C-RSFJ",
+    "C-ZSFJ",
+    "C-SFPG",
+    "C-SFPH",
+    "C-SSFPG",
+    "C-SSFPH",
+    "C-PSFPG",
+    "C-PSFPH",
+    "C-PSSFPG",
+    "C-PSSFPH",
+    "C-RSFPG",
+    "C-RSFPH",
+    "C-SFPU",
+    "C-SFHU",
+    "C-SSFPU",
+    "C-SSFHU",
+    "C-PSFPU",
+    "C-PSFHU",
+    "C-PSSFPU",
+    "C-PSSFHU",
+    "C-VFJT",
+    "C-VSFJT",
+    "C-VPFJT",
+    "C-VPSFJT",
+    "C-VRJT",
+    "C-PSFGT",
+    "C-PSSFGT",
+    "C-VFJC",
+    "C-VSFJC",
+    "C-VPFJC",
+    "C-VPSFJC",
+    "C-VRJC",
+    "C-PSFGC",
+    "C-PSSFGC",
+    "C-SFHC",
+    "C-SSFHC",
+    "C-PSFHC",
+    "C-PSSFHC",
+    "C-RSFHC",
+    "C-PSGHC",
+    "C-VFJW",
+    "C-VSFJW",
+    "C-VPFJW",
+    "C-VPSFJW",
+    "C-VRJW",
+    "C-PSFGW",
+    "C-PSSFGW",
+    "C-VFJZ",
+    "C-VSFJZ",
+    "C-VPFJZ",
+    "C-VPSFJZ",
+    "C-VRJZ",
+    "C-PSFGZ",
+    "C-PSSFGZ",
+    "C-SFHZ",
+    "C-SSFHZ"
    ],
    "valid_codes": 207,
    "matches": [
@@ -3831,6 +6586,415 @@
    "sources_hash": "sha256:77c102e8e761dc1434ad23a94744901eb79a4d73450d2575ff1049b0cc18cbfb"
   },
   {
+   "id": "misumi.shsp.bottom-mount-support",
+   "name": "MISUMI bottom mount shaft supports: split (SHSP) and side slit (SHSW)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft support",
+    "Bottom mount shaft support",
+    "Split shaft support",
+    "Side slit shaft support",
+    "SHSPB",
+    "SHSWB"
+   ],
+   "keywords": [
+    "shaft support",
+    "shaft holder",
+    "bottom mount",
+    "split",
+    "side slit",
+    "linear shaft",
+    "shaft clamp",
+    "SHSP",
+    "SHSW"
+   ],
+   "prefixes": [
+    "SHSWB",
+    "SHSWM",
+    "SHSWS",
+    "SHSWA",
+    "SHSWK",
+    "SHSWBN",
+    "SHSWMN",
+    "SHSWSN",
+    "SHSWAN",
+    "SHSPB",
+    "SHSPM",
+    "SHSPS",
+    "SHSPA",
+    "SHSPK",
+    "SHSPAN",
+    "SHSPKN",
+    "SHSPBN",
+    "SHSPMN",
+    "SHSPSN"
+   ],
+   "valid_codes": 95,
+   "matches": [
+    {
+     "id": "split-standard",
+     "generator": "split-standard",
+     "pattern": "^(?P<type>SHSP[BMSAK])(?P<d>\\d{1,2})-(?P<height>\\d{2}|HC\\d{2}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHSPB10-25",
+      "SHSPB25-HC31.5"
+     ],
+     "negative_examples": [
+      "SHSPB10",
+      "SHSPBN16-30",
+      "SHSWB8-30"
+     ]
+    },
+    {
+     "id": "split-wide",
+     "generator": "split-wide",
+     "pattern": "^(?P<type>SHSP[BMS]N)(?P<d>\\d{1,2})-(?P<height>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHSPBN16-30",
+      "SHSPSN40-60"
+     ],
+     "negative_examples": [
+      "SHSPBN16",
+      "SHSPB10-25",
+      "SHSPBN16-HC35"
+     ]
+    },
+    {
+     "id": "side-slit",
+     "generator": "side-slit",
+     "pattern": "^(?P<type>SHSW[BMSA])(?P<d>\\d{1,2})-(?P<height>\\d{2}|HC\\d{2}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHSWB8-30",
+      "SHSWB20-HC41.5"
+     ],
+     "negative_examples": [
+      "SHSWB8",
+      "SHSPB10-25",
+      "SHSWK10-25"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shsp/bottom-mount-support",
+   "level": "Reviewed",
+   "sources_hash": "sha256:5888b84f4eaeb7b81c49815136feea57c8230aea1baa00c6b62fb62e592b0202"
+  },
+  {
+   "id": "misumi.sntrc.nut",
+   "name": "MISUMI nuts: compact, domed, tall, knurled, flanged, cylindrical and round (SNTRC, FNT, NT, FRNT, FRNUT, RBNT, RNSB, CRNT)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Nut",
+    "Acorn nut",
+    "Flange nut",
+    "Knurled nut",
+    "Round nut",
+    "Coupling nut"
+   ],
+   "keywords": [
+    "nut",
+    "hex nut",
+    "thin nut",
+    "domed nut",
+    "cap nut",
+    "tall nut",
+    "coupling nut",
+    "knurled nut",
+    "thumb nut",
+    "flange nut",
+    "barrel nut",
+    "cross dowel",
+    "round nut"
+   ],
+   "prefixes": [
+    "FNT",
+    "RBNT",
+    "FRNUT",
+    "FRSNUT",
+    "SNTRC",
+    "SNTRCS",
+    "PACK-SNTRC",
+    "PACK-SNTRCS",
+    "FRNT",
+    "FRNTS",
+    "CRNT",
+    "CRNTS",
+    "SCRNT",
+    "SCRNTS",
+    "RNSB",
+    "RNSM",
+    "RNLB",
+    "RNLM",
+    "NT",
+    "SNT",
+    "NTFL",
+    "NTFLS"
+   ],
+   "valid_codes": 122,
+   "matches": [
+    {
+     "id": "hex-nut",
+     "generator": "hex-nut",
+     "pattern": "^(?P<type>PACK-SNTRCS|PACK-SNTRC|SNTRCS|SNTRC)(?P<rest>\\d{1,2}(?:-\\d{1,2}){0,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SNTRC5",
+      "PACK-SNTRCS12"
+     ],
+     "negative_examples": [
+      "SNTRC",
+      "FNT5"
+     ]
+    },
+    {
+     "id": "acorn-nut",
+     "generator": "acorn-nut",
+     "pattern": "^(?P<type>FNT)(?P<rest>\\d{1,2}(?:-\\d{1,2}){0,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FNT20"
+     ],
+     "negative_examples": [
+      "FNT",
+      "SNT6"
+     ]
+    },
+    {
+     "id": "tall-nut",
+     "generator": "tall-nut",
+     "pattern": "^(?P<type>NTFLS|NTFL|SNT|NT)(?P<rest>\\d{1,2}(?:-\\d{1,2}){0,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "NT6",
+      "NTFLS6-10"
+     ],
+     "negative_examples": [
+      "NT",
+      "SNTRC6"
+     ]
+    },
+    {
+     "id": "knurled-nut",
+     "generator": "knurled-nut",
+     "pattern": "^(?P<type>FRNTS|FRNT)(?P<rest>\\d{1,2}(?:-\\d{1,2}){0,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FRNT8-30-10"
+     ],
+     "negative_examples": [
+      "FRNT",
+      "FRNUT8"
+     ]
+    },
+    {
+     "id": "flange-nut",
+     "generator": "flange-nut",
+     "pattern": "^(?P<type>FRSNUT|FRNUT)(?P<rest>\\d{1,2}(?:-\\d{1,2}){0,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FRNUT5",
+      "FRSNUT4"
+     ],
+     "negative_examples": [
+      "FRNUT",
+      "FRNT5"
+     ]
+    },
+    {
+     "id": "cylindrical-nut",
+     "generator": "cylindrical-nut",
+     "pattern": "^(?P<type>RBNT)(?P<rest>\\d{1,2}(?:-\\d{1,2}){0,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "RBNT10"
+     ],
+     "negative_examples": [
+      "RBNT",
+      "RNSB10"
+     ]
+    },
+    {
+     "id": "socket-nut",
+     "generator": "socket-nut",
+     "pattern": "^(?P<type>RNSB|RNSM|RNLB|RNLM)(?P<rest>\\d{1,2}(?:-\\d{1,2}){0,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "RNSB6",
+      "RNLM10"
+     ],
+     "negative_examples": [
+      "RNSB",
+      "RBNT6"
+     ]
+    },
+    {
+     "id": "side-hole-nut",
+     "generator": "side-hole-nut",
+     "pattern": "^(?P<type>SCRNTS|CRNTS|SCRNT|CRNT)(?P<rest>\\d{1,2}(?:-\\d{1,2}){0,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "CRNT10",
+      "SCRNTS16"
+     ],
+     "negative_examples": [
+      "CRNT",
+      "RBNT10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sntrc/nut",
+   "level": "Reviewed",
+   "sources_hash": "sha256:acf202e57220313247e29d8be7912633683b3790917de37bf3bc48ee8b8e84aa"
+  },
+  {
+   "id": "misumi.sselb.miniature-guide",
+   "name": "MISUMI miniature linear guides with long blocks (SSELB, SSEL2B, SSELBL, SSEL2BL, with their V and Z grades)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear guide",
+    "Miniature linear guide",
+    "Linear rail",
+    "SSELB",
+    "SSEL2B",
+    "Block"
+   ],
+   "keywords": [
+    "linear guide",
+    "miniature rail",
+    "carriage",
+    "slider",
+    "long block",
+    "linear guideway"
+   ],
+   "prefixes": [
+    "SSELB",
+    "SSELBV",
+    "SSELBZ",
+    "SSELBL",
+    "SSELBLV",
+    "SSELBLZ",
+    "SSEL2B",
+    "SSEL2BV",
+    "SSEL2BZ",
+    "SSEL2BL",
+    "SSEL2BLV",
+    "SSEL2BLZ",
+    "SELB",
+    "SELBV",
+    "SELBZ",
+    "SELBL",
+    "SELBLV",
+    "SELBLZ",
+    "SEL2B",
+    "SEL2BV",
+    "SEL2BZ",
+    "SEL2BL",
+    "SEL2BLV",
+    "SEL2BLZ",
+    "RSELB",
+    "RSEL2B",
+    "RSELBL",
+    "RSEL2BL"
+   ],
+   "valid_codes": 61,
+   "matches": [
+    {
+     "id": "miniature-guide-long",
+     "generator": "miniature-guide-long",
+     "pattern": "^(?P<type>SSEL2?BL?[VZ]?)(?P<mx>-MX)?(?P<height>(?:6|8|10|13|16|20)[LG]?)-(?P<length>\\d{2,3})(?:-(?P<alt>MC|RLC|LLC|B3|B4))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "height_code": "{height}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "SSELB10-275",
+      "SSEL2BL16-450-MC",
+      "SSELB-MX13-270"
+     ],
+     "negative_examples": [
+      "SSELB10",
+      "SSEB10-275",
+      "SELB10-275"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sselb/miniature-guide",
+   "level": "Reviewed",
+   "sources_hash": "sha256:db078a0d9c0669e0cfab026b24b2bf7121f0e339a46363f1f9e74b3299323c51"
+  },
+  {
    "id": "misumi.sth.flanged-shaft-support",
    "name": "MISUMI US flanged shaft supports",
    "version": "0.1.2",
@@ -3976,6 +7140,81 @@
    "path": "vendors/misumi/sth/flanged-shaft-support",
    "level": "Reviewed",
    "sources_hash": "sha256:de7ad2a69b075126bdd19e3d623a4b0eedca9249c122169c6505ec2f569188e8"
+  },
+  {
+   "id": "misumi.tbc.belt-clamp",
+   "name": "MISUMI timing belt fittings TBCS and TBCR (belt clamps)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt clamp",
+    "Belt clamp",
+    "Belt fitting",
+    "TBCS",
+    "TBCR"
+   ],
+   "keywords": [
+    "timing belt",
+    "belt clamp",
+    "belt fitting",
+    "belt holder",
+    "open end belt",
+    "XL",
+    "S3M",
+    "T5"
+   ],
+   "prefixes": [
+    "TBCR",
+    "TBCS"
+   ],
+   "valid_codes": 65,
+   "matches": [
+    {
+     "id": "tbcs-clamp",
+     "generator": "tbcs-clamp",
+     "pattern": "^(?P<type>TBCS)-(?P<rest>(?:MXL|XL|L|H|S2M|S3M|S5M|S8M|T5|T10)\\d{3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "TBCS-XL025",
+      "TBCS-S8M300",
+      "TBCS-T10150"
+     ],
+     "negative_examples": [
+      "TBCS-2GT060",
+      "TBCSXL025"
+     ]
+    },
+    {
+     "id": "tbcr-clamp",
+     "generator": "tbcr-clamp",
+     "pattern": "^(?P<type>TBCR)-(?P<rest>(?:MXL|XL|L|H|S2M|S3M|S5M|S8M|T5|T10)\\d{3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "TBCR-XL025",
+      "TBCR-S3M060",
+      "TBCR-T5100"
+     ],
+     "negative_examples": [
+      "TBCR-P5M100",
+      "TBCR-XL"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/tbc/belt-clamp",
+   "level": "Reviewed",
+   "sources_hash": "sha256:0275ef42d36343e63169aa56e71b6b1e1d09e428ee5992c1823fb4e9831219d8"
   },
   {
    "id": "skf.ge.radial-bearing",
