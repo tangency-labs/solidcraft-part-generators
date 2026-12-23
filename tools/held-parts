@@ -24,6 +24,7 @@ from importlib.util import module_from_spec, spec_from_loader
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+REFUSED = "invalid parameters for `generator.insert`"
 CHANGE_MM3 = 0.01                 # a corrected part must change by the named volume to this
 sys.path.insert(0, str(ROOT))
 from runtime import model  # noqa: E402
@@ -94,7 +95,9 @@ def plan(ref, old, wanted, per_row, corrected):
             continue
         generator = design.parent.parent
         if generator not in readers:
-            readers[generator] = {code: place(ROOT / generator, code) for code in dict.fromkeys(codes(old, generator) + list(corrected))}
+            readers[generator] = {code: place(ROOT / generator, code) for code in codes(old, generator)}
+            extra = {code: place(ROOT / generator, code) for code in corrected if code not in readers[generator]}
+            readers[generator] |= {code: at for code, at in extra.items() if at[0]}          # a correction only where its code is read
         rows = [(code, row) for code, (name, row) in readers[generator].items()
                 if name in (design.name, None)]
         picked = pick(rows, per_row, corrected)
@@ -147,7 +150,7 @@ def check(old, design, picked, corrected):
         for i, code in enumerate(picked):
             saved = work / f"{i}.sc"
             err = model._run([{"command": "generator.insert", "params": {"generator": str(pkg), "code": code}}], save=saved)[1]
-            if err and model.NO_MATCH in err:
+            if err and REFUSED in str(err):          # the code reader's answer; every other error is a fault of the design
                 print(f"skip  {code}: not a code of {design.name}", flush=True)
                 continue
             if err:
@@ -163,6 +166,20 @@ def check(old, design, picked, corrected):
             for text in out[code]:
                 print(f"        {text}", flush=True)
     return out
+
+
+def untaken(old, work, changed, results, corrected):
+    """-> (codes that belong to a design without a change, codes that some changed design should have taken). A code no changed design took
+    may only come from a generator that still has an unchanged design, and never be a named correction. `changed`: {generator: design names}."""
+    left, fault = [], []
+    for generator in dict.fromkeys(design.parent.parent for design, _ in work):
+        mine = [(design, picked) for design, picked in work if design.parent.parent == generator]
+        released_designs = {folder.name for folder in (old / generator / "parametric").iterdir() if (folder / "generator.toml").is_file()}
+        same = released_designs - changed[generator]
+        for code in dict.fromkeys(code for _, picked in mine for code in picked):
+            if not any(code in results[design] for design, _ in mine):
+                (left if same and code not in corrected else fault).append(code)
+    return left, fault
 
 
 def main():
@@ -184,13 +201,20 @@ def main():
                 print(f"{design}: {len(picked)}  {' '.join(picked[:4])}")
             print(f"{sum(len(p) for _, p in work)} codes in {len(work)} designs")
             return
-        failed, total = [], 0
+        failed, total, results, changed = [], 0, {}, {}
+        for design in changed_designs(args.old_ref, old):
+            changed.setdefault(design.parent.parent, set()).add(design.name)
         for design, picked in work:
             print(f"== {design}", flush=True)
-            result = check(old, design, picked, corrected)
+            result = results[design] = check(old, design, picked, corrected)
             total += len(result)
             failed += [code for code, wrong in result.items() if wrong]
+        left, fault = untaken(old, work, changed, results, corrected) if not args.designs else ([], [])
+    if left:
+        print(f"held-parts: {len(left)} codes belong to designs without a change: {' '.join(left)}")
     print(f"held-parts: {total - len(failed)} of {total} saved parts from {args.old_ref} rebuild as expected")
+    if fault:
+        raise SystemExit(f"held-parts: no released design took {' '.join(fault)}")
     if failed or not total:
         raise SystemExit("held-parts: changed: " + ", ".join(failed) if failed else "held-parts: nothing was checked")
 

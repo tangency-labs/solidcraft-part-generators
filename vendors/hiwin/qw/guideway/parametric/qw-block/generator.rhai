@@ -35,6 +35,12 @@ fn block_params(size, model_code, option) {
     params.shape_revision = "2";
     params
 }
+fn center_note(model) {
+    if model == "QWW35CC" { return " The two center-row threads are 8 mm deep: measured from the drawing; not a printed dimension."; }
+    if model == "QWW21CC" { return " The two center-row threads are 4.5 mm deep: scaled from the drawing of another size, may differ from the real block."; }
+    if model == "QWW27CC" { return " The two center-row threads are 5.7 mm deep: scaled from the drawing of another size, may differ from the real block."; }
+    ""
+}
 fn resolve(fields) {
     let size = fields.size.to_string();
     check_size(size);
@@ -53,6 +59,6 @@ fn resolve(fields) {
     params.block_start = "0";
     let pn = model_code + fields.preload + fields.accuracy;
     if "protection" in fields { pn += "+" + fields.protection; }
-    let text = "HIWIN QW block, printed envelope and mounting holes (pp.129-130). Outline, end caps and fitting drawn-only, approximate. Seals not modeled. Not made, endorsed or checked by HIWIN.";
+    let text = "HIWIN QW block, printed envelope and mounting holes (pp.129-130). Outline, end caps and fitting drawn-only, approximate. Seals not modeled. Not made, endorsed or checked by HIWIN." + center_note(model_code);
     #{configuration: model_code, parameters: params, properties: #{part_number: pn, description: text}}
 }

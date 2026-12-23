@@ -25,6 +25,12 @@ TAPPED = {"5050": 4, "50100": 4, "100100": 4, "606030": 3}                  # S2
 THREADS = {"5050": 12, "50100": 4, "100100": 4, "606030": 3}                # per end: one per arc of the bore wall (the 5050's bores have three notches)
 
 
+def newest_profile(cmds, key):
+    """The sketch that draws the newest shape of a size: its own revision 2 sketch where there is one."""
+    names = {c["params"]["name"] for c in cmds if c["command"] == "sketch.create"}
+    return f"Profile{key}R2" if f"Profile{key}R2" in names else f"Profile{key}"
+
+
 class Printed(unittest.TestCase):
     def test_every_size_is_series_6_free_and_has_the_printed_figures(self):
         for k, (a, m, i1, i2) in PRINTED.items():
@@ -260,7 +266,7 @@ class Recipe(unittest.TestCase):
         from collections import Counter
         cmds = self.cmds()
         for k in NEW:
-            i = next(j for j, c in enumerate(cmds) if c["command"] == "sketch.create" and c["params"]["name"] == f"Profile{k}")
+            i = next(j for j, c in enumerate(cmds) if c["command"] == "sketch.create" and c["params"]["name"] == newest_profile(cmds, k))
             j = next(m for m in range(i, len(cmds)) if cmds[m]["command"] == "sketch.finish")
             ids = {}; nl = na = 0; got = Counter(); starts = []
             def val(x):
@@ -292,7 +298,7 @@ class Recipe(unittest.TestCase):
         """Every loop closes on itself and the loops' areas are the shape table's; the circles are the separate bores."""
         cmds = self.cmds()
         for k in NEW:
-            i = next(j for j, c in enumerate(cmds) if c["command"] == "sketch.create" and c["params"]["name"] == f"Profile{k}")
+            i = next(j for j, c in enumerate(cmds) if c["command"] == "sketch.create" and c["params"]["name"] == newest_profile(cmds, k))
             j = next(m for m in range(i, len(cmds)) if cmds[m]["command"] == "sketch.finish")
             circles = sorted((tuple(c["params"]["center"]), c["params"]["diameter"]) for c in cmds[i:j] if c["command"] == "sketch.circle.center")
             p = pr.P[k]

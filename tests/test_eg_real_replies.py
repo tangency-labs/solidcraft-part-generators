@@ -62,6 +62,32 @@ def feature_defects(replies):
                 yield name+f' radius {radius} increased 0.05 mm', bad
 
 
+# The recordings are of shape revision 1 and keep only the cylinder faces. That revision fails the rows revision 2 changed:
+# the EGH step starts below T and is on both sides (p.57), and an EGW block has no step at all (pp.58-59).
+RIGHT = 'steps on the right side seen from the nipple end (-Y)'
+T_ROW = 'T, left side seen from the nipple end (+Y)'
+DEPTH = 'side step depth, left side seen from the nipple end (+Y)'
+
+
+def with_the_released_step_faces(code, record):
+    """The recorded replies plus the step faces of an EGH steel body as released: 45 degrees, on both sides."""
+    replies = copy.deepcopy(record['replies'])
+    part = catalogue.parse(code)
+    if part.series != 'EGH' or not part.block:
+        return replies
+    boxes = {body['name']: body['bbox'] for body in replies[0]['bodies']}
+    depth = part.block['W']*check.STEP_RATIO
+    for command, reply in zip(record['commands'], replies):
+        name = command.get('params', {}).get('body', '')
+        if command['command'] == 'model.faces' and name in boxes and name.count(' ') == 1:
+            lo, hi = boxes[name]['min'], boxes[name]['max']
+            z = hi[2]-(hi[2]-lo[2])*10.737/34.8291-depth/2
+            reply['faces'] += [dict(plane_normal=[0, s*.707106781, -.707106781],
+                                    centroid=[(lo[0]+hi[0])/2, (hi[1]-depth/2) if s > 0 else (lo[1]+depth/2), z])
+                               for s in (1, -1)]
+    return replies
+
+
 class EGRealReplies(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -90,11 +116,16 @@ class EGRealReplies(unittest.TestCase):
         self.assertLessEqual(FIXTURE.stat().st_size, 200_000)
         for code, record in self.records.items():
             with self.subTest(code=code):
-                rows = self.replay(code, record, record['replies'])
-                self.assertFalse([r for r in rows if r[0] is False])
-                expected = {r[1] for r in rows if r[0] is True}
+                replies = with_the_released_step_faces(code, record)
+                rows = self.replay(code, record, replies)
+                part = catalogue.parse(code)
+                wrong = {'EGH': (T_ROW, RIGHT), 'EGW': (DEPTH, T_ROW)}.get(part.series, ()) if part.block else ()
+                self.assertEqual(sorted(r[1] for r in rows if r[0] is False),
+                                 sorted(f'Block {i+1} {label}' for i in range(part.n_blocks) for label in wrong))
+                # A count of zero faces has no recorded face to damage; SideStep in the revision tests covers the mirrored shape.
+                expected = {r[1] for r in rows if r[0] is True and not (part.series == 'EGW' and r[1].endswith(RIGHT))}
                 witnesses = {}
-                for feature, bad in feature_defects(record['replies']):
+                for feature, bad in feature_defects(replies):
                     mutated = self.replay(code, record, bad)
                     self.assertEqual([r[1] for r in rows], [r[1] for r in mutated], feature)
                     # Removal proves counts, but dimensions must also reject a

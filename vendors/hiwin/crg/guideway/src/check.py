@@ -141,6 +141,21 @@ def side_rows(rows, tag, part, body, faces):
                  max(errors, default=None), TOL, source)
 
 
+def blind_center_rows(rows, tag, model, body, faces, axes, radius):
+    """Center-row threads of a size the end view is not drawn for: blind, to a depth scaled from that view."""
+    hole = CENTER_HOLES[model]
+    source = cite(hole) + ', end view drawn for size 35; scaled, not a printed dimension'
+    top = body['max'][2] if body else None
+    floors = [[z for z, x, y in levels(faces, 1)
+               if body and body['min'][2] + TOL < z < top - TOL and radius
+               and (x - o[0])**2 + (y - o[1])**2 < radius**2] for o in axes]
+    depth = float(hole['thread_depth'])
+    rows.eq(tag + 'center holes with a floor', 2, sum(bool(z) for z in floors), source)
+    rows.num(tag + 'center thread depth', depth,
+             max((top - z for found in floors for z in found), key=lambda d: abs(d - depth), default=None),
+             TOL, source)
+
+
 def center_hole_rows(rows, tag, model, body, faces, axes):
     """Center-row thread and the wider pocket below it, where the drawing shows them.
 
@@ -272,7 +287,7 @@ def block_rows(rows, part, index, boxes, faces):
                  sub(rail['min'][1] if rail else None, low[1] if low else None), TOL, source)
 
     block_faces = faces.get(f'Block {index}', [])
-    pocketed = part.model in CENTER_HOLES
+    pocketed = bool(CENTER_HOLES.get(part.model, {}).get('pocket_diameter'))
     rows.eq(tag + 'block cylindrical surface count', (12 if pocketed else 10) if flange else 6,
             len(hole_cylinders(block_faces)), source)
     cylinders = along(block_faces, 2)
@@ -356,6 +371,8 @@ def block_rows(rows, part, index, boxes, faces):
     side_rows(rows, tag, part, body, block_faces)
     if pocketed:
         center_hole_rows(rows, tag, part.model, body, block_faces, mid)
+    elif part.model in CENTER_HOLES:
+        blind_center_rows(rows, tag, part.model, body, block_faces, mid, radius)
     if flange:
         slots = [z for z, x, y in undersides
                  if (left_slopes(part, body, block_faces) or abs(y) < outer_y - TOL)

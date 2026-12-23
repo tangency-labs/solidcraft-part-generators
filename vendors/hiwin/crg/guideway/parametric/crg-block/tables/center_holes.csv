@@ -1,3 +1,16 @@
 model,thread_depth,pocket_diameter,source,page,status
+CRGW15CC,3.1,,S185,185,derived
+CRGW20CC,2.6,,S185,185,derived
+CRGW20HC,2.6,,S185,185,derived
+CRGW25CC,3.7,,S185,185,derived
+CRGW25HC,3.7,,S185,185,derived
+CRGW30CC,4.5,,S185,185,derived
+CRGW30HC,4.5,,S185,185,derived
 CRGW35CC,7.8,14,S185,185,measured
 CRGW35HC,7.8,14,S185,185,measured
+CRGW45CC,8.6,,S185,185,derived
+CRGW45HC,8.6,,S185,185,derived
+CRGW55CC,10.2,,S185,185,derived
+CRGW55HC,10.2,,S185,185,derived
+CRGW65CC,9.2,,S185,185,derived
+CRGW65HC,9.2,,S185,185,derived

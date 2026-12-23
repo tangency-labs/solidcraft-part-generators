@@ -50,10 +50,10 @@ is 0.1 to 0.2 mm. Nothing is back-solved.
 
 End caps, grease fitting shape and diameter, port diameters and depth, bolt
 relief diameter, cap chamfers, cover strip width and the G + 5 mm running gap
-between blocks are appearance only. The center-row holes of the CRGW sizes 15 to
-30 and 45 to 65 are modeled to depth T, because their depth is neither printed nor
-drawn at their scale. They may be too deep: check the screw length on the real
-block. Rollers,
+between blocks are appearance only. The center-row thread depth of the CRGW
+sizes other than 35 is neither printed nor drawn at their size. It is scaled from
+the drawing of size 35: 3.1, 2.6, 3.7, 4.5, 8.6, 10.2 and 9.2 mm for sizes 15,
+20, 25, 30, 45, 55 and 65. It may differ from the real block. Rollers,
 and thread helices are not modeled. End seals, second seals and scrapers are separate
 bodies with printed t1 or t2 thickness, selected by the protection option. Their lateral outline uses the approximate cap envelope. The checker verifies
 that each axial protection layer meets the preceding seal without a gap or overlap. Small appearance cylinders represent the printed
@@ -88,9 +88,10 @@ revisions"). `crg-block` and `crg-set`:
 
 One correction is not tied to a revision. The center-row holes of CRGW35CC and
 CRGW35HC were drilled to 12 mm; since 0.2.0 their thread is 7.8 mm deep with a wider
-pocket below. A block saved earlier gets this when its link is updated, because a
-screw chosen for the deeper hole bottoms out before it clamps. Check the length of
-the screws you chose for these holes.
+pocket below. Those of the other CRGW blocks were drilled to the height T; since
+0.2.1 they are as deep as listed under the limits below. A block saved earlier gets
+this when its link is updated, because a screw chosen for a deeper hole bottoms
+out before it clamps. Check the length of the screws you chose for these holes.
 
 ## Out of scope
 
