@@ -56,9 +56,12 @@ fn nearest(maker, number, family, width) {
     row += "-" + width;
     let listed = table("offered", row, "numbers");
     if listed == () { return ""; }
+    listed = listed.to_string();
+    let more = table("offered", row, "more").to_string();
+    if more != "" { listed += "|" + more; }
     let below = "";
     let above = "";
-    for item in listed.to_string().split("|") {
+    for item in listed.split("|") {
         let other = parse_int(item);
         if other < number { below = item; }
         if other > number && above == "" { above = item; }

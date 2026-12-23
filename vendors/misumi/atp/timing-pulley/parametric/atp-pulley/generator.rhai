@@ -46,7 +46,10 @@ fn shown(value) {                       // as the checker prints a number
 
 fn split_spec(text) {
     for spec in ["HU", "PU", "NU", "WB", "H", "P", "N", "C", "V", "F", "Y"] {
-        if text.starts_with(spec) { return [spec, text.sub_string(spec.len())]; }
+        if text.starts_with(spec) {
+            let value = text.sub_string(spec.len());
+            return [spec, value];
+        }
     }
     ["", text]
 }

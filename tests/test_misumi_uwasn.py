@@ -97,6 +97,7 @@ def built(code, change=None):
             values[name] = change[name] if change and name in change else float(at(given.get(name, p['expression'])))
         elif c['command'] == 'sketch.create':
             profile, curves, count = [], {}, {'l': 0, 'a': 0}
+            up = -1 if p['plane'] == 'XZ' else 1        # SolidCraft's XZ sketch: u = +X, v = -Z (docs/drawing-geometry.md)
         elif c['command'] in ('sketch.line', 'sketch.arc.three_point'):
             if c['command'] == 'sketch.line':
                 kind, shape = 'l', [at(v) for v in p['points']]
@@ -105,6 +106,7 @@ def built(code, change=None):
             count[kind] += 1                                        # SolidCraft numbers lines and arcs per sketch
             ident = f'{kind}{count[kind]}'
             points[ident + '.start'], points[ident + '.end'] = shape[0], shape[-1]
+            shape = [[q[0], up * q[1]] for q in shape]      # references above stay in sketch coordinates
             curves[ident] = shape
             if ident == 'l3' and not path:
                 path += [curves[n] for n in ('l1', 'a1', 'l2', 'a2', 'l3')]

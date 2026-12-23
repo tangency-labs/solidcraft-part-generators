@@ -71,8 +71,9 @@ def flank_error(part, flanks):
 
 
 def planes(faces, axis):
-    """Centroids of the flat faces whose normal is along this axis."""
-    return [f["centroid"] for f in faces if f.get("plane_normal") and f.get("centroid") and abs(abs(f["plane_normal"][axis]) - 1) < 1e-9]
+    """Centroids of the flat faces whose normal is along this axis. A tip or root face also reports a normal, so the type decides."""
+    return [f["centroid"] for f in faces if f.get("surface_type") == "plane" and f.get("plane_normal") and f.get("centroid")
+            and abs(abs(f["plane_normal"][axis]) - 1) < 1e-9]
 
 
 def cylinders(faces, axis):
