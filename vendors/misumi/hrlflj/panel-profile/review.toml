@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "58e5c24347d0bc1b066dbe4463214996092ffbbf"
+sources_hash = "sha256:02d1aa27ff2837f79752e28fcadb0c35ca732b236c40e02dcdf4713265c8a243"
+method = "Rendered pp.2910-2911 and pp.2980-2981 and enlarged every section, side view and table. Read each letter, its two ends and the side of every one-sided feature before opening the generator, then compared data/, the recipe, both code readers and the checker, and the outline table with the vector drawing by script. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2910: 18 and 26 face to face, 25 bottom face to wall tops, 2 wall, 6 groove, 7 to the groove floor, 3 slot mouth, 3 connector cavity floor to ceiling; 50 to 2000 in 1, masses 0.185 and 0.277, ABS, HFS5 HFS6 HFS8(-45)."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2910: head 13 x 2.5, height 10, 12.5, 16, stem 1, 2, 2, legs 5, 7, 9 outer face to outer face at the bottom; lengths, masses, series. All symmetric."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2910 and p.2981: 6 wide, 12 high, 1 wall; 2000 mm only; SET is 30 pieces."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "p.2911: all printed values agree. data/, the refusal messages and the config rule names cited p.2910 for the sheet holders; now p.2911."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2981: every chain across and down, ribs 1 mm left of walls in the drawing, bore, R1 and R2 (HFHRT6 draws two of the printed four), the three table lines. Printed values agree; the view direction is row 9."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2981: the HRLFL chains, ribs, side slot on the right of the drawing, R0.5 and three R1, 50 to 3000 in 1, 0.716 kg/m, 265 mm2."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.2981: LTP left end, RTP right end, TPW both; M5 depth 15, M8 depth 24; HFHRF and HFHRT only."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "Vertices compared by script with the vector outlines at the scale of the printed overall sizes: they agree but for sharp corners where small unprinted rounds are drawn, and the HRLCS8 legs and head recess, scaled by 8.8/9.0. The scaled sizes had no list and most had no row in the check; added data/scaled.csv and never-checked rows."
+
+[[row]]
+id = 9
+verdict = "corrected"
+note = "Third angle: the side view right of the HRLFL section shows the slot face, so the section is the view from the left end. The model had it as the view from the right end; HRLFL, HFHRF5, HFHRF6 and HFHRT6 mirrored, checker and tests with them."
