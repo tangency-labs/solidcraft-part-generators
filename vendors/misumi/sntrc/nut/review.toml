@@ -1,0 +1,122 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "c5888dda6ae1318fca15c5c9ba0ac6e4f89ff1c5"
+sources_hash = "sha256:acf202e57220313247e29d8be7912633683b3790917de37bf3bc48ee8b8e84aa"
+method = "pp.2430-2431 (pinned sha256 matches, no _001 to _003 edition) rendered and read; every table cell and the feature at the end of each letter read before the data, reader and checker were opened. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All six M: pitch, B, (e), T and T1 cell by cell; packs print the same values."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All ten M of FNT: H, h, B, A, T, (e), r; merged cells of T and r by their lines."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All seven M: H, B, (C), D1."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "All eight M: L range, B, (C), D1."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Six M: D, the two T by their columns, E, B."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Six M; only M4 has the second values (4.2, 0.8) for FRSNUT."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Seven M: D, L, W."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Five M: D, L, L1, B, b, b1, C."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Six M with both pitches, D, T, d, b, wrench, M1, C and the availability marks, merged cells by their lines."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "22 types, material, surface, hardness and strength class."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "The three code forms."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "B on two flats, e across corners, T and T1 face to face."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "h is the hexagon, H reaches the dome apex, A the dome diameter, T its wall; the thread runs through the hexagon."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "D1 on both ends, 30 degrees."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "Disc D x T with a boss B x E on both faces."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "Flange on one face only; T is the total height, T1 the flange edge."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "Slot W wide and W deep in one end; the end view draws the cross hole parallel to the slot; C0.5 both ends."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "b runs from the far end face to the socket floor. L - b and L1 - b1 give the same socket depth for every M (2, 3, 4, 5.5, 6), which supports the reading."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "b ends at the full diameter of the wrench hole; drill points are drawn beyond it. The M1 holes run into the bore at 45 degrees."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "No dimension for the place; drawn mid-length, marked approximate and listed under not_guaranteed."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "No dimension for the place; drawn mid-thickness, marked approximate and listed under not_guaranteed."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "Calculated, not printed; listed under not_guaranteed."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "SR has no number; the construction is marked approximate."

@@ -1,0 +1,82 @@
+format = "solidcraft-generator/2"
+id = "hexagon-nut"
+name = "MISUMI BNG, BNR, BNCM and BNSC bearing lock nuts"
+license = "CC0-1.0"
+model = "hexagon-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BNCM", "BNCMS", "BNSC", "BNSCC", "BNSCS"] }
+size_code = { type = "text", min = 1, max = 6, escape = "[A-Za-z0-9.]" }
+other_type = { type = "choice", values = ["BNBM", "BNBMS", "BNBS", "BNBSC", "BNBSS"] }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[[template]]    # the clamping screw nuts: refused as not modeled
+pattern = '{other_type}{size_code}'
+
+[rows."M5"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"
+
+[rows."M6"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"
+
+[rows."M8"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"
+
+[rows."M10"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"
+
+[rows."M12"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"
+
+[rows."M15"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"
+
+[rows."M16"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"
+
+[rows."M20"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"
+
+[rows."M24"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"
+
+[rows."M25"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"
+
+[rows."M30"]
+source = "S1"
+page = "2019 US p.1063"
+status = "needs_review"
+note = "Printed M, D, C, F, B, b and M1; threads drawn as plain bores at the major diameter"

@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "adjustable-torque-hinge"
+name = "MISUMI HHPTF adjustable torque hinge"
+license = "CC0-1.0"
+model = "adjustable-torque-hinge.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HHPTF", "HHPTFB"] }
+size_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.3261"
+status = "needs_review"
+note = "Printed table and drawing labels; scaled values from data/readings.csv"
+
+[rows."8-6"]
+source = "S1"
+page = "2019 US p.3261"
+status = "needs_review"
+note = "Printed table and drawing labels; scaled values from data/readings.csv"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.3261"
+status = "needs_review"
+note = "Printed table and drawing labels; scaled values from data/readings.csv"

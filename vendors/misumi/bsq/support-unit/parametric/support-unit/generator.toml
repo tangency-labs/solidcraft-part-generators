@@ -1,0 +1,240 @@
+format = "solidcraft-generator/2"
+id = "support-unit"
+name = "MISUMI support units, square, fixed side"
+license = "CC0-1.0"
+model = "support-unit.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BSQ", "BSQM", "BSV", "BSVM", "BSA", "BSAM", "BSWG", "BSWGN", "BSWD"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."BSQ8"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 8 of BSQ"
+
+[rows."BSQ10S"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 10S of BSQ"
+
+[rows."BSQ10"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 10 of BSQ"
+
+[rows."BSQ12"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 12 of BSQ"
+
+[rows."BSQ15"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 15 of BSQ"
+
+[rows."BSV6"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 6 of BSV"
+
+[rows."BSV8S"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 8S of BSV"
+
+[rows."BSV10S"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 10S of BSV"
+
+[rows."BSV10"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 10 of BSV"
+
+[rows."BSV12"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 12 of BSV"
+
+[rows."BSV15"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 15 of BSV"
+
+[rows."BSV20"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 20 of BSV"
+
+[rows."BSA10S"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 10S of BSA"
+
+[rows."BSA10"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 10 of BSA"
+
+[rows."BSA12"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 12 of BSA"
+
+[rows."BSA15"]
+source = "S1"
+page = "2019 US p.796"
+status = "needs_review"
+note = "Printed row 15 of BSA"
+
+[rows."BSWG8S"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 8S of BSWG"
+
+[rows."BSWG8"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 8 of BSWG"
+
+[rows."BSWG1022"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 1022 of BSWG"
+
+[rows."BSWG10S"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 10S of BSWG"
+
+[rows."BSWG10"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 10 of BSWG"
+
+[rows."BSWG1223"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 1223 of BSWG"
+
+[rows."BSWG12"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 12 of BSWG"
+
+[rows."BSWG1526"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 1526 of BSWG"
+
+[rows."BSWG1528"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 1528 of BSWG"
+
+[rows."BSWG15"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 15 of BSWG"
+
+[rows."BSWG20"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 20 of BSWG"
+
+[rows."BSWG25"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 25 of BSWG"
+
+[rows."BSWD1022"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 1022 of BSWD"
+
+[rows."BSWD10S"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 10S of BSWD"
+
+[rows."BSWD10"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 10 of BSWD"
+
+[rows."BSWD1223"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 1223 of BSWD"
+
+[rows."BSWD12"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 12 of BSWD"
+
+[rows."BSWD1526"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 1526 of BSWD"
+
+[rows."BSWD1528"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 1528 of BSWD"
+
+[rows."BSWD15"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 15 of BSWD"
+
+[rows."BSWD20"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 20 of BSWD"
+
+[rows."BSWD25"]
+source = "S1"
+page = "2019 US p.797"
+status = "needs_review"
+note = "Printed row 25 of BSWD"

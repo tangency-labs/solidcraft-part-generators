@@ -1,0 +1,21 @@
+# bumper: one row per printed D range. D, V, H, G and L come from the code; the row holds the smallest part of the range, with G 1 mm wider than V.
+[[rows]]
+designs = ["bumper"]
+data = "bands.csv"
+[rows.values]
+outer_d = "d_min"
+hole_d = "v_min"
+floor_t = "h_min"
+counterbore_d = "v_min + 1"
+total_l = "l_min"
+
+[[rows]]
+designs = ["collar"]
+data = "collars.csv"
+codes = ["AZC{key}"]
+[rows.values]
+bore_d = "d"
+sleeve_d = "D"
+sleeve_l = "H"
+flange_t = "T"
+flange_d = "h"

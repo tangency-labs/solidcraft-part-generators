@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "fa5ada2843f146705f7d6132deb23b9c14f3b321"
+sources_hash = "sha256:eb0b26c2b3397ff1957821662b58b79fc6562f4b5836f24e33d0399fdb52d978"
+method = "pp.3260 and 3261 (pinned sha256 matches) rendered; each drawing enlarged and read before the lane notes, data and checker were opened. Tables compared cell by cell, drawing values and sides at their extension lines. Scaled readings spot-checked. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.3260 table HHSOY re-read cell by cell for 40, 50 and 75. Letters from the drawings: (L1) L2 L3 on the right leaf and (P1) P2 P3 on the left one, both from the upper end; A has the left holes low, B the left holes high. Each chain adds up to L."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.3260 table HHPSSD, No. 5 and 6 cell by cell. J from the left edge, K from the lower end."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.3260 table HHSD cell by cell. 3.2 prints T1 = 10 (T1 - T = 6.8; the other rows give 7.0): taken as printed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.3260 table HHSP cell by cell; no W1, L1 or holes on 20, whose C1 is printed in parentheses."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.3261 table HHPT cell by cell. R has a leader to the barrel circle; at the scale of the figure (No. 3: E 4.25) 7.5 is its diameter, a radius of 7.5 would reach below the mounting face."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.3261 table HHPTF cell by cell for 6, 8-6 and 8. J and P1 on the left, P2 on the right; J + S fits in 59."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Every value of data/drawing.csv found on its drawing on pp.3260 and 3261, at the feature its extension line or leader ends at."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Materials, finishes and the SET / SST alterations as printed under each figure and table."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Spot-checked on the page vectors, not every row measured again: HHSOY pin, the end knuckles of the stepped, double, spring and adjustable hinges, HHPT barrel and upright, the corner radius of HHSD agree with the readings within the line width."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Knuckles from the top, from the steps in the leaf outlines: HHSOY A left, right, left; HHSOY B and HHSD right, left, right, left, right; HHSP left, right, spring, right, left; HHPTF left, right, left, the middle one reaching as far left as the end ones reach right. HHPSSD right, left, right comes from the end view only. No leaf is printed to hold the pin (declared)."

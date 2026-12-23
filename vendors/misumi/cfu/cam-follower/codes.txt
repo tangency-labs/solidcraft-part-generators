@@ -1,0 +1,30 @@
+# Every size once per shape and every type once.
+CFUR5-13
+CFURS6-16
+CFURC8-19
+CFU10-22
+CFUS10-26
+CFFR5-13
+CFFRS6-16
+CFFRC8-19
+CFR10-22
+CFRS10-26
+CFUR6-16
+CFFR6-16
+CFUR8-19
+CFFR8-19
+CFUR10-22
+CFFR10-22
+CFUR10-26
+CFFR10-26
+
+# Refusals.
+!CFUC5-13  # CFUC5-13: the low dust type is printed with a seal only (2019 US catalog p.1070); did you mean CFURC5-13?
+!CFRC10-22  # CFRC10-22: the low dust type is printed with a seal only (2019 US catalog p.1070); did you mean CFFRC10-22?
+!CFUR12-30  # CFUR12-30: d 12 and above was changed to a new part type, CFUH, which is not modeled (2019 US catalog p.1071)
+!CFFRS16-35  # CFFRS16-35: d 12 and above was changed to a new part type, CFFSH, which is not modeled (2019 US catalog p.1071)
+!CFU3-10  # CFU3-10: d 3 mm is not listed (2019 US catalog p.1070); listed: 5, 6, 8, 10
+!CFUR5-16  # CFUR5-16: D 16 mm is not listed for d 5 mm (2019 US catalog p.1070); listed: 13
+!CFFR10-19  # CFFR10-19: D 19 mm is not listed for d 10 mm (2019 US catalog p.1070); listed: 22, 26
+!CFUR1022  # CFUR1022: did you mean CFUR10-22?
+!CFFR513  # CFFR513: did you mean CFFR5-13?

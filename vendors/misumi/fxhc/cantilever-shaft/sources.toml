@@ -1,0 +1,122 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. No _001, _002 or _003 edition of this file is published."
+
+[[source]]
+id = "S1"
+sha256 = "f2c2b08a47eedbc52530a6308f46b7855ddaf3aefb84568d6a4e4b0928a355f0"
+catalogue = "MISUMI FA catalog 2019 US: Cantilever Shafts (Bolt Mount with Threaded End), standard, stepped and hex"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0930.pdf"
+pages = "930 (left page of the PDF) and 931 (right page)"
+
+[[dimension]]
+id = 1
+item = "Standard: D with its g6 limits, MA selection, M, H, W, the types offered and the Y and F ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "930 upper table"
+status = "published"
+note = "data/standard.csv; merged cells read by their borders."
+
+[[dimension]]
+id = 2
+item = "Stepped: D, MA selection, M, V, H, W, the types offered and the Y and F ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "930 lower table"
+status = "published"
+note = "data/stepped.csv. M of No. 22 and 22A is smaller than in the standard table."
+
+[[dimension]]
+id = 3
+item = "Hex: D, MA selection, M, B, (C) and the Y and F ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "931 table"
+status = "published"
+note = "data/hex.csv. (C) is a reference value."
+
+[[dimension]]
+id = 4
+item = "Types: material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "930 and 931 type tables"
+status = "published"
+note = "data/types.csv. The surface cell of SLXHC is blank."
+
+[[dimension]]
+id = 5
+item = "Lengths: Y from the mount face to the shoulder, F between the two shoulders, MA x 1.5 from the second shoulder to the end face, the undercut inside it; D = MA has no undercut"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "930 and 931 drawings"
+status = "published"
+note = "data/rules.csv thread_factor."
+
+[[dimension]]
+id = 6
+item = "Tapped hole M in the mount face, M x 1.5 deep"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "930 and 931 drawings"
+status = "published"
+note = "The drill point is drawn and has no size."
+
+[[dimension]]
+id = 7
+item = "Table 1: the least Y + F for each M"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "931 Table 1"
+status = "published"
+note = "data/holes.csv."
+
+[[dimension]]
+id = 8
+item = "Thread undercut g, r, f by thread size, coarse and fine, and the fine pitches"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "931 tables"
+status = "published"
+note = "data/thread.csv. The model takes the middle of each g and f range."
+
+[[dimension]]
+id = 9
+item = "Wrench flats: over the collar, 15 long from the mount face when Y is 17 or more; stepped: 5 long H collar, the flats reach the V boss when W is less than V"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "930 drawings and footnote"
+status = "published"
+note = "data/rules.csv flats_from, flats_length, step_collar."
+
+[[dimension]]
+id = 10
+item = "APC: pilot of diameter D, 5 long with C0.5; the hole depth is drawn from the pilot face"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "931 alteration table"
+status = "published"
+note = "data/rules.csv apc_length, apc_chamfer. Where the hole depth starts is read from the figure, which gives it no dimension."
+
+[[dimension]]
+id = 11
+item = "Tap drill bore of the tapped hole: nominal diameter minus the coarse pitch, as a drill size; flat bottom"
+value = "M3 2.5, M4 3.3, M6 5, M8 6.8, M10 8.5, M12 10.2, M16 14, M20 17.5"
+source = []
+source_text = "not printed"
+page = ""
+status = "approximate"
+note = "Appearance only; the thread itself is M of the table."

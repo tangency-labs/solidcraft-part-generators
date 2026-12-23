@@ -34,6 +34,17 @@ class RecipeStatic(unittest.TestCase):
         self.commands[2]['params']['length'] = 'if(ge(shape_revision, 2), size/2, size)'
         self.assertEqual(self.errors(), [])
 
+    def test_a_parameter_type_solidcraft_does_not_read_is_refused(self):
+        manifest = (self.design / 'generator.toml').read_text()
+        (self.design / 'generator.toml').write_text(manifest + '[parameters]\nnohyphen = { type = "bool" }\n')
+        self.assertEqual(self.errors(), ["parameter 'nohyphen': the type bool is not choice, map, int, decimal or text"])
+
+    def test_every_design_declares_types_solidcraft_reads(self):
+        root = Path(__file__).resolve().parent.parent
+        for design in sorted(root.glob('vendors/*/*/*/parametric/*')):
+            with self.subTest(design=str(design.relative_to(root))):
+                self.assertEqual([e for e in check(design) if e.startswith('parameter ')], [])
+
     def test_activated_row_exists(self):
         self.commands[-1]['params']['row'] = 'missing'
         self.assertIn('activated row', ' '.join(self.errors()))

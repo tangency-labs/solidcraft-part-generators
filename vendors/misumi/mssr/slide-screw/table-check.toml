@@ -1,0 +1,276 @@
+# The bracket table of p.851 (right page of the PDF). Header x bands: the header letters are one run with their neighbors.
+[[table]]
+csv = "data/bracket.csv"
+source = "S850"
+page = 851
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '6|8|10|12'
+key_header = "No."
+region = [620, 300, 960, 345]
+header_y = [334, 345]
+body_y = [304, 332]
+header_x = {M_depth = [850, 865], M1_depth = [895, 902]}
+[table.columns]
+"D" = "D"
+"T" = "T"
+"B" = "B"
+"L" = "L"
+"L1" = "L1"
+"W" = "W"
+"W1" = "W1"
+"M" = "M"
+"M_depth" = "M_depth"
+"M1" = "M1"
+"M1_depth" = "M1_depth"
+"PCD" = "P.C.D."
+
+[[unchecked]]
+csv = "data/bracket.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/bracket.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bracket.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bracket.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "merged and multi-line cells of p.850, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "d"
+reason = "merged and multi-line cells of p.850, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "lead"
+reason = "merged and multi-line cells of p.850, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "starts"
+reason = "merged and multi-line cells of p.850, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "l_min"
+reason = "merged and multi-line cells of p.850, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "l_max"
+reason = "merged and multi-line cells of p.850, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "factor"
+reason = "merged and multi-line cells of p.850, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "vq"
+reason = "merged and multi-line cells of p.850, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "strict"
+reason = "merged and multi-line cells of p.850, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "key"
+reason = "merged cells of pp.850 and 851, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "D1"
+reason = "merged cells of pp.850 and 851, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "H"
+reason = "merged cells of pp.850 and 851, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "A"
+reason = "merged cells of pp.850 and 851, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "T"
+reason = "merged cells of pp.850 and 851, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "B"
+reason = "merged cells of pp.850 and 851, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "P"
+reason = "merged cells of pp.850 and 851, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "hole"
+reason = "merged cells of pp.850 and 851, pinned in tests/test_misumi_mssr.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/axis.csv"
+column = "key"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/axis.csv"
+column = "axis"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/axis.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/axis.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/axis.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "tap drills derived from p.2409, not this table"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "tap drills derived from p.2409, not this table"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pilot"
+reason = "tap drills derived from p.2409, not this table"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "type names and letters, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "type names and letters, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "letters"
+reason = "type names and letters, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels and notes, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels and notes, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels and notes, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

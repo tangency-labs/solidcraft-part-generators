@@ -137,7 +137,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.2.3",
+   "version": "0.2.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -348,7 +348,7 @@
   {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
-   "version": "0.1.9",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -357,6 +357,7 @@
     "Linear rail",
     "Miniature guide",
     "MGN",
+    "MGW",
     "Block"
    ],
    "keywords": [
@@ -364,15 +365,18 @@
     "miniature rail",
     "carriage",
     "slider",
-    "HIWIN MGN rail set"
+    "HIWIN MGN rail set",
+    "wide miniature rail",
+    "HIWIN MGW rail set"
    ],
    "prefixes": [
     "MGN7",
     "MGN9",
     "MGN12",
-    "MGN15"
+    "MGN15",
+    "MGW"
    ],
-   "valid_codes": 10,
+   "valid_codes": 26,
    "matches": [
     {
      "id": "mgn-set",
@@ -397,16 +401,40 @@
       "MGNR12",
       "MGN12H"
      ]
+    },
+    {
+     "id": "mgw-set",
+     "generator": "rail-set",
+     "pattern": "^MGW\\s*(?P<size>2|3|7|9|12|14|15)\\s*(?P<block>[CH])\\s*E?\\s*(?P<blocks>\\d+)\\s*R\\s*(?P<length>\\d{2,4})",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "block": "{block}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "MGW12H2R310Z0C",
+      "MGW15C1R230Z0C",
+      "MGW9C1R170ZFC"
+     ],
+     "negative_examples": [
+      "MGW12",
+      "MGN12H2R300",
+      "MGWR12",
+      "MGW5C1R110"
+     ]
     }
    ],
    "path": "vendors/hiwin/mg/rail-set",
    "level": "Reviewed",
-   "sources_hash": "sha256:52918e15896fa55588439abb0cc183b03d5d981a8fa2569558bc2f37b1337a18"
+   "sources_hash": "sha256:b04a7de97964b04d437e1e60f3c5293790c96dc0d2abd1ca36f19971ce9aa0d0"
   },
   {
    "id": "hiwin.qe.guideway",
    "name": "HIWIN QE quiet low-profile guideway",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -496,7 +524,7 @@
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.2.3",
+   "version": "0.2.4",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -550,7 +578,7 @@
    ],
    "path": "vendors/hiwin/qw/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:9d724f20b2bd5eb1cfee410bb5818d46ea91c4254a880a55ee0d4c90b717e3aa"
+   "sources_hash": "sha256:b3b56ad16d185e1b05649b78d33d15642869a55a0afe5a2e5a811c3d52be1423"
   },
   {
    "id": "hiwin.rg.guideway",
@@ -758,7 +786,7 @@
   {
    "id": "ldo.mgn.rail-set",
    "name": "LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "LDO Motors",
@@ -831,6 +859,73 @@
    "path": "vendors/ldo/mgn/rail-set",
    "level": "Reviewed",
    "sources_hash": "sha256:0126c43bb5ca3ba7705953e7f3aed17e1bed61c595d07c5a412757c5b3b02c98"
+  },
+  {
+   "id": "misumi.afbd.idler",
+   "name": "MISUMI smooth idlers with bearings (AFBD, and AFDF with flanges, with their B, M and S types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Smooth idler",
+    "Idler pulley with bearing",
+    "Backside idler",
+    "Belt tension roller",
+    "AFBD",
+    "AFDF"
+   ],
+   "keywords": [
+    "idler",
+    "smooth idler",
+    "flat idler",
+    "flanged idler",
+    "backside tension",
+    "belt idler",
+    "idler with bearing",
+    "timing belt"
+   ],
+   "prefixes": [
+    "AFBD",
+    "BFBD",
+    "MFBD",
+    "SFBD",
+    "AFDF",
+    "BFDF",
+    "MFDF",
+    "SFDF",
+    "TPBSN",
+    "TPCFN"
+   ],
+   "valid_codes": 92,
+   "matches": [
+    {
+     "id": "smooth-idler",
+     "generator": "smooth-idler",
+     "pattern": "^(?P<type>[ABMS]F(?:BD|DF))(?P<width>\\d{1,2}(?:\\.5)?)-(?P<nominal>\\d{2}W?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "width_code": "{width}",
+      "nominal": "{nominal}"
+     },
+     "examples": [
+      "AFBD9-20",
+      "AFBD11-15",
+      "AFDF26-40W",
+      "SFDF11.5-25"
+     ],
+     "negative_examples": [
+      "AFBD9",
+      "AFBD920",
+      "TPBSN38-15"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/afbd/idler",
+   "level": "Reviewed",
+   "sources_hash": "sha256:cd673a84490aad49c4f52974fd7d1c5d48d972c08322e838d1225f93ac735793"
   },
   {
    "id": "misumi.bgb.bearing-housing",
@@ -973,6 +1068,64 @@
    "path": "vendors/misumi/bgb/bearing-housing",
    "level": "Reviewed",
    "sources_hash": "sha256:c9d8564c8846649203184220a89aa1556824f7beb3b9f42d1451a77a344cbaf2"
+  },
+  {
+   "id": "misumi.bnf.nut-bracket",
+   "name": "MISUMI ball screw nut brackets, block type (BNFB, BNFM, BNFR, BNFA)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball screw nut bracket",
+    "Nut bracket",
+    "Nut housing block",
+    "BNFB",
+    "BNFM",
+    "BNFR",
+    "BNFA"
+   ],
+   "keywords": [
+    "ball screw",
+    "nut bracket",
+    "nut housing",
+    "ball screw nut",
+    "bracket block",
+    "lead screw table"
+   ],
+   "prefixes": [
+    "BNFB",
+    "BNFM",
+    "BNFR",
+    "BNFA"
+   ],
+   "valid_codes": 84,
+   "matches": [
+    {
+     "id": "nut-bracket",
+     "generator": "nut-bracket",
+     "pattern": "^(?P<type>BNF[BMRA])(?P<size>\\d{3,4}[CRSX])-(?P<height>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{size}-{height}"
+     },
+     "examples": [
+      "BNFB802S-20",
+      "BNFA1505C-45",
+      "BNFM3210R-40"
+     ],
+     "negative_examples": [
+      "BNFB802S",
+      "BNF802S-20",
+      "BJS8A"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bnf/nut-bracket",
+   "level": "Reviewed",
+   "sources_hash": "sha256:4b1ec7e5016b2416ba82e44024f51e697718e74009bd2523e4a84508a677fb85"
   },
   {
    "id": "misumi.brg.ball-bearing",
@@ -1166,9 +1319,90 @@
    "sources_hash": "sha256:edb1ee8988fe665ec3720acadcccbbad058e486ac3ba8652a65cae1a0b542d2d"
   },
   {
+   "id": "misumi.clbs.bearing-spacer",
+   "name": "MISUMI bearing spacers for the outer ring (CLBS and CLBT, with their B, M and S types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing spacer",
+    "Outer ring spacer",
+    "Spacer sleeve",
+    "CLBS",
+    "CLBT"
+   ],
+   "keywords": [
+    "spacer",
+    "bearing spacer",
+    "outer ring spacer",
+    "collar",
+    "sleeve",
+    "bearing"
+   ],
+   "prefixes": [
+    "CLBS",
+    "CLBSB",
+    "CLBSM",
+    "CLBSS",
+    "CLBT",
+    "CLBTB",
+    "CLBTM",
+    "CLBTS"
+   ],
+   "valid_codes": 62,
+   "matches": [
+    {
+     "id": "outer-ring-spacer",
+     "generator": "outer-ring-spacer",
+     "pattern": "^(?P<type>CLB[ST][BMS]?)(?P<outer>\\d{1,2}A?)-(?P<length>\\d{1,3}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "outer_code": "{outer}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "CLBS19-25.4",
+      "CLBTM42A-100"
+     ],
+     "negative_examples": [
+      "CLBS19",
+      "CLBU10-17-33.5",
+      "CLBS19-25.45"
+     ]
+    },
+    {
+     "id": "outer-ring-spacer-altered",
+     "generator": "outer-ring-spacer",
+     "pattern": "^(?P<type>CLB[ST][BMS]?)(?P<outer>\\d{1,2}A?)-(?P<length>\\d{1,3}(?:\\.\\d)?)-(?P<alt>LKC|UKC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "outer_code": "{outer}",
+      "length_code": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "CLBS19-25.4-LKC",
+      "CLBTB32A-12.5-UKC"
+     ],
+     "negative_examples": [
+      "CLBS19-25.4",
+      "CLBS19-25.4-NC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/clbs/bearing-spacer",
+   "level": "Reviewed",
+   "sources_hash": "sha256:3cfc65dc2dbf1800e439654cc9f885956f884958bb59f12320f9f081da273e34"
+  },
+  {
    "id": "misumi.clbu.bearing-spacer",
    "name": "MISUMI bearing spacers for the inner ring (CLBU and CLBP, with their B, M and S types)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1195,15 +1429,7 @@
     "CLBP",
     "CLBPB",
     "CLBPM",
-    "CLBPS",
-    "CLBS",
-    "CLBSB",
-    "CLBSM",
-    "CLBSS",
-    "CLBT",
-    "CLBTB",
-    "CLBTM",
-    "CLBTS"
+    "CLBPS"
    ],
    "valid_codes": 76,
    "matches": [
@@ -1254,7 +1480,63 @@
    ],
    "path": "vendors/misumi/clbu/bearing-spacer",
    "level": "Reviewed",
-   "sources_hash": "sha256:eac61aeaebd8213a38a2f3b1d43704956edd3a198013036feeafc2c9dd8d2a06"
+   "sources_hash": "sha256:9d25ca081f8ecf932080e68565827496b44afa86fcefb55010d47b442310e713"
+  },
+  {
+   "id": "misumi.funt.fine-u-nut",
+   "name": "MISUMI fine U nuts (FUNT, FUNTC and FUNTS self-locking bearing nuts)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Fine U nut",
+    "Bearing nut",
+    "Lock nut",
+    "Self-locking nut",
+    "FUNT"
+   ],
+   "keywords": [
+    "nut",
+    "lock nut",
+    "bearing nut",
+    "bearing lock nut",
+    "self-locking nut",
+    "fine thread",
+    "friction ring"
+   ],
+   "prefixes": [
+    "FUNT",
+    "FUNTC",
+    "FUNTS"
+   ],
+   "valid_codes": 36,
+   "matches": [
+    {
+     "id": "fine-u-nut",
+     "generator": "fine-u-nut",
+     "pattern": "^(?P<type>FUNT[CS]?)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "FUNT10",
+      "FUNTC25",
+      "FUNTS50"
+     ],
+     "negative_examples": [
+      "FUNT",
+      "FUNTM10",
+      "FUNT10-1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/funt/fine-u-nut",
+   "level": "Reviewed",
+   "sources_hash": "sha256:3397f07ba83cbf22a213c7ce7679ffb1f1de04cb5dada6a6382a55151541e250"
   },
   {
    "id": "misumi.gbn.belt-2gt",
@@ -1316,7 +1598,7 @@
   {
    "id": "misumi.gpa.timing-pulley",
    "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1428,7 +1710,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1473,12 +1755,12 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Checked",
-   "sources_hash": "sha256:646f17f0aa16789bac1e9ff171afe83c33d58972ffaa0acefe747393e9e23b16"
+   "sources_hash": "sha256:cee4f9fa614e79f55cd14444fd2538b5b04d69bf3cecace4104b50a367d791f9"
   },
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.20.2",
+   "version": "0.20.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1952,12 +2234,12 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Reviewed",
-   "sources_hash": "sha256:0f011064262773d39add10fa668b18a9be21cadd0da5b0b9757a2166a411efe9"
+   "sources_hash": "sha256:9a97a3d7f85cca9ae46582bb767205e58ccef7c89beb8efa023d0ad1c1b51d1f"
   },
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.6.1",
+   "version": "0.6.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2198,7 +2480,7 @@
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Reviewed",
-   "sources_hash": "sha256:e3697e74212c7c2eeba91c1c5a35db97e1b970d9000b637fe78c13e5a0e17cf9"
+   "sources_hash": "sha256:8fb8e272d6924dfd11cd7423939daa06ca26b8323e3f9567e95066d72965a594"
   },
   {
    "id": "misumi.jln.lock-nut",
@@ -2258,7 +2540,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2285,13 +2567,9 @@
     "LHBBC",
     "LHBBD",
     "LHBBF",
-    "LHBBL",
     "LHBBLN",
     "LHBBN",
-    "LHBBS",
-    "LHBBW",
     "LHBBWC",
-    "LHBBWF",
     "LHBBWN",
     "LHBLC",
     "LHBLWC",
@@ -2344,6 +2622,10 @@
     "LHICW",
     "LHICWF",
     "LHICWM",
+    "LHICWMF",
+    "LHIFC",
+    "LHIFCF",
+    "LHIFCM",
     "LMU",
     "LMUW",
     "E",
@@ -2437,7 +2719,7 @@
    ],
    "path": "vendors/misumi/lb/linear-bushing",
    "level": "Reviewed",
-   "sources_hash": "sha256:692d846348a7da58f298dae80d0dae54c5ff153a81f374038acb57adda0c8e2c"
+   "sources_hash": "sha256:5437b5dc50b4d19a9227048619470be1d30fb9bc3375b292a1b08ebbfc97d097"
   },
   {
    "id": "misumi.lbnr.nut-washer-shim",
@@ -2555,6 +2837,92 @@
    "sources_hash": "sha256:e6f12bddd3c188981e720c0a639530bbeadb6291a8d720f9e8f6d2d2f43a5c36"
   },
   {
+   "id": "misumi.lhbb.bushing-block",
+   "name": "MISUMI wide linear bushing blocks (LHBBW, LHBBS, LHBBL and their variants)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear bushing block",
+    "Pillow block",
+    "Linear bearing block",
+    "LHBBW",
+    "LHBBS",
+    "LHBBL"
+   ],
+   "keywords": [
+    "linear bushing",
+    "linear bearing",
+    "pillow block",
+    "bushing block",
+    "wide block",
+    "double bushing",
+    "long block",
+    "LMU",
+    "rod carriage"
+   ],
+   "prefixes": [
+    "LHSSC",
+    "LHSLC",
+    "LHSSWC",
+    "LHSLWC",
+    "LHBBW",
+    "LHBBWF",
+    "SLHBBW",
+    "SLHBBWF",
+    "LHBBS",
+    "LHBBL"
+   ],
+   "valid_codes": 53,
+   "matches": [
+    {
+     "id": "bushing-block",
+     "generator": "bushing-block",
+     "pattern": "^(?P<type>LHBBWF|LHBBW|SLHBBWF|SLHBBW|LHBBS|LHBBL)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "LHBBW12",
+      "SLHBBWF20",
+      "LHBBL16"
+     ],
+     "negative_examples": [
+      "LHBBW",
+      "LHBB12",
+      "LHSSC16"
+     ]
+    },
+    {
+     "id": "bushing-block-greased",
+     "generator": "bushing-block",
+     "pattern": "^(?P<type>LHBBWF|LHBBW|SLHBBWF|SLHBBW|LHBBS|LHBBL)(?P<size>\\d{1,2})(?P<grease>[LGH])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "grease": "{grease}"
+     },
+     "examples": [
+      "LHBBW12L",
+      "LHBBL20H"
+     ],
+     "negative_examples": [
+      "LHBBW12X",
+      "LHBBW12"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lhbb/bushing-block",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8306da0f494068509781db220929e29654c153e354502b7fa33539ec27d9d12c"
+  },
+  {
    "id": "misumi.lmu.linear-bushing",
    "name": "MISUMI LMU single and LMUW double standard linear bushings",
    "version": "0.1.1",
@@ -2612,7 +2980,7 @@
   {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI US oil-free bushings",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2666,7 +3034,64 @@
    ],
    "path": "vendors/misumi/ofb/oil-free-bushing",
    "level": "Checked",
-   "sources_hash": "sha256:327415a6fbc6d54598cf2d4986d6d3b205a8ef1cc1fb44bebe996995980edb2f"
+   "sources_hash": "sha256:6c4f4ea34fdf9b2ec9f357500094f0c399c9abcc1f9e84b374e4b8e2c5eb9e36"
+  },
+  {
+   "id": "misumi.pln.precision-lock-nut",
+   "name": "MISUMI precision lock nuts (PLN and PLNY)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Precision lock nut",
+    "Bearing nut",
+    "Lock nut",
+    "Slotted round nut",
+    "PLN"
+   ],
+   "keywords": [
+    "nut",
+    "lock nut",
+    "precision lock nut",
+    "bearing nut",
+    "bearing lock nut",
+    "slotted nut",
+    "round nut",
+    "fine thread",
+    "set screw"
+   ],
+   "prefixes": [
+    "PLN",
+    "PLNY"
+   ],
+   "valid_codes": 28,
+   "matches": [
+    {
+     "id": "precision-lock-nut",
+     "generator": "precision-lock-nut",
+     "pattern": "^(?P<type>PLNY?)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "PLNY8",
+      "PLN20",
+      "PLN60"
+     ],
+     "negative_examples": [
+      "PLN",
+      "PLNM20",
+      "PLNY20-1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pln/precision-lock-nut",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8156c21ac69818124d5ec5747afb9dc70a5e0be196c4b96197d405dc5971ceb3"
   },
   {
    "id": "misumi.scs.collar",

@@ -1,0 +1,17 @@
+key,design,thread,material,surface,d_least,no_most,page,source,status
+FXCA,fxca-shaft,fixed,1045 carbon steel or equivalent,black oxide,0,99,920,S1,labelled
+PFXCA,fxca-shaft,fixed,1045 carbon steel or equivalent,electroless nickel plating,0,99,920,S1,labelled
+SFXCA,fxca-shaft,fixed,304 stainless steel,none,0,99,920,S1,labelled
+HFXCA,fxca-shaft,fixed,"4137 alloy steel equivalent, 35-40 HRC",black oxide,6,99,920,S1,labelled
+FXNCA,fxca-shaft,configurable,1045 carbon steel or equivalent,black oxide,0,99,920,S1,labelled
+PFXNCA,fxca-shaft,configurable,1045 carbon steel or equivalent,electroless nickel plating,0,99,920,S1,labelled
+SFXNCA,fxca-shaft,configurable,304 stainless steel,none,0,99,920,S1,labelled
+FXDA,fxda-shaft,fixed,1045 carbon steel or equivalent,black oxide,0,99,920,S1,labelled
+PFXDA,fxda-shaft,fixed,1045 carbon steel or equivalent,electroless nickel plating,0,99,920,S1,labelled
+SFXDA,fxda-shaft,fixed,304 stainless steel,none,0,99,920,S1,labelled
+LXCA,lxca-shaft,fixed,1045 carbon steel or equivalent,black oxide,0,99,921,S1,labelled
+PLXCA,lxca-shaft,fixed,1045 carbon steel or equivalent,electroless nickel plating,0,99,921,S1,labelled
+SLXCA,lxca-shaft,fixed,304 stainless steel,none,0,99,921,S1,labelled
+LXNCA,lxca-shaft,configurable,1045 carbon steel or equivalent,black oxide,0,99,921,S1,labelled
+PLXNCA,lxca-shaft,configurable,1045 carbon steel or equivalent,electroless nickel plating,0,15,921,S1,labelled
+SLXNCA,lxca-shaft,configurable,304 stainless steel,none,0,99,921,S1,labelled

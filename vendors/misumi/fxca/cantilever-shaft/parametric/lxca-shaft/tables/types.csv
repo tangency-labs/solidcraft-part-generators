@@ -1,0 +1,7 @@
+key,thread,material,surface,d_least,no_most
+LXCA,fixed,1045 carbon steel or equivalent,black oxide,0,99
+PLXCA,fixed,1045 carbon steel or equivalent,electroless nickel plating,0,99
+SLXCA,fixed,304 stainless steel,none,0,99
+LXNCA,configurable,1045 carbon steel or equivalent,black oxide,0,99
+PLXNCA,configurable,1045 carbon steel or equivalent,electroless nickel plating,0,15
+SLXNCA,configurable,304 stainless steel,none,0,99

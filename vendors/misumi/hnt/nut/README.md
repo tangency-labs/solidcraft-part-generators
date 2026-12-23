@@ -6,7 +6,7 @@ see [PROVENANCE.md](PROVENANCE.md) for the level and the public proofs.
 
 HNTT6 accepts M3, M4, M5 and M6; HNTT8 accepts M4, M5, M6 and M8.
 PACK-HNTT6 and PACK-HNTT8 accept the same explicit thread sizes and insert one
-nut with package quantity 100 in metadata. Omitted threads on plain HNTT6 and
+nut; the package quantity is not stored on the part. Omitted threads on plain HNTT6 and
 HNTT8 default to M6 and M8 respectively, as printed. Other thread sizes are
 refused as not sold on MISUMI US (2019 US catalog). HNTTSS6-6 and HNTTSS8-8 are the printed 303 stainless steel equivalents;
 HNTTZ6-6 and HNTTZ8-8 add the printed thread-locking resin coating. They
@@ -74,7 +74,7 @@ Sizes, codes and numbers are from the newest US catalog (2019 US pp.2756, 2757, 
 | `hntasn8-nut` | `HNTASN8-4/5/6/8`, `PACK-HNTASN8-4/5/6/8` (quantity 100) | p.2799 |
 
 HNST is a polyamide frame stopper (black): outer 16.5 x 16.4 x 3.9 (6) or 20 x 19.4 x 3.6 (8), opening 14.2 x 15.2 or 17.2 x 17.2,
-all printed. SHNTE is the 304 stainless steel nut with its polyamide stopper: the nut's length, width, neck, shoulder and
+all printed. SHNTE is the 304 stainless steel nut with its polypropylene stopper: the nut's length, width, neck, shoulder and
 thickness and the stopper's outline are printed. The stopper outline agrees with the HFS slot cavity (16.5 and 20) read from
 `hfs/extrusion/data/series-common.csv`, which is never copied here (a test checks it). HNTASN8 prints T = 6.0, not HNTA8's 6.5, so it
 is its own design; its drawn-only flanks and rounds are the HNTA8 ones from the one HNTA side drawing, read once from
@@ -96,7 +96,7 @@ HNTU) are not claimed.
 Version 0.4.0 adds HNTE6 (M3/M4/M5/M6) and HNTE8 (M4/M5/M6/M8)
 to the existing `shnte-nut` design, from the same 2019 US pp.2757/2797
 drawing. The main body is 1010 carbon steel with trivalent chromate;
-the stopper is polyamide. No bare-code default or PACK code is printed.
+the stopper is polypropylene. No bare-code default or PACK code is printed.
 The existing printed dimensions, drawn-only values and declared gaps apply.
 No mass is printed. The HNTU continuation is described below; see LANE-NOTES.md.
 
@@ -142,6 +142,29 @@ axis, which gave the right back round only for the 45 degree flank of the SHNTE8
 1.000 mm, not the 0.721 mm in the table and the design.
 
 Version 0.6.0 gives new `SHNTE6` and `HNTE6` parts that 1.0 mm back round.
+
+Version 0.6.2 corrects the stopper material of `HNTE6`, `HNTE8`, `SHNTE6` and `SHNTE8` to polypropylene. It was read as polyamide
+from the 2019 files of pp.2757 and 2797; MISUMI's newer files of the same pages (`2019_US_2756_001.pdf`, `2019_US_2796_001.pdf`,
+February 2021) print polypropylene and are now the cited ones. Nothing else printed on the four pages changed: every size, thread and
+code stays, the shape is the same, and the HNST stopper is still polyamide. No density is printed or stored, so no mass changes.
+
+Version 0.7.0 adds the post-assembly spring nuts in the new design `hntp-nut`: the 5 series (2019 US p.2716), the 6 series
+(p.2760), the 8 series (p.2800) and the PACK-HNTP table of p.2720. No released code, table row or reply changes.
+
+| Codes | M, 5 series | M, 6 series | M, 8 series | L1 (5, 6, 8) |
+|---|---|---|---|---|
+| `HNTP` | 3, 4, 5 | 3, 4, 5, 6 | 3, 4, 5, 6, 8 | 6, 6, 8 |
+| `HNTPV`, `HNTPZ` (thread locking) | 5 | 6 | 8 | 6, 6, 8 |
+| `SHNTP` (316 stainless, sintering) | 3, 4, 5 | 3, 4, 5, 6 | 4, 5, 6, 8 | 6.5, 6.5, 8.5 |
+| `PACK-HNTP` (quantity 100) | 3, 4, 5 | 3, 4, 5, 6 | 4, 5, 6, 8 | 6, 6, 8 |
+| `PACK-SHNTP` (quantity 100) | 3, 4, 5 | 3, 4, 5, 6 | 4, 5, 6, 8 | 6.5, 6.5, 8.5 |
+
+The thread is mandatory (a bare code is refused). Printed L x B, A, T, E: 17 x 8.3, 5.8, 3.8, 3.2 (5); 17 x 11.5, 7.8, 6.8, 6.3 (6);
+20 x 14.5, 9.8, 7, 6.3 (8). L1 is measured from the end away from the ball. The tip face half width and the flank height are not
+printed; they are scaled from each side view (2.52 / 2.3, 3.5 / 4.4, 4.3 / 4.6 mm) and never counted as checked. The 5 series
+half width (measured 2.526) is an exception, rounded down to 0.01 mm instead of 0.1: the
+modeled hole is the nominal M5 cylinder, which at 2.5 would only touch the flank edges. Ball, spring,
+their recess and the shoulder detents are not modeled.
 
 ## Shape revisions
 

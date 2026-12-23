@@ -1,0 +1,49 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "f0e2ebf417a9b12af60e353c6aed8b79aebbf90ceef3c0d9f9c09d5bc6f076d3"
+catalogue = "MISUMI FA catalog 2019 US: Dowel Pins, Oversized"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2450.pdf"
+pages = "2450 (left page of the PDF) and 2451 (right page); no later edition of this file (_001 to _004) is published"
+
+[[dimension]]
+id = 1
+item = "D, l1, l2, M x P, l and the listed L of every size, and the D limits of the MST, MSTM, MSTMS, THS and THSS sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2450 and 2451 tables; l1, l2, M x P, l and the limits are merged cells"
+status = "published"
+note = "data/sizes.csv; merged cells read by the painted cell lines. L is offered where the number is printed."
+
+[[dimension]]
+id = 2
+item = "15 degree chamfer, D limits of MSV, MSVC and the MSTP types and MTT, air vent depth 0.15, R0.1~0.2, through hole diameter 2, taper 1:50, crown R=D"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2450 and 2451 drawings"
+status = "labelled"
+note = "data/drawing.csv, data/sizes.csv and data/types.csv. L of MTT ends where the crown starts, as the L arrow is drawn."
+
+[[dimension]]
+id = 3
+item = "Radial size of the l2 chamfer of MST, MSTM, MSTMS, THS and THSS"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "2451 MST and THS side views"
+status = "approximate"
+note = "data/l2_chamfer.csv. The l2 end is drawn steeper than the 15 degree end and its angle is not printed: the drawn slope (32 degrees MST, 26.6 degrees THS) times l2, rounded down to 0.1 mm. Smaller than scaling the drawn height against the printed D."
+
+[[dimension]]
+id = 4
+item = "Tap drill diameter M3 2.5, M4 3.3, M5 4.2, M6 5.0, M8 6.8, M10 8.5"
+value = ""
+source = ["S1"]
+source_text = "not printed; the usual drill for the printed coarse thread"
+page = "2450 and 2451 M x P columns"
+status = "approximate"
+note = "data/tap.csv; appearance, approximate."

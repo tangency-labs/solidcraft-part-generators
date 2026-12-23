@@ -1,0 +1,48 @@
+== LHFCWM40L
+PASS      one closed body                                                         spec         1  got          1           [S1 p.381]
+PASS      free end face of the flange at x                                        spec         0  got     0.0000  +-0.005  [S1 p.381]
+PASS      L length                                                                spec       151  got   151.0000  +-0.005  [S1 p.381]
+PASS      D+6 over the flats (Y)                                                  spec        66  got    66.0000  +-0.005  [S1 p.381]
+PASS      D+6 over the flats (Y), centered                                        spec         0  got    -0.0000  +-0.005  [S1 p.381]
+PASS      H over Z                                                                spec        96  got    96.0000  +-0.005  [S1 p.381]
+PASS      H over Z, centered                                                      spec         0  got     0.0000  +-0.005  [S1 p.381]
+PASS      coaxial cylinders (bore, sleeve, flange rim)                            spec         3  got          3           [S1 p.381]
+PASS      dr bore                                                                 spec        40  got    40.0000  +-0.005  [S1 p.381]
+PASS      D outside                                                               spec        60  got    60.0000  +-0.005  [S1 p.381]
+PASS      H flange diameter                                                       spec        96  got    96.0000  +-0.005  [S1 p.381]
+PASS      mounting holes                                                          spec         4  got          4           [S1 p.381]
+PASS      T flange thickness                                                      spec        13  got    13.0000  +-0.005  [S1 p.381]
+PASS      hole 1 at y +22.5 z +32: hole and counterbore walls                     spec         2  got          2           [S1 p.381]
+PASS      hole 1 at y +22.5 z +32: d                                              spec         9  got     9.0000  +-0.005  [S1 p.381]
+PASS      hole 1 at y +22.5 z +32: d1                                             spec        14  got    14.0000  +-0.005  [S1 p.381]
+PASS      hole 1 at y +22.5 z +32: t                                              spec       8.1  got     8.1000  +-0.005  [S1 p.381]
+PASS      hole 1 at y +22.5 z +32: counterbore opens to the free end face         spec       yes  got        yes           [S1 p.381]
+PASS      hole 1 at y +22.5 z +32: d runs from the counterbore to the other face  spec       yes  got        yes           [S1 p.381]
+PASS      hole 2 at y +22.5 z -32: hole and counterbore walls                     spec         2  got          2           [S1 p.381]
+PASS      hole 2 at y +22.5 z -32: d                                              spec         9  got     9.0000  +-0.005  [S1 p.381]
+PASS      hole 2 at y +22.5 z -32: d1                                             spec        14  got    14.0000  +-0.005  [S1 p.381]
+PASS      hole 2 at y +22.5 z -32: t                                              spec       8.1  got     8.1000  +-0.005  [S1 p.381]
+PASS      hole 2 at y +22.5 z -32: counterbore opens to the free end face         spec       yes  got        yes           [S1 p.381]
+PASS      hole 2 at y +22.5 z -32: d runs from the counterbore to the other face  spec       yes  got        yes           [S1 p.381]
+PASS      hole 3 at y -22.5 z -32: hole and counterbore walls                     spec         2  got          2           [S1 p.381]
+PASS      hole 3 at y -22.5 z -32: d                                              spec         9  got     9.0000  +-0.005  [S1 p.381]
+PASS      hole 3 at y -22.5 z -32: d1                                             spec        14  got    14.0000  +-0.005  [S1 p.381]
+PASS      hole 3 at y -22.5 z -32: t                                              spec       8.1  got     8.1000  +-0.005  [S1 p.381]
+PASS      hole 3 at y -22.5 z -32: counterbore opens to the free end face         spec       yes  got        yes           [S1 p.381]
+PASS      hole 3 at y -22.5 z -32: d runs from the counterbore to the other face  spec       yes  got        yes           [S1 p.381]
+PASS      hole 4 at y -22.5 z +32: hole and counterbore walls                     spec         2  got          2           [S1 p.381]
+PASS      hole 4 at y -22.5 z +32: d                                              spec         9  got     9.0000  +-0.005  [S1 p.381]
+PASS      hole 4 at y -22.5 z +32: d1                                             spec        14  got    14.0000  +-0.005  [S1 p.381]
+PASS      hole 4 at y -22.5 z +32: t                                              spec       8.1  got     8.1000  +-0.005  [S1 p.381]
+PASS      hole 4 at y -22.5 z +32: counterbore opens to the free end face         spec       yes  got        yes           [S1 p.381]
+PASS      hole 4 at y -22.5 z +32: d runs from the counterbore to the other face  spec       yes  got        yes           [S1 p.381]
+GAP       eccentricity_max                                                        spec     0.025  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
+GAP       ball_rows                                                               spec         6  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
+GAP       perpendicularity_max                                                    spec     0.025  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
+GAP       dynamic_n                                                               spec      3430  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
+GAP       static_n                                                                spec      8040  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
+GAP       static_moment_nm                                                        spec       147  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
+GAP       compact_mass_g                                                          spec      1423  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
+GAP       material                                                                spec 52100 Bearing Steel  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
+GAP       surface                                                                 spec Electroless Nickel Plating  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
+37/37 passed, 9 declared gaps (GAP rows: shown, not counted)

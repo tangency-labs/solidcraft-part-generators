@@ -1,0 +1,23 @@
+# Every number of the configuration rows against p.810 (data/sizes.csv). The holes and threads carry their one printed depth themselves.
+
+[[rows]]
+designs = ["nut-bracket"]
+match = "(?P<size>\\d{3,4}[CRSX])"
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+codes = ["BNFB{key}-{h_first or h20 or h23 or h25 or h28}"]
+[rows.values]
+width = "A"
+drop = "replace(B, 'H+', '')"
+length = "L"
+bore = "D"
+slot = "F"
+pcd = "pcd"
+cos_k = "cos(K)"
+sin_k = "sin(K)"
+l1 = "l1"
+l2 = "l2"
+l3 = "l3"
+tap1 = '2.5 if M1 in ("M3 x 5",) else 3.3 if M1 == "M4 x 7" else 4.2 if M1 == "M5 x 7" else 5.0 if M1 == "M6 x 10" else 6.8'
+tap2 = '2.5 if M2 == "M3 x 5" else 3.3 if M2 == "M4 x 8" else 4.2 if M2 == "M5 x 10" else 5.0 if M2 == "M6 x 12" else 6.8 if M2 == "M8 x 16" else 8.5'

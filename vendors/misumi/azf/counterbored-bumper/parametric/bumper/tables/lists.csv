@@ -1,0 +1,4 @@
+key,items
+bands,D8-15|D16-30|D31-45|D46-60|D61-80|D85-100
+colors,N|B
+diameters,"8 to 80 mm in 1 mm steps, 85 to 100 mm in 5 mm steps"

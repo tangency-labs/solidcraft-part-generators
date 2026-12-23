@@ -1,0 +1,8 @@
+key,thread,material,surface,d_least,no_most
+FXCA,fixed,1045 carbon steel or equivalent,black oxide,0,99
+PFXCA,fixed,1045 carbon steel or equivalent,electroless nickel plating,0,99
+SFXCA,fixed,304 stainless steel,none,0,99
+HFXCA,fixed,"4137 alloy steel equivalent, 35-40 HRC",black oxide,6,99
+FXNCA,configurable,1045 carbon steel or equivalent,black oxide,0,99
+PFXNCA,configurable,1045 carbon steel or equivalent,electroless nickel plating,0,99
+SFXNCA,configurable,304 stainless steel,none,0,99

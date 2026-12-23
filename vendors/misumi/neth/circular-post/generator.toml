@@ -1,0 +1,48 @@
+id = "misumi.neth.circular-post"
+name = "MISUMI circular posts, thread length and diameter configurable (NETH, NETL, NETPS, PETP, SETH types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "NETHS12-80-F30-SC20-M8-N6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Circular post", "Standoff", "Threaded post", "NETH", "NETL", "NETPS", "PETP", "SETH"]
+keywords = ["circular post", "round standoff", "threaded standoff", "male female standoff", "post with wrench flats"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "tapped-post"
+generator  = "tapped-post"
+pattern    = '^(?P<type>(?:NETH|ETKH|PETH|SETH)S?)(?P<rest>\d[0-9.]*-[0-9.]+-F[0-9.]+-[A-Z0-9.\-]+)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["NETH12-100-F30-M8-N6", "SETHS8-50-F20-SC10-M5-N4"]
+negative_examples = ["NETH12", "NETL12-100-F30-M8-N6"]
+
+[[declares.matches]]
+id         = "stud-post"
+generator  = "stud-post"
+pattern    = '^(?P<type>(?:NETL|ETKL|PETL|SETL)S?|(?:PETP|SETP)S?|NETPS|ETKPS)(?P<rest>\d[0-9.]*-[0-9.]+-F[0-9.]+-[A-Z0-9.\-]+)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["ETKLS12-300-F40-SC150-M5-N8", "NETPS12-300-F40-G20-SC150-M8-N8"]
+negative_examples = ["NETPS12", "NETH12-100-F30-M8-N6"]
+
+[inputs]
+
+[guarantee]
+not_guaranteed = [
+  "Coarse pitch and tap drill are not printed on pp.2220-2221; threads are cosmetic (ISO coarse).",
+  "The drill beyond the thread is not modeled; the real hole is deeper (the bore ends flat at the printed N x 2).",
+  "M2.6 studs and tapped holes have no thread feature.",
+  "The relief neck at the root of the N stud and all end chamfers are drawn without a size and are not modeled.",
+  "D tolerance 0/-0.1, L tolerance, surface roughness, material, hardness and finish are not modeled.",
+  "Alterations (FC, HL, LKC, ND, MD) are not modeled.",
+]

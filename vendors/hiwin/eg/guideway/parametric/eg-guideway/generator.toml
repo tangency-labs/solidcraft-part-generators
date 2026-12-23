@@ -55,133 +55,133 @@ pattern = "{series}{ordering_code}"
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGH15CA1R280ZBP"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGH20CA2R1000ZAH"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGH25SA2R460ZBP"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; catalog outline proof in PROOF-EGH25SA2R460ZBP.md"
 
 [rows."EGH30CA1R640Z0C"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGH35CA1R840ZAP"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGW15CB1R160"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGW20SA1R220ZAC"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGW25CA2R640ZAP"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGW25SB1R340"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGW30CA1R760ZAH"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGW35CB2R1000ZBH"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGW35SA"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGW15CBZAP"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; catalog outline proof in PROOF-EGW15CBZAP.md"
 
 [rows."EGH20CA"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; catalog outline proof in PROOF-EGH20CA.md"
 
 [rows."EGR15R160"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGR20R1000"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGR25R640"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; catalog outline proof in PROOF-EGR25R640.md"
 
 [rows."EGR30R1000"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGR35R840"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGR15R160M"]
 source = "S15"
 page = "p.57-59"
 status = "needs_review"
-note = "CI and catalog outline proof pending"
+note = "CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGW20SA1R500"]
 source = "S15"
 page = "p.56,58"
 status = "needs_review"
-note = "Nonstandard symmetric ends from Eq.2.2; CI and catalog outline proof pending"
+note = "Nonstandard symmetric ends from Eq.2.2; CI spec check in checks/; this code has no catalog outline proof of its own"
 
 [rows."EGH15SA1R280ZAC_H"]
 source = "S15"

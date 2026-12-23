@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+chamfer,0.5,C0.5 chamfer leg,S1,836,labelled
+fillet,0.4,R0.4 at boss and flange,S1,836,labelled
+slot_half_angle,35,half of 3-70 degrees,S1,836,labelled
+slot_first,90,middle of the top slot,S1,836,measured
+slot_step,120,3-120 degrees,S1,836,labelled

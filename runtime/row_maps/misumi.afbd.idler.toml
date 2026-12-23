@@ -1,0 +1,48 @@
+# Rows are a size, and the same size with "-F" for the flanged types. One bearing in the middle, or one flush with each end face.
+[[rows]]
+designs = ["smooth-idler"]
+match = '(?P<size>\d[^F]*?\d[A-Z]?)'
+data = "sizes.csv"
+key = '{key}'
+find = '{size}'
+[rows.join.bearing]
+data = "bearings.csv"
+key = '{key}'
+find = '{bearing}'
+[rows.values]
+width = "W"
+belt_d = "D"
+flange_d = "F"
+belt_a = "A"
+belt_w = "W"
+bore_d = "d"
+outer_d = "bearing.D"
+shoulder_d = "bearing.dh_max"
+bearing_b = "B"
+bearing_x = 'S if table == "center" else 0'
+seat_x = 'S if table == "center" else -1'
+seat_l = 'W - S + 1 if table == "center" else B + 1'
+
+[[rows]]
+designs = ["smooth-idler"]
+match = '(?P<size>.+)-F'
+data = "sizes.csv"
+key = '{key}'
+find = '{size}'
+[rows.join.bearing]
+data = "bearings.csv"
+key = '{key}'
+find = '{bearing}'
+[rows.values]
+width = "W"
+belt_d = "D"
+flange_d = "F"
+belt_a = "A"
+belt_w = "A"
+bore_d = "d"
+outer_d = "bearing.D"
+shoulder_d = "bearing.dh_max"
+bearing_b = "B"
+bearing_x = 'S if table == "center" else 0'
+seat_x = 'S if table == "center" else -1'
+seat_l = 'W - S + 1 if table == "center" else B + 1'

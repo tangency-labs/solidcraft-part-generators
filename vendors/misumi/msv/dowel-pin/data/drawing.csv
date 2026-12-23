@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+chamfer_angle,15,angle in degrees between the end chamfer and the pin axis (the l1 end),S1,2450,labelled
+vent_depth,0.15,depth of the air vent flat below D; printed 0.15 +-0.05; MSTP and MST types,S1,2450,labelled
+radius_min,0.1,smaller end of the printed R0.1~0.2 on the tapped end of MSTP types; drawn,S1,2450,labelled
+radius_max,0.2,larger end of the printed R0.1~0.2,S1,2450,labelled
+through_hole,2,through hole diameter of THS and THSS,S1,2451,labelled
+taper,50,taper 1:50 on the diameter of MTT,S1,2451,labelled
+crown,1,crown radius of MTT in multiples of D (R=D),S1,2451,labelled

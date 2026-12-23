@@ -29,8 +29,8 @@ class LinearBushingDraft(unittest.TestCase):
         design = gen.dir / 'parametric' / 'straight'
         manifest = tomllib.loads((design / 'generator.toml').read_text())
         templates = [Template.parse(row['pattern'], choices={k: v['values'] for k, v in manifest['parameters'].items() if v['type'] == 'choice'}, parameters=manifest['parameters'])
-                     for row in manifest['template'] if 'economy' in row['pattern']]
-        self.assertEqual(len(templates), 2)
+                     for row in manifest['template'] if 'economy' in row['pattern'] or 'c_type' in row['pattern'] or 'c_more' in row['pattern']]
+        self.assertEqual(len(templates), 3)          # E-, and this series' own C- names in two lists
         # All supplied Economy samples must reach the refusal resolver, without
         # accidentally accepting a US standard ordering code in these templates.
         codes = [line[1:] for line in [l.split('#')[0].strip() for l in (gen.dir / 'codes.txt').read_text().splitlines()]
@@ -38,7 +38,7 @@ class LinearBushingDraft(unittest.TestCase):
         self.assertTrue(codes)
         for code in codes:
             with self.subTest(code=code):
-                self.assertEqual(sum(t.match(code) is not None for t in templates), 1)
+                self.assertTrue(any(t.match(code) is not None for t in templates))
                 with self.assertRaisesRegex(ValueError,
                         r'^not sold on MISUMI US \(2019 US catalog\)$'):
                     gen.module('bushing').parse(code)
@@ -75,7 +75,7 @@ class LinearBushingDraft(unittest.TestCase):
         for typ in mod.UNMODELLED:
             code = typ + '12'
             with self.subTest(code=code):
-                with self.assertRaisesRegex(ValueError, '^valid type, not modeled$'):
+                with self.assertRaisesRegex(ValueError, r'^valid type, not modeled( \(misumi\.lhrk\.flanged-bushing makes it\))?$'):
                     mod.parse(code)
                 self.assertIsNotNone(templates.match(code))
         self.assertNotIn('LMST', mod.UNMODELLED)  # Shaft accessory reference.

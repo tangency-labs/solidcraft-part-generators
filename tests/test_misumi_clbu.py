@@ -227,7 +227,7 @@ class Codes(unittest.TestCase):
 
     def test_both_readers_agree_on_garbled_codes(self):
         rng = random.Random(1064)
-        kinds = [*cat.TYPES, *cat.NOT_MODELED, 'clbus']
+        kinds = [*cat.TYPES, 'CLBS', 'CLBTM', 'clbus']
         lengths = ['1', '1.0', '0.9', '2', '2.9', '3', '25.1', '33.5', '33.50', '50.1', '100', '100.1', '05', '5.', '0', '1234567']
         for _ in range(700):
             code = (rng.choice(kinds) + rng.choice(['', '', '', '-', ' ', '.', '--']) + rng.choice([*cat.SIZES, '9-12', '05-8', '100-120'])
@@ -243,6 +243,11 @@ class Codes(unittest.TestCase):
     def test_the_registry_gives_the_codes_to_this_generator(self):
         for code in ('CLBU10-17-33.5', 'CLBPS25-31-25', 'CLBU10-17-26.3-LKC'):
             self.assertEqual(registry.find(code).id, ID)
+
+    def test_outer_ring_codes_are_left_to_their_own_generator(self):
+        for code in ('CLBS19-25.4', 'CLBTM42A-10'):
+            self.assertEqual(rhai_reader.read(GEN.dir, code), (None, 'no template'))
+            self.assertEqual(registry.find(code).id, 'misumi.clbs.bearing-spacer')
 
 
 class Package(unittest.TestCase):

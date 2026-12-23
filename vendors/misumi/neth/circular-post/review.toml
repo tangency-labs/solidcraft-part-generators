@@ -1,0 +1,22 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "29b6bf7d283df787a7cee309105d3f87e9b34f6d"
+sources_hash = "sha256:9ec56eae78a6870b02c05160e42b31168d983d3b618da5fdb51e0a50d15941f7"
+method = "pp.2220-2221 (pinned _002 pdf) rendered and read before the data, reader and checker; drawn lengths measured from the vector lines. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "All 12 D of both tables agree cell by cell. Availability was wrong: the note gives D 35 and larger to the five-letter types starting with E, N or P (N____, E____, P____; 'Only applicable to 5 digit part types'), so NETH, ETKH, PETH, NETL, ETKL, PETL and PETP now stop at D 30."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "M stud left, N at the right; L is the body only, stud lengths from its faces. p.2221 prints neither L >= N x 3 + 2 nor W - N >= 2 (it has no tapped end); SC <= L - l1 is in the shared box. NETP and ETKP are listed with wrench flats only."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "Was 14.70 / 9.97 x N x 2 plus a point, scaled. The drill beyond the printed thread has no size, so it is left out (maintainer's decision): flat bore exactly N x 2 deep. L >= N x 3 + 2 keeps at least N + 2 of material."

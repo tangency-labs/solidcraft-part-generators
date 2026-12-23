@@ -1,0 +1,29 @@
+# One row per printed H: p.620 dimensions, and the rail thread of alteration MC from p.621.
+[[rows]]
+designs = ["miniature-guide-long"]
+data = "sizes.csv"
+key = "{H}"
+[rows.join.option]
+data = "options.csv"
+key = "{H}"
+find = "{H}"
+[rows.values]
+asm_height = "H"
+block_width = "W"
+cap_length = "L1"
+body_length = "L2"
+block_k = "K"
+block_edge = "Cb"
+mount_b = "B"
+mount_c = 'C if C != "" else 0'
+mount_d = "thread(S)"
+mount_depth = "S_depth"
+mount_rows = '2 if C != "" else 1'
+rail_width = "W1"
+rail_height = "H1"
+rail_edge = "Ca"
+bore_d = "d1"
+cb_d = "d2"
+cb_depth = "h"
+pitch = "F"
+tap_d = "thread(option.MC)"

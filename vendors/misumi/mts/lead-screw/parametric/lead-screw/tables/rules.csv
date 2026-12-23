@@ -1,0 +1,7 @@
+key,value
+corner_r,0.3
+step_min,2
+factor,5
+factor_small,7
+small_below,10
+x_min,50

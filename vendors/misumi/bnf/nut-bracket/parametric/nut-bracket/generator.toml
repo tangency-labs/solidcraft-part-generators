@@ -1,0 +1,264 @@
+format = "solidcraft-generator/2"
+id = "nut-bracket"
+name = "MISUMI ball screw nut brackets, block type"
+license = "CC0-1.0"
+model = "nut-bracket.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BNFB", "BNFM", "BNFR", "BNFA"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."801X"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 801X; H 10, 20"
+
+[rows."802S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 802S; H 18, 20, 23, 25"
+
+[rows."802C"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 802C; H 17, 20, 23, 25"
+
+[rows."802R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 802R; H 17, 20, 23, 25, 28, 30"
+
+[rows."804R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 804R; H 17, 20, 23, 25, 28, 30"
+
+[rows."1002R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1002R; H 17, 20, 23, 25, 28, 30"
+
+[rows."1002X"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1002X; H 17, 20, 23, 25, 28, 30"
+
+[rows."1002S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1002S; H 17, 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1004S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1004S; H 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1004C"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1004C; H 17, 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1004R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1004R; H 17, 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1010R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1010R; H 17, 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1010S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1010S; H 17, 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1202S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1202S; H 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1204S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1204S; H 23, 25, 28, 30, 35, 40"
+
+[rows."1204C"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1204C; H 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1204R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1204R; H 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1205S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1205S; H 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1210S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1210S; H 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1405R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1405R; H 20, 23, 25, 28, 30, 35, 40"
+
+[rows."1505C"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1505C; H 20, 23, 25, 28, 30, 35, 40, 45"
+
+[rows."1505R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1505R; H 20, 23, 25, 28, 30, 35, 40, 45"
+
+[rows."1505S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1505S; H 20, 23, 25, 28, 30, 35, 40, 45"
+
+[rows."1510S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1510S; H 20, 23, 25, 28, 30, 35, 40, 45"
+
+[rows."1510C"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1510C; H 20, 23, 25, 28, 30, 35, 40, 45"
+
+[rows."1510R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1510R; H 20, 23, 25, 28, 30, 35, 40, 45"
+
+[rows."1520S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 1520S; H 23, 25, 28, 30, 35, 40, 45"
+
+[rows."2005C"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2005C; H 25, 28, 30, 35, 40, 45"
+
+[rows."2010C"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2010C; H 25, 28, 30, 35, 40, 45"
+
+[rows."2005S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2005S; H 25, 28, 30, 35, 40, 45"
+
+[rows."2005R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2005R; H 25, 28, 30, 35, 40, 45"
+
+[rows."2020R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2020R; H 25, 28, 30, 35, 40, 45"
+
+[rows."2505R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2505R; H 28, 30, 35, 40, 45, 55"
+
+[rows."2010S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2010S; H 28, 30, 35, 40, 45, 55"
+
+[rows."2525R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2525R; H 28, 30, 35, 40, 45, 55"
+
+[rows."2505S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2505S; H 30, 35, 40, 45, 55"
+
+[rows."2010R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2010R; H 35, 40, 45, 55"
+
+[rows."2510S"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2510S; H 35, 40, 45, 55"
+
+[rows."2510R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2510R; H 35, 40, 45, 55"
+
+[rows."2806R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 2806R; H 35, 40, 45, 55"
+
+[rows."3232R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 3232R; H 35, 40, 45, 55"
+
+[rows."3210R"]
+source = "S1"
+page = "2019 US p.810"
+status = "needs_review"
+note = "Printed row 3210R; H 40, 45, 55"

@@ -1,0 +1,9 @@
+key,series,slit,design,source,page,status
+SE045F,045F,outer,se045f,S1,740,labelled
+SE08F,08F,outer,se08f,S1,740,labelled
+SE14F,14F,outer,se14f,S1,740,labelled
+SE16F,16F,outer,se16f,S1,740,labelled
+SZ045F,045F,inner,se045f,S1,740,labelled
+SZ08F,08F,inner,se08f,S1,740,labelled
+SZ14F,14F,inner,se14f,S1,740,labelled
+SZ16F,16F,inner,se16f,S1,740,labelled

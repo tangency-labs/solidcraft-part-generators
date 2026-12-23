@@ -1,0 +1,47 @@
+format = "solidcraft-generator/2"
+id = "crowned-cam-follower"
+name = "MISUMI cam followers, crowned outer ring"
+license = "CC0-1.0"
+model = "crowned-cam-follower.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CFUR", "CFURS", "CFURC", "CFU", "CFUS"] }
+d_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+outer_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}\-{outer_code}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."5-13"]
+source = "S1"
+page = "2019 US p.1070"
+status = "needs_review"
+note = "Printed d, D, B, B1, L, d1, l and r; side plate diameter and grease hole depth scaled from the drawing"
+
+[rows."6-16"]
+source = "S1"
+page = "2019 US p.1070"
+status = "needs_review"
+note = "Printed d, D, B, B1, L, d1, l and r; side plate diameter and grease hole depth scaled from the drawing"
+
+[rows."8-19"]
+source = "S1"
+page = "2019 US p.1070"
+status = "needs_review"
+note = "Printed d, D, B, B1, L, d1, l and r; side plate diameter and grease hole depth scaled from the drawing"
+
+[rows."10-22"]
+source = "S1"
+page = "2019 US p.1070"
+status = "needs_review"
+note = "Printed d, D, B, B1, L, d1, l and r; side plate diameter and grease hole depth scaled from the drawing"
+
+[rows."10-26"]
+source = "S1"
+page = "2019 US p.1070"
+status = "needs_review"
+note = "Printed d, D, B, B1, L, d1, l and r; side plate diameter and grease hole depth scaled from the drawing"

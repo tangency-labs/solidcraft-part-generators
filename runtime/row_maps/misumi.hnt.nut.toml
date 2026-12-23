@@ -188,3 +188,29 @@ lip = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "l
 cavity = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "cavity", "applies*", series_profile)'
 depth = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "depth", "applies*", series_profile)'
 core = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "core", "applies*", series_profile)'
+
+[[rows]]
+designs = ["hntp-nut"]
+data = "hntp-sizes.csv"
+[rows.values]
+length = "length"
+width = "width"
+neck = "neck"
+thickness = "thickness"
+shoulder = "shoulder"
+hole_x = "hole_x"
+bottom_half = 'cell("hntp-outline.csv", "value", "size", size, "name", "bottom_half")'
+crest_z = 'cell("hntp-outline.csv", "value", "size", size, "name", "crest_z")'
+
+[[tables]]                                 # the slot of the frame, from the extrusion data
+designs = ["hntp-nut"]
+table = "series.csv"
+data = "hntp-sizes.csv"
+find = "{key}"
+[tables.values]
+key = "key"
+mouth = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "mouth", "applies*", series_profile)'
+lip = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "lip", "applies*", series_profile)'
+cavity = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "cavity", "applies*", series_profile)'
+depth = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "depth", "applies*", series_profile)'
+core = 'cell("/misumi/hfs/extrusion/data/series-common.csv", "value", "fills", "core", "applies*", series_profile)'

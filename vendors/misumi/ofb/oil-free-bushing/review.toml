@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "1d44e3cd82b9b8aecf166bde30dd3e7bfa53b76c"
-sources_hash = "sha256:327415a6fbc6d54598cf2d4986d6d3b205a8ef1cc1fb44bebe996995980edb2f"
-method = "Rendered pages 442, 443, 446, 447, 449 and 450 of the cited PDFs (pinned sha256 matches) at 288 dpi and read the tables, footnotes, side views, section views and details as images, with enlarged crops for the drawings and merged cells. Every data row was read again in full; no verdict was carried over from the earlier review. Each CSV row was held against its printed row, cell by cell. End profile values are chosen inside printed ranges, so they were recomputed from the printed ranges and fits. Row ids are file name, type and size or dimension, because sources.toml has no dimension ids. No geometry was built. A second reading then wrote its own notes from pages 442 to 450 before opening the data: every size table cell, length list and availability grid matched by script, the lettered faces and hole sides were followed into the recipes, and the printed end ranges were compared on the rendered pages. On p.450 the SHTZ and SHTNZ availability grids print L60 over two columns; the length list beside them prints 70."
+commit = "98f99fc0dfe689bbbab3fd0bcdc321e8bb498768"
+sources_hash = "sha256:6c4f4ea34fdf9b2ec9f357500094f0c399c9abcc1f9e84b374e4b8e2c5eb9e36"
+method = "Rendered pages 442, 443, 446, 447, 449 and 450 of the cited PDFs (pinned sha256 matches) at 288 dpi and read the tables, footnotes, side views, section views and details as images, with enlarged crops for the drawings and merged cells. Every data row was read again in full; no verdict was carried over from the earlier review. Each CSV row was held against its printed row, cell by cell. End profile values are chosen inside printed ranges, so they were recomputed from the printed ranges and fits. Row ids are file name, type and size or dimension, because sources.toml has no dimension ids. No geometry was built. A second reading then wrote its own notes from pages 442 to 450 before opening the data: every size table cell, length list and availability grid matched by script, the lettered faces and hole sides were followed into the recipes, and the printed end ranges were compared on the rendered pages. On p.450 the SHTZ and SHTNZ availability grids print L60 over two columns; the length list beside them prints 70. Later, by a reader who did not blank the cells: pp.446 and 449 (pinned sha256 matches) were rendered again and the 25 SHFZ and MPGZ end profile rows read with end_outer_r empty; the only other change since the reviewed commit is the edition note."
 
 [[row]]
 id = "bronze-end-details:SHBZ:bore end rounds (2)"
@@ -678,128 +678,128 @@ note = "p.443 prints inner R0.5 to 1 and outer R0.2 to 0.3, middles 0.75 and 0.2
 
 [[row]]
 id = "end-profile-values:SHFZ5"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:SHFZ6"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:SHFZ8"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:SHFZ10"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:SHFZ12"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:SHFZ13"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:SHFZ15"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:SHFZ16"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:SHFZ20"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:SHFZ25"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:SHFZ30"
-verdict = "unreadable"
-note = "p.449 supports inner and detail radius 1.25: the bore end rounds R0.5 to 2, middle 1.25, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints C0.3 to 0.5 flange chamfers and an R0.3 to 0.5 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.449 read again: the bore end is labelled R0.5 to 2, middle 1.25, for the inner radius; the detail radius is 1.25. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ6"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ8"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ10"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ12"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ13"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ15"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ16"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ18"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ20"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ25"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ30"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ35"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ40"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "end-profile-values:MPGZ50"
-verdict = "unreadable"
-note = "p.446 supports inner and detail radius 1.5: the bore outlet R1.0 to 2.0, middle 1.5, recomputed with more than 0.2 mm flat left. Outer radius 0.25 has no label on the page, which prints an R1.0 to 1.5 flange rim and an R0.4 root, so this cell cannot be confirmed. No sketch in the shoulder design uses it."
+verdict = "agree"
+note = "p.446 read again: the bore end is labelled R1.0 to 2.0, middle 1.5, for the inner radius; the detail radius is 1.5. No radius is printed at the outer end, and end_outer_r is now empty."
 
 [[row]]
 id = "flange-end-details:MPTZ:inlet guide axial length"

@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "independent catalog re-read"
+author = "generator author"
+date = "2026-12-22"
+commit = "38eb3cb3d297a9b887814a53ea46a1ce3cf197de"
+sources_hash = "sha256:3397f07ba83cbf22a213c7ce7679ffb1f1de04cb5dada6a6382a55151541e250"
+method = "Wrote down the feature of every printed letter from the p.1061 page image before opening the data, recipe, reader or checker. Compared every size-table cell with the PDF text by position, followed the values through the recipe to the profile and the slot cutters for all 36 codes, and swapped letters and turned the nut around against the checker by calculation. No geometry build."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 12 rows, every column, equal the PDF text, and the recipe rows equal it too. D is the outside, D1 the seat face, d the slot floors (d + 2T = D in all rows), H the clamp end to the seat face, h the body shoulder to the seat face."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Read from the drawing: 0/-0.5 on both d labels and on d1, +-0.2 on S. T has no printed tolerance. The diagonal d is the table's D, the horizontal d ends at the slot floors."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "The arc runs from the plane of the seat face to the chamfer, so the axial leg is (D - D1) / 2 x tan 30: 1.155 for M8, 1.732 for M20, 2.598 for M50, as in the recipe. The artwork is steeper; the printed number holds."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Four slots at 90 degrees in the front view, through the body width in the side view. The Hard Lock Structure figure puts the bearing at the end without the clamp, so the clamp is opposite the seat. Every d is larger than D1, so the slots miss the clamp."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "One merged type cell beside all 12 sizes and no exception: 36 codes, the same 36 the readers accept. Materials, 22-28 HRC for FUNTC only and the 301 stainless ring equal the material table."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Printed example FUNT10 and label JIS 6H (Class 2). No other order field is printed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Drawn symmetric to the seat side, without a size; marked approximate."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "The clamp outline is drawn level with the D1 corners, without a size; marked approximate."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "No size is printed. In all 36 codes the ring lies between h and H, inside the clamp and no smaller than M, so it stays inside the printed envelope. The part text and the not-guaranteed list name it friction ring (appearance, approximate)."

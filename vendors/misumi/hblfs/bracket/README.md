@@ -2,16 +2,14 @@
 
 Version 0.1.0 supplies named SolidCraft casting recipes and readers for HBLFS6,
 HBLFSB6, HBLFS8 and HBLFSB8, including the catalog C and set suffixes.
-CI builds and checks every code. An independent AI reading agreed with every row but the ADC12 density, whose cited
-address does not print it, so the level is Checked, not Reviewed. No drawing match is claimed.
+CI builds and checks every code. No drawing match is claimed.
 
 The authoritative sources are MISUMI 2019 US pp.2735 and 2777 (the right halves
 of 2019_US_2734.pdf and 2019_US_2776.pdf). Alterations and sets are on pp.2736
 and 2778; captured-washer screw compatibility is on p.2859. Plain and B codes
 share geometry; B is black cathodic electrodeposition coating, not anodizing.
-The material is ADC12. Mass uses the reviewer-specified JIS H 5302 reference
-2.70 g/cm3, never a density fitted to modeled volume. Mass is a declared gap, shown as printed versus modeled and excluded from passes
-and failures. The modeled casting omits the unmodeled reliefs, so it is expected heavier.
+The material is ADC12. The printed mass is in `data/sizes.csv` but is not compared with the model: no vendor page gives a
+density for it. The modeled casting omits the unmodeled reliefs, so it has more volume than the real casting.
 
 backside reliefs: not modeled (no drawing on the US page)
 
@@ -61,3 +59,6 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 
 - 1: as first released; the ribs of the 8 series are 5.5 mm thick.
 - 2 (0.2.0): those ribs are 4.4 mm (`HBLFS8`, `HBLFSB8` and their options). The 6 series is unchanged.
+
+Version 0.2.2 removes the mass comparison: its ADC12 density came from a standard that is not a vendor page and whose cited
+address does not print it. No part or accepted code changed.

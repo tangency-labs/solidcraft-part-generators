@@ -1,0 +1,238 @@
+# The size table on the left page (p.400). The key is the blue dr cell as printed, with its parentheses or star. Headers repeat
+# (Double, Medium Long, Long), so the columns are located by the position of their header text.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 400
+pdf_page = 1
+key_template = "{printed_key}"
+row_pattern = '\(\d+\)|\*?\d+'
+key_header = "dr"
+region = [47, 262, 541, 400]
+header_y = [383, 397]
+body_y = [262, 378]
+key_x = [50, 72]
+shared_distance = 200
+merged_columns = ["L_medium", "L_long", "L1_double", "L1_medium", "L1_long", "h", "H2", "W2", "M", "d", "ell", "A", "B", "N", "P", "C"]
+[table.header_x]
+L_double = [145, 147]
+L_medium = [168, 169]
+L_long = [196, 197]
+L1_double = [217, 219]
+L1_medium = [240, 241]
+L1_long = [268, 269]
+h = [293, 294]
+H = [310, 311]
+H1 = [324, 325]
+H2 = [341, 342]
+W = [360, 361]
+W1 = [376, 377]
+W2 = [393, 395]
+M = [411, 412]
+d = [429, 430]
+ell = [446, 447]
+A = [461, 462]
+B = [478, 479]
+N = [497, 498]
+P = [513, 515]
+C = [530, 531]
+[table.columns]
+L_double = "L_double"
+L_medium = "L_medium"
+L_long = "L_long"
+L1_double = "L1_double"
+L1_medium = "L1_medium"
+L1_long = "L1_long"
+h = "h"
+H = "H"
+H1 = "H1"
+H2 = "H2"
+W = "W"
+W1 = "W1"
+W2 = "W2"
+M = "M"
+d = "d"
+ell = "ell"
+A = "A"
+B = "B"
+N = "N"
+P = "P"
+C = "C"
+[table.rules]
+L_medium = { empty_dash = "Š", by_key = { "(35)" = { empty_dash = "—" }, "(40)" = { empty_dash = "—" }, "(50)" = { empty_dash = "—" } } }
+L_long = { empty_dash = "Š", by_key = { "(35)" = { empty_dash = "—" }, "(40)" = { empty_dash = "—" }, "(50)" = { empty_dash = "—" } } }
+L1_medium = { empty_dash = "Š", by_key = { "(35)" = { empty_dash = "—" }, "(40)" = { empty_dash = "—" }, "(50)" = { empty_dash = "—" } } }
+L1_long = { empty_dash = "Š", by_key = { "(35)" = { empty_dash = "—" }, "(40)" = { empty_dash = "—" }, "(50)" = { empty_dash = "—" } } }
+H2 = { empty_dash = "—" }
+d = { empty_dash = "—" }
+ell = { empty_dash = "—" }
+A = { empty_dash = "—" }
+B = { empty_dash = "—" }
+N = { empty_dash = "—" }
+P = { empty_dash = "Š" }
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "printed_key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bushings.csv"
+column = "key"
+reason = "from p.375, the same values as misumi.lmu.linear-bushing; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/bushings.csv"
+column = "D"
+reason = "from p.375, the same values as misumi.lmu.linear-bushing; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/bushings.csv"
+column = "L"
+reason = "from p.375, the same values as misumi.lmu.linear-bushing; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/bushings.csv"
+column = "listed_as"
+reason = "the type column of the p.375 single table; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/bushings.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bushings.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bushings.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type table above the drawings, not in the size table; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "style"
+reason = "printed in the type table above the drawings, not in the size table; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "bushing"
+reason = "printed in the type table above the drawings, not in the size table; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "holes"
+reason = "printed in the type table above the drawings, not in the size table; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "temperature"
+reason = "printed in the type table above the drawings, not in the size table; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type table above the drawings, not in the size table; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type table above the drawings, not in the size table; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "key"
+reason = "ordering types of p.401, no dimension; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "kind"
+reason = "ordering types of p.401, no dimension; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "read from the drawing, not a table cell; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "read from the drawing, not a table cell; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "read from the drawing, not a table cell; pinned in tests/test_misumi_lhbb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

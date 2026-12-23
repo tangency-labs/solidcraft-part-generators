@@ -1,0 +1,26 @@
+[[rows]]
+designs = ["extrusion-flat-screw"]
+data = "screws.csv"
+[rows.values]
+head_d = "A"
+head_h = "E"
+shank_d = "size"
+socket_af = "B"
+
+[[rows]]
+designs = ["extrusion-button-screw"]
+data = "screws.csv"
+[rows.values]
+head_d = "A"
+head_h = "E"
+shank_d = "size"
+socket_af = "B"
+socket_depth = "C_min"
+
+[[rows]]
+designs = ["extrusion-truss-screw"]
+data = "screws.csv"
+[rows.values]
+head_d = "D"
+head_h = "H"
+shank_d = "size"

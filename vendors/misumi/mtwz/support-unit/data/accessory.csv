@@ -1,0 +1,5 @@
+Q,thread_m,spanner,collar_id,collar_od,collar_t,source,page,status
+8,M8x1.0,14,8,11.5,3,S1,822,published
+10,M10x1.0,17,10,14,3,S1,822,published
+12,M12x1.0,19,12,15,3,S1,822,published
+15,M15x1.0,22,15,20,3,S1,822,published

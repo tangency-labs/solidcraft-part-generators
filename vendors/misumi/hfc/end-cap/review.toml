@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "6d9dd0604658ec37267d85af3854e872ab3d4733"
+sources_hash = "sha256:64ebcd28058c5108d557d355d23639e2ef24fc79b81ae4e41d0531b534ad3661"
+method = "Rendered p.2721 (cited PDF, pinned sha256 matches) and wrote down both ends of every extension line, outlines, radii, pins, colors and footnotes before opening the generator. Compared data, readers, recipes, checker and codes; measured pin features on the vector drawing; table-check on the part number table; reader, checker and static tests. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2721: every width, height and leg width of the straight caps, the R cap and the L, read at the two features its extension lines end on (20, 25, 40, 50, 60); the L has the vertical arm on the left, the horizontal arm below, both 20 wide."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2721: 4-R1 on 2020, 2040, 4040, 4060, 2525, 2550 and the angled caps (lower two and both corners of the slanted end; the two kinks sharp), 4-R1.5 on 2060, 6-R1 on 404020 with the inner corner, R15 on the upper left of HFCR5-2020 and 3-R1 on the other three."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2721: 2.5 on 2020 and 2525, 3 on the other ten, outer face to the face the pins stand on."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "p.2721: 30, 45, 60 degrees from the lower side to the slanted end face, both arms 20, heights (23.29), (23.73), (23.29), arm leaning right: data agrees. Corrected: the checker counted places that follow only from the reference heights as verified, and computed the height gap from the data instead of the part."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Derived, not printed: one unknown (10) reproduces all three reference heights to 0.01 mm. Labeled derived."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "p.2721: 8 on 2040, 7 on 2060 and 4040, 6 on 4060 and 404020, 5.5 on 2525, 7 on 2550 and HFCR5-2020, 8 (round pins) and 7 (flat pin) on 30A5 and 60A5, 8 on 45A5, all from the plate face. Corrected: 2020 moved out (see row 7); the printed lengths are now checked."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "p.2721: on 2020 the extension lines of 5.3 end on the pin tip and the outer face, while the figure draws 5.3 above the 2.5 plate (measured on the vector drawing). Ambiguous, so the shorter reading is built: corner pins 2.8, center pin 2.4. Pin count and places agree with the drawing; places and diameters are appearance."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.2721: the twelve part numbers, B (black) and S (light gray), the applicable extrusions, polyamide, the 2080 note. The note that some products need no color names none, so a code without color stays refused."

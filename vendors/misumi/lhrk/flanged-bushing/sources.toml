@@ -1,0 +1,76 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "eefdff9c3d0ab6b83ce09f15706c682295e6e43b5589a2404228f7fa0f28f772"
+catalogue = "MISUMI FA catalog 2019 US: Flanged Linear Bushings, compact single and standard double"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0380.pdf"
+pages = "380 (left page of the PDF) and 381 (right page); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "d211c3f4ceb83f680bd526139cdab48a1436bc3316b3e054787599e99ad99ad4"
+catalogue = "MISUMI FA catalog 2019 US: Linear Bushings, features of low temperature black chrome plating"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf"
+pages = "374"
+
+[[dimension]]
+id = 1
+item = "Compact single types: dr 6 to 16 with D, L, H, T, d, d1, t, r, P.C.D., W, F, A, tolerances, ratings and masses"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "380"
+status = "published"
+note = "data/single_sizes.csv; merged cells read by the painted cell lines."
+
+[[dimension]]
+id = 2
+item = "Double types: dr 3 to 50 with D, L, H, T, d, d1, t, P.C.D., W, F, A, tolerances, ratings and masses"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "381"
+status = "published"
+note = "data/double_sizes.csv; merged cells read by the painted cell lines."
+
+[[dimension]]
+id = 3
+item = "Type names, materials, surface treatment, retainer, seals and temperatures"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "380 and 381 type tables"
+status = "published"
+note = "data/types.csv. p.380 prints 52100 Bearing Steel Equivalent, p.381 52100 Bearing Steel. A p.381 footnote prints no seal for dr 3 and 4 and for the -N types; the seal column is the type table's, and seals are not modeled."
+
+[[dimension]]
+id = 4
+item = "Black chrome double types (LHFRWR, LHFSWR, LHFCWR): applicable inner diameter 6 to 30"
+value = "6-30"
+source = ["S2"]
+source_text = "printed table"
+page = "374, Linear Bushings Applicable to Low Temperature Black Chrome Plating"
+status = "published"
+note = "data/types.csv, column sizes"
+
+[[dimension]]
+id = 5
+item = "Compact flange width across its two flats: D+6"
+value = "6"
+source = ["S1"]
+source_text = "drawing label"
+page = "380 and 381 compact flange end views"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 6
+item = "Holes and counterbores: the face they open to and the shape of the recesses of the compact single types"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "380 side view (section) and end views; 381 side view, detail views and end views"
+status = "labelled"
+note = "README.md, What is modeled. No number is read from the drawing."

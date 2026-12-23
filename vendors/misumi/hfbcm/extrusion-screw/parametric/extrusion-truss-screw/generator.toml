@@ -1,0 +1,87 @@
+format = "solidcraft-generator/2"
+id = "extrusion-truss-screw"
+name = "MISUMI HCBM, SHCBM and HCBMB truss head machine screws"
+license = "CC0-1.0"
+model = "extrusion-truss-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HCBM", "SHCBM", "HCBMB"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+length = { type = "int", min = 1, max = 999 }
+joined = { type = "text", min = 2, max = 5, escape = "[0-9]" }
+pack = { type = "choice", values = ["SET1"] }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}[\-{pack}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}[\-{pack}]'
+
+[[template]]    # the hyphen before SET1 is missing: refused, with the code it stands for
+pattern = '{part_type}{size_code}\-{length}[SET1:nohyphen]'
+
+[rows."HCBM3"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"
+
+[rows."HCBM4"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"
+
+[rows."HCBM5"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"
+
+[rows."HCBM6"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"
+
+[rows."SHCBM3"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"
+
+[rows."SHCBM4"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"
+
+[rows."SHCBM5"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"
+
+[rows."SHCBM6"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"
+
+[rows."HCBMB4"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"
+
+[rows."HCBMB5"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"
+
+[rows."HCBMB6"]
+source = "S1"
+page = "2019 US p.2861"
+status = "needs_review"
+note = "Printed D, H; dome radius is appearance"

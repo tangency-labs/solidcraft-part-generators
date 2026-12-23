@@ -1,0 +1,60 @@
+id = "misumi.azf.counterbored-bumper"
+name = "MISUMI counterbored urethane bumpers (AZF, AZA, AZE and ZVULF types) and their collars (AZC, AZM, AZS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "AZFS-D22-V5-H10-G10-L38-N"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Counterbored bumper", "Urethane bumper", "Machine foot", "Bumper collar", "AZFS", "AZC"]
+keywords = ["bumper", "foot", "machine foot", "urethane", "rubber foot", "counterbored", "collar", "flanged sleeve"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "bumper"
+generator  = "bumper"
+pattern    = '^(?P<type>AZF(?:HE|ME|LE|AN|HH|[SHMLY])|AZA[HM]|AZEF[HM]|ZVULF[HM])-(?P<d>D\d{1,3})-(?P<v>V\d{1,2})-(?P<h>H\d{1,3})-(?P<cb>G\d{1,2})-(?P<l>L\d{1,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", v_code = "{v}", h_code = "{h}", bore_code = "{cb}", l_code = "{l}" }
+examples          = ["ZVULFH-D22-V5-H10-G10-L38", "AZFHE-D30-V6-H8-G12-L20"]
+negative_examples = ["AZFS-D22", "AZFS-D22-V5-H10-G10-L38-N"]
+
+[[declares.matches]]
+id         = "bumper-colored"
+generator  = "bumper"
+pattern    = '^(?P<type>AZF[SHMLY]|AZA[HM])-(?P<d>D\d{1,3})-(?P<v>V\d{1,2})-(?P<h>H\d{1,3})-(?P<cb>G\d{1,2})-(?P<l>L\d{1,3})-(?P<color>[NB])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", v_code = "{v}", h_code = "{h}", bore_code = "{cb}", l_code = "{l}", color_code = "{color}" }
+examples          = ["AZFS-D22-V5-H10-G10-L38-N", "AZAM-D30-V6-H8-G12-L20-B"]
+negative_examples = ["ZVULFH-D22-V5-H10-G10-L38", "AZFS-D22-V5-H10-G10-L38-X"]
+
+[[declares.matches]]
+id         = "collar"
+generator  = "collar"
+pattern    = '^(?P<type>AZ[CMS])(?P<size>3|4A?|5|6|8A?|10)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["AZC4A", "AZS8"]
+negative_examples = ["AZC", "AZC7"]
+
+[inputs]
+part_type = { choices = ["AZFS", "AZFH", "AZFM", "AZFL", "AZFY", "AZFHE", "AZFME", "AZFLE", "AZFAN", "AZAH", "AZAM", "ZVULFH", "ZVULFM", "AZEFH", "AZEFM", "AZFHH", "AZC", "AZM", "AZS"] }
+color_code = { choices = ["N", "B"] }
+
+[guarantee]
+not_guaranteed = [
+  "Every dimension is drawn at its printed nominal value. The printed tolerances (bumpers: D, V, H, G and L; collars: D and H) are stated by the check and are not modeled; the page prints none for d, T, L and h of a collar.",
+  "All edges are sharp, as both drawings show them. The page prints no chamfer, radius or edge break, so an edge break on the real part is not shown.",
+  "The page prints no inequality between G and V. It names the part counterbored, draws G wider than V and ends H on the floor of the counterbore, which exists only then, so a code with G equal to or smaller than V is refused.",
+  "Material, hardness (Shore A), color, surface treatment and surface roughness are stated as printed or left out and are never checked. Hardness is part of the type and does not change the shape. The bumper is a rigid solid here: no compression under load.",
+  "The catalog prints no weight or density on these pages, so there is no mass check.",
+  "Which collar fits which bumper is not checked: the page only says that a collar is selectable to match the counterbored hole."
+]

@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+g_min,3,smallest G,S1,2580 and 2581,published
+g_max,90,largest G,S1,2580 and 2581,published
+shallow_max,30,largest counterbore depth L - H for the thin wall,S1,2580 and 2581,published
+wall_shallow,4,G is at most D less this when L - H is 30 or less (2 mm wall on each side),S1,2580 and 2581,published
+wall_deep,6,G is at most D less this when L - H is more than 30 (3 mm wall on each side),S1,2580 and 2581,published
+narrow_v,2,the V for which H is limited,S1,2580 and 2581,labelled
+narrow_h_max,50,largest H for V 2,S1,2580 and 2581,labelled

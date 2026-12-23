@@ -5,15 +5,27 @@ guard column says so (GUARDED, mirrored from the reader)."""
 import csv, glob, os, re, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # columns the reader reads only under a guard: column -> (guard column, the guard's value that means "read it")
-GUARDED = {"wrench_h": ("wrench_modelled", "1"), "wrench_j": ("wrench_modelled", "1"), "wrench_k": ("wrench_modelled", "1"),
-           "tap_depth": ("tap_thread", "*")}
+GUARDED = {("sections", "wrench_h"): ("wrench_modelled", "1"), ("sections", "wrench_j"): ("wrench_modelled", "1"),
+           ("sections", "wrench_k"): ("wrench_modelled", "1"), ("sections", "tap_depth"): ("tap_thread", "*"),
+           ("plates", "height"): ("top_from", ""),
+           # CG and QR blocks: a flange block has T1 (and C1 where the hole pitches differ), a square one a tap depth
+           ("blocks", "T1"): ("T1", "*"), ("blocks", "C1"): ("C1", "*"), ("blocks", "tap_depth"): ("T1", "")}
 # columns the reader tests for an empty cell itself before reading the number
-OPTIONAL = {"void_r"}
+OPTIONAL = {"void_r", "max_len_carbon", "below"}
+# columns of a nut size table that only one form of code reads
+NUT_COLUMNS = {"L_min", "L_max", "H"}
 # columns numbers are read from and the tables they live in, found in the reader by this test (others: params rows, checked separately)
-PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)')]
+PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
+       re.compile(r'parse_float\(\s*cell\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)')]
 
 def reader_cells(src):
     return {m.groups() for p in PAT for m in p.finditer(src)}
+
+def table_numbers(src):
+    """True when a parse_float / to_float argument is a table cell, directly or through a `let`."""
+    named = set(re.findall(r"\blet (\w+) = [^;]*\b(?:table|cell)\(", src))
+    args = re.findall(r"parse_float\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", src) + re.findall(r"([\w.\[\]]+(?:\([^()]*\))?)\.to_float\(\)", src)
+    return any(re.search(r"\b(?:table|cell)\(", a) or set(re.findall(r"(?<![\w.\"])\w+", a)) & named for a in args)
 
 def rows(path):
     with open(path, newline="") as f:
@@ -39,6 +51,13 @@ class ReaderColumns(unittest.TestCase):
             cells = reader_cells(src_)
             if not cells and "to_float" not in src_ and "parse_float" not in src_:
                 continue                      # a lookup-only reader (it turns no cell into a number): nothing to check
+            if "fn num(tbl, key, column) { parse_float(cell(" in src_:
+                # The circular posts pick the size table by type (`sheet`), so the table is not a literal.
+                for t, col in re.findall(r'\bnum\(\s*(sheet|"\w+")\s*,\s*[\w.]+\s*,\s*"(\w+)"\s*\)', src_):
+                    names = ("sizes", "psizes") if t == "sheet" else (t.strip('"'),)
+                    cells |= {(x, col) for x in names if os.path.exists(os.path.join(d, "tables", f"{x}.csv"))}
+            if not cells and not table_numbers(src_):
+                continue                      # every number the reader turns comes from the code's own text
             self.assertTrue(cells, rhai)
             for tbl, col in sorted(cells):
                 if tbl == "params":
@@ -48,12 +67,12 @@ class ReaderColumns(unittest.TestCase):
                         self.assertIn(col, r)
                         if col in OPTIONAL and not r[col]:
                             continue
-                        # These guards belong to the extrusion sections table.
-                        # Shaft-holder sizes read numeric tap_depth even for through holes.
-                        if tbl == "sections" and col in GUARDED:
-                            g, want = GUARDED[col]
-                            if not (r[g] == want or (want == "*" and r[g])):
+                        if (tbl, col) in GUARDED:
+                            g, want = GUARDED[(tbl, col)]
+                            if not (r.get(g, "") == want or (want == "*" and r.get(g))):
                                 continue
+                        if "/sntrc/nut/" in d.replace(os.sep, "/") and col in NUT_COLUMNS and not r[col]:
+                            continue          # test_a_nut_size_has_the_length_its_form_reads holds these exactly
                         self.assertTrue(isnum(r[col]), f"{col} is {r[col]!r}")
                         n += 1
         self.assertGreater(n, 10)
@@ -65,6 +84,16 @@ class ReaderColumns(unittest.TestCase):
                 continue
             for c in ("wrench_h", "wrench_j", "wrench_k"):
                 self.assertTrue(isnum(r[c]), (r["key"], c))
+
+    def test_a_nut_size_has_the_length_its_form_reads(self):
+        for design in glob.glob(os.path.join(ROOT, "vendors/misumi/sntrc/nut/parametric/*")):
+            forms = {r["key"]: r["form"] for r in rows(os.path.join(design, "tables/lists.csv"))}
+            for r in rows(os.path.join(design, "tables/sizes.csv")):
+                typ = max((t for t in forms if r["key"].startswith(t)), key=len)
+                if forms[typ] == "<M>-<L>":
+                    self.assertTrue(isnum(r["L_min"]) and isnum(r["L_max"]), (design, r["key"]))
+                elif design.endswith("tall-nut") and forms[typ] != "<M>-<D>-<T>":
+                    self.assertTrue(isnum(r["H"]), (design, r["key"]))
 
     def test_the_readers_name_the_missing_cell(self):
         for rhai in glob.glob(os.path.join(ROOT, "vendors", "**", "parametric", "*", "generator.rhai"), recursive=True):

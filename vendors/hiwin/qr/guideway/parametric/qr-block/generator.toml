@@ -1,0 +1,61 @@
+format = "solidcraft-generator/2"
+id = "qr-block"
+name = "HIWIN QR block"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "qr-block.sc"
+
+[parameters]
+series = { type = "choice", values = ["QRH", "QRL", "QRW"] }
+ordering_code = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."HSS"]
+source = "S199"
+page = "199-200"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."HZZ"]
+source = "S199"
+page = "199-200"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."HDD"]
+source = "S199"
+page = "199-200"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."HKK"]
+source = "S199"
+page = "199-200"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."WSS"]
+source = "S201"
+page = "201"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."WZZ"]
+source = "S201"
+page = "201"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."WDD"]
+source = "S201"
+page = "201"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."WKK"]
+source = "S201"
+page = "201"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"

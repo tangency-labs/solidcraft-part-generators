@@ -1,0 +1,72 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: published = printed; derived = scaled from the drawing against printed dimensions; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "f7ac72cc21434a747be740e574c367e0bf46909248821f28e55f30f8054d8ea6"
+catalogue = "MISUMI FA catalog 2019 US: Cam Followers, Standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1070.pdf"
+pages = "1070 (left page of the PDF) and 1071 (right page); no later edition of this file (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "d, D, thread M x pitch, B, B1, L, d1, l, r and f of the five sizes d-D 5-13, 6-16, 8-19, 10-22 and 10-26"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1070 both tables (crown and flat print the same numbers)"
+status = "published"
+note = "data/sizes.csv; the B, B1, d1, l, r and f cells are merged over several rows."
+
+[[dimension]]
+id = 2
+item = "Tolerances: d h7 0/-0.012 (d 5, 6) or 0/-0.015 (d 8, 10); crowned D 0/-0.05; flat D 0/-0.008 (13, 16) or 0/-0.009 (19 to 26); B 0/-0.12"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1070 tables and drawing labels"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 3
+item = "Crown radius R250 (d 5) and R500 (d 6 to 10)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1070 crown drawings"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 4
+item = "Types, materials, nut material, seal, and the new part types that replaced d 12 and above"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1070 type tables; 1071 Part Number Substitution Table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 5
+item = "Side plate diameter, scaled: drawn plate height over drawn D, times the printed D, rounded down to 0.1 mm"
+value = ""
+source = ["S1"]
+source_text = "drawing, scaled"
+page = "1070 section drawings (one schematic for all sizes)"
+status = "derived"
+note = "data/scaled.csv plate_d. 34.73 pt over 53.49 pt."
+
+[[dimension]]
+id = 6
+item = "Grease hole depth, scaled: drawn depth 7.46 pt against every printed length of the same figure along the axis (L, B1, B, l), smallest result per size, rounded down to 0.1 mm"
+value = ""
+source = ["S1"]
+source_text = "drawing, scaled"
+page = "1070 crown drawing, no seal (flat drawing gives the same depth)"
+status = "derived"
+note = "data/scaled.csv hole_h. Drawn L 63.02, B1 23.79, B 21.07 and l 22.51 pt. Diameters are not compared: they run across the axis, and the stud of one d has one hole depth."

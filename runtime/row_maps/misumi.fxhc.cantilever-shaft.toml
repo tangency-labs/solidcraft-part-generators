@@ -1,0 +1,26 @@
+[[rows]]
+designs = ["fxhc-shaft"]
+data = "standard.csv"
+[rows.values]
+shaft_d = "D"
+collar = "H"
+flats_w = "W"
+tap_m = "M"
+
+[[rows]]
+designs = ["fxjc-shaft"]
+data = "stepped.csv"
+[rows.values]
+shaft_d = "D"
+collar = "H"
+flats_w = "W"
+boss = "V"
+tap_m = "M"
+
+[[rows]]
+designs = ["lxhc-shaft"]
+data = "hex.csv"
+[rows.values]
+shaft_d = "D"
+af = "B"
+tap_m = "M"

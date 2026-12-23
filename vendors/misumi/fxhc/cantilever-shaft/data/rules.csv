@@ -1,0 +1,7 @@
+key,value,source,page,status
+thread_factor,1.5,S1,930-931,published
+flats_from,17,S1,930-931,published
+flats_length,15,S1,930-931,published
+step_collar,5,S1,930-931,published
+apc_length,5,S1,930-931,published
+apc_chamfer,0.5,S1,930-931,published

@@ -1,0 +1,55 @@
+id = "hiwin.qr.guideway"
+name = "HIWIN QR roller guideway: block or rail with blocks"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "QRW25CC2R460ZAPII+DD"
+
+[entry]
+parse = "guideway:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["QR", "QRH", "QRL", "QRW", "Linear guideway", "Linear rail"]
+keywords = ["linear guideway", "linear rail", "linear block", "carriage", "roller guideway"]
+vendor = "HIWIN"
+
+[[declares.matches]]
+id = "qr-block"
+generator = "guideway"
+pattern = '^QR[HLW](?:20|25|30|35|45)(?:CA|HA|CC|HC)(?:Z0|ZA)[HP](?:\+(?:ZZ|DD|KK))?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["QRH25CAZAP+DD", "QRW20CCZ0H"]
+negative_examples = ["QRH25CA", "QRH25CA1R400ZAP", "RGR25R1240P"]
+
+[[declares.matches]]
+id = "qr-set"
+generator = "guideway"
+pattern = '^QR[HLW](?:20|25|30|35|45)(?:CA|HA|CC|HC)[1-4][RT][1-9][0-9]{1,3}(?:Z0|ZA|ZB)(?:SP|UP|H|P)(?:X{1,3}(?:IX|IV|V?I{0,3})|IX|IV|VI{0,3}|III?)?(?:\+(?:ZZ|DD|KK))?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["QRH25CA2R1600ZAPII+DD", "QRW20CC1T160Z0H"]
+negative_examples = ["QRH25CAZAP", "QRH25CA2R400ZAPI"]
+
+[inputs]
+model_code = { choices = ["QRH20CA", "QRH25CA", "QRH25HA", "QRH30CA", "QRH30HA", "QRH35CA", "QRH35HA", "QRH45CA", "QRH45HA", "QRL20CA", "QRL25CA", "QRL25HA", "QRL30CA", "QRL30HA", "QRL35CA", "QRL35HA", "QRL45CA", "QRL45HA", "QRW20CC", "QRW25CC", "QRW25HC", "QRW30CC", "QRW30HC", "QRW35CC", "QRW35HC", "QRW45CC", "QRW45HC"] }
+rail_size = { choices = ["20", "25", "30", "35", "45"] }
+length_mm = { min = 100, max = 4000 }
+block_count = { min = 1, max = 4 }
+
+[guarantee]
+not_guaranteed = [
+  "The rail section and the block channel are the RG rail's, measured from the p.166 drawing and scaled, not printed; rollers, retainers and return paths are not modeled",
+  "The side step of the blocks (left side only, at T), the chamfers, the two shallow top grooves and the flange chamfer of QRW are measured from the size 35 end views on pp.199-201 and scaled with W and H; they and the grooves of the rail base are never dimension-checked",
+  "The thread depth and pocket diameter of the two center-row holes of QRW blocks are not printed: depth 2.7, 3.9, 4.1, 5.7 and 6.4 mm (sizes 20 to 45), the smaller of two scalings of the p.201 view (by H and by H2), and pocket 1.4 M; use the shorter screw and check it on the real block; neither value is dimension-checked. Thread helices and drill points are not modeled",
+  "End caps, the split of the overall length into body, caps and dust protection, seal outlines, grease fitting shape and diameter, lube ports and relief diameter are appearance, approximate. The end seals and scrapers inside the standard length are not separate bodies",
+  "QR25C standard length: the dimension table (p.199) prints 97.9 mm, the dust protection table (p.195) 97.7 mm for SS; 97.9 is used",
+  "The E2 self-lubricant module, the reinforced cap RC, rail bolt caps and special E blocks and rails are not modeled",
+  "The running gap between blocks (G + 5 mm) and the block position on the rail are not catalog dimensions",
+  "Rail lengths other than 2E + (n - 1)P with two or more holes, rails under 100 mm or over 4000 mm and more than 4 blocks per rail are refused. A rail on its own is an RGR code (hiwin.rg.guideway)",
+  "Preload and accuracy are recorded in the code only; masses are declared gaps",
+]

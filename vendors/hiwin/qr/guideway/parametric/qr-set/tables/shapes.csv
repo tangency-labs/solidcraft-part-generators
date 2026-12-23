@@ -1,0 +1,4 @@
+family,inset_w,chamfer_w,corner_w,groove_u0,groove_u1,groove_u2,groove_u3,groove_h,wing_w,source,page,status
+QRH,0.0071,0.014,0.022,0.252,0.246,0.105,0.099,0.0078,0,S199,199,measured
+QRL,0.0071,0.014,0.022,0.252,0.246,0.105,0.099,0.009,0,S200,200,measured
+QRW,0.005,0,0.015,0.29,0.286,0.129,0.125,0.0083,0.125,S201,201,measured

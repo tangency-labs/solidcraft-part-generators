@@ -1,0 +1,19 @@
+format = "solidcraft-generator/2"
+id = "l-cap"
+name = "MISUMI L-shaped press-in extrusion end cap (404020)"
+license = "CC0-1.0"
+model = "l-cap.sc"
+
+[parameters]
+family = { type = "choice", values = ["HFC5"] }
+leg = { type = "choice", values = ["404020"] }
+color = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
+
+[[template]]
+pattern = '{family}\-{leg}[\-{color}]'
+
+[rows."HFC5-404020"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"

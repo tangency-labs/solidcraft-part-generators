@@ -1,0 +1,237 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "1f122731ff1d4f8233f00df11010be4a105e29e0"
+sources_hash = "sha256:6b61c8582682e5ec36de3b7226ef75b3c3623db2dd90ecebd3622c02024ef6ac"
+method = "Read the rendered pp.822-823 (cited PDF, pinned sha256 matches) without the writer's notes: every table cell, the drawing letters with their datum and side, the holes, the set contents and the refused codes. Corrected the relief arc position on all three stop plates (it moved with S too: X is the same dimension). Rows marked measured or approximate were only checked to be declared, not remeasured. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.822 table: Q8 J 35, above h 30; p.823 prints the same. The drawings show the shoulder just below the shaft. Printed value kept."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "p.822 stop plate only view: X runs from the shaft bore to the nearest point of the R10 arc."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "The MTWZ table's own Bearing Type column names the bearing per Q, so it is not borrowed."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 28
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "p.823 names the same four bearings as p.822, size by size; V and U are their outside diameter and width."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "p.822 S view: 33 wide, 1 above the base, top B-1, R10, two 6.5 holes with 10.5 x 6.5 counterbores 20 apart and 9 up, slit 2; lever left, tapped M6 and arc right, seen from the counterbore face."
+
+[[row]]
+id = 37
+verdict = "corrected"
+note = "p.822 CP view: the 5 runs from the shaft bore E to the arc; the data had it as the arc's depth from the side face. Corrected, with every other value agreeing."
+
+[[row]]
+id = 38
+verdict = "corrected"
+note = "p.822 LP view: the 8 runs from the shaft bore E to the arc, as on CP; corrected. 52 wide, 87.5 high, R15, 23 and 30 above the shaft agree. The LP holes 30 below the shaft need h 40 (Q12, Q15); p.823 lists no large indicator for Q 8 and 10."
+
+[[row]]
+id = 39
+verdict = "agree"
+note = "Read against pp.822-823; matches."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "measured or approximate value, declared in not_guaranteed; not remeasured."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "measured or approximate value, declared in not_guaranteed; not remeasured."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "measured or approximate value, declared in not_guaranteed; not remeasured."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "measured or approximate value, declared in not_guaranteed; not remeasured."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "measured or approximate value, declared in not_guaranteed; not remeasured."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "measured or approximate value, declared in not_guaranteed; not remeasured."
+
+[[row]]
+id = 46
+verdict = "agree"
+note = "measured or approximate value, declared in not_guaranteed; not remeasured."

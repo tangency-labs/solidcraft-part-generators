@@ -1,0 +1,90 @@
+format = "solidcraft-generator/2"
+id = "cap"
+name = "MISUMI press-in extrusion end caps"
+license = "CC0-1.0"
+model = "cap.sc"
+
+[parameters]
+family = { type = "choice", values = ["HFC5", "HFCR5"] }
+angled = { type = "choice", values = ["HFC30A5", "HFC45A5", "HFC60A5"] }
+number = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9]" }
+joined = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9]" }
+color = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
+
+[[template]]
+pattern = '{family}\-{number}[\-{color}]'
+
+[[template]]
+pattern = '{angled}[\-{color}]'
+
+[[template]]
+pattern = '{angled}{joined}'
+
+[[template]]
+pattern = '{family}{joined}[\-{color}]'
+
+[rows."HFC5-2020"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"
+
+[rows."HFC5-2040"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"
+
+[rows."HFC5-2060"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"
+
+[rows."HFC5-4040"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"
+
+[rows."HFC5-4060"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"
+
+[rows."HFC5-2525"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"
+
+[rows."HFC5-2550"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"
+
+[rows."HFC30A5"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"
+
+[rows."HFC45A5"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"
+
+[rows."HFC60A5"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"
+
+[rows."HFCR5-2020"]
+source = "S1"
+page = "2019 US p.2721"
+status = "needs_review"
+note = "Printed outline, thickness and corner radius; pins are appearance, approximate"

@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+boss_height,0.5,"height of the raised end face d above the shoulder; on the bearing side only, inside B",S1,1062,labelled
+slots,4,"number of slots, 90 degrees apart, halfway between the vertical and the horizontal center line",S1,1062,measured
+screw_angle,110,"degrees from the first set screw to each of the two others in the nuts with three; measured from the drawing, not a printed dimension",S1,1062,measured
+screw_angle_two,180,"degrees between the set screws in the nuts with two; the page does not draw these nuts, so this is a choice",S1,1062,approximate

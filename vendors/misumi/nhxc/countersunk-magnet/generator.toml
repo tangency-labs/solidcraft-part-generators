@@ -1,0 +1,47 @@
+id = "misumi.nhxc.countersunk-magnet"
+name = "MISUMI countersunk neodymium magnets (NHXCC, NHXCS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "NHXCC15-5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Magnet", "Countersunk magnet", "Neodymium magnet", "NHXCC", "NHXCS"]
+keywords = ["magnet", "countersunk magnet", "neodymium", "screw magnet", "door magnet", "lid magnet"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "round-magnet"
+generator  = "round-magnet"
+pattern    = '^(?P<type>NHXCCH|NHXCC)(?P<rest>\d{1,2}-\d(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["NHXCC8-3", "NHXCCH12-4.5"]
+negative_examples = ["NHXCC8", "NHXCS8-3"]
+
+[[declares.matches]]
+id         = "square-magnet"
+generator  = "square-magnet"
+pattern    = '^(?P<type>NHXCSH|NHXCS)(?P<rest>\d{1,2}-\d(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["NHXCS8-3", "NHXCSH20-5.5"]
+negative_examples = ["NHXCS8", "NHXCC8-3"]
+
+[inputs]
+part_type = { choices = ["NHXCC", "NHXCCH", "NHXCS", "NHXCSH"] }
+
+[guarantee]
+not_guaranteed = [
+  "No magnetism: the N and S faces are not marked. The page draws the countersink on the N face; check the pole of the real magnet before fitting a pair.",
+  "The accessory stainless flat head screw is not modeled.",
+  "Sharp edges: the page draws no chamfer or plating radius.",
+  "Tolerances, material, temperature, nickel plating, attraction force and flux density are stated or left out and never checked."
+]

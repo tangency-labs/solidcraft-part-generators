@@ -1,0 +1,405 @@
+# The five size tables of pp.2940 and 2941; both pages are one PDF page. Merged cells are bounded by the painted cell lines.
+
+[[table]]
+csv = "data/slotted.csv"
+source = "S1"
+page = 2940
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '5|6|8'
+key_header = "No."
+region = [50, 470, 580, 540]
+header_y = [527, 532]
+body_y = [470, 518]
+shared_distance = 60
+anchors = ["kg", "Type"]
+merged_columns = ["L", "W", "K", "P", "J", "S", "N", "T", "E", "R", "CR", "D", "mass", "load_n"]
+value_templates = {Z = "{Z_width} x {Z_length}"}
+[table.header_x]
+load_n = [150, 165]
+[table.header_bands]
+"@load_n" = [522, 524]
+"kg" = [522, 524]
+"Type" = [522, 524]
+[table.columns]
+load_n = "Allowable Load"
+L = "L"
+W = "W"
+K = "K"
+P = "P"
+J = "J"
+S = "S"
+N = "N"
+T = "T"
+E = "(E)"
+R = "(R)"
+CR = "CR"
+D = "D"
+mass = "Mass"
+Z = "Z"
+
+[[table]]
+csv = "data/heavy.csv"
+source = "S1"
+page = 2940
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '8-45|6|8'
+key_header = "No."
+region = [50, 240, 580, 300]
+header_y = [290, 295]
+body_y = [240, 280]
+shared_distance = 60
+anchors = ["Type", "Screws"]
+merged_columns = ["L", "W", "P", "S", "C", "C1", "T", "N", "N_countersunk", "mass", "load_n"]
+[table.header_x]
+load_n = [130, 140]
+[table.header_bands]
+"@load_n" = [287, 289]
+"Type" = [285, 287]
+"Screws" = [285, 287]
+"Through" = [285, 287]
+"Countersunk" = [285, 287]
+[table.columns]
+load_n = "Allowable Load"
+L = "L"
+W = "W"
+P = "P"
+S = "S"
+C = "C"
+C1 = "C1"
+T = "T"
+N = "Through"
+N_countersunk = "Countersunk"
+mass = "Weight"
+
+[[table]]
+csv = "data/aluminum.csv"
+source = "S1"
+page = 2941
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '5|6|8'
+key_header = "No."
+region = [605, 505, 1010, 562]
+header_y = [553, 558]
+body_y = [512, 540]
+shared_distance = 60
+anchors = ["Type", "kg", "Screws"]
+merged_columns = ["L", "W", "K", "P", "J", "S", "E", "R", "N", "N_countersunk", "mass", "load_n"]
+[table.header_x]
+load_n = [720, 732]
+[table.header_bands]
+"@load_n" = [546, 548]
+"Type" = [546, 548]
+"kg" = [546, 548]
+"Through" = [546, 548]
+"Countersunk" = [546, 548]
+"Screws" = [549, 551]
+[table.columns]
+load_n = "Allowable Load"
+L = "L"
+W = "W"
+K = "K"
+P = "P"
+J = "J"
+S = "S"
+E = "E"
+R = "R"
+N = "Through"
+N_countersunk = "Countersunk"
+mass = "Mass"
+
+[[table]]
+csv = "data/cast.csv"
+source = "S1"
+page = 2941
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '5-25|8-45|6|8'
+key_header = "No."
+region = [605, 140, 1010, 196]
+header_y = [188, 195]
+body_y = [145, 180]
+shared_distance = 60
+anchors = ["Type", "kg", "Screws"]
+merged_columns = ["W", "J", "S", "D", "d", "h", "mass", "load_n"]
+[table.header_x]
+load_n = [760, 772]
+[table.header_bands]
+"@load_n" = [184, 186]
+"Type" = [184, 186]
+"kg" = [184, 186]
+"Screws" = [184, 186]
+[table.columns]
+load_n = "Allowable Load"
+W = "W"
+J = "J"
+S = "S"
+D = "D"
+d = "d"
+h = "h"
+mass = "Mass (g)"
+
+[[table]]
+csv = "data/mixed.csv"
+source = "S1"
+page = 2941
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '6-5|8-5|845-5|8-6|845-6'
+key_header = "No."
+region = [605, 75, 1010, 137]
+header_y = [129, 135]
+body_y = [78, 120]
+shared_distance = 60
+anchors = ["Type", "kg", "Screws"]
+merged_columns = ["W", "J1", "F1", "D", "d", "h", "J2", "F2", "mass", "load_n"]
+[table.header_x]
+load_n = [740, 752]
+[table.header_bands]
+"@load_n" = [124, 126]
+"Type" = [124, 126]
+"kg" = [124, 126]
+"Screws" = [124, 126]
+[table.columns]
+load_n = "Allowable Load"
+W = "W"
+J1 = "J1"
+F1 = "F1"
+D = "D"
+d = "d"
+h = "h"
+J2 = "J2"
+F2 = "F2"
+mass = "Mass (g)"
+
+[[unchecked]]
+csv = "data/slotted.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/slotted.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/slotted.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/slotted.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/heavy.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/heavy.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/heavy.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/heavy.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/aluminum.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/aluminum.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/aluminum.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/aluminum.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/cast.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/cast.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/cast.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/cast.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/mixed.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/mixed.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/mixed.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/mixed.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "words of the type tables, compared by eye; tests/test_misumi_hinge.py holds them"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "words of the type tables, compared by eye; tests/test_misumi_hinge.py holds them"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hand"
+reason = "words of the type tables, compared by eye; tests/test_misumi_hinge.py holds them"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "words of the type tables, compared by eye; tests/test_misumi_hinge.py holds them"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "finish"
+reason = "words of the type tables, compared by eye; tests/test_misumi_hinge.py holds them"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "bushings"
+reason = "words of the type tables, compared by eye; tests/test_misumi_hinge.py holds them"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sets"
+reason = "words of the type tables, compared by eye; tests/test_misumi_hinge.py holds them"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "a label in the drawings, not a table cell; tests/test_misumi_hinge.py holds the values"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "a label in the drawings, not a table cell; tests/test_misumi_hinge.py holds the values"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "a label in the drawings, not a table cell; tests/test_misumi_hinge.py holds the values"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/readings.csv"
+column = "key"
+reason = "measured from the drawings, not a printed value; the test derives every drawn size from it"
+
+[[unchecked]]
+csv = "data/readings.csv"
+column = "figure"
+reason = "measured from the drawings, not a printed value; the test derives every drawn size from it"
+
+[[unchecked]]
+csv = "data/readings.csv"
+column = "name"
+reason = "measured from the drawings, not a printed value; the test derives every drawn size from it"
+
+[[unchecked]]
+csv = "data/readings.csv"
+column = "kind"
+reason = "measured from the drawings, not a printed value; the test derives every drawn size from it"
+
+[[unchecked]]
+csv = "data/readings.csv"
+column = "points"
+reason = "measured from the drawings, not a printed value; the test derives every drawn size from it"
+
+[[unchecked]]
+csv = "data/readings.csv"
+column = "scaled_by"
+reason = "measured from the drawings, not a printed value; the test derives every drawn size from it"
+
+[[unchecked]]
+csv = "data/readings.csv"
+column = "meaning"
+reason = "measured from the drawings, not a printed value; the test derives every drawn size from it"
+
+[[unchecked]]
+csv = "data/readings.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/readings.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/readings.csv"
+column = "status"
+reason = "citation"

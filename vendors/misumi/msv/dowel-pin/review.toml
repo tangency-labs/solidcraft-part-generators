@@ -1,0 +1,27 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "e1f12171042a10e241de2a9c4c8504d758c9575d"
+sources_hash = "sha256:08c6644932e798bc9d725d969050b657049e739b3de27f16060cd094e3d1a235"
+method = "Read the public 2019 US PDF of pp.2450-2451 (sha256 as sources.toml) before the writer's notes: tables and drawings rendered, figure lines read from the page vectors; every data row compared."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All size rows, merged l1, l2, M x P, l and limit cells and every listed length match the two pages. MSTPCS6-10 stays out: its cell prints 8 without an asterisk and the footnote gives 6 for D 6 at L 10."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "15 degrees sits at the l1 (right) end; R0.1~0.2 and the tap are at the left end; the MTT L extension line stands where the crown starts and D is at the small end."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "The l2 (tapped, left) end is drawn at 32.0 degrees on MST and 26.6 on THS, the 15 degree end at 14.0. The drawn slope times l2 is smaller than scaling the drawn height against D."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Usual coarse-thread drills; not printed, listed as appearance."

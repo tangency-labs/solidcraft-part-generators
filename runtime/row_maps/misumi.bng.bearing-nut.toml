@@ -1,0 +1,31 @@
+# A row is the coarse thread M<key>. hole_d is the thread of the set screw.
+[[rows]]
+designs = ["hexagon-nut"]
+match = 'M(?P<n>\d+)'
+data = "hexagon.csv"
+key = "{key}"
+find = "{n}"
+[rows.values]
+thread_d = "key"
+collar_d = "D"
+flats = "F"
+width = "B"
+hex_w = "b"
+chamfer = "C"
+hole_d = 'thread(M1)'
+
+[[rows]]
+designs = ["square-nut"]
+match = 'M(?P<n>\d+)'
+data = "square.csv"
+key = "{key}"
+find = "{n}"
+[rows.values]
+thread_d = "key"
+corner_d = "D"
+collar_d = "d"
+flats = "F"
+width = "B"
+hole_c = "C"
+collar_h = "S"
+hole_d = 'thread(m)'

@@ -1,0 +1,159 @@
+format = "solidcraft-generator/2"
+id = "bushing-block"
+name = "MISUMI wide linear bushing blocks"
+license = "CC0-1.0"
+model = "bushing-block.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LHBBW", "LHBBWF", "SLHBBW", "SLHBBWF", "LHBBS", "LHBBL"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+grease = { type = "choice", values = ["L", "G", "H"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+clamp_type = { type = "choice", values = ["LHSSC", "LHSLC", "LHSSWC", "LHSLWC"] }
+
+[[template]]    # clamp-lever blocks: refused as not modeled
+pattern = '{clamp_type}{joined}'
+
+[[template]]
+pattern = '{part_type}{size_code}[{grease}]'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when there is one
+pattern = '{part_type}{joined}'
+
+[rows."double-6"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-8"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-10"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-12"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-13"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-16"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-20"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-25"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-30"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-35"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-40"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."double-50"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."medium-16"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."medium-20"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."medium-25"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."medium-30"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting in the middle"
+
+[rows."long-10"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting P from the middle holes"
+
+[rows."long-12"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting P from the middle holes"
+
+[rows."long-13"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting P from the middle holes"
+
+[rows."long-16"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting P from the middle holes"
+
+[rows."long-20"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting P from the middle holes"
+
+[rows."long-25"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting P from the middle holes"
+
+[rows."long-30"]
+source = "S1"
+page = "2019 US p.400"
+status = "needs_review"
+note = "Printed block and hole sizes; bushings D and L from p.375; grease fitting P from the middle holes"

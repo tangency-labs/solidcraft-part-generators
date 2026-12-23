@@ -1,0 +1,8 @@
+BNFB802S	BNFB802S: H is missing; 802S is listed with H 18, 20, 23, 25, for example BNFB802S-18 (2019 US catalog p.810)
+BNFB802S-19	BNFB802S-19: H 19 is not listed for 802S; listed: 18, 20, 23, 25 (2019 US catalog p.810)
+BNFB802S-H20	BNFB802S-H20: did you mean BNFB802S-20?
+BNFA801X-25	BNFA801X-25: H 25 is not listed for 801X; listed: 10, 20 (2019 US catalog p.810)
+BNFM1204S-20	BNFM1204S-20: H 20 is not listed for 1204S; listed: 23, 25, 28, 30, 35, 40 (2019 US catalog p.810)
+BNFR3210R-35	BNFR3210R-35: H 35 is not listed for 3210R; listed: 40, 45, 55 (2019 US catalog p.810)
+BNFB2505C-28	BNFB2505C-28: size 2505C is not modeled, the page prints no L and no l3 for it (2019 US catalog p.810)
+BNFB803S-18	BNFB803S-18: size 803S is not listed (2019 US catalog p.810)

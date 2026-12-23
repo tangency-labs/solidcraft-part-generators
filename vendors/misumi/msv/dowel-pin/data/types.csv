@@ -1,0 +1,12 @@
+key,design,material,hardness,tol_class,air_vent,source,page,status
+MSV,straight-pin,52100 bearing steel,58 HRC min.,+0.002/0,no,S1,2450,published
+MSVC,straight-pin,440C stainless steel,58 HRC min.,+0.002/0,no,S1,2450,published
+MSTP,radius-tapped-pin,52100 bearing steel,58 HRC min.,+0.010/+0.005,yes,S1,2450,published
+MSTPC,radius-tapped-pin,440C stainless steel,58 HRC min.,+0.010/+0.005,yes,S1,2450,published
+MSTPCS,radius-tapped-pin,304 stainless steel,none printed,+0.010/+0.005,yes,S1,2450,published
+MST,tapped-pin,52100 bearing steel,45-50 HRC min.,p6,yes,S1,2451,published
+MSTM,tapped-pin,52100 bearing steel,45-50 HRC min.,m6,yes,S1,2451,published
+MSTMS,tapped-pin,440C stainless steel,45-50 HRC min.,m6,yes,S1,2451,published
+THS,hollow-pin,52100 bearing steel,45-50 HRC min.,p6,no,S1,2451,published
+THSS,hollow-pin,440C stainless steel,45-50 HRC min.,p6,no,S1,2451,published
+MTT,taper-pin,W1-9 tool steel,45-50 HRC min.,+0.02/0,no,S1,2451,published

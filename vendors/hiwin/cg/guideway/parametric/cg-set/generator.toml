@@ -1,0 +1,157 @@
+format = "solidcraft-generator/2"
+id = "cg-set"
+name = "HIWIN CG rail with blocks"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "cg-set.sc"
+
+[parameters]
+series = { type = "choice", values = ["CGH", "CGL", "CGW"] }
+ordering_code = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = "{series}{ordering_code}"
+
+[rows."H1SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."H1DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."H2SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."H2DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."H3SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."H3DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."H4SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."H4DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."A1SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."A1DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."A2SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."A2DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."A3SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."A3DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."A4SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."A4DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."C1SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."C1DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."C2SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."C2DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."C3SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."C3DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."C4SS"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"
+
+[rows."C4DD"]
+source = "S145"
+page = "145-149"
+status = "needs_review"
+note = "catalog dimensions; measured section profile and end details are approximate"

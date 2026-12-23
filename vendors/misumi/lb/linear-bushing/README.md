@@ -104,7 +104,10 @@ The overlay is not published.
 pages 392–403, with a source and printed page per type. Long-pilot long types
 and housed bushings remain outside the implemented geometry. Both readers
 recognize these names and refuse them as "valid type, not modeled". This
-recognition does not validate a shaft size or ordering option. Sources cite the
+recognition does not validate a shaft size or ordering option.
+For the compact single and double flanged types of pp.380-381 the refusal names
+`misumi.lhrk.flanged-bushing`, which makes them.
+The wide blocks `LHBBW`, `LHBBWF`, `SLHBBW`, `SLHBBWF`, `LHBBS` and `LHBBL` are not on that list: `misumi.lhbb.bushing-block` reads them. Sources cite the
 original US PDF filenames, including the `_001` suffix where supplied.
 
 `data/flange_single_sizes.csv` inventories the 15 standard single flange

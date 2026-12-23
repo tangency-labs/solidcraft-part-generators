@@ -1,0 +1,128 @@
+# Row names: H square block (QRH, QRL) or W flange block, number of blocks on sets, then SS, ZZ, DD or KK. The rows hold the values of
+# size 20 (printed pp.195, 199-201); the code reader sends them again for the ordered size and family.
+
+[[rows]]
+designs = ["qr-block"]
+match = 'H(?P<dust>SS|ZZ|DD|KK)'
+data = "blocks.csv"
+key = '{model}'
+find = 'QRH20CA'
+[rows.join.length]
+data = 'lengths.csv'
+key = '{model}'
+find = 'QR20C'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+blk_bot = 'H1'
+body_len = 'L1'
+side_t = 'T'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+port_l = 'K2'
+port_h = 'H3'
+nip_len = 'G'
+nip_h = 'H2'
+ss_len = 'length.L'
+blk_len = 'length.L if dust == "SS" else length.L_ZZ if dust == "ZZ" else length.L_DD if dust == "DD" else length.L_KK'
+tap_depth = 'tap_depth'
+mid_depth = 'tap_depth'
+flange_t = 'T'
+pitch_mid = 'C'
+
+[[rows]]
+designs = ["qr-block"]
+match = 'W(?P<dust>SS|ZZ|DD|KK)'
+data = "blocks.csv"
+key = '{model}'
+find = 'QRW20CC'
+[rows.join.length]
+data = 'lengths.csv'
+key = '{model}'
+find = 'QR20C'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+blk_bot = 'H1'
+body_len = 'L1'
+side_t = 'T'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+port_l = 'K2'
+port_h = 'H3'
+nip_len = 'G'
+nip_h = 'H2'
+ss_len = 'length.L'
+blk_len = 'length.L if dust == "SS" else length.L_ZZ if dust == "ZZ" else length.L_DD if dust == "DD" else length.L_KK'
+tap_depth = 'T1'
+flange_t = 'T1'
+pitch_mid = 'C1'
+[rows.unchecked]
+"mid_depth" = "measured per size (center-holes.csv), not printed; tests/test_hiwin_qr.py test_center_thread_depth"
+
+[[rows]]
+designs = ["qr-set"]
+match = 'H\d(?P<dust>SS|ZZ|DD|KK)'
+data = "blocks.csv"
+key = '{model}'
+find = 'QRH20CA'
+[rows.join.length]
+data = 'lengths.csv'
+key = '{model}'
+find = 'QR20C'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+blk_bot = 'H1'
+body_len = 'L1'
+side_t = 'T'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+port_l = 'K2'
+port_h = 'H3'
+nip_len = 'G'
+nip_h = 'H2'
+ss_len = 'length.L'
+blk_len = 'length.L if dust == "SS" else length.L_ZZ if dust == "ZZ" else length.L_DD if dust == "DD" else length.L_KK'
+tap_depth = 'tap_depth'
+mid_depth = 'tap_depth'
+flange_t = 'T'
+pitch_mid = 'C'
+
+[[rows]]
+designs = ["qr-set"]
+match = 'W\d(?P<dust>SS|ZZ|DD|KK)'
+data = "blocks.csv"
+key = '{model}'
+find = 'QRW20CC'
+[rows.join.length]
+data = 'lengths.csv'
+key = '{model}'
+find = 'QR20C'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+blk_bot = 'H1'
+body_len = 'L1'
+side_t = 'T'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+port_l = 'K2'
+port_h = 'H3'
+nip_len = 'G'
+nip_h = 'H2'
+ss_len = 'length.L'
+blk_len = 'length.L if dust == "SS" else length.L_ZZ if dust == "ZZ" else length.L_DD if dust == "DD" else length.L_KK'
+tap_depth = 'T1'
+flange_t = 'T1'
+pitch_mid = 'C1'
+[rows.unchecked]
+"mid_depth" = "measured per size (center-holes.csv), not printed; tests/test_hiwin_qr.py test_center_thread_depth"

@@ -1,0 +1,229 @@
+# Region and columns of the outer ring table on the right page (p.1065). The key is D as printed, with its letter A. L cells are merged,
+# bounded by the painted cell lines.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1065
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}A?'
+key_header = "D"
+region = [648, 370, 865, 700]
+header_y = [664, 690]
+body_y = [372, 664]
+key_x = [648, 664]
+shared_distance = 200
+merged_columns = ["l_min", "l_max"]
+anchors = ["6204ZZ, 6005ZZ, 6906ZZ"]     # the widest bearing cell: keeps the bearings out of the Dh column
+[table.header_bands]
+"6204ZZ, 6005ZZ, 6906ZZ" = [424, 434]
+[table.columns]
+"d" = "d"
+"Dh" = "Dh"
+"l_min" = "L"
+"l_max" = "L"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D"
+reason = "the key without its letter A; pinned in tests/test_misumi_clbs.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "bearings"
+reason = "text, not a dimension; pinned in tests/test_misumi_clbs.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "aluminum"
+reason = "dots, dashes and empty cells, not numbers; pinned cell by cell in tests/test_misumi_clbs.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "black_oxide"
+reason = "dots, dashes and empty cells, not numbers; pinned cell by cell in tests/test_misumi_clbs.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "nickel"
+reason = "dots, dashes and empty cells, not numbers; pinned cell by cell in tests/test_misumi_clbs.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "stainless"
+reason = "dots, dashes and empty cells, not numbers; pinned cell by cell in tests/test_misumi_clbs.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "tolerance_side"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "column"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type table above the drawings, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "l_upper"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "l_lower"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "the name of a drawing label"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "the name of a drawing label"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "key"
+reason = "two rows of p.1065, pinned in tests/test_misumi_clbs.py"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "tolerance_side"
+reason = "two rows of p.1065, pinned in tests/test_misumi_clbs.py"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "l_upper"
+reason = "two rows of p.1065, pinned in tests/test_misumi_clbs.py"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "l_lower"
+reason = "two rows of p.1065, pinned in tests/test_misumi_clbs.py"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "key"
+reason = "the refused row of the size table, compared there"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "reason"
+reason = "why the row is refused"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "near"
+reason = "a row of the size table, compared there"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
