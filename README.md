@@ -112,7 +112,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape](vendors/misumi/gpa/timing-pulley/) | misumi.gpa.timing-pulley | 0.1.4 | Reviewed | 84 | GPA |
 | [MISUMI HBLCR5 three-way corner bracket (HFS5 series)](vendors/misumi/hblcr/corner-bracket/) | misumi.hblcr.corner-bracket | 0.1.2 | Reviewed | 2 | HBLCR5-B, HBLCR5-S |
 | [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.2.2 | Reviewed | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
-| [MISUMI extruded brackets for 8-45 extrusions (HBLTSW8, HBLDSWT8-45, HBLTS845, NBLTD8-45, HBLTD8-45, HBLUD8-45)](vendors/misumi/hblts845/extruded-bracket/) | misumi.hblts845.extruded-bracket | 0.1.0 | Reviewed | 11 | HBLTSW8, HBLTS845, NBLTD8, HBLUD8, HBLTD8, … |
+| [MISUMI extruded brackets for 8-45 extrusions (HBLTSW8, HBLDSWT8-45, HBLTS845, NBLTD8-45, HBLTD8-45, HBLUD8-45)](vendors/misumi/hblts845/extruded-bracket/) | misumi.hblts845.extruded-bracket | 0.1.1 | Reviewed | 11 | HBLTSW8, HBLTS845, NBLTD8, HBLUD8, HBLTD8, … |
 | [MISUMI cast bearing units (HDH, HDF, HDHCP, HDMC and HDTKP)](vendors/misumi/hdh/bearing-unit/) | misumi.hdh.bearing-unit | 0.1.0 | Reviewed | 46 | HDH, HDHCP, HDMC, HDF, HDTKP |
 | [MISUMI screws for aluminum extrusions: HFBCM flat head, HBCBM button head and HCBM truss head screws](vendors/misumi/hfbcm/extrusion-screw/) | misumi.hfbcm.extrusion-screw | 0.1.0 | Reviewed | 92 | HBCBM, SBCB, HFBCM, SHFBS, HFBMB, … |
 | [MISUMI press-in extrusion end caps, 5 series (HFC5, HFC30A5, HFC45A5, HFC60A5, HFCR5)](vendors/misumi/hfc/end-cap/) | misumi.hfc.end-cap | 0.1.0 | Reviewed | 24 | HFC5, HFCR5, HFC30A5, HFC45A5, HFC60A5 |
