@@ -103,31 +103,31 @@ note = "None of these has a printed size."
 
 [[holes]]
 codes = '(MPRA|MPSA)\d+'
-holes = 6
+holes = 5
 source = "S1"
 page = "456"
-note = "housing bore, bushing bore and four counterbored flange holes; retaining ring and lubricant plugs not counted"
+note = "shaft bore and four counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)"
 
 [[holes]]
 codes = 'MPCA(6|8|10|12|13)'
-holes = 4
+holes = 3
 source = "S1"
 page = "456"
-note = "compact flange: housing bore, bushing bore and two counterbored flange holes"
+note = "shaft bore and two counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)"
 
 [[holes]]
 codes = 'MPCA(16|20|25|30)'
-holes = 6
+holes = 5
 source = "S1"
 page = "456"
-note = "compact flange: housing bore, bushing bore and four counterbored flange holes"
+note = "shaft bore and four counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)"
 
 [[holes]]
 codes = 'MPBA\d+'
-holes = 6
+holes = 5
 source = "S1"
 page = "456"
-note = "tall block: housing bore, bushing bore, two counterbored cross holes and two tapped holes in the top"
+note = "shaft bore, two counterbored cross holes and two tapped holes in the top; the bushing seat in the housing is not modeled (housing and bushing are one body)"
 
 [[holes]]
 codes = 'MHCTS(-S)?\d+'
