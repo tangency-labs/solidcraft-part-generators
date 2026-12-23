@@ -70,10 +70,10 @@ note = "housing bearing seat and two base holes, plus the bearing insert: shaft 
 
 [[holes]]
 codes = 'PBR(S|SX)?\d+'
-holes = 7
+holes = 5
 source = "S1"
 page = "1050"
-note = "housing bearing seat and two base holes, plus insert bore and eccentric ring bore, ring set screw hole and ring through hole"
+note = "housing bearing seat, two base holes, insert shaft bore and ring set screw hole; the eccentric ring's own seat bore (ring is one with the inner ring) and its through hole are not modeled"
 
 [[holes]]
 codes = 'HBT\d+'
@@ -84,17 +84,17 @@ note = "diamond flange: bearing seat and two flange holes, plus insert shaft bor
 
 [[holes]]
 codes = 'HBR(S|SX)?\d+'
-holes = 7
+holes = 5
 source = "S1"
 page = "1050"
-note = "diamond flange: bearing seat and two flange holes, plus insert bore and eccentric ring bore, set screw hole and through hole"
+note = "bearing seat, two flange holes, insert shaft bore and ring set screw hole; the eccentric ring's own seat bore (ring is one with the inner ring) and its through hole are not modeled"
 
 [[holes]]
 codes = 'PDR\d+'
-holes = 5
+holes = 4
 source = "S1"
 page = "1051"
-note = "bearing seat, grease fitting hole, insert shaft bore and two set screw holes; the two base holes are slots"
+note = "bearing seat, insert shaft bore and two set screw holes; base holes are slots; the grease nipple port on top is not modeled"
 
 [[holes]]
 codes = 'PDRCP\d+'
@@ -105,7 +105,7 @@ note = "bearing seat, insert shaft bore and two set screw holes; base holes are 
 
 [[holes]]
 codes = 'PDB\d+'
-holes = 7
+holes = 6
 source = "S1"
 page = "1051"
-note = "bearing seat, two tapped holes in the bottom, grease fitting hole, insert shaft bore and two set screw holes"
+note = "bearing seat, two tapped holes in the bottom, insert shaft bore and two set screw holes; the grease nipple port on top is not modeled"

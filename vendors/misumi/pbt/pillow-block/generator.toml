@@ -60,7 +60,7 @@ part_type = { choices = ["PBT", "PBR", "PBRS", "PBRSX", "HBT", "HBR", "HBRS", "H
 
 [guarantee]
 not_guaranteed = [
-  "The cast contour between the printed sizes (appearance, approximate): the housing is built from plain blocks, cylinders and straight ear sides. Ribs, fillets, chamfers, draft, recesses, the seal seats and the grease nipple are left out.",
+  "The cast contour between the printed sizes (appearance, approximate): the housing is built from plain blocks, cylinders and straight ear sides. Ribs, fillets, chamfers, draft, recesses, the seal seats, the grease nipple and the hole it screws into are left out.",
   "Scaled from the drawing, not printed (smallest scaling over the printed lengths of the same figure, rounded down to 0.1 mm): the housing depth above the foot; the housing width of PDR, PDB and PDRCP; the pad width of PDB; the raised housing diameter and the ear width at both ends of HBT, HBR, HBRS and HBRSX.",
   "The housing of PBT, PBR, PBRS and PBRSX above the foot is a half circle around the shaft axis with radius H1 - H, as drawn; its width is not printed.",
   "The bearing (appearance, approximate): one solid of an inner ring of width B and an outer ring without balls, cage, seals or a spherical seat. Its outside diameter (also the housing bore) and the inner ring outside diameter are the printed D plus twice a ring thickness scaled from the drawing, and the outer ring width is scaled from it; the outer ring width is also kept 0.2 mm inside 2 x S.",
