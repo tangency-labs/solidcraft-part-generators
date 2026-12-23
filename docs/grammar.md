@@ -344,6 +344,21 @@ pp.620 and 621 (newest file, January 2020), 608 and 609.
 Refused: more than one alteration, WC (two matched rails), the plated RSELB types, and the carbon steel SELB types, which the newest file of p.620
 no longer prints. The refusal names the stainless steel code with the same dimensions.
 
+## misumi.fws.metal-washer
+
+`{type}-D{D}-V{V}-T{T}[-{alteration}[-{alteration}]]`, for example `FWSSC-D71-V50.0-T10.0`. Source: MISUMI FA catalog 2019 US, pp.2310 and 2311.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | FWS, FWSSC, FWSSB, FWSSM, FWSSR, FWSA, FWSSA, FWSSAB, FWSBB, FWSSS, FWSSSR, FWSUS (standard); FWAS, FWASC, FWASB, FWASM, FWASR, FWSAA, FWASA, FWASS, FWASSR, FWASU (precision) | p.2310 type table |
+| D | 4-20 in 0.5 steps, 21-100 in 1 mm steps; a smaller top for the 316, aluminum and 304 precision types | pp.2310, 2311 |
+| V | 0, 2, 2.6, 3-90 in 0.5 steps; standard grade inside the D/V machining conditions, precision grade under D | pp.2310, 2311 |
+| T | 1-10 in 0.1 steps; 5-10 above D 60; at least 2 for aluminum, 316 stainless and brass | pp.2310, 2311 |
+| alteration | KC, SC, WSC, VKC, DKC, HKC, CC, WCC, CV, WCV, WVE with their printed conditions; two when one is VKC, DKC or HKC | p.2311 |
+
+Refused: any value outside the lists or conditions (with the printed limit), FWSAA above D 60 (the footnote prints it as FWASSA), CC/WCC
+with CV/WCV, VKC with WVE, DKC with HKC, and two shape alterations (not modeled).
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.
