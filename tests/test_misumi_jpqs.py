@@ -305,6 +305,15 @@ class Shape(unittest.TestCase):
                                   ('JPQSTA8-6.00-LAC', 'wrench_q', 2.2), ('JPQSTA8-6.00', 'pilot_d', 4.4)]:
             self.assertTrue(failed(code, Drawn(code, {name: value}).measured()), f'{code} {name}={value}')
 
+    def test_the_m26_thread_is_read_with_its_pitch(self):
+        code = 'SJPQSTA6T-4.00'
+        measurement, edges, threads = Drawn(code).measured()
+        self.assertEqual(threads[0]['designation'], 'M2.6x0.45')
+        for designation in ('M2.6', 'M2.6x0.35', 'M3'):
+            with self.subTest(designation=designation):
+                wrong = (measurement, edges, [dict(threads[0], designation=designation)])
+                self.assertIn('thread size', failed(code, wrong))
+
     def test_one_alteration_is_not_another(self):
         for a, b in [('JPQSTA8-6.00', 'JPQSTA8-6.00-RC'), ('JPQSTA8-6.00', 'JPQSTA8-6.00-LAC'), ('JPQSTD12-8.00', 'JPQSTA12-8.00'),
                      ('FPQSTA10-P7.00-L11-B5', 'FPQSTA10T-P7.00-L11-B5')]:
