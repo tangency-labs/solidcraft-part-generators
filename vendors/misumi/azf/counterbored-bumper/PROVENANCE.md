@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -52,7 +52,7 @@ Data tables (every row cites a source id and page):
 - `data/tolerances.csv`: 31 rows
 - `data/types.csv`: 16 rows
 
-Sources hash: `sha256:61d37c4820a5312cd33e7c2035744d247ee346d1e4e6a2811730adf7544cedc8` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b54dd9a40a5e741fbb451a8c0bc5d2eff82abfa62b68f359c9226a03a40c3681` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -61,7 +61,7 @@ Sources hash: `sha256:61d37c4820a5312cd33e7c2035744d247ee346d1e4e6a2811730adf754
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 35.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (13 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -70,7 +70,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Every dimension is drawn at its printed nominal value. The printed tolerances (bumpers: D, V, H, G and L; collars: D and H) are stated by the check and are not modeled; the page prints none for d, T, L and h of a collar.
 - All edges are sharp, as both drawings show them. The page prints no chamfer, radius or edge break, so an edge break on the real part is not shown.
-- The page does not state that G must be larger than V; the counterbore is drawn wider than the hole, so a code with G equal to or smaller than V is refused.
+- The page prints no inequality between G and V. It names the part counterbored, draws G wider than V and ends H on the floor of the counterbore, which exists only then, so a code with G equal to or smaller than V is refused.
 - Material, hardness (Shore A), color, surface treatment and surface roughness are stated as printed or left out and are never checked. Hardness is part of the type and does not change the shape. The bumper is a rigid solid here: no compression under load.
 - The catalog prints no weight or density on these pages, so there is no mass check.
 - Which collar fits which bumper is not checked: the page only says that a collar is selectable to match the counterbored hole.
@@ -82,7 +82,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.azf.counterbored-bumper",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:61d37c4820a5312cd33e7c2035744d247ee346d1e4e6a2811730adf7544cedc8"
+  "sources_hash": "sha256:b54dd9a40a5e741fbb451a8c0bc5d2eff82abfa62b68f359c9226a03a40c3681"
 }
 ```
 
