@@ -9,16 +9,18 @@ the part by itself (`inspect.holes`), whatever feature made them. So the second 
     holes = 4
     source = "S1"
     page = "2820"
-    note = "two screw holes in each leg; the 14 mm access bores over them are the same holes"
+    note = "two counterbored screw holes in each leg"
 
 What counts as one hole:
 - one axis line through one wall: a stepped or countersunk hole is one, a tapped hole is one, a shaft bore is one;
-- a bore that crosses a cavity counts once for each wall it is cut into, except where it only clears the way to another hole;
+- a bore that crosses open space counts once for each wall it is cut into: a clamp screw hole across a slit is two, and so is a screw hole
+  with an access bore in a wall further out. Bores on one axis that meet end to end (a counterbore on its hole) are one;
+- an access opening that leaves through a slanted face or an edge and has no closed wall of its own is no hole;
 - slots, hexagon sockets and keyways are not holes;
 - holes of parts that are not modeled (loose screws, nuts) are not counted.
 A part without holes has `holes = 0`. Where the page cannot be counted, `uncounted = "why, in one line"` stands in place of `holes`;
 the check then says "never checked" with that reason.
-A generator without counts is named in tools/holes-exempt.toml; that list only gets shorter."""
+A generator from before this rule is named in tools/holes-exempt.toml; that list only gets shorter (tests/test_holes.py has its limit)."""
 import re
 import tomllib
 from pathlib import Path
@@ -43,7 +45,7 @@ def rows_for(rows, code):
 def problems(gen, exempt=None):
     """What is wrong with the generator's counts; an empty list when they are complete or the generator is exempt."""
     if exempt is None:
-        exempt = tomllib.loads(EXEMPT.read_text())["exempt"]
+        exempt = tomllib.loads(EXEMPT.read_text())["exempt"] if EXEMPT.is_file() else []
     rows = table(gen.dir)
     if not rows:
         return [] if gen.id in exempt else ["review.toml has no [[holes]]: the second reader counts the holes on the page (runtime/holes.py says how)"]
@@ -72,7 +74,7 @@ def problems(gen, exempt=None):
 
 def add_row(result, gen, code, host, out_dir, measure=run_measure):
     """Append the comparison to a spec check's rows. Nothing happens for a generator without counts."""
-    rows = table(gen.dir)
+    rows = table(gen.dir) if hasattr(gen, "dir") else []      # tests use bare stand-ins without a folder
     if not rows or not hasattr(result, "rows"):
         return result
     hits = rows_for(rows, code)
