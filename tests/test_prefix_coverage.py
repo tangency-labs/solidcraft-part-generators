@@ -52,6 +52,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.sfj.shaft':
         # The same: Economy codes and the types of data/unmodelled.csv are read only to be refused.
         return prefixes - {'C', 'E'} - set(generator.module('shaft').UNMODELLED)
+    if generator.id == 'misumi.unka.universal-joint':
+        # The rubber covers are read only so that they reach their refusal: only their outside diameter is printed.
+        return prefixes - {'CSC'}
     return prefixes
 
 

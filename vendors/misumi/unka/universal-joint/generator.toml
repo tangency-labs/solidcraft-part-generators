@@ -1,0 +1,40 @@
+id = "misumi.unka.universal-joint"
+name = "MISUMI universal joints, single and double (UNKA, UNKW)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "UNKA16"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Universal joint", "Double universal joint", "Cardan joint", "UNKA", "UNKW"]
+keywords = ["universal joint", "cardan", "u-joint", "shaft joint", "coupling", "keyway"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "universal-joint"
+generator  = "universal-joint"
+pattern    = '^(?P<type>UNKA|UNKW)(?P<d>10|12|14|16|20)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{d}" }
+examples          = ["UNKA10", "UNKA16", "UNKW12", "UNKW20"]
+negative_examples = ["UNKA", "UNKW15", "CSC12", "UNK10", "CPN10"]
+
+[inputs]
+part_type = { choices = ["UNKA", "UNKW"] }
+
+[guarantee]
+not_guaranteed = [
+  "The joint is drawn straight (0 degrees); it does not articulate.",
+  "Yokes, cross pins and the body between the two joints have no printed size: they are simple shapes inside the diameter D (appearance, approximate).",
+  "The strong set pins, snap pins and set screws, the grooves and chamfers of the hubs and any hole through the middle body are not modeled.",
+  "Tap drill sizes of the set screw holes are ISO coarse, not printed.",
+  "The keyway floor is t above the corner where a keyway wall meets the bore, where p.1130 ends its extension lines. Under the JIS B1301 convention (t above the bore itself) it would be up to 0.3 mm deeper; check the key fit.",
+  "The rubber covers CSC are not made: only their outside diameter is printed.",
+  "Tolerances (H7, JS9, m6), surface treatment and material are not geometry: nominal values are drawn, material is never checked."
+]
