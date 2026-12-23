@@ -11,6 +11,10 @@ plain_grease = { type = "choice", values = ["L", "G", "H"] }
 size = { type = "int", min = 3, max = 50 }
 grease = { type = "text", min = 1, max = 1, escape = "[LGH]" }
 grease_code = { type = "choice", values = ["L", "G", "H"] }
+# The C- (Economy) names of this series' own types; read only to be refused. A list holds at most 256 values.
+c_type = { type = "choice", values = ["C-LMU", "C-LMUW", "C-LHBB", "C-LHBBC", "C-LHBBD", "C-LHBBF", "C-LHBBLN", "C-LHBBN", "C-LHBBWC", "C-LHBBWN", "C-LHBLC", "C-LHBLWC", "C-LHCK", "C-LHCKM", "C-LHCKW", "C-LHCKWM", "C-LHFC", "C-LHFC-N", "C-LHFCD", "C-LHFCF", "C-LHFCM", "C-LHFCMF", "C-LHFCR", "C-LHFCW", "C-LHFCW-N", "C-LHFCWF", "C-LHFCWM", "C-LHFCWMF", "C-LHFCWR", "C-LHFR-N", "C-LHFRD", "C-LHFRDM", "C-LHFRF", "C-LHFRM", "C-LHFRR", "C-LHFRW", "C-LHFRW-N", "C-LHFRWF", "C-LHFRWM", "C-LHFRWR", "C-LHFS", "C-LHFS-N", "C-LHFSD", "C-LHFSDM", "C-LHFSF", "C-LHFSM", "C-LHFSMF", "C-LHFSR", "C-LHFSW", "C-LHFSW-N", "C-LHFSWF", "C-LHFSWM", "C-LHFSWMF", "C-LHFSWR", "C-LHGS", "C-LHGW", "C-LHICD", "C-LHICK", "C-LHICKW", "C-LHICW", "C-LHICWF", "C-LHICWM", "C-LHICWMF", "C-LHIFC", "C-LHIFCF", "C-LHIFCM", "C-LHIFCMF", "C-LHIFR", "C-LHIFRF", "C-LHIFRM", "C-LHIFRMF", "C-LHIFS", "C-LHIFSF", "C-LHIFSM", "C-LHIFSMF", "C-LHIRD", "C-LHIRK", "C-LHIRKW", "C-LHIRW", "C-LHIRWF", "C-LHIRWM", "C-LHIRWMF", "C-LHISD", "C-LHISK", "C-LHISKW", "C-LHISW", "C-LHISWF", "C-LHISWM", "C-LHISWMF", "C-LHITC", "C-LHITR", "C-LHITS", "C-LHKCL", "C-LHKCNL", "C-LHKICL", "C-LHKICNL", "C-LHKIRL", "C-LHKIRLF", "C-LHKIRNL", "C-LHKIRNLF", "C-LHKISL", "C-LHKISLF", "C-LHKISNL", "C-LHKISNLF", "C-LHKMCL", "C-LHKMCNL", "C-LHKMRL", "C-LHKMRLF", "C-LHKMRNL", "C-LHKMRNLF", "C-LHKMSL", "C-LHKMSLF", "C-LHKMSNL", "C-LHKMSNLF", "C-LHKRL", "C-LHKRLF", "C-LHKRNL", "C-LHKRNLF", "C-LHKSL", "C-LHKSLF", "C-LHKSNL", "C-LHKSNLF", "C-LHMCD", "C-LHMCKW", "C-LHMCW", "C-LHMCWF", "C-LHMCWM", "C-LHMCWMF", "C-LHMRD", "C-LHMRKW", "C-LHMRW", "C-LHMRWF", "C-LHMRWM", "C-LHMRWMF", "C-LHMSD", "C-LHMSKW", "C-LHMSW", "C-LHMSWF", "C-LHMSWM", "C-LHMSWMF", "C-LHQCW", "C-LHQRW", "C-LHRC", "C-LHRCM", "C-LHRCW", "C-LHRCWM", "C-LHRK", "C-LHRKM", "C-LHRKW", "C-LHRKWM", "C-LHRLC", "C-LHRLCM", "C-LHRLCW", "C-LHRLCWM", "C-LHSK", "C-LHSKM", "C-LHSKW", "C-LHSKWM", "C-LHSLC", "C-LHSLWC", "C-LHSS", "C-LHSSC", "C-LHSSD", "C-LHSSF", "C-LHSSK", "C-LHSSKW", "C-LHSSL", "C-LHSSLN", "C-LHSSN", "C-LHSSS", "C-LHSSW", "C-LHSSWC", "C-LHSSWF", "C-LHSSWN", "C-LHTC", "C-LHTCF", "C-LHTR", "C-LHTRF", "C-LHTS", "C-LHTSF", "C-LHZC", "C-LHZCW", "C-LHZR", "C-LHZRW", "C-LHZS", "C-LHZSW", "C-LMU-N", "C-LMUD", "C-LMUDM", "C-LMUF", "C-LMUF-N", "C-LMUM", "C-LMUMF", "C-LMUR", "C-LMUW-N", "C-LMUWF", "C-LMUWM", "C-LMUWMF", "C-LMUWR", "C-SLHBB"] }
+c_more = { type = "choice", values = ["C-SLHBBF", "C-SLHFC", "C-SLHFCS", "C-SLHFCW", "C-SLHFCWS", "C-SLHFRS", "C-SLHFRW", "C-SLHFRWS", "C-SLHFS", "C-SLHFSS", "C-SLHFSW", "C-SLHFSWS", "C-SLHICW", "C-SLHICWS", "C-SLHIFC", "C-SLHIFCS", "C-SLHIFR", "C-SLHIFRS", "C-SLHIFS", "C-SLHIFSS", "C-SLHIRW", "C-SLHIRWS", "C-SLHISW", "C-SLHISWS", "C-SLHKIRLFS", "C-SLHKISLFS", "C-SLHKMRLFS", "C-SLHKMSLFS", "C-SLHKRLFS", "C-SLHKSLFS", "C-SLHMCW", "C-SLHMCWS", "C-SLHMRW", "C-SLHMRWS", "C-SLHMSW", "C-SLHMSWS", "C-SLHSS", "C-SLHSSF", "C-SLHSSW", "C-SLHSSWF", "C-SLMU", "C-SLMUS", "C-SLMUW", "C-SLMUWS", "C-LB", "C-LBF", "C-LBFC", "C-LBFCM", "C-LBFM", "C-LBFP", "C-LBFPM", "C-LBFZ", "C-LBH", "C-LBHC", "C-LBHCM", "C-LBHM", "C-LBHP", "C-LBHPM", "C-LBHS", "C-LBHZ", "C-LBK", "C-LBKC", "C-LBKCM", "C-LBKM", "C-LBKP", "C-LBKPM", "C-LBKZ"] }
+c_rest = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9-]" }
 [[template]]
 pattern = '{part_type}{size}[{grease_code}]'
 
@@ -22,7 +26,9 @@ pattern = '{plain_type}{size}{plain_grease}'
 [[template]]
 pattern = 'E\-{economy}'
 [[template]]
-pattern = 'C\-{economy}'
+pattern = '{c_type}[{c_rest}]'
+[[template]]
+pattern = '{c_more}[{c_rest}]'
 
 [rows."single3"]
 source = "S1"

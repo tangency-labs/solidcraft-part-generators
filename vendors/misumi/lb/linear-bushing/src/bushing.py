@@ -1,4 +1,5 @@
 """Independent catalog code reader; never reads design tables."""
+import tomllib
 import csv
 import re
 from pathlib import Path
@@ -28,9 +29,13 @@ class Bushing:
         if self.design_name == 'compact':
             return COMPACT_SIZES[self.size]
         return (SHORT_SIZES if self.design_name == 'short' else SIZES)[self.size]
+# The C- (Economy) names of this series' own types, listed once in the design that reads them.
+_C_FIELDS = tomllib.loads((Path(__file__).resolve().parent.parent / 'parametric/straight/generator.toml').read_text())['parameters']
+C_TYPES = tuple(v for key in ('c_type', 'c_more') for v in _C_FIELDS[key]['values'])
+
 def parse(code, **opts):
     code = code.strip().upper()
-    if code.startswith(('E-', 'C-')):
+    if code.startswith('E-') or code.startswith(C_TYPES):
         raise ValueError('not sold on MISUMI US (2019 US catalog)')
     # Split syntax from the cited type/size inventory. Adding a catalog type
     # must not require a second, independently maintained regex alternative.
