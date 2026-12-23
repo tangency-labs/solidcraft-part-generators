@@ -130,6 +130,20 @@ class Model:
                 xs.update((0, data))
         return sorted({round(v, 6) for v in xs}), sorted({0} | {round(v, 6) for v in rs})
 
+    def middle(self, r, start, stop, xs):
+        """The x of the middle of a cylinder wall's area: a flat takes part of the way round."""
+        turns = [2 * math.pi * (k + .5) / 3600 for k in range(3600)]
+        area = moment = 0
+        for a, b in zip(xs, xs[1:]):
+            if a < start or b > stop:
+                continue
+            x = (a + b) / 2
+            share = sum(self.inside(x, (r - E) * math.cos(t), (r - E) * math.sin(t)) != self.inside(x, (r + E) * math.cos(t), (r + E) * math.sin(t))
+                        for t in turns)
+            area += share * (b - a)
+            moment += share * (b - a) * x
+        return moment / area
+
     def reply(self):
         """(measurement, faces, edges) as SolidCraft would answer, for the faces the check reads."""
         xs, rs = self.stations()
@@ -144,8 +158,8 @@ class Model:
                     runs[-1][1] = b
                 elif differs:
                     runs.append([a, b])
-            faces += [{'cylinder': {'axis': [1, 0, 0], 'radius': r}, 'centroid': [(a + b) / 2, 0, 0]} for a, b in runs]
-        radii = [(a + b) / 2 for a, b in zip(rs, rs[1:])] + [r - 5 * E for r in rs[1:]] + [E]
+            faces += [{'cylinder': {'axis': [1, 0, 0], 'radius': r}, 'centroid': [self.middle(r, a, b, xs), 0, 0]} for a, b in runs]
+        radii = [(a + b) / 2 for a, b in zip(rs, rs[1:])] + [r - 5 * E for r in rs[1:]]    # none on the axis: a ball tip is no face
         for x in xs:
             for side in (-1, 1):
                 if any(self.inside(x - side * E / 2, r * math.cos(t), r * math.sin(t)) and not self.inside(x + side * E / 2, r * math.cos(t), r * math.sin(t))
@@ -267,6 +281,17 @@ class Geometry(unittest.TestCase):
                      for f in faces]
             edges = [{k: turn(p) for k, p in e.items()} for e in edges]
             self.assertNotEqual(failures(part, (measurement, faces, edges)), [], code)
+
+    def test_a_ball_nose_has_no_face_and_the_flats_move_the_middle_of_the_pin(self):
+        # both as SolidCraft measured them: a round tip is no plane face, and a face's centroid is that of its area
+        part = built('PJLR10-5').reply()
+        self.assertNotIn(0, [f['centroid'][0] for f in part[1] if f.get('plane_normal', [0])[0] == -1])
+        self.assertEqual(failures(GEN.parse('PJLR10-5'), part), [])
+        flat_ended = (part[0], part[1] + [{'plane_normal': [-1, 0, 0], 'centroid': [0, 0, 0]}], part[2])
+        self.assertIn('flat faces across the pin nose (it is a ball end)', failures(GEN.parse('PJLR10-5'), flat_ended))
+        for code, middle in (('PJLTP12-15', 8.3089), ('PJLTP16-15', 8.1026), ('PJHTP20-30', 16.0731)):
+            family = GEN.parse(code)
+            self.assertAlmostEqual(checker.middle_of(family, 'd pin, out by S', 0, family.values['stroke']), middle, delta=.003)
 
     def test_the_check_fails_for_swapped_letters(self):
         for code, a, b in (('JJPPN4-3.5', 'm', 'l2'), ('JJPPN4-3.5', 'l1', 'l'), ('JJPPN4-3.5', 'tip_d', 'boss_d'), ('PJLTP16-20', 'l', 'l1'),

@@ -1,7 +1,7 @@
 """Spec check of an inserted spring pin or plunger against the values of 2019 US p.1760-1761.
 
 The part lies along X with the pin fully out: pin nose at x = 0, body on +X. Every surface is expected at its own place and side: plane
-faces across the axis by position and the side they face, coaxial cylinders by diameter and the middle of their length, flats and hexagon
+faces across the axis by position and the side they face, coaxial cylinders by diameter and the middle of their area, flats and hexagon
 faces by their distance from the axis, whether they face away from it, and position along it. Springs are not drawn. A size the page does
 not print (scaled or appearance) is never compared: a surface that has one is found by its place or type, and the size is a GAP row.
 """
@@ -15,7 +15,9 @@ TOL = .005
 def expected(part):
     """(cylinders [(name, diameter, from, to)], planes [(name, x, side)], flats [(name, distance, outward, faces, middle x)])."""
     v, end = part.values, part.overall
-    cylinders, planes, flats = [], [("pin nose at the near end", 0, -1), ("far end", end, 1)], []
+    cylinders, planes, flats = [], [("far end", end, 1)], []
+    if part.family != "pjr":        # a ball end meets the axis in a point, not in a face
+        planes.insert(0, ("pin nose at the near end", 0, -1))
     if part.family == "jjppn":
         head, collar = v["m"] + v["b"], v["m"] + v["b"] + v["l1"]
         sleeve = collar + v["t"]
@@ -62,6 +64,16 @@ def nearest(values, want):
     return min(values, key=lambda v: abs(v - want), default=None)
 
 
+def middle_of(part, name, start, stop):
+    """Where SolidCraft puts a cylinder face's centroid: the middle of its area. On PJTP the two W flats, T long, take the share
+    2 acos(W / d) / pi of the pin's round wall over that length, which moves the middle away from the flats."""
+    if part.family != "pjtp" or not name.startswith("d pin"):
+        return (start + stop) / 2
+    v, length = part.values, stop - start
+    share = 2 * math.acos(min(1, v["w"] / v["pin_d"])) / math.pi     # no flat when W is the pin itself
+    return start + (length ** 2 - share * v["t"] ** 2) / (2 * (length - share * v["t"]))
+
+
 def nose_radius(part, edges):
     """Where the arcs on the hexagon faces begin, nearest to the nose: R - sqrt(R^2 - (H/2)^2) for a ball end of radius R."""
     half = part.values["h"] / 2
@@ -84,7 +96,8 @@ def evaluate(part, measurement, faces, edges=()):
         same = [x for d, x in cylinders if diameter is None or abs(d - diameter) <= TOL]
         if diameter is not None:
             rows.num(name + " diameter", diameter, diameter if same else nearest([d for d, _ in cylinders], diameter), TOL, src)
-        rows.num("x of the middle of: " + name, (start + stop) / 2, nearest(same, (start + stop) / 2), TOL, src)
+        middle = middle_of(part, name, start, stop)
+        rows.num("x of the middle of: " + name, middle, nearest(same, middle), TOL, src)
     for name, x, side in want_planes:
         rows.num("x of the " + name, x, nearest([p for p, s in planes if s == side], x), TOL, src, "faces %+d X" % side)
     for name, distance, outward, count, middle in want_flats:
@@ -93,6 +106,7 @@ def evaluate(part, measurement, faces, edges=()):
         if middle is not None:
             rows.num("x of the middle of: " + name, middle, nearest(same, middle), TOL, src)
     if part.family == "pjr":
+        rows.eq("flat faces across the pin nose (it is a ball end)", 0, sum(1 for x, s in planes if s == -1 and abs(x) <= TOL), src)
         want = v["r"] - math.sqrt(v["r"] ** 2 - (v["h"] / 2) ** 2)
         rows.num("R ball nose (where its arcs on the hexagon faces begin)", want, nose_radius(part, edges), .02, src, "R %g" % v["r"])
     scaled = [name + " diameter" for name, diameter, _, _ in want_cylinders if diameter is None]
