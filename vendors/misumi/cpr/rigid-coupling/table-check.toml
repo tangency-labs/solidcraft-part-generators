@@ -160,16 +160,6 @@ reason = "scaled from the drawing, not a table cell; recomputed in tests/test_mi
 
 [[unchecked]]
 csv = "data/clamp_scaled.csv"
-column = "seat"
-reason = "scaled from the drawing, not a table cell; recomputed in tests/test_misumi_cpr.py"
-
-[[unchecked]]
-csv = "data/clamp_scaled.csv"
-column = "floor"
-reason = "scaled from the drawing, not a table cell; recomputed in tests/test_misumi_cpr.py"
-
-[[unchecked]]
-csv = "data/clamp_scaled.csv"
 column = "slit"
 reason = "scaled from the drawing, not a table cell; recomputed in tests/test_misumi_cpr.py"
 

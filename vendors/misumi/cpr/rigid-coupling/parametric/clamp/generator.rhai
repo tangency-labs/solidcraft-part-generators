@@ -117,7 +117,9 @@ fn reading(typ, rest) {
     let d2 = parse_int(parts[2]);
     if d1 > d2 {
         let text = number + ": the smaller bore comes first (d1 ≤ d2): did you mean ";
-        return no(text + typ + size + "-" + parts[2] + "-" + parts[1] + "?");
+        text += typ + size + "-";
+        text += parts[2] + "-" + parts[1];
+        return no(text + "?");
     }
     #{ wrong: (), size: size, d1: d1, d2: d2 }
 }
@@ -167,7 +169,7 @@ fn values_of(typ, got) {
 fn answer(typ, got) {
     let code = typ + got.size + "-" + got.d1 + "-" + got.d2;
     let desc = "MISUMI " + code + " rigid clamping coupling, 2019 US catalog p.1125.";
-    desc += " d1 is the end at x = 0. The chamfers, counterbores, slit width and groove are approximate; the screws are not drawn.";
+    desc += " d1 is the end at x = 0. The chamfers, slit width and groove are approximate; the counterbores for the screw heads and the screws are not modeled.";
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let props = #{ part_number: code, material: material_of(typ), description: desc };
     #{ configuration: got.size, parameters: values_of(typ, got), properties: props }

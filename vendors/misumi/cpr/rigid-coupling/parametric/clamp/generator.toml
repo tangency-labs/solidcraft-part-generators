@@ -15,34 +15,34 @@ pattern = '{part_type}{code}'
 source = "S1"
 page = "2019 US p.1125"
 status = "needs_review"
-note = "Printed row D 16; chamfer, counterbore, slit width and groove scaled from the drawing"
+note = "Printed row D 16; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"
 
 [rows."20"]
 source = "S1"
 page = "2019 US p.1125"
 status = "needs_review"
-note = "Printed row D 20; chamfer, counterbore, slit width and groove scaled from the drawing"
+note = "Printed row D 20; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"
 
 [rows."25"]
 source = "S1"
 page = "2019 US p.1125"
 status = "needs_review"
-note = "Printed row D 25; chamfer, counterbore, slit width and groove scaled from the drawing"
+note = "Printed row D 25; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"
 
 [rows."32"]
 source = "S1"
 page = "2019 US p.1125"
 status = "needs_review"
-note = "Printed row D 32; chamfer, counterbore, slit width and groove scaled from the drawing"
+note = "Printed row D 32; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"
 
 [rows."40"]
 source = "S1"
 page = "2019 US p.1125"
 status = "needs_review"
-note = "Printed row D 40; chamfer, counterbore, slit width and groove scaled from the drawing"
+note = "Printed row D 40; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"
 
 [rows."50"]
 source = "S1"
 page = "2019 US p.1125"
 status = "needs_review"
-note = "Printed row D 50; chamfer, counterbore, slit width and groove scaled from the drawing"
+note = "Printed row D 50; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"

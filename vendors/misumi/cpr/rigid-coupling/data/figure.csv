@@ -9,7 +9,5 @@ clamp_t,4.25,CPRC side view: t as drawn,S1,1125,approximate
 clamp_D,63.73,CPRC side view: D as drawn,S1,1125,approximate
 clamp_A,19.15,CPRC end view: A as drawn,S1,1125,approximate
 clamp_d2,22.66,CPRC side view: d2 as drawn,S1,1125,approximate
-clamp_seat,19.18,CPRC end view: counterbore diameter (twice wall to screw axis),S1,1125,approximate
-clamp_floor,8.96,CPRC end view: counterbore floor above the shaft axis,S1,1125,approximate
 clamp_slit,4.24,CPRC: width of the lengthwise slit,S1,1125,approximate
 clamp_relief,15.58,CPRC end view: end of the groove opposite the slit from the shaft axis,S1,1125,approximate

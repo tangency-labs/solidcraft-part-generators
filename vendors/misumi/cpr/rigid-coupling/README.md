@@ -27,8 +27,8 @@ One body along the X axis, the d1 bore at x = 0. +Z is up and -Y is toward the v
   width t of the middle cut.
 - **Set screw types:** at each end one tapped hole up and one toward the viewer.
 - **Clamping types:** a lengthwise slit toward the viewer with a groove opposite it, a cut across the middle in the upper half, and at
-  each end a counterbored hole from above with the tapped hole below the slit.
-- **Approximate:** chamfers, the place where the bores meet, counterbores, the hole above the slit, the slit width, the groove.
-- **Left out:** the screws.
+  each end a screw hole from above with the tapped hole below the slit.
+- **Approximate:** chamfers, the place where the bores meet, the hole above the slit, the slit width, the groove.
+- **Left out:** the screws and the counterbores for their heads (no size is printed and no scaling of the drawing gives a sound one).
 
 The slit couplings on p.1124 are another family and are not part of this generator.

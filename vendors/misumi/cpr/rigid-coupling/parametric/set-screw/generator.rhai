@@ -117,7 +117,9 @@ fn reading(typ, rest) {
     let d2 = parse_int(parts[2]);
     if d1 > d2 {
         let text = number + ": the smaller bore comes first (d1 ≤ d2): did you mean ";
-        return no(text + typ + size + "-" + parts[2] + "-" + parts[1] + "?");
+        text += typ + size + "-";
+        text += parts[2] + "-" + parts[1];
+        return no(text + "?");
     }
     #{ wrong: (), size: size, d1: d1, d2: d2 }
 }

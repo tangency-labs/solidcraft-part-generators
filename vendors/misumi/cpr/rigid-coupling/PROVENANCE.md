@@ -28,21 +28,21 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1 | CPR and CPRS sizes by D: listed bores d1 and d2 (d1 at most d2), L, M (coarse), F; CPRS is not available for D40 |  | S1 | 1125 upper size table | published |
 | 2 | CPRC and CPRSC sizes by D: listed bores, L, M (coarse), A, t, F; CPRSC is not available for D40 and D50 |  | S1 | 1125 lower size table | published |
 | 3 | F runs from the right end face to the screw axis (both ends alike); A from the shaft axis to the clamp screw axis; t across the middle cut; d1 is the left bore and d2 the right one |  | S1 | 1125 side and end views | labelled |
-| 4 | Set screws: two at each end, one up and one toward the viewer of the side view (4-M). Clamp screws: counterbore above, tapped hole below the lengthwise slit, both toward the viewer (2-M) |  | S1 | 1125 side and end views | approximate |
-| 5 | Not printed: chamfers, counterbore, lengthwise slit width, groove depth |  | S1 | 1125 side and end views | approximate |
+| 4 | Set screws: two at each end, one up and one toward the viewer of the side view (4-M). Clamp screws: head from above, tapped hole below the lengthwise slit, both toward the viewer (2-M) |  | S1 | 1125 side and end views | approximate |
+| 5 | Not printed: chamfers, counterbore (not modeled), lengthwise slit width, groove depth |  | S1 | 1125 side and end views | approximate |
 | 6 | Tap drill of the coarse threads M2.5 to M6 |  | S1 | 1125 size tables | approximate |
 
 Data tables (every row cites a source id and page):
 
 - `data/clamp_scaled.csv`: 6 rows
 - `data/clamp_sizes.csv`: 6 rows
-- `data/figure.csv`: 14 rows
+- `data/figure.csv`: 12 rows
 - `data/set_screw_scaled.csv`: 5 rows
 - `data/set_screw_sizes.csv`: 5 rows
 - `data/tapdrill.csv`: 5 rows
 - `data/types.csv`: 4 rows
 
-Sources hash: `sha256:6551f50c878771997010e5e4367342f5e5afcd4ceefc79ba6bd476021c1533e4` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:2b587cef80baee6f0ece599281f0cd26199e6d475496c6440e62ab1f64b2392d` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -61,7 +61,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - End chamfers are drawn without a size: scaled from the drawing (approximate).
 - Where the two bores meet is drawn on the middle center line without a dimension: modeled at L/2 (approximate).
 - Set screw types: the 90 degrees between the two screws of an end is drawn on the center lines without a number; the screws are not drawn.
-- Clamping types: the counterbore diameter and depth, the width of the lengthwise slit and the depth of the groove opposite it are not printed; they are scaled from the drawing (approximate). The counterbore can be narrower than the head of the supplied screw.
+- Clamping types: the width of the lengthwise slit and the depth of the groove opposite it are not printed; they are scaled from the drawing (approximate).
+- Clamping types: the counterbores for the screw heads are drawn without a size and are not modeled; the screw holes run to the outer surface at thread width.
 - Clamping types: the hole above the slit is drawn as wide as the thread size M (approximate); the real clearance hole is larger.
 - Clamping types: the cut across the middle is t wide as printed; its place at L/2 and its depth to the shaft axis are read from the drawing, not dimensioned.
 - Tapped holes start from the coarse tap drill of the printed M; thread class and lead-in are not given.
@@ -74,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.cpr.rigid-coupling",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6551f50c878771997010e5e4367342f5e5afcd4ceefc79ba6bd476021c1533e4"
+  "sources_hash": "sha256:2b587cef80baee6f0ece599281f0cd26199e6d475496c6440e62ab1f64b2392d"
 }
 ```
 

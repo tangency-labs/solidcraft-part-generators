@@ -40,7 +40,7 @@ note = "F is drawn on the right end only; the left screws sit mirrored in the si
 
 [[dimension]]
 id = 4
-item = "Set screws: two at each end, one up and one toward the viewer of the side view (4-M). Clamp screws: counterbore above, tapped hole below the lengthwise slit, both toward the viewer (2-M)"
+item = "Set screws: two at each end, one up and one toward the viewer of the side view (4-M). Clamp screws: head from above, tapped hole below the lengthwise slit, both toward the viewer (2-M)"
 value = ""
 source = ["S1"]
 source_text = "drawing, third angle"
@@ -50,13 +50,13 @@ note = "The 90 degrees is drawn without a number"
 
 [[dimension]]
 id = 5
-item = "Not printed: chamfers, counterbore, lengthwise slit width, groove depth"
+item = "Not printed: chamfers, counterbore (not modeled), lengthwise slit width, groove depth"
 value = ""
 source = ["S1"]
 source_text = "vector paths of the drawing"
 page = "1125 side and end views"
 status = "approximate"
-note = "data/figure.csv holds the drawn lengths in points; data/set_screw_scaled.csv and clamp_scaled.csv the smallest scaling against the printed lengths, rounded down to 0.1 mm"
+note = "data/figure.csv holds the drawn lengths in points; data/set_screw_scaled.csv and clamp_scaled.csv the smallest scaling against the printed lengths, rounded down to 0.1 mm. No printed length gives a sound counterbore: from t it is narrower than the printed screw's head (D25 up), from D, L, F or A it breaks out of the side (D25) or into the bore (D50 with d2 = 24), so it is left out"
 
 [[dimension]]
 id = 6

@@ -178,10 +178,8 @@ class Printed(unittest.TestCase):
                              down(f['set_chamfer'] * L / f['set_L'], f['set_chamfer'] * F / f['set_F']), size)
         for size, (_, L, _, A, t, F) in CLAMP.items():
             row, D = cat.SCALED['clamp'][size], int(size)
-            printed = {'D': D, 'A': A, 't': t, 'F': F, 'L': L}
+            printed = {'t': t, 'F': F, 'L': L}
             self.assertEqual(float(row['chamfer']), down(*(f['clamp_chamfer'] * printed[k] / f['clamp_' + k] for k in 'LFt')), size)
-            self.assertEqual(float(row['seat']), down(*(f['clamp_seat'] * printed[k] / f['clamp_' + k] for k in printed)), size)
-            self.assertEqual(float(row['floor']), down(f['clamp_floor'] * D / f['clamp_D']), size)
             self.assertEqual(float(row['slit']), down(f['clamp_slit'] * D / f['clamp_D']), size)
             self.assertEqual(float(row['relief']), down(f['clamp_relief'] * D / f['clamp_D'], f['clamp_relief'] * A / f['clamp_A']), size)
 
@@ -271,6 +269,22 @@ class Recipe(unittest.TestCase):
                     self.assertGreater(math.hypot(point[1], point[2]), max(names['d1'], names['d2']) / 2, p['name'])
                     if design == 'clamp':
                         self.assertLess(point[2], -names['slit'] / 2, p['name'])
+
+    def test_no_counterbore_and_the_screw_holes_open_to_the_outside(self):
+        # p.1125 sizes no counterbore, and every scaling of the drawn one is narrower than the screw head or breaks the body
+        for code in every_code():
+            if not code.startswith('CPRC'):
+                continue
+            n = parameters(code)
+            upright = {c['params']['name']: c['params'] for c in recipe('clamp')
+                       if c['command'] == 'solid.cylinder' and c['params']['axis'] == 'Z'}
+            self.assertEqual(sorted(upright), ['Clear1', 'Clear2', 'Tap1', 'Tap2'])
+            for name in ('Clear1', 'Clear2'):
+                hole = upright[name]
+                self.assertEqual(value(hole['diameter'], n), n['screw_m'], code)
+                near_edge = n['A'] - n['screw_m'] / 2
+                top = value(hole['base'][2], n) + value(hole['height'], n)
+                self.assertGreaterEqual(top, math.sqrt((n['D'] / 2) ** 2 - near_edge ** 2), (code, name))
 
     def test_swapped_letters_fail(self):
         for code, pairs in (('CPR32-12-16', (('d1', 'd2'), ('L', 'D'), ('F', 'd1'))),

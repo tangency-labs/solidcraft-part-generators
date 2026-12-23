@@ -2,11 +2,11 @@
 
 The shaft axis is X: x = 0 is the left end face of the side view (bore d1), x = L the right one (bore d2). +Z is up and -Y is toward the
 viewer of the side view. Set screw types have at each end one screw up (+Z) and one toward the viewer (-Y). Clamping types have the
-lengthwise slit toward -Y, the groove opposite it toward +Y, the cut across the middle in the upper half (+Z), the counterbores above
+lengthwise slit toward -Y, the groove opposite it toward +Y, the cut across the middle in the upper half (+Z), the screw holes above
 and the tapped holes below, both at A toward -Y. Sides are measured with signs, so a mirrored or turned part fails.
 
 Not checked, because p.1125 does not give them: the chamfers, where along L the two bores meet and the middle cut sits, the widths and
-depths scaled from the drawing and the hole above the slit.
+depths scaled from the drawing and the width of the hole above the slit. The counterbores for the screw heads are not modeled.
 """
 import math
 
@@ -99,7 +99,7 @@ def clamp(rows, part, lo, faces, threads, src):
         here = [(dia, c) for dia, o, c in holes if near(o[0], x) and near(o[1], -part.A)]
         above = [dia for dia, c in here if c[2] > 0]
         below = [dia for dia, c in here if c[2] < 0]
-        rows.true(f"{end} end: clamp screw at F and A, counterbore above (+Z)", len(above) >= 2, src, f"x = {x:g}, y = {-part.A:g}: {above}")
+        rows.true(f"{end} end: clamp screw hole at F and A above (+Z)", len(above) == 1, src, f"x = {x:g}, y = {-part.A:g}: {above}")
         rows.true(f"{end} end: tapped hole at F and A below (-Z)", len(below) == 1, src, f"x = {x:g}, y = {-part.A:g}: {below}")
         r = max(below, default=0) / 2
         surface = math.sqrt(max(R * R - part.A ** 2, 0))
@@ -121,7 +121,7 @@ def evaluate(part, measurement, faces, threads):
     else:
         clamp(rows, part, lo, faces, threads, src)
         gaps += ["where along L the middle cut sits and how deep it goes", "lengthwise slit width and groove depth",
-                 "counterbore diameter and depth", "hole above the slit"]
+                 "counterbores for the screw heads (not modeled)", "hole above the slit"]
     for name in gaps:
         rows.rows.append((GAP, name, "not printed", "-", "", src, "appearance, approximate; never checked"))
     return rows
