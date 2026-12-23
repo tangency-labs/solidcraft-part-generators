@@ -542,27 +542,17 @@ reason = "the type table of p.2220, read by eye"
 [[unchecked]]
 csv = "data/tap.csv"
 column = "key"
-reason = "not printed: ISO coarse pitch and tap drill, and depths scaled from the drawing"
+reason = "not printed: ISO coarse pitch and tap drill"
 
 [[unchecked]]
 csv = "data/tap.csv"
 column = "pitch"
-reason = "not printed: ISO coarse pitch and tap drill, and depths scaled from the drawing"
+reason = "not printed: ISO coarse pitch and tap drill"
 
 [[unchecked]]
 csv = "data/tap.csv"
 column = "drill"
-reason = "not printed: ISO coarse pitch and tap drill, and depths scaled from the drawing"
-
-[[unchecked]]
-csv = "data/tap.csv"
-column = "drill_depth"
-reason = "not printed: ISO coarse pitch and tap drill, and depths scaled from the drawing"
-
-[[unchecked]]
-csv = "data/tap.csv"
-column = "point_height"
-reason = "not printed: ISO coarse pitch and tap drill, and depths scaled from the drawing"
+reason = "not printed: ISO coarse pitch and tap drill"
 
 [[unchecked]]
 csv = "data/drawing.csv"

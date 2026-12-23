@@ -75,8 +75,8 @@ def evaluate(part, bodies, faces, edges, threads):
     if part.kind == "H":
         r = part.drill / 2
         rows.true(f"tap drill bore opens on x = L, for M{part.n}", cylinder(r) and ring(r, part.length), src, "drill not printed")
-        rows.true("tap drill bore floor, scaled from the drawing", ring(r, part.length - part.drill_depth), src,
-                  f"{part.drill_depth:g} mm deep")
+        rows.true("tap drill bore ends flat with the printed thread, N x 2 deep", ring(r, part.length - part.drill_depth), src,
+                  f"{part.drill_depth:g} mm deep; the drill beyond the thread is not modeled")
         rows.true("no bore in the M end", not ring(r, -part.f), src)
     else:
         rows.true(f"N stud diameter {part.n}", cylinder(n) and ring(n, end) and ring(n, part.length), src, "from x = L to the right tip")

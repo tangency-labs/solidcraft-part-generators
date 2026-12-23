@@ -30,10 +30,10 @@ note = "data/drawing.csv; the two code readers apply the rules."
 
 [[dimension]]
 id = 3
-item = "Coarse pitch, tap drill, depth of the drill bore and of its point"
+item = "Coarse pitch and tap drill"
 value = ""
 source = ["S1"]
-source_text = "not printed; depths scaled from the drawing"
+source_text = "not printed; ISO coarse"
 page = "2220 one-end-tapped side views"
 status = "approximate"
-note = "data/tap.csv. The full-diameter bore is drawn 14.70 / 9.97 times as deep as the N x 2 thread, the point 2.10 high on a 3.145 radius (both side views agree); rounded down to 0.1 mm."
+note = "data/tap.csv. The bore is exactly as deep as the printed N x 2 thread, with a flat end; the drill beyond it has no printed size and is left out."

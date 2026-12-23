@@ -248,7 +248,7 @@ fn resolve(fields) {
         thread_m: parse_float(code.m), thread_n: parse_float(code.n), flat_w: num(sheet, size, "w"), flat_l: num(sheet, size, "l1"), sc: sc };
     let desc = "MISUMI " + number + " circular post, 2019 US catalog p." + cell("types", typ, "page");
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
-    desc += " The N thread is cosmetic on a tap drill bore N x 2 deep or more; the bore depth is scaled from the drawing.";
+    desc += " The N thread is cosmetic on a tap drill bore exactly N x 2 deep; the drill beyond the thread is not modeled, the real hole is deeper.";
     let props = #{ part_number: number, material: cell("types", typ, "material"), surface_treatment: cell("types", typ, "surface"),
         m_thread: "M" + code.m, n_thread: "M" + code.n, description: desc };
     #{ configuration: row, parameters: params, properties: props }

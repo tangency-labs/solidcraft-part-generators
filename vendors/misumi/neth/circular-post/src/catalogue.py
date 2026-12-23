@@ -58,7 +58,6 @@ class Post:
     n: str
     drill: float                       # tapped end only
     drill_depth: float
-    point_height: float
     material: str
     surface: str
     page: str
@@ -176,7 +175,7 @@ def _post(typ, rest):
     return Post(code=code, part_type=typ, kind=kind, design="tapped-post" if kind == "H" else "stud-post", d=float(size),
                 length=float(length), f=float(f), tip=tip, flats=flats, sc=float(sc or 0), flat_length=float(row["l1"]),
                 w=float(row["w"]), a=float(row["a"]), m=m, n=n, drill=float(tap["drill"]) if tap else 0.0,
-                drill_depth=float(tap["drill_depth"]) if tap else 0.0, point_height=float(tap["point_height"]) if tap else 0.0,
+                drill_depth=DRAWING["tap_factor"] * float(n) if tap else 0.0,
                 material=info["material"], surface=info["surface"], page=info["page"], source=info["source"])
 
 

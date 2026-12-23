@@ -27,7 +27,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |---|------|-------|--------|-----------|--------|
 | 1 | L, F, G and SC ranges, L step, M and N lists, W, l1 and A of every D |  | S1 | 2220 and 2221 tables; l1 is a merged cell | published |
 | 2 | R0.5 at the root of the M stud, N x 2 tapped depth, N x 1.5 stud length, the rules SC <= L - l1, L >= N x 3 + 2 and W - N >= 2 |  | S1 | 2220 drawings and table notes | labelled |
-| 3 | Coarse pitch, tap drill, depth of the drill bore and of its point |  | S1 | 2220 one-end-tapped side views | approximate |
+| 3 | Coarse pitch and tap drill |  | S1 | 2220 one-end-tapped side views | approximate |
 
 Data tables (every row cites a source id and page):
 
@@ -37,7 +37,7 @@ Data tables (every row cites a source id and page):
 - `data/tap.csv`: 11 rows
 - `data/types.csv`: 22 rows
 
-Sources hash: `sha256:8a220a9fa85500d8fb8504b76fe54a6d202ffb88f4114fbd798bc405313d893c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:9ec56eae78a6870b02c05160e42b31168d983d3b618da5fdb51e0a50d15941f7` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -46,7 +46,7 @@ Sources hash: `sha256:8a220a9fa85500d8fb8504b76fe54a6d202ffb88f4114fbd798bc40531
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 27.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (2 rows agree, 1 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (1 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -54,7 +54,7 @@ Sources hash: `sha256:8a220a9fa85500d8fb8504b76fe54a6d202ffb88f4114fbd798bc40531
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Coarse pitch and tap drill are not printed on pp.2220-2221; threads are cosmetic (ISO coarse).
-- Depth of the tap drill bore beyond the N x 2 thread and its point: scaled from the drawing (approximate).
+- The drill beyond the thread is not modeled; the real hole is deeper (the bore ends flat at the printed N x 2).
 - M2.6 studs and tapped holes have no thread feature.
 - The relief neck at the root of the N stud and all end chamfers are drawn without a size and are not modeled.
 - D tolerance 0/-0.1, L tolerance, surface roughness, material, hardness and finish are not modeled.
@@ -67,7 +67,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.neth.circular-post",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:8a220a9fa85500d8fb8504b76fe54a6d202ffb88f4114fbd798bc405313d893c"
+  "sources_hash": "sha256:9ec56eae78a6870b02c05160e42b31168d983d3b618da5fdb51e0a50d15941f7"
 }
 ```
 

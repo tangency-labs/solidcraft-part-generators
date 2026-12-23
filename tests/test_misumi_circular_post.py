@@ -212,7 +212,7 @@ class Shape(unittest.TestCase):
 
     def test_wrong_values_fail(self):
         shape, part = built("NETHS12-100-F30-SC20-M8-N6"), GEN.parse("NETHS12-100-F30-SC20-M8-N6")
-        for name, value in (("a", 4.0), ("drill", 4.2), ("drill_depth", 12.0), ("flats", False), ("sc", 30.0)):
+        for name, value in (("a", 4.0), ("drill", 4.2), ("drill_depth", 14.0), ("flats", False), ("sc", 30.0)):
             wrong = copy.copy(part)
             setattr(wrong, name, value)
             self.assertNotEqual(failures(wrong, shape), [], name)

@@ -40,7 +40,7 @@ negative_examples = ["NETPS12", "NETH12-100-F30-M8-N6"]
 [guarantee]
 not_guaranteed = [
   "Coarse pitch and tap drill are not printed on pp.2220-2221; threads are cosmetic (ISO coarse).",
-  "Depth of the tap drill bore beyond the N x 2 thread and its point: scaled from the drawing (approximate).",
+  "The drill beyond the thread is not modeled; the real hole is deeper (the bore ends flat at the printed N x 2).",
   "M2.6 studs and tapped holes have no thread feature.",
   "The relief neck at the root of the N stud and all end chamfers are drawn without a size and are not modeled.",
   "D tolerance 0/-0.1, L tolerance, surface roughness, material, hardness and finish are not modeled.",

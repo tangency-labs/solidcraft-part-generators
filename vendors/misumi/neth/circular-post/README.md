@@ -27,9 +27,8 @@ A post along the X axis, as the side view is printed. x = 0 is the left body fac
 
 - **Printed and checked:** D (nominal), L (the body only), F, M, the plain length A, R0.5 at the root of the M stud, the N x 2 tapped
   thread, the N stud of N x 1.5 or G, the wrench flats across W, SC from the left face and l1 long, facing front and back.
-- **Approximate:** the depth of the drill bore under the tapped thread and its point (scaled from the drawing, `data/tap.csv`), the tap
-  drill itself. Threads are cosmetic; M2.6 has no thread feature.
-- **Left out:** the relief neck at the root of the N stud and every end chamfer (drawn without a size).
+- **Approximate:** the tap drill (`data/tap.csv`). Threads are cosmetic; M2.6 has no thread feature.
+- **Left out:** the drill beyond the N x 2 thread (the bore ends flat there; the real hole is deeper), the relief neck at the root of the N stud and every end chamfer (drawn without a size).
 - **Not checked:** tolerances, surface roughness, material, hardness and finish.
 
 The page warns that with `F >= M x 5` the thread may be less precise; such codes are accepted.
