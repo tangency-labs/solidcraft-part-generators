@@ -1,0 +1,28 @@
+# One configuration row per printed D: its wrench flats (p.871) and, up to D 12, its slit cam groove (p.871). L, F and P come from the code.
+[[rows]]
+designs = ["sfrhp-shaft"]
+match = "(?P<d>6|8|10|12)"
+data = "flats.csv"
+key = "{D}"
+[rows.join.groove]
+data = "grooves.csv"
+key = "{D}"
+find = "{d}"
+[rows.values]
+shank_d = "D"
+flats_w = "W"
+flats_l = "l2"
+groove_d = "groove.d"
+groove_l = "groove.l1"
+
+[[rows]]
+designs = ["sfrhp-shaft"]
+match = "(?P<d>1[3-8]|[2-5]\\d)"
+data = "flats.csv"
+key = "{D}"
+[rows.values]
+shank_d = "D"
+flats_w = "W"
+flats_l = "l2"
+[rows.unchecked]
+"groove_*" = "the page prints no slit cam groove above D 12 and the reader refuses it; the value of the sketch stays unused"

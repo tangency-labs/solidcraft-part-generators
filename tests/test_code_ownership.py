@@ -15,6 +15,15 @@ EXPECTED_CLASHES = {
     **{("misumi.nmm.plastic-knob", code, "vendors/misumi/sntrc/nut/parametric/tall-nut"):
        "NT is a tall nut type and a text field also takes letters, so the template reads this knob code; its reader always refuses it."
        for code in ("NTM5-10", "NTM6-20", "NTM8-30", "NTM10-20", "NTLF5", "NTLF6", "NTLF8", "NTLF10")},
+    **{("misumi.sfrhp.stepped-rotary-shaft", code, "vendors/misumi/sfr/rotary-shaft/parametric/flat-shaft"):
+       "SFR is a straight shaft type and the field for a code without a hyphen also takes letters, so the template reads SFR + HP25-200-F25-P15; "
+       "its reader always refuses such a code."
+       for code in ("NSFRMHP6-15-F2-P3", "SFRMHP8-498-F2-P7", "SSFRMHP12-898-F2-P3", "SFRMGP20-24-F2-P11",
+                     "NSFRMHP35-998-F2-P18", "SFRHP8-498-F2-P7", "SSFRHP12-898-F2-P3", "NSFRHP30-998-F2-P16",
+                     "SFRHP35-40-F80-P16", "PSFRHP40-998-F2-P39", "NSFRP6-498-F2-P3", "PSFRP10-15-F30-P6", "NSFRP13-15-F60-P12",
+                     "SFRP16-15-F2-P4", "PSFRP17-998-F2-P16", "SSFRP20-998-F2-P5", "SSFRP35-40-F2-P34", "NSFRP50-40-F2-P16",
+                     "SFRHP25-200-F25-P15", "SFRP6-25-F6-P3-SC0", "NSFRP8-25-F6-P7-SC3", "NSFRP13-25-F6-P4-SC3",
+                     "SFRP16-25-F6-P4-SC0", "NSFRP22-34-F6-P6-SC3", "SFRP30-34-F6-P8-SC0")},
 }
 
 

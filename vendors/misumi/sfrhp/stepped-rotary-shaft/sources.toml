@@ -1,0 +1,171 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+edition_note = "MISUMI serves three files of this spread: the plain one, _001 and _002; _003 does not exist (HTTP 404). _002 is used. It prints the widened L and P ranges in red."
+conflict_note = "No two tables of the spread disagree on a size. For D 12 the largest Y is 1000 in table (3) and 900 in the others; it never decides, because the largest L (898) and F (55) add up to 953 in table (3), and each type uses its own table. The table Available Types on p.871 puts h7 and g6 types under one head and dots D 13, 16, 18 and 22 there; the h7 ordering table on p.870 does not list them, so they are refused for h7 types."
+
+[[source]]
+id = "S1"
+sha256 = "7c30c431f1d51f6c6aab12d780e7a7e5eb7b14d6a3f416aa1607db721949f70a"
+catalogue = "MISUMI FA catalog 2019 US: Rotary Shafts, One End Stepped"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0870_002.pdf"
+pages = "870 (left page of the PDF) and 871 (right page)"
+
+[[dimension]]
+id = 1
+item = "Types with the tolerance class of D and P, material and surface treatment, and the D each type is offered in"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "870 type table, ordering tables and their notes; 871 Available Types"
+status = "published"
+note = "data/types.csv. SSFRMHP and SSFRMGP have no D 6; SSFRP has no D 13, 16, 18 and 22; HFRP has only the sizes marked with an asterisk. The P cell beside the four N types is empty in the type table; the heads of the ordering tables give their class."
+
+[[dimension]]
+id = 2
+item = "D: diameter of the thick part"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "870 drawing and ordering tables"
+status = "published"
+note = "data/sizes.csv D. The dimension ends on the outline of the thick part."
+
+[[dimension]]
+id = 3
+item = "L: from the shoulder to the plain end, range of each D, 0.1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "870 drawing and ordering tables"
+status = "published"
+note = "data/sizes.csv l_min, l_max. The step F is not in L."
+
+[[dimension]]
+id = 4
+item = "F: from the end face of the step to the shoulder, 2 mm to P x 5, 0.1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "870 drawing and ordering tables"
+status = "published"
+note = "data/drawing.csv f_min, f_factor"
+
+[[dimension]]
+id = 5
+item = "P: diameter of the step, range of each D, whole mm, less than D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "870 drawing and ordering tables"
+status = "published"
+note = "data/sizes.csv p_min. D 6 prints the list 3, 4, 5, which is the same as 3 to less than D."
+
+[[dimension]]
+id = 6
+item = "(Y): overall length F + L, largest value of each D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "870 drawing and ordering tables"
+status = "published"
+note = "data/sizes.csv y_max. A reference dimension."
+
+[[dimension]]
+id = 7
+item = "C-0.5 on the end of the step and 2-C0.5 on both ends of D"
+value = "0.5"
+source = ["S1"]
+source_text = "drawing label"
+page = "870 drawing"
+status = "labelled"
+note = "data/drawing.csv chamfer. The leader of 2-C0.5 is at the plain end; the drawing shows the same bevel at the shoulder."
+
+[[dimension]]
+id = 8
+item = "Chamfer at the shoulder of 0.2 or less when D - P is 2 mm or less"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "870 note below the ordering tables"
+status = "published"
+note = "data/drawing.csv chamfer_step, step_gap"
+
+[[dimension]]
+id = 9
+item = "R0.2 in the corner between the step and the shoulder"
+value = "0.2"
+source = ["S1"]
+source_text = "drawing label"
+page = "870 drawing"
+status = "labelled"
+note = "data/drawing.csv round_r"
+
+[[dimension]]
+id = 10
+item = "Limits of D and P for h9, h7 and g6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "870 Tolerance Table"
+status = "published"
+note = "data/fits.csv. Stated as properties, not modeled."
+
+[[dimension]]
+id = 11
+item = "Tolerance of L and other lengths"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "870 Tolerances of L, Y and Other Dimensions"
+status = "published"
+note = "data/lengths.csv. Stated as a property, not modeled. No value for 2 mm and less or above 800 mm."
+
+[[dimension]]
+id = 12
+item = "SC, wrench flats: start SC from the shoulder (0, or 1 mm and more, whole mm), length l2 and width W by D, SC + l2 at most L"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "871 alteration Wrench Flats"
+status = "published"
+note = "data/flats.csv. The l2 cells are merged: 8 for D 6 to 10, 10 for D 12 to 25, 15 for D 30 and 35, 20 for D 40 and 50."
+
+[[dimension]]
+id = 13
+item = "UC, slit cam groove: start UC from the shoulder (1 mm and more, whole mm), width l1 and root diameter d by D, UC + l1 at most L, D 12 and smaller only"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "871 alteration Slit Cam Groove"
+status = "published"
+note = "data/grooves.csv, data/drawing.csv uc_min. The l1 cells are merged: 4 for D 6 and 8, 5 for D 10 and 12."
+
+[[dimension]]
+id = 14
+item = "LKC: L tolerance 0.05 (L less than 500) or 0.1 mm, not for L of 800 mm or more; CKC: concentricity 0.02, not for a D of h9, L up to 450 (D 6 to 22) or 600 (D 25 to 50)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "871 alterations LKC and CKC"
+status = "published"
+note = "data/drawing.csv lkc and ckc rows. No change of shape."
+
+[[dimension]]
+id = 15
+item = "The other printed alterations, refused as not modeled, each with its reason"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "871 alterations"
+status = "published"
+note = "data/alterations.csv"
+
+[[dimension]]
+id = 16
+item = "Chamfer drawn at the shoulder when D - P is 2 mm or less: 0.2 mm, the largest value the note allows"
+value = "0.2"
+source = ["S1"]
+source_text = "a choice inside the printed limit"
+page = "870 note below the ordering tables"
+status = "approximate"
+note = "The check accepts any chamfer above 0 and up to 0.2 mm."
