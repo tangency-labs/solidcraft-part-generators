@@ -66,6 +66,13 @@ class Printed(unittest.TestCase):
         self.assertNotIn('(pitch-flat_l)/2', json.dumps(STEPS['mgccu-catch']))
 
 
+    def test_recipes_carry_the_table_values(self):
+        for design, steps in STEPS.items():
+            for c in steps:
+                if c['command'] == 'parameters.add' and c['params']['name'] in cat.APPEARANCE:
+                    self.assertEqual(float(c['params']['expression']), cat.APPEARANCE[c['params']['name']], (design, c['params']['name']))
+
+
 class Codes(unittest.TestCase):
     def test_accepted(self):
         for code in codes():
@@ -89,6 +96,32 @@ class Geometry(unittest.TestCase):
     def test_every_code_builds_and_passes(self):
         for code in codes():
             self.assertEqual(failures(python(code)[0], built(code)), [], code)
+
+    def test_unprinted_sizes_are_listed_and_never_compared(self):
+        other = {'strike_z': '0.9', 'jaw_x1': '16.2'}                   # the MGCCU arcs are changed on the faces below
+        for code in codes():
+            part, reply = python(code)[0], solidcraft(code)[0]
+            steps = copy.deepcopy(STEPS[part.design])
+            for c in steps:
+                if c['command'] == 'parameters.add' and c['params']['name'] in other:
+                    c['params']['expression'] = other[c['params']['name']]
+            built_other = catch_recipe.reply(steps, reply['configuration'], reply['parameters'])
+            if part.family == 'mgccu':
+                for faces in built_other[1].values():
+                    for face in faces:
+                        round_face = face.get('cylinder')
+                        if not round_face:
+                            continue
+                        origin, r = round_face['origin'], round_face['radius']
+                        if abs(r - cat.APPEARANCE['recess_r']) < .005:              # another radius, still on the recess wall
+                            origin[1] += (1 if origin[1] > 0 else -1) * 1.0
+                            round_face['radius'] = r - 1.0
+                        elif r > 10:                                                # another end radius, still reaching the length
+                            origin[0] += (1 if origin[0] > 0 else -1) * 1.0
+                            round_face['radius'] = r - 1.0
+            rows = checker.evaluate(part, *built_other).rows
+            self.assertEqual([r[1] for r in rows if r[0] is False], [], code)
+            self.assertTrue([r for r in rows if r[0] == 'GAP'], code)
 
     def test_mirror_images_fail(self):
         for code, axes in (('MGCC3', (1, 2)), ('MGCCU1', (2,)), ('JMCG1W', (0, 2))):

@@ -3,20 +3,20 @@
 MGCC: x along the length, y from the back face (0) to the magnet face, z up from the underside; the plate lies beyond the magnet face.
 MGCCU: x along the length, y across, z from the back of the body (0) to the back of the plate. JMCG: x from the rear edge of the female
 piece toward the door, y across, z up from the cabinet face. Every row measures signed positions on the body it belongs to, so a mirrored
-catch, swapped bodies or swapped letters fail. Values come from faces, edges and bounding boxes, never from the recipe's parameters.
+catch, swapped bodies or swapped letters fail. Values come from faces, edges and bounding boxes, never from the recipe's parameters. No size of
+data/appearance.csv is compared: each is listed as a GAP row, shown and not counted.
 """
 import math
 
-from runtime.check import Rows, hole_cylinders, run_measure
-
-from .catalogue import APPEARANCE
+from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
 TOL = .005
 AXES = "xyz"
 
 
 def holes(part):
-    """body -> {name: (axis, the two other coordinates, radius)} of every cylindrical face."""
+    """body -> {name: (axis, the two other coordinates, radius)} of every cylindrical face of printed radius. MGCC and JMCG only; the MGCCU
+    arcs of unprinted radius are in `arcs`. z of the JMCG male piece counts from its own underside."""
     s, out = part.size, {body: {} for body in part.bodies}
     a, b = part.bodies
     if part.family == "mgcc":
@@ -27,13 +27,6 @@ def holes(part):
     elif part.family == "mgccu":
         for body in part.bodies:
             for side, sign in (("left", -1), ("right", 1)):
-                tip = s["len"] / 2
-                over, back = s["wid"] / 2, APPEARANCE["end_set"]
-                r = (back * back + over * over) / (2 * back)
-                out[body][f"{side} rounded end"] = (2, (sign * (tip - r), 0), r)
-                corner = APPEARANCE["recess_r"]          # read from the drawn curves, not printed
-                for end, way in (("upper", 1), ("lower", -1)):
-                    out[body][f"{side} screw recess, {end} corner"] = (2, (sign * s["pitch"] / 2, way * (s["rec_w"] / 2 - corner)), corner)
                 out[body][f"{side} screw hole"] = (2, (sign * s["pitch"] / 2, 0), s["slot_l"] / 2)
     else:
         half = (s["d1_l"] - s["d1_w"]) / 2
@@ -41,7 +34,29 @@ def holes(part):
             y = sign * s["b_pitch"] / 2
             out[a][f"{side} slot, rear end"] = (2, (s["e_pos"] - half, y), s["d1_w"] / 2)
             out[a][f"{side} slot, front end"] = (2, (s["e_pos"] + half, y), s["d1_w"] / 2)
-            out[b][f"{side} door screw hole"] = (0, (sign * s["h_pitch"] / 2, APPEARANCE["strike_z"] + s["strike_h"] / 2), s["d2"] / 2)
+            out[b][f"{side} door screw hole"] = (0, (sign * s["h_pitch"] / 2, s["strike_h"] / 2), s["d2"] / 2)
+    return out
+
+
+def arcs(part):
+    """body -> {name: test(axis, the two other coordinates, radius)}: arcs of unprinted radius, held only by the printed size they reach."""
+    s, out = part.size, {body: {} for body in part.bodies}
+    if part.family != "mgccu":
+        return out
+
+    def end(sign):
+        return lambda axis, at, r: (axis == 2 and abs(at[1]) <= TOL and sign * at[0] > 0
+                                    and abs(sign * at[0] + r - s["len"] / 2) <= TOL)
+
+    def corner(sign, way):
+        return lambda axis, at, r: (axis == 2 and abs(at[0] - sign * s["pitch"] / 2) <= TOL and way * at[1] > 0
+                                    and abs(way * at[1] + r - s["rec_w"] / 2) <= TOL)
+
+    for body in part.bodies:
+        for side, sign in (("left", -1), ("right", 1)):
+            out[body][f"{side} rounded end reaches the length"] = end(sign)
+            for text, way in (("upper", 1), ("lower", -1)):
+                out[body][f"{side} screw recess, {text} corner meets the recess wall"] = corner(sign, way)
     return out
 
 
@@ -91,13 +106,13 @@ def planes(part):
         flat(a, "lug depth", 0, s["base_d"])
         flat(b, "face on the door, 21.5 from the rear edge", 0, s["total"])
         flat(b, "flange thickness", 0, s["total"] - s["strike_t"])
-        flat(b, "underside of the flange", 2, APPEARANCE["strike_z"])
-        flat(b, "top of the flange", 2, APPEARANCE["strike_z"] + s["strike_h"])
+        flat(b, "underside of the flange", 2, 0)
+        flat(b, "top of the flange", 2, s["strike_h"])
     return out
 
 
 def boxes(part):
-    """body -> ([low x, y, z], [high x, y, z])."""
+    """body -> ([low x, y, z], [high x, y, z]); None where the side is not printed. z of the JMCG male piece counts from its underside."""
     s = part.size
     a, b = part.bodies
     if part.family == "mgcc":
@@ -107,9 +122,15 @@ def boxes(part):
     if part.family == "mgccu":
         x, y = s["len"] / 2, s["wid"] / 2
         return {a: ([-x, -y, 0], [x, y, s["high"]]), b: ([-x, -y, s["closed"] - s["high"]], [x, y, s["closed"]])}
-    z = APPEARANCE["strike_z"]
-    return {a: ([0, -s["a_w"] / 2, 0], [APPEARANCE["jaw_x1"], s["a_w"] / 2, s["height"]]),
-            b: ([s["total"] - s["tip"], -s["g_w"] / 2, z], [s["total"], s["g_w"] / 2, z + s["strike_h"]])}
+    return {a: ([0, -s["a_w"] / 2, 0], [None, s["a_w"] / 2, s["height"]]),
+            b: ([s["total"] - s["tip"], -s["g_w"] / 2, 0], [s["total"], s["g_w"] / 2, s["strike_h"]])}
+
+
+def unprinted(part):
+    """What the model shows at an unprinted size."""
+    return {"mgcc": ["ear corners, plate corner chamfers and the magnet"],
+            "mgccu": ["radius of the rounded ends", "radius of the screw recess corners", "corner rounds, magnet and plastic coat"],
+            "jmcg": ["jaws and tongue inside the printed envelope", "height of the male piece above the cabinet face"]}[part.family]
 
 
 def circle(edge):
@@ -152,21 +173,31 @@ def evaluate(part, measurement, faces, edges):
     src = f"{part.source} 2019 US p.{part.page}"
     bodies = {b.get("name"): b for b in measurement.get("bodies", [])}
     rows.eq("closed bodies", ", ".join(sorted(part.bodies)), ", ".join(sorted(str(n) for n, b in bodies.items() if b.get("closed"))), src)
-    want_holes, want_planes = holes(part), planes(part)
+    want_holes, want_planes, want_arcs = holes(part), planes(part), arcs(part)
     for name, (low, high) in boxes(part).items():
         box = bodies.get(name, {}).get("bbox") or {"min": [None] * 3, "max": [None] * 3}
+        rise = 0                                     # how far this body's z = 0 lies above the model's: unprinted, so measured
+        if part.family == "jmcg" and name == part.bodies[1] and box["min"][2] is not None:
+            rise = box["min"][2]
         for i, axis in enumerate(AXES):
-            rows.num(f"{name}: lowest {axis}", low[i], box["min"][i], TOL, src)
-            rows.num(f"{name}: highest {axis}", high[i], box["max"][i], TOL, src)
+            shift = rise if i == 2 else 0
+            for text, want, got in (("lowest", low[i], box["min"][i]), ("highest", high[i], box["max"][i])):
+                if want is not None and not (rise and text == "lowest" and i == 2):
+                    rows.num(f"{name}: {text} {axis}", want, None if got is None else got - shift, TOL, src)
         found = [_cylinder(c) for c in hole_cylinders(faces.get(name, []))]
+        found = [(n, (at[0], at[1] - rise) if n == 0 else at, r) for n, at, r in found]
         for label, want in want_holes[name].items():
             here = [c for c in found if _matches(c, want)]
             rows.true(f"{name}: {label}", bool(here), src,
                       f"radius {want[2]:g} along {AXES[want[0]]} at {want[1][0]:g}, {want[1][1]:g}")
-        extra = [c for c in found if not any(_matches(c, want) for want in want_holes[name].values())]
+        for label, holds in want_arcs[name].items():
+            rows.true(f"{name}: {label}", any(holds(*c) for c in found), src)
+        extra = [c for c in found if not any(_matches(c, want) for want in want_holes[name].values())
+                 and not any(holds(*c) for holds in want_arcs[name].values())]
         rows.eq(f"{name}: no other round face", 0, len(extra), src)
         for label, (normal, offset) in want_planes[name].items():
-            rows.true(f"{name}: {label}", any(_same_plane(f, normal, offset) for f in faces.get(name, [])), src, f"at {offset:g}")
+            at = offset + rise * normal[2]
+            rows.true(f"{name}: {label}", any(_same_plane(f, normal, at) for f in faces.get(name, [])), src, f"at {offset:g}")
     if part.family == "mgcc":
         s, name = part.size, part.bodies[1]
         rings = [c for c in map(circle, edges.get(name, [])) if c]
@@ -176,6 +207,8 @@ def evaluate(part, measurement, faces, edges):
                 spot = (sign * s["plate_pitch"] / 2, y, s["body_h"] / 2)
                 got = [2 * r for center, r in rings if math.dist(center, spot) <= TOL]
                 rows.num(f"{name}: {side} hole {text}", d, got[0] if got else None, .01, src)
+    for label in unprinted(part):
+        rows.rows.append((GAP, label, "not printed", "-", "", src, "appearance, approximate; never checked"))
     return rows
 
 
