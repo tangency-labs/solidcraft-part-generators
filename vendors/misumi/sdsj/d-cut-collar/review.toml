@@ -1,0 +1,22 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "32d4c33b937db44a14783d0a7ed2136d471c9d32"
+sources_hash = "sha256:f3cd622da056e4818198601a8049d1f8c9b06f529080857a53c0c6535ed1c156"
+method = "Read the public 2019 US PDF of p.360 (sha256 as sources.toml) before the writer's notes: table and drawings rendered, lines around the flat read from the page vectors; every data row compared."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All seven sizes with their merged cells. The screw goes in from below the slit into the thread above it; h ends at the thread's end line and the drill runs on to the bore; split seats are open outward, slit seats round; Z of D 10 and 12 is a printed range."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "The front view draws no chamfer along the flat, the side view cuts the top corners. The model keeps the flat edges sharp; this is now said, and the note no longer reads all edges."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Usual coarse-thread drills; not printed, listed as appearance."

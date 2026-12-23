@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -38,7 +38,7 @@ Data tables (every row cites a source id and page):
 - `data/tap.csv`: 3 rows
 - `data/types.csv`: 6 rows
 
-Sources hash: `sha256:5fc5d3da327f154432bd33a7d833471c195607cafb1560541996400cf804151f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:f3cd622da056e4818198601a8049d1f8c9b06f529080857a53c0c6535ed1c156` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -47,7 +47,7 @@ Sources hash: `sha256:5fc5d3da327f154432bd33a7d833471c195607cafb1560541996400cf8
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 5.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (2 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -58,6 +58,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Z, the blind end of the relief of the slit types, is printed as a range for D 10 (8 to 10) and D 12 (9 to 10); the lower bound is drawn.
 - Appearance, approximate: the threads M and M1 are cosmetic on a bore at the usual tap drill (M3 2.5, M4 3.3, M5 4.2), which is not printed. M1 is threaded to the printed h; below it the tap drill runs on into the bore, as the view draws it (at D 10 it also opens the side of the bore).
 - The screw head seat of the split types is open to the outside with straight walls 2R apart, as the split view draws it; the slit types have a round seat of radius R.
+- The C chamfers are cut on the outside circle and the bore of both faces. The straight edges of the flat are drawn sharp: the front view draws no chamfer line there, although the side view cuts its top corners.
 - The clamp screws listed as accessories are not modeled. The halves of a split collar are two bodies.
 - Surface roughness, material and surface treatment are stated as printed and are never checked. The catalog prints no weight, so there is no mass check.
 
@@ -68,7 +69,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sdsj.d-cut-collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5fc5d3da327f154432bd33a7d833471c195607cafb1560541996400cf804151f"
+  "sources_hash": "sha256:f3cd622da056e4818198601a8049d1f8c9b06f529080857a53c0c6535ed1c156"
 }
 ```
 
