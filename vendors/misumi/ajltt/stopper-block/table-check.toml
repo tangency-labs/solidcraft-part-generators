@@ -1,0 +1,463 @@
+# The five size tables of the spread, one M size (two-hole: one No.) per printed row; merged cells are bounded by the painted rules.
+# The glyph the extraction gives for the script l heading is written as it comes out.
+
+[[table]]
+csv = "data/parallel.csv"
+source = "S1"
+page = 1700
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M"
+region = [40, 328, 545, 426]
+header_y = [414, 426]
+body_y = [328, 405]
+key_x = [85, 110]
+shared_distance = 40
+anchors = ["H", "Coarse Thread", "Fine"]
+body_x = [215, 545]
+merged_columns = ["H1", "T1", "W1", "L1", "S", "P", "G1", "d1", "d2", "l"]
+[table.columns]
+"H1" = "H1"
+"T1" = "T1"
+"W1" = "W1"
+"L1" = "L1"
+"S" = "S"
+"P" = "P"
+"G1" = "G1"
+"d1" = "d1"
+"d2" = "d2"
+"l" = "˜"
+
+[[table]]
+csv = "data/perpendicular.csv"
+source = "S1"
+page = 1700
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M"
+region = [40, 205, 545, 300]
+header_y = [289, 300]
+body_y = [205, 280]
+key_x = [85, 110]
+shared_distance = 40
+anchors = ["H", "Coarse"]
+body_x = [225, 545]
+merged_columns = ["H1", "T", "L", "W", "S", "C", "P", "G", "d1", "d2", "l"]
+[table.columns]
+"H1" = "H1"
+"T" = "T"
+"L" = "L"
+"W" = "W"
+"S" = "S"
+"C" = "C"
+"P" = "P"
+"G" = "G"
+"d1" = "d1"
+"d2" = "d2"
+"l" = "˜"
+
+[[table]]
+csv = "data/t-shaped.csv"
+source = "S1"
+page = 1701
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M"
+region = [610, 495, 1110, 587]
+header_y = [576, 587]
+body_y = [495, 570]
+key_x = [650, 675]
+shared_distance = 40
+anchors = ["H", "Coarse Thread", "Fine Thread"]
+body_x = [820, 1110]
+merged_columns = ["H1", "T", "L", "W", "P1", "d1", "S"]
+[table.columns]
+"H1" = "H1"
+"T" = "T"
+"L" = "L"
+"W" = "W"
+"P1" = "P1"
+"d1" = "d1"
+"S" = "S"
+
+[[table]]
+csv = "data/side-counterbored.csv"
+source = "S1"
+page = 1701
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M"
+region = [610, 298, 1110, 382]
+header_y = [372, 382]
+body_y = [298, 368]
+key_x = [650, 675]
+shared_distance = 40
+anchors = ["H", "Coarse Thread", "Fine Thread", "L"]
+body_x = [820, 1110]
+merged_columns = ["H1", "T", "P", "d1", "d2", "l", "G"]
+[table.columns]
+"H1" = "H1"
+"T" = "T"
+"P" = "P"
+"d1" = "d1"
+"d2" = "d2"
+"l" = "˜"
+"G" = "G"
+
+[[table]]
+csv = "data/two-hole.csv"
+source = "S1"
+page = 1701
+pdf_page = 1
+key_template = "{No}"
+row_pattern = '\d'
+key_header = "No."
+region = [610, 98, 1110, 139]
+header_y = [128, 139]
+body_y = [98, 126]
+key_x = [645, 660]
+shared_distance = 40
+anchors = ["H", "MA, MSA, DA"]
+body_x = [920, 1110]
+[table.header_x]
+P = [985, 1000]
+P1 = [1005, 1012.5]
+[table.columns]
+"H1" = "H1"
+"T" = "T"
+"L" = "L"
+"P" = "P"
+"P1" = "P1h"
+"d1" = "d1"
+"d2" = "d2"
+"l" = "˜"
+"N" = "N"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/parallel.csv"
+column = "coarse"
+reason = "a pitch in a two-line column; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/parallel.csv"
+column = "fine"
+reason = "a pitch in a two-line column; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/parallel.csv"
+column = "heights"
+reason = "a list of the printed selection, several cells; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/parallel.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "coarse"
+reason = "a pitch in a two-line column; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "heights"
+reason = "a list of the printed selection, several cells; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/side-counterbored.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/side-counterbored.csv"
+column = "coarse"
+reason = "a pitch in a two-line column; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/side-counterbored.csv"
+column = "fine"
+reason = "a pitch in a two-line column; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/side-counterbored.csv"
+column = "heights"
+reason = "a list of the printed selection, several cells; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/side-counterbored.csv"
+column = "L"
+reason = "two values stacked in one cell, the lower one in parentheses; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/side-counterbored.csv"
+column = "L_stainless"
+reason = "two values stacked in one cell, the lower one in parentheses; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/side-counterbored.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/side-counterbored.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/side-counterbored.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "coarse"
+reason = "a pitch in a two-line column; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "fine"
+reason = "a pitch in a two-line column; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "heights"
+reason = "a list of the printed selection, several cells; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/taps.csv"
+column = "key"
+reason = "derived tap drills, not printed"
+
+[[unchecked]]
+csv = "data/taps.csv"
+column = "designation"
+reason = "derived tap drills, not printed"
+
+[[unchecked]]
+csv = "data/taps.csv"
+column = "major"
+reason = "derived tap drills, not printed"
+
+[[unchecked]]
+csv = "data/taps.csv"
+column = "pitch"
+reason = "derived tap drills, not printed"
+
+[[unchecked]]
+csv = "data/taps.csv"
+column = "tap"
+reason = "derived tap drills, not printed"
+
+[[unchecked]]
+csv = "data/taps.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/taps.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/taps.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/two-hole-pitch.csv"
+column = "M"
+reason = "pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/two-hole-pitch.csv"
+column = "coarse"
+reason = "a pitch in a two-line column; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/two-hole-pitch.csv"
+column = "fine"
+reason = "a pitch in a two-line column; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/two-hole-pitch.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/two-hole-pitch.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/two-hole-pitch.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/two-hole.csv"
+column = "No"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/two-hole.csv"
+column = "M_list"
+reason = "a list of the printed selection, several cells; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/two-hole.csv"
+column = "MS_list"
+reason = "a list of the printed selection, several cells; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/two-hole.csv"
+column = "MA_list"
+reason = "a list of the printed selection, several cells; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/two-hole.csv"
+column = "heights"
+reason = "a list of the printed selection, several cells; pinned in tests/test_misumi_ajltt.py"
+
+[[unchecked]]
+csv = "data/two-hole.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/two-hole.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/two-hole.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables above the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed in the type tables above the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "thread"
+reason = "printed in the type tables above the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables above the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables above the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

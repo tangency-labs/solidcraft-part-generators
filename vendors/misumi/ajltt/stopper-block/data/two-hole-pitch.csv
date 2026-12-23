@@ -1,0 +1,11 @@
+M,coarse,fine,source,page,status
+3,3 x 0.5,3 x 0.35,S1,1701,published
+4,4 x 0.7,4 x 0.5,S1,1701,published
+5,5 x 0.8,5 x 0.5,S1,1701,published
+6,6 x 1.0,6 x 0.75,S1,1701,published
+8,8 x 1.25,8 x 0.75,S1,1701,published
+10,10 x 1.5,10 x 1.0,S1,1701,published
+12,12 x 1.75,12 x 1.0,S1,1701,published
+14,,14 x 1.5,S1,1701,published
+16,16 x 2.0,16 x 1.5,S1,1701,published
+20,20 x 2.5,20 x 1.5,S1,1701,published

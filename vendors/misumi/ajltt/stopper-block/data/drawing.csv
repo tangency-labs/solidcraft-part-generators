@@ -1,0 +1,7 @@
+key,value,meaning,source,page,status
+chamfer_parallel,2,2-C2 on the two top corners of the parallel type end view,S1,1700,labelled
+chamfer_t,1,2-C1 of the T-shaped type,S1,1701,labelled
+chamfer_side,1,2-C1 of the side counterbored type,S1,1701,labelled
+chamfer_two,1,2-C1 of the two-hole type,S1,1701,labelled
+radius,2,R2 or less at the inside corner of the L-shaped types; the largest value is drawn,S1,1700,labelled
+n_depth_factor,2,Nx2: the depth of the thread N is twice its size,S1,1701,labelled

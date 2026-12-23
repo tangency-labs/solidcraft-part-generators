@@ -50,6 +50,23 @@ A refused MGW code names the rule and the code to order. The `caps` option cover
 
 VC, WVC, WSC, RH and LH are refused as not modeled.
 
+## misumi.ajltt.stopper-block
+
+`{type}{M}-{H}`, for example `AJLTT5-15`; two-hole: `{type}{No}-{first hole}-{second hole}-H{H}`, for example `AJWM2-M8-MSA12-H30`.
+Source: MISUMI FA catalog 2019 US, pp.1700 and 1701.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | parallel L: AJLTT, AJLTTM, AJLTTS (coarse), AJLSTT, AJLSTTM (fine); perpendicular L: AJLCTY, AJLCTYM; T: AJTN, AJTS; side counterbored: AJFN, AJFS (each also with M and S); two-hole: AJWB, AJWM, AJWS | pp.1700, 1701 |
+| M | 3, 4, 5, 6, 8, 10, 12, 16, 20 | size tables |
+| H | the printed selection of the type and M, 10 to 50 | size tables |
+| No | 1, 2, 3 (two-hole) | p.1701 |
+| first hole | M, MS or D and a size listed for the No.; 14 as MS only | p.1701 |
+| second hole | MA, MSA or DA and a size listed for the No. | p.1701 |
+
+Refused: a type, M or H the page does not print (the refusal names the printed list), the Bottom Mounting Type (AJLN, AJLS: no
+drawing on the page), and a hole written for the other side.
+
 ## misumi.tbc.belt-clamp
 
 `{type}-{belt}{width}`, for example `TBCS-XL025` or `TBCR-S8M300`. Source: MISUMI FA catalog 2019 US, pp.1450-1451.

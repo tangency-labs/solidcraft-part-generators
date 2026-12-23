@@ -1,0 +1,79 @@
+id = "misumi.ajltt.stopper-block"
+name = "MISUMI threaded stopper blocks (L-shaped, T-shaped, side counterbored and two-hole)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "AJWM2-M8-MSA12-H30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Stopper block", "Threaded stopper block", "End stop", "AJLTT", "AJLCTY", "AJTN", "AJFN", "AJWB"]
+keywords = ["stopper block", "end stop", "adjusting screw block", "stopper bolt mount", "shock absorber mount", "hard stop"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "ajltt-parallel"
+generator  = "ajltt-parallel"
+pattern    = '^(?P<type>AJL(?:TTM|TTS|TT|STTM|STT))(?P<m>\d{1,2})-(?P<h>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", m_code = "{m}", h_code = "{h}" }
+examples          = ["AJLTT5-15", "AJLSTTM10-30"]
+negative_examples = ["AJLTT5", "AJLCTY8-20", "AJLTTM"]
+
+[[declares.matches]]
+id         = "ajltt-perpendicular"
+generator  = "ajltt-perpendicular"
+pattern    = '^(?P<type>AJLCTYM?)(?P<m>\d{1,2})-(?P<h>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", m_code = "{m}", h_code = "{h}" }
+examples          = ["AJLCTY8-20", "AJLCTYM3-10"]
+negative_examples = ["AJLCTY8", "AJLTT5-15"]
+
+[[declares.matches]]
+id         = "ajltt-t-shaped"
+generator  = "ajltt-t-shaped"
+pattern    = '^(?P<type>AJT[NS][MS]?)(?P<m>\d{1,2})-(?P<h>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", m_code = "{m}", h_code = "{h}" }
+examples          = ["AJTN8-25", "AJTSS16-40"]
+negative_examples = ["AJTN8", "AJFN5-20"]
+
+[[declares.matches]]
+id         = "ajltt-side-counterbored"
+generator  = "ajltt-side-counterbored"
+pattern    = '^(?P<type>AJF[NS][MS]?)(?P<m>\d{1,2})-(?P<h>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", m_code = "{m}", h_code = "{h}" }
+examples          = ["AJFN5-20", "AJFSS20-50"]
+negative_examples = ["AJFN5", "AJTN8-25"]
+
+[[declares.matches]]
+id         = "ajltt-two-hole"
+generator  = "ajltt-two-hole"
+pattern    = '^(?P<type>AJW[BMS])(?P<no>\d)-(?P<first>(?:MS|M|D)\d{1,2})-(?P<second>(?:MSA|MA|DA)\d{1,2})-(?P<h>H\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", no_code = "{no}", first_hole = "{first}", second_hole = "{second}", h_code = "{h}" }
+examples          = ["AJWM2-M8-MSA12-H30", "AJWB1-D5-DA12-H15"]
+negative_examples = ["AJWM2-M8-MSA12", "AJWM2-M8-H30"]
+
+[inputs]
+part_type = { choices = ["AJLTT", "AJLTTM", "AJLTTS", "AJLSTT", "AJLSTTM", "AJLCTY", "AJLCTYM", "AJTN", "AJTNM", "AJTNS", "AJTS", "AJTSM", "AJTSS", "AJFN", "AJFNM", "AJFNS", "AJFS", "AJFSM", "AJFSS", "AJWB", "AJWM", "AJWS"] }
+
+[guarantee]
+not_guaranteed = [
+  "Threads are cosmetic on bores of tap drill size; the tap drill is not printed (appearance, approximate).",
+  "R2 or less at the inside corner of the L-shaped types: the largest value, 2 mm, is drawn; the check accepts any radius up to 2 mm.",
+  "The T-shaped type prints no radius where the upright meets the base; the corners are drawn sharp (appearance, approximate).",
+  "The drawing of the two-hole type shows a point under each thread N; it is not printed and is left out.",
+  "The bore of a plain hole D or DA is drawn at its printed number; no tolerance is printed.",
+  "Surface roughness, material and surface treatment are stated as printed and never checked. The catalog prints no weight, so there is no mass check."
+]
