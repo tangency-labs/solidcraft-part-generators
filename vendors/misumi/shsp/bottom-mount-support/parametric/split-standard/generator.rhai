@@ -23,9 +23,9 @@ fn digits(text) {
     true
 }
 fn page(typ) { "(2019 US catalog p." + table("types", typ, "page").to_string() + ")" }
-fn tnum(size, column) {
-    let value = table("sizes", size, column);
-    if value == () { refuse("invalid", "a table value the reader needs is missing: sizes/" + size + "/" + column + " has no value"); }
+fn tnum(tbl, size, column) {
+    let value = table(tbl, size, column);
+    if value == () { refuse("invalid", "a table value the reader needs is missing: " + tbl + "/" + size + "/" + column + " has no value"); }
     value.to_float()
 }
 fn tenths(text) {                       // 27.5 as 275.0; -1.0 when it is not a height in 0.1 mm steps
@@ -43,7 +43,7 @@ fn plain(text) {                        // 27.0 as 27
     text
 }
 fn altered_range(size, value) {
-    value > 10.0 * tnum(size, "h_min") && value < 10.0 * tnum(size, "h_max")
+    value > 10.0 * tnum("sizes", size, "h_min") && value < 10.0 * tnum("sizes", size, "h_max")
 }
 fn pieces(rest) {                       // [D, "HC" or "", height] of 25-30 or 25-HC31.5; () when it is not written like that
     let parts = rest.split("-");
@@ -169,7 +169,7 @@ fn resolve(fields) {
     let height = plain(parts[2]);
     let code = parts[1] + height;
     let number = typ + size + "-" + code;
-    let thick = tnum(size, table("types", typ, "thickness_column"));
+    let thick = tnum("sizes", size, table("types", typ, "thickness_column"));
     let params = #{ part_type: typ, d_code: size, h_code: code, height: parse_float(height), thickness: thick };
     let props = #{ part_number: number, material: table("types", typ, "material"), surface: table("types", typ, "surface") };
     props.accessories = table("types", typ, "accessories") + ", not modeled";
