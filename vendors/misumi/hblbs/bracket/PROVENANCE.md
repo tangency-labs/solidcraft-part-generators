@@ -14,8 +14,6 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 - `hblbs-blind`: `{part_type}[\-{alt}]`; prefixes: `HBLBS5`, `SHBLBS5`, `HBLBSL5`, `SHBLBSL5`.
 - `hblbs-blind`: `{part_type}{tail}`; prefixes: `HBLBS5`, `SHBLBS5`, `HBLBSL5`, `SHBLBSL5`.
-- `hblbs-pivot`: `{part_type}[\-{alt}]`; prefixes: `HBLTBA20`, `HBLTBBN20`.
-- `hblbs-pivot`: `{part_type}{tail}`; prefixes: `HBLTBA20`, `HBLTBBN20`.
 - `hblbs-post`: `{part_type}[\-{alt}]`; prefixes: `HABLBS5`.
 - `hblbs-post`: `{part_type}{tail}`; prefixes: `HABLBS5`.
 - `hblbs-sheet`: `{part_type}[\-{alt}]`; prefixes: `HBLPBS5`.
@@ -27,7 +25,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S1 | MISUMI FA catalog 2019 US: Blind Brackets, Post-Assembly Insertion Blind Brackets and Free Angle Brackets for HFS5 | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2704_001.pdf | 2704 (left half of the file) and 2705 (right half); PDF page index 0 |
 
-13 cited rows (1 approximate, 6 labelled, 5 measured, 1 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+11 cited rows (1 approximate, 5 labelled, 4 measured, 1 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -41,34 +39,31 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 8 | HABLBS5 body: legs 27, width 6, end thickness 2, step block 5.8 high and 5.8 from the heel, 15 from each leg end, R1 inside and outside |  | S1 | 2019 US p.2704 HABLBS5 drawing | labelled |
 | 9 | HABLBS5 nuts: 7.8 wide, 5.8 top width, 15 long, 3 high, shoulder at 1.6, M4 |  | S1 | 2019 US p.2704 HABLBS5 nut views | labelled |
 | 10 | HABLBS5: step slants 0.9, nut lower width 5.7 and nut chamfer 0.9 |  | S1 | 2019 US p.2704 HABLBS5 drawing | measured |
-| 11 | HBLTBA20: plate 20 x 20 x 6, reach 23, pivot at 17, R10, arms 2.4 and 7.3 with 7.8 between, R4, R3, 5.5 bore, 8.7 counterbore from 2.2, boss 0.8 x 3, 5.8 over both ribs, 2 between |  | S1 | 2019 US p.2705 HBLTBA20 views | labelled |
-| 12 | HBLTBA20: countersink mouth 7.9, pivot hole 4.4, threaded wall 2.1 |  | S1 | 2019 US p.2705 HBLTBA20 views | measured |
-| 13 | Not given by the page: tap drill 3.3, countersink angle 90, width of the opening above the HBLTBA20 thread 8.7, places of the loose nuts |  | S1 | 2019 US p.2704 and 2705 | approximate |
+| 11 | Not given by the page: tap drill 3.3, places of the loose nuts |  | S1 | 2019 US p.2704 and 2705 | approximate |
 
 Data tables (every row cites a source id and page):
 
 - `data/blind-scaled.csv`: 2 rows
 - `data/blind-thickness.csv`: 2 rows
 - `data/blind.csv`: 2 rows
-- `data/chosen.csv`: 5 rows
-- `data/pivot-scaled.csv`: 1 rows
-- `data/pivot.csv`: 1 rows
+- `data/chosen.csv`: 3 rows
+- `data/not-offered.csv`: 2 rows
 - `data/post-scaled.csv`: 1 rows
 - `data/post.csv`: 1 rows
 - `data/sheet-scaled.csv`: 1 rows
 - `data/sheet.csv`: 1 rows
-- `data/types.csv`: 8 rows
+- `data/types.csv`: 6 rows
 
-Sources hash: `sha256:f956914523e62b7b46aa2576cc4589820d2d85324273f62ce3b44b04b064ab1c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:fd1227de030acd2696c2a42d9fdba2315d88deb05970e716746e5d6fbe721495` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 13.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (11 rows agree, 2 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (8 rows agree, 3 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -78,9 +73,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Blind brackets: the depth of the tongues (1.6 mm, 1.7 mm on the long type), the inner radius (2.1 mm, 0.7 mm on the long type), the length of the side flanges and the thickness of the long type (4.9 mm) are scaled from the drawings, not printed.
 - HBLPBS5: the two bend radii are scaled from the drawing.
 - HABLBS5: the slants of the steps, the lower width and chamfer of the nuts are scaled. The two nuts are laid out beside the body; their seat in the slot is not shown.
-- HBLTBA20: the countersink and pivot hole diameters and the depth of the M4 thread are scaled; the 90 degree countersink and the width of the opening above the thread (appearance, approximate) are chosen. The small unprinted edge rounds of the casting are left out.
-- Threads are cosmetic on a 3.3 mm drill. Set screws, the included screw and the screws and nuts of the SET1 and SET2 sets are not modeled; only the ordering code carries the set.
-- HBLTBBN20 is refused: the two views of the page put its anti-spin boss on opposite sides.
+- Threads are cosmetic on a 3.3 mm drill. Set screws are not modeled.
+- HBLTBA20 is refused: the page prints and draws no width for the opening above its threaded wall. HBLTBBN20 is refused: the two views of the page put its anti-spin boss on opposite sides.
 - Material, surface treatment, mass and allowable load are stated as printed or left out and are never checked.
 
 ## Stamp stored on a placed part
@@ -90,7 +84,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hblbs.bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:f956914523e62b7b46aa2576cc4589820d2d85324273f62ce3b44b04b064ab1c"
+  "sources_hash": "sha256:fd1227de030acd2696c2a42d9fdba2315d88deb05970e716746e5d6fbe721495"
 }
 ```
 

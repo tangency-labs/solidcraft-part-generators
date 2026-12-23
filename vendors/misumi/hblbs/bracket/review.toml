@@ -2,14 +2,14 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-23"
-commit = "b34e139f3049f3d613812eeac842d3b7546ab2ef"
-sources_hash = "sha256:f956914523e62b7b46aa2576cc4589820d2d85324273f62ce3b44b04b064ab1c"
+commit = "0b91852bb00d58652d798de8b475e97d26c7294a"
+sources_hash = "sha256:fd1227de030acd2696c2a42d9fdba2315d88deb05970e716746e5d6fbe721495"
 method = "Rendered pp.2704 and 2705 (one two-page file) and enlarged every drawing and table, and wrote down what each letter means and from which side before opening the generator, then compared data/, readers, recipes, checker and codes. Read line and curve positions from the PDF paths to repeat the scaled lengths. Followed the values to the faces by the family's offline test. No geometry was built in SolidCraft."
 
 [[row]]
 id = 1
-verdict = "agree"
-note = "Types, materials, treatments, masses, loads, screws, quantities and which type takes SET, SET1, SET2 and SET3 agree cell by cell."
+verdict = "corrected"
+note = "Types, materials, treatments, masses, loads, screws and quantities agree cell by cell. HBLTBA20 is no longer offered: no view prints or draws a width for the opening above its threaded wall, and the 8.7 used was the counterbore. HBLTBBN20 stays refused: top view and end view put the boss on opposite sides."
 
 [[row]]
 id = 2
@@ -59,14 +59,4 @@ note = "Nut lower width 9.66 pt at 1.666 pt per mm, 5.79, and chamfer 1.66 pt, 0
 [[row]]
 id = 11
 verdict = "agree"
-note = "All letters and sides agree: countersunk arm on top, boss on the top edge in all three views. The 17 is drawn as 15; with 17 the other bracket's rounded arm clears the plate, and the printed number stands."
-
-[[row]]
-id = 12
-verdict = "agree"
-note = "Countersink mouth, pivot hole and threaded wall repeat within the rounding. The hidden line 2.2 above the lower arm's underside runs the arm's length; with the M4 x 6 screw this reads as a threaded wall with a hollow above. Only the front view shows it."
-
-[[row]]
-id = 13
-verdict = "agree"
-note = "None of these is printed. The 8.7 width of the opening is the counterbore's, an arbitrary choice for appearance, not a reading of the page; its faces are gap rows."
+note = "Neither the tap drill nor the places of the loose nuts is printed; appearance, never checked."
