@@ -166,3 +166,15 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.ul.round-wire-spring
+
+`{type}{D}-{L}`, for example `UL16-80` or `UTT6-35`. Source: MISUMI FA catalog 2019 US, pp.2540 and 2541.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | UL, UTT | p.2540 |
+| D | outside diameter: UL 2, 3, 4, 5, 6, 8, 10, 12, 13, 16, 20; UTT 3, 4, 5, 6, 8, 10, 13, 16, 20 | pp.2540 and 2541 |
+| L | free length, as listed for the type and D (`data/sizes.csv`), 5 to 80 | pp.2540 and 2541 |
+
+The alteration `-LKC` is printed and refused as not modeled.

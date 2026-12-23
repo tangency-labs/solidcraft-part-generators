@@ -1,0 +1,39 @@
+id = "misumi.ul.round-wire-spring"
+name = "MISUMI UL and UTT stainless round wire springs"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "UL16-80"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Compression spring", "Coil spring", "Round wire spring", "Stainless spring", "UL", "UTT"]
+keywords = ["spring", "compression spring", "coil spring", "die spring", "stainless", "round wire"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "spring"
+generator  = "round-wire-spring"
+pattern    = '^(?P<type>UL|UTT)(?P<rest>\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["UL16-80", "UTT6-35"]
+negative_examples = ["UL16", "UL16-80-LKC", "UY16-80"]
+
+[inputs]
+part_type = { choices = ["UL", "UTT"] }
+
+[guarantee]
+not_guaranteed = [
+  "The number of turns is not printed. It is derived from two printed values of the same size, solid length / wire diameter - 1 (derived, not a catalog dimension). The page calls its solid lengths reference values that vary with the lot, so the real turns and the pitch can differ.",
+  "The closed ends of every size, and the ground ends of the sizes without an asterisk, have no printed dimensions and are not modeled: the spring is one open helix with one pitch from end to end, so its two ends are not flat.",
+  "The page prints no hand. A right-hand coil is drawn (appearance, approximate).",
+  "D, d and L are drawn at their printed nominal values. The tolerances of D (0/-0.5 or 0/-0.8) and of L (+/-1.5 or +/-2.5) are not modeled.",
+  "Spring constant, load, allowable deflection, solid length, material and the printed operation frequency are stated or left out and are never checked. The catalog prints no weight.",
+  "The alteration LKC (tighter length and spring constant tolerance, with ground ends) is refused as not modeled."
+]
