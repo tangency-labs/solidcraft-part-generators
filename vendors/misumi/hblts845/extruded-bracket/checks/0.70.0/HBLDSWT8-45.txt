@@ -1,4 +1,4 @@
-== HBLDSWT8-45-SET
+== HBLDSWT8-45
 PASS      one closed bracket body                                          spec         1  got          1           [S1 2019 US p.2820]
 PASS      -X side face                                                     spec     -19.5  got   -19.5000  +-0.005  [S1 2019 US p.2820]
 PASS      +X side face                                                     spec      19.5  got    19.5000  +-0.005  [S1 2019 US p.2820]
@@ -16,21 +16,22 @@ PASS      end tab of the foot starts tab_len from the foot tip             spec 
 PASS      end tab of the upright starts tab_len from the upright tip       spec       yes  got        yes           [S1 2019 US p.2820]
 PASS      foot screw hole 1 (x, distance from the corner) at (0, 22.5)     spec       yes  got        yes           [S1 2019 US p.2820] nearest found (1.7763568394002505e-15, 22.5)
 PASS      foot counterbore on screw hole 1                                 spec       yes  got        yes           [S1 2019 US p.2820] a second round face on the same axis
-PASS      foot keyhole of screw hole 1 toward the tip                      spec       yes  got        yes           [S1 2019 US p.2820]
+PASS      foot access bore of screw hole 1 through the diagonal            spec       yes  got        yes           [S1 2019 US p.2820] a round face as wide as the counterbore past the leg
 PASS      foot screw hole 2 (x, distance from the corner) at (0, 67.5)     spec       yes  got        yes           [S1 2019 US p.2820] nearest found (2.6645352591003757e-15, 67.5)
 PASS      foot counterbore on screw hole 2                                 spec       yes  got        yes           [S1 2019 US p.2820] a second round face on the same axis
-PASS      foot keyhole of screw hole 2 toward the tip                      spec       yes  got        yes           [S1 2019 US p.2820]
+PASS      foot access bore of screw hole 2 through the diagonal            spec       yes  got        yes           [S1 2019 US p.2820] a round face as wide as the counterbore past the leg
+PASS      foot: no other bore                                              spec         0  got          0           [S1 2019 US p.2820]
 PASS      upright screw hole 1 (x, distance from the corner) at (0, 22.5)  spec       yes  got        yes           [S1 2019 US p.2820] nearest found (-1.7763568394002505e-15, 22.5)
 PASS      upright counterbore on screw hole 1                              spec       yes  got        yes           [S1 2019 US p.2820] a second round face on the same axis
-PASS      upright keyhole of screw hole 1 toward the tip                   spec       yes  got        yes           [S1 2019 US p.2820]
+PASS      upright access bore of screw hole 1 through the diagonal         spec       yes  got        yes           [S1 2019 US p.2820] a round face as wide as the counterbore past the leg
 PASS      upright screw hole 2 (x, distance from the corner) at (0, 67.5)  spec       yes  got        yes           [S1 2019 US p.2820] nearest found (-2.6645352591003757e-15, 67.5)
 PASS      upright counterbore on screw hole 2                              spec       yes  got        yes           [S1 2019 US p.2820] a second round face on the same axis
-PASS      upright keyhole of screw hole 2 toward the tip                   spec       yes  got        yes           [S1 2019 US p.2820]
+PASS      upright access bore of screw hole 2 through the diagonal         spec       yes  got        yes           [S1 2019 US p.2820] a round face as wide as the counterbore past the leg
+PASS      upright: no other bore                                           spec         0  got          0           [S1 2019 US p.2820]
 PASS      foot counterbore floor                                           spec       yes  got        yes           [S1 2019 US p.2820]
 PASS      upright counterbore floor                                        spec       yes  got        yes           [S1 2019 US p.2820]
 GAP       screw hole diameter                                              spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
-GAP       counterbore and keyhole diameters                                spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
-GAP       keyhole offset                                                   spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
+GAP       counterbore and access bore diameter                             spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
 GAP       diagonal wall                                                    spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
-GAP       mass at 2.70 g/cm3                                               spec       235  got   230.9112           [S1 2019 US p.2820] DECLARED GAP: walls, webs and rounds that are not printed are scaled from the figure, so the mass is not expected to match
-29/29 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       mass at 2.70 g/cm3                                               spec       235  got   240.6252           [S1 2019 US p.2820] DECLARED GAP: walls, webs and rounds that are not printed are scaled from the figure, so the mass is not expected to match
+31/31 passed, 4 declared gaps (GAP rows: shown, not counted)

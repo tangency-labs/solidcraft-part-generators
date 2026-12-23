@@ -1,6 +1,6 @@
 id = "misumi.hblts845.extruded-bracket"
 name = "MISUMI extruded brackets for 8-45 extrusions (HBLTSW8, HBLDSWT8-45, HBLTS845, NBLTD8-45, HBLTD8-45, HBLUD8-45)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HBLTSW8"
@@ -42,7 +42,7 @@ type = { choices = ["HBLTSW8", "HBLDSWT8-45", "HBLTS845-6L", "HBLTS845-6R", "NBL
 not_guaranteed = [
   "Screw boss outside diameter, cavity walls and the diagonal web of HBLTSW8, HBLTS845, NBLTD8-45, HBLTD8-45 and HBLUD8-45 are not printed: scaled from the isometric figure with the largest scale among its printed lengths, rounded down (appearance, approximate).",
   "The two slots and middle rib in the diagonal of HBLUD8-45 are not dimensioned: scaled from the figure (appearance, approximate).",
-  "HBLDSWT8-45: the diagonal wall, screw hole, counterbore and keyhole diameters and the keyhole offset are not printed: scaled from the section and front views (appearance, approximate).",
+  "HBLDSWT8-45: the diagonal wall, screw hole, counterbore and access bore diameters are not printed: scaled from the section and front views (appearance, approximate).",
   "On those brackets the leg thickness is printed once, at the foot; the upright is drawn with the same thickness.",
   "Small rounds that the figure shows without a printed radius are left sharp. The cast or extruded cross section inside the width is not confirmed by a second view.",
   "The C alteration (M5 cover taps) is stated in the part properties; no thread depth is printed and no taps are drawn. Screw and nut sets are accessories and are not part of the solid.",
