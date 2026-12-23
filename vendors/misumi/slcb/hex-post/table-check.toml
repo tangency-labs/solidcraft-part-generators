@@ -1,0 +1,437 @@
+# The four size tables of the spread, read by the text positions of the page. The glyph the extraction gives for the script l heading is written as it
+# comes out. The L ranges are two overprinted runs (black and red) and the selections one column per value: both are pinned cell by cell in the tests.
+
+[[table]]
+csv = "data/small.csv"
+source = "S1"
+page = 2208
+pdf_page = 1
+key_template = "{key}"
+key_header = "B"
+key_x = [205, 225]
+row_pattern = '[0-9.]+'
+region = [205, 455, 545, 515]
+header_y = [500, 515]
+body_y = [455, 492]
+shared_distance = 4
+body_x = [470, 545]
+[table.columns]
+"M" = "M"
+"depth" = "˜"
+"C" = "(C)"
+[table.rules.M]
+thread = "M"
+
+[[table]]
+csv = "data/selectable.csv"
+source = "S1"
+page = 2209
+pdf_page = 1
+key_template = "{key}"
+key_header = "B"
+key_x = [678, 695]
+row_pattern = '\d+'
+region = [678, 400, 1105, 502]
+header_y = [467, 479]
+body_y = [400, 464]
+shared_distance = 4
+body_x = [1050, 1105]
+[table.header_bands]
+"B" = [467, 471]
+[table.columns]
+"M" = "M"
+"C" = "(C)"
+
+[[table]]
+csv = "data/length.csv"
+source = "S1"
+page = 2209
+pdf_page = 1
+row_filter = { key = ["6", "7", "8", "10", "12", "13", "14", "17", "19", "24", "27", "30", "32"] }
+key_template = "{key}"
+key_header = "B"
+key_x = [660, 680]
+row_pattern = '\d+'
+region = [660, 262, 772, 378]
+header_y = [366, 378]
+body_y = [262, 363]
+shared_distance = 4
+[table.columns]
+"M" = "M"
+"C" = "(C)"
+
+[[table]]
+csv = "data/length.csv"
+source = "S1"
+page = 2209
+pdf_page = 1
+row_filter = { key = ["5"] }
+key_strip_prefix = "*"
+key_template = "{key}"
+key_header = "B"
+key_x = [660, 680]
+row_pattern = '\*\d+'
+region = [660, 262, 772, 378]
+header_y = [366, 378]
+body_y = [262, 363]
+shared_distance = 4
+[table.columns]
+"M" = "M"
+"C" = "(C)"
+
+[[table]]
+csv = "data/threads.csv"
+source = "S1"
+page = 2209
+pdf_page = 1
+row_filter = { key = ["6", "7", "8", "10", "12", "13", "14", "17", "19", "24", "27", "30", "32"] }
+key_template = "{key}"
+key_header = "B"
+key_x = [840, 860]
+row_pattern = '\d+'
+region = [840, 262, 1105, 378]
+header_y = [366, 378]
+body_y = [262, 363]
+shared_distance = 4
+body_x = [1080, 1105]
+[table.columns]
+"C" = "(C)"
+
+[[table]]
+csv = "data/threads.csv"
+source = "S1"
+page = 2209
+pdf_page = 1
+row_filter = { key = ["5"] }
+key_strip_prefix = "*"
+key_template = "{key}"
+key_header = "B"
+key_x = [840, 860]
+row_pattern = '\*\d+'
+region = [840, 262, 1105, 378]
+header_y = [366, 378]
+body_y = [262, 363]
+shared_distance = 4
+body_x = [1080, 1105]
+[table.columns]
+"C" = "(C)"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "printed in a note, a drawing label or the Alterations table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed in a note, a drawing label or the Alterations table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "printed in a note, a drawing label or the Alterations table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/length.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/length.csv"
+column = "l_min"
+reason = "printed as two overprinted runs, black and red; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/length.csv"
+column = "l_max"
+reason = "printed as two overprinted runs, black and red; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/length.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/length.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/length.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-printed.csv"
+column = "key"
+reason = "a dash in the type table, or a name the page does not use"
+
+[[unchecked]]
+csv = "data/not-printed.csv"
+column = "reason"
+reason = "a dash in the type table, or a name the page does not use"
+
+[[unchecked]]
+csv = "data/not-printed.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-printed.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-printed.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/selectable.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/selectable.csv"
+column = "lengths"
+reason = "one printed column per value; pinned cell by cell in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/selectable.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/selectable.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/selectable.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/short-stud.csv"
+column = "key"
+reason = "printed in a note, a drawing label or the Alterations table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/short-stud.csv"
+column = "depth"
+reason = "printed in a note, a drawing label or the Alterations table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/short-stud.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/short-stud.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/short-stud.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "lengths"
+reason = "one printed column per value; pinned cell by cell in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "key"
+reason = "ISO coarse values, not printed on the page"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "pitch"
+reason = "ISO coarse values, not printed on the page"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "drill"
+reason = "ISO coarse values, not printed on the page"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "l_min"
+reason = "printed as two overprinted runs, black and red; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "l_max"
+reason = "printed as two overprinted runs, black and red; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "threads"
+reason = "one printed column per value; pinned cell by cell in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tolerance.csv"
+column = "key"
+reason = "printed in a note, a drawing label or the Alterations table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/tolerance.csv"
+column = "l_from"
+reason = "printed in a note, a drawing label or the Alterations table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/tolerance.csv"
+column = "l_to"
+reason = "printed in a note, a drawing label or the Alterations table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/tolerance.csv"
+column = "normal"
+reason = "printed in a note, a drawing label or the Alterations table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/tolerance.csv"
+column = "lkc"
+reason = "printed in a note, a drawing label or the Alterations table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/tolerance.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tolerance.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tolerance.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables and notes, not in a size table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "form"
+reason = "printed in the type tables and notes, not in a size table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "only_b"
+reason = "printed in the type tables and notes, not in a size table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "not_b"
+reason = "printed in the type tables and notes, not in a size table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "threads_type"
+reason = "printed in the type tables and notes, not in a size table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "configurable_type"
+reason = "printed in the type tables and notes, not in a size table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables and notes, not in a size table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables and notes, not in a size table; pinned in tests/test_misumi_slcb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

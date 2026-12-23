@@ -1,0 +1,109 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "5ddc37e07996ccf53e5b9a5b414b4ebf03d57039af257053922e2e17e50dc10e"
+catalogue = "MISUMI FA catalog 2019 US: Small Hexagonal Posts, Hexagonal Posts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2208_002.pdf"
+pages = "2208 (left page of the PDF) and 2209 (right page); edition _002 (_003 and _004 are not served)"
+
+[[dimension]]
+id = 1
+item = "Small posts: B, the L selections, M, thread length and (C); B 4 and 5 only as SLCB and SLCG"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "2208 table and the first note below it"
+status = "published"
+note = "data/small.csv; the B limit is in data/types.csv."
+
+[[dimension]]
+id = 2
+item = "Small posts with a stud: thread length 3 at L 5 and 4 at L 6"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "2208, last note below the table"
+status = "published"
+note = "data/short-stud.csv; the drawing gives the stud and the tapped hole the same letter, so both follow the note."
+
+[[dimension]]
+id = 3
+item = "L selectable: B, the L selections, M, (C)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2209 table L Dimension Selectable"
+status = "published"
+note = "data/selectable.csv"
+
+[[dimension]]
+id = 4
+item = "L configurable: B, the L range, M, (C)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2209 table L Dimension Configurable"
+status = "published"
+note = "data/length.csv; the longer L ranges are the ones printed in red in edition _002."
+
+[[dimension]]
+id = 5
+item = "L and thread diameter configurable: B, the L range, the M and N selections, (C); L >= M x 2 + N x 2"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "2209 table L Dimension, Thread Diameter Configurable"
+status = "published"
+note = "data/threads.csv; each M, N cell was placed by its column."
+
+[[dimension]]
+id = 6
+item = "Thread depth M x 2 and N x 2; with MD and ND M x 3 and N x 3, MD x 3 + ND x 3 <= L, not for B 5"
+value = ""
+source = ["S1"]
+source_text = "drawing label and Alterations table"
+page = "2209 drawings and Alterations"
+status = "labelled"
+note = "data/drawing.csv. One of MD and ND alone is read under the same printed rule."
+
+[[dimension]]
+id = 7
+item = "LKC: L in 0.1 mm steps and its tolerances; LVC: L up to 200 mm; both not for selectable L"
+value = ""
+source = ["S1"]
+source_text = "Alterations table"
+page = "2209 Alterations and the box L dim. tolerance"
+status = "published"
+note = "data/drawing.csv and data/tolerance.csv"
+
+[[dimension]]
+id = 8
+item = "Largest plain length between the stud thread and the hexagon: 1 Max."
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2208 drawing One End Threaded, One End Tapped"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 9
+item = "Types, materials and surface treatments; type names the page does not print"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2208 and 2209 type tables"
+status = "published"
+note = "data/types.csv and data/not-printed.csv; a dash in the type table is a type that is not offered."
+
+[[dimension]]
+id = 10
+item = "Coarse pitch and tap drill"
+value = ""
+source = ["S1"]
+source_text = "not printed; ISO coarse"
+page = "2208 and 2209 side views"
+status = "approximate"
+note = "data/tap.csv. The drill beyond the thread has no printed size and is left out."

@@ -1,0 +1,15 @@
+key,l_min,l_max,M,C,source,page,status
+5,8,100,2.6,5.8,S1,2209,published
+6,8,100,3,6.9,S1,2209,published
+7,10,200,4,8.1,S1,2209,published
+8,15,250,5,9.2,S1,2209,published
+10,25,350,6,11.5,S1,2209,published
+12,25,500,6,13.9,S1,2209,published
+13,30,500,8,15.0,S1,2209,published
+14,25,600,8,16.2,S1,2209,published
+17,40,600,10,19.6,S1,2209,published
+19,50,600,12,21.9,S1,2209,published
+24,50,700,16,27.7,S1,2209,published
+27,60,800,20,31.2,S1,2209,published
+30,60,1000,20,34.6,S1,2209,published
+32,75,1000,24,36.9,S1,2209,published

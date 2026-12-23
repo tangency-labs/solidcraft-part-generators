@@ -1,0 +1,7 @@
+key,value,meaning,source,page,status
+tap_factor,2,thread depth of the p.2209 types is M x 2 and N x 2,S1,2209,labelled
+altered_factor,3,thread depth with MD and ND is M x 3 and N x 3,S1,2209,published
+root_max,1,largest plain length between the stud thread and the hexagon (1 Max.),S1,2208,labelled
+l_step,0.5,step of L on the configurable types,S1,2209,published
+lkc_step,0.1,step of L with LKC,S1,2209,published
+lvc_l_max,200,largest L with LVC,S1,2209,published

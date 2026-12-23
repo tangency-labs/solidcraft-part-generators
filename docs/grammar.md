@@ -1008,3 +1008,20 @@ for example `NKMS6-MC`. Source: MISUMI FA catalog 2019 US, pp.3210 and 3211.
 
 Refused: any other size (the refusal names the printed list or range), HBKS (printed as a dash), KC and, on the types with set screw, SC (not modeled:
 the page does not fix the shape). A code that lacks one hyphen is answered with the codes it stands for: `HOK408` with `HOK40-8`.
+
+## misumi.slcb.hex-post
+
+`{type}{B}-{L}`, with `-M{M}-N{N}` on the types with configurable threads and `-LKC` or `-LVC` on the types with configurable L, for example
+`BSLCB5.5-12`, `SLCG5-20`, `LSBRK13-100`, `LSFB6-42-LKC` or `LSBF10-200-M4-N6`. Source: MISUMI FA catalog 2019 US, pp.2208 and 2209. L is the
+hexagon only; M is the left end of the side view, N the right.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | small: SLCB, BSLCB, PSLCB (both ends tapped), SLCG, BSLCG, PSLCG (stud and tapped end); L selectable: LSBRK, PLSBRK, SLSBRK; L configurable: NLSFB, LSFB, PLSFB, BLSFB, SLSBFA, ALSFB; L and threads configurable: NLSBF, LSBF, PLSBF, BLSBF, SLSBF, ALSBF | type tables |
+| B | small: 4, 5, 5.5, and only 5.5 for the B and P types; L selectable: 6, 7, 8, 10, 12, 13, 14, 17, 19; the others also 5, 24, 27, 30, 32, without 5 in aluminum | size tables and notes |
+| L | small and L selectable: the printed list of the B; the others: the range of the B in 0.5 mm steps, 0.1 mm with LKC; at least M x 2 + N x 2, or M x 3 + N x 3 with MD or ND | size tables, notes, Alterations |
+| M, N | the last group only, both of them: the threads listed for the B; MD and ND in their place make the thread M x 3 and N x 3 deep, not at B 5 | p.2209 |
+| LKC, LVC | the last two groups, one of them; LVC with L up to 200 | p.2209 Alterations |
+
+Refused: everything else, with the near code when there is one, and the names NLSBRK, BLSBRK, ALSBRK (a dash in the type table) and SLSFB (printed as
+SLSBFA). A code that lacks one hyphen is answered with the codes it stands for: `LSFB648` with `LSFB6-48`.

@@ -1,0 +1,51 @@
+id = "misumi.slcb.hex-post"
+name = "MISUMI hexagonal posts, tapped or male-female (SLCB, SLCG, LSBRK, LSFB, LSBF types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SLCG5.5-12"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Hexagonal post", "Hex standoff", "Hex post", "SLCB", "SLCG", "LSBRK", "LSFB", "LSBF"]
+keywords = ["hexagonal post", "hex standoff", "hex spacer", "threaded standoff", "male female standoff", "tapped post"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "slcb-tapped-post"
+generator  = "slcb-tapped-post"
+pattern    = '^(?P<type>[BP]?SLCB|P?LSBRK|SLSBRK|[ABNP]?LSFB|SLSBFA|[ABNP]?LSBF|SLSBF)(?P<rest>\d[0-9.]*-\d[0-9.]*(?:-[A-Z0-9.\-]+)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["BSLCB5.5-12", "LSBRK13-100", "LSFB6-48", "LSBF10-200-M4-N6"]
+negative_examples = ["LSBRK13", "SLCG5-20"]
+
+[[declares.matches]]
+id         = "slcb-stud-post"
+generator  = "slcb-stud-post"
+pattern    = '^(?P<type>[BP]?SLCG)(?P<rest>\d[0-9.]*-\d+)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SLCG5-20", "PSLCG5.5-7"]
+negative_examples = ["SLCG5", "SLCB5-20"]
+
+[inputs]
+part_type = { choices = ["SLCB", "BSLCB", "PSLCB", "SLCG", "BSLCG", "PSLCG", "LSBRK", "PLSBRK", "SLSBRK", "NLSFB", "LSFB", "PLSFB", "BLSFB", "SLSBFA", "ALSFB", "NLSBF", "LSBF", "PLSBF", "BLSBF", "SLSBF", "ALSBF"] }
+length = { min = 5, max = 1000 }
+
+[guarantee]
+not_guaranteed = [
+  "The drill beyond the printed thread depth has no printed size and is not modeled: each bore ends flat at the thread depth, the real hole is deeper. The page says that short posts may be drilled through; here a post is open from end to end only when its two printed thread depths meet.",
+  "Tap drill diameters are not printed (approximate). Threads are cosmetic, ISO coarse; the page prints Coarse on p.2209 and no pitch on p.2208.",
+  "M2.6 has no thread feature: SolidCraft has no thread of that size. The stud is drawn at 2.6 mm and the bore at its tap drill.",
+  "The end chamfers of the hexagon and of the stud, and the neck under the stud thread, are drawn without a size and are left out. The stud thread stops 1 mm from the hexagon, the largest plain length the page allows.",
+  "(C), across the corners, is a printed reference that is rounded; the corners are drawn sharp.",
+  "LKC and LVC change the length tolerance only. LKC lengths between two printed tolerance rows (300.1 to 300.4, 600.1 to 600.4) carry no tolerance.",
+  "Tolerances, surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]
