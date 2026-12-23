@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -44,22 +44,22 @@ Data tables (every row cites a source id and page):
 - `data/flat.csv`: 6 rows
 - `data/lands.csv`: 12 rows
 - `data/limits.csv`: 11 rows
-- `data/mc_sizes.csv`: 7 rows
+- `data/mc_sizes.csv`: 9 rows
 - `data/thread_lengths.csv`: 5 rows
 - `data/threaded.csv`: 6 rows
 - `data/types.csv`: 16 rows
 - `data/wrench.csv`: 5 rows
 
-Sources hash: `sha256:46f9cd0ac85a145eb0e55c5bacb03688457f05c4d0f7c30cba6ae6b2470e92fa` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8f84eceef314f2f75da9ce3bd38721ba4e11ef6ed1387a92e3b03f11b4de2fca` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 61.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 62.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (10 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -69,7 +69,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The page prints the relief at the flange as reference values only: 0.5 to 1 long and 0.05 to 0.15 under P. A place inside both ranges is drawn (chosen): 0.75 long and 0.12 under P, so that the relief is never level with a flange flat. Its R0.2 corners are not drawn.
 - Drawn on the page without a size and left out here: the center holes at both ends, the chamfer at the mounting end, the narrow relief under the flange, and on the hardened, carburized and chrome plated threaded types the undercut between the thread and the shank. The thread is drawn over the full printed l1 (or FC), so its usable length on those types is shorter by that undercut.
 - All sizes are drawn at their nominal values. Tolerances (D g6, P 0/-0.01 or 0/-0.02, H 0/-0.2, H-1 0/-0.1), concentricity and surface roughness do not change the shape. The page heads the D column of the threaded types h7 but prints the limits of g6 and writes g6 in the drawing.
-- MC: the page prints the range D/3 to below D, M3 or more, and no list of sizes. M3, M4, M5, M6, M8, M10 and M12 inside that range are taken; the other coarse sizes are refused.
+- MC: the page prints the range D/3 to below D, M3 or more, and no list of sizes. M3, M4, M5, M6, M7, M8, M10, M12 and M14 inside that range are taken (first and second choice whole coarse sizes of ISO 261); other sizes are refused as not modeled.
 - Tip shape A: the least flat end is judged with the tangents the page prints for its formula (0.267 for 15 degrees, 0.577 for 30). The end is drawn with the exact angle, so for P3.4 with A30 and E5 and for P6.5 with A60 and E5 it is up to 0.01 mm under the printed 0.73.
 - The flange flat of a round pin (KD) and its wrench flats (SC) have no printed turn to any other feature; the diamond's flat lies as the page draws it.
 - Material, hardness, surface treatment and mass are not checked.
@@ -81,7 +81,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.slan.shouldered-pin",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:46f9cd0ac85a145eb0e55c5bacb03688457f05c4d0f7c30cba6ae6b2470e92fa"
+  "sources_hash": "sha256:8f84eceef314f2f75da9ce3bd38721ba4e11ef6ed1387a92e3b03f11b4de2fca"
 }
 ```
 
