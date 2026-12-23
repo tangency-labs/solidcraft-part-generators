@@ -1,0 +1,91 @@
+id = "misumi.mpra.pillow-block"
+name = "MISUMI oil-free bushing pillow blocks (MPRA, MPSA, MPCA, MPBA, MHCTS, MHCTW, MHCAS, MHCAW)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "MPRA16"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Oil-free bushing pillow block", "Pillow block", "Flanged bushing housing", "Bushing block"]
+keywords = ["oil-free bushing", "graphite bushing", "plain bearing", "sliding bearing", "bushing block", "flanged housing", "tall block", "wide block", "double bushing", "shaft"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "round"
+generator = "mpra-round"
+pattern = '^(?P<type>MPRA)(?P<size>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", joined = "{size}" }
+examples = ["MPRA10", "MPRA30"]
+negative_examples = ["MPRA", "MPRA100"]
+
+[[declares.matches]]
+id = "square"
+generator = "mpra-square"
+pattern = '^(?P<type>MPSA)(?P<size>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", joined = "{size}" }
+examples = ["MPSA6", "MPSA16"]
+negative_examples = ["MPSA", "MPS16"]
+
+[[declares.matches]]
+id = "compact"
+generator = "mpra-compact"
+pattern = '^(?P<type>MPCA)(?P<size>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", joined = "{size}" }
+examples = ["MPCA13", "MPCA16"]
+negative_examples = ["MPCA", "MPC16"]
+
+[[declares.matches]]
+id = "tall"
+generator = "mpra-tall"
+pattern = '^(?P<type>MPBA)(?P<size>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", joined = "{size}" }
+examples = ["MPBA16", "MPBA30"]
+negative_examples = ["MPBA", "MPBZ16"]
+
+[[declares.matches]]
+id = "tall-compact"
+generator = "mpra-tall-compact"
+pattern = '^(?P<type>MHCT[SW](?:-S)?)(?P<size>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", joined = "{size}" }
+examples = ["MHCTS16", "MHCTW-S30"]
+negative_examples = ["MHCTS", "MHUTS16"]
+
+[[declares.matches]]
+id = "wide-compact"
+generator = "mpra-wide-compact"
+pattern = '^(?P<type>MHCA[SW](?:-S)?)(?P<size>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", joined = "{size}" }
+examples = ["MHCAS20", "MHCAW-S10"]
+negative_examples = ["MHCAS", "MHUAS20"]
+
+[inputs]
+part_type = { choices = ["MPRA", "MPSA", "MPCA", "MPBA", "MHCTS", "MHCTS-S", "MHCTW", "MHCTW-S", "MHCAS", "MHCAS-S", "MHCAW", "MHCAW-S"] }
+
+[guarantee]
+not_guaranteed = [
+  "MPRA, MPSA, MPCA and MPBA are one body with the shaft bore d through the whole length. The page prints no outside diameter for the bushing and no size for the wider openings at its ends, so the bushing is not a body of its own there; its printed length S is stated in the part's text only.",
+  "The housing relief of MPRA, MPSA and MPCA beyond L1 is drawn at the middle of its printed limits (D - 0.2 up to D 26, D - 0.4 from D 30): chosen within the limits.",
+  "The retaining rings and their grooves, the seals of the -S forms (0.3 mm thick, no diameter printed) and the graphite plugs are not drawn: the pages print no size for them.",
+  "The bushings of MHCTS, MHCTW, MHCAS and MHCAW are plain sleeves with the outside diameter of the housing bore D. The tall figure draws the bushing a little smaller than D, without a size.",
+  "Threads are cosmetic, with the ISO coarse pitch, on a tap drill that the pages do not print. The thread t of MHCAS and MHCAW is printed as a least depth and drawn at that depth.",
+  "The groove at the flange root and the small edge chamfers and rounds are drawn on the pages without a size and are left out.",
+  "Dimensions are nominal: the printed tolerances of d, dr, D, h, W/2, W1, L1 and L2 and the perpendicularity of the flange are not geometry.",
+  "Material, surface treatment, operating temperature and the screw sizes named beside the counterbores are stated as printed or left out and are never checked."
+]

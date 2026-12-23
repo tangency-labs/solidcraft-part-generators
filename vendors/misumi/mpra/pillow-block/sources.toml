@@ -1,0 +1,206 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "36663d3247f6a765b1589aea013681654163e690cf7409c3b6fc79a3e1f209dd"
+catalogue = "MISUMI FA catalog 2019 US: Oil-Free Bushing Pillow Blocks, Flanged / Tall Block"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0456.pdf"
+pages = "456 (left page of the 456-457 PDF; no later edition _001 exists)"
+
+[[source]]
+id = "S2"
+sha256 = "36663d3247f6a765b1589aea013681654163e690cf7409c3b6fc79a3e1f209dd"
+catalogue = "MISUMI FA catalog 2019 US: Oil-Free Bushing Pillow Blocks, Tall Block Compact / Wide Block Compact"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0456.pdf"
+pages = "457 (right page of the 456-457 PDF; no later edition _001 exists)"
+
+[[dimension]]
+id = 1
+item = "Flanged housings, sizes D, L, L1, S, H, T, d1, d2, t, P.C.D., K, F and A by d"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "456 upper size table"
+status = "published"
+note = "data/flanged_sizes.csv; merged cells read by their painted lines. An empty F is a printed dash: two mounting holes."
+
+[[dimension]]
+id = 2
+item = "L runs from the free face of the flange to the free end of the boss; L1 from the other flange face to the end of the D tolerance; T is the flange thickness"
+value = ""
+source = ["S1"]
+source_text = "drawing and note"
+page = "456 upper drawing, side view"
+status = "labelled"
+note = "The note says that the effective length of the D tolerance is L1."
+
+[[dimension]]
+id = 3
+item = "Counterbore d2, t deep from the free face of the flange; d1 through. The drawing writes D1 and D2 for the table's d1 and d2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "456 upper drawing, side view"
+status = "labelled"
+note = "The counterbores open on the side away from the boss."
+
+[[dimension]]
+id = 4
+item = "Mounting holes: round and square flange 4 on P.C.D.; compact flange 2 at A for d 6 to 13, 4 at A x F for d 16 to 30"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "456 upper drawing, front views"
+status = "labelled"
+note = "The square flange has its holes in the corners; it is drawn here with its flats along Y and Z."
+
+[[dimension]]
+id = 5
+item = "Square flange: K across the flats, the corners on the circle H. Compact flange: flats D+6 apart on the circle H"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "456 upper drawing, front views"
+status = "labelled"
+note = "data/notes.csv holds the 6."
+
+[[dimension]]
+id = 6
+item = "Housing relief beyond L1: D -0.1/-0.3 for D 26 and less, D -0.3/-0.5 for D 30 and more"
+value = ""
+source = ["S1"]
+source_text = "note"
+page = "456 note below the front views"
+status = "published"
+note = "Columns relief_upper and relief_lower of data/flanged_sizes.csv. Drawn at the middle of the limits."
+
+[[dimension]]
+id = 7
+item = "Tall block, sizes h, W, H, L, L1, L2, ell, S, M1, M2 and d1 x t by d"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "456 lower size table"
+status = "published"
+note = "data/tall_sizes.csv"
+
+[[dimension]]
+id = 8
+item = "Tall block: h, H and ell start at the top face; W/2 at the datum side face; the counterbores d1 x t are in the side face opposite the datum"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "456 lower drawing, end view"
+status = "labelled"
+note = "The top face and the datum side face have the 1.6 mark."
+
+[[dimension]]
+id = 9
+item = "Tall block: M1 tapped from the top face into the bore, 2 at L1; M2 tapped from the datum side face to the counterbore, 2 at L2"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "456 lower drawing, both views"
+status = "labelled"
+note = "Both threads are drawn through; the page prints no thread depth."
+
+[[dimension]]
+id = 10
+item = "Tall block compact, sizes h, W, H, D, L, L1, L2, S, T, M1, M2 and d x t by dr, L, L1, L2 and S for Single and Double"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "457 upper size table"
+status = "published"
+note = "data/tall_compact_sizes.csv"
+
+[[dimension]]
+id = 11
+item = "Tall block compact: the places of the tall block, with T for the depth of the cross holes and d x t for the counterbore; M1 goes through the housing wall to the bushing"
+value = ""
+source = ["S2"]
+source_text = "drawing"
+page = "457 upper drawing"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 12
+item = "Wide block compact, sizes h, W, H, D, L, L1, S, W1, W2, M, d, d1, t, h1, A and C by dr, L, L1 and S for Single and Double"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "457 lower size table"
+status = "published"
+note = "data/wide_compact_sizes.csv; merged cells read by their painted lines. L1 of Single is 32 at dr 16 and 20."
+
+[[dimension]]
+id = 13
+item = "Wide block compact: h, H and t start at the top face; h1 runs from the bore axis down to the floor of the counterbore d1, which opens downward"
+value = ""
+source = ["S2"]
+source_text = "drawing"
+page = "457 lower drawing, end view"
+status = "labelled"
+note = "M is tapped t deep, d goes on to the counterbore. t is printed as a least depth. The lower chamfer C starts at the height of h1 on every size."
+
+[[dimension]]
+id = 14
+item = "Wide block compact: recess A wide and (1) deep in the top face"
+value = ""
+source = ["S2"]
+source_text = "drawing label"
+page = "457 lower drawing, end view"
+status = "labelled"
+note = "data/notes.csv holds the 1, printed in parentheses."
+
+[[dimension]]
+id = 15
+item = "D is the housing bore; the bushing or the two bushings of Double fill S in the middle of L"
+value = ""
+source = ["S2"]
+source_text = "drawing"
+page = "457 side views"
+status = "labelled"
+note = "S of Double is twice S of Single. The wide figure draws the bushing equal to D; the tall figure a little smaller, without a size."
+
+[[dimension]]
+id = 16
+item = "Types, seal, materials, surface treatment and operating temperature"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "456 and 457 tables above the drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 17
+item = "The -S forms: a 0.3 mm seal on the inner side of each retaining ring; every listed size is offered with and without seals"
+value = ""
+source = ["S2"]
+source_text = "note"
+page = "457 notes With Non-Contact Seals"
+status = "published"
+note = "The shape is the same; the seals are not drawn."
+
+[[dimension]]
+id = 18
+item = "Part number form: type and shaft size"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "456 and 457 Part Number Example"
+status = "published"
+note = "The examples are MPRA10, MPBA16, MHCTS16 and MHCAS20."
+
+[[dimension]]
+id = 19
+item = "Not drawn, because no size is printed: retaining rings, their grooves, seals, graphite plugs, the bushing outside and the openings of the bore ends of the types of p.456"
+value = ""
+source = ["S1", "S2"]
+source_text = "appearance"
+page = "456 and 457 drawings"
+status = "approximate"
+note = "Left out; not_guaranteed names them."

@@ -1,0 +1,13 @@
+key,family,style,seal,material,surface,temperature,source,page,status
+MPRA,round,single,none,1018 carbon steel or equivalent,electroless nickel plating,,S1,456,published
+MPSA,square,single,none,1018 carbon steel or equivalent,electroless nickel plating,,S1,456,published
+MPCA,compact,single,none,1018 carbon steel or equivalent,electroless nickel plating,,S1,456,published
+MPBA,tall,single,none,1018 carbon steel or equivalent,electroless nickel plating,,S1,456,published
+MHCTS,tall_compact,single,no,aluminum alloy,clear anodizing,-40 to 150,S2,457,published
+MHCTS-S,tall_compact,single,yes,aluminum alloy,clear anodizing,-40 to 150,S2,457,published
+MHCTW,tall_compact,double,no,aluminum alloy,clear anodizing,-40 to 150,S2,457,published
+MHCTW-S,tall_compact,double,yes,aluminum alloy,clear anodizing,-40 to 150,S2,457,published
+MHCAS,wide_compact,single,no,aluminum alloy,clear anodizing,-40 to 150,S2,457,published
+MHCAS-S,wide_compact,single,yes,aluminum alloy,clear anodizing,-40 to 150,S2,457,published
+MHCAW,wide_compact,double,no,aluminum alloy,clear anodizing,-40 to 150,S2,457,published
+MHCAW-S,wide_compact,double,yes,aluminum alloy,clear anodizing,-40 to 150,S2,457,published

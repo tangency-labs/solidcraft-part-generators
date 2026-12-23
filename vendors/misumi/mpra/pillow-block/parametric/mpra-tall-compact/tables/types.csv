@@ -1,0 +1,5 @@
+key,style,seal,material,surface,temperature,page,sizes
+MHCTS,single,no,aluminum alloy,clear anodizing,-40 to 150,457,10|12|16|20|25|30
+MHCTS-S,single,yes,aluminum alloy,clear anodizing,-40 to 150,457,10|12|16|20|25|30
+MHCTW,double,no,aluminum alloy,clear anodizing,-40 to 150,457,10|12|16|20|25|30
+MHCTW-S,double,yes,aluminum alloy,clear anodizing,-40 to 150,457,10|12|16|20|25|30
