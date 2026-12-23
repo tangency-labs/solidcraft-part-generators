@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "007425def52620c0fa85552245ddff8a85ab611f"
-sources_hash = "sha256:8fb8e272d6924dfd11cd7423939daa06ca26b8323e3f9567e95066d72965a594"
-method = "Two reads. First read, all rows: the six 2019 US pages were opened (hashes match sources.toml) and every printed size, thread, material, finish, package quantity and L1 cell was compared with the page image; measured values were re-read from the vector outlines. The spring nut values had no dimension rows; rows 105 to 121 were added in that read. Second read, by a reviewer who did not make the correction of 0.6.0: row 69, the only one changed since 0.5.2, measured on p.2757 before the data value was opened (the commit message, which names it, had been read). The other rows and data cells are byte-identical to 0.5.2, keep the verdict of the first read and were not read again. Not done: no part was built and no STEP file was measured. Third read, 0.6.2, by a reader who did not make the change: both files of pp.2756-2757 and pp.2796-2797 opened and their text compared word for word (only Polyamide to Polypropylene, the integrated stopper of HNTE6/8 and SHNTE6/8; HNST6/8 stays polyamide); the four stopper_material cells, the four cited files and their hashes, and the source and page of the hnta-nut, hntu-nut and shntu8-nut design rows checked, with pp.2758-2759 and 2798-2799 opened. The sources.toml rows 1 to 121 cite unchanged values and keep their verdicts."
+date = "2026-12-23"
+commit = "dad6d619457f563f00122e095fa63481e21c1e76"
+sources_hash = "sha256:67a5ac739d90fcfe728c28ad21ab4f0242c2a21ffdf0337f3bef71eb9cfa341a"
+method = "Two reads. First read, all rows: the six 2019 US pages were opened (hashes match sources.toml) and every printed size, thread, material, finish, package quantity and L1 cell was compared with the page image; measured values were re-read from the vector outlines. The spring nut values had no dimension rows; rows 105 to 121 were added in that read. Second read, by a reviewer who did not make the correction of 0.6.0: row 69, the only one changed since 0.5.2, measured on p.2757 before the data value was opened (the commit message, which names it, had been read). The other rows and data cells are byte-identical to 0.5.2, keep the verdict of the first read and were not read again. Not done: no part was built and no STEP file was measured. Third read, 0.6.2, by a reader who did not make the change: both files of pp.2756-2757 and pp.2796-2797 opened and their text compared word for word (only Polyamide to Polypropylene, the integrated stopper of HNTE6/8 and SHNTE6/8; HNST6/8 stays polyamide); the four stopper_material cells, the four cited files and their hashes, and the source and page of the hnta-nut, hntu-nut and shntu8-nut design rows checked, with pp.2758-2759 and 2798-2799 opened. The sources.toml rows 1 to 121 cite unchanged values and keep their verdicts. Rows 122 to 148 (post-assembly spring nuts, 0.7.0), by a reviewer who did not write them: pp.2716, 2720 (the _001 file), 2760 and 2800 were rendered and read before the generator was opened, then every size, thread, material, pack quantity and L1 cell was compared and the flank values re-measured from the vector outlines. No dimension value changed; the p.2720 address and the checker were corrected. Rows 1 to 121 are unchanged and were not read again. No part was built."
 
 [[row]]
 id = 1
@@ -610,3 +610,138 @@ note = "Same artwork as the HNTU6: 12.16 pt at 2.6582 pt/mm gives 4.575 mm."
 id = 121
 verdict = "agree"
 note = "Same artwork as the HNTU6: 14.94 pt at 2.9346 pt/mm gives 5.091 mm."
+
+[[row]]
+id = 122
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 5 series, L = 17: the two end faces in the front view; p.2716 prints the same."
+
+[[row]]
+id = 123
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 5 series, B = 8.3: the two outermost long edges in the front view; p.2716 prints the same."
+
+[[row]]
+id = 124
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 5 series, T = 3.8: from the flat tip face (ball side) to the neck face in the side view; the ball is not included; p.2716 prints the same."
+
+[[row]]
+id = 125
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 5 series, A = 5.8: the two sides of the raised neck in the side view; p.2716 prints the same."
+
+[[row]]
+id = 126
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 5 series, E = 3.2: from the flat tip face to the shoulder face in the side view; p.2716 prints the same."
+
+[[row]]
+id = 127
+verdict = "agree"
+note = "p.2720: L1 column: 6 in the 5 series row of the PACK-HNTP table (also on p.2716); measured from the end away from the drawn ball to the center of M."
+
+[[row]]
+id = 128
+verdict = "agree"
+note = "p.2716: L1 column: 6.5 in the SHNTP and PACK-SHNTP rows; the front view marks L1 from the end away from the ball to the center of M."
+
+[[row]]
+id = 129
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 6 series, L = 17: the two end faces in the front view; p.2760 prints the same."
+
+[[row]]
+id = 130
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 6 series, B = 11.5: the two outermost long edges in the front view; p.2760 prints the same."
+
+[[row]]
+id = 131
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 6 series, T = 6.8: from the flat tip face (ball side) to the neck face in the side view; the ball is not included; p.2760 prints the same."
+
+[[row]]
+id = 132
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 6 series, A = 7.8: the two sides of the raised neck in the side view; p.2760 prints the same."
+
+[[row]]
+id = 133
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 6 series, E = 6.3: from the flat tip face to the shoulder face in the side view; p.2760 prints the same."
+
+[[row]]
+id = 134
+verdict = "agree"
+note = "p.2720: L1 column: 6 in the 6 series row of the PACK-HNTP table (also on p.2760); measured from the end away from the drawn ball to the center of M."
+
+[[row]]
+id = 135
+verdict = "agree"
+note = "p.2760: L1 column: 6.5 in the SHNTP and PACK-SHNTP rows; the front view marks L1 from the end away from the ball to the center of M."
+
+[[row]]
+id = 136
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 8 series, L = 20: the two end faces in the front view; p.2800 prints the same."
+
+[[row]]
+id = 137
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 8 series, B = 14.5: the two outermost long edges in the front view; p.2800 prints the same."
+
+[[row]]
+id = 138
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 8 series, T = 7: from the flat tip face (ball side) to the neck face in the side view; the ball is not included; p.2800 prints the same."
+
+[[row]]
+id = 139
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 8 series, A = 9.8: the two sides of the raised neck in the side view; p.2800 prints the same."
+
+[[row]]
+id = 140
+verdict = "agree"
+note = "p.2720: PACK-HNTP table, 8 series, E = 6.3: from the flat tip face to the shoulder face in the side view; p.2800 prints the same."
+
+[[row]]
+id = 141
+verdict = "agree"
+note = "p.2720: L1 column: 8 in the 8 series row of the PACK-HNTP table (also on p.2800); measured from the end away from the drawn ball to the center of M."
+
+[[row]]
+id = 142
+verdict = "agree"
+note = "p.2800: L1 column: 8.5 in the SHNTP and PACK-SHNTP rows; the front view marks L1 from the end away from the ball to the center of M."
+
+[[row]]
+id = 143
+verdict = "agree"
+note = "p.2716: not printed; re-measured from the vector outline (half the flat tip face): 2.526 mm against B (2.603 against A). 2.52 is that value rounded down to 0.01, a stated exception: at 2.5 the nominal M5 cylinder would only touch the flank edges. The checker does not count it."
+
+[[row]]
+id = 144
+verdict = "agree"
+note = "p.2716: not printed; re-measured from the vector outline (tip face to the widest point of the flank): 2.372 mm against E (2.515 against T), rounded down to 2.3. The checker does not count it."
+
+[[row]]
+id = 145
+verdict = "agree"
+note = "p.2760: not printed; re-measured from the vector outline (half the flat tip face): 3.500 mm against B and against A. The checker does not count it."
+
+[[row]]
+id = 146
+verdict = "agree"
+note = "p.2760: not printed; re-measured from the vector outline (tip face to the widest point of the flank): 4.498 mm against T (4.671 against E), rounded down to 4.4. The checker does not count it."
+
+[[row]]
+id = 147
+verdict = "agree"
+note = "p.2800: not printed; re-measured from the vector outline (half the flat tip face): 4.398 mm against A (4.413 against B), rounded down to 4.3. The checker does not count it."
+
+[[row]]
+id = 148
+verdict = "agree"
+note = "p.2800: not printed; re-measured from the vector outline (tip face to the widest point of the flank): 4.631 mm against T (4.669 against E), rounded down to 4.6. The checker does not count it."

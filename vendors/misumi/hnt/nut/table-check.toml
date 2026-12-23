@@ -99,3 +99,80 @@ body_y = [230, 250]
 anchors = ["M"]
 [table.columns]
 hole_x = "L1"
+
+[[table]]
+csv = "data/hntp-sizes.csv"
+source = "S12"
+page = 2720
+pdf_page = 1
+row_filter = { key = ["5", "6", "8"] }
+key_template = "{key}"
+row_pattern = "5|6|8"
+key_header = "No."
+key_x = [105, 130]
+region = [60, 232, 545, 263]
+body_x = [320, 545]
+header_y = [256, 262]
+body_y = [232, 255]
+anchors = ["M"]
+[table.columns]
+neck = "A"
+width = "B"
+shoulder = "E"
+thickness = "T"
+length = "L"
+hole_x = "L1"
+
+[[table]]
+csv = "data/hntp-sizes.csv"
+source = "S9"
+page = 2716
+pdf_page = 1
+row_filter = { key = "s5" }
+key_template = "SHNTP5"
+row_pattern = "SHNTP5"
+key_header = "Part Number"
+key_x = [40, 80]
+region = [45, 245, 300, 300]
+body_x = [255, 300]
+header_y = [295, 299]
+body_y = [245, 290]
+anchors = ["M"]
+[table.columns]
+hole_x = "L1"
+
+[[table]]
+csv = "data/hntp-sizes.csv"
+source = "S10"
+page = 2760
+pdf_page = 1
+row_filter = { key = "s6" }
+key_template = "SHNTP6"
+row_pattern = "SHNTP6"
+key_header = "Part Number"
+key_x = [40, 80]
+region = [40, 236, 262, 278]
+body_x = [245, 262]
+header_y = [274, 278]
+body_y = [236, 270]
+anchors = ["M"]
+[table.columns]
+hole_x = "L1"
+
+[[table]]
+csv = "data/hntp-sizes.csv"
+source = "S11"
+page = 2800
+pdf_page = 1
+row_filter = { key = "s8" }
+key_template = "SHNTP8"
+row_pattern = "SHNTP8"
+key_header = "Part Number"
+key_x = [40, 80]
+region = [40, 262, 290, 316]
+body_x = [260, 290]
+header_y = [307, 316]
+body_y = [262, 300]
+anchors = ["M"]
+[table.columns]
+hole_x = "L1"
