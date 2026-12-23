@@ -54,6 +54,7 @@ def _tip(part, body, u, holes, planes, boxes):
         box(0, s["ball_x"] + r, r, bottom, r)
         _round(holes, body, "shank", X, (0, 0, 0), a[pre + "_shank_d"])
         _round(holes, body, "stud", Z, (u(s["ball_x"]), 0, 0), s["stud_d"])
+        _round(holes, body, "neck", Z, (u(s["ball_x"]), 0, 0), a[pre + "_neck_d"])
         _round(holes, body, "flange", Z, (u(s["ball_x"]), 0, 0), a[pre + "_flange_d"])
         flat("underside of the flange", Z, -s["stud_drop"])
         flat("end of the stud", Z, bottom)
@@ -83,8 +84,6 @@ def expected(part):
         cylinder_box("Cylinder", start, lmax, s["cyl_d"])
         _round(holes, "Rod", "rod", X, (0, 0, 0), s["rod_d"])
         _round(holes, "Cylinder", "tube", X, (0, 0, 0), s["cyl_d"])
-        if part.series == "HFGSS":
-            _round(holes, "Cylinder", "end bosses", X, (0, 0, 0), a["nub_d"])
         planes["Rod"]["end at the rod tip"] = (X, 0)
         planes["Rod"]["end in the cylinder"] = (X, start)
         planes["Cylinder"]["rod end of the cylinder"] = (X, start)

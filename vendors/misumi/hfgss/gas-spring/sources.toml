@@ -99,4 +99,4 @@ source = ["S1"]
 source_text = "not printed"
 page = "2560 drawings"
 status = "approximate"
-note = "data/appearance.csv; appearance only"
+note = "data/appearance.csv; appearance only, unprinted sizes scaled from the same drawing and direction, rounded down to 0.1 mm"

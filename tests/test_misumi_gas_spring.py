@@ -62,6 +62,43 @@ class Printed(unittest.TestCase):
         self.assertEqual(b['length'], b['hole_pitch'] + 2 * 9.5)
 
 
+# Unprinted sizes, read from the vector paths of p.2560 (points). Each entry: drawn length, then the printed linear dimensions of the same
+# drawing in the same direction as (drawn, printed). The value is the smallest scaling, rounded down to 0.1 mm.
+A_ALONG = ((8.31, 8), (17.96, 16), (24.92, 21), (7.56, 6))
+HF_B_ALONG, HF_B_ACROSS = ((11.77, 12), (23.17, 22)), ((9.72, 8), (12.10, 10))
+FR_B_ALONG, FR_B_ACROSS = ((13.25, 8), (27.39, 18)), ((15.69, 12), (15.06, 13))
+C_ALONG, C_ACROSS = ((29.94, 20), (42.31, 28), (13.60, 10)), ((20.03, 13),)          # across: the SW13 callout, no linear size
+BRA_ALONG = ((2.39, 2.5), (6.32, 6.5), (5.66, 6), (.97, 1), (1.52, 1.5), (27.48, 28), (4.81, 5), (17.86, 18))
+BRA_ACROSS = ((5.77, 6), (25.16, 26), (15.58, 16), (12.64, 13), (4.85, 5))           # not the 8, drawn as long as a 10
+BRB_ALONG_PIN = ((15.07, 30), (9.19, 18), (1.84, 4), (1.46, 2.5), (6.13, 13), (1.48, 2.5), (3.58, 7), (1.20, 3))
+BRB_ACROSS_PIN = ((34.40, 70), (25.13, 51), (4.56, 9.5), (2.53, 6), (17.66, 36), (.53, 1.2))
+SCALED = {
+    'flat_start': (6.37, A_ALONG), 'hf_shank_d': (9.59, HF_B_ACROSS), 'hf_neck_d': (5.39, HF_B_ALONG),
+    'hf_flange_d': (10.62, HF_B_ALONG), 'hf_flange_t': (2.61, HF_B_ACROSS), 'fr_shank_d': (12.63, FR_B_ACROSS),
+    'fr_neck_d': (8.86, FR_B_ALONG), 'fr_flange_d': (14.10, FR_B_ALONG), 'fr_flange_t': (3.80, FR_B_ACROSS),
+    'boss_d': (13.60, C_ACROSS), 'neck_d': (5.65, C_ACROSS), 'boss_l': (16.56, C_ALONG), 'hex_l': (17.45, C_ALONG),
+    'ring_d': (8.82, BRA_ACROSS), 'ring_t': (.49, BRA_ALONG), 'nut_t': (1.94, BRB_ALONG_PIN), 'slot_h': (1.236, BRB_ALONG_PIN),
+    'collar_d': (5.72, BRB_ACROSS_PIN), 'spacer_d': (4.01, BRB_ACROSS_PIN),
+}
+
+
+class Scaled(unittest.TestCase):
+    def test_smallest_scaling_of_the_same_drawing_and_direction(self):
+        for key, (drawn, printed) in SCALED.items():
+            want = int(drawn / max(d / value for d, value in printed) * 10) / 10
+            self.assertEqual(cat.APPEARANCE[key], want, key)
+        self.assertEqual(set(cat.APPEARANCE) - set(SCALED), {'bore_m5', 'bore_m6'})
+
+    def test_no_neck_borrows_the_stud_size(self):
+        for design in ('hfgss-b', 'frgss-b'):
+            necks = [c['params']['diameter'] for c in STEPS[design] if c['params'].get('name', '').endswith('Neck')]
+            self.assertEqual(necks, [design[:2] + '_neck_d'] * 2)
+
+    def test_no_boss_without_a_length_to_scale(self):
+        measurement, faces = built('HFGSS-A-60-N100')
+        self.assertEqual({f['cylinder']['radius'] for f in faces['Cylinder'] if 'cylinder' in f}, {7.5})
+
+
 class Codes(unittest.TestCase):
     def test_accepted(self):
         for code in codes():

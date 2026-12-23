@@ -54,7 +54,7 @@ Data tables (every row cites a source id and page):
 - `data/tip-hfgss-b.csv`: 1 rows
 - `data/tip-hfgss-c.csv`: 1 rows
 
-Sources hash: `sha256:879191413a495e937ff75faebdd709f65e8952bff286e1521d6f2d3233c5a7a3` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:5cc9bc3bcdeb60d8e10f05b656059ba9919625abda2ae873ef5a9e392bae0cac` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -75,9 +75,11 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Both tips point the same way. Ball joints and universal joints are fused and straight; their swivel is not modeled.
 - Female threads are bores of tap drill size at the printed depth, without thread marks; male studs are plain cylinders. The studs that hold the tips on the spring, and the nut of tip B, are not modeled.
 - Tip eyes are drawn with a rectangular cross section of the printed height and flat width, where the catalog shows a round bar with two flats.
-- Cylinder end bosses, flanges, necks, the hex of tip C and every contour without a printed size are approximate (data/appearance.csv). Rounded corners and grooves are left out.
-- HFBRA: the boss diameter is the printed 8, although the drawing draws it as large as the 10 wide top of the plate. The bend between the two plate levels is a sharp step.
-- HFBRB: the printed (30) over the pin is a reference size. The notches at the foot of the walls and the rounded plate corners are left out.
+- Lengths and diameters without a printed size are approximate, scaled from the same drawing in the same direction by its smallest scaling and rounded down to 0.1 mm (data/appearance.csv): where the flats of tip A begin; the shank, neck and flange of the ball joints; the socket end, neck and hex length of tip C. Rounded corners, chamfers and grooves are left out.
+- The reduced bosses at the two ends of the HFGSS cylinder are left out: that drawing prints no length along the axis to scale them from.
+- FRGSS tip A ends at the printed 25, which is 7 past the eye center although the bar is 15 across; the end is one arc through the printed points.
+- HFBRA: the boss diameter is the printed 8, although the drawing draws it as large as the 10 wide top of the plate. The bend between the two plate levels is a sharp step, and the riveted end of the pin behind the plate is left out. The retaining ring diameter and thickness are scaled from the drawing.
+- HFBRB: the printed (30) over the pin is a reference size. The washer diameter, nut height, spacer diameter and slot depth are scaled from the drawing; the pin end past the nut is what remains of the 30. The notches at the foot of the walls and the rounded plate corners are left out.
 - The GSBR brackets on p.2561 are for FGS springs and are not offered here. Mounting screws are not included.
 
 ## Stamp stored on a placed part
@@ -87,7 +89,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hfgss.gas-spring",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:879191413a495e937ff75faebdd709f65e8952bff286e1521d6f2d3233c5a7a3"
+  "sources_hash": "sha256:5cc9bc3bcdeb60d8e10f05b656059ba9919625abda2ae873ef5a9e392bae0cac"
 }
 ```
 

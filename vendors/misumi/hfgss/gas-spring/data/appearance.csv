@@ -1,22 +1,22 @@
 key,value,meaning,source,page,status
-nub_d,10.0,"HFGSS: boss at each end of the cylinder, diameter",S1,2560,approximate
-nub_l,0.9,"HFGSS: boss at each end of the cylinder, length",S1,2560,approximate
-flat_start,5.4,"HFGSS tip A: where the flats of the eye begin, from the base face",S1,2560,approximate
-hf_shank_d,7.6,HFGSS tip B: socket shank diameter,S1,2560,approximate
-fr_shank_d,8.1,FRGSS tip B: socket shank diameter,S1,2560,approximate
-hf_flange_d,8.4,"HFGSS tip B: flange under the ball, diameter",S1,2560,approximate
-hf_flange_t,2.0,HFGSS tip B: flange thickness,S1,2560,approximate
-fr_flange_d,9.1,"FRGSS tip B: flange under the ball, diameter",S1,2560,approximate
-fr_flange_t,2.1,FRGSS tip B: flange thickness,S1,2560,approximate
-boss_d,8.5,HFGSS tip C: socket end diameter,S1,2560,approximate
-boss_l,10.4,HFGSS tip C: socket end length,S1,2560,approximate
-neck_d,6.0,HFGSS tip C: neck diameter,S1,2560,approximate
-hex_l,11.1,HFGSS tip C: length of the hex,S1,2560,approximate
+flat_start,5.0,"Scaled from the drawing: HFGSS tip A: where the flats of the eye begin, from the base face",S1,2560,approximate
+hf_shank_d,7.8,Scaled from the drawing: HFGSS tip B: socket shank diameter,S1,2560,approximate
+hf_neck_d,5.1,"Scaled from the drawing: HFGSS tip B: neck of the ball stud, diameter",S1,2560,approximate
+fr_shank_d,9.6,Scaled from the drawing: FRGSS tip B: socket shank diameter,S1,2560,approximate
+fr_neck_d,5.3,"Scaled from the drawing: FRGSS tip B: neck of the ball stud, diameter",S1,2560,approximate
+hf_flange_d,10.0,"Scaled from the drawing: HFGSS tip B: flange under the ball, diameter",S1,2560,approximate
+hf_flange_t,2.1,Scaled from the drawing: HFGSS tip B: flange thickness,S1,2560,approximate
+fr_flange_d,8.5,"Scaled from the drawing: FRGSS tip B: flange under the ball, diameter",S1,2560,approximate
+fr_flange_t,2.9,Scaled from the drawing: FRGSS tip B: flange thickness,S1,2560,approximate
+boss_d,8.8,Scaled from the drawing: HFGSS tip C: socket end diameter (across the axis the drawing is scaled from SW13),S1,2560,approximate
+boss_l,10.9,Scaled from the drawing: HFGSS tip C: socket end length,S1,2560,approximate
+neck_d,3.6,Scaled from the drawing: HFGSS tip C: neck diameter (scaled from SW13),S1,2560,approximate
+hex_l,11.5,Scaled from the drawing: HFGSS tip C: length of the hex,S1,2560,approximate
 bore_m5,4.2,bore of the M5 female thread: tap drill size; the thread is not drawn,S1,2560,approximate
 bore_m6,5.0,bore of the M6 female thread: tap drill size; the thread is not drawn,S1,2560,approximate
-ring_d,9.2,HFBRA: retaining ring diameter,S1,2560,approximate
-ring_t,0.7,HFBRA: retaining ring thickness,S1,2560,approximate
-collar_d,11.7,"HFBRB: washer under the nut, diameter",S1,2560,approximate
-nut_t,3.5,HFBRB: nut thickness,S1,2560,approximate
-spacer_d,8.0,"HFBRB: spacers inside the walls, diameter",S1,2560,approximate
-slot_h,2.5,HFBRB: depth of the screw slot,S1,2560,approximate
+ring_d,9.0,Scaled from the drawing: HFBRA: retaining ring diameter (the mismatched 8 is not used as a scale),S1,2560,approximate
+ring_t,0.4,Scaled from the drawing: HFBRA: retaining ring thickness,S1,2560,approximate
+collar_d,11.6,"Scaled from the drawing: HFBRB: washer under the nut, diameter",S1,2560,approximate
+nut_t,3.2,Scaled from the drawing: HFBRB: nut thickness,S1,2560,approximate
+spacer_d,8.1,"Scaled from the drawing: HFBRB: spacers inside the walls, diameter",S1,2560,approximate
+slot_h,2.0,Scaled from the drawing: HFBRB: depth of the screw slot,S1,2560,approximate
