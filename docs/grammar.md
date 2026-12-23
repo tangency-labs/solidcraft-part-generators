@@ -541,3 +541,14 @@ Refused: any other D or B. A code without B or without a hyphen is answered with
 
 Refused: an unlisted D or bore (naming the printed list and, inside the range, the `LDC` or `RDC` spelling), d1 larger than d2 (with the
 swapped code), `LDC` in the second place or `RDC` in the first, and the keyways `LK` and `RK` as not modeled.
+
+## misumi.nhxc.countersunk-magnet
+
+`<type><A>-<T>`, for example `NHXCC8-3`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | NHXCC, NHXCCH (round; H heat-resistant), NHXCS, NHXCSH (square) | p.2477 |
+| A-T | 8-2, 8-3, 10-3, 10-4, 12-3, 12-4.5, 15-3, 15-5, 20-4, 20-5.5, 25-4, 25-6 | p.2477 |
+
+A missing hyphen or a padded number (`8.0`) is refused with the code it stands for.

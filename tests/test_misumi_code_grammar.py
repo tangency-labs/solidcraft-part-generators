@@ -112,6 +112,8 @@ class Grammar(unittest.TestCase):
 
                 ('misumi.hinge.leaf-hinge', 'HHPNLK845', 'HHPNLK8-45'),
                 ('misumi.hinge.leaf-hinge', 'HHPNRK8-S', 'HHPNRK-S8'),
+
+                ('misumi.nhxc.countersunk-magnet', 'NHXCC83', 'NHXCC8-3'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
                 ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
                 ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),

@@ -1,0 +1,51 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "a6412fce9be79b725ad649fa83ce3a38f6515319fe9c0bdfd6d56ef51e68d960"
+catalogue = "MISUMI FA catalog 2019 US: Magnets, Countersunk (NHXCC, NHXCS, NHXCCH, NHXCSH)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2476.pdf"
+pages = "2477 (right page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "A, T, the countersink mouth d1, the through hole d2 and the accessory screw by size"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2477 size table"
+status = "published"
+note = "data/sizes.csv. d1 and d2 are shared by both thicknesses of an A."
+
+[[dimension]]
+id = 2
+item = "Four types: round or square, grade, heat-resistant temperature and nickel plating"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2477 type table"
+status = "published"
+note = "data/types.csv."
+
+[[dimension]]
+id = 3
+item = "A is the outer diameter of the round type and both sides of the square type; T runs from the S face to the N face"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2477 side and front views"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 4
+item = "One 90 degree countersink from d1 on the N face down to d2; the S face has the plain hole"
+value = "90"
+source = ["S1"]
+source_text = "drawing label"
+page = "2477 side view"
+status = "published"
+note = "The depth (d1 - d2) / 2 follows from the printed angle and diameters."
