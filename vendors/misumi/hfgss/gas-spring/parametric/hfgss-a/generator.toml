@@ -6,7 +6,6 @@ model = "hfgss-a.sc"
 
 [parameters]
 stroke = { type = "int", min = 1, max = 9999 }
-has_n = { type = "bool" }
 force = { type = "int", min = 0, max = 99999 }
 
 [[template]]
