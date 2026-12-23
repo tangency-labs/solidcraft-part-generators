@@ -53,7 +53,7 @@ color_code = { choices = ["N", "B"] }
 not_guaranteed = [
   "Every dimension is drawn at its printed nominal value. The printed tolerances (bumpers: D, V, H, G and L; collars: D and H) are stated by the check and are not modeled; the page prints none for d, T, L and h of a collar.",
   "All edges are sharp, as both drawings show them. The page prints no chamfer, radius or edge break, so an edge break on the real part is not shown.",
-  "The page does not state that G must be larger than V; the counterbore is drawn wider than the hole, so a code with G equal to or smaller than V is refused.",
+  "The page prints no inequality between G and V. It names the part counterbored, draws G wider than V and ends H on the floor of the counterbore, which exists only then, so a code with G equal to or smaller than V is refused.",
   "Material, hardness (Shore A), color, surface treatment and surface roughness are stated as printed or left out and are never checked. Hardness is part of the type and does not change the shape. The bumper is a rigid solid here: no compression under load.",
   "The catalog prints no weight or density on these pages, so there is no mass check.",
   "Which collar fits which bumper is not checked: the page only says that a collar is selectable to match the counterbored hole."
