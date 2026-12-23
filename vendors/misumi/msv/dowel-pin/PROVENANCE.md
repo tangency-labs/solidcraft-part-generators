@@ -63,7 +63,7 @@ Sources hash: `sha256:08c6644932e798bc9d725d969050b657049e739b3de27f16060cd094e3
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- D is drawn at its nominal value. The diameter tolerance classes (+0.002/0, +0.010/+0.005, p6, m6, +0.02/0) are stated in the part properties and do not change the shape.
+- D is drawn at its nominal value. The diameter tolerance classes (+0.002/0, +0.010/+0.005, p6, m6, +0.02/0) do not change the shape and are not stored on the part.
 - L of the straight and tapped pins is the printed length. The catalog says l1 and l2 may become larger than printed through polishing.
 - Appearance, approximate: the threads are cosmetic on a bore at the usual tap drill (M3 2.5, M4 3.3, M5 4.2, M6 5.0, M8 6.8, M10 8.5), which is not printed. The bore ends flat at the printed depth l: the pilot hole and drill point beyond it are not dimensioned and are not modeled (for D 5 or 6 with L 10 the catalog says the pilot hole may go through).
 - Appearance, approximate: the l2 chamfer of MST, MSTM, MSTMS, THS and THSS has its printed axial length l2, but its angle is not printed. Its radial size is scaled from the drawing and rounded down to 0.1 mm (l2 0.3: 0.1 mm; 0.5: 0.3 mm on MST types and 0.2 mm on THS types; 1.0: 0.6 and 0.5 mm; 1.5: 0.9 mm).
