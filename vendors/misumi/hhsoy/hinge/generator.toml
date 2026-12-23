@@ -108,6 +108,7 @@ not_guaranteed = [
   "HHPT is one body of appearance around the printed holes, thickness, width, length, axis height and corner radius: two flat vanes, the barrel as a plain cylinder of the diameter R (the page labels it R and draws it as the diameter), and the upright of the right vane as a flat block. The plate, the swage pin and the notches of the vanes are left out.",
   "HHPTF: the knuckle housing is drawn as many flats and is modeled round with the printed height and width. The flat side below the axis of the right leaf's knuckle is taken from the left leaf's, the only one the page shows.",
   "The gap between pin and bore: none is printed, the bore is drawn at the pin diameter.",
+  "HHSOY, HHPSSD, HHSD and HHSP: the page does not say which leaf holds the pin, so the pin is a body of its own. Which leaf has which knuckle of HHPSSD is read from the end view; the front view does not show it.",
   "Screws and nuts are not included. The -SET and -SST alterations are refused.",
   "Mass, allowable load, spring load and rated torque are stated as printed and are never checked.",
 ]

@@ -6,6 +6,7 @@ import math
 import random
 import re
 import sys
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -251,6 +252,11 @@ class Codes(unittest.TestCase):
 
 
 class Package(unittest.TestCase):
+    def test_the_pin_that_no_leaf_is_printed_to_hold_is_declared(self):
+        """p.3260 draws the pin of HHSOY, HHPSSD, HHSD and HHSP and names no leaf for it."""
+        declared = " ".join(tomllib.loads((GEN.dir / "generator.toml").read_text())["guarantee"]["not_guaranteed"])
+        self.assertIn("which leaf holds the pin", declared)
+
     def test_tables_follow_the_data(self):
         for design in DESIGNS:
             for name, rows in GEN.module('tables').tables(design).items():
