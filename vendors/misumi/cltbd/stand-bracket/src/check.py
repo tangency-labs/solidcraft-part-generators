@@ -260,7 +260,7 @@ def declared(rows, part, src):
         items += [(f"{letter} tolerance, as cast (CT12)", f"+-{casting_tolerance(s[letter]):g} mm") for letter in "ABLET"]
         items += [("draft and casting radii", "drawn, left out")]
     if part.design == DOWEL:
-        items += [("P tolerance", f"+{s['P_upper']:g}/0 mm (H7)"), ("F / 2 tolerance of the dowel holes", "+-0.01 mm"), ("depth of the dowel holes", "drawn through")]
+        items += [("P tolerance", f"+{s['P_upper']:g}/0 mm (H7)"), ("F / 2 tolerance of the dowel holes", "+-0.01 mm"), ("depth of the dowel holes", "not printed; modeled through the flange")]
     items += [("material", kind["material"]), ("surface treatment", kind["surface"]), ("accessories", kind["accessories"])]
     for name, value in items:
         rows.rows.append((GAP, name, value, "-", "", src, "DECLARED GAP: printed or drawn, stated or left out, not modeled"))

@@ -1,0 +1,62 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "ba76614fc3b484414221ceffc60af851c0b76c68"
+sources_hash = "sha256:28b9ca3707bf5b0cd97391202236b4f3732b96b2a59abd98f3f451d5af3a4ecf"
+method = "Read pp.2250 and 2251 and p.2409 (cited PDFs, pinned sha256 match) with every figure and table enlarged before the data and notes; compared the tables by eye. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 102 cells of the cast size table, with the merged cells, typed from the page and compared: match. Third angle; every letter ends on the feature the recipe uses; J is the counterbore diameter on the flange front, h ends at the bore axis."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "P 6, 8, 8 and the F / 2 places match, D 20 to 30 only. The page prints no depth and the side view does not show the dowel holes apart from the mounting holes, so 'drawn through' became 'modeled through'."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Slotted table matches. On the figure the J lines are the centers of the slot ends (slot length less its width), F runs to the slot middle."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Compact table matches. The figure says 2-MA but draws one screw, labels d without 2- and the table includes one piece: one is modeled."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Block table matches, S1 18, 17, 29 as printed. S2 is also the pitch of the two clamp screws in the view from above; slit 2 on the figure."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The relief and the counterbore J are both marked 2; the cast figure draws the relief near 6 mm at its own scale, the dowel figure near 2 mm. C1 is on the slotted and compact figures."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Types, D lists, materials, finishes and accessories match, with CLCS D 20 to 30 and the CLH note; its CLHB20 example contradicts the note."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Three dowel pin rows for the offered D and six casting tolerance rows match."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.2409 prints 4x0.7, 5x0.8, 6x1.0, 8x1.25 and 10x1.5 coarse; drill sizes follow."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Read on the enlarged figures: relief mouth and floor are drawn without a number. Scaled, approximate, never checked."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "The thread and drill depths of M have no number on the figure. Scaled, approximate, never checked."

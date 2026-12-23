@@ -32,5 +32,6 @@ heads sit in the counterbores of the other arm.
 - **Threads** are cosmetic on bores of tap drill size.
 - **Approximate, scaled from the drawing:** the width of the relief in the mounting face of the cast types, and the depth of the threads M of the block
   types. Neither has a number on the page; the smallest result of all printed lengths in that direction is used, rounded down to 0.1 mm.
+- **Dowel holes** have no printed depth; they are modeled through the flange.
 - **Compact types** have one clamp screw, in the middle of B, as drawn and as included; the figure's label says 2-MA.
 - **Not modeled:** screws and dowel pins, the 2 degree draft and the radii of the castings, tolerances, surface roughness, material and surface treatment.

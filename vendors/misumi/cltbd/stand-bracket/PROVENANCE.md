@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -71,7 +71,7 @@ Sources hash: `sha256:28b9ca3707bf5b0cd97391202236b4f3732b96b2a59abd98f3f451d5af
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 27.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (10 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -80,7 +80,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Cast types: the page prints the relief in the mounting face 2 deep and no width. Its width at the face and at its floor is scaled from the drawing (data/cast-relief.csv, dowel-relief.csv), approximate, never checked. The figure draws the relief deeper than 2; the printed 2 is used.
 - Cast types: the 2 degree draft of L and T, the casting radii and the small corner cuts are drawn or noted without a size at each edge and are left out. A, B, L, E and T of a casting vary by the printed CT12 tolerance, up to +-3.5 mm.
-- Dowel hole types: the dowel holes P are drawn through the flange; the page prints no depth.
+- Dowel hole types: the page prints no depth for the dowel holes P, and the side view does not show them apart from the mounting holes. They are modeled through the flange.
 - Block types: the depth of the threads M and of their drill has no number; both are scaled from the drawing (data/block-threads.csv), approximate, never checked. Each drill ends flat, without its point.
 - Threads MA and M are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only. MA is drawn through the upper arm, from the slit to the outside.
 - Compact types: the figure is marked 2-MA, but it draws one clamp screw and the table includes one. One is modeled, on the middle of B.
