@@ -133,7 +133,7 @@ def evaluate(part, measurement, edges, threads=()):
     for side, x in _sides(leg) if round_bar else ():
         rows.true(f"{side} leg of the bar stands on z = {base:g}", has(found, x, base, r), src)
         inner = x + math.copysign(part.bend, -x)
-        rows.true(f"{side} bend meets the grip at the printed height", has(found, inner, top - r, r, 0), src, "bend radius scaled, not printed")
+        rows.true(f"{side} bend meets the grip at the printed height, bend radius scaled", has(found, inner, top - r, r, 0), src, "bend radius scaled, not printed")
 
     placed = threads_at(threads)
     if part.family in ("ugfn", "uwang"):
