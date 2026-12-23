@@ -313,6 +313,12 @@ class Printed(unittest.TestCase):
         self.assertEqual([cat.ROWS[f][k]['pin_d'] for f, k in (('lever', '10'), ('fine', '20-12'), ('switch', 'C16'), ('push', '10'), ('plate', 'PXSP'))],
                          [5, 11.97, 7.97, 4.97, 5.97])
 
+    def test_the_chosen_lever_width_is_declared_for_every_type_that_has_it(self):
+        line = next(t for t in GEN.manifest['guarantee']['not_guaranteed'] if 'chosen width' in t)
+        for typ, row in cat.TYPES.items():
+            if row['design'] in ('lever', 'fine'):
+                self.assertRegex(line, rf'\b{typ}\b')
+
     def test_every_size_that_is_not_printed_is_declared(self):
         text = ' '.join(GEN.manifest['guarantee']['not_guaranteed'])
         for word in ('chosen width, 5, 6, 8 and 10 mm', 'threaded length', 'neck', 'stem', 'fork', 'lock nut is adjustable', 'shaft', 'rim', 'catch piece', 'collar'):

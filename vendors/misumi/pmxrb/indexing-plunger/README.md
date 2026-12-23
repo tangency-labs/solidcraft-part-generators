@@ -28,7 +28,9 @@ The part lies along X with the pin fully out: the pin tip is at x = 0 and the bo
 - **Printed and checked:** pin diameter and length, round pin end R, thread size and pitch, body lengths, reach and height of the levers, both
   hexagons, button and plastic body diameters, and every dimension of the plate mounted types.
 - **Drawn at the middle of the limits:** where B is printed -0.02/-0.04, the pin is B - 0.03 mm.
-- **Chosen:** the width of the PMXRB and PXVB levers, which the page neither prints nor draws.
+- **Chosen:** the width of the lever of PMXRB, PMXRM, PXVB, PXVBK, SPXVB and SPXVBK, which the page neither prints nor draws (appearance, approximate, never checked).
+- **The PMXRB drawing is not to its table:** it shows the pin thicker and longer (about 8 mm for M12, where the table prints B 6 and S 6).
+  The table is used.
 - **Scaled from the drawing, never checked:** the place of the lock nut; neck, stem, fork and threaded length of PMXSR and PXSR; neck, threaded
   length, plastic body height, shaft and button height of PMXPB and PMXPM; collar round, knob hub, shaft and rim, and catch piece of PXSP and PXSPL.
 - **Not modeled:** the spring and the inside of the body, chamfers, the slanted split under the lever, the slot and pivot pin of the fork.
