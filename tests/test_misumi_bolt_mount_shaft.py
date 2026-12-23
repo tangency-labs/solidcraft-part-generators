@@ -55,7 +55,7 @@ def built(code):
             params.update({k.split(':')[1]: v for k, v in c['params']['values'].items()})
     params.update({k: str(v) for k, v in reply['parameters'].items() if k not in ('part_type', 'rest')})
     values = {k: float(v) for k, v in params.items()}
-    value = lambda text: float(eval(str(text), {'sqrt': sqrt}, values))
+    value = lambda text: float(eval(str(text).replace(' mm', ''), {'sqrt': sqrt}, values))    # the unit a bare product needs
     off = set()
     for c in commands:
         if c['command'] == 'timeline.suppress':
