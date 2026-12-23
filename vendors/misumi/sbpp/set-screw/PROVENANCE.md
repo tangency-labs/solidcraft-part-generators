@@ -64,12 +64,12 @@ Sources hash: `sha256:e11cd03be7b8be132060b8c8e06df6e57237c900a4df067062e51211f3
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Threads are a plain cylinder at the thread size M: the page says coarse thread but prints no pitch, so no pitch, helix or thread callout is modeled.
-- Screws: the soft tip is one body with the screw, drawn as a cylinder d by S beyond the thread end. The hole in the screw that holds it (dashed on the drawing, not dimensioned) is filled, and the pad material is stated in the part properties only.
+- Screws: the soft tip is one body with the screw, drawn as a cylinder d by S beyond the thread end. The hole in the screw that holds it (dashed on the drawing, not dimensioned) is filled, and the pad material is not stored on the part.
 - Screws: the end chamfers of the threaded body and of the cap head are drawn on the page without a size and are left out; the thread run-out length (e) of the cap form is printed as a reference and is not modeled.
 - Cap set screws (CBPP, CBCP and stainless): the socket depth is not printed; it is scaled from the drawing against E, S, (e) and the shortest L of the size, the smallest result rounded down to 0.1 mm (appearance, approximate).
 - Hex sockets have a flat floor at the socket depth: the drill cone below it and the corner rounds are not modeled. A set screw's socket is drawn at the printed minimum depth C.
 - Crush pads: d is drawn at its printed upper limit (0/-0.3); SEPNS prints only C<0.1 and 0.05 mm is drawn.
-- Mass, hardness, material and surface treatment are stated in the part properties where the page prints them and are not modeled.
+- Mass, hardness, material and surface treatment are not modeled and are not stored on the part.
 
 ## Stamp stored on a placed part
 
