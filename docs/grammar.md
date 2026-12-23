@@ -120,6 +120,25 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
+## misumi.mts.lead-screw
+
+`{type}{D}-{L}-F{F}-R{R}-T{T}-Q{Q}-S{S}-E{E}`, with `-X{X}` on the A types, for example `MTSRK16-456-F37-R10-T20-Q12-S10-E9`; on the B types
+`{type}{D}-{L}-F{F}-E{E}-G{G}-V{V}-S{S}-R{R}-X{X}`, for example `MTSBWKB20-582-F10-E10-G15-V12-S25-R15-X200`. Source: MISUMI FA catalog 2019 US,
+pp.826 and 827.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | right-hand MTSRK, MTSBRK, RMTSRK, MTSTRK; left-hand MTSLK, MTSBLK, RMTSLK, MTSTLK; both hands MTSWKA/B, MTSBWKA/B, RMTSWKA/B, precision MTSYKA/B, MTSBYKA/B | p.826 type table |
+| D | 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 50; fewer for the RMTS, MTST and Y types | p.826 size tables and notes |
+| L | whole mm, overall; 80 to 1000 (D 12, 14), 100 to 1200 (16), 150 to 1200 (18 to 28), 200 to 1200 (32 to 50); RMTS types to 1000 | p.826 size tables |
+| R, Q, V | the step diameters printed for D | p.826 size tables |
+| E | whole mm, Q/2 to Q - 1 (V on the B types) | p.826 size tables |
+| F, G, T, S | whole mm, 2 to 5 x the diameter of the same step; one-thread types 7 x below 10 mm | p.826 size tables |
+| X | whole mm, 50 to 460 (D 12, 14) or 560 less F and G; precision types 485 or 585 | p.826 size table |
+
+Refused: values the page does not print (the refusal names the list or the range), a code that leaves no thread, the types without A or B, and
+every alteration of p.827 (printed, not modeled).
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.

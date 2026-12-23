@@ -1,0 +1,10 @@
+# One row per printed D for the plain body, and one with the 80 mm center drawn at D less the pitch (appearance, approximate: sources.toml).
+[[rows]]
+designs = ["lead-screw"]
+match = 'D(?P<size>\d+)(?:-W)?'
+data = "sizes.csv"
+key = "{D}"
+find = "{size}"
+[rows.values]
+d = "D"
+neck_d = "D - P"

@@ -1,0 +1,4 @@
+key,letters,lengths,inner,single_len,inner_len,outer_len,example,source,page,status
+K,F|R|T|Q|S|E,F:R|T:Q|S:E,Q,F,T,S,MTSRK16-456-F37-R10-T20-Q12-S10-E9,S1,827,published
+A,F|R|T|Q|S|E|X,F:R|T:Q|S:E,Q,F,T,S,MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X150,S1,827,published
+B,F|E|G|V|S|R|X,F:E|G:V|S:R,V,S,G,F,MTSBWKB20-582-F10-E10-G15-V12-S25-R15-X200,S1,827,published

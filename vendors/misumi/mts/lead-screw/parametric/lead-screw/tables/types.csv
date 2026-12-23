@@ -1,0 +1,19 @@
+key,layout,hand,center,sizes,l_max,material,surface,near,page
+MTSRK,K,right,0,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,none,NONE,826
+MTSBRK,K,right,0,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,black oxide,NONE,826
+RMTSRK,K,right,0,12|14|16|18|20|22|25|28|32,1000,1045 carbon steel equivalent,low temperature black chrome plating,MTSRK,826
+MTSTRK,K,right,0,12|14|16|18|20|25|28|32,1200,303 stainless steel,none,MTSRK,826
+MTSLK,K,left,0,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,none,NONE,826
+MTSBLK,K,left,0,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,black oxide,NONE,826
+RMTSLK,K,left,0,12|14|16|18|20|22|25|28|32,1000,1045 carbon steel equivalent,low temperature black chrome plating,MTSLK,826
+MTSTLK,K,left,0,12|14|16|18|20,1200,303 stainless steel,none,MTSTRK|MTSLK,826
+MTSWKA,A,both,80,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,none,NONE,826
+MTSBWKA,A,both,80,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,black oxide,NONE,826
+RMTSWKA,A,both,80,12|14|16|18|20|22|25|28|32,1000,1045 carbon steel equivalent,low temperature black chrome plating,MTSWKA,826
+MTSYKA,A,both,30,14|16|20|25|28|32,1200,1045 carbon steel equivalent,none,MTSWKA,826
+MTSBYKA,A,both,30,14|16|20|25|28|32,1200,1045 carbon steel equivalent,black oxide,MTSBWKA,826
+MTSWKB,B,both,80,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,none,NONE,826
+MTSBWKB,B,both,80,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,black oxide,NONE,826
+RMTSWKB,B,both,80,12|14|16|18|20|22|25|28|32,1000,1045 carbon steel equivalent,low temperature black chrome plating,MTSWKB,826
+MTSYKB,B,both,30,14|16|20|25|28|32,1200,1045 carbon steel equivalent,none,MTSWKB,826
+MTSBYKB,B,both,30,14|16|20|25|28|32,1200,1045 carbon steel equivalent,black oxide,MTSBWKB,826

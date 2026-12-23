@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "a69a9204d3f547fc00b8143ee80165dbbf743a4b78a38ed58496b425ba12c6c5"
+catalogue = "MISUMI FA catalog 2019 US: Lead Screws, One End Stepped / One End Double Stepped"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0826.pdf"
+pages = "826 (left page of the PDF) and 827 (right page); no later edition of this file (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "D, pitch P, L range and the R, Q and V diameters offered, D 12 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "826, both size tables (they agree in every row)"
+status = "published"
+note = "data/sizes.csv. L runs between the two outermost end faces, steps included."
+
+[[dimension]]
+id = 2
+item = "Types: material, surface treatment, hand, D offered"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "826 type table, the notes in the size tables and below them"
+status = "published"
+note = "data/types.csv. The headings Right-Hand Screw and Left-Hand Screw over the W and Y types in the upper size table contradict the type table and the drawings; those two are used. RMTS types: D up to 32, L up to 1000. MTSTRK without D 22, 36, 40, 50; MTSTLK also without 25, 28, 32. Y types: D 14, 16, 20, 25, 28, 32."
+
+[[dimension]]
+id = 3
+item = "F, G, T, S: 2 mm to 5 x the diameter of the same step; one-thread types 7 x below 10 mm. E: Q/2 (V/2) to Q - 1 (V - 1)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "826, both size tables"
+status = "published"
+note = "data/rules.csv and data/layouts.csv. The note 'When Q, R and E >= 10' is read per step: each length follows the diameter of its own step."
+
+[[dimension]]
+id = 4
+item = "X from 50 mm to 460 (D 12, 14) or 560 (D 16 to 50) less F and G; Y at most 500 or 600 less S, T and 40; precision types 485, 585 and 15"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "826 upper size table, X column"
+status = "published"
+note = "Both limits are half of the longest bar (data/sizes.csv, half) less half of the 80 or 30 mm center. No smallest Y is printed."
+
+[[dimension]]
+id = 5
+item = "R0.3 at the inner corner of each of the three steps"
+value = "0.3"
+source = ["S1"]
+source_text = "drawing label"
+page = "826, all five drawings"
+status = "labelled"
+note = "data/rules.csv"
+
+[[dimension]]
+id = 6
+item = "Which step is at which end, and the hand of each thread"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "826, all five drawings"
+status = "labelled"
+note = "data/layouts.csv. One-thread and A types: single step R left, Q and E right. B types: E and V left, single step R right. The left-hand thread X is on the left in A and in B."
+
+[[dimension]]
+id = 7
+item = "(80) and (30) mm between the two threads"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "826, drawings of the W and Y types"
+status = "labelled"
+note = "data/types.csv, center. From the end of the left-hand thread to the start of the right-hand thread; reference dimensions, the 80 mm are stated as approximate. The 30 mm have the diameter D h7."
+
+[[dimension]]
+id = 8
+item = "Diameter of the 80 mm center: D less the pitch"
+value = ""
+source = ["S1"]
+source_text = "drawn, not printed"
+page = "826, drawings of the W types"
+status = "approximate"
+note = "The page draws the center on the same line as the root of the threads and prints no diameter for either. The drawing is one picture for all sizes, so it is not measured."
+
+[[dimension]]
+id = 9
+item = "Part number form, lengths offered for D 12 and 14, alterations"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "827"
+status = "published"
+note = "data/layouts.csv, data/alterations.csv. The alterations refer to p.819 for their conditions; 2019_US_0818.pdf and its _001 to _003 are not published."
