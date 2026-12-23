@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "a61f8c39e6f284f87a3c39e94a4c8d3138b398ad"
+sources_hash = "sha256:4381fd282ff73c9d312b67435599a5fa6ecc7fd0624574c882f94d6d3b6266e4"
+method = "Rendered the spread of pp.2844-2845 (cited PDF, pinned sha256 matches) and enlarged the drawings, tables, photo and assembly step. Read every table and the side of every one-sided feature from the images before opening data/, recipe, reader or checker, then compared every cell. Scaled lengths measured again from the vector paths. Swapped every pair of printed parameters and moved each by 0.1 against the checker: each case fails. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "p.2845 screw table and drawings: all values agree; the data rows cited p.2844."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "p.2845 joint plate table: all values agree (K between the inner faces of the tabs, T over the tabs); page column corrected."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "p.2845 8-60 views: 12 is the whole height, 10 the leg above the base, 2 thick; values agree, page column corrected."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "p.2845 Available Types: SHCJ dots at No.6 only; extrusion lists agree; page column corrected."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2844 Torx bit table: T25 and T40, (B) 4.40 and 6.6, L 75, E 9 to the groove center, F 6.35 across flats."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "pp.2844-2845 materials and finishes agree; page column of the two joint types corrected."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "Hole 17.2, tip 9.9 and groove width 4.0 agree. The groove bottom was 3.6 on the 25 bit, scaled against the reference (B); F, E and L give 4.7 for the drive end both bits share."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "Head outlines and lobe form are declared approximate. Photo and step 1 show the head on one side of the plate and the tabs toward the thread, as drawn. Page column of the head rows corrected."
