@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from runtime import recipe_static, registry, rhai_static
-from tests import rhai_reader
+from tests import rhai_reader, thread_picks
 
 ID = 'misumi.brw.support-unit'
 GEN = next(g for g in registry.generators() if g.id == ID)
@@ -404,6 +404,19 @@ class Package(unittest.TestCase):
             values = READER.parse(code)[0]['parameters']
             self.assertEqual(values['part_type'] + values['size_no'], code)
 
+
+class ThreadPicks(unittest.TestCase):
+    def test_threads_are_picked_on_a_nut_that_is_alone_under_its_name(self):
+        # A second new body "Nut" is named "Nut (2)": later cuts and the thread then miss it.
+        self.assertEqual(thread_picks.check_picks(self, RECIPE, 'support-unit'), 4)
+        off, names = set(), {}
+        for command in RECIPE[:next(i for i, c in enumerate(RECIPE) if c['command'] == 'config.configure')]:
+            p = command['params']
+            if command['command'] == 'timeline.suppress':
+                (off.add if p['suppressed'] else off.discard)(p['feature'])
+            elif p.get('operation') == 'new' and p.get('body_name'):
+                self.assertFalse(set(names.get(p['body_name'], ())) - off, p['name'])
+                names.setdefault(p['body_name'], []).append(p['name'])
 
 if __name__ == '__main__':
     unittest.main()
