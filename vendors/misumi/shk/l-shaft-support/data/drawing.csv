@@ -1,0 +1,19 @@
+key,design,letter,points,meaning,source,page,status
+side-slit-H1,side-slit,H1,51.10,drawn height of the printed letter H1,S1,315,measured
+side-slit-H,side-slit,H,31.86,drawn height of the printed letter H,S1,315,measured
+side-slit-S,side-slit,S,10.17,drawn height of the printed letter S,S1,315,measured
+side-slit-C,side-slit,C,2.62,drawn height of the printed letter C,S1,315,measured
+side-slit-B2,side-slit,B2,10.00,drawn height of the printed letter B2,S1,315,measured
+side-slit-B3,side-slit,B3,2.76,drawn height of the printed letter B3,S1,315,measured
+side-slit-D,side-slit,D,25.74,drawn height of the printed letter D,S1,315,measured
+side-slit-thread,side-slit,thread,15.39,drawn length of the full thread below the lower slit face,S1,315,measured
+side-slit-pilot,side-slit,pilot,17.77,"drawn length of the tap drill hole below the lower slit face, without its point",S1,315,measured
+split-H1,split,H1,53.91,drawn height of the printed letter H1,S1,315,measured
+split-H,split,H,33.61,drawn height of the printed letter H,S1,315,measured
+split-S,split,S,10.73,drawn height of the printed letter S,S1,315,measured
+split-C,split,C,2.76,drawn height of the printed letter C,S1,315,measured
+split-B2,split,B2,10.55,drawn height of the printed letter B2,S1,315,measured
+split-B3,split,B3,2.91,drawn height of the printed letter B3,S1,315,measured
+split-D,split,D,27.14,drawn height of the printed letter D,S1,315,measured
+split-thread,split,thread,15.75,drawn length of the full thread below the lower slit face,S1,315,measured
+split-pilot,split,pilot,18.25,"drawn length of the tap drill hole below the lower slit face, without its point",S1,315,measured
