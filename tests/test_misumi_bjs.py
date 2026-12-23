@@ -68,7 +68,7 @@ def built(code):
     at = lambda v: float(eval(v, {'__builtins__': {}}, space)) if isinstance(v, str) else float(v)
     features = {c['params']['name']: c['params'] for c in RECIPE if 'name' in c['params'] and c['command'].startswith('solid.')
                 and c['params']['name'] not in off}
-    n, b1 = numbers['N'], numbers['B1']
+    n, b1 = numbers['dim_N'], numbers['B1']
     faces = {'Bracket': [], 'Support unit': []}
     edges = {'Bracket': [], 'Support unit': []}
 

@@ -93,10 +93,10 @@ fn answer(typ, no) {
     params["F"] = parse_float(cell("sizes", no, "F"));
     params["H1"] = parse_float(cell("sizes", no, "H1"));
     params["H2"] = parse_float(cell("sizes", no, "H2"));
-    params["J"] = parse_float(cell("sizes", no, "J"));
+    params["dim_J"] = parse_float(cell("sizes", no, "J"));
     params["K"] = parse_float(cell("sizes", no, "K"));
     params["L"] = parse_float(cell("sizes", no, "L"));
-    params["N"] = parse_float(cell("sizes", no, "N"));
+    params["dim_N"] = parse_float(cell("sizes", no, "N"));
     params["T1"] = parse_float(cell("sizes", no, "T1"));
     params["T2"] = parse_float(cell("sizes", no, "T2"));
     params["W1"] = parse_float(cell("sizes", no, "W1"));
