@@ -61,6 +61,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.sselb.miniature-guide':
         # The carbon steel and the plated types are read only so that they reach their refusal, which names the stainless steel code.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+    if generator.id == 'misumi.hptss.sheet-bracket':
+        # Part numbers with a size the page does not print, and stainless forms it does not list, are read only so that they reach their refusal.
+        return prefixes - set(generator.module('catalogue').REFUSED)
     if generator.id == 'misumi.hblts845.extruded-bracket':
         # The other brackets of the same spread are read only so that they reach their "does not make it" refusal.
         return prefixes - {row['stem'] for row in generator.module('catalogue').NOT_MADE.values()}

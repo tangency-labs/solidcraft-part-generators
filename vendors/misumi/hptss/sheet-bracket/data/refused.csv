@@ -1,0 +1,12 @@
+key,design,why,source,page,status
+HPTSD5,strip,"the hole pitch across the plate is not printed (2019 US catalog p.2706), so the part is not made",S1,2706,published
+SHPTSD5,strip,"the hole pitch across the plate is not printed (2019 US catalog p.2706), so the part is not made",S1,2706,published
+HPTLN5,corner,"the place of the third hole along the foot is not printed (2019 US catalog p.2706), so the part is not made",S1,2706,published
+SHPTLN5,corner,"the place of the third hole along the foot is not printed (2019 US catalog p.2706), so the part is not made",S1,2706,published
+SHPTLD5,corner,not listed in stainless steel (2019 US catalog p.2706); did you mean HPTLD5?,S1,2706,published
+HPTUL5,gusset,"the end widths beside the slanted edge and the height of its flange are not printed (2019 US catalog p.2707), so the part is not made",S1,2707,published
+SHPTUL5,gusset,"the end widths beside the slanted edge and the height of its flange are not printed (2019 US catalog p.2707), so the part is not made",S1,2707,published
+HPTWUL5,gusset,"the end widths beside the slanted edge are not printed (2019 US catalog p.2707), so the part is not made",S1,2707,published
+SHPTWUL5,gusset,"the end widths beside the slanted edge are not printed (2019 US catalog p.2707), so the part is not made",S1,2707,published
+SHPTTD5,tee,not listed in stainless steel (2019 US catalog p.2708); did you mean HPTTD5?,S2,2708,published
+SHPTGS5,brace,not listed in stainless steel (2019 US catalog p.2708); did you mean HPTGS5?,S2,2708,published

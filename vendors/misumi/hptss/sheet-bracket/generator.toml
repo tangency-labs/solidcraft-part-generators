@@ -1,0 +1,89 @@
+id = "misumi.hptss.sheet-bracket"
+name = "MISUMI sheet metal brackets for HFS5 extrusions (HPTSS, HPTLS, HPTCUL, HPTTS, HPTBS, HPTGS and more)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HPTBDW5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Sheet metal bracket", "HPTSS5", "HPTSSL5", "HPTLS5", "HPTLD5", "HPTCUL5", "HPTTS5", "HPTTD5", "HPTBS5", "HPTBD5", "HPTBDW5", "HPTGS5"]
+keywords = ["bracket", "sheet metal bracket", "aluminum frame", "extrusion bracket", "slot 6", "20 series", "gusset", "joining plate"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "strip"
+generator  = "hptss-strip"
+pattern    = '^S?HPTSSL?5(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTSS5", "SHPTSSL5-SET"]
+negative_examples = ["HPTSD5", "HPTSS5SET"]
+
+[[declares.matches]]
+id         = "corner"
+generator  = "hptss-corner"
+pattern    = '^(?:S?HPTLS5|HPTLD5)(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTLS5", "HPTLD5-SET"]
+negative_examples = ["HPTLN5", "SHPTLD5"]
+
+[[declares.matches]]
+id         = "gusset"
+generator  = "hptss-gusset"
+pattern    = '^S?HPTCUL5(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTCUL5", "SHPTCUL5-SET"]
+negative_examples = ["HPTUL5", "HPTWUL5"]
+
+[[declares.matches]]
+id         = "tee"
+generator  = "hptss-tee"
+pattern    = '^(?:S?HPTTS5|HPTTD5)(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTTS5", "HPTTD5-SET"]
+negative_examples = ["SHPTTD5", "HPTTS6"]
+
+[[declares.matches]]
+id         = "angle"
+generator  = "hptss-angle"
+pattern    = '^S?HPTB(?:S|DW?)5(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTBS5", "SHPTBDW5-SET"]
+negative_examples = ["HPTB5", "HPTBW5"]
+
+[[declares.matches]]
+id         = "brace"
+generator  = "hptss-brace"
+pattern    = '^HPTGS5(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTGS5", "HPTGS5-SET"]
+negative_examples = ["SHPTGS5", "HPTGS"]
+
+[inputs]
+part_type = { choices = ["HPTSS5", "SHPTSS5", "HPTSSL5", "SHPTSSL5", "HPTLS5", "SHPTLS5", "HPTLD5", "HPTCUL5", "SHPTCUL5", "HPTTS5", "SHPTTS5", "HPTTD5", "HPTBS5", "SHPTBS5", "HPTBD5", "SHPTBD5", "HPTBDW5", "SHPTBDW5", "HPTGS5"] }
+tail = { choices = ["SET"] }
+
+[guarantee]
+not_guaranteed = [
+  "Bend radii of HPTBS5, HPTBD5 and HPTBDW5 are not printed: scaled from the side views, outside 1.3 mm and inside 0.6 mm for steel and stainless steel (appearance, approximate). HPTGS5 is drawn and modeled with sharp bends.",
+  "Drawn in the middle without a printed number, so modeled there and never checked: the hole row across HPTSS5 and HPTSSL5, the stem of HPTTD5 along its bar, the two holes of HPTBD5 across its width, and the upright slots of HPTBS5 and HPTBD5 across the width.",
+  "Not made, because a size is not printed: HPTSD5 (hole pitch across the plate), HPTLN5 (place of the third hole), HPTUL5 (end widths, flange height) and HPTWUL5 (end widths), nor their stainless steel forms.",
+  "The screws and nuts of -SET are named in the properties and are not modeled.",
+  "Mass is not checked: one value is printed for steel and stainless steel, and the page gives no density. Material and surface treatment are stated as printed; no plating thickness is added."
+]
