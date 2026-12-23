@@ -1,0 +1,59 @@
+id = "misumi.uwasn.round-bar-handle"
+name = "MISUMI round bar handles (UGFN, UWASN, UWASNB, UWANSS, UWANG, UWANSG)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "UWASN110"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Handle", "Pull handle", "Bar handle", "UGFN", "UWASN", "UWANG"]
+keywords = ["handle", "pull", "grip", "door handle", "drawer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rubber-handle"
+generator  = "rubber-handle"
+pattern    = '^(?P<type>UGFN)(?P<l>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", l_code = "{l}" }
+examples          = ["UGFN40", "UGFN70"]
+negative_examples = ["UGFN", "UPFN26-105-B", "TSPF50-4"]
+
+[[declares.matches]]
+id         = "tab-handle"
+generator  = "tab-handle"
+pattern    = '^(?P<type>UWASN|UWASNB|UWANSS)(?P<l>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", l_code = "{l}" }
+examples          = ["UWASN110", "UWANSS250"]
+negative_examples = ["UWASN", "UPFN26-105-B", "TSPF50-4"]
+
+[[declares.matches]]
+id         = "pedestal-handle"
+generator  = "pedestal-handle"
+pattern    = '^(?P<type>UWANG|UWANSG)(?P<l>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", l_code = "{l}" }
+examples          = ["UWANG80", "UWANSG250"]
+negative_examples = ["UWANG", "UPFN26-105-B", "TSPF50-4"]
+
+[inputs]
+part_type = { choices = ["UGFN", "UWASN", "UWASNB", "UWANSS", "UWANG", "UWANSG"] }
+
+[guarantee]
+not_guaranteed = [
+  "The bend radius of the bar is scaled from the drawing (appearance, approximate): the page prints none. The straight length of the grip and legs follows it.",
+  "The corner radius of the mounting tabs is scaled from the drawing (appearance, approximate), and the tabs end flush with the legs as drawn; the fillet where a leg meets a tab is not modeled.",
+  "The pedestals of UWANG and UWANSG are drawn with full round ends and 90 degree countersinks (appearance, approximate): the page prints their length, width, thickness and hole diameters only. They are shipped uninstalled and can be turned; they are placed along the grip.",
+  "Thread inserts, the pedestal screws, edge rounds and tolerances are not modeled, and the page prints no hole depth beyond the thread depth.",
+  "Material, surface treatment, allowable load and mass are not checked.",
+  "UPFN, HHDS and TSPF (p.3240) and USAST (p.3241) are not offered: the page does not print the outline of their grip cross section."
+]

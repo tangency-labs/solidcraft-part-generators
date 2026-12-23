@@ -120,6 +120,18 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
+## misumi.uwasn.round-bar-handle
+
+`{type}{L}`, for example `UWASN110`. Source: MISUMI FA catalog 2019 US, pp.3240 and 3241.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | UGFN (rubber, M4 in the legs); UWASN, UWASNB, UWANSS (mounting tabs); UWANG, UWANSG (turnable pedestals, M5) | pp.3240, 3241 type tables |
+| L | UGFN 40, 53, 70; tab types 110, 120, 125, 160, 200, 250; pedestal types 80, 100, 110, 120, 125, 160, 200, 250 | pp.3240, 3241 size tables |
+
+Refused: any other L (with the printed list), and UWASNSS or UWANGS, which the page prints as UWANSS and UWANSG (named in the refusal).
+UPFN, HHDS, TSPF and USAST on the same pages are not offered.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.

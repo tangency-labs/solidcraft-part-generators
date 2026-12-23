@@ -1,0 +1,87 @@
+# pp.3240-3241 are one PDF. Each table is read by its L column; key and L are the same cell.
+
+[[table]]
+csv = "data/ugfn.csv"
+source = "S1"
+page = 3240
+pdf_page = 1
+key_template = "{L}"
+row_pattern = '40|53|70'
+key_header = "L"
+header_y = [255, 265]
+body_y = [220, 252]
+body_x = [150, 280]
+region = [40, 210, 385, 275]
+key_x = [175, 185]
+[table.header_bands]
+L = [255, 265]
+[table.columns]
+L1 = "L1"
+
+[[table]]
+csv = "data/uwasn.csv"
+source = "S1"
+page = 3241
+pdf_page = 1
+key_template = "{L}"
+row_pattern = '110|120|125|160|200|250'
+key_header = "L"
+header_y = [555, 565]
+body_y = [495, 553]
+body_x = [700, 840]
+region = [620, 490, 870, 570]
+key_x = [715, 729]
+[table.header_bands]
+L = [555, 559]
+[table.columns]
+L1 = "L1"
+L2 = "L2"
+
+[[table]]
+csv = "data/uwang.csv"
+source = "S1"
+page = 3241
+pdf_page = 1
+key_template = "{L}"
+row_pattern = '80|100|110|120|125|160|200|250'
+key_header = "L"
+header_y = [345, 350]
+body_y = [265, 340]
+body_x = [660, 800]
+region = [610, 260, 900, 356]
+key_x = [678, 690]
+[table.header_bands]
+L = [345, 350]
+[table.columns]
+P = "P"
+L1 = "L1"
+
+[[unchecked]]
+csv = "data/ugfn.csv"
+column = "key"
+reason = "the same printed cell as L"
+
+[[unchecked]]
+csv = "data/ugfn.csv"
+column = "L"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/uwasn.csv"
+column = "key"
+reason = "the same printed cell as L"
+
+[[unchecked]]
+csv = "data/uwasn.csv"
+column = "L"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/uwang.csv"
+column = "key"
+reason = "the same printed cell as L"
+
+[[unchecked]]
+csv = "data/uwang.csv"
+column = "L"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"

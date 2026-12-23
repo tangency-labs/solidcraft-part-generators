@@ -1,0 +1,112 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: published = printed; derived = scaled from the drawing against printed dimensions; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "8b9df266afa111c233c9027058e218a77eca169c1cc8ebe450a31287192f7641"
+catalogue = "MISUMI FA catalog 2019 US: Handles (nylon, for plates, rubber, T-shaped; round bar grip, round with tabs, oval grip)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_3240.pdf"
+pages = "3240 (left page of the PDF) and 3241 (right page); no later edition of this file (_001) is published"
+
+[[dimension]]
+id = 1
+item = "UGFN: L and L1 of the three sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3240"
+status = "published"
+note = "data/ugfn.csv"
+
+[[dimension]]
+id = 2
+item = "UWASN, UWASNB, UWANSS: L, L1 and L2 of the six sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3241"
+status = "published"
+note = "data/uwasn.csv"
+
+[[dimension]]
+id = 3
+item = "UWANG, UWANSG: L, P and L1 of the eight sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3241"
+status = "published"
+note = "data/uwang.csv"
+
+[[dimension]]
+id = 4
+item = "Types, materials, surface treatments and accessories"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3240 and 3241 type tables"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 5
+item = "UGFN: bar 10, height 32, inner clearance 22, thread M4 coarse, depth 10"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "3240"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 6
+item = "Tab handles: bar 10, clearance 37, tab thickness 4, width 17, hole 5.5, 10 from hole to tab end"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "3241"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "Pedestal handles: height 37, pedestal 16 x 28 x 5, 12 from leg to mounting hole, M5 depth 13, holes 5 with countersink 10.5"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "3241"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 8
+item = "Bend centerline radius: drawn radius against every printed length of the figure at the smallest size, the smallest result, rounded down to 0.1 mm"
+value = ""
+source = ["S1"]
+source_text = "drawing, scaled"
+page = "3240 and 3241"
+status = "derived"
+note = "data/scaled.csv. UGFN 14.03 pt over L 57.4 pt (40); tabs 9.25 pt over the tab thickness 5.3 pt (4); pedestals 10.43 pt over 7.18 pt (10)."
+
+[[dimension]]
+id = 9
+item = "Tab corner radius"
+value = ""
+source = ["S1"]
+source_text = "drawing, scaled"
+page = "3241 top view"
+status = "derived"
+note = "data/scaled.csv tab_corner"
+
+[[dimension]]
+id = 10
+item = "Pedestal end radius and countersink angle"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "3241"
+status = "approximate"
+note = "data/scaled.csv"
