@@ -110,17 +110,19 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI extruded brackets for 8-45 extrusions (HBLTSW8, HBLDSWT8-45, HBLTS845, NBLTD8-45, HBLTD8-45, HBLUD8-45)](vendors/misumi/hblts845/extruded-bracket/) | misumi.hblts845.extruded-bracket | 0.1.0 | Reviewed | 11 | HBLTSW8, HBLTS845, NBLTD8, HBLUD8, HBLTD8, … |
 | [MISUMI cast bearing units (HDH, HDF, HDHCP, HDMC and HDTKP)](vendors/misumi/hdh/bearing-unit/) | misumi.hdh.bearing-unit | 0.1.0 | Reviewed | 46 | HDH, HDHCP, HDMC, HDF, HDTKP |
 | [MISUMI screws for aluminum extrusions: HFBCM flat head, HBCBM button head and HCBM truss head screws](vendors/misumi/hfbcm/extrusion-screw/) | misumi.hfbcm.extrusion-screw | 0.1.0 | Reviewed | 92 | HBCBM, SBCB, HFBCM, SHFBS, HFBMB, … |
+| [MISUMI press-in extrusion end caps, 5 series (HFC5, HFC30A5, HFC45A5, HFC60A5, HFCR5)](vendors/misumi/hfc/end-cap/) | misumi.hfc.end-cap | 0.1.0 | Reviewed | 24 | HFC5, HFCR5, HFC30A5, HFC45A5, HFC60A5 |
 | [MISUMI gas springs HFGSS and FRGSS, and HFGSS brackets](vendors/misumi/hfgss/gas-spring/) | misumi.hfgss.gas-spring | 0.1.0 | Reviewed | 29 | FRGSSA, FRGSSB, HFBRA, HFBRB, HFGSSA, … |
 | [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.20.4 | Reviewed | 552 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
 | [MISUMI hinges: offset holes HHSOY, stepped HHPSSD and HHSD, spring HHSP, torque HHPT and HHPTF](vendors/misumi/hhsoy/hinge/) | misumi.hhsoy.hinge | 0.1.0 | Reviewed | 22 | HHPTF, HHPTFB, HHSD, HHSOY, HHSP, … |
 | [MISUMI hinges for aluminum extrusions: SHPSNA, SHHPSZ and detachable HHPNL/R, HHPNLK/RK, HHPNDLK/DRK](vendors/misumi/hinge/leaf-hinge/) | misumi.hinge.leaf-hinge | 0.1.0 | Reviewed | 46 | HHPNL, HHPNR, HHPNLK, HHPNLK-B, HHPNLK-S, … |
-| [MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.6.2 | Reviewed | 136 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
+| [MISUMI HNTT, HNTA, HNTP, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.7.0 | Reviewed | 187 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
 | [MISUMI round neodymium and samarium-cobalt magnets (HXNN, HXN, HXNH, HXMS, HXNJ, RHXN)](vendors/misumi/hxn/round-magnet/) | misumi.hxn.round-magnet | 0.1.0 | Reviewed | 70 | HXNN, HXN, HXNH, HXMS, HXNJ, … |
 | [MISUMI lock nuts for bearings (JLN and JLNS)](vendors/misumi/jln/lock-nut/) | misumi.jln.lock-nut | 0.1.0 | Reviewed | 22 | JLNK, JLNSK, JLN, JLNS |
 | [MISUMI locating pins, spherical small head, tapped shank (JPQS, FPQS and their material forms)](vendors/misumi/jpqs/locating-pin/) | misumi.jpqs.locating-pin | 0.1.0 | Reviewed | 103 | JPQS, SJPQS, GJPQS, CJPQS, FPQS, … |
-| [MISUMI US straight and flanged linear bushings](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.5 | Reviewed | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |
+| [MISUMI US straight and flanged linear bushings](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.7 | Reviewed | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |
 | [MISUMI hex nuts, flat washers and shim rings](vendors/misumi/lbnr/nut-washer-shim/) | misumi.lbnr.nut-washer-shim | 0.1.3 | Reviewed | 31 | PWF, SPWF, LBNR, SLBNR, KNTR, … |
 | [MISUMI wide linear bushing blocks (LHBBW, LHBBS, LHBBL and their variants)](vendors/misumi/lhbb/bushing-block/) | misumi.lhbb.bushing-block | 0.1.0 | Reviewed | 53 | LHSSC, LHSLC, LHSSWC, LHSLWC, LHBBW, … |
+| [MISUMI US compact and double flanged linear bushings](vendors/misumi/lhrk/flanged-bushing/) | misumi.lhrk.flanged-bushing | 0.1.0 | Reviewed | 67 | LHZCW, LHFCW-N, LHFCW, LHFCWF, LHFCWR, … |
 | [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.1 | Reviewed | 8 | LMU, LMUW |
 | [MISUMI large bore Oldham couplings (MFJ, MFJC and keyed and high rigidity types)](vendors/misumi/mfj/oldham-coupling/) | misumi.mfj.oldham-coupling | 0.2.0 | Reviewed | 76 | MFJC, MFJCLK, MFJCRK, MFJCWK, MFJCGWK, … |
 | [MISUMI miniature slide screws with resin nut (MSSRA, MSSRW, MSSR, MSSRN) and the nut bracket MSSRH](vendors/misumi/mssr/slide-screw/) | misumi.mssr.slide-screw | 0.1.0 | Reviewed | 78 | MSSRW, MSSRN, MSSRH, MSSRA, MSSR |
@@ -134,10 +136,12 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.4 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
 | [MISUMI micro spring pins and spring plungers, JJPPN and PJ types](vendors/misumi/pjl/spring-plunger/) | misumi.pjl.spring-plunger | 0.1.0 | Reviewed | 42 | JJPPN, PJLH, PJLR, PJHR, PJLTP, … |
 | [MISUMI precision lock nuts (PLN and PLNY)](vendors/misumi/pln/precision-lock-nut/) | misumi.pln.precision-lock-nut | 0.1.0 | Reviewed | 28 | PLN, PLNY |
+| [MISUMI rack gears (RGEA standard lengths, RGEAL and LRGEA configurable lengths)](vendors/misumi/rgea/rack-gear/) | misumi.rgea.rack-gear | 0.1.0 | Reviewed | 90 | RGEA, RGEAR, RGEAS, RGEAB, RGEAM, … |
 | [MISUMI internal retaining rings, hair pins and cotter pins](vendors/misumi/rtwn/ring-and-pin/) | misumi.rtwn.ring-and-pin | 0.1.0 | Reviewed | 118 | NPN, NSPN, JNPN, JNSPN, RNPN, … |
 | [MISUMI soft tip set screws (SBPP, SBCP, SBCT), cap set screws (CBPP, CBCP) and crush pads (SEPN)](vendors/misumi/sbpp/set-screw/) | misumi.sbpp.set-screw | 0.1.0 | Reviewed | 50 | CBPP, CBCP, CBPPS, CBCPS, SEPN, … |
 | [MISUMI set screw shaft collars (standard, wide and compact)](vendors/misumi/sccn/set-screw-collar/) | misumi.sccn.set-screw-collar | 0.1.0 | Reviewed | 99 | SCCN, PSCCN, SSCCN, SCCA, SCCAW, … |
 | [MISUMI US slit, split counterbored and through-hole shaft collars](vendors/misumi/scs/collar/) | misumi.scs.collar | 0.2.1 | Checked | 219 | SCSG, PSCSG, SSCSG, SCSBN, PSCSBN, … |
+| [MISUMI shaft collars for bearing fixing, set screw type](vendors/misumi/scsbr/bearing-fixing-collar/) | misumi.scsbr.bearing-fixing-collar | 0.1.0 | Reviewed | 68 | SCSBR, SCSBS, PSCSBR, PSCSBS, SSCSBR, … |
 | [MISUMI D cut compact shaft collars (slit and split)](vendors/misumi/sdsj/d-cut-collar/) | misumi.sdsj.d-cut-collar | 0.1.0 | Reviewed | 42 | SDSJ, PSDSJ, SSCDSJ, SDNJ, PSDNJ, … |
 | [MISUMI cable carriers with slit](vendors/misumi/se/cable-carrier/) | misumi.se.cable-carrier | 0.1.0 | Reviewed | 43 | SE045F, SZ045F, SE08F, SZ08F, SE14F, … |
 | [MISUMI US stepped shafts and shafts with retaining ring grooves](vendors/misumi/sfa/stepped-shaft/) | misumi.sfa.stepped-shaft | 0.1.2 | Reviewed | 197 | SFAH, SSFAH, PSFAH, PSSFAH, RSFAH, … |
@@ -145,6 +149,8 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat](vendors/misumi/sfr/rotary-shaft/) | misumi.sfr.rotary-shaft | 0.1.3 | Reviewed | 65 | NSFMR, SFMR, PSFMR, SSFMR, NSFHR, … |
 | [MISUMI shaft holders](vendors/misumi/shf/shaft-holder/) | misumi.shf.shaft-holder | 0.1.4 | Reviewed | 89 | SHST, SHWT |
 | [MISUMI compact shaft supports (SHMT, SHMW, SHMP)](vendors/misumi/shmtb/compact-shaft-support/) | misumi.shmtb.compact-shaft-support | 0.1.0 | Reviewed | 68 | SHMTB, SHMTBN, SHMTM, SHMTMN, SHMTS, … |
+| [MISUMI side mount shaft supports: standard (SHQ), with slit (SHY), side slit (SHU) and split (SHZ)](vendors/misumi/shqb/side-mount-support/) | misumi.shqb.side-mount-support | 0.1.0 | Reviewed | 48 | SHUB, SHUM, SHUS, SHUA, SHUK, … |
+| [MISUMI bottom mount shaft supports (SHSC, SHSB)](vendors/misumi/shsc/shaft-support/) | misumi.shsc.shaft-support | 0.1.0 | Reviewed | 65 | SHSC, SHBM, SHSB, SHSA, SHSCN, … |
 | [MISUMI bottom mount shaft supports: split (SHSP) and side slit (SHSW)](vendors/misumi/shsp/bottom-mount-support/) | misumi.shsp.bottom-mount-support | 0.1.0 | Reviewed | 95 | SHSWB, SHSWM, SHSWS, SHSWA, SHSWK, … |
 | [MISUMI T-shaped shaft supports with set screw (SHTB)](vendors/misumi/shtb/set-screw-support/) | misumi.shtb.set-screw-support | 0.1.0 | Reviewed | 49 | SHTB, SHTBH, SHTBK, SHTBN, SHTM, … |
 | [MISUMI nuts: compact, domed, tall, knurled, flanged, cylindrical and round (SNTRC, FNT, NT, FRNT, FRNUT, RBNT, RNSB, CRNT)](vendors/misumi/sntrc/nut/) | misumi.sntrc.nut | 0.1.0 | Reviewed | 122 | FNT, RBNT, FRNUT, FRSNUT, SNTRC, … |
