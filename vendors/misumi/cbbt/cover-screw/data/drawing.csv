@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+d_upper,0,upper deviation of the shank diameter d,S1,2400 and 2401,labelled
+d_lower,-0.3,lower deviation of the shank diameter d,S1,2400 and 2401,labelled
+seat_r,0.3,round between the seat of the head and the shank; printed for every type except FRNCS,S1,2400 and 2401,labelled
+collar_h,2,height of the collar under the knurled head of FRNCS,S1,2400,labelled

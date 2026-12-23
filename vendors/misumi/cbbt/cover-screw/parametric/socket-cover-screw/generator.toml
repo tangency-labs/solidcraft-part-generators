@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "socket-cover-screw"
+name = "MISUMI FGUTM, FGUTS, GUTBG and GUTBT socket head cover screws"
+license = "CC0-1.0"
+model = "socket-cover-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FGUTM", "FGUTS", "GUTBG", "GUTBT"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+first_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+second_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{first_code}[\-{second_code}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."FGUT3"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E, B and d; the depth of the hexagon is scaled from the drawing"
+
+[rows."FGUT4"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E, B and d; the depth of the hexagon is scaled from the drawing"
+
+[rows."FGUT5"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E, B and d; the depth of the hexagon is scaled from the drawing"
+
+[rows."FGUT6"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E, B and d; the depth of the hexagon is scaled from the drawing"
+
+[rows."FGUT8"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E, B and d; the depth of the hexagon is scaled from the drawing"
+
+[rows."GUTBG3"]
+source = "S1"
+page = "2019 US p.2401"
+status = "needs_review"
+note = "Printed A, E, B, d and t (maximum, to the tip of the cone); the flat floor of the hexagon is scaled from the drawing"
+
+[rows."GUTBG4"]
+source = "S1"
+page = "2019 US p.2401"
+status = "needs_review"
+note = "Printed A, E, B, d and t (maximum, to the tip of the cone); the flat floor of the hexagon is scaled from the drawing"
+
+[rows."GUTBG5"]
+source = "S1"
+page = "2019 US p.2401"
+status = "needs_review"
+note = "Printed A, E, B, d and t (maximum, to the tip of the cone); the flat floor of the hexagon is scaled from the drawing"
+
+[rows."GUTBG6"]
+source = "S1"
+page = "2019 US p.2401"
+status = "needs_review"
+note = "Printed A, E, B, d and t (maximum, to the tip of the cone); the flat floor of the hexagon is scaled from the drawing"
+
+[rows."GUTBG8"]
+source = "S1"
+page = "2019 US p.2401"
+status = "needs_review"
+note = "Printed A, E, B, d and t (maximum, to the tip of the cone); the flat floor of the hexagon is scaled from the drawing"
+
+[rows."GUTBT3"]
+source = "S1"
+page = "2019 US p.2401"
+status = "needs_review"
+note = "Printed A, E, B, d and t (maximum, to the flat floor of the hexagon)"
+
+[rows."GUTBT4"]
+source = "S1"
+page = "2019 US p.2401"
+status = "needs_review"
+note = "Printed A, E, B, d and t (maximum, to the flat floor of the hexagon)"
+
+[rows."GUTBT5"]
+source = "S1"
+page = "2019 US p.2401"
+status = "needs_review"
+note = "Printed A, E, B, d and t (maximum, to the flat floor of the hexagon)"
+
+[rows."GUTBT6"]
+source = "S1"
+page = "2019 US p.2401"
+status = "needs_review"
+note = "Printed A, E, B, d and t (maximum, to the flat floor of the hexagon)"
+
+[rows."GUTBT8"]
+source = "S1"
+page = "2019 US p.2401"
+status = "needs_review"
+note = "Printed A, E, B, d and t (maximum, to the flat floor of the hexagon)"

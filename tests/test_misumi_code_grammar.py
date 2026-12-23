@@ -17,6 +17,7 @@ REST = tuple('misumi.' + name for name in ('sfj.shaft',
                                            'ofb.oil-free-bushing',
                                            'sfr.rotary-shaft',
                                            'cb.cap-screw',
+                                           'cbbt.cover-screw',
                                            'gbn.belt-2gt',
                                            'gpa.timing-pulley'))
 
@@ -86,6 +87,9 @@ class Grammar(unittest.TestCase):
                 ('misumi.sfr.rotary-shaft', 'SFR5-60-FC1G20', 'SFR5-60-FC1-G20'),
                 ('misumi.cb.cap-screw', 'CB312', 'CB3-12'),
                 ('misumi.cb.cap-screw', 'PACK-SFB26', 'PACK-SFB2-6'),
+                ('misumi.cbbt.cover-screw', 'CBBT520', 'CBBT5-20'),
+                ('misumi.cbbt.cover-screw', 'GUTBG53-16', 'GUTBG5-3-16'),
+                ('misumi.cbbt.cover-screw', 'FRNCS6-820', 'FRNCS6-8-20'),
                 ('misumi.cb.cap-screw', 'PACKSFB2-6', 'PACK-SFB2-6'),
                 ('misumi.gbn.belt-2gt', 'GBN1882GT-60', 'GBN188-2GT-60'),
                 ('misumi.gbn.belt-2gt', 'GBN188-2GT60', 'GBN188-2GT-60'),

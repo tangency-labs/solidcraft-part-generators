@@ -120,6 +120,21 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
+## misumi.cbbt.cover-screw
+
+`CBBT{M}-{L}`, for example `CBBT5-20`; every other type `{type}{M}-{thread length}-{L}`, for example `GUTBG5-3-16` or `FRNCS6-8-20`. Source:
+MISUMI FA catalog 2019 US, pp.2400 and 2401.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | CBBT, FCBBS (button head), FGUTM, FGUTS (hexagon socket head), FRNCS (knurled), GUTBG (extra low head), GUTBT (low head) | pp.2400, 2401 |
+| M | 3, 4, 5, 6, 8 | the size tables |
+| thread length | GUTBG, GUTBT: the printed ones of the size, 2 to 10 mm (3.5 for M3); FCBBS, FGUTM, FGUTS, FRNCS: 1 mm steps in the printed range, at most L; CBBT: fixed per size, not in the code | the size tables |
+| L | CBBT, GUTBG, GUTBT: the lengths printed for the size and thread length; the others: 1 mm steps in the printed range | the size tables |
+
+L is measured from the seat under the head to the tip; for FRNCS from the face of its 2 mm collar. Refused: any size or length the page does
+not print, with the printed list or range and the near code (`GUTBG5-16-3`: did you mean `GUTBG5-3-16`; `CBBT5-6-20`: did you mean `CBBT5-20`).
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.
