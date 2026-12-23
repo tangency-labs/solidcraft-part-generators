@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "c4dd6d6013769e66dfa0d85fa07a65e03089a749"
+sources_hash = "sha256:2fc264460de7b93081242ed0ea7b3318bc9dbd450417b9fa8f50c6afce8cc120"
+method = "Rendered the PDF of pp.314 and 315 and p.2409 (pinned sha256 matches) and enlarged every figure, table and type box. Wrote down the features of every letter, the side of every one-sided feature and the whole of the four size tables from the images before opening data/, recipes, readers or checker. Then by script: 553 cells of data/ against that reading, and the printed mass of all 28 size rows against a volume worked out from the printed sizes. Followed the values through the recipes by reading their commands. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.314: all 7 sizes of the standard and slit tables, merged cells followed. The standard type's printed mass is 1.14 to 1.52 times what its printed sizes give and would fit the slit type's T and W; T 10, 10, 12 and W 20, 26, 30 are what the page prints and are built. The 2 mm width of a slit is C, 3 at D 30."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.315: all 7 sizes of the side slit and split tables. Printed masses agree within 5 % with the printed sizes. E is bore axis to screw axis on the side slit type and screw to screw on the split type."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "pp.314, 315: the R1 leaders point at right hand edges and the edges of the side view; the left corners are drawn sharp at the face with the roughness sign. 2-C1 on both ends of the bore. T/2 is from the back face. The counterbore touches the start of an R1 at one point on slit D 8 to 16, side slit D 8 and split D 8."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "pp.314, 315: 12 types, materials, treatments and accessories as printed, including the set screw of the side slit box. D H7 (split +0.1/0), H +-0.02, A +-0.05. No alterations on the page."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.315: the depths below the slit are not printed; they are the drawn lengths scaled by the smallest of H1, H, S, C, B2, B3 and D, rounded down, marked approximate and never checked."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "p.2409: M4x0.7, M6x1.0, M8x1.25. The slit type's left face area check took the tap drill from this table; it now uses the measured opening."

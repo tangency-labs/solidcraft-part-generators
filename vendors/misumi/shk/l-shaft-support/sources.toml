@@ -1,0 +1,76 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "7a7be8d5d45818896e18bf85166b8ea729dd9f12df6dbf7a74347413a58e6871"
+catalogue = "MISUMI FA catalog 2019 US: Shaft Supports (L-Shaped, Precision Casting)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0314.pdf"
+pages = "314 (left page of the PDF: standard and with slit) and 315 (right page: side slit and split)"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M3 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Standard and slit types, D 8 to 30: H, L, H1, T, S, W, W1, A, M, L1, d, E, d2, d1, l, C, B1, B2, B3 and mass"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "314 tables and drawings"
+status = "labelled"
+note = "data/standard-sizes.csv and data/slit-sizes.csv; merged cells read by the painted cell lines."
+
+[[dimension]]
+id = 2
+item = "Side slit and split types, D 8 to 30: the same letters"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "315 tables and drawings"
+status = "labelled"
+note = "data/side-slit-sizes.csv and data/split-sizes.csv."
+
+[[dimension]]
+id = 3
+item = "R1 edges, the sharp left face, C1 on both ends of the bore, T/2 of the screw and set screw axes"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "314 and 315 drawings"
+status = "labelled"
+note = "The leaders of R1 point at right hand edges and the edges seen from the side; the left corners are drawn sharp beside the roughness sign of the machined left face."
+
+[[dimension]]
+id = 4
+item = "Types, materials, surface treatments, accessories and the D tolerance"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "314 and 315 type tables"
+status = "labelled"
+note = "data/types.csv"
+
+[[dimension]]
+id = 5
+item = "Drawn lengths of the side slit and split figures, and thread_depth and pilot_depth scaled from them"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "315 front views and side views"
+status = "measured"
+note = "data/drawing.csv; each depth is the drawn depth times the smallest printed length / drawn length of H1, H, S, C, B2, B3 and D for that size, rounded down to 0.1 mm."
+
+[[dimension]]
+id = 6
+item = "Coarse pitch of M4, M6 and M8, and the tap drill diameter as size less pitch"
+value = ""
+source = ["S2"]
+source_text = "printed table and drawing"
+page = "2409"
+status = "derived"
+note = "data/threads.csv"

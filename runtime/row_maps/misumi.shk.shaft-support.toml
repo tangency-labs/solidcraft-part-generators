@@ -1,0 +1,91 @@
+# Row names are the printed D. `suppress:` cells switch the tapped holes by size; tests/test_misumi_shk.py compares them with M.
+[[rows]]
+designs = ["shklb-standard"]
+data = "standard-sizes.csv"
+key = "{D}"
+codes = ["SHKLBT{D}"]
+[rows.values]
+shaft_d = "D"
+height = "H"
+block_l = "L"
+bore_x = "A"
+top_h1 = "H1"
+block_t = "T"
+flange_s = "S"
+width_w = "W"
+hole_w1 = "W1"
+hole_pitch = "L1"
+hole_d = "d"
+
+[[rows]]
+designs = ["shklb-slit"]
+data = "slit-sizes.csv"
+key = "{D}"
+codes = ["SHKSBT{D}"]
+[rows.values]
+shaft_d = "D"
+height = "H"
+block_l = "L"
+bore_x = "A"
+top_h1 = "H1"
+block_t = "T"
+flange_s = "S"
+width_w = "W"
+hole_w1 = "W1"
+hole_pitch = "L1"
+hole_d = "d"
+screw_e = "E"
+clear_d = "d2"
+cb_d = "d1"
+cb_depth = "l"
+slit_c = "C"
+
+[[rows]]
+designs = ["shklb-side-slit"]
+data = "side-slit-sizes.csv"
+key = "{D}"
+codes = ["SHKWBT{D}"]
+[rows.values]
+shaft_d = "D"
+height = "H"
+block_l = "L"
+bore_x = "A"
+top_h1 = "H1"
+block_t = "T"
+flange_s = "S"
+width_w = "W"
+hole_w1 = "W1"
+hole_pitch = "L1"
+hole_d = "d"
+screw_e = "E"
+clear_d = "d2"
+cb_d = "d1"
+cb_depth = "l"
+slit_c = "C"
+thread_depth = "thread_depth"
+pilot_depth = "pilot_depth"
+
+[[rows]]
+designs = ["shklb-split"]
+data = "split-sizes.csv"
+key = "{D}"
+codes = ["SHKPBT{D}"]
+[rows.values]
+shaft_d = "D"
+height = "H"
+block_l = "L"
+bore_x = "A"
+top_h1 = "H1"
+block_t = "T"
+flange_s = "S"
+width_w = "W"
+hole_w1 = "W1"
+hole_pitch = "L1"
+hole_d = "d"
+screw_e = "E"
+clear_d = "d2"
+cb_d = "d1"
+cb_depth = "l"
+slit_c = "C"
+thread_depth = "thread_depth"
+pilot_depth = "pilot_depth"

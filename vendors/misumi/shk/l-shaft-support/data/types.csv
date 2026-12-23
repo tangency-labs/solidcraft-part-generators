@@ -1,0 +1,13 @@
+key,design,material,surface,accessories,source,page,status
+SHKLBT,standard,1045 carbon steel or equivalent,black oxide,1 hex socket set screw,S1,314,published
+SHKLMT,standard,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket set screw (stainless steel),S1,314,published
+SHKLST,standard,304 stainless steel,none printed,1 hex socket set screw (stainless steel),S1,314,published
+SHKSBT,slit,1045 carbon steel or equivalent,black oxide,1 hex socket head cap screw,S1,314,published
+SHKSMT,slit,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket head cap screw (stainless steel),S1,314,published
+SHKSST,slit,304 stainless steel,none printed,1 hex socket head cap screw (stainless steel),S1,314,published
+SHKWBT,side-slit,1045 carbon steel or equivalent,black oxide,1 hex socket set screw,S1,315,published
+SHKWMT,side-slit,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket set screw (stainless steel),S1,315,published
+SHKWST,side-slit,304 stainless steel or equivalent,none printed,1 hex socket set screw (stainless steel),S1,315,published
+SHKPBT,split,1045 carbon steel or equivalent,black oxide,2 hex socket head cap screws,S1,315,published
+SHKPMT,split,1045 carbon steel or equivalent,electroless nickel plating,2 hex socket head cap screws (stainless steel),S1,315,published
+SHKPST,split,304 stainless steel or equivalent,none printed,2 hex socket head cap screws (stainless steel),S1,315,published
