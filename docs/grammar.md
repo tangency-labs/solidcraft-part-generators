@@ -690,3 +690,15 @@ pp.1480 and 1481 (Spur Gears, Pressure Angle 20 degrees, Module 1.5).
 
 Refused: tooth counts p.1481 does not list, stainless steel at 15, 32 and 80 teeth, keyway bores in shape K, bore 9N, any face width
 but 15.
+
+## misumi.hblts845.extruded-bracket
+
+`{type}[-{alteration}]`, for example `HBLTSW8` or `HBLTD8-45-C`. Source: MISUMI FA catalog 2019 US, pp.2820 and 2821.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HBLTSW8, HBLDSWT8-45, HBLTS845-6L, HBLTS845-6R, NBLTD8-45, HBLTD8-45, HBLUD8-45 | pp.2820 and 2821 part tables |
+| alteration | one of SET, SST, SEU, SSU, SEP, SSP, SEC on HBLDSWT8-45, NBLTD8-45, HBLTD8-45 and HBLUD8-45; C on HBLTD8-45 and HBLUD8-45 | pp.2820 and 2821 alteration tables |
+
+Refused: a code without its hand or without `-45` (the refusal gives the code meant), HBLDSWT8-45-C, any other alteration, and
+HBLTDW8-45 and HBLUDW8-45, which this generator does not make.
