@@ -40,3 +40,31 @@ note = "The groove is drawn and not dimensioned; scaled, rounded down, named app
 id = 7
 verdict = "agree"
 note = "p.2409 rendered: 3x0.5, 4x0.7, 5x0.8, 6x1.0 coarse; the tap drills are the differences."
+
+[[holes]]
+codes = '(KLKA|MKA|ALKA|SLKA)(8|10|12|13|15|20|25)-\d+'
+holes = 3
+source = "S1"
+page = "2274"
+note = "the slit clamp bore and one clamp screw: counterbored hole and tapped hole in two walls; the optional centering hole in the arm end is not drawn"
+
+[[holes]]
+codes = '(KLKA|MKA|ALKA|SLKA)(30|35)-\d+'
+holes = 5
+source = "S1"
+page = "2274"
+note = "the slit clamp bore and two clamp screws, each a counterbored hole and a tapped hole in two walls; the optional centering hole in the arm end is not drawn"
+
+[[holes]]
+codes = 'BCL[BMAS]6-\d+'
+holes = 2
+source = "S1"
+page = "2274"
+note = "one clamp screw (counterbored and tapped hole in two walls); the open seat has exactly half a circle of wall left after the end face and slit, so it is not counted"
+
+[[holes]]
+codes = 'BCL[BMAS](8|10|12|13|15|16|20)-\d+'
+holes = 3
+source = "S1"
+page = "2274"
+note = "the open end seat (a little more than half a circle of wall, in two jaws) and one clamp screw: counterbored hole and tapped hole in two walls"

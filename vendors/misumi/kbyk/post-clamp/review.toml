@@ -60,3 +60,38 @@ note = "pp.2270-2271 type tables and the parts table."
 id = 11
 verdict = "agree"
 note = "p.2409 (right page of 2019_US_2408.pdf, pinned sha256 matches): 5x0.8 and 6x1.0 in the MxP (Coarse) column."
+
+[[holes]]
+codes = 'KBY[KMS]S?\d+(-\d+)?'
+holes = 4
+source = "S1"
+page = "2270"
+note = "the post bore with its flat, two tapped holes in the end face, and the knurled screw bore (tapped hole plus clamp piece bore, one axis; screw thread size not printed); post, screw and clamp piece have none"
+
+[[holes]]
+codes = '[BNAHS]LQD1[02]'
+holes = 5
+source = "S1"
+page = "2271"
+note = "the round post bore (slit) and one clamp screw per end, each a clearance hole and a tapped hole in two walls; the square post opening is not counted as a hole"
+
+[[holes]]
+codes = '[BNAHS]LQD(15|20|25)'
+holes = 9
+source = "S1"
+page = "2271"
+note = "the round post bore (slit) and two clamp screws per end, each a clearance hole and a tapped hole in two walls; the square post opening is not counted as a hole"
+
+[[holes]]
+codes = '[BNAHS]LQQD1[02]'
+holes = 4
+source = "S1"
+page = "2271"
+note = "one clamp screw per end, each a clearance hole and a tapped hole in two walls; the two square post openings are not counted as holes"
+
+[[holes]]
+codes = '[BNAHS]LQQD(15|20|25)'
+holes = 8
+source = "S1"
+page = "2271"
+note = "two clamp screws per end, each a clearance hole and a tapped hole in two walls; the two square post openings are not counted as holes"

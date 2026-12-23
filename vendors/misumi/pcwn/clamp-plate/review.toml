@@ -85,3 +85,66 @@ note = "The cone is appearance. The SGBS ball now stands a little clear of it."
 id = 16
 verdict = "corrected"
 note = "Was 1.5 plus h2. Scaled against the 1.5 floor, the only printed height of the view: 6.9 mm."
+
+[[holes]]
+codes = 'PCW[NJ]?\d+-\d+-\d+'
+holes = 2
+source = "S1"
+page = "1721"
+note = "two counterbored screw holes"
+
+[[holes]]
+codes = 'CPWC\d+-[\d.]+-\d+'
+holes = 0
+source = "S1"
+page = "1721"
+note = "shim with two open-ended slots only"
+
+[[holes]]
+codes = 'SGBSN?\d+-\d+'
+holes = 2
+source = "S1"
+page = "1720"
+note = "pad: ball socket bore and the shallow round recess in its bottom face (size not printed); the screw has only a slot or hex socket"
+
+[[holes]]
+codes = 'SGTS\d+-\d+'
+holes = 3
+source = "S1"
+page = "1720"
+note = "pad: blind socket with cone bottom and the shallow round recess in its bottom face (size not printed), plus the open bore of the retaining ring; the screw has only a hex socket"
+
+[[holes]]
+codes = 'SGTP\d+-\d+'
+holes = 2
+source = "S1"
+page = "1720"
+note = "pad: blind socket with cone bottom, plus the open bore of the retaining ring; the screw has only a hex socket"
+
+[[holes]]
+codes = 'SGTPP\d+-\d+'
+holes = 3
+source = "S1"
+page = "1720"
+note = "pad socket, retaining ring bore and the bore of the plastic cap that holds the pad (cap bore size not printed)"
+
+[[holes]]
+codes = 'SGKS\d+-\d+'
+holes = 0
+source = "S1"
+page = "1720"
+note = "screw with hex socket and a swaged pad; the drawing shows no bore in the pad"
+
+[[holes]]
+codes = 'SGKG\d+-\d+'
+holes = 0
+source = "S1"
+page = "1721"
+note = "screw with hex socket, pad and rubber face; the drawing shows no bore in the pad"
+
+[[holes]]
+codes = 'SGKA\d+-\d+'
+holes = 4
+source = "S1"
+page = "1721"
+note = "four through holes in the pad flange; no other bore is drawn"

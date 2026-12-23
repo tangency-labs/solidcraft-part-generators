@@ -50,3 +50,38 @@ note = "Vertices compared by script with the vector outlines at the scale of the
 id = 9
 verdict = "corrected"
 note = "Third angle: the side view right of the HRLFL section shows the slot face, so the section is the view from the left end. The model had it as the view from the right end; HRLFL, HFHRF5, HFHRF6 and HFHRT6 mirrored, checker and tests with them."
+
+[[holes]]
+codes = 'HF?HR[FT][56]-(2020|3030)-.*'
+holes = 1
+source = "S2"
+page = "2981"
+note = "the round core bore of the extrusion; end taps (LTP, RTP, TPW) are on the same axis and add none"
+
+[[holes]]
+codes = 'HRLFLJ[23]-\d+'
+holes = 0
+source = "S1"
+page = "2910"
+note = "only rectangular chambers and slots in the profile"
+
+[[holes]]
+codes = 'HRLC[NS][568]-\d+'
+holes = 0
+source = "S1"
+page = "2910"
+note = "snap-in profile with open legs, no round bore"
+
+[[holes]]
+codes = 'HRLSP'
+holes = 0
+source = "S1"
+page = "2910"
+note = "rectangular hollow tube, a profile chamber"
+
+[[holes]]
+codes = 'HRLFL-\d+'
+holes = 0
+source = "S2"
+page = "2981"
+note = "only open channels and a T slot in the profile"

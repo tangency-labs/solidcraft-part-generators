@@ -60,3 +60,38 @@ note = "Read on the enlarged figures: relief mouth and floor are drawn without a
 id = 11
 verdict = "agree"
 note = "The thread and drill depths of M have no number on the figure. Scaled, approximate, never checked."
+
+[[holes]]
+codes = 'CLT[BM]D\d+'
+holes = 9
+source = "S1"
+page = "2250"
+note = "the slit post bore, four counterbored mounting holes, two clamp screws each a counterbored hole and a tapped hole in two walls"
+
+[[holes]]
+codes = 'CLP[BM]D\d+'
+holes = 11
+source = "S1"
+page = "2250"
+note = "the slit post bore, four counterbored mounting holes, two dowel pin holes, two clamp screws each in two walls"
+
+[[holes]]
+codes = 'CLN[BMAS]\d+'
+holes = 5
+source = "S1"
+page = "2250"
+note = "the slit post bore and two clamp screws each in two walls; the four mounting openings are slots"
+
+[[holes]]
+codes = 'CL(CB|CNM|CBM|CAM|CS)\d+'
+holes = 7
+source = "S1"
+page = "2251"
+note = "the slit post bore, four mounting holes, one clamp screw: counterbored hole and tapped hole in two walls"
+
+[[holes]]
+codes = 'CLH(B|NM|BM|AM|S)\d+'
+holes = 9
+source = "S1"
+page = "2251"
+note = "the slit post bore, four blind tapped mounting holes, two clamp screws each a counterbored hole and a tapped hole in two walls"
