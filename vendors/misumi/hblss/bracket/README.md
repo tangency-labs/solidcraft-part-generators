@@ -14,6 +14,8 @@ in `data/` cites it. Not made, endorsed or checked by MISUMI.
 | `HFBL5-2020-<L>`, `HFBL5-2040-<L>`, `HFBL5-4020-<L>` | strut cut at 45 degrees | L 100 to 500 mm, 1 mm steps | SET, SST, SEU, SSU, SEP, SSP |
 | `HBLPL5-4040` | plate bracket, 8 counterbored holes | 80 x 40 x 9 | DC10 to DC20: a center hole |
 
+The sets of the black brackets come with black HCBMTB screws instead of CBM5-8 (p.2700).
+
 One alteration per code. That is 37 thin and block codes, 8,421 strut codes and 12 plate codes. `L` is the outer leg of the triangle the strut
 closes; its long edge is 1.414 times that. Any other code is refused with the reason, in the same words from SolidCraft and from the checker,
 and with the code meant if a hyphen, `L` or `4040` is missing.
@@ -27,7 +29,7 @@ and with the code meant if a hyphen, `L` or `4040` is missing.
 ## Left and right
 
 Stand at the inside of the corner with the foot of `HBLST5-P` pointing toward you: its upright holes are 22 and 42 mm from your left end face
-(+X). Every other part of this generator is its own mirror image.
+(+X), and each foot hole is nearer that end than the upright hole beside it. Every other part of this generator is its own mirror image.
 
 ## What is modeled
 

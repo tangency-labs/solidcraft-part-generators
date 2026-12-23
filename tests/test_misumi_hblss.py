@@ -199,6 +199,12 @@ class Check(unittest.TestCase):
         self.assertIn('upright hole 1 from the far left end (+X)', names)
         self.assertIn('last upright hole from the near right end (-X)', names)
 
+    def test_moved_foot_holes_mirrored_alone_fail(self):
+        """No number is printed for them, but the figure draws them toward the far left end (+X) of their upright holes."""
+        name = 'each foot hole nearer the far left end (+X) than its upright hole'
+        self.assertEqual(failed('HBLST5-P', built('HBLST5-P', foot_x1=-15.1, foot_x2=4.8)), [name])
+        self.assertEqual(failed('HBLST5-P', built('HBLST5-P', foot_x1=5, foot_x2=-15)), [name])
+
     def test_symmetric_parts_are_their_own_mirror_image(self):
         for code in ('HBLSS5', 'HBLSD5', 'HBLST5', 'HFBL5-2020-300', 'HFBL5-2040-300', 'HFBL5-4020-300', 'HBLPL5-4040-DC12'):
             self.assertEqual(failed(code, turned(built(code), mirror_x)), [], code)
@@ -308,6 +314,16 @@ class Recipe(unittest.TestCase):
             reply = reader.parse(code)[0]
             again = reader.call('fields', reply['configuration'], reply['parameters'])
             self.assertEqual(again['stem'] + ('-' + again['tail'] if 'tail' in again else ''), code)
+
+
+class Sets(unittest.TestCase):
+    def test_black_brackets_name_their_black_screws(self):
+        """p.2700 footnote: the screws for black anodized parts are HCBMTB."""
+        said = lambda code: READERS['hblss-thin-bracket'].parse(code)[0]['properties']['description']
+        for code in ('HBLSSB5-SET', 'HBLSDB5-SEP'):
+            self.assertIn('black HCBMTB screws', said(code))
+        for code in ('HBLSSB5', 'HBLSS5-SET', 'HBLST5-P'):
+            self.assertNotIn('HCBMTB', said(code))
 
 
 class Codes(unittest.TestCase):

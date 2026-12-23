@@ -118,6 +118,9 @@ def angle_rows(rows, part, measurement, faces, src):
             rows.gap(name, scaled[f"foot_{i + 1}"], from_far[i], src, SCALED_WHY)
         else:
             rows.num(name, s[f"foot_{i + 1}"], from_far[i], TOL, src, "drawn in line with the upright hole")
+    if "foot_1" in scaled:                               # no number, but the side they are moved to is drawn
+        rows.true("each foot hole nearer the far left end (+X) than its upright hole",
+                  len(foot) == len(upright) == len(printed) and all(f[0] > u[0] + TOL for f, u in zip(foot, upright)), src, "as drawn")
 
 
 def block_rows(rows, part, measurement, faces, src):

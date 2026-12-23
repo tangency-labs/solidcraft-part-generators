@@ -204,6 +204,9 @@ fn resolve(fields) {
         shape += "-P";
         note = "The thickness of the upright and the places of the foot holes along the width are scaled from the figure.";
     }
+    if alt != "" && cell("types", base, "surface") == "Black anodize" {
+        note = "The set comes with black HCBMTB screws. " + note;
+    }
     let params = #{ part_type: base, alt_code: or_none(alt) };
     #{ configuration: shape, parameters: params, properties: described(code, base, alt, "thin bracket", note) }
 }
