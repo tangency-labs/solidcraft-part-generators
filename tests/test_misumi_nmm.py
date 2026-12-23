@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from runtime import recipe_static, registry, row_check
+from runtime.check import GAP
 from tests import rhai_reader
 
 ID = 'misumi.nmm.plastic-knob'
@@ -290,6 +291,20 @@ class Check(unittest.TestCase):
         for code in ('NTM5-10', 'NTLF8', 'NPEM5-10', 'NPEF10'):
             with self.subTest(code=code):
                 self.assertIn('notch directions from +Y (drawing up) toward +Z, degrees', failures(code, mirrored(built(code), 1)))
+
+    def test_missing_or_uneven_notches_fail(self):
+        """The notches are found by their place off the axis, so the unprinted radius is shown and never counted."""
+        for code in ('NHM8-30', 'NTM5-10', 'NTLF8'):
+            body, faces, edges, threads = built(code)
+            notches = [f for f in faces if math.hypot(*f['cylinder']['origin'][1:]) > 1e-6]
+            rows = checker.evaluate(GEN.parse(code), body, faces, edges, threads).rows
+            radius = next(r for r in rows if r[1] == 'notch radius (appearance, approximate)')
+            with self.subTest(code=code):
+                self.assertEqual(radius[0], GAP)
+                self.assertIn('lobe notches', failures(code, (body, [f for f in faces if f is not notches[0]], edges, threads)))
+                uneven = copy.deepcopy(faces)
+                next(f for f in uneven if f == notches[0])['cylinder']['radius'] += .5
+                self.assertIn('notch radius (appearance, approximate)', failures(code, (body, uneven, edges, threads)))
 
     def test_missing_or_wrong_thread_fails(self):
         body, faces, edges, threads = built('NHM8-30')
