@@ -168,6 +168,17 @@ class Checker(unittest.TestCase):
             part = catalogue.parse(code)
             self.assertEqual(failed(part, *model(part)), [], code)
 
+    def test_a_cylinder_left_between_two_flats_is_no_flat(self):
+        for code in ('FXCA12-12-F15-G6', 'FXCA12-30-F20-G5-WSC'):
+            part = catalogue.parse(code)
+            measurement, faces, threads = model(part)
+            left = {'surface_type': 'cylinder', 'plane_normal': [0, .707, .707], 'centroid': [2, 6, 6], 'area': 9.0}
+            self.assertEqual(failed(part, measurement, faces + [left], threads), [], code)
+            extra = dict(left, surface_type='plane')
+            self.assertIn('wrench flats: sides', failed(part, measurement, faces + [extra], threads), code)
+            missing = [f for f in faces if f['plane_normal'] != [0, 0, 1]]
+            self.assertIn('wrench flats: sides', failed(part, measurement, missing + [left], threads), code)
+
     def test_the_mirror_image_fails(self):
         for code in CASES:
             part = catalogue.parse(code)

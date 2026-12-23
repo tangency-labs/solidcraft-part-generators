@@ -36,22 +36,13 @@ def across_x(faces, sign, x):
     return sum(found) if found else None
 
 
-def other_faces(faces, want):
-    """Where each flat face along the axis that is no wrench flat lies, for the row that names it."""
-    out = []
-    for f in faces:
-        n, c = f.get('plane_normal'), f.get('centroid')
-        if n and c and abs(n[0]) < 1e-6 and (round(n[1], 3) + 0.0, round(n[2], 3) + 0.0) not in want:
-            out.append(f"{f.get('surface_type')} n=({n[1]:.3f},{n[2]:.3f}) at x={c[0]:.3f} y={c[1]:.3f} z={c[2]:.3f} area {f['area']:.4f}")
-    return '; '.join(out)
-
-
 def side_faces(faces):
     """{outward normal (y, z), rounded: [distance from the axis, area]} of the flat faces along the axis."""
     out = {}
     for f in faces:
         n, c = f.get('plane_normal'), f.get('centroid')
-        if not n or not c or abs(n[0]) > 1e-6:
+        # SolidCraft gives a normal for a piece of a cylinder too (what a flat leaves of the collar); a flat is a plane.
+        if f.get('surface_type', 'plane') != 'plane' or not n or not c or abs(n[0]) > 1e-6:
             continue
         key = (round(n[1], 3) + 0.0, round(n[2], 3) + 0.0)
         at = n[1] * c[1] + n[2] * c[2]
@@ -133,7 +124,7 @@ def evaluate(part, measurement, faces, threads=()):
                           'printed in parentheses as a reference; the collar is a regular hexagon of the printed B'))
     else:
         want = [(0.0, 1.0), (0.0, -1.0)] + ([(1.0, 0.0), (-1.0, 0.0)] if part.four else [])
-        rows.eq('wrench flats: sides', sorted(want), sorted(sides), src, other_faces(faces, want))
+        rows.eq('wrench flats: sides', sorted(want), sorted(sides), src)
         if part.shape == 'standard':
             area = chord(part.H, part.W) * part.flats
         else:
