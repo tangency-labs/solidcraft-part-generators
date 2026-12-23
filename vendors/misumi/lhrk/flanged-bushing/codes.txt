@@ -75,19 +75,19 @@ SLHFCW16H
 SLHFCWS20
 LHZCW35
 # refused
-!LHRK3
-!LHRK13
-!LHSK20
-!LHCK5
-!LHCKM20
-!LHRK06
-!LHRK12K
-!LHRK12-M4
-!LHFRWR3
-!LHFSWR5
-!LHFCWR35
-!LHFCWR50
-!LHFRW7
-!LHZCW60
-!LHFRW012
-!LHFRW12LL
+!LHRK3  # LHRK is printed for dr 6, 8, 10, 12 and 16 mm
+!LHRK13  # LHRK is printed for dr 6, 8, 10, 12 and 16 mm
+!LHSK20  # LHSK is printed for dr 6, 8, 10, 12 and 16 mm
+!LHCK5  # LHCK is printed for dr 6, 8, 10, 12 and 16 mm
+!LHCKM20  # LHCKM is printed for dr 6, 8, 10, 12 and 16 mm
+!LHRK06  # write the shaft size without a leading zero: LHRK6
+!LHRK12K  # a code here is the type, the shaft size dr and at most one grease letter L, G or H
+!LHRK12-M4  # a code here is the type, the shaft size dr and at most one grease letter L, G or H
+!LHFRWR3  # LHFRWR is printed for dr 6, 8, 10, 12, 13, 16, 20, 25 and 30 mm
+!LHFSWR5  # LHFSWR is printed for dr 6, 8, 10, 12, 13, 16, 20, 25 and 30 mm
+!LHFCWR35  # LHFCWR is printed for dr 6, 8, 10, 12, 13, 16, 20, 25 and 30 mm
+!LHFCWR50  # LHFCWR is printed for dr 6, 8, 10, 12, 13, 16, 20, 25 and 30 mm
+!LHFRW7  # LHFRW is printed for dr 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40 and 50 mm
+!LHZCW60  # LHZCW is printed for dr 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40 and 50 mm
+!LHFRW012  # write the shaft size without a leading zero: LHFRW12
+!LHFRW12LL  # a code here is the type, the shaft size dr and at most one grease letter L, G or H
