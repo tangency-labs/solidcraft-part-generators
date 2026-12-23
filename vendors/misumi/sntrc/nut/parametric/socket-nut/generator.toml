@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "socket-nut"
+id = "sntrc-socket-nut"
 name = "MISUMI round nuts with hex sockets (RNSB, RNSM, RNLB, RNLM)"
 license = "CC0-1.0"
 model = "socket-nut.sc"
