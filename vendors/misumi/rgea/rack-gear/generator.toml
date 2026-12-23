@@ -35,6 +35,10 @@ params     = { part_type = "{type}", tail = "{tail}" }
 examples          = ["RGEAML1.0Z-450-A50-B150-C150", "RGEAL2.0Z-300-A50-B100-C100-MC4", "LRGEA2.0ST-900-K5-B200"]
 negative_examples = ["RGEAL2.0-300", "LRGEA2.0ST"]
 
+[inputs]
+part_type = { choices = ["RGEA", "RGEAR", "RGEAS", "RGEAB", "RGEAM", "RGEAMR", "RGEAL", "RGEABL", "RGEASL", "RGEAML", "LRGEA", "LRGEAS"] }
+module = { choices = ["0.5", "0.8", "1.0", "1.5", "2.0", "2.5", "3.0"] }
+
 [guarantee]
 not_guaranteed = [
   "The tooth depth below the pitch line is not printed: it is drawn as the standard tooth form (not printed): full depth, 1.25 x module below the pitch line for the printed 20 degrees and module, with a sharp root, and is never checked. For the 6.5 counterbore of RGEAS1.0-300-Z and -500-Z it is drawn at 1.24 x module, so that 0.01 mm of material stays between counterbore and root.",
