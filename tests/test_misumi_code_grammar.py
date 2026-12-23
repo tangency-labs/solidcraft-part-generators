@@ -86,6 +86,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.abg.angular-housing', 'ABGC7005R-100', 'ABGC7005-R-100'),
                 ('misumi.abg.angular-housing', 'ABGC7005-R100', 'ABGC7005-R-100'),
                 ('misumi.clbu.bearing-spacer', 'CLBU1017-33.5', 'CLBU10-17-33.5'),
+                ('misumi.jba.locating-bushing', 'JBA1210', 'JBA12-10'),
+                ('misumi.jba.locating-bushing', 'JBHF12-P6.00L12.0', 'JBHF12-P6.00-L12.0'),
                 ('misumi.sntrc.nut', 'NTFL610', 'NTFL6-10'),
                 ('misumi.sntrc.nut', 'FRNT8-3010', 'FRNT8-30-10'),
                 ('misumi.clbu.bearing-spacer', 'CLBU10-17-26.3LKC', 'CLBU10-17-26.3-LKC'),

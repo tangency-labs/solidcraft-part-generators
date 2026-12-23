@@ -1008,3 +1008,25 @@ for example `NKMS6-MC`. Source: MISUMI FA catalog 2019 US, pp.3210 and 3211.
 
 Refused: any other size (the refusal names the printed list or range), HBKS (printed as a dash), KC and, on the types with set screw, SC (not modeled:
 the page does not fix the shape). A code that lacks one hyphen is answered with the codes it stands for: `HOK408` with `HOK40-8`.
+
+## misumi.jba.locating-bushing
+
+Stock: `{type}{d}-{L}`, for example `JBAC12-10` or `JBH5-8`. Configurable: `{type}{D}-P{P}-L{L}`, for example `JBAF10-P4.00-L8.5`, flanged also with
+`-RC` and `-TC{n}`: `JBHFM12-P8.00-L12.0-RC`. Source: MISUMI FA catalog 2019 US, pp.1680 to 1683.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| stock type, straight | JBA, JBAN, JBAC (p6), JBAM, JBAMN, JBAMC (m6); thin wall JBAUP, JBAUNP, JBAUCP (p6), JBAU, JBAUN, JBAUC (m6) | p.1680 |
+| stock type, flanged | JBH, JBHN, JBHC (p6), JBHM, JBHMN, JBHMC (m6); thin wall JBHUP, JBHUNP, JBHUCP (p6), JBHU, JBHUN, JBHUC (m6) | p.1682 |
+| configurable type | JBAF, JBAFB, JBAFM, JBAFS, JBAFC, JBHF, JBHFB, JBHFM, JBHFS, JBHFC (m6), each also with P (p6) or H (h7) at the end | pp.1681, 1683 |
+| d | 2 (not thin wall), 3, 4, 5, 6, 8, 10, 12, 13, 15, 16, 20, 25 | pp.1680, 1682 |
+| L, stock | the lengths printed for the size, 5 to 35 | pp.1680, 1682 |
+| D | 5 to 35 in 1 mm steps | pp.1681, 1683 |
+| P | 0.01 mm steps in the range printed for D | pp.1681, 1683 |
+| L, configurable | 0.1 mm steps in the range printed for D; L (flanged: L + T) at most P x 2.5 up to P 3.59 and P x 3.0 from P 3.60 | pp.1681, 1683 |
+| RC | JBHF types, D 10 or more: the bore round at both ends | p.1683 Alterations |
+| TC | JBHF types, D 12 or more: flange thickness 3 to T in 1 mm steps | p.1683 Alterations |
+
+P is written with two decimals and L of a configurable type with one; `JBAF10-P4-L8.5` is read as `JBAF10-P4.00-L8.5`. Refused with the type that is
+offered: a length marked * in JBAMC, JBAUN, JBHMC and JBHUC, and d 2 or d 13 in the types whose column has a dash. Refused besides: RS (the
+size of its grooves is not printed), the JBHUF types (only in an older edition of p.1683), and JBAF types with h7, D 12 and P 7.99.

@@ -1,0 +1,162 @@
+format = "solidcraft-generator/2"
+id = "jba-straight"
+name = "MISUMI JBA and JBAU bushings for locating pins, straight"
+license = "CC0-1.0"
+model = "jba-straight.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JBA", "JBAM", "JBAN", "JBAMN", "JBAC", "JBAMC", "JBAUP", "JBAU", "JBAUNP", "JBAUN", "JBAUCP", "JBAUC"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."JBA-2"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-3"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-4"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-5"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-6"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-8"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-10"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-12"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-13"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-15"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-16"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-20"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBA-25"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-3"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-4"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-5"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-6"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-8"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-10"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-12"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-13"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-15"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-16"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-20"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"
+
+[rows."JBAU-25"]
+source = "S1"
+page = "2019 US p.1680"
+status = "needs_review"
+note = "Printed d, D and R; L comes from the code"

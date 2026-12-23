@@ -1,0 +1,162 @@
+format = "solidcraft-generator/2"
+id = "jba-flanged"
+name = "MISUMI JBH and JBHU bushings for locating pins, flanged"
+license = "CC0-1.0"
+model = "jba-flanged.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JBH", "JBHM", "JBHN", "JBHMN", "JBHC", "JBHMC", "JBHUP", "JBHU", "JBHUNP", "JBHUN", "JBHUCP", "JBHUC"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."JBH-2"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-3"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-4"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-5"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-6"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-8"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-10"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-12"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-13"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-15"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-16"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-20"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBH-25"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-3"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-4"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-5"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-6"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-8"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-10"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-12"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-13"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-15"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-16"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-20"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"
+
+[rows."JBHU-25"]
+source = "S2"
+page = "2019 US p.1682"
+status = "needs_review"
+note = "Printed d, D, H, T and R; L comes from the code"

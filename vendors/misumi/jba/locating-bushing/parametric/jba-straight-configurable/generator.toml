@@ -1,0 +1,198 @@
+format = "solidcraft-generator/2"
+id = "jba-straight-configurable"
+name = "MISUMI JBAF bushings for locating pins, straight, configurable"
+license = "CC0-1.0"
+model = "jba-straight-configurable.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JBAFP", "JBAF", "JBAFH", "JBAFBP", "JBAFB", "JBAFBH", "JBAFMP", "JBAFM", "JBAFMH", "JBAFSP", "JBAFS", "JBAFSH", "JBAFCP", "JBAFC", "JBAFCH"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."JBAF-5"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-6"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-7"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-8"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-9"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-10"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-11"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-12"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-13"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-14"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-15"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-16"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-17"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-18"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-19"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-20"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-21"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-22"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-23"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-24"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-25"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-26"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-27"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-28"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-29"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-30"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-31"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-32"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-33"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-34"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
+
+[rows."JBAF-35"]
+source = "S1"
+page = "2019 US p.1681"
+status = "needs_review"
+note = "Printed D and R; P and L come from the code"
