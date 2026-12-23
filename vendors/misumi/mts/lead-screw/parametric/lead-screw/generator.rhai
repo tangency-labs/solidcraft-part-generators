@@ -263,7 +263,7 @@ fn span_text(hand, from_x, to_x) {
 fn describe(number, center, page) {
     let desc = "MISUMI " + number + " lead screw with stepped ends, 2019 US catalog p." + page.to_string();
     desc += ". L is the overall length, steps included. The thread is drawn as a plain cylinder of diameter D (appearance, approximate); its hand and pitch are in the part properties.";
-    if center == 80 { desc += " The 80 mm between the two threads is an incomplete thread that is not usable: its diameter is not printed, D less the pitch is drawn (appearance, approximate)."; }
+    if center == 80 { desc += " The 80 mm between the two threads is an incomplete thread that is not usable: its diameter is not printed, so it is drawn at D like the threads."; }
     if center == 30 { desc += " The two threads are 30 mm apart; that part has diameter D and holds about 1.5 pitches of incomplete thread at each end."; }
     desc += " The end chamfers have no printed size and are left out.";
     desc + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
@@ -274,22 +274,11 @@ fn shape(typ, length, v) {
     let inner = of_layout(typ, "inner");
     let inner_l = v[of_layout(typ, "inner_len")];
     let outer_l = v[of_layout(typ, "outer_len")];
-    let center = cell("types", typ, "center");
-    let free = length - single_l - inner_l - outer_l;
     let start = 0;
     let side = 1;
     if cell("types", typ, "layout") == "B" { start = length; side = -1; }
-    // With one thread the necked body is suppressed; its neck still needs a place inside the thread.
-    let near = single_l.to_float() + free.to_float() / 3.0;
-    let far = near + free.to_float() / 3.0;
-    if center != 0 {
-        let first = v.X;
-        if side == -1 { first = free - center - v.X; }
-        near = (single_l + first).to_float();
-        far = near + center.to_float();
-    }
     #{ length: length.to_float(), start: start.to_float(), side: side.to_float(), single_d: v.R.to_float(), single_l: single_l.to_float(),
-       inner_d: v[inner].to_float(), inner_l: inner_l.to_float(), outer_d: v.E.to_float(), outer_l: outer_l.to_float(), neck_near: near, neck_far: far }
+       inner_d: v[inner].to_float(), inner_l: inner_l.to_float(), outer_d: v.E.to_float(), outer_l: outer_l.to_float() }
 }
 fn thread_text(typ, d, length, v) {
     let left = total(v, left_lengths(typ));
@@ -320,10 +309,9 @@ fn resolve(fields) {
     let v = values(typ, parts);
     let center = cell("types", typ, "center");
     let row = "D" + d;
-    if center == 80 { row += "-W"; }
     let number = typ + rest;
     let made = shape(typ, length, v);
-    let params = #{ part_type: typ, dimensions: rest, length: made.length, start: made.start, side: made.side, single_d: made.single_d, single_l: made.single_l, inner_d: made.inner_d, inner_l: made.inner_l, outer_d: made.outer_d, outer_l: made.outer_l, neck_near: made.neck_near, neck_far: made.neck_far };
+    let params = #{ part_type: typ, dimensions: rest, length: made.length, start: made.start, side: made.side, single_d: made.single_d, single_l: made.single_l, inner_d: made.inner_d, inner_l: made.inner_l, outer_d: made.outer_d, outer_l: made.outer_l };
     let props = #{ part_number: number, material: cell("types", typ, "material"), surface: cell("types", typ, "surface"), screw_thread: thread_text(typ, d, length, v), description: describe(number, center, cell("types", typ, "page")) };
     #{ configuration: row, parameters: params, properties: props }
 }

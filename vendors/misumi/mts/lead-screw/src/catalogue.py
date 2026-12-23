@@ -53,8 +53,6 @@ class Screw:
     steps: list            # (diameter letter, length letter, diameter, length) from the left end; the thread stands as ("D", "", D, length)
     center: int            # between the two threads: 80, 30 for the precision types, 0 with one thread
     threads: list          # (hand, first x, last x)
-    necked: bool           # the center is drawn narrower than D (the 80 mm types only)
-    neck_d: int
     corner_r: float
     material: str
     surface: str
@@ -217,10 +215,9 @@ def _screw(typ, rest, parts):
         threads = [("left-hand", first, middle), ("right-hand", middle + kind["center"], last)]
     else:
         threads = [(kind["hand"] + "-hand", first, last)]
-    necked = kind["center"] == 80
-    return Screw(code=typ + rest, part_type=typ, size=parts[0], layout=kind["layout"], row=f"D{d}" + ("-W" if necked else ""), d=d,
+    return Screw(code=typ + rest, part_type=typ, size=parts[0], layout=kind["layout"], row=f"D{d}", d=d,
                  pitch=size["P"], length=length, steps=step(left) + [("D", "", d, last - first)] + step(right), center=kind["center"],
-                 threads=threads, necked=necked, neck_d=d - size["P"], corner_r=RULES["corner_r"], material=kind["material"],
+                 threads=threads, corner_r=RULES["corner_r"], material=kind["material"],
                  surface=kind["surface"], page=str(kind["page"]), source=kind["source"])
 
 

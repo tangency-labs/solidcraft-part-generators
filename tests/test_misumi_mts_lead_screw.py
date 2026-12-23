@@ -52,9 +52,7 @@ def outline(code, **changed):
     values.update(changed)
     numbers = {k: float(v) for k, v in values.items()}
     at = lambda p: tuple(eval(str(v), {'__builtins__': {}, 'sqrt': math.sqrt}, numbers) for v in p)
-    on = [n for n in ('Plain', 'Necked') if not row[f'suppress:{n}Screw']]
-    assert len(on) == 1, on
-    first = next(i for i, c in enumerate(RECIPE) if c['command'] == 'sketch.create' and c['params']['name'] == on[0] + 'Profile')
+    first = next(i for i, c in enumerate(RECIPE) if c['command'] == 'sketch.create')
     pieces = []
     for c in RECIPE[first + 1:]:
         if c['command'] == 'sketch.finish':
@@ -127,14 +125,13 @@ class Printed(unittest.TestCase):
         parts = [GEN.parse(l.code) for l in GEN.codes() if l.valid]
         self.assertLess(len(parts), 150)
         self.assertEqual({p.part_type for p in parts}, set(cat.TYPES))
-        self.assertEqual({p.row for p in parts}, {f'D{d}{w}' for d in PRINTED for w in ('', '-W')})
+        self.assertEqual({p.row for p in parts}, {f'D{d}' for d in PRINTED})
 
 
 class Shape(unittest.TestCase):
     def test_recipe_rows(self):
         rows = {c['params']['name']: c['params']['values'] for c in RECIPE if c['command'] == 'config.row'}
-        self.assertEqual(rows, {f'D{d}{w}': {'param:d': str(d), 'param:neck_d': str(d - p[0]), 'suppress:PlainScrew': bool(w),
-                                             'suppress:NeckedScrew': not w} for d, p in PRINTED.items() for w in ('', '-W')})
+        self.assertEqual(rows, {f'D{d}': {'param:d': str(d)} for d in PRINTED})
 
     def test_every_sample_code_passes_its_check(self):
         for line in GEN.codes():
@@ -142,19 +139,11 @@ class Shape(unittest.TestCase):
                 with self.subTest(code=line.code):
                     self.assertEqual(failed(line.code), set())
 
-    def test_the_suppressed_profile_stays_valid_too(self):
-        """SolidCraft rebuilds the sketch of a suppressed feature: its corners must be in order for every code."""
-        for line in GEN.codes():
-            if line.valid:
-                p = READER.parse(line.code)[0]['parameters']
-                order = [0, p['single_l'], p['neck_near'], p['neck_far'], p['length'] - p['outer_l'] - p['inner_l'], p['length'] - p['outer_l'], p['length']]
-                self.assertTrue(all(b - a > .3 for a, b in zip(order, order[1:])), (line.code, order))
-
     def test_where_the_steps_of_the_printed_examples_are(self):
         """x of every flat face and the diameters between them, worked out by hand from the drawings."""
         for code, want in ((K, [(0, 10), (37, 16), (426, 12), (446, 9), (456, 0)]),
-                           (A, [(0, 10), (37, 16), (187, 13), (267, 16), (426, 12), (446, 9), (456, 0)]),
-                           (B, [(0, 10), (10, 12), (25, 20), (225, 16), (305, 20), (557, 15), (582, 0)])):
+                           (A, [(0, 10), (37, 16), (426, 12), (446, 9), (456, 0)]),
+                           (B, [(0, 10), (10, 12), (25, 20), (557, 15), (582, 0)])):
             lines = [(min(a[0], b[0]), 2 * a[1]) for kind, a, b, *_ in outline(code) if kind == 'line' and a[1] == b[1] > 0]
             got = sorted((round(x - .3) if any(abs(x - .3 - w) < 1e-6 for w, _ in want) else round(x, 6), d) for x, d in lines)
             self.assertEqual(got, want[:-1], code)
@@ -172,7 +161,6 @@ class Shape(unittest.TestCase):
         a, b = 'MTSWKA20-582-F25-R15-T15-Q12-S10-E10-X252', 'MTSWKB20-582-F10-E10-G15-V12-S25-R15-X200'
         self.assertTrue(failed(a, b))
         self.assertTrue(failed(b, a))
-        self.assertIn('X, left: length of D', failed(a, b))
         self.assertIn('E diameter, left (F)', failed(b, a))
 
     def test_swapped_letters_fail(self):
@@ -181,19 +169,22 @@ class Shape(unittest.TestCase):
                 (K, 'MTSRK16-456-F37-R10-T10-Q12-S20-E9', 'T, right: length of Q'),
                 (K, 'MTSRK16-456-F10-R10-T20-Q12-S37-E9', 'S, right: length of E'),
                 (K, 'MTSRK16-456-F37-R12-T20-Q10-S10-E9', 'R diameter, left (F)'),
-                (A, 'MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X159', 'X, left: length of D'),        # X and Y
                 (B, 'MTSBWKB20-582-F15-E10-G10-V12-S25-R15-X200', 'G, left: length of V'),
                 (B, 'MTSBWKB20-582-F25-E10-G15-V12-S10-R15-X200', 'S, right: length of R'),
                 (B, 'MTSBWKB20-582-F10-E10-G15-V15-S25-R12-X200', 'V diameter, left (G)')):
             self.assertIn(row, failed(code, other), (code, other))
 
+    def test_x_is_in_the_thread_property_only(self):
+        """Both threads and what lies between them have D, so X is not on the solid: the property the check compares carries it."""
+        a, b = (READER.parse(A[:-3] + x)[0]['properties']['screw_thread'] for x in ('150', '159'))
+        self.assertNotEqual(a, b)
+        self.assertEqual(a, GEN.parse(A).thread_text)
+
     def test_a_length_that_leaves_out_the_steps_fails(self):
         self.assertIn('L, end face to end face, all steps included', failed(K, 'MTSRK16-523-F37-R10-T20-Q12-S10-E9'))
 
     def test_wrong_dimensions_fail(self):
-        self.assertIn('center narrower than D, as drawn', failed(A, neck_d=16.0001))
-        self.assertIn('(80), center', failed(A, neck_far=266))
-        self.assertIn('D diameter, left (X)', failed(A, d=16.1))
+        self.assertIn('D diameter, middle (thread)', failed(A, d=16.1))
         for side in ('R, left', 'Q, right', 'E, right'):
             self.assertIn(f'R0.3 at the foot of {side}', failed(K, corner_r=.31))
 

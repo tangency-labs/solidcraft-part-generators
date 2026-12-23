@@ -41,11 +41,11 @@ What is left of L is the thread: all of it on the one-thread types, the right-ha
 
 ## What is modeled
 
-- **Printed and checked:** every step diameter and length, L, D, the 80 mm center, R0.3 at the foot of each step, and the end each step is on.
-- **Appearance, approximate:** the thread is a plain cylinder of diameter D; the 80 mm center of the W types is drawn at D less the pitch. The
-  page draws it narrower and prints no diameter.
-- **In the part properties only:** hand, pitch and extent of each thread. Right-hand and left-hand screws have the same solid, and on the Y types
-  the 30 mm between the threads have the diameter of the threads.
+- **Printed and checked:** every step diameter and length, L, D, R0.3 at the foot of each step, and the end each step is on.
+- **Appearance, approximate:** the thread is a plain cylinder of diameter D; the 80 mm center of the W types is drawn at D too. The page
+  draws it narrower and prints no diameter.
+- **In the part properties only:** hand, pitch and extent of each thread. Right-hand and left-hand screws have the same solid, and the 80 or 30 mm
+  between the threads have the diameter of the threads.
 - **Left out:** the bevels at the ends and at the threads (drawn without a size), h7, pitch errors, surface roughness.
 - **Refused as not modeled:** the alterations of p.827 (flats, ring grooves, wrench flats, tapped holes, bearing nut threads, squares, keyways).
   Their conditions are on p.819, which is not published.

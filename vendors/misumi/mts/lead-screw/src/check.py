@@ -37,11 +37,7 @@ def sections(part):
             out.append((letter, name, across, length, before))
             continue
         before = "right"
-        if part.necked:
-            (_, a, b), (_, c, e) = part.threads
-            out += [("D", "X", part.d, b - a, "left"), ("", "(80)", part.neck_d, c - b, "center"), ("D", "(Y)", part.d, e - c, "right")]
-        else:
-            out.append(("D", "thread", part.d, length, "middle"))
+        out.append(("D", "thread", part.d, length, "middle"))
     return out
 
 
@@ -85,22 +81,18 @@ def evaluate(part, measurement, faces, edges, metadata):
     diameters = []
     for i, (letter, name, nominal, length, side) in enumerate(want):
         a, b = (places[i], places[i + 1]) if ok else (None, None)
-        label = f"{name}, {side}" if name in ("thread", "(80)") else f"{name}, {side}: length of {letter}"
+        label = f"{name}, {side}" if name == "thread" else f"{name}, {side}: length of {letter}"
         rows.num(label, length, b - a if ok else None, TOL, src, "flat face to flat face, from the left end")
-        # R0.3 widens the foot of a step, so its diameter is read at its free end; a thread and the center are read at both.
+        # R0.3 widens the foot of a step, so its diameter is read at its free end; the thread is read at both.
         ends = [] if not ok else [a] if side == "left" and letter != "D" else [b] if side == "right" and letter != "D" else [a, b]
-        found = [(min if name == "(80)" else max)(ring(x), default=0) * 2 for x in ends]
+        found = [max(ring(x), default=0) * 2 for x in ends]
         got = found[0] if found and max(found) - min(found) < 1e-4 else None
         diameters.append(got)
-        if name == "(80)":
-            rows.true("center narrower than D, as drawn", got is not None and got < part.d - TOL, src, "its diameter is not printed")
-            rows.gap("center diameter", nominal, got, src, "not printed; D less the pitch is drawn (appearance, approximate)")
-        else:
-            rows.num(f"{letter} diameter, {side} ({name})", nominal, got, TOL, src, "h7 is not modeled" if letter != "D" else "crest of the thread")
+        rows.num(f"{letter} diameter, {side} ({name})", nominal, got, TOL, src, "h7 is not modeled" if letter != "D" else "crest of the thread")
 
     r = part.corner_r
     for i, (letter, name, nominal, _, side) in enumerate(want):
-        if letter in ("D", ""):
+        if letter == "D":
             continue
         at, sign = (places[i + 1], -1) if ok and side == "left" else (places[i], 1) if ok else (None, 0)
         rad = nominal / 2
@@ -117,6 +109,8 @@ def evaluate(part, measurement, faces, edges, metadata):
     gap("end chamfers", "drawn", "no size is printed; left out")
     if part.center == 30:
         gap("30 mm between the threads", "D h7", "same diameter as the threads, so it cannot be told apart on the solid; in the thread property")
+    if part.center == 80:
+        gap("80 mm between the threads", "incomplete thread", "no diameter is printed; drawn at D like the threads; in the thread property")
     return rows
 
 

@@ -80,13 +80,13 @@ note = "data/types.csv, center. From the end of the left-hand thread to the star
 
 [[dimension]]
 id = 8
-item = "Diameter of the 80 mm center: D less the pitch"
+item = "Diameter of the 80 mm center: drawn at the printed D"
 value = ""
 source = ["S1"]
-source_text = "drawn, not printed"
+source_text = "no diameter printed"
 page = "826, drawings of the W types"
 status = "approximate"
-note = "The page draws the center on the same line as the root of the threads and prints no diameter for either. The drawing is one picture for all sizes, so it is not measured."
+note = "The page draws the center narrower than the threads and prints no diameter for it. One picture serves every size and its step diameters change with the order, so nothing is scaled from it: the printed D is drawn."
 
 [[dimension]]
 id = 9
