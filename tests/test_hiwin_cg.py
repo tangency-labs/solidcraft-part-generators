@@ -250,6 +250,18 @@ class Shapes(unittest.TestCase):
                     self.assertIsNone(crosses(points), name)
                 self.assertEqual(failures(model.part, model.measurement(), model.faces), [])
 
+    def test_a_dimension_that_is_not_printed_is_never_counted(self):
+        for code, table, key, name in (('CGH25CAZAP', CAT.SHAPES, 'CGH', 'inset_w'), ('CGH25CAZAP', CAT.SHAPES, 'CGH', 'chamfer_w'),
+                                       ('CGH25CAZAP', CAT.SHAPES, 'CGH', 'groove_h'), ('CGW25CCZAP', CAT.CENTER, 'CGW25', 'depth')):
+            with self.subTest(code=code, name=name):
+                model = Model(code)                          # built with the drawn value, checked against another one
+                row = dict(table[key])
+                try:
+                    table[key] = {**row, name: str(float(row[name]) * 1.3)}
+                    self.assertEqual(failures(model.part, model.measurement(), model.faces), [])
+                finally:
+                    table[key] = row
+
     def test_the_mirror_image_fails(self):
         for code in ('CGH25CAZAP', 'CGL30CAZAP', 'CGW35CCZAP', 'CGW20CAZAP'):
             with self.subTest(code=code):
