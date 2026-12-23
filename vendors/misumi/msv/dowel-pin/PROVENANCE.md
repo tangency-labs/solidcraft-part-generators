@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -56,7 +56,7 @@ Sources hash: `sha256:08c6644932e798bc9d725d969050b657049e739b3de27f16060cd094e3
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 6.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (4 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -67,7 +67,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - L of the straight and tapped pins is the printed length. The catalog says l1 and l2 may become larger than printed through polishing.
 - Appearance, approximate: the threads are cosmetic on a bore at the usual tap drill (M3 2.5, M4 3.3, M5 4.2, M6 5.0, M8 6.8, M10 8.5), which is not printed. The bore ends flat at the printed depth l: the pilot hole and drill point beyond it are not dimensioned and are not modeled (for D 5 or 6 with L 10 the catalog says the pilot hole may go through).
 - Appearance, approximate: the l2 chamfer of MST, MSTM, MSTMS, THS and THSS has its printed axial length l2, but its angle is not printed. Its radial size is scaled from the drawing and rounded down to 0.1 mm (l2 0.3: 0.1 mm; 0.5: 0.3 mm on MST types and 0.2 mm on THS types; 1.0: 0.6 and 0.5 mm; 1.5: 0.9 mm).
-- The l2 chamfer of MSV and MSVC is drawn at 15 degrees: the page prints the angle at the l1 end only and draws both ends alike.
+- Appearance, approximate: the l2 chamfer of MSV and MSVC is drawn at 15 degrees: the page prints the angle at the l1 end only and draws both ends alike.
 - Appearance, approximate: the end radius of MSTP, MSTPC and MSTPCS is printed as the range R0.1~0.2 and drawn at 0.1 mm.
 - The identification groove of MST and MSTM and the identification mark of MSTMS have no printed size and are not modeled.
 - Surface roughness, material and hardness are stated as printed and are never checked. The catalog prints no weight, so there is no mass check.
