@@ -899,3 +899,22 @@ Refused: any D, Y, F or L the page does not print (the refusal names the printed
 
 Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
 no b or t).
+
+## misumi.slan.shouldered-pin
+
+`{type}{shape}{tip}{D}-P{P}-B{B}-L{L}-A{A}-E{E}` for a threaded pin, for example `SLANAA6-P6.8-B14-L8-A30-E2`; without L for a set screw
+pin, and without E for tip B, for example `SLATAB8-P7.5-B15-A60`. One alteration may follow. Source: MISUMI FA catalog 2019 US, pp.1650 and 1651.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SLAN, TSLAN, R-SAN, D-SAN (threaded); SLAT, TSLAT, R-SAT, D-SAT (set screw flat) | material tables |
+| shape, tip | A round, D diamond; then A tapered, B tapered and rounded | pp.1650, 1651 |
+| D | 6, 8, 10, 10T, 12, 16 | pp.1650, 1651 |
+| P | 0.1 steps in the range of the D row; also written `P7` or `P7.50` | pp.1650, 1651 |
+| B | whole mm, 2 to 30, at most 4 x P; from 5 on D-SAT | pp.1650, 1651 |
+| L | threaded only: the list of the D row; the values in parentheses for round pins without Dicoat only | p.1650 |
+| A | 30, 60, 90, 120; not 30 with tip B | pp.1650, 1651 |
+| E | tip A only: whole mm, 1 to 10, leaving a flat end of 0.73 or more (Dicoat 2 or more) | pp.1650, 1651 |
+| alteration | KC (diamond), KD (round, P at least 2 under H), SC; MC and FC (threaded; FC not Dicoat) | Alterations table |
+
+Refused: MK and RTC (no position printed), two alterations together, MC sizes other than M3, M4, M5, M6, M8, M10 and M12.

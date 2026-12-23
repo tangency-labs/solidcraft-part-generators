@@ -1,0 +1,33 @@
+# One configuration row per printed D of each page; P, B, L (threaded), A, E and the alteration come from the code.
+[[rows]]
+designs = ["slan-shouldered-pin"]
+match = "threaded-(?P<size>.+)"
+data = "threaded.csv"
+find = "{size}"
+[rows.values]
+shank_d = "D"
+l1 = "l1"
+two_parts = "0"
+flange_h = "H"
+ball_r = "R"
+thread_size = 'join("", "M", text(M))'
+thread_mode = "1"
+[rows.unchecked]
+neck_d = "The set screw neck is switched off on the threaded types; the row leaves the default."
+
+[[rows]]
+designs = ["slan-shouldered-pin"]
+match = "flat-(?P<size>.+)"
+data = "flat.csv"
+find = "{size}"
+[rows.values]
+shank_d = "D"
+l1 = "l1"
+two_parts = "1"
+shank_l = "L"
+flange_h = "H"
+ball_r = "R"
+neck_d = "d"
+thread_mode = "0"
+[rows.unchecked]
+thread_size = "The thread is switched off on the set screw types; the row leaves the default."

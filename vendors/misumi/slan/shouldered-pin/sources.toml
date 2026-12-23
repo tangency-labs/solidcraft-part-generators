@@ -1,0 +1,122 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: published / labelled = printed; derived = computed from printed values or chosen inside a printed range.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "43f76b938c5dedad7a6355cf195536c23a45f96770abf08d6b41316e10a6a40f"
+catalogue = "MISUMI FA catalog 2019 US: Locating Pin for Jigs & Fixtures, Precision with Shoulder / Pilot Shape Selectable, continued"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1650_001.pdf"
+pages = "1650 (left page of the PDF) and 1651 (right page). The file without a suffix is older and has smaller P ranges for D 6, 8, 12 and 16; no _002 is published."
+
+[[dimension]]
+id = 1
+item = "Types, shapes, materials, hardness, surface treatments"
+value = ""
+source = ["S1"]
+source_text = "material tables"
+page = "1650, 1651"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 2
+item = "Threaded types: D, M = D, P range, L list, L in ( ), l1, H, R"
+value = ""
+source = ["S1"]
+source_text = "printed table, drawing label M (Coarse Thread)=D"
+page = "1650"
+status = "published"
+note = "data/threaded.csv"
+
+[[dimension]]
+id = 3
+item = "Set screw types: D, P range, L, l1, H, d, R, applicable set screw"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1651"
+status = "published"
+note = "data/flat.csv"
+
+[[dimension]]
+id = 4
+item = "W by D and P"
+value = ""
+source = ["S1"]
+source_text = "printed table and the note on W"
+page = "1650, 1651"
+status = "published"
+note = "data/lands.csv. In 0.1 mm steps of P: over 5.0 is 5.1 and up, under 5.0 is 4.9 and down"
+
+[[dimension]]
+id = 5
+item = "Tip angle A and which angles tip shape B takes; tangents of A/2 for the limit of the flat end"
+value = ""
+source = ["S1"]
+source_text = "printed table, note on *30, reference tangents"
+page = "1650, 1651"
+status = "published"
+note = "data/angles.csv; the tangent of 60 degrees (A 120) is not printed and is computed"
+
+[[dimension]]
+id = 6
+item = "Limits: B 2 to 30, B at most P x 4, B 5 or more on Dicoat treated set screw types, E 1 to 10, flat end 0.73 and 2, KD H - P 2, MC D/3 and M3"
+value = ""
+source = ["S1"]
+source_text = "printed table, tip shape notes, alteration text"
+page = "1650, 1651"
+status = "published"
+note = "data/limits.csv"
+
+[[dimension]]
+id = 7
+item = "Flange 3 thick, H - 1 across one flat, 60 degrees, relief 0.5 to 1 long and P -0.05 to -0.15"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "1650, 1651"
+status = "labelled"
+note = "data/drawing.csv; the relief is printed as reference values"
+
+[[dimension]]
+id = 8
+item = "SC: H1 by H"
+value = ""
+source = ["S1"]
+source_text = "alteration table"
+page = "1650, 1651"
+status = "published"
+note = "data/wrench.csv"
+
+[[dimension]]
+id = 9
+item = "FC: most thread length by D"
+value = ""
+source = ["S1"]
+source_text = "alteration table"
+page = "1650, 1651"
+status = "published"
+note = "data/thread_lengths.csv; D 20 is printed too, but no pin has it"
+
+[[dimension]]
+id = 10
+item = "MC: thread sizes"
+value = ""
+source = ["S1"]
+source_text = "alteration table"
+page = "1650, 1651"
+status = "derived"
+note = "data/mc_sizes.csv: the page prints a range, these are the first choice coarse sizes in it"
+
+[[dimension]]
+id = 11
+item = "Tip shape B: e = P/2/tan(A/2) + R - R/sin(A/2)"
+value = ""
+source = ["S1"]
+source_text = "formula below the tip drawing"
+page = "1650, 1651"
+status = "published"
+note = "computed in src/check.py and in the recipe"

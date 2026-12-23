@@ -1,0 +1,51 @@
+id = "misumi.slan.shouldered-pin"
+name = "MISUMI shouldered locating pins, selectable tip, threaded or set screw flat (SLAN, SLAT and their material forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SLANDA10-P8.0-B20-L15-A60-E3"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Pin", "Locating pin", "Shouldered pin", "Diamond pin", "SLAN", "SLAT"]
+keywords = ["locating pin", "location pin", "shouldered pin", "flanged pin", "diamond pin", "jig pin", "fixture"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "shouldered-pin-threaded"
+generator  = "slan-shouldered-pin"
+pattern    = '^(?P<type>T?SLAN[AD]|[RD]-SAN[AD])(?P<tip>[AB])(?P<d>[0-9]{1,2}T?)-P(?P<p>[0-9.]+)-B(?P<b>[0-9.]+)-L(?P<l>[0-9.]+)-A(?P<a>[0-9.]+)(?:-E(?P<e>[0-9.]+))?(?:-(?P<alt>KC|KD|SC|MC[0-9]{1,2}|FC[0-9]{1,2}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", tip_code = "{tip}", d_code = "{d}", p_code = "{p}", b_code = "{b}", l_code = "{l}", a_code = "{a}", e_code = "{e}", alt = "{alt}" }
+examples          = ["SLANAA6-P6.8-B14-L8-A30-E2", "R-SANAB10-P4.5-B10-L5-A60-KD", "SLANAA16-P15.0-B20-L15-A60-E3-MC8"]
+negative_examples = ["SLANAA6", "SLATAB8-P7.5-B15-A60"]
+
+[[declares.matches]]
+id         = "shouldered-pin-set-screw"
+generator  = "slan-shouldered-pin"
+pattern    = '^(?P<type>T?SLAT[AD]|[RD]-SAT[AD])(?P<tip>[AB])(?P<d>[0-9]{1,2}T?)-P(?P<p>[0-9.]+)-B(?P<b>[0-9.]+)-A(?P<a>[0-9.]+)(?:-E(?P<e>[0-9.]+))?(?:-(?P<alt>KC|KD|SC))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", tip_code = "{tip}", d_code = "{d}", p_code = "{p}", b_code = "{b}", a_code = "{a}", e_code = "{e}", alt = "{alt}" }
+examples          = ["SLATAB8-P7.5-B15-A60", "D-SATDA12-P10.0-B20-A60-E2-KC"]
+negative_examples = ["SLATAB8-P7.5-B15-L8-A60", "SLATAB8"]
+
+[inputs]
+part_type = { choices = ["SLANA", "SLAND", "TSLANA", "TSLAND", "R-SANA", "R-SAND", "D-SANA", "D-SAND", "SLATA", "SLATD", "TSLATA", "TSLATD", "R-SATA", "R-SATD", "D-SATA", "D-SATD"] }
+tip_code = { choices = ["A", "B"] }
+
+[guarantee]
+not_guaranteed = [
+  "The page prints the relief at the flange as reference values only: 0.5 to 1 long and 0.05 to 0.15 under P. A place inside both ranges is drawn (chosen): 0.75 long and 0.12 under P, so that the relief is never level with a flange flat. Its R0.2 corners are not drawn.",
+  "Drawn on the page without a size and left out here: the center holes at both ends, the chamfer at the mounting end, the narrow relief under the flange, and on the hardened, carburized and chrome plated threaded types the undercut between the thread and the shank. The thread is drawn over the full printed l1 (or FC), so its usable length on those types is shorter by that undercut.",
+  "All sizes are drawn at their nominal values. Tolerances (D g6, P 0/-0.01 or 0/-0.02, H 0/-0.2, H-1 0/-0.1), concentricity and surface roughness do not change the shape. The page heads the D column of the threaded types h7 but prints the limits of g6 and writes g6 in the drawing.",
+  "MC: the page prints the range D/3 to below D, M3 or more, and no list of sizes. M3, M4, M5, M6, M8, M10 and M12 inside that range are taken; the other coarse sizes are refused.",
+  "Tip shape A: the least flat end is judged with the tangents the page prints for its formula (0.267 for 15 degrees, 0.577 for 30). The end is drawn with the exact angle, so for P3.4 with A30 and E5 and for P6.5 with A60 and E5 it is up to 0.01 mm under the printed 0.73.",
+  "The flange flat of a round pin (KD) and its wrench flats (SC) have no printed turn to any other feature; the diamond's flat lies as the page draws it.",
+  "Material, hardness, surface treatment and mass are not checked."
+]

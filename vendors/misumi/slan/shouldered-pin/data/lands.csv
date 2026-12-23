@@ -1,0 +1,13 @@
+key,D,p_min,p_max,W,source,page,status
+6-1,6,3.0,5.0,1,S1,1650 and 1651,published
+6-2,6,5.1,8.0,2,S1,1650 and 1651,published
+8-1,8,3.0,5.0,1,S1,1650 and 1651,published
+8-2,8,5.1,10.0,2,S1,1650 and 1651,published
+10-1,10,4.5,4.9,1,S1,1650 and 1651,published
+10-2,10,5.0,7.0,2,S1,1650 and 1651,published
+10-3,10,7.1,12.0,3,S1,1650 and 1651,published
+10T-1,10T,4.5,4.9,1,S1,1650 and 1651,published
+10T-2,10T,5.0,7.0,2,S1,1650 and 1651,published
+10T-3,10T,7.1,12.0,3,S1,1650 and 1651,published
+12-1,12,9.0,14.0,4,S1,1650 and 1651,published
+16-1,16,13.0,18.0,5,S1,1650 and 1651,published

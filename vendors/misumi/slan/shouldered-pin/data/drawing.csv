@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+flange_t,3,flange thickness,S1,1650 and 1651,labelled
+flat_less,1,H-1: how much the one flange flat takes off the flange diameter,S1,1650 and 1651,labelled
+diamond_angle,60,"angle between two neighboring diamond flats, degrees",S1,1650 and 1651,labelled
+relief_l_min,0.5,"least length of the relief, reference value",S1,1650 and 1651,labelled
+relief_l_max,1,"most length of the relief, reference value",S1,1650 and 1651,labelled
+relief_p_min,0.05,"least the relief lies under P in diameter, reference value",S1,1650 and 1651,labelled
+relief_p_max,0.15,"most the relief lies under P in diameter, reference value",S1,1650 and 1651,labelled
