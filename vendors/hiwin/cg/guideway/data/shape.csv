@@ -1,0 +1,4 @@
+family,inset_w,chamfer_w,corner_w,right_step_h,groove_u0,groove_u1,groove_u2,groove_u3,groove_h,wing_w,wing_h,source,page,status
+CGH,0.0072,0.0286,0.0215,0.4182,0.25,0.2407,0.1078,0.0986,0.0092,0,0,S145,145,measured
+CGL,0.0072,0.0286,0.0215,0.3334,0.25,0.2407,0.1078,0.0986,0.0105,0,0,S146,146,measured
+CGW,0.005,0,0.018,0,0.3,0.2935,0.1065,0.1,0.0104,0.175,0.3645,S147,147,measured
