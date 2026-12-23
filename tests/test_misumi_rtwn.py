@@ -224,6 +224,12 @@ class Checker(unittest.TestCase):
             part = cat.parse(code)
             self.assertNotEqual(failed(part, built(part, flip_y=True)), [], code)
 
+    def test_a_ring_no_wider_than_its_groove_fails(self):
+        part = cat.parse('RTWN20')
+        shape = built(part)
+        wide = dataclasses.replace(part, dims=dict(part.dims, d2=part.dims['d3'] + 1))
+        self.assertIn('free diameter d3 stands proud of the groove diameter d2', failed(wide, shape))
+
     def test_swapped_letters_fail(self):
         swaps = {'RTWN20': [('b', 'a'), ('d3', 'd2'), ('t', 'd0')], 'NPN2-15': [('a', 'b'), ('b', 'c'), ('d', 'c')],
                  'RNPN8': [('L1', 'L2'), ('h', 'R'), ('L', 'L1')], 'JNPN8': [('S', 'h'), ('d1', 'R'), ('L2', 'S')]}

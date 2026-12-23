@@ -59,7 +59,7 @@ def _ring(rows, part, box, faces, src):
     rows.num("d3 free outer diameter (X)", d["d3"], hi[0] - lo[0] if hi else None, TOL, src, "the free ring, not the groove d2")
     rows.num("d3/2 outer radius above the center (+Y)", outer, hi[1] if hi else None, TOL, src)
     rows.true("d3 outer cylinder on the ring axis", any(_near(r, outer) for r in centered), src)
-    rows.true("free diameter d3 stands proud of the groove diameter d2", d["d3"] > d["d2"], src)
+    rows.true("free diameter d3 stands proud of the groove diameter d2", bool(hi) and hi[0] - lo[0] > d["d2"], src)
     rows.num("t thickness", d["t"], hi[2] - lo[2] if hi else None, TOL, src)
     rows.true("b radial width opposite the opening (inner diameter d3 - 2b)", any(_near(r, outer - d["b"]) for r in centered), src,
               "printed as approximate")
