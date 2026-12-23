@@ -1,0 +1,84 @@
+format = "solidcraft-generator/2"
+id = "round-magnet"
+name = "MISUMI countersunk neodymium magnet, round"
+license = "CC0-1.0"
+model = "round-magnet.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NHXCC", "NHXCCH"] }
+rest = { type = "text", min = 1, max = 20, escape = "[0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."8-2"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."8-3"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."10-3"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."10-4"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."12-3"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."12-4.5"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."15-3"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."15-5"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."20-4"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."20-5.5"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."25-4"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"
+
+[rows."25-6"]
+source = "S1"
+page = "2019 US p.2477"
+status = "needs_review"
+note = "Printed A, T, d1 and d2; 90 degree countersink on the N face"

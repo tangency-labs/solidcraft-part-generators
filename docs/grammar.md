@@ -166,3 +166,14 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.nhxc.countersunk-magnet
+
+`<type><A>-<T>`, for example `NHXCC8-3`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | NHXCC, NHXCCH (round; H heat-resistant), NHXCS, NHXCSH (square) | p.2477 |
+| A-T | 8-2, 8-3, 10-3, 10-4, 12-3, 12-4.5, 15-3, 15-5, 20-4, 20-5.5, 25-4, 25-6 | p.2477 |
+
+A missing hyphen or a padded number (`8.0`) is refused with the code it stands for.
