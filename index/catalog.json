@@ -3155,7 +3155,7 @@
    ],
    "path": "vendors/misumi/geahb/spur-gear",
    "level": "Reviewed",
-   "sources_hash": "sha256:5254fc3479ab15a298bd47144a260b00f7d52e7d7c7dad2fb3be29d531cc9eed"
+   "sources_hash": "sha256:be1fd2b49dd9b5a1b0a223a4104c9f0ce60350050e4de5212970293f7f8ce6ce"
   },
   {
    "id": "misumi.gpa.timing-pulley",
