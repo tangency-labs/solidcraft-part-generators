@@ -18,11 +18,11 @@ vendor   = "MISUMI"
 [[declares.matches]]
 id         = "smkb-tube"
 generator  = "smkb-tube"
-pattern    = '^(?P<type>SMKB|TASC)(?P<rest>\d(?:\.\d)?(?:-\d(?:\.\d)?)?-\d{1,2}(?:\.\d)?)$'
+pattern    = '^(?P<type>SMKB|TASC)(?P<rest>\d{1,2}(?:\.\d)?(?:-\d(?:\.\d)?)?-\d{1,2}(?:\.\d)?)$'
 flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", rest = "{rest}" }
-examples          = ["SMKB2.6-10", "TASC1-0.5-3.0"]
+examples          = ["SMKB2.6-10", "SMKB10-30", "TASC1-0.5-3.0"]
 negative_examples = ["SMKB3", "TASC1"]
 
 [[declares.matches]]
@@ -112,7 +112,7 @@ part_type = { choices = ["SMKB", "TASC", "SGP", "SGPBB", "STPG", "STPGB", "STPGH
 not_guaranteed = [
   "Toleranced diameters are drawn at the middle of their printed limits (D, V and D1 of TASC, WL and KWS as sources.toml says); every other size at its nominal value. A real part may lie anywhere inside the limits.",
   "Chamfers printed as 'or less' (TASC C0.2, KWS C0.5) are not drawn: the edges are sharp.",
-  "The weld seam inside SGP and STPG collars (and TASC, where the bead is removed) is not drawn: no place or size of it is dimensioned.",
+  "The weld seam inside SGP and STPG collars (and TASC, where the bead is removed) is not drawn. The page prints a 0.5 to 1 mm rise for SGP and SGPBB, so their real bore is narrower than d at the seam; the place and width of the seam are not printed.",
   "SMKB has no printed chamfer and none is drawn; the page warns that its roundness may be slightly deformed.",
   "2-C0.5 of the slotted washers is drawn on the two edges of D; the edges of the slot and of the pilot D1 are sharp.",
   "The direction of a slot, flat or offset hole in space is a convention of this model; a washer can be turned over.",

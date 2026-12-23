@@ -91,7 +91,8 @@ def tube(rows, part, measurement, faces, edges, src):
         rows.gap("t wall", d["wall"], (d["outer"] - d["bore"]) / 2, src,
                  "the wall between the drawn D and V is less than t because D and V are drawn inside their limits")
     if part.family == "hollow":
-        rows.rows.append((GAP, "weld seam inside the bore", "printed", "-", "", src, "no size or place is printed; not drawn"))
+        rise = "a rise of 0.5 to 1 mm, narrower than d there" if part.part_type.startswith("SGP") else "no rise is printed for this type"
+        rows.rows.append((GAP, "weld seam inside the bore", "printed", "-", "", src, f"{rise}; place and width not printed; not drawn"))
 
 
 def washer(rows, part, measurement, faces, edges, src):

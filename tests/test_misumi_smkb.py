@@ -1,8 +1,10 @@
 """MISUMI spacers, collars and washers (SMKB, TASC, SGP, STPG, WL, KWS): the printed values, the check, the recipes and the two readers."""
 import json
 import math
+import re
 from pathlib import Path
 import sys
+import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -192,6 +194,27 @@ class Readers(unittest.TestCase):
         self.assertEqual(self.agree('TASC1-0.5-3')[0], 'TASC1-0.5-3.0')
 
 
+class Search(unittest.TestCase):
+    def test_every_valid_code_is_found_by_a_declared_pattern(self):
+        matches = tomllib.loads((GEN.dir / 'generator.toml').read_text())['declares']['matches']
+        codes = [e.code for e in GEN.codes() if e.valid]
+        codes += [f'SMKB{no}-{length}' for no, row in SMKB.items() for length in row[2].split()]
+        for code in codes:
+            self.assertTrue(any(re.match(m['pattern'], code, re.I) for m in matches), code)
+
+
+class Seam(unittest.TestCase):
+    def test_the_printed_rise_is_named_for_sgp_only(self):
+        # p.2321: a welding seam on the bore of every hollow collar; 0.5 to 1 mm rise for SGP and SGPBB only.
+        for typ, bore in (('SGP', 6.5), ('SGPBB', 6.5), ('STPG', 7.1), ('STPGHB', 5.7)):
+            rows = checker.evaluate(GEN.parse(typ + '6A-45'), *tube(10.5, bore, 45, .5)).rows
+            seam = [' '.join(map(str, r)) for r in rows if r[0] == 'GAP' and 'weld seam' in r[1]]
+            self.assertEqual(len(seam), 1, typ)
+            self.assertEqual('0.5 to 1 mm' in seam[0], typ.startswith('SGP'), typ)
+        text = ' '.join(tomllib.loads((GEN.dir / 'generator.toml').read_text())['guarantee']['not_guaranteed'])
+        self.assertIn('0.5 to 1 mm', text)
+
+
 class Recipes(unittest.TestCase):
     def test_tubes(self):
         for code, want in {'SMKB2.6-10': (3.65, 2.65, 10), 'TASC1.5-1-10.5': (3.4, 1.7, 10.5), 'STPGH40A-200': (48.6, 38.4, 200),
@@ -244,6 +267,9 @@ class Check(unittest.TestCase):
         body, faces, edges = slotted(21.9, 5.7, 7, 3)
         turned = [dict(f, cylinder=dict(f['cylinder'], origin=f['cylinder']['origin'][1::-1] + [0])) if 'cylinder' in f else f for f in faces]
         self.assertTrue(failed('WLM5', (body, turned, edges)), 'K across X')
+        body, faces, edges = slotted(37.9, 11.2, 12, 4, 27.95)
+        body['bodies'][0]['bbox'] = {'min': [-18.95, -18.95, -3], 'max': [18.95, 18.95, 4]}
+        self.assertTrue(failed('WLHS10', (body, faces, edges)), 'pilot on the other face')
 
     def shaped(self, outer, hole, t, lo_x, hi_x, centers, walls, lo_y=None):
         r, v = outer / 2, hole / 2
@@ -265,6 +291,9 @@ class Check(unittest.TestCase):
         a = 'KWSB-A-D29-V10-T3'
         self.assertEqual(failed(a, self.shaped(29, 10, 3, -14.5, 14.5, [0], [-5, 5], low)), [])
         self.assertTrue(failed(a, self.shaped(29, 10, 3, -14.5, 14.5, [0], [-5, 5])), 'a closed slot keeps the full outline')
+        up = self.shaped(29, 10, 3, -14.5, 14.5, [0], [-5, 5], -14.5)
+        up[0]['bodies'][0]['bbox']['max'][1] = -low
+        self.assertTrue(failed(a, up), 'slot opening toward +Y')
 
 
 if __name__ == '__main__':
