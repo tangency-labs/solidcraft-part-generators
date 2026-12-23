@@ -53,7 +53,7 @@ class EFS6(unittest.TestCase):
         for size in SIZES:
             key='E'+size;p=pr.P[key]
             self.assertIn(key,proof.DRAWINGS)
-            start=next(i for i,c in enumerate(recipe) if c['command']=='sketch.create' and c['params']['name']=='Profile'+key)
+            start=next(i for i,c in enumerate(recipe) if c['command']=='sketch.create' and c['params']['name']==max((x['params']['name'] for x in recipe if x['command']=='sketch.create' and x['params']['name'] in ('Profile'+key,f'Profile{key}R2')),key=len))
             end=next(i for i in range(start+1,len(recipe)) if recipe[i]['command']=='sketch.finish')
             expected=[];nl=na=0;area=0.;refs={};li=ai=0;offset=0
             section,flat_area=rev.without_grooves(pr,key)

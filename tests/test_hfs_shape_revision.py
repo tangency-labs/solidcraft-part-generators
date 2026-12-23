@@ -18,7 +18,7 @@ LAST = "E30300"                                                                 
 RELEASED = "7dd2e012f83e952d665988c253b22c25140d5ea506c2c353fdc524168aff40c1"       # the recipe of 0.17.3 to 0.19.2
 SHAPE_NO = {"3030": 7, "3060": 8, "3090": 9, "30120": 10, "6060": 11, "6090": 12, "60120": 13, "5050": 14, "50100": 15, "100100": 16, "606030": 17, "E30300": 28}
 WALLS = ("60120", "5050", "50100", "606030", "E30300")
-OWN = ("5050",)      # sizes whose revision 2 is its own sketch and extrusion with plain numbers, not numbers switched inside one sketch
+OWN = ("60120", "5050", "50100", "606030", "E30300")  # sizes whose revision 2 is its own sketch and extrusion with plain numbers, not numbers switched inside one sketch
 V057_5050 = "31649ff053408ee074374aa46a68fd93ad6ec0b414edabaa99fd6226acedeab2"     # Profile5050 of v0.5.7: SHA-256 of its commands
 
 
@@ -177,7 +177,9 @@ class SavedParts(unittest.TestCase):
         self.assertEqual(new[-1], {"command": "config.activate", "params": {"row": "30A20"}})
 
     def test_the_reader_passes_the_newest_revision(self):
-        newest = max(int(n) for n in re.findall(r"ge\(shape_revision, (\d+)\)", str(self.cmds)))
+        newest = max([int(n) for n in re.findall(r"ge\(shape_revision, (\d+)\)", str(self.cmds))] +          # numbers switched in a sketch, and the rules
+                     [int(x["expression"]) for c in self.cmds if c["command"] == "config.rule" for r in c["params"]["rules"]
+                      for x in r["condition"].get("conditions", []) if x["parameter"] == "shape_revision" and x["operator"] == "ge"])
         for code in ("HFS6-3030-500", "EFS6-30300-500", "HFS5-404020-500"):
             got = read(code)
             self.assertEqual(got["parameters"]["shape_revision"], str(newest), code)
