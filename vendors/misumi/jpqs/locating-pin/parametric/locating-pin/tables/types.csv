@@ -1,0 +1,9 @@
+key,kind,material,surface
+JPQS,fixed,O1 tool steel or equivalent,None
+SJPQS,fixed,304 stainless steel or equivalent,None
+GJPQS,fixed,O1 tool steel or equivalent,Hard chrome plating
+CJPQS,fixed,440C or 420 stainless steel,None
+FPQS,free,O1 tool steel or equivalent,None
+GFPQS,free,O1 tool steel or equivalent,Hard chrome plating
+SFPQS,free,304 stainless steel or equivalent,None
+CFPQS,free,440C or 420 stainless steel,None

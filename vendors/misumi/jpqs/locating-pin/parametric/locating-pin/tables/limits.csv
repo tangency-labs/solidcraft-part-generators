@@ -1,0 +1,9 @@
+key,value
+chamfer,50
+relief_width,100
+relief_less,20
+angle,6000
+rc_radius,50
+rc_gap,200
+lac_round_d,800
+lac_diamond_d,1000
