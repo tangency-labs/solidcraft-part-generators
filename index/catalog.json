@@ -1856,7 +1856,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.20.2",
+   "version": "0.20.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2330,7 +2330,7 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Reviewed",
-   "sources_hash": "sha256:0f011064262773d39add10fa668b18a9be21cadd0da5b0b9757a2166a411efe9"
+   "sources_hash": "sha256:9a97a3d7f85cca9ae46582bb767205e58ccef7c89beb8efa023d0ad1c1b51d1f"
   },
   {
    "id": "misumi.hnt.nut",
