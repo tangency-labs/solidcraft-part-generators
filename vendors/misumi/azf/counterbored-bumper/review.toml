@@ -70,3 +70,17 @@ note = "Three materials and surfaces match."
 id = 13
 verdict = "agree"
 note = "Both part number examples match."
+
+[[holes]]
+codes = "(AZF(S|H|M|L|Y|HE|ME|LE|AN|HH)|AZAH|AZAM|AZEFH|AZEFM|ZVULFH|ZVULFM)-D[0-9]+-V[0-9]+-H[0-9]+-G[0-9]+-L[0-9]+(-[NB])?"
+holes = 1
+source = "S1"
+page = "2580"
+note = "one central counterbored hole through the bumper"
+
+[[holes]]
+codes = "AZ[CMS](3|4|4A|5|6|8|8A|10)"
+holes = 1
+source = "S1"
+page = "2580"
+note = "one plain bore through the flanged collar"

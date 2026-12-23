@@ -45,3 +45,45 @@ note = "rescaled from the vectors: BCHT body 30.5 (was 30.4), BCHY width 50.0 (w
 id = 8
 verdict = "agree"
 note = "agree: the figures to scale show the ball h1 out of the lip"
+
+[[holes]]
+codes = 'BCHG24|BCHO32|BCHT42|BCHW20|BCHW26|BCHH50'
+holes = 0
+source = "S1"
+page = "1201"
+note = "closed ball unit, press fit or threaded stud; the stud end has a slot, not a hole"
+
+[[holes]]
+codes = 'BCHY69'
+holes = 2
+source = "S1"
+page = "1201"
+note = "two mounting holes in the flange"
+
+[[holes]]
+codes = 'BCHC40|BCHE55'
+holes = 2
+source = "S1"
+page = "1201"
+note = "two screw holes in the flange"
+
+[[holes]]
+codes = 'BUHL200|BUHA200'
+holes = 8
+source = "S1"
+page = "1200"
+note = "frame bar: 4 counterbored mounting holes plus 4 seats or stud holes for the rollers; rollers have none"
+
+[[holes]]
+codes = 'BUHL400|BUHA400'
+holes = 14
+source = "S1"
+page = "1200"
+note = "frame bar: 6 counterbored mounting holes plus 8 seats or stud holes for the rollers; rollers have none"
+
+[[holes]]
+codes = 'BUHL600|BUHA600'
+holes = 20
+source = "S1"
+page = "1200"
+note = "frame bar: 8 counterbored mounting holes plus 12 seats or stud holes for the rollers; rollers have none"

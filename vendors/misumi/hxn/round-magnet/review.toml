@@ -35,3 +35,10 @@ note = "Examples HXNN3-3 and HXN8-5; HXNJ3 with nothing under L, and RHXN5-10."
 id = 6
 verdict = "corrected"
 note = "The shape is as drawn: D in the end view, L between the end faces. The page sizes no chamfer and the manifest lists the sharp edges as appearance, but the checker counted the edge circles as verified; they are now a row that is never checked."
+
+[[holes]]
+codes = '(HXN|HXNN|HXNH|HXMS)\d+-\d+|HXNJ\d+|RHXN\d+-\d+'
+holes = 0
+source = "S1"
+page = "2474"
+note = "solid cylinder magnet"

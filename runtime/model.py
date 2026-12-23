@@ -21,7 +21,7 @@ Python is its checker (src/check.py), which reads the catalog tables and its own
 from __future__ import annotations
 import hashlib, json, os, subprocess, tempfile, tomllib
 from pathlib import Path
-from . import sc
+from . import holes, sc
 
 class ModelError(RuntimeError):
     pass
@@ -170,9 +170,10 @@ def spec_check(gen, part, host: Path, out_dir, body: str, code: str):
     orig = mod.run_measure
     mod.run_measure = lambda s, cmds, o, nm: orig(s, subst(cmds, code, body), o, nm)
     try:
-        return gen.check(part, str(host), str(out_dir))
+        result = gen.check(part, str(host), str(out_dir))
     finally:
         mod.run_measure = orig
+    return holes.add_row(result, gen, code, host, out_dir)
 
 def subst(o, old, new):
     """Rename `body` references from `old` to `new` in a command list."""

@@ -40,3 +40,10 @@ note = "Not printed, as stated."
 id = 7
 verdict = "agree"
 note = "Agreed: W1 70 = D1 70 with the bore axis above H2 leaves the motor wall without sides; every other row prints W1 = K (82 here). Refused in both types, not corrected."
+
+[[holes]]
+codes = 'BJSM?\d+[ABC]'
+holes = 11
+source = "S1"
+page = "811"
+note = "main body: four base holes, four motor face taps, motor pilot bore and support unit seat bore; support unit: one shaft bore; collar, nut and installed screws not counted"

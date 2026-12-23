@@ -50,3 +50,31 @@ note = "p.311 Part Number Example SHMPB8-10 and SHMPSN40-30. The readers gave H 
 id = 9
 verdict = "corrected"
 note = "The page prints M only, no depth and no tap drill. The check counted the tap drill bore as verified; it is now a never checked GAP row. p.2409 itself not re-read."
+
+[[holes]]
+codes = 'SHMT[BMS]N?\d+-\d+'
+holes = 4
+source = "S1"
+page = "310"
+note = "shaft bore, two counterbored mounting holes, one tapped set screw hole from the top"
+
+[[holes]]
+codes = 'SHMW[BMS]\d+-\d+'
+holes = 4
+source = "S1"
+page = "310"
+note = "shaft bore, one counterbored mounting hole on the solid side, the other one counted twice because it crosses the side slit"
+
+[[holes]]
+codes = 'SHMP[BMS]N?\d+-\d+'
+holes = 4
+source = "S1"
+page = "311"
+note = "split type: two mounting holes each cut through cap and base; the shaft bore is split into two half walls"
+
+[[holes]]
+codes = 'SHMP[BMS]K\d+-\d+'
+holes = 6
+source = "S1"
+page = "311"
+note = "split with dowels: two mounting holes each through cap and base and two blind dowel holes; the shaft bore is split into two half walls"

@@ -45,3 +45,31 @@ note = "pp.1700, 1701: 2-C2 on the parallel end view is two chamfers of 2 mm (th
 id = 8
 verdict = "corrected"
 note = "Tap drills are not printed and are never checked. The recipes added each thread with only the drill changed, on the block of the largest size; each thread is now added with the sizes of its own row and the defaults are set back (tests/test_misumi_ajltt.py)."
+
+[[holes]]
+codes = "AJL(TT|TTM|TTS|STT|STTM|CTY|CTYM)[0-9]+-[0-9]+"
+holes = 3
+source = "S1"
+page = "1700"
+note = "one tapped stopper hole and two counterbored mounting holes"
+
+[[holes]]
+codes = "AJ(TN|TNM|TNS|TS|TSM|TSS)[0-9]+-[0-9]+"
+holes = 3
+source = "S1"
+page = "1701"
+note = "one tapped stopper hole and two mounting holes in the feet"
+
+[[holes]]
+codes = "AJ(FN|FNM|FNS|FS|FSM|FSS)[0-9]+-[0-9]+"
+holes = 3
+source = "S1"
+page = "1701"
+note = "one tapped stopper hole and two counterbored side mounting holes"
+
+[[holes]]
+codes = "AJW[BMS][123]-(M|MS|D)[0-9]+-(MA|MSA|DA)[0-9]+-H[0-9]+"
+holes = 4
+source = "S1"
+page = "1701"
+note = "two stopper holes and two counterbored mounting holes whose far ends are tapped on the same axis"

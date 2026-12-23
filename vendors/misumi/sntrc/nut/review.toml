@@ -120,3 +120,73 @@ note = "Calculated, not printed; listed under not_guaranteed."
 id = 23
 verdict = "agree"
 note = "SR has no number; the construction is marked approximate."
+
+[[holes]]
+codes = 'SNTRCS?\d+'
+holes = 1
+source = "S1"
+page = "2430"
+note = "compact hex nut: the threaded bore"
+
+[[holes]]
+codes = 'PACK-SNTRCS?\d+'
+holes = 1
+source = "S1"
+page = "2430"
+note = "pack of ten identical nuts counted as one nut: the threaded bore"
+
+[[holes]]
+codes = 'FNT\d+'
+holes = 1
+source = "S1"
+page = "2430"
+note = "domed nut: the threaded bore under the welded dome"
+
+[[holes]]
+codes = 'S?NT\d+'
+holes = 1
+source = "S1"
+page = "2430"
+note = "tall hex nut: the threaded bore"
+
+[[holes]]
+codes = 'NTFLS?\d+-\d+'
+holes = 1
+source = "S1"
+page = "2430"
+note = "configurable length hex nut: the threaded bore"
+
+[[holes]]
+codes = 'FRNTS?\d+-\d+-\d+'
+holes = 1
+source = "S1"
+page = "2430"
+note = "knurled nut: the threaded bore"
+
+[[holes]]
+codes = 'FRS?NUT\d+'
+holes = 1
+source = "S1"
+page = "2431"
+note = "flanged nut: the threaded bore"
+
+[[holes]]
+codes = 'RBNT\d+'
+holes = 1
+source = "S1"
+page = "2431"
+note = "cylindrical nut: one tapped cross hole; the end groove is a slot"
+
+[[holes]]
+codes = 'RN[SL][BM]\d+'
+holes = 1
+source = "S1"
+page = "2431"
+note = "round nut: the hexagon socket and the thread on one axis are one hole"
+
+[[holes]]
+codes = 'S?CRNTS?\d+'
+holes = 9
+source = "S1"
+page = "2431"
+note = "the threaded center bore, four plain blind radial wrench holes and four tapped radial holes at 45 degrees"

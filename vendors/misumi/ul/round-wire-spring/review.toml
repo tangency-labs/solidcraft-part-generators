@@ -50,3 +50,10 @@ note = "No hand in words; the figures look right-hand."
 id = 9
 verdict = "agree"
 note = "Example UL16-80 and UTT16-80; LKC under both types."
+
+[[holes]]
+codes = '(UL|UTT)\d+-\d+'
+holes = 0
+source = "S1"
+page = "2540"
+note = "coil spring of round wire"

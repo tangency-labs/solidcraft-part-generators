@@ -23,6 +23,7 @@ class Lint(unittest.TestCase):
         self.root = Path(t.name)
         toolrepo.copy_tools(self.root, ["lint"], runtime=True)
         write(self.root, f"{D}/generator.toml", 'id = "t.s.g"\nname = "G"\nversion = "0.1.0"\n')
+        write(self.root, "tools/holes-exempt.toml", 'exempt = ["t.s.g"]\n')
         write(self.root, f"{D}/sources.toml", SOURCES)
         write(self.root, f"{D}/codes.txt", "A-1\n")
         write(self.root, f"{D}/data/rows.csv", "key,source,page,status\na,S1,p.1,labelled\n")
@@ -35,6 +36,13 @@ class Lint(unittest.TestCase):
 
     def has(self, problems, text):
         self.assertTrue(any(text in p for p in problems), (text, problems))
+
+    def test_a_generator_needs_its_holes_counted(self):
+        self.assertFalse([p for p in self.lint()[1] if "[[holes]]" in p])
+        write(self.root, "tools/holes-exempt.toml", "exempt = []\n")
+        code, ps = self.lint()
+        self.assertEqual(code, 1)
+        self.has(ps, "has no [[holes]]")
 
     def test_invalid_codes_need_inline_reasons(self):
         write(self.root, f"{D}/codes.txt",

@@ -50,3 +50,31 @@ note = "HFBRB: all labels and mass 55 g. Along the pin: head 4, wall 2.5, spacer
 id = 9
 verdict = "corrected"
 note = "Unprinted sizes rescaled per drawing and direction, ball-joint necks no longer take the stud size, HFGSS cylinder end bosses left out. Tap drill bores are standard sizes, not from the page."
+
+[[holes]]
+codes = '(HFGSS|FRGSS)-A-\d+-N?\d+'
+holes = 4
+source = "S1"
+page = "2560"
+note = "one eye hole and one tapped bore in each of the two tips; the spring studs that fill the tapped bores are not modeled"
+
+[[holes]]
+codes = '(HFGSS|FRGSS)-[BC]-\d+-N?\d+'
+holes = 2
+source = "S1"
+page = "2560"
+note = "one tapped bore in each of the two tips; the spring studs that fill them are not modeled; ball joints are fused"
+
+[[holes]]
+codes = 'HFBRA'
+holes = 2
+source = "S1"
+page = "2560"
+note = "two mounting holes in the plate; the hole under the riveted pin is filled"
+
+[[holes]]
+codes = 'HFBRB'
+holes = 2
+source = "S1"
+page = "2560"
+note = "two mounting holes in the base; the holes in the side walls are filled by the slotted pin screw"
