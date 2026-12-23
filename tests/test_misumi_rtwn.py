@@ -231,6 +231,20 @@ class Checker(unittest.TestCase):
         wide = dataclasses.replace(part, dims=dict(part.dims, d2=part.dims['d3'] + 1))
         self.assertIn('free diameter d3 stands proud of the groove diameter d2', failed(wide, shape))
 
+    def test_a_straight_leg_returned_as_a_spline_is_measured(self):
+        part = cat.parse('RNPN12')
+        box, faces = built(part)
+        leg = next(f for f in faces if 'cylinder' in f and f['cylinder']['axis'][0] < -.999)
+        end = box['bodies'][0]['bbox']['max'][0]
+        wire, y = 2 * leg['cylinder']['radius'], leg['cylinder']['origin'][1]
+        length = leg['cylinder']['origin'][0]
+        self.assertAlmostEqual(length, end)
+        tube = {'surface_type': 'spline', 'centroid': [end - length / 2, y, 0], 'area': math.pi * wire * length}
+        others = [f for f in faces if f is not leg and not ('cylinder' in f)]
+        self.assertEqual(failed(part, (box, others + [tube])), [])
+        thin = dict(tube, area=0.9 * tube['area'])
+        self.assertIn('one straight leg along X', failed(part, (box, others + [thin])))
+
     def test_swapped_letters_fail(self):
         swaps = {'RTWN20': [('b', 'a'), ('d3', 'd2'), ('t', 'd0')], 'NPN2-15': [('a', 'b'), ('b', 'c'), ('d', 'c')],
                  'RNPN8': [('L1', 'L2'), ('h', 'R'), ('L', 'L1')], 'JNPN8': [('S', 'h'), ('d1', 'R'), ('L2', 'S')]}
