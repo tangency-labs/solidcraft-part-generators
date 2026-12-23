@@ -1,0 +1,72 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "b34e139f3049f3d613812eeac842d3b7546ab2ef"
+sources_hash = "sha256:f956914523e62b7b46aa2576cc4589820d2d85324273f62ce3b44b04b064ab1c"
+method = "Rendered pp.2704 and 2705 (one two-page file) and enlarged every drawing and table, and wrote down what each letter means and from which side before opening the generator, then compared data/, readers, recipes, checker and codes. Read line and curve positions from the PDF paths to repeat the scaled lengths. Followed the values to the faces by the family's offline test. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Types, materials, treatments, masses, loads, screws, quantities and which type takes SET, SET1, SET2 and SET3 agree cell by cell."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "23, 15, 10, 5.9 with 2.95 each side, 2-M4. 5.5 runs across the leg's thickness from face to face over both tongues; it is not the tongue width."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "33, 15, 10, 10, 5.9, 4-M4. No thickness is printed for the long type."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "The short type's tongue setback is 2.70 pt at 37.8 pt for 23, 1.64 mm, so 1.6 (was 1.7). Its inner radius sets back 3.60 pt, 2.19 mm, so 2.1 (was 2.2). Long tongue 1.7 and flange lengths 15.3 and 25.3 repeat. The long inner radius is a very small curve, read 0.69 to 1.0 mm; 0.7 kept."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "6.17 pt at 12.34 pt for 10 and 40.35 pt for 33: 4.99 to 5.05 mm; 4.9 kept. The short type's 5.5 is not borrowed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "23, 15, 6, 9 with 4.5, 2.3, 2-M4. 5.5 is the width of the neck: its extension lines end at the notch edges."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "Outer bend sets back 1.33 to 1.39 pt at 31.94 pt for 23, 0.96 to 1.0 mm, so 0.9 (was 1.0); inner 0.70 pt, 0.50 mm (was 0.4)."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "27, 6, 2, 5.8 twice, 15 twice, R1 twice, each from the sides the drawing shows."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "7.8, 5.8, 15, 3, 1.6 and M4; the narrow top is on the shoulder side."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Nut lower width 9.66 pt at 1.666 pt per mm, 5.79, and chamfer 1.66 pt, 0.99: 5.7 and 0.9 hold. Step slant 1.36 pt at 45 degrees, about 1.0: 0.9 holds."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "All letters and sides agree: countersunk arm on top, boss on the top edge in all three views. The 17 is drawn as 15; with 17 the other bracket's rounded arm clears the plate, and the printed number stands."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "Countersink mouth, pivot hole and threaded wall repeat within the rounding. The hidden line 2.2 above the lower arm's underside runs the arm's length; with the M4 x 6 screw this reads as a threaded wall with a hollow above. Only the front view shows it."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "None of these is printed. The 8.7 width of the opening is the counterbore's, an arbitrary choice for appearance, not a reading of the page; its faces are gap rows."
