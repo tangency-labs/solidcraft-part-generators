@@ -31,7 +31,9 @@ A tube along the X axis; x = 0 is the tapped end (the page's M side).
 - **Printed and checked:** L, D, d, the chamfer on the outer edges, the thread and its M x 2 length, SC, l1 and W.
 - **Appearance, approximate:** the tap drill (nominal size less the coarse pitch, M x 2 deep, flat bottom). The page prints neither.
   On D20 with M16 the drill equals the bore d14, so there is no drilled step.
-- **Largest printed value:** the chamfer "0.5 or less" or "1.0 or less".
+- **Largest printed value:** the chamfer "0.5 or less" or "1.0 or less" is drawn; the check asks only that it is not above that.
+- **Volume:** checked only where no tap drill is drawn (plain shafts and D20 carbon steel with M16); otherwise a GAP, because it
+  holds the drill.
 - **Not checked:** tolerances, wall thickness deviation, surface roughness, material and surface treatment.
 
 The page notes that tap pilot holes may go through when M x 2.5 + 4 >= L; that is not modeled.

@@ -242,6 +242,17 @@ class Check(unittest.TestCase):
         for code in ('SPJT20-100-M16', 'SPJT16-200-M12'):
             self.assertIn('M thread starts at the M end face', failures(code, mirror=True))
 
+    def test_a_smaller_chamfer_is_not_above_the_printed_one(self):
+        for code in ('SPJ20-350', 'SPJT20-100-M16', self.CODE):
+            self.assertEqual(failures(code, c=.3), [], code)
+        self.assertIn('C chamfer, far end, radial leg', failures('SPJ16-100', c=.7))
+
+    def test_no_pass_depends_on_the_tap_drill(self):
+        for code, other in ((self.CODE, 10.5), ('SPJT6-20-M3', 2.6), ('SPJT25-100-M20', 18)):
+            self.assertEqual(failures(code, drill=other), [], code)
+            volumes = [r for r in checker.evaluate(GEN.parse(code), *measured(code)).rows if r[1] == 'volume']
+            self.assertEqual([r[0] for r in volumes], [checker.GAP], code)
+
     def test_gaps_are_never_passes(self):
         rows = checker.evaluate(GEN.parse(self.CODE), *measured(self.CODE))
         for row in rows.rows:

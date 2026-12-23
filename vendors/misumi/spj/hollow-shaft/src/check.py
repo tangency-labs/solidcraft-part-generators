@@ -3,6 +3,8 @@
 The shaft lies along X from x = 0 (the tapped end, the page's M side) to x = L. Each letter is measured where its extension lines end:
 L between the two end faces, D on the outer cylinder, d on the bore that runs to the far end, 2-C on the outer edge of each end,
 M and Mx2 on the thread that starts at x = 0, SC from x = 0 to the near edge of the flats, l1 along the flats, W between them.
+
+The tap drill and the size of the "C or less" chamfer are appearance: no passing row depends on the value the design drew.
 """
 from math import acos, hypot, pi, sqrt
 
@@ -43,44 +45,56 @@ def segment(radius, half):
     return radius * radius * acos(half / radius) - half * sqrt(radius * radius - half * half)
 
 
-def volume(part, at_end):
-    """The volume from the printed values; None when the flats cut into an end chamfer."""
-    R, c, L = part.D / 2, part.chamfer, part.length
-    r = R - c
-    total = pi * R * R * (L - 2 * c) + 2 * pi * c / 3 * (R * R + R * r + r * r) - pi * part.d ** 2 / 4 * L
-    if part.drill > part.d:
-        total -= pi / 4 * (part.drill ** 2 - part.d ** 2) * part.tap_length
+def volume(part, chamfers):
+    """The volume of a shaft without a drilled step, from the printed values and the chamfers as measured: (radial, axial) legs
+    of the M end and the far end. None when the flats cut into an end chamfer."""
+    R, L = part.D / 2, part.length
+    total = pi * R * R * (L - sum(axial for _, axial in chamfers)) - pi * part.d ** 2 / 4 * L
+    total += sum(pi * axial / 3 * (R * R + R * (R - radial) + (R - radial) ** 2) for radial, axial in chamfers)
     if part.sc is not None:
-        if at_end:
+        if part.sc < chamfers[0][1] - TOL or part.sc + part.l1 > L - chamfers[1][1] + TOL:
             return None
         total -= 2 * part.l1 * segment(R, part.W / 2)
     return total
+
+
+def pilot_radius(part, radii):
+    """The measured radius of the drawn tap drill (between the bore and the thread), or None. Its size is not printed."""
+    if part.drill <= part.d:
+        return None
+    found = [r for r in radii if part.d / 2 + TOL < r < part.thread / 2 - TOL]
+    return found[0] if len(found) == 1 else None
 
 
 def _nearest(values, wanted):
     return min(values, key=lambda v: abs(v - wanted), default=None)
 
 
-def _ends(rows, part, circles, low, high, src):
-    """2-C: on each end, the rim on the end face and the edge where the chamfer meets the outer cylinder."""
+def _ends(rows, part, circles, low, high, pilot, src):
+    """2-C: on each end, the rim on the end face and the edge where the chamfer meets the outer cylinder. -> the measured
+    (radial, axial) legs of the two ends."""
     R, c = part.D / 2, part.chamfer
-    note = f"printed C{c:g} or less; drawn at {c:g}"
+    note = f"printed C{c:g} or less: checked as not above it"
+    measured = []
     for name, x, sign in (("M end", low, 1), ("far end", high, -1)):
-        on_face = [r for r, s in circles if x is not None and abs(s - x) < TOL and r > max(part.drill, part.d) / 2 + TOL]
+        on_face = [r for r, s in circles if x is not None and abs(s - x) < TOL and r > (pilot or part.d / 2) + TOL]
         walls = [sign * (s - x) for r, s in circles if x is not None and abs(r - R) < TOL and sign * (s - x) > -TOL]
         legs = {"radial": R - max(on_face) if on_face else None, "axial": min(walls) if walls else None}
         for leg, got in legs.items():
             rows.num(f"C chamfer, {name}, {leg} leg", c / 2, got if got is None or got > TOL else None, c / 2, src, note)
-        hole = (part.drill if name == "M end" and part.drill > part.d else part.d) / 2
+        sizes = tuple(c if got is None else got for got in legs.values())
+        rows.num(f"C chamfer, {name}, 45 degrees (axial leg = radial leg)", sizes[0], sizes[1], TOL, src)
+        measured.append(sizes)
+        hole = pilot if name == "M end" and pilot else part.d / 2
         rows.true(f"no chamfer on the hole, {name}", x is not None and any(abs(r - hole) < TOL and abs(s - x) < TOL for r, s in circles),
                   src, "as drawn: the hole reaches the end face")
+    return measured
 
 
-def _tap(rows, part, radii, faces, threads, src):
+def _tap(rows, part, radii, pilot, faces, threads, src):
     want_radii = {round(part.d / 2, 3), round(part.D / 2, 3)}
-    if part.drill > part.d:
-        want_radii.add(round(part.drill / 2, 3))
-    rows.eq("coaxial cylinder radii", sorted(want_radii), sorted({round(r, 3) for r in radii}), src)
+    rows.eq("coaxial cylinder radii, the drawn pilot aside", sorted(want_radii),
+            sorted({round(r, 3) for r in radii if r != pilot}), src)
     if not part.thread:
         rows.eq("no thread", 0, len(threads), src)
         return
@@ -96,8 +110,10 @@ def _tap(rows, part, radii, faces, threads, src):
         floor = [f for f in faces if f.get("surface_type", "plane") == "plane" and f.get("plane_normal")
                  and f["plane_normal"][0] < -.999999 and abs(f["centroid"][0] - part.tap_length) < .01]
         area = floor[0]["area"] if len(floor) == 1 else None
+        drawn = "-" if pilot is None else f"{2 * pilot:g}"
         rows.rows.append((GAP, "tap drill and its depth", f"{part.drill:g} x {part.tap_length:g}",
-                          "-" if area is None else f"area {area:.3f}", "", src, "not printed; appearance, approximate; never checked"))
+                          drawn if area is None else f"{drawn}, floor area {area:.3f}", "", src,
+                          "not printed; appearance, approximate; never checked"))
 
 
 def _flats(rows, part, faces, edges, src):
@@ -144,15 +160,18 @@ def evaluate(part, measurement, faces, edges, threads=()):
     far = high[0]
     rows.true("d bore runs out through the far end", far is not None and any(
         abs(r - part.d / 2) < TOL and abs(s - far) < TOL for r, s in circles), src)
-    _tap(rows, part, radii, faces, list(threads), src)
-    _ends(rows, part, circles, low[0], far, src)
+    pilot = pilot_radius(part, radii)
+    _tap(rows, part, radii, pilot, faces, list(threads), src)
+    chamfers = _ends(rows, part, circles, low[0], far, pilot, src)
     _flats(rows, part, faces, edges, src)
-    at_end = part.sc is not None and not (part.sc >= part.chamfer and part.sc + part.l1 <= part.length - part.chamfer)
-    total = volume(part, at_end)
-    if total is None:
+    total = volume(part, chamfers)
+    if part.drill > part.d:
+        rows.rows.append((GAP, "volume", "-", "-", "", src, "holds the tap drill, which is not printed; faces and edges are checked"))
+    elif total is None:
         rows.rows.append((GAP, "volume", "-", "-", "", src, "the flats cut into an end chamfer; faces and edges are checked instead"))
     else:
-        rows.num("volume", total, body.get("volume_mm3"), total * 1e-6, "derived from the printed values", "cosmetic thread")
+        rows.num("volume", total, body.get("volume_mm3"), total * 1e-6, "derived from the printed values and the measured chamfer",
+                 "cosmetic thread")
     low_g6, high_g6 = part.g6
     rows.rows.append((GAP, "D g6 limits" if not part.dkc else "DKC: D h5 limits", f"{high_g6:+g} / {low_g6:+g}" if not part.dkc else "h5",
                       "-", "", src, "the model has the nominal diameter"))
