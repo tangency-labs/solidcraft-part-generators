@@ -37,7 +37,7 @@ fn cell(size, column) {
     if value == () { refuse("invalid", "a table value the reader needs is missing: standard/" + size + "/" + column + " has no value"); }
     value.to_string()
 }
-fn number(size, column) { parse_float(cell(size, column)) }
+fn num(value) { parse_float(value.to_string()) }
 fn optional(size, column) {
     let value = table("standard", size, column);
     if value == () { return []; }
@@ -72,7 +72,7 @@ fn plain(text) {                        // 27.0 as 27
     text
 }
 fn in_span(size, value) {
-    value >= 10.0 * number(size, "h_min") && value <= 10.0 * number(size, "h_max")
+    value >= 10.0 * num(table("standard", size, "h_min")) && value <= 10.0 * num(table("standard", size, "h_max"))
 }
 fn order(typ, size, height) { "; order " + typ + size + "-" + height }
 fn near_configurable(typ, size, text) {
@@ -238,7 +238,7 @@ fn resolve(fields) {
     let size = parts[0];
     let height = plain(parts[1]);
     let number = typ + size + "-" + height;
-    let params = #{ part_type: typ, d_code: size, h_code: height, height: height.parse_int() };
+    let params = #{ part_type: typ, d_code: size, h_code: height, height: parse_float(height) };
     let props = #{ part_number: number, material: kind(typ, "material"), surface: kind(typ, "surface") };
     props.accessories = kind(typ, "accessories") + ", not modeled";
     props.description = description(number);
