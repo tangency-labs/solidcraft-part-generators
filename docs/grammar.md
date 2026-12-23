@@ -502,6 +502,18 @@ modeled; the refusal names the nut alone).
 Refused: MTSER (S is labeled and has no printed value), MTBLR (anti-backlash, not modeled), MTSFR (the page lists MTRFR), left-hand
 spellings the page does not list, and any d without a row (the refusal names the printed list).
 
+## misumi.mtsfr.flanged-nut
+
+`{type}{d}`, for example `MTSGR16` or `MTSCR32`. Source: MISUMI FA catalog 2019 US, pp.834 and 835.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MTSNR, MTSNL, MTSGR, MTSGL, MTSCR; the hand is the last letter | p.834 headings |
+| d | the screw size in mm, per type: the sizes of its dimension table (MTSNL from 10) | p.835 tables |
+
+Refused: MTSFR and MTSFL (their table prints no pilot diameter D; the refusal names the MTRFR code where there is one), MTSCL and MTSNL8
+(right-hand only), and any d without a row (the refusal names the printed list).
+
 ## misumi.sntrc.nut
 
 `{type}{M}`, `{type}{M}-{L}` (NTFL, NTFLS) or `{type}{M}-{D}-{T}` (FRNT, FRNTS), for example `SNTRC5`, `NTFL6-10` or `FRNT8-30-10`. Source:

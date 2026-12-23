@@ -1,0 +1,4 @@
+key,reason,near,page,table_sizes
+MTSFR,no_pilot,MTRFR,834,8|10|12|14|16|18|20|22|25|28|32|36|40|50
+MTSFL,no_pilot,,834,8|10|12|14|16|18|20|22|25|28|32|36|40|50
+MTSCL,right_only,MTSCR,835,

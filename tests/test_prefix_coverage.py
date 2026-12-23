@@ -79,6 +79,10 @@ def drawn_prefixes(generator, prefixes):
         # The tapped, anti-backlash, renamed and unlisted left-hand types are read only so that they reach their refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
 
+    if generator.id == 'misumi.mtsfr.flanged-nut':
+        # The round flange types and the unlisted left-hand square type are read only so that they reach their refusal.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
     if generator.id == 'misumi.shsp.bottom-mount-support':
         # A type the page does not print is read only so that it reaches its refusal, which names the nearest type.
         return prefixes - set(generator.module('catalogue').NOT_PRINTED)
