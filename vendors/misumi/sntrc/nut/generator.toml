@@ -53,7 +53,7 @@ flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", rest = "{rest}" }
 examples          = ["FRNT8-30-10"]
-negative_examples = ["FRNT8", "FRNUT8"]
+negative_examples = ["FRNT", "FRNUT8"]
 
 [[declares.matches]]
 id         = "flange-nut"
