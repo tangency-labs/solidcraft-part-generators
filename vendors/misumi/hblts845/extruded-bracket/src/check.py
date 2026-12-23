@@ -108,6 +108,12 @@ def triangle_rows(rows, part, faces, source):
             match(rows, f"{name} screw hole {i} (x, distance from the corner)", (x, at), [p[:2] for p in found], source)
             rows.true(f"{name} counterbore on screw hole {i}", len({round(p[2], 3) for p in found if here(p, at)}) >= 2, source,
                       "a second round face on the same axis")
+            wide = max((p[2] for p in found if here(p, at)), default=0)
+            rows.true(f"{name} access bore of screw hole {i} through the diagonal",
+                      any(f.get("cylinder") and f.get("centroid") and abs(f["cylinder"]["axis"][axis]) > 0.999
+                          and abs(f["cylinder"]["radius"] - wide) < TOL and here([f["cylinder"]["origin"][k] for k in keep], at)
+                          and f["centroid"][axis] > s["leg_t"] for f in faces), source,
+                      "a round face as wide as the counterbore past the leg")
         rows.eq(f"{name}: no other bore", 0, len([p for p in found if not any(here(p, at) for _, at in holes)]), source)
     rows.true("foot counterbore floor", plane(faces, (0, 0, 1), s["cb_floor"]), source)
     rows.true("upright counterbore floor", plane(faces, (0, 1, 0), s["cb_floor"]), source)

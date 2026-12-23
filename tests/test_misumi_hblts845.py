@@ -47,8 +47,9 @@ def built(code):
     def flat(normal, centroid):
         faces.append({'plane_normal': normal, 'centroid': centroid})
 
-    def round_face(radius, origin, axis):
-        faces.append({'cylinder': {'radius': radius, 'origin': origin, 'axis': axis}})
+    def round_face(radius, origin, axis, height=0):
+        faces.append({'cylinder': {'radius': radius, 'origin': origin, 'axis': axis},
+                      'centroid': [origin[i] + height / 2 * axis[i] for i in range(3)]})
 
     for command in recipe:
         name, p = command['command'], command['params']
@@ -78,7 +79,7 @@ def built(code):
         elif name == 'solid.cylinder':
             axis = {'X': [1, 0, 0], 'Y': [0, 1, 0], 'Z': [0, 0, 1]}[p['axis']]
             base = at(p['base'])
-            round_face(at(p['diameter']) / 2, list(base), axis)
+            round_face(at(p['diameter']) / 2, list(base), axis, at(p['height']))
             for end in (0, at(p['height'])):
                 flat(list(axis), [base[i] + end * axis[i] for i in range(3)])
         elif name == 'solid.box':
@@ -105,8 +106,8 @@ def mirror_x(measurement, faces):
     box = measurement['bodies'][0]['bbox']
     box['min'][0], box['max'][0] = -box['max'][0], -box['min'][0]
     for f in faces:
-        point = f['cylinder']['origin'] if 'cylinder' in f else f['centroid']
-        point[0] = -point[0]
+        for point in [f['centroid']] + ([f['cylinder']['origin']] if 'cylinder' in f else []):
+            point[0] = -point[0]
 
 
 def swap_y_z(measurement, faces):
@@ -114,7 +115,7 @@ def swap_y_z(measurement, faces):
     for end in ('min', 'max'):
         box[end][1], box[end][2] = box[end][2], box[end][1]
     for f in faces:
-        for vector in ([f['cylinder']['origin'], f['cylinder']['axis']] if 'cylinder' in f else [f['centroid'], f['plane_normal']]):
+        for vector in [f['centroid']] + ([f['cylinder']['origin'], f['cylinder']['axis']] if 'cylinder' in f else [f['plane_normal']]):
             vector[1], vector[2] = vector[2], vector[1]
 
 
@@ -175,6 +176,15 @@ class Check(unittest.TestCase):
             def extra(measurement, faces):
                 faces.append({'cylinder': {'radius': 6.95, 'origin': origin, 'axis': axis}})
             self.assertEqual(failed('HBLDSWT8-45', extra), [f'{name}: no other bore'])
+
+    def test_a_missing_access_bore_fails(self):
+        """p.2820 section: a bore through the diagonal on each of the four screw axes."""
+        for name, axis in (('foot', 2), ('upright', 1)):
+            for i, at in enumerate((22.5, 67.5), 1):
+                def drop(measurement, faces):
+                    faces[:] = [f for f in faces if not ('cylinder' in f and abs(f['cylinder']['axis'][axis]) > 0.9
+                                                         and abs(f['cylinder']['origin'][3 - axis] - at) < 0.01 and f['centroid'][axis] > 9)]
+                self.assertEqual(failed('HBLDSWT8-45', drop), [f'{name} access bore of screw hole {i} through the diagonal'])
 
     def test_a_scaled_size_is_never_compared(self):
         for code in MADE:
