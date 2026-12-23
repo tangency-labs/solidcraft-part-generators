@@ -141,7 +141,7 @@ fn problem(typ, rest) {
         return text + "; listed: " + spelled(cell("lists", "D", "items"));
     }
     if parse_float(size) >= 35.0 && cell("types", typ, "large") == "no" {
-        return name + ": D 35 and larger is offered only for the types starting with N, E or P " + page;
+        return name + ": D 35 and larger is offered only for the five-letter types starting with N, E or P " + page;
     }
     if flats == "yes" && code.sc == "" {
         return name + ": SC is missing; " + typ + " is ordered " + order(kind, flats) + " " + page;

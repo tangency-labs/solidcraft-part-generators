@@ -145,7 +145,8 @@ class Printed(unittest.TestCase):
         self.assertEqual(names["H"], sorted("NETH NETHS ETKH ETKHS PETH PETHS SETH SETHS".split()))
         self.assertEqual(names["L"], sorted("NETL NETLS ETKL ETKLS PETL PETLS SETL SETLS".split()))
         self.assertEqual(names["P"], sorted("NETPS ETKPS PETP PETPS SETP SETPS".split()))
-        self.assertEqual({t for t, r in cat.TYPES.items() if r["large"] == "no"}, {t for t in cat.TYPES if t.startswith("S")})
+        self.assertEqual(sorted(t for t, r in cat.TYPES.items() if r["large"] == "yes"),
+                         sorted("NETHS ETKHS PETHS NETLS ETKLS PETLS NETPS ETKPS PETPS".split()))
 
 
 class Readers(unittest.TestCase):

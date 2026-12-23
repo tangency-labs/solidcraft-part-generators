@@ -98,7 +98,7 @@ def problem(typ, rest):
         return f"{name}: D {size} mm is not listed {page}; listed: {', '.join(table)}"
     row = table[size]
     if float(size) >= 35 and TYPES[typ]["large"] == "no":
-        return f"{name}: D 35 and larger is offered only for the types starting with N, E or P {page}"
+        return f"{name}: D 35 and larger is offered only for the five-letter types starting with N, E or P {page}"
     if flats and sc is None:
         return f"{name}: SC is missing; {typ} is ordered {order(kind, flats)} {page}"
     if not flats and sc is not None:

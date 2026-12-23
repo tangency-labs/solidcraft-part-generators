@@ -1,15 +1,15 @@
 key,kind,flats,material,surface,large,page
-NETL,L,no,1018 carbon steel,none,yes,2220
+NETL,L,no,1018 carbon steel,none,no,2220
 NETLS,L,yes,1018 carbon steel,none,yes,2220
-ETKL,L,no,1018 carbon steel,black oxide,yes,2220
+ETKL,L,no,1018 carbon steel,black oxide,no,2220
 ETKLS,L,yes,1018 carbon steel,black oxide,yes,2220
-PETL,L,no,1018 carbon steel,electroless nickel plating,yes,2220
+PETL,L,no,1018 carbon steel,electroless nickel plating,no,2220
 PETLS,L,yes,1018 carbon steel,electroless nickel plating,yes,2220
 SETL,L,no,304 stainless steel,none,no,2220
 SETLS,L,yes,304 stainless steel,none,no,2220
 NETPS,P,yes,1018 carbon steel,none,yes,2221
 ETKPS,P,yes,1018 carbon steel,black oxide,yes,2221
-PETP,P,no,1018 carbon steel,electroless nickel plating,yes,2221
+PETP,P,no,1018 carbon steel,electroless nickel plating,no,2221
 PETPS,P,yes,1018 carbon steel,electroless nickel plating,yes,2221
 SETP,P,no,304 stainless steel,none,no,2221
 SETPS,P,yes,304 stainless steel,none,no,2221

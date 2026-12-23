@@ -14,7 +14,8 @@ catalog 2019 US (drawings, type table, size tables, notes). Every data row in `d
 | `PETP`, `SETP`, and only with flats `NETPS`, `ETKPS` | stud N, G long | 2221 |
 
 `N` types are 1018 carbon steel, `ETK` black oxide, `PET` electroless nickel plated, `SET` 304 stainless steel. D is 5 to 50; D 35, 40
-and 50 are offered only for the types starting with N, E or P.
+and 50 are offered only for the five-letter types starting with N, E or P (NETHS, ETKHS, PETHS,
+NETLS, ETKLS, PETLS, NETPS, ETKPS, PETPS), as the note under each table says.
 
 Refused with the reason, in the same words from SolidCraft and the checker: a value outside its printed range or step, a thread not
 listed for the D, `L < N x 3 + 2` and `W - N < 2` with `L - SC <= N x 3` (p.2220 types, as printed under that table), `SC > L - l1`,
