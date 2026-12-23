@@ -103,20 +103,26 @@ def holes(part):
     return []
 
 
+# Sizes the page does not print, scaled from its drawing (data/scaled.csv): the rows that rest on one say so.
+SCALED_IN = {"BCHT": " (body length scaled)", "BCHH": " (flange thickness scaled)",
+             "BCHY": " (flange width, flange thickness and hole diameter scaled)"}
+
+
 def roller(rows, part, bodies, faces, edges, threads, src):
+    mark = SCALED_IN.get(part.part_type, "")
     low, high = seat_range(part)
     half_y, half_z = half_widths(part)
     half = part.d / 2
     box(rows, "ball d, top at the printed height", bodies.get("Ball"), (part.top - part.d, -half, -half), (part.top, half, half), src)
-    box(rows, "body and its stud or dome", bodies.get("Roller"), (low, -half_y, -half_z), (high, half_y, half_z), src)
+    box(rows, "body and its stud or dome" + mark, bodies.get("Roller"), (low, -half_y, -half_z), (high, half_y, half_z), src)
     body, sharp = edges.get("Roller", []), faces.get("Roller", [])
     for what, diameter, at in circles(part):
-        rows.true(f"{what} {diameter:g}", levels(body, 0, (0, 0), diameter / 2) == level(*at), src)
+        rows.true(f"{what} {diameter:g}{mark}", levels(body, 0, (0, 0), diameter / 2) == level(*at), src)
     rows.true("the opening the ball stands out of", levels(body, 0, (0, 0), opening(part)) == level(high), src,
               "the circle of the ball in the lip face")
     wanted = holes(part)
     for y, diameter, far in wanted:
-        rows.true(f"mounting hole at y {'+' if y > 0 else '-'}{abs(y):g}",
+        rows.true(f"mounting hole at y {'+' if y > 0 else '-'}{abs(y):g}{mark}",
                   levels(body, 0, (y, 0), diameter / 2) == level(0, far), src)
     stud = part.design == "stud-roller"
     rows.eq("threads", 1 if stud else 0, len(threads), src)
