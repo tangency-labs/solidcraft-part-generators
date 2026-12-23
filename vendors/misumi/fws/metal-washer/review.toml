@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "267df79deae40b5e85e14b02d446c6ff54cee5a5"
+sources_hash = "sha256:c5b41e29803d0dd74c148e17ebb69c696cdde2bfd408a3882c4f339ae260948c"
+method = "Second agent read the rendered 2019 US pp.2310-2311 spread (2310_001 edition) before the writer's notes, then compared every table, footnote and alteration condition."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "22 types, materials, finishes, D tops and least T as printed; the added FWSAA appears in the ** footnote as FWASSA, a misprint"
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "D bands, steps and T ranges on both pages"
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "V 0, 2.0, 2.6, 3.0 to 90.0 in 0.5 steps"
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "p.2310 prints the D/V conditions for the standard grade only; removed from the precision grade"
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "KC b, t and D-V by V; V at least 8, not for D 61-100"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "VKC, DKC, HKC D-V by D"
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "alteration limits as printed (T-CC, T-2WCC at least 5 is the remaining thickness); no upper limit is printed for WVE, and only CC/WCC with CV/WCV and WVE with VKC are forbidden"
