@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "button-cover-screw"
+id = "cbbt-button-cover-screw"
 name = "MISUMI CBBT and FCBBS button head cover screws"
 license = "CC0-1.0"
 model = "button-cover-screw.sc"

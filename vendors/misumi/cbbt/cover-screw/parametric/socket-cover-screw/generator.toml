@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "socket-cover-screw"
+id = "cbbt-socket-cover-screw"
 name = "MISUMI FGUTM, FGUTS, GUTBG and GUTBT socket head cover screws"
 license = "CC0-1.0"
 model = "socket-cover-screw.sc"

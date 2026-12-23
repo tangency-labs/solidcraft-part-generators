@@ -6,7 +6,9 @@ from pathlib import Path
 import random
 import re
 import sys
+import tomllib
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -120,8 +122,8 @@ def screw(code, mirror=False, **changes):
         top, depth, half = -values['head_h'], values['socket_depth'], values['socket_af'] / 2
         for i in range(6):
             n = [0, math.cos(i * math.pi / 3), math.sin(i * math.pi / 3)]
-            faces.append({'plane_normal': n, 'centroid': [sign * (top + depth / 2), half * n[1], half * n[2]]})
-        faces.append({'plane_normal': [-1, 0, 0], 'centroid': [sign * (top + depth), 0, 0]})
+            faces.append({'surface_type': 'plane', 'plane_normal': n, 'centroid': [sign * (top + depth / 2), half * n[1], half * n[2]]})
+        faces.append({'surface_type': 'plane', 'plane_normal': [-1, 0, 0], 'centroid': [sign * (top + depth), 0, 0]})
     return {'bodies': [body]}, faces, edges
 
 
@@ -291,6 +293,19 @@ class Shape(unittest.TestCase):
         self.assertIn('the head narrows to its top face', failed('CBBT5-20', dome_top_d=9.5 - 1e-3))
 
 
+    def test_only_plane_faces_count_as_flats(self):
+        measure, faces, edges = screw('GUTBT8-10-20')
+        curved = [dict(f, surface_type='cone') if 'plane_normal' in f else f for f in faces]
+        rows = checker.evaluate(GEN.parse('GUTBT8-10-20'), measure, curved, edges).rows
+        self.assertIn('hex socket flats', {r[1] for r in rows if not r[0]})
+
+    def test_scaled_values_are_listed_as_never_checked(self):
+        depth, top = 'depth of the hexagon to its flat floor', 'diameter of the flat top of the button head'
+        for code, want in zip(SAMPLES, ({top}, {top}, {depth}, set(), {depth}, set())):
+            rows = checker.evaluate(GEN.parse(code), *screw(code)).rows
+            self.assertEqual({r[1] for r in rows if r[0] == checker.GAP and r[1] in (depth, top)}, want, code)
+
+
 class Codes(unittest.TestCase):
     def same(self, code):
         got = python(code)
@@ -355,6 +370,23 @@ class Codes(unittest.TestCase):
 
 
 class Package(unittest.TestCase):
+    def test_design_ids_carry_the_family(self):
+        for design in tables.DESIGNS:
+            data = tomllib.loads((GEN.dir / f'parametric/{design}/generator.toml').read_text())
+            self.assertEqual(data['id'], f'cbbt-{design}')
+
+    def test_the_check_asks_for_the_body_of_the_recipes(self):
+        for design in tables.DESIGNS:
+            names = {c['params']['body_name'] for c in recipe(design) if 'body_name' in c['params']}
+            self.assertEqual(names, {checker.BODY}, design)
+        asked = []
+        def measured(design, commands, out, name):
+            asked.extend(c['params']['body'] for c in commands if 'body' in c['params'])
+            raise StopIteration
+        with mock.patch.object(checker, 'run_measure', measured), self.assertRaises(StopIteration):
+            checker.check(GEN.parse('CBBT5-20'), 'part.sc', 'out')
+        self.assertEqual(asked, ['Screw', 'Screw'])
+
     def test_tables_follow_the_data(self):
         for design in READERS:
             for name, rows in tables.tables(design).items():

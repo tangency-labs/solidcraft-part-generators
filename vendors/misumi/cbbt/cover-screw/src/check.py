@@ -11,6 +11,7 @@ import math
 from runtime.check import GAP, Rows, hole_cylinders, run_measure, uniq
 
 TOL = .005
+BODY = "Screw"                      # the body_name of the three recipes; the inserted body keeps it
 
 
 def rings(edges):
@@ -67,7 +68,8 @@ def shank(rows, part, circles, src):
 
 
 def socket(rows, part, faces, src):
-    walls = [f for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) < .01]
+    flats = [f for f in faces if f.get("surface_type") == "plane" and f.get("plane_normal") and f.get("centroid")]
+    walls = [f for f in flats if abs(f["plane_normal"][0]) < .01]
     if not part.B:
         rows.eq("no hex socket", 0, len(walls), src, "none drawn on FRNCS")
         return
@@ -77,7 +79,7 @@ def socket(rows, part, faces, src):
         rows.num(f"B across flats {i}", part.B, 2 * abs(n[1] * c[1] + n[2] * c[2]), TOL, src)
     # The centroid of a flat lies half way down the socket, so the floor is as far behind it as the head's top face is in front.
     depths = uniq([2 * (f["centroid"][0] + part.E) for f in walls])
-    planes = [f["centroid"][0] for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) > .999]
+    planes = [f["centroid"][0] for f in flats if abs(f["plane_normal"][0]) > .999]
     depth = depths[0] if len(depths) == 1 and depths[0] > TOL and any(abs(x + part.E - depths[0]) <= TOL for x in planes) else None
     rows.true("hex socket opens at the head's top face and has a flat floor", depth is not None, src, "in the head, not at the tip")
     if part.C_min:
@@ -119,6 +121,10 @@ def evaluate(part, measurement, faces, edges):
     socket(rows, part, faces, src)
     rows.rows.append((GAP, "thread helix, end chamfer, cone under the hexagon, knurl, head curve and edge chamfer", "not printed", "-", "", src,
                       "drawn without a number; never checked"))
+    if part.family in ("FGUT", "GUTBG"):
+        rows.rows.append((GAP, "depth of the hexagon to its flat floor", "not printed", "-", "", src, "scaled from the drawing; never checked"))
+    if part.C_min:
+        rows.rows.append((GAP, "diameter of the flat top of the button head", "not printed", "-", "", src, "scaled from the drawing; never checked"))
     return rows
 
 
@@ -129,6 +135,6 @@ def _reply(result, key):
 
 def check(part, design, out):
     result = run_measure(design, [{"command": "inspect.measure", "params": {}},
-                                  {"command": "model.faces", "params": {"body": part.code}},
-                                  {"command": "model.edges", "params": {"body": part.code}}], out, "cover-screw")
+                                  {"command": "model.faces", "params": {"body": BODY}},
+                                  {"command": "model.edges", "params": {"body": BODY}}], out, "cover-screw")
     return evaluate(part, result[0], _reply(result[1], "faces"), _reply(result[2], "edges"))

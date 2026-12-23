@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "knurled-cover-screw"
+id = "cbbt-knurled-cover-screw"
 name = "MISUMI FRNCS knurled cover screws"
 license = "CC0-1.0"
 model = "knurled-cover-screw.sc"
