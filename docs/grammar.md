@@ -799,3 +799,15 @@ Refused: any D, Y, F or L the page does not print (the refusal names the printed
 
 Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
 no b or t).
+
+## misumi.pbt.pillow-block
+
+`{type}{D}`, for example `PBR15`, `HBT15`, `PDR15` or `PDRCP12`. Source: MISUMI FA catalog 2019 US, pp.1050 and 1051.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | pillow blocks PBT, PBR, PBRS, PBRSX; diamond flanges HBT, HBR, HBRS, HBRSX; cast iron pillow blocks PDR, PDB, PDRCP | pp.1050, 1051 |
+| D | PBT, PBR, PBRS, HBT and HBRS: 10, 12, 15, 17, 20, 25, 30; HBR: also 8; PBRSX and HBRSX: 10 to 25; PDRCP: 12 to 30; PDR and PDB: 12 to 50 | size tables |
+
+Refused: any D the page does not print for the type (the refusal names the type that has it, or the printed list), and any suffix, because
+no alteration is printed. The flanged and take-up units of pp.1052 and 1053 are `misumi.hdh.bearing-unit`.

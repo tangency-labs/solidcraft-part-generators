@@ -1,0 +1,99 @@
+# Every printed size of every type.
+PBT10
+PBT12
+PBT15
+PBT17
+PBT20
+PBT25
+PBT30
+PBR10
+PBR12
+PBR15
+PBR17
+PBR20
+PBR25
+PBR30
+PBRS10
+PBRS12
+PBRS15
+PBRS17
+PBRS20
+PBRS25
+PBRS30
+PBRSX10
+PBRSX12
+PBRSX15
+PBRSX17
+PBRSX20
+PBRSX25
+HBT10
+HBT12
+HBT15
+HBT17
+HBT20
+HBT25
+HBT30
+HBR8
+HBR10
+HBR12
+HBR15
+HBR17
+HBR20
+HBR25
+HBR30
+HBRS10
+HBRS12
+HBRS15
+HBRS17
+HBRS20
+HBRS25
+HBRS30
+HBRSX10
+HBRSX12
+HBRSX15
+HBRSX17
+HBRSX20
+HBRSX25
+PDR12
+PDR15
+PDR17
+PDR20
+PDR25
+PDR30
+PDR35
+PDR40
+PDR45
+PDR50
+PDRCP12
+PDRCP15
+PDRCP17
+PDRCP20
+PDRCP25
+PDRCP30
+PDB12
+PDB15
+PDB17
+PDB20
+PDB25
+PDB30
+PDB35
+PDB40
+PDB45
+PDB50
+
+# Refused: sizes and suffixes the page does not print.
+!PBT8  # PBT8: D 8 is not a listed size of PBT (2019 US catalog p.1050); listed: 10, 12, 15, 17, 20, 25, 30; did you mean PBT10?
+!PBRSX30  # PBRSX30: D 30 is not printed for PBRSX (2019 US catalog p.1050); did you mean PBRS30?
+!HBT8  # HBT8: D 8 is not printed for HBT (2019 US catalog p.1050); did you mean HBR8?
+!HBRS8  # HBRS8: D 8 is not printed for HBRS (2019 US catalog p.1050); did you mean HBR8?
+!HBRSX8  # HBRSX8: D 8 is not printed for HBRSX (2019 US catalog p.1050); did you mean HBR8?
+!HBRSX30  # HBRSX30: D 30 is not printed for HBRSX (2019 US catalog p.1050); did you mean HBRS30?
+!PBR22  # PBR22: D 22 is not a listed size of PBR (2019 US catalog p.1050); listed: 10, 12, 15, 17, 20, 25, 30; did you mean PBR20 or PBR25?
+!PBR015  # PBR015: D 015 is not a listed size of PBR (2019 US catalog p.1050); listed: 10, 12, 15, 17, 20, 25, 30; did you mean PBR15?
+!HBT35  # HBT35: D 35 is not a listed size of HBT (2019 US catalog p.1050); listed: 10, 12, 15, 17, 20, 25, 30; did you mean HBT30?
+!PDR10  # PDR10: D 10 is not a listed size of PDR (2019 US catalog p.1051); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean PDR12?
+!PDB55  # PDB55: D 55 is not a listed size of PDB (2019 US catalog p.1051); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean PDB50?
+!PDRCP35  # PDRCP35: D 35 is not printed for PDRCP (2019 US catalog p.1051); did you mean PDR35?
+!PDRCP50  # PDRCP50: D 50 is not printed for PDRCP (2019 US catalog p.1051); did you mean PDR50?
+!PBR15-LTP  # PBR15-LTP: no alteration or suffix is printed for PBR (2019 US catalog p.1050); did you mean PBR15?
+!PDR15X  # PDR15X: no alteration or suffix is printed for PDR (2019 US catalog p.1051); did you mean PDR15?

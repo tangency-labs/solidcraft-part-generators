@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "pbt-tapped"
+name = "MISUMI PDB cast iron pillow blocks with tapped base holes"
+license = "CC0-1.0"
+model = "pbt-tapped.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["PDB"] }
+d_code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._\\-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[rows."PDB12"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDB15"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDB17"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDB20"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDB25"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDB30"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDB35"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDB40"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDB45"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDB50"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
