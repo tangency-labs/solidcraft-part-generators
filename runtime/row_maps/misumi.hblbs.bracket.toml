@@ -44,17 +44,3 @@ nut_chamfer = "scaled.nut_chamfer"
 tap_drill = "3.3"
 nut_a = "12"
 nut_b = "24"
-
-[[rows]]
-designs = ["hblbs-pivot"]
-data = "pivot.csv"
-same = true
-[rows.join.scaled]
-data = "pivot-scaled.csv"
-key = "{key}"
-[rows.values]
-sink_d = "scaled.sink_d"
-pivot_hole_d = "scaled.pivot_hole_d"
-wall = "scaled.wall"
-tap_drill = "3.3"
-channel_w = "8.7"
