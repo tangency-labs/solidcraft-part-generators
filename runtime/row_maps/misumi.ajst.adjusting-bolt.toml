@@ -1,0 +1,112 @@
+# One configuration row per size and thread (coarse, or "-fine") of each table on pp.1710 and 1711. d and T are drawn at the middle of their
+# printed limits: d -0.1/-0.2 and T +0.1/+0.2. The shoulder diameter comes from data/shoulder.csv (scaled from the drawing).
+
+[[rows]]
+designs = ["ajst-hex-head"]
+match = "AJST-(?P<m>\\d+)(?P<kind>(?:-fine)?)"
+data = "ajst.csv"
+key = "{key}"
+find = "{m}"
+[rows.values]
+thread_d = "key"
+thread_size = 'join("", "M", replace(replace(fine, " ", ""), ".0", "")) if kind == "-fine" else join("", "M", text(key))'
+collar_d = "D"
+collar_l = "B"
+neck_d = "d - 0.15"
+neck_l = "T + 0.15"
+head_af = "E"
+head_l = "C"
+[rows.unchecked]
+"socket_*" = "the socket is switched off in this row: the page draws none, and the values are the defaults"
+
+[[rows]]
+designs = ["ajst-hex-head"]
+match = "AJSTC-(?P<m>\\d+)(?P<kind>(?:-fine)?)"
+data = "ajstc.csv"
+key = "{key}"
+find = "{m}"
+[rows.values]
+thread_d = "key"
+thread_size = 'join("", "M", replace(replace(fine, " ", ""), ".0", "")) if kind == "-fine" else join("", "M", text(key))'
+collar_d = "D"
+collar_l = "B"
+neck_d = "d - 0.15"
+neck_l = "T + 0.15"
+head_af = "E"
+head_l = "C"
+[rows.unchecked]
+"socket_*" = "the socket is switched off in this row: the page draws none, and the values are the defaults"
+
+[[rows]]
+designs = ["ajst-hex-head"]
+match = "AJSTR-(?P<m>\\d+)"
+data = "ajstr.csv"
+key = "{key}"
+find = "{m}"
+[rows.values]
+thread_d = "key"
+thread_size = 'join("", "M", text(key))'
+collar_d = "D"
+collar_l = "B"
+neck_d = "d - 0.15"
+neck_l = "T + 0.15"
+head_af = "E"
+head_l = "C"
+socket_af = "E1"
+socket_l = "l"
+
+[[rows]]
+designs = ["ajst-knob"]
+match = "AJKTN-(?P<m>\\d+)(?P<kind>(?:-fine)?)"
+data = "ajktn.csv"
+key = "{key}"
+find = "{m}"
+[rows.join.shoulder]
+data = "shoulder.csv"
+key = "{key}"
+find = "AJKTN-{m}"
+[rows.join.drawing]
+data = "drawing.csv"
+key = "{key}"
+find = "shoulder_AJKTN"
+[rows.values]
+thread_d = "key"
+thread_size = 'join("", "M", replace(replace(fine, " ", ""), ".0", "")) if kind == "-fine" else join("", "M", text(key))'
+collar_d = "D"
+collar_l = "B"
+neck_d = "d - 0.15"
+neck_l = "T + 0.15"
+shoulder_d = "shoulder.shoulder_d"
+shoulder_l = "drawing.value"
+head_d = "F"
+head_l = "A"
+socket_af = "E2"
+socket_l = "l"
+
+[[rows]]
+designs = ["ajst-knob"]
+match = "AJSTK-(?P<m>\\d+)"
+data = "ajstk.csv"
+key = "{key}"
+find = "{m}"
+[rows.join.shoulder]
+data = "shoulder.csv"
+key = "{key}"
+find = "AJSTK-{m}"
+[rows.join.drawing]
+data = "drawing.csv"
+key = "{key}"
+find = "shoulder_AJSTK"
+[rows.values]
+thread_d = "key"
+thread_size = 'join("", "M", text(key))'
+collar_d = "D"
+collar_l = "B"
+neck_d = "d - 0.15"
+neck_l = "T + 0.15"
+shoulder_d = "shoulder.shoulder_d"
+shoulder_l = "drawing.value"
+head_d = "F"
+head_l = "A"
+[rows.unchecked]
+"socket_*" = "the socket is switched off in this row: the page draws none, and the values are the defaults"

@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "0ac6b717e0673818185e8fb584ba10bf58a0dcd816d8166690f7be25683ce848"
+catalogue = "MISUMI FA catalog 2019 US: Adjusting Bolts, T Dimension Compact / Hex Socket Head / Hex Socket Knurled Knobs / Knurled Knobs Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1710.pdf"
+pages = "1710 (left page of the PDF) and 1711 (right page)"
+
+[[dimension]]
+id = 1
+item = "AJST, AJSTM, AJSTS, AJSTF, AJSTMF, AJSTFS: M 3 to 16, L range, d, T, fine and coarse pitch, B, D, C, E and the offered types per size"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1710 upper table"
+status = "published"
+note = "data/ajst.csv; T, B and C are merged over several rows, read by the painted cell lines. A dash is an empty cell or a type left out of offered."
+
+[[dimension]]
+id = 2
+item = "AJSTC, AJSTCM, AJSTCS, AJSTCF, AJSTCMF, AJSTCFS: M 4 to 8, L range, d, T, fine and coarse pitch, B, D, C, E"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1710 lower table"
+status = "published"
+note = "data/ajstc.csv; T is 5 mm for M5, M6 and M8. The table has no availability dots; all six types are named beside its four sizes."
+
+[[dimension]]
+id = 3
+item = "AJSTR, AJSTMR, AJSTSR: M 4 to 8, L range, d, T, coarse pitch, B, D, C, E, hex socket E1 and its depth"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1711 upper table"
+status = "published"
+note = "data/ajstr.csv; the outer hexagon E and the socket E1 are different sizes, as the page notes. No availability dots; all three types are named beside the four sizes."
+
+[[dimension]]
+id = 4
+item = "AJKTN, AJKTNM, AJKTNS, AJKTNF, AJKTNMF: M 3 to 16, L range, d, T, fine and coarse pitch, B, D, A, F, hex socket E2 and its depth, and the offered types per size"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1711 middle table"
+status = "published"
+note = "data/ajktn.csv; most cells are merged over several rows, read by the painted cell lines."
+
+[[dimension]]
+id = 5
+item = "AJSTK, AJSTKM, AJSTKS: M 3 to 8, L range, d, T, B, D, A, F"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1711 lower table"
+status = "published"
+note = "data/ajstk.csv; the page prints coarse thread and no pitch for these types."
+
+[[dimension]]
+id = 6
+item = "Types, materials, threads and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1710 and 1711, the table beside each drawing"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 7
+item = "Limits D +0.2/0, d -0.1/-0.2, T +0.2/+0.1; C1 on the thread tip and on the outer rim of the knobs; the shoulder of 1 mm (AJKTN) and 5 mm (AJSTK)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1710 and 1711, the five drawings"
+status = "labelled"
+note = "data/drawing.csv; the nominal d and T lie outside their limits, so the middle of the limits is drawn."
+
+[[dimension]]
+id = 8
+item = "Diameter of the shoulder between the neck and the knob, by size (AJKTN 3.9 to 18.2 mm, AJSTK 3.9 to 10.8 mm)"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1711 middle and lower drawing"
+status = "derived"
+note = "Measured from the drawing; not a printed dimension. data/figure.csv holds the drawn diameters in points, data/shoulder.csv the result: the smallest of the printed M, D, d and F, each times its drawn ratio to the shoulder, rounded down to 0.1 mm. A result that is not wider than the neck is left out, because T ends at the shoulder: this is AJSTK8 against F. Never checked."
