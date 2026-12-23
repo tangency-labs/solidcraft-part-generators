@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+screw_angle,90,degrees between the two set screws of a casing: one up and one toward the viewer of the side view (drawn on the center lines without a number),S1,1120,approximate
+one_screw_max,4,a casing whose bore is this or less has one set screw location,S1,1120,published
+teeth,8,teeth of the sleeve as the end view draws them (not printed),S1,1120,approximate

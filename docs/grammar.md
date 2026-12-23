@@ -48,6 +48,19 @@ A refused MGW code names the rule and the code to order. The `caps` option cover
 Refused: 2GT and 3GT (S2M and S3M are not interchangeable with them), P2M to P8M codes (the S_M code is named, since the page says
 S_M fittings can be used with P_M belts) and any belt type or width not listed.
 
+## misumi.cpf.set-screw-coupling
+
+`CPF<D>-<d1>-<d2>` for a sleeved set screw coupling, for example `CPF20-10-10` or `CPF25-LDC7.6-RDC9.1`. Source: MISUMI FA catalog 2019 US, p.1120.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D | 16, 20, 25, 32 | p.1120 size table |
+| d1, d2 | a bore the size table lists for D, written as printed, or `LDC<size>` / `RDC<size>` in 0.1 mm steps inside the printed range; d1 at most d2 | p.1120 size table and Alterations |
+
+Refused: an unlisted D or bore (naming the printed list and, inside the range, the `LDC` or `RDC` spelling), d1 larger than d2 (with the
+swapped code), `LDC` in the second place or `RDC` in the first, and the jaw and spider couplings `CPJLW` as not modeled. A missing hyphen is
+answered with the code.
+
 ## misumi.gbn.belt-2gt
 
 `GBN{L}-2GT-{W}`, for example `GBN188-2GT-60`. Source: MISUMI FA catalog 2019 US, p.1430 (High Torque Timing Belts, 2GT type).
