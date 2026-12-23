@@ -1,0 +1,5 @@
+key,table,discs,family,length,source,page,status
+CPDW,wt,2,W,L_w,S1,1096,published
+CPDT,wt,1,W,L_t,S1,1096,published
+CPDD,ds,2,S,L_d,S1,1096,published
+CPDS,ds,1,S,L_s,S1,1096,published

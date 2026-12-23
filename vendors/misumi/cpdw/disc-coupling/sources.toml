@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "c25a57158f018bb1db751e2f63aeff6e1e6fd7b9ce905c258b1fcba95d415fb2"
+catalogue = "MISUMI FA catalog 2019 US: Couplings, Disc Clamping / Standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1096_001.pdf"
+pages = "1096"
+
+[[dimension]]
+id = 1
+item = "Sizes by D: bores, L, l, l1, d3, D1, F, G, A and M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1096 size tables"
+status = "published"
+note = "data/wt.csv (CPDW, CPDT) and data/ds.csv (CPDD, CPDS). The torque column is kept and not modeled."
+
+[[dimension]]
+id = 2
+item = "CPDW and CPDT: l is the whole hub, F runs from the outer end face to the clamp screw axis, G from the shaft axis to the screw axis; d3 is the spacer bore"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1096 CPDW, CPDT views"
+status = "labelled"
+note = "d3 extension lines end at the hidden lines of the spacer between the two disc packs."
+
+[[dimension]]
+id = 3
+item = "CPDD and CPDS: l is the neck from the outer end to the flange, l1 runs to the inner face of the flange, D1 is the neck, D the flange; A is the screw axis from the shaft axis"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1096 CPDD, CPDS views"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 4
+item = "Screws and turning of the hubs: CPDW and CPDT two screws per hub with their heads on opposite sides, CPDD and CPDS one; the right hub of a single disc type is turned 90 degrees to the left one"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1096 side and end views"
+status = "labelled"
+note = "Which side of the slit a head is on is taken from the side and end views; no dimension fixes it."
+
+[[dimension]]
+id = 5
+item = "LDC and RDC bore ranges per D, 0.1 mm steps"
+value = "data/ldc.csv"
+source = ["S1"]
+source_text = "alteration table"
+page = "1096 Part Number Alterations"
+status = "published"
+note = "LDC is the left shaft (d1), RDC the right (d2)."
+
+[[dimension]]
+id = 6
+item = "Thread of the clamp screws: ISO coarse pitch and tap drill"
+value = "M2x0.4, M2.5x0.45, M3x0.5, M4x0.7, M5x0.8, M6x1"
+source = ["S1"]
+source_text = "M column"
+page = "1096"
+status = "approximate"
+note = "The page prints M only; pitch and tap drill (nominal less pitch) are ISO coarse."
+
+[[dimension]]
+id = 7
+item = "Slit, screw head bore and seat, clearance hole, thread length, disc pack and spacer thickness, disc bores but CPDW's d3"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "1096"
+status = "approximate"
+note = "Appearance, chosen in the recipe; never checked. Pins and washers are left out."
