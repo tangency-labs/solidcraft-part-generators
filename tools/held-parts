@@ -10,7 +10,7 @@ design and updates the links. Every body must keep its name, volume, center of m
 
 FILE names the corrections that saved parts get as well (docs/designs.md, "Shape revisions"), one per line: CODE, a space, and the volume change
 in mm3; # starts a comment. Those codes are always checked: the volume must change by exactly that and nothing outside may move. A code whose
-part changes and that is not in FILE fails. Needs solidcraft-cli (SC_CLI) except with --list.
+part changes and that is not in FILE fails. A design released for a newer SolidCraft than the one in use is named and left out. Needs solidcraft-cli (SC_CLI) except with --list.
 """
 import argparse
 import io
@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 from importlib.machinery import SourceFileLoader
 from importlib.util import module_from_spec, spec_from_loader
 from pathlib import Path
@@ -57,6 +58,12 @@ def changed_designs(ref, old):
         if any(name.startswith(f"{design.as_posix()}/") for name in names):
             out.append(design)
     return out
+
+
+def newer_than(host, folder):
+    """The SolidCraft release a released design asks for, if `host` is older: nobody can have saved a part of it there."""
+    need = tomllib.loads((folder / "generator.toml").read_text()).get("min_solidcraft", "0")
+    return need if tuple(map(int, need.split("."))) > tuple(map(int, host.split("."))) else None
 
 
 def codes(old, generator):
@@ -160,8 +167,11 @@ def check(old, design, picked, corrected):
         model.build_design(pkg, force=True)
         for i, (code, (saved, before)) in enumerate(held.items()):
             after = work / f"{i}-now.sc"
-            rebuild.run([{"command": "component.update_links", "params": {}}], design=saved, save=after)
-            out[code] = verdict(before, rebuild.measure(after), corrected.get(code))
+            try:
+                rebuild.run([{"command": "component.update_links", "params": {}}], design=saved, save=after)
+                out[code] = verdict(before, rebuild.measure(after), corrected.get(code))
+            except SystemExit as error:          # a part that cannot be rebuilt is the worst change; the others still need their check
+                out[code] = [f"does not rebuild: {str(error)[:600]}"]
             print(("FAIL  " if out[code] else "ok    ") + code + (f"  corrected by {corrected[code]} mm3" if code in corrected else ""), flush=True)
             for text in out[code]:
                 print(f"        {text}", flush=True)
@@ -204,6 +214,12 @@ def main():
         failed, total, results, changed = [], 0, {}, {}
         for design in changed_designs(args.old_ref, old):
             changed.setdefault(design.parent.parent, set()).add(design.name)
+        host = model.sc.VER
+        for design, need in [(design, newer_than(host, old / design)) for design, _ in work]:
+            if need:
+                print(f"held-parts: {design} was released for SolidCraft {need} or newer: no saved parts on {host}", flush=True)
+                changed[design.parent.parent].discard(design.name)
+        work = [(design, picked) for design, picked in work if design.name in changed[design.parent.parent]]
         for design, picked in work:
             print(f"== {design}", flush=True)
             result = results[design] = check(old, design, picked, corrected)
