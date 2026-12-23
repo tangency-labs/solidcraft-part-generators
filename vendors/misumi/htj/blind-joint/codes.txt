@@ -1,0 +1,23 @@
+# Screw joints (screw bolt and joint plate), 2019 US p.2845
+HCJ5
+HCJ6
+HCJ8
+HCJ8-45
+HCJ8-60
+SHCJ6
+# Torx bits, p.2844
+HTJXL25
+HTJXL40
+# Refused
+!HTJ5  # no shank or thread diameter is printed
+!HTJ6  # no shank or thread diameter is printed
+!HTJ8  # no shank or thread diameter is printed
+!HTJ10  # not a listed No.
+!SHCJ5  # SHCJ is listed for No.6 only
+!SHCJ8  # SHCJ is listed for No.6 only
+!HCJ7  # not a listed No.
+!HCJ845  # the hyphen is missing
+!HCJ6-SET1  # no option is printed
+!HTJXL30  # not a listed bit
+!HTJXL6  # the bit is numbered by its drive
+!HTJXLT25  # the T is not part of the code
