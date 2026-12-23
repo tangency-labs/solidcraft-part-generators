@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog reviewer"
+author = "Ray"
+date = "2026-12-23"
+commit = "f20fec1946143c29769205562e614de78ca89260"
+sources_hash = "sha256:73450ddb769b65827fde220c65f2e8715e81b3b96ea01cd0223415876fac8d0b"
+method = "Page p.2274 rendered, enlarged and typed by a second AI reader before data/, the recipes, the README or the writer's notes were opened (sources.toml was opened first, to find the page, and its row notes were seen); then compared cell by cell, letter by letter and side by side with data/, both recipes, the checker and the README. Swapped parameters and mirrored parts run through the checker on the offline solids. No SolidCraft build or person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Arm table typed again from the enlarged page: all 8 rows of D, P list, D1, A, B, E, H, M, d, d1, Z, S, W, screws and limits agree. A, E and H run from the bore axis, P from the shoulder; screw and slit are on the side away from the arm; counterbore at the top face, thread M below the slit."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Bar table and Included Screws table: all 8 rows agree, with M, d, d1 and Z of D 10 and 12 read by eye (M5, 5.5, 9.5, 5.5 bar; M4, 4.5, 7.5, 4 arm). E, G, H and J run from the bore axis, L from the back face of the head. D 12 H7 is +0.015/0 here and +0.018/0 in the arm table; each type keeps its own table's limits, neither is modeled."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Slit 2 and C1 are drawing labels; C sits on the four edges of the front face in both views, C1 at the free end."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Materials, treatments, screw footnote (bar types), SLKA up to D 30 and the dashes of BCLA at D 6, 15 and 16 agree."
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "The D8-25 figure was said to show D 20 with P 25; its drawn lengths fit D 25 with P 30 (B 30, E 21, A 18, H 16). D30, 35 shows D 30 with P 35, as recorded. The stroke lengths agree with ratios taken from an enlarged render; they were not measured a second time from the vectors."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The groove is drawn and not dimensioned; scaled, rounded down, named appearance and reported as a gap, never a pass."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.2409 rendered: 3x0.5, 4x0.7, 5x0.8, 6x1.0 coarse; the tap drills are the differences."

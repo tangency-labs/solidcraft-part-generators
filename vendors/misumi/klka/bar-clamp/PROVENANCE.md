@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -45,7 +45,7 @@ Data tables (every row cites a source id and page):
 - `data/threads.csv`: 4 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:35e17e185e0623b00d4165fc0460c556181adac00969f084a9af6ca09a236449` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:73450ddb769b65827fde220c65f2e8715e81b3b96ea01cd0223415876fac8d0b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -54,7 +54,7 @@ Sources hash: `sha256:35e17e185e0623b00d4165fc0460c556181adac00969f084a9af6ca09a
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 34.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-23 (6 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -77,7 +77,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.klka.bar-clamp",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:35e17e185e0623b00d4165fc0460c556181adac00969f084a9af6ca09a236449"
+  "sources_hash": "sha256:73450ddb769b65827fde220c65f2e8715e81b3b96ea01cd0223415876fac8d0b"
 }
 ```
 
