@@ -1,0 +1,94 @@
+format = "solidcraft-generator/2"
+id = "hblss6-flange-bracket"
+name = "MISUMI extruded brackets for 6 series extrusions"
+license = "CC0-1.0"
+model = "hblss6-flange-bracket.sc"
+
+[parameters]
+stem = { type = "choice", values = ["HBLTT6", "NBLTT6", "HBLTH6", "HBLTF6", "HBLTSW6", "HBLUT6", "HBLUF6", "HBLTTW6", "HBLTFW6", "HBLH6"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{stem}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{stem}{joined}'
+
+[rows."HBLTT6"]
+source = "S2"
+page = "2019 US p.2746"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLTT6-C"]
+source = "S2"
+page = "2019 US p.2746"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."NBLTT6"]
+source = "S2"
+page = "2019 US p.2746"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLTH6"]
+source = "S1"
+page = "2019 US p.2742"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLTF6"]
+source = "S1"
+page = "2019 US p.2742"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLTSW6"]
+source = "S1"
+page = "2019 US p.2743"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLUT6"]
+source = "S2"
+page = "2019 US p.2746"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLUF6"]
+source = "S2"
+page = "2019 US p.2746"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLUF6-C"]
+source = "S2"
+page = "2019 US p.2746"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLTTW6"]
+source = "S2"
+page = "2019 US p.2746"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLTTW6-C"]
+source = "S2"
+page = "2019 US p.2746"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLTFW6"]
+source = "S2"
+page = "2019 US p.2746"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"
+
+[rows."HBLTFW6-C"]
+source = "S2"
+page = "2019 US p.2746"
+status = "needs_review"
+note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"

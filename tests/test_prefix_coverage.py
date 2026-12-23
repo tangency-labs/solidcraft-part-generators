@@ -64,6 +64,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.hblts845.extruded-bracket':
         # The other brackets of the same spread are read only so that they reach their "does not make it" refusal.
         return prefixes - {row['stem'] for row in generator.module('catalogue').NOT_MADE.values()}
+    if generator.id == 'misumi.hblss6.bracket':
+        # Two names the pages print without a bracket, or not at all, are read only so that they reach their refusal, which names the right one.
+        return prefixes - set(generator.module('catalogue').NOT_OFFERED)
 
     if generator.id == 'misumi.cpf.set-screw-coupling':
         # The jaw and spider couplings of the facing page are read only so that they reach their "not modeled" refusal.

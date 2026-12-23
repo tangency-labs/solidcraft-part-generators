@@ -1,0 +1,63 @@
+id = "misumi.hblss6.bracket"
+name = "MISUMI brackets for 6 series extrusions: thin, one-slot, triangle and large (HBLSS6, HBLSD6, HBLST6, HBLTH6, HBLTF6, HBLTT6)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HBLTTW6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Thin bracket", "Extruded bracket", "Triangle bracket", "HBLSS6", "HBLSSB6", "HBLSD6", "HBLSDB6", "HBLSD6-50", "HBLST6", "HBLSP6", "HBLTH6", "HBLTF6", "HBLTSW6", "HBLDSW6", "HBLDSWT6", "NBLTT6", "HBLTT6", "HBLUT6", "HBLUF6", "HBLTTW6", "HBLTFW6"]
+keywords = ["bracket", "aluminum frame", "extrusion bracket", "corner bracket", "slot 8", "30 series", "3030"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "thin-bracket"
+generator  = "hblss6-thin-bracket"
+pattern    = '^(?:(?:HBLSS6|HBLSD6-50|HBLST6|HBLSP6)(?:-(?:SET|SST|SEU|SSU|SEP|SSP))?|HBLSD6(?:-(?:P|SET|SST|SEU|SSU|SEP|SSP))?|HBLS[SD]B6(?:-(?:SET|SEU|SEP))?)$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLSS6", "HBLSD6-50", "HBLSD6-P", "HBLSSB6-SEU", "HBLSP6-SET"]
+negative_examples = ["HBLSSB6-SST", "HBLST6-P", "HBLSD6-50-P", "HBLSD650"]
+
+[[declares.matches]]
+id         = "flange-bracket"
+generator  = "hblss6-flange-bracket"
+pattern    = '^(?:HBLTH6(?:-C)?|HBLTSW6|NBLTT6|(?:HBLTF6|HBLTT6|HBLUF6|HBLTTW6|HBLTFW6)(?:-(?:C|SET|SST|SEU|SSU|SEP|SSP|SEC))?|HBLUT6(?:-(?:SET|SST|SEU|SSU|SEP|SSP|SEC))?)$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLTH6", "HBLTF6-C", "HBLTT6-SEC", "HBLUT6-SET", "NBLTT6"]
+negative_examples = ["HBLTH6-SET", "HBLUT6-C", "NBLTT6-SET", "HBLTSW6-C"]
+
+[[declares.matches]]
+id         = "triangle-bracket"
+generator  = "hblss6-triangle-bracket"
+pattern    = '^HBLDSWT?6$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLDSW6", "HBLDSWT6"]
+negative_examples = ["HBLDSWT6-SET", "HBLDSWT8-45"]
+
+[inputs]
+type = { choices = ["HBLSS6", "HBLSSB6", "HBLSD6", "HBLSDB6", "HBLSD6-50", "HBLST6", "HBLSP6", "HBLTH6", "HBLTF6", "HBLTSW6", "HBLDSW6", "HBLDSWT6", "NBLTT6", "HBLTT6", "HBLUT6", "HBLUF6", "HBLTTW6", "HBLTFW6"] }
+
+[guarantee]
+not_guaranteed = [
+  "Screw boss outside diameter, cavity walls and the diagonal wall of HBLTH6, HBLTF6, HBLTSW6, NBLTT6, HBLTT6, HBLUT6, HBLUF6, HBLTTW6 and HBLTFW6 are not printed: scaled from the isometric figure with the largest scale among its printed lengths, rounded down (appearance, approximate).",
+  "The two slots in the diagonal of HBLUT6 and HBLUF6, the rib between them and their round ends are not dimensioned: scaled from the figure (appearance, approximate).",
+  "The figures show the screw boss open toward the diagonal; it is modeled closed. Small rounds that the figures show without a radius are left sharp.",
+  "HBLDSW6 and HBLDSWT6: the diagonal wall, the screw hole diameter and the diameter of the counterbore and access bore are not printed: scaled from the figures (appearance, approximate). On HBLDSW6 the rounds are scaled too; the page prints R1 and R6 for HBLDSWT6 only.",
+  "HBLSP6: the tabs are printed 0.9 mm high; their distance from the corner, length and width are scaled from the figures. The dents behind the tabs and the bend radius have no printed size and are left out.",
+  "HBLSP6: the catalog prints 33 g, but a bracket with the printed 3 mm thickness weighs about 20 g. The printed thickness is modeled.",
+  "HBLDSW6 and HBLDSWT6: the catalog prints 100 g and 110 g, but the printed 60 x 60 x 26 frame with 5 mm legs weighs about 60 g in aluminum. The printed lengths are modeled.",
+  "The leg thickness is printed once, at the foot; the upright is drawn with the same thickness.",
+  "Cover taps (C): M5 coarse thread, 15 mm deep, on HBLTT6, HBLUF6, HBLTTW6 and HBLTFW6; the pitch is not printed. For HBLTH6 and HBLTF6 the page prints no depth, so the taps are stated in the part properties and not drawn.",
+  "Screw and nut sets are accessories and are not part of the solid. Mass is a declared gap; material and surface treatment are stated as printed and never checked."
+]
