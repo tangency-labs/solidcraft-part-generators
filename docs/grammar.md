@@ -166,3 +166,18 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.geahb.spur-gear
+
+`{type}1.5-{teeth}-15-[{shape}-]{bore}`, for example `GEAB1.5-20-15-B-8` or `GEAKBG1.5-30-15-A-10N`. Source: MISUMI FA catalog 2019 US,
+pp.1480 and 1481 (Spur Gears, Pressure Angle 20 degrees, Module 1.5).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | GEAHB, GEAB, GEAKB with the endings B, BB, BG or S (GEAHB, GEAHBB, GEAHBG, GEAHS, GEAB ... GEAKS) | p.1480 |
+| teeth | 12-30, 32, 34-36, 38, 40, 42, 44-46, 48, 50, 52, 54-56, 58, 60, 62, 64-66, 68, 70, 72, 75, 80, 84, 85, 90, 95, 100, 120 | p.1481 |
+| shape | A, B or K as the number of teeth and the bore allow; without it K for 12 and 13, else B | p.1480 |
+| bore | straight: whole mm in the printed range, and 6.35; keyway: N sizes in the printed range, 10K with a tapped hole | p.1480 |
+
+Refused: tooth counts p.1481 does not list, stainless steel at 15, 32 and 80 teeth, keyway bores in shape K, bore 9N, any face width
+but 15.

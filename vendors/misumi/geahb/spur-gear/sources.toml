@@ -1,0 +1,126 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = computed from printed values; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public MISUMI catalog pages only; no CAD, logos or photos, nothing compared against MISUMI CAD, and no page image in the repository. The 2019 US catalog page is the source of the gears; its keyway page (P.1469) is not served, so the keyway table is taken from the MISUMI European catalog."
+
+[[source]]
+id = "S1"
+sha256 = "b5129a328d0cde2afd2775373650f68073465e7b75979d2a44b82b4d118f98a3"
+catalogue = "MISUMI FA catalog 2019 US: Spur Gears, Pressure Angle 20 degrees, Module 1.5"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1480.pdf"
+pages = "1480 (left page of the PDF) and 1481 (Available Types)"
+
+[[source]]
+id = "K1"
+sha256 = "4cdf8665312c28dd25294ca62d3fec79d6681aab32b469bf3169ee4ba99def39"
+catalogue = "MISUMI European catalog, Gears section (English): Gears Overview / Technical Data, Keyway Dimensions"
+url = "https://de.misumi-ec.com/files/images/products/docs/gears.pdf"
+pages = "1498 (right page of the first sheet of the PDF)"
+
+[[source]]
+id = "S2409"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "d reference, D tip and G root diameter, H hub diameter, L, l1, l2 and the M thread by number of teeth, 12 to 120"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1480 table"
+status = "published"
+note = "data/sizes.csv; H, L, l1, l2 and M are merged cells read by their ruled lines."
+
+[[dimension]]
+id = 2
+item = "Shaft bore P H7 ranges in 1 mm steps: straight bore and straight bore with tap; keyway and keyway with tap; 6.35 for straight bores; 9N and 10K footnotes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1480 table and footnotes"
+status = "published"
+note = "data/sizes.csv straight_min to keyway_max, data/drawing.csv bore_extra. 6.35 is accepted where the printed range starts at 6 mm."
+
+[[dimension]]
+id = 3
+item = "Numbers of teeth each type offers, and no 304 stainless steel at 15, 32 and 80 teeth"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1481 Available Types; 1480 footnote"
+status = "published"
+note = "data/sizes.csv listed, stainless. 17 counts of the p.1480 table have no row on p.1481 and are refused."
+
+[[dimension]]
+id = 4
+item = "Types, materials, surface treatments and set screw materials of GEAHB, GEAB, GEAKB and their BB, BG and S forms"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1480 Type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 5
+item = "Gear shapes by bore specification and number of teeth: A, B, K; shape when none is written: K for 12 and 13, B for 14 to 120"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1480 shape list, bore specification box, table and note"
+status = "published"
+note = "data/shapes.csv. The box prints Keyway + Tap (Shape B) and the list beside the table Shape B / Shape K: keyway bores in shape K are not offered."
+
+[[dimension]]
+id = 6
+item = "Module 1.5, pressure angle 20 degrees, face width B 15; drawing: B from the free end, L = B + l1, l2 from the hub end to the tapped hole axis"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1480 title, table and Gear Shape drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "Keyway width b (JS9) and depth t (+0.1/0, from the bore on the keyway center line) for 8N to 47N and 10K"
+value = ""
+source = ["K1"]
+source_text = "printed table"
+page = "1498 N: New JIS (B1301) Keyway Dimensions"
+status = "published"
+note = "data/keyways.csv; no 9 mm row. p.1480 prints the same 4 x 1.8 for 10K."
+
+[[dimension]]
+id = 8
+item = "Coarse pitch and tap drill of M4, M5 and M6"
+value = ""
+source = ["S2409"]
+source_text = "printed table"
+page = "2409 M x P (Coarse) table"
+status = "derived"
+note = "data/threads.csv; tap drill = nominal minus pitch."
+
+[[dimension]]
+id = 9
+item = "Tooth flank: involute of module 1.5 and 20 degrees, tooth thickness half the pitch on the reference circle"
+value = ""
+source = ["S1"]
+source_text = "derivation"
+page = "1480 module and pressure angle"
+status = "derived"
+note = "Computed, one three-point arc per flank, within 0.02 mm of the involute."
+
+[[dimension]]
+id = 10
+item = "Radial flank below the base circle, chamfers, root fillet, undercut and tooth run-out of shape K"
+value = ""
+source = []
+source_text = "drawing"
+page = "not printed as dimensions"
+status = "approximate"
+note = "Appearance only, never checked; chamfers, fillet, undercut and run-out are not modeled."

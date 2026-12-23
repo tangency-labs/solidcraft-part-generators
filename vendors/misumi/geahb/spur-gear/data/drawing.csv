@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+module,1.5,"module, mm",S1,1480,published
+pressure_angle,20,"pressure angle, degrees",S1,1480,published
+B,15,face width of the toothed zone,S1,1480,published
+bore_extra,6.35,extra straight bore,S1,1480,published
