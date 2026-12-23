@@ -31,7 +31,7 @@ The left face of the printed front view is x = 0, the back face y = 0 with the f
 
 ## Printed oddities, stated as printed
 
-- **Standard type mass:** the printed sizes give 14 to 16 % (D 8 to 16) and 43 to 52 % (D 20 to 30) less than the printed mass at 7.85 g/cm3.
+- **Standard type mass:** the printed mass is 14 to 16 % (D 8 to 16) and 43 to 52 % (D 20 to 30) more than the printed sizes give at 7.85 g/cm3.
   The same calculation agrees within 5 % for the other three types. The standard masses would agree within 2 % with T 12, 16, 20 and W 22, 32, 40,
   the slit type's columns. The page prints T 10, 10, 12 and W 20, 26, 30, and those are built. Check a real part before relying on the standard
   type's T and W.
