@@ -1,0 +1,59 @@
+id = "misumi.hblbs.bracket"
+name = "MISUMI blind and post-assembly brackets for HFS5 (HBLBS5 family)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HBLBS5"
+
+[entry]
+parse  = "brackets:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Blind bracket", "Post-assembly insertion bracket"]
+keywords = ["bracket", "blind bracket", "hidden bracket", "aluminum extrusion", "slot 6"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hblbs-blind"
+generator  = "hblbs-blind"
+pattern    = '^(?P<type>S?HBLBSL?5)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}" }
+examples          = ["HBLBS5", "SHBLBSL5"]
+negative_examples = ["HBLBS6", "HBLBS5-SET"]
+
+[[declares.matches]]
+id         = "hblbs-sheet"
+generator  = "hblbs-sheet"
+pattern    = '^(?P<type>HBLPBS5)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}" }
+examples          = ["HBLPBS5"]
+negative_examples = ["SHBLPBS5"]
+
+[[declares.matches]]
+id         = "hblbs-post"
+generator  = "hblbs-post"
+pattern    = '^(?P<type>HABLBS5)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}" }
+examples          = ["HABLBS5"]
+negative_examples = ["HABLBS6"]
+
+[inputs]
+part_type = { choices = ["HBLBS5", "SHBLBS5", "HBLBSL5", "SHBLBSL5", "HBLPBS5", "HABLBS5"] }
+
+[guarantee]
+not_guaranteed = [
+  "Blind brackets: the depth of the tongues (1.6 mm, 1.7 mm on the long type), the inner radius (2.1 mm, 0.7 mm on the long type), the length of the side flanges and the thickness of the long type (4.9 mm) are scaled from the drawings, not printed.",
+  "HBLPBS5: the two bend radii are scaled from the drawing.",
+  "HABLBS5: the slants of the steps, the lower width and chamfer of the nuts are scaled. The two nuts are laid out beside the body; their seat in the slot is not shown.",
+  "Threads are cosmetic on a 3.3 mm drill. Set screws are not modeled.",
+  "HBLTBA20 is refused: the page prints and draws no width for the opening above its threaded wall. HBLTBBN20 is refused: the two views of the page put its anti-spin boss on opposite sides.",
+  "Material, surface treatment, mass and allowable load are stated as printed or left out and are never checked."
+]

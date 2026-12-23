@@ -37,6 +37,9 @@ def drawn_prefixes(generator, prefixes):
         # Economy (E-, C-) and the pending US types are claimed only so that they reach an explicit
         # refusal; the reader rejects them as not modeled, so they have no valid example.
         return {p for p in prefixes if not p.startswith('C-')} - {'E'} - set(generator.module('bushing').UNMODELLED)
+    if generator.id == 'misumi.hblbs.bracket':
+        # HBLTBBN20 is read only so that it reaches its refusal: the two views of the page disagree about its boss.
+        return prefixes - {'HBLTBBN20'}
     if generator.id == 'misumi.hnt.nut':
         # Printed types whose nut or stopper is not drawn: claimed so that they reach their "not modeled" refusal.
         return {p for p in prefixes if not p.removeprefix('PACK').lstrip('-').startswith(('HNTTV', 'HNTTSN', 'SHNST', 'HNST5'))}

@@ -1,0 +1,20 @@
+# One code per line; !CODE must be refused.
+HBLBS5
+SHBLBS5
+HBLBSL5
+SHBLBSL5
+HBLPBS5
+HABLBS5
+!HBLBS5-SET  # no alteration is printed for the blind brackets
+!HBLBS6  # not on the page
+!SHBLPBS5  # no stainless sheet metal type is printed
+!HBLTBA20  # the page prints and draws no width for the opening above the threaded wall
+!HBLTBA20-SET1  # the page prints and draws no width for the opening above the threaded wall
+!HBLTBA20-SET2  # the page prints and draws no width for the opening above the threaded wall
+!HBLTBA20-SET  # the page prints and draws no width for the opening above the threaded wall
+!HBLTBA20-SET3  # the page prints and draws no width for the opening above the threaded wall
+!HBLTBA20SET1  # the page prints and draws no width for the opening above the threaded wall
+!HBLTBA20-SET4  # the page prints and draws no width for the opening above the threaded wall
+!HBLTBBN20  # the page's two views put the anti-spin boss on opposite sides
+!HBLTBBN20-SET  # the page's two views put the anti-spin boss on opposite sides
+!HBLTBBN20-SET3  # the page's two views put the anti-spin boss on opposite sides
