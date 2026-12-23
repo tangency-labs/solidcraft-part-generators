@@ -1,0 +1,19 @@
+key,shape,series,material,surface,accessories,source,page,status
+SHMTB,set-screw,standard,1045 carbon steel or equivalent,black oxide,1 hex socket set screw,S1,310,published
+SHMTBN,set-screw,wide,1045 carbon steel or equivalent,black oxide,1 hex socket set screw,S1,310,published
+SHMWB,slit,standard,1045 carbon steel or equivalent,black oxide,none printed,S1,310,published
+SHMPB,split,standard,1045 carbon steel or equivalent,black oxide,none printed,S1,311,published
+SHMPBK,split,dowel,1045 carbon steel or equivalent,black oxide,none printed,S1,311,published
+SHMPBN,split,wide,1045 carbon steel or equivalent,black oxide,none printed,S1,311,published
+SHMTM,set-screw,standard,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket set screw (stainless steel),S1,310,published
+SHMTMN,set-screw,wide,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket set screw (stainless steel),S1,310,published
+SHMWM,slit,standard,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,310,published
+SHMPM,split,standard,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,311,published
+SHMPMK,split,dowel,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,311,published
+SHMPMN,split,wide,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,311,published
+SHMTS,set-screw,standard,304 stainless steel,none printed,1 hex socket set screw (stainless steel),S1,310,published
+SHMTSN,set-screw,wide,304 stainless steel,none printed,1 hex socket set screw (stainless steel),S1,310,published
+SHMWS,slit,standard,304 stainless steel,none printed,none printed,S1,310,published
+SHMPS,split,standard,304 stainless steel,none printed,none printed,S1,311,published
+SHMPSK,split,dowel,304 stainless steel,none printed,none printed,S1,311,published
+SHMPSN,split,wide,304 stainless steel,none printed,none printed,S1,311,published

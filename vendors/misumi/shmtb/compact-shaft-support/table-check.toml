@@ -1,0 +1,217 @@
+# pp.310-311, the five tables. Most cells are merged over several rows and are read inside the painted cell lines.
+# "˜" is the script l (as this PDF encodes it) of the counterbore and dowel hole depths.
+
+[[table]]
+csv = "data/set-screw-sizes.csv"
+source = "S1"
+page = 310
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [40, 460, 540, 590]
+header_y = [568, 580]
+body_y = [460, 567]
+key_x = [100, 116]
+body_x = [285, 540]
+header_bands = { D = [570, 573], d = [573, 577] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "T", "L1", "d", "d1", "l", "M"]
+anchors = ["H"]
+row_filter = { D = ["6", "8", "10", "12", "15", "16", "20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+d = "d"
+d1 = "d1"
+l = "˜"
+M = "M"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M}"
+
+[[table]]
+csv = "data/set-screw-wide-sizes.csv"
+source = "S1"
+page = 310
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [40, 230, 540, 358]
+header_y = [343, 356]
+body_y = [230, 343]
+key_x = [135, 152]
+body_x = [300, 540]
+header_bands = { D = [345, 348], d = [348, 352] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "T", "L1", "d", "d1", "l", "M"]
+anchors = ["H"]
+row_filter = { D = ["8", "10", "12", "15", "16", "20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+d = "d"
+d1 = "d1"
+l = "˜"
+M = "M"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M}"
+
+[[table]]
+csv = "data/slit-sizes.csv"
+source = "S1"
+page = 310
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [40, 30, 540, 136]
+header_y = [123, 135]
+body_y = [30, 123]
+key_x = [135, 152]
+body_x = [300, 540]
+header_bands = { D = [123, 127], d = [127, 131] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "T", "L1", "d", "d1", "l", "C"]
+anchors = ["H"]
+row_filter = { D = ["6", "8", "10", "12", "15", "16", "20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+
+[[table]]
+csv = "data/split-sizes.csv"
+source = "S1"
+page = 311
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [615, 370, 965, 550]
+header_y = [536, 549]
+body_y = [370, 536]
+key_x = [670, 692]
+body_x = [803, 965]
+header_bands = { D = [537, 541], d = [541, 545] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "T", "L1", "d", "d1", "l", "Q", "P", "l1", "C"]
+anchors = ["H"]
+row_filter = { D = ["6", "8", "10", "12", "15", "16", "20", "25", "30", "35", "40"] }
+header_x = { l = [896, 910], l1 = [938, 944] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+d = "d"
+d1 = "d1"
+l = "˜"
+Q = "Q"
+P = "P"
+l1 = "1"
+C = "C"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+[table.rules.Q]
+empty_dash = "Š"
+[table.rules.l1]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/split-wide-sizes.csv"
+source = "S1"
+page = 311
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [615, 135, 1110, 308]
+header_y = [294, 307]
+body_y = [135, 294]
+key_x = [675, 695]
+body_x = [850, 1110]
+header_bands = { D = [295, 299], d = [299, 303] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "T", "L1", "d", "d1", "l", "C"]
+anchors = ["H"]
+row_filter = { D = ["8", "10", "12", "15", "16", "20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+
+[[unchecked]]
+csv = "data/set-screw-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/set-screw-sizes.csv"
+column = "heights"
+reason = "listed heights without a column header of their own; tests/test_misumi_shmtb.py holds a second typing"
+
+[[unchecked]]
+csv = "data/set-screw-wide-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/set-screw-wide-sizes.csv"
+column = "heights"
+reason = "listed heights without a column header of their own; tests/test_misumi_shmtb.py holds a second typing"
+
+[[unchecked]]
+csv = "data/slit-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/slit-sizes.csv"
+column = "heights"
+reason = "listed heights without a column header of their own; tests/test_misumi_shmtb.py holds a second typing"
+
+[[unchecked]]
+csv = "data/split-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/split-sizes.csv"
+column = "heights"
+reason = "listed heights without a column header of their own; tests/test_misumi_shmtb.py holds a second typing"
+
+[[unchecked]]
+csv = "data/split-sizes.csv"
+column = "heights_no_dowel"
+reason = "listed heights without a column header of their own; tests/test_misumi_shmtb.py holds a second typing"
+
+[[unchecked]]
+csv = "data/split-wide-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/split-wide-sizes.csv"
+column = "heights"
+reason = "listed heights without a column header of their own; tests/test_misumi_shmtb.py holds a second typing"
