@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "clamp"
+name = "MISUMI rigid clamping couplings (CPRC, CPRSC)"
+license = "CC0-1.0"
+model = "clamp.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CPR", "CPRS", "CPRC", "CPRSC"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 16; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 20; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 25; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"
+
+[rows."32"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 32; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 40; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 50; chamfer, slit width and groove scaled from the drawing; counterbores not modeled"

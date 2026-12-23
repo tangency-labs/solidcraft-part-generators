@@ -1,0 +1,42 @@
+format = "solidcraft-generator/2"
+id = "set-screw"
+name = "MISUMI rigid set screw couplings (CPR, CPRS)"
+license = "CC0-1.0"
+model = "set-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CPR", "CPRS", "CPRC", "CPRSC"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 16; chamfer scaled from the drawing"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 20; chamfer scaled from the drawing"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 25; chamfer scaled from the drawing"
+
+[rows."32"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 32; chamfer scaled from the drawing"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1125"
+status = "needs_review"
+note = "Printed row D 40; chamfer scaled from the drawing"

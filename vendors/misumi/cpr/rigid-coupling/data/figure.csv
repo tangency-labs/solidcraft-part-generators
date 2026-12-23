@@ -1,0 +1,13 @@
+key,value,meaning,source,page,status
+set_chamfer,2.13,CPR side view: horizontal leg of the end chamfer,S1,1125,approximate
+set_L,89.35,CPR side view: L as drawn,S1,1125,approximate
+set_F,23.1,CPR side view: F as drawn,S1,1125,approximate
+clamp_chamfer,2.83,CPRC side view: horizontal leg of the end chamfer,S1,1125,approximate
+clamp_L,63.73,CPRC side view: L as drawn,S1,1125,approximate
+clamp_F,14.87,CPRC side view: F as drawn,S1,1125,approximate
+clamp_t,4.25,CPRC side view: t as drawn,S1,1125,approximate
+clamp_D,63.73,CPRC side view: D as drawn,S1,1125,approximate
+clamp_A,19.15,CPRC end view: A as drawn,S1,1125,approximate
+clamp_d2,22.66,CPRC side view: d2 as drawn,S1,1125,approximate
+clamp_slit,4.24,CPRC: width of the lengthwise slit,S1,1125,approximate
+clamp_relief,15.58,CPRC end view: end of the groove opposite the slit from the shaft axis,S1,1125,approximate
