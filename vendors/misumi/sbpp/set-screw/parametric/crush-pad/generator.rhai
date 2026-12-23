@@ -1,4 +1,14 @@
 // Crush pads for set screws (SEPN, SEPNS, PACK-SEPN, PACK-SEPNS): MISUMI 2019 US catalog p.2410.
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
 fn listed(items, wanted) {
     let found = false;
     for item in items.to_string().split("|") {
@@ -21,7 +31,7 @@ fn row_of(typ, size) {                  // the data row: a pack holds the same p
 }
 // Why the page does not offer the code, or "" when it does. The checker gives the same words (src/catalogue.py).
 fn problem(typ, size) {
-    let sizes = table("types", typ, "sizes");
+    let sizes = cell("types", typ, "sizes");
     if listed(sizes, size) { return ""; }
     let text = typ + size + ": " + typ + " is not offered in M" + size;
     text += " (2019 US catalog p.2410); offered: " + spelled(sizes, "M");
@@ -43,11 +53,11 @@ fn resolve(fields) {
     let wrong = problem(typ, size);
     if wrong != "" { refuse("invalid", wrong); }
     let number = typ + size;
-    let desc = "MISUMI " + number + " " + table("types", typ, "name");
+    let desc = "MISUMI " + number + " " + cell("types", typ, "name");
     desc += " for M" + size + " set screws, 2019 US catalog p.2410. d at its printed upper limit (0/-0.3).";
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, size_code: size };
-    let props = #{ part_number: number, material: table("types", typ, "material"), package_quantity: table("types", typ, "package_qty"), description: desc };
+    let props = #{ part_number: number, material: cell("types", typ, "material"), package_quantity: cell("types", typ, "package_qty"), description: desc };
     #{ configuration: row_of(typ, size), parameters: params, properties: props }
 }
 

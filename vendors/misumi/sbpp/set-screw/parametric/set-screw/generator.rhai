@@ -1,4 +1,14 @@
 // Soft tip hex socket set screws: MISUMI 2019 US catalog p.2410, one row per thread size M; L leaves out the soft tip S.
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
 fn listed(items, wanted) {
     let found = false;
     for item in items.to_string().split("|") {
@@ -20,7 +30,7 @@ fn digits(text, longest) {
     true
 }
 fn lengths(typ, size) {                 // every L the page offers this type, as "a|b|c"
-    let items = table("set", "M" + size, "lengths").to_string();
+    let items = cell("set", "M" + size, "lengths");
     if table("types", typ, "paren").to_string() != "yes" { return items; }
     let more = table("set", "M" + size, "paren_lengths");
     if more == () { return items; }
@@ -35,7 +45,7 @@ fn parenthesized(size, length) {
 fn problem(typ, size, length) {
     let page = "(2019 US catalog p.2410)";
     let name = typ + size + "-" + length;
-    let sizes = table("types", typ, "sizes");
+    let sizes = cell("types", typ, "sizes");
     if !listed(sizes, size) {
         let text = name + ": " + typ + " is not offered in M" + size + " ";
         return text + page + "; offered: " + spelled(sizes, "M");
@@ -87,8 +97,8 @@ fn joined_code(typ, text) {             // no hyphen between M and L; always ref
     unread(typ + text);
 }
 fn description(number, typ) {
-    let text = "MISUMI " + number + " " + table("types", typ, "name");
-    text += ", 2019 US catalog p.2410. Pad: " + table("types", typ, "pad");
+    let text = "MISUMI " + number + " " + cell("types", typ, "name");
+    text += ", 2019 US catalog p.2410. Pad: " + cell("types", typ, "pad");
     text += ". L leaves out the tip; the thread is a plain cylinder at M, pitch not printed; the pad is one body with the screw.";
     text + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }
@@ -103,7 +113,7 @@ fn resolve(fields) {
     if wrong != "" { refuse("invalid", wrong); }
     let number = typ + size + "-" + length;
     let params = #{ part_type: typ, size_code: size, length_code: length, length: parse_float(length) };
-    let props = #{ part_number: number, material: table("types", typ, "material"), surface: table("types", typ, "surface"), pad_material: table("types", typ, "pad"), description: description(number, typ) };
+    let props = #{ part_number: number, material: cell("types", typ, "material"), surface: cell("types", typ, "surface"), pad_material: cell("types", typ, "pad"), description: description(number, typ) };
     #{ configuration: "M" + size, parameters: params, properties: props }
 }
 
