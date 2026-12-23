@@ -1008,3 +1008,20 @@ for example `NKMS6-MC`. Source: MISUMI FA catalog 2019 US, pp.3210 and 3211.
 
 Refused: any other size (the refusal names the printed list or range), HBKS (printed as a dash), KC and, on the types with set screw, SC (not modeled:
 the page does not fix the shape). A code that lacks one hyphen is answered with the codes it stands for: `HOK408` with `HOK40-8`.
+
+## misumi.ajst.adjusting-bolt
+
+`{type}{M}-{L}`, for example `AJST8-25`. Source: MISUMI FA catalog 2019 US, pp.1710 and 1711.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, hexagon head | coarse thread: AJST (black oxide), AJSTM (nickel plated), AJSTS (stainless steel); fine thread: AJSTF, AJSTMF, AJSTFS in the same order | p.1710 |
+| type, hexagon head and short neck | AJSTC, AJSTCM, AJSTCS; fine thread: AJSTCF, AJSTCMF, AJSTCFS | p.1710 |
+| type, hexagon head with hex socket | AJSTR, AJSTMR, AJSTSR, coarse thread only | p.1711 |
+| type, knurled knob with hex socket | AJKTN, AJKTNM, AJKTNS; fine thread: AJKTNF, AJKTNMF | p.1711 |
+| type, thin knurled knob | AJSTK, AJSTKM, AJSTKS, coarse thread only | p.1711 |
+| M | the sizes with a dot for the type, out of 3, 4, 5, 6, 8, 10, 12 and 16; AJSTC and AJSTR types 4 to 8, AJSTK types 3 to 8 | p.1710, p.1711 size tables |
+| L | 5 mm steps inside the range printed for the size, from 10 to 150 mm | p.1710, p.1711 size tables |
+
+Refused: a size with a dash for the type (the refusal names the codes that are offered), any other M (with the printed list), an L outside the
+range or between the steps. `AJST825` and `AJST-MF8-25` are answered with the code they stand for.

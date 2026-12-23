@@ -1,0 +1,9 @@
+key,family,head,thread,material,surface,page,sizes
+AJKTN,AJKTN,knurled knob with a hex socket,coarse,1045 carbon steel or equivalent,black oxide,1711,3|4|5|6|8|10|12|16
+AJKTNM,AJKTN,knurled knob with a hex socket,coarse,1045 carbon steel or equivalent,electroless nickel plating,1711,3|4|5|6|8|10|12|16
+AJKTNS,AJKTN,knurled knob with a hex socket,coarse,304 stainless steel,none printed,1711,4|5|6|8
+AJKTNF,AJKTN,knurled knob with a hex socket,fine,1045 carbon steel or equivalent,black oxide,1711,4|5|6|8|10|12
+AJKTNMF,AJKTN,knurled knob with a hex socket,fine,1045 carbon steel or equivalent,electroless nickel plating,1711,4|5|6|8|10|12
+AJSTK,AJSTK,thin knurled knob,coarse,1045 carbon steel or equivalent,black oxide,1711,3|4|5|6|8
+AJSTKM,AJSTK,thin knurled knob,coarse,1045 carbon steel or equivalent,electroless nickel plating,1711,3|4|5|6|8
+AJSTKS,AJSTK,thin knurled knob,coarse,304 stainless steel,none printed,1711,3|4|5|6|8

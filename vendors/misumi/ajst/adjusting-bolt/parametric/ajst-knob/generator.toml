@@ -1,0 +1,131 @@
+format = "solidcraft-generator/2"
+id = "ajst-knob"
+name = "MISUMI adjusting bolts with a knurled knob: AJKTN and AJSTK types"
+license = "CC0-1.0"
+model = "ajst-knob.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["AJKTN", "AJKTNM", "AJKTNS", "AJKTNF", "AJKTNMF", "AJSTK", "AJSTKM", "AJSTKS"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length_code}'
+
+[[template]]    # a hyphen is missing or misplaced: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."AJKTN-3"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-4"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-5"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-6"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-8"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-10"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-12"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-16"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-4-fine"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-5-fine"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-6-fine"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-8-fine"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-10-fine"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJKTN-12-fine"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJSTK-3"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJSTK-4"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJSTK-5"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJSTK-6"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
+
+[rows."AJSTK-8"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"

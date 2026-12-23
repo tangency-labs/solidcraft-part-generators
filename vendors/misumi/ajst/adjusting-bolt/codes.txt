@@ -1,0 +1,83 @@
+# Every size row once, the types of its table in turn, L in turn the shortest, the longest and one between.
+AJST3-10
+AJSTM4-60
+AJSTS5-40
+AJST6-15
+AJSTM8-100
+AJSTS10-60
+AJST12-25
+AJSTM16-150
+AJSTF4-35
+AJSTMF5-10
+AJSTFS6-80
+AJSTF8-60
+AJSTMF10-25
+AJSTF12-150
+AJSTC4-35
+AJSTCM5-10
+AJSTCS6-80
+AJSTC8-60
+AJSTCF4-10
+AJSTCMF5-70
+AJSTCFS6-45
+AJSTCF8-20
+AJSTR4-50
+AJSTMR5-30
+AJSTSR6-15
+AJSTR8-50
+AJKTN3-25
+AJKTNM4-10
+AJKTNS5-70
+AJKTN6-45
+AJKTNM8-20
+AJKTN10-100
+AJKTNM12-85
+AJKTN16-25
+AJKTNF4-60
+AJKTNMF5-40
+AJKTNF6-15
+AJKTNMF8-100
+AJKTNF10-60
+AJKTNMF12-25
+AJSTK3-20
+AJSTKM4-20
+AJSTKS5-10
+AJSTK6-50
+AJSTKM8-35
+# The printed examples, and the ends of the range.
+AJST8-25
+AJSTC8-25
+AJSTR4-20
+AJKTN10-80
+AJSTK4-25
+AJST16-150
+AJKTN3-10
+AJKTN16-150
+
+# Refused: not offered, not printed, or not written as the page writes it.
+!AJST7-25  # AJST7-25: M7 is not listed for AJST (2019 US catalog p.1710); listed: 3, 4, 5, 6, 8, 10, 12, 16
+!AJSTS12-30  # AJSTS12-30: M12 is not offered as AJSTS (2019 US catalog p.1710); offered: AJST12-30, AJSTM12-30
+!AJSTF3-20  # AJSTF3-20: M3 is not offered as AJSTF (2019 US catalog p.1710); offered: AJST3-20, AJSTM3-20, AJSTS3-20
+!AJSTFS16-50  # AJSTFS16-50: M16 is not offered as AJSTFS (2019 US catalog p.1710); offered: AJST16-50, AJSTM16-50
+!AJSTC10-30  # AJSTC10-30: M10 is not listed for AJSTC (2019 US catalog p.1710); listed: 4, 5, 6, 8
+!AJSTR3-20  # AJSTR3-20: M3 is not listed for AJSTR (2019 US catalog p.1711); listed: 4, 5, 6, 8
+!AJKTNS10-50  # AJKTNS10-50: M10 is not offered as AJKTNS (2019 US catalog p.1711); offered: AJKTN10-50, AJKTNM10-50
+!AJKTNF16-50  # AJKTNF16-50: M16 is not offered as AJKTNF (2019 US catalog p.1711); offered: AJKTN16-50, AJKTNM16-50
+!AJKTNS3-20  # AJKTNS3-20: M3 is not offered as AJKTNS (2019 US catalog p.1711); offered: AJKTN3-20, AJKTNM3-20
+!AJSTK10-25  # AJSTK10-25: M10 is not listed for AJSTK (2019 US catalog p.1711); listed: 3, 4, 5, 6, 8
+!AJST8-15  # AJST8-15: L 15 mm is outside the printed range 20 to 100 mm for M8 (2019 US catalog p.1710)
+!AJST3-50  # AJST3-50: L 50 mm is outside the printed range 10 to 45 mm for M3 (2019 US catalog p.1710)
+!AJSTK4-35  # AJSTK4-35: L 35 mm is outside the printed range 10 to 30 mm for M4 (2019 US catalog p.1711)
+!AJKTN8-105  # AJKTN8-105: L 105 mm is outside the printed range 20 to 100 mm for M8 (2019 US catalog p.1711)
+!AJST8-27  # AJST8-27: L is offered in 5 mm steps (2019 US catalog p.1710); did you mean AJST8-25 or AJST8-30?
+!AJSTR4-12  # AJSTR4-12: L is offered in 5 mm steps (2019 US catalog p.1711); did you mean AJSTR4-10 or AJSTR4-15?
+!AJST8-25.5  # AJST8-25.5: L 25.5 is not a whole number of millimeters, such as 25 (2019 US catalog p.1710)
+!AJST8-025  # AJST8-025: L 025 is not a whole number of millimeters, such as 25 (2019 US catalog p.1710)
+!AJST825  # AJST825: did you mean AJST8-25?
+!AJKTN1080  # AJKTN1080: did you mean AJKTN10-80?
+!AJSTK425  # AJSTK425: did you mean AJSTK4-25?
+!AJST-MF8-25  # AJST-MF8-25: did you mean AJSTMF8-25?
+!AJSTK-S4-25  # AJSTK-S4-25: did you mean AJSTKS4-25?
+!AJST8  # `AJST8` is not a MISUMI AJST, AJSTC, AJSTR, AJKTN and AJSTK adjusting bolt ordering code
+!AJKTNFS8-30  # `AJKTNFS8-30` is not a MISUMI AJST, AJSTC, AJSTR, AJKTN and AJSTK adjusting bolt ordering code
+!AJSTRM4-20  # `AJSTRM4-20` is not a MISUMI AJST, AJSTC, AJSTR, AJKTN and AJSTK adjusting bolt ordering code

@@ -1,0 +1,51 @@
+id = "misumi.ajst.adjusting-bolt"
+name = "MISUMI adjusting bolts (AJST, AJSTC and AJSTR hexagon heads, AJKTN and AJSTK knurled knobs)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "AJSTR8-25"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Adjusting bolt", "Adjusting screw", "AJST", "AJSTC", "AJSTR", "AJKTN", "AJSTK"]
+keywords = ["adjusting bolt", "adjusting screw", "adjustment screw", "positioning bolt", "collar bolt", "thumb screw", "knurled knob", "stopper bolt"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hexagon-head"
+generator  = "ajst-hex-head"
+pattern    = '^(?P<type>AJST(?:C?(?:MF|FS|[MSF])?|[MS]?R))(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["AJST8-25", "AJSTCMF6-40", "AJSTMR4-20", "AJSTC8-25"]
+negative_examples = ["AJST8", "AJSTK4-25", "AJKTN10-80", "AJST8-5"]
+
+[[declares.matches]]
+id         = "knurled-knob"
+generator  = "ajst-knob"
+pattern    = '^(?P<type>AJKTN(?:MF|[MSF])?|AJSTK[MS]?)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["AJKTN10-80", "AJKTNMF8-30", "AJSTK4-25", "AJSTKS6-50"]
+negative_examples = ["AJKTN10", "AJST8-25", "AJSTR4-20", "AJKTNFS8-30"]
+
+[inputs]
+part_type = { choices = ["AJST", "AJSTM", "AJSTS", "AJSTF", "AJSTMF", "AJSTFS", "AJSTC", "AJSTCM", "AJSTCS", "AJSTCF", "AJSTCMF", "AJSTCFS", "AJSTR", "AJSTMR", "AJSTSR", "AJKTN", "AJKTNM", "AJKTNS", "AJKTNF", "AJKTNMF", "AJSTK", "AJSTKM", "AJSTKS"] }
+size_code = { choices = ["3", "4", "5", "6", "8", "10", "12", "16"] }
+length = { min = 10, max = 150 }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of the neck diameter (d -0.1 to -0.2) and of the neck length (T +0.1 to +0.2) leave out the nominal value, so both are drawn at the middle of their limits: d - 0.15 and T + 0.15 mm. The collar diameter D (0 to +0.2) and L are drawn at their nominal values. A real part may lie anywhere inside the limits.",
+  "AJKTN and AJSTK types: the page prints no diameter for the shoulder between the neck and the knob. Both figures draw it with the same lines as the collar, so it is drawn at the collar diameter D of the size; this is read from the drawing, not a printed dimension, and never checked.",
+  "The thread is cosmetic on a cylinder at the printed M and runs from the collar to the C1 chamfer of the tip. The drawing shows a run-out before the collar without a size; it is not modeled, so the usable thread of a real part is shorter than L.",
+  "AJSTK, AJSTKM and AJSTKS: the page prints coarse thread and no pitch. The thread is named M3 to M8 without a pitch.",
+  "Left out because the page prints no size: the chamfer of the hexagon head on its side toward the neck, the cone below the hex socket of AJSTR and AJKTN types, and the crisscross knurl of the knobs, which is drawn as a smooth cylinder at F.",
+  "Surface roughness, material and surface treatment are stated as printed or left out and are never checked. The page prints no weight and no strength class."
+]

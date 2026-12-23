@@ -1,0 +1,16 @@
+key,family,head,thread,material,surface,page,sizes
+AJST,AJST,hexagon head,coarse,1045 carbon steel or equivalent,black oxide,1710,3|4|5|6|8|10|12|16
+AJSTM,AJST,hexagon head,coarse,1045 carbon steel or equivalent,electroless nickel plating,1710,3|4|5|6|8|10|12|16
+AJSTS,AJST,hexagon head,coarse,304 stainless steel,none printed,1710,3|4|5|6|8|10
+AJSTF,AJST,hexagon head,fine,1045 carbon steel or equivalent,black oxide,1710,4|5|6|8|10|12
+AJSTMF,AJST,hexagon head,fine,1045 carbon steel or equivalent,electroless nickel plating,1710,4|5|6|8|10|12
+AJSTFS,AJST,hexagon head,fine,304 stainless steel,none printed,1710,4|5|6|8|10
+AJSTC,AJSTC,hexagon head and a short neck,coarse,1045 carbon steel or equivalent,black oxide,1710,4|5|6|8
+AJSTCM,AJSTC,hexagon head and a short neck,coarse,1045 carbon steel or equivalent,electroless nickel plating,1710,4|5|6|8
+AJSTCS,AJSTC,hexagon head and a short neck,coarse,304 stainless steel,none printed,1710,4|5|6|8
+AJSTCF,AJSTC,hexagon head and a short neck,fine,1045 carbon steel or equivalent,black oxide,1710,4|5|6|8
+AJSTCMF,AJSTC,hexagon head and a short neck,fine,1045 carbon steel or equivalent,electroless nickel plating,1710,4|5|6|8
+AJSTCFS,AJSTC,hexagon head and a short neck,fine,304 stainless steel,none printed,1710,4|5|6|8
+AJSTR,AJSTR,hexagon head with a hex socket,coarse,1045 carbon steel or equivalent,black oxide,1711,4|5|6|8
+AJSTMR,AJSTR,hexagon head with a hex socket,coarse,1045 carbon steel or equivalent,electroless nickel plating,1711,4|5|6|8
+AJSTSR,AJSTR,hexagon head with a hex socket,coarse,304 stainless steel,none printed,1711,4|5|6|8
