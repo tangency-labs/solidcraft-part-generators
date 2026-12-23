@@ -4,7 +4,7 @@ author = "Original generator contributor"
 date = "2026-12-23"
 commit = "17cfa918777acc991c6952210068a589c8235700"
 sources_hash = "sha256:a22eebc9faec2866f74c12beb3b9e3e0072a0863d4de8a4be57741ac4cb755e2"
-method = "Second agent read the 2019 US pp.1360-1361 spread (rendered page and positioned text) before the writer's notes, then compared every table. The recorded file hash did not match the cited URL and was replaced after comparing the two files' text. The N bore added afterwards was read separately on 2026-12-23 (p.1360 selection table and bore drawings, European p.1498 table and drawing)."
+method = "Second agent read the 2019 US pp.1360-1361 spread (rendered page and positioned text) before the writer's notes, then compared every table. The recorded file hash did not match the cited URL and was replaced after comparing the two files' text. The N bore added afterwards was read separately on 2026-12-23 (p.1360 selection table and bore drawings, European p.1498 table and drawing). Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: pp.1360-1361 spread looked at again (inch hole table, R = 47.625). The reader change only splits a line; the check compares an inch bore before rounding, and a bore 0.01 off still fails. No row changed."
 
 [[row]]
 id = 0
