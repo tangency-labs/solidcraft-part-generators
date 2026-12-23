@@ -1,0 +1,107 @@
+id = "misumi.lhrk.flanged-bushing"
+name = "MISUMI US compact and double flanged linear bushings"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "LHFSW16"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Flanged linear bushing", "Flanged linear bearing", "LHRK", "LHFRW"]
+keywords = ["linear bearing", "linear bushing", "flange", "shaft"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "single_round"
+generator = "single_round"
+pattern = '^LHRKM?(?:6|8|10|12|16)[LGH]?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["LHRK12", "LHRKM16H"]
+negative_examples = ["LHRK", "LHRKW12"]
+
+[[declares.matches]]
+id = "single_square"
+generator = "single_square"
+pattern = '^LHSKM?(?:6|8|10|12|16)[LGH]?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["LHSK12", "LHSKM16H"]
+negative_examples = ["LHSK", "LHSKW12"]
+
+[[declares.matches]]
+id = "single_compact2"
+generator = "single_compact2"
+pattern = '^LHCKM?(?:6|8|10|12)[LGH]?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["LHCK6", "LHCKM12L"]
+negative_examples = ["LHCK", "LHCKW12"]
+
+[[declares.matches]]
+id = "single_compact4"
+generator = "single_compact4"
+pattern = '^LHCKM?(?:16)[LGH]?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["LHCK16", "LHCKM16G"]
+negative_examples = ["LHCK", "LHCKW12"]
+
+[[declares.matches]]
+id = "double_round"
+generator = "double_round"
+pattern = '^(?:LHZRW|LHFRW(?:-N|F|R|MF|M)?|SLHFRWS?)[0-9]+[LGH]?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["LHFRW12", "LHZRW20L", "LHFRW-N16", "SLHFRWS50"]
+negative_examples = ["LHFR12", "LHFRW"]
+
+[[declares.matches]]
+id = "double_square"
+generator = "double_square"
+pattern = '^(?:LHZSW|LHFSW(?:-N|F|R|MF|M)?|SLHFSWS?)[0-9]+[LGH]?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["LHFSW12", "LHZSW20L", "LHFSW-N16", "SLHFSWS50"]
+negative_examples = ["LHFS12", "LHFSW"]
+
+[[declares.matches]]
+id = "double_compact2"
+generator = "double_compact2"
+pattern = '^(?:LHZCW|LHFCW(?:-N|F|R|MF|M)?|SLHFCWS?)(?:3|4|5|6|8|10|12|13)[LGH]?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["LHFCW12", "LHZCW3"]
+negative_examples = ["LHFC12", "LHFCW"]
+
+[[declares.matches]]
+id = "double_compact4"
+generator = "double_compact4"
+pattern = '^(?:LHZCW|LHFCW(?:-N|F|R|MF|M)?|SLHFCWS?)(?:16|20|25|30|35|40|50)[LGH]?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["LHFCW-N16", "SLHFCWS50G"]
+negative_examples = ["LHFC16", "LHFCWX16"]
+
+[inputs]
+type = { choices = ["LHRK", "LHRKM", "LHSK", "LHSKM", "LHCK", "LHCKM", "LHZRW", "LHFRW-N", "LHFRW", "LHFRWF", "LHFRWR", "LHFRWM", "LHFRWMF", "SLHFRW", "SLHFRWS", "LHZSW", "LHFSW-N", "LHFSW", "LHFSWF", "LHFSWR", "LHFSWM", "LHFSWMF", "SLHFSW", "SLHFSWS", "LHZCW", "LHFCW-N", "LHFCW", "LHFCWF", "LHFCWR", "LHFCWM", "LHFCWMF", "SLHFCW", "SLHFCWS"] }
+
+[guarantee]
+not_guaranteed = [
+  "Balls, retainer, seals, their seats in the bore ends and lubrication are not modeled: the bore is a plain cylinder of diameter dr.",
+  "The rounds on the flange and sleeve ends and the relief groove on the sleeve at the flange root are drawn on the catalog page without a size and are not modeled.",
+  "Dimensions are nominal: the printed tolerance bands, eccentricity and perpendicularity are not modeled, and load ratings need physical testing.",
+  "Material, hardness, plating and mass are stated as printed or left out and are never checked. No drawing overlay is published and no drawing match is claimed."
+]

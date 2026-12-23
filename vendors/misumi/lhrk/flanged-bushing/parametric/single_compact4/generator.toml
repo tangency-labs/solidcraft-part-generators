@@ -1,0 +1,20 @@
+format = "solidcraft-generator/2"
+id = "single_compact4"
+name = "MISUMI US compact single flanged linear bushings, compact flange, 4 holes"
+license = "CC0-1.0"
+model = "single_compact4.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LHCK", "LHCKM"] }
+grease = { type = "text", min = 1, max = 1, escape = "[LGH]" }
+size = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]    # the reader splits the shaft size and the grease letter itself, so that it can say why a code is refused
+pattern = '{part_type}{joined}'
+
+[rows."16"]
+source = "S1"
+page = "380"
+status = "needs_review"
+note = "Printed envelope, holes and counterbores; balls, retainer, seals and unsized rounds and relief groove omitted"
