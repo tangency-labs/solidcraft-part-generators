@@ -1,0 +1,36 @@
+format = "solidcraft-generator/2"
+id = "mgcc-catch"
+name = "MISUMI MGCC magnet catch with catch plate"
+license = "CC0-1.0"
+model = "mgcc-catch.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MGCC"] }
+no_code = { type = "text", min = 1, max = 20, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{no_code}'
+
+[rows."MGCC1"]
+source = "S1"
+page = "2019 US p.3270"
+status = "needs_review"
+note = "Printed sizes of the MGCC drawing and table; unprinted contours in data/appearance.csv"
+
+[rows."MGCC2"]
+source = "S1"
+page = "2019 US p.3270"
+status = "needs_review"
+note = "Printed sizes of the MGCC drawing and table; unprinted contours in data/appearance.csv"
+
+[rows."MGCC3"]
+source = "S1"
+page = "2019 US p.3270"
+status = "needs_review"
+note = "Printed sizes of the MGCC drawing and table; unprinted contours in data/appearance.csv"
+
+[rows."MGCC4"]
+source = "S1"
+page = "2019 US p.3270"
+status = "needs_review"
+note = "Printed sizes of the MGCC drawing and table; unprinted contours in data/appearance.csv"
