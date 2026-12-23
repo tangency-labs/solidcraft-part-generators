@@ -1,0 +1,12 @@
+key,name,source,page,status
+NC,no machining on the support side end,S1,771,published
+RLC,ball nut orientation reversed,S1,771,published
+RNC,no retaining ring groove,S1,771,published
+FC,support side end length,S1,771,published
+SZC,wrench flats,S1,771,published
+KC,keyway,S1,771,published
+KLC,keyway at a given place,S1,771,published
+SC,flat,S1,771,published
+SWC,two flats at 90 degrees,S1,771,published
+SGC,two flats at 120 degrees,S1,771,published
+TAS,temporary shaft for the nut,S1,771,published

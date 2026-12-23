@@ -1,0 +1,5 @@
+key,f_min,f_max,p_list,y_less,source,page,status
+BSSC0802,7.5,7.5,4.5,38.5,S1,770,published
+BSSCK0802,8,13,4|4.5,38.5,S1,770,published
+BSSC1004,10,10,6,44,S1,770,published
+BSSCK1004,150,600,5|6,44,S1,770,published

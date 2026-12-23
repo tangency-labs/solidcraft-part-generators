@@ -1,0 +1,11 @@
+key,meaning,upper,lower,source,page,status
+support_d,support side journal of both sizes,-0.002,-0.010,S1,770,labelled
+groove_d,floor of the ring groove,0,-0.06,S1,770,labelled
+groove_w,width of the ring groove,0.1,0,S1,770,labelled
+groove_far,shoulder to the far wall of the ring groove,0.1,0,S1,770,labelled
+seat_d_0802,fixed side bearing seat of 0802,-0.002,-0.007,S1,770,labelled
+seat_d_1004,fixed side bearing seat of 1004,-0.002,-0.008,S1,770,labelled
+P,last journal on the fixed side,0,-0.009,S1,770,labelled
+barrel_d,nut barrel,-0.007,-0.020,S1,770,labelled
+collar_bore,bore of the included collar,0.1,0,S1,770,labelled
+collar_outer,outside of the included collar,0.1,-0.1,S1,770,labelled
