@@ -254,6 +254,12 @@ class Shape(unittest.TestCase):
                 with self.subTest(code=code, wrong=name):
                     self.assertTrue(failed(code, **changes))
 
+    def test_a_shank_on_its_printed_limit_passes_with_measured_noise(self):
+        for code in ('GUTBG3-3.5-6', 'GUTBT3-3.5-6', 'FGUTS6-28-30'):
+            d = GEN.parse(code).d_limits[1]
+            self.assertNotIn('d shank diameter', failed(code, shank_d=d + 4e-7), code)
+            self.assertIn('d shank diameter', failed(code, shank_d=d + 1e-4), code)
+
     def test_a_shank_as_thick_as_the_thread_fails(self):
         for code in SAMPLES:
             self.assertIn('d relieved shank, from the head to the thread (x)', failed(code, relieved=0), code)
