@@ -53,6 +53,11 @@ def off_axis(faces):
     return [c for c in hole_cylinders(faces) if abs(c["axis"][0]) > .999999 and math.hypot(c["origin"][1], c["origin"][2]) > .01]
 
 
+def flats(faces):
+    """The plane faces; a cone or another curved face is not a flat."""
+    return [f for f in faces if f.get("surface_type", "plane") == "plane" and f.get("plane_normal")]
+
+
 def screw_volume(part):
     """The nominal volume from the printed values: a sum of cylinders and cones."""
     s, end = part.screw, part.length
@@ -110,7 +115,7 @@ def screw_rows(rows, part, body, faces, edges, threads, src):
               "no chamfer is printed there")
     rows.eq("cylinders off the axis in the screw", 0, len(off_axis(faces)), src, "no keyway")
     rows.eq("flat faces along the axis in the screw", 0,
-            len([f for f in faces if f.get("plane_normal") and abs(f["plane_normal"][0]) < 1 - 1e-6]), src, "no flat and no keyway")
+            len([f for f in flats(faces) if abs(f["plane_normal"][0]) < 1 - 1e-6]), src, "no flat and no keyway")
     volume = screw_volume(part)
     rows.num("volume of the screw's nominal shape", volume, body.get("volume_mm3"), volume * 1e-5, src, "derived from the printed values; mm3")
 
@@ -141,7 +146,7 @@ def nut_rows(rows, part, body, faces, edges, threads, shoulders, src):
     rows.num("flange height (Z)", n["flange_h"], minus(top, corner(body, "min", 2)), TOL, src)
     rows.num("flange width over the flats (Y)", n["flange_w"], minus(corner(body, "max", 1), corner(body, "min", 1)), TOL, src)
     rows.num("flats at equal distances from the axis", n["flange_w"] / 2, corner(body, "max", 1), TOL, src)
-    sides = [f for f in faces if f.get("plane_normal") and abs(f["plane_normal"][1]) > 1 - 1e-6]
+    sides = [f for f in flats(faces) if abs(f["plane_normal"][1]) > 1 - 1e-6]
     rows.eq("flats, facing +Y and -Y", 2, len(sides), src)
 
     angle, reach = math.radians(RULES["hole_angle"]), n["pcd"] / 2
@@ -181,7 +186,7 @@ def nut_rows(rows, part, body, faces, edges, threads, shoulders, src):
     rows.gap("nut bore", part.d, twice(first[0]) if first else None, src, "not printed; drawn at the outer diameter of the screw")
 
     start, stop = shoulders
-    rows.num("nut in the middle of its motion range", 0, minus(minus(left, start), minus(stop, right)), TOL, "-", "chosen; not a catalog dimension")
+    rows.gap("nut in the middle of its motion range", 0, minus(minus(left, start), minus(stop, right)), "-", "chosen place; not a catalog dimension, never checked")
     rows.true("nut inside its motion range Y", None not in (left, right, start, stop) and start < left and right < stop, src)
 
 

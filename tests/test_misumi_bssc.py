@@ -240,8 +240,7 @@ class Shape(unittest.TestCase):
                     (dict(oil_depth=n['oil_depth'] + 1), 'oil inlet thread depth'),
                     (dict(step_p=s['support_d'] - .7), 'P: last journal diameter'),
                     (dict(length=200 + f), 'L, end face'),                                 # L read without the last journal
-                    (dict(length=200 + f), 'Y: nut motion range'),
-                    (dict(nut_x=s['support_l'] + 1), 'nut in the middle')):
+                    (dict(length=200 + f), 'Y: nut motion range')):
                 with self.subTest(code=code, changed=changed):
                     self.fails(code, build(code, **{k: str(v) for k, v in changed.items()}), name)
         self.fails('BSSC0802-200', build('BSSC0802-200', c_shoulder='0.3', c_tip='0.2'), 'C left shoulder', 'C right end face')
@@ -269,6 +268,19 @@ class Shape(unittest.TestCase):
         measurement, faces, edges, threads = build(code)
         faces['Screw'].append({'plane_normal': [0, 1, 0], 'centroid': [195, 2, 0]})
         self.fails(code, (measurement, faces, edges, threads), 'flat faces along the axis')
+
+    def test_the_chosen_place_of_the_nut_is_never_counted_as_checked(self):
+        for changed in ({}, {'nut_x': '12'}):
+            rows = checker.evaluate(GEN.parse('BSSC0802-200'), *build('BSSC0802-200', **changed)).rows
+            self.assertEqual([r[0] for r in rows if r[1] == 'nut in the middle of its motion range'], ['GAP'])
+        self.fails('BSSC0802-200', build('BSSC0802-200', nut_x='160'), 'nut inside its motion range Y')
+
+    def test_a_curved_face_is_not_a_flat(self):
+        code = 'BSSC1004-200'
+        measurement, faces, edges, threads = build(code)
+        for name in ('Screw', 'Nut'):
+            faces[name].append({'surface_type': 'cone', 'plane_normal': [0, 1, 0], 'centroid': [1, 2, 0]})
+        self.assertEqual(failures(code, (measurement, faces, edges, threads)), set())
 
     def test_a_missing_body_or_thread_fails(self):
         code = 'BSSC1004-200'
@@ -391,6 +403,23 @@ class Package(unittest.TestCase):
             on = [c for c in thread_picks.walls(thread_picks.pick_of(thread), live) if c['body'] == body]
             self.assertIn(across, [round(2 * c['radius'], 6) for c in on], thread['name'])
             self.assertGreaterEqual(max(thread['from']), 1000)          # beyond the longest screw, 600 mm
+
+    def test_each_thread_is_made_with_every_size_of_its_own_row(self):
+        rows = {c['params']['name']: {k[6:]: v for k, v in c['params']['values'].items() if k.startswith('param:')}
+                for c in RECIPE if c['command'] == 'config.row'}
+        live = {c['params']['name']: c['params']['expression'] for c in RECIPE if c['command'] == 'parameters.add'}
+        default, seen = dict(live), []
+        for command in RECIPE:
+            p = command['params']
+            if command['command'] == 'parameters.change':
+                live[p['name']] = p['expression']
+            elif command['command'] == 'solid.thread':
+                row = rows['0802' if p['name'] in ('FineM6', 'OilM3') else '1004']
+                differs = {k for k in row if rows['0802'][k] != rows['1004'][k]}
+                self.assertEqual({k: live[k] for k in differs}, {k: row[k] for k in differs}, p['name'])
+                seen.append(p['name'])
+        self.assertEqual(sorted(seen), ['FineM6', 'FineM8', 'OilM3', 'OilM4'])
+        self.assertEqual(live, default)
 
     def test_each_row_has_its_own_threads_and_counterbores(self):
         for command in RECIPE:
