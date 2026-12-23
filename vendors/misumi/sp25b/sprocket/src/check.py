@@ -71,8 +71,9 @@ def plate(rows, part, faces, edges, src):
 
 
 def keyway(rows, part, faces, edges, src):
-    floor = [c for c, _ in flats(faces, 1)]
-    walls = sorted(c[2] for c, _ in flats(faces, 2))
+    # inside the hub only: with some numbers of teeth a tooth flank is flat across Y or Z too
+    floor = [c for c, _ in flats(faces, 1) if radius(c) < part.hub_d / 2]
+    walls = sorted(c[2] for c, _ in flats(faces, 2) if radius(c) < part.hub_d / 2)
     if not part.key_b:
         rows.eq("no keyway (S)", 0, len(floor) + len(walls), src)
         return

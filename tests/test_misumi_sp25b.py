@@ -464,6 +464,14 @@ class Checker(unittest.TestCase):
                              (dict(screw=4), 'M4 threads')):
             self.assertIn(row, failed(self.CODE, **changes), changes)
 
+    def test_a_flat_tooth_flank_is_no_keyway(self):
+        for code in ('SP25B18-N-12', 'SP35B30-S-11', 'BSP35B9-N-10'):
+            measurement, faces, edges, threads = built(code)
+            out = GEN.parse(code).pitch_d / 2
+            for normal, center in (([0, 1, 0], [1.0, 2.0, out]), ([0, 0, 1], [1.0, out, 2.0]), ([0, 0, -1], [1.0, -out, -2.0])):
+                faces.append({'surface_type': 'plane', 'plane_normal': normal, 'centroid': center})
+            self.assertEqual(failed(code, (measurement, faces, edges, threads)), set(), code)
+
     def test_the_wrong_variant_fails(self):
         for code, other, row in (('SP25B16-N-10', 'SP25B16-N-10K', 'b2 keyway width'), ('SP25B16-S-9', 'SP25B16-N-10', 'no keyway (S)'),
                                  ('SP25B16-S-9', 'SP25B16-N-10', 'no tapped holes (S)'), ('SP25B16-N-10', 'SP25B16-S-9', 'tapped hole axes'),
