@@ -1,0 +1,221 @@
+format = "solidcraft-generator/2"
+id = "extra-low-screw"
+name = "MISUMI CBSS, CBSM, CBSA, CBSR and CBSTS extra low head screws"
+license = "CC0-1.0"
+model = "extra-low-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CBSS", "CBSM", "CBSA", "CBSR", "CBSTS"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9.]" }
+length = { type = "int", min = 1, max = 999 }
+joined = { type = "text", min = 2, max = 6, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."CBSS2"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSS2.5"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSS3"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSS4"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSS5"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSS6"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSS8"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSS10"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSM3"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSM4"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSM5"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSM6"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSM8"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSA2"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSA2.5"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSA3"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSA4"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSA5"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSA6"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSA8"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSA10"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSR3"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSR4"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSR5"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSR6"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSR8"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSTS2"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSTS2.5"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSTS3"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSTS4"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSTS5"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSTS6"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSTS8"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
+
+[rows."CBSTS10"]
+source = "S1"
+page = "2019 US p.2394"
+status = "needs_review"
+note = "Printed dimensions; scaled and appearance shapes are named in the generator's not_guaranteed list"
