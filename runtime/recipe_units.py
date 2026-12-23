@@ -53,11 +53,9 @@ def dimension(expression, parameters):
                 return left
         raise Unknown()
 
-    # Constant-only expressions are interpreted in the design's length units, and so is one made of bare numbers
-    # and unitless parameters alone ("-5*apc"): no length in it, so SolidCraft reads the result in design units.
+    # Constant-only expressions are interpreted in the design's length units.
     value = visit(tree)
-    names = [n.id for n in ast.walk(tree) if isinstance(n, ast.Name)]
-    return 1 if value == 0 and all(n != '__length' and parameters.get(n) == 0 for n in names) else value
+    return 1 if not any(isinstance(n, ast.Name) for n in ast.walk(tree)) else value
 
 
 def geometry_expressions(commands):
