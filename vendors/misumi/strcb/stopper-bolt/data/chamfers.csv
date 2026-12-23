@@ -1,0 +1,9 @@
+M,stopper,stopper_socket,round_head,round_head_socket,screw_socket_end,source,page,status
+3,0.2,,,,,S1,1696|1697,derived
+4,0.3,0.3,0.4,0.2,0.2,S1,1696|1697,derived
+5,0.4,0.4,0.5,0.3,0.3,S1,1696|1697,derived
+6,0.5,0.5,0.6,0.4,0.3,S1,1696|1697,derived
+8,0.7,0.7,0.9,0.5,0.5,S1,1696|1697,derived
+10,0.9,0.9,1.1,0.7,0.6,S1,1696|1697,derived
+12,1.1,1.0,1.3,0.8,0.8,S1,1696|1697,derived
+16,,,1.7,,,S1,1696|1697,derived

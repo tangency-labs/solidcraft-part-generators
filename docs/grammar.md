@@ -799,3 +799,21 @@ Refused: any D, Y, F or L the page does not print (the refusal names the printed
 
 Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
 no b or t).
+
+## misumi.strcb.stopper-bolt
+
+`{type}{M}-{L}`, for example `STRB6-20`, `STSCC10-60`, `STCB6-20` or `STBA10-50`; `{type}{M}-LC{L}` for the 1 mm length alteration
+of the stopper bolts (`STRB10-LC41`). Source: MISUMI FA catalog 2019 US, pp.1696 and 1697.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, stopper bolts | fine thread STRCB, STRCN, SSTRCB, hex socket STRCC, STRNCC, SSTRCC; coarse thread STRB, STRN, SSTRB, STRC, STRNC, SSTRC | p.1697 |
+| type, stopper screws | STSCC, STSNCC, SSTSCC (fine thread) | p.1697 |
+| type, round head locating bolts | fine STCB, STCBM, SSTCB, hex socket STCCM, SSTCC; coarse STBB, STBBM, STBBS, SSTBB, STBC, STBCM, SSTBC | p.1696 |
+| type, round tip locating bolts | fine STCA, STCAM, SSTCA; coarse STBA, STBAM, STBAS, SSTBA | p.1696 |
+| M | stopper bolts 4 to 12 (3 for STRB and STRN only), screws 4 to 12, locating bolts 4 to 12 (16 for STCB, STBB, STCA, STBA) | size tables |
+| L | stopper bolts: 5 mm steps inside the printed range; all others: the printed list of the type and size | L tables |
+| LC | stopper bolts only: whole mm, more than the shortest and less than the longest L | p.1697 |
+
+Refused: any size or length the page does not print for the type (the refusal names the list and, where there is one, the near
+code), and STCC, which the table marks with a dash.
