@@ -1,0 +1,52 @@
+key,name,value,rule,source,page,status
+RTW10,gap,2.4,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW11,gap,2.7,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW12,gap,3.0,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW13,gap,3.2,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW14,gap,3.5,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW15,gap,3.7,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW16,gap,4.0,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW17,gap,4.2,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW19,gap,4.7,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW20,gap,5.0,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW21,gap,5.2,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW22,gap,5.4,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW24,gap,6.0,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW25,gap,6.2,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW26,gap,6.4,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW28,gap,7.0,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW30,gap,7.4,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW32,gap,8.0,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW35,gap,8.8,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW37,gap,9.2,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW40,gap,10.1,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW42,gap,10.5,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW45,gap,11.2,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW47,gap,11.7,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW52,gap,13.0,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW55,gap,13.7,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW60,gap,14.9,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW62,gap,15.4,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW68,gap,16.8,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW72,gap,17.8,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RTW80,gap,19.9,gap between the ends: 68 px drawn against d3 292 px,S1,2460,derived
+RNPN6,loop_id,1.4,loop inner diameter: 82 px against h 79 px,S1,2460,derived
+RNPN6,valley_gap,0.2,clear gap under both valleys: 13 px against h 79 px,S1,2460,derived
+RNPN8,loop_id,2.1,loop inner diameter: 82 px against h 79 px,S1,2460,derived
+RNPN8,valley_gap,0.3,clear gap under both valleys: 13 px against h 79 px,S1,2460,derived
+RNPN10,loop_id,3.1,loop inner diameter: 82 px against h 79 px,S1,2460,derived
+RNPN10,valley_gap,0.4,clear gap under both valleys: 13 px against h 79 px,S1,2460,derived
+RNPN12,loop_id,4.1,loop inner diameter: 82 px against h 79 px,S1,2460,derived
+RNPN12,valley_gap,0.6,clear gap under both valleys: 13 px against h 79 px,S1,2460,derived
+JN4,loop_y,0.1,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
+JN4,valley1_gap,0.2,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN5,loop_y,0.1,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
+JN5,valley1_gap,0.3,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN6,loop_y,0.2,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
+JN6,valley1_gap,0.3,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN8,loop_y,0.2,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
+JN8,valley1_gap,0.5,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN10,loop_y,0.3,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
+JN10,valley1_gap,0.7,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN12,loop_y,0.4,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
+JN12,valley1_gap,0.9,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
