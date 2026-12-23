@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-23"
-commit = "eae95ae18416d11dad0670f5d089bbd6ca0a20c5"
+commit = "344a1ad29bff3cdea08c7e883c5770c54c9be296"
 sources_hash = "sha256:35a2b3a8d9ad02092d12740ae2a8831e30144f3933f5f9e86b1d634afd419df3"
-method = "Read pp.2820 and 2821 (cited PDF, pinned sha256 matches) with the figures enlarged before the notes and data; measured the HBLTSW8 dimension lines from the page vectors. No geometry was built. Later the same day row 8 was corrected (four bores the page does not draw removed, key_off with them); that correction has not yet had its own re-read."
+method = "Read pp.2820 and 2821 (cited PDF, pinned sha256 matches) with the figures enlarged before the notes and data; measured the HBLTSW8 dimension lines from the page vectors. No geometry was built. Later the same day row 8 was corrected (four bores the page does not draw removed, key_off with them); a second AI reader re-read row 8 from the page vectors before the correction's text and agrees."
 
 [[row]]
 id = 1
@@ -44,4 +44,4 @@ note = "HBLTSW8: the horizontal 12 gives the largest points per mm (0.491; 85 gi
 [[row]]
 id = 8
 verdict = "corrected"
-note = "Changed after the first pass, which agreed: the keyhole offset is no feature. One access bore a screw; the second circle of the front view is the other leg's bore (k_out less 67.5 and 22.5), and the section's hidden lines show two bores a leg. FootKeyhole1/2, UprightKeyhole1/2 and key_off removed; diagonal wall, hole and counterbore unchanged."
+note = "Changed after the first pass, which agreed: the keyhole offset is no feature. Re-read: every hidden line of the section in the diagonal is one of four 14 mm bores on the screw axes (x 22.5 and 67.5, z 22.5 and 67.5, centred in the width) and their two 45 degree crossing lines; a bore 8.9 toward a tip would need lines at 24.5 to 38.5 or 69.5 to 83.5, and there are none. Front view and isometric outlines are those bores leaving the faces (outer face y+z=99, inner 86.3). Exits alone cannot tell the two readings apart; the section does. FootKeyhole1/2, UprightKeyhole1/2 and key_off removed; wall, hole and counterbore unchanged. The check now also asks for each access bore."
