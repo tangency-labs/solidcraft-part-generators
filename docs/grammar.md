@@ -316,6 +316,19 @@ Refused as not modeled, with the page: GE .. ES above d 40, ES-2RS, ES-2LS, ESL 
 Refused: any size the catalog does not print for that suffix (the refusal names the printed list), including `GE5C`, the heavy-duty
 GEH series and the sealed versions.
 
+## misumi.sbpp.set-screw
+
+`{type}{M}-{L}` for a screw, `{type}{M}` for a crush pad, for example `SBPP10-50`, `CBPP3-10` or `SEPN5`. Source: MISUMI FA catalog
+2019 US, p.2410.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | set screws SBPP, SBCP, SBCT and stainless SBPPS, SBCPS, SBCTS; cap set screws CBPP, CBCP, CBPPS, CBCPS; pads SEPN, SEPNS, PACK-SEPN, PACK-SEPNS | p.2410 |
+| M | set screws 3 to 12 (SBCT and SBCTS from 5); cap set screws 3 to 8; pads 3 to 12 (SEPNS 3 to 6) | p.2410 |
+| L | the listed lengths of the size; those in parentheses for SBPP and SBCP only | p.2410 |
+
+Refused: any M or L the page does not list for the type (the refusal names the printed list). A missing hyphen is answered with the code.
+
 ## misumi.sfa.stepped-shaft
 
 `{type}{D}-{L}-F{F}-P{P}[-M{M}][-T{T}][-N{N}][-LKC]` for a stepped shaft, for example `SFAH20-400-F25-P16-M10-T20`, and `{type}{D}-{L}[-NWC]` for a

@@ -1,0 +1,92 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = computed from printed values and the drawing; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "57bd5b98e431a5b409f9256f4fd65467fc22d47e61836bc8cf8ae76275bb1881"
+catalogue = "MISUMI FA catalog 2019 US: Hexagon Socket / Hexagon Socket Head Cap Set Screws / Crush Pads, Soft Tips"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2410.pdf"
+pages = "2410 (left page of the PDF; the right page 2411 is the dog point screws, not modeled); no later edition of this file (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "Set screws SBPP, SBCP, SBCT and stainless: tip protrusion S, tip diameter d, hex socket B and minimum socket depth C for M3 to M12"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2410 upper table (M, S, d, B, C (Min.))"
+status = "published"
+note = "data/set.csv. On the drawing L ends at the end face of the threaded body and S runs from there to the tip end, so L leaves out the tip. C starts at the socket end face."
+
+[[dimension]]
+id = 2
+item = "Set screw lengths L per size; lengths in parentheses for SBPP and SBCP only; SBCT and SBCTS from M5"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2410 upper table and the Available Types table below it"
+status = "published"
+note = "data/set.csv (lengths, paren_lengths) and data/types.csv (sizes, paren). The heading over the types table reads L Configurable, but no range or increment is printed, so only the listed lengths are read."
+
+[[dimension]]
+id = 3
+item = "Cap set screws CBPP, CBCP and stainless: head diameter A, head height E, S, d, B, (e) and lengths L for M3 to M8"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2410 cap screw table"
+status = "published"
+note = "data/cap.csv. On the drawing E runs from the head top face to the seat, L from the seat to the end face of the threaded body, S from there to the tip end. (e) is a reference dimension and is not modeled."
+
+[[dimension]]
+id = 4
+item = "Crush pads SEPN and SEPNS: diameter d (0/-0.3), thickness t, chamfer C on both edges; SEPNS for M3 to M6 only, with C<0.1"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2410 Crush Pads drawing, table and its notes *1 and *2"
+status = "published"
+note = "data/pads.csv. The pad's d is drawn at the upper limit."
+
+[[dimension]]
+id = 5
+item = "Types, materials, surface treatments, tip materials and the pack of 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2410 type tables beside the drawings"
+status = "published"
+note = "data/types.csv. The crush pads' material is not printed."
+
+[[dimension]]
+id = 6
+item = "Part number form <type><M>-<L> for screws and <type><M> for pads"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2410 Part Number Examples (SBPP10-50, CBPP3-10, SEPN5, PACK-SEPN4)"
+status = "published"
+note = "The catalog reader."
+
+[[dimension]]
+id = 7
+item = "Socket depth of the cap set screws: 1.2, 1.8, 1.8, 2.1 and 3.0 mm for M3, M4, M5, M6 and M8"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "2410 cap screw drawing"
+status = "derived"
+note = "data/depth.csv. No depth is printed. The drawn depth (data/figure.csv) is scaled against every printed length of the same figure in the axial direction (E, S, (e) and the size's shortest L); the smallest result is rounded down to 0.1 mm. Appearance, approximate."
+
+[[dimension]]
+id = 8
+item = "Chamfer drawn on the SEPNS edges: 0.05 mm"
+value = "0.05"
+source = ["S1"]
+source_text = "a choice inside the printed limit"
+page = "2410 note *2"
+status = "approximate"
+note = "data/drawing.csv. The check accepts any chamfer from 0 to below 0.1."

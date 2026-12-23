@@ -1,0 +1,2 @@
+key,value,meaning,source,page,status
+pad_chamfer_thin,0.05,"chamfer drawn on the SEPNS pad edges, inside the printed C<0.1",S1,2410,approximate

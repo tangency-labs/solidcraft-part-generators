@@ -1,0 +1,47 @@
+format = "solidcraft-generator/2"
+id = "cap-set-screw"
+name = "MISUMI soft tip socket head cap set screws"
+license = "CC0-1.0"
+model = "cap-set-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CBPP", "CBCP", "CBPPS", "CBCPS"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 5, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length_code}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."M3"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed M, A, E, d, S and B; socket depth scaled from the drawing"
+
+[rows."M4"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed M, A, E, d, S and B; socket depth scaled from the drawing"
+
+[rows."M5"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed M, A, E, d, S and B; socket depth scaled from the drawing"
+
+[rows."M6"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed M, A, E, d, S and B; socket depth scaled from the drawing"
+
+[rows."M8"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed M, A, E, d, S and B; socket depth scaled from the drawing"

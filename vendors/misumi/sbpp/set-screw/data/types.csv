@@ -1,0 +1,15 @@
+key,family,name,material,surface,pad,paren,sizes,package_qty,source,page,status
+SBPP,set,"hexagon socket set screw with a polyacetal tip",4137 alloy steel,black oxide,polyacetal (white),yes,3|4|5|6|8|10|12,1,S1,2410,published
+SBCP,set,"hexagon socket set screw with a brass tip",4137 alloy steel,black oxide,C36000 free-cutting brass,yes,3|4|5|6|8|10|12,1,S1,2410,published
+SBCT,set,"hexagon socket set screw with a urethane tip",4137 alloy steel,black oxide,"urethane (Shore A70, black)",no,5|6|8|10|12,1,S1,2410,published
+SBPPS,set,"stainless hexagon socket set screw with a polyacetal tip",304 stainless steel or equivalent,none printed,polyacetal (white),no,3|4|5|6|8|10|12,1,S1,2410,published
+SBCPS,set,"stainless hexagon socket set screw with a brass tip",304 stainless steel or equivalent,none printed,C36000 free-cutting brass,no,3|4|5|6|8|10|12,1,S1,2410,published
+SBCTS,set,"stainless hexagon socket set screw with a urethane tip",304 stainless steel or equivalent,none printed,"urethane (Shore A70, black)",no,5|6|8|10|12,1,S1,2410,published
+CBPP,cap,"socket head cap set screw with a polyacetal tip",4137 alloy steel,black oxide,polyacetal (white),no,3|4|5|6|8,1,S1,2410,published
+CBCP,cap,"socket head cap set screw with a brass tip",4137 alloy steel,black oxide,C36000 free-cutting brass,no,3|4|5|6|8,1,S1,2410,published
+CBPPS,cap,"stainless socket head cap set screw with a polyacetal tip",304 stainless steel,none printed,polyacetal (white),no,3|4|5|6|8,1,S1,2410,published
+CBCPS,cap,"stainless socket head cap set screw with a brass tip",304 stainless steel,none printed,C36000 free-cutting brass,no,3|4|5|6|8,1,S1,2410,published
+SEPN,pad,"crush pad",not printed,none printed,none,no,3|4|5|6|8|10|12,1,S1,2410,published
+SEPNS,pad,"thin crush pad",not printed,none printed,none,no,3|4|5|6,1,S1,2410,published
+PACK-SEPN,pad,"crush pad, pack of 50",not printed,none printed,none,no,3|4|5|6|8|10|12,50,S1,2410,published
+PACK-SEPNS,pad,"thin crush pad, pack of 50",not printed,none printed,none,no,3|4|5|6,50,S1,2410,published

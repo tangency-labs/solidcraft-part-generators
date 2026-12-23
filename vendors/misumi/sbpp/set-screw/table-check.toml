@@ -1,0 +1,137 @@
+# The three tables of p.2410 (left page of the PDF), read by the printed text positions. The key is the thread size M of each row.
+# The length lists are not numbers in one cell per row: tests/test_misumi_sbpp.py pins them as typed from the page.
+
+[[table]]
+csv = "data/set.csv"
+source = "S1"
+page = 2410
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M (Coarse)"
+region = [112, 478, 545, 558]
+header_y = [540, 556]
+body_y = [478, 541]
+key_x = [120, 136]
+body_x = [405, 545]
+shared_distance = 2
+[table.columns]
+S = "S"
+d = "d"
+B = "B"
+C = "C"
+
+[[table]]
+csv = "data/cap.csv"
+source = "S1"
+page = 2410
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M (Coarse)"
+region = [100, 204, 372, 266]
+header_y = [254, 265]
+body_y = [204, 252]
+key_x = [112, 126]
+body_x = [236, 370]
+shared_distance = 2
+[table.columns]
+A = "A"
+E = "E"
+S = "S"
+d = "d"
+B = "B"
+e = "(e)"
+
+[[table]]
+csv = "data/pads.csv"
+source = "S1"
+page = 2410
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "Applicable M"
+row_filter = {key = ["SEPN3", "SEPN4", "SEPN5", "SEPN6", "SEPN8", "SEPN10", "SEPN12"]}
+region = [100, 55, 370, 124]
+header_y = [110, 122]
+body_y = [55, 110]
+key_x = [120, 140]
+body_x = [170, 343]
+shared_distance = 45
+anchors = ["SEPNS"]
+merged_columns = ["C"]
+[table.columns]
+d = "d"
+t = "SEPN"
+C = "C"
+[table.rules.C]
+literal_suffix = "^2"
+[table.rules.C.by_key]
+"10" = {}
+"12" = {}
+
+[[table]]
+csv = "data/pads.csv"
+source = "S1"
+page = 2410
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "Applicable M"
+row_filter = {key = ["SEPNS3", "SEPNS4", "SEPNS5", "SEPNS6"]}
+region = [100, 55, 370, 124]
+header_y = [110, 122]
+body_y = [55, 110]
+key_x = [120, 140]
+body_x = [170, 360]
+shared_distance = 45
+anchors = ["SEPN", "C"]
+merged_columns = ["t"]
+[table.columns]
+d = "d"
+t = "SEPNS"
+
+[[unchecked]]
+csv = "data/set.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/set.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_sbpp.py"
+
+[[unchecked]]
+csv = "data/set.csv"
+column = "paren_lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_sbpp.py"
+
+[[unchecked]]
+csv = "data/cap.csv"
+column = "M"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/cap.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_sbpp.py"
+
+[[unchecked]]
+csv = "data/pads.csv"
+column = "M"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/depth.csv"
+column = "socket_depth"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_sbpp.py"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "value"
+reason = "lengths measured on the drawing, not a printed table"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "a chosen value inside a printed limit"
