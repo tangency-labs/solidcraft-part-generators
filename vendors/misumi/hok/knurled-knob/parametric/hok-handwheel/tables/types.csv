@@ -1,0 +1,12 @@
+key,handle,tapped,small_d,untapped,material,surface,handle_material,page
+HOK,with,yes,yes,HBK,5056 aluminum alloy,black anodize,nylon 6 (black),3210
+HBK,with,no,no,,5056 aluminum alloy,black anodize,nylon 6 (black),3210
+HOKW,with,yes,no,HBKW,5056 aluminum alloy,clear anodize,nylon 6 (white),3210
+HBKW,with,no,no,,5056 aluminum alloy,clear anodize,nylon 6 (white),3210
+HOKS,with,yes,no,,304 stainless steel,none,304 stainless steel,3210
+HOKN,without,yes,yes,HBKN,5056 aluminum alloy,black anodize,none,3210
+HBKN,without,no,no,,5056 aluminum alloy,black anodize,none,3210
+HOKNW,without,yes,no,HBKNW,5056 aluminum alloy,clear anodize,none,3210
+HBKNW,without,no,no,,5056 aluminum alloy,clear anodize,none,3210
+HOKNS,without,yes,no,HBKNS,304 stainless steel,none,none,3210
+HBKNS,without,no,no,,304 stainless steel,none,none,3210

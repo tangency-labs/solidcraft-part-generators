@@ -1,0 +1,107 @@
+# Printed values go to the recipe as they are. T is the length of a tapped knob without step, so the boss behind the head is T - A.
+# HOKP and HOKNP: the clamp screw sits in the middle of h1 (recipe expression), the cross slit depth of D 40 is scaled (data/scaled.csv).
+[[rows]]
+designs = ["hok-threaded-knob"]
+match = "(?P<shape>plain|stepped)-(?P<size>\\d+(?:-\\d+)?)"
+data = "knobs.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+head_d = 'D'
+head_a = 'A'
+boss_d = 'd'
+boss_s = "S if shape == 'stepped' else T - A"
+seat_x = "H if shape == 'stepped' else A"
+stud_d = 'M'
+neck = 'l'
+
+[[rows]]
+designs = ["hok-tapped-knob"]
+match = "(?P<shape>plain|stepped)-(?P<size>\\d+(?:-\\d+)?)(?:-MC)?"
+data = "knobs.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+head_d = 'D'
+head_a = 'A'
+boss_d = 'd'
+boss_s = "S if shape == 'stepped' else T - A"
+
+[[rows]]
+designs = ["hok-handwheel"]
+match = "(?P<wheel>\\d+)-(?P<hole>tap|plain|SC-tap|SC|HC-M\\d|KC-M\\d)(?:-handle)?"
+data = "handwheels.csv"
+key = "{key}"
+find = "{wheel}"
+[rows.values]
+rim_d = 'key'
+rim_a = 'A'
+hub_d = 'D1'
+hub_s = 'S'
+grip_p = 'P'
+grip_d = 'B'
+grip_l = 'G'
+bore_x = "H - Lr if hole in ('tap', 'plain') else -1"
+tap_h = 'h'
+
+[[rows]]
+designs = ["hok-slit-handwheel"]
+match = "(?P<wheel>40)(?:-handle)?"
+data = "handwheels.csv"
+key = "{key}"
+find = "{wheel}"
+[rows.join.slit]
+data = "slit.csv"
+key = "{key}"
+find = "{wheel}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "{wheel}"
+[rows.values]
+rim_d = 'key'
+rim_a = 'A'
+hub_d = 'D1'
+hub_s = 'S'
+grip_p = 'P'
+grip_d = 'B'
+grip_l = 'G'
+bore_d = 'd_slit'
+clamp_l = 'slit.h1'
+slit_w = 'slit.W'
+slit_depth = 'scaled.slit_depth'
+screw_z = 'slit.X'
+seat_y = 'slit.Y'
+seat_d = 'slit.d1'
+clear_d = 'slit.d2'
+[rows.unchecked]
+slot_w = "1.5, printed on the drawing for every size (data/drawing.csv); read in tests/test_misumi_hok.py"
+
+[[rows]]
+designs = ["hok-slit-handwheel"]
+match = "(?P<wheel>50|63)(?:-handle)?"
+data = "handwheels.csv"
+key = "{key}"
+find = "{wheel}"
+[rows.join.slit]
+data = "slit.csv"
+key = "{key}"
+find = "{wheel}"
+[rows.values]
+rim_d = 'key'
+rim_a = 'A'
+hub_d = 'D1'
+hub_s = 'S'
+grip_p = 'P'
+grip_d = 'B'
+grip_l = 'G'
+bore_d = 'd_slit'
+clamp_l = 'slit.h1'
+slit_w = 'slit.W'
+screw_z = 'slit.X'
+seat_y = 'slit.Y'
+seat_d = 'slit.d1'
+clear_d = 'slit.d2'
+[rows.unchecked]
+slit_depth = "not used: the cross slit is off in these rows (its depth is not printed)"
+slot_w = "1.5, printed on the drawing for every size (data/drawing.csv); read in tests/test_misumi_hok.py"
