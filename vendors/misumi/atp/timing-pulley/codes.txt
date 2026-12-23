@@ -89,6 +89,10 @@ ATPT72H100-D-HUR
 ATPP72H150-D-H48
 
 # Refused
+# Tapped codes far from the recipe defaults: the thread faces stand at default numbers, so a proof build must follow them.
+ATP14H075-A-P12  # smallest pulley, M4
+ATP72H100-D-P62  # largest pulley, D shape, M10
+ATP36H200-B-P46  # widest hub, M8
 !ATP18H150-B-N20  # keyed bore: the keyway dimensions are on p.1338, not on this page
 !ATP18H300-A-H20  # H300 is in the dimension table only
 !ATPA38H150-A-H20  # aluminum types stop at 36 teeth
