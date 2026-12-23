@@ -6,6 +6,16 @@ fn shape() {
     text += "or MTUZ then R (8, 10, 12 or 15)";
     bad(text);
 }
+fn tnum(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    num(value)
+}
 fn num(value) {
     let text = value.to_string();
     if text == "" { return 0.0; }
@@ -90,10 +100,17 @@ fn put(values, name, value) {
     values
 }
 fn support_values(values, q) {
-    let pairs = [["base_w", "A"], ["top_z", "B"], ["boss_w", "C"], ["hole_f", "F"], ["axis_h", "h"], ["shoulder_h", "J"], ["hole_d", "d"], ["brg_d", "V"], ["brg_w", "U"], ["sup_t", "T"], ["sup_n", "N"]];
-    for pair in pairs {
-        values = put(values, pair[0], num(table("support", q, pair[1])));
-    }
+    values = put(values, "base_w", tnum("support", q, "A"));
+    values = put(values, "top_z", tnum("support", q, "B"));
+    values = put(values, "boss_w", tnum("support", q, "C"));
+    values = put(values, "hole_f", tnum("support", q, "F"));
+    values = put(values, "axis_h", tnum("support", q, "h"));
+    values = put(values, "shoulder_h", tnum("support", q, "J"));
+    values = put(values, "hole_d", tnum("support", q, "d"));
+    values = put(values, "brg_d", tnum("support", q, "V"));
+    values = put(values, "brg_w", tnum("support", q, "U"));
+    values = put(values, "sup_t", tnum("support", q, "T"));
+    values = put(values, "sup_n", tnum("support", q, "N"));
     values = put(values, "shaft_q", parse_float(q));
     values
 }

@@ -6,6 +6,16 @@ fn shape() {
     text += "or MTUZ then R (8, 10, 12 or 15)";
     bad(text);
 }
+fn tnum(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    num(value)
+}
 fn num(value) {
     let text = value.to_string();
     if text == "" { return 0.0; }
@@ -89,7 +99,7 @@ fn put(values, name, value) {
     values[name] = value.to_string();
     values
 }
-fn unit(q, column) { num(table("units", q, column)) }
+fn unit(q, column) { tnum("units", q, column) }
 fn plate_key(variant) {
     if variant == "N" { return "S"; }
     variant
@@ -100,22 +110,22 @@ fn body_values(values, q) {
         values = put(values, pair[0], unit(q, pair[1]));
     }
     values = put(values, "shaft_q", parse_float(q));
-    values = put(values, "tap_z", unit(q, "h") - unit(q, "H"));
-    values = put(values, "brg_d", num(table("support", q, "V")));
-    values = put(values, "brg_w", num(table("support", q, "U")));
-    values = put(values, "far_d", (num(table("approx", "far_bore_ratio", "value")) * num(table("support", q, "V")) * 10.0).round() / 10.0);
-    values = put(values, "sup_t", num(table("support", q, "T")));
-    values = put(values, "sup_n", num(table("support", q, "N")));
-    values = put(values, "col_od", num(table("accessory", q, "collar_od")));
-    values = put(values, "col_t", num(table("accessory", q, "collar_t")));
-    values = put(values, "nut_od", num(table("accessory", q, "spanner")));
-    values = put(values, "recess_d", num(table("accessory", q, "spanner")) + num(table("approx", "recess_add", "value")));
+    values = put(values, "tap_z", tnum("units", q, "h") - tnum("units", q, "H"));
+    values = put(values, "brg_d", tnum("support", q, "V"));
+    values = put(values, "brg_w", tnum("support", q, "U"));
+    values = put(values, "far_d", (num(table("approx", "far_bore_ratio", "value")) * tnum("support", q, "V") * 10.0).round() / 10.0);
+    values = put(values, "sup_t", tnum("support", q, "T"));
+    values = put(values, "sup_n", tnum("support", q, "N"));
+    values = put(values, "col_od", tnum("accessory", q, "collar_od"));
+    values = put(values, "col_t", tnum("accessory", q, "collar_t"));
+    values = put(values, "nut_od", tnum("accessory", q, "spanner"));
+    values = put(values, "recess_d", tnum("accessory", q, "spanner") + num(table("approx", "recess_add", "value")));
     values
 }
 fn plate_top(q, key) {
     let from = table("plates", key, "top_from").to_string();
     if from != "" { return unit(q, from); }
-    num(table("plates", key, "bottom")) + num(table("plates", key, "height"))
+    tnum("plates", key, "bottom") + tnum("plates", key, "height")
 }
 fn or_column(key, column, q, letter) {
     let text = table("plates", key, column).to_string();
@@ -124,16 +134,16 @@ fn or_column(key, column, q, letter) {
 }
 fn plate_values(values, q, variant) {
     let key = plate_key(variant);
-    let width = num(table("plates", key, "width"));
-    let radius = num(table("plates", key, "notch_r"));
-    let pin = num(table("plates", key, "pin_up"));
+    let width = tnum("plates", key, "width");
+    let radius = tnum("plates", key, "notch_r");
+    let pin = tnum("plates", key, "pin_up");
     if pin == 0.0 { pin = 22.0; }
     values = put(values, "plate_w", width);
     values = put(values, "plate_top", plate_top(q, key));
     values = put(values, "notch_r", radius);
-    values = put(values, "notch_y", unit(q, "E") / 2.0 + or_column(key, "notch_gap", q, "X") + radius);
-    values = put(values, "clamp_z", unit(q, "h") + or_column(key, "clamp_up", q, "G"));
-    values = put(values, "pin_z", unit(q, "h") + pin);
+    values = put(values, "notch_y", tnum("units", q, "E") / 2.0 + or_column(key, "notch_gap", q, "X") + radius);
+    values = put(values, "clamp_z", tnum("units", q, "h") + or_column(key, "clamp_up", q, "G"));
+    values = put(values, "pin_z", tnum("units", q, "h") + pin);
     values
 }
 fn design_values(values, item) {
