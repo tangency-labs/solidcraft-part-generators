@@ -10,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from runtime import recipe_static, registry
+from runtime import recipe_static, registry, rhai_static
 from tests import rhai_reader
 
 ID = 'misumi.mfj.oldham-coupling'
@@ -396,6 +396,12 @@ class Clearances(unittest.TestCase):
         limits = ' '.join(tomllib.loads((GEN.dir / 'generator.toml').read_text())['guarantee']['not_guaranteed'])
         self.assertIn('its position is assumed', limits)
         self.assertNotIn('head bore reaches', limits)
+
+    def test_the_keyway_reading_stays_inside_the_parser_nesting(self):
+        # SolidCraft refused the whole script for parse_float(cell()) in a list inside a loop and an if
+        for path in sorted(GEN.dir.glob('parametric/*/generator.rhai')):
+            depth = {name: deep for name, deep, _ in rhai_static.nesting(path.read_text())}
+            self.assertLessEqual(depth['keyway'], 12, path.parent.name)
 
 
 if __name__ == '__main__':
