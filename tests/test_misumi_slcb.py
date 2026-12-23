@@ -208,11 +208,11 @@ class Readers(unittest.TestCase):
                 ("SLSBRK13-100.5", "it is offered as SLSBFA13-100.5"), ("LSBRK7-201", "150"), ("LSBRK13-100-LKC", "configurable L it is LSFB"),
                 ("LSBRK6-48-M3-N3", "chosen threads it is LSBF"), ("LSFB6-7.5", "8 to 100 mm"), ("LSFB6-42.3", "0.1 mm steps with LKC"),
                 ("LSFB6-42.35-LKC", "0.1 mm steps with LKC"), ("ALSFB5-50", "not available in aluminum"), ("ALSBF5-50-M2-N2", "not available in aluminum"),
-                ("LSFB10-200.5-LVC", "up to 200 mm"), ("LSFB10-150-LKC-LVC", "one of LKC and LVC"), ("LSFB10-150-ZC", "alteration ZC is not printed"),
+                ("LSFB10-200.5-LVC", "up to 200 mm"), ("LSFB10-150-LKC-LVC", "one alteration only"), ("LSFB10-150-ZC", "alteration ZC is not printed"),
                 ("LSBF10-200", "with a fixed thread it is LSFB"), ("LSBF10-200-N4", "both needed"), ("LSBF6-15-M4-N4", "M x 2 + N x 2 = 16 mm"),
                 ("LSBF10-200-M10-N6", "M 10 is not listed for B 10"), ("LSBF17-100-M4-N3", "N 3 is not listed for B 17"),
                 ("LSBF5-50-MD2-ND2", "not available for B 5"), ("LSBF10-29.5-MD4-ND6", "M x 3 + N x 3 = 30 mm, with MD or ND"),
-                ("LSBF10-29.5-M4-ND6", "= 30 mm"), ("SLSFB10-100", "printed as SLSBFA"), ("NLSBRK10-100", "NLSFB"), ("BLSBRK10-100", "BLSFB"),
+                ("LSBF10-25.5-M4-ND6", "M x 2 + N x 3 = 26 mm, with MD or ND"), ("LSBF10-25.5-MD6-N4", "M x 3 + N x 2 = 26 mm"), ("SLSFB10-100", "printed as SLSBFA"), ("NLSBRK10-100", "NLSFB"), ("BLSBRK10-100", "BLSFB"),
                 ("ALSBRK10-100", "ALSFB"), ("LSFB648", "did you mean LSFB6-48?"), ("LSBF10-200-M4N6", "did you mean LSBF10-200-M4-N6?"),
                 ("LSBF10-200-N6-M4", "ordering code"), ("LSFB06-48", "ordering code"), ("SLCG5", "ordering code")):
             self.assertEqual(python(code), solidcraft(code), code)
@@ -222,6 +222,17 @@ class Readers(unittest.TestCase):
         for code in ("LSBF6-16-M4-N4", "LSBF10-30-MD4-ND6", "LSFB10-200-LVC", "LSFB6-8", "LSFB6-100", "SLCB5.5-20", "LSBF10-30-MD4-N6"):
             self.assertEqual(python(code), (code, None))
             self.assertEqual(solidcraft(code), (code, None))
+
+    def test_md_or_nd_deepens_its_own_end_only(self):
+        """p.2209: the alteration changes M (or N) to three diameters; the other end keeps two."""
+        for code, depths, meets in (("LSBF10-26-M4-ND6", (8, 18), True), ("LSBF10-29.5-MD4-N6", (12, 12), False),
+                                    ("LSBF10-26-MD6-N4", (18, 8), True)):
+            self.assertEqual(python(code), (code, None))
+            self.assertEqual(solidcraft(code), (code, None))
+            part = GEN.parse(code)
+            self.assertEqual((part.m_depth, part.n_depth, part.meets), (*depths, meets), code)
+            self.assertEqual(failures(code, built(code)), [], code)
+            self.assertNotEqual(failures(code, mirrored(built(code))), [], code)
 
     def test_the_page_examples_and_other_spellings(self):
         for code, want in (("BSLCB 5.5-12", "BSLCB5.5-12"), ("SLCG 5-20", "SLCG5-20"), ("LSBRK13-100", "LSBRK13-100"), ("LSFB6-48", "LSFB6-48"),

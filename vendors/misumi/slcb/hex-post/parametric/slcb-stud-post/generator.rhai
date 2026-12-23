@@ -129,7 +129,7 @@ fn alteration_problem(typ, name, extra, page) {
     if extra == "" { return ""; }
     let form = cell("types", typ, "form");
     if form == "small" || form == "stud" { return name + ": no alteration is printed for " + typ + " " + page; }
-    if extra.contains("-") { return name + ": a code takes one of LKC and LVC, not " + extra + " " + page; }
+    if extra.contains("-") { return name + ": the page shows a code with one alteration only, not " + extra + " " + page; }
     if extra != "LKC" && extra != "LVC" {
         let text = name + ": the alteration " + extra + " is not printed for ";
         return text + typ + " " + page + "; printed: LKC, LVC";

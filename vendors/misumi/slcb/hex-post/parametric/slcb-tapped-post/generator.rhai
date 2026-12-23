@@ -133,7 +133,7 @@ fn alteration_problem(typ, name, extra, page) {
     if extra == "" { return ""; }
     let form = cell("types", typ, "form");
     if form == "small" || form == "stud" { return name + ": no alteration is printed for " + typ + " " + page; }
-    if extra.contains("-") { return name + ": a code takes one of LKC and LVC, not " + extra + " " + page; }
+    if extra.contains("-") { return name + ": the page shows a code with one alteration only, not " + extra + " " + page; }
     if extra != "LKC" && extra != "LVC" {
         let text = name + ": the alteration " + extra + " is not printed for ";
         return text + typ + " " + page + "; printed: LKC, LVC";
@@ -188,12 +188,12 @@ fn threads_problem(name, code, page) {
     }
     let deep = code.m.deep || code.n.deep;
     if deep && code.size == "5" { return name + ": MD and ND are not available for B 5 " + page; }
-    let factor = num("drawing", "tap_factor", "value");
-    if deep { factor = num("drawing", "altered_factor", "value"); }
-    let least = (parse_float(code.m.size) + parse_float(code.n.size)) * factor;
+    let fm = end_factor(code.m);
+    let fn_ = end_factor(code.n);
+    let least = parse_float(code.m.size) * fm + parse_float(code.n.size) * fn_;
     if parse_float(code.length) >= least - 0.000001 { return ""; }
-    let text = name + ": L must be at least M x " + shown(factor);
-    text += " + N x " + shown(factor);
+    let text = name + ": L must be at least M x " + shown(fm);
+    text += " + N x " + shown(fn_);
     text += " = " + shown(least) + " mm";
     if deep { text += ", with MD or ND,"; }
     text + " " + page
@@ -307,8 +307,11 @@ fn spelled_thread(letter, end) {
 fn thread_depth(sizes, end) {         // the printed depth of the small posts, else M x 2, or M x 3 with MD and ND
     let printed = text_or_blank("sizes", sizes, "depth");
     if printed != "" { return parse_float(printed); }
+    parse_float(end.size) * end_factor(end)
+}
+fn end_factor(end) {                  // M x 2, or M x 3 with MD or ND: each deepens its own end
     let factor = "tap_factor";
     if end.deep { factor = "altered_factor"; }
-    parse_float(end.size) * num("drawing", factor, "value")
+    num("drawing", factor, "value")
 }
 fn fields(configuration, parameters) { #{ part_type: parameters.part_type, rest: parameters.rest } }

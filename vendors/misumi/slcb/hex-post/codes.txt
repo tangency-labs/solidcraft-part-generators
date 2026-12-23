@@ -139,6 +139,10 @@ LSBF10-200-M4-N6-LKC
 LSBF8-24-M6-N6
 LSBF17-48-M12-N12
 LSBF10-200-MD4-ND6
+# MD or ND alone deepens its own end only.
+LSBF10-26-M4-ND6
+LSBF10-26-MD6-N4
+LSBF10-29.5-MD4-N6
 SLSBF13-54-MD8-ND10
 ALSBF24-96-MD12-ND20
 PLSBF6-24-MD4-ND4
@@ -167,7 +171,7 @@ LSBF17-120-MD10-ND10-LVC
 !ALSFB5-50  # B 5 not in aluminum
 !LSFB6-48-M3-N3  # fixed thread; chosen threads are LSBF
 !LSFB10-250-LVC  # LVC up to 200 mm
-!LSFB10-150-LKC-LVC  # one of LKC and LVC
+!LSFB10-150-LKC-LVC  # the page shows one alteration per code
 !LSFB10-150-ZC  # alteration not printed
 !LSBF10-200  # M and N missing
 !LSBF10-200-M4  # N missing
@@ -178,7 +182,8 @@ LSBF17-120-MD10-ND10-LVC
 !ALSBF5-50-M2-N2  # B 5 not in aluminum
 !LSBF5-50-MD2-ND2  # no MD and ND at B 5
 !LSBF10-29.5-MD4-ND6  # shorter than M x 3 + N x 3
-!LSBF10-29.5-MD4-N6  # the page rule for MD or ND
+!LSBF10-25.5-M4-ND6  # shorter than M x 2 + N x 3
+!LSBF10-25.5-MD6-N4  # shorter than M x 3 + N x 2
 !SLSFB10-100  # the stainless type is SLSBFA
 !NLSBRK10-100  # no such type
 !BLSBRK10-100  # no such type

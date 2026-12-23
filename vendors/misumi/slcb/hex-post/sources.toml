@@ -66,7 +66,7 @@ source = ["S1"]
 source_text = "drawing label and Alterations table"
 page = "2209 drawings and Alterations"
 status = "labelled"
-note = "data/drawing.csv. One of MD and ND alone is read under the same printed rule."
+note = "data/drawing.csv. The alteration changes M (or N) alone as well: the other end keeps two diameters, and L holds the sum of the two depths. The printed MD x 3 + ND x 3 <= L is the case with both."
 
 [[dimension]]
 id = 7

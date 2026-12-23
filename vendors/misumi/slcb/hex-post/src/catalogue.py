@@ -114,7 +114,7 @@ def _alteration_problem(typ, name, extra, page):
     if form in ("small", "stud"):
         return f"{name}: no alteration is printed for {typ} {page}"
     if "-" in extra:
-        return f"{name}: a code takes one of LKC and LVC, not {extra} {page}"
+        return f"{name}: the page shows a code with one alteration only, not {extra} {page}"
     if extra not in ALTERATIONS:
         return f"{name}: the alteration {extra} is not printed for {typ} {page}; printed: LKC, LVC"
     if form == "selectable":
@@ -151,11 +151,11 @@ def _threads_problem(name, size, length, md, m, nd, n, page):
     altered = bool(md or nd)
     if altered and size == "5":
         return f"{name}: MD and ND are not available for B 5 {page}"
-    factor = DRAWING["altered_factor"] if altered else DRAWING["tap_factor"]
-    least = (float(m) + float(n)) * factor
+    fm, fn = (DRAWING["altered_factor" if d else "tap_factor"] for d in (md, nd))     # MD and ND each deepen their own end
+    least = float(m) * fm + float(n) * fn
     if float(length) < least - 1e-6:
         with_md = ", with MD or ND," if altered else ""
-        return f"{name}: L must be at least M x {shown(factor)} + N x {shown(factor)} = {shown(least)} mm{with_md} {page}"
+        return f"{name}: L must be at least M x {shown(fm)} + N x {shown(fn)} = {shown(least)} mm{with_md} {page}"
     return ""
 
 

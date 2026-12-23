@@ -13,8 +13,9 @@
 | `NLSFB`, `LSFB`, `PLSFB`, `BLSFB`, `SLSBFA`, `ALSFB`: any L in 0.5 mm steps | `<type><B>-<L>` | `LSFB6-48` | 5 to 32 (`ALSFB`: from 6) |
 | `NLSBF`, `LSBF`, `PLSBF`, `BLSBF`, `SLSBF`, `ALSBF`: any L, chosen threads | `<type><B>-<L>-M<M>-N<N>` | `LSBF10-200-M4-N6` | 5 to 32 (`ALSBF`: from 6) |
 
-On the last group `MD` and `ND` in place of `M` and `N` make the threads three diameters deep, for example `LSBF10-200-MD4-ND6`. On the last two groups
-`-LKC` allows L in 0.1 mm steps with a closer tolerance, and `-LVC` (L up to 200 mm) keeps the lengths of one order alike; neither changes the shape.
+On the last group `MD` and `ND` in place of `M` and `N` make the threads three diameters deep, for example `LSBF10-200-MD4-ND6`. One of them alone deepens its own end only: `LSBF10-26-M4-ND6` needs L of at
+least 4 x 2 + 6 x 3. On the last two groups
+`-LKC` allows L in 0.1 mm steps with a closer tolerance, and `-LVC` (L up to 200 mm) keeps the lengths of one order alike; neither changes the shape. A code takes one of the two: the page shows no code with both, so it is left out.
 
 A code that the page does not offer is refused with the reason, in the same words from SolidCraft and the checker. The refusal names the right code when
 there is a near one: `LSBRK13-100.5` is offered as `LSFB13-100.5`.
