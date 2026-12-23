@@ -87,7 +87,8 @@ def side_planes(faces):
     out = []
     for f in faces:
         n, c = f.get("plane_normal"), f.get("centroid")
-        if n and c and abs(n[0]) < 1e-4:
+        # SolidCraft gives a normal for a piece of a cylinder too (the round corners between the sides); a side is a plane.
+        if f.get("surface_type", "plane") == "plane" and n and c and abs(n[0]) < 1e-4:
             sign = 1 if n[1] * c[1] + n[2] * c[2] >= 0 else -1
             ny, nz = sign * n[1], sign * n[2]
             out.append(((round(ny, 3) + 0, round(nz, 3) + 0), ny * c[1] + nz * c[2]))

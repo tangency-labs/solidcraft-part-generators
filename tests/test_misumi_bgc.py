@@ -294,6 +294,12 @@ class Refusals(unittest.TestCase):
 
 
 class Shape(unittest.TestCase):
+    def test_a_round_corner_is_no_side(self):
+        side = {'surface_type': 'plane', 'plane_normal': [0, .7071, .7071], 'centroid': [5, 20, 20]}
+        corner = {'surface_type': 'cylinder', 'plane_normal': [0, 1, 0], 'centroid': [5, 28, 0]}
+        self.assertEqual(len(checker.side_planes([side, corner])), 1)
+        self.assertEqual(len(checker.side_planes([side, dict(corner, surface_type='plane')])), 2)
+
     def test_every_size_and_shape_passes(self):
         """Every size row in every flange shape, both thrust shapes, and NA."""
         codes = [f'{t}{k}' for t in ('BGCSB', 'BGCTB') for k in cat.SIZES['thrust']]
