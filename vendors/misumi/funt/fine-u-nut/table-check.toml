@@ -1,0 +1,131 @@
+# The Fine U Nuts table on the right page (p.1061). The key is the blue M cell. The tolerance of H is a merged cell, bounded by the painted
+# cell lines.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1061
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}'
+key_header = "M"
+region = [655, 138, 1105, 250]        # right of the Type column
+header_y = [230, 250]
+body_y = [140, 230]
+key_x = [670, 690]
+shared_distance = 20
+merged_columns = ["H_tol"]
+[table.header_bands]
+"±0.5" = [190, 196]                   # the tolerances have no header of their own; this cell marks their column
+[table.columns]
+"thread" = "M x Pitch"
+"D" = "D"
+"D1" = "D1"
+"d" = "d"
+"T" = "T"
+"S" = "S"
+"H" = "H"
+"H_tol" = "±0.5"
+"h" = "h"
+[table.rules.H_tol]
+literal_prefix = "±"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "M"
+reason = "the same number as the key; pinned in tests/test_misumi_funt.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "pitch"
+reason = "part of the compared M x Pitch cell; pinned to it in tests/test_misumi_funt.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "perpendicularity"
+reason = "one merged cell for all sizes; pinned in tests/test_misumi_funt.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the material table beside the drawing, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the material table beside the drawing, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "printed in the material table beside the drawing, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "ring_material"
+reason = "printed in the material table beside the drawing, not in the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "the name of a drawing label"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_funt.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "our own words for a drawing label"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
