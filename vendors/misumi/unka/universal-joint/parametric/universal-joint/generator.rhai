@@ -1,4 +1,14 @@
 // MISUMI universal joints: 2019 US catalog p.1130. The checker gives the same words (src/catalogue.py).
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
 fn chars(text) {
     let all = [];
     for c in text.split("") { if c != "" { all.push(c); } }
@@ -25,7 +35,6 @@ fn refuse_cover(number, size) {
     text += table("cover", size, "KC").to_string() + " for d " + size + "), not its length or its openings";
     refuse("invalid", text);
 }
-fn value(size, column) { parse_float(table("sizes", size, column).to_string()) }
 fn describe(code) {
     let desc = "MISUMI " + code + " universal joint, 2019 US catalog p.1130, drawn straight (0 degrees).";
     desc += " Yokes and cross pins are appearance only. Set screws are not modeled, their tapped holes are.";
@@ -35,10 +44,19 @@ fn describe(code) {
 fn answer(typ, size) {
     let code = typ + size;
     let params = #{ part_type: typ };
-    for column in ["d", "D", "ell", "C", "E", "b", "t", "A"] {
-        params[column] = value(size, column);
+    params["d"] = parse_float(cell("sizes", size, "d"));
+    params["D"] = parse_float(cell("sizes", size, "D"));
+    params["ell"] = parse_float(cell("sizes", size, "ell"));
+    params["C"] = parse_float(cell("sizes", size, "C"));
+    params["E"] = parse_float(cell("sizes", size, "E"));
+    params["b"] = parse_float(cell("sizes", size, "b"));
+    params["t"] = parse_float(cell("sizes", size, "t"));
+    params["A"] = parse_float(cell("sizes", size, "A"));
+    if typ == "UNKW" {
+        params["length"] = parse_float(cell("sizes", size, "LD"));
+    } else {
+        params["length"] = parse_float(cell("sizes", size, "L"));
     }
-    params["length"] = value(size, if typ == "UNKW" { "LD" } else { "L" });
     let props = #{ part_number: code, material: "SCM415 alloy steel (carburized)", screw_thread: table("sizes", size, "M"),
         description: describe(code) };
     #{ configuration: code, parameters: params, properties: props }
