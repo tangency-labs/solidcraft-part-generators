@@ -443,6 +443,22 @@ and 771.
 Refused: every BSSCK1004 code (the page prints F 150 to 600 and F at most 3 x P for it; the refusal names the BSSC1004 code), F and P on a BSSC
 code, any other size, and the alterations of p.771 (NC, RLC, RNC, FC, SZC, KC, KLC, SC, SWC, SGC, TAS), printed but not modeled.
 
+## misumi.sseb.miniature-guide
+
+`{type}{H}[{grease}]-{L}[-{alteration}]`, for example `SSEB10-275`, `SSE2BSL16-450-MC` or `SSEBM10-275-B3`. Source: MISUMI FA catalog 2019 US,
+newest files of pp.614 and 615 (standard blocks), 610 and 611 (short), 618 and 619 (wide), and 608.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SSEB (standard), SSEBS (short), SSEBM (wide): 1 block; SSE2B, SSE2BS, SSE2BM: 2 blocks; each also with L (rail cut to length), and then Z (standard grade, slight clearance) or, for the standard blocks, V (precision grade) | pp.614, 610, 618 |
+| H | standard 6 (high grade only), 8, 10, 13, 16, 20; short 8, 10, 13, 16; wide 8, 10, 13, 16, 20 | pp.614, 610, 618 |
+| grease | L or G | pp.608, 615, 611, 619 |
+| L | whole mm inside the range printed for the block, H and the number of blocks; the types without L in steps of the hole pitch F, the types with L in 1 mm steps as listed on p.608 | pp.608, 610, 611, 614, 615, 618, 619 |
+| alteration | MC (tapped rail holes); LLC, RLC (rail end cut: H 10, 13, 16, not for the types cut to length, L 35 of H 10 and L 45 of H 13); B3, B4 (3 or 4 blocks on a 1-block type, B4 from H 8) | pp.615, 611, 619 |
+
+Refused: more than one alteration, the lubrication unit `-MX` before H (no block length with it is printed), WC (two matched rails), the plated RSEB
+types, and the carbon steel SEB, SEBS and SEBM types, which the newest files no longer print. The refusal names the code that is offered.
+
 ## misumi.sselb.miniature-guide
 
 `{type}[-MX]{H}[{grease}]-{L}[-{alteration}]`, for example `SSELB10-275`, `SSEL2BL16-450-MC` or `SSELB10L-75`. Source: MISUMI FA catalog 2019 US,

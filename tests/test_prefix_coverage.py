@@ -61,7 +61,7 @@ def drawn_prefixes(generator, prefixes):
         # Types without A or B and types the page does not offer are read only so that they reach their refusal, which names the right type.
         return prefixes - set(generator.module('catalogue').OTHER_TYPES)
 
-    if generator.id == 'misumi.sselb.miniature-guide':
+    if generator.id in ('misumi.sselb.miniature-guide', 'misumi.sseb.miniature-guide'):
         # The carbon steel and the plated types are read only so that they reach their refusal, which names the stainless steel code.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
     if generator.id == 'misumi.hptss.sheet-bracket':

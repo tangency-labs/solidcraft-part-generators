@@ -1,0 +1,47 @@
+id = "misumi.sseb.miniature-guide"
+name = "MISUMI miniature linear guides with standard, short and wide blocks (SSEB, SSEBS, SSEBM and their 2-block and L types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SSE2BM13-270"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear guide", "Miniature linear guide", "Linear rail", "SSEB", "SSEBS", "SSEBM", "Block"]
+keywords = ["linear guide", "miniature rail", "carriage", "slider", "short block", "wide block", "linear guideway"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "sseb-miniature-guide"
+generator  = "sseb-miniature-guide"
+pattern    = '^(?P<type>SSE2?B(?:L?[VZ]?|[SM]L?Z?))(?P<mx>-MX)?(?P<height>(?:6|8|10|13|16|20)[LG]?)-(?P<length>\d{2,3})(?:-(?P<alt>MC|RLC|LLC|B3|B4))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", height_code = "{height}", length_code = "{length}" }
+examples          = ["SSEB10-275", "SSE2BSL16-450-MC", "SSEBM10-275-B3", "SSEB-MX13-270"]
+negative_examples = ["SSEB10", "SSELB10-275", "SEB10-275"]
+
+[inputs]
+part_type = { choices = ["SSEB", "SSEBV", "SSEBZ", "SSEBL", "SSEBLV", "SSEBLZ", "SSE2B", "SSE2BV", "SSE2BZ", "SSE2BL", "SSE2BLV", "SSE2BLZ", "SSEBS", "SSEBSZ", "SSEBSL", "SSEBSLZ", "SSE2BS", "SSE2BSZ", "SSE2BSL", "SSE2BSLZ", "SSEBM", "SSEBMZ", "SSEBML", "SSEBMLZ", "SSE2BM", "SSE2BMZ", "SSE2BML", "SSE2BMLZ"] }
+length = { min = 25, max = 720 }
+alt = { choices = ["MC", "RLC", "LLC", "B3", "B4"] }
+
+[guarantee]
+not_guaranteed = [
+  "The mounting threads of the block (S) and the rail threads of alteration MC are plain holes of the nominal thread diameter, without helices. The drill under the blind block threads is drawn deeper than l but has no printed depth, so it is left out: the hole ends flat at l.",
+  "The threads of the wide blocks go through the block, as both views draw them; the page prints no depth for them.",
+  "The width of the end caps and the small step from the block top down to the cap top are scaled from the drawings (smallest result against every printed length of the end and side views in that direction, which are drawn at one scale, rounded down to 0.1 mm); they are not printed dimensions and not checked. On the small and the large sizes the real caps can be up to about the width of the standard block.",
+  "Only the length over both ends of a block (L1) is printed; the equal split over both ends is as drawn. Each end is one plain part of the whole length: seal lips, return caps and cap screws are not modeled apart.",
+  "The rail section inside the block and the end caps is drawn at the printed rail width W1 and height H1, without clearance: the page prints none (appearance, approximate).",
+  "The position of the blocks on the rail and the 5 mm between neighboring blocks are an illustration; the blocks slide.",
+  "The straight groove that marks the reference side is drawn without dimensions and not modeled. The reference side is +Y on block and rail; without that groove a guide with equal rail ends has no geometry that shows it.",
+  "The ball grooves of the rail, the balls, the retainers, the shallow recesses in the block top, the bevels on the bottom edges and ends of the block and the small bevels on the rail ends are drawn without dimensions and not modeled.",
+  "The pages print the shortest and the longest selectable L; the lengths between them follow from the printed G and F (L = 2 G + a whole number of F). The printed example SSEBS10-120-B3 does not fit the printed G and F and is refused; the rail of 120 mm is the cut-to-length type SSEBSL10-120-B3.",
+  "The lubrication unit MX is not drawn; it sits at the block ends and may need room beyond the printed block length, the page prints no length for it. It is offered for H 10 and larger of the standard and short blocks, whose dimension tables are the same with and without it. The position of -MX in the code follows the column order of those tables; the pages print no complete example with it.",
+  "Grade, preload, grease and tolerances are stated or left out and never checked. The printed masses are shown as declared gaps, because balls, grooves and end caps are not modeled and no density is printed.",
+  "Refused as not modeled: alteration WC (2 matched rails), the plated types RSEB, RSEBL, RSE2B and RSE2BL, and the carbon steel types SEB, SEBS and SEBM with their variants, which the newest files of the pages no longer print."
+]
