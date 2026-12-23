@@ -1,0 +1,42 @@
+# Both types in every size of the 2019 US catalog p.1062 (PLNY8 is the catalog's own example).
+PLN8
+PLN10
+PLN12
+PLN15
+PLN17
+PLN20
+PLN25
+PLN30
+PLN35
+PLN40
+PLN45
+PLN50
+PLN55
+PLN60
+PLNY8
+PLNY10
+PLNY12
+PLNY15
+PLNY17
+PLNY20
+PLNY25
+PLNY30
+PLNY35
+PLNY40
+PLNY45
+PLNY50
+PLNY55
+PLNY60
+# Refused, with the reason both readers give.
+!PLN6  # PLN6: M6 is not listed (2019 US catalog p.1062); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60
+!PLN14  # PLN14: M14 is not listed (2019 US catalog p.1062); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60
+!PLNY16  # PLNY16: M16 is not listed (2019 US catalog p.1062); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60
+!PLNY65  # PLNY65: M65 is not listed (2019 US catalog p.1062); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60
+!PLNM20  # PLNM20: did you mean PLN20?
+!PLNY08  # PLNY08: did you mean PLNY8?
+!PLN-Y8  # PLN-Y8: did you mean PLNY8?
+!PLNY20X1.0  # PLNY20X1.0: did you mean PLNY20?
+!PLN8X0.75  # PLN8X0.75: did you mean PLN8?
+!PLNS20  # `PLNS20` is not a MISUMI PLN and PLNY precision lock nuts ordering code
+!PLN20X1.5  # `PLN20X1.5` is not a MISUMI PLN and PLNY precision lock nuts ordering code
+!PLNY20-10  # `PLNY20-10` is not a MISUMI PLN and PLNY precision lock nuts ordering code

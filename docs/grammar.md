@@ -131,6 +131,17 @@ material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
 Refused: any other M (the refusal names the printed list). `FUNTM10`, `FUNT08`, `FUNT-C-10` and `FUNT10X0.75` are answered with the code they stand for.
 
+## misumi.pln.precision-lock-nut
+
+`{type}{M}`, for example `PLNY8`. Source: MISUMI FA catalog 2019 US, p.1062.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | PLN (high-grade, end face perpendicularity 0.002 max), PLNY (standard, 0.005 max) | p.1062 type table |
+| M | 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60, each in both types; the pitch follows from M and is not part of the code | p.1062 size table |
+
+Refused: any other M (the refusal names the printed list). `PLNM20`, `PLNY08`, `PLN-Y8` and `PLN8X0.75` are answered with the code they stand for.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.

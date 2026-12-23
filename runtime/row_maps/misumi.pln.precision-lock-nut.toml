@@ -1,0 +1,13 @@
+[[rows]]
+designs = ["precision-lock-nut"]
+data = "sizes.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+thread_d = "M"
+outer_d = "D"
+boss_d = "d"
+width = "B"
+slot_w = "S"
+slot_t = "T"
+screw_d = "m"

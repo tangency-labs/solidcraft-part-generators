@@ -106,6 +106,11 @@ class Grammar(unittest.TestCase):
             with self.subTest(code=loose):
                 self.answers('misumi.funt.fine-u-nut', loose, f'{loose}: did you mean {meant}?')
 
+    def test_a_precision_lock_nut_code_spelled_with_its_thread_is_answered(self):
+        for loose, meant in (('PLNM20', 'PLN20'), ('PLNY08', 'PLNY8'), ('PLN-Y8', 'PLNY8'), ('PLNY20X1.0', 'PLNY20')):
+            with self.subTest(code=loose):
+                self.answers('misumi.pln.precision-lock-nut', loose, f'{loose}: did you mean {meant}?')
+
     def test_no_code_is_suggested_when_none_is_one_hyphen_away(self):
         for generator, code in (('misumi.hnt.nut', 'HNTT69'), ('misumi.hblfs.bracket', 'HBLFS6X'), ('misumi.scs.collar', 'SCS999'),
                                 ('misumi.hfs.extrusion', 'HFS5-20209999'), ('misumi.hfs.extrusion', 'HFS52020800'),

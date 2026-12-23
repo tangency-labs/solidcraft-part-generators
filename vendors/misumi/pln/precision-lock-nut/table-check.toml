@@ -1,0 +1,125 @@
+# The Precision Lock Nuts table on the left page (p.1062). The key is the blue M cell. B, S, T, m and the torque are merged cells, bounded by
+# the painted cell lines.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1062
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}'
+key_header = "M"
+region = [104, 382, 541, 527]        # right of the Type column
+header_y = [504, 527]
+body_y = [383, 504]
+key_x = [104, 131]
+shared_distance = 200
+merged_columns = ["B", "S", "T", "screw", "torque"]
+anchors = ["Perpendicularity"]     # the column between m and the torque: one cell for all sizes, kept in data/types.csv
+[table.columns]
+"thread" = "M x Pitch"
+"D" = "D"
+"d" = "d"
+"B" = "B"
+"S" = "S"
+"T" = "T"
+"screw" = "m"
+"torque" = "Set Screw"
+[table.value_templates]
+"thread" = "{M} x {pitch}"
+"screw" = "{screws} x M{m}"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type and component tables beside the drawing, not in the size table; pinned in tests/test_misumi_pln.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "grade"
+reason = "printed in the type and component tables beside the drawing, not in the size table; pinned in tests/test_misumi_pln.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "perpendicularity"
+reason = "printed in the type and component tables beside the drawing, not in the size table; pinned in tests/test_misumi_pln.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type and component tables beside the drawing, not in the size table; pinned in tests/test_misumi_pln.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "printed in the type and component tables beside the drawing, not in the size table; pinned in tests/test_misumi_pln.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type and component tables beside the drawing, not in the size table; pinned in tests/test_misumi_pln.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "read from the drawing, not a table cell; pinned in tests/test_misumi_pln.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "read from the drawing, not a table cell; pinned in tests/test_misumi_pln.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "read from the drawing, not a table cell; pinned in tests/test_misumi_pln.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
