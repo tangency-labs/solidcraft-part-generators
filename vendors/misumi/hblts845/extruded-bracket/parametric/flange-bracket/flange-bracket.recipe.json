@@ -1,0 +1,732 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "HBLTSW8",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "alt_code",
+    "expression": "NONE",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg",
+    "expression": "85",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_t",
+    "expression": "9",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "width",
+    "expression": "30",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "9",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "foot_x1",
+    "expression": "0",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "foot_x2",
+    "expression": "0",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "up_x1",
+    "expression": "0",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "up_x2",
+    "expression": "0",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "at_1",
+    "expression": "45",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "at_2",
+    "expression": "75",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_at",
+    "expression": "12",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "core_d",
+    "expression": "4.2",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "6.6",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cav_off",
+    "expression": "3.9",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cav_k",
+    "expression": "30.9",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "web_k",
+    "expression": "34.8",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_in",
+    "expression": "44.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_out",
+    "expression": "65.3",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_h",
+    "expression": "3.4",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_r",
+    "expression": "5.7",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Extruded bracket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "ProfileSection",
+    "offset": "-(width/2)"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "leg",
+      0
+     ],
+     [
+      "leg",
+      "leg_t"
+     ],
+     [
+      "web_k-leg_t",
+      "leg_t"
+     ],
+     [
+      "leg_t",
+      "web_k-leg_t"
+     ],
+     [
+      "leg_t",
+      "leg"
+     ],
+     [
+      0,
+      "leg"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width",
+    "name": "Profile",
+    "body_name": "Bracket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "CavitySection",
+    "offset": "-(width/2)-1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "cav_off",
+      "cav_off"
+     ],
+     [
+      "cav_k-cav_off",
+      "cav_off"
+     ],
+     [
+      "cav_off",
+      "cav_k-cav_off"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width+2",
+    "operation": "cut",
+    "targets": [
+     "Bracket"
+    ],
+    "name": "Cavity"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "width",
+    "width": "boss_at-cav_off+1",
+    "height": "boss_at-cav_off+1",
+    "corner": [
+     "-(width/2)",
+     "cav_off-1",
+     "cav_off-1"
+    ],
+    "operation": "add",
+    "name": "BossNeck"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "boss_d",
+    "height": "width",
+    "base": [
+     "-(width/2)",
+     "boss_at",
+     "boss_at"
+    ],
+    "axis": "X",
+    "operation": "add",
+    "name": "Boss"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SlotUprightSection",
+    "offset": "-(width/2)-1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "cav_off",
+      "(slot_out-cav_off)-cap_r*2.41421356"
+     ],
+     [
+      "cav_off",
+      "slot_in-cav_off"
+     ],
+     [
+      "(slot_in-rib_h)/2",
+      "(slot_in+rib_h)/2"
+     ],
+     [
+      "(slot_out-rib_h)/2",
+      "(slot_out+rib_h)/2"
+     ],
+     [
+      "cav_off+cap_r*1.70710678",
+      "(slot_out-cav_off)-cap_r*1.70710678"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "cav_off+cap_r*1.70710678",
+     "(slot_out-cav_off)-cap_r*1.70710678"
+    ],
+    "through": [
+     "cav_off+cap_r*(1-0.38268343)",
+     "(slot_out-cav_off)-cap_r*2.41421356+cap_r*0.92387953"
+    ],
+    "end": [
+     "cav_off",
+     "(slot_out-cav_off)-cap_r*2.41421356"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width+2",
+    "operation": "cut",
+    "targets": [
+     "Bracket"
+    ],
+    "name": "SlotUpright"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SlotFootSection",
+    "offset": "-(width/2)-1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(slot_out-cav_off)-cap_r*2.41421356",
+      "cav_off"
+     ],
+     [
+      "slot_in-cav_off",
+      "cav_off"
+     ],
+     [
+      "(slot_in+rib_h)/2",
+      "(slot_in-rib_h)/2"
+     ],
+     [
+      "(slot_out+rib_h)/2",
+      "(slot_out-rib_h)/2"
+     ],
+     [
+      "(slot_out-cav_off)-cap_r*1.70710678",
+      "cav_off+cap_r*1.70710678"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(slot_out-cav_off)-cap_r*1.70710678",
+     "cav_off+cap_r*1.70710678"
+    ],
+    "through": [
+     "(slot_out-cav_off)-cap_r*2.41421356+cap_r*0.92387953",
+     "cav_off+cap_r*(1-0.38268343)"
+    ],
+    "end": [
+     "(slot_out-cav_off)-cap_r*2.41421356",
+     "cav_off"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width+2",
+    "operation": "cut",
+    "targets": [
+     "Bracket"
+    ],
+    "name": "SlotFoot"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "core_d",
+    "height": "width+2",
+    "base": [
+     "-(width/2)-1",
+     "boss_at",
+     "boss_at"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "BossHole",
+    "targets": [
+     "Bracket"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "leg_t+2",
+    "base": [
+     "foot_x1",
+     "at_1",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FootHole1",
+    "targets": [
+     "Bracket"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "leg_t+2",
+    "base": [
+     "up_x1",
+     -1,
+     "at_1"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "name": "UprightHole1",
+    "targets": [
+     "Bracket"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "leg_t+2",
+    "base": [
+     "foot_x2",
+     "at_2",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FootHole2",
+    "targets": [
+     "Bracket"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "leg_t+2",
+    "base": [
+     "up_x2",
+     -1,
+     "at_2"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "name": "UprightHole2",
+    "targets": [
+     "Bracket"
+    ]
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "leg",
+     "leg_t",
+     "width",
+     "hole_d",
+     "foot_x1",
+     "foot_x2",
+     "up_x1",
+     "up_x2",
+     "at_1",
+     "at_2",
+     "boss_at",
+     "core_d",
+     "boss_d",
+     "cav_off",
+     "cav_k",
+     "web_k",
+     "slot_in",
+     "slot_out",
+     "rib_h",
+     "cap_r"
+    ],
+    "features": [
+     "FootHole2",
+     "UprightHole2",
+     "SlotUpright",
+     "SlotFoot"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTSW8",
+    "values": {
+     "param:leg": "85",
+     "param:leg_t": "9",
+     "param:width": "30",
+     "param:hole_d": "9",
+     "param:foot_x1": "0",
+     "param:foot_x2": "0",
+     "param:up_x1": "0",
+     "param:up_x2": "0",
+     "param:at_1": "45",
+     "param:at_2": "75",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "6.6",
+     "param:cav_off": "3.9",
+     "param:cav_k": "30.9",
+     "param:web_k": "34.8",
+     "suppress:FootHole2": false,
+     "suppress:UprightHole2": false,
+     "suppress:SlotUpright": true,
+     "suppress:SlotFoot": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTS845-6L",
+    "values": {
+     "param:leg": "51",
+     "param:leg_t": "9",
+     "param:width": "35",
+     "param:hole_d": "6.6",
+     "param:foot_x1": "0",
+     "param:up_x1": "7.5",
+     "param:at_1": "41",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "8.4",
+     "param:cav_off": "5",
+     "param:cav_k": "35.1",
+     "param:web_k": "40.1",
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true,
+     "suppress:SlotUpright": true,
+     "suppress:SlotFoot": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTS845-6R",
+    "values": {
+     "param:leg": "51",
+     "param:leg_t": "9",
+     "param:width": "35",
+     "param:hole_d": "6.6",
+     "param:foot_x1": "0",
+     "param:up_x1": "-7.5",
+     "param:at_1": "41",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "8.4",
+     "param:cav_off": "5",
+     "param:cav_k": "35.1",
+     "param:web_k": "40.1",
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true,
+     "suppress:SlotUpright": true,
+     "suppress:SlotFoot": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "NBLTD8-45",
+    "values": {
+     "param:leg": "51",
+     "param:leg_t": "9",
+     "param:width": "75",
+     "param:hole_d": "9",
+     "param:foot_x1": "-22.5",
+     "param:foot_x2": "22.5",
+     "param:up_x1": "-22.5",
+     "param:up_x2": "22.5",
+     "param:at_1": "41",
+     "param:at_2": "41",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "8.6",
+     "param:cav_off": "4.9",
+     "param:cav_k": "34.9",
+     "param:web_k": "39.8",
+     "suppress:FootHole2": false,
+     "suppress:UprightHole2": false,
+     "suppress:SlotUpright": true,
+     "suppress:SlotFoot": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLUD8-45",
+    "values": {
+     "param:leg": "80",
+     "param:leg_t": "14",
+     "param:width": "75",
+     "param:hole_d": "9",
+     "param:foot_x1": "-22.5",
+     "param:foot_x2": "22.5",
+     "param:up_x1": "-22.5",
+     "param:up_x2": "22.5",
+     "param:at_1": "70",
+     "param:at_2": "70",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "8.2",
+     "param:cav_off": "4.4",
+     "param:cav_k": "37.6",
+     "param:web_k": "72.2",
+     "param:slot_in": "44.5",
+     "param:slot_out": "65.3",
+     "param:rib_h": "3.4",
+     "param:cap_r": "5.7",
+     "suppress:FootHole2": false,
+     "suppress:UprightHole2": false,
+     "suppress:SlotUpright": false,
+     "suppress:SlotFoot": false
+    }
+   }
+  }
+ ]
+}

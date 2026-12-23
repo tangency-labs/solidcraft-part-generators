@@ -1,0 +1,15 @@
+HBLTSW8
+HBLDSWT8-45
+HBLDSWT8-45-SET
+HBLTS845-6L
+HBLTS845-6R
+NBLTD8-45
+NBLTD8-45-SEC
+HBLUD8-45
+HBLUD8-45-C
+!HBLTS845  # did you mean
+!HBLDSWT8  # did you mean
+!HBLDSWT8-45-C  # does not list this bracket
+!NBLTD8-45-C  # not one printed alteration code
+!HBLTSW8-SET  # no alteration is printed
+!HBLTD8-45  # does not make it

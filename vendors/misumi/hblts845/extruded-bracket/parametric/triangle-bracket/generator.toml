@@ -1,0 +1,22 @@
+format = "solidcraft-generator/2"
+id = "triangle-bracket"
+name = "MISUMI triangle bracket for 8-45 extrusions"
+license = "CC0-1.0"
+model = "triangle-bracket.sc"
+
+[parameters]
+stem = { type = "choice", values = ["HBLDSWT8"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{stem}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{stem}{joined}'
+
+[rows."HBLDSWT8-45"]
+source = "S1"
+page = "2019 US p.2820"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, webs and rounds scaled from the figure"
