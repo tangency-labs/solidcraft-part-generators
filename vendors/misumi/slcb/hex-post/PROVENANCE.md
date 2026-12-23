@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -50,16 +50,16 @@ Data tables (every row cites a source id and page):
 - `data/tolerance.csv`: 4 rows
 - `data/types.csv`: 21 rows
 
-Sources hash: `sha256:85386e7e129653e42f087c456cfe0e66d796c0dec39819fd280a8a20deba6c22` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:818fbccffbd07f4a01d6f8b2a993eb1e061132b2456704bdf385b92082220576` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 39.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 40.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (9 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -81,7 +81,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.slcb.hex-post",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:85386e7e129653e42f087c456cfe0e66d796c0dec39819fd280a8a20deba6c22"
+  "sources_hash": "sha256:818fbccffbd07f4a01d6f8b2a993eb1e061132b2456704bdf385b92082220576"
 }
 ```
 
