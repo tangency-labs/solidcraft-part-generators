@@ -95,7 +95,10 @@ fn standard_fault(text, typ, rest) {
     let parts = pieces(rest, "-");
     if parts.len() == 3 && parts[2] == "PC" && whole(parts[0]) && whole(parts[1]) {
         let hint = "";
-        if offered(typ, parts[0]) { hint = suggest_text(configured(typ, parts[0], parts[1], "-PC")); }
+        let size = parts[0];
+        let long = parts[1];
+        let right = configured(typ, size, long, "-PC");
+        if offered(typ, size) { hint = suggest_text(right); }
         let message = text + ": PC is an alteration of the configurable types only (p.955)";
         return bad(message + hint);
     }
