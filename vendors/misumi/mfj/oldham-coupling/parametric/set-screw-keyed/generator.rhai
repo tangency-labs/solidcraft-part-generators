@@ -1,5 +1,15 @@
 // MISUMI large bore Oldham couplings: 2019 US catalog pp.1110 and 1111. The checker reads the codes the
 // same way (src/catalogue.py).
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
 fn listed(items, wanted) {
     let found = false;
     for item in items.to_string().split("|") {
@@ -19,10 +29,6 @@ fn digits(text) {
     if text == "" { return false; }
     for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
     true
-}
-fn num(value) {                         // a table cell, as a number
-    if type_of(value) == "string" { return parse_float(value); }
-    value.to_float()
 }
 fn page_text(page) { "(2019 US catalog p." + page.to_string() + ")" }
 fn not_a_code(text) {
@@ -85,8 +91,8 @@ fn bore(name, typ, size, token, prefix) {
         return no_bore(wrong);
     }
     let value = parse_float(text);
-    let lo = num(table("sizes", key, "ldc_min"));
-    let hi = num(table("sizes", key, "ldc_max"));
+    let lo = parse_float(cell("sizes", key, "ldc_min"));
+    let hi = parse_float(cell("sizes", key, "ldc_max"));
     let on_step = step == "0.1" || !text.contains(".");
     let on_range = on_step && value >= lo && value <= hi;
     if token.starts_with(prefix) {
@@ -150,7 +156,7 @@ fn alt_reason(name, typ, page, token, prefixed, have) {
 fn band_row(text) {                     // the keyway row of a bore
     let value = parse_float(text);
     for band in ["17", "22", "30", "38"] {
-        if value <= num(table("keyways", band, "d_max")) { return band; }
+        if value <= parse_float(cell("keyways", band, "d_max")) { return band; }
     }
     refuse("invalid", "no keyway row for a bore of " + value.to_string() + " mm");
 }
@@ -310,10 +316,10 @@ fn suggest(typ, rest) {                 // the code lacks a hyphen: names every 
 }
 fn keyway(text, wider) {                // [b, t] of a bore, or of the wider keyway KLH or KRH orders
     let value = parse_float(text);
-    if wider != "" { return [parse_float(wider), num(table("klh", text, "t"))]; }
+    if wider != "" { return [parse_float(wider), parse_float(cell("klh", text, "t"))]; }
     for band in ["17", "22", "30", "38"] {
-        if value <= num(table("keyways", band, "d_max")) {
-            return [num(table("keyways", band, "b")), num(table("keyways", band, "t"))];
+        if value <= parse_float(cell("keyways", band, "d_max")) {
+            return [parse_float(cell("keyways", band, "b")), parse_float(cell("keyways", band, "t"))];
         }
     }
     refuse("invalid", "no keyway row for a bore of " + value.to_string() + " mm");
